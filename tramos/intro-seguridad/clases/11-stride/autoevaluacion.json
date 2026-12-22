@@ -1,0 +1,56 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una guardería de perros, el dueño avisa por mensaje quién va a retirar a su perro. La empleada lo carga con su cuenta en un programa, que lo guarda en una lista. A la tarde, otra empleada mira la lista y entrega el perro. No consta cómo se comprueba quién manda el mensaje, si queda anotado quién cargó cada retiro ni quién puede cambiar la lista. Escribí tres amenazas de categorías distintas, con su lugar y lo que falta preguntar.",
+      "respuesta_modelo": "Spoofing en el dueño: alguien manda el mensaje en su nombre; ¿cómo se comprueba quién escribe? Repudiation en la empleada: niega haber cargado un retiro y nadie puede mostrarlo; ¿queda anotado quién lo cargó? Tampering en la lista: alguien sin permiso cambia el nombre de quien retira; ¿quién puede escribirla?",
+      "explicacion": "Spoofing en el dueño: alguien manda el mensaje en su nombre; ¿cómo se comprueba quién escribe? Repudiation en la empleada: niega haber cargado un retiro y nadie puede mostrarlo; ¿queda anotado quién lo cargó? Tampering en la lista: alguien sin permiso cambia el nombre de quien retira; ¿quién puede escribirla? Valen otras, como que la lista no se pueda abrir a la hora de la entrega (Denial of service). Que se lleven un perro ajeno es la consecuencia posible de varias, no una categoría. Si escribiste eso en las tres filas, volvé un paso atrás: ¿qué se perdió primero?"
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El sistema de un centro de salud bloquea una cuenta al quinto intento fallido. Alguien escribe a propósito cinco claves equivocadas con el usuario de una médica y no logra entrar. Ella no puede usar el sistema en toda la mañana. ¿Qué categoría describe lo que le pasó a la médica?",
+      "opciones": [
+        "Spoofing: quedó registrada una entrada con su identidad.",
+        "Elevation of privilege: otra persona decidió sobre su cuenta.",
+        "Denial of service: tenía derecho a entrar y no pudo."
+      ],
+      "correcta": 2,
+      "explicacion": "Denial of service: tenía derecho a entrar y no pudo. Se perdió la disponibilidad. Nadie logró entrar como ella, así que no hubo una entrada con su identidad. Tampoco otra cuenta ganó permisos: cualquiera puede equivocarse cinco veces. El bloqueo es un control para una amenaza y abre la pregunta de otra."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un instituto, una profesora entra con su cuenta y una clave larga que no usa en otro lado. Abre las notas de un curso que no es suyo y cambia una. El director propone pedir claves todavía más largas. ¿Qué categorías ves y qué le contestás?",
+      "respuesta_modelo": "Elevation of privilege: el programa le dejó hacer algo que su permiso no incluye. Tampering: una nota cambió sin permiso. Una clave más larga no lo evita: la profesora entró como ella misma. Falta comprobar qué curso puede tocar cada cuenta.",
+      "explicacion": "Elevation of privilege: el programa le dejó hacer algo que su permiso no incluye. Tampering: una nota cambió sin permiso. Una clave más larga no lo evita: la profesora entró como ella misma. Falta comprobar qué curso puede tocar cada cuenta. La clave ayuda a saber quién entra. Acá eso funcionó. El problema viene después, al decidir qué puede hacer. Clasificar ayuda a no poner el control en la puerta equivocada."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El martes, la página de un club estuvo caída de 10 a 11. Ese mismo día alguien cambió el importe de una cuota; no consta a qué hora. El informe dice: «Fue un Denial of service hecho para tapar un Tampering». ¿Qué parte aceptás, qué parte no y qué buscarías?",
+      "respuesta_modelo": "Acepto que faltó el servicio durante una hora y que un importe cambió. No acepto que la caída haya sido provocada ni que tuviera ese fin. Tampoco consta que el cambio fuera sin permiso. Buscaría la hora del cambio, qué cuenta lo hizo y la causa de la caída.",
+      "explicacion": "Acepto que faltó el servicio durante una hora y que un importe cambió. No acepto que la caída haya sido provocada ni que tuviera ese fin. Tampoco consta que el cambio fuera sin permiso. Buscaría la hora del cambio, qué cuenta lo hizo y la causa de la caída. Las categorías nombran qué se perdió o se podría perder. No prueban quién fue, con qué intención ni que un hecho causó el otro. Dos cosas del mismo día quedan cerca en el calendario, nada más."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una inmobiliaria manda sus contratos por un canal con TLS a un escribano y comprueba el servidor antes de enviar. El escribano los guarda en una carpeta que comparte con otros tres estudios. En la fila «alguien ajeno lee un contrato en la carpeta», ¿qué ponés sobre el control?",
+      "opciones": [
+        "No consta: nada dice quién puede abrir los contratos ahí.",
+        "Sí: el contrato viajó protegido y llegó al servidor correcto.",
+        "En parte: TLS protege el contrato también al guardarse."
+      ],
+      "correcta": 0,
+      "explicacion": "No consta: nada dice quién puede abrir los contratos ahí. El control que consta está en el camino, y la fila habla de la carpeta. Que se haya comprobado el servidor dice adónde llegó el contrato, no quién lo abre después. TLS no protege lo guardado. La pregunta para el escribano es qué puede ver cada estudio."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club cobra una multa a quien cancela su turno tarde. Una socia dice que no canceló. El programa guarda «cancelado, 14:10» y nada más. Escribí la fila completa. ¿Qué convendría que quede anotado y qué no probaría ni siquiera así?",
+      "respuesta_modelo": "Lugar: la socia. Categoría: Repudiation. Qué podría pasar: una socia niega una cancelación y nadie puede mostrar quién la hizo. Control: en parte, queda la hora. Convendría anotar desde qué cuenta se canceló, y que nadie pueda editarlo sin que se note. Aun así no probaría que fue ella: otra persona pudo usar su cuenta.",
+      "explicacion": "Lugar: la socia. Categoría: Repudiation. Qué podría pasar: una socia niega una cancelación y nadie puede mostrar quién la hizo. Control: en parte, queda la hora. Convendría anotar desde qué cuenta se canceló, y que nadie pueda editarlo sin que se note. Aun así no probaría que fue ella: otra persona pudo usar su cuenta. La socia puede tener razón: Repudiation no la acusa. Si pusiste «No consta» y explicaste que la hora no dice quién, también vale. Que otro use su cuenta es una fila aparte, de Spoofing."
+    }
+  ]
+}

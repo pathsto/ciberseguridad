@@ -1,0 +1,28 @@
+{
+  "original": "0368b64eede7",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a dry cleaner's, the owner gave the three employees the same account. All three may enter discounts. On Tuesday at 18:40 one was entered, and all three say it was not them. The log keeps the account and the time. Which category describes what was left unresolved?",
+      "opciones": [
+        "Spoofing: one of the three used another's identity.",
+        "Repudiation: there is nothing to show which of the three it was.",
+        "Elevation of privilege: one did something they were not allowed to do."
+      ],
+      "explicacion": "Repudiation: there is nothing to show which of the three it was. The account belongs to all three and so does the permission: nobody used someone else's identity or did anything forbidden. The log works, but it points to an account shared by three people. One of the three knows the truth; the system cannot show it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Someone calls a school and says she is a student's mother. The secretary tells her what time he leaves. Write the events separately, with the category and what is lost in each.",
+      "respuesta_modelo": "First, someone passes herself off as the mother: Spoofing, authentication is lost. Then, she learns the student's schedule: Information disclosure, confidentiality is lost.",
+      "explicacion": "First, someone passes herself off as the mother: Spoofing, authentication is lost. Then, she learns the student's schedule: Information disclosure, confidentiality is lost. If you put a single category, notice that the sentence had two events. It helps to separate them because the questions are different: how the caller's identity is checked and which data is given out by phone."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a club, the tennis teacher logs in with his own account, which is for entering schedules. A misplaced link takes him to the screen for approving payments, reserved for the treasurer, and the system lets him approve one that had been entered correctly. Which category describes what the system allowed?",
+      "opciones": [
+        "Spoofing, because he acted as if he were the treasurer.",
+        "Tampering, because the approved payment had an error.",
+        "Elevation of privilege, because his account did not include approving."
+      ],
+      "explicacion": "Elevation of privilege, because his account did not include approving. He logged in as himself: the system knew who he was and did not check what he was allowed to do. He did not use the treasurer's account, so it is not Spoofing. And the case says the payment had been entered correctly. No bad intention was needed either."
+    }
+  }
+}

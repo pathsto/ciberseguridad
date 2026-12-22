@@ -1,0 +1,43 @@
+{
+  "original": "f235385fe1f3",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a dog daycare, the owner says by message who will pick up their dog. The employee enters it with her account in a program, which saves it in a list. In the afternoon, another employee looks at the list and hands over the dog. There is no record of how it is checked who sends the message, whether it is recorded who entered each pickup, or who can change the list. Write three threats from different categories, with their place and what is left to ask.",
+      "respuesta_modelo": "Spoofing on the owner: someone sends the message in their name; how is it checked who is writing? Repudiation on the employee: she denies having entered a pickup and nobody can show it; is it recorded who entered it? Tampering on the list: someone without permission changes the name of who picks up; who can write to it?",
+      "explicacion": "Spoofing on the owner: someone sends the message in their name; how is it checked who is writing? Repudiation on the employee: she denies having entered a pickup and nobody can show it; is it recorded who entered it? Tampering on the list: someone without permission changes the name of who picks up; who can write to it? Others are valid, such as the list not opening at pickup time (Denial of service). Someone taking another person's dog is the possible consequence of several, not a category. If you wrote that in all three rows, go back one step: what was lost first?"
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A health center's system locks an account on the fifth failed attempt. Someone deliberately types five wrong passwords with a doctor's username and does not get in. She cannot use the system all morning. Which category describes what happened to the doctor?",
+      "opciones": [
+        "Spoofing: a login under her identity was recorded.",
+        "Elevation of privilege: another person made a decision about her account.",
+        "Denial of service: she was entitled to get in and could not."
+      ],
+      "explicacion": "Denial of service: she was entitled to get in and could not. Availability was lost. Nobody managed to get in as her, so there was no login under her identity. Nor did another account gain permissions: anyone can get it wrong five times. The lock is a control for one threat and opens the question of another."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a school, a teacher logs in with her account and a long password she does not use anywhere else. She opens the grades of a course that is not hers and changes one. The principal proposes requiring even longer passwords. Which categories do you see, and what do you answer?",
+      "respuesta_modelo": "Elevation of privilege: the program let her do something her permission does not include. Tampering: a grade changed without permission. A longer password does not prevent it: the teacher logged in as herself. What is missing is checking which course each account may touch.",
+      "explicacion": "Elevation of privilege: the program let her do something her permission does not include. Tampering: a grade changed without permission. A longer password does not prevent it: the teacher logged in as herself. What is missing is checking which course each account may touch. The password helps to know who is logging in. Here that worked. The problem comes later, when deciding what they may do. Classifying helps you avoid putting the control on the wrong door."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On Tuesday, a club's page was down from 10 to 11. That same day someone changed the amount of a fee; there is no record of the time. The report says: “It was a Denial of service carried out to cover up a Tampering”. Which part do you accept, which do you not, and what would you look for?",
+      "respuesta_modelo": "I accept that the service was missing for an hour and that an amount changed. I do not accept that the outage was caused on purpose or had that aim. Nor is it on record that the change was made without permission. I would look for the time of the change, which account made it and the cause of the outage.",
+      "explicacion": "I accept that the service was missing for an hour and that an amount changed. I do not accept that the outage was caused on purpose or had that aim. Nor is it on record that the change was made without permission. I would look for the time of the change, which account made it and the cause of the outage. The categories name what was lost or could be lost. They do not prove who it was, with what intention, or that one event caused the other. Two things on the same day are close on the calendar, nothing more."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A real estate agency sends its contracts over a channel with TLS to a notary and checks the server before sending. The notary keeps them in a folder shared with three other offices. In the row “an outsider reads a contract in the folder”, what do you put about the control?",
+      "opciones": [
+        "Not on record: nothing says who can open the contracts there.",
+        "Yes: the contract traveled protected and reached the right server.",
+        "Partly: TLS also protects the contract once it is saved."
+      ],
+      "explicacion": "Not on record: nothing says who can open the contracts there. The control on record is on the way, and the row is about the folder. Having checked the server says where the contract arrived, not who opens it afterwards. TLS does not protect what is saved. The question for the notary is what each office can see."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A club charges a fine to anyone who cancels their slot late. A member says she did not cancel. The program keeps “canceled, 14:10” and nothing else. Write the full row. What should be recorded, and what would it still not prove?",
+      "respuesta_modelo": "Place: the member. Category: Repudiation. What could happen: a member denies a cancellation and nobody can show who made it. Control: partly, the time is kept. It would help to record which account canceled, and that nobody can edit it without being noticed. Even so it would not prove it was her: another person may have used her account.",
+      "explicacion": "Place: the member. Category: Repudiation. What could happen: a member denies a cancellation and nobody can show who made it. Control: partly, the time is kept. It would help to record which account canceled, and that nobody can edit it without being noticed. Even so it would not prove it was her: another person may have used her account. The member may be right: Repudiation does not accuse her. If you put “Not on record” and explained that the time does not say who, that is valid too. Someone else using her account is a separate row, for Spoofing."
+    }
+  }
+}

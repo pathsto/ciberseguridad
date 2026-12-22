@@ -1,0 +1,94 @@
+{
+  "original": "8bc4d8dca14b",
+  "titulo": "Threat modeling II: STRIDE",
+  "objetivos": [
+    "Write what could happen at a piece or a flow of a diagram, without treating it as something that happened, and classify it with STRIDE according to what is lost",
+    "Go through a data flow diagram with the six categories and note each threat in its place",
+    "Check in the records whether there is a control for each threat and write the question that is missing"
+  ],
+  "saber_antes": [
+    "Read a data flow diagram with its trust boundaries (class 10), tell who logged in apart from what they are allowed to do (classes 5 and 7), say what TLS protects (class 6) and separate a fact from an assumption (classes 2 and 9)."
+  ],
+  "entender": [
+    "Why going through a diagram with six categories finds questions that a list from memory leaves out.",
+    "Why a control counts only for the event and the place it covers, and why “not on record” does not mean it is missing."
+  ],
+  "construir": {
+    "que": "The list of threats for La Hornalla: 19 rows with place, category, what could happen, whether a control is on record and what is left to ask.",
+    "comprobar": "Compare your rows with the reference and look for D1 under Information disclosure and under Denial of service: the same copy of the orders has to appear in both, with different questions. If you noted it as a complete control, check what C12 says and what it does not."
+  },
+  "bibliografia": {
+    "stride-microsoft": {
+      "para_que": "Compare each definition with the one in the class and find the signed receipt example, under Repudiation (the page in Spanish calls it «rechazo»)."
+    },
+    "stride-elementos": {
+      "para_que": "A 2006 article. Figure 5 is the table that says which categories to ask about for each element of the diagram."
+    },
+    "stride-marco": {
+      "para_que": "It matches each category with the property that stops it and gives each one its own page, with examples."
+    },
+    "dfd-owasp": {
+      "para_que": "Sections “STRIDE”, “Threat Analysis” and “Determine Countermeasures and Mitigation”. The list of categories the class adapts comes from there. OWASP marks it as a historical version."
+    },
+    "modelado-owasp-hoja": {
+      "para_que": "Section “Threat Identification”. Notice that each category is defined by the property that is lost."
+    },
+    "tls-rfc": {
+      "para_que": "§1. Read what TLS promises for the server and what it leaves optional for whoever connects."
+    },
+    "modelado-owasp-guia": {
+      "para_que": "In Spanish, «¿Qué puede salir mal?» (What can go wrong?). After the class, see which other ways of answering that question exist besides STRIDE."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Password and TLS, all done · 7 min",
+      "texto": "Fictional case. La Hornalla, a takeaway, takes orders through a page. The manager tells you: “The staff log in with a password and the page uses TLS. What else can go wrong?” Without looking anything up, write everything you can think of, from the moment the customer sends the order until she receives it. Next to each thing, note where it would happen. Then group them however you like. Keep this first version."
+    },
+    "repaso": {
+      "titulo": "Three notices · 6 min"
+    },
+    "lectura": {
+      "titulo": "Six ways to go wrong · 11 min"
+    },
+    "chequeo-1": {
+      "titulo": "What was lost? · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "Where to ask each question · 9 min"
+    },
+    "chequeo-2": {
+      "titulo": "The place of each row · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "A row that can be reviewed · 9 min"
+    },
+    "chequeo-3": {
+      "titulo": "What is on record and what is not · 6 min"
+    },
+    "conteo": {
+      "titulo": "The route through La Hornalla · 25 min"
+    },
+    "filas": {
+      "titulo": "One row per category · 45 min"
+    },
+    "recorrido": {
+      "titulo": "A whole corner · 50 min"
+    },
+    "preguntas": {
+      "titulo": "From a doubt to a threat · 25 min"
+    },
+    "caso-nuevo": {
+      "titulo": "Court bookings at La Volea · 40 min"
+    },
+    "error": {
+      "titulo": "The La Resma review · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your revised list · 25 min"
+    }
+  }
+}

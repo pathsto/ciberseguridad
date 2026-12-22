@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un vivero guarda sus ventas en una planilla propia. El programa de un banco le avisa al del vivero que entró una transferencia. ¿En qué flujo cambia quién controla el dato y qué preguntarías ahí?",
+      "respuesta_modelo": "En el aviso del banco al programa del vivero. Preguntaría cómo se comprueba que viene del banco y a qué venta corresponde.",
+      "explicacion": "En el aviso del banco al programa del vivero. Preguntaría cómo se comprueba que viene del banco y a qué venta corresponde. Guardar en la planilla no cambia quién controla: el programa y la planilla son del vivero. El error más común es marcar la planilla porque ahí está el dinero anotado. Que un dato sea importante no lo pone en un límite."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un taller, el programa de turnos lee el nombre, la patente y el teléfono. En la pantalla del mecánico muestra la patente. Alguien anota que el mecánico recibe el teléfono. ¿Qué corregís?",
+      "respuesta_modelo": "El flujo hacia el mecánico lleva solo la patente. El teléfono llega hasta el programa.",
+      "explicacion": "El flujo hacia el mecánico lleva solo la patente. El teléfono llega hasta el programa. Lo que un programa lee no es lo mismo que lo que muestra. Para saber quién conoce un dato, mirá los rótulos de las flechas que salen."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. A un club le llega un correo que dice ser de la empresa de luz. Avisa que cambió la cuenta para pagar y da un teléfono para confirmarlo. ¿Cómo comprobás el cambio y por qué no usás ese teléfono?",
+      "respuesta_modelo": "Llamo al número de una factura anterior o del contrato. El teléfono del correo lo eligió quien lo escribió: si el correo es falso, el teléfono también puede serlo.",
+      "explicacion": "Llamo al número de una factura anterior o del contrato. El teléfono del correo lo eligió quien lo escribió: si el correo es falso, el teléfono también puede serlo. Confirmar por el mismo aviso solo muestra que el aviso está de acuerdo consigo mismo. El nombre de la empresa en el correo tampoco prueba quién lo mandó."
+    }
+  ]
+}

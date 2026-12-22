@@ -1,0 +1,28 @@
+{
+  "original": "99ea795742fe",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A spare parts shop is reviewing its sales program. Someone asks whether a person without permission could change the prices. The manager answers: “In two years it has never happened”. Nothing else is known. What do you do with that possibility in the list of what could go wrong?",
+      "opciones": [
+        "I remove it: two years without problems show that it cannot happen.",
+        "I leave it, with the question of who can change the prices.",
+        "I leave it as a confirmed flaw, until it is fixed."
+      ],
+      "explicacion": "I leave it, with the question of who can change the prices. The list is about what could happen. Nobody having seen it does not say what prevents it; perhaps it happened and nobody found out. Nor is it confirmed that a control is missing: nobody has yet answered who can make the change."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Go back to La Cuerda. Which of the volunteer's rows do you correct, how do they end up, and which one do you leave?",
+      "respuesta_modelo": "Row 1 becomes “Yes”: the secretary tested it yesterday with two accounts (C). Row 2 becomes “Partly”: there is a copy, but nobody has tried to recover it (D). Row 3 is written again, with an event that could happen, for example “someone without permission changes the times the page shows”. Row 4 stays.",
+      "explicacion": "Row 1 becomes “Yes”: the secretary tested it yesterday with two accounts (C). Row 2 becomes “Partly”: there is a copy, but nobody has tried to recover it (D). Row 3 is written again, with an event that could happen, for example “someone without permission changes the times the page shows”. Row 4 stays. Row 4 is right: without an account (A), nothing on record checks who is asking. For row 1 there was a test and nobody looked for it. For row 2, having a copy is not the same as being able to use it. Row 3 tells of an attack that no record mentions."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a theater, the box office account can void tickets and the usher's cannot. On Friday it was tested with the usher's account and the program rejected it. On Monday they installed a new program. What do you do today with the row “the usher voids a ticket”?",
+      "opciones": [
+        "I close it, because on Friday it was tested and rejected.",
+        "I turn it into a fact: with the change, the usher now can.",
+        "I review it and ask to repeat the test on the new program."
+      ],
+      "explicacion": "I review it and ask to repeat the test on the new program. Friday's test is a good one, but it is about the previous program. Whether the new one keeps that rule is not known. Assuming it lost the rule is as hasty as assuming it keeps it. That is why it helps to note when it was tested and on what."
+    }
+  }
+}

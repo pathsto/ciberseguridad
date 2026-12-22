@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una tintorería, el dueño les dio a los tres empleados la misma cuenta. Los tres pueden cargar descuentos. El martes a las 18:40 se cargó uno, y los tres dicen que no fueron. El registro guarda la cuenta y la hora. ¿Qué categoría describe lo que quedó sin resolver?",
+      "opciones": [
+        "Spoofing: uno de los tres usó la identidad de otro.",
+        "Repudiation: no hay con qué mostrar cuál de los tres fue.",
+        "Elevation of privilege: uno hizo algo que no podía hacer."
+      ],
+      "correcta": 1,
+      "explicacion": "Repudiation: no hay con qué mostrar cuál de los tres fue. La cuenta es de los tres y el permiso también: nadie usó una identidad ajena ni hizo algo prohibido. El registro funciona, pero señala una cuenta que comparten tres personas. Alguno de los tres sabe la verdad; el sistema no puede mostrarla."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Alguien llama a una escuela y dice que es la madre de un alumno. La secretaria le cuenta a qué hora sale. Escribí los hechos por separado, con la categoría y lo que se pierde en cada uno.",
+      "respuesta_modelo": "Primero, alguien se hace pasar por la madre: Spoofing, se pierde la autenticación. Después, conoce el horario del alumno: Information disclosure, se pierde la confidencialidad.",
+      "explicacion": "Primero, alguien se hace pasar por la madre: Spoofing, se pierde la autenticación. Después, conoce el horario del alumno: Information disclosure, se pierde la confidencialidad. Si pusiste una sola categoría, fijate que la frase tenía dos hechos. Conviene separarlos porque se preguntan cosas distintas: cómo se comprueba quién llama y qué datos se dan por teléfono."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un club, el profesor de tenis entra con su propia cuenta, que sirve para cargar horarios. Un link mal puesto lo lleva a la pantalla de aprobar pagos, reservada a la tesorera, y el sistema le deja aprobar uno que estaba bien cargado. ¿Qué categoría describe lo que permitió el sistema?",
+      "opciones": [
+        "Spoofing, porque actuó como si fuera la tesorera.",
+        "Tampering, porque el pago aprobado tenía un error.",
+        "Elevation of privilege, porque su cuenta no incluía aprobar."
+      ],
+      "correcta": 2,
+      "explicacion": "Elevation of privilege, porque su cuenta no incluía aprobar. Entró como él mismo: el sistema sabía quién era y no comprobó qué podía hacer. No usó la cuenta de la tesorera, así que no es Spoofing. Y el caso dice que el pago estaba bien cargado. Tampoco hizo falta mala intención."
+    }
+  ]
+}
