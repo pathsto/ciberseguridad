@@ -1,0 +1,32 @@
+{
+  "original": "edd0858d28e2",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `/srv/ferreteria/precios` is `drwxr-xr-x marta ferreteria`. Inside, `ofertas.txt` is `-rw-rw-rw- marta ferreteria`. Lucía isn’t in the `ferreteria` group. Can she change the contents of `ofertas.txt`? Can she remove it?",
+      "opciones": [
+        "She can do both: the file gives `rw-` to the other accounts, and whoever can modify a file can always remove it too",
+        "She can do neither: the others get `r-x` on the folder, and without `w` there nothing inside it can be touched",
+        "She can change the contents, with the file’s `w`, but not remove it: removing changes the `precios` list, where she lacks `w`"
+      ],
+      "explicacion": "She can change the contents, but not remove it. Writing changes the file’s bytes, and the file decides that: Lucía gets the others’ class, `rw-`. Removing takes an entry out of the list of `precios`, and the folder decides that: Lucía gets `r-x`, without `w`, so `unlinkat` would give `EACCES`. The first option is the mistake of thinking that removing is a way of writing the file. The second confuses the folder’s `w` with a permission for everything inside it: to open `ofertas.txt`, the `x` of each folder on the path is enough, and Lucía has it. Today you’ll see that, inside a container, the kernel applies these same rules to the machine’s files that are lent to it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program calls `openat` to open a file. Who looks up the file and decides whether it can be opened?",
+      "opciones": [
+        "The kernel, in kernel mode: the program passes it the request with a system call and waits for a descriptor or an error",
+        "The C library, inside the same program: it reads the disk on its own and tells the kernel which file was left open",
+        "The program itself, if it runs as root: root’s programs read the disk directly, without going through the kernel"
+      ],
+      "explicacion": "The kernel. As you saw in class 7, a program in user mode can’t read the disk or jump into the kernel’s code: it makes a system call, the CPU switches to kernel mode and the kernel resolves the path, checks the permissions and returns a descriptor or an error, such as `ENOENT` or `EACCES`. The C library only prepares the call. And root also makes system calls: the difference is that the kernel skips some checks for it, not that the program touches the disk. Today you’ll use this to find out which kernel handles a program running in a container."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a machine with Debian, `ps -o pid,ppid,args -p 4120` shows that the `servidor` process has PPID 1. What can you conclude?",
+      "opciones": [
+        "That `servidor` is the machine’s first process: the PPID is the order number in which each process was launched",
+        "That process 1 launched it, or that its parent ended and 1 adopted it; with that fact alone, you can’t tell which",
+        "That `servidor` was orphaned and the kernel will terminate it right away, because a process can’t go on without its parent"
+      ],
+      "explicacion": "That its parent is now process 1, `systemd` on Debian. It may be that 1 launched it, as it does with services, or that the original parent ended and 1 adopted it, as you saw in class 6: no system terminates the children when the parent ends. To tell them apart you’d need other facts, such as the service’s log. The PPID is the parent’s PID, not an order number: the first process is the one with PID 1. Today you’ll see a process with PID 1 that isn’t `systemd`."
+    }
+  }
+}

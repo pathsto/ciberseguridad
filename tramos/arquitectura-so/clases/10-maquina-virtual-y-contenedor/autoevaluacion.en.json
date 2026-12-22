@@ -1,0 +1,55 @@
+{
+  "original": "a2f66fbe1fe0",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A company rents a server to run the systems of two clients that compete with each other. Each one will have its programs and its data. If one client’s program had a flaw that let it attack what lies beneath it, what should be used to separate the two clients?",
+      "opciones": [
+        "One container per client, each with its own image: if the images are different, no file or process ends up shared",
+        "One virtual machine per client: the containers on a server share its kernel, and a flaw in it affects all of them",
+        "It makes no difference: a container and a virtual machine separate equally well; they only differ in how long they take to start"
+      ],
+      "explicacion": "One virtual machine per client. The containers on a server share its kernel, and it’s that kernel that separates them: if a program manages to exploit a kernel flaw, what lies on the other side is all the other containers and the server. Each virtual machine has its own kernel, and it’s separated by the hardware boundary the hypervisor creates, which is the stronger separation. Microsoft’s table uses this same example, applications from competing companies on the same server, to say when a strong security boundary is needed. Different images change the files, not the kernel. Nothing prevents using containers inside each virtual machine: that’s what usually happens on cloud servers."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On a virtual machine with 4 CPUs assigned, someone runs a container with `--cpuset-cpus 0,1`. What do `nproc` and `cat /sys/fs/cgroup/cpu.max` show inside?",
+      "opciones": [
+        "`nproc` gives 2 and `cpu.max` says `max 100000`: it can only run on CPUs 0 and 1, but it has no time quota",
+        "`nproc` gives 4 and `cpu.max` says `200000 100000`: `--cpuset-cpus` is another way of writing `--cpus 2`, with the same quota",
+        "`nproc` gives 4 and `cpu.max` says `max 100000`: the container sees the virtual machine’s CPUs and no option changes that"
+      ],
+      "explicacion": "`nproc` gives 2 and `cpu.max`, `max 100000`. `--cpuset-cpus` doesn’t limit time: it says which CPUs the process can run on. `nproc` counts the CPUs available to the process, so it counts 2. In `cpu.max`, `max` is the default value: with no quota, it can use all the time of those two CPUs. In our own test, on a computer with 16 CPUs, `--cpuset-cpus 0,1` gave `2` and `max 100000`, and `--cpuset-cpus 0` gave `1`. With `--cpus 2` the opposite would happen: `cpu.max` would say `200000 100000` and `nproc` would keep showing all of them. The third option generalizes what holds for the quota: there is an option that does change what `nproc` counts."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In the virtual machine, `/srv/ferreteria` is `drwxr-x--x 1000 1003`, `precios` is `drwxr-xr-x 1000 1003` and `precios/lista.txt` is `-rw-r--r-- 1000 1003`. A container runs with `--user 1002:1002 -v /srv/ferreteria:/datos`. What happens with `ls /datos` and with `cat /datos/precios/lista.txt`?",
+      "opciones": [
+        "Both work: `/datos` is the container’s mount folder, and inside the container the machine’s permissions don’t count",
+        "Both fail: 1002 isn’t an account in the image, so the kernel has nothing to compare it with and denies access",
+        "`ls` gives “Permission denied” and `cat` shows the list: 1002 gets the others’ class, `--x` on the folder and `r--` on the file"
+      ],
+      "explicacion": "`ls` fails and `cat` works. `/datos` is `/srv/ferreteria`, with its permissions, and the kernel applies class 9’s rule to number 1002: it isn’t the owner (1000) nor is it in group 1003, so it gets the others’ class. On `/srv/ferreteria`, `--x`: it can’t read the list of names, but it can pass through if it knows the name. On `precios`, `r-x`, and on `lista.txt`, `r--`. In our own test: `ls: can't open '/datos': Permission denied` and, right after, `martillo 9800`. Mounting a folder doesn’t turn it into another one: the permissions are those of its inode. And the kernel doesn’t need a name: it compares numbers."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On a computer with Windows 11, two VirtualBox virtual machines are running. In the first, with Debian 13, an Alpine container and one made from an Ubuntu image are running. In the second, with Ubuntu, a Debian 13 container is running. How many kernels are running on the computer, and which one handles each container’s system calls? What would `uname -r` show in each container and what would `/etc/os-release` show? Say which output would make you change your mind.",
+      "respuesta_modelo": "Three kernels are running: Windows’s, on the computer; Debian’s, from the 6.12 series, in the first virtual machine, and Ubuntu’s, in the second. The containers don’t bring a kernel. The Alpine one and the one from the Ubuntu image run in the first virtual machine: they’re handled by Debian’s kernel, and `uname -r` would show in both the same as in that virtual machine. The Debian 13 container runs in the second: it’s handled by Ubuntu’s kernel, and `uname -r` would show exactly what `uname -r` shows in that Ubuntu virtual machine. Looking at the number isn’t enough to know it: you have to compare it with the virtual machine’s real output, because an Ubuntu kernel could also be from the 6.12 series. `/etc/os-release` would show in each container its image’s system: Alpine, Ubuntu and Debian 13. What would make me change my mind is `uname -r` inside a container giving something different from what the virtual machine it runs on gives, for example, the Debian container showing a kernel that isn’t the one `uname -r` gives in the Ubuntu virtual machine.",
+      "explicacion": "The rule is the same in every case: a container uses the kernel of the machine where it runs, and the image only provides the files of the part of the system that runs in user mode. What’s confusing is that the image’s name and the virtual machine’s cross over: the container that says Ubuntu is handled by Debian, and the one that says Debian is handled by Ubuntu. Windows’s kernel doesn’t handle any container: a Linux container needs a Linux kernel. An answer that counts five kernels, one for each system that appears, is counting images as if they were virtual machines."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A program runs as root in a container and can’t save its report. `strace` inside shows `openat(AT_FDCWD, \"/datos/informe.txt\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 EROFS (Read-only file system)`. Which fix is the right one?",
+      "opciones": [
+        "Check how `/datos` was mounted: if it has `:ro`, mount only the report’s folder with write access, or save it elsewhere",
+        "Give the folder write permission on the machine, with `chmod o+w`: the program isn’t the owner, and lacks the others’ `w`",
+        "Run the container with `--privileged`, which gives the program all of root’s capabilities, so it can get past the check"
+      ],
+      "explicacion": "Check the mount. `EROFS` isn’t `EACCES`: no permission is missing, the file system is mounted read-only, and nobody writes there. As you saw in class 7, the errno says what the kernel checked and where it stopped. A `chmod` doesn’t change a mount, and besides, the program runs as root, which already bypasses the read and write permissions with `CAP_DAC_OVERRIDE`. `--privileged` doesn’t change the mount either, and it would give the container almost the same access to the machine as a process outside: the biggest possible fix. If the program has to write, mount the report’s folder with write access and nothing else."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Inside a container, `sh` is PID 1. It launches `sleep 100` in the background and ends right away. What happens to `sleep`?",
+      "opciones": [
+        "It keeps going: it’s orphaned and the virtual machine’s PID 1 adopts it, like any process whose parent ended",
+        "The kernel terminates it: when the PID 1 of a process namespace ends, all the processes in that namespace die",
+        "It keeps going, now as the container’s PID 1: the kernel passes the number to the oldest process left in the namespace"
+      ],
+      "explicacion": "The kernel terminates it. According to pid_namespaces(7), if the PID 1 of a process namespace ends, the kernel sends `SIGKILL` to all the other processes in that namespace. That’s why the container ends when its main process ends. In our own test, `docker run --rm alpine:3.22 sh -c 'sleep 100 & echo lanzado; exit 0'` ended in 0.19 seconds, and no `sleep 100` was left on the machine. The first option applies class 6’s rule, which holds for an orphan whose parent isn’t the PID 1 of its namespace: inside a container, the one that adopts is the container’s PID 1, and if that’s the one that ended, nobody is left. The number 1 isn’t passed to another process."
+    }
+  }
+}

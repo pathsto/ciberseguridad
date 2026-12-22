@@ -1,5 +1,5 @@
 {
-  "original": "a04d58d151a7",
+  "original": "590617dd9dbe",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -15,7 +15,7 @@
     },
     "contenedores": {
       "titulo": "What is a container? (2026)",
-      "por_que": "In «Containers versus virtual machines», distinguish what is shared and what is isolated with containers and with virtualization in virtual machines."
+      "por_que": "Docker’s guide for beginners. In “What a container is,” the three things a container gets (its files, its view of the system and its caps); in “Containers versus virtual machines,” what is shared and what is isolated with containers and with virtual machines, and why Docker Desktop runs Linux containers in a virtual machine with Linux. Docker’s documentation is licensed under Apache 2.0, which isn’t one of those in this repo’s table: we only link to it."
     },
     "bash": {
       "titulo": "The Missing Semester of Your CS Education: Shell Tools and Scripting (2020)",
@@ -127,7 +127,7 @@
     },
     "bash-manual": {
       "titulo": "bash(1), the Bash man page (Debian 13)",
-      "por_que": "The Bash man page, the same one `man bash` shows in the virtual machine: under “Special Parameters,” what $$ holds, and under “Shell Variables,” what PPID holds. The page doesn’t declare a license for its text: we only link to it."
+      "por_que": "The Bash man page, the same one `man bash` shows in the virtual machine: under “Special Parameters,” what $$ holds; under “Shell Variables,” what PPID holds, and under “EXIT STATUS,” which code a command that ended by a signal leaves. The page doesn’t declare a license for its text: we only link to it."
     },
     "multithreading-computerphile": {
       "titulo": "Multithreading Code - Computerphile (2018)",
@@ -228,6 +228,42 @@
     "paginas-man-comandos-permisos": {
       "titulo": "Manual pages: chmod(1), chown(1), id(1), stat(1), install(1), namei(1), runuser(1) and adduser(8)",
       "por_que": "The pages for the class’s commands: chmod with numbers and with letters, chown, id with and without an account, stat with %A, %a, %U and %G, install with -o, -g and -m, namei -l, runuser, and adduser with --disabled-password and --comment, in the Debian 13 version (manpages.debian.org/trixie/adduser/adduser.8.en.html). They’re only linked."
+    },
+    "apertura-docker": {
+      "titulo": "What is a container? | Docker Concepts (2024)",
+      "por_que": "A three-and-a-half-minute video in which a person from Docker presents a container as an isolated process, compares it with the apps on a phone and shows on screen nginx and MySQL running without being installed, and a five-service application with Docker Compose. It doesn’t say whose kernel handles those programs. A YouTube video under the standard license: it’s only shown with the official player. The English (United States) subtitle track was uploaded by the channel and isn’t automatic; it has no Spanish track that isn’t automatic."
+    },
+    "microsoft-contenedores-vm": {
+      "titulo": "Containers vs. virtual machines (2025)",
+      "por_que": "A table that compares virtual machines and containers in isolation, operating system, compatibility, updates, storage and networking. It says that a container runs the part of the system that works in user mode on the host’s kernel and a virtual machine a complete system with its kernel, and when the stronger boundary is needed. The text is in the public MicrosoftDocs/Virtualization-Documentation repository, under a CC BY 4.0 license: it can be adapted with attribution."
+    },
+    "docker-engine": {
+      "titulo": "Docker Engine documentation: Docker Engine security, Running containers, Bind mounts, Resource constraints, Linux post-installation steps and docker container stop",
+      "por_que": "Docker Engine’s reference pages: which namespaces and control groups it creates for each container and why only trusted accounts should control it; the docker run options (--user, --group-add) and the capabilities it leaves by default, DAC_OVERRIDE among them; how a folder is mounted, and read-only; what --memory, --cpus and --cpuset-cpus set; the warning that the docker group grants root-level privileges, and which signals docker stop sends and how long it waits. Apache 2.0 license: we only link to it."
+    },
+    "paginas-man-contenedores": {
+      "titulo": "Linux man pages: namespaces(7), pid_namespaces(7), uname(2), os-release(5), nproc(1), proc_meminfo(5), capabilities(7) and open(2)",
+      "por_que": "The man pages about what the kernel does with a container: the kinds of namespaces and the /proc/pid/ns directory; the PID 1 of a process namespace, which signals it receives and what happens when it ends; what uname returns and what /etc/os-release identifies; what nproc counts and what /proc/meminfo reports; what CAP_DAC_OVERRIDE bypasses, and when open returns EACCES or EROFS. The licenses are those of each page: they’re only linked."
+    },
+    "cgroup-v2": {
+      "titulo": "Control Group v2",
+      "por_que": "The official documentation of Linux control groups, version 2. The sections “CPU Interface Files” and “Memory Interface Files” explain the format of cpu.max (quota and period) and of memory.max (memory cap) and what the kernel does when a group reaches its cap. The kernel documentation is distributed under the GPL 2: we only link to it."
+    },
+    "debian-13-novedades": {
+      "titulo": "Debian 13 (trixie) release notes, chapter 2, “What’s new in Debian 13”",
+      "por_que": "What’s new in Debian 13. In §2.2.10, “Desktops and well known packages,” a table with the versions of the best-known packages in Debian 12 and in Debian 13, among them the Linux kernel’s: the 6.12 series. The release notes are licensed under the GPL 2: we only link to them."
+    },
+    "docker-debian": {
+      "titulo": "The docker.io package in Debian 13 (trixie)",
+      "por_que": "The page of Debian 13’s docker.io package: the version of Docker that apt installs in the virtual machine (26.1.5 when the class was put together) and its dependencies. Docker Engine is free software under the Apache 2.0 license; the package page doesn’t declare a license for its text, so we only link to it."
+    },
+    "docker-userns": {
+      "titulo": "Isolate containers with a user namespace",
+      "por_que": "How to configure the Docker daemon so that a container’s accounts, root included, are other, unprivileged accounts on the machine (userns-remap), what has to be configured and what limitations it has. Apache 2.0 license: we only link to it."
+    },
+    "microsoft-aislamiento": {
+      "titulo": "Isolation modes",
+      "por_que": "The two isolation modes of Windows containers: process isolation, in which the containers share the host’s kernel, as on Linux, and Hyper-V isolation, in which each container runs in a very lightweight virtual machine with its own kernel. The text is in the public MicrosoftDocs/Virtualization-Documentation repository, under a CC BY 4.0 license: it can be adapted with attribution."
     }
   }
 }

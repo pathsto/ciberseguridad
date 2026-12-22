@@ -1,0 +1,28 @@
+{
+  "original": "61b75a199b1c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "In the label case, with proposal 1 (`-v /srv/ferreteria:/datos`, the program as root), can the program read `/datos/sueldos.txt`, which is `-rw------- 1000 1003`, and add a line to `/datos/stock.txt`?",
+      "opciones": [
+        "It can do neither: the container’s root isn’t the owner, 1000, nor is it in group 1003, so it gets `---`",
+        "It can do both: the kernel sees it as account 0, and Docker leaves it `CAP_DAC_OVERRIDE`, which bypasses those checks",
+        "It can add the line, because `stock.txt` gives `w` to the group, but not read `sueldos.txt`, which is the owner’s only"
+      ],
+      "explicacion": "It can do both. The mounted folder is the same as the virtual machine’s, and the same kernel handles it. For that kernel the program is account 0, and with `CAP_DAC_OVERRIDE`, which Docker leaves by default, it bypasses the read and write permissions, just like root in class 9. In our own test, an Alpine container with the folder mounted this way showed the contents of `sueldos.txt` and added a line to `stock.txt`. The first option applies the single-class rule, which is the one for ordinary accounts; root doesn’t go through it. The third mixes the two things: if the rule were applied, 0 wouldn’t be in group 1003 either. What decides it is which number the program runs with and which capabilities it has, not what the container’s `/etc/passwd` says."
+    },
+    "c3-2": {
+      "enunciado": "With proposal 2 (`--user 1001:1001 -v /srv/ferreteria/precios:/datos:ro`), what can the program do?",
+      "opciones": [
+        "Read `lista.txt` with the other accounts’ `r`; it can’t write it, and `sueldos.txt` isn’t in its tree",
+        "Nothing: 1001 isn’t an account of the container, so the kernel doesn’t know which class to apply and denies everything",
+        "Read `lista.txt` and also `../sueldos.txt`, because `/datos/..` leads to the virtual machine’s `/srv/ferreteria`"
+      ],
+      "explicacion": "Read `lista.txt` and nothing else. 1001 isn’t the owner, 1000, nor is it in group 1003 (with `--user 1001:1001` it only has group 1001), so it gets the others’ class: on `precios`, `r-x`, and on `lista.txt`, `r--`. Two things are missing to write: the `w` of that class and a mount that isn’t read-only. In our own test, the attempt to write gave “Permission denied”; root, with `:ro`, got “Read-only file system.” `sueldos.txt` isn’t mounted: `/datos/..` leads to the container’s root, which has the image’s files, not to `/srv/ferreteria`. In the test, `ls /datos/..` showed `bin`, `etc`, `usr` and Alpine’s other folders. And the kernel doesn’t need a name for 1001: it compares numbers."
+    },
+    "c3-3": {
+      "enunciado": "With proposal 3, Tomás is put in the `docker` group. What can he do, besides restarting the label container, and what would you propose to Marta instead? Answer with the command that would show it and with what that test doesn’t prove.",
+      "respuesta_modelo": "He can give Docker any order, and Docker runs as root. For example, `docker run --rm -v /srv/ferreteria:/datos alpine:3.22 cat /datos/sueldos.txt` shows him the salaries, and by mounting `/` he could read or change any file on the virtual machine: it’s almost the same as giving him `sudo` for everything. In our own test, a container with the folder mounted read `sueldos.txt` without any permission from the account. Instead, I would propose proposal 2 without the `docker` group: Marta restarts it, or root gives Tomás permission for a single command, for example with a `sudo` rule that only allows `docker restart etiquetas`. What the test doesn’t prove: that Tomás is going to abuse it, or that the `sudo` rule is well written; that is checked separately, by trying another command with his account.",
+      "explicacion": "Docker’s documentation says it plainly: the `docker` group grants root-level privileges, because whoever controls Docker can mount any folder of the machine into a container that runs as root. Adding someone to that group isn’t giving them permission for one container: it’s giving them the machine. The answer has to name something concrete Tomás could read or change and how it would be shown, and propose something smaller. The `sudo` rule for a single command is one of several possible ways out; what matters is that the permission is enough to restart and not to create new containers with any mount."
+    }
+  }
+}

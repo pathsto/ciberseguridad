@@ -1,0 +1,32 @@
+{
+  "original": "df37fd167715",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a server with Debian 13, someone runs a container made from a Fedora image. Which kernel handles the system calls of the program running in the container?",
+      "opciones": [
+        "Fedora’s: the image brings the complete system, and each container boots the kernel that comes in its image",
+        "A small one that Docker boots for each container, the same for every image, with just enough for one program",
+        "Debian 13’s, the server’s: the container is one more process and only brings Fedora’s files, with no kernel"
+      ],
+      "explicacion": "Debian 13’s. A container doesn’t boot any system: it’s a process of the server, with its image’s files and a separate view of the rest. Its system calls are handled by the only kernel running there, the server’s. What comes from Fedora are the programs, the libraries and files such as `/etc/os-release`: the part of the system that runs in user mode. In the reading’s test, a Debian 13 container on a computer with Ubuntu showed with `uname -r` Ubuntu’s kernel, `7.0.0-48-generic`, and not one from the 6.12 series, which is the one Debian 13 ships. The most likely mistake is the first option: assuming that, if the image says Fedora, all of Fedora is inside, as in a virtual machine. Docker doesn’t boot a kernel per container: that’s why a container starts in about a second."
+    },
+    "c1-2": {
+      "enunciado": "In the opening video, the presenter runs nginx without having it installed on their computer, and the welcome page appears in about a second. With what you read, what explains both things?",
+      "opciones": [
+        "The image brings nginx with its files, and no system has to boot: nginx is a process of the kernel that was already running",
+        "Docker downloads a small virtual machine with nginx inside and boots it right away, because the system it brings is very light",
+        "With the first `docker run`, nginx gets installed on the computer, and the following times Docker only has to launch it"
+      ],
+      "explicacion": "The image brings nginx and everything it needs, so there’s no need to install it on the computer: the container sees the image’s files. And it starts right away because there’s no system to boot: the kernel was already running and nginx is one more process, with its separate view. A virtual machine, however small, has to boot its system with its kernel, as you saw in class 3. And nothing stays installed on the computer: what the container writes stays in the container, and removing it changes nothing outside. In the video, the presenter says they don’t have nginx installed and that everything runs in the container’s environment; what they don’t say is whose kernel it is."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The video says containers run the same even if part of the team uses Windows and another part macOS. A colleague with macOS runs the Debian 13 image with Docker Desktop and types `uname -r` in the container. Which kernel answers her?",
+      "opciones": [
+        "macOS’s, her computer’s: containers share the machine’s kernel, whatever its system is",
+        "That of the Linux virtual machine Docker Desktop manages: a Linux container needs a Linux kernel",
+        "One from the 6.12 series, Debian 13’s: on macOS, Docker can’t share the kernel and boots the image’s"
+      ],
+      "explicacion": "That of Docker Desktop’s Linux virtual machine. A Linux container makes Linux system calls, so it needs a Linux kernel to handle them; macOS’s isn’t one. That’s why Docker Desktop, on macOS and on Windows, runs Linux containers inside a small virtual machine with Linux, and that’s the kernel they share. “They run the same” means the program sees the same image files everywhere, not that the same kernel handles it. The first option applies the rule correctly, “the machine’s kernel,” but to the wrong machine. The third assumes an image brings a kernel: it doesn’t."
+    }
+  }
+}
