@@ -10,7 +10,7 @@
 >
 > La urna tiene un candado. Al lado hay siempre dos fiscales, de listas distintas, hasta que se cuenta. Fue así en las últimas tres elecciones y está en las actas.
 >
-> Los votos de la página quedan en una lista. Para cambiarla hacen falta la contraseña de la programadora y una llave física. La llave está en la caja fuerte. Se saca solo delante de los fiscales, y queda anotado. Probamos sin la llave y no se puede.
+> Los votos de la página quedan en una lista. Para cambiarla hacen falta la contraseña de la programadora y una llave física. La llave está en la caja fuerte. Se saca solo delante de los fiscales, y queda anotado. El mes pasado probamos sin la llave y no se puede.
 >
 > A las seis, los fiscales me dicen el total de la urna y la página me muestra el suyo. Yo los paso a una planilla, sumo y leo el resultado en voz alta. Nadie vuelve a mirar la planilla.
 >

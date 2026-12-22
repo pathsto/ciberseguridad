@@ -1,5 +1,5 @@
 ---
-original: ae7c6b381558
+original: 1a97f44e6cc0
 ---
 **Help allowed:** None. A new sheet, by hand, with the readings and the previous parts closed.
 
@@ -13,7 +13,7 @@ original: ae7c6b381558
 >
 > The ballot box has a padlock. There are always two scrutineers next to it, from different lists, until the count. That is how it was in the last three elections and it is in the minutes.
 >
-> The votes from the page are kept in a list. Changing it takes the programmer's password and a physical key. The key is in the safe. It is taken out only in front of the scrutineers, and that is written down. We tested it without the key and it cannot be done.
+> The votes from the page are kept in a list. Changing it takes the programmer's password and a physical key. The key is in the safe. It is taken out only in front of the scrutineers, and that is written down. Last month we tested it without the key and it cannot be done.
 >
 > At six, the scrutineers tell me the total from the box and the page shows me its own. I copy them into a spreadsheet, add them up and read the result out loud. Nobody looks at the spreadsheet again.
 >

@@ -5,17 +5,17 @@
 El árbol dice qué haría falta. Para saber qué pasa hoy, cada hoja necesita una constancia. En esta clase usás tres estados:
 
 - **Posible:** consta que la condición se da y nada de lo que consta la frena.
-- **Cortada:** consta algo que la frena, o consta que lo que se busca no está ahí.
+- **Cortada:** consta algo que la frena, o consta que lo que se busca no está ahí. Vale para la fecha y la prueba que la respaldan: si cambia lo que se hace o cómo está configurado, hay que comprobarla de nuevo.
 - **No consta:** falta el dato.
 
-**Posible no quiere decir que pasó, ni que sea probable.** Y **cortada** vale para la fecha y la prueba que la respaldan.
+**Posible no quiere decir que pasó, ni que sea probable.**
 
 **Caso ficticio.** El dueño de la sala de ensayo reunió esto:
 
 | Hoja | Constancia | Estado |
 |---|---|---|
 | 1.1 Tomar la llave del cajón | El cajón no tiene cerradura | Posible |
-| 1.2 Que no haya nadie en el mostrador | Se controló dos semanas: siempre hay alguien mientras la sala está abierta | Cortada |
+| 1.2 Que no haya nadie en el mostrador | Se controló en las últimas dos semanas: siempre hay alguien mientras la sala está abierta | Cortada |
 | 2 Entrar por la ventana | La reja está fija; se revisó este mes | Cortada |
 | 3.1 Saber el nombre de un socio | La lista está pegada en la pared | Posible |
 | 3.2 Que no pidan documento | Nadie sabe qué se hace en la práctica | No consta |

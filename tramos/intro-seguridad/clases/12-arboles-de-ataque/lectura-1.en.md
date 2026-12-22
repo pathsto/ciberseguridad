@@ -1,5 +1,5 @@
 ---
-original: 101af48aa68a
+original: 9b0e5cfee44f
 ---
 # One goal and its paths
 
@@ -43,4 +43,4 @@ Nor does a tree prove that every path is there. It is worth having someone else 
 
 Cover the drawing and redo it from memory, with its ANDs and ORs. Then go on to the check.
 
-> **Sources:** adapted from [Using attack trees to understand cyber security risk](https://www.ncsc.gov.uk/collection/risk-management/using-attack-trees-to-understand-cyber-security-risk), by the UK National Cyber Security Centre, sections “What are attack trees?” and “How to build attack trees”. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Changes: translation, summary, case and list of nodes that do not belong. Link only: B. Schneier, [Attack Trees](https://www.schneier.com/academic/archives/1999/12/attack_trees.html) (1999), on the AND and OR nodes.
+> **Sources:** adapted from [Using attack trees to understand cyber security risk](https://www.ncsc.gov.uk/collection/risk-management/using-attack-trees-to-understand-cyber-security-risk), by the UK National Cyber Security Centre, sections “What are attack trees?” and “How to build attack trees”. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Changes: translation, summary, case and list of nodes that do not belong. Link only: B. Schneier, [Attack Trees](https://www.schneier.com/academic/archives/1999/12/attack_trees.html) (1999), on the AND and OR nodes and on giving the tree to someone else to look for what is missing.

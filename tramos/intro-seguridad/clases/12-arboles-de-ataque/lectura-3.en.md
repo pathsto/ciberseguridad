@@ -1,5 +1,5 @@
 ---
-original: b321ca3824ff
+original: 5117192d15e9
 ---
 # Where it pays to cut
 
@@ -7,12 +7,12 @@ original: b321ca3824ff
 
 Prioritizing is deciding what gets done first, with the time there is. The tree helps with four rules:
 
-1. **The root sets the harm.** All the branches end in the same thing. To choose between two trees, compare what is lost at each root. To choose within a tree, look at which paths are complete and who can try them.
+1. **The root sets the harm.** All the branches end in the same thing. To choose between two trees, compare what is lost at each root. To choose within a tree, complete paths come first. If there is not enough time to cut them all, start with the one more people can try.
 2. **In an AND, cutting one child is enough. In an OR you have to cut them all.** A measure on a branch that is already cut does not change the state of the root.
 3. **“Not on record” calls for a question.** Asking may take ten minutes and save a purchase.
 4. **Decided is not checked.** The leaf becomes cut when the measure is in place and someone has tested it. Then move the states up again: another path may remain.
 
-Do not discard a path just because it seems unlikely, either. If cutting it is very cheap, or if the same measure cuts several, it may be worth doing earlier.
+Do not discard a path just because it seems unlikely, either. If cutting it is very cheap, or if the same measure cuts several, it may be worth adding to the plan.
 
 **Fictional case.** At a music school, someone could read the exam questions before Friday. This is the tree, with what is on record today:
 
@@ -24,7 +24,7 @@ Do not discard a path just because it seems unlikely, either. If cutting it is v
 | 1.2 Find the sheet in plain sight | leaf | Possible: it is on the table |
 | **2** Open the teacher's file | AND | |
 | 2.1 Get her password | leaf | Not on record |
-| 2.2 Log in without her phone | leaf | Cut: it was tested, and without the phone it does not let you in |
+| 2.2 Log in without her phone | leaf | Cut: it was tested on Monday, and without the phone it does not let you in |
 | **3** Get it from the print shop | AND | |
 | 3.1 The print shop keeps a copy | leaf | Not on record |
 | 3.2 It hands it to someone else | leaf | Not on record |

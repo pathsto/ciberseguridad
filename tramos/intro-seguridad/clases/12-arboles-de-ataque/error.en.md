@@ -1,5 +1,5 @@
 ---
-original: 192aec7d3204
+original: 6266d5a9e6bc
 ---
 # The gym's report
 
@@ -23,7 +23,7 @@ original: 192aec7d3204
 
 And these are the records:
 
-- **A.** Reception is never left alone while the gym is open. This was checked for two weeks. At night, the computer is kept in a safe.
+- **A.** Reception is never left alone while the gym is open. This was checked over the last two weeks. When it closes, the computer is kept in a safe until it opens again.
 - **B.** The reception computer does not lock.
 - **C.** The cloud asks for a second step. It was tested on Monday from another computer, and without that step it does not let you in.
 - **D.** There is no record of whether the owner uses her password on other sites.

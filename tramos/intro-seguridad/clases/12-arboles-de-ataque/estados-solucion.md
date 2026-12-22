@@ -46,6 +46,8 @@
 
 No demuestra que alguien haya entrado ni que alguien vaya a intentarlo. N2 dice que la contraseña se filtró, no que la hayan usado. Tampoco demuestra que no exista otro camino.
 
+Tampoco dice que lo cortado siga así. Por ejemplo, 1.2.1 se apoya en la última semana de control: si aparece otra copia de la llave de la oficina, hay que comprobarla de nuevo.
+
 ## Si tu predicción fue otra
 
 La cuenta del cocinero y las consultas a la página suelen ganar la primera votación: suenan a ataque. Las dos están cortadas **para esta raíz**, porque la dirección no sale por ahí. Con otra raíz pueden importar. Q4 sigue abierta, y ver el estado de un pedido ajeno también sería un problema, más chico.

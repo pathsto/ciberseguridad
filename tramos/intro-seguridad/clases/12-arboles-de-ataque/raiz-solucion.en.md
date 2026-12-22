@@ -1,11 +1,11 @@
 ---
-original: 7dbf6efbce79
+original: 5c4fe25f643f
 ---
 # Reference: root and places
 
 **Fictional case: La Hornalla.**
 
-**Two possible readings.** Taking the food or the money: goods are lost. Deleting the list: availability is lost. Taking a copy of the data: confidentiality is lost, and the list is still in its place. The owner means the last one.
+**Three possible readings.** Taking the food or the money: goods are lost. Deleting the list: availability is lost. Taking a copy of the data: confidentiality is lost, and the list is still in its place. The owner means the last one.
 
 **The root.** *Have, without permission, the name and address of all the day's paid orders.*
 
@@ -28,6 +28,8 @@ Your sentence can be different. It has to let you say, for each branch, whether 
 | P3 and E4 Manager | F15, F14 | Yes | All |
 | The copies | Q1 | No record of what they contain | Not on record |
 | P1, when it shows the status | F7, F2 | No: number and status | — |
+
+**The whole list is on record in four places:** D1, P2, P3 with the manager, and the courier's cell phone at closing time. For the copies there is no record. If you counted P3 and the manager separately, it is five.
 
 **The one most often overlooked is the courier.** Each message carries a single order. By night, if nothing was deleted, their cell phone holds the whole list. Orders that have not been marked as ready yet have no message: that is why you have to look at closing time.
 

@@ -20,7 +20,7 @@
 
 Y estas son las constancias:
 
-- **A.** La recepción nunca queda sola mientras el gimnasio está abierto. Se controló dos semanas. De noche, la computadora se guarda en una caja fuerte.
+- **A.** La recepción nunca queda sola mientras el gimnasio está abierto. Se controló en las últimas dos semanas. Cuando cierra, la computadora se guarda en una caja fuerte hasta que vuelve a abrir.
 - **B.** La computadora de recepción no se bloquea.
 - **C.** La nube pide un segundo paso. Se probó el lunes desde otra computadora y sin ese paso no deja entrar.
 - **D.** No consta si la dueña usa su contraseña en otros sitios.

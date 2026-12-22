@@ -1,5 +1,5 @@
 ---
-original: 4458061d00f1
+original: 78116f90da14
 ---
 # What the leaves say
 
@@ -8,17 +8,17 @@ original: 4458061d00f1
 The tree says what it would take. To know what the situation is today, each leaf needs a record. In this class you use three states:
 
 - **Possible:** there is a record that the condition is met, and nothing on record stops it.
-- **Cut:** there is a record of something that stops it, or a record that what is sought is not there.
+- **Cut:** there is a record of something that stops it, or a record that what is sought is not there. It holds for the date and the test that back it: if what is done or how it is configured changes, it has to be checked again.
 - **Not on record:** the information is missing.
 
-**Possible does not mean that it happened, or that it is likely.** And **cut** holds for the date and the test that back it.
+**Possible does not mean that it happened, or that it is likely.**
 
 **Fictional case.** The owner of the rehearsal room gathered this:
 
 | Leaf | Record | State |
 |---|---|---|
 | 1.1 Take the key from the drawer | The drawer has no lock | Possible |
-| 1.2 Nobody at the counter | Checked for two weeks: there is always someone while the place is open | Cut |
+| 1.2 Nobody at the counter | Checked over the last two weeks: there is always someone while the place is open | Cut |
 | 2 Get in through the window | The bars are fixed in place; they were inspected this month | Cut |
 | 3.1 Know a member's name | The list is stuck on the wall | Possible |
 | 3.2 Nobody asks for ID | Nobody knows what is done in practice | Not on record |

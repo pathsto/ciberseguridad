@@ -1,5 +1,5 @@
 ---
-original: 739ae6106e5c
+original: 2d820ffb1c1c
 ---
 # El Molino reference
 
@@ -22,11 +22,13 @@ original: 739ae6106e5c
 | 4.1 Copy a wrong number into the spreadsheet | leaf | Possible, inside | A single person copies and adds up |
 | 4.2 Nobody compares it | leaf | Possible, inside | “Nobody looks at the spreadsheet again” |
 
+**What is “a different result”?** If for you it is the vote total, leaf 1.3 is not needed: branch 1 is still not on record, because of 1.1. If it is who wins, a small mistake in the spreadsheet may not be enough, but nothing stops a large one: branch 4 is still possible. Both readings hold if you use the same one across the whole tree.
+
 ## What to do before Saturday
 
 **Have the two scrutineers compare the spreadsheet with the total from the box and the one from the page, and sign, before the result is read.** It cuts 4.2, costs nothing and there is nothing to install. It works the same whether the number is wrong on purpose or out of tiredness. It is checked with the signed spreadsheet.
 
-**What remains.** Branch 1 is still not on record, so neither is the root. I would ask two questions today: how many members voted through the page last time and by how many votes it was won. If someone votes for another person, that person may find out on arriving at the office: it is worth writing down those complaints. The change to the page is left for after Saturday, because it takes two weeks.
+**What remains.** Branch 1 is still not on record, so neither is the root. I would ask two questions today: how many members voted through the page last time and by how many votes it was won. If someone votes for another person, that person may find out on arriving at the office: it is worth writing down those complaints. The change to the page is left for after Saturday, because it takes two weeks. Branches 2 and 3 are cut because of how things have been done so far: on Saturday, confirm that the scrutineers are there and that taking out the key is written down.
 
 ## The three criteria that made you hesitate
 
@@ -36,4 +38,6 @@ original: 739ae6106e5c
 
 ## Another choice
 
-Dealing with the page first can also be defended if you propose something that is ready by Saturday, for example suspending voting through the page, and you say what is lost: anyone who cannot go to the office does not vote. You also have to explain why you leave branch 4 complete. Choosing the box or the camera does not hold up with these records.
+Suspending voting through the page would be ready by Saturday and cuts branch 1. I would not put it first: that branch is not complete yet and branch 4 is. Besides, anyone who cannot go to the office is left without a vote. I would change my mind if the answers showed that branch 1 is complete too. Then the two would have to be compared, and the page can be tried remotely.
+
+The steel box and the camera do not hold up with these records.

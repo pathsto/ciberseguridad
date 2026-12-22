@@ -2,7 +2,7 @@
 
 **Caso ficticio: La Hornalla.**
 
-**Dos lecturas posibles.** Quedarse con la comida o con el dinero: se pierde mercadería. Borrar la lista: se pierde la disponibilidad. Llevarse una copia de los datos: se pierde la confidencialidad, y la lista sigue en su lugar. La dueña habla de la última.
+**Tres lecturas posibles.** Quedarse con la comida o con el dinero: se pierde mercadería. Borrar la lista: se pierde la disponibilidad. Llevarse una copia de los datos: se pierde la confidencialidad, y la lista sigue en su lugar. La dueña habla de la última.
 
 **La raíz.** *Tener, sin permiso, el nombre y la dirección de todos los pedidos pagados del día.*
 
@@ -25,6 +25,8 @@ Tu frase puede ser otra. Tiene que permitirte decir de cada rama si llega o no l
 | P3 y E4 Encargada | F15, F14 | Sí | De todos |
 | Las copias | Q1 | No consta qué traen | No consta |
 | P1, cuando muestra el estado | F7, F2 | No: número y estado | — |
+
+**La lista entera consta en cuatro lugares:** D1, P2, P3 con la encargada, y el celular del cadete al cierre. De las copias no consta. Si contaste P3 y la encargada por separado, son cinco.
 
 **Lo que más se pasa por alto es el cadete.** Cada mensaje lleva un solo pedido. A la noche, si no borró nada, su celular tiene la lista entera. Los pedidos que todavía no se marcaron como listos no tienen mensaje: por eso hay que mirar el cierre del día.
 

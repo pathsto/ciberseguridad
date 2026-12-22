@@ -1,5 +1,5 @@
 ---
-original: 6f3745a1549c
+original: 0aaf20e50c49
 ---
 # Reference: states
 
@@ -48,6 +48,8 @@ original: 6f3745a1549c
 ## What it does not show
 
 It does not show that anyone got in or that anyone is going to try. N2 says that the password leaked, not that it was used. Nor does it show that no other path exists.
+
+Nor does it say that what is cut will stay that way. For example, 1.2.1 rests on the last week of checks: if another copy of the office key turns up, it has to be checked again.
 
 ## If your prediction was different
 

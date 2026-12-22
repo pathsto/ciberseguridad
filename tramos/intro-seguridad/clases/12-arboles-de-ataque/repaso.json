@@ -3,9 +3,9 @@
     {
       "id": "rep-1",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. En una florería pasan dos cosas. Un martes, alguien sin permiso lee la lista de encargos y no toca nada. El jueves, alguien cambia la dirección de un encargo guardado. Clasificá cada hecho con STRIDE y decí qué propiedad se pierde.",
-      "respuesta_modelo": "El martes, Information disclosure: se pierde la confidencialidad. El jueves, Tampering: se pierde la integridad.",
-      "explicacion": "El martes, Information disclosure: se pierde la confidencialidad. El jueves, Tampering: se pierde la integridad. El error más común es llamar Tampering a los dos porque hubo un acceso sin permiso. Mirá qué le pasó al dato: el martes otra persona lo conoció; el jueves cambió."
+      "enunciado": "Caso ficticio. En una florería pasan dos cosas. Un martes, alguien sin permiso lee la lista de encargos y no toca nada. El jueves, alguien sin permiso cambia la dirección de un encargo guardado. ¿Qué propiedad de la información se pierde en cada hecho? Decí en qué te basás.",
+      "respuesta_modelo": "El martes, la confidencialidad: alguien sin permiso conoció los datos. El jueves, la integridad: un dato guardado cambió sin permiso.",
+      "explicacion": "El martes, la confidencialidad: alguien sin permiso conoció los datos. El jueves, la integridad: un dato guardado cambió sin permiso. El error más común es poner lo mismo en los dos porque hubo un acceso sin permiso. Mirá qué le pasó al dato. El martes la lista quedó igual, y eso no quita la pérdida. Que el jueves alguien haya leído también la dirección es posible, pero no consta."
     },
     {
       "id": "rep-2",

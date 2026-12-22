@@ -4,12 +4,12 @@
 
 Priorizar es decidir qué se hace primero, con el tiempo que hay. El árbol ayuda con cuatro reglas:
 
-1. **El daño lo pone la raíz.** Todas las ramas terminan en lo mismo. Para elegir entre dos árboles, compará qué se pierde en cada raíz. Para elegir dentro de un árbol, mirá qué caminos están enteros y quién puede intentarlos.
+1. **El daño lo pone la raíz.** Todas las ramas terminan en lo mismo. Para elegir entre dos árboles, compará qué se pierde en cada raíz. Para elegir dentro de un árbol, primero van los caminos enteros. Si no alcanza el tiempo para cortarlos todos, empezá por el que puede intentar más gente.
 2. **En un AND alcanza con cortar un hijo. En un OR hay que cortarlos todos.** Una medida sobre una rama que ya está cortada no cambia el estado de la raíz.
 3. **«No consta» pide una pregunta.** Preguntar puede llevar diez minutos y evitar una compra.
 4. **Decidida no es comprobada.** La hoja pasa a cortada cuando la medida se puso y alguien la probó. Después volvé a subir los estados: puede quedar otro camino.
 
-Tampoco descartes un camino solo porque parece raro. Si cortarlo es muy barato, o si la misma medida corta varios, puede convenir hacerlo antes.
+Tampoco descartes un camino solo porque parece raro. Si cortarlo es muy barato, o si la misma medida corta varios, puede convenir sumarlo al plan.
 
 **Caso ficticio.** En una escuela de música, alguien podría leer las preguntas del examen antes del viernes. Este es el árbol, con lo que consta hoy:
 
@@ -21,7 +21,7 @@ Tampoco descartes un camino solo porque parece raro. Si cortarlo es muy barato, 
 | 1.2 Encontrar la hoja a la vista | hoja | Posible: está sobre la mesa |
 | **2** Abrir el archivo de la profesora | AND | |
 | 2.1 Conseguir su contraseña | hoja | No consta |
-| 2.2 Entrar sin su teléfono | hoja | Cortada: se probó, y sin el teléfono no deja entrar |
+| 2.2 Entrar sin su teléfono | hoja | Cortada: se probó el lunes, y sin el teléfono no deja entrar |
 | **3** Recibirla de la imprenta | AND | |
 | 3.1 Que la imprenta guarde una copia | hoja | No consta |
 | 3.2 Que se la entregue a otra persona | hoja | No consta |
