@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una máquina virtual, `/srv/caja` es `drwxr-xr-x` y `/srv/caja/arqueo.txt` es `-rw-rw-r--`, de la cuenta 1001 y el grupo 1001. Un contenedor corre con `--user 1002:1002 -v /srv/caja:/datos:ro`. Adentro, ¿puede leer `/datos/arqueo.txt`? ¿Puede agregarle una línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "No puede ninguna de las dos: con `:ro`, la carpeta montada queda cerrada para todo lo que no sea listarla",
+        "Puede leerlo, por la `r` de las demás cuentas, pero no escribir: le falta la `w`, y aunque la tuviera, `:ro` lo frena",
+        "Puede las dos: dentro del contenedor, la cuenta 1002 es otra persona y el núcleo no aplica los permisos de la máquina"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede leerlo y no puede escribirlo. El núcleo es el de la máquina virtual y compara números, como en la clase 10: la cuenta 1002 no es la dueña (1001) ni está en el grupo 1001, así que le toca la clase de las demás, `r--`. Leer, sí. Escribir, no, por dos razones independientes: la clase de las demás no tiene `w`, y el montaje es de solo lectura. Aunque alguien hiciera `chmod o+w`, `:ro` seguiría frenando la escritura, para cualquier cuenta, root incluida. La primera opción confunde solo lectura con «cerrado»: `:ro` impide escribir, no leer. La tercera supone que el contenedor tiene sus propias reglas: los permisos los aplica el mismo núcleo, con los mismos números. Hoy vas a ver que un script pregunta lo mismo que este contenedor, y que la respuesta depende de con qué cuenta corre."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `/opt/informes` es `drwxr-x---`, de root y el grupo `admin`. Adentro, `hoy.txt` es `-rw-r--r--`, de root. Carla no es del grupo `admin`; Darío sí. ¿Quién puede leer `hoy.txt`, además de root?",
+      "tipo": "opcion",
+      "opciones": [
+        "Darío, y Carla no: en `/opt/informes` a ella le toca la clase de las demás, `---`, y sin `x` no puede pasar",
+        "Los dos: el archivo tiene `r` para todas las cuentas, y lo que dice el archivo pesa más que lo que dice la carpeta",
+        "Ninguno de los dos: un archivo que está en una carpeta de root solo lo puede leer root, sin importar los permisos"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo Darío. Como en la clase 9, para abrir `hoy.txt` hace falta la `x` en cada carpeta del camino, y en cada una a cada cuenta le toca una sola clase. En `/opt/informes`, a Darío le toca la del grupo, `r-x`: puede pasar, y el archivo le da `r`. A Carla le toca la de las demás, `---`: el núcleo la frena en la carpeta y nunca llega a mirar el archivo. La segunda opción es el error de mirar solo el último componente. La tercera confunde al dueño con una regla: lo que decide son los permisos de cada componente, no quién es el dueño. Hoy vas a ver que un script tiene que pasar por las mismas carpetas para poder correr."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En tu terminal estás en tu carpeta personal. Corrés `./ir.sh`, un script cuyas únicas líneas son `#!/bin/bash` y `cd /srv/ferreteria`. Termina sin errores. ¿En qué carpeta queda tu terminal?",
+      "tipo": "opcion",
+      "opciones": [
+        "En `/srv/ferreteria`: el script hizo el `cd` en tu nombre, y la terminal sigue desde donde quedó",
+        "En ninguna: al terminar el script, su carpeta desaparece y la terminal tiene que volver a elegir una",
+        "En tu carpeta personal: el script corrió en otro proceso, y el `cd` cambió la carpeta de ese proceso"
+      ],
+      "correcta": 2,
+      "explicacion": "En tu carpeta personal. Como en las clases 4 y 6, lanzar un programa crea un proceso hijo, y `./ir.sh` es un proceso nuevo de Bash que lee el script. La carpeta actual es un dato de cada proceso: el `cd` cambió la del hijo, que terminó enseguida, y la de tu terminal quedó igual. La primera opción trata al script como si se escribiera en tu terminal; para eso existe `source ir.sh`, que lee el archivo en el mismo proceso. La segunda inventa un efecto: la terminal nunca perdió su carpeta. Hoy vas a escribir scripts que corren cada uno en su proceso, con la cuenta de ese proceso."
+    }
+  ]
+}

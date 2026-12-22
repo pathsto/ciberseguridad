@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. `/usr/local/bin/turnos.sh` es `-rw-r--r--`, de root. Ana, que no es root, escribe primero `bash /usr/local/bin/turnos.sh` y después `/usr/local/bin/turnos.sh`. ¿Qué pasa en cada caso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos fallan: el archivo no tiene `x` para nadie, y sin `x` ninguna cuenta puede correr un script",
+        "El primero corre, porque Bash solo lee el archivo; el segundo da «Permission denied» y el código 126",
+        "Los dos corren: para un script alcanza con la `r`, y la `x` solo la piden los programas compilados"
+      ],
+      "correcta": 1,
+      "explicacion": "El primero corre y el segundo no. Con `bash /usr/local/bin/turnos.sh`, Ana ejecuta `/bin/bash`, que tiene `x`, y Bash abre el script para leerlo: alcanza con la `r` de las demás cuentas. Con la ruta sola, Ana le pide al núcleo que ejecute el archivo, y el núcleo exige la `x`, que nadie tiene: «Permission denied», y Bash informa 126, «lo encontré, pero no lo pude ejecutar». La primera opción no distingue ejecutar de leer. La tercera dice al revés lo que pasa: el núcleo exige la `x` a cualquier archivo que se ejecute, script o no. Quitarle la `x` a un script no impide que alguien que puede leerlo lo corra con `bash`."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un script tiene la línea `stat -c '%A %n' $1`, sin comillas. Alguien lo corre con `./permisos.sh \"/srv/turnos/agenda vieja\"`, desde `/home/ana`. En `/srv/turnos` hay un archivo `agenda` y otro `agenda vieja`, y en `/home/ana` no hay ningún `vieja`. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los permisos de `agenda vieja`: las comillas de la línea de comandos mantienen la ruta entera hasta el final",
+        "Un solo error: `stat` no acepta rutas con espacios, y hay que renombrar el archivo para poder consultarlo",
+        "Los permisos de `/srv/turnos/agenda`, otro archivo, y un error porque no encuentra uno llamado `vieja`"
+      ],
+      "correcta": 2,
+      "explicacion": "Los permisos de otro archivo y un error. Las comillas que escribiste al lanzar el script hacen que `$1` valga la ruta entera, con el espacio. Pero dentro del script, `$1` sin comillas se separa en palabras, y `stat` recibe dos argumentos: `/srv/turnos/agenda`, que existe, y `vieja`, una ruta relativa: `stat` la busca en la carpeta desde donde se corre, `/home/ana`, y ahí no está. Si hubiera un `vieja` en esa carpeta, mostraría sus permisos también, sin ningún error. Es lo que pasó en la lectura con `precios viejos`: el informe muestra una carpeta que nadie pidió, sin aviso. El error más probable es la primera opción: creer que las comillas de afuera protegen la variable adentro. Cada vez que se usa la variable hay que volver a ponerla entre comillas: `\"$1\"`. Y `stat` acepta espacios sin problema, si le llegan en un solo argumento."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un script corre `ls -ld \"$1\"/*` con `/srv/turnos` como argumento. En la carpeta hay `agenda.txt`, `fichas` y `.copia-agenda`. ¿Quién reemplaza el asterisco, y qué nombres recibe `ls`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bash, antes de lanzar `ls`: recibe las rutas de `agenda.txt` y de `fichas`, y no la de `.copia-agenda`",
+        "`ls`, que recibe el asterisco y lo reemplaza por todo lo que hay en la carpeta, `.copia-agenda` incluida",
+        "El núcleo, cuando `ls` abre la carpeta: le devuelve todas las entradas y `ls` muestra las que no están ocultas"
+      ],
+      "correcta": 0,
+      "explicacion": "Bash, antes de lanzar `ls`. La expansión de nombres la hace la shell: lee la lista de la carpeta, arma los nombres que coinciden y se los pasa a `ls` ya separados, como si los hubieras escrito. Un nombre que empieza con punto no coincide con `*`, así que `.copia-agenda` no llega. Eso importa en un informe: un archivo oculto no aparece aunque tenga los permisos más abiertos de la carpeta. La segunda opción describe lo que muchos suponen, pero con esos nombres `ls` no ve el asterisco. La tercera mezcla dos cosas: es verdad que leer la lista de la carpeta pasa por el núcleo, pero quien elige los nombres y arma los argumentos es Bash."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "3b660363e54f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a virtual machine, `/srv/caja` is `drwxr-xr-x` and `/srv/caja/arqueo.txt` is `-rw-rw-r--`, owned by account 1001 and group 1001. A container runs with `--user 1002:1002 -v /srv/caja:/datos:ro`. Inside, can it read `/datos/arqueo.txt`? Can it append a line to it?",
+      "opciones": [
+        "It can do neither: with `:ro`, the mounted folder is closed to everything except listing it",
+        "It can read it, through the other accounts’ `r`, but not write: it lacks the `w`, and even if it had it, `:ro` stops it",
+        "It can do both: inside the container, account 1002 is someone else and the kernel doesn’t apply the machine’s permissions"
+      ],
+      "explicacion": "It can read it and can’t write it. The kernel is the virtual machine’s, and it compares numbers, as in class 10: account 1002 isn’t the owner (1001) nor in group 1001, so it gets the other-accounts class, `r--`. Reading, yes. Writing, no, for two independent reasons: the other-accounts class has no `w`, and the mount is read-only. Even if someone ran `chmod o+w`, `:ro` would still stop the write, for any account, root included. The first option confuses read-only with “closed”: `:ro` prevents writing, not reading. The third assumes the container has its own rules: the permissions are applied by the same kernel, with the same numbers. Today you’ll see that a script asks the same thing as this container, and that the answer depends on which account it runs with."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. `/opt/informes` is `drwxr-x---`, owned by root and the `admin` group. Inside, `hoy.txt` is `-rw-r--r--`, owned by root. Carla isn’t in the `admin` group; Darío is. Who can read `hoy.txt`, besides root?",
+      "opciones": [
+        "Darío, and not Carla: on `/opt/informes` she gets the other-accounts class, `---`, and without `x` she can’t pass",
+        "Both: the file has `r` for every account, and what the file says weighs more than what the folder says",
+        "Neither: a file inside a folder owned by root can only be read by root, regardless of the permissions"
+      ],
+      "explicacion": "Only Darío. As in class 9, to open `hoy.txt` you need the `x` on every folder on the path, and on each one every account gets a single class. On `/opt/informes`, Darío gets the group class, `r-x`: he can pass through, and the file gives him `r`. Carla gets the other-accounts class, `---`: the kernel stops her at the folder and never gets to look at the file. The second option is the mistake of looking only at the last component. The third mistakes the owner for a rule: what decides is the permissions of each component, not who the owner is. Today you’ll see that a script has to pass through the same folders to be able to run."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In your terminal you’re in your home folder. You run `./ir.sh`, a script whose only lines are `#!/bin/bash` and `cd /srv/ferreteria`. It ends without errors. Which folder is your terminal in?",
+      "opciones": [
+        "In `/srv/ferreteria`: the script did the `cd` on your behalf, and the terminal carries on from where it was left",
+        "In none: when the script ends, its folder disappears and the terminal has to choose one again",
+        "In your home folder: the script ran in another process, and the `cd` changed that process’s folder"
+      ],
+      "explicacion": "In your home folder. As in classes 4 and 6, launching a program creates a child process, and `./ir.sh` is a new Bash process that reads the script. The current folder is a piece of data of each process: the `cd` changed the child’s, which ended right away, and your terminal’s stayed the same. The first option treats the script as if it were typed into your terminal; that’s what `source ir.sh` is for, which reads the file in the same process. The second invents an effect: the terminal never lost its folder. Today you’ll write scripts that each run in their own process, with that process’s account."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "42903541be9e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. `/usr/local/bin/turnos.sh` is `-rw-r--r--`, owned by root. Ana, who isn’t root, first types `bash /usr/local/bin/turnos.sh` and then `/usr/local/bin/turnos.sh`. What happens in each case?",
+      "opciones": [
+        "Both fail: the file has no `x` for anyone, and without `x` no account can run a script",
+        "The first runs, since Bash only reads the file; the second gives “Permission denied” and 126",
+        "Both run: for a script the `r` is enough, and only compiled programs ask for the `x`"
+      ],
+      "explicacion": "The first runs and the second doesn’t. With `bash /usr/local/bin/turnos.sh`, Ana executes `/bin/bash`, which has the `x`, and Bash opens the script to read it: the other accounts’ `r` is enough. With the path alone, Ana asks the kernel to execute the file, and the kernel requires the `x`, which nobody has: “Permission denied,” and Bash reports 126, “I found it, but I couldn’t execute it.” The first option doesn’t tell executing apart from reading. The third says the opposite of what happens: the kernel requires the `x` of any file that is executed, script or not. Removing the `x` from a script doesn’t stop someone who can read it from running it with `bash`."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A script has the line `stat -c '%A %n' $1`, without quotes. Someone runs it with `./permisos.sh \"/srv/turnos/agenda vieja\"`, from `/home/ana`. In `/srv/turnos` there’s a file `agenda` and another `agenda vieja`, and in `/home/ana` there’s no `vieja`. What does it show?",
+      "opciones": [
+        "The permissions of `agenda vieja`: the quotes on the command line keep the path whole all the way through",
+        "A single error: `stat` doesn’t accept paths with spaces, and the file has to be renamed to query it",
+        "The permissions of `/srv/turnos/agenda`, another file, and an error because it doesn’t find one called `vieja`"
+      ],
+      "explicacion": "The permissions of another file and an error. The quotes you typed when launching the script make `$1` hold the whole path, with the space. But inside the script, `$1` without quotes is split into words, and `stat` receives two arguments: `/srv/turnos/agenda`, which exists, and `vieja`, a relative path: `stat` looks for it in the folder it’s run from, `/home/ana`, and it isn’t there. If there were a `vieja` in that folder, it would show its permissions too, with no error. It’s what happened in the reading with `precios viejos`: the report shows a folder nobody asked for, with no warning. The most likely mistake is the first option: believing the outer quotes protect the variable inside. Every time the variable is used it has to be put in quotes again: `\"$1\"`. And `stat` accepts spaces without trouble, if they reach it in a single argument."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A script runs `ls -ld \"$1\"/*` with `/srv/turnos` as the argument. In the folder there are `agenda.txt`, `fichas` and `.copia-agenda`. Who replaces the asterisk, and which names does `ls` receive?",
+      "opciones": [
+        "Bash, before launching `ls`: it receives the paths of `agenda.txt` and `fichas`, and not that of `.copia-agenda`",
+        "`ls`, which receives the asterisk and replaces it with everything in the folder, `.copia-agenda` included",
+        "The kernel, when `ls` opens the folder: it returns all the entries and `ls` shows the ones that aren’t hidden"
+      ],
+      "explicacion": "Bash, before launching `ls`. Filename expansion is done by the shell: it reads the folder’s list, builds the matching names and passes them to `ls` already separated, as if you had typed them. A name that starts with a dot doesn’t match `*`, so `.copia-agenda` doesn’t get through. That matters in a report: a hidden file doesn’t appear even if it has the most open permissions in the folder. The second option describes what many people assume, but with those names `ls` doesn’t see the asterisk. The third mixes up two things: it’s true that reading the folder’s list goes through the kernel, but who picks the names and builds the arguments is Bash."
+    }
+  }
+}

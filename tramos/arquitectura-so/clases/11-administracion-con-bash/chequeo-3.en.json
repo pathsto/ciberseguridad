@@ -1,0 +1,32 @@
+{
+  "original": "b9d71bd000f0",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A script writes “se puede leer” (“can be read”) when the test of whether a file can be read is true. You run it with `sudo` on `agenda.txt`, which is `-rw-------` and belongs to Ana’s account. What does it report, and what does that prove?",
+      "opciones": [
+        "“Se puede leer,” and it only proves that root can: the kernel skips the read check for root",
+        "“No se puede leer”: the file is Ana’s alone, and `sudo` doesn’t change the permissions the file has",
+        "“Se puede leer,” and it proves that you, the person who typed `sudo`, can read that file"
+      ],
+      "explicacion": "It reports “se puede leer,” and that only says something about root. The test is answered by the kernel for the process asking, and with `sudo` that process belongs to root, for which the kernel skips the read and write checks. That’s why a report run with `sudo` says “se puede leer” for everything, including what nobody else can read. The second option gets right that `sudo` doesn’t change the permissions, but not that root doesn’t need them. The third is the most likely mistake: `sudo` launches the script as root, not as you; if you want to know what you can read, run it without `sudo`, and if you want to know what Ana can read, run it with `sudo -u ana`."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. For the daily report of what each account can read in `/srv/ferreteria`, the nephew proposed: (1) running `legibles.sh` with `sudo`; (2) installing the scripts in `/usr/local/bin` with `sudo install -m 755` and running `legibles.sh` once per account, with `sudo -u`; (3) running `estado.sh` with `sudo` and deducing. Which one gives, by itself, direct evidence of what Tomás can read?",
+      "opciones": [
+        "Number 1: root can see the whole tree, so its report is the most complete for every account",
+        "Number 3: the permissions from `stat` are enough to know what each account can do, regardless of who runs it",
+        "Number 2: the kernel answers for Tomás, and the script is where Tomás can reach it and execute it"
+      ],
+      "explicacion": "Number 2. When run with `sudo -u tomas`, each `-r` is answered by the kernel for Tomás, with his group and with the permissions of every folder on the path. Installing it in `/usr/local/bin` with 755 solves what could stop it from running: Tomás needs the `x` on the folders up to the script, and on the script itself the `x` and the `r`, because he launches it by its path and Bash then reads it. Number 1 says nothing about Tomás: root passes the owner, group and other permission checks. Number 3 works, but it isn’t direct evidence: you have to apply the class 9 rules by hand, and for that you’re missing facts `estado.sh` doesn’t show, such as each account’s groups (`id tomas`) and the permissions of `/srv`. Done well, number 3 is a good cross-check of number 2."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Run as Lucía, `legibles.sh /srv/turnos` shows a single line: `no puedo leer: /srv/turnos/*`. What can you conclude?",
+      "opciones": [
+        "That in `/srv/turnos` there’s a file called `*`, which Lucía can’t read, and nothing else",
+        "It isn’t enough: `*` found no non-hidden names, or there’s a file called `*`; look further",
+        "That Lucía can’t read any of the files in the folder, because all of them give her `---`"
+      ],
+      "explicacion": "That the output alone isn’t enough. If the `*` found no non-hidden names, those that don’t start with a dot, Bash leaves it as it is and the script asks the kernel about a file literally called `*`. That happens if Lucía can’t list the folder, if it’s empty or if it only has hidden names, such as `.copia`. But there’s another case with the same line: that the folder has a file called `*`, no other non-hidden name, and that Lucía can’t read it. There the `*` did match. To tell them apart you have to look, with another account, at the permissions of `/srv/turnos` (`ls -ld`) and its contents (`ls -A`): if Lucía gets a class without `r`, she can’t list, even though with the `x` she can open a file whose name she already knows. The first option picks just one of the possible cases, the file called `*`, with no evidence to rule out the others. The third draws a conclusion about files the script never saw."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "e841a49e6489",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A backup script ends with these two lines: `cp /srv/turnos/agenda.txt /srv/respaldo/` and `echo \"Copia hecha\"`. One day, `cp` fails because `/srv/respaldo` doesn’t exist. Which status does the script exit with?",
+      "opciones": [
+        "With `cp`’s, nonzero: Bash remembers the first failure and returns it when the script ends",
+        "With 0, the `echo`’s: without `exit`, the script leaves the status of the last command it ran",
+        "With 1, whenever some command failed: that’s how Bash warns that something went wrong in the script"
+      ],
+      "explicacion": "With 0. A script that doesn’t call `exit`, or calls `exit` with no number, leaves the status of the last command it ran, and that’s the `echo`, which went well. Worse: it writes “Copia hecha” (“copy done”) even though the copy failed. Whoever runs it from another script, or looks at `$?`, will believe everything went well. Bash doesn’t keep the first failure nor add up failures: `$?` is only the status of the last command. For the script to tell the truth, you have to save `cp`’s status right afterwards (`resultado=$?`) and return it with `exit \"$resultado\"`, or write `cp ... && echo \"Copia hecha\"`, which only writes the message if `cp` went well."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a script, `[ -d \"$1\" ]` is false for `/srv/turnos/fichas`. Afterwards, `stat /srv/turnos/fichas` shows `Permission denied`. What can you conclude?",
+      "opciones": [
+        "That `fichas` doesn’t exist: if it existed, `-d` would have been true, and the `stat` only confirms it isn’t there",
+        "That `fichas` exists but is a file, not a folder, and that’s why `stat` doesn’t let you query its permissions",
+        "That it isn’t known whether it exists: the `x` is missing on some folder on the path and the kernel didn’t let it look"
+      ],
+      "explicacion": "That it isn’t known yet whether it exists. `-d` is false if the path doesn’t exist, if it exists and isn’t a folder, and also if the kernel didn’t let the account reach it. `Permission denied` is `EACCES`, from class 9: the account lacks the `x` on some folder on the path. It doesn’t say which one: it could be `/srv/turnos` or `/srv`, and to find out you have to look at each component with `namei -l /srv/turnos/fichas`. Nor does it say that `fichas` exists: the kernel stopped before looking for it, so it may or may not exist. With `ENOENT`, `No such file or directory`, you would know it isn’t there. That’s why `estado.sh`’s message says “no es una carpeta o no la puedo ver.” The first option is the mistake of reading a false as “doesn’t exist.” The second mixes up two questions: `stat` queries a file’s permissions just like a folder’s."
+    },
+    "c2-3": {
+      "enunciado": "In the opening video, the script goes through its arguments, runs `grep foobar` on each file throwing both outputs to `/dev/null`, and if `$?` isn’t 0, appends the line `# foobar` at the end of the file with `>>`. What happens if you pass it the name of a file that doesn’t exist, `nada.txt`?",
+      "opciones": [
+        "Nothing: `grep` doesn’t find the file, the script has nothing to add the line to and moves on to the next argument",
+        "It creates `nada.txt` with `# foobar`: `grep` exits with 2, the script only checks for nonzero and `>>` creates it",
+        "It stops with an error: `grep`’s message about the missing file ends the script before it reaches the `if`"
+      ],
+      "explicacion": "It creates `nada.txt`. `grep` exits with 1 if it didn’t find the text and with 2 if there was an error, such as a file that doesn’t exist. The script only asks whether `$?` is nonzero, so it treats the error the same as “doesn’t have foobar,” writes that it’s going to add a line, and `>>` creates the file if it doesn’t exist. Since both of `grep`’s outputs go to `/dev/null`, the error message isn’t seen either. In our own test, with a copy of the script from the video, passing it `nada.txt` left a new file with `# foobar` inside. The first option assumes `>>` only appends to what already exists. The third assumes an error in one command cuts the script short: Bash carries on with the next line unless it’s told otherwise. To avoid mixing up the two cases, the script would have to tell 1 from 2, or check beforehand with `-f` that the file exists."
+    }
+  }
+}

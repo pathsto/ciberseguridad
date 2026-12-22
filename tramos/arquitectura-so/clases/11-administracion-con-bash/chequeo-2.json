@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un script de respaldo termina con estas dos líneas: `cp /srv/turnos/agenda.txt /srv/respaldo/` y `echo \"Copia hecha\"`. Un día, `cp` falla porque `/srv/respaldo` no existe. ¿Con qué código sale el script?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el de `cp`, distinto de 0: Bash recuerda la primera falla y la devuelve al terminar el script",
+        "Con 0, el del `echo`: sin `exit`, el script deja el código del último comando que corrió",
+        "Con 1, siempre que algún comando haya fallado: así avisa Bash que algo salió mal en el script"
+      ],
+      "correcta": 1,
+      "explicacion": "Con 0. Un script que no llama a `exit`, o llama a `exit` sin número, deja el código del último comando que corrió, y ese es el `echo`, que salió bien. Peor: escribe «Copia hecha» aunque la copia falló. Quien lo corra desde otro script, o mire `$?`, va a creer que salió todo bien. Bash no guarda la primera falla ni suma fallas: `$?` es solo el código del último comando. Para que el script diga la verdad, hay que guardar el código de `cp` justo después (`resultado=$?`) y devolverlo con `exit \"$resultado\"`, o escribir `cp ... && echo \"Copia hecha\"`, que solo escribe el mensaje si `cp` salió bien."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un script, `[ -d \"$1\" ]` da falso para `/srv/turnos/fichas`. Después, `stat /srv/turnos/fichas` muestra `Permission denied`. ¿Qué podés concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `fichas` no existe: si existiera, `-d` habría dado verdadero, y el `stat` solo confirma que no está",
+        "Que `fichas` existe pero es un archivo, no una carpeta, y por eso `stat` no deja consultar sus permisos",
+        "Que no se sabe si existe: falta la `x` en alguna carpeta del camino y el núcleo no la dejó buscar"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no se sabe todavía si existe. `-d` da falso si la ruta no existe, si existe y no es una carpeta, y también si el núcleo no dejó llegar a ella. `Permission denied` es `EACCES`, de la clase 9: a la cuenta le falta la `x` en alguna carpeta del camino. No dice en cuál: puede ser `/srv/turnos` o `/srv`, y para saberlo hace falta mirar cada componente con `namei -l /srv/turnos/fichas`. Tampoco dice que `fichas` exista: el núcleo se frenó antes de buscarla, así que puede existir o no. Con `ENOENT`, `No such file or directory`, sí sabrías que no está. Por eso el mensaje de `estado.sh` dice «no es una carpeta o no la puedo ver». La primera opción es el error de leer un falso como «no existe». La segunda confunde dos preguntas: `stat` consulta los permisos de un archivo igual que los de una carpeta."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En el video de apertura, el script recorre sus argumentos, corre `grep foobar` sobre cada archivo tirando las dos salidas a `/dev/null`, y si `$?` no es 0, agrega la línea `# foobar` al final del archivo con `>>`. ¿Qué pasa si le pasás el nombre de un archivo que no existe, `nada.txt`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: `grep` no encuentra el archivo, el script no tiene a qué agregarle la línea y sigue con el argumento siguiente",
+        "Crea `nada.txt` con la línea `# foobar`: `grep` sale con 2, el script solo mira que no sea 0 y `>>` crea el archivo",
+        "Se detiene con un error: el mensaje de `grep` sobre el archivo que falta termina el script antes de llegar al `if`"
+      ],
+      "correcta": 1,
+      "explicacion": "Crea `nada.txt`. `grep` sale con 1 si no encontró el texto y con 2 si hubo un error, como un archivo que no existe. El script pregunta solo si `$?` es distinto de 0, así que trata el error igual que «no tiene foobar», escribe que va a agregar una línea, y `>>` crea el archivo si no existe. Como las dos salidas de `grep` van a `/dev/null`, el aviso del error tampoco se ve. En una prueba propia, con una copia del script del video, pasarle `nada.txt` dejó un archivo nuevo con `# foobar` adentro. La primera opción supone que `>>` solo agrega a lo que ya existe. La tercera supone que un error de un comando corta el script: Bash sigue con la línea siguiente salvo que se le pida otra cosa. Para no confundir los dos casos, el script tendría que distinguir el 1 del 2, o comprobar antes con `-f` que el archivo existe."
+    }
+  ]
+}

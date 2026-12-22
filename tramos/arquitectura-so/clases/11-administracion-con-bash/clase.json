@@ -1,0 +1,164 @@
+{
+  "id": "arquitectura-so/11",
+  "titulo": "Administración con Bash: un script que informa sin cambiar nada",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Predecir qué puede hacer una cuenta con un archivo según su clase en cada carpeta del camino, y distinguir un `EACCES` de un `ENOENT`, con el árbol `/srv/ferreteria` y las cuentas de la clase 9 de este tramo.",
+    "Explicar que root pasa los controles de permisos de archivos pero no un montaje en solo lectura, como en la clase 10.",
+    "Explicar que lanzar un programa crea un proceso hijo con su propia carpeta actual, como en las clases 4 y 6, y que el núcleo atiende cada llamada al sistema, como en la clase 7."
+  ],
+  "entender": [
+    "Cómo convierte Bash una línea en un comando: qué reemplaza antes de lanzarlo (variables, `*`), por qué una variable sin comillas puede cambiar de qué archivo se habla y qué código de salida deja un script.",
+    "Por qué lo que informa un script sobre permisos vale solo para la cuenta con la que corre, y cómo armar un informe que solo lee y dice con qué cuenta se obtuvo."
+  ],
+  "construir": {
+    "que": "En la máquina virtual propia, dos scripts de Bash que solo leen, `estado.sh` y `legibles.sh`, instalados en `/usr/local/bin` con dueño root y 755, que informan dueños, permisos y qué puede leer la cuenta que los corre en `/srv/ferreteria`, con una tabla de casos y códigos de salida y otra de cuentas, predichas antes y comprobadas después.",
+    "comprobar": "Antes de cada prueba, anotá qué esperás en la pantalla, en el archivo y en `$?`. Si tu tabla dice que el informe corrido con `sudo` muestra qué puede leer Tomás, o que una carpeta vacía deja el código 0 sin cambiar el script, hay un error: buscá qué columna de `sudo -u tomas` o qué `echo $?` lo contradice antes de seguir."
+  },
+  "objetivos": [
+    "Escribir un script de Bash que reciba una carpeta como argumento, la compruebe antes de usarla y devuelva un código de salida que diga la verdad.",
+    "Predecir qué recibe un comando cuando una variable va con comillas o sin ellas, y cuando un `*` encuentra nombres o no encuentra ninguno.",
+    "Distinguir lo que significa un falso de `-d` o de `-r` según el error que da el núcleo, y comprobarlo con `stat` y `namei`.",
+    "Decidir con qué cuenta correr un informe de permisos y dónde instalar el script para que esa cuenta pueda ejecutarlo sin poder modificarlo."
+  ],
+  "requiere": [
+    "arquitectura-so/10"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "bash",
+      "grupo": "base",
+      "para_que": "En inglés. La sección «Shell Scripting»: las variables especiales (`$0`, `$1`, `$#`, `$?`, `$$`), las comillas simples y dobles, el código de salida con `&&` y `||`, y el script de ejemplo que se ve en la apertura."
+    },
+    {
+      "ref": "wikibooks-bash",
+      "grupo": "base",
+      "para_que": "En inglés. «Positional Parameters» y «Exit Status», de los que se adaptan las lecturas 1 y 2: los parámetros posicionales con `\"$@\"` y `$#`, `exit` con y sin número, y los tres códigos de `grep`."
+    },
+    {
+      "ref": "bash-manual",
+      "grupo": "base",
+      "para_que": "En inglés. La página de manual de Bash, la misma de `man bash` en la máquina virtual: «Word Splitting», «Pathname Expansion» (los nombres con punto, `nullglob` y `dotglob`), «CONDITIONAL EXPRESSIONS» (`-d`, `-r`, `-w`) y «EXIT STATUS» (126 y 127)."
+    },
+    {
+      "ref": "paginas-man-scripts",
+      "grupo": "base",
+      "para_que": "En inglés. execve(2) para la línea `#!`; access(2) y path_resolution(7) para quién contesta un `-r` y por qué root pasa los controles; find(1) para `-perm`; adduser.conf(5) para el 0700 de las carpetas personales, y mount(8) para `relatime`."
+    },
+    {
+      "ref": "apertura-missing-semester",
+      "grupo": "base",
+      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 12:12 a 17:58 muestra un script que recorre sus argumentos, decide con `$?` y modifica los archivos que recibe. Sirve para volver a verlo después de la lectura 2 y anotar qué hace con un archivo que no existe."
+    },
+    {
+      "ref": "missing-semester-2026",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Para después de la clase: la edición 2026 de la primera clase de The Missing Semester, con `set -euo pipefail` para hacer más estricto un script y ejercicios de scripts con argumentos, como el de comprobar si un archivo existe."
+    },
+    {
+      "ref": "shellcheck",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Un programa libre, en los paquetes de Debian, que lee un script y avisa de errores comunes, como una variable sin comillas o un `for` sobre la salida de `ls`. Para usarlo cuando ya sepas encontrar esos errores solo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El informe de cada mañana (10 min)",
+      "texto": "Caso ficticio. Marta quiere saber cada mañana qué archivos de `/srv/ferreteria`, el árbol de la clase 9, puede leer cada cuenta. El sobrino propone un script de Bash que recibe la carpeta como argumento, prueba con `[ -r ... ]` cada archivo y escribe «se puede leer» o «no se puede leer». Para que «no falle por permisos», lo va a correr todas las mañanas con `sudo ./informe.sh $carpeta`. ¿Qué te diría ese informe sobre lo que pueden leer Tomás y Lucía? ¿Qué podría salir mal si alguien lo corre sin argumento, o con una carpeta que tiene un espacio en el nombre? ¿Cómo sabrías que el script salió bien sin leer el informe entero? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (6 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-missing-semester",
+      "desde": "12:12",
+      "hasta": "17:58",
+      "para_que": "Mirá el tramo con subtítulos en inglés. Anotá tres cosas: qué escribe el script sobre sí mismo al empezar (con `$0`, `$#` y `$$`), qué mira para decidir si un archivo tiene «foobar» y qué le cambia a cada archivo que no lo tiene. Anotá también lo que el video no prueba: qué haría el script con un archivo que no existe. El segundo chequeo pregunta por esto.\nAlternativa en texto, si no podés ver el video: uno de los docentes de The Missing Semester, del MIT, muestra un script de ejemplo. Empieza escribiendo la fecha, su nombre (`$0`), cuántos argumentos recibió (`$#`) y su PID (`$$`). Después recorre todos sus argumentos con `for file in \"$@\"`, y en cada uno corre `grep foobar`, mandando la salida normal y la de errores a `/dev/null` porque solo le importa el código de salida. Si `$?` no es 0 (`-ne 0`), escribe que el archivo no tiene «foobar» y le agrega la línea `# foobar` al final con `>>`. Menciona que hay otras comparaciones, como la que pregunta si un archivo existe. Lo corre con tres archivos de su carpeta, uno de ellos el propio script, y muestra que les agregó la línea a los que no la tenían.",
+      "titulo": "Un script que decide y modifica (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De los comandos a un script (11 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Ejecutar, leer y separar (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué avisa el script cuando algo sale mal (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Códigos y errores (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Con qué cuenta corre el script (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién pregunta (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Un informe del servidor de prueba (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién hace lo que se describe: Bash antes de lanzar el comando, el comando mismo o el núcleo, y para qué cuenta. Después fijate si el dato que da es cierto y si la conclusión sale de ese dato.",
+      "titulo": "La guía rápida del sobrino (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}
