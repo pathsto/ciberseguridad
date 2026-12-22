@@ -1,9 +1,9 @@
 ---
-original: 5b8a0d8d3275
+original: 91f09c30dfd6
 ---
 # Your revised decision
 
-## Back to the note in the notebook (10 min)
+## Back to the note in the notebook (8 min)
 
 Copy your answer to the opening question without changing it. Then answer:
 
@@ -16,7 +16,7 @@ Copy your answer to the opening question without changing it. Then answer:
 
 Write, in your own words and without copying the reading, what happens from the moment you save a change in `/etc/nginx/sites-available/ferreteria` until someone gets a different answer: what reads the file, when, which account opens `lista.txt` and what would happen if the machine were rebooted in between.
 
-## Present your log (12 min)
+## Present your change log (7 min)
 
 Write up cleanly:
 
@@ -24,13 +24,13 @@ Write up cleanly:
 - entry 0, with what you couldn’t reconstruct;
 - entries 1 to 3 with their six pieces of data, and the line from the comparison that supports “what changed”;
 - the table of predictions from part 3 and the one from part 4, with the cells you got wrong and why;
-- your verdict on Iván’s log and the commands you’d propose.
+- your verdict on Iván’s change log and the commands you’d propose.
 
 Next to each result, say whether you **ran** it or **read it in a listing**. Close with something your outputs don’t prove.
 
-Keep this log: it’s the starting point for what comes next in the stage.
+Keep this change log: it’s the starting point for what comes next in the stage.
 
-## Verification report (8 min)
+## Verification report (5 min)
 
 - I did on my own… I consulted…
 - For each result I expected… I checked it with… I observed… I corrected… What still isn’t proven…

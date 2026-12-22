@@ -1,7 +1,7 @@
 ---
-original: abbd2bbb32ce
+original: 6d648d3421bf
 ---
-# The log guide
+# The change log guide
 
 Fictional case. The nephew left Marta this guide so someone else can maintain the hardware store’s server, a Debian 13 with nginx installed from the packages. It’s tidy and sounds confident. **Three of the nine statements are wrong.**
 
@@ -17,6 +17,6 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 6. nginx can deliver any file in `/srv`, whatever permissions that file has, because the main process it starts with runs as root.
 > 7. After `sudo systemctl disable nginx` the site can still be seen: `disable` changes what happens at boot, not what’s running.
 > 8. A script of your own goes in `/usr/local/bin` and not in `/usr/bin`: there, no Debian package will overwrite it on upgrade.
-> 9. Restoring a snapshot takes the machine back to the saved state, but it also deletes the log if it was kept only inside.
+> 9. Restoring a snapshot takes the machine back to the saved state, but it also deletes the change log if it was kept only inside.
 
 Marta is going to give this guide to whoever she hires: whatever you don’t correct, they’ll believe.

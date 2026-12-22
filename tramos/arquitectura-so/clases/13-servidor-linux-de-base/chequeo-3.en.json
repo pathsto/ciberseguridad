@@ -1,5 +1,5 @@
 {
-  "original": "2983728ef589",
+  "original": "d9f3edd13c05",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. nginx, a web server, is running and answers on port 8080. Someone changes 8080 to 9090 in the configuration file, saves it and checks that the file was written properly. They do nothing else. On which port does it answer a minute later?",
@@ -20,13 +20,13 @@
       "explicacion": "It doesn’t answer on either. `disabled` means it doesn’t start on its own, and that question comes first: only if it starts does it matter what the file says. The first option would be correct if it were enabled: it’s half an answer, and that’s why it’s the most tempting. The second treats turning the machine off as a pause; a process that ends doesn’t leave its state for later. Before leaving you had to ask which of the two ports is the one wanted, and leave the three states in agreement: the file, what’s loaded and the boot."
     },
     "c3-3": {
-      "enunciado": "Fictional case. `sudo systemctl reload nginx` gives an error, but the page still looks fine. It’s Friday afternoon. What do you decide?",
+      "enunciado": "Fictional case. `sudo systemctl reload nginx` gives an error, but the page still looks fine. `sudo nginx -t` points to a syntax error in the file you changed today. It’s Friday afternoon. What do you decide?",
       "opciones": [
         "Fix it or go back to the file’s previous version today: if the machine reboots like this, nginx doesn’t start",
         "Leave it for Monday: if the page looks fine, the error from the `reload` had no consequences at all",
         "Run `restart` instead of `reload`: starting from scratch, nginx skips over what it doesn’t understand"
       ],
-      "explicacion": "Fix it today. nginx rejected the new file and carries on with the configuration it already had loaded, which is why the page is seen. But the broken file is on disk, and at the next boot there’s no other configuration. The second option looks only at what’s loaded and forgets the boot. The third is worse: `restart` stops the service that’s running and tries to start it with the broken file, so it brings it down right then. `sudo nginx -t` says which line it doesn’t understand."
+      "explicacion": "Fix it today. nginx rejected the new file and carries on with the configuration it already had loaded, which is why the page is seen. But the broken file is on disk, and at the next boot there’s no other configuration. The second option looks only at what’s loaded and forgets the boot. The third is worse: `restart` stops the service that’s running and tries to start it with the broken file, so it brings it down right then."
     }
   }
 }

@@ -1,5 +1,5 @@
 ---
-original: 40ea5ba7fbe3
+original: c0717d8a237a
 ---
 # A reference solution
 
@@ -22,7 +22,7 @@ In the `mount` output of §39.17, `/srv` isn’t listed as a mount point: it’s
 
 ## 2. The starting point
 
-**Entry 0.** The `apt` history shows which packages were requested and when; `getent`, the accounts; `ls`, the installed scripts. What doesn’t appear in any output are the changes made by hand to files and folders: a `chmod`, a `chown`, a line edited in `/etc`. If you didn’t write them down, the honest answer is “I can’t reconstruct it,” and it’s a good result: it tells you from which moment your log is reliable.
+**Entry 0.** The `apt` history shows which packages were requested and when; `getent`, the accounts; `ls`, the installed scripts. What doesn’t appear in any output are the changes made by hand to files and folders: a `chmod`, a `chown`, a line edited in `/etc`. If you didn’t write them down, the honest answer is “I can’t reconstruct it,” and it’s a good result: it tells you from which moment your change log is reliable.
 
 **The method.** Two pictures in a row without changes have to come out the same: `diff` writes nothing and exits with 0. If a difference appears, something changes on its own or the command doesn’t sort the same way both times. Without this test, later on you’d blame that difference on your change.
 
@@ -49,7 +49,7 @@ In the `mount` output of §39.17, `/srv` isn’t listed as a mount point: it’s
 - **Before the reload**, 8080 doesn’t accept connections and 80 keeps answering, even though the files already say something else. After the reload it’s reversed. That pair of tests is the one that shows the difference between written and loaded.
 - **The sample site** disappears in `permisos.txt`, because what was deleted is a link. `etc-contenido.txt` doesn’t see it. `puertos.txt` shows the consequence.
 
-**The four requests.** `/lista.txt` gives 200. `/nada.txt` and `/sueldos.txt` give 404: nginx looks for them inside `precios`, and they aren’t there. `/` gives 403, and that isn’t due to permissions either: the log says `directory index of ... is forbidden`, because a folder without an index page was requested. None of the three that fail is due to permissions; in that case the log would say `(13: Permission denied)`.
+**The four requests.** `/lista.txt` gives 200. `/nada.txt` and `/sueldos.txt` give 404: nginx looks for them inside `precios`, and they aren’t there. `/` gives 403, and that isn’t due to permissions either: `error.log` says `directory index of ... is forbidden`, because a folder without an index page was requested. None of the three that fail is due to permissions; in that case it would say `(13: Permission denied)`.
 
 **Entries 1 to 3:**
 
@@ -80,9 +80,9 @@ Moments 2 and 4 give the same even though the machine was rebooted in between. T
 
 **The broken file.** `nginx -t` fails and gives the file and the line. It points to the one with the brace, not the `root` one, because only there does nginx notice that the semicolon was missing. The `reload` fails and the request keeps giving 200, with the previous configuration. If the machine were rebooted, nginx wouldn’t start: `nginx.service` runs an `nginx -t` first, and the previous configuration no longer exists anywhere. The service would say `enabled` and `failed` at the same time.
 
-The final picture has to come out the same as `3-sitio`. If it doesn’t, something wasn’t put back.
+The final picture has to come out the same as `3-sitio`, except perhaps for one line of `permisos.txt`: the link `/etc/systemd/system/multi-user.target.wants/nginx.service`. According to the packages’ code, the installation creates it pointing to `/lib/systemd/system/nginx.service`, and `systemctl enable`, to `/usr/lib/systemd/system/nginx.service`. In Debian 13 `/lib` is a link to `/usr/lib`, so both lead to the same file. Write it down: it’s a real change in the link’s text, with no effect at boot. Any other difference needs an explanation.
 
-## 5. Iván’s log
+## 5. Iván’s change log
 
 **Entry by entry.**
 
@@ -91,10 +91,10 @@ The final picture has to come out the same as `3-sitio`. If it doesn’t, someth
 - **10:40, the port.** It’s written, not loaded. The file says 8082, but at 11:00 the one accepting connections is 8081. `nginx -t` checked that the file can be understood, not that it’s in use. The `reload` was missing.
 - **10:55, the boot.** The fact is true and the conclusion isn’t. **There should have been a difference and there isn’t.** Installing nginx adds `nginx.service` to `arranque.txt`. If it isn’t there, the service wasn’t left enabled: most likely someone ran `disable` after installing. “No differences” was the warning sign.
 
-**What changed and the log doesn’t say.**
+**What changed and the change log doesn’t say.**
 
 - `nginx.service` isn’t enabled.
-- `turnos` has permissions 666: any account can change which folder the server publishes. A file created with `sudo nano` normally ends up as 644, like the others.
+- `turnos` has permissions 666: any account can rewrite the configuration nginx will read, as root, at the next `reload` or boot. A file created with `sudo nano` normally ends up as 644, like the others.
 - `fichas.txt` went from 640 to 644: now any account on the machine can read it. It isn’t published on the web, because the site looks in `publico`, but nothing else protects it any more.
 
 **If the power goes out.** nginx doesn’t start, and doesn’t answer on 8081 or on 8082. If it were only enabled, without touching anything else, it would answer on 8082.
@@ -111,4 +111,4 @@ Each step gets its entry, with the value from before. The old entries **aren’t
 
 **What can’t be known.** Who made the three unrecorded changes, at what time between 10:00 and 11:00, and whether they were on purpose. Nor whether someone read `fichas.txt` while it was open, or whether the contents of something in `/srv` changed: none of the five pictures looks at that.
 
-> **Source:** what the packages bring and activate, from the contents of [nginx and nginx-common in Debian 13](https://packages.debian.org/trixie/nginx) and of [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u10/debian/nginx-common.nginx.service/); the messages and the codes, from [nginx 1.26.3’s source code](https://github.com/nginx/nginx/tree/release-1.26.3/src); `enable`, `disable` and `reload`, from [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); the tree and `mount`, from §39.1 and §39.17 of [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf). All of that is only linked. The purpose of each folder, from §B.2 of [The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.filesystem-hierarchy.html), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en). The reasoning is our own.
+> **Source:** what the packages bring and activate, from the contents of [nginx and nginx-common in Debian 13](https://packages.debian.org/trixie/nginx) and of [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/); the messages and the codes, from [nginx 1.26.3’s source code](https://github.com/nginx/nginx/tree/release-1.26.3/src); `enable`, `disable` and `reload`, from [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); where the boot link points, from the code of `deb-systemd-helper`, in the [init-system-helpers](https://packages.debian.org/trixie/init-system-helpers) package, 1.69~deb13u1, and from [systemd 257’s source code](https://github.com/systemd/systemd/blob/v257/src/shared/install.c); the tree and `mount`, from §39.1 and §39.17 of [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf). All of that is only linked. The purpose of each folder, from §B.2 of [The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.filesystem-hierarchy.html), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en). The reasoning is our own.

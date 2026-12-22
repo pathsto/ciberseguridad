@@ -26,7 +26,7 @@
     },
     {
       "id": "c3-3",
-      "enunciado": "Caso ficticio. `sudo systemctl reload nginx` da un error, pero la página se sigue viendo bien. Es viernes a la tarde. ¿Qué decidís?",
+      "enunciado": "Caso ficticio. `sudo systemctl reload nginx` da un error, pero la página se sigue viendo bien. `sudo nginx -t` señala un error de sintaxis en el archivo que cambiaste hoy. Es viernes a la tarde. ¿Qué decidís?",
       "tipo": "opcion",
       "opciones": [
         "Arreglarlo o volver a la versión anterior del archivo hoy: si la máquina se reinicia así, nginx no arranca",
@@ -34,7 +34,7 @@
         "Correr `restart` en lugar de `reload`: al empezar de cero, nginx pasa por alto lo que no entiende"
       ],
       "correcta": 0,
-      "explicacion": "Arreglarlo hoy. nginx rechazó el archivo nuevo y sigue con la configuración que ya tenía cargada, por eso la página se ve. Pero el archivo roto está en el disco y en el próximo arranque no hay otra configuración. La segunda opción mira solo lo cargado y se olvida del arranque. La tercera es peor: `restart` para el servicio que anda y trata de arrancarlo con el archivo roto, así que lo deja caído en ese momento. `sudo nginx -t` dice qué línea no entiende."
+      "explicacion": "Arreglarlo hoy. nginx rechazó el archivo nuevo y sigue con la configuración que ya tenía cargada, por eso la página se ve. Pero el archivo roto está en el disco y en el próximo arranque no hay otra configuración. La segunda opción mira solo lo cargado y se olvida del arranque. La tercera es peor: `restart` para el servicio que anda y trata de arrancarlo con el archivo roto, así que lo deja caído en ese momento."
     }
   ]
 }

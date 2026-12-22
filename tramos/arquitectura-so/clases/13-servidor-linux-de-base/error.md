@@ -7,7 +7,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > **Guía para mantener el servidor**
 >
 > 1. Que `paquetes.txt` dé igual antes y después no prueba que nadie haya tocado la configuración: cambiar una línea de `nginx.conf` no agrega ni saca paquetes.
-> 2. Que `etc-contenido.txt` dé igual tampoco prueba que en `/etc` esté todo como antes: un `chmod` no cambia la huella de un archivo.
+> 2. Que `etc-contenido.txt` dé igual tampoco prueba que en `/etc` esté todo como antes: un `chmod` no cambia el hash de un archivo.
 > 3. Para retirar el servidor alcanza con `sudo apt remove nginx`: lo que entró con un solo comando sale con un solo comando, y la máquina queda como estaba.
 > 4. Si `sudo nginx -t` dice «test is successful», los pedidos que lleguen desde ese momento ya se contestan con la configuración nueva.
 > 5. Si un `reload` falla porque el archivo tiene un error, el sitio se sigue viendo, pero hay que arreglarlo antes de que la máquina se reinicie.

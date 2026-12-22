@@ -1,9 +1,9 @@
 {
-  "original": "f751cf595fc6",
+  "original": "d4e803efaf5b",
   "titulo": "The baseline Linux server: setting it up and recording each change",
   "objetivos": [
     "Compare the state of a server before and after a command, and name all the changes it produced.",
-    "Write a log entry with the previous value, the command, the check and the way to undo it.",
+    "Write a change log entry with the previous value, the command, the check and the way to undo it.",
     "Choose which folder each of a server’s files goes in and predict whether the service’s account can read it.",
     "Tell whether a change is written, loaded or ready for the next boot, and check each state separately."
   ],
@@ -17,7 +17,7 @@
     "Why a change can be written on disk and not be in use, or be in use and not survive a reboot."
   ],
   "construir": {
-    "que": "On your own virtual machine, a local web server that publishes the price list from `/srv/ferreteria`, with a picture of the system before and after each change and a log that says what was there, what was done, what changed, how it was checked and how to undo it. Without a virtual machine, the same log from sample listings.",
+    "que": "On your own virtual machine, a local web server that publishes the price list from `/srv/ferreteria`, with a picture of the system before and after each change and a change log that says what was there, what was done, what changed, how it was checked and how to undo it. Without a virtual machine, the same change log from sample listings.",
     "comprobar": "Before each change, write down which of the five pictures you expect to change. If your nginx entry says “one new package” and nothing else, or you take a change as done because `nginx -t` went well, there’s a mistake: find which line of the comparison or which answer from `curl` contradicts it before going on."
   },
   "bibliografia": {
@@ -70,17 +70,17 @@
       "titulo": "Today and after a reboot (5 min)"
     },
     "practica": {
-      "titulo": "Set up the server and record each change (170 min)"
+      "titulo": "Set up the server and record each change (180 min)"
     },
     "error": {
-      "titulo": "The log guide (17 min)",
+      "titulo": "The change log guide (17 min)",
       "pista": "For each statement, ask yourself what the proof it gives is about: the file, the process that’s running or the next boot. Then look at which account or which package does what’s described, and whether the conclusion follows from there."
     },
     "final": {
       "titulo": "New cases (25 min)"
     },
     "entrega": {
-      "titulo": "Your revised decision (30 min)"
+      "titulo": "Your revised decision (20 min)"
     }
   }
 }

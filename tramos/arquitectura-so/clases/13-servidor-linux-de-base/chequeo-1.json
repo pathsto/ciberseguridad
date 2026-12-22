@@ -5,12 +5,12 @@
       "enunciado": "Caso ficticio. En un servidor con Debian, alguien corre `sudo chmod 666 /etc/nginx/nginx.conf` y nada más. Tenés las cinco fotos de antes y las cinco de después. ¿En cuál se ve el cambio?",
       "tipo": "opcion",
       "opciones": [
-        "En `etc-contenido.txt`: el archivo está en `/etc` y su huella es distinta después del `chmod`",
+        "En `etc-contenido.txt`: el archivo está en `/etc` y su hash es distinto después del `chmod`",
         "En `permisos.txt`: cambió quién puede escribir el archivo, y su contenido es el mismo",
         "En `paquetes.txt`: el archivo es de un paquete, que figura como modificado"
       ],
       "correcta": 1,
-      "explicacion": "En `permisos.txt`. `chmod` cambia los permisos, que se guardan en el inodo y no en el contenido, como viste en la clase 8. La huella se calcula con el contenido, así que da igual que antes. El error más probable es la primera opción: el archivo sí está en `/etc`, pero esa foto mira otra cosa. La lista de paquetes guarda versión y estado, no lo que se hizo a mano con sus archivos. Lo que había que mirar es qué guarda cada foto, no dónde está el archivo."
+      "explicacion": "En `permisos.txt`. `chmod` cambia los permisos, que se guardan en el inodo y no en el contenido, como viste en la clase 8. El hash se calcula con el contenido, así que da igual que antes. El error más probable es la primera opción: el archivo sí está en `/etc`, pero esa foto mira otra cosa. La lista de paquetes guarda versión y estado, no lo que se hizo a mano con sus archivos. Lo que había que mirar es qué guarda cada foto, no dónde está el archivo."
     },
     {
       "id": "c1-2",

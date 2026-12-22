@@ -1,5 +1,5 @@
 ---
-original: 606571cf2722
+original: 373a4fa143f1
 ---
 # Where each thing goes and who gets to read it
 
@@ -17,7 +17,7 @@ A Linux system has a single tree of folders, which starts at `/`. Where a file i
 
 What happens if you don’t respect it? Suppose someone corrects an option in `/usr/lib/systemd/system/nginx.service`, a file that belongs to the package. It works. When an update arrives, the package puts its own version back and the change disappears without asking. Files in `/etc` that the package declares as configuration are treated differently. If you didn’t touch them, they’re updated. If you did and the new version changed too, `dpkg`, the program that installs packages, asks you which one to keep.
 
-That’s why a change in `/usr` is a time bomb, even if it works today: the log would say it’s done and the machine would no longer have it.
+That’s why a change in `/usr` is a time bomb, even if it works today: the change log would say it’s done and the machine would no longer have it.
 
 ## Adding instead of editing
 
@@ -76,4 +76,4 @@ With the permissions from class 9, complete what nginx answers to each request a
 
 The nephew is right about `sueldos.txt`. But what does it now depend on that the salaries aren’t published? Think of a copy like class 11’s `.sueldos.bak`, with permissions 644, in that same folder. The check asks about it.
 
-> **Source:** the purpose of each folder, adapted from §B.2, “Organization of the Filesystem Hierarchy,” and the treatment of configuration files, from §5.2.3, both from [The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.filesystem-hierarchy.html), by Raphaël Hertzog and Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en); changes: selection, summary and the column on who changes it. `listen`, `root` and `user`, from the [nginx documentation](https://nginx.org/en/docs/http/ngx_http_core_module.html); the 403 and 404 codes, from its source code, version 1.26.3 ([ngx_http_static_module.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/modules/ngx_http_static_module.c) and [ngx_http_core_module.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http_core_module.c)); that Debian uses `www-data` and reads `sites-enabled`, from the `nginx.conf` in the [package](https://packages.debian.org/trixie/nginx). All of that is only linked. The case, the tables and nginx’s answers are our own deductions, not observed output.
+> **Source:** the purpose of each folder, adapted from §B.2, “Organization of the Filesystem Hierarchy,” and the treatment of configuration files, from §5.2.3, both from [The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.filesystem-hierarchy.html), by Raphaël Hertzog and Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.en); changes: selection, summary and the column on who changes it. `listen` and `root`, from the nginx documentation, module [ngx_http_core_module](https://nginx.org/en/docs/http/ngx_http_core_module.html), and `user`, from [ngx_core_module](https://nginx.org/en/docs/ngx_core_module.html#user); the 403 and 404 codes, from its source code, version 1.26.3 ([ngx_http_static_module.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/modules/ngx_http_static_module.c) and [ngx_http_core_module.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http_core_module.c)); that Debian uses `www-data` and reads `sites-enabled`, from the `nginx.conf` in the [package](https://packages.debian.org/trixie/nginx). All of that is only linked. The case, the tables and nginx’s answers are our own deductions, not observed output.

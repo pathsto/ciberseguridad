@@ -1,6 +1,6 @@
 # Tu decisión revisada
 
-## Volvé a la nota del cuaderno (10 min)
+## Volvé a la nota del cuaderno (8 min)
 
 Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 
@@ -13,7 +13,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 
 Escribí, con tus palabras y sin copiar la lectura, qué pasa desde que guardás un cambio en `/etc/nginx/sites-available/ferreteria` hasta que alguien recibe una respuesta distinta: qué lee el archivo, cuándo, con qué cuenta se abre `lista.txt` y qué pasaría si en el medio se reiniciara la máquina.
 
-## Presentá tu registro (12 min)
+## Presentá tu registro (7 min)
 
 Dejá en limpio:
 
@@ -27,7 +27,7 @@ Al lado de cada resultado, poné si lo **ejecutaste** o lo **leíste en un lista
 
 Guardá este registro: es el punto de partida de lo que sigue en el tramo.
 
-## Informe de verificación (8 min)
+## Informe de verificación (5 min)
 
 - Hice por mi cuenta… Consulté…
 - Para cada resultado esperaba… Lo comprobé con… Observé… Corregí… Sigue sin quedar probado…

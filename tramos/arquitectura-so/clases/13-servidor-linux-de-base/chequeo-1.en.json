@@ -1,5 +1,5 @@
 {
-  "original": "e49bcc1deadf",
+  "original": "4d5b5d4df369",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. On a server with Debian, someone runs `sudo chmod 666 /etc/nginx/nginx.conf` and nothing else. You have the five pictures from before and the five from after. In which one does the change show?",
@@ -11,7 +11,7 @@
       "explicacion": "In `permisos.txt`. `chmod` changes the permissions, which are kept in the inode and not in the contents, as you saw in class 8. The hash is computed from the contents, so it’s the same as before. The most likely mistake is the first option: the file is indeed in `/etc`, but that picture looks at something else. The package list keeps version and status, not what was done by hand to their files. What you had to look at is what each picture records, not where the file is."
     },
     "c1-2": {
-      "enunciado": "Fictional case. A log says, in one entry: “I set `client_max_body_size 5m` in `nginx.conf`. Checked: it works.” A month later it has to be undone. Which piece of data is missing to do it without guessing?",
+      "enunciado": "Fictional case. A change log says, in one entry: “I set `client_max_body_size 5m` in `nginx.conf`. Checked: it works.” A month later it has to be undone. Which piece of data is missing to do it without guessing?",
       "opciones": [
         "Whether that line already existed, and with what value: without it you can’t tell whether to delete it or change it",
         "The exact time of the change: with the time, the system can take the file back to that moment",

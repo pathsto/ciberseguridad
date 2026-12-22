@@ -14,7 +14,7 @@
     },
     {
       "id": "c2-2",
-      "enunciado": "Caso ficticio. Hay que cambiar una opción de un servicio. Una guía de internet dice que edites su archivo en `/usr/lib/systemd/system/`. Lo hacés, reiniciás el servicio y anda. ¿Qué anotarías en el registro?",
+      "enunciado": "Caso ficticio. Hay que cambiar una opción de un servicio. Una guía de internet dice que edites su archivo en `/usr/lib/systemd/system/`. Lo hacés, corrés `sudo systemctl daemon-reload`, reiniciás el servicio y comprobás que usa la opción nueva. ¿Qué anotarías en el registro?",
       "tipo": "opcion",
       "opciones": [
         "Que está hecho y comprobado: si anda después de reiniciar, el cambio ya es permanente",

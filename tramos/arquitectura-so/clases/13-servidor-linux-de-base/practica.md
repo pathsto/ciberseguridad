@@ -13,6 +13,16 @@ No abras los listados del final antes de escribir tu predicción. Si trabajás c
 
 El servidor va a escuchar solo en `127.0.0.1`: no se expone nada a la red. Entre que instalás nginx y lo configurás, el puerto 80 queda abierto en la máquina virtual. Con la red NAT que VirtualBox pone por omisión, desde afuera [no se llega a ella](https://www.virtualbox.org/manual/topics/networkingdetails.html) si no configurás un reenvío de puertos: no lo configures.
 
+**Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje.
+
+- Si falla `apt`, no saques la foto como si hubiera terminado: leé el error y corré `sudo apt install` de nuevo cuando lo resuelvas.
+- Si nginx no arranca, mirá `systemctl status nginx` y `sudo journalctl -u nginx`.
+- Si `nginx -t` falla, no hagas `reload` ni reinicies: corregí la línea que indica. Para volver al sitio de ejemplo, borrá el enlace `ferreteria`, creá otra vez el de `default` con `sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default` y repetí el `-t`.
+- Si cortás en el tramo 4, antes de irte devolvé el archivo desde `ferreteria.bien`, comprobá el `-t` y corré `sudo systemctl enable --now nginx`.
+- Si no podés volver, restaurá la snapshot, con tu registro ya guardado afuera.
+
+En el tramo 4 vas a romper el archivo a propósito: ahí el `-t` y el `reload` tienen que fallar.
+
 ## 1. Un lugar para cada cosa (20 min)
 
 1. **Antes de abrir nada**, escribí en qué carpeta pondrías cada una de estas seis cosas y por qué: la configuración de nginx, la lista de precios que se publica, un script tuyo para revisar el servidor, el log de los pedidos, el programa nginx y una nota tuya sobre los cambios.
@@ -22,9 +32,9 @@ El servidor va a escuchar solo en `127.0.0.1`: no se expone nada a la red. Entre
 
 **Para retomar:** guardá las seis respuestas, con las correcciones y su frase.
 
-## 2. El punto de partida (30 min)
+## 2. El punto de partida (35 min)
 
-**Con máquina virtual.** Hace falta `sudo`. Si tu cuenta no puede usarlo, abrí aparte una terminal de root con `su -` para esos comandos, como en la clase 11.
+**Con máquina virtual.** Hace falta `sudo`. Si tu cuenta no puede usarlo, abrí aparte una terminal de root con `su -` solo para esos comandos y sacales el `sudo`. En esa terminal `~` es `/root`: escribí siempre la ruta completa, `/home/<tu-cuenta>/registro/...`, también después de `>` y en el `cp` del tramo 4.
 
 1. Abrí tu registro en un archivo de texto **fuera** de la máquina virtual. Escribí la **entrada 0**: qué cambió desde la instalación de la clase 3 hasta hoy. Usá tus notas de las clases 3, 9, 10 y 11, y buscá evidencia de lo que no anotaste:
 
@@ -36,8 +46,8 @@ El servidor va a escuchar solo en `127.0.0.1`: no se expone nada a la red. Entre
    ```
 
    Marcá cada cosa como «anotado», «lo dice esta salida» o «no lo puedo reconstruir». ¿Qué clase de cambio no aparece en ninguna de las cuatro salidas?
-2. Poné el sistema al día con `sudo apt update` y `sudo apt upgrade`, y anotalo también en la entrada 0. Así, la foto que sigue no mezcla actualizaciones con tus cambios.
-3. Opcional: con la máquina virtual apagada, sacá una snapshot en VirtualBox y anotá su nombre. Al restaurarla se pierde lo que hagas después.
+2. Opcional: con la máquina virtual apagada, sacá una snapshot en VirtualBox y anotá su nombre. Va antes de actualizar, para poder volver también si falla la actualización. Al restaurarla se pierde lo que hagas después.
+3. Poné el sistema al día con `sudo apt update` y `sudo apt upgrade`, y anotalo también en la entrada 0. Así, la foto que sigue no mezcla actualizaciones con tus cambios.
 4. Sacá la primera foto. Escribí los comandos a mano:
 
    ```sh
@@ -52,7 +62,7 @@ El servidor va a escuchar solo en `127.0.0.1`: no se expone nada a la red. Entre
    ```
 
    `awk '{print $1}'` deja solo la primera columna, y `sort` los pone siempre en el mismo orden: sin eso, dos fotos iguales podrían parecer distintas.
-5. **Probá el método antes de confiar en él.** Sin cambiar nada, sacá otra foto en `~/registro/0-otra` con los mismos comandos y compará: `diff -r ~/registro/0-antes ~/registro/0-otra; echo "salida: $?"`. Anotá antes qué esperás. Si aparece alguna diferencia, averiguá de dónde sale: la vas a volver a ver en las próximas comparaciones y no es un cambio tuyo.
+5. **Probá el método antes de confiar en él.** Para las fotos que siguen podés recuperar los comandos desde el historial de la terminal (flecha arriba), cambiando solo la carpeta de destino en el `mkdir` y el `cd`, y en las rutas completas si usás la terminal de root. Sin cambiar nada, sacá otra foto en `~/registro/0-otra` con los mismos comandos y compará: `diff -r ~/registro/0-antes ~/registro/0-otra; echo "salida: $?"`. Anotá antes qué esperás. Si aparece alguna diferencia, averiguá de dónde sale: la vas a volver a ver en las próximas comparaciones y no es un cambio tuyo.
 
 **Sin máquina virtual.** Escribí la entrada 0 para una instalación nueva de Debian 13 sin escritorio, con el árbol y las cuentas de la clase 9: qué pondrías como «antes». Para cada una de las cinco fotos, escribí un cambio que mostraría y uno que no. Explicá qué probaría el punto 5 y qué harías si diera una diferencia.
 
@@ -84,7 +94,7 @@ Después de cada cambio, sacá una foto nueva con los mismos comandos (`1-curl`,
 
 **Para retomar:** guardá la tabla con las casillas en las que fallaste, las comparaciones y las tres entradas.
 
-## 4. Que vuelva solo (25 min)
+## 4. Que vuelva solo (30 min)
 
 **La tabla, antes de probar.** Una fila por momento y tres columnas: `systemctl is-active nginx`, `systemctl is-enabled nginx` y qué contesta `curl -i http://127.0.0.1:8080/lista.txt`.
 
@@ -120,14 +130,14 @@ A las 11:00 sacó las fotos y las comparó con las de las 10:00. Entre las 10:55
 ```text
 $ diff -r fotos/10-00 fotos/11-00
 paquetes.txt
-> ii  nginx 1.26.3-3+deb13u10
-> ii  nginx-common 1.26.3-3+deb13u10
+> ii  nginx 1.26.3-3+deb13u12
+> ii  nginx-common 1.26.3-3+deb13u12
 puertos.txt
 > 127.0.0.1:8081
 etc-contenido.txt
-> (huella)  /etc/nginx/nginx.conf
-> (huella)  /etc/nginx/sites-available/default
-> (huella)  /etc/nginx/sites-available/turnos
+> (hash)  /etc/nginx/nginx.conf
+> (hash)  /etc/nginx/sites-available/default
+> (hash)  /etc/nginx/sites-available/turnos
 permisos.txt
 > -rw-r--r-- root root /etc/nginx/nginx.conf
 > -rw-r--r-- root root /etc/nginx/sites-available/default
@@ -157,7 +167,7 @@ server {
 
 ## Listados de ejemplo para la vía sin máquina virtual
 
-Ninguno es la salida de una máquina. A, B y C se armaron con el índice y el contenido de los paquetes de Debian 13 (diciembre de 2026), para una instalación sin escritorio y con las utilidades estándar. D, E y F, con la documentación y el código fuente de nginx y de systemd. Están recortados: solo las líneas que agrega (`>`) o saca (`<`) cada comparación, bajo el nombre de cada foto. Una foto que no figura dio igual.
+Ninguno es la salida de una máquina. A, B y C se armaron con el índice y el contenido de los paquetes de Debian 13 (diciembre de 2026), para una instalación sin escritorio y con las utilidades estándar. D, E y F, con la documentación y el código fuente de nginx y de systemd. Con las actualizaciones de seguridad vas a ver versiones posteriores. Están recortados: solo las líneas que agrega (`>`) o saca (`<`) cada comparación, bajo el nombre de cada foto. Una foto que no figura dio igual.
 
 **Listado A.** `0-antes` contra `1-curl`:
 
@@ -169,8 +179,8 @@ paquetes.txt
 > ii  libldap2:amd64 2.6.10+dfsg-1
   (y otras 6 bibliotecas)
 etc-contenido.txt
-< (una huella)  /etc/ld.so.cache
-> (otra huella)  /etc/ld.so.cache
+< (un hash)  /etc/ld.so.cache
+> (otro hash)  /etc/ld.so.cache
 > ab6e6cc0dad4  /etc/ldap/ldap.conf
 permisos.txt
 > drwxr-xr-x root root /etc/ldap

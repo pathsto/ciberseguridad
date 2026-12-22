@@ -22,16 +22,17 @@ Para saber qué cambió hace falta algo con qué comparar. Estos cinco listados,
 | Archivo | Qué guarda | Qué no ve |
 | --- | --- | --- |
 | `paquetes.txt` | Cada paquete instalado, con su versión y su estado | Lo que se cambia a mano, sin instalar nada |
-| `arranque.txt` | Qué servicios arrancan solos con la máquina | Si ahora están andando |
+| `arranque.txt` | Qué unidades de systemd están habilitadas para arrancar, entre ellas los servicios | Si ahora están andando, y lo que arranca porque otra unidad lo pide |
 | `puertos.txt` | En qué direcciones y puertos se aceptan conexiones TCP, como las de esta clase | Qué contesta el programa que está atrás |
-| `etc-contenido.txt` | Una huella SHA-256 de cada archivo de `/etc` | Permisos, dueños y enlaces |
+| `etc-contenido.txt` | Un hash SHA-256 de cada archivo de `/etc` | Permisos, dueños y enlaces |
 | `permisos.txt` | Permisos, dueño, grupo y enlaces de `/etc`, `/srv` y `/usr/local` | El contenido de los archivos |
 
-Tres palabras de la tabla:
+Cuatro palabras de la tabla:
 
 - Un **servicio** es un programa que corre de fondo, sin terminal. En Debian los arranca y los para **systemd**, el proceso 1, y se manejan con el comando `systemctl`.
+- Una **unidad** es cada cosa que maneja systemd: un servicio es un tipo de unidad.
 - Un **puerto** es un número con el que el kernel (el núcleo del sistema) decide a qué programa le entrega una conexión. Va junto a una dirección: `127.0.0.1:8080` acepta solo conexiones hechas desde la misma máquina; `0.0.0.0:80`, las que lleguen por cualquier dirección IPv4 que tenga la máquina, y `[::]:80`, lo mismo con IPv6.
-- Una **huella** es un número calculado con el contenido de un archivo. Si cambia una letra, cambia la huella.
+- Un **hash** (huella) es un número calculado con el contenido de un archivo. Si cambia una letra, cambia el hash.
 
 Después de cada cambio se saca otra foto y se comparan con `diff`. Las líneas con `<` están solo en la primera y las que tienen `>`, solo en la segunda. Si las dos son iguales, `diff` no escribe nada y sale con 0; si hay diferencias, sale con 1.
 
@@ -39,12 +40,12 @@ Después de cada cambio se saca otra foto y se comparan con `diff`. Las líneas 
 
 nginx es un servidor web: recibe pedidos y contesta con archivos. El sobrino, esta vez con foto, escribe un solo comando, `sudo apt install nginx`, y compara.
 
-**Listado de ejemplo**, armado con el contenido de los paquetes `nginx` y `nginx-common` 1.26.3-3+deb13u10 de Debian 13. No es la salida de una máquina: en la tuya pueden cambiar las versiones. Está recortado, sin los números de línea que escribe `diff`, y las huellas muestran solo los primeros doce caracteres.
+**Listado de ejemplo**, armado con el contenido de los paquetes `nginx` y `nginx-common` 1.26.3-3+deb13u12 de Debian 13. No es la salida de una máquina: con las actualizaciones de seguridad vas a ver una versión posterior. Está recortado, sin los números de línea que escribe `diff`, y los hashes muestran solo los primeros doce caracteres.
 
 ```text
 paquetes.txt
-> ii  nginx 1.26.3-3+deb13u10
-> ii  nginx-common 1.26.3-3+deb13u10
+> ii  nginx 1.26.3-3+deb13u12
+> ii  nginx-common 1.26.3-3+deb13u12
 arranque.txt
 > nginx.service
 puertos.txt

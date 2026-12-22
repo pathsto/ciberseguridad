@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. Un club tiene un servidor con nginx que publica `/srv/club/fixture`. Un sábado a la tarde, los puertos, los paquetes y el arranque dan igual que a la mañana. En `etc-contenido.txt` cambió la huella de `/etc/nginx/sites-available/club`, y ningún archivo de `/srv` cambió. Quien administra dice: «mismo puerto, mismos datos: el sitio publica lo mismo». ¿Qué le contestás?",
+      "enunciado": "Caso ficticio. Un club tiene un servidor con nginx que publica `/srv/club/fixture`. Un sábado a la tarde, los puertos, los paquetes y el arranque dan igual que a la mañana. En `etc-contenido.txt` cambió el hash de `/etc/nginx/sites-available/club`, y ningún archivo de `/srv` cambió. Quien administra dice: «mismo puerto, mismos datos: el sitio publica lo mismo». ¿Qué le contestás?",
       "tipo": "opcion",
       "opciones": [
         "Que tiene razón: si el puerto es el mismo y los datos no cambiaron, el sitio no puede publicar otra cosa",
         "Que falta ver qué dice ahora ese archivo y pedirle una página: pudo cambiar la carpeta que se publica",
-        "Que ya se está publicando otra carpeta: una huella distinta quiere decir que la configuración nueva se usa"
+        "Que ya se está publicando otra carpeta: un hash distinto quiere decir que la configuración nueva se usa"
       ],
       "correcta": 1,
-      "explicacion": "Falta mirar el archivo y pedir una página. La huella dice que el contenido cambió, no qué cambió: puede ser un comentario o la línea `root`, que haría publicar otra carpeta por el mismo puerto. `puertos.txt` no ve esa diferencia. La primera opción toma dos fotos iguales como prueba de todo lo demás. La tercera se pasa para el otro lado: la huella es del archivo en el disco, y sin un `reload` lo que está cargado sigue siendo lo anterior. Hacen falta las dos pruebas, una para lo escrito y otra para lo cargado."
+      "explicacion": "Falta mirar el archivo y pedir una página. El hash dice que el contenido cambió, no qué cambió: puede ser un comentario o la línea `root`, que haría publicar otra carpeta por el mismo puerto. `puertos.txt` no ve esa diferencia. La primera opción toma dos fotos iguales como prueba de todo lo demás. La tercera se pasa para el otro lado: el hash es del archivo en el disco, y sin un `reload` lo que está cargado sigue siendo lo anterior. Hacen falta las dos pruebas, una para lo escrito y otra para lo cargado."
     },
     {
       "id": "final-2",
@@ -22,19 +22,19 @@
         "El corte de luz dañó la configuración, y por eso systemd lo dejó de lado al encender la máquina"
       ],
       "correcta": 0,
-      "explicacion": "Ya no estaba habilitado el lunes, antes de que nadie lo tocara. `stop` y `start` cambian lo que anda ahora y no lo que pasa al encender, así que el martes no tuvo nada que ver. La segunda opción es la más tentadora porque el registro apunta al martes, pero la foto del lunes la contradice. La tercera es posible en general, pero no hay ninguna evidencia de daño, y no hace falta: un servicio sin habilitar no arranca aunque todo esté sano. El arreglo es `systemctl enable catalogo`, con su entrada en el registro."
+      "explicacion": "Ya no estaba habilitado el lunes, antes de que nadie lo tocara. `stop` y `start` cambian lo que anda ahora y no lo que pasa al encender, así que el martes no tuvo nada que ver. La segunda opción es la más tentadora porque el registro apunta al martes, pero la foto del lunes la contradice. La tercera es posible en general, pero no hay ninguna evidencia de daño, y no hace falta: un servicio sin habilitar, que ninguna otra unidad pide, no arranca aunque todo esté sano. El arreglo es `systemctl enable catalogo`, con su entrada en el registro."
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. En la máquina virtual corre un contenedor de Debian, sin puertos publicados ni carpetas montadas. Adentro, alguien ejecuta `apt install nginx`. Sacás las cinco fotos en la máquina virtual, afuera del contenedor. ¿Qué diferencia esperás con las de un minuto antes?",
+      "enunciado": "Caso ficticio. En la máquina virtual corre un contenedor de Debian con su propia red, sin puertos publicados ni carpetas montadas. Adentro, alguien ejecuta `apt install nginx`. Sacás las cinco fotos en la máquina virtual, afuera del contenedor. ¿Qué diferencia esperás con las de un minuto antes?",
       "tipo": "opcion",
       "opciones": [
         "Las mismas que al instalarlo en la máquina: el kernel es uno solo, así que los paquetes son compartidos",
         "Solo en `puertos.txt`: los archivos quedan en el contenedor, y el puerto 80 se abre en la máquina",
-        "Ninguna: los paquetes, `/etc` y los puertos que cambiaron son los del contenedor, no los de la máquina"
+        "Ninguna: los paquetes y `/etc` que cambiaron son los del contenedor, y sus puertos no son los de la máquina"
       ],
       "correcta": 2,
-      "explicacion": "Ninguna. Como en la clase 10, un contenedor comparte el kernel con la máquina, pero tiene sus propios archivos y su propia red. `dpkg-query`, `find` y `ss`, corridos afuera, miran los de la máquina virtual. La primera opción parte de un dato cierto, el kernel compartido, y saca de ahí algo que no se sigue. La segunda acierta con los archivos y falla con la red: sin publicar un puerto, lo que se abre adentro no aparece entre los puertos de la máquina. Para registrar ese cambio habría que sacar las fotos adentro del contenedor."
+      "explicacion": "Ninguna. Como en la clase 10, un contenedor comparte el kernel con la máquina, pero tiene sus propios archivos y su propia red. `dpkg-query`, `find` y `ss`, corridos afuera, miran los de la máquina virtual. La primera opción parte de un dato cierto, el kernel compartido, y saca de ahí algo que no se sigue. La segunda acierta con los archivos y falla con la red: aunque nginx arrancara adentro, su puerto no aparecería entre los de la máquina. Para registrar ese cambio habría que sacar las fotos adentro del contenedor."
     },
     {
       "id": "final-4",

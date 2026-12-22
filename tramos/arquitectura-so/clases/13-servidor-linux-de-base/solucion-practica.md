@@ -77,7 +77,7 @@ Los momentos 2 y 4 dan lo mismo aunque en el medio la máquina se haya reiniciad
 
 **El archivo roto.** `nginx -t` falla y dice el archivo y la línea. Marca la de la llave, no la de `root`, porque recién ahí nginx se da cuenta de que faltaba el punto y coma. El `reload` falla y el pedido sigue dando 200, con la configuración anterior. Si la máquina se reiniciara, nginx no arrancaría: `nginx.service` corre primero un `nginx -t`, y la configuración anterior ya no existe en ningún lado. El servicio diría `enabled` y `failed` a la vez.
 
-La foto final tiene que dar igual que `3-sitio`. Si no, algo quedó sin devolver.
+La foto final tiene que dar igual que `3-sitio`, salvo quizás una línea de `permisos.txt`: el enlace `/etc/systemd/system/multi-user.target.wants/nginx.service`. Según el código de los paquetes, la instalación lo crea hacia `/lib/systemd/system/nginx.service` y `systemctl enable`, hacia `/usr/lib/systemd/system/nginx.service`. En Debian 13 `/lib` es un enlace a `/usr/lib`, así que los dos llevan al mismo archivo. Anotalo: es un cambio real del texto del enlace, sin efecto en el arranque. Cualquier otra diferencia hay que explicarla.
 
 ## 5. El registro de Iván
 
@@ -91,7 +91,7 @@ La foto final tiene que dar igual que `3-sitio`. Si no, algo quedó sin devolver
 **Lo que cambió y el registro no dice.**
 
 - `nginx.service` no está habilitado.
-- `turnos` tiene permisos 666: cualquier cuenta puede cambiar qué carpeta publica el servidor. Un archivo creado con `sudo nano` queda normalmente en 644, como los demás.
+- `turnos` tiene permisos 666: cualquier cuenta puede reescribir la configuración que nginx va a leer, como root, en el próximo `reload` o arranque. Un archivo creado con `sudo nano` queda normalmente en 644, como los demás.
 - `fichas.txt` pasó de 640 a 644: ahora la lee cualquier cuenta de la máquina. No se publica por la web, porque el sitio busca en `publico`, pero ya no la protege nada más que eso.
 
 **Si se corta la luz.** nginx no arranca, y no contesta ni en el 8081 ni en el 8082. Si solo se lo habilitara, sin tocar otra cosa, contestaría en el 8082.
@@ -108,4 +108,4 @@ Cada paso lleva su entrada, con el valor de antes. Las entradas viejas **no se r
 
 **Lo que no se puede saber.** Quién hizo los tres cambios sin anotar, a qué hora entre las 10:00 y las 11:00, y si fueron a propósito. Tampoco si alguien leyó `fichas.txt` mientras estuvo abierta, ni si cambió el contenido de algo en `/srv`: ninguna de las cinco fotos lo mira.
 
-> **Fuente:** qué traen y qué activan los paquetes, del contenido de [nginx y nginx-common en Debian 13](https://packages.debian.org/trixie/nginx) y de [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u10/debian/nginx-common.nginx.service/); los mensajes y los códigos, del [código fuente de nginx 1.26.3](https://github.com/nginx/nginx/tree/release-1.26.3/src); `enable`, `disable` y `reload`, de [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); el árbol y `mount`, de los §39.1 y §39.17 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf). Todo eso solo se enlaza. El propósito de cada carpeta, de §B.2 de [El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.filesystem-hierarchy.html), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es). El razonamiento es propio.
+> **Fuente:** qué traen y qué activan los paquetes, del contenido de [nginx y nginx-common en Debian 13](https://packages.debian.org/trixie/nginx) y de [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/); los mensajes y los códigos, del [código fuente de nginx 1.26.3](https://github.com/nginx/nginx/tree/release-1.26.3/src); `enable`, `disable` y `reload`, de [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); hacia dónde apunta el enlace del arranque, del código de `deb-systemd-helper`, del paquete [init-system-helpers](https://packages.debian.org/trixie/init-system-helpers) 1.69~deb13u1, y del [código fuente de systemd 257](https://github.com/systemd/systemd/blob/v257/src/shared/install.c); el árbol y `mount`, de los §39.1 y §39.17 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf). Todo eso solo se enlaza. El propósito de cada carpeta, de §B.2 de [El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.filesystem-hierarchy.html), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es). El razonamiento es propio.

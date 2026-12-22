@@ -6,7 +6,7 @@ Cuando cambiás un archivo de configuración, el servicio no se entera. nginx lo
 
 | Estado | Dónde está | Con qué se mira |
 | --- | --- | --- |
-| **Escrito** | En el archivo, en el disco | `cat`, la huella, `sudo nginx -t` |
+| **Escrito** | En el archivo, en el disco | `cat`, el hash, `sudo nginx -t` |
 | **Cargado** | En el proceso que está corriendo | Pedirle algo: `curl -i http://127.0.0.1:8080/lista.txt` |
 | **Al arrancar** | Lo que va a pasar en el próximo encendido | `systemctl is-enabled nginx`, y reiniciar de verdad |
 
@@ -25,6 +25,8 @@ curl -i http://127.0.0.1:8080/lista.txt
 - **`curl -i`** hace un pedido y muestra la respuesta con su código. Es la única de las tres que mira lo cargado.
 
 Que un reload fallido no corte el servicio es una ventaja y también una trampa. El archivo roto queda en el disco y nadie lo nota, porque todo sigue contestando. En el próximo encendido no hay una configuración anterior de la que agarrarse: nginx lee el archivo roto y no arranca. La falla aparece días después del cambio que la causó.
+
+Que `reload` no dé error tampoco alcanza: si el puerto nuevo está ocupado, nginx sigue con la configuración anterior y el aviso queda en `error.log`.
 
 ## Andando y habilitado
 
@@ -66,4 +68,4 @@ disabled
 - `/usr` es de los paquetes; tu configuración va en `/etc`, tus programas en `/usr/local` y los datos que servís en `/srv`.
 - Escrito, cargado y al arrancar son tres estados. Se comprueban por separado, y un reinicio los prueba juntos.
 
-> **Fuente:** que los cambios no se aplican hasta recargar o reiniciar, y que nginx vuelve a la configuración anterior si la nueva falla, de [Beginner’s Guide](https://nginx.org/en/docs/beginners_guide.html) y [Controlling nginx](https://nginx.org/en/docs/control.html), de nginx. Que Debian comprueba la configuración antes de arrancar el servicio, del archivo [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u10/debian/nginx-common.nginx.service/) del paquete. `reload`, `enable`, `disable`, `is-active` e `is-enabled`, de [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html). Todo eso solo se enlaza. El caso y la tabla de estados son propios.
+> **Fuente:** que los cambios no se aplican hasta recargar o reiniciar, y que nginx vuelve a la configuración anterior si la nueva falla, de [Beginner’s Guide](https://nginx.org/en/docs/beginners_guide.html) y [Controlling nginx](https://nginx.org/en/docs/control.html), de nginx. Que Debian comprueba la configuración antes de arrancar el servicio, del archivo [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/) del paquete. `reload`, `enable`, `disable`, `is-active` e `is-enabled`, de [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html). Que un puerto ocupado no hace fallar el `reload`, del [código fuente de nginx 1.26.3](https://github.com/nginx/nginx/blob/release-1.26.3/src/core/ngx_connection.c). Todo eso solo se enlaza. El caso y la tabla de estados son propios.

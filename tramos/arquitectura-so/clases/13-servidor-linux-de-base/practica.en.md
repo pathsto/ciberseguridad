@@ -1,20 +1,30 @@
 ---
-original: bc320181a69f
+original: 0b9edcd0d86f
 ---
 # Set up the server and record each change
 
-**Help allowed: documentation** in parts 1 to 4: the class texts, the man pages (`man systemctl`, `man diff`) and the nginx documentation. It’s for looking up how something is written, not for getting the finished log. In part 5, **no help**. Everything is free and needs no account: nginx and curl are in Debian’s packages.
+**Help allowed: documentation** in parts 1 to 4: the class texts, the man pages (`man systemctl`, `man diff`) and the nginx documentation. It’s for looking up how something is written, not for getting the finished change log. In part 5, **no help**. Everything is free and needs no account: nginx and curl are in Debian’s packages.
 
 **Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
-**Choose a route** and write it in your log:
+**Choose a route** and write it in your change log:
 
 - **With a virtual machine:** the one from class 3, with the `/srv/ferreteria` tree and the accounts from class 9. You do everything.
-- **Without a virtual machine:** you write by hand the same commands, files, predictions and log entries, and where it says “check,” you use the sample listings at the end. Each part says which one. Next to each result write “read in a listing,” not “run.”
+- **Without a virtual machine:** you write by hand the same commands, files, predictions and change log entries, and where it says “check,” you use the sample listings at the end. Each part says which one. Next to each result write “read in a listing,” not “run.”
 
 Don’t open the listings at the end before writing your prediction. If you work with the virtual machine, you don’t need them.
 
 The server will listen only on `127.0.0.1`: nothing is exposed to the network. Between installing nginx and configuring it, port 80 is open on the virtual machine. With the NAT network VirtualBox sets by default, [it can’t be reached](https://www.virtualbox.org/manual/topics/networkingdetails.html) from outside unless you configure port forwarding: don’t configure it.
+
+**If something fails, don’t go on to the next step.** Write down the command and the message.
+
+- If `apt` fails, don’t take the picture as if it had finished: read the error and run `sudo apt install` again once you’ve solved it.
+- If nginx doesn’t start, look at `systemctl status nginx` and `sudo journalctl -u nginx`.
+- If `nginx -t` fails, don’t `reload` or reboot: correct the line it points to. To go back to the sample site, delete the `ferreteria` link, create the `default` one again with `sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default` and repeat the `-t`.
+- If you stop during part 4, before leaving put the file back from `ferreteria.bien`, check the `-t` and run `sudo systemctl enable --now nginx`.
+- If you can’t get back, restore the snapshot, with your change log already saved outside.
+
+In part 4 you’ll break the file on purpose: there, the `-t` and the `reload` have to fail.
 
 ## 1. A place for each thing (20 min)
 
@@ -25,11 +35,11 @@ The server will listen only on `127.0.0.1`: nothing is exposed to the network. B
 
 **To pick up later:** save the six answers, with the corrections and their sentences.
 
-## 2. The starting point (30 min)
+## 2. The starting point (35 min)
 
-**With a virtual machine.** You need `sudo`. If your account can’t use it, open a separate root terminal with `su -` for those commands, as in class 11.
+**With a virtual machine.** You need `sudo`. If your account can’t use it, open a separate root terminal with `su -` only for those commands, and drop the `sudo`. In that terminal `~` is `/root`: always write the full path, `/home/<your-account>/registro/...`, also after `>` and in the `cp` in part 4.
 
-1. Open your log in a text file **outside** the virtual machine. Write **entry 0**: what has changed from class 3’s installation until today. Use your notes from classes 3, 9, 10 and 11, and look for evidence of what you didn’t write down:
+1. Open your change log in a text file **outside** the virtual machine. Write **entry 0**: what has changed from class 3’s installation until today. Use your notes from classes 3, 9, 10 and 11, and look for evidence of what you didn’t write down:
 
    ```sh
    zgrep -h -E '^(Start-Date|Commandline)' /var/log/apt/history.log*
@@ -39,8 +49,8 @@ The server will listen only on `127.0.0.1`: nothing is exposed to the network. B
    ```
 
    Mark each thing as “noted,” “this output says so” or “I can’t reconstruct it.” What kind of change doesn’t appear in any of the four outputs?
-2. Bring the system up to date with `sudo apt update` and `sudo apt upgrade`, and record that in entry 0 too. That way, the picture that follows doesn’t mix updates with your changes.
-3. Optional: with the virtual machine turned off, take a snapshot in VirtualBox and write down its name. Restoring it loses what you do afterwards.
+2. Optional: with the virtual machine turned off, take a snapshot in VirtualBox and write down its name. It goes before updating, so you can also go back if the update fails. Restoring it loses what you do afterwards.
+3. Bring the system up to date with `sudo apt update` and `sudo apt upgrade`, and record that in entry 0 too. That way, the picture that follows doesn’t mix updates with your changes.
 4. Take the first picture. Type the commands by hand:
 
    ```sh
@@ -55,7 +65,7 @@ The server will listen only on `127.0.0.1`: nothing is exposed to the network. B
    ```
 
    `awk '{print $1}'` keeps only the first column, and `sort` always puts them in the same order: without that, two identical pictures could look different.
-5. **Test the method before trusting it.** Without changing anything, take another picture in `~/registro/0-otra` with the same commands and compare: `diff -r ~/registro/0-antes ~/registro/0-otra; echo "salida: $?"`. Write down beforehand what you expect. If any difference appears, find out where it comes from: you’ll see it again in the next comparisons and it isn’t a change of yours.
+5. **Test the method before trusting it.** For the pictures that follow you can recall the commands from your terminal history (up arrow), changing only the destination folder in the `mkdir` and the `cd`, and in the full paths if you use the root terminal. Without changing anything, take another picture in `~/registro/0-otra` with the same commands and compare: `diff -r ~/registro/0-antes ~/registro/0-otra; echo "salida: $?"`. Write down beforehand what you expect. If any difference appears, find out where it comes from: you’ll see it again in the next comparisons and it isn’t a change of yours.
 
 **Without a virtual machine.** Write entry 0 for a new installation of Debian 13 without a desktop, with the tree and the accounts from class 9: what you’d put as “before.” For each of the five pictures, write a change it would show and one it wouldn’t. Explain what step 5 would prove and what you’d do if it gave a difference.
 
@@ -87,7 +97,7 @@ After each change, take a new picture with the same commands (`1-curl`, `2-nginx
 
 **To pick up later:** save the table with the cells you got wrong, the comparisons and the three entries.
 
-## 4. Coming back on its own (25 min)
+## 4. Coming back on its own (30 min)
 
 **The table, before testing.** One row per moment and three columns: `systemctl is-active nginx`, `systemctl is-enabled nginx` and what `curl -i http://127.0.0.1:8080/lista.txt` answers.
 
@@ -105,11 +115,11 @@ Finish with a picture called `4-final`. Compare it with `3-sitio`: what do you e
 
 **To pick up later:** save the table and the final picture. The server has to be left running and enabled.
 
-## 5. Iván’s log (35 min)
+## 5. Iván’s change log (35 min)
 
 Both routes do this part the same way, on paper. Fictional case.
 
-Iván set up a server on the `recepcion` virtual machine at Nora’s medical office, so the opening hours can be seen. The plan was for the hours to be at `127.0.0.1:8082`, and for the server to come back on its own after a power cut. This is his log:
+Iván set up a server on the `recepcion` virtual machine at Nora’s medical office, so the opening hours can be seen. The plan was for the hours to be at `127.0.0.1:8082`, and for the server to come back on its own after a power cut. This is his change log:
 
 | Time | What I did | Before | I checked | Undo with |
 | --- | --- | --- | --- | --- |
@@ -123,8 +133,8 @@ At 11:00 he took the pictures and compared them with the ones from 10:00. Betwee
 ```text
 $ diff -r fotos/10-00 fotos/11-00
 paquetes.txt
-> ii  nginx 1.26.3-3+deb13u10
-> ii  nginx-common 1.26.3-3+deb13u10
+> ii  nginx 1.26.3-3+deb13u12
+> ii  nginx-common 1.26.3-3+deb13u12
 puertos.txt
 > 127.0.0.1:8081
 etc-contenido.txt
@@ -151,7 +161,7 @@ server {
 `/srv/turnos` and `/srv/turnos/publico` are `drwxr-xr-x`, owned by nora. Hand in:
 
 - a verdict on each entry: what the evidence supports and what it doesn’t;
-- what changed and the log doesn’t say;
+- what changed and the change log doesn’t say;
 - what happens if the power goes out tonight and the machine is turned on again, on 8081 and on 8082;
 - the commands, in order, to reach what the plan asked for, each with its check, and the entries you’d write;
 - what you can’t know from this evidence.
@@ -160,7 +170,7 @@ server {
 
 ## Sample listings for the route without a virtual machine
 
-None of them is a machine’s output. A, B and C were put together from the index and the contents of Debian 13’s packages (December 2026), for an installation without a desktop and with the standard utilities. D, E and F, from the documentation and the source code of nginx and systemd. They’re trimmed: only the lines each comparison adds (`>`) or removes (`<`), under the name of each picture. A picture that isn’t listed came out the same.
+None of them is a machine’s output. A, B and C were put together from the index and the contents of Debian 13’s packages (December 2026), for an installation without a desktop and with the standard utilities. D, E and F, from the documentation and the source code of nginx and systemd. With security updates you’ll see later versions. They’re trimmed: only the lines each comparison adds (`>`) or removes (`<`), under the name of each picture. A picture that isn’t listed came out the same.
 
 **Listing A.** `0-antes` against `1-curl`:
 

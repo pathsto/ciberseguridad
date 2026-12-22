@@ -1,5 +1,5 @@
 ---
-original: 6798791a6bea
+original: b7b90b764dd3
 ---
 # Written, loaded and at boot
 
@@ -29,6 +29,8 @@ curl -i http://127.0.0.1:8080/lista.txt
 
 The fact that a failed reload doesn’t cut the service off is an advantage and also a trap. The broken file stays on disk and nobody notices, because everything keeps answering. The next time the machine is turned on there’s no previous configuration to hold on to: nginx reads the broken file and doesn’t start. The failure shows up days after the change that caused it.
 
+A `reload` without errors isn’t enough either: if the new port is taken, nginx carries on with the previous configuration and the warning is left in `error.log`.
+
 ## Running and enabled
 
 systemd keeps two things separately:
@@ -42,7 +44,7 @@ systemd keeps two things separately:
 
 Rebooting the machine tests all three together: it forces everything to be read from disk, with whatever is enabled and without anything you started by hand. On your own virtual machine it costs a minute. On a server other people are using, you don’t reboot to test without agreeing on it first.
 
-Even so, the test has a limit. It shows that today, with what’s on disk, the server comes back. It doesn’t show that someone can reach the same result from a new installation by following your log.
+Even so, the test has a limit. It shows that today, with what’s on disk, the server comes back. It doesn’t show that someone can reach the same result from a new installation by following your change log.
 
 ## To decide without help
 
@@ -64,9 +66,9 @@ disabled
 
 ## To take with you
 
-- One command can make several changes. The log records the ones shown by the comparison with the picture from before, not the ones you meant to make.
+- One command can make several changes. The change log records the ones shown by the comparison with the picture from before, not the ones you meant to make.
 - Each picture sees only one kind of change. “No differences” in one says nothing about the others.
 - `/usr` belongs to the packages; your configuration goes in `/etc`, your programs in `/usr/local` and the data you serve in `/srv`.
 - Written, loaded and at boot are three states. You check them separately, and a reboot tests them together.
 
-> **Source:** that changes aren’t applied until a reload or a restart, and that nginx goes back to the previous configuration if the new one fails, from [Beginner’s Guide](https://nginx.org/en/docs/beginners_guide.html) and [Controlling nginx](https://nginx.org/en/docs/control.html), by nginx. That Debian checks the configuration before starting the service, from the package’s [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u10/debian/nginx-common.nginx.service/) file. `reload`, `enable`, `disable`, `is-active` and `is-enabled`, from [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html). All of that is only linked. The case and the table of states are our own.
+> **Source:** that changes aren’t applied until a reload or a restart, and that nginx goes back to the previous configuration if the new one fails, from [Beginner’s Guide](https://nginx.org/en/docs/beginners_guide.html) and [Controlling nginx](https://nginx.org/en/docs/control.html), by nginx. That Debian checks the configuration before starting the service, from the package’s [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/) file. `reload`, `enable`, `disable`, `is-active` and `is-enabled`, from [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html). That a taken port doesn’t make the `reload` fail, from [nginx 1.26.3’s source code](https://github.com/nginx/nginx/blob/release-1.26.3/src/core/ngx_connection.c). All of that is only linked. The case and the table of states are our own.
