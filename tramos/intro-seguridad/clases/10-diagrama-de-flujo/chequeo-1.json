@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una peluquería, la recepcionista escribe en un programa el nombre del cliente, su teléfono y la hora. El programa los guarda en una agenda. Cada mañana, el mismo programa lee la agenda y le manda a cada cliente un recordatorio. Nombrá las piezas con su tipo y escribí los flujos con sus datos.",
+      "respuesta_modelo": "Entidades externas: recepcionista y cliente. Proceso: programa. Data store: agenda. Flujos: recepcionista → programa, nombre, teléfono y hora; programa → agenda, nombre, teléfono y hora; agenda → programa, nombre, teléfono y hora de los turnos del día; programa → cliente, recordatorio.",
+      "explicacion": "Entidades externas: recepcionista y cliente. Proceso: programa. Data store: agenda. Flujos: recepcionista → programa, nombre, teléfono y hora; programa → agenda, nombre, teléfono y hora; agenda → programa, nombre, teléfono y hora de los turnos del día; programa → cliente, recordatorio. El error más probable es unir la agenda con el cliente. La agenda guarda; quien lee y manda es el programa. La recepcionista trabaja ahí, pero sigue siendo una persona que escribe datos desde afuera."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una librería dibuja una flecha que va del archivo de ventas al archivo de stock. El rótulo dice «libros vendidos hoy». ¿Qué le falta al dibujo?",
+      "opciones": [
+        "La persona que revisa los dos archivos al cerrar.",
+        "El programa que lee un archivo y escribe el otro.",
+        "La hora en que se actualiza cada uno de ellos."
+      ],
+      "correcta": 1,
+      "explicacion": "El programa que lee un archivo y escribe el otro. Un archivo no se mueve solo: entre dos data stores hay un proceso. Puede que alguien los revise, pero eso no explica cómo pasa el dato. La hora puede ir en una nota; sin el programa, la flecha no tiene quién la haga."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el diagrama de un club, la flecha de la socia al programa de inscripción dice «completar y tocar Enviar». El formulario pide nombre, edad y talle. ¿Qué escribirías en la flecha y qué se podría contestar recién entonces?",
+      "respuesta_modelo": "«Nombre, edad y talle». Así se puede seguir cada dato y saber quién termina recibiendo, por ejemplo, la edad.",
+      "explicacion": "«Nombre, edad y talle». Así se puede seguir cada dato y saber quién termina recibiendo, por ejemplo, la edad. Un botón describe la pantalla. Con ese rótulo nadie podría decir qué información sale de las manos de la socia."
+    }
+  ]
+}

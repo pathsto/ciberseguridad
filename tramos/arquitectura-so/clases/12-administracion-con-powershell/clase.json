@@ -1,0 +1,150 @@
+{
+  "id": "arquitectura-so/12",
+  "titulo": "Administración con PowerShell: una función que distingue «no está» de «no lo veo»",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Leer un listado de procesos de Windows y decir qué son el PID, los hilos y el working set («conjunto de trabajo»), como en la clase 6 de este tramo.",
+    "Escribir un script que comprueba sus argumentos, manda los errores a stderr y devuelve un código de salida que dice la verdad, como en la clase 11.",
+    "Distinguir un `Permission denied` de un `No such file or directory` y explicar qué prueba cada uno, como en las clases 9 y 11."
+  ],
+  "entender": [
+    "Qué pasa por el pipeline en PowerShell, por qué una función tiene que devolver objetos y qué se pierde al darles formato antes de tiempo.",
+    "Por qué una consulta de procesos puede volver sin filas o con celdas vacías por causas distintas, y qué hace falta para que el informe diga cuál fue."
+  ],
+  "construir": {
+    "que": "Una función de PowerShell, `Get-FerProceso`, que recibe uno o varios nombres de proceso, devuelve objetos con PID, nombre, memoria y ruta, y avisa por separado cuando un nombre no está, cuando un patrón no coincide y cuando la ruta no se puede ver; con sus salidas predichas sobre un listado de ejemplo de Windows y un informe para Marta.",
+    "comprobar": "Antes de abrir la solución, escribí la salida de cada llamada con el listado A. Si tu tabla dice que `copias.exe` trae las dos filas de `copias`, o tu informe del listado C dice «todo normal» porque hay dos procesos, hay un error: buscá qué propiedad compara `-Name` y qué dice la columna de la ruta antes de seguir."
+  },
+  "objetivos": [
+    "Escribir una función de PowerShell con un parámetro obligatorio que acepta varios nombres y devuelve objetos, no strings ni una tabla.",
+    "Predecir qué recibe cada paso de un pipeline y qué sale al filtrar por una propiedad que está, que falta o que ya pasó por `Format-Table`.",
+    "Distinguir un nombre ausente, un patrón sin coincidencias y un nombre mal escrito, y hacer que la función avise de cada caso.",
+    "Decidir qué se puede afirmar de un proceso cuando su ruta no se ve o no es la esperada, y en qué sesión conviene repetir la consulta."
+  ],
+  "requiere": [
+    "arquitectura-so/11"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "powershell",
+      "grupo": "base",
+      "para_que": "En inglés. El capítulo 9, «Functions»: «Parameters», «Advanced functions», «Parameter validation» y «Error handling», de donde sale la función de la clase; y el capítulo 5, por qué el formato va al final."
+    },
+    {
+      "ref": "powershell-referencia",
+      "grupo": "base",
+      "para_que": "En inglés. Get-Process (wildcards, unidades y qué pide una sesión elevada), los errores y `-ErrorAction`, el scope de un script, las calculated properties, la execution policy y los códigos de salida con `-File`."
+    },
+    {
+      "ref": "windows-procesos-api",
+      "grupo": "base",
+      "para_que": "En inglés. Dos páginas de referencia: que el nombre de un proceso no incluye `.exe` ni la ruta, y que algunos procesos del sistema no se dejan abrir."
+    },
+    {
+      "ref": "listados-windows",
+      "grupo": "base",
+      "para_que": "En inglés. De esta ficha se usa la página del comando `start`, con el que la parte opcional de la práctica abre un `ping` en otra ventana."
+    },
+    {
+      "ref": "powershell-modulos",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El capítulo 10 del mismo libro: cómo convertir `procesos.ps1` en un módulo, para no tener que cargarlo con el punto cada vez."
+    },
+    {
+      "ref": "psscriptanalyzer",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Un analizador libre que lee un script de PowerShell y avisa de prácticas dudosas, como ShellCheck con Bash. Para usarlo cuando ya sepas encontrar esos problemas solo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En la computadora del mostrador de la ferretería, con Windows, el programa `copias` guarda los archivos del negocio. Marta quiere un informe cada mañana que le diga si está corriendo. El sobrino propone una función que busca los procesos por nombre y escribe cuántos hay. El lunes el informe dice «copias: 2 procesos, todo normal». El martes no muestra ninguna fila. El miércoles muestra dos otra vez, pero la casilla que dice desde qué archivo salió uno de ellos está vacía. ¿Qué sabe Marta cada día, y qué no? ¿Qué cosas distintas podrían explicar lo del martes? ¿Y la casilla vacía del miércoles? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«Copias: 2 procesos, todo normal» (10 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De una línea a una función (11 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué pasa por el pipeline (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres maneras de no traer nada (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Vacíos y errores (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que tu sesión no puede ver (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Rutas y permisos (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Una función para consultar procesos (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, separá el dato de la conclusión: el dato puede ser cierto y la conclusión no salir de ahí. Preguntate qué recibe exactamente cada comando y qué otra cosa podría producir lo mismo que se ve en la pantalla.",
+      "titulo": "La guía rápida del sobrino (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}

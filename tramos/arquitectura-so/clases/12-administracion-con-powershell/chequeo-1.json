@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La función `Get-ConProceso` termina con `Select-Object -Property Id, ProcessName`. Alguien escribe `Get-ConProceso -Name agenda | Where-Object WorkingSet64 -gt 1MB`. `agenda` está corriendo y usa 47 MB. ¿Qué sale?",
+      "tipo": "opcion",
+      "opciones": [
+        "La fila de `agenda`: `Where-Object` vuelve a consultar el proceso y encuentra que usa más de 1 MB",
+        "Un error que dice que la propiedad `WorkingSet64` no existe en los objetos que devolvió la función",
+        "Nada, y ningún error: los objetos que llegan al filtro ya no tienen `WorkingSet64`, y ninguno cumple"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada, y sin aviso. `Select-Object` devolvió objetos nuevos, solo con `Id` y `ProcessName`. Cuando `Where-Object` pregunta por `WorkingSet64`, el valor es `$null`, y `$null` no es mayor que 1 MB. La primera opción supone que el objeto sigue conectado al proceso; lo que pasa por el pipeline es lo que devolvió el paso anterior y nada más. La segunda es lo que uno querría: por omisión, PowerShell no se queja de una propiedad que falta. La salida es agregar la propiedad a la función o filtrar antes de elegir columnas."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Ana guardó una función en `turnos.ps1`. Escribe `.\\turnos.ps1` y no aparece ningún mensaje. Después escribe el nombre de la función y PowerShell dice que no lo reconoce. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El script corrió en su propio scope: creó la función ahí, y desapareció con él. Falta el dot sourcing",
+        "La execution policy bloqueó el script sin avisar, y por eso la función nunca llegó a crearse",
+        "El archivo tiene un error de escritura: si estuviera bien, habría mostrado el resultado de la función"
+      ],
+      "correcta": 0,
+      "explicacion": "Le faltó el dot sourcing: `. .\\turnos.ps1`. Un script corre en su propio scope, y lo que crea ahí, funciones incluidas, desaparece cuando termina. Con el punto y un espacio adelante, corre en el scope de la sesión, y la función queda. La segunda opción nombra algo que existe, pero un script bloqueado por la execution policy da un error, no silencio. La tercera confunde definir con llamar: un archivo que solo define una función no muestra nada, y está bien."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un compañero quiere que su función «devuelva la tabla lista» y la termina con `| Format-Table`. Otro va a usarla para quedarse con los procesos de más de 100 MB. ¿Qué le recomendarías al primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar `Format-Table` y agregar la memoria entre las columnas, para que el otro pueda filtrar por ella",
+        "Sacar `Format-Table`: que la función devuelva objetos, y que cada uno le dé formato al final si quiere",
+        "Cambiar `Format-Table` por `Format-List`, que muestra todas las propiedades y así no se pierde ninguna"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacarlo. `Format-Table` convierte los objetos en instrucciones para dibujar una tabla: se ven igual, pero ya no se pueden filtrar ni ordenar. Si la función devuelve objetos, el que quiere verlos los ve, porque la consola les da formato sola, y el que quiere filtrar, filtra. La primera opción es el error más probable: que una columna se vea no quiere decir que la propiedad exista en lo que sale. La tercera cambia el dibujo y deja el mismo problema, porque `Format-List` también produce instrucciones de formato."
+    }
+  ]
+}

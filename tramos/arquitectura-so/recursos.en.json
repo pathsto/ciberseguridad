@@ -1,5 +1,5 @@
 {
-  "original": "2f3518acc2f4",
+  "original": "7c8f011c7e62",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -304,6 +304,22 @@
     "shellcheck": {
       "titulo": "ShellCheck",
       "por_que": "A free program that reads shell scripts and warns about common mistakes, each with a code explained in its wiki, such as a variable without quotes or a `for` over the output of `ls`. It’s in Debian 13’s packages (`sudo apt install shellcheck`) and is used without an account."
+    },
+    "powershell-referencia": {
+      "titulo": "Get-Process and PowerShell’s “about” pages",
+      "por_que": "The PowerShell reference used by class 12: Get-Process, with its wildcards, its properties in bytes and which queries require an elevated session, and the pages about_Error_Handling, about_CommonParameters, about_Calculated_Properties, about_Scripts, about_Return, about_Automatic_Variables, about_Execution_Policies, about_Pwsh and about_PowerShell_exe, linked from each reading. The text is in the public MicrosoftDocs/PowerShell-Docs repository, under a CC BY 4.0 license: it can be adapted with attribution."
+    },
+    "windows-procesos-api": {
+      "titulo": "Process.ProcessName and OpenProcess",
+      "por_que": "Two reference pages for programmers: .NET’s ProcessName property, which includes neither the .exe extension nor the path, and Windows’ OpenProcess function (https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess), which says which system processes can’t be opened. They’re published under a CC BY 4.0 license in the dotnet/dotnet-api-docs and MicrosoftDocs/sdk-api repositories on GitHub."
+    },
+    "powershell-modulos": {
+      "titulo": "PowerShell 101, chapter 10: Script modules",
+      "por_que": "The chapter after the one on functions: it shows why a function defined in a script disappears if it isn’t loaded with dot sourcing, and how to save it in a module so it’s always available."
+    },
+    "psscriptanalyzer": {
+      "titulo": "PSScriptAnalyzer",
+      "por_que": "A free analyzer for PowerShell scripts: it checks the code against a set of rules and warns about possible problems without running it. It’s used without an account."
     }
   }
 }
