@@ -1,5 +1,5 @@
 {
-  "original": "7c45c202c734",
+  "original": "d5e887417e43",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -220,6 +220,26 @@
     "debian-handbook-permisos": {
       "titulo": "The Debian Administrator’s Handbook, §9.3, “Managing Rights” (edition for Debian 11)",
       "por_que": "The Debian handbook’s section on permissions: the three classes and the three permissions, what they mean on a directory, setuid, setgid and the t on /tmp, chown, chgrp and chmod with letters and with numbers, umask and, in §9.3.2, access control lists. It’s available in Spanish and in English (debian-handbook.info/browse/stable/sect.rights-management.html), under CC BY-SA 3.0 or GPL 2 or later, at your choice: it can be adapted with attribution."
+    },
+    "debian-handbook-servidor": {
+      "titulo": "The Debian Administrator's Handbook, §B.2, “Organization of the Filesystem Hierarchy,” and §5.2, “Package Meta-Information” (edition for Debian 11)",
+      "por_que": "It says what each folder of a Debian system is for and, in §5.2 (https://debian-handbook.info/browse/en-US/stable/sect.package-meta-information.html), what a package’s scripts do, how configuration files are treated on upgrade and what’s left when it’s removed. It has an edition in English. The license allows adapting it with attribution."
+    },
+    "debian-handbook-systemd": {
+      "titulo": "The Debian Administrator's Handbook, §9.1, “System Boot” (edition for Debian 11)",
+      "por_que": "It goes through Debian’s boot step by step and shows, line by line, the file systemd uses to describe a service. It helps you understand what enable and disable do. It has an edition in English."
+    },
+    "nginx-documentacion": {
+      "titulo": "nginx documentation: Beginner’s Guide, Controlling nginx and the ngx_http_core_module module",
+      "por_que": "It explains the master process and the workers, the listen and root directives, and what nginx does on reload: it checks the new configuration and, if that fails, carries on with the old one (https://nginx.org/en/docs/control.html). The documentation’s repository (https://github.com/nginx/nginx.org) has a two-clause BSD license; here we only link to it."
+    },
+    "nginx-debian": {
+      "titulo": "The nginx package in Debian 13 (trixie)",
+      "por_que": "The page of the package that class 13 installs, with its dependencies and its file list. The nginx.service file can be read at https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/."
+    },
+    "paginas-man-servidor": {
+      "titulo": "Debian 13 man pages: systemctl(1), apt-get(8), dpkg-query(1), ss(8), find(1) and diff(1)",
+      "por_que": "The reference for the commands class 13 uses to compare the server before and after each change: what separates enable from start, what apt-get remove leaves behind and what diff’s exit status means."
     },
     "paginas-man-permisos": {
       "titulo": "Linux manual pages: path_resolution(7), open(2), unlink(2), rename(2), chmod(2), chown(2), inode(7), credentials(7) and capabilities(7)",

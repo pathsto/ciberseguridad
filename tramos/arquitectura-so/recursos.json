@@ -643,6 +643,61 @@
       "revisado": null
     },
     {
+      "id": "debian-handbook-servidor",
+      "titulo": "El manual del Administrador de Debian, §B.2, «Organización de la jerarquía del sistema de archivos», y §5.2, «Metainformación de un paquete» (edición para Debian 11)",
+      "autor": "Raphaël Hertzog y Roland Mas",
+      "url": "https://debian-handbook.info/browse/es-ES/stable/sect.filesystem-hierarchy.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "es",
+      "por_que": "Dice para qué es cada carpeta de un sistema Debian y, en §5.2 (https://debian-handbook.info/browse/es-ES/stable/sect.package-meta-information.html), qué hacen los scripts de un paquete, cómo se tratan los archivos de configuración al actualizar y qué queda al eliminarlo. Tiene edición en inglés. La licencia permite adaptarlo con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-handbook-systemd",
+      "titulo": "El manual del Administrador de Debian, §9.1, «Arranque del sistema» (edición para Debian 11)",
+      "autor": "Raphaël Hertzog y Roland Mas",
+      "url": "https://debian-handbook.info/browse/es-ES/stable/unix-services.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "es",
+      "por_que": "Cuenta el arranque de Debian paso a paso y muestra el archivo con el que systemd describe un servicio, línea por línea. Sirve para entender qué hacen enable y disable. Tiene edición en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nginx-documentacion",
+      "titulo": "Documentación de nginx: Beginner’s Guide, Controlling nginx y el módulo ngx_http_core_module",
+      "autor": "nginx",
+      "url": "https://nginx.org/en/docs/beginners_guide.html",
+      "licencia": "BSD-2-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Explica el proceso principal y los workers, las directivas listen y root, y qué hace nginx al recargar: comprueba la configuración nueva y, si falla, sigue con la anterior (https://nginx.org/en/docs/control.html). El repositorio de la documentación (https://github.com/nginx/nginx.org) tiene una licencia BSD de dos cláusulas; acá solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nginx-debian",
+      "titulo": "Paquete nginx en Debian 13 (trixie)",
+      "autor": "Equipo de nginx de Debian",
+      "url": "https://packages.debian.org/trixie/nginx",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "La ficha del paquete que instala la clase 13, con sus dependencias y su lista de archivos. El archivo nginx.service se puede leer en https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-servidor",
+      "titulo": "Páginas de manual de Debian 13: systemctl(1), apt-get(8), dpkg-query(1), ss(8), find(1) y diff(1)",
+      "autor": "Proyectos systemd, APT, dpkg, iproute2 y GNU",
+      "url": "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html",
+      "licencia": "varias, una por proyecto (solo enlace)",
+      "idioma": "en",
+      "por_que": "La referencia de los comandos con los que la clase 13 compara el servidor antes y después de cada cambio: qué separa enable de start, qué deja apt-get remove y qué significa el código de salida de diff.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "paginas-man-permisos",
       "titulo": "Páginas de manual de Linux: path_resolution(7), open(2), unlink(2), rename(2), chmod(2), chown(2), inode(7), credentials(7) y capabilities(7)",
       "autor": "Proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
