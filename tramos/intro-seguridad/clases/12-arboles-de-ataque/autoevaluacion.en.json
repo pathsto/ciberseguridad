@@ -1,0 +1,43 @@
+{
+  "original": "c77bf84bef4b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An ice cream shop guards its recipe. It is written in a notebook, inside a cupboard. The cupboard opens with the owner's key or with the copy the shift lead has and, in addition, there has to be nobody in the kitchen. The recipe is also in a photo on the shift lead's cell phone. Write the tree with its ANDs and ORs and all the paths.",
+      "respuesta_modelo": "Root: have the recipe without permission, OR. Branch 1: read the notebook, AND; children: open the cupboard, OR (owner's key; shift lead's copy), and empty kitchen. Branch 2: see the photo on the shift lead's cell phone. There are three paths: owner's key with empty kitchen; shift lead's copy with empty kitchen; the photo.",
+      "explicacion": "Root: have the recipe without permission, OR. Branch 1: read the notebook, AND; children: open the cupboard, OR (owner's key; shift lead's copy), and empty kitchen. Branch 2: see the photo on the shift lead's cell phone. There are three paths: owner's key with empty kitchen; shift lead's copy with empty kitchen; the photo. The photo goes directly under the root: it needs neither the cupboard nor the kitchen. If you hung it from the notebook, you followed the object and not the data. The two keys share the kitchen condition, but they are different paths."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A real estate agency reviewed the three ways of copying its contracts. Two are cut and tested. As for the third, a folder shared with an accounting firm, nobody knows who can open it. The owner wants to report the state of the root, which is an OR. What should they write?",
+      "opciones": [
+        "Cut: the two tested ways are a majority.",
+        "Possible: there is always some way in.",
+        "Not on record: who can open the folder is still unknown."
+      ],
+      "explicacion": "Not on record: who can open the folder is still unknown. In an OR, the root is cut only if every branch is. Saying “possible” takes a record that the path is complete, and there is none. One question to the accounting firm settles it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. To take a costume from a theater, someone has to get into the storeroom, and nobody can be checking the exit. The storeroom can be entered with the doorkeeper's key, with the wardrobe keeper's key or through the loading door, which does not close properly. Today all three ways in are possible and the exit is not checked. Which measure, by itself and properly in place, cuts every path?",
+      "opciones": [
+        "Fix the loading door, which is the easiest way in.",
+        "Check every costume against a list at the exit.",
+        "Keep both keys in a box with a code."
+      ],
+      "explicacion": "Check every costume against a list at the exit. The exit is a child of the AND and all three paths share it. The ways in form an OR: fixing the door leaves the two keys, and locking up the keys leaves the door. Fixing the door may be worth doing too, but it is not enough by itself."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A doctor's office has two trees. The root of the first is “change the cover photo on the web page”: possible, remote. The root of the second is “delete all the medical records, which have no copy”: possible, nearby. There is one afternoon of work, enough to cut one of them. Someone proposes the first “because anyone can try it”. What do you answer and what information would change your mind?",
+      "respuesta_modelo": "I would start with the second. Access is for comparing paths to the same root. Between two roots you also have to look at the harm: a photo can be uploaded again; the records, with no copy, cannot be recovered. I would change my mind if a tested copy of the records turned up.",
+      "explicacion": "I would start with the second. Access is for comparing paths to the same root. Between two roots you also have to look at the harm: a photo can be uploaded again; the records, with no copy, cannot be recovered. I would change my mind if a tested copy of the records turned up. What the proposal said is true: more people can try the first. What it left out was the impact. Making a copy of the records also lowers the harm, even if the path is still there."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In March, a club's tree for “read the member list without permission” had a single branch: the paper card file. It was cut, because the file is kept locked and that was checked. In June they moved the list to an online spreadsheet that opens, with no account, for anyone who has the link. There is no record of who has it. The card file is the same. What changes in the tree, what state is the root in and what do you do first?",
+      "respuesta_modelo": "I add an AND branch: having the link, which is not on record; and the link opening with no account, which is possible. The branch is “not on record” and so is the root. The card file branch is still cut. First I would make the spreadsheet ask for an account and permission, or ask who has the link.",
+      "explicacion": "I add an AND branch: having the link, which is not on record; and the link opening with no account, which is possible. The branch is “not on record” and so is the root. The card file branch is still cut. First I would make the spreadsheet ask for an account and permission, or ask who has the link. The March tree was not wrong: it described March. The mistake is to keep using it. If you marked the root as possible, notice there is no record of anyone without permission having the link. Asking for an account cuts the branch without waiting for that answer."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A notary office's email asks for a password and a physical key that checks the site. If someone loses the key, support gives access back over the phone with their name and ID number. Both appear in every deed a client takes home. A report says: “The branch for getting into the email is cut”. What do you accept, what do you add to the tree and what would you cut?",
+      "respuesta_modelo": "I accept that logging in with the password alone is cut. The other way in is missing: asking for recovery, an AND with two possible leaves: knowing the name and ID number; support being satisfied with that. The branch for getting into the email is an OR: it is possible, remote. I would cut the second leaf: have support ask for something that does not appear in the deeds.",
+      "explicacion": "I accept that logging in with the password alone is cut. The other way in is missing: asking for recovery, an AND with two possible leaves: knowing the name and ID number; support being satisfied with that. The branch for getting into the email is an OR: it is possible, remote. I would cut the second leaf: have support ask for something that does not appear in the deeds. The key cuts one child of the OR and recovery is another. The mistake is to consider the account closed because the main login is fine. Hiding the information is no use: many clients already have it."
+    }
+  }
+}

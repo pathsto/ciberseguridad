@@ -1,0 +1,28 @@
+{
+  "original": "62c664452e9d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Getting into a newspaper's archive takes two things at once: an employee's badge, and the guard not looking at the photo. A colleague draws them as two branches of an OR. What does the drawing wrongly claim?",
+      "opciones": [
+        "That the guard always looks at the photo.",
+        "That the badge alone is enough to get in.",
+        "That it takes more steps than it really does."
+      ],
+      "explicacion": "That the badge alone is enough to get in. In an OR, each child is enough by itself. Here both are needed: it is an AND. The drawing adds no steps; if anything, it makes it look as if fewer were enough."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A plant nursery wants an attack tree for its sales page. Which of these roots lets you decide whether a branch belongs?",
+      "opciones": [
+        "Change the price of a plant without permission.",
+        "Attack the nursery's page in some way.",
+        "Use the password stolen from the owner."
+      ],
+      "explicacion": "Change the price of a plant without permission. It says what is achieved and on which data. “Attack the page” accepts any branch. Using the password is a way to get to something: it can be a node further down, but it does not say what for."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. To take a bicycle from a workshop, someone has to get past the gate and, in addition, the alarm has to be off. The gate can be passed with a copy of the key or by walking in behind a customer. Write the tree with its ANDs and ORs and all the paths.",
+      "respuesta_modelo": "Root: take the bicycle, AND. Child 1: get past the gate, OR, with two leaves: copy of the key; walk in behind a customer. Child 2: alarm off. There are two paths: copy of the key with the alarm off; walking in behind a customer with the alarm off.",
+      "explicacion": "Root: take the bicycle, AND. Child 1: get past the gate, OR, with two leaves: copy of the key; walk in behind a customer. Child 2: alarm off. There are two paths: copy of the key with the alarm off; walking in behind a customer with the alarm off. The most common mistake is to count three paths, one per leaf. The alarm being off is not enough by itself: it goes with each way of getting past the gate."
+    }
+  }
+}
