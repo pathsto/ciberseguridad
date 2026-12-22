@@ -1,0 +1,32 @@
+{
+  "original": "24785532257c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program runs as root inside a Docker container, with the usual configuration, on a virtual machine with Debian 13. When the program asks to open a file, which account does the virtual machine’s kernel identify it with?",
+      "opciones": [
+        "With an unprivileged account that Docker creates for each container: being root inside is worth nothing outside",
+        "With account number 0, the same as root in the virtual machine: there’s only one kernel and it compares numbers",
+        "With none: the kernel doesn’t check permissions for a container’s processes, because Docker already isolated them"
+      ],
+      "explicacion": "With account number 0. The kernel that handles the container is the virtual machine’s, the same for all its processes, and to decide it looks at the process’s account numbers, as you saw in class 9. Root inside the container is number 0, and for that kernel 0 is root. In `docker top`, the container’s `sleep` showed up as `root` seen from the machine. Docker can remap the numbers with a user namespace, and then the 0 inside would be another number outside, but it has to be configured: it doesn’t come that way. And the kernel checks permissions for all processes; a namespace changes what the process sees, not what the kernel checks for it. In the next block you’ll see what that root can do with a folder of the machine."
+    },
+    "c2-2": {
+      "enunciado": "In class 3, `nproc` inside the virtual machine showed the virtual CPUs assigned. In the Alpine 3.22 container with `--cpus 1`, `nproc` showed 16, the same as outside. Why the difference?",
+      "opciones": [
+        "Because `nproc` reads a file from the image, which stores the number of CPUs of the computer where the image was built",
+        "Because `--cpus 1` does nothing on a computer with 16 CPUs: the caps are only applied when the machine is busy",
+        "Because the container is handled by the computer’s kernel, which sees the 16 CPUs; the one-CPU cap is a separate count"
+      ],
+      "explicacion": "In the virtual machine its own kernel answers, and it booted on the hardware the hypervisor simulates: it only sees the virtual CPUs and the memory you assigned it. In the container the computer’s kernel answers, and it sees all the hardware: the 16 CPUs and the 15,394 MB. The cap doesn’t hide anything: the kernel keeps count of how much CPU the container’s control group uses and holds it back when it goes over the 100,000 µs of each period. That’s why the cap is read in `cpu.max` and not in `nproc`. Be careful not to generalize: Alpine 3.22’s `nproc` is BusyBox’s, which ignores the quota; GNU coreutils’ takes it into account since version 9.8, and there it would show 1. Debian 13 ships 9.7, which doesn’t yet. The image doesn’t store how many CPUs the computer has, and the `--cpus` cap is applied: it isn’t a priority for when there’s competition, like `--cpu-shares`, but a maximum of CPU time per period."
+    },
+    "c2-3": {
+      "enunciado": "On the same computer with 16 CPUs, the nephew runs an Alpine 3.22 container with `--cpus 0.5`. What do `cat /sys/fs/cgroup/cpu.max` and `nproc` show inside?",
+      "opciones": [
+        "`50000 100000` and 16: it can use 50,000 µs of CPU per 100,000 µs period, and `nproc` still counts the computer’s",
+        "`50000 100000` and 1: it can use half a CPU per period, and `nproc` rounds up what the container has been assigned",
+        "`100000 200000` and 16: Docker doubles the length of the period so the container uses half a CPU without changing the quota"
+      ],
+      "explicacion": "`50000 100000` and 16. Docker leaves the period at 100,000 µs and changes the quota: half a CPU is 50,000 µs of CPU per period, $\\frac{50\\,000}{100\\,000} = 0.5$. In our own test, `--cpus 0.5` gave exactly `50000 100000`, and `nproc` kept showing 16, because it counts the CPUs the process can use according to the kernel, and the quota doesn’t take them away: it limits its time. That holds for the BusyBox `nproc` that Alpine 3.22 ships; GNU coreutils 9.8 or later does take the cgroup v2 quota into account, so with another image `nproc` could show fewer. The second option has `cpu.max` right, but assumes the cap changes what `nproc` sees, as in the virtual machine. The third would give the same proportion, but it isn’t what Docker does: according to its documentation, `--cpus` amounts to leaving the period at 100,000 and changing the quota."
+    }
+  }
+}

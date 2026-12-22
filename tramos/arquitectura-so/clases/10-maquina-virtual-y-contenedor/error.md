@@ -1,6 +1,6 @@
 # La explicación del sobrino
 
-Caso ficticio. Después de probar el programa de etiquetas, el sobrino de Marta escribió para el registro del servidor una explicación de cómo funciona un contenedor en la máquina virtual de la ferretería, con Debian 13. Las cuentas y el árbol son los de la clase 9: `marta` es la 1000, `tomas` la 1001 y `ferreteria` el grupo 1003; `sueldos.txt` es `-rw------- marta ferreteria`.
+Caso ficticio. Después de probar el programa de etiquetas, el sobrino de Marta escribió para el registro del servidor una explicación de cómo funciona un contenedor en la máquina virtual de la ferretería, con Debian 13. Las cuentas y el árbol son los de la clase 9: `marta` es la 1000, `tomas` la 1001 y `ferreteria` el grupo 1003; `sueldos.txt` es `-rw------- marta ferreteria`. La máquina virtual tiene 4 CPU asignadas, y todos los contenedores de la explicación usan la imagen `alpine:3.22`, como en las lecturas y en la práctica, con su `nproc`, que es el de BusyBox, y la configuración de Docker de siempre.
 
 Es ordenada y suena segura. **Tiene tres afirmaciones equivocadas.**
 

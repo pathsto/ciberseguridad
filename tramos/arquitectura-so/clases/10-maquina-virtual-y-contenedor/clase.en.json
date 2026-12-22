@@ -1,0 +1,102 @@
+{
+  "original": "98c69fc10656",
+  "titulo": "A virtual machine and a container: which kernel each one uses",
+  "objetivos": [
+    "Identify which kernel and which system files a program uses on the computer, in a virtual machine and in a container, and check it with `uname -r` and `/etc/os-release`.",
+    "Explain what namespaces change and what control groups limit, and recognize it in `ps`, `/proc/<pid>/ns` and `/sys/fs/cgroup`.",
+    "Predict what a container can read or modify in a mounted folder according to the account number it runs with, and tell an `EACCES` from an `EROFS`.",
+    "Choose how to run a container with the minimum (what to mount, with which account, read-only) and decide when a separate virtual machine is needed."
+  ],
+  "saber_antes": [
+    "Explain that a virtual machine boots its own kernel and check it with `uname -r`, in the Debian virtual machine from class 3 of this track.",
+    "Explain that a system call is handled by the kernel, as in class 7, and recognize processes by their PID and their parent, as in classes 4 and 6.",
+    "Predict what an account can do with a file according to its number, its group and the permissions of each folder on the path, with the `/srv/ferreteria` tree from class 9."
+  ],
+  "entender": [
+    "Which part of an operating system a container brings and which part it uses from the machine where it runs, and why a virtual machine is something else: its own kernel on simulated hardware.",
+    "What namespaces and control groups change, and what a container can do with a folder of the machine according to the account it runs with and how the folder is mounted."
+  ],
+  "construir": {
+    "que": "In your own virtual machine, Docker installed from Debian’s packages, a layered drawing of the computer, the virtual machine and two containers with the kernel and the system files of each one, and a table of what a container can do on `/srv/ferreteria` according to the account and the mount, predicted beforehand and checked afterwards.",
+    "comprobar": "Before each command, write down what you expect. If your drawing gives a container a kernel different from that of the virtual machine where it runs, or your table says the container’s root can’t read `sueldos.txt`, there’s a mistake: find which output of `uname -r` or `cat` contradicts it before going on."
+  },
+  "bibliografia": {
+    "contenedores": {
+      "para_que": "In English. “What a container is” and “Containers versus virtual machines”: what a container gets, which kernel it uses, what separates containers and virtual machines, and why Docker Desktop runs Linux containers in a virtual machine with Linux."
+    },
+    "microsoft-contenedores-vm": {
+      "para_que": "In English. The table in “Containers vs. virtual machines,” above all the rows “Isolation,” “Operating system” and “Guest compatibility”: a container runs the part of the system that works in user mode; a virtual machine, a complete system with its kernel."
+    },
+    "docker-engine": {
+      "para_que": "In English. The pages of the Docker Engine documentation the class uses: namespaces, control groups and Docker’s risks (“Docker Engine security”), the `docker run` options and the capabilities it leaves by default (“Running containers”), mounts and read-only (“Bind mounts”), caps (“Resource constraints”), the `docker` group (“Linux post-installation steps”) and `docker container stop`."
+    },
+    "paginas-man-contenedores": {
+      "para_que": "In English. namespaces(7) and pid_namespaces(7) for namespaces and PID 1; uname(2) and os-release(5) for the two questions of reading 1; nproc(1) and proc_meminfo(5) for what `nproc` and `free` show; capabilities(7) for `CAP_DAC_OVERRIDE`, and open(2) for `EACCES` and `EROFS`."
+    },
+    "cgroup-v2": {
+      "para_que": "In English. What `cpu.max` and `memory.max` mean (“CPU Interface Files” and “Memory Interface Files”) and what the kernel does when a group reaches its memory cap."
+    },
+    "debian-13-novedades": {
+      "para_que": "In English. §2.2.10, “Desktops and well known packages”: the table that says Debian 13 ships kernels from the 6.12 series, which lets you tell Debian’s kernel from that of the machine where a container runs."
+    },
+    "docker-debian": {
+      "para_que": "In English. Debian 13’s `docker.io` package, the one the practice installs in the virtual machine."
+    },
+    "bash-manual": {
+      "para_que": "In English. The “EXIT STATUS” section: why a process that ended by `SIGKILL` leaves code 137."
+    },
+    "apertura-docker": {
+      "para_que": "In English, with English subtitles. The opening video: the segment from 00:00 to 03:30 runs nginx and MySQL in containers without installing them and says they run the same on Windows and on Mac, without saying whose kernel it is. It’s useful to watch again after reading 1 and write down which kernel handles each program it shows."
+    },
+    "docker-userns": {
+      "para_que": "In English. For after the class: how to configure Docker so that the container’s root is another, unprivileged account on the machine, and what limitations it has. It’s what would change the answer in reading 3."
+    },
+    "microsoft-aislamiento": {
+      "para_que": "In English. The two isolation modes of Windows containers: process isolation, which shares the kernel as on Linux, and Hyper-V isolation, which puts each container in a lightweight virtual machine with its own kernel."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Another system inside? (10 min)",
+      "texto": "Fictional case. On the hardware store’s computer, with Windows, the Debian 13 virtual machine from class 3 is running. Marta’s nephew wants to install Docker in that virtual machine and run a price-label program in a container made from an Alpine Linux image. He says: “Another system runs inside, Alpine, so it’s as separate as a virtual machine. And so that it doesn’t fail, I’ll mount all of `/srv/ferreteria` for it.” Which kernel will handle the label program: Alpine’s, Debian’s or Windows’s? What could that program read and modify in `/srv/ferreteria`, where `sueldos.txt` is, which only Marta can read? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (6 min)"
+    },
+    "apertura": {
+      "titulo": "A container in a second (4 min)",
+      "para_que": "Watch the segment with English subtitles. Write down three things: what the presenter runs without having it installed and how long it takes to start, what they say separates a container from everything else and on which systems they say containers run the same. Also write down what the video doesn’t say: whose kernel handles those programs. The first check asks about this.\nText alternative, if you can’t watch the video: a person from Docker says a container is an isolated process that runs an application, and compares it with the apps on a phone, which don’t affect each other. With `docker run` they start nginx, a web server they don’t have installed, and in about a second they see its welcome page in the browser. Then they start the MySQL 8.3.0 database in a few seconds and say they could have another version in another container without conflicts. They put together a five-service voting application with Docker Compose and say the containers run the same even if part of the team uses Windows and another part Mac."
+    },
+    "lectura": {
+      "titulo": "Same kernel, other files (11 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which kernel answers (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What it sees and what it can use (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Views and caps (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The folder that gets mounted (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Root inside (6 min)"
+    },
+    "practica": {
+      "titulo": "The same task in three places (160 min)"
+    },
+    "error": {
+      "titulo": "The nephew’s explanation (18 min)",
+      "pista": "For each statement, first ask yourself which kernel answers and which account number the process runs with. Then look at what is used as evidence: whether it’s a command that shows what the kernel sees, a control group file or the way the folder was mounted."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}
