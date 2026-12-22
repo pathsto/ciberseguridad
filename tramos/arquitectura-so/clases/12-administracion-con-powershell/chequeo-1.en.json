@@ -1,0 +1,32 @@
+{
+  "original": "69a9b83f148b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. The function `Get-ConProceso` ends with `Select-Object -Property Id, ProcessName`. Someone types `Get-ConProceso -Name agenda | Where-Object WorkingSet64 -gt 1MB`. `agenda` is running and uses 47 MB. What comes out?",
+      "opciones": [
+        "The `agenda` row: `Where-Object` queries the process again and finds that it uses more than 1 MB",
+        "An error saying the `WorkingSet64` property doesn’t exist in the objects the function returned",
+        "Nothing, and no error: the objects that reach the filter no longer have `WorkingSet64`, and none passes"
+      ],
+      "explicacion": "Nothing, and with no warning. `Select-Object` returned new objects, with only `Id` and `ProcessName`. When `Where-Object` asks for `WorkingSet64`, the value is `$null`, and `$null` isn’t greater than 1 MB. The first option assumes the object is still connected to the process; what goes through the pipeline is what the previous step returned and nothing more. The second is what you’d want: by default, PowerShell doesn’t complain about a missing property. The way out is to add the property to the function or to filter before choosing columns."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Ana saved a function in `turnos.ps1`. She types `.\\turnos.ps1` and no message appears. Then she types the function’s name and PowerShell says it doesn’t recognize it. What happened?",
+      "opciones": [
+        "The script ran in its own scope: it created the function there, and it vanished with it. Dot sourcing is missing",
+        "The execution policy blocked the script without warning, and so the function never got to be created",
+        "The file has a typing mistake: if it were right, it would have shown the result of the function when it ran"
+      ],
+      "explicacion": "Dot sourcing was missing: `. .\\turnos.ps1`. A script runs in its own scope, and what it creates there, functions included, disappears when it ends. With the dot and a space in front, it runs in the session’s scope, and the function stays. The second option names something that exists, but a script blocked by the execution policy gives an error, not silence. The third confuses defining with calling: a file that only defines a function shows nothing, and that’s fine."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A colleague wants their function to “return the finished table” and ends it with `| Format-Table`. Someone else is going to use it to keep the processes over 100 MB. What would you recommend to the first one?",
+      "opciones": [
+        "Keep `Format-Table` and add memory among the columns, so the other person can filter by it",
+        "Remove `Format-Table`: let the function return objects, and let each person format at the end if they want",
+        "Change `Format-Table` to `Format-List`, which shows all the properties, so that none of them gets lost"
+      ],
+      "explicacion": "Remove it. `Format-Table` turns the objects into instructions for drawing a table: they look the same, but they can no longer be filtered or sorted. If the function returns objects, whoever wants to see them sees them, because the console formats them on its own, and whoever wants to filter, filters. The first option is the most likely mistake: that a column is visible doesn’t mean the property exists in what comes out. The third changes the drawing and leaves the same problem, because `Format-List` also produces formatting instructions."
+    }
+  }
+}

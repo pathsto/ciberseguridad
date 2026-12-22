@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una biblioteca, la función `Get-BibProceso` termina con `ForEach-Object { \"$($_.Id) $($_.ProcessName)\" }`, que arma un string con el PID y el nombre. En la pantalla se lee `4410 catalogo`. Alguien agrega `| Where-Object ProcessName -eq 'catalogo'` y no sale nada. ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "El operador: con strings se usa `-like 'catalogo'`, porque `-eq` sirve para comparar números",
+        "La función: que devuelva objetos con `Id` y `ProcessName`, en lugar de un string que los junta",
+        "El orden: poner `Where-Object` antes de llamar a la función, para que filtre cuando hay más datos"
+      ],
+      "correcta": 1,
+      "explicacion": "La función. Lo que sale es un string, `4410 catalogo`, y un string no tiene la propiedad `ProcessName`: el filtro compara contra `$null`. Es el problema de `Format-Table` con otra cara: se armó lo que se ve en la pantalla y se perdió la estructura. Con `Select-Object -Property Id, ProcessName`, el filtro funciona. La primera opción se equivoca con `-eq`, que compara strings sin problema. La tercera pone el filtro donde todavía no le llega nada; adentro de la función, antes de armar el string, sí andaría, pero cada uso nuevo obligaría a editarla."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un script de una librería avisa todas las noches «la caja quedó cerrada». Hace `$p = Get-Process -Name caja.exe -ErrorAction SilentlyContinue` y escribe el aviso si `$p` está vacío. Una mañana encuentran `caja` abierta desde el día anterior. ¿Por qué falló el control?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque `Get-Process` solo ve los programas abiertos por la misma cuenta, y a `caja` la abrió otra persona",
+        "Porque `SilentlyContinue` hace que `Get-Process` termine antes de recorrer todos los procesos",
+        "Porque ningún proceso se llama `caja.exe`, y el error que lo habría mostrado quedó oculto"
+      ],
+      "correcta": 2,
+      "explicacion": "Por el nombre. `ProcessName` no lleva `.exe`, así que la consulta no encuentra nada nunca, esté abierta o cerrada la caja. Eso da un error, pero `SilentlyContinue` lo oculta, y el script lee el vacío como «cerrada». La primera opción no corresponde: sin parámetros o por nombre, `Get-Process` trae los procesos de la computadora; lo que puede faltar son algunas propiedades. La segunda le atribuye a `SilentlyContinue` algo que no hace: solo deja de mostrar el mensaje. Un control así hay que probarlo también con la caja abierta: si dice «cerrada» en los dos casos, no controla nada."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una función tiene `try { Get-Process -Name agenda, turnos -ErrorAction Stop } catch { Write-Warning 'Hay un problema' }`. `agenda` está cerrada y `turnos` está corriendo. ¿Qué ve quien la llama?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo el aviso: con `Stop`, la falta de `agenda` corta la consulta entera, y `turnos` no se informa",
+        "El aviso y la fila de `turnos`: cada nombre se consulta por separado, y falla solo el que no está",
+        "La fila de `turnos`, sin aviso: alcanza con encontrar uno de los nombres para que no haya error"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo el aviso. `-ErrorAction Stop` convierte el error por `agenda` en terminating, y un terminating error corta la instrucción: lo de `turnos` se pierde, y el aviso ni siquiera dice cuál faltaba. En una prueba propia con PowerShell 7.7.1 pasó en los dos órdenes, con el ausente primero o segundo. La segunda opción describe lo que hace la función de la clase, que recorre los nombres con `foreach` y pone un `try` para cada uno. La tercera se equivoca: cada nombre exacto que falta da su propio error. `Stop` sirve para atender la falla, pero hay que decidir cuánto trabajo se corta con ella."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un estudio contable, un informe diario hecho en una sesión común dice: «`sincro`: 1 proceso, igual que ayer». Hoy, la columna de la ruta está vacía; ayer decía `C:\\Estudio\\sincro.exe`. Decí qué se puede afirmar y qué no, proponé dos explicaciones distintas para la celda vacía, elegí una prueba que las separe y anotá qué resultado te haría cambiar de idea.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Puedo afirmar que, cuando se hizo el informe, había un proceso llamado `sincro` y que esa sesión no obtuvo su ruta. No puedo afirmar que sea el mismo programa de ayer: la cantidad y el nombre coinciden, pero ninguno de los dos dice de qué archivo salió. Una explicación es que hoy lo lanzó otra cuenta, por ejemplo una tarea del sistema, y la sesión común no puede consultar su archivo. Otra es que el informe se hizo de otra manera, por ejemplo desde una PowerShell de 32 bits, que no ve la ruta de un proceso de 64. Para separarlas repetiría la consulta dos veces: en una sesión elevada de 64 bits y en una común de 64 bits. Si la común de 64 bits ya muestra la ruta, el problema era la versión de 32. Si solo la muestra la elevada, el proceso es de otra cuenta, y falta averiguar quién lo lanza ahora. En los dos casos compararía la ruta con `C:\\Estudio\\sincro.exe`. Me haría cambiar de idea que la ruta fuera otra: entonces dejaría de ser un problema de permisos y habría que averiguar de dónde salió ese archivo. No cerraría el proceso antes de saberlo.",
+      "explicacion": "Una respuesta completa separa lo observado (un proceso, un nombre, una celda vacía) de lo que se supone (que es el de siempre, o que es malicioso). Las dos explicaciones tienen que producir la misma celda vacía, y la prueba, dar un resultado distinto para cada una: «volver a mirar» sin cambiar la sesión no separa nada. También vale como explicación un proceso que terminó mientras se armaba el informe; en ese caso, la prueba es ver si el PID sigue en el listado. El error más probable es quedarse con «1, igual que ayer», porque es lo único que el informe compara."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una computadora con Windows corre una máquina virtual con Debian, y adentro de ella, el programa `copias`. En el Windows de afuera, `Get-Process -Name copias` da error en una sesión elevada. Adentro, `ps` lo muestra corriendo. ¿Cómo se explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falta permiso: `copias` es de una cuenta de Debian, y Windows necesita esa contraseña para mostrarlo",
+        "Son dos kernels: el de Debian lleva sus propios procesos, y Windows ve solo el programa de la máquina virtual",
+        "Uno de los dos miente: un proceso usa la CPU de la computadora, así que tiene que estar en los dos listados"
+      ],
+      "correcta": 1,
+      "explicacion": "Son dos sistemas con dos kernels, o núcleos, como en la clase 10. El kernel de Debian crea y administra `copias`; para Windows, todo eso es un solo programa, el de virtualización, con su memoria y sus hilos. `Get-Process` le pregunta a Windows, y Windows contesta bien. La primera opción aplica el tema de hoy donde no va: no es una celda que la sesión no pueda ver, es un proceso que ese kernel no tiene. La tercera olvida que cada kernel tiene su lista. Antes de culpar a los permisos, conviene preguntarse a qué sistema se le está preguntando."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un control de una farmacia corre `Get-Process -Name stock*` cada mañana y avisa si no sale ninguna fila. Hoy sale una: `stock-ayuda`, el manual en pantalla. El programa `stock`, que tenía que estar abierto, no está. ¿Qué cambio arregla el control?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrlo en una sesión elevada, para que también muestre los procesos que ahora no se ven",
+        "Agregar `-ErrorAction Stop`, para que la falta de `stock` se convierta en un error y dé aviso",
+        "Pedir el nombre exacto, `stock`, y tratar su error como el aviso de que el programa no está"
+      ],
+      "correcta": 2,
+      "explicacion": "Pedir el nombre exacto. El patrón `stock*` contesta «¿hay algo que empiece así?», y la respuesta es sí, por el manual. La pregunta de la farmacia es otra: «¿está `stock`?». Con el nombre exacto, la ausencia da un error que se puede atender. La primera opción busca un problema de permisos, pero el listado no oculta nada: `stock` está cerrado. La segunda no cambia nada mientras quede el `*`: un patrón que coincide con algo no da error, y uno que no coincide con nada tampoco. El wildcard es cómodo para explorar; para controlar un programa, conviene nombrarlo."
+    }
+  ]
+}
