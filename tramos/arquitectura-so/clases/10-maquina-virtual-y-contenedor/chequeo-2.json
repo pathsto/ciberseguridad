@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa corre como root dentro de un contenedor de Docker, con la configuración de siempre, en una máquina virtual con Debian 13. Cuando el programa pide abrir un archivo, ¿con qué cuenta lo identifica el núcleo de la máquina virtual?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con una cuenta sin privilegios que Docker crea para cada contenedor: ser root adentro no vale nada afuera",
+        "Con la cuenta número 0, la misma de root en la máquina virtual: el núcleo es uno solo y compara números",
+        "Con ninguna: el núcleo no revisa permisos para los procesos de un contenedor, porque Docker ya los aisló"
+      ],
+      "correcta": 1,
+      "explicacion": "Con la cuenta número 0. El núcleo que atiende al contenedor es el de la máquina virtual, el mismo para todos sus procesos, y para decidir mira los números de cuenta del proceso, como viste en la clase 9. Root dentro del contenedor es el número 0, y para ese núcleo el 0 es root. En `docker top`, el `sleep` del contenedor aparecía como `root` visto desde la máquina. Docker puede reasignar los números con un espacio de nombres de cuentas (*user namespace*), y entonces el 0 de adentro sería otro número afuera, pero hay que configurarlo: no viene así. Y el núcleo revisa permisos para todos los procesos; un espacio de nombres cambia lo que el proceso ve, no lo que el núcleo le controla. En el próximo bloque vas a ver qué puede hacer ese root con una carpeta de la máquina."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "En la clase 3, `nproc` dentro de la máquina virtual mostraba las CPU virtuales asignadas. En el contenedor con `--cpus 1`, `nproc` mostró 16, igual que afuera. ¿Por qué la diferencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque `nproc` lee un archivo de la imagen, que guarda la cantidad de CPU de la computadora donde se armó la imagen",
+        "Porque `--cpus 1` no hace nada en una computadora de 16 CPU: los topes solo se aplican cuando la máquina está ocupada",
+        "Porque al contenedor lo atiende el núcleo de la computadora, que ve las 16 CPU; el tope de una CPU es una cuenta aparte"
+      ],
+      "correcta": 2,
+      "explicacion": "En la máquina virtual contesta su propio núcleo, que arrancó sobre el hardware que simula el hipervisor: solo ve las CPU virtuales y la memoria que le asignaste. En el contenedor contesta el núcleo de la computadora, que ve todo el hardware: las 16 CPU y los 15 394 MB. El tope no esconde nada: el núcleo lleva la cuenta de cuánta CPU usa el grupo de control del contenedor y lo frena cuando pasa los 100 000 µs de cada período. Por eso el tope se lee en `cpu.max` y no en `nproc`. La imagen no guarda cuántas CPU tiene la computadora, y el tope de `--cpus` sí se aplica: no es una prioridad para cuando hay competencia, como `--cpu-shares`, sino un máximo de tiempo de CPU por período."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En la misma computadora de 16 CPU, el sobrino corre un contenedor con `--cpus 0.5`. ¿Qué muestran adentro `cat /sys/fs/cgroup/cpu.max` y `nproc`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`50000 100000` y 16: puede usar 50 000 µs de CPU por período de 100 000 µs, y `nproc` sigue contando las de la computadora",
+        "`50000 100000` y 1: puede usar media CPU por período, y `nproc` redondea hacia arriba lo que el contenedor tiene asignado",
+        "`100000 200000` y 16: Docker alarga el período al doble para que el contenedor use media CPU sin cambiar la cuota"
+      ],
+      "correcta": 0,
+      "explicacion": "`50000 100000` y 16. Docker deja el período en 100 000 µs y cambia la cuota: media CPU son 50 000 µs de CPU por período, $\\frac{50\\,000}{100\\,000} = 0{,}5$. En la prueba propia, `--cpus 0.5` dio exactamente `50000 100000`, y `nproc` siguió mostrando 16, porque cuenta las CPU que el proceso puede usar según el núcleo, y la cuota no se las saca: le limita el tiempo. La segunda opción tiene bien el `cpu.max`, pero supone que el tope cambia lo que ve `nproc`, como en la máquina virtual. La tercera daría la misma proporción, pero no es lo que hace Docker: según su documentación, `--cpus` equivale a dejar el período en 100 000 y cambiar la cuota."
+    }
+  ]
+}

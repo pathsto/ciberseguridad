@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una empresa alquila un servidor para correr los sistemas de dos clientes que compiten entre sí. Cada uno va a tener sus programas y sus datos. Si un programa de un cliente tuviera una falla que le permitiera atacar lo que tiene debajo, ¿qué conviene usar para separar a los dos clientes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un contenedor por cliente, cada uno con su imagen: si las imágenes son distintas, ningún archivo ni proceso queda compartido",
+        "Una máquina virtual por cliente: los contenedores de un servidor comparten su núcleo, y una falla de él los toca a todos",
+        "Da lo mismo: un contenedor y una máquina virtual separan igual, la diferencia está solo en cuánto tardan en arrancar"
+      ],
+      "correcta": 1,
+      "explicacion": "Una máquina virtual por cliente. Los contenedores de un servidor comparten su núcleo, y es ese núcleo el que los separa: si un programa logra aprovechar una falla del núcleo, lo que queda del otro lado son todos los demás contenedores y el servidor. Cada máquina virtual tiene su propio núcleo, y la separa el límite de hardware que crea el hipervisor, que es la separación más fuerte. La tabla de Microsoft usa este mismo ejemplo, aplicaciones de empresas que compiten en el mismo servidor, para decir cuándo hace falta una frontera de seguridad fuerte. Las imágenes distintas cambian los archivos, no el núcleo. Nada impide usar contenedores dentro de cada máquina virtual: es lo que suele pasar en los servidores en la nube."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una máquina virtual con 4 CPU asignadas, alguien corre un contenedor con `--cpuset-cpus 0,1`. ¿Qué muestran adentro `nproc` y `cat /sys/fs/cgroup/cpu.max`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`nproc` da 2 y `cpu.max` dice `max 100000`: solo puede correr en las CPU 0 y 1, pero no tiene cuota de tiempo",
+        "`nproc` da 4 y `cpu.max` dice `200000 100000`: `--cpuset-cpus` es otra forma de escribir `--cpus 2`, con la misma cuota",
+        "`nproc` da 4 y `cpu.max` dice `max 100000`: el contenedor ve las CPU de la máquina virtual y ninguna opción cambia eso"
+      ],
+      "correcta": 0,
+      "explicacion": "`nproc` da 2 y `cpu.max`, `max 100000`. `--cpuset-cpus` no limita tiempo: dice en qué CPU puede correr el proceso. `nproc` cuenta las CPU que el proceso tiene disponibles, así que cuenta 2. En `cpu.max`, `max` es el valor por defecto: sin cuota, puede usar todo el tiempo de esas dos CPU. En la prueba propia, en una computadora de 16 CPU, `--cpuset-cpus 0,1` dio `2` y `max 100000`, y `--cpuset-cpus 0` dio `1`. Con `--cpus 2` pasaría lo contrario: `cpu.max` diría `200000 100000` y `nproc` seguiría mostrando todas. La tercera opción generaliza lo que vale para la cuota: hay una opción que sí cambia lo que cuenta `nproc`."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En la máquina virtual, `/srv/ferreteria` es `drwxr-x--x 1000 1003`, `precios` es `drwxr-xr-x 1000 1003` y `precios/lista.txt` es `-rw-r--r-- 1000 1003`. Un contenedor corre con `--user 1002:1002 -v /srv/ferreteria:/datos`. ¿Qué pasa con `ls /datos` y con `cat /datos/precios/lista.txt`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos funcionan: `/datos` es la carpeta de montaje del contenedor, y adentro del contenedor los permisos de la máquina no cuentan",
+        "Los dos fallan: el 1002 no es una cuenta de la imagen, así que el núcleo no tiene con qué comparar y niega el acceso",
+        "`ls` da «Permission denied» y `cat` muestra la lista: 1002 usa la clase de las demás, `--x` en la carpeta y `r--` en el archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "`ls` falla y `cat` funciona. `/datos` es `/srv/ferreteria`, con sus permisos, y el núcleo aplica la regla de la clase 9 al número 1002: no es la dueña (1000) ni está en el grupo 1003, así que le toca la clase de las demás. En `/srv/ferreteria`, `--x`: no puede leer la lista de nombres, pero sí pasar si conoce el nombre. En `precios`, `r-x`, y en `lista.txt`, `r--`. En la prueba propia: `ls: can't open '/datos': Permission denied` y, a continuación, `martillo 9800`. Montar una carpeta no la convierte en otra: los permisos son los de su inodo. Y el núcleo no necesita un nombre: compara números."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una computadora con Windows 11 corren dos máquinas virtuales de VirtualBox. En la primera, con Debian 13, corren un contenedor de Alpine y uno hecho con una imagen de Ubuntu. En la segunda, con Ubuntu, corre un contenedor de Debian 13. ¿Cuántos núcleos están corriendo en la computadora, y cuál atiende las llamadas al sistema de cada contenedor? ¿Qué mostraría `uname -r` en cada contenedor y qué mostraría `/etc/os-release`? Decí qué salida te haría cambiar de idea.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Corren tres núcleos: el de Windows, en la computadora; el de Debian, de la serie 6.12, en la primera máquina virtual, y el de Ubuntu, en la segunda. Los contenedores no traen núcleo. El de Alpine y el de la imagen de Ubuntu corren en la primera máquina virtual: los atiende el núcleo de Debian, y `uname -r` mostraría en los dos lo mismo que en esa máquina virtual. El contenedor de Debian 13 corre en la segunda: lo atiende el núcleo de Ubuntu, y `uname -r` mostraría el de esa máquina virtual, no uno de la serie 6.12. `/etc/os-release` mostraría en cada contenedor el sistema de su imagen: Alpine, Ubuntu y Debian 13. Me haría cambiar de idea que `uname -r` dentro de un contenedor diera algo distinto de lo que da la máquina virtual donde corre, o que el contenedor de Debian mostrara un núcleo 6.12 en la máquina virtual de Ubuntu.",
+      "explicacion": "La regla es la misma en todos los casos: un contenedor usa el núcleo de la máquina donde corre, y la imagen solo pone los archivos de la parte del sistema que corre en modo usuario. Lo que confunde es que el nombre de la imagen y el de la máquina virtual se cruzan: el contenedor que dice Ubuntu lo atiende Debian, y el que dice Debian lo atiende Ubuntu. El de Windows no atiende a ningún contenedor: un contenedor de Linux necesita un núcleo Linux. Una respuesta que cuente cinco núcleos, uno por cada sistema que aparece, está contando imágenes como si fueran máquinas virtuales."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un programa corre como root en un contenedor y no puede guardar su informe. `strace` adentro muestra `openat(AT_FDCWD, \"/datos/informe.txt\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 EROFS (Read-only file system)`. ¿Qué arreglo corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Revisar cómo se montó `/datos`: si tiene `:ro`, montar con escritura solo la carpeta del informe, o guardarlo en otra",
+        "Darle escritura a la carpeta en la máquina, con `chmod o+w`: el programa no es la dueña, y le falta la `w` de las demás cuentas",
+        "Correr el contenedor con `--privileged`, que le da al programa todas las capacidades de root, para que pueda pasar el control"
+      ],
+      "correcta": 0,
+      "explicacion": "Revisar el montaje. `EROFS` no es `EACCES`: no falta un permiso, el sistema de archivos está montado en solo lectura, y ahí no escribe nadie. Como viste en la clase 7, el errno dice qué controló el núcleo y dónde se cortó. Un `chmod` no cambia un montaje, y además el programa corre como root, que ya saltea los permisos de lectura y escritura con `CAP_DAC_OVERRIDE`. `--privileged` tampoco cambia el montaje, y le daría al contenedor casi el mismo acceso a la máquina que un proceso de afuera: el arreglo más grande posible. Si el programa tiene que escribir, se le monta con escritura la carpeta del informe y nada más."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Dentro de un contenedor, `sh` es el PID 1. Lanza `sleep 100` en segundo plano y termina enseguida. ¿Qué pasa con `sleep`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue: queda huérfano y lo adopta el PID 1 de la máquina virtual, como cualquier proceso cuyo padre terminó",
+        "Lo termina el núcleo: cuando termina el PID 1 de un espacio de procesos, mueren todos los procesos de ese espacio",
+        "Sigue, ahora como PID 1 del contenedor: el núcleo le pasa el número al proceso más viejo que quedó en el espacio"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo termina el núcleo. Según pid_namespaces(7), si el PID 1 de un espacio de procesos termina, el núcleo les manda `SIGKILL` a todos los demás procesos de ese espacio. Por eso el contenedor termina cuando termina su proceso principal. En la prueba propia, `docker run --rm alpine:3.22 sh -c 'sleep 100 & echo lanzado; exit 0'` terminó en 0,19 segundos, y no quedó ningún `sleep 100` en la máquina. La primera opción aplica la regla de la clase 6, que vale para un huérfano cuyo padre no es el PID 1 de su espacio: dentro de un contenedor, el que adopta es el PID 1 del contenedor, y si el que terminó es él, no queda nadie. El número 1 no se pasa a otro proceso."
+    }
+  ]
+}

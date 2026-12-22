@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un servidor con Debian 13, alguien corre un contenedor hecho con una imagen de Fedora. ¿Qué núcleo atiende las llamadas al sistema del programa que corre en el contenedor?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de Fedora: la imagen trae el sistema completo, y cada contenedor arranca el núcleo que viene en su imagen",
+        "Uno chico que Docker arranca para cada contenedor, igual para todas las imágenes, con lo justo para un programa",
+        "El de Debian 13, el del servidor: el contenedor es un proceso más y solo trae los archivos de Fedora, sin núcleo"
+      ],
+      "correcta": 2,
+      "explicacion": "El de Debian 13. Un contenedor no arranca ningún sistema: es un proceso del servidor, con los archivos de su imagen y una vista aparte del resto. Sus llamadas al sistema las atiende el único núcleo que corre ahí, el del servidor. Lo que viene de Fedora son los programas, las bibliotecas y archivos como `/etc/os-release`: la parte del sistema que corre en modo usuario. En la prueba de la lectura, un contenedor de Debian 13 en una computadora con Ubuntu mostró con `uname -r` el núcleo de Ubuntu, `7.0.0-48-generic`, y no uno de la serie 6.12, que es la que trae Debian 13. El error más probable es la primera opción: suponer que, si la imagen dice Fedora, adentro está todo Fedora, como en una máquina virtual. Docker no arranca un núcleo por contenedor: por eso un contenedor arranca en alrededor de un segundo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "En el video de apertura, el presentador corre nginx sin tenerlo instalado en su computadora, y la página de bienvenida aparece en alrededor de un segundo. Con lo que leíste, ¿qué explica las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "La imagen trae nginx con sus archivos, y no hay que arrancar ningún sistema: nginx es un proceso del núcleo que ya corría",
+        "Docker baja una máquina virtual chica con nginx adentro y la arranca enseguida, porque el sistema que trae es muy liviano",
+        "Con el primer `docker run`, nginx queda instalado en la computadora, y las veces siguientes Docker solo tiene que lanzarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "La imagen trae nginx y todo lo que necesita, así que no hace falta instalarlo en la computadora: el contenedor ve los archivos de la imagen. Y arranca enseguida porque no hay ningún sistema que arrancar: el núcleo ya estaba corriendo y nginx es un proceso más, con su vista aparte. Una máquina virtual, por chica que sea, tiene que arrancar su sistema con su núcleo, como viste en la clase 3. Y nada queda instalado en la computadora: lo que el contenedor escribe queda en el contenedor, y al borrarlo no cambia nada afuera. En el video, el presentador dice que no tiene nginx instalado y que todo corre en el entorno del contenedor; lo que no dice es de quién es el núcleo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En el video se dice que los contenedores corren igual aunque una parte del equipo use Windows y otra macOS. Una compañera con macOS corre la imagen de Debian 13 con Docker Desktop y escribe `uname -r` en el contenedor. ¿Qué núcleo le contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de macOS, el de su computadora: los contenedores comparten el núcleo de la máquina, cualquiera sea su sistema",
+        "El de la máquina virtual con Linux que administra Docker Desktop: un contenedor de Linux necesita un núcleo Linux",
+        "Uno de la serie 6.12, el de Debian 13: en macOS, Docker no puede compartir el núcleo y arranca el que trae la imagen"
+      ],
+      "correcta": 1,
+      "explicacion": "El de la máquina virtual con Linux de Docker Desktop. Un contenedor de Linux hace llamadas al sistema de Linux, así que necesita un núcleo Linux que las atienda; el de macOS no lo es. Por eso Docker Desktop, en macOS y en Windows, corre los contenedores de Linux dentro de una pequeña máquina virtual con Linux, y ese es el núcleo que comparten. «Corren igual» quiere decir que el programa ve los mismos archivos de la imagen en todos lados, no que lo atienda el mismo núcleo. La primera opción aplica bien la regla, «el núcleo de la máquina», pero a la máquina equivocada. La tercera supone que una imagen trae un núcleo: no lo trae."
+    }
+  ]
+}

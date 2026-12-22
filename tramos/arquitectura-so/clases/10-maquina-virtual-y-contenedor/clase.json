@@ -1,0 +1,184 @@
+{
+  "id": "arquitectura-so/10",
+  "titulo": "Una máquina virtual y un contenedor: qué núcleo usa cada uno",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar que una máquina virtual arranca su propio núcleo y comprobarlo con `uname -r`, en la máquina virtual con Debian de la clase 3 de este tramo.",
+    "Explicar que una llamada al sistema la atiende el núcleo, como en la clase 7, y reconocer procesos por su PID y su padre, como en las clases 4 y 6.",
+    "Predecir qué puede hacer una cuenta con un archivo según su número, su grupo y los permisos de cada carpeta del camino, con el árbol `/srv/ferreteria` de la clase 9."
+  ],
+  "entender": [
+    "Qué parte de un sistema operativo trae un contenedor y cuál usa de la máquina donde corre, y por qué una máquina virtual es otra cosa: su propio núcleo sobre hardware simulado.",
+    "Qué cambian los espacios de nombres y los grupos de control, y qué puede hacer un contenedor con una carpeta de la máquina según la cuenta con la que corre y cómo se monta."
+  ],
+  "construir": {
+    "que": "En la máquina virtual propia, Docker instalado desde los paquetes de Debian, un dibujo en capas de la computadora, la máquina virtual y dos contenedores con el núcleo y los archivos de sistema de cada uno, y una tabla de qué puede hacer un contenedor sobre `/srv/ferreteria` según la cuenta y el montaje, predicha antes y comprobada después.",
+    "comprobar": "Antes de cada comando, anotá qué esperás. Si tu dibujo le pone a un contenedor un núcleo distinto del de la máquina virtual donde corre, o tu tabla dice que root del contenedor no puede leer `sueldos.txt`, hay un error: buscá qué salida de `uname -r` o de `cat` lo contradice antes de seguir."
+  },
+  "objetivos": [
+    "Identificar qué núcleo y qué archivos de sistema usa un programa en la computadora, en una máquina virtual y en un contenedor, y comprobarlo con `uname -r` y `/etc/os-release`.",
+    "Explicar qué cambian los espacios de nombres y qué limitan los grupos de control, y reconocerlo en `ps`, `/proc/<pid>/ns` y `/sys/fs/cgroup`.",
+    "Predecir qué puede leer o modificar un contenedor en una carpeta montada según el número de cuenta con el que corre, y distinguir un `EACCES` de un `EROFS`.",
+    "Elegir cómo correr un contenedor con lo mínimo (qué montar, con qué cuenta, en solo lectura) y decidir cuándo hace falta una máquina virtual aparte."
+  ],
+  "requiere": [
+    "arquitectura-so/09"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "contenedores",
+      "grupo": "base",
+      "para_que": "En inglés. «What a container is» y «Containers versus virtual machines»: qué recibe un contenedor, qué núcleo usa, qué separa a los contenedores y a las máquinas virtuales, y por qué Docker Desktop corre los contenedores de Linux en una máquina virtual con Linux."
+    },
+    {
+      "ref": "microsoft-contenedores-vm",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla de «Containers vs. virtual machines», sobre todo las filas «Isolation», «Operating system» y «Guest compatibility»: un contenedor corre la parte del sistema que funciona en modo usuario; una máquina virtual, un sistema completo con su núcleo."
+    },
+    {
+      "ref": "docker-engine",
+      "grupo": "base",
+      "para_que": "En inglés. Las páginas de la documentación de Docker Engine que usa la clase: espacios de nombres, grupos de control y riesgos de Docker («Docker Engine security»), las opciones de `docker run` y las capacidades que deja por defecto («Running containers»), montajes y solo lectura («Bind mounts»), topes («Resource constraints»), el grupo `docker` («Linux post-installation steps») y `docker container stop`."
+    },
+    {
+      "ref": "paginas-man-contenedores",
+      "grupo": "base",
+      "para_que": "En inglés. namespaces(7) y pid_namespaces(7) para los espacios de nombres y el PID 1; uname(2) y os-release(5) para las dos preguntas de la lectura 1; nproc(1) y proc_meminfo(5) para lo que muestran `nproc` y `free`; capabilities(7) para `CAP_DAC_OVERRIDE`, y open(2) para `EACCES` y `EROFS`."
+    },
+    {
+      "ref": "cgroup-v2",
+      "grupo": "base",
+      "para_que": "En inglés. Qué significan `cpu.max` y `memory.max` («CPU Interface Files» y «Memory Interface Files») y qué hace el núcleo cuando un grupo llega a su tope de memoria."
+    },
+    {
+      "ref": "debian-13-novedades",
+      "grupo": "base",
+      "para_que": "En inglés. §2.2.10, «Desktops and well known packages»: la tabla que dice que Debian 13 trae los núcleos de la serie 6.12, con la que se distingue el núcleo de Debian del de la máquina donde corre un contenedor."
+    },
+    {
+      "ref": "docker-debian",
+      "grupo": "base",
+      "para_que": "En inglés. El paquete `docker.io` de Debian 13, el que instala la práctica en la máquina virtual."
+    },
+    {
+      "ref": "bash-manual",
+      "grupo": "base",
+      "para_que": "En inglés. La sección «EXIT STATUS»: por qué un proceso que terminó por `SIGKILL` deja el código 137."
+    },
+    {
+      "ref": "apertura-docker",
+      "grupo": "base",
+      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 00:00 a 03:30 corre nginx y MySQL en contenedores sin instalarlos y dice que corren igual en Windows y en Mac, sin decir de quién es el núcleo. Sirve para volver a verlo después de la lectura 1 y anotar qué núcleo atiende cada programa que muestra."
+    },
+    {
+      "ref": "docker-userns",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Para después de la clase: cómo se configura Docker para que root del contenedor sea otra cuenta, sin privilegios, en la máquina, y qué limitaciones tiene. Es lo que cambiaría la respuesta de la lectura 3."
+    },
+    {
+      "ref": "microsoft-aislamiento",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los dos modos de aislamiento de los contenedores de Windows: el de procesos, que comparte el núcleo como en Linux, y el de Hyper-V, que pone cada contenedor en una máquina virtual liviana con su propio núcleo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Otro sistema adentro? (10 min)",
+      "texto": "Caso ficticio. En la computadora de la ferretería, con Windows, corre la máquina virtual con Debian 13 de la clase 3. El sobrino de Marta quiere instalar Docker en esa máquina virtual y correr un programa de etiquetas de precios en un contenedor hecho con una imagen de Alpine Linux. Dice: «Adentro corre otro sistema, Alpine, así que queda tan separado como una máquina virtual. Y para que no falle, le monto `/srv/ferreteria` entero». ¿Qué núcleo va a atender al programa de etiquetas: el de Alpine, el de Debian o el de Windows? ¿Qué podría leer y modificar ese programa de `/srv/ferreteria`, donde está `sueldos.txt`, que solo puede leer Marta? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (6 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-docker",
+      "desde": "00:00",
+      "hasta": "03:30",
+      "para_que": "Mirá el tramo con subtítulos en inglés. Anotá tres cosas: qué corre el presentador sin tenerlo instalado y cuánto tarda en arrancar, qué dice que separa a un contenedor de lo demás y en qué sistemas dice que los contenedores corren igual. Anotá también lo que el video no dice: de quién es el núcleo que atiende a esos programas. El primer chequeo pregunta por esto.\nAlternativa en texto, si no podés ver el video: una persona de Docker dice que un contenedor es un proceso aislado que corre una aplicación, y lo compara con las aplicaciones de un celular, que no se afectan entre sí. Con `docker run` levanta nginx, un servidor web que no tiene instalado, y en alrededor de un segundo ve su página de bienvenida en el navegador. Después levanta la base de datos MySQL 8.3.0 en unos segundos y dice que podría tener otra versión en otro contenedor sin conflictos. Arma una aplicación de votación de cinco servicios con Docker Compose y dice que los contenedores corren igual aunque una parte del equipo use Windows y otra Mac.",
+      "titulo": "Un contenedor en un segundo (4 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Mismo núcleo, otros archivos (11 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué núcleo contesta (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que ve y lo que puede usar (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Vistas y topes (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "La carpeta que se monta (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Root adentro (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "La misma tarea en tres lugares (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate primero qué núcleo contesta y con qué número de cuenta corre el proceso. Después fijate qué se usa como evidencia: si es un comando que muestra lo que ve el núcleo, un archivo del grupo de control o la forma en que se montó la carpeta.",
+      "titulo": "La explicación del sobrino (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}

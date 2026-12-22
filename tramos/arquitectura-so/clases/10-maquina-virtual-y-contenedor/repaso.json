@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `/srv/ferreteria/precios` es `drwxr-xr-x marta ferreteria`. Adentro, `ofertas.txt` es `-rw-rw-rw- marta ferreteria`. Lucía no es del grupo `ferreteria`. ¿Puede cambiar el contenido de `ofertas.txt`? ¿Puede borrarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puede las dos cosas: el archivo les da `rw-` a las demás cuentas, y quien puede modificar un archivo también puede borrarlo",
+        "No puede ninguna: a las demás les toca `r-x` en la carpeta, y sin `w` ahí no se puede tocar nada de lo que hay adentro",
+        "Puede cambiar el contenido, con la `w` del archivo, pero no borrarlo: borrar cambia la lista de `precios`, sin `w` para ella"
+      ],
+      "correcta": 2,
+      "explicacion": "Puede cambiar el contenido, pero no borrarlo. Escribir cambia los bytes del archivo, y eso lo decide el archivo: a Lucía le toca la clase de las demás, `rw-`. Borrar quita una entrada de la lista de `precios`, y eso lo decide la carpeta: a Lucía le toca `r-x`, sin `w`, así que `unlinkat` daría `EACCES`. La primera opción es el error de pensar que borrar es una forma de escribir el archivo. La segunda confunde la `w` de la carpeta con un permiso para todo lo que tiene adentro: para abrir `ofertas.txt` alcanza con la `x` de cada carpeta del camino, que Lucía tiene. Hoy vas a ver que, dentro de un contenedor, el núcleo aplica estas mismas reglas a los archivos de la máquina que se le prestan."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa llama a `openat` para abrir un archivo. ¿Quién busca el archivo y decide si se puede abrir?",
+      "tipo": "opcion",
+      "opciones": [
+        "El núcleo, en modo núcleo: el programa le pasa el pedido con una llamada al sistema y espera un descriptor o un error",
+        "La biblioteca de C, dentro del mismo programa: lee el disco por su cuenta y le avisa al núcleo qué archivo quedó abierto",
+        "El programa mismo, si corre como root: los programas de root leen el disco directamente, sin pasar por el núcleo"
+      ],
+      "correcta": 0,
+      "explicacion": "El núcleo. Como viste en la clase 7, un programa en modo usuario no puede leer el disco ni saltar al código del núcleo: hace una llamada al sistema, la CPU pasa a modo núcleo y el núcleo resuelve la ruta, mira los permisos y devuelve un descriptor o un error, como `ENOENT` o `EACCES`. La biblioteca de C solo prepara la llamada. Y root también hace llamadas al sistema: la diferencia es que el núcleo le saltea algunos controles, no que el programa toque el disco. Hoy vas a usar esto para saber qué núcleo atiende a un programa que corre en un contenedor."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una máquina con Debian, `ps -o pid,ppid,args -p 4120` muestra que el proceso `servidor` tiene el PPID 1. ¿Qué se puede concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `servidor` es el primer proceso de la máquina: el PPID es el número de orden en que se lanzó cada proceso",
+        "Que lo lanzó el proceso 1, o que su padre terminó y lo adoptó el 1; con ese dato solo, no se sabe cuál de las dos",
+        "Que `servidor` quedó huérfano y el núcleo lo va a terminar enseguida, porque un proceso no puede seguir sin su padre"
+      ],
+      "correcta": 1,
+      "explicacion": "Que su padre es ahora el proceso 1, `systemd` en Debian. Puede ser que el 1 lo haya lanzado, como hace con los servicios, o que el padre original haya terminado y el 1 lo haya adoptado, como viste en la clase 6: ningún sistema termina a los hijos cuando termina el padre. Para distinguirlo harían falta otros datos, como el registro del servicio. El PPID es el PID del padre, no un número de orden: el primer proceso es el que tiene PID 1. Hoy vas a ver un proceso con PID 1 que no es `systemd`."
+    }
+  ]
+}

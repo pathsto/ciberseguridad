@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En el caso de las etiquetas, con la propuesta 1 (`-v /srv/ferreteria:/datos`, el programa como root), ¿puede el programa leer `/datos/sueldos.txt`, que es `-rw------- 1000 1003`, y agregarle una línea a `/datos/stock.txt`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No puede ninguna de las dos: root del contenedor no es la dueña, 1000, ni está en el grupo 1003, así que le toca `---`",
+        "Puede las dos: el núcleo lo ve como la cuenta 0, y Docker le deja `CAP_DAC_OVERRIDE`, que saltea esos controles",
+        "Puede agregar la línea, porque `stock.txt` da `w` al grupo, pero no leer `sueldos.txt`, que solo es de la dueña"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede las dos. La carpeta montada es la misma de la máquina virtual, y la atiende el mismo núcleo. Para ese núcleo el programa es la cuenta 0, y con `CAP_DAC_OVERRIDE`, que Docker deja por defecto, no pasa por los permisos de lectura y escritura, igual que root en la clase 9. En la prueba propia, un contenedor de Alpine con la carpeta montada así mostró el contenido de `sueldos.txt` y agregó una línea a `stock.txt`. La primera opción aplica la regla de una sola clase, que es la de las cuentas comunes; root no pasa por ella. La tercera mezcla las dos cosas: si se aplicara la regla, el 0 tampoco sería del grupo 1003. Lo que lo decide es con qué número corre el programa y qué capacidades tiene, no qué dice el `/etc/passwd` del contenedor."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Con la propuesta 2 (`--user 1001:1001 -v /srv/ferreteria/precios:/datos:ro`), ¿qué puede hacer el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer `lista.txt` con la `r` de las demás cuentas; no puede escribirla, y `sueldos.txt` no está en su árbol",
+        "Nada: 1001 no es una cuenta del contenedor, así que el núcleo no sabe qué clase de permisos aplicarle y niega todo",
+        "Leer `lista.txt` y también `../sueldos.txt`, porque `/datos/..` lleva a `/srv/ferreteria` de la máquina virtual"
+      ],
+      "correcta": 0,
+      "explicacion": "Leer `lista.txt` y nada más. El 1001 no es la dueña, 1000, ni está en el grupo 1003 (con `--user 1001:1001` solo tiene el grupo 1001), así que le toca la clase de las demás: en `precios`, `r-x`, y en `lista.txt`, `r--`. Para escribir faltan dos cosas: la `w` de esa clase y que el montaje no sea de solo lectura. En la prueba propia, el intento de escribir dio «Permission denied»; root, con `:ro`, recibió «Read-only file system». `sueldos.txt` no está montado: `/datos/..` lleva a la raíz del contenedor, que tiene los archivos de la imagen, no a `/srv/ferreteria`. En la prueba, `ls /datos/..` mostró `bin`, `etc`, `usr` y las demás carpetas de Alpine. Y el núcleo no necesita un nombre para el 1001: compara números."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Con la propuesta 3, Tomás queda en el grupo `docker`. ¿Qué puede hacer, además de reiniciar el contenedor de etiquetas, y qué le propondrías a Marta en su lugar? Contestá con el comando que lo mostraría y con lo que esa prueba no demuestra.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Puede darle cualquier orden a Docker, y Docker corre como root. Por ejemplo, `docker run --rm -v /srv/ferreteria:/datos alpine:3.22 cat /datos/sueldos.txt` le muestra los sueldos, y montando `/` podría leer o cambiar cualquier archivo de la máquina virtual: es casi lo mismo que darle `sudo` para todo. En la prueba propia, un contenedor con la carpeta montada leyó `sueldos.txt` sin ningún permiso de la cuenta. En su lugar propondría la propuesta 2 sin el grupo `docker`: que reinicie Marta, o que root le dé a Tomás permiso para un solo comando, por ejemplo con una regla de `sudo` que solo permita `docker restart etiquetas`. Lo que la prueba no demuestra: que Tomás vaya a abusar, ni que la regla de `sudo` esté bien escrita; eso se comprueba aparte, intentando otro comando con su cuenta.",
+      "explicacion": "La documentación de Docker lo dice con todas las letras: el grupo `docker` da privilegios de nivel root, porque quien controla Docker puede montar cualquier carpeta de la máquina en un contenedor que corre como root. Sumar a alguien a ese grupo no es darle permiso para un contenedor: es darle la máquina. La respuesta tiene que nombrar algo concreto que Tomás podría leer o cambiar y cómo se mostraría, y proponer algo más chico. La regla de `sudo` para un solo comando es una de varias salidas posibles; lo que importa es que el permiso alcance para reiniciar y no para crear contenedores nuevos con cualquier montaje."
+    }
+  ]
+}

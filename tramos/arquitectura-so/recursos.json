@@ -38,9 +38,9 @@
       "titulo": "What is a container? (2026)",
       "autor": "Docker",
       "url": "https://docs.docker.com/learn/content/what-is-a-container/",
-      "licencia": "sin-licencia-abierta",
+      "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "En «Containers versus virtual machines», distinguí qué se comparte y qué se aísla con contenedores y con virtualización en máquinas virtuales.",
+      "por_que": "Guía de Docker para principiantes. En «What a container is», las tres cosas que recibe un contenedor (sus archivos, su vista del sistema y sus topes); en «Containers versus virtual machines», qué se comparte y qué se aísla con contenedores y con máquinas virtuales, y por qué Docker Desktop corre los contenedores de Linux en una máquina virtual con Linux. La documentación de Docker tiene licencia Apache 2.0, que no es una de las de la tabla de este repo: solo se enlaza.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -368,7 +368,7 @@
       "url": "https://manpages.debian.org/trixie/bash/bash.1.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "La página de manual de Bash, la misma que muestra `man bash` en la máquina virtual: en «Special Parameters», qué vale $$, y en «Shell Variables», qué vale PPID. La página no declara una licencia para el texto: solo se enlaza.",
+      "por_que": "La página de manual de Bash, la misma que muestra `man bash` en la máquina virtual: en «Special Parameters», qué vale $$; en «Shell Variables», qué vale PPID, y en «EXIT STATUS», qué código deja un comando que terminó por una señal. La página no declara una licencia para el texto: solo se enlaza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -661,6 +661,109 @@
       "licencia": "varias (solo enlace)",
       "idioma": "en",
       "por_que": "Las páginas de los comandos de la clase: chmod con números y con letras, chown, id con y sin cuenta, stat con %A, %a, %U y %G, install con -o, -g y -m, namei -l, runuser y adduser con --disabled-password y --comment, en la versión de Debian 13 (manpages.debian.org/trixie/adduser/adduser.8.en.html). Solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "apertura-docker",
+      "titulo": "What is a container? | Docker Concepts (2024)",
+      "autor": "Docker",
+      "url": "https://www.youtube.com/watch?v=W1kWqFkiu7k",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "subtitulos": [
+        "en"
+      ],
+      "por_que": "Video de tres minutos y medio en el que una persona de Docker presenta un contenedor como un proceso aislado, lo compara con las aplicaciones de un celular y muestra en pantalla nginx y MySQL corriendo sin estar instalados, y una aplicación de cinco servicios con Docker Compose. No dice de quién es el núcleo que atiende a esos programas. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. La pista de subtítulos en inglés (Estados Unidos) la subió el canal y no es automática; no tiene pista en castellano que no sea automática.",
+      "tipo": "video",
+      "embebible": true,
+      "revisado": null
+    },
+    {
+      "id": "microsoft-contenedores-vm",
+      "titulo": "Containers vs. virtual machines (2025)",
+      "autor": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Una tabla que compara máquinas virtuales y contenedores en aislamiento, sistema operativo, compatibilidad, actualizaciones, almacenamiento y red. Dice que un contenedor corre la parte del sistema que funciona en modo usuario sobre el núcleo del anfitrión y una máquina virtual un sistema completo con su núcleo, y cuándo hace falta la frontera más fuerte. El texto está en el repositorio público MicrosoftDocs/Virtualization-Documentation, con licencia CC BY 4.0: se puede adaptar con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-engine",
+      "titulo": "Documentación de Docker Engine: Docker Engine security, Running containers, Bind mounts, Resource constraints, Linux post-installation steps y docker container stop",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/engine/security/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de referencia de Docker Engine: qué espacios de nombres y grupos de control crea para cada contenedor y por qué solo las cuentas de confianza deberían controlarlo; las opciones de docker run (--user, --group-add) y las capacidades que deja por defecto, entre ellas DAC_OVERRIDE; cómo se monta una carpeta y en solo lectura; qué fijan --memory, --cpus y --cpuset-cpus; el aviso de que el grupo docker da privilegios de nivel root, y qué señales manda docker stop y cuánto espera. Licencia Apache 2.0: solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-contenedores",
+      "titulo": "Páginas de manual de Linux: namespaces(7), pid_namespaces(7), uname(2), os-release(5), nproc(1), proc_meminfo(5), capabilities(7) y open(2)",
+      "autor": "Proyecto Linux man-pages y GNU coreutils; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual sobre lo que hace el núcleo con un contenedor: las clases de espacios de nombres y el directorio /proc/pid/ns; el PID 1 de un espacio de procesos, qué señales recibe y qué pasa cuando termina; qué devuelve uname y qué identifica /etc/os-release; qué cuenta nproc y qué informa /proc/meminfo; qué saltea CAP_DAC_OVERRIDE, y cuándo open devuelve EACCES o EROFS. Las licencias son las de cada página: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cgroup-v2",
+      "titulo": "Control Group v2",
+      "autor": "Tejun Heo y colaboradores; documentación del núcleo Linux",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "licencia": "GPL-2.0 (documentación del núcleo; solo enlace)",
+      "idioma": "en",
+      "por_que": "La documentación oficial de los grupos de control de Linux, versión 2. Las secciones «CPU Interface Files» y «Memory Interface Files» explican el formato de cpu.max (cuota y período) y de memory.max (tope de memoria) y qué hace el núcleo cuando un grupo llega a su tope. La documentación del núcleo se distribuye con la GPL 2: solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-13-novedades",
+      "titulo": "Notas de publicación de Debian 13 (trixie), capítulo 2, «What's new in Debian 13»",
+      "autor": "Equipo de documentación de Debian",
+      "url": "https://www.debian.org/releases/trixie/release-notes/whats-new.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las novedades de Debian 13. En §2.2.10, «Desktops and well known packages», una tabla con las versiones de los paquetes más conocidos en Debian 12 y en Debian 13, entre ellas la del núcleo Linux: la serie 6.12. Las notas de publicación tienen licencia GPL 2: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-debian",
+      "titulo": "Paquete docker.io en Debian 13 (trixie)",
+      "autor": "Proyecto Debian",
+      "url": "https://packages.debian.org/trixie/docker.io",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "La página del paquete docker.io de Debian 13: la versión de Docker que instala apt en la máquina virtual (26.1.5 cuando se armó la clase) y sus dependencias. Docker Engine es software libre con licencia Apache 2.0; la página del paquete no declara una licencia para su texto, así que solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-userns",
+      "titulo": "Isolate containers with a user namespace",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/engine/security/userns-remap/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Cómo se configura el demonio de Docker para que las cuentas de un contenedor, root incluido, sean otras cuentas sin privilegios en la máquina (userns-remap), qué hace falta configurar y qué limitaciones tiene. Licencia Apache 2.0: solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "microsoft-aislamiento",
+      "titulo": "Isolation modes",
+      "autor": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/hyperv-container",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Los dos modos de aislamiento de los contenedores de Windows: el de procesos, en el que los contenedores comparten el núcleo del anfitrión, como en Linux, y el de Hyper-V, en el que cada contenedor corre en una máquina virtual muy liviana con su propio núcleo. El texto está en el repositorio público MicrosoftDocs/Virtualization-Documentation, con licencia CC BY 4.0: se puede adaptar con atribución.",
       "tipo": "documento",
       "revisado": null
     }
