@@ -1,0 +1,28 @@
+{
+  "original": "1294404ce692",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A sewing workshop keeps in a spreadsheet of its own the orders that customers write on its page. An agent reads that spreadsheet. What do you have to find out to know whether outside text reaches it?",
+      "opciones": [
+        "Who can open the spreadsheet.",
+        "Who wrote what is in it.",
+        "Which computer it is stored on."
+      ],
+      "explicacion": "Who wrote what is in it. The customers wrote the orders: it is outside text, even though the spreadsheet belongs to the workshop. Who can open it tells you who reads, not who wrote. Nor does the place where it is stored."
+    },
+    "c1-2": {
+      "enunciado": "Three fictional cases from a delivery agency that uses an agent. Which one is indirect prompt injection?",
+      "opciones": [
+        "A visitor writes to the chat to get a discount they are not entitled to.",
+        "An employee words a calculation badly and the agent answers something else.",
+        "A supplier's quote carries a line that changes what the agent reports to the employee."
+      ],
+      "explicacion": "A supplier's quote carries a line that changes what the agent reports to the employee. The line arrives inside a document the agent reads in order to work, and the employee may not have seen it. In the first case the text is written by whoever uses the chat: it is direct. The second is a badly made request by someone who can give it the task."
+    },
+    "c1-3": {
+      "enunciado": "Someone who did class 7 proposes: “Let's separate the task and the email into two parts, as in a parameterized query, and that's it”. Which part of the idea is useful, and why is it not enough?",
+      "respuesta_modelo": "Marking which part is the task and which part is the email can help the model obey less. It is not enough because the model receives both in a single sequence of text and nothing forces it to respect the mark. In the database, the value cannot become an instruction.",
+      "explicacion": "Marking which part is the task and which part is the email can help the model obey less. It is not enough because the model receives both in a single sequence of text and nothing forces it to respect the mark. In the database, the value cannot become an instruction. The most likely mistake is to trust the comparison because the names are alike. SQL injection is corrected in the program; here you also have to limit what the agent can do."
+    }
+  }
+}

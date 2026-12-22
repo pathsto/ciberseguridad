@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Para copiar las fichas de un club hacen falta la llave del armario y que no haya nadie en la secretaría. No consta quién tiene copias de la llave. Se controló que la secretaría nunca queda sola. Alguien propone gastar la semana en averiguar lo de las llaves. ¿Qué le contestás, y cuándo cambiarías de idea?",
+      "respuesta_modelo": "Que hoy no cambia el resultado: hacen falta las dos cosas a la vez y una está frenada. Lo averiguaría primero si la secretaría empezara a quedar sola.",
+      "explicacion": "Que hoy no cambia el resultado: hacen falta las dos cosas a la vez y una está frenada. Lo averiguaría primero si la secretaría empezara a quedar sola. El error más probable es correr detrás del dato que falta porque falta. Antes hay que mirar si ese dato decide algo."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el buscador de una juguetería, lo que alguien escribe se pega adentro del pedido a la base de datos, y una palabra podría terminar cambiando qué se busca. Un empleado propone una lista de palabras prohibidas. ¿Qué harías en su lugar y por qué?",
+      "respuesta_modelo": "Que el programa fije el pedido y entregue lo escrito aparte, como un valor. Así la palabra ocupa el lugar de un dato y no decide qué operación se hace. La lista deja pasar lo que nadie previó y puede frenar búsquedas normales.",
+      "explicacion": "Que el programa fije el pedido y entregue lo escrito aparte, como un valor. Así la palabra ocupa el lugar de un dato y no decide qué operación se hace. La lista deja pasar lo que nadie previó y puede frenar búsquedas normales. Eso es una consulta parametrizada. El error más probable es ponerse a reconocer palabras raras, cuando lo que importa es quién fija el trabajo."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un camping, cualquiera deja un comentario en la página, sin cuenta. El programa lo guarda en una lista propia. Después, otro programa muestra esa lista en la pantalla del encargado. Un compañero dice: «Ese dato ya es nuestro, sale de nuestra lista». ¿Qué le corregís?",
+      "respuesta_modelo": "La lista es del camping, pero el comentario lo escribió alguien sin cuenta. Guardarlo no cambia quién lo escribió. Cuando llega a la pantalla del encargado hay que tratarlo como un texto de afuera.",
+      "explicacion": "La lista es del camping, pero el comentario lo escribió alguien sin cuenta. Guardarlo no cambia quién lo escribió. Cuando llega a la pantalla del encargado hay que tratarlo como un texto de afuera. El error más probable es mirar solo el último flujo. Hay que seguir el dato hacia atrás, hasta la persona que lo escribió."
+    }
+  ]
+}

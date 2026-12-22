@@ -1,0 +1,28 @@
+{
+  "original": "b8cd838a92f7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A gym says its agent can only write to the front desk. Which of these records supports that best?",
+      "opciones": [
+        "The agent's instructions tell it to write only to the front desk.",
+        "In fifty tests, the agent always wrote to the front desk.",
+        "In one test another recipient was requested, and the program rejected it."
+      ],
+      "explicacion": "In one test another recipient was requested, and the program rejected it. There you see something that stops the action even if the model requests it. The instructions are a request. The fifty tests say what it did those times, not what it can do. That is the most tempting option because the number is large."
+    },
+    "c3-2": {
+      "enunciado": "Go back to the El Rebote court. Which tool did you remove, which did you narrow and what did you answer the manager? What remains?",
+      "respuesta_modelo": "I remove d and e: the task does not use them. d changes bookings and e is a way out. I narrow b: it should show only the time and free or taken. I leave a and c. I tell the manager that the fixed recipient does not protect the schedule: whoever writes the message is whoever gets the reply. What remains is that the agent may answer with a wrong time; the manager sees it when writing down the booking.",
+      "explicacion": "I remove d and e: the task does not use them. d changes bookings and e is a way out. I narrow b: it should show only the time and free or taken. I leave a and c. I tell the manager that the fixed recipient does not protect the schedule: whoever writes the message is whoever gets the reply. What remains is that the agent may answer with a wrong time; the manager sees it when writing down the booking. With the full schedule, a brings outside text, b gives private data and c is the way out: all three are there. The most likely mistake is to accept c because the program sets the recipient. That control works against a third party, not against whoever wrote."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At an accounting firm, the agent needs to read emails from anyone, see the client's file and reply. They decide that a person will approve each reply. What does that person have to see before approving?",
+      "opciones": [
+        "The exact email that is going out and who receives it.",
+        "A summary of the email, written by the agent.",
+        "The list of emails the agent had doubts about."
+      ],
+      "explicacion": "The exact email that is going out and who receives it. The summary and the list of doubts are written by the same agent that may have been deceived: they may leave out just what matters. Seeing the exact text does not guarantee that someone notices either, especially if they approve many a day."
+    }
+  }
+}

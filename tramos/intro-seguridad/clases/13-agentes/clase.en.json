@@ -1,0 +1,97 @@
+{
+  "original": "559af810a90a",
+  "titulo": "Agents as a new attack surface: indirect prompt injection and the lethal trifecta",
+  "objetivos": [
+    "Mark on a diagram where text written by someone else reaches an agent, even when it comes from a list of your own",
+    "Check whether an agent has outside text, private data and a way out, and tell that harm apart from changing something",
+    "Choose which permission to remove, narrow, fix or pause, and say how it is checked and what is left uncovered"
+  ],
+  "saber_antes": [
+    "Follow a piece of data through a flow diagram (class 10), tell who logged in apart from what they are allowed to do (classes 5 and 7) and read an AND and an OR (class 12)."
+  ],
+  "entender": [
+    "Why a language model can take as an order a text it only had to read, and why asking it not to is not a control.",
+    "Why it is better to limit what the agent can do than to trust it to recognize the trap."
+  ],
+  "construir": {
+    "que": "The review of La Hornalla's Assistant: its diagram with the entries for outside text, the table of conditions and a table of permissions with the test of one control.",
+    "comprobar": "Compare the ways out with the reference: there have to be three, and the menu is one of them. If you got only one, look for which places the agent can write to and who sees them. If you also marked the summary, review record A6."
+  },
+  "bibliografia": {
+    "trifecta-willison": {
+      "para_que": "The text that gave the lethal trifecta its name. Look for the three conditions and note which ways out it names that are not an email."
+    },
+    "inyeccion-owasp": {
+      "para_que": "“Indirect Prompt Injection” and points 4, 7 and 8 of the measures. Tell apart which ones lower the likelihood and which limit the harm."
+    },
+    "agencia-owasp": {
+      "para_que": "“Prevention and Mitigation Strategies”. Removing tools, narrowing them and controlling outside the model come from there."
+    },
+    "inyeccion-ncsc": {
+      "para_que": "Read why the solution to SQL injection cannot be copied here."
+    },
+    "web-llm-portswigger": {
+      "para_que": "Sections “How LLM APIs work”, “Mapping LLM API attack surface” and “Defending against LLM attacks”. It is the reading before route A."
+    },
+    "laboratorio-llm-portswigger": {
+      "para_que": "The lab for route A. It is done only on its own site and its solution is on the same page: open it afterwards."
+    },
+    "regla-dos-meta": {
+      "para_que": "Compare its three properties with the ones in the class: the third joins communicating and changing something. Read “Limitations” too."
+    },
+    "patrones-agentes": {
+      "para_que": "Section 3.1. Choose one of the six designs and think about whether it would suit La Hornalla's Assistant."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A helper that reads everything · 6 min",
+      "texto": "Fictional case. The La Hornalla takeaway added an automatic assistant. Every night it reads the day's orders and the reviews on the internet, writes a summary for the manager and updates the menu on the page. It can also send messages. Without looking anything up, write what is the worst that could happen if someone wrote something with bad intentions in an order, and what you would do to prevent it. Keep this first version."
+    },
+    "repaso": {
+      "titulo": "Three short questions · 6 min"
+    },
+    "lectura": {
+      "titulo": "Everything arrives as text · 10 min"
+    },
+    "chequeo-1": {
+      "titulo": "Who wrote it? · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "Three conditions together · 10 min"
+    },
+    "chequeo-2": {
+      "titulo": "Which way it gets out · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "Which permission goes · 10 min"
+    },
+    "chequeo-3": {
+      "titulo": "A request or a control · 6 min"
+    },
+    "mapa": {
+      "titulo": "Where outside text gets in · 30 min"
+    },
+    "condiciones": {
+      "titulo": "What each tool meets · 30 min"
+    },
+    "permisos": {
+      "titulo": "An assistant with fewer permissions · 35 min"
+    },
+    "laboratorio": {
+      "titulo": "A chat with too many permissions · 45 min"
+    },
+    "caso-nuevo": {
+      "titulo": "Ombú's two assistants · 35 min"
+    },
+    "error": {
+      "titulo": "The building's report · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your final review · 25 min"
+    }
+  }
+}

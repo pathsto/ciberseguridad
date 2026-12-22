@@ -1,0 +1,20 @@
+{
+  "original": "0b6be280ef61",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. To copy a club's member files, you need the cabinet key and nobody in the office. There is no record of who has copies of the key. It was checked that the office is never left empty. Someone proposes spending the week finding out about the keys. What do you answer, and when would you change your mind?",
+      "respuesta_modelo": "That today it does not change the result: both things are needed at once and one is stopped. I would find it out first if the office started being left empty.",
+      "explicacion": "That today it does not change the result: both things are needed at once and one is stopped. I would find it out first if the office started being left empty. The most likely mistake is to chase the missing fact because it is missing. First look at whether that fact decides anything."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a toy shop's search box, what someone types is pasted into the request to the database, and a word could end up changing what is searched for. An employee proposes a list of forbidden words. What would you do instead, and why?",
+      "respuesta_modelo": "Have the program fix the request and deliver what was typed separately, as a value. That way the word takes the place of a piece of data and does not decide which operation is carried out. The list lets through what nobody foresaw and may block normal searches.",
+      "explicacion": "Have the program fix the request and deliver what was typed separately, as a value. That way the word takes the place of a piece of data and does not decide which operation is carried out. The list lets through what nobody foresaw and may block normal searches. That is a parameterized query. The most likely mistake is to start recognizing odd words, when what matters is who fixes the work."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a campsite, anyone leaves a comment on the page, without an account. The program saves it in a list of its own. Later, another program shows that list on the manager's screen. A colleague says: “That data is ours now, it comes from our list”. What do you correct?",
+      "respuesta_modelo": "The list belongs to the campsite, but the comment was written by someone without an account. Saving it does not change who wrote it. When it reaches the manager's screen, it has to be treated as text from outside.",
+      "explicacion": "The list belongs to the campsite, but the comment was written by someone without an account. Saving it does not change who wrote it. When it reaches the manager's screen, it has to be treated as text from outside. The most likely mistake is to look only at the last flow. You have to follow the data backwards, to the person who wrote it."
+    }
+  }
+}
