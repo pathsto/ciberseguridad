@@ -1,5 +1,5 @@
 ---
-original: 0b9edcd0d86f
+original: e53c23a03a1f
 ---
 # Set up the server and record each change
 
@@ -170,7 +170,7 @@ server {
 
 ## Sample listings for the route without a virtual machine
 
-None of them is a machine’s output. A, B and C were put together from the index and the contents of Debian 13’s packages (December 2026), for an installation without a desktop and with the standard utilities. D, E and F, from the documentation and the source code of nginx and systemd. With security updates you’ll see later versions. They’re trimmed: only the lines each comparison adds (`>`) or removes (`<`), under the name of each picture. A picture that isn’t listed came out the same.
+None of them is a machine’s output. A, B and C were put together from the index and the contents of Debian 13’s packages (December 2026), for an installation without a desktop and with the standard utilities. D, E and F, from the documentation and the source code of nginx and systemd. With security updates you may see later versions. They’re trimmed: only the lines each comparison adds (`>`) or removes (`<`), under the name of each picture. A picture that isn’t listed came out the same.
 
 **Listing A.** `0-antes` against `1-curl`:
 

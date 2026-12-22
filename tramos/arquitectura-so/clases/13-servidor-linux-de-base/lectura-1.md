@@ -40,7 +40,7 @@ Después de cada cambio se saca otra foto y se comparan con `diff`. Las líneas 
 
 nginx es un servidor web: recibe pedidos y contesta con archivos. El sobrino, esta vez con foto, escribe un solo comando, `sudo apt install nginx`, y compara.
 
-**Listado de ejemplo**, armado con el contenido de los paquetes `nginx` y `nginx-common` 1.26.3-3+deb13u12 de Debian 13. No es la salida de una máquina: con las actualizaciones de seguridad vas a ver una versión posterior. Está recortado, sin los números de línea que escribe `diff`, y los hashes muestran solo los primeros doce caracteres.
+**Listado de ejemplo**, armado con el contenido de los paquetes `nginx` y `nginx-common` 1.26.3-3+deb13u12 de Debian 13. No es la salida de una máquina: con las actualizaciones de seguridad podés ver una versión posterior. Está recortado, sin los números de línea que escribe `diff`, y los hashes muestran solo los primeros doce caracteres.
 
 ```text
 paquetes.txt

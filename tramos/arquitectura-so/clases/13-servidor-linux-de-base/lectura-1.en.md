@@ -1,5 +1,5 @@
 ---
-original: 796d3124e308
+original: 955272e17c21
 ---
 # One command, several changes
 
@@ -43,7 +43,7 @@ After each change you take another picture and compare them with `diff`. Lines w
 
 nginx is a web server: it receives requests and answers with files. The nephew, this time with a picture, writes a single command, `sudo apt install nginx`, and compares.
 
-**Sample listing**, put together from the contents of Debian 13’s `nginx` and `nginx-common` packages, version 1.26.3-3+deb13u12. It isn’t a machine’s output: with security updates you’ll see a later version. It’s trimmed, without the line numbers `diff` writes, and the hashes show only their first twelve characters.
+**Sample listing**, put together from the contents of Debian 13’s `nginx` and `nginx-common` packages, version 1.26.3-3+deb13u12. It isn’t a machine’s output: with security updates you may see a later version. It’s trimmed, without the line numbers `diff` writes, and the hashes show only their first twelve characters.
 
 ```text
 paquetes.txt

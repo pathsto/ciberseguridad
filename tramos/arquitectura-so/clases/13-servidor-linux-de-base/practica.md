@@ -167,7 +167,7 @@ server {
 
 ## Listados de ejemplo para la vía sin máquina virtual
 
-Ninguno es la salida de una máquina. A, B y C se armaron con el índice y el contenido de los paquetes de Debian 13 (diciembre de 2026), para una instalación sin escritorio y con las utilidades estándar. D, E y F, con la documentación y el código fuente de nginx y de systemd. Con las actualizaciones de seguridad vas a ver versiones posteriores. Están recortados: solo las líneas que agrega (`>`) o saca (`<`) cada comparación, bajo el nombre de cada foto. Una foto que no figura dio igual.
+Ninguno es la salida de una máquina. A, B y C se armaron con el índice y el contenido de los paquetes de Debian 13 (diciembre de 2026), para una instalación sin escritorio y con las utilidades estándar. D, E y F, con la documentación y el código fuente de nginx y de systemd. Con las actualizaciones de seguridad podés ver versiones posteriores. Están recortados: solo las líneas que agrega (`>`) o saca (`<`) cada comparación, bajo el nombre de cada foto. Una foto que no figura dio igual.
 
 **Listado A.** `0-antes` contra `1-curl`:
 
