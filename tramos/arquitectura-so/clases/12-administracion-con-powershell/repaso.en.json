@@ -1,0 +1,32 @@
+{
+  "original": "9118c10008c8",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Every night a server runs `./estado.sh /srv/caja > informe.txt`, a Bash script that writes its error messages with `>&2`. Today `informe.txt` is empty and the exit code was 1. What can be said about `/srv/caja`?",
+      "opciones": [
+        "That it’s empty: the script went through it, found nothing to report and so the file was left with no lines",
+        "That nobody changed anything since yesterday: the report writes only what’s new, and the 1 counts the folder",
+        "Nothing yet: the code warns that something failed, and the reason went to stderr, which wasn’t saved in the file"
+      ],
+      "explicacion": "Nothing yet. As in class 11, a code other than 0 warns that something went wrong, and messages written with `>&2` go to stderr, which `>` doesn’t redirect: the reason went by on the screen and nobody saved it. The first option is the most tempting: it reads an empty file as “there’s nothing,” when it can also mean “I couldn’t look.” The second makes up a rule the script doesn’t have. The next step is to repeat it saving the errors, with `2> errores.txt`. Today you’ll find the same problem on Windows: several blanks that look the same and mean different things."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In `/srv/caja`, `drwxr-x---`, owned by marta and the group `caja`, Lucía and Beto look for a file. `stat /srv/caja/julio.txt` gives Lucía `Permission denied`, and Beto, who is in the group `caja`, `No such file or directory`. Who has evidence that `julio.txt` doesn’t exist?",
+      "opciones": [
+        "Beto: he could pass through the folder and the kernel looked up the name; it stopped Lucía before looking",
+        "Both: they’re two ways of saying the file isn’t there, depending on which account is asking about it",
+        "Neither: to know whether a file exists you have to be root, because the other accounts see only a part"
+      ],
+      "explicacion": "Beto. As in class 9, Beto gets `r-x` on the folder: the kernel let him through, looked up the name and didn’t find it (`ENOENT`). Lucía gets `---`: the kernel stopped her at the folder (`EACCES`) and never looked for `julio.txt`, so her error doesn’t say whether it exists. The second option merges two different answers from the kernel. The third exaggerates: you don’t need to be root, it’s enough to be able to pass through each folder on the path. Today the same question comes back with processes: is it not there, or can’t your session see it?"
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a Windows listing, `agenda.exe` appears in a single row, with 12 as the number of threads and a working set of 48,000 KiB. Someone writes down: “agenda uses 12 × 48,000 KiB.” What would you write down?",
+      "opciones": [
+        "That it’s 12 processes and the other 11 are missing: each one has its own row and its own memory",
+        "That it uses up to 48,000 KiB: memory belongs to the process, and its 12 threads share the same pages",
+        "That it uses 4,000 KiB per thread: the working set is split into equal parts among the 12"
+      ],
+      "explicacion": "Up to 48,000 KiB for the whole process. As in classes 5 and 6, threads share the address space: the working set is counted once, not per thread. And it’s “up to” because it includes pages the process may share with others. The first option confuses threads with processes: one row is one process. The third divides something that isn’t divided: all the threads use the same pages. Today you’ll write a function that reads that number, and it helps to know what it counts."
+    }
+  }
+}

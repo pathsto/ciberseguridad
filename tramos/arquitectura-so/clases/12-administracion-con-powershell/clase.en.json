@@ -1,0 +1,83 @@
+{
+  "original": "078b1f6021ca",
+  "titulo": "Administration with PowerShell: a function that tells “it isn’t there” from “I can’t see it”",
+  "objetivos": [
+    "Write a PowerShell function with a required parameter that accepts several names and returns objects, not strings or a table.",
+    "Predict what each step of a pipeline receives and what comes out when filtering by a property that is there, is missing or has already gone through `Format-Table`.",
+    "Tell apart an absent name, a pattern with no matches and a misspelled name, and make the function warn about each case.",
+    "Decide what can be stated about a process when its path can’t be seen or isn’t the expected one, and in which session the query should be repeated."
+  ],
+  "saber_antes": [
+    "Read a Windows process listing and say what the PID, the threads and the working set are, as in class 6 of this track.",
+    "Write a script that checks its arguments, sends errors to stderr and returns an exit code that tells the truth, as in class 11.",
+    "Tell a `Permission denied` from a `No such file or directory` and explain what each one proves, as in classes 9 and 11."
+  ],
+  "entender": [
+    "What goes through the pipeline in PowerShell, why a function has to return objects and what is lost by formatting them too early.",
+    "Why a process query can come back with no rows or with empty cells for different causes, and what it takes for the report to say which one it was."
+  ],
+  "construir": {
+    "que": "A PowerShell function, `Get-FerProceso`, that receives one or more process names, returns objects with PID, name, memory and path, and warns separately when a name isn’t there, when a pattern has no matches and when the path can’t be seen; with its outputs predicted from a sample Windows listing and a report for Marta.",
+    "comprobar": "Before opening the solution, write the output of each call with listing A. If your table says `copias.exe` brings back the two `copias` rows, or your report on listing C says “all normal” because there are two processes, there’s a mistake: find which property `-Name` compares and what the path column says before going on."
+  },
+  "bibliografia": {
+    "powershell": {
+      "para_que": "In English. Chapter 9, “Functions”: “Parameters,” “Advanced functions,” “Parameter validation” and “Error handling,” which the class’s function comes from; and chapter 5, why formatting goes at the end."
+    },
+    "powershell-referencia": {
+      "para_que": "In English. Get-Process (wildcards, units and what requires an elevated session), errors and `-ErrorAction`, a script’s scope, calculated properties, the execution policy and exit codes with `-File`."
+    },
+    "windows-procesos-api": {
+      "para_que": "In English. Two reference pages: that a process’s name includes neither `.exe` nor the path, and that some system processes can’t be opened."
+    },
+    "listados-windows": {
+      "para_que": "In English. From this entry, the page on the `start` command is used, with which the optional part of the practice opens a `ping` in another window."
+    },
+    "powershell-modulos": {
+      "para_que": "In English. Chapter 10 of the same book: how to turn `procesos.ps1` into a module, so you don’t have to load it with the dot every time."
+    },
+    "psscriptanalyzer": {
+      "para_que": "In English. A free analyzer that reads a PowerShell script and warns about questionable practices, like ShellCheck with Bash. To use once you can find those problems on your own."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Copias: 2 processes, all normal” (10 min)",
+      "texto": "Fictional case. On the hardware store’s counter computer, which runs Windows, the program `copias` backs up the business’s files. Marta wants a report every morning that tells her whether it’s running. Her nephew proposes a function that looks up processes by name and writes how many there are. On Monday the report says “copias: 2 processes, all normal.” On Tuesday it shows no rows. On Wednesday it shows two again, but the box that says which file one of them came from is empty. What does Marta know each day, and what doesn’t she? What different things could explain Tuesday? And Wednesday’s empty box? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (6 min)"
+    },
+    "lectura": {
+      "titulo": "From one line to a function (11 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What goes through the pipeline (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three ways to bring back nothing (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Blanks and errors (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What your session can’t see (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Paths and permissions (5 min)"
+    },
+    "practica": {
+      "titulo": "A function to query processes (165 min)"
+    },
+    "error": {
+      "titulo": "The nephew’s quick guide (18 min)",
+      "pista": "For each statement, separate the fact from the conclusion: the fact can be true and the conclusion not follow from it. Ask yourself exactly what each command receives and what else could produce the same thing you see on the screen."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}

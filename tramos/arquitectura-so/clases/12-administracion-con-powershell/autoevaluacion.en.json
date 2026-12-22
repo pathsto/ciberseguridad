@@ -1,0 +1,55 @@
+{
+  "original": "cd239690bb87",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a library, the function `Get-BibProceso` ends with `ForEach-Object { \"$($_.Id) $($_.ProcessName)\" }`, which builds a string with the PID and the name. The screen reads `4410 catalogo`. Someone adds `| Where-Object ProcessName -eq 'catalogo'` and nothing comes out. What would you change?",
+      "opciones": [
+        "The operator: with strings you use `-like 'catalogo'`, because `-eq` is for comparing numbers",
+        "The function: have it return objects with `Id` and `ProcessName`, instead of a string joining them",
+        "The order: put `Where-Object` before calling the function, so it filters when there’s more data"
+      ],
+      "explicacion": "The function. What comes out is a string, `4410 catalogo`, and a string doesn’t have the `ProcessName` property: the filter compares against `$null`. It’s the `Format-Table` problem in another guise: what’s seen on the screen was put together and the structure was lost. With `Select-Object -Property Id, ProcessName`, the filter works. The first option is wrong about `-eq`, which compares strings without trouble. The third puts the filter where nothing reaches it yet; inside the function, before building the string, it would work, but every new use would mean editing it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A bookstore’s script reports every night “the register was closed.” It does `$p = Get-Process -Name caja.exe -ErrorAction SilentlyContinue` and writes the notice if `$p` is empty. One morning they find `caja` open since the day before. Why did the check fail?",
+      "opciones": [
+        "Because `Get-Process` only sees programs opened by the same account, and someone else opened `caja`",
+        "Because `SilentlyContinue` makes `Get-Process` finish before going through all the processes",
+        "Because no process is called `caja.exe`, and the error that would have shown it was hidden"
+      ],
+      "explicacion": "Because of the name. `ProcessName` doesn’t carry `.exe`, so the query never finds anything, whether the register is open or closed. That gives an error, but `SilentlyContinue` hides it, and the script reads the blank as “closed.” The first option doesn’t apply: with no parameters or by name, `Get-Process` brings back the computer’s processes; what can be missing is some properties. The second credits `SilentlyContinue` with something it doesn’t do: it only stops showing the message. A check like this has to be tested with the register open too: if it says “closed” in both cases, it checks nothing."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A function has `try { Get-Process -Name agenda, turnos -ErrorAction Stop } catch { Write-Warning 'Hay un problema' }` (“There’s a problem”). `agenda` is closed and `turnos` is running. What does whoever calls it see?",
+      "opciones": [
+        "Only the warning: with `Stop`, `agenda` being missing cuts the whole query short, and `turnos` isn’t reported",
+        "The warning and the `turnos` row: each name is queried separately, and only the one that isn’t there fails",
+        "The `turnos` row, with no warning: finding one of the names is enough for there to be no error"
+      ],
+      "explicacion": "Only the warning. `-ErrorAction Stop` turns the error for `agenda` into a terminating one, and a terminating error cuts the statement short: what there was for `turnos` is lost, and the warning doesn’t even say which one was missing. In our own test with PowerShell 7.7.1 it happened in both orders, with the absent one first or second. The second option describes what the class’s function does, which goes through the names with `foreach` and puts a `try` around each one. The third is wrong: each exact name that’s missing gives its own error. `Stop` is useful for handling the failure, but you have to decide how much work gets cut off with it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At an accounting firm, a daily report made in a regular session says: “`sincro`: 1 process, same as yesterday.” Today, the path column is empty; yesterday it said `C:\\Estudio\\sincro.exe`. Say what can be stated and what can’t, propose two different explanations for the empty cell, choose a test that separates them and write down which result would make you change your mind.",
+      "respuesta_modelo": "I can state that, when the report was made, there was a process called `sincro` and that this session didn’t get its path. I can’t state that it’s the same program as yesterday: the count and the name match, but neither says which file it came from. One explanation is that today another account launched it, for example a system task, and the regular session can’t query its file. Another is that the report was made in a different way, for example from a 32-bit PowerShell, which doesn’t see the path of a 64-bit process. To separate them I’d repeat the query twice: in a 64-bit elevated session and in a 64-bit regular one. If the 64-bit regular one already shows the path, the problem was the 32-bit version. If only the elevated one shows it, the process belongs to another account, and it remains to find out who launches it now. In both cases I’d compare the path with `C:\\Estudio\\sincro.exe`. What would make me change my mind is the path being a different one: then it would stop being a permissions problem and I’d have to find out where that file came from. I wouldn’t close the process before knowing.",
+      "explicacion": "A complete answer separates what was observed (a process, a name, an empty cell) from what is assumed (that it’s the usual one, or that it’s malicious). The two explanations have to produce the same empty cell, and the test, give a different result for each: “looking again” without changing the session separates nothing. A process that ended while the report was being put together is also a valid explanation; in that case, the test is to see whether the PID is still in the listing. The most likely mistake is to settle for “1, same as yesterday,” because it’s the only thing the report compares."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A virtual machine with Debian runs on a computer with Windows, and inside it, the program `copias`. On the Windows outside, `Get-Process -Name copias` gives an error in an elevated session. Inside, `ps` shows it running. How is that explained?",
+      "opciones": [
+        "A permission is missing: `copias` belongs to a Debian account, and Windows needs that password to show it",
+        "There are two kernels: Debian’s keeps its own processes, and Windows sees only the virtual machine’s program",
+        "One of the two is lying: a process uses the computer’s CPU, so it has to be in both of the listings"
+      ],
+      "explicacion": "They’re two systems with two kernels, as in class 10. Debian’s kernel creates and manages `copias`; for Windows, all of that is a single program, the virtualization one, with its memory and its threads. `Get-Process` asks Windows, and Windows answers correctly. The first option applies today’s topic where it doesn’t belong: it isn’t a cell the session can’t see, it’s a process that kernel doesn’t have. The third forgets that each kernel has its own list. Before blaming permissions, it’s worth asking which system is being asked."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A pharmacy’s check runs `Get-Process -Name stock*` every morning and warns if no row comes out. Today one does: `stock-ayuda`, the on-screen manual. The program `stock`, which was supposed to be open, isn’t there. Which change fixes the check?",
+      "opciones": [
+        "Running it in an elevated session, so it also shows the processes that aren’t visible now",
+        "Adding `-ErrorAction Stop`, so that `stock` being missing becomes an error and gives a warning",
+        "Asking for the exact name, `stock`, and treating its error as the notice that it isn’t there"
+      ],
+      "explicacion": "Asking for the exact name. The pattern `stock*` answers “is there anything that starts like this?”, and the answer is yes, because of the manual. The pharmacy’s question is another one: “is `stock` there?” With the exact name, its absence gives an error that can be handled. The first option looks for a permissions problem, but the listing hides nothing: `stock` is closed. The second changes nothing while the `*` stays: a pattern that matches something gives no error, and one that matches nothing doesn’t either. The wildcard is handy for exploring; to check on a program, it’s best to name it."
+    }
+  }
+}

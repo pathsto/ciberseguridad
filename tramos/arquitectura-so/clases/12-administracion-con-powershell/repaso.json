@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Todas las noches un servidor corre `./estado.sh /srv/caja > informe.txt`, un script de Bash que escribe sus mensajes de error con `>&2`. Hoy `informe.txt` está vacío y el código de salida fue 1. ¿Qué se puede decir de `/srv/caja`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está vacía: el script la recorrió, no encontró nada para informar y por eso el archivo quedó sin líneas",
+        "Que nadie cambió nada desde ayer: el informe escribe solo las novedades, y el 1 cuenta la carpeta revisada",
+        "Nada todavía: el código avisa que algo falló, y el motivo fue a stderr, que no se guardó en el archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada todavía. Como en la clase 11, un código distinto de 0 avisa que algo salió mal, y los mensajes escritos con `>&2` van a stderr, la salida de errores, que `>` no redirige: el motivo pasó por la pantalla y nadie lo guardó. La primera opción es la más tentadora: lee un archivo vacío como «no hay nada», cuando también puede querer decir «no pude mirar». La segunda inventa una regla que el script no tiene. Lo próximo es repetirlo guardando los errores, con `2> errores.txt`. Hoy vas a encontrar el mismo problema en Windows: varios vacíos que se ven iguales y significan cosas distintas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En `/srv/caja`, `drwxr-x---`, de marta y el grupo `caja`, Lucía y Beto buscan un archivo. `stat /srv/caja/julio.txt` le da a Lucía `Permission denied`, y a Beto, que es del grupo `caja`, `No such file or directory`. ¿Quién tiene evidencia de que `julio.txt` no existe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Beto: pudo pasar por la carpeta y el kernel buscó el nombre; a Lucía la frenó antes de buscarlo",
+        "Los dos: son dos maneras de decir que el archivo no está, según la cuenta que lo pregunta",
+        "Ninguno: para saber si un archivo existe hay que ser root, porque las demás cuentas ven una parte"
+      ],
+      "correcta": 0,
+      "explicacion": "Beto. Como en la clase 9, a Beto le toca `r-x` en la carpeta: el kernel, el núcleo del sistema, lo dejó pasar, buscó el nombre y no lo encontró (`ENOENT`). A Lucía le toca `---`: el kernel la frenó en la carpeta (`EACCES`) y nunca buscó `julio.txt`, así que su error no dice si existe. La segunda opción junta dos respuestas distintas del kernel. La tercera exagera: no hace falta ser root, alcanza con poder pasar por cada carpeta del camino. Hoy la misma pregunta vuelve con procesos: ¿no está, o tu sesión no lo puede ver?"
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un listado de Windows, `agenda.exe` aparece en una sola fila, con 12 en la cantidad de hilos y 48 000 KiB de working set. Alguien anota: «agenda usa 12 × 48 000 KiB». ¿Qué anotarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que son 12 procesos y falta ver los otros 11: cada uno tiene su propia fila y su propia memoria",
+        "Que usa hasta 48 000 KiB: la memoria es del proceso, y sus 12 hilos comparten las mismas páginas",
+        "Que usa 4000 KiB por hilo: el working set se reparte en partes iguales entre los 12"
+      ],
+      "correcta": 1,
+      "explicacion": "Hasta 48 000 KiB para todo el proceso. Como en las clases 5 y 6, los hilos comparten el espacio de direcciones: el working set, el conjunto de trabajo, se cuenta una vez, no por hilo. Y es «hasta», porque incluye páginas que el proceso puede compartir con otros. La primera opción confunde hilos con procesos: una fila es un proceso. La tercera divide algo que no está dividido: todos los hilos usan las mismas páginas. Hoy vas a escribir una función que lee ese número, y conviene saber qué cuenta."
+    }
+  ]
+}
