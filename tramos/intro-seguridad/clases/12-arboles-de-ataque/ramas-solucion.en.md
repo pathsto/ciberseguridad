@@ -1,5 +1,5 @@
 ---
-original: f4edacb1e34e
+original: 17adf965e5b7
 ---
 # Reference: the tree
 
@@ -81,4 +81,4 @@ flowchart LR
 | You counted d, m and h as a single path | In the OR you choose one at a time. They are two paths that share h. |
 | You left out k or o because “that doesn't happen” | Whether a leaf holds or not is the next part. Here you note what it would take. |
 | You opened 1.1 and 1.2 as two branches of the root | It is equivalent: an OR inside another OR does not change the paths. Use the reference numbers to go on. |
-| You added another branch | It counts if it ends at the root. For example, a text sent in F1 that does something on the management screen, or reading F14 on the way. |
+| You added another branch | It counts if it ends at the root. For example, a text sent in F1 that does something on the management screen, reading F14 on the way, or the F12 messages going to another cell phone: question Q5 from class 10 is still open. |

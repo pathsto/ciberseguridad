@@ -78,4 +78,4 @@ flowchart LR
 | Contaste d, m y h como un solo camino | En el OR se elige una por vez. Son dos caminos que comparten h. |
 | Dejaste k u o afuera porque «eso no pasa» | Si una hoja se da o no se da es el próximo tramo. Acá se anota qué haría falta. |
 | Abriste 1.1 y 1.2 como dos ramas de la raíz | Es equivalente: un OR adentro de otro OR no cambia los caminos. Usá los números de la referencia para seguir. |
-| Agregaste otra rama | Vale si termina en la raíz. Por ejemplo, un texto enviado en F1 que haga algo en la pantalla de administración, o leer F14 en el camino. |
+| Agregaste otra rama | Vale si termina en la raíz. Por ejemplo, un texto enviado en F1 que haga algo en la pantalla de administración, leer F14 en el camino, o que los mensajes de F12 salgan hacia otro celular: la pregunta Q5 de la clase 10 sigue abierta. |
