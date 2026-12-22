@@ -1,0 +1,32 @@
+{
+  "original": "96f78299df3e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `/srv/web/actual` is a symbolic link to `/srv/web/v2`. Someone deletes the link with `rm /srv/web/actual`. What’s left?",
+      "opciones": [
+        "Neither the link nor the folder: deleting either of the two names deletes what’s behind it",
+        "The `v2` folder with everything inside: what was deleted is a name that only held a path",
+        "The `v2` folder, but empty: `rm` followed the link and deleted the files it found there"
+      ],
+      "explicacion": "`v2` is left complete. As in class 8, a symbolic link is a separate file whose content is a path: `rm` deletes that file and doesn’t follow the path. The first option confuses the link with what it points to. The third describes something `rm` doesn’t do with a symbolic link: it deletes the link itself. Today you’re going to turn a website on and off by creating and deleting a link, and it helps to know the original file is in no danger."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. `revisar.sh` ends with these two lines: `cmp antes.txt ahora.txt` and `echo \"revisión terminada\"`. `cmp` exits with 1 if the files differ. Every night, another program looks at `revisar.sh`’s exit status and sends a warning if it isn’t 0. The files have differed for a week and nobody got a warning. Why?",
+      "opciones": [
+        "Because the script exits with the status of the `echo`, which is 0: `cmp`’s 1 was lost when the next command ran",
+        "Because `cmp` only compares the size: if both files measure the same, it exits with 0 even if the text changes",
+        "Because a script without `exit` leaves no status at all, and the other program interprets that as a 0"
+      ],
+      "explicacion": "Because of the `echo`. As in class 11, a script that doesn’t call `exit` leaves the status of the last command it ran, and an `echo` that goes well leaves 0. `cmp`’s 1 had to be saved first, with `resultado=$?`, and returned with `exit \"$resultado\"`. The second option contradicts the statement: `cmp` compares the contents and already exited with 1. The third invents a case: every process that ends leaves a status. Today you’re going to compare listings with `diff`, which uses the same convention: 0 if they’re the same and 1 if not."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A report on Windows processes, made in an ordinary session, shows an empty path for the `agenda` program. Whoever reads it writes: “`agenda` doesn’t have a program file.” What would you correct?",
+      "opciones": [
+        "Nothing: if the session could see the process, it must also have been able to see all its data, and that item is missing",
+        "That `agenda` ended while the report was being made: an empty cell indicates a process that’s no longer there",
+        "That this session didn’t see the path: it has to be repeated with more permissions before claiming anything about the file"
+      ],
+      "explicacion": "That the session didn’t see it. It’s the idea from class 12: an empty cell can mean “there isn’t one” or “I couldn’t see it,” and an ordinary session can’t query all the data of other accounts’ processes. The first option assumes that seeing a process means seeing everything about it. The second is possible in some case, but the empty cell doesn’t indicate it: it’s another conclusion the evidence doesn’t support. Today the same question comes back with a server: when a comparison comes out empty, were there no changes, or can’t that comparison see them?"
+    }
+  }
+}

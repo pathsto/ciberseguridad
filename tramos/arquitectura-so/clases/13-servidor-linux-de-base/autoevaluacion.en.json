@@ -1,0 +1,55 @@
+{
+  "original": "00ec2f6be1b8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A club has a server with nginx that publishes `/srv/club/fixture`. One Saturday afternoon, the ports, the packages and the boot are the same as in the morning. In `etc-contenido.txt` the hash of `/etc/nginx/sites-available/club` changed, and no file in `/srv` changed. The administrator says: “same port, same data: the site publishes the same.” What do you answer?",
+      "opciones": [
+        "That they’re right: if the port is the same and the data didn’t change, the site can’t be publishing anything else",
+        "That you still have to see what that file says now and request a page: the published folder may have changed",
+        "That another folder is already being published: a different hash means the new configuration is in use"
+      ],
+      "explicacion": "You still have to look at the file and request a page. The hash says the contents changed, not what changed: it may be a comment or the `root` line, which would make it publish another folder through the same port. `puertos.txt` doesn’t see that difference. The first option takes two identical pictures as proof of everything else. The third goes too far the other way: the hash is of the file on disk, and without a `reload` what’s loaded is still the old one. Both tests are needed, one for what’s written and another for what’s loaded."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a library, a service called `catalogo` runs fine. The change log says: “Tuesday: `systemctl stop catalogo` to copy the data, and then `systemctl start catalogo`.” On Thursday there was a power cut and the service didn’t come back. In `arranque.txt`, `catalogo.service` isn’t listed in Monday’s picture or in Wednesday’s. Which explanation does the evidence support best?",
+      "opciones": [
+        "It already wasn’t enabled before Tuesday: someone started it by hand, and nobody did so on Thursday",
+        "Tuesday’s `stop` took it out of the boot, and the `start` that followed isn’t enough to put it back",
+        "The power cut damaged the configuration, and that’s why systemd left it out when the machine came on"
+      ],
+      "explicacion": "It already wasn’t enabled on Monday, before anyone touched it. `stop` and `start` change what’s running now and not what happens at boot, so Tuesday had nothing to do with it. The second option is the most tempting because the change log points to Tuesday, but Monday’s picture contradicts it. The third is possible in general, but there’s no evidence of damage, and it isn’t needed: a service that isn’t enabled, and that no other unit asks for, doesn’t start even if everything is healthy. The fix is `systemctl enable catalogo`, with its entry in the change log."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A Debian container with its own network runs on the virtual machine, with no published ports or mounted folders. Inside it, someone runs `apt install nginx`. You take the five pictures on the virtual machine, outside the container. What difference do you expect from the ones a minute earlier?",
+      "opciones": [
+        "The same as when installing it on the machine: there’s only one kernel, so the packages are shared",
+        "Only in `puertos.txt`: the files stay in the container, and port 80 is opened on the machine",
+        "None: the packages and `/etc` that changed are the container’s, and its ports aren’t the machine’s"
+      ],
+      "explicacion": "None. As in class 10, a container shares the kernel with the machine, but it has its own files and its own network. `dpkg-query`, `find` and `ss`, run outside, look at the virtual machine’s. The first option starts from a true fact, the shared kernel, and draws something from it that doesn’t follow. The second is right about the files and wrong about the network: even if nginx started inside, its port wouldn’t appear among the machine’s. To record that change you’d have to take the pictures inside the container."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. nginx runs as `www-data` and has `root /srv/escuela/avisos;`. `/srv/escuela` is `drwxr-x---`, owned by `dora` and the group `escuela`; `avisos` is `drwxr-xr-x` and `lunes.txt`, `-rw-r--r--`. The request for `/lunes.txt` gives 403. The aim is to publish `avisos` without the other accounts being able to list `/srv/escuela`. What’s the smallest change that’s enough?",
+      "opciones": [
+        "`chmod 751 /srv/escuela`: the other accounts can pass through to `avisos`, but not list the folder",
+        "`chmod 755 /srv/escuela`: to reach a file you have to be able to read each folder on the path",
+        "`chmod 666 /srv/escuela/avisos/lunes.txt`: it’s the file that gives 403, so the permission is missing there"
+      ],
+      "explicacion": "751. `www-data` gets the class of the others on `/srv/escuela`, `---`, and it’s cut off there: `EACCES`, which nginx reports as 403. With the `x` alone it can pass through to a name it already knows, and without the `r` nobody else can list the folder, which is what was asked for. 755 would also make the site work, but it allows listing: it doesn’t meet the second condition, and its reason is false, because passing takes the `x` and not the `r`. 666 changes a file that could already be read and lets anyone modify it. The change log gets the 750 from before. And it’s worth looking at what else is in that folder with open permissions: with the `x`, that can be reached too."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. On a workshop’s server, the change log ends like this: “Friday 18:00. I changed `root /srv/taller/fotos;` to `root /srv/taller/catalogo` in the site. `systemctl reload nginx` gave an error, but the page is seen, so I’m leaving it.” The service is enabled. On Sunday the machine reboots on its own because of an update. Predict what’s seen on Saturday and what’s seen on Monday, and explain why. Say which command you’d have run on Friday to find the problem, how the entry would look if written properly and what evidence would make you change your mind about Monday.",
+      "respuesta_modelo": "On Saturday the photos are seen, not the catalogue: the new line is missing its semicolon, nginx rejected the file at the `reload` and carried on with the configuration it had loaded. On Monday nothing is seen: at boot, nginx has no previous configuration, reads the broken file and doesn’t start. Being enabled isn’t enough: systemd tries and fails. On Friday I’d have run `sudo nginx -t`, which gives the file and the line. The entry: “Friday 18:00. To publish the catalogue, I changed the site’s `root` line. Before: `root /srv/taller/fotos;`. After: `root /srv/taller/catalogo;`. `nginx -t` and `reload` without errors; `curl -i` to a page of the catalogue gives 200. Undo with the previous line and `reload`.” I’d change my mind about Monday if `sudo nginx -t`, run on Saturday with that same file, gave no error: then the `reload` failed for another reason. Also if someone had corrected it before Sunday.",
+      "explicacion": "You have to separate the three states. Written: the file has been broken since Friday. Loaded: the previous configuration carries on for as long as the process lives. At boot: enabled, but with a file nginx doesn’t accept. The most common mistake is answering that the catalogue is seen on Monday, because “it picks up the changes on reboot”: it would if the file were valid. The other is trusting that it’s enabled: that says systemd will try to start it, not that it will be able to. The sign was there on Friday and was dismissed because the page was seen, which is exactly what nginx does when it rejects a change."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Two people look after the same server. Ana writes: “`chmod 640 /srv/cine/socios.txt`, so that not just anyone reads it.” Beto writes: “`socios.txt`: from 660 to 640, so the `cine` group doesn’t modify it; checked with `sudo -u beto`, who can no longer write.” Both are talking about the same change. What does comparing them show?",
+      "opciones": [
+        "That Ana’s is better: it has the exact command, and the value from before can be worked out from the command",
+        "That they’re equivalent: both lead to 640, and to repeat or undo a change it’s enough to know which value to reach",
+        "That Beto’s lets you undo it and shows that Ana’s reason isn’t met: the others already couldn’t read it"
+      ],
+      "explicacion": "Beto’s. It has the value from before, 660, and with that you know how to go back and also what changed: the group lost writing. The other accounts had `---` in 660 and have `---` in 640: for them nothing changed, so the reason Ana wrote isn’t the effect it had. The first option is right that the exact command is valuable, and Beto’s would benefit from it, but from a `chmod 640` you can’t work out what was there before. The second works for repeating, not for undoing. The previous value and the comparison are what separate the intention from what happened."
+    }
+  }
+}
