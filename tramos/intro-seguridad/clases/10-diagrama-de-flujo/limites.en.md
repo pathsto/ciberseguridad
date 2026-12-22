@@ -1,5 +1,5 @@
 ---
-original: 0da7eb146d18
+original: 7ff55d3f51bf
 ---
 **Help allowed:** None. Use your corrected drawing, with the reference codes, and the records.
 
@@ -9,7 +9,7 @@ original: 0da7eb146d18
 
 **Fictional case: La Hornalla.**
 
-**1. Place the boundaries (12 min).** Ask the two questions from the reading: does who controls the piece change? Does who is allowed to use it change? For now, treat the staff with an account as a single group. Draw one boundary per question in a dashed line and name it. For each one, write down which pieces it encloses and which record you are relying on.
+**1. Place the boundaries (12 min).** Ask the two questions from the reading: does who controls the piece change? Does who is allowed to use it change? For the data stores, use the rule from that same reading. Treat the staff with an account as a single group: that way everyone reaches the same reference for class 11. In the solution you will see which other option holds up. Draw one boundary per question in a dashed line and name it. For each one, write down which pieces it encloses and which record you are relying on.
 
 **2. Predict and count (10 min).** Before looking arrow by arrow, write down how many you think cross at least one boundary. Then fill in the four lists. Each flow goes in only one:
 

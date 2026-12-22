@@ -13,7 +13,7 @@ Entregá la versión final, para usarla en la clase 11:
 
 - El dibujo a mano, con 11 piezas, 18 flujos y los límites L1 y L2. Si no podés adjuntarlo, alcanza con las tablas.
 - La tabla de flujos con sus datos y la tabla de cruces, con los códigos de la referencia.
-- Las preguntas abiertas Q1, Q2 y Q3, y cualquier otra que hayas agregado con su razón.
+- Las preguntas abiertas Q1 a Q5, y cualquier otra que hayas agregado con su razón.
 - Una diferencia que tuviste con la referencia: qué habías puesto, qué constancia lo corrige y qué error tuyo muestra.
 
 Sumá una corrección de la florería con la constancia que la respalda.

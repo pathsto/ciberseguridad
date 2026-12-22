@@ -6,7 +6,7 @@
 
 **Caso ficticio: La Hornalla.**
 
-**1. Ubicá los límites (12 min).** Hacé las dos preguntas de la lectura: ¿cambia quién controla la pieza? ¿Cambia quién tiene permiso para usarla? Por ahora, tratá al personal con cuenta como un solo grupo. Dibujá en línea cortada un límite por cada pregunta y ponele nombre. Para cada uno, anotá qué piezas encierra y en qué constancia te apoyás.
+**1. Ubicá los límites (12 min).** Hacé las dos preguntas de la lectura: ¿cambia quién controla la pieza? ¿Cambia quién tiene permiso para usarla? Para los data stores, usá la regla de esa misma lectura. Tratá al personal con cuenta como un solo grupo: así todos llegan a la misma referencia para la clase 11. En la solución vas a ver qué otra opción se sostiene. Dibujá en línea cortada un límite por cada pregunta y ponele nombre. Para cada uno, anotá qué piezas encierra y en qué constancia te apoyás.
 
 **2. Predecí y contá (10 min).** Antes de mirar flecha por flecha, escribí cuántas creés que cruzan al menos un límite. Después completá las cuatro listas. Cada flujo va en una sola:
 

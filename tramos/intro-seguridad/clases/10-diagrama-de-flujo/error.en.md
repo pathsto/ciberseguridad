@@ -16,7 +16,7 @@ original: b14485059d58
 
 The review report has **four errors**:
 
-1. The order list is a store: the orders program writes it and the programs that need it read it.
+1. The order list is a data store: the orders program writes it and the programs that need it read it.
 2. The delivery service goes inside L1, because its office is on the same premises as the computer.
 3. The customer is outside L1, even though she uses a page made by the flower shop.
 4. The flow from the customer to the orders program does not cross L1, because it travels over a channel with TLS.

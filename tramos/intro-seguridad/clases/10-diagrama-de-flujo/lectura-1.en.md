@@ -26,11 +26,11 @@ You will use four symbols and a code for each piece:
 | **Data store**, D | Cylinder | A place where data is kept: a file, a list, a database |
 | **Data flow**, F | Arrow | Data going from one piece to another |
 
-Other texts draw the process as a circle and the store as two parallel lines. The shape changes, not the idea.
+Other texts draw the process as a circle and the data store as two parallel lines. The shape changes, not the idea.
 
 **Worked example · fictional case.** At a laundry, the employee types the name, phone number, garments and price into a program. The program keeps a ticket. When the clothes are ready, the employee marks them and the program sends the customer a message. The employee can see the pending tickets on screen.
 
-![Two rectangles, E1 Employee and E2 Customer; one process, P1 Register, and one store, D1 Tickets. F1 goes from the employee to the register and F5 comes back. F2 goes from the register to the tickets and F3 comes back. F4 goes from the register to the customer.](img/lavadero-en.svg)
+![Two rectangles, E1 Employee and E2 Customer; one process, P1 Register, and one data store, D1 Tickets. F1 goes from the employee to the register and F5 comes back. F2 goes from the register to the tickets and F3 comes back. F4 goes from the register to the customer.](img/lavadero-en.svg)
 
 | Flow | From → to | Data |
 |---|---|---|
@@ -41,13 +41,13 @@ Other texts draw the process as a circle and the store as two parallel lines. Th
 | F5 | P1 → E1 | Pending tickets |
 
 1. **I look for who is outside.** The employee and the customer are people: nobody programs them. Both are external entities, even though one of them works at the laundry.
-2. **I look for what works and what keeps.** The program acts: it is a process. The ticket waits: it is a store. A store does not send messages or write itself. That is why every arrow has a process on at least one end.
+2. **I look for what works and what keeps.** The program acts: it is a process. The ticket waits: it is a data store. A data store does not send messages or write itself. That is why every arrow has a process on at least one end.
 3. **I label with data.** “Press Save” is an action. “Name, phone number, garments, price” says what travels.
 
 **Drawing rules for this class.** They let two people reach the same diagram:
 
 - One single arrow for each source → destination pair, with all the data that goes in that direction. The way back is another arrow.
-- Reading a store is drawn as an arrow from the store to the process. The read request is not drawn.
+- Reading a data store is drawn as an arrow from the data store to the process. The read request is not drawn.
 - The cell phone or computer goes inside the entity that uses it.
 - Networks are not a piece. The route (internet, text message) is noted in the table.
 - A flow's number is there to name it. It does not show the order in which things happen.

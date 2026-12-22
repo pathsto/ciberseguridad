@@ -1,5 +1,5 @@
 ---
-original: 790d2331324f
+original: 07a21babea31
 ---
 **Help allowed:** None. Work by hand, in pencil, and only with these records.
 
@@ -38,4 +38,4 @@ Add two short lists:
 - **Outside the diagram:** what appears in the records and is not part of the app, with the reason.
 - **Open questions:** what you would need to know and is not on record.
 
-**To pick up later:** keep the prediction, the table and the two lists. You will use them in the next stage.
+**To pick up later:** keep the prediction, the table and the two lists. Have records C1 to C13 at hand: you will use them in the next two stages.

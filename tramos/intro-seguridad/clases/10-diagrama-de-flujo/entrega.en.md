@@ -1,5 +1,5 @@
 ---
-original: 1d53591aae90
+original: 1c335dd6dd3a
 ---
 # Revised decision
 
@@ -16,7 +16,7 @@ Hand in the final version, to use it in class 11:
 
 - The drawing by hand, with 11 pieces, 18 flows and boundaries L1 and L2. If you cannot attach it, the tables are enough.
 - The flow table with its data and the crossing table, with the reference codes.
-- Open questions Q1, Q2 and Q3, and any other you added with its reason.
+- Open questions Q1 to Q5, and any other you added with its reason.
 - One difference you had with the reference: what you had put, which record corrects it and which mistake of yours it shows.
 
 Add one correction from the flower shop with the record that backs it.

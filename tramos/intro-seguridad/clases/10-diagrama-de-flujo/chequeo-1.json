@@ -3,9 +3,9 @@
     {
       "id": "c1-1",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. En una peluquería, la recepcionista escribe en un programa el nombre del cliente y la hora. El programa los guarda en una agenda. Cada mañana, el mismo programa lee la agenda y le manda a cada cliente un recordatorio. Nombrá las piezas con su tipo y escribí los flujos con sus datos.",
-      "respuesta_modelo": "Entidades externas: recepcionista y cliente. Proceso: programa. Data store: agenda. Flujos: recepcionista → programa, nombre y hora; programa → agenda, el turno; agenda → programa, turnos del día; programa → cliente, recordatorio.",
-      "explicacion": "Entidades externas: recepcionista y cliente. Proceso: programa. Data store: agenda. Flujos: recepcionista → programa, nombre y hora; programa → agenda, el turno; agenda → programa, turnos del día; programa → cliente, recordatorio. El error más probable es unir la agenda con el cliente. La agenda guarda; quien lee y manda es el programa. La recepcionista trabaja ahí, pero sigue siendo una persona que escribe datos desde afuera."
+      "enunciado": "Caso ficticio. En una peluquería, la recepcionista escribe en un programa el nombre del cliente, su teléfono y la hora. El programa los guarda en una agenda. Cada mañana, el mismo programa lee la agenda y le manda a cada cliente un recordatorio. Nombrá las piezas con su tipo y escribí los flujos con sus datos.",
+      "respuesta_modelo": "Entidades externas: recepcionista y cliente. Proceso: programa. Data store: agenda. Flujos: recepcionista → programa, nombre, teléfono y hora; programa → agenda, el turno; agenda → programa, turnos del día; programa → cliente, recordatorio.",
+      "explicacion": "Entidades externas: recepcionista y cliente. Proceso: programa. Data store: agenda. Flujos: recepcionista → programa, nombre, teléfono y hora; programa → agenda, el turno; agenda → programa, turnos del día; programa → cliente, recordatorio. El error más probable es unir la agenda con el cliente. La agenda guarda; quien lee y manda es el programa. La recepcionista trabaja ahí, pero sigue siendo una persona que escribe datos desde afuera."
     },
     {
       "id": "c1-2",

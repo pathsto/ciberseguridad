@@ -10,7 +10,7 @@ original: e67af2ff4f54
 | 2 | C: it is another company. E: L1 encloses only the flower shop's four pieces. | The delivery service is outside L1: another company controls it. | Take it out of the box. The flows for the number with the address and for the time now cross L1. |
 | 4 | A and E: the customer is outside and the program inside. TLS describes the route. | The flow crosses L1 and travels over a protected channel. | Mark the crossing. TLS is noted in the route column. |
 | 7 | D: the workshop program does not read the address. | In that flow, the number, the bouquet and the card message cross L2. | Remove the address from that arrow's label. |
-| 9 | C: the orders program sends it. | The service receives the address from the orders program. | The arrow leaves the process. A store does not send anything by itself. |
+| 9 | C: the orders program sends it. | The service receives the address from the orders program. | The arrow leaves the process. A data store does not send anything by itself. |
 
 **Why the others stay.**
 

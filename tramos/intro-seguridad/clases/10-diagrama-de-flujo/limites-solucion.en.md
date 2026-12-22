@@ -1,5 +1,5 @@
 ---
-original: ce1e04fe720b
+original: 0b142779a184
 ---
 # Full reference for the diagram
 
@@ -63,6 +63,8 @@ Of the 18, 13 cross at least one boundary.
 
 C8 says the cook's account does not open management. So who is allowed also changes between P2 and P3, and you could add an L3 around P3. F13, F14, F15, F16 and F18 would cross it. No piece or flow changes. The task asked you to treat the staff as a single group so that everyone reaches the same diagram: for class 11, use L1 and L2.
 
+If you left D3 outside L2, F17 and F18 cross it too: 6 flows cross only L2 and 3 cross none. The data store rule puts it inside, because only P2 and P3 read it. For class 11, keep it inside.
+
 These lines, on the other hand, do not hold up:
 
 - **A boundary by city.** The server is far away, but the shop manages it (C9).
@@ -71,4 +73,4 @@ These lines, on the other hand, do not hold up:
 
 ## Scope and limits of this reference
 
-It represents only what C1 to C13 say. Q1, Q2 and Q3 remain open and go with the diagram. It does not show that the app works this way or that the controls exist.
+It represents only what C1 to C13 say. Q1 to Q5 remain open and go with the diagram. It does not show that the app works this way or that the controls exist.

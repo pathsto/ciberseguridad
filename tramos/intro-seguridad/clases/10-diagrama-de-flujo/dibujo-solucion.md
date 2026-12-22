@@ -53,6 +53,8 @@
 - **Q1.** ¿Dónde están las copias de los pedidos, qué programa las hace y quién las lee? (C12)
 - **Q2.** ¿Quién crea y cambia las cuentas, y con qué programa? (C13) Por eso D3 no tiene ninguna flecha de entrada.
 - **Q3.** ¿Cómo comprueba P1 que el aviso de F4 viene de la empresa de pagos? Las constancias no lo dicen.
+- **Q4.** ¿Cómo sabe P1 qué pedido mostrarle a la clienta que vuelve? C4 no dice qué dato envía, y ella no tiene cuenta (C1).
+- **Q5.** ¿De dónde saca P2 el número de celular del cadete para mandarle F12? C6 no lo dice y ninguna flecha de entrada lo lleva.
 
 ## Los dos recorridos
 
@@ -67,6 +69,7 @@
 | Pusiste el servidor o la tablet como pieza | Son equipos. El servidor aloja las piezas; la tablet va con quien la usa. |
 | Uniste D1 con E5 | El data store no manda mensajes. Lo hace P2. |
 | Le diste una entrada a D3 | Seguramente existe, pero no consta. Va a Q2. |
+| Uniste a la encargada con P1 | C7: ahí actúa como cualquier clienta. Ese camino ya está en F1 y F2. |
 | Dibujaste las copias como D4 | Falta saber quién escribe y quién lee. Va a Q1. |
 | Pusiste la dirección en F11 | C5 distingue lo que el programa lee de lo que muestra. |
 | Te quedaron más flechas porque separaste «ver menú» de «ver estado» | Es correcto en otros diagramas. Acá va una flecha por par y sentido: juntalas en F2. |

@@ -1,5 +1,5 @@
 ---
-original: fb47fc86eb2f
+original: 07e95479cd5e
 ---
 # Reference for Patitas
 
@@ -9,7 +9,7 @@ original: fb47fc86eb2f
 
 **Pieces.** E1 Pet owner. E2 Laboratory, with its folder. E3 Vet, with her computer. P1 Bookings. P2 Records. D1 Schedule. D2 Charts.
 
-**Boundaries.** L1 encloses what the clinic controls: P1, P2, D1 and D2. L2 encloses what is used with an account: P2 and D2. D1 is outside L2 because P1, open to anyone, writes to it.
+**Boundaries.** L1 encloses what the clinic controls: P1, P2, D1 and D2. L2 encloses what is used with an account: P2 and D2. D2 goes inside because only P2 uses it. D1 is outside L2 because P1, open to anyone, uses it too.
 
 | Flow | From → to | Data | Crosses |
 |---|---|---|---|
@@ -25,12 +25,12 @@ original: fb47fc86eb2f
 | F10 | E3 → P2 | Username and password; notes | L1 and L2 |
 | F11 | P2 → E3 | The day's bookings and charts | L1 and L2 |
 
-**Open questions.** Where the accounts are kept and which program checks them. Where the number the accountant receives comes from: until that is known, the printed sheet does not go into the diagram.
+**Open questions.** Where the accounts are kept and which program checks them. Where the number the accountant receives comes from: until that is known, the printed sheet does not go into the diagram. Where P2 gets the sample number it sends in F6: no incoming arrow names it.
 
 ## The three criteria that made you hesitate
 
 - **The laboratory is in the building and stays outside.** It is another company, with its own computer. Sharing the address does not give the clinic control.
-- **The results folder is not a D store.** It keeps data, but the laboratory controls it. For this diagram it is part of E2.
+- **The results folder is not a data store (D).** It keeps data, but the laboratory controls it. For this diagram it is part of E2.
 - **The vet at home does not need another boundary.** F10 and F11 cross L1 and L2 from the clinic or from far away. The route changes, not who types or which account they use.
 
 ## A possible note

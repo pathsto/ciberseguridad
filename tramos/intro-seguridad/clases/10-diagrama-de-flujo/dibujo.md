@@ -14,9 +14,10 @@
 |---|---|---|---|---|
 | | | | | |
 
-**3. Controlá (10 min).** Antes de guardar, anotá cuántas flechas esperás que tenga la referencia. Después pasá los tres controles:
+**3. Controlá (10 min).** Antes de guardar, anotá cuántas flechas esperás que tenga la referencia. Después pasá los controles:
 
 - ¿Cada proceso y cada data store tiene de dónde recibe y a quién le da? Si a un data store le falta algo, decidí si es una flecha olvidada o una pregunta abierta.
+- ¿Cada dato que sale de un proceso entró por alguna flecha o lo produce ese proceso? Si no consta de dónde sale, anotá la pregunta.
 - Seguí la **dirección** de la clienta y, aparte, el **teléfono**. Escribí el recorrido de cada uno con los códigos, hasta cada punto donde termina. Compará con tu predicción.
 - ¿Alguna flecha no tiene constancia? Sacala o pasala a las preguntas.
 

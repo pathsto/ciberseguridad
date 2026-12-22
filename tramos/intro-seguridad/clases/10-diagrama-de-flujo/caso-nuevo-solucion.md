@@ -6,7 +6,7 @@
 
 **Piezas.** E1 Dueño de la mascota. E2 Laboratorio, con su carpeta. E3 Médica, con su equipo. P1 Turnos. P2 Historias. D1 Agenda. D2 Fichas.
 
-**Límites.** L1 encierra lo que controla la veterinaria: P1, P2, D1 y D2. L2 encierra lo que se usa con cuenta: P2 y D2. D1 queda afuera de L2 porque P1, abierto a cualquiera, escribe en ella.
+**Límites.** L1 encierra lo que controla la veterinaria: P1, P2, D1 y D2. L2 encierra lo que se usa con cuenta: P2 y D2. D2 va adentro porque solo la usa P2. D1 queda afuera de L2 porque también la usa P1, abierto a cualquiera.
 
 | Flujo | De → a | Datos | Cruza |
 |---|---|---|---|
@@ -22,12 +22,12 @@
 | F10 | E3 → P2 | Usuario y contraseña; notas | L1 y L2 |
 | F11 | P2 → E3 | Turnos del día y fichas | L1 y L2 |
 
-**Preguntas abiertas.** Dónde se guardan las cuentas y qué programa las comprueba. De dónde sale el número que recibe el contador: hasta saberlo, la hoja impresa no entra en el diagrama.
+**Preguntas abiertas.** Dónde se guardan las cuentas y qué programa las comprueba. De dónde sale el número que recibe el contador: hasta saberlo, la hoja impresa no entra en el diagrama. De dónde saca P2 el número de muestra que envía en F6: ninguna flecha de entrada lo nombra.
 
 ## Los tres criterios que hacían dudar
 
 - **El laboratorio está en el edificio y queda afuera.** Es otra empresa, con su propio equipo. Compartir la dirección no le da a la veterinaria el control.
-- **La carpeta de resultados no es un data store D.** Guarda datos, pero la controla el laboratorio. Para este diagrama es parte de E2.
+- **La carpeta de resultados no es un data store (D).** Guarda datos, pero la controla el laboratorio. Para este diagrama es parte de E2.
 - **La médica en su casa no necesita otro límite.** F10 y F11 cruzan L1 y L2 desde el consultorio o desde lejos. Cambia el camino, no quién escribe ni qué cuenta usa.
 
 ## Una nota posible

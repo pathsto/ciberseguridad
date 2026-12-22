@@ -7,7 +7,7 @@ original: e5f3feb0ef1f
 
 A neat diagram can be wrong. Before using it, put it through three checks:
 
-1. **Ins and outs.** Look at each process and each store. Where does what it holds come from? Who uses it?
+1. **Ins and outs.** Look at each process and each data store. Where does what it holds come from? Who uses it?
 2. **One piece of data, end to end.** Choose one and follow it arrow by arrow to every place where it ends.
 3. **One record per arrow.** Each flow has to rest on something someone said, showed or wrote. If that is missing, it goes on a list of **open questions** next to the drawing. You do not draw what you assume.
 

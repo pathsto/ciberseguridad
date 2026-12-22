@@ -1,10 +1,10 @@
 {
-  "original": "f5c9ad21a7d2",
+  "original": "84ecd0942941",
   "preguntas": {
     "c1-1": {
-      "enunciado": "Fictional case. At a hair salon, the receptionist types the client's name and the time into a program. The program saves them in a schedule. Every morning, the same program reads the schedule and sends each client a reminder. Name the pieces with their type and write the flows with their data.",
-      "respuesta_modelo": "External entities: receptionist and client. Process: program. Data store: schedule. Flows: receptionist → program, name and time; program → schedule, the booking; schedule → program, the day's bookings; program → client, reminder.",
-      "explicacion": "External entities: receptionist and client. Process: program. Data store: schedule. Flows: receptionist → program, name and time; program → schedule, the booking; schedule → program, the day's bookings; program → client, reminder. The most likely mistake is to link the schedule to the client. The schedule keeps; the program reads and sends. The receptionist works there, but she is still a person entering data from outside."
+      "enunciado": "Fictional case. At a hair salon, the receptionist types the client's name, phone number and the time into a program. The program saves them in a schedule. Every morning, the same program reads the schedule and sends each client a reminder. Name the pieces with their type and write the flows with their data.",
+      "respuesta_modelo": "External entities: receptionist and client. Process: program. Data store: schedule. Flows: receptionist → program, name, phone number and time; program → schedule, the booking; schedule → program, the day's bookings; program → client, reminder.",
+      "explicacion": "External entities: receptionist and client. Process: program. Data store: schedule. Flows: receptionist → program, name, phone number and time; program → schedule, the booking; schedule → program, the day's bookings; program → client, reminder. The most likely mistake is to link the schedule to the client. The schedule keeps; the program reads and sends. The receptionist works there, but she is still a person entering data from outside."
     },
     "c1-2": {
       "enunciado": "Fictional case. A bookshop draws an arrow from the sales file to the stock file. The label says “books sold today”. What is the drawing missing?",

@@ -1,5 +1,5 @@
 ---
-original: 35df6f39872a
+original: 8984b4592df4
 ---
 # Reference: pieces and flows
 
@@ -56,6 +56,8 @@ original: 35df6f39872a
 - **Q1.** Where are the copies of the orders, which program makes them and who reads them? (C12)
 - **Q2.** Who creates and changes the accounts, and with which program? (C13) That is why D3 has no incoming arrow.
 - **Q3.** How does P1 check that the notice in F4 comes from the payment company? The records do not say.
+- **Q4.** How does P1 know which order to show the customer who comes back? C4 does not say what data she sends, and she has no account (C1).
+- **Q5.** Where does P2 get the courier's cell phone number to send F12? C6 does not say, and no incoming arrow carries it.
 
 ## The two routes
 
@@ -68,8 +70,9 @@ original: 35df6f39872a
 |---|---|
 | You drew the card going into P1 | C3: it is entered on the company's page. |
 | You made the server or the tablet a piece | They are equipment. The server hosts the pieces; the tablet goes with whoever uses it. |
-| You linked D1 to E5 | The store does not send messages. P2 does. |
+| You linked D1 to E5 | The data store does not send messages. P2 does. |
 | You gave D3 an incoming arrow | It surely exists, but it is not on record. It goes in Q2. |
+| You linked the manager to P1 | C7: there she acts like any customer. That route is already in F1 and F2. |
 | You drew the copies as D4 | We do not know who writes them or who reads them. It goes in Q1. |
 | You put the address in F11 | C5 tells apart what the program reads from what it shows. |
 | You ended up with more arrows because you separated “see menu” from “see status” | That is correct in other diagrams. Here there is one arrow per pair and direction: merge them into F2. |

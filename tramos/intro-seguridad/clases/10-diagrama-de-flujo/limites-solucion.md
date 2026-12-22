@@ -60,6 +60,8 @@ Cruzan al menos un límite 13 de los 18.
 
 C8 dice que la cuenta del cocinero no abre administración. Entonces también cambia quién tiene permiso entre P2 y P3, y podrías agregar un L3 alrededor de P3. Lo cruzarían F13, F14, F15, F16 y F18. No cambia ninguna pieza ni ningún flujo. La consigna pidió tratar al personal como un solo grupo para que todos lleguen al mismo diagrama: para la clase 11 usá L1 y L2.
 
+Si dejaste D3 afuera de L2, F17 y F18 también lo cruzan: 6 flujos cruzan solo L2 y 3 no cruzan ninguno. La regla de los data stores lo pone adentro, porque solo lo leen P2 y P3. Para la clase 11, dejalo adentro.
+
 En cambio, estas líneas no se sostienen:
 
 - **Un límite por ciudad.** El servidor está lejos, pero lo administra la rotisería (C9).
@@ -68,4 +70,4 @@ En cambio, estas líneas no se sostienen:
 
 ## Alcance y límites de esta referencia
 
-Representa solo lo que dicen C1 a C13. Q1, Q2 y Q3 siguen abiertas y acompañan al diagrama. No demuestra que la app funcione así ni que los controles existan.
+Representa solo lo que dicen C1 a C13. Q1 a Q5 siguen abiertas y acompañan al diagrama. No demuestra que la app funcione así ni que los controles existan.

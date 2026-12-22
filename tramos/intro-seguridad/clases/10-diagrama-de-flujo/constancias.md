@@ -35,4 +35,4 @@ Agregá dos listas cortas:
 - **Afuera del diagrama:** lo que aparece en las constancias y no es parte de la app, con la razón.
 - **Preguntas abiertas:** lo que haría falta saber y no consta.
 
-**Para retomar:** guardá la predicción, la tabla y las dos listas. Las vas a usar en el próximo tramo.
+**Para retomar:** guardá la predicción, la tabla y las dos listas. Dejá a mano las constancias C1 a C13: las vas a usar en los dos tramos que siguen.
