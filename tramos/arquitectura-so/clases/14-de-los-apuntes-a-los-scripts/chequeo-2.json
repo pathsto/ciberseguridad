@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un script prepara un servidor: crea una carpeta si falta y agrega una línea al final de un archivo de configuración. Corrió bien. Al día siguiente alguien lo corre otra vez, por las dudas, y termina sin mostrar ningún error. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el servidor quedó igual que ayer: si algo hubiera cambiado de más, el script habría mostrado un error",
+        "Que los comandos corrieron sin fallar: la línea puede haber quedado repetida, y hay que mirar el archivo",
+        "Que la segunda vez no hizo nada: encontró la carpeta y la línea en su lugar, y terminó sin tocarlas"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que los comandos no fallaron. Agregar una línea que ya está no es un error para quien la agrega: el archivo crece y el código es 0. La primera opción es la más común, y trata la falta de quejas como una prueba del estado. La tercera supone una comprobación que el caso no cuenta: dice que crea la carpeta «si falta», pero de la línea dice solo que la agrega. Un script que se puede repetir pregunta antes de cambiar, y se comprueba comparando el estado, no leyendo si hubo errores."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Volvé al paso del enlace. En `sites-enabled/ferreteria` hay algo que no es el enlace esperado. El script se detiene. ¿Cuál es la mejor razón para no pisarlo con `ln -sf`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien lo puso ahí y el script no sabe para qué: pisarlo borra ese dato antes de que una persona lo mire",
+        "Que `ln -sf` no puede reemplazar un archivo existente, así que el paso iba a fallar de todas maneras",
+        "Que pisarlo haría que el script dejara de ser idempotente: la segunda corrida daría otro resultado"
+      ],
+      "correcta": 0,
+      "explicacion": "Que hay algo que nadie previó. Puede ser una configuración escrita a mano que no está en ningún otro lado. El script sabe cómo quiere que quede, pero no sabe qué se pierde. La segunda opción es falsa: `-f` existe para eso, y borra lo que había. La tercera también: pisarlo siempre con lo mismo es idempotente. Por eso idempotente no alcanza como único criterio: un script puede dejar siempre el mismo estado y, la primera vez, llevarse algo que importaba. Con el archivo del sitio se decidió otra cosa, pisarlo, porque es del script y porque antes muestra lo que decía."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un script de una biblioteca tiene que dejar `/etc/catalogo.conf` con dos líneas, `idioma=es` y `puerto=P`, donde P es su parámetro. Ya se corrió con 7000. ¿Cuál de estos pasos lo deja bien si ahora se corre con 7001, y también si después se repite?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar `puerto=7001` en el archivo y, si no está, agregarlo al final con `>>`",
+        "Si el archivo ya existe, no tocarlo; si no existe, escribirlo con las dos líneas",
+        "Comparar el archivo entero con las dos líneas pedidas y, si difiere, escribirlo de nuevo con `>`"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparar entero y reescribir. Con 7001 el texto difiere, se escribe de nuevo y queda un solo puerto; al repetirlo, no difiere. La primera opción pasa la prueba de correr dos veces con lo mismo, y con otro valor deja `puerto=7000` y `puerto=7001`. La segunda nunca cambia nada después de la primera corrida: se puede repetir, pero no llega a lo que se pidió. Hay que preguntar «¿está como tiene que quedar?», no «¿aparece esta línea?» ni «¿existe el archivo?»."
+    }
+  ]
+}

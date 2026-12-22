@@ -1,0 +1,32 @@
+{
+  "original": "c6411c9fcd0b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the nephew’s shortcut. nginx answers on 8080; the run with 9090 wrote the file and stopped at `nginx -t`. He corrects the other site and runs the script again. What happens?",
+      "opciones": [
+        "It says `cambiado` and `listo`, and nginx moves to 9090: since it had stopped the time before, it repeats every step",
+        "It says `igual` and `listo`, and nginx is still on 8080: the file was already written, so it skips the reload",
+        "It says `igual` and exits with 1: the file was already written, but the script detects that nobody had loaded it"
+      ],
+      "explicacion": "It says `igual` and `listo`, with code 0, and nginx is still on 8080. In a test with doubles of `nginx` and `systemctl`, the second run called neither. The script uses the file to decide whether a reload is needed, and the file doesn’t answer that question: written and loaded came apart when the first run stopped. The first option assumes the script remembers that it had failed; it keeps nothing. The third describes what it should do. That’s why `3-servicio.sh` always reloads and ends with a request to nginx: reloading more than needed doesn’t change what’s published, and skipping it does leave a hidden error."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A workshop’s script writes the configuration, creates the link and only then checks that the folder with the photos to be published exists. If it doesn’t, it exits with 1. What would moving that check to the beginning improve?",
+      "opciones": [
+        "That the script couldn’t fail any more: once the requirements are checked, the changes that follow go well",
+        "That the `|| exit 1` on each change would no longer be needed: it’s known that the folders are in place",
+        "That, if the folder is missing, the server would stay as it was, instead of having a half-configured site"
+      ],
+      "explicacion": "That this failure leaves nothing halfway. The requirement is the same and so is the message; what changes is that it’s found out before touching anything. The other two promise too much: checking folders doesn’t keep the disk from filling up or a permission from being missing when writing, so each change still needs its own stop. Checking first reduces the times it stops halfway; being able to run it again solves the ones that remain."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. `3-servicio.sh 8080` passes `nginx -t`, the reload exits with 0 and `curl` reports a 404 error. The list is in its folder and the site’s file says what it has to say. What statement does this evidence support?",
+      "opciones": [
+        "That something answers on 8080, and it may not be this site: see which program has that port and what `error.log` says",
+        "That the new configuration was loaded, because the reload exited with 0: the problem is the list’s permissions",
+        "That nobody answers on 8080: a 404 is the code `curl` reports when it couldn’t connect to the server"
+      ],
+      "explicacion": "That something answers, without knowing yet what. A 404 is an answer: there’s a program that received the request and didn’t find that name. It may be another service that already had the port; in that case nginx couldn’t take it, carried on with the previous configuration and left the warning in `error.log`. The second option trusts the reload’s 0, which doesn’t prove it was loaded, and besides, permissions would give 403. The third confuses an error answer with no answer: without a connection there’s no HTTP code at all. That’s why the last step is a real request, and why it isn’t ignored when the earlier ones went well."
+    }
+  }
+}

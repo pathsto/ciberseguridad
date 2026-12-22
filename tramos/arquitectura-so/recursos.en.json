@@ -1,5 +1,5 @@
 {
-  "original": "9768e15f5868",
+  "original": "7c45c202c734",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -268,6 +268,18 @@
     "wikibooks-bash": {
       "titulo": "Bash Shell Scripting: Positional Parameters and Exit Status (Wikibooks)",
       "por_que": "Two chapters of the open Wikibooks book on Bash scripts: “Positional Parameters” explains `$1`, `\"$@\"`, `$#` and `shift` with an example script, and “Exit Status” (at en.wikibooks.org/wiki/Bash_Shell_Scripting/Exit_Status) explains the exit status, `exit` with and without a number, `&&`, `||` and `grep`’s three statuses. It’s licensed CC BY-SA 4.0: it can be adapted with attribution."
+    },
+    "idempotencia-wiki": {
+      "titulo": "Idempotence (Wikipedia)",
+      "por_que": "The “Computer science meaning” section defines when a program that changes a system’s state is idempotent: calling it several times has the same effect as calling it once. The Spanish version covers the mathematical meaning and not the computing one. It can be adapted with attribution."
+    },
+    "paginas-man-montaje": {
+      "titulo": "Debian 13 man pages: mkdir(1), ln(1), readlink(1), apt-get(8), apt(8), systemctl(1) and curl(1)",
+      "por_que": "The reference for the commands class 14’s scripts use: what mkdir -p and ln -sf do when the destination already exists, what --no-upgrade prevents, why apt-get suits a script better than apt, what reload-or-restart does with a stopped service, and when curl retries or fails. The licenses are those of each project: they’re only linked."
+    },
+    "nginx-control": {
+      "titulo": "Controlling nginx",
+      "por_que": "In “Changing Configuration,” what the main process does when it’s asked to reload: it checks the syntax, tries to apply the new configuration and, if it can’t, rolls back and carries on with the previous one. The documentation’s repository (https://github.com/nginx/nginx.org) has a two-clause BSD license; here we only link to it."
     },
     "paginas-man-scripts": {
       "titulo": "Man pages: execve(2), access(2), path_resolution(7), find(1), adduser.conf(5) and mount(8)",

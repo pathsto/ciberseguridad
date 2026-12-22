@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el servidor de un club, alguien corrige la configuración de nginx y corre `sudo nginx -t`, que dice que está bien. Pide la página y ve lo mismo de antes. ¿Qué es lo primero que harías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Recargar el servicio y volver a pedir la página: la prueba miró el archivo, y lo que contesta es lo que nginx tenía cargado",
+        "Revisar otra vez el archivo: si la página no cambió, el texto nuevo tiene un error que la prueba no llegó a ver",
+        "Habilitar el servicio y volver a pedir la página: un cambio de configuración empieza a valer cuando está habilitado"
+      ],
+      "correcta": 0,
+      "explicacion": "Recargar. nginx lee su configuración al arrancar o cuando se le pide que la recargue, y `nginx -t` no le pide nada: solo dice si el archivo se entiende. Con lo que cuenta el caso, ese paso falta. La segunda opción puede servir después, si al recargar tampoco cambia, pero empezar por ahí es buscar un error que nada indica. La tercera confunde cargado con habilitado: habilitar decide qué pasa al encender la máquina. Hoy vas a escribir un script que hace esas cosas en orden, y a decidir cómo comprueba que la configuración se cargó."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script corre `[ -d /srv/coro/partituras ]` con tu cuenta y da falso. El mensaje que escribe es: «la carpeta no existe, hay que crearla». ¿Qué le corregirías?",
+      "tipo": "opcion",
+      "opciones": [
+        "La pregunta: `-d` da falso si la carpeta está vacía, así que hay que listar lo que tiene adentro",
+        "El mensaje: puede existir y que tu cuenta no llegue a verla; hay que decir las dos posibilidades",
+        "Nada: `-d` le pregunta al sistema, y si contesta que no, es porque ahí no hay ninguna carpeta"
+      ],
+      "correcta": 1,
+      "explicacion": "El mensaje. Para contestar, el sistema tiene que llegar hasta `partituras`, y si a tu cuenta le falta la `x` en `/srv/coro`, `-d` también da falso. Es lo de la clase 11 con `pedidos`: no verla no prueba que no esté. La primera opción inventa una regla: una carpeta vacía es una carpeta, y `-d` da verdadero. La tercera olvida quién pregunta. Los scripts de hoy comprueban carpetas antes de cambiar algo, y por eso dicen «falta, o no la puedo ver»."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Alguien está parado en `/srv/radio`, donde existe la carpeta `programas/v2`, y corre `ln -s programas/v2 enlaces/actual`. El comando no da error. ¿Adónde lleva el enlace `enlaces/actual`?",
+      "tipo": "opcion",
+      "opciones": [
+        "A `/srv/radio/programas/v2`: al crearlo, `ln` completa la ruta con la carpeta en la que estabas parado",
+        "A ninguna parte hasta que alguien entre en `/srv/radio`: la ruta se busca desde donde está quien lo abre",
+        "A `/srv/radio/enlaces/programas/v2`, que no existe: la ruta se busca desde la carpeta donde está el enlace"
+      ],
+      "correcta": 2,
+      "explicacion": "A `/srv/radio/enlaces/programas/v2`. Como en la clase 8, un enlace simbólico guarda el texto que le diste, y una ruta relativa se resuelve desde la carpeta del enlace. `ln` no la completa ni comprueba que exista: por eso no hubo error. La segunda opción acierta en que la ruta queda relativa y se equivoca en desde dónde. Con la ruta completa, `/srv/radio/programas/v2`, el problema desaparece. Hoy un script va a crear un enlace a partir de un argumento, y conviene exigir que empiece con `/`."
+    }
+  ]
+}

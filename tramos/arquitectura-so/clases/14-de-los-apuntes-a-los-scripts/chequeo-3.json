@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé al atajo del sobrino. nginx contesta en el 8080; la corrida con 9090 escribió el archivo y cortó en `nginx -t`. Corrige el otro sitio y corre el script de nuevo. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dice `cambiado` y `listo`, y nginx pasa al 9090: como la vez anterior había cortado, repite todos los pasos",
+        "Dice `igual` y `listo`, y nginx sigue en el 8080: el archivo ya estaba escrito, así que se saltea la recarga",
+        "Dice `igual` y sale con 1: el archivo ya estaba escrito, pero el script detecta que nadie lo había cargado"
+      ],
+      "correcta": 1,
+      "explicacion": "Dice `igual` y `listo`, con código 0, y nginx sigue en el 8080. En una prueba con dobles de `nginx` y `systemctl`, la segunda corrida no llamó a ninguno. El script usa el archivo para decidir si hace falta recargar, y esa pregunta no la contesta el archivo: lo escrito y lo cargado se separaron cuando la primera corrida cortó. La primera opción supone que el script recuerda que había fallado; no guarda nada. La tercera describe lo que tendría que hacer. Por eso `3-servicio.sh` recarga siempre y termina con un pedido a nginx: recargar de más no cambia lo que se publica, y saltearlo sí deja un error escondido."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un script de un taller escribe la configuración, crea el enlace y recién entonces comprueba que exista la carpeta con las fotos que se van a publicar. Si no existe, sale con 1. ¿Qué mejora traería pasar esa comprobación al principio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el script no podría fallar más: una vez comprobados los requisitos, los cambios que siguen salen bien",
+        "Que dejaría de hacer falta el `|| exit 1` de cada cambio: ya se sabe que las carpetas están en su lugar",
+        "Que, si la carpeta falta, el servidor quedaría como estaba, en vez de tener un sitio a medio configurar"
+      ],
+      "correcta": 2,
+      "explicacion": "Que esa falla no deje nada a medias. El requisito es el mismo y el mensaje también; lo que cambia es que se descubre antes de tocar algo. Las otras dos prometen de más: comprobar carpetas no impide que se llene el disco o que falte un permiso al escribir, así que cada cambio sigue necesitando su corte. Comprobar primero reduce las veces en que se corta por la mitad; poder volver a correrlo resuelve las que quedan."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. `3-servicio.sh 8080` pasa `nginx -t`, la recarga sale con 0 y `curl` informa un error 404. La lista está en su carpeta y el archivo del sitio dice lo que tiene que decir. ¿Qué afirmación sostiene esta evidencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que algo contesta en el 8080, y puede no ser este sitio: hay que ver qué programa tiene ese puerto y qué dice `error.log`",
+        "Que la configuración nueva se cargó, porque la recarga salió con 0: el problema está en los permisos de la lista",
+        "Que nadie contesta en el 8080: un 404 es el código que informa `curl` cuando no se pudo conectar con el servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "Que algo contesta, sin saber todavía qué. Un 404 es una respuesta: hay un programa que recibió el pedido y no encontró ese nombre. Puede ser otro servicio que ya ocupaba el puerto; en ese caso nginx no pudo tomarlo, siguió con lo anterior y dejó el aviso en `error.log`. La segunda opción confía en el 0 de la recarga, que no prueba que se haya cargado, y además los permisos darían 403. La tercera confunde una respuesta de error con la falta de respuesta: sin conexión no hay ningún código HTTP. Por eso el último paso es un pedido de verdad, y por eso no se lo ignora cuando los anteriores salieron bien."
+    }
+  ]
+}

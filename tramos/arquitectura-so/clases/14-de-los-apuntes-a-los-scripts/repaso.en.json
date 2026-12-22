@@ -1,0 +1,32 @@
+{
+  "original": "e07eb183a198",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a club’s server, someone corrects nginx’s configuration and runs `sudo nginx -t`, which says it’s fine. They request the page and see the same as before. What’s the first thing you’d do?",
+      "opciones": [
+        "Reload the service and request the page again: the test looked at the file, and what answers is what nginx had loaded",
+        "Go over the file again: if the page didn’t change, the new text has an error that the test didn’t manage to see",
+        "Enable the service and request the page again: a configuration change takes effect once it’s enabled"
+      ],
+      "explicacion": "Reload. nginx reads its configuration when it starts or when it’s asked to reload it, and `nginx -t` doesn’t ask it for anything: it only says whether the file can be understood. From what the case tells, that step is missing. The second option may be useful later, if reloading doesn’t change it either, but starting there is looking for an error that nothing points to. The third confuses loaded with enabled: enabling decides what happens when the machine is turned on. Today you’ll write a script that does those things in order, and decide how it checks that the configuration was loaded."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A script runs `[ -d /srv/coro/partituras ]` with your account and it’s false. The message it writes is: “the folder doesn’t exist, it has to be created.” What would you correct?",
+      "opciones": [
+        "The question: `-d` is false if the folder is empty, so you have to list what’s inside",
+        "The message: it may exist and your account not get to see it; both possibilities have to be stated",
+        "Nothing: `-d` asks the system, and if it answers no, it’s because there’s no folder there"
+      ],
+      "explicacion": "The message. To answer, the system has to get as far as `partituras`, and if your account lacks the `x` on `/srv/coro`, `-d` is false too. It’s what happened with `pedidos` in class 11: not seeing it doesn’t prove it isn’t there. The first option makes up a rule: an empty folder is a folder, and `-d` is true. The third forgets who’s asking. Today’s scripts check folders before changing something, and that’s why they say “missing, or I can’t see it.”"
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Someone is standing in `/srv/radio`, where the folder `programas/v2` exists, and runs `ln -s programas/v2 enlaces/actual`. The command gives no error. Where does the link `enlaces/actual` lead?",
+      "opciones": [
+        "To `/srv/radio/programas/v2`: when creating it, `ln` completes the path with the folder you were standing in",
+        "Nowhere until someone goes into `/srv/radio`: the path is looked up from where whoever opens it is",
+        "To `/srv/radio/enlaces/programas/v2`, which doesn’t exist: the path is looked up from the link’s folder"
+      ],
+      "explicacion": "To `/srv/radio/enlaces/programas/v2`. As in class 8, a symbolic link holds the text you gave it, and a relative path is resolved from the link’s folder. `ln` doesn’t complete it or check that it exists: that’s why there was no error. The second option is right that the path stays relative and wrong about where from. With the full path, `/srv/radio/programas/v2`, the problem disappears. Today a script will create a link from an argument, and it’s a good idea to require it to start with `/`."
+    }
+  }
+}

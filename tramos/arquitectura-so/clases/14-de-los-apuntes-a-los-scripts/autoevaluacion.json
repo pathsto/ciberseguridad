@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una escuela, un script tiene que asegurar que la línea `10.0.0.5 impresora` esté en `/etc/hosts`, un archivo donde otras personas también agregan líneas. Hoy hace `echo \"10.0.0.5 impresora\" >> /etc/hosts`, y después de un mes la línea está repetida treinta veces. ¿Cuál es el mejor arreglo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar `>>` por `>`: así el archivo queda siempre con el mismo contenido, se corra las veces que se corra",
+        "Agregarla solo si esa línea exacta no está: el script es dueño de su línea, y no del archivo completo",
+        "Sumar `|| exit 1` después del `echo`: así el script corta cuando intenta agregar una línea que ya estaba"
+      ],
+      "correcta": 1,
+      "explicacion": "Agregarla solo si no está. La primera opción es idempotente y destruye el trabajo ajeno: `>` reemplaza el archivo entero, y las otras líneas se pierden. Era la solución correcta para el sitio de la ferretería porque ese archivo es del script; acá no. La tercera no hace nada: agregar una línea repetida no falla, así que nunca corta. Antes de elegir la forma de mirar y cambiar, hay que preguntar de quién es lo que se cambia. Si el día de mañana la impresora tuviera otra dirección, tampoco alcanzaría con agregar: habría que reemplazar la línea vieja."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El script de un cine publica la versión nueva de su página con `ln -sf /srv/cine/v2 /srv/cine/actual`. `actual` era un enlace a la carpeta `/srv/cine/v1`. El comando sale con 0, el script dice «publicada la v2» y la página sigue siendo la v1. ¿Qué comprobación, puesta después del `ln`, lo habría detectado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `readlink /srv/cine/actual` dé `/srv/cine/v2`, y cortar con un mensaje si da otra cosa",
+        "Que `ln` haya salido con 0, con `|| exit 1`, para no decir «publicada» cuando el enlace falló",
+        "Que `actual` exista y sea un enlace, con `[ -L /srv/cine/actual ]`, antes de escribir el mensaje"
+      ],
+      "correcta": 0,
+      "explicacion": "Mirar adónde lleva. Como `actual` llevaba a una carpeta, `ln` entró en ella y creó el enlace adentro, `/srv/cine/v1/v2`: en una prueba propia salió con 0 y `readlink` siguió mostrando la v1. La segunda opción no detecta nada, porque el comando no falló. La tercera da verdadero antes y después: `actual` sigue siendo un enlace, a la carpeta equivocada. Se comprueba el resultado que se quería, no que haya pasado algo. La causa se arregla con `ln -sfn`, que trata a `actual` como un nombre y no como la carpeta a la que lleva."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un script escribe con `sudo` la lista de socios que publica nginx, que lee los archivos con la cuenta `www-data`. En el servidor de prueba anda. En el de la sede, donde root crea los archivos con permisos `-rw-------`, el mismo script sale con 0 y la página da 403. Las carpetas del camino están bien. ¿Qué le agregarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "`chmod 666` después de escribir: así cualquier cuenta puede abrir el archivo, también la de nginx",
+        "`sudo -u www-data` adelante del script: así el archivo lo crea la misma cuenta que después lo lee",
+        "`chmod 644` después de escribir: así los permisos no dependen de cómo crea archivos cada máquina"
+      ],
+      "correcta": 2,
+      "explicacion": "`chmod 644`. Como en la clase 9, a `www-data` le toca la clase de las demás cuentas, y con `-rw-------` no puede leer. El script tomaba los permisos de la configuración de cada máquina: en una daba 644 y en otra 600. Fijarlos es describir también esa parte del estado. El 666 arregla el 403 y deja que cualquier cuenta cambie la lista. Correrlo como `www-data` le daría a la cuenta del servidor permiso para escribir en esas carpetas, que hoy no necesita, y si lo publicado se puede modificar desde el propio servidor, una falla en nginx cuesta más."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. `limpiar.sh RAIZ` borra los archivos de `$RAIZ/var/tmp/informes`. Alguien lo llama desde otro script con `./limpiar.sh \"$copia\"`, y ese día `copia` está vacía. Se borran los informes de la máquina en lugar de los de la copia. ¿Qué comprobación, al principio de `limpiar.sh`, lo habría frenado?",
+      "tipo": "opcion",
+      "opciones": [
+        "`[ \"$#\" -ne 1 ] && exit 2`, porque con la variable vacía el script no recibe ningún argumento",
+        "`[[ \"$1\" != /* ]] && exit 2`, porque un texto vacío no empieza con una barra",
+        "`[ ! -d \"$1/var/tmp/informes\" ] && exit 2`, porque con la raíz vacía esa carpeta no existe"
+      ],
+      "correcta": 1,
+      "explicacion": "La que pide que empiece con `/`. Con comillas, `\"$copia\"` vacía llega como **un** argumento vacío: `$#` es 1 y la primera comprobación lo deja pasar. La tercera pregunta por `/var/tmp/informes`, que existe en la máquina, porque el caso dice que se borraron informes de ahí: también lo deja pasar. La comprobación tiene que mirar el valor, no solo la cantidad ni lo que resulta de usarlo. Aun así tiene un límite: `/` empieza con una barra. Si `limpiar.sh` nunca debe tocar la máquina, hay que rechazarlo también."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. `cartelera.sh PUERTO` configura un servicio de una radio, `cartelera`, que lee su archivo solo al arrancar y está habilitado. El script hace esto: si el archivo no dice el puerto pedido, lo escribe entero y corre `systemctl restart cartelera`; si ya lo dice, escribe `igual` y termina con 0. El servicio contesta en el 7000. Alguien corre `cartelera.sh 7100` y, justo después de escribir el archivo y antes del `restart`, se corta la terminal y el script muere. Predecí en qué puerto contesta en ese momento y qué hace una segunda corrida con 7100. Después respondé lo mismo suponiendo que, en lugar de la terminal, se cortó la luz y la máquina volvió a encenderse. Explicá la diferencia, decí qué cambiarías en el script y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Si se corta la terminal: el archivo dice 7100 y el servicio sigue en el 7000, porque el proceso no se enteró. La segunda corrida lee el archivo, dice `igual`, sale con 0 y no reinicia: sigue en el 7000 y el script afirma que está todo bien. Si se corta la luz: al encender, el servicio está habilitado, arranca y lee el archivo, así que contesta en el 7100. La segunda corrida dice lo mismo, `igual` y 0, pero esta vez coincide con lo que pasa. La diferencia es que el reinicio de la máquina hizo el paso que faltaba. El script da la misma salida en los dos casos: su mensaje no sirve para distinguirlos. Lo cambiaría para que la decisión de reiniciar no dependa del archivo: que termine siempre con un pedido al puerto indicado y, si no contesta, reinicie, vuelva a pedir y salga con 1 si tampoco. Me haría cambiar de idea un pedido al 7100 que contestara antes de reiniciar nada: querría decir que el servicio relee su archivo solo, y no únicamente al arrancar.",
+      "explicacion": "El criterio es separar lo escrito de lo cargado y preguntar qué paso hace pasar de uno al otro. En el primer caso no lo hizo nadie; en el segundo, el arranque. El error más común es contestar que la segunda corrida arregla el problema, porque «el script es idempotente»: lo es para el archivo, y por eso mismo se saltea el reinicio. El otro es contestar que con el corte de luz queda peor. También sirve reiniciar siempre, sin mirar: es más simple, y corta el servicio un momento en cada corrida. Con nginx se puede recargar siempre porque la recarga no corta lo que está atendiendo; con un servicio que solo se reinicia, conviene pensarlo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un script de un museo hace tres cambios, y cada uno mira el estado antes de tocar algo. Hoy hizo los dos primeros y cortó en el tercero, con código 1, porque el disco estaba lleno. Ya liberaste espacio. ¿Cómo seguís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deshacer a mano los dos primeros cambios y recién entonces correrlo: tiene que empezar desde cero",
+        "Hacer a mano el tercer cambio y anotarlo: los dos primeros ya están, y correrlo de nuevo los repetiría",
+        "Correrlo otra vez con los mismos argumentos y leer qué dice de cada paso, además del código con que sale"
+      ],
+      "correcta": 2,
+      "explicacion": "Correrlo otra vez. Los dos primeros pasos van a encontrar su parte hecha y a decirlo, y el tercero se hace. Para eso sirve que cada paso mire antes. La primera opción sería necesaria si el script supusiera un punto de partida limpio, como `sitio-v1.sh`; acá agrega trabajo manual y una ocasión de equivocarse. La segunda llega quizás al mismo estado, pero por un camino que el script no comprobó, y el motivo es falso: no los repetiría. Conviene leer también las líneas de los dos primeros: si alguno dice «cambiado», algo pasó en el medio."
+    }
+  ]
+}

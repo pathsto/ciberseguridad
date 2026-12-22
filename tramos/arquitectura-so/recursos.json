@@ -779,6 +779,39 @@
       "revisado": null
     },
     {
+      "id": "idempotencia-wiki",
+      "titulo": "Idempotence (Wikipedia, en inglés)",
+      "autor": "Autores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Idempotence",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "La sección «Computer science meaning» define cuándo un programa que cambia el estado de un sistema es idempotente: llamarlo varias veces tiene el mismo efecto que llamarlo una. La versión en castellano trata el sentido matemático y no el de la informática. Se puede adaptar con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-montaje",
+      "titulo": "Páginas de manual de Debian 13: mkdir(1), ln(1), readlink(1), apt-get(8), apt(8), systemctl(1) y curl(1)",
+      "autor": "Proyectos GNU coreutils, APT, systemd y curl; publicadas por el proyecto Debian",
+      "url": "https://manpages.debian.org/trixie/coreutils/ln.1.en.html",
+      "licencia": "varias, una por proyecto (solo enlace)",
+      "idioma": "en",
+      "por_que": "La referencia de los comandos que usan los scripts de la clase 14: qué hacen mkdir -p y ln -sf cuando el destino ya existe, qué evita --no-upgrade, por qué en un script conviene apt-get y no apt, qué hace reload-or-restart con un servicio parado y cuándo insiste o falla curl. Las licencias son las de cada proyecto: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nginx-control",
+      "titulo": "Controlling nginx",
+      "autor": "nginx",
+      "url": "https://nginx.org/en/docs/control.html",
+      "licencia": "BSD-2-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "En «Changing Configuration», qué hace el proceso principal cuando se le pide recargar: comprueba la sintaxis, intenta aplicar la configuración nueva y, si no puede, vuelve atrás y sigue con la anterior. El repositorio de la documentación (https://github.com/nginx/nginx.org) tiene una licencia BSD de dos cláusulas; acá solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "paginas-man-scripts",
       "titulo": "Páginas de manual: execve(2), access(2), path_resolution(7), find(1), adduser.conf(5) y mount(8)",
       "autor": "Proyecto Linux man-pages, GNU findutils, util-linux y adduser de Debian; publicadas en man7.org y manpages.debian.org",

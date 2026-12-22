@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club publica su fixture con nginx. El script se va a correr en una carpeta de ensayo y en el servidor, y el puerto cambia según la temporada. La carpeta publicada es siempre `/srv/club/fixture`, y solo se atiende en `127.0.0.1`. ¿Qué conviene que reciba como parámetros?",
+      "tipo": "opcion",
+      "opciones": [
+        "La raíz, el puerto, la dirección y la carpeta: cuantos más datos se puedan elegir, más veces sirve el script",
+        "Ninguno: se escriben los cuatro arriba, y quien lo use edita el que necesite antes de cada corrida",
+        "La raíz y el puerto: son los dos datos que van a cambiar de una corrida a otra según lo que cuenta el caso"
+      ],
+      "correcta": 2,
+      "explicacion": "La raíz y el puerto. Son los que cambian; los otros dos son decisiones ya tomadas. La primera opción parece más flexible, pero convierte la dirección en algo que se puede escribir mal, y un `0.0.0.0` abriría el servidor a otras máquinas. La segunda anda, y deja un script distinto en cada corrida: después no se sabe con cuál se hizo cada cosa. Lo que había que mirar es qué cambia de verdad, no qué podría cambiar algún día."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Volvé a la segunda corrida de `sitio-v1.sh`, con los errores de `ln` y de `rm` y el código 1. ¿Cómo quedó la carpeta de ensayo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como después de la primera corrida: el archivo se reescribió igual, el enlace ya estaba y `default` ya no",
+        "A medio hacer: el archivo es nuevo, pero el sitio quedó desactivado porque `ln` no pudo crear el enlace",
+        "Con el archivo repetido: el `echo` escribió las cuatro líneas debajo de las que había dejado la primera corrida"
+      ],
+      "correcta": 0,
+      "explicacion": "Como después de la primera. `>` reemplaza el archivo entero por el mismo texto. `ln` falló porque el enlace ya existía, y no lo tocó. `rm` falló porque no había nada que borrar. Los dos errores hablan de pasos que ya estaban hechos. La segunda opción toma el error como si `ln` hubiera sacado algo. La tercera describe `>>`, no `>`. El problema de esta versión no es el estado, sino que quien la corre no puede distinguir «ya estaba» de «se rompió»: las dos cosas dan errores y un 1."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Parado en `/tmp`, el sobrino escribe `./sitio-v1.sh ensayo 8080`, sin la ruta completa. No aparece ningún error y sale con 0. ¿Qué quedó mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: `ensayo` y `/tmp/ensayo` son la misma carpeta, así que el archivo y el enlace quedan igual que antes",
+        "El enlace: guarda una ruta que empieza en `ensayo/`, y se busca desde `sites-enabled`, donde no lleva a nada",
+        "El archivo: se escribió en `/etc/nginx` de la máquina, porque sin la barra inicial la raíz queda vacía"
+      ],
+      "correcta": 1,
+      "explicacion": "El enlace. En una prueba propia, `readlink` mostró `ensayo/etc/nginx/sites-available/ferreteria`, y abrirlo dio `No such file or directory`. El archivo se escribió bien, porque Bash busca una ruta relativa desde la carpeta actual; el enlace se resuelve desde donde está. La primera opción acierta con la carpeta y se olvida de que el enlace guarda texto. La tercera confunde una raíz relativa con una vacía: `ensayo` no está vacía. Y otra vez, el 0 no avisó nada: `ln -s` no comprueba adónde lleva lo que crea."
+    }
+  ]
+}
