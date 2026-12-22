@@ -68,6 +68,11 @@
       "para_que": "En inglés. La sección «EXIT STATUS»: por qué un proceso que terminó por `SIGKILL` deja el código 137."
     },
     {
+      "ref": "apertura-docker",
+      "grupo": "base",
+      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 00:00 a 03:30 corre nginx y MySQL en contenedores sin instalarlos y dice que corren igual en Windows y en Mac, sin decir de quién es el núcleo. Sirve para volver a verlo después de la lectura 1 y anotar qué núcleo atiende cada programa que muestra."
+    },
+    {
       "ref": "docker-userns",
       "grupo": "profundizar",
       "para_que": "En inglés. Para después de la clase: cómo se configura Docker para que root del contenedor sea otra cuenta, sin privilegios, en la máquina, y qué limitaciones tiene. Es lo que cambiaría la respuesta de la lectura 3."
