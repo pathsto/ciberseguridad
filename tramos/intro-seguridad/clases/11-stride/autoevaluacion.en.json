@@ -1,5 +1,5 @@
 {
-  "original": "f235385fe1f3",
+  "original": "63ac1b66e39d",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a dog daycare, the owner says by message who will pick up their dog. The employee enters it with her account in a program, which saves it in a list. In the afternoon, another employee looks at the list and hands over the dog. There is no record of how it is checked who sends the message, whether it is recorded who entered each pickup, or who can change the list. Write three threats from different categories, with their place and what is left to ask.",
@@ -17,8 +17,8 @@
     },
     "final-3": {
       "enunciado": "Fictional case. At a school, a teacher logs in with her account and a long password she does not use anywhere else. She opens the grades of a course that is not hers and changes one. The principal proposes requiring even longer passwords. Which categories do you see, and what do you answer?",
-      "respuesta_modelo": "Elevation of privilege: the program let her do something her permission does not include. Tampering: a grade changed without permission. A longer password does not prevent it: the teacher logged in as herself. What is missing is checking which course each account may touch.",
-      "explicacion": "Elevation of privilege: the program let her do something her permission does not include. Tampering: a grade changed without permission. A longer password does not prevent it: the teacher logged in as herself. What is missing is checking which course each account may touch. The password helps to know who is logging in. Here that worked. The problem comes later, when deciding what they may do. Classifying helps you avoid putting the control on the wrong door."
+      "respuesta_modelo": "Elevation of privilege: the program let her do something her permission does not include. Tampering: a grade changed without permission. Information disclosure: she saw grades that are not meant for her. A longer password does not prevent it: the teacher logged in as herself. What is missing is checking which course each account may touch.",
+      "explicacion": "Elevation of privilege: the program let her do something her permission does not include. Tampering: a grade changed without permission. Information disclosure: she saw grades that are not meant for her. A longer password does not prevent it: the teacher logged in as herself. What is missing is checking which course each account may touch. The password helps to know who is logging in. Here that worked. The problem comes later, when deciding what they may do. Classifying helps you avoid putting the control on the wrong door."
     },
     "final-4": {
       "enunciado": "Fictional case. On Tuesday, a club's page was down from 10 to 11. That same day someone changed the amount of a fee; there is no record of the time. The report says: “It was a Denial of service carried out to cover up a Tampering”. Which part do you accept, which do you not, and what would you look for?",

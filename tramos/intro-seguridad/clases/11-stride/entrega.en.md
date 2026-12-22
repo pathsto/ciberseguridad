@@ -22,7 +22,7 @@ Add one correction from La Resma with the record that supports it.
 ## Verification report (7 min)
 
 - What I worked out on my own and what I looked up:
-- What I predicted in each stage and what I found when counting:
+- What I predicted in each part and what I found when counting:
 - Across La Hornalla and La Volea, which “Yes” rows rest on a statement and which one on a test:
 - What I still do not know about the app:
 - If I received outside help, what I asked for, which suggestion I rejected and why, and how I checked what I accepted. If I received no help, I say so.

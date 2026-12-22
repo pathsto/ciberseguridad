@@ -24,7 +24,7 @@ These are the names you will read in reports and tools. Translations vary: Micro
 
 | What could happen | Category | Why |
 |---|---|---|
-| Someone calls, says they are a customer and asks for her bike | Spoofing | They use someone else's identity |
+| Someone calls, claims to be a customer and asks for that customer's bike | Spoofing | They use someone else's identity |
 | Someone without permission changes the price saved on a ticket | Tampering | The data is no longer what it should be |
 | The mechanic denies having lowered a price and the ticket does not keep who did it | Repudiation | There is nothing to show who it was |
 | A customer opens their repair and sees someone else's phone number | Information disclosure | The data did not change; another person learned it |

@@ -1,5 +1,5 @@
 ---
-original: ce4ea125f781
+original: 4a0dedcff399
 ---
 # What to correct in the review
 
@@ -15,10 +15,10 @@ original: ce4ea125f781
 **Why the others stay.**
 
 - **1.** E says the number is enough. Whoever says it presents themselves as the owner of the job without being so, and it is noted on the impersonated piece.
-- **2.** F has the test and its day. Unlike 3, the control covers exactly that event.
+- **2.** The sentence is about what the account allows: authorization is lost. A saved price changing without permission would be another row, for Tampering. F has the test and its day. Unlike 3, the control covers exactly that event.
 - **4.** The printed file would not be the one that was uploaded. Unlike 5, here saved data does change.
 - **7.** They are two different events in the same place: someone reading, and nothing more fitting in.
 - **8.** G says both things. It is a partial control and the sentence promises no more.
-- **9.** A says there is no account: anyone can type any name and email. They are not enough to show who placed the order.
+- **9.** A says there is no account, and no record says the email is checked. That data is not enough to show who placed the order.
 
 **If you marked another one.** If you chose 9, you probably took typed data for a checked identity. If you let 3 through, you looked at whether the record existed and not at who can change it. If you let 6 through, you carried a control from an arrow to a data store.

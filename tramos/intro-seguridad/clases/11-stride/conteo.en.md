@@ -35,4 +35,4 @@ For each one, write the place (with its code) and the category. If any is not a 
 
 Write the table and the six answers in the result field. Only then open the reference.
 
-**To pick up later:** have at hand the diagram, the flow table, records C1 to C13 and questions Q1 to Q5 from class 10. The next three stages use them.
+**To pick up later:** have at hand the diagram, the flow table, records C1 to C13 and questions Q1 to Q5 from class 10. The next three parts use them.

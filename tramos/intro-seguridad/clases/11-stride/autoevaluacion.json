@@ -23,8 +23,8 @@
       "id": "final-3",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En un instituto, una profesora entra con su cuenta y una clave larga que no usa en otro lado. Abre las notas de un curso que no es suyo y cambia una. El director propone pedir claves todavía más largas. ¿Qué categorías ves y qué le contestás?",
-      "respuesta_modelo": "Elevation of privilege: el programa le dejó hacer algo que su permiso no incluye. Tampering: una nota cambió sin permiso. Una clave más larga no lo evita: la profesora entró como ella misma. Falta comprobar qué curso puede tocar cada cuenta.",
-      "explicacion": "Elevation of privilege: el programa le dejó hacer algo que su permiso no incluye. Tampering: una nota cambió sin permiso. Una clave más larga no lo evita: la profesora entró como ella misma. Falta comprobar qué curso puede tocar cada cuenta. La clave ayuda a saber quién entra. Acá eso funcionó. El problema viene después, al decidir qué puede hacer. Clasificar ayuda a no poner el control en la puerta equivocada."
+      "respuesta_modelo": "Elevation of privilege: el programa le dejó hacer algo que su permiso no incluye. Tampering: una nota cambió sin permiso. Information disclosure: vio notas que no le corresponden. Una clave más larga no lo evita: la profesora entró como ella misma. Falta comprobar qué curso puede tocar cada cuenta.",
+      "explicacion": "Elevation of privilege: el programa le dejó hacer algo que su permiso no incluye. Tampering: una nota cambió sin permiso. Information disclosure: vio notas que no le corresponden. Una clave más larga no lo evita: la profesora entró como ella misma. Falta comprobar qué curso puede tocar cada cuenta. La clave ayuda a saber quién entra. Acá eso funcionó. El problema viene después, al decidir qué puede hacer. Clasificar ayuda a no poner el control en la puerta equivocada."
     },
     {
       "id": "final-4",

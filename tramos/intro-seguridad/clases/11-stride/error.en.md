@@ -1,5 +1,5 @@
 ---
-original: 18916a75af02
+original: f5366c2f0723
 ---
 # The La Resma review
 
@@ -18,15 +18,15 @@ original: 18916a75af02
 
 The review report has **four errors**:
 
-1. Someone picking up another person's job by saying its number corresponds to Spoofing, noted on the student.
-2. An employee changing the prices corresponds to Elevation of privilege, and a tested control is on record.
-3. An employee denying having printed a job is settled, because the list shows who did it.
-4. Someone changing a saved file without permission before it is printed corresponds to Tampering on the jobs folder.
-5. The folder filling up and the page no longer accepting jobs corresponds to Tampering, because someone added files.
+1. Picking up another person's job by saying its number corresponds to Spoofing, noted on the student.
+2. An employee's account allowing price changes, the owner's job, corresponds to Elevation of privilege, and a tested control is on record.
+3. An employee denying having printed a job is settled, because the program's list shows who did it and at what time.
+4. Someone changing a saved file without permission before it is printed corresponds to Tampering on the jobs folder, because it is no longer the one that was uploaded.
+5. The folder filling up and the page no longer accepting jobs corresponds to Tampering on the jobs folder: someone added files.
 6. A stranger reading a file in the folder has a control, because the page works with TLS.
-7. The same folder can have one row for Information disclosure and another for Denial of service.
-8. Deletion after 48 hours shortens the time in which a file in the folder can be read, and says nothing about the copies.
-9. A student denying having ordered a job is still open, even though the page asks for name and email.
-10. The row about files being read can be removed, because there was never a report of it happening.
+7. The same folder can have two rows: Information disclosure and Denial of service.
+8. Deletion after 48 hours is a partial control: it shortens the time for reading a file and says nothing about the copies.
+9. A student denying having ordered a job is still open, because anyone can type any name and email.
+10. The row about files being read can be removed: there was never a report of it happening.
 
 Before looking at the reference, choose the four numbers. For each one write the record or rule that refutes it, the corrected sentence and which question would stop being asked by believing it. Then defend two statements you would leave as they are, with their record.

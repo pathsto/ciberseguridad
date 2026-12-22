@@ -30,4 +30,4 @@ original: 695554bb86a4
 
 Write your table in the result field before opening the reference.
 
-**To pick up later:** keep the six rows once corrected. In the next stage the list continues from 7.
+**To pick up later:** keep the six rows once corrected. In the next part the list continues from 7.

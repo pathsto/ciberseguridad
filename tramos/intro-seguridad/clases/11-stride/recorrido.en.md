@@ -31,4 +31,4 @@ Three aids so you do not get stuck:
 
 Write your table in the result field before opening the reference.
 
-**To pick up later:** keep the 18 rows. In the next stage you will match them with the open questions.
+**To pick up later:** keep the 18 rows. In the next part you will match them with the open questions.

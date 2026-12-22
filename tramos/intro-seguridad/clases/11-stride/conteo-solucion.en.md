@@ -17,7 +17,7 @@ The 13 flows that cross a boundary give 39 questions. The other five (F5, F6, F7
 
 **What is lost by looking only at the crossings.** The other five flows and all the pieces go unasked: for example, what happens if D1 is lost or who can change D3. Starting with the crossings is a reasonable way to trim the work. You have to say what was left unexamined.
 
-**91 questions are not 91 threats.** Many rows repeat and others do not apply. In the next stages you will work on 18: the six for P2, the three for D1, the three for F12 and six separate ones. It is a selection for this class, not a claim about what matters most.
+**91 questions are not 91 threats.** Many rows repeat and others do not apply. In the next parts you will work on 18: the six for P2, the three for D1, the three for F12 and six separate ones. It is a selection for this class, not a claim about what matters most.
 
 ## The six sentences
 

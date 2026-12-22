@@ -1,5 +1,5 @@
 ---
-original: eb0e2e59edfa
+original: 4d61526a0959
 ---
 # Where to ask each question
 
@@ -18,7 +18,7 @@ Watch the letters. In the columns, E is Elevation of privilege and D is Denial o
 
 **Why it has that shape.** A file does not pass itself off as anyone and has no permissions to expand: it stores. A person can be impersonated, or can deny what they did. A program receives, decides and acts: all six fit it.
 
-The table is a guide, not a law. Another Microsoft page adds Repudiation to data stores. That makes sense when they keep the record of who did what: if someone can edit it, it no longer serves to show it. In this class use the table, and add that question only for a record like that.
+The table is a guide, not a law. Another Microsoft page adds Repudiation to data stores. That makes sense when they keep the record of who did what: if someone can edit it, it no longer serves to show it. In this class use the table, and add that question only for a record like that. You ask the question at the data store; you note the row on whoever could deny. For example: if the mechanic can edit the price history, the row goes on E2. Someone changing that history without permission is another row, for Tampering on the data store.
 
 **Fictional case: the Rayo bike shop.** Its diagram has four pieces and six flows:
 
