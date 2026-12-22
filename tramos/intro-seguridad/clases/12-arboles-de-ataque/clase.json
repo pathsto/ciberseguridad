@@ -1,0 +1,183 @@
+{
+  "id": "intro-seguridad/12",
+  "titulo": "Árboles de ataque y cómo priorizar",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Construir a mano un árbol de ataque con una raíz precisa, nodos AND y OR y hojas que se puedan comprobar",
+    "Calcular el estado de la raíz a partir de lo que consta de cada hoja, sin confundir lo posible con lo que pasó",
+    "Elegir qué medida poner primero con un tiempo limitado y decir qué camino queda abierto después"
+  ],
+  "saber_antes": [
+    "Seguir un dato por un diagrama de flujo hasta donde termina (clase 10), clasificar una amenaza con STRIDE (clase 11) y comparar riesgos por probabilidad e impacto (clase 3)."
+  ],
+  "entender": [
+    "Por qué una medida sobre un hijo de un AND corta la rama entera y sobre un hijo de un OR puede no cambiar nada.",
+    "Por qué lo primero que conviene arreglar es un camino entero, que no siempre es el más llamativo."
+  ],
+  "construir": {
+    "que": "El árbol de ataque de los pedidos del día de La Hornalla, con el estado de cada hoja, su constancia y un plan para dos horas de trabajo.",
+    "comprobar": "Subí los estados y comparalos con la referencia: la rama de la cuenta del cocinero tiene que quedar cortada y la del celular del cadete, entera. Si te dio al revés, revisá qué datos muestra cada pantalla y qué nodos son AND."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07",
+    "intro-seguridad/08",
+    "intro-seguridad/09",
+    "intro-seguridad/10",
+    "intro-seguridad/11"
+  ],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "arboles-ncsc",
+      "grupo": "base",
+      "para_que": "En inglés, secciones «How to build attack trees» y «How do you work with attack trees?». De ahí salen los pasos para armar el árbol y la idea de anotar la medida en el nodo que corta."
+    },
+    {
+      "ref": "arboles-schneier",
+      "grupo": "base",
+      "para_que": "En inglés. Explica los nodos AND y OR con una caja fuerte. Mirá las figuras 1 y 2 y seguí cómo sube «imposible» en un AND."
+    },
+    {
+      "ref": "modelado-datos-nist",
+      "grupo": "base",
+      "para_que": "En inglés, borrador de 2016. En la parte final, leé por qué conviene mirar todos los caminos antes de descartar uno por raro."
+    },
+    {
+      "ref": "identidad-nist",
+      "grupo": "base",
+      "para_que": "En inglés, §3.2.5. Ubicá por qué una llave que comprueba el sitio resiste un engaño que un código escrito a mano no resiste."
+    },
+    {
+      "ref": "arboles-shostack",
+      "grupo": "profundizar",
+      "para_que": "En inglés, capítulo 4 de un libro de 2014, solo enlace. Después de la clase, compará su consejo de usar casi siempre OR con los AND de tu árbol."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Dos lecturas de un robo · 6 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. La Hornalla es una rotisería que recibe pedidos por una página web. La dueña te dice: «Me da miedo que nos roben los pedidos del día». Sin buscar nada, escribí qué entendés por eso, tres maneras en que podría pasar y cuál arreglarías primero. Explicá con qué criterio elegiste. Conservá esta primera versión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres encargos cortos · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un objetivo y sus caminos · 10 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Alcanza con uno? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Lo que dicen las hojas · 10 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Subir de a un nodo · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Dónde conviene cortar · 10 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Una sola mejora · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "raiz",
+      "tipo": "practica",
+      "titulo": "La raíz y los lugares · 25 min",
+      "archivo": "raiz.md",
+      "entrega": true,
+      "solucion": "raiz-solucion.md"
+    },
+    {
+      "id": "ramas",
+      "tipo": "practica",
+      "titulo": "Quince fichas sueltas · 40 min",
+      "archivo": "ramas.md",
+      "entrega": true,
+      "solucion": "ramas-solucion.md"
+    },
+    {
+      "id": "estados",
+      "tipo": "practica",
+      "titulo": "Qué se sabe de cada hoja · 30 min",
+      "archivo": "estados.md",
+      "entrega": true,
+      "solucion": "estados-solucion.md"
+    },
+    {
+      "id": "medidas",
+      "tipo": "practica",
+      "titulo": "Dos horas esta semana · 35 min",
+      "archivo": "medidas.md",
+      "entrega": true,
+      "solucion": "medidas-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "La elección de El Molino · 35 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del gimnasio · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu árbol revisado · 25 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

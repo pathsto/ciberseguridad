@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para entrar al archivo de un diario hacen falta dos cosas a la vez: la credencial de un empleado y que el guardia no mire la foto. Un compañero las dibuja como dos ramas de un OR. ¿Qué dice de más su dibujo?",
+      "opciones": [
+        "Que el guardia mira siempre la foto.",
+        "Que con la credencial sola ya se entra.",
+        "Que hacen falta más pasos de los reales."
+      ],
+      "correcta": 1,
+      "explicacion": "Que con la credencial sola ya se entra. En un OR, cada hijo alcanza por su cuenta. Acá hacen falta los dos: es un AND. El dibujo no agrega pasos; al revés, hace parecer que se llega con menos."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un vivero quiere un árbol de ataque para su página de ventas. ¿Cuál de estas raíces permite decidir si una rama corresponde?",
+      "opciones": [
+        "Cambiar el precio de una planta sin permiso.",
+        "Atacar la página del vivero de alguna manera.",
+        "Usar la contraseña robada a la dueña."
+      ],
+      "correcta": 0,
+      "explicacion": "Cambiar el precio de una planta sin permiso. Dice qué se consigue y sobre qué dato. «Atacar la página» acepta cualquier rama. Usar la contraseña es una forma de llegar a algo: puede ser un nodo de abajo, pero falta decir para qué."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Para llevarse una bicicleta de un taller hay que pasar el portón y, además, que la alarma esté apagada. El portón se pasa con una copia de la llave o entrando detrás de un cliente. Escribí el árbol con sus AND y OR y todos los caminos.",
+      "respuesta_modelo": "Raíz: llevarse la bicicleta, AND. Hijo 1: pasar el portón, OR, con dos hojas: copia de la llave; entrar detrás de un cliente. Hijo 2: alarma apagada. Son dos caminos: copia de la llave con alarma apagada; entrar detrás de un cliente con alarma apagada.",
+      "explicacion": "Raíz: llevarse la bicicleta, AND. Hijo 1: pasar el portón, OR, con dos hojas: copia de la llave; entrar detrás de un cliente. Hijo 2: alarma apagada. Son dos caminos: copia de la llave con alarma apagada; entrar detrás de un cliente con alarma apagada. El error más común es contar tres caminos, uno por hoja. La alarma apagada no alcanza sola: acompaña a cada forma de pasar el portón."
+    }
+  ]
+}

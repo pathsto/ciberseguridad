@@ -1,0 +1,56 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una heladería cuida su receta. Está escrita en un cuaderno, adentro de un armario. El armario se abre con la llave de la dueña o con la copia que tiene el encargado y, además, hace falta que no haya nadie en la cocina. La receta también está en una foto, en el celular del encargado. Escribí el árbol con sus AND y OR y todos los caminos.",
+      "respuesta_modelo": "Raíz: tener la receta sin permiso, OR. Rama 1: leer el cuaderno, AND; hijos: abrir el armario, OR (llave de la dueña; copia del encargado), y cocina vacía. Rama 2: ver la foto en el celular del encargado. Son tres caminos: llave de la dueña con cocina vacía; copia del encargado con cocina vacía; la foto.",
+      "explicacion": "Raíz: tener la receta sin permiso, OR. Rama 1: leer el cuaderno, AND; hijos: abrir el armario, OR (llave de la dueña; copia del encargado), y cocina vacía. Rama 2: ver la foto en el celular del encargado. Son tres caminos: llave de la dueña con cocina vacía; copia del encargado con cocina vacía; la foto. La foto va directo debajo de la raíz: no necesita el armario ni la cocina. Si la colgaste del cuaderno, seguiste el objeto y no el dato. Las dos llaves comparten la condición de la cocina, pero son caminos distintos."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una inmobiliaria revisó las tres formas de copiar sus contratos. Dos están cortadas y probadas. De la tercera, una carpeta compartida con un estudio contable, nadie sabe quién puede abrirla. El dueño quiere informar cómo está la raíz, que es un OR. ¿Qué debería escribir?",
+      "opciones": [
+        "Cortada: las dos formas probadas son mayoría.",
+        "Posible: siempre queda alguna forma de entrar.",
+        "No consta: falta averiguar quién abre la carpeta."
+      ],
+      "correcta": 2,
+      "explicacion": "No consta: falta averiguar quién abre la carpeta. En un OR, la raíz queda cortada solo si lo están todas las ramas. Para decir «posible» hace falta una constancia de que ese camino está entero, y no la hay. Con una pregunta al estudio se resuelve."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para llevarse un traje de un teatro hay que entrar al depósito y que nadie controle la salida. Al depósito se entra con la llave del portero, con la de la vestuarista o por la puerta de carga, que cierra mal. Hoy las tres entradas son posibles y la salida no se controla. ¿Qué medida, sola y bien puesta, corta todos los caminos?",
+      "opciones": [
+        "Arreglar la puerta de carga, que es la entrada más fácil.",
+        "Controlar en la salida cada traje contra una lista.",
+        "Guardar las dos llaves en una caja con código."
+      ],
+      "correcta": 1,
+      "explicacion": "Controlar en la salida cada traje contra una lista. La salida es un hijo del AND y la comparten los tres caminos. Las entradas forman un OR: arreglar la puerta deja las dos llaves, y guardar las llaves deja la puerta. Puede convenir arreglar la puerta también, pero sola no alcanza."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un consultorio tiene dos árboles. La raíz del primero es «cambiar la foto de portada de la página»: posible, desde lejos. La del segundo es «borrar todas las historias clínicas, que no tienen copia»: posible, de cerca. Hay una tarde de trabajo y alcanza para cortar uno. Alguien propone el primero «porque lo puede intentar cualquiera». ¿Qué respondés y qué dato te haría cambiar?",
+      "respuesta_modelo": "Empezaría por el segundo. El acceso sirve para comparar caminos hacia una misma raíz. Entre dos raíces hay que mirar también el daño: una foto se vuelve a subir; las historias, sin copia, no se recuperan. Cambiaría si apareciera una copia probada de las historias.",
+      "explicacion": "Empezaría por el segundo. El acceso sirve para comparar caminos hacia una misma raíz. Entre dos raíces hay que mirar también el daño: una foto se vuelve a subir; las historias, sin copia, no se recuperan. Cambiaría si apareciera una copia probada de las historias. Lo que decía la propuesta es cierto: más gente puede intentar lo primero. Le faltaba el impacto. Hacer una copia de las historias, además, baja el daño aunque el camino siga ahí."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En marzo, el árbol de un club para «leer la lista de socios sin permiso» tenía una sola rama: el fichero de papel. Estaba cortada, porque el fichero se guarda con llave y se controló. En junio pasaron la lista a una planilla en internet que abre, sin cuenta, cualquiera que tenga el link. No consta quién lo tiene. El fichero sigue igual. ¿Qué cambia en el árbol, cómo queda la raíz y qué hacés primero?",
+      "respuesta_modelo": "Agrego una rama AND: tener el link, que no consta; y que el link abra sin cuenta, que es posible. La rama queda como «no consta» y la raíz también. La del fichero sigue cortada. Primero haría que la planilla pida cuenta y permiso, o preguntaría quién tiene el link.",
+      "explicacion": "Agrego una rama AND: tener el link, que no consta; y que el link abra sin cuenta, que es posible. La rama queda como «no consta» y la raíz también. La del fichero sigue cortada. Primero haría que la planilla pida cuenta y permiso, o preguntaría quién tiene el link. El árbol de marzo no estaba mal: describía marzo. El error es seguir usándolo. Si pusiste la raíz como posible, fijate que falta una constancia de que alguien sin permiso tenga el link. Pedir cuenta corta la rama sin esperar esa respuesta."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El correo de una escribanía pide contraseña y una llave física que comprueba el sitio. Si alguien pierde la llave, el soporte le devuelve el acceso por teléfono con el nombre y el documento. Esos dos datos figuran en cada escritura que se lleva un cliente. Un informe dice: «La rama de entrar al correo está cortada». ¿Qué aceptás, qué agregás al árbol y qué cortarías?",
+      "respuesta_modelo": "Acepto que está cortado el ingreso con la contraseña sola. Falta la otra forma de entrar: pedir la recuperación, AND, con dos hojas posibles: saber nombre y documento; que al soporte le alcance con eso. La rama de entrar al correo es un OR: queda posible, desde lejos. Cortaría la segunda hoja: que el soporte pida algo que no figure en las escrituras.",
+      "explicacion": "Acepto que está cortado el ingreso con la contraseña sola. Falta la otra forma de entrar: pedir la recuperación, AND, con dos hojas posibles: saber nombre y documento; que al soporte le alcance con eso. La rama de entrar al correo es un OR: queda posible, desde lejos. Cortaría la segunda hoja: que el soporte pida algo que no figure en las escrituras. La llave corta un hijo del OR y la recuperación es otro. El error es dar por cerrada la cuenta porque el ingreso principal está bien. Esconder los datos no sirve: ya los tienen muchos clientes."
+    }
+  ]
+}

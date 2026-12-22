@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una florería pasan dos cosas. Un martes, alguien sin permiso lee la lista de encargos y no toca nada. El jueves, alguien cambia la dirección de un encargo guardado. Clasificá cada hecho con STRIDE y decí qué propiedad se pierde.",
+      "respuesta_modelo": "El martes, Information disclosure: se pierde la confidencialidad. El jueves, Tampering: se pierde la integridad.",
+      "explicacion": "El martes, Information disclosure: se pierde la confidencialidad. El jueves, Tampering: se pierde la integridad. El error más común es llamar Tampering a los dos porque hubo un acceso sin permiso. Mirá qué le pasó al dato: el martes otra persona lo conoció; el jueves cambió."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El programa de una óptica lee de su lista el nombre, el teléfono y la receta de cada cliente. En la pantalla del vendedor muestra el nombre y la receta. A una empresa de mensajes, que es ajena, le manda el teléfono y la palabra «listo». ¿Quién recibe los teléfonos fuera del programa y la lista? ¿Qué flechas mirás?",
+      "respuesta_modelo": "La empresa de mensajes. Miro las flechas que salen del programa: la que va a la pantalla lleva nombre y receta; la que va a la empresa lleva el teléfono.",
+      "explicacion": "La empresa de mensajes. Miro las flechas que salen del programa: la que va a la pantalla lleva nombre y receta; la que va a la empresa lleva el teléfono. Si agregaste al vendedor, miraste lo que el programa lee y no lo que muestra. Al final del día, la empresa puede tener los teléfonos de todos los avisados, aunque cada mensaje lleve uno solo."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una panadería, el ticket de la caja sale borroso todos los días y lo reimprimen en un minuto. La heladera falló una vez este año y se perdió la producción de dos días. Hay una mañana libre para revisar una sola cosa. ¿Cuál elegís, por qué, y qué dato te haría cambiar?",
+      "respuesta_modelo": "La heladera. Falla menos, pero el daño es mucho mayor. Cambiaría si constara que la falla ya se arregló y se probó, o si el ticket borroso empezara a frenar ventas.",
+      "explicacion": "La heladera. Falla menos, pero el daño es mucho mayor. Cambiaría si constara que la falla ya se arregló y se probó, o si el ticket borroso empezara a frenar ventas. La frecuencia sola no decide. El ticket tiene probabilidad alta e impacto bajo. Hay que mirar las dos cosas y decir qué daño no se puede permitir la panadería."
+    }
+  ]
+}

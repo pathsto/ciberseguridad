@@ -1,0 +1,20 @@
+{
+  "original": "e258c3ca2dd1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Two things happen at a flower shop. On Tuesday, someone without permission reads the order list and touches nothing. On Thursday, someone changes the address on a saved order. Classify each event with STRIDE and say which property is lost.",
+      "respuesta_modelo": "Tuesday, Information disclosure: confidentiality is lost. Thursday, Tampering: integrity is lost.",
+      "explicacion": "Tuesday, Information disclosure: confidentiality is lost. Thursday, Tampering: integrity is lost. The most common mistake is to call both Tampering because there was access without permission. Look at what happened to the data: on Tuesday someone else learned it; on Thursday it changed."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An optician's program reads each customer's name, phone number and prescription from its list. On the salesperson's screen it shows the name and the prescription. To a messaging company, which is another business, it sends the phone number and the word “ready”. Who receives the phone numbers outside the program and the list? Which arrows do you look at?",
+      "respuesta_modelo": "The messaging company. I look at the arrows that leave the program: the one to the screen carries name and prescription; the one to the company carries the phone number.",
+      "explicacion": "The messaging company. I look at the arrows that leave the program: the one to the screen carries name and prescription; the one to the company carries the phone number. If you added the salesperson, you looked at what the program reads and not at what it shows. By the end of the day, the company may have the numbers of everyone who was notified, even though each message carries only one."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a bakery, the till receipt comes out blurry every day and they reprint it in a minute. The fridge failed once this year and two days of production were lost. There is one free morning to look into a single thing. Which do you choose, why, and what information would change your mind?",
+      "respuesta_modelo": "The fridge. It fails less often, but the harm is much greater. I would change my mind if there were a record that the fault was already fixed and tested, or if the blurry receipt started to hold up sales.",
+      "explicacion": "The fridge. It fails less often, but the harm is much greater. I would change my mind if there were a record that the fault was already fixed and tested, or if the blurry receipt started to hold up sales. Frequency alone does not decide. The receipt has high likelihood and low impact. You have to look at both and say which harm the bakery cannot afford."
+    }
+  }
+}

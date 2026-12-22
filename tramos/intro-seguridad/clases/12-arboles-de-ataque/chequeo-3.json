@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club guarda la recaudación en una caja fuerte. Se abre de dos maneras: con la llave y el código del tesorero, las dos cosas juntas; o con una llave de emergencia, sola, que cuelga en la cocina a la vista de todos. Hay plata para una sola mejora. ¿Cuál conviene primero?",
+      "opciones": [
+        "Un código más largo para el tesorero.",
+        "Una segunda cerradura junto al código.",
+        "Un cajón con llave para la de emergencia."
+      ],
+      "correcta": 2,
+      "explicacion": "Un cajón con llave para la de emergencia. La llave de emergencia abre sola y está a mano. Las otras dos mejoras refuerzan el camino que ya pide dos cosas y dejan el de la cocina igual. Lo que más llama la atención es la caja y su código; lo que hay que mirar es qué camino está entero hoy."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la escuela de música. Escribí qué hiciste hoy y cómo quedó la raíz. Después llega la respuesta de la imprenta: guarda una copia una semana y se la da a quien diga el nombre de la escuela. ¿Qué cambia y qué hacés?",
+      "respuesta_modelo": "Hoy, la hoja al cajón con llave: corta 1.2 y con eso la rama 1. La rama 2 ya estaba cortada. La raíz quedó como «no consta», por la rama 3. Con la respuesta, 3.1 y 3.2 pasan a posibles, la rama 3 también, y la raíz queda posible. Le pediría a la imprenta que destruya la copia o que la entregue solo a la profesora, y que me lo confirme.",
+      "explicacion": "Hoy, la hoja al cajón con llave: corta 1.2 y con eso la rama 1. La rama 2 ya estaba cortada. La raíz quedó como «no consta», por la rama 3. Con la respuesta, 3.1 y 3.2 pasan a posibles, la rama 3 también, y la raíz queda posible. Le pediría a la imprenta que destruya la copia o que la entregue solo a la profesora, y que me lo confirme. Si pusiste la contraseña más larga, reforzaste una rama cortada. Si pediste sellar los sobres, fijate que la copia de la imprenta no viaja en ningún sobre. La medida de hoy estuvo bien elegida con lo que constaba; el dato nuevo obliga a volver a subir los estados."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En el árbol de una librería, la raíz es un OR con tres ramas. Hoy, dos están posibles y una está cortada. Se pone y se comprueba una medida que corta una de las posibles. El dueño pregunta si ya terminó. ¿Qué le decís?",
+      "opciones": [
+        "Que la raíz sigue posible, por la otra rama entera.",
+        "Que la raíz está cortada, porque son dos contra una.",
+        "Que la raíz no consta, porque una medida puede fallar."
+      ],
+      "correcta": 0,
+      "explicacion": "Que la raíz sigue posible, por la otra rama entera. En un OR alcanza con una rama posible. No se vota por mayoría. Y «no consta» se usa cuando falta un dato: acá la medida se comprobó y la rama que queda se conoce."
+    }
+  ]
+}

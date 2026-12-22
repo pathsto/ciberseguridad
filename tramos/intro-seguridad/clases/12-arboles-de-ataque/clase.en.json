@@ -1,0 +1,88 @@
+{
+  "original": "0162c055912c",
+  "titulo": "Attack trees and how to prioritize",
+  "objetivos": [
+    "Build by hand an attack tree with a precise root, AND and OR nodes and leaves that can be checked",
+    "Work out the state of the root from what is on record about each leaf, without confusing what is possible with what happened",
+    "Choose which measure to put in place first with limited time, and say which path is left open afterwards"
+  ],
+  "saber_antes": [
+    "Follow a piece of data through a flow diagram to where it ends (class 10), classify a threat with STRIDE (class 11) and compare risks by likelihood and impact (class 3)."
+  ],
+  "entender": [
+    "Why a measure on one child of an AND cuts the whole branch, while on one child of an OR it may change nothing.",
+    "Why the first thing to fix is a complete path, which is not always the most striking one."
+  ],
+  "construir": {
+    "que": "The attack tree for La Hornalla's orders of the day, with the state of each leaf, its record and a plan for two hours of work.",
+    "comprobar": "Move the states up and compare them with the reference: the branch for the cook's account has to end up cut and the one for the courier's cell phone, complete. If you got the opposite, check what data each screen shows and which nodes are AND."
+  },
+  "bibliografia": {
+    "arboles-ncsc": {
+      "para_que": "Sections “How to build attack trees” and “How do you work with attack trees?”. The steps for building the tree and the idea of noting the measure at the node it cuts come from there."
+    },
+    "arboles-schneier": {
+      "para_que": "It explains the AND and OR nodes with a safe. Look at figures 1 and 2 and follow how “impossible” moves up in an AND."
+    },
+    "modelado-datos-nist": {
+      "para_que": "A 2016 draft. In the final part, read why it is worth looking at every path before discarding one as unlikely."
+    },
+    "identidad-nist": {
+      "para_que": "§3.2.5. Find out why a key that checks the site resists a deception that a code typed by hand does not."
+    },
+    "arboles-shostack": {
+      "para_que": "Chapter 4 of a 2014 book, link only. After the class, compare its advice to use OR trees with the ANDs in your tree."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two readings of a theft · 6 min",
+      "texto": "Fictional case. La Hornalla is a takeaway that takes orders through a web page. The owner tells you: “I'm afraid someone will steal the day's orders”. Without looking anything up, write what you understand by that, three ways it could happen and which one you would fix first. Explain the criterion you used. Keep this first version."
+    },
+    "repaso": {
+      "titulo": "Three short errands · 6 min"
+    },
+    "lectura": {
+      "titulo": "One goal and its paths · 10 min"
+    },
+    "chequeo-1": {
+      "titulo": "Is one enough? · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "What the leaves say · 10 min"
+    },
+    "chequeo-2": {
+      "titulo": "Up one node at a time · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "Where it pays to cut · 10 min"
+    },
+    "chequeo-3": {
+      "titulo": "A single improvement · 6 min"
+    },
+    "raiz": {
+      "titulo": "The root and the places · 25 min"
+    },
+    "ramas": {
+      "titulo": "Fifteen loose cards · 40 min"
+    },
+    "estados": {
+      "titulo": "What is known about each leaf · 30 min"
+    },
+    "medidas": {
+      "titulo": "Two hours this week · 35 min"
+    },
+    "caso-nuevo": {
+      "titulo": "The El Molino election · 35 min"
+    },
+    "error": {
+      "titulo": "The gym's report · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your revised tree · 25 min"
+    }
+  }
+}
