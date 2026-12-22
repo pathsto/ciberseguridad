@@ -1,9 +1,9 @@
 ---
-original: 45171c53ae89
+original: e392365109ba
 ---
 # Reference solution: a function to query processes
 
-**What was tested.** The functions and their outputs were run with PowerShell 7.7.1 on macOS, with a replacement for `Get-Process` that returns the listings’ fictional data. The error messages were compared with those of that version’s real `Get-Process`, and are shown trimmed. **Nothing was tested on Windows or with Windows PowerShell 5.1**: there, the form of the messages can change and, depending on the configuration, so can the language. Listings A, B and C are made up for the class.
+**What was tested.** The functions and their outputs were run with PowerShell 7.7.1 on macOS, with a replacement for `Get-Process` that returns the listings’ fictional data. The error messages were compared with those of that version’s real `Get-Process`, and are shown trimmed. The order of the rows was also checked with it. **Nothing was tested on Windows or with Windows PowerShell 5.1**: there, the form of the messages can change and, depending on the configuration, so can the language. Listings A, B and C are made up for the class.
 
 Compare part by part. What matters is that each conclusion comes from evidence and that you say what it doesn’t prove.
 
@@ -32,9 +32,9 @@ PS> Get-FerProceso -Name svchost, caja
 
   Id ProcessName MemoriaKB
   -- ----------- ---------
+4172 caja            64220
 1044 svchost         21480
 1320 svchost          9012
-4172 caja            64220
 
 PS> Get-FerProceso -Name copias | Where-Object MemoriaKB -gt 5800
 
@@ -45,7 +45,7 @@ PS> Get-FerProceso -Name copias | Where-Object MemoriaKB -gt 5800
 
 The calculation: $5971968 / 1024 = 5832$.
 
-**Object by object.** `Get-Process` receives two names and produces three process objects, with all their properties. `Select-Object` receives those three and produces three **new** objects, with `Id`, `ProcessName` and `MemoriaKB`. `WorkingSet64` and `Path` are no longer there.
+**Object by object.** `Get-Process` receives two names and produces three process objects, with all their properties and sorted by name: `caja` comes out first even though it was asked for second. `Select-Object` receives those three and produces three **new** objects, with `Id`, `ProcessName` and `MemoriaKB`. `WorkingSet64` and `Path` are no longer there.
 
 **The filter by `WorkingSet64`** shows nothing, not even an error. Two processes exceed 10 MB, `svchost` 1044 and `caja`, but what reaches `Where-Object` doesn’t have that property: its value is `$null`, and `$null` isn’t greater than 10 MB. You have to filter by `MemoriaKB -gt 10240` or filter before the `Select-Object`.
 
@@ -123,7 +123,7 @@ What it doesn’t prove: that on a real computer exactly those columns change. L
 
 ## 5. Today’s report
 
-**The prediction.** “Two processes, same as yesterday” is true and isn’t enough: the count and the memory are what says least about which program it is. The fact that decides is the path.
+**The prediction.** “Two processes, same as yesterday” is true and isn’t enough: the count and the memory are what says least about which program it is. What decides is the path.
 
 ```text
 PS> Get-FerProceso -Name copias, respaldo, caja

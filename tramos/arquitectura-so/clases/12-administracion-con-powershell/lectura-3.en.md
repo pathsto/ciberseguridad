@@ -1,5 +1,5 @@
 ---
-original: bc6108c9f200
+original: 17d892e621c9
 ---
 # What your session can’t see
 
@@ -19,9 +19,9 @@ PS> Get-Process -Name copias, respaldo | Select-Object -Property Id, ProcessName
 
 `respaldo` (another backup program) has no path, and no error appeared. Is it running from nowhere?
 
-## A blank that isn’t a fact
+## A blank that isn’t a value
 
-`Path` comes from the process’s **main module**, the file it started with. The `Get-Process` documentation warns that, to query the modules of processes that aren’t yours, you have to open PowerShell with **“Run as administrator,”** which is called an **elevated** session. In this case, the system launches `respaldo` with another account, and the nephew’s session is a regular one.
+`Path` comes from the process’s **main module**, the file it started with. The `Get-Process` documentation warns that, to query the modules (the main executable and the libraries it loaded) of processes that aren’t yours, you have to open PowerShell with **“Run as administrator,”** which is called an **elevated** session. In this case, the system launches `respaldo` with another account, and the nephew’s session is a regular one.
 
 When PowerShell can’t get a property, `Select-Object` neither stops nor warns: it leaves the cell empty. It happens outside Windows too. In our own test on macOS, with a regular account, on process 1, which belongs to root:
 
@@ -33,7 +33,7 @@ Id ProcessName WorkingSet64 StartTime
  1 launchd                0
 ```
 
-The start date was left empty and the memory, at **0**. Seconds later, the system’s `ps` showed 16,352 KiB for that process. The 0 wasn’t a measurement: it was a fact that session couldn’t see. This was observed on macOS and doesn’t say which columns go missing on Windows; it shows that an empty cell, and sometimes a 0, can mean “I don’t know.”
+The start date was left empty and the memory, at **0**. Seconds later, the system’s `ps` showed 16,352 KiB for that process. The 0 wasn’t a measurement: it was a value that session couldn’t see. This was observed on macOS and doesn’t say which columns go missing on Windows; it shows that an empty cell, and sometimes a 0, can mean “I don’t know.”
 
 Elevating the session doesn’t guarantee everything either. The Windows documentation says some of the system’s own processes can’t be opened. And there’s another possible cause of an empty `Path`: a 32-bit PowerShell querying a 64-bit process.
 
@@ -83,7 +83,7 @@ Before the check, decide which one you’d sign off on and what each of the othe
 
 - In PowerShell, objects with properties go through the pipeline. A function returns objects, and formatting goes at the end.
 - An absent exact name gives an error; a pattern with no matches doesn’t. For `catch` to handle `Get-Process`’s error, you need `-ErrorAction Stop`.
-- An empty cell can be a fact your session can’t see. The report has to say so, and say in which session it was obtained.
+- An empty cell can be a value your session can’t see. The report has to say so, and say in which session it was obtained.
 - A process’s name doesn’t say which program it is. The path gets closer, but it doesn’t prove what it does either.
 
 > **Source:** that an elevated session is needed for the modules of other accounts’ processes, that `Path` is left empty in a 32-bit PowerShell facing a 64-bit process and what the main module is, adapted from [Get-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.6); that errors inside a calculated property are ignored in most cmdlets, from [about_Calculated_Properties](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_calculated_properties?view=powershell-7.6), and that some system processes can’t be opened, from [OpenProcess](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess). All by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translation, summary and our own example. The process 1 output is from our own test with PowerShell 7.7.1 on macOS; the others are examples, with fictional processes.

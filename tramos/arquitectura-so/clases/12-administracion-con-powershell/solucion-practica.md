@@ -1,6 +1,6 @@
 # Solución de referencia: una función para consultar procesos
 
-**Qué se probó.** Las funciones y sus salidas se ejecutaron con PowerShell 7.7.1 en macOS, con un reemplazo de `Get-Process` que devuelve los datos ficticios de los listados. Los mensajes de error se compararon con los del `Get-Process` real de esa versión, y se muestran recortados. **No se probó nada en Windows ni con Windows PowerShell 5.1**: ahí puede cambiar la forma de los mensajes y, según la configuración, el idioma. Los listados A, B y C son inventados para la clase.
+**Qué se probó.** Las funciones y sus salidas se ejecutaron con PowerShell 7.7.1 en macOS, con un reemplazo de `Get-Process` que devuelve los datos ficticios de los listados. Los mensajes de error se compararon con los del `Get-Process` real de esa versión, y se muestran recortados. También se comprobó con él el orden de las filas. **No se probó nada en Windows ni con Windows PowerShell 5.1**: ahí puede cambiar la forma de los mensajes y, según la configuración, el idioma. Los listados A, B y C son inventados para la clase.
 
 Compará tramo por tramo. Lo que importa es que cada conclusión salga de una evidencia y que digas qué no demuestra.
 
@@ -29,9 +29,9 @@ PS> Get-FerProceso -Name svchost, caja
 
   Id ProcessName MemoriaKB
   -- ----------- ---------
+4172 caja            64220
 1044 svchost         21480
 1320 svchost          9012
-4172 caja            64220
 
 PS> Get-FerProceso -Name copias | Where-Object MemoriaKB -gt 5800
 
@@ -42,7 +42,7 @@ PS> Get-FerProceso -Name copias | Where-Object MemoriaKB -gt 5800
 
 La cuenta: $5971968 / 1024 = 5832$.
 
-**Objeto por objeto.** `Get-Process` recibe dos nombres y produce tres objetos de proceso, con todas sus propiedades. `Select-Object` recibe esos tres y produce tres objetos **nuevos**, con `Id`, `ProcessName` y `MemoriaKB`. `WorkingSet64` y `Path` ya no están.
+**Objeto por objeto.** `Get-Process` recibe dos nombres y produce tres objetos de proceso, con todas sus propiedades y ordenados por nombre: `caja` sale primero aunque se pidió segunda. `Select-Object` recibe esos tres y produce tres objetos **nuevos**, con `Id`, `ProcessName` y `MemoriaKB`. `WorkingSet64` y `Path` ya no están.
 
 **El filtro por `WorkingSet64`** no muestra nada, ni error. Dos procesos superan los 10 MB, `svchost` 1044 y `caja`, pero lo que llega a `Where-Object` no tiene esa propiedad: su valor es `$null`, y `$null` no es mayor que 10 MB. Hay que filtrar por `MemoriaKB -gt 10240` o filtrar antes del `Select-Object`.
 

@@ -58,19 +58,21 @@ PS> Get-FerProceso -Name copias, caja
 
   Id ProcessName MemoriaKB
   -- ----------- ---------
+4172 caja            64220
 6248 copias           5832
 6904 copias           5740
-4172 caja            64220
 
 PS> Get-FerProceso -Name copias, caja | Where-Object MemoriaKB -gt 5800
 
   Id ProcessName MemoriaKB
   -- ----------- ---------
-6248 copias           5832
 4172 caja            64220
+6248 copias           5832
 ```
 
-**De dónde salen las salidas de esta clase.** Son de ejemplo: los procesos de la ferretería no existen. Las funciones se ejecutaron con PowerShell 7.7.1 en macOS, con un reemplazo de `Get-Process` que devuelve esos datos ficticios. No se probaron en Windows ni con Windows PowerShell 5.1, la versión que viene instalada: si usás Windows, comprobalo y anotá cualquier diferencia.
+`caja` sale primero aunque la pediste segunda: `Get-Process` ordena lo que encuentra por nombre y, si el nombre se repite, por `Id`.
+
+**De dónde salen las salidas de esta clase.** Son de ejemplo: los procesos de la ferretería no existen. Las funciones se ejecutaron con PowerShell 7.7.1 en macOS, con un reemplazo de `Get-Process` que devuelve esos datos ficticios. El orden de las filas se comprobó con el `Get-Process` real de esa versión. No se probaron en Windows ni con Windows PowerShell 5.1, la versión que viene instalada: si usás Windows, comprobalo y anotá cualquier diferencia.
 
 La primera línea tiene **dos puntos**: uno solo, un espacio y la ruta. Un script corre en su propio **scope**, el espacio donde existen sus variables y funciones, y lo que crea ahí desaparece cuando termina. El punto del principio, que se llama **dot sourcing**, lo ejecuta en el scope de tu sesión, y la función queda disponible. El `.\` dice que el archivo está en la carpeta actual.
 
@@ -87,4 +89,4 @@ PS>
 
 Nada, y ningún error. `Format-Table` reemplaza los objetos por instrucciones para dibujar una tabla, que ya no tienen la propiedad `MemoriaKB`. La regla: **una función devuelve objetos; el formato lo elige quien la llama**, al final del pipeline.
 
-> **Fuente:** la estructura de la función, los verbos aprobados, el prefijo, `param`, el tipo `[string[]]`, `Mandatory` y `CmdletBinding` se adaptaron de [PowerShell 101, capítulo 9, «Functions»](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6), y que el formato va al final, del [capítulo 5](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/05-formatting-aliases-providers-comparison?view=powershell-7.6), del libro de Mike F. Robbins en Microsoft Learn. `Get-Process` y sus propiedades en bytes, de [Get-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.6); que el nombre no incluye `.exe` ni la ruta, de [Process.ProcessName](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.processname); las calculated properties, de [about_Calculated_Properties](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_calculated_properties?view=powershell-7.6); el resultado sin `return`, de [about_Return](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.6); el scope y el dot sourcing, de [about_Scripts](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scripts?view=powershell-7.6), y la execution policy, de [about_Execution_Policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.6). Todos de Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción, resumen y ejemplo propio. El caso, la función y las salidas son propios.
+> **Fuente:** la estructura de la función, los verbos aprobados, el prefijo, `param`, el tipo `[string[]]`, `Mandatory` y `CmdletBinding` se adaptaron de [PowerShell 101, capítulo 9, «Functions»](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6), y que el formato va al final, del [capítulo 5](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/05-formatting-aliases-providers-comparison?view=powershell-7.6), del libro de Mike F. Robbins en Microsoft Learn. `Get-Process` y sus propiedades en bytes, de [Get-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.6); que el nombre no incluye `.exe` ni la ruta, de [Process.ProcessName](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.processname); las calculated properties, de [about_Calculated_Properties](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_calculated_properties?view=powershell-7.6); el resultado sin `return`, de [about_Return](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_return?view=powershell-7.6); el scope y el dot sourcing, de [about_Scripts](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_scripts?view=powershell-7.6), y la execution policy, de [about_Execution_Policies](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-7.6). Todos de Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción, resumen y ejemplo propio. El orden por nombre y por `Id` se observó en una prueba propia con PowerShell 7.7.1 en macOS y se confirmó en el [código de `Get-Process`](https://github.com/PowerShell/PowerShell/blob/v7.7.1/src/Microsoft.PowerShell.Commands.Management/commands/management/Process.cs), de licencia MIT, que solo se enlaza. El caso, la función y las salidas son propios.

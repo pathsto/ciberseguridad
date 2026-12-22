@@ -67,9 +67,9 @@ function Get-FerProceso {
 
 Lo nuevo:
 
-- **`foreach ($n in $Name)`** repite el bloque una vez por nombre: un problema con uno no se lleva a los demás.
+- **`foreach ($n in $Name)`** repite el bloque una vez por nombre: un problema con uno no se lleva a los demás. Además, las filas salen en el orden en que pediste los nombres.
 - **`@( ... )`** guarda el resultado como array, aunque traiga un proceso o ninguno. Así `.Count` siempre dice cuántos hay.
-- **`Write-Warning`** escribe un warning, un aviso aparte del resultado. Quien filtre la salida recibe solo procesos, no warnings mezclados. Es la idea del `>&2` de la clase 11.
+- **`Write-Warning`** escribe un warning, un aviso aparte del resultado. Quien filtre la salida recibe solo procesos, no warnings mezclados. Dentro de PowerShell, es la idea del `>&2` de la clase 11.
 - **`$($_.Exception.Message)`** pone en el warning el mensaje del error. Dentro de un `catch`, `$_` es el error, no un proceso.
 - **`continue`** pasa al nombre siguiente.
 
@@ -98,6 +98,8 @@ exit 0
 
 `$PSScriptRoot` es la carpeta donde está el script. Se lanza con `powershell -File informe.ps1`, o con `pwsh -File informe.ps1` si instalaste PowerShell 7. El que lo lanza recibe un **código de salida**, como en la clase 11: el que diga `exit`. Si el script no llama a `exit` y termina sin un terminating error, el código es 0. Un warning o un non-terminating error no lo cambian.
 
+Ojo: si guardás la salida con `>` desde afuera, por ejemplo desde Bash, los warnings también van al archivo, mezclados con las filas. Se observó con PowerShell 7.7.1 en macOS; con Windows PowerShell 5.1 no se probó.
+
 ## Para completar
 
 El sobrino borra la línea `if ($filas.Count -eq 0) { exit 1 }` y deja el resto. Esa noche `copias` no está corriendo. Completá la razón, en papel:
@@ -108,4 +110,4 @@ El sobrino borra la línea `if ($filas.Count -eq 0) { exit 1 }` y deja el resto.
 
 El chequeo pregunta por un caso parecido.
 
-> **Fuente:** los terminating y non-terminating errors, y `try`/`catch` con `-ErrorAction Stop`, se adaptaron de «Error handling» en [PowerShell 101, capítulo 9](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6), y de [about_Error_Handling](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-7.6); los valores de `-ErrorAction`, de [about_CommonParameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6); `$PSScriptRoot`, de [about_Automatic_Variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6), y el código de salida con `-File`, de [about_PowerShell_exe](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1) y [about_Pwsh](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh?view=powershell-7.6). Todos de Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción, resumen y ejemplo propio. Que un patrón sin coincidencias no da error se observó en una prueba propia con el `Get-Process` de PowerShell 7.7.1 en macOS. El caso, los scripts y las salidas son propios.
+> **Fuente:** los terminating y non-terminating errors, y `try`/`catch` con `-ErrorAction Stop`, se adaptaron de «Error handling» en [PowerShell 101, capítulo 9](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6), y de [about_Error_Handling](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-7.6); los valores de `-ErrorAction`, de [about_CommonParameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6); `$PSScriptRoot`, de [about_Automatic_Variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6), y el código de salida con `-File`, de [about_PowerShell_exe](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1) y [about_Pwsh](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh?view=powershell-7.6). Todos de Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción, resumen y ejemplo propio. Que un patrón sin coincidencias no da error se observó en una prueba propia con el `Get-Process` de PowerShell 7.7.1 en macOS; el orden de las filas y el destino de los warnings con `-File` y `>`, también. El caso, los scripts y las salidas son propios.

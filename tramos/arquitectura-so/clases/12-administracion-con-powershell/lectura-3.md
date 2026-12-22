@@ -18,7 +18,7 @@ PS> Get-Process -Name copias, respaldo | Select-Object -Property Id, ProcessName
 
 ## Un vacío que no es un dato
 
-`Path` sale del **main module** del proceso, el archivo con el que arrancó. La documentación de `Get-Process` avisa que, para consultar los modules de procesos que no son tuyos, hay que abrir PowerShell con **«Ejecutar como administrador»**, lo que se llama una sesión **elevada**. En este caso, a `respaldo` lo lanza el sistema con otra cuenta, y la sesión del sobrino es común.
+`Path` sale del **main module** del proceso, el archivo con el que arrancó. La documentación de `Get-Process` avisa que, para consultar los modules (el ejecutable principal y las bibliotecas que cargó) de procesos que no son tuyos, hay que abrir PowerShell con **«Ejecutar como administrador»**, lo que se llama una sesión **elevada**. En este caso, a `respaldo` lo lanza el sistema con otra cuenta, y la sesión del sobrino es común.
 
 Cuando PowerShell no puede obtener una propiedad, `Select-Object` no se detiene ni avisa: deja la celda vacía. Pasa también fuera de Windows. En una prueba propia en macOS, con una cuenta común, sobre el proceso 1, que es de root:
 

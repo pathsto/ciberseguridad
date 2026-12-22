@@ -23,7 +23,7 @@ Tus funciones **solo consultan**. En esta práctica no se usa `Stop-Process` sob
 Listado **de ejemplo**, de un caso ficticio: los procesos de la computadora del mostrador que nos interesan, vistos desde una **sesión común**. Hay dos `copias` porque, desde la clase 6, se lanza una por cada disco. `WorkingSet64` está en bytes.
 
 ```text
-PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
+PS> Get-Process | Sort-Object Id | Format-Table Id, ProcessName, WorkingSet64, Path
 
   Id ProcessName WorkingSet64 Path
   -- ----------- ------------ ----
@@ -40,7 +40,7 @@ PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
 ## 2. La función a mano (40 min)
 
 1. Escribí `Get-FerProceso` **a mano**, en su primera versión: un parámetro `Name` obligatorio que acepta varios nombres, y tres propiedades en el resultado, `Id`, `ProcessName` y `MemoriaKB`. No la copies y pegues. Después compará con la lectura 1 y anotá cada diferencia y si cambia lo que hace.
-2. Con el listado A, escribí la tabla exacta que saldría de cada línea. Hacé la cuenta de `MemoriaKB`:
+2. Con el listado A, escribí la tabla exacta que saldría de cada línea, con las filas en su orden. Hacé la cuenta de `MemoriaKB`:
 
    ```powershell
    Get-FerProceso -Name copias
@@ -103,7 +103,7 @@ PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
 Caso ficticio. A la mañana siguiente, el sobrino manda: «Copias: 2 procesos, como ayer. Memoria parecida. Todo normal». Marta te pide que lo revises antes de darlo por bueno. Este es el **listado C**, de ejemplo, de hoy, en una sesión común:
 
 ```text
-PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
+PS> Get-Process | Sort-Object Id | Format-Table Id, ProcessName, WorkingSet64, Path
 
    Id ProcessName WorkingSet64 Path
    -- ----------- ------------ ----

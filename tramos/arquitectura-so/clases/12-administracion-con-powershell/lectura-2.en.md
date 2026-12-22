@@ -1,5 +1,5 @@
 ---
-original: 368576ea998d
+original: d6e0b355f988
 ---
 # Three ways to bring back nothing
 
@@ -72,9 +72,9 @@ function Get-FerProceso {
 
 What’s new:
 
-- **`foreach ($n in $Name)`** repeats the block once per name: a problem with one doesn’t take the others down with it.
+- **`foreach ($n in $Name)`** repeats the block once per name: a problem with one doesn’t take the others down with it. The rows also come out in the order you asked for the names.
 - **`@( ... )`** stores the result as an array, even if it brings one process or none. That way `.Count` always says how many there are.
-- **`Write-Warning`** writes a warning separate from the result. Whoever filters the output receives only processes, not warnings mixed in. It’s the idea behind class 11’s `>&2`.
+- **`Write-Warning`** writes a warning separate from the result. Whoever filters the output receives only processes, not warnings mixed in. Inside PowerShell, it’s the idea behind class 11’s `>&2`.
 - **`$($_.Exception.Message)`** puts the error’s message in the warning. Inside a `catch`, `$_` is the error, not a process.
 - **`continue`** moves on to the next name.
 
@@ -103,6 +103,8 @@ exit 0
 
 `$PSScriptRoot` is the folder where the script is, and `$filas`, the rows. It’s launched with `powershell -File informe.ps1`, or with `pwsh -File informe.ps1` if you installed PowerShell 7. Whoever launches it receives an **exit code**, as in class 11: the one `exit` says. If the script doesn’t call `exit` and ends without a terminating error, the code is 0. A warning or a non-terminating error doesn’t change it.
 
+Careful: if you save the output with `>` from outside, for example from Bash, the warnings go into the file too, mixed in with the rows. This was observed with PowerShell 7.7.1 on macOS; it wasn’t tested with Windows PowerShell 5.1.
+
 ## To complete
 
 The nephew deletes the line `if ($filas.Count -eq 0) { exit 1 }` and leaves the rest. That night `copias` isn’t running. Complete the reasoning, on paper:
@@ -113,4 +115,4 @@ The nephew deletes the line `if ($filas.Count -eq 0) { exit 1 }` and leaves the 
 
 The check asks about a similar case.
 
-> **Source:** terminating and non-terminating errors, and `try`/`catch` with `-ErrorAction Stop`, were adapted from “Error handling” in [PowerShell 101, chapter 9](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6), and from [about_Error_Handling](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-7.6); the values of `-ErrorAction`, from [about_CommonParameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6); `$PSScriptRoot`, from [about_Automatic_Variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6), and the exit code with `-File`, from [about_PowerShell_exe](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1) and [about_Pwsh](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh?view=powershell-7.6). All by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translation, summary and our own example. That a pattern with no matches gives no error was observed in our own test with PowerShell 7.7.1’s `Get-Process` on macOS. The case, the scripts and the outputs are our own.
+> **Source:** terminating and non-terminating errors, and `try`/`catch` with `-ErrorAction Stop`, were adapted from “Error handling” in [PowerShell 101, chapter 9](https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6), and from [about_Error_Handling](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_error_handling?view=powershell-7.6); the values of `-ErrorAction`, from [about_CommonParameters](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_commonparameters?view=powershell-7.6); `$PSScriptRoot`, from [about_Automatic_Variables](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables?view=powershell-7.6), and the exit code with `-File`, from [about_PowerShell_exe](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_powershell_exe?view=powershell-5.1) and [about_Pwsh](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_pwsh?view=powershell-7.6). All by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translation, summary and our own example. That a pattern with no matches gives no error was observed in our own test with PowerShell 7.7.1’s `Get-Process` on macOS; so were the order of the rows and where warnings go with `-File` and `>`. The case, the scripts and the outputs are our own.

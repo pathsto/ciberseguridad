@@ -1,5 +1,5 @@
 ---
-original: 6814f33a623a
+original: 0bccc9aec88c
 ---
 # A function to query processes
 
@@ -26,7 +26,7 @@ Your functions **only query**. This practice doesn’t use `Stop-Process` on any
 A **sample** listing, from a fictional case: the processes on the counter computer that interest us, seen from a **regular session**. There are two `copias` because, since class 6, one is launched for each disk. `WorkingSet64` is in bytes.
 
 ```text
-PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
+PS> Get-Process | Sort-Object Id | Format-Table Id, ProcessName, WorkingSet64, Path
 
   Id ProcessName WorkingSet64 Path
   -- ----------- ------------ ----
@@ -45,7 +45,7 @@ PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
 ## 2. The function by hand (40 min)
 
 1. Write `Get-FerProceso` **by hand**, in its first version: a required `Name` parameter that accepts several names, and three properties in the result, `Id`, `ProcessName` and `MemoriaKB`. Don’t copy and paste it. Then compare with reading 1 and write down each difference and whether it changes what the function does.
-2. With listing A, write the exact table that would come out of each line. Do the `MemoriaKB` calculation:
+2. With listing A, write the exact table that would come out of each line, with the rows in their order. Do the `MemoriaKB` calculation:
 
    ```powershell
    Get-FerProceso -Name copias
@@ -108,7 +108,7 @@ PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
 Fictional case. The next morning, the nephew sends: “Copias: 2 processes, same as yesterday. Similar memory. All normal.” Marta asks you to review it before accepting it. This is **listing C**, a sample, from today, in a regular session:
 
 ```text
-PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
+PS> Get-Process | Sort-Object Id | Format-Table Id, ProcessName, WorkingSet64, Path
 
    Id ProcessName WorkingSet64 Path
    -- ----------- ------------ ----
@@ -119,7 +119,7 @@ PS> Get-Process | Format-Table Id, ProcessName, WorkingSet64, Path
 10228 respaldo         7528448
 ```
 
-The hardware store’s programs are installed in `C:\Ferreteria`. **Before using your function**, write whether you’d sign off on the nephew’s report and which fact would make you change your mind. Then hand in:
+The hardware store’s programs are installed in `C:\Ferreteria`. **Before using your function**, write whether you’d sign off on the nephew’s report and what in the listing would make you change your mind. Then hand in:
 
 - your function’s output for whatever you decide to query, and the report you’d give Marta, with the session it was obtained in;
 - what you’d change in your functions so that tomorrow the report warns on its own, without anyone comparing by eye, and what that version would give with listings A and C;
