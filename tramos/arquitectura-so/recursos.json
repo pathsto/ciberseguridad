@@ -825,6 +825,50 @@
       "por_que": "Un programa libre que lee scripts de shell y avisa de errores comunes, cada uno con un código que explica en su wiki, como una variable sin comillas o un `for` sobre la salida de `ls`. Está en los paquetes de Debian 13 (`sudo apt install shellcheck`) y se usa sin cuenta.",
       "tipo": "documento",
       "revisado": null
+    },
+    {
+      "id": "powershell-referencia",
+      "titulo": "Get-Process y las páginas «about» de PowerShell",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.6",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "La referencia de PowerShell que usa la clase 12: Get-Process, con sus wildcards, sus propiedades en bytes y qué consultas piden una sesión elevada, y las páginas about_Error_Handling, about_CommonParameters, about_Calculated_Properties, about_Scripts, about_Return, about_Automatic_Variables, about_Execution_Policies, about_Pwsh y about_PowerShell_exe, enlazadas desde cada lectura. El texto está en el repositorio público MicrosoftDocs/PowerShell-Docs, con licencia CC BY 4.0: se puede adaptar con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-procesos-api",
+      "titulo": "Process.ProcessName y OpenProcess",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.processname",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Dos páginas de referencia para programadores: la propiedad ProcessName de .NET, que no incluye la extensión .exe ni la ruta, y la función OpenProcess de Windows (https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-openprocess), que dice qué procesos del sistema no se dejan abrir. Se publican con licencia CC BY 4.0 en los repositorios dotnet/dotnet-api-docs y MicrosoftDocs/sdk-api de GitHub.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "powershell-modulos",
+      "titulo": "PowerShell 101, capítulo 10: Script modules",
+      "autor": "Mike F. Robbins, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/10-script-modules?view=powershell-7.6",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "El capítulo que sigue al de las funciones: muestra por qué una función definida en un script desaparece si no se carga con dot sourcing, y cómo guardarla en un módulo para tenerla siempre disponible.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "psscriptanalyzer",
+      "titulo": "PSScriptAnalyzer",
+      "autor": "Microsoft y colaboradores",
+      "url": "https://github.com/PowerShell/PSScriptAnalyzer",
+      "licencia": "MIT (programa; solo enlace)",
+      "idioma": "en",
+      "por_que": "Un analizador libre de scripts de PowerShell: revisa el código con un conjunto de reglas y avisa de posibles problemas sin ejecutarlo. Se usa sin cuenta.",
+      "tipo": "documento",
+      "revisado": null
     }
   ]
 }

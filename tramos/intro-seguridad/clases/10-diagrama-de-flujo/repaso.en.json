@@ -1,0 +1,20 @@
+{
+  "original": "c200ed4d1e19",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On Thursday a club receives an audit: on Tuesday someone copied the member list outside the club. On Wednesday the secretary had reported that the system was down. Write the chronology for the board and one sentence you would not sign.",
+      "respuesta_modelo": "Tuesday: member list copied. Wednesday: outage reported. Thursday: the copy becomes known. I would not sign that the copy caused the outage.",
+      "explicacion": "Tuesday: member list copied. Wednesday: outage reported. Thursday: the copy becomes known. I would not sign that the copy caused the outage. The most common mistake is to date the copy on Thursday, because that is when the news arrived. Nor is there a record of when the outage began: Wednesday is the day it was reported."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a bar, the till prints an order slip at 12:00. At 12:05 the quantity is corrected at the till. At 12:10 the kitchen receives the 12:00 slip. The waiter wants to confirm the new quantity to the table. What do you tell him?",
+      "respuesta_modelo": "To wait. The kitchen received the previous quantity; it still has to be checked that the correction reached it.",
+      "explicacion": "To wait. The kitchen received the previous quantity; it still has to be checked that the correction reached it. The correction is on record at the till, not in the kitchen. The slip arriving after 12:05 does not change what is printed on it. Ask at the place that uses the data."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A librarian logs in to the system with her account. She has permission to add books at the south branch. She asks to remove a book from the north branch. What does the system answer, and which two pieces of data decide it?",
+      "respuesta_modelo": "It rejects the request. Neither the action (remove instead of add) nor the branch (north instead of south) matches.",
+      "explicacion": "It rejects the request. Neither the action (remove instead of add) nor the branch (north instead of south) matches. A valid account says who logged in, not what they may do. Just one of the two differences was enough to reject it."
+    }
+  }
+}

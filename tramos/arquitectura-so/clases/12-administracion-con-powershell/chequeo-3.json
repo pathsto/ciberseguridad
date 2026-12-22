@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un consultorio, un informe de PowerShell muestra `respaldo` con la ruta vacía. Se hizo con la cuenta de la secretaria, en una sesión común. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrar `respaldo`: un proceso sin ruta no salió de un archivo, y eso es típico de un programa malicioso",
+        "Anotar «ruta no visible desde esta sesión» y repetir la consulta en una sesión elevada, para comparar",
+        "Sacar esa fila del informe: si no tiene ruta, el proceso ya terminó y quedó un resto en el listado"
+      ],
+      "correcta": 1,
+      "explicacion": "Anotar lo que no se vio y repetir la consulta con más permisos. Una celda vacía tiene varias causas, y la más común acá es que el proceso es de otra cuenta y la sesión no puede consultar su archivo. La primera opción salta de «no lo veo» a «no existe», y de ahí a una acción que puede cortar el respaldo. La tercera inventa una explicación: el proceso estaba en el listado porque estaba corriendo. Si en la sesión elevada la ruta sigue vacía, tampoco es una prueba de nada: hay procesos del sistema que no se dejan abrir."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El sobrino propuso tres informes diarios sobre las copias: (1) contar `copias*` en una sesión común; (2) consultar `copias` y `respaldo` en una sesión elevada, con hora y cuenta, y comparar cada ruta con la esperada; (3) en una sesión común, mandar solo las filas con la ruta en `C:\\Ferreteria`. ¿Cuál es el problema principal del tercero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hace desaparecer lo que habría que revisar: las rutas que no se ven y las que están en otra carpeta",
+        "Que consulta dos nombres a la vez: si uno no está, la función se detiene y no llega a informar el otro",
+        "Que compara la ruta con un `*`, y ese wildcard solo se puede usar con el nombre de un proceso"
+      ],
+      "correcta": 0,
+      "explicacion": "Que filtra justo lo que importa. Un `respaldo` con «no visible» no cumple la condición y se va; un `copias` lanzado desde otra carpeta, también. A Marta le llega una lista corta y prolija, y no sabe que faltan filas. La segunda opción describe otra función: la de la lectura 2 avisa por cada nombre y sigue. La tercera es falsa, porque `-like` acepta wildcards con cualquier string. El primer informe tiene un problema parecido: una cantidad no dice qué programa es. El segundo es el que firmaría: muestra todo, dice desde dónde se miró y deja la comparación a la vista."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un informe elevado muestra dos procesos `turnos`: uno con la ruta `C:\\Consultorio\\turnos.exe` y otro con `C:\\Users\\Public\\turnos.exe`. ¿Qué demuestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que son el mismo programa abierto dos veces: el nombre coincide, y la ruta solo dice desde dónde se abrió",
+        "Que el segundo es malicioso: un programa legítimo no se ejecuta nunca desde la carpeta pública",
+        "Que salieron de dos archivos distintos: falta averiguar quién puso el segundo ahí y qué hace"
+      ],
+      "correcta": 2,
+      "explicacion": "Que arrancaron desde dos archivos distintos, y nada más. Los archivos pueden tener el mismo contenido, porque alguien copió el programa, o no tener nada que ver. La primera opción se fía del nombre, que cualquiera puede elegir. La segunda saca una conclusión que la ruta no alcanza a sostener: es una buena razón para investigar, no una prueba. Lo que sigue es preguntar quién lo copió y comparar los archivos, sin cerrar ni borrar nada todavía."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "a9f7cd862ec7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program asks the computer for the processes whose name starts with “respal.” The computer answers with an empty list and no error. What can be concluded?",
+      "opciones": [
+        "That the query failed: a query that goes well always returns at least one result",
+        "That at that moment no process had such a name; about earlier or other names, it says nothing",
+        "That the backup program isn’t installed: if it were, it would appear even if it were closed"
+      ],
+      "explicacion": "That at that moment there was none starting that way. An empty list is a valid answer to “which ones start like this?” In PowerShell, `Get-Process -Name respal*` does exactly that: nothing, and no error. The first option expects an error where there isn’t one; the error appears with an exact name, without `*`. The third confuses installed with running: a process listing shows only what’s being executed. It doesn’t say whether it ran last night or whether the program has another name either, and a good report makes that clear."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. `agenda` isn’t running. Someone runs `try { Get-Process -Name agenda } catch { 'agenda está cerrada' }` (“agenda is closed”). What appears?",
+      "opciones": [
+        "The error message from `Get-Process`, and not the `catch` text: it’s a non-terminating error",
+        "The text “agenda está cerrada,” and not the error message: that’s what a `catch` is for",
+        "Nothing: the `try` hides the error, and the `catch` waits for a more serious failure to write its text"
+      ],
+      "explicacion": "The error message from `Get-Process`. Not finding a name is a non-terminating error: the cmdlet reports it and carries on. `catch` only handles terminating errors, so it doesn’t run. The second option is what almost everyone expects the first time. The third is right that the `catch` doesn’t run, but `try` hides nothing: the message appears anyway. For the text to come out you have to write `Get-Process -Name agenda -ErrorAction Stop`."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. `control.ps1` has two lines: `Get-Process -Name turnos` and `'Control hecho'` (“Check done”). A task launches it every hour with `powershell -File control.ps1` and sends an email if the exit code isn’t 0. `turnos` was closed two hours ago. What happened with the emails?",
+      "opciones": [
+        "Two emails arrived: `Get-Process` gave an error, and with an error the script exits with a code other than 0",
+        "One email arrived: the first error stopped the script, and the task didn’t launch it again the next hour",
+        "None arrived: it was a non-terminating error, the script went on to the end and exited with code 0"
+      ],
+      "explicacion": "None arrived. The error from `Get-Process` appears in the output, but it doesn’t stop the script, which writes “Control hecho” and ends normally. Without an `exit` of its own, the code is 0. It’s the script that, in class 11, wrote “Copia hecha” (“Copy done”) after a failed `cp`. The first option assumes any error changes the code; with `-File`, what changes it is a terminating error nobody handles or an `exit` with a number. The second describes a terminating error and adds a decision the task doesn’t make. You have to count the processes and end with `exit 1` if there are none."
+    }
+  }
+}

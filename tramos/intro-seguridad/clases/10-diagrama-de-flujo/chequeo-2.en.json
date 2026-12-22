@@ -1,0 +1,28 @@
+{
+  "original": "ec6765ba3ce6",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An ice cream shop leaves a tablet on the counter so that the public can put together their order. The program that receives it runs on a computer rented in another city, which the shop manages. That program saves the order in its own list, on the same computer. At which step is it best to be wary first of what arrives?",
+      "opciones": [
+        "When the program saves to its list, because it is in another city.",
+        "At none, because the tablet and the computer belong to the shop.",
+        "When the tablet sends to the program, because anyone can type there."
+      ],
+      "explicacion": "When the tablet sends to the program, because anyone can type there. At that step who controls what arrives changes: on one side, the public; on the other, a program run by the shop. Distance does not decide: the program and its list are far from the premises, but the same people run them. And owning the tablet does not let you choose what its users type."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A hardware store's program receives a supplier's price list over a channel with TLS, with the server's name checked. A colleague deletes the boundary between the two: “It is encrypted, it is safe”. What do you answer?",
+      "respuesta_modelo": "The boundary stays. TLS protects the list on the way and lets you know which server it comes from. Another company still writes the prices, and they may contain a mistake.",
+      "explicacion": "The boundary stays. TLS protects the list on the way and lets you know which server it comes from. Another company still writes the prices, and they may contain a mistake. The boundary marks that who controls the data changes. A protected channel does not change that. The diagram has both: the crossing and, in the table, how it travels."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A print shop draws a boundary around all its programs. Inside it draws another that encloses only the payroll program. The accountant, who works at another firm, sends the payroll program a timesheet. How many boundaries does that timesheet cross?",
+      "opciones": [
+        "One: the payroll one, which is where the timesheet ends up.",
+        "Two: the one around the programs and the payroll one.",
+        "One: the one around the programs, because the other is inside."
+      ],
+      "explicacion": "Two: the one around the programs and the payroll one. The program is inside both boxes and the accountant is outside both. Look at which boxes each end of the arrow is in. One box being inside the other does not make either of them disappear."
+    }
+  }
+}

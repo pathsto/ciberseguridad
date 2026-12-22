@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club recibe el jueves una auditoría: el martes alguien copió el padrón fuera del club. La secretaria había avisado el miércoles que el sistema no andaba. Escribí la cronología para la comisión directiva y una frase que no firmarías.",
+      "respuesta_modelo": "Martes: copia del padrón. Miércoles: aviso de la caída. Jueves: se conoce la copia. No firmaría que la copia provocó la caída.",
+      "explicacion": "Martes: copia del padrón. Miércoles: aviso de la caída. Jueves: se conoce la copia. No firmaría que la copia provocó la caída. El error más común es fechar la copia el jueves, porque ese día llegó la noticia. Tampoco consta a qué hora empezó la caída: el miércoles es el día del aviso."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un bar, la caja imprime una comanda a las 12. A las 12:05 se corrige la cantidad en la caja. A las 12:10 la cocina recibe el papel de las 12. El mozo quiere confirmarle la cantidad nueva a la mesa. ¿Qué le decís?",
+      "respuesta_modelo": "Que espere. La cocina recibió la cantidad anterior; falta comprobar que le haya llegado la corrección.",
+      "explicacion": "Que espere. La cocina recibió la cantidad anterior; falta comprobar que le haya llegado la corrección. La corrección consta en la caja, no en la cocina. Que el papel haya llegado después de las 12:05 no cambia lo que tiene impreso. Preguntá en el lugar que usa el dato."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una bibliotecaria entra al sistema con su cuenta. Tiene permiso para dar de alta libros de la sede sur. Pide dar de baja un libro de la sede norte. ¿Qué responde el sistema y qué dos datos lo deciden?",
+      "respuesta_modelo": "Rechaza el pedido. No coinciden la acción (baja en lugar de alta) ni la sede (norte en lugar de sur).",
+      "explicacion": "Rechaza el pedido. No coinciden la acción (baja en lugar de alta) ni la sede (norte en lugar de sur). Que la cuenta sea válida dice quién entró, no qué puede hacer. Con una sola de las dos diferencias ya alcanzaba para rechazarlo."
+    }
+  ]
+}

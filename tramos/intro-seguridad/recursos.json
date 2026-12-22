@@ -45,6 +45,83 @@
       "revisado": null
     },
     {
+      "id": "dfd-owasp",
+      "titulo": "Threat Modeling Process",
+      "autor": "OWASP",
+      "url": "https://community.owasp.org/Threat_Modeling_Process",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Define entidad externa, proceso, data store, flujo y límite, con el ejemplo de una biblioteca.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "modelado-owasp-guia",
+      "titulo": "Modelado de amenazas en la práctica",
+      "autor": "OWASP Developer Guide",
+      "url": "https://devguide.owasp.org/es/04-design/01-threat-modeling/01-threat-modeling/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Ubica el diagrama dentro de las cuatro preguntas del modelado de amenazas.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "modelado-owasp-hoja",
+      "titulo": "Threat Modeling Cheat Sheet",
+      "autor": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Resume qué tiene que mostrar un diagrama antes de buscar amenazas.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "dfd3",
+      "titulo": "DFD3",
+      "autor": "Adam Shostack",
+      "url": "https://github.com/adamshostack/DFD3",
+      "licencia": "BSD-2-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Fija una notación de cinco símbolos y explica por qué el límite se dibuja como caja.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dfd-microsoft",
+      "titulo": "Elementos diagrama de flujo de datos",
+      "autor": "Microsoft Learn",
+      "url": "https://learn.microsoft.com/es-es/training/modules/tm-create-a-threat-model-using-foundational-data-flow-diagram-elements/1b-elements",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "es",
+      "por_que": "Da una definición y un ejemplo de cada elemento, en español y en inglés.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "cruces-microsoft",
+      "titulo": "Secure by Design",
+      "autor": "Microsoft Security Development Lifecycle",
+      "url": "https://www.microsoft.com/en-us/securityengineering/sdl/practices/secure-by-design",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "en",
+      "por_que": "El punto 3.2 dice qué se suele comprobar cuando un dato cruza un límite de confianza.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "manifiesto-modelado",
+      "titulo": "Threat Modeling Manifesto",
+      "autor": "Threat Modeling Manifesto Working Group",
+      "url": "https://www.threatmodelingmanifesto.org/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Reúne valores y errores frecuentes del modelado de amenazas, entre ellos buscar un único dibujo perfecto.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "campos-correo",
       "titulo": "Internet Message Format (RFC 5322)",
       "autor": "P. Resnick, RFC Editor",

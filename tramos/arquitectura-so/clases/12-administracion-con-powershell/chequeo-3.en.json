@@ -1,0 +1,32 @@
+{
+  "original": "b3677585fcea",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a medical office, a PowerShell report shows `respaldo` with an empty path. It was made with the receptionist’s account, in a regular session. What do you do first?",
+      "opciones": [
+        "Close `respaldo`: a process with no path didn’t come from a file, and that’s typical of a malicious program",
+        "Write down “path not visible from this session” and repeat the query in an elevated session, to compare",
+        "Take that row out of the report: if it has no path, the process already ended and left a trace in the listing"
+      ],
+      "explicacion": "Write down what couldn’t be seen and repeat the query with more permissions. An empty cell has several causes, and the most common one here is that the process belongs to another account and the session can’t query its file. The first option jumps from “I can’t see it” to “it doesn’t exist,” and from there to an action that can cut off the backup. The third makes up an explanation: the process was in the listing because it was running. If the path is still empty in the elevated session, that isn’t proof of anything either: some system processes can’t be opened."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. The nephew proposed three daily reports about the backups: (1) count `copias*` in a regular session; (2) query `copias` and `respaldo` in an elevated session, with time and account, and compare each path with the expected one; (3) in a regular session, send only the rows with the path in `C:\\Ferreteria`. What’s the main problem with the third?",
+      "opciones": [
+        "That it makes what should be reviewed disappear: paths that can’t be seen and those in another folder",
+        "That it queries two names at once: if one isn’t there, the function stops and never reports the other",
+        "That it compares the path with a `*`, and that wildcard can only be used with a process’s name"
+      ],
+      "explicacion": "That it filters out exactly what matters. A `respaldo` with “no visible” doesn’t meet the condition and goes; a `copias` launched from another folder, too. Marta gets a short, neat list, and doesn’t know rows are missing. The second option describes another function: the one in reading 2 warns for each name and carries on. The third is false, because `-like` accepts wildcards with any string. The first report has a similar problem: a count doesn’t say which program it is. The second is the one I’d sign off on: it shows everything, says where it was looked at from and leaves the comparison in plain sight."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An elevated report shows two `turnos` processes: one with the path `C:\\Consultorio\\turnos.exe` and another with `C:\\Users\\Public\\turnos.exe`. What does it prove?",
+      "opciones": [
+        "That they’re the same program opened twice: the name matches, and the path only says where it was opened from",
+        "That the second one is malicious: a legitimate program is never run from the public folder",
+        "That they came from two different files: who put the second one there and what it does is still unknown"
+      ],
+      "explicacion": "That they started from two different files, and nothing more. The files can have the same content, because someone copied the program, or have nothing to do with each other. The first option trusts the name, which anyone can choose. The second draws a conclusion the path can’t support: it’s a good reason to investigate, not proof. What comes next is asking who copied it and comparing the files, without closing or deleting anything yet."
+    }
+  }
+}
