@@ -1,5 +1,5 @@
 ---
-original: e392365109ba
+original: 8208e53bde08
 ---
 # Reference solution: a function to query processes
 
@@ -78,7 +78,7 @@ What it doesn’t prove: that `caja` is the cash register program. It only says 
 | `-Name COPIAS` | The two `copias` rows | The two `copias` rows |
 | `-Name ''` | Error: the argument is an empty string. The body doesn’t run | Same |
 | without `-Name` | PowerShell asks for the value. The body doesn’t run | Same |
-| `-Name impresora, copias, caja` | Error for `impresora` and three rows | Warning for `impresora` and three rows |
+| `-Name impresora, copias, caja` | Error for `impresora` and three rows: `caja`, then the two `copias` | Warning for `impresora` and three rows: the two `copias`, then `caja` |
 
 **What can be concluded.** With `impresora`: at that moment there was no process with that exact name. You don’t know whether the program is installed, whether it ran earlier or whether it has another name. With `impre*`: no name started that way, with the same limit. With `copias.exe`: the same as with `impresora`, and here the cause is the misspelled name, because `copias` is in the listing. The warning doesn’t tell those two apart; that’s why it helps to show the name that was asked for.
 
@@ -135,6 +135,8 @@ PS> Get-FerProceso -Name copias, respaldo, caja
 10228 respaldo         7352 no visible
  4172 caja            64980 C:\Ferreteria\caja.exe
 ```
+
+The rows follow the order the names were asked for, because the function queries them one at a time. If you asked for other names or in another order, your table is valid too.
 
 **The report for Marta.** “Obtained today in a regular session. I don’t sign off on ‘all normal.’ There are two `copias` processes, but one, 9016, started from `C:\Users\Public`, not from `C:\Ferreteria`. The other, 3380, started from the expected folder. `respaldo` is running and I couldn’t see from where. `caja` is where it should be.”
 

@@ -79,7 +79,7 @@ PS> Get-FerProceso -Name copias, caja | Where-Object MemoriaKB -gt 5800
 
 The first line has **two dots**: one alone, a space and the path. A script runs in its own **scope**, the space where its variables and functions exist, and what it creates there disappears when it ends. The leading dot, which is called **dot sourcing**, runs it in your session’s scope, and the function stays available. The `.\` says the file is in the current folder.
 
-On Windows, moreover, the **execution policy** can prevent a `.ps1` from running. `Get-ExecutionPolicy` says which one applies. It’s a help against carelessness, not a security barrier: the documentation makes clear that it can be bypassed by typing the content into the console. You can do just that with your function for the practice, without changing the execution policy.
+On Windows, moreover, the **execution policy** can prevent a `.ps1` from running. `Get-ExecutionPolicy` says which one applies. It’s a help against carelessness, not a security barrier: the documentation makes clear that it can be bypassed by pasting the content into the console. You can do just that with your function for the practice, without changing the execution policy.
 
 ## The table goes at the end
 

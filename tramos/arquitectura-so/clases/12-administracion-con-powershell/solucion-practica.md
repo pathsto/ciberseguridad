@@ -75,7 +75,7 @@ Lo que no demuestra: que `caja` sea el programa de la caja. Solo dice su nombre.
 | `-Name COPIAS` | Las dos filas de `copias` | Las dos filas de `copias` |
 | `-Name ''` | Error: el argumento es un string vacío. El cuerpo no se ejecuta | Igual |
 | sin `-Name` | PowerShell pide el valor. El cuerpo no se ejecuta | Igual |
-| `-Name impresora, copias, caja` | Error por `impresora` y tres filas | Warning por `impresora` y tres filas |
+| `-Name impresora, copias, caja` | Error por `impresora` y tres filas: `caja` y las dos `copias` | Warning por `impresora` y tres filas: las dos `copias` y `caja` |
 
 **Qué se puede concluir.** Con `impresora`: en ese momento no había un proceso con ese nombre exacto. No se sabe si el programa está instalado, si corrió antes o si se llama de otra manera. Con `impre*`: ningún nombre empezaba así, con el mismo límite. Con `copias.exe`: lo mismo que con `impresora`, y acá la causa es el nombre mal escrito, porque `copias` está en el listado. El warning no distingue esas dos; por eso conviene mostrar el nombre pedido.
 
@@ -132,6 +132,8 @@ PS> Get-FerProceso -Name copias, respaldo, caja
 10228 respaldo         7352 no visible
  4172 caja            64980 C:\Ferreteria\caja.exe
 ```
+
+Las filas siguen el orden en que se pidieron los nombres, porque la función los consulta de a uno. Si pediste otros nombres o en otro orden, tu tabla también vale.
 
 **El informe para Marta.** «Obtenido hoy en una sesión común. No firmo "todo normal". Hay dos procesos `copias`, pero uno, el 9016, arrancó desde `C:\Users\Public`, no desde `C:\Ferreteria`. El otro, el 3380, arrancó desde la carpeta esperada. `respaldo` está corriendo y no pude ver desde dónde. `caja` está donde corresponde.»
 

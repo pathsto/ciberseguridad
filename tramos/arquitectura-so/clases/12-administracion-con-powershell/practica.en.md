@@ -119,7 +119,7 @@ PS> Get-Process | Sort-Object Id | Format-Table Id, ProcessName, WorkingSet64, P
 10228 respaldo         7528448
 ```
 
-The hardware store’s programs are installed in `C:\Ferreteria`. **Before using your function**, write whether you’d sign off on the nephew’s report and what in the listing would make you change your mind. Then hand in:
+The hardware store’s programs are installed in `C:\Ferreteria`. **Before using your function**, write whether you’d sign off on the nephew’s report and what piece of information would make you change your mind. Then hand in:
 
 - your function’s output for whatever you decide to query, and the report you’d give Marta, with the session it was obtained in;
 - what you’d change in your functions so that tomorrow the report warns on its own, without anyone comparing by eye, and what that version would give with listings A and C;
