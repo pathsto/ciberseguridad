@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El sobrino pone `root /srv/ferreteria;`. En esa carpeta, `drwxr-x--x`, hay una copia `.sueldos.bak`, `-rw-r--r--`. Alguien pide `/.sueldos.bak` desde la misma máquina. ¿Qué contesta nginx, según lo que viste?",
+      "tipo": "opcion",
+      "opciones": [
+        "404: el nombre empieza con un punto, y un archivo oculto no existe para otros programas",
+        "403: la carpeta no le da la `r` a las demás cuentas, así que `www-data` no la puede usar",
+        "200, con los sueldos: puede pasar por la carpeta y el archivo tiene `r` para las demás"
+      ],
+      "correcta": 2,
+      "explicacion": "200, con los sueldos adentro. A `www-data` le toca la clase de las demás: `--x` en la carpeta, que alcanza para pasar, y `r--` en el archivo. El error más probable es el 403: sin `r` no se puede **listar** la carpeta, pero quien ya sabe el nombre no necesita listarla. El punto inicial es una costumbre de `ls` y de `*`, no una protección: el kernel lo abre como a cualquier otro. Que los sueldos no se publiquen pasó a depender de que nadie deje nunca una copia con permisos abiertos en esa carpeta. Con `root /srv/ferreteria/precios;`, en cambio, ese pedido busca adentro de `precios` y no llega a la copia."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Hay que cambiar una opción de un servicio. Una guía de internet dice que edites su archivo en `/usr/lib/systemd/system/`. Lo hacés, reiniciás el servicio y anda. ¿Qué anotarías en el registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está hecho y comprobado: si anda después de reiniciar, el cambio ya es permanente",
+        "Que hay que rehacerlo en `/etc`: ese archivo es del paquete, y una actualización puede pisarlo",
+        "Que hay que copiar el archivo a `/usr/local`: ahí va todo lo que cambia quien administra"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hay que rehacerlo en `/etc`. `/usr` es de los paquetes: cuando el paquete se actualiza, pone su versión del archivo y el cambio se pierde sin preguntar. Lo que se decide en esta máquina va en `/etc`. La primera opción confunde dos plazos: que ande hoy no dice qué pasa en la próxima actualización. La tercera se acerca, pero `/usr/local` es para programas instalados a mano, y la configuración de esta máquina va en `/etc`. `systemctl edit` hace ese cambio en el lugar correcto."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Pedís `/lista.txt` y nginx contesta 403. `ls -l` muestra que `lista.txt` es `-rw-r--r--`. ¿Cuál es el próximo paso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirar los permisos de cada carpeta del camino, con `namei -l`, y la línea de `error.log`",
+        "Poner `lista.txt` en 666: el 403 dice que faltan permisos y así se los damos todos",
+        "Crear el archivo de nuevo: 403 quiere decir que nginx no lo encontró donde lo buscaba"
+      ],
+      "correcta": 0,
+      "explicacion": "Mirar el camino y el log. El archivo ya le da la `r` a todas las cuentas, así que lo que frena a `www-data` está antes: le falta la `x` en alguna carpeta. `namei -l` muestra cada componente y `error.log`, qué intentó abrir nginx y qué error recibió. Cambiar el archivo a 666 no arregla nada, porque no es el archivo el que falla, y además deja que cualquiera lo modifique. La tercera opción confunde los códigos: si no lo hubiera encontrado, sería 404."
+    }
+  ]
+}

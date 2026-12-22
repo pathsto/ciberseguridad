@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un club tiene un servidor con nginx que publica `/srv/club/fixture`. Un sábado a la tarde, los puertos, los paquetes y el arranque dan igual que a la mañana. En `etc-contenido.txt` cambió la huella de `/etc/nginx/sites-available/club`, y ningún archivo de `/srv` cambió. Quien administra dice: «mismo puerto, mismos datos: el sitio publica lo mismo». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: si el puerto es el mismo y los datos no cambiaron, el sitio no puede publicar otra cosa",
+        "Que falta ver qué dice ahora ese archivo y pedirle una página: pudo cambiar la carpeta que se publica",
+        "Que ya se está publicando otra carpeta: una huella distinta quiere decir que la configuración nueva se usa"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta mirar el archivo y pedir una página. La huella dice que el contenido cambió, no qué cambió: puede ser un comentario o la línea `root`, que haría publicar otra carpeta por el mismo puerto. `puertos.txt` no ve esa diferencia. La primera opción toma dos fotos iguales como prueba de todo lo demás. La tercera se pasa para el otro lado: la huella es del archivo en el disco, y sin un `reload` lo que está cargado sigue siendo lo anterior. Hacen falta las dos pruebas, una para lo escrito y otra para lo cargado."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una biblioteca, un servicio llamado `catalogo` anda bien. El registro dice: «Martes: `systemctl stop catalogo` para copiar los datos, y después `systemctl start catalogo`». El jueves hubo un corte de luz y el servicio no volvió. En `arranque.txt`, `catalogo.service` no figura ni en la foto del lunes ni en la del miércoles. ¿Cuál es la explicación que mejor sostiene la evidencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "No estaba habilitado desde antes del martes: alguien lo arrancaba a mano, y nadie lo hizo el jueves",
+        "El `stop` del martes lo sacó del arranque, y el `start` que siguió no alcanza para volver a ponerlo",
+        "El corte de luz dañó la configuración, y por eso systemd lo dejó de lado al encender la máquina"
+      ],
+      "correcta": 0,
+      "explicacion": "Ya no estaba habilitado el lunes, antes de que nadie lo tocara. `stop` y `start` cambian lo que anda ahora y no lo que pasa al encender, así que el martes no tuvo nada que ver. La segunda opción es la más tentadora porque el registro apunta al martes, pero la foto del lunes la contradice. La tercera es posible en general, pero no hay ninguna evidencia de daño, y no hace falta: un servicio sin habilitar no arranca aunque todo esté sano. El arreglo es `systemctl enable catalogo`, con su entrada en el registro."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En la máquina virtual corre un contenedor de Debian, sin puertos publicados ni carpetas montadas. Adentro, alguien ejecuta `apt install nginx`. Sacás las cinco fotos en la máquina virtual, afuera del contenedor. ¿Qué diferencia esperás con las de un minuto antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las mismas que al instalarlo en la máquina: el kernel es uno solo, así que los paquetes son compartidos",
+        "Solo en `puertos.txt`: los archivos quedan en el contenedor, y el puerto 80 se abre en la máquina",
+        "Ninguna: los paquetes, `/etc` y los puertos que cambiaron son los del contenedor, no los de la máquina"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguna. Como en la clase 10, un contenedor comparte el kernel con la máquina, pero tiene sus propios archivos y su propia red. `dpkg-query`, `find` y `ss`, corridos afuera, miran los de la máquina virtual. La primera opción parte de un dato cierto, el kernel compartido, y saca de ahí algo que no se sigue. La segunda acierta con los archivos y falla con la red: sin publicar un puerto, lo que se abre adentro no aparece entre los puertos de la máquina. Para registrar ese cambio habría que sacar las fotos adentro del contenedor."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. nginx corre como `www-data` y tiene `root /srv/escuela/avisos;`. `/srv/escuela` es `drwxr-x---`, de `dora` y el grupo `escuela`; `avisos` es `drwxr-xr-x` y `lunes.txt`, `-rw-r--r--`. El pedido de `/lunes.txt` da 403. Se quiere publicar `avisos` y que las demás cuentas no puedan listar `/srv/escuela`. ¿Qué cambio es el más chico que alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "`chmod 751 /srv/escuela`: las demás cuentas pueden pasar hacia `avisos`, pero no listar la carpeta",
+        "`chmod 755 /srv/escuela`: para llegar a un archivo hay que poder leer cada carpeta del camino",
+        "`chmod 666 /srv/escuela/avisos/lunes.txt`: es el archivo que da 403, así que ahí falta el permiso"
+      ],
+      "correcta": 0,
+      "explicacion": "751. A `www-data` le toca la clase de las demás en `/srv/escuela`, `---`, y ahí se corta: `EACCES`, que nginx informa como 403. Con la `x` sola puede pasar hacia un nombre que ya conoce, y sin la `r` nadie más puede listar la carpeta, que es lo que se pidió. El 755 también haría andar el sitio, pero deja listar: no cumple la segunda condición, y su razón es falsa, porque para pasar hace falta la `x` y no la `r`. El 666 cambia un archivo que ya se podía leer y deja que cualquiera lo modifique. En el registro va el 750 de antes. Y conviene mirar qué más hay en esa carpeta con permisos abiertos: con la `x`, también se llega a eso."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el servidor de un taller, el registro termina así: «Viernes 18:00. Cambié `root /srv/taller/fotos;` por `root /srv/taller/catalogo` en el sitio. `systemctl reload nginx` dio un error, pero la página se ve, así que lo dejo». El servicio está habilitado. El domingo la máquina se reinicia sola por una actualización. Predecí qué se ve el sábado y qué se ve el lunes, y explicá por qué. Decí qué comando habrías corrido el viernes para encontrar el problema, cómo quedaría la entrada bien escrita y qué evidencia te haría cambiar de idea sobre el lunes.",
+      "respuesta_modelo": "El sábado se ven las fotos, no el catálogo: a la línea nueva le falta el punto y coma, nginx rechazó el archivo en el `reload` y siguió con la configuración que tenía cargada. El lunes no se ve nada: al encender, nginx no tiene una configuración anterior, lee el archivo roto y no arranca. Que esté habilitado no alcanza: systemd lo intenta y falla. El viernes habría corrido `sudo nginx -t`, que dice el archivo y la línea. La entrada: «Viernes 18:00. Para publicar el catálogo, cambié la línea `root` del sitio. Antes: `root /srv/taller/fotos;`. Después: `root /srv/taller/catalogo;`. `nginx -t` y `reload` sin errores; `curl -i` a una página del catálogo da 200. Se deshace con la línea anterior y `reload`». Me haría cambiar de idea sobre el lunes que `sudo nginx -t`, corrido el sábado con ese mismo archivo, no diera error: entonces el `reload` falló por otra causa. También que alguien lo hubiera corregido antes del domingo.",
+      "explicacion": "Hay que separar los tres estados. Escrito: el archivo está roto desde el viernes. Cargado: sigue la configuración anterior mientras el proceso viva. Al arrancar: habilitado, pero con un archivo que nginx no acepta. El error más común es contestar que el lunes se ve el catálogo, porque «al reiniciar toma los cambios»: los tomaría si el archivo fuera válido. El otro es confiar en que está habilitado: eso dice que systemd va a intentar arrancarlo, no que vaya a poder. La señal estaba el viernes y se descartó porque la página se veía, que es justo lo que nginx hace cuando rechaza un cambio."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Dos personas cuidan el mismo servidor. Ana anota: «`chmod 640 /srv/cine/socios.txt`, para que no lo lea cualquiera». Beto anota: «`socios.txt`: de 660 a 640, para que el grupo `cine` no lo modifique; comprobado con `sudo -u beto`, que ya no puede escribir». Las dos hablan del mismo cambio. ¿Qué muestra compararlas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la de Ana es mejor: trae el comando exacto, y el valor de antes se puede calcular a partir del comando",
+        "Que son iguales: las dos llevan a 640, y para repetir o deshacer un cambio alcanza con saber a qué valor llegar",
+        "Que la de Beto permite deshacerlo y muestra que el motivo de Ana no se cumple: las demás ya no podían leerlo"
+      ],
+      "correcta": 2,
+      "explicacion": "La de Beto. Trae el valor de antes, 660, y con eso se sabe cómo volver y también qué cambió: el grupo perdió la escritura. Las demás cuentas tenían `---` en 660 y tienen `---` en 640: para ellas no cambió nada, así que el motivo que anotó Ana no es el efecto que tuvo. La primera opción acierta en que el comando exacto vale, y a la de Beto le vendría bien, pero de un `chmod 640` no se puede calcular qué había antes. La segunda sirve para repetir, no para deshacer. El valor anterior y la comparación son lo que separa la intención de lo que pasó."
+    }
+  ]
+}

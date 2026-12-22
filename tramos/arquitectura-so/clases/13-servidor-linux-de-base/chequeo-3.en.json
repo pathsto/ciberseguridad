@@ -1,0 +1,32 @@
+{
+  "original": "2983728ef589",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. nginx, a web server, is running and answers on port 8080. Someone changes 8080 to 9090 in the configuration file, saves it and checks that the file was written properly. They do nothing else. On which port does it answer a minute later?",
+      "opciones": [
+        "On 9090: the file is what rules, and the server looks at it every time it receives a request",
+        "On 8080: the server read the file when it started, and nobody asked it to read it again",
+        "On neither: the old port is no longer in the file and the new one isn’t enabled yet"
+      ],
+      "explicacion": "On 8080. nginx reads its configuration when it starts and works with what it read. Changing the file doesn’t tell it anything: it takes a `reload` or a restart. If you answered before reading and chose 9090, it’s the most common mistake: treating the file and the running program as if they were the same thing. The third assumes the file takes something away from the process, and it doesn’t: the process stays as it was. To know what’s loaded you have to ask the service for something, not read the file."
+    },
+    "c3-2": {
+      "enunciado": "Go back to the case with the four outputs: the file says 9090, the server answers on 8080, it’s active and it isn’t enabled. The machine is turned off and on again. What do you find?",
+      "opciones": [
+        "nginx answers on 9090: at boot it read the new file, which was what was missing",
+        "nginx answers on 8080: it goes back to the state it was in when the machine was turned off",
+        "nginx doesn’t answer on any port: it isn’t enabled, so nobody starts it"
+      ],
+      "explicacion": "It doesn’t answer on either. `disabled` means it doesn’t start on its own, and that question comes first: only if it starts does it matter what the file says. The first option would be correct if it were enabled: it’s half an answer, and that’s why it’s the most tempting. The second treats turning the machine off as a pause; a process that ends doesn’t leave its state for later. Before leaving you had to ask which of the two ports is the one wanted, and leave the three states in agreement: the file, what’s loaded and the boot."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. `sudo systemctl reload nginx` gives an error, but the page still looks fine. It’s Friday afternoon. What do you decide?",
+      "opciones": [
+        "Fix it or go back to the file’s previous version today: if the machine reboots like this, nginx doesn’t start",
+        "Leave it for Monday: if the page looks fine, the error from the `reload` had no consequences at all",
+        "Run `restart` instead of `reload`: starting from scratch, nginx skips over what it doesn’t understand"
+      ],
+      "explicacion": "Fix it today. nginx rejected the new file and carries on with the configuration it already had loaded, which is why the page is seen. But the broken file is on disk, and at the next boot there’s no other configuration. The second option looks only at what’s loaded and forgets the boot. The third is worse: `restart` stops the service that’s running and tries to start it with the broken file, so it brings it down right then. `sudo nginx -t` says which line it doesn’t understand."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `/srv/web/actual` es un enlace simbólico a `/srv/web/v2`. Alguien borra el enlace con `rm /srv/web/actual`. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ni el enlace ni la carpeta: borrar cualquiera de los dos nombres borra lo que está atrás",
+        "La carpeta `v2` con todo adentro: se borró un nombre que solo guardaba una ruta",
+        "La carpeta `v2`, pero vacía: `rm` siguió el enlace y borró los archivos que encontró"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda `v2` completa. Como en la clase 8, un enlace simbólico es un archivo aparte cuyo contenido es una ruta: `rm` borra ese archivo y no sigue la ruta. La primera opción confunde el enlace con aquello a lo que apunta. La tercera describe algo que `rm` no hace con un enlace simbólico: lo borra a él. Hoy vas a prender y apagar un sitio web creando y borrando un enlace, y conviene saber que el archivo original no corre peligro."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `revisar.sh` termina con estas dos líneas: `cmp antes.txt ahora.txt` y `echo \"revisión terminada\"`. `cmp` sale con 1 si los archivos difieren. Todas las noches, otro programa mira el código de salida de `revisar.sh` y avisa si no es 0. Los archivos difieren desde hace una semana y nadie recibió un aviso. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el script sale con el código del `echo`, que es 0: el 1 de `cmp` se perdió al correr el comando siguiente",
+        "Porque `cmp` solo compara el tamaño: si los dos archivos miden lo mismo, sale con 0 aunque el texto cambie",
+        "Porque un script sin `exit` no deja ningún código, y el otro programa interpreta esa falta como un 0"
+      ],
+      "correcta": 0,
+      "explicacion": "Por el `echo`. Como en la clase 11, un script que no llama a `exit` deja el código del último comando que corrió, y un `echo` que sale bien deja 0. El 1 de `cmp` hubo que guardarlo antes, con `resultado=$?`, y devolverlo con `exit \"$resultado\"`. La segunda opción contradice el enunciado: `cmp` compara el contenido y ya salió con 1. La tercera inventa un caso: todo proceso que termina deja un código. Hoy vas a comparar listados con `diff`, que usa la misma convención: 0 si son iguales y 1 si no."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un informe de procesos de Windows, hecho en una sesión común, muestra vacía la ruta del programa `agenda`. Quien lo lee anota: «`agenda` no tiene un archivo de programa». ¿Qué corregirías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: si la sesión pudo ver el proceso, también tuvo que poder ver todos sus datos, y ese dato falta",
+        "Que `agenda` terminó mientras se hacía el informe: una celda vacía indica un proceso que ya no está",
+        "Que esa sesión no vio la ruta: hay que repetirlo con más permisos antes de afirmar algo del archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que la sesión no la vio. Es la idea de la clase 12: una celda vacía puede querer decir «no hay» o «no lo pude ver», y una sesión común no puede consultar todos los datos de los procesos de otras cuentas. La primera opción supone que ver un proceso es ver todo lo suyo. La segunda es posible en algún caso, pero la celda vacía no lo indica: es otra conclusión que la evidencia no sostiene. Hoy vuelve la misma pregunta con un servidor: cuando una comparación sale vacía, ¿no hubo cambios, o esa comparación no los puede ver?"
+    }
+  ]
+}

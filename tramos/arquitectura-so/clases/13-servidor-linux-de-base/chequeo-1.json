@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un servidor con Debian, alguien corre `sudo chmod 666 /etc/nginx/nginx.conf` y nada más. Tenés las cinco fotos de antes y las cinco de después. ¿En cuál se ve el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "En `etc-contenido.txt`: el archivo está en `/etc` y su huella es distinta después del `chmod`",
+        "En `permisos.txt`: cambió quién puede escribir el archivo, y su contenido es el mismo",
+        "En `paquetes.txt`: el archivo es de un paquete, que figura como modificado"
+      ],
+      "correcta": 1,
+      "explicacion": "En `permisos.txt`. `chmod` cambia los permisos, que se guardan en el inodo y no en el contenido, como viste en la clase 8. La huella se calcula con el contenido, así que da igual que antes. El error más probable es la primera opción: el archivo sí está en `/etc`, pero esa foto mira otra cosa. La lista de paquetes guarda versión y estado, no lo que se hizo a mano con sus archivos. Lo que había que mirar es qué guarda cada foto, no dónde está el archivo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un registro dice, en una entrada: «Puse `client_max_body_size 5m` en `nginx.conf`. Comprobado: anda». Un mes después hay que deshacerla. ¿Qué dato falta para poder hacerlo sin adivinar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si esa línea ya existía, y con qué valor: sin eso no se sabe si hay que borrarla o cambiarla",
+        "La hora exacta del cambio: con la hora, el sistema puede devolver el archivo a ese momento",
+        "El nombre completo de quien hizo el cambio: solo esa cuenta puede deshacerlo después"
+      ],
+      "correcta": 0,
+      "explicacion": "Cómo estaba antes. Si la línea no existía, deshacer es borrarla; si decía `20m`, es volver a escribir `20m`. Con lo que dice la entrada, las dos son posibles. La hora ayuda a ordenar los cambios, pero el sistema no guarda versiones viejas de un archivo por su cuenta. El nombre sirve para preguntar, y puede ser una buena costumbre anotarlo, pero no habilita ni impide deshacer: cualquiera que pueda usar `sudo` puede editar ese archivo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El sobrino instaló nginx para probar y quiere sacarlo. Corre `sudo apt purge nginx` y anota «deshecho, la máquina quedó como antes». La comparación con la foto de antes muestra que `/etc/nginx` sigue ahí. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "`purge` nunca borra nada de `/etc`: esa carpeta hay que borrarla siempre a mano",
+        "La comparación está mal hecha: si el paquete no está, su configuración tampoco",
+        "La configuración la trajo `nginx-common`, otro paquete, y él nombró solo `nginx`"
+      ],
+      "correcta": 2,
+      "explicacion": "Es de `nginx-common`. `purge` borra la configuración de los paquetes que se nombran, y los archivos de `/etc/nginx` los trajo el otro, que entró como dependencia. La primera opción describe a `remove`, no a `purge`. La segunda descarta la evidencia porque contradice lo que se esperaba: es justo al revés, para eso se compara. Lo que faltó es mirar todo lo que había entrado al instalar, que estaba en `paquetes.txt`: dos líneas, no una."
+    }
+  ]
+}

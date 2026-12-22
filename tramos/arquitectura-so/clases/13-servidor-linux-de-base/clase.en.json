@@ -1,0 +1,86 @@
+{
+  "original": "f751cf595fc6",
+  "titulo": "The baseline Linux server: setting it up and recording each change",
+  "objetivos": [
+    "Compare the state of a server before and after a command, and name all the changes it produced.",
+    "Write a log entry with the previous value, the command, the check and the way to undo it.",
+    "Choose which folder each of a server’s files goes in and predict whether the service’s account can read it.",
+    "Tell whether a change is written, loaded or ready for the next boot, and check each state separately."
+  ],
+  "saber_antes": [
+    "Predict what an account can do with a file according to the class it gets on each folder on the path, and tell an `EACCES` from an `ENOENT`, as in classes 9 and 11 of this stage.",
+    "Explain what a symbolic link holds and what happens when it’s deleted, as in class 8.",
+    "Read an exit status and redirect a command’s output to a file, as in class 11."
+  ],
+  "entender": [
+    "What really changes on a server when a command is run, and why a comparison without differences doesn’t prove that nothing changed.",
+    "Why a change can be written on disk and not be in use, or be in use and not survive a reboot."
+  ],
+  "construir": {
+    "que": "On your own virtual machine, a local web server that publishes the price list from `/srv/ferreteria`, with a picture of the system before and after each change and a log that says what was there, what was done, what changed, how it was checked and how to undo it. Without a virtual machine, the same log from sample listings.",
+    "comprobar": "Before each change, write down which of the five pictures you expect to change. If your nginx entry says “one new package” and nothing else, or you take a change as done because `nginx -t` went well, there’s a mistake: find which line of the comparison or which answer from `curl` contradicts it before going on."
+  },
+  "bibliografia": {
+    "ostep": {
+      "para_que": "In English. Chapter 39: §39.1 for the directory hierarchy and §39.17 for how `mount` builds a single tree out of several file systems. It doesn’t say what goes in each folder."
+    },
+    "debian-handbook-servidor": {
+      "para_que": "In Spanish and in English. §B.2 for the purpose of each folder and §5.2 for installation scripts, configuration files and the difference between removing and purging."
+    },
+    "nginx-documentacion": {
+      "para_que": "In English. The beginner’s guide and “Controlling nginx”: what happens when you reload a valid configuration and one that isn’t."
+    },
+    "nginx-debian": {
+      "para_que": "In English. The package the practice installs: the files, the service, the port and the sample site in reading 1 come from its contents."
+    },
+    "paginas-man-servidor": {
+      "para_que": "In English. systemctl(1) for the difference between running and enabled, and apt-get(8), dpkg-query(1), ss(8), find(1) and diff(1) for the five pictures."
+    },
+    "virtualbox-manual": {
+      "para_que": "In English. “Snapshots,” for what’s kept and what’s lost on restoring, and “Network Address Translation,” for why the machine can’t be reached from outside."
+    },
+    "debian-handbook-systemd": {
+      "para_que": "In Spanish and in English. §9.1, for after the class: how systemd describes a service and how it decides what to start at boot."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“I installed nginx and touched the configuration” (10 min)",
+      "texto": "Fictional case. Marta’s nephew set up a web server on a virtual machine so the hardware store can see the price list from a browser. He typed `sudo apt install nginx`, changed a configuration file, opened the page, saw it was fine and left. In the notebook he wrote: “I installed nginx and touched the configuration. It works.” A week later the machine reboots, the page doesn’t open, and they call you. What things may that single installation command have changed on the machine? What would the note in the notebook be missing for you to be able to leave everything as it was before? How can it have worked for a week and not after a reboot? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (5 min)"
+    },
+    "lectura": {
+      "titulo": "One command, several changes (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What each picture sees (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where each thing goes and who gets to read it (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The server’s account (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Written, loaded and at boot (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Today and after a reboot (5 min)"
+    },
+    "practica": {
+      "titulo": "Set up the server and record each change (170 min)"
+    },
+    "error": {
+      "titulo": "The log guide (17 min)",
+      "pista": "For each statement, ask yourself what the proof it gives is about: the file, the process that’s running or the next boot. Then look at which account or which package does what’s described, and whether the conclusion follows from there."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}
