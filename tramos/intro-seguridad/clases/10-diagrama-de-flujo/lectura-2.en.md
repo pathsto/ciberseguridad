@@ -1,5 +1,5 @@
 ---
-original: 015999b9d9ab
+original: 711707fe3ff4
 ---
 # Where trust changes
 
@@ -26,7 +26,7 @@ If either answer is yes, a boundary runs between those two pieces.
 
 **L2 comes from the second.** The register is used by the employee; the summary, only by the owner.
 
-**Data stores follow whoever uses them.** A data store goes inside a boundary only if every process that reads or writes it is inside. D1 is inside L1 but outside L2, because the register uses it too.
+**Data stores follow whoever uses them.** A data store goes inside a boundary when every process that, according to the records, reads or writes it is inside. If one is outside, the data store stays outside. D1 is inside L1 but outside L2, because the register uses it too.
 
 A flow **crosses** a boundary when one end is inside and the other outside. F2 crosses none. F6 crosses L2, even though it never leaves the computer. F7 crosses L1 and L2.
 

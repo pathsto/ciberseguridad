@@ -1,5 +1,5 @@
 ---
-original: 0b142779a184
+original: f6664f9d31a6
 ---
 # Full reference for the diagram
 
@@ -63,7 +63,7 @@ Of the 18, 13 cross at least one boundary.
 
 C8 says the cook's account does not open management. So who is allowed also changes between P2 and P3, and you could add an L3 around P3. F13, F14, F15, F16 and F18 would cross it. No piece or flow changes. The task asked you to treat the staff as a single group so that everyone reaches the same diagram: for class 11, use L1 and L2.
 
-If you left D3 outside L2, F17 and F18 cross it too: 6 flows cross only L2 and 3 cross none. The data store rule puts it inside, because only P2 and P3 read it. For class 11, keep it inside.
+If you left D3 outside L2, F17 and F18 cross it too: 6 flows cross only L2 and 3 cross none. The data store rule puts it inside, because P2 and P3 are the only processes on record as using it. We do not know who writes it (Q2): if it were a program outside L2, it would have to move out. For class 11, keep it inside.
 
 These lines, on the other hand, do not hold up:
 

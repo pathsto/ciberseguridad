@@ -1,5 +1,5 @@
 ---
-original: 8984b4592df4
+original: 5714e36481a1
 ---
 # Reference: pieces and flows
 
@@ -72,7 +72,7 @@ original: 8984b4592df4
 | You made the server or the tablet a piece | They are equipment. The server hosts the pieces; the tablet goes with whoever uses it. |
 | You linked D1 to E5 | The data store does not send messages. P2 does. |
 | You gave D3 an incoming arrow | It surely exists, but it is not on record. It goes in Q2. |
-| You linked the manager to P1 | C7: there she acts like any customer. That route is already in F1 and F2. |
+| You linked the manager to P1 | C7: there she acts like any customer. In this diagram each entity is a role, not a person, and that role is already E1. What she sees is in F2. |
 | You drew the copies as D4 | We do not know who writes them or who reads them. It goes in Q1. |
 | You put the address in F11 | C5 tells apart what the program reads from what it shows. |
 | You ended up with more arrows because you separated “see menu” from “see status” | That is correct in other diagrams. Here there is one arrow per pair and direction: merge them into F2. |

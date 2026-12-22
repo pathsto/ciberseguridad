@@ -60,7 +60,7 @@ Cruzan al menos un límite 13 de los 18.
 
 C8 dice que la cuenta del cocinero no abre administración. Entonces también cambia quién tiene permiso entre P2 y P3, y podrías agregar un L3 alrededor de P3. Lo cruzarían F13, F14, F15, F16 y F18. No cambia ninguna pieza ni ningún flujo. La consigna pidió tratar al personal como un solo grupo para que todos lleguen al mismo diagrama: para la clase 11 usá L1 y L2.
 
-Si dejaste D3 afuera de L2, F17 y F18 también lo cruzan: 6 flujos cruzan solo L2 y 3 no cruzan ninguno. La regla de los data stores lo pone adentro, porque solo lo leen P2 y P3. Para la clase 11, dejalo adentro.
+Si dejaste D3 afuera de L2, F17 y F18 también lo cruzan: 6 flujos cruzan solo L2 y 3 no cruzan ninguno. La regla de los data stores lo pone adentro, porque los únicos procesos que consta que lo usan son P2 y P3. No se sabe quién lo escribe (Q2): si fuera un programa de afuera de L2, habría que sacarlo. Para la clase 11, dejalo adentro.
 
 En cambio, estas líneas no se sostienen:
 

@@ -1,5 +1,5 @@
 ---
-original: 07a21babea31
+original: 6ae02efc82dc
 ---
 **Help allowed:** None. Work by hand, in pencil, and only with these records.
 
@@ -12,7 +12,7 @@ original: 07a21babea31
 | Code | Record |
 |---|---|
 | C1 | The customer opens the page on her cell phone and sees the menu with prices. She sends the products she chose, her name, her phone number and her address. She does not need an account. |
-| C2 | The order-taking program receives that submission. It reads products and prices from the menu, works out the amount and saves the order in the order list. |
+| C2 | The order-taking program receives that submission. It reads products and prices from the menu, works out the amount, gives the order a number and saves it in the order list. |
 | C3 | That program sends the payment company the order number and the amount. The company returns a payment link and the program passes it on to the customer. She enters her card on the company's page. Afterwards, the company tells the program the order number and whether the payment was approved or rejected. The program records that result in the order list. |
 | C4 | The customer can go back to the page to see her order's number and status. The program looks them up in the order list. |
 | C5 | The cook logs in to the kitchen and delivery program from a tablet, with a username and password. The program reads from the list the number, products, name and address of the paid orders. On the tablet it shows only the number and the products. |

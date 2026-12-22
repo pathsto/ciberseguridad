@@ -69,7 +69,7 @@
 | Pusiste el servidor o la tablet como pieza | Son equipos. El servidor aloja las piezas; la tablet va con quien la usa. |
 | Uniste D1 con E5 | El data store no manda mensajes. Lo hace P2. |
 | Le diste una entrada a D3 | Seguramente existe, pero no consta. Va a Q2. |
-| Uniste a la encargada con P1 | C7: ahí actúa como cualquier clienta. Ese camino ya está en F1 y F2. |
+| Uniste a la encargada con P1 | C7: ahí actúa como cualquier clienta. En este diagrama cada entidad es un papel, no una persona, y ese papel ya es E1. Lo que ve está en F2. |
 | Dibujaste las copias como D4 | Falta saber quién escribe y quién lee. Va a Q1. |
 | Pusiste la dirección en F11 | C5 distingue lo que el programa lee de lo que muestra. |
 | Te quedaron más flechas porque separaste «ver menú» de «ver estado» | Es correcto en otros diagramas. Acá va una flecha por par y sentido: juntalas en F2. |

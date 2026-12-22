@@ -1,5 +1,5 @@
 {
-  "original": "956db5df42bc",
+  "original": "20c62d3f8cc2",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a swimming school, families send each student's medical certificate through a page, without an account. The sign-up program saves it in a file. The teacher logs in with her account to another program, which reads the file and shows her only “fit” or “not fit”. The school manages both programs and the file. Write the pieces, the flows and the boundaries, and say where the certificate ends up.",
@@ -30,7 +30,7 @@
       "explicacion": "I accept that the month travels as data, separate from the query. What still has to be decided is who is allowed to receive everyone's salaries. Having an account is not enough to justify that arrow. They are two questions about two flows. The outgoing one carries a month; the return one, the salaries. Separating the parameter prevents the month from being read as part of the instruction. It says nothing about who may see the result."
     },
     "final-5": {
-      "enunciado": "Fictional case. This is a medical office's flow table. F1, patient → bookings: name, phone number, reason. F2, bookings → schedule: name, phone number, time. F3, schedule → reminders: phone number, time. F4, reminders → messaging company: phone number, time. F5, schedule → doctor's screen: name, time. The office manages everything except the messaging company. A patient asks who receives their phone number and who receives the reason. Answer them.",
+      "enunciado": "Fictional case. This is a medical office's flow table. F1, patient → bookings: name, phone number, reason, time. F2, bookings → schedule: name, phone number, time. F3, schedule → reminders: phone number, time. F4, reminders → messaging company: phone number, time. F5, schedule → doctor's screen: name, time. The office manages everything except the messaging company. A patient asks who receives their phone number and who receives the reason. Answer them.",
       "respuesta_modelo": "The phone number reaches bookings, the schedule, reminders and, through F4, a messaging company the office does not control. It does not reach the doctor's screen. The reason reaches only bookings: no other arrow carries it.",
       "explicacion": "The phone number reaches bookings, the schedule, reminders and, through F4, a messaging company the office does not control. It does not reach the doctor's screen. The reason reaches only bookings: no other arrow carries it. You have to follow each piece of data separately, not the whole request. It is odd that the doctor does not receive the reason, and it is worth asking: an arrow may be missing. Until there is a record, I would not draw it or promise it to the patient."
     },

@@ -41,7 +41,7 @@
     {
       "id": "final-5",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Esta es la tabla de flujos de un consultorio. F1, paciente → turnos: nombre, teléfono, motivo. F2, turnos → agenda: nombre, teléfono, hora. F3, agenda → recordatorios: teléfono, hora. F4, recordatorios → empresa de mensajes: teléfono, hora. F5, agenda → pantalla de la médica: nombre, hora. El consultorio administra todo menos la empresa de mensajes. Un paciente pregunta quién recibe su teléfono y quién, el motivo. Contestale.",
+      "enunciado": "Caso ficticio. Esta es la tabla de flujos de un consultorio. F1, paciente → turnos: nombre, teléfono, motivo, hora. F2, turnos → agenda: nombre, teléfono, hora. F3, agenda → recordatorios: teléfono, hora. F4, recordatorios → empresa de mensajes: teléfono, hora. F5, agenda → pantalla de la médica: nombre, hora. El consultorio administra todo menos la empresa de mensajes. Un paciente pregunta quién recibe su teléfono y quién, el motivo. Contestale.",
       "respuesta_modelo": "El teléfono llega a turnos, a la agenda, a recordatorios y, por F4, a una empresa de mensajes que el consultorio no controla. No llega a la pantalla de la médica. El motivo llega solo a turnos: ninguna otra flecha lo lleva.",
       "explicacion": "El teléfono llega a turnos, a la agenda, a recordatorios y, por F4, a una empresa de mensajes que el consultorio no controla. No llega a la pantalla de la médica. El motivo llega solo a turnos: ninguna otra flecha lo lleva. Hay que seguir cada dato por separado, no el pedido entero. Que la médica no reciba el motivo es raro y conviene preguntarlo: puede faltar una flecha. Hasta tener una constancia, no la dibujaría ni se la prometería al paciente."
     },

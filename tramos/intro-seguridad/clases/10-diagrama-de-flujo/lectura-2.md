@@ -23,7 +23,7 @@ Si alguna respuesta es sí, entre esas dos piezas pasa un límite.
 
 **L2 sale de la segunda.** El registro lo usa la empleada; el resumen, solo la dueña.
 
-**Los data stores siguen a quienes los usan.** Un data store va adentro de un límite solo si todos los procesos que lo leen o lo escriben están adentro. D1 queda adentro de L1, pero afuera de L2, porque también lo usa el registro.
+**Los data stores siguen a quienes los usan.** Un data store va adentro de un límite cuando están adentro todos los procesos que, según las constancias, lo leen o lo escriben. Si uno está afuera, el data store queda afuera. D1 queda adentro de L1, pero afuera de L2, porque también lo usa el registro.
 
 Un flujo **cruza** un límite cuando una punta está adentro y la otra afuera. F2 no cruza ninguno. F6 cruza L2, aunque no salga de la computadora. F7 cruza L1 y L2.
 
