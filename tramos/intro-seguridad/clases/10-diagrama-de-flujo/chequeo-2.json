@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una heladería deja una tablet en el mostrador para que el público arme su pedido. El programa que lo recibe corre en una computadora alquilada en otra ciudad, que administra la heladería. Ese programa guarda el pedido en su propia lista, en la misma computadora. ¿En qué paso conviene desconfiar primero de lo que llega?",
+      "opciones": [
+        "Cuando el programa guarda en su lista, porque está en otra ciudad.",
+        "En ninguno, porque la tablet y la computadora son de la heladería.",
+        "Cuando la tablet envía al programa, porque ahí escribe cualquiera."
+      ],
+      "correcta": 2,
+      "explicacion": "Cuando la tablet envía al programa, porque ahí escribe cualquiera. En ese paso cambia quién controla lo que llega: de un lado, el público; del otro, un programa de la heladería. La distancia no decide: el programa y su lista están lejos del local, pero los maneja la misma gente. Y ser dueño de la tablet no permite elegir qué escribe quien la usa."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El programa de una ferretería recibe la lista de precios de un proveedor por un canal con TLS, con el nombre del servidor comprobado. Un compañero borra el límite entre los dos: «Va cifrado, es seguro». ¿Qué le contestás?",
+      "respuesta_modelo": "El límite queda. TLS protege la lista en el camino y permite saber de qué servidor viene. Los precios los sigue escribiendo otra empresa y pueden tener un error.",
+      "explicacion": "El límite queda. TLS protege la lista en el camino y permite saber de qué servidor viene. Los precios los sigue escribiendo otra empresa y pueden tener un error. El límite marca que cambia quién controla el dato. Un canal protegido no cambia eso. En el diagrama van las dos cosas: el cruce y, en la tabla, por dónde viaja."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta dibuja un límite alrededor de todos sus programas. Adentro dibuja otro que encierra solo el de sueldos. La contadora, que trabaja en otro estudio, le manda al programa de sueldos una planilla de horas. ¿Cuántos límites cruza esa planilla?",
+      "opciones": [
+        "Uno: el de sueldos, que es donde termina la planilla.",
+        "Dos: el de los programas y el de sueldos.",
+        "Uno: el de los programas, porque el otro está adentro."
+      ],
+      "correcta": 1,
+      "explicacion": "Dos: el de los programas y el de sueldos. El programa está adentro de las dos cajas y la contadora, afuera de las dos. Mirá en qué cajas está cada punta de la flecha. Que una caja esté adentro de la otra no hace desaparecer ninguna."
+    }
+  ]
+}

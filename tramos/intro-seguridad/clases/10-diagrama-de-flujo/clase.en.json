@@ -1,0 +1,94 @@
+{
+  "original": "e99b52f5cfe6",
+  "titulo": "Threat modeling I: data flow diagram and trust boundaries",
+  "objetivos": [
+    "Draw by hand the data flow diagram of a small system, with each flow labeled by the data it carries",
+    "Place the trust boundaries according to who controls each piece and who may use it, and list the flows that cross them",
+    "Check the diagram against the records and separate what is known from what still has to be asked"
+  ],
+  "saber_antes": [
+    "Tell who logged in apart from what they are allowed to do (classes 5 and 7), say what TLS protects and what it does not (class 6) and separate a recorded fact from an assumption (classes 2 and 9)."
+  ],
+  "entender": [
+    "Why a data flow diagram lets you follow a piece of data that a drawing of screens or equipment leaves hidden.",
+    "Why a trust boundary depends on who controls and who may use, and not on distance or on whether the channel is protected."
+  ],
+  "construir": {
+    "que": "The diagram of La Hornalla's ordering app, drawn by hand, with its flow table, its crossing table and its open questions.",
+    "comprobar": "Compare the source → destination pairs with the reference and follow the customer's address: it has to reach the courier and the manager, and not the cook. If in your drawing it reaches the cook, you put in F11 what the program reads and not what it shows."
+  },
+  "bibliografia": {
+    "dfd-owasp": {
+      "para_que": "Section “Data Flow Diagrams”. The symbols and the definition of a boundary come from there. OWASP marks it as a historical version; further down it develops STRIDE, which is the topic of class 11."
+    },
+    "modelado-owasp-guia": {
+      "para_que": "In Spanish, “Preguntas que hacer” (Questions to ask). Find the first of the four questions: it is the only one this class answers."
+    },
+    "modelado-owasp-hoja": {
+      "para_que": "Section “System Modeling”. Check which five things a diagram has to make clear."
+    },
+    "dfd3": {
+      "para_que": "Symbol table. It is the notation of this class: rectangle, rounded corners, cylinder, arrow and dashed box."
+    },
+    "dfd-microsoft": {
+      "para_que": "Compare the table of elements with the one in the class and notice which shapes change on the following pages."
+    },
+    "cruces-microsoft": {
+      "para_que": "Point 3.2. Read why it is worth checking permissions and content when data crosses a boundary."
+    },
+    "tls-rfc": {
+      "para_que": "§1. Mark out what TLS protects on the way and what it leaves unsaid about whoever is typing."
+    },
+    "manifiesto-modelado": {
+      "para_que": "After the class, read “Perfect Representation” and think about which second drawing of La Hornalla would show something yours does not."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The journey of a pie · 8 min",
+      "texto": "Fictional case. La Hornalla, a takeaway, added a page to take orders. A customer orders a pie, pays for it online and receives it at home. From memory, without looking anything up, draw where her address and her payment go. Mark the point where you would stop trusting what arrives, and why. Keep this first version."
+    },
+    "repaso": {
+      "titulo": "Three errands · 5 min"
+    },
+    "lectura": {
+      "titulo": "Three drawings of the same page · 12 min"
+    },
+    "chequeo-1": {
+      "titulo": "Pieces and arrows · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "Where trust changes · 8 min"
+    },
+    "chequeo-2": {
+      "titulo": "Which side it is on · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "A drawing that can be checked · 8 min"
+    },
+    "chequeo-3": {
+      "titulo": "What the drawing is missing · 6 min"
+    },
+    "constancias": {
+      "titulo": "The pieces of La Hornalla · 36 min"
+    },
+    "dibujo": {
+      "titulo": "The diagram by hand · 50 min"
+    },
+    "limites": {
+      "titulo": "The dashed lines · 40 min"
+    },
+    "caso-nuevo": {
+      "titulo": "Bookings at Patitas · 40 min"
+    },
+    "error": {
+      "titulo": "The flower shop review · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your revised diagram · 30 min"
+    }
+  }
+}

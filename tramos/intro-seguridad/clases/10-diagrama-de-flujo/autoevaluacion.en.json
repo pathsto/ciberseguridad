@@ -1,0 +1,43 @@
+{
+  "original": "956db5df42bc",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a swimming school, families send each student's medical certificate through a page, without an account. The sign-up program saves it in a file. The teacher logs in with her account to another program, which reads the file and shows her only “fit” or “not fit”. The school manages both programs and the file. Write the pieces, the flows and the boundaries, and say where the certificate ends up.",
+      "respuesta_modelo": "Entities: family and teacher. Processes: sign-up and lookup. Data store: certificates. Flows: family → sign-up, certificate; sign-up → file, certificate; file → lookup, certificate; teacher → lookup, username and password; lookup → teacher, fit or not fit. One boundary encloses both programs and the file; another, inside, encloses the lookup. The certificate reaches the lookup, not the teacher.",
+      "explicacion": "Entities: family and teacher. Processes: sign-up and lookup. Data store: certificates. Flows: family → sign-up, certificate; sign-up → file, certificate; file → lookup, certificate; teacher → lookup, username and password; lookup → teacher, fit or not fit. One boundary encloses both programs and the file; another, inside, encloses the lookup. The certificate reaches the lookup, not the teacher. If you put the certificate on the last arrow, you confused what the program reads with what it shows. The file is outside the second boundary because sign-up, open to anyone, writes to it too. There is no record of where the accounts are kept: that goes as a question."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Two pizzerias have the same brand and the same sign. Each has its own owner, its own program and its own customer list. Once a day, the first one's program sends the second one's the orders it could not take. Where does the boundary that affects that transfer go?",
+      "opciones": [
+        "Between the two programs, because different owners manage them.",
+        "Around the two programs, because they share the same brand.",
+        "Between each program and its list, because the customers are kept there."
+      ],
+      "explicacion": "Between the two programs, because different owners manage them. On reaching the second one, the transfer comes to depend on other people. The sign does not say who controls each program. Between a program and its own list the owner does not change, even if the data is sensitive: how valuable the data is and where a boundary goes are two different things."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A museum's diagram shows a boundary between the public's form and the bookings program. The director looks at it and asks: “So what arrives from the form is already checked?” What do you answer, with the diagram in hand?",
+      "opciones": [
+        "Yes: the dashed line represents that check.",
+        "No: if there were a check, the line would not be there.",
+        "It is not known: the line marks where to ask."
+      ],
+      "explicacion": "It is not known: the line marks where to ask. The boundary shows that who controls the data changes. It stays there with or without a check. To answer the director you need another record, for example the part of the design that says what the program does with each field."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A program builds a payroll report by month. It receives the month as a parameter separate from the query. Any employee with an account can request it, and the report contains everyone's salaries. A reviewer writes: “The query is well made; the return flow has no problems.” Which part do you accept, and what still has to be decided?",
+      "respuesta_modelo": "I accept that the month travels as data, separate from the query. What still has to be decided is who is allowed to receive everyone's salaries. Having an account is not enough to justify that arrow.",
+      "explicacion": "I accept that the month travels as data, separate from the query. What still has to be decided is who is allowed to receive everyone's salaries. Having an account is not enough to justify that arrow. They are two questions about two flows. The outgoing one carries a month; the return one, the salaries. Separating the parameter prevents the month from being read as part of the instruction. It says nothing about who may see the result."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. This is a medical office's flow table. F1, patient → bookings: name, phone number, reason. F2, bookings → schedule: name, phone number, time. F3, schedule → reminders: phone number, time. F4, reminders → messaging company: phone number, time. F5, schedule → doctor's screen: name, time. The office manages everything except the messaging company. A patient asks who receives their phone number and who receives the reason. Answer them.",
+      "respuesta_modelo": "The phone number reaches bookings, the schedule, reminders and, through F4, a messaging company the office does not control. It does not reach the doctor's screen. The reason reaches only bookings: no other arrow carries it.",
+      "explicacion": "The phone number reaches bookings, the schedule, reminders and, through F4, a messaging company the office does not control. It does not reach the doctor's screen. The reason reaches only bookings: no other arrow carries it. You have to follow each piece of data separately, not the whole request. It is odd that the doctor does not receive the reason, and it is worth asking: an arrow may be missing. Until there is a record, I would not draw it or promise it to the patient."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A cultural center's diagram dates from March. In June they added a program of their own that sends the city government the list of people enrolled, read from the same file as always. In August someone reviews the permissions with the March diagram and concludes: “The data does not leave the center.” What do you correct in the drawing and in the conclusion, and what would you ask?",
+      "respuesta_modelo": "I add a process, the city government as an external entity and two flows: file → program and program → city government. The second one crosses the center's boundary. The conclusion holds for the March drawing, not for August: since June the list has been leaving. I would ask which data it carries and who authorized the transfer.",
+      "explicacion": "I add a process, the city government as an external entity and two flows: file → program and program → city government. The second one crosses the center's boundary. The conclusion holds for the March drawing, not for August: since June the list has been leaving. I would ask which data it carries and who authorized the transfer. A diagram shows the system on a given date. Date it and review it when something changes. The file being the same does not remove the new flow, and the recipient being a public body does not put it inside the boundary."
+    }
+  }
+}

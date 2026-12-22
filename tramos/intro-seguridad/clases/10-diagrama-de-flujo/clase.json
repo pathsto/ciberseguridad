@@ -1,0 +1,187 @@
+{
+  "id": "intro-seguridad/10",
+  "titulo": "Modelado de amenazas I: diagrama de flujo de datos y límites de confianza",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Dibujar a mano el diagrama de flujo de datos de un sistema chico, con cada flujo rotulado por los datos que lleva",
+    "Ubicar los límites de confianza según quién controla cada pieza y quién puede usarla, y listar los flujos que los cruzan",
+    "Comprobar el diagrama contra las constancias y separar lo que se sabe de lo que falta preguntar"
+  ],
+  "saber_antes": [
+    "Distinguir quién entró de qué tiene permitido hacer (clases 5 y 7), decir qué protege TLS y qué no (clase 6) y separar un hecho registrado de una suposición (clases 2 y 9)."
+  ],
+  "entender": [
+    "Por qué un diagrama de flujo de datos permite seguir un dato que un dibujo de pantallas o de equipos deja escondido.",
+    "Por qué un límite de confianza depende de quién controla y quién puede usar, y no de la distancia ni de que el canal esté protegido."
+  ],
+  "construir": {
+    "que": "El diagrama de la app de pedidos de La Hornalla, hecho a mano, con su tabla de flujos, su tabla de cruces y sus preguntas abiertas.",
+    "comprobar": "Compará los pares origen → destino con la referencia y seguí la dirección de la clienta: tiene que llegar al cadete y a la encargada, y no al cocinero. Si en tu dibujo le llega al cocinero, pusiste en F11 lo que el programa lee y no lo que muestra."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07",
+    "intro-seguridad/08",
+    "intro-seguridad/09"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "dfd-owasp",
+      "grupo": "base",
+      "para_que": "En inglés, sección «Data Flow Diagrams». De ahí salen los símbolos y la definición de límite. OWASP la marca como versión histórica; más abajo desarrolla STRIDE, que es tema de la clase 11."
+    },
+    {
+      "ref": "modelado-owasp-guia",
+      "grupo": "base",
+      "para_que": "En español, «Preguntas que hacer». Ubicá la primera de las cuatro preguntas: es la única que contesta esta clase."
+    },
+    {
+      "ref": "modelado-owasp-hoja",
+      "grupo": "base",
+      "para_que": "En inglés, sección «System Modeling». Cotejá qué cinco cosas tiene que dejar claras un diagrama."
+    },
+    {
+      "ref": "dfd3",
+      "grupo": "base",
+      "para_que": "En inglés, tabla de símbolos. Es la notación de la clase: rectángulo, puntas redondeadas, cilindro, flecha y caja de línea cortada."
+    },
+    {
+      "ref": "dfd-microsoft",
+      "grupo": "base",
+      "para_que": "En español. Compará la tabla de elementos con la de la clase y fijate qué formas cambian en las páginas siguientes."
+    },
+    {
+      "ref": "cruces-microsoft",
+      "grupo": "base",
+      "para_que": "En inglés, punto 3.2. Leé por qué conviene comprobar permisos y contenido cuando un dato cruza un límite."
+    },
+    {
+      "ref": "tls-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §1. Delimitá qué protege TLS en el camino y qué queda sin decir sobre quien escribe."
+    },
+    {
+      "ref": "manifiesto-modelado",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Después de la clase, leé «Perfect Representation» y pensá qué segundo dibujo de La Hornalla mostraría algo que el tuyo no muestra."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "El camino de una tarta · 8 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. La rotisería La Hornalla sumó una página para recibir pedidos. Una clienta encarga una tarta, la paga por internet y la recibe en su casa. Dibujá de memoria, sin buscar nada, por dónde pasan su dirección y su pago. Marcá en qué punto dejarías de confiar en lo que llega y por qué. Conservá esta primera versión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres encargos · 5 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres dibujos de la misma página · 12 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Piezas y flechas · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dónde cambia la confianza · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "De qué lado queda · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un dibujo que se pueda revisar · 8 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que falta en el dibujo · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "constancias",
+      "tipo": "practica",
+      "titulo": "Las piezas de La Hornalla · 36 min",
+      "archivo": "constancias.md",
+      "entrega": true
+    },
+    {
+      "id": "dibujo",
+      "tipo": "practica",
+      "titulo": "El diagrama a mano · 50 min",
+      "archivo": "dibujo.md",
+      "entrega": true,
+      "solucion": "dibujo-solucion.md"
+    },
+    {
+      "id": "limites",
+      "tipo": "practica",
+      "titulo": "Las líneas cortadas · 40 min",
+      "archivo": "limites.md",
+      "entrega": true,
+      "solucion": "limites-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "Los turnos de Patitas · 40 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La revisión de la florería · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu diagrama revisado · 30 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

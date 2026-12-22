@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Volvé a la ludoteca. En el diagrama del voluntario, ni la lista de juegos (D1) ni la de cuotas (D2) reciben flechas. ¿Qué hacés con cada una y por qué no es lo mismo?",
+      "respuesta_modelo": "En D2 agrego la flecha desde el proceso que recibe los pagos: consta que la tesorera los anota ahí y que al día siguiente figuran en la lista. En D1 dejo una pregunta: nadie dijo quién carga los juegos.",
+      "explicacion": "En D2 agrego la flecha desde el proceso que recibe los pagos: consta que la tesorera los anota ahí y que al día siguiente figuran en la lista. En D1 dejo una pregunta: nadie dijo quién carga los juegos. El hueco se ve igual, pero la constancia es distinta. Dibujar una entrada en D1 sería inventarla. Dejar D2 como pregunta sería pasar por alto algo que ya se sabe."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una escuela de música, un docente cree que el programa de notas «a veces» le manda un resumen a la supervisora. Nadie lo vio ni está escrito. El diagrama se revisa mañana. ¿Cómo lo presentás?",
+      "opciones": [
+        "Con la pregunta anotada al lado del programa, sin flecha.",
+        "Con una flecha más fina hacia la supervisora, sin datos.",
+        "Con el dibujo como está, sin mencionar esa posibilidad."
+      ],
+      "correcta": 0,
+      "explicacion": "Con la pregunta anotada al lado del programa, sin flecha. Quien revisa ve lo que falta averiguar y no lo toma por un hecho. Una flecha fina se lee igual como un flujo que existe. Callarlo esconde justo lo que habría que preguntar."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. También en la ludoteca, el diagrama tiene un solo proceso: «Página». ¿Lo dejarías así? Decidí y explicá qué se podría dibujar después de tu cambio.",
+      "respuesta_modelo": "Lo dividiría en dos: consulta, abierta a cualquiera, y cuotas, solo para la tesorera con contraseña. Entonces se puede poner un límite alrededor de la parte de cuotas.",
+      "explicacion": "Lo dividiría en dos: consulta, abierta a cualquiera, y cuotas, solo para la tesorera con contraseña. Entonces se puede poner un límite alrededor de la parte de cuotas. No se divide por el tamaño ni por la cantidad de pantallas. Se divide porque cambia quién tiene permiso. Con una sola pieza, la socia y la tesorera parecen entrar por la misma puerta. La lista de cuotas la usan las dos partes: la consulta la lee y la de cuotas la escribe."
+    }
+  ]
+}

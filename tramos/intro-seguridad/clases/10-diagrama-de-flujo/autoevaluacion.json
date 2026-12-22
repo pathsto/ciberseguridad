@@ -1,0 +1,56 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una escuela de natación, las familias envían por una página el certificado médico de cada alumno, sin cuenta. El programa de inscripción lo guarda en un archivo. La profesora entra con su cuenta a otro programa, que lee el archivo y le muestra solo «apto» o «no apto». La escuela administra los dos programas y el archivo. Escribí las piezas, los flujos y los límites, y decí adónde llega el certificado.",
+      "respuesta_modelo": "Entidades: familia y profesora. Procesos: inscripción y consulta. Data store: certificados. Flujos: familia → inscripción, certificado; inscripción → archivo, certificado; archivo → consulta, certificado; profesora → consulta, usuario y contraseña; consulta → profesora, apto o no apto. Un límite encierra los dos programas y el archivo; otro, adentro, encierra la consulta. El certificado llega hasta la consulta, no hasta la profesora.",
+      "explicacion": "Entidades: familia y profesora. Procesos: inscripción y consulta. Data store: certificados. Flujos: familia → inscripción, certificado; inscripción → archivo, certificado; archivo → consulta, certificado; profesora → consulta, usuario y contraseña; consulta → profesora, apto o no apto. Un límite encierra los dos programas y el archivo; otro, adentro, encierra la consulta. El certificado llega hasta la consulta, no hasta la profesora. Si pusiste el certificado en la última flecha, confundiste lo que el programa lee con lo que muestra. El archivo queda afuera del segundo límite porque también lo escribe la inscripción, abierta a cualquiera. No consta dónde se guardan las cuentas: eso va como pregunta."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos pizzerías tienen la misma marca y el mismo cartel. Cada una tiene su dueño, su programa y su lista de clientes. Una vez por día, el programa de la primera le manda al de la segunda los pedidos que no pudo atender. ¿Dónde va el límite que afecta a ese envío?",
+      "opciones": [
+        "Entre los dos programas, porque los administran dueños distintos.",
+        "Alrededor de los dos programas, porque comparten una misma marca.",
+        "Entre cada programa y su lista, porque ahí se guardan los clientes."
+      ],
+      "correcta": 0,
+      "explicacion": "Entre los dos programas, porque los administran dueños distintos. Al llegar a la segunda, el envío pasa a depender de otra gente. El cartel no dice quién controla cada programa. Entre un programa y su propia lista no cambia el dueño, aunque el dato sea delicado: lo valioso de un dato no es lo mismo que un límite."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El diagrama de un museo muestra un límite entre el formulario del público y el programa de reservas. La directora lo mira y pregunta: «Entonces, ¿lo que llega del formulario ya se revisa?». ¿Qué le respondés con el diagrama en la mano?",
+      "opciones": [
+        "Que sí: la línea cortada representa esa revisión.",
+        "Que no: si hubiera revisión, la línea no estaría.",
+        "Que no se sabe: la línea marca dónde preguntarlo."
+      ],
+      "correcta": 2,
+      "explicacion": "Que no se sabe: la línea marca dónde preguntarlo. El límite indica que cambia quién controla los datos. Sigue ahí con revisión o sin ella. Para responderle a la directora hace falta otra constancia, por ejemplo la parte del diseño que dice qué hace el programa con cada campo."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un programa arma un informe de sueldos por mes. Recibe el mes como parámetro separado de la consulta. Cualquier empleado con cuenta puede pedirlo, y el informe trae los sueldos de todos. Un revisor escribe: «La consulta está bien hecha; el flujo de vuelta no tiene problemas». ¿Qué parte aceptás y qué falta decidir?",
+      "respuesta_modelo": "Acepto que el mes viaja como dato, separado de la consulta. Falta decidir quién tiene permiso para recibir los sueldos de todos. Tener cuenta no alcanza para justificar esa flecha.",
+      "explicacion": "Acepto que el mes viaja como dato, separado de la consulta. Falta decidir quién tiene permiso para recibir los sueldos de todos. Tener cuenta no alcanza para justificar esa flecha. Son dos preguntas sobre dos flujos. El de ida lleva un mes; el de vuelta, los sueldos. Separar el parámetro evita que el mes se lea como parte de la instrucción. No dice nada sobre quién puede ver el resultado."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Esta es la tabla de flujos de un consultorio. F1, paciente → turnos: nombre, teléfono, motivo. F2, turnos → agenda: nombre, teléfono, hora. F3, agenda → recordatorios: teléfono, hora. F4, recordatorios → empresa de mensajes: teléfono, hora. F5, agenda → pantalla de la médica: nombre, hora. El consultorio administra todo menos la empresa de mensajes. Un paciente pregunta quién recibe su teléfono y quién, el motivo. Contestale.",
+      "respuesta_modelo": "El teléfono llega a turnos, a la agenda, a recordatorios y, por F4, a una empresa de mensajes que el consultorio no controla. No llega a la pantalla de la médica. El motivo llega solo a turnos: ninguna otra flecha lo lleva.",
+      "explicacion": "El teléfono llega a turnos, a la agenda, a recordatorios y, por F4, a una empresa de mensajes que el consultorio no controla. No llega a la pantalla de la médica. El motivo llega solo a turnos: ninguna otra flecha lo lleva. Hay que seguir cada dato por separado, no el pedido entero. Que la médica no reciba el motivo es raro y conviene preguntarlo: puede faltar una flecha. Hasta tener una constancia, no la dibujaría ni se la prometería al paciente."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El diagrama de un centro cultural es de marzo. En junio sumaron un programa propio que le manda a la municipalidad la lista de inscriptos, leída del mismo archivo de siempre. En agosto alguien revisa los permisos con el diagrama de marzo y concluye: «Los datos no salen del centro». ¿Qué corregís en el dibujo y en la conclusión, y qué preguntarías?",
+      "respuesta_modelo": "Agrego un proceso, la municipalidad como entidad externa y dos flujos: archivo → programa y programa → municipalidad. El segundo cruza el límite del centro. La conclusión vale para el dibujo de marzo, no para agosto: desde junio la lista sale. Preguntaría qué datos lleva y quién autorizó el envío.",
+      "explicacion": "Agrego un proceso, la municipalidad como entidad externa y dos flujos: archivo → programa y programa → municipalidad. El segundo cruza el límite del centro. La conclusión vale para el dibujo de marzo, no para agosto: desde junio la lista sale. Preguntaría qué datos lleva y quién autorizó el envío. Un diagrama muestra el sistema en una fecha. Fechalo y revisalo cuando algo cambia. Que el archivo sea el mismo no quita el flujo nuevo, y que el destinatario sea un organismo público no lo pone adentro del límite."
+    }
+  ]
+}
