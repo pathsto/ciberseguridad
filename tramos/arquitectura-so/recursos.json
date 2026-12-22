@@ -368,7 +368,7 @@
       "url": "https://manpages.debian.org/trixie/bash/bash.1.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "La página de manual de Bash, la misma que muestra `man bash` en la máquina virtual: en «Special Parameters», qué vale $$; en «Shell Variables», qué vale PPID, y en «EXIT STATUS», qué código deja un comando que terminó por una señal. La página no declara una licencia para el texto: solo se enlaza.",
+      "por_que": "La página de manual de Bash, la misma que muestra `man bash` en la máquina virtual: en «Special Parameters», qué vale $$; en «Shell Variables», qué vale PPID; en «EXIT STATUS», qué código deja un comando que terminó por una señal y los códigos 126 y 127; en «Word Splitting» y «Pathname Expansion», cómo separa Bash una variable sin comillas y qué hace con un `*` que no encuentra nombres, y en «CONDITIONAL EXPRESSIONS», qué preguntan `-d`, `-r` y `-w`. La página no declara una licencia para el texto: solo se enlaza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -764,6 +764,65 @@
       "licencia": "CC-BY-4.0",
       "idioma": "en",
       "por_que": "Los dos modos de aislamiento de los contenedores de Windows: el de procesos, en el que los contenedores comparten el núcleo del anfitrión, como en Linux, y el de Hyper-V, en el que cada contenedor corre en una máquina virtual muy liviana con su propio núcleo. El texto está en el repositorio público MicrosoftDocs/Virtualization-Documentation, con licencia CC BY 4.0: se puede adaptar con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "wikibooks-bash",
+      "titulo": "Bash Shell Scripting: Positional Parameters y Exit Status (Wikilibros)",
+      "autor": "Autores de Wikilibros",
+      "url": "https://en.wikibooks.org/wiki/Bash_Shell_Scripting/Positional_Parameters",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Dos capítulos del libro abierto de Wikilibros sobre scripts de Bash: «Positional Parameters» explica `$1`, `\"$@\"`, `$#` y `shift` con un script de ejemplo, y «Exit Status» (en en.wikibooks.org/wiki/Bash_Shell_Scripting/Exit_Status) explica el código de salida, `exit` con y sin número, `&&`, `||` y los tres códigos de `grep`. Tiene licencia CC BY-SA 4.0: se puede adaptar con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-scripts",
+      "titulo": "Páginas de manual: execve(2), access(2), path_resolution(7), find(1), adduser.conf(5) y mount(8)",
+      "autor": "Proyecto Linux man-pages, GNU findutils, util-linux y adduser de Debian; publicadas en man7.org y manpages.debian.org",
+      "url": "https://man7.org/linux/man-pages/man2/access.2.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual de lo que hace el núcleo con un script y de las herramientas de la práctica: cómo trata execve un archivo que empieza con `#!`; que access contesta por la cuenta del proceso que pregunta y devuelve EROFS en un sistema de archivos de solo lectura; que root pasa los controles de permisos («Bypassing permission checks»); cómo elige find con `-perm`; que adduser de Debian 13 crea las carpetas personales con 0700 (manpages.debian.org/trixie/adduser/adduser.conf.5.en.html), y que el núcleo monta por defecto con `relatime`. Las licencias son las de cada página: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "apertura-missing-semester",
+      "titulo": "Lecture 2: Shell Tools and Scripting (2020)",
+      "autor": "Jose Javier Gonzalez Ortiz, The Missing Semester of Your CS Education, MIT",
+      "url": "https://www.youtube.com/watch?v=kgII-YWo3Zw",
+      "licencia": "CC-BY-NC-SA-4.0",
+      "idioma": "en",
+      "subtitulos": [
+        "en"
+      ],
+      "por_que": "La clase grabada de The Missing Semester sobre scripts de Bash, de 49 minutos. El tramo de la apertura muestra un script de ejemplo que usa `$0`, `$#`, `$$` y `\"$@\"`, decide con el código de salida de `grep` y agrega una línea a los archivos que no tienen la palabra buscada. YouTube muestra el video con la licencia CC BY, pero el curso declara CC BY-NC-SA 4.0 para su material: se toma la más restrictiva, y solo se muestra con el reproductor oficial. La pista de subtítulos en inglés la subió el canal y no es automática; no tiene pista en castellano que no sea automática.",
+      "tipo": "video",
+      "embebible": true,
+      "revisado": null
+    },
+    {
+      "id": "missing-semester-2026",
+      "titulo": "The Missing Semester of Your CS Education: Course Overview + Introduction to the Shell (2026)",
+      "autor": "Anish Athalye, Jon Gjengset y Jose Javier Gonzalez Ortiz, MIT",
+      "url": "https://missing.csail.mit.edu/2026/course-shell/",
+      "licencia": "CC-BY-NC-SA-4.0",
+      "idioma": "en",
+      "por_que": "La primera clase de la edición 2026 del curso: un script con `set -euo pipefail` y qué cambia cada opción, y ejercicios de scripts con argumentos y códigos de salida. Tiene licencia CC BY-NC-SA 4.0: solo se enlaza.",
+      "tipo": "curso",
+      "revisado": null
+    },
+    {
+      "id": "shellcheck",
+      "titulo": "ShellCheck",
+      "autor": "Vidar Holen y colaboradores",
+      "url": "https://github.com/koalaman/shellcheck",
+      "licencia": "GPL-3.0 (programa; solo enlace)",
+      "idioma": "en",
+      "por_que": "Un programa libre que lee scripts de shell y avisa de errores comunes, cada uno con un código que explica en su wiki, como una variable sin comillas o un `for` sobre la salida de `ls`. Está en los paquetes de Debian 13 (`sudo apt install shellcheck`) y se usa sin cuenta.",
       "tipo": "documento",
       "revisado": null
     }

@@ -1,0 +1,55 @@
+{
+  "original": "fac75b75fae2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a doctor’s office, `respaldo.sh` has the line `cp $1 /srv/respaldo/`, without quotes. The receptionist runs it with `./respaldo.sh \"turnos marzo.txt\"`. In the folder where she runs it there’s a `turnos marzo.txt` and a `marzo.txt`, and there’s no `turnos`. What happens?",
+      "opciones": [
+        "It copies `turnos marzo.txt`: the quotes she launched it with make the path reach `cp` whole",
+        "It copies nothing: `cp` sees a space in the name, rejects the whole request and exits with an error status",
+        "It gives an error for `turnos`, which doesn’t exist, and copies `marzo.txt`, another file, not the requested one"
+      ],
+      "explicacion": "It gives an error for `turnos` and copies `marzo.txt`. Inside the script, `$1` holds `turnos marzo.txt`, but without quotes it’s split into words and `cp` receives three arguments: `turnos`, `marzo.txt` and `/srv/respaldo/`. It copies what it can (`marzo.txt`) and warns about what it doesn’t find (`turnos`). The file that was supposed to be backed up isn’t copied, and another one shows up in the backup. It’s the same flaw as in reading 1 with `precios viejos`, now in a command that writes. The first option is the mistake of believing the outer quotes protect the variable inside. The second blames `cp` for a problem with spaces: `cp` copies a name with spaces without trouble if it reaches it in a single argument, with `\"$1\"`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. `hay-clavos.sh` has two lines after `#!/bin/bash`: `grep -q clavos /srv/ferreteria/stock.txt` and `exit`. In `stock.txt` there’s no line with “clavos.” Someone runs `./hay-clavos.sh || echo \"el script falló\"`. What happens and how is it interpreted?",
+      "opciones": [
+        "It exits with 1, `grep`’s, and “el script falló” appears, even though nothing failed: 1 means it didn’t find “clavos”",
+        "It exits with 0: `exit` without a number ends successfully, and since the script ran in full, no message appears",
+        "It exits with 2: `grep` didn’t find the word, that’s an error, and “el script falló” appears for good reason"
+      ],
+      "explicacion": "It exits with 1 and the message appears, but the message is misplaced. `exit` without a number leaves the status of the last command, `grep`, and `grep` exits with 1 when it doesn’t find what it’s looking for: it isn’t a failure, it’s an answer. With 2 it would be warning of a real error, such as a file that can’t be read. The `||` only checks whether the status is nonzero, so it treats “no clavos” as if the script had failed (“el script falló”). The second option confuses `exit` without a number with `exit 0`. The third mixes up `grep`’s two meanings. Before using a program’s status to decide, you have to look up in its manual what each number means."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. To check what Lucía can modify, a server runs every night, as root, a script that goes through `/srv/ferreteria` and writes “Lucía puede modificar” (“Lucía can modify”) each time `[ -w \"$f\" ]` is true. The report says Lucía can modify every file. What would you change?",
+      "opciones": [
+        "Nothing in the script: if root sees that everything can be modified, permissions have to be removed from everything until the report changes",
+        "Run it as Lucía (`sudo -u lucia`) with the paths to test already given: at 751 she can’t list the folder",
+        "Change `-w` to `-r`: the report exaggerates because it looks at writing, and reading shows what really matters"
+      ],
+      "explicacion": "Run it with Lucía’s account, but without asking her to list. `-w` is answered by the kernel for the process asking, and root passes the write checks: the report says something about root, not about Lucía. With `sudo -u lucia` or `runuser -u lucia --`, the kernel applies the class 9 rules to Lucía, with her groups and with the `x` of every folder on the path; the script has to be where she can reach it. But `/srv/ferreteria` is `drwxr-x--x`: Lucía gets `--x`, so the script’s `*` finds no names and the test never reaches any file. The way out is to give it the paths already known, for example a list that root builds with `find` and the script reads, and test each one as Lucía: with the folder’s `x`, the kernel answers for a file whose name is known. The first option takes the report as evidence and proposes changing permissions blindly: the problem is who asks, not the files. The third changes the question without fixing anything: with root, `-r` is also true for everything."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Ana wrote `/home/ana/bin/turnos.sh`, which is `-rwxr-xr-x`, and runs it without trouble. Beto, who isn’t in Ana’s group, tries `/home/ana/bin/turnos.sh` and gets `Permission denied`. `/home/ana` is `drwx------`. Explain why it fails even though the script has `x` for everyone, propose how to let Beto run it without opening Ana’s folder to anyone, and say which command you’d use to check your explanation before changing anything and which output would make you change your mind.",
+      "respuesta_modelo": "It fails at `/home/ana`, not at the script. To execute `/home/ana/bin/turnos.sh`, the kernel has to resolve the path, and to pass through each folder you need the `x`. On `/home/ana`, `drwx------`, Beto gets the other-accounts class, `---`: the kernel stops him there and never gets to look at the script’s permissions. The script having `x` for everyone is no use if you can’t reach it. For Beto to use it without opening Ana’s folder, I would install a copy where everyone can reach it and nobody but root can modify it, for example `sudo install -o root -g root -m 755 /home/ana/bin/turnos.sh /usr/local/bin/turnos.sh`. I wouldn’t give others the `x` on `/home/ana`: it would let every account through to whatever Ana has there with open permissions. Before changing anything I would check it with `namei -l /home/ana/bin/turnos.sh`, which shows the permissions of each component, and with `sudo -u beto ls /home/ana`, which should give `Permission denied`. What would make me change my mind is `namei` showing `x` for others on `/home/ana` and on `/home/ana/bin`: then the problem would be elsewhere, for example in the interpreter on the script’s first line or in a mount with `noexec`.",
+      "explicacion": "The rule is the one from class 9: the `x` of every folder on the path decides whether you can get there, and on each component every account gets a single class. A script is just another file: to launch it by its path you need to reach it and it needs the `x` and the `r`. The solution that opens `/home/ana` fixes the symptom and opens too much; the installed copy gives exactly what’s needed. If you proposed `bash /home/ana/bin/turnos.sh`, that doesn’t work either: Bash also has to reach the file to read it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A container runs as root with `-v /srv/turnos:/datos:ro`. Inside, a script runs `[ -w /datos/agenda.txt ] && echo \"se puede escribir\" || echo \"no se puede escribir\"`. On the machine, `agenda.txt` is `-rw-rw-rw-`. What does it write, and why?",
+      "opciones": [
+        "“Se puede escribir”: the file has the `w` for everyone, and besides, the script runs as root, which passes every check",
+        "“Se puede escribir,” but only inside the container: the kernel copies the file into the container and the write stays there",
+        "“No se puede escribir”: it passes the permissions, but then the kernel checks the mount, which is read-only"
+      ],
+      "explicacion": "“No se puede escribir” (“can’t be written”). The test is done by the machine’s kernel, the only one running, as you saw in class 10, and it does it in two steps. First it applies the file’s permissions: root passes them, and besides, the file is 666. Only afterwards, since writing was asked for, does it check whether the mount is read-only, and it is: it answers `EROFS`. In the Linux 6.12 code, in `do_faccessat` in `fs/open.c`, the call to `inode_permission` (line 509) comes before the mount check (lines 523 and 524). That’s why, on a `:ro` mount of a disk that can be written, an account without write permission would get `EACCES` and the kernel wouldn’t get to look at the mount. The first option applies the rule about root correctly, but forgets the mount: root passes the permission checks, not the mount’s. The second invents a mechanism: a mount doesn’t copy the file, the container sees the same file as the machine. It’s a case where `-w` is false for root, and the report would tell the truth about the mount, not about the permissions."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A doctor’s office’s check script writes its warnings with a plain `echo`, without `>&2`. Every morning it’s run with `./control.sh > control.txt` and nobody looks at the screen. One day, the folder it checks doesn’t exist. Where does the script’s “no encuentro la carpeta” (“I can’t find the folder”) warning end up, and where does `stat`’s error message end up?",
+      "opciones": [
+        "Both on the screen: error warnings always go to the screen, whether written with `echo` or by `stat`",
+        "The script’s warning in `control.txt`, mixed in with the report, and `stat`’s on the screen, where nobody sees it",
+        "Both in `control.txt`: the `>` sends to the file everything the script and its commands write while it runs"
+      ],
+      "explicacion": "The script’s warning ends up in `control.txt` and `stat`’s error on the screen. A plain `echo` writes to the normal output, and `>` redirects the normal output to the file: the warning is mixed in with the report, as if it were part of it. `stat` writes its errors to standard error, which `>` doesn’t redirect: they go to the screen, which nobody looks at. For everything to be properly separated, the script has to write its warnings with `>&2`, and whoever runs it, if they want to keep the errors, add `2> errores.txt`. The first option assumes the shell knows what a warning is; it doesn’t: it depends on which output it’s written to. The third forgets that `>` only touches the normal output."
+    }
+  }
+}
