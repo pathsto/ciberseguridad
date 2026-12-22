@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la sala de ensayo. El encargado cuenta que nunca pide documento: presta los instrumentos a quien diga el nombre de un socio. El cajón, el mostrador y la reja siguen igual. ¿Cómo quedan la hoja 3.2, la rama 3 y la raíz? ¿Podés decirle al dueño que ya se llevaron algo así?",
+      "respuesta_modelo": "3.2 pasa a posible. La rama 3 es AND y sus dos hojas son posibles: queda posible. La raíz es OR: queda posible. No puedo decir que haya pasado; para eso haría falta otra evidencia, por ejemplo un préstamo que el socio no reconoce.",
+      "explicacion": "3.2 pasa a posible. La rama 3 es AND y sus dos hojas son posibles: queda posible. La raíz es OR: queda posible. No puedo decir que haya pasado; para eso haría falta otra evidencia, por ejemplo un préstamo que el socio no reconoce. Antes de este dato la raíz quedaba como «no consta». Las otras dos ramas siguen cortadas, y eso no alcanza: en un OR basta una rama."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para leer las cartas de un buzón de sugerencias hacen falta la llave y que el pasillo esté vacío. No consta quién tiene copia de la llave. En el pasillo hay siempre una persona: se controló durante un mes. ¿En qué estado queda ese nodo?",
+      "opciones": [
+        "No consta, porque falta saber de la llave.",
+        "Posible, porque alguien puede tener copia.",
+        "Cortada, porque el pasillo no queda vacío."
+      ],
+      "correcta": 2,
+      "explicacion": "Cortada, porque el pasillo no queda vacío. Es un AND y uno de sus hijos está cortado. Lo que falta saber de la llave no cambia el resultado mientras el pasillo siga así. Si se deja de cuidar el pasillo, el nodo pasa a depender de la llave."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Ver las ventas de una farmacia pide dos cosas: la contraseña, que se puede adivinar desde cualquier lugar, y usar la computadora del mostrador, porque el programa no abre en otra. El mostrador está al alcance del público. ¿Desde dónde se puede intentar el camino completo?",
+      "opciones": [
+        "Desde lejos, porque la contraseña se adivina desde afuera.",
+        "De cerca, porque hay que llegar a esa computadora.",
+        "Desde adentro, porque el programa es de la farmacia."
+      ],
+      "correcta": 1,
+      "explicacion": "De cerca, porque hay que llegar a esa computadora. En un AND manda el paso más exigente. Adivinar la contraseña desde lejos no sirve sin el equipo. Tampoco hace falta trabajar ahí: el mostrador está al alcance de cualquiera que entre."
+    }
+  ]
+}

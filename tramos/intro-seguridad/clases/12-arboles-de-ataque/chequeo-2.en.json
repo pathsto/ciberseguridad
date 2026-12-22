@@ -1,0 +1,28 @@
+{
+  "original": "42a4369a655f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the rehearsal room. The person in charge says they never ask for ID: they lend instruments to anyone who gives a member's name. The drawer, the counter and the window bars are the same. What happens to leaf 3.2, branch 3 and the root? Can you tell the owner that something was already taken this way?",
+      "respuesta_modelo": "3.2 becomes possible. Branch 3 is an AND and both its leaves are possible: it becomes possible. The root is an OR: it becomes possible. I cannot say that it happened; that would take other evidence, such as a loan the member does not recognize.",
+      "explicacion": "3.2 becomes possible. Branch 3 is an AND and both its leaves are possible: it becomes possible. The root is an OR: it becomes possible. I cannot say that it happened; that would take other evidence, such as a loan the member does not recognize. Before this information the root was “not on record”. The other two branches are still cut, and that is not enough: in an OR, one branch will do."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. To read the letters in a suggestion box, someone needs the key and an empty hallway. There is no record of who has a copy of the key. There is always a person in the hallway: it was checked for a month. What is the state of that node?",
+      "opciones": [
+        "Not on record, because the key is unknown.",
+        "Possible, because someone may have a copy.",
+        "Cut, because the hallway is never empty."
+      ],
+      "explicacion": "Cut, because the hallway is never empty. It is an AND and one of its children is cut. What is unknown about the key does not change the result while the hallway stays that way. If the hallway is no longer watched, the node comes to depend on the key."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Seeing a pharmacy's sales takes two things: the password, which can be guessed from anywhere, and using the computer on the counter, because the program does not open on any other. The counter is within reach of the public. Where can the full path be attempted from?",
+      "opciones": [
+        "Remotely, because the password can be guessed from outside.",
+        "Nearby, because someone has to reach that computer.",
+        "From inside, because the program belongs to the pharmacy."
+      ],
+      "explicacion": "Nearby, because someone has to reach that computer. In an AND, the most demanding step decides. Guessing the password remotely is no use without the computer. Nor does it take working there: the counter is within reach of anyone who walks in."
+    }
+  }
+}
