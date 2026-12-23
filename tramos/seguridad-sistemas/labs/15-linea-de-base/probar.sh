@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 
 for guion in *.sh; do bash -n "$guion"; done
 if [[ $(id -u) != 0 ]]; then
-    for orden in 'bash vivero.sh crear' 'bash check.sh equipo' 'python3 -B cambiar.py'; do
+    for orden in 'bash taller.sh crear' 'bash check.sh equipo' 'python3 -B cambiar.py'; do
         # shellcheck disable=SC2086  # orden y argumento
         if $orden > /dev/null 2>&1; then echo "$orden corrió sin root" >&2; exit 1; fi
     done

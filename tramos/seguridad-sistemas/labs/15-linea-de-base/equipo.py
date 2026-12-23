@@ -9,8 +9,8 @@ que contestó otra. Hay tres respuestas, y no dos:
 
 También se puede usar solo, para ver lo mismo que ve el script:
 
-    sudo python3 equipo.py leer /etc/sudoers.d/turnos-teo
-    python3 equipo.py --foto trabajo/foto.json correr systemctl show turnos.service -p User
+    sudo python3 equipo.py leer /etc/sudoers.d/agenda-dardo
+    python3 equipo.py --foto trabajo/foto.json correr systemctl show agenda.service -p User
 """
 import base64
 import datetime

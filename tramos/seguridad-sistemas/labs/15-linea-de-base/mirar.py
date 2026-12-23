@@ -81,8 +81,8 @@ def versiones(e):
 def claves(e):
     """A medio hacer. Las claves de SSH de cada cuenta y sus límites.
 
-    Qué devuelve:  "teo SHA256:IIJE…": "sin límites"
-                   "rocio SHA256:c8u/…": "restrict,command=…"
+    Qué devuelve:  "dardo SHA256:IIJE…": "sin límites"
+                   "selva SHA256:c8u/…": "restrict,command=…"
     """
     visto = {}
     for renglon in e.leer("/etc/passwd").splitlines():
@@ -101,8 +101,8 @@ def servicios(e):
 
     Mirá con:      e.listar("/etc/systemd/system")
                    e.correr("systemctl", "show", nombre, "-p", PROPIEDADES)
-    Qué devuelve:  "turnos.service User": "turnos"
-                   "turnos.service ActiveState": "active"     (una entrada por propiedad)
+    Qué devuelve:  "agenda.service User": "agenda"
+                   "agenda.service ActiveState": "active"     (una entrada por propiedad)
     """
     return None
 
@@ -116,23 +116,23 @@ def tareas(e):
                    e.listar("/etc/systemd/system"), los que terminan en .timer
                    e.correr("systemctl", "cat", nombre), los renglones OnCalendar=
                    e.correr("systemctl", "show", nombre, "-p", "UnitFileState,ActiveState")
-    Qué devuelve:  "/etc/cron.d/vivero-quintral": sus renglones, unidos con " | "
-                   "copia-turnos.timer OnCalendar": "*-*-* 02:30:00"
-                   "copia-turnos.timer ActiveState": "active"
+    Qué devuelve:  "/etc/cron.d/tornavira": sus renglones, unidos con " | "
+                   "copia-agenda.timer OnCalendar": "*-*-* 02:30:00"
+                   "copia-agenda.timer ActiveState": "active"
     """
     return None
 
 
 def registros(e):
-    """Por escribir. Dónde y cuánto se guarda el journal, y si turnos deja algo escrito.
+    """Por escribir. Dónde y cuánto se guarda el journal, y si agenda deja algo escrito.
 
     Mirá con:      e.correr("systemd-analyze", "cat-config", "systemd/journald.conf")
                    Junta todos los archivos de configuración. Si algo se repite, vale lo último.
-                   e.correr("journalctl", "-u", "turnos.service", "-n", "1", "-o", "cat")
+                   e.correr("journalctl", "-u", "agenda.service", "-n", "1", "-o", "cat")
                    Si no hay nada, muestra "-- No entries --".
     Qué devuelve:  "Storage": "persistent"
                    "MaxRetentionSec": "90day"
-                   "turnos deja registro": "sí"               (o "no")
+                   "agenda deja registro": "sí"               (o "no")
     """
     return None
 

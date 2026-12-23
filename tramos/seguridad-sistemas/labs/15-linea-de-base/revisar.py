@@ -104,7 +104,7 @@ def revisar_script():
             else:
                 print("bien     sin sudo, dice qué no pudo comprobar")
     decidido = (AQUI / "decidido.json").read_text(encoding="utf-8")
-    if huella("teo-vieja") in decidido:
+    if huella("dardo-vieja") in decidido:
         problemas.append("decidido.json acepta una clave que no está en decisiones.md: ¿la copiaste del informe?")
     for problema in problemas:
         print("REVISAR  " + problema)
@@ -127,10 +127,10 @@ def claves_de(e, cuenta):
     return sorted(salida)
 
 
-def reglas_de_teo(e):
+def reglas_de_dardo(e):
     juntas = []
     for nombre in e.listar("/etc/sudoers.d"):
-        juntas += [r for r in renglones(e.leer("/etc/sudoers.d/" + nombre)) if r.split()[0] == "teo"]
+        juntas += [r for r in renglones(e.leer("/etc/sudoers.d/" + nombre)) if r.split()[0] == "dardo"]
     return juntas
 
 
@@ -144,51 +144,51 @@ def decisiones(e, en_vivo):
     passwd = {r.split(":")[0]: r.split(":") for r in e.leer("/etc/passwd").splitlines()}
     sombra = {r.split(":")[0]: r.split(":") for r in e.leer("/etc/shadow").splitlines()}
     grupos = {r.split(":")[0]: r.split(":")[3] for r in e.leer("/etc/group").splitlines()}
-    previas = set((e.leer("/var/lib/vivero-15/cuentas-previas") or "").split())
-    administran = set((e.leer("/var/lib/vivero-15/grupo-sudo") or "").strip().split(",")) - {""}
+    previas = set((e.leer("/var/lib/tornavira-15/cuentas-previas") or "").split())
+    administran = set((e.leer("/var/lib/tornavira-15/grupo-sudo") or "").strip().split(",")) - {""}
     usable = {n for n, c in sombra.items() if c[1][:1] not in ("!", "*")}
     con_terminal = {n for n, c in passwd.items() if not c[6].endswith(("/nologin", "/false", "/sync"))}
-    dia = int(sombra["bruno"][7] or 10 ** 6) if "bruno" in sombra else 0
+    dia = int(sombra["elvio"][7] or 10 ** 6) if "elvio" in sombra else 0
     hoy = int(__import__("datetime").datetime.fromisoformat(e.ahora()).timestamp() // 86400)
     abiertas = {n for n in con_terminal | usable if not (sombra[n][7] and int(sombra[n][7]) <= hoy)}
 
-    turnos = propiedades(e, "turnos.service", "User", "NoNewPrivileges", "ProtectSystem", "UnitFileState", "ActiveState", "NeedDaemonReload")
-    copia = propiedades(e, "copia-turnos.service", "User", "NoNewPrivileges", "ProtectSystem", "UnitFileState", "ActiveState", "NeedDaemonReload")
-    timer = propiedades(e, "copia-turnos.timer", "UnitFileState", "ActiveState")
-    horas = [r for r in renglones(e.correr("systemctl", "cat", "copia-turnos.timer")) if r.startswith("OnCalendar=")]
+    agenda = propiedades(e, "agenda.service", "User", "NoNewPrivileges", "ProtectSystem", "UnitFileState", "ActiveState", "NeedDaemonReload")
+    copia = propiedades(e, "copia-agenda.service", "User", "NoNewPrivileges", "ProtectSystem", "UnitFileState", "ActiveState", "NeedDaemonReload")
+    timer = propiedades(e, "copia-agenda.timer", "UnitFileState", "ActiveState")
+    horas = [r for r in renglones(e.correr("systemctl", "cat", "copia-agenda.timer")) if r.startswith("OnCalendar=")]
     unidades = {n for n in e.listar("/etc/systemd/system") if n.endswith((".service", ".timer"))}
     diario = e.correr("systemd-analyze", "cat-config", "systemd/journald.conf")
     # Las tareas propias: los crontab de las cuentas del caso, y los archivos de cron que no trae ningún paquete.
-    cron_propio = renglones(e.leer("/etc/cron.d/vivero-quintral"))
+    cron_propio = renglones(e.leer("/etc/cron.d/tornavira"))
 
     cumple = {
-        1: "irupe" in abiertas & con_terminal and "irupe" not in usable,
-        2: {"teo", "rocio"} <= abiertas & con_terminal and "teo" in usable and "rocio" not in usable,
-        3: "bruno" in passwd and "bruno" not in usable and dia <= hoy,
-        4: abiertas <= previas | {"irupe", "teo", "rocio"} and [n for n, c in passwd.items() if c[2] == "0"] == ["root"],
-        5: reglas_de_teo(e) == ["teo ALL=(root) /usr/bin/systemctl restart turnos.service"],
+        1: "malvina" in abiertas & con_terminal and "malvina" not in usable,
+        2: {"dardo", "selva"} <= abiertas & con_terminal and "dardo" in usable and "selva" not in usable,
+        3: "elvio" in passwd and "elvio" not in usable and dia <= hoy,
+        4: abiertas <= previas | {"malvina", "dardo", "selva"} and [n for n, c in passwd.items() if c[2] == "0"] == ["root"],
+        5: reglas_de_dardo(e) == ["dardo ALL=(root) /usr/bin/systemctl restart agenda.service"],
         6: set(grupos["sudo"].split(",")) - {""} == administran,
-        7: claves_de(e, "irupe") == [("", huella("irupe"))] and claves_de(e, "teo") == [("", huella("teo"))]
-           and [h for _, h in claves_de(e, "rocio")] == [huella("rocio")] and not claves_de(e, "bruno"),
-        8: [limites for limites, _ in claves_de(e, "rocio")] == ['restrict,command="/usr/local/bin/ver-turnos"'],
-        9: turnos == {"User": "turnos", "NoNewPrivileges": "yes", "ProtectSystem": "strict", "UnitFileState": "enabled",
+        7: claves_de(e, "malvina") == [("", huella("malvina"))] and claves_de(e, "dardo") == [("", huella("dardo"))]
+           and [h for _, h in claves_de(e, "selva")] == [huella("selva")] and not claves_de(e, "elvio"),
+        8: [limites for limites, _ in claves_de(e, "selva")] == ['restrict,command="/usr/local/bin/ver-agenda"'],
+        9: agenda == {"User": "agenda", "NoNewPrivileges": "yes", "ProtectSystem": "strict", "UnitFileState": "enabled",
                       "ActiveState": "active", "NeedDaemonReload": "no"},
-        10: not unidades & {"avisos.service"} and {"turnos.service", "copia-turnos.service", "copia-turnos.timer"} <= unidades,
-        11: timer == {"UnitFileState": "enabled", "ActiveState": "active"} and copia["User"] == "turnos"
+        10: not unidades & {"avisos.service"} and {"agenda.service", "copia-agenda.service", "copia-agenda.timer"} <= unidades,
+        11: timer == {"UnitFileState": "enabled", "ActiveState": "active"} and copia["User"] == "agenda"
             and copia["ActiveState"] != "failed" and len(horas) == 1
             and re.fullmatch(r"OnCalendar=\*-\*-\* 0[1-4]:[0-5]\d(:[0-5]\d)?", horas[0]) is not None,
-        12: cron_propio == ["0 6 * * 1 turnos /usr/bin/cp /srv/vivero-quintral/turnos.csv /var/lib/copias-turnos/semana.csv"]
-            and not set(e.listar("/var/spool/cron/crontabs")) & {"irupe", "teo", "rocio", "bruno", "turnos"}
+        12: cron_propio == ["0 6 * * 1 agenda /usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/semana.csv"]
+            and not set(e.listar("/var/spool/cron/crontabs")) & {"malvina", "dardo", "selva", "elvio", "agenda"}
             and "limpieza" not in e.listar("/etc/cron.daily"),
         13: not {"sudo", "cron", "systemd"} & set(e.correr("apt-mark", "showhold").split()),
         14: ultimo(diario, "Storage") == "persistent" and ultimo(diario, "MaxRetentionSec") == "90day",
-        15: e.permisos("/opt/vivero-quintral/turnos.py") == "644 root root" and e.permisos("/opt/vivero-quintral") == "755 root root",
+        15: e.permisos("/opt/tornavira/agenda.py") == "644 root root" and e.permisos("/opt/tornavira") == "755 root root",
     }
     if en_vivo and cumple[9]:
         # Lo que dice la unidad y lo que corre pueden ser distintos: se mira el proceso.
-        pid = propiedades(e, "turnos.service", "MainPID")["MainPID"]
+        pid = propiedades(e, "agenda.service", "MainPID")["MainPID"]
         uid = re.search(r"^Uid:\s+(\d+)", e.leer(f"/proc/{pid}/status") or "", re.M)
-        cumple[9] = bool(uid) and uid.group(1) == passwd["turnos"][2]
+        cumple[9] = bool(uid) and uid.group(1) == passwd["agenda"][2]
     return cumple
 
 

@@ -46,42 +46,42 @@ def registros(e):
         campo, _, valor = renglon.partition("=")
         if campo in visto:
             visto[campo] = valor
-    texto = e.correr("journalctl", "-u", "turnos.service", "-n", "1", "-o", "cat").strip()
-    visto["turnos deja registro"] = "no" if texto in ("", "-- No entries --") else "sí"
+    texto = e.correr("journalctl", "-u", "agenda.service", "-n", "1", "-o", "cat").strip()
+    visto["agenda deja registro"] = "no" if texto in ("", "-- No entries --") else "sí"
     return visto
 ```
 
 ```json
 {
   "claves": {
-    "irupe SHA256:zKEbmuPt+6ynIri/e9EX9e8N6F6/wBRAFNu5hgfwiOw": "sin límites",
-    "rocio SHA256:c8u/kFiLO9iyPSp1xVHGfPXksELuNLB4wN0YuXWuW4c": "restrict,command=\"/usr/local/bin/ver-turnos\"",
-    "teo SHA256:IIJEO6fxqNISAS5lXoNk6kDlJK0PjQ6+VnP3qPoDBf0": "sin límites"
+    "malvina SHA256:zKEbmuPt+6ynIri/e9EX9e8N6F6/wBRAFNu5hgfwiOw": "sin límites",
+    "selva SHA256:c8u/kFiLO9iyPSp1xVHGfPXksELuNLB4wN0YuXWuW4c": "restrict,command=\"/usr/local/bin/ver-agenda\"",
+    "dardo SHA256:IIJEO6fxqNISAS5lXoNk6kDlJK0PjQ6+VnP3qPoDBf0": "sin límites"
   },
   "servicios": {
-    "copia-turnos.service ActiveState": "inactive",
-    "copia-turnos.service NeedDaemonReload": "no",
-    "copia-turnos.service NoNewPrivileges": "yes",
-    "copia-turnos.service ProtectSystem": "strict",
-    "copia-turnos.service UnitFileState": "static",
-    "copia-turnos.service User": "turnos",
-    "turnos.service ActiveState": "active",
-    "turnos.service NeedDaemonReload": "no",
-    "turnos.service NoNewPrivileges": "yes",
-    "turnos.service ProtectSystem": "strict",
-    "turnos.service UnitFileState": "enabled",
-    "turnos.service User": "turnos"
+    "copia-agenda.service ActiveState": "inactive",
+    "copia-agenda.service NeedDaemonReload": "no",
+    "copia-agenda.service NoNewPrivileges": "yes",
+    "copia-agenda.service ProtectSystem": "strict",
+    "copia-agenda.service UnitFileState": "static",
+    "copia-agenda.service User": "agenda",
+    "agenda.service ActiveState": "active",
+    "agenda.service NeedDaemonReload": "no",
+    "agenda.service NoNewPrivileges": "yes",
+    "agenda.service ProtectSystem": "strict",
+    "agenda.service UnitFileState": "enabled",
+    "agenda.service User": "agenda"
   },
   "tareas": {
-    "/etc/cron.d/vivero-quintral": "0 6 * * 1 turnos /usr/bin/cp /srv/vivero-quintral/turnos.csv /var/lib/copias-turnos/semana.csv",
-    "copia-turnos.timer ActiveState": "active",
-    "copia-turnos.timer OnCalendar": "*-*-* 02:30:00",
-    "copia-turnos.timer UnitFileState": "enabled"
+    "/etc/cron.d/tornavira": "0 6 * * 1 agenda /usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/semana.csv",
+    "copia-agenda.timer ActiveState": "active",
+    "copia-agenda.timer OnCalendar": "*-*-* 02:30:00",
+    "copia-agenda.timer UnitFileState": "enabled"
   },
   "registros": {
     "MaxRetentionSec": "90day",
     "Storage": "persistent",
-    "turnos deja registro": "sí"
+    "agenda deja registro": "sí"
   }
 }
 ```

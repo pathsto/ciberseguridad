@@ -11,7 +11,7 @@ falla() { echo "FALLA: $*" | tee -a /tmp/fallas; }
 exigir() { [[ $2 == "$3" ]] || falla "$1: esperaba «$2» y dio «$3»"; }
 mostrar() { echo "\$ $*"; "$@" 2>&1; echo "(salida: $?)"; }
 distintas() { grep -c '^  DISTINTO' "$1"; }
-restos() { find /etc /opt /srv /home /var/lib/vivero-15 /var/lib/copias-turnos /var/spool/cron /usr/local ! -path '/etc/apt/*' -printf '%p %m %u\n' 2> /dev/null | grep -vE '^/etc/(passwd|shadow|group|gshadow|subuid|subgid)?-? ' | sort; }
+restos() { find /etc /opt /srv /home /var/lib/tornavira-15 /var/lib/copias-agenda /var/spool/cron /usr/local ! -path '/etc/apt/*' -printf '%p %m %u\n' 2> /dev/null | grep -vE '^/etc/(passwd|shadow|group|gshadow|subuid|subgid)?-? ' | sort; }
 
 titulo 'El equipo'
 grep PRETTY_NAME /etc/os-release; dpkg-query -W -f '${Package} ${Version}\n' systemd sudo cron python3 openssh-server
@@ -20,12 +20,12 @@ exigir 'sshd lee dos archivos' 'authorizedkeysfile .ssh/authorized_keys .ssh/aut
 restos > /tmp/restos-antes
 
 titulo '1. Armar'
-mostrar bash vivero.sh crear
-if bash vivero.sh crear 2> /dev/null; then falla 'crear corrió dos veces'; fi
+mostrar bash taller.sh crear
+if bash taller.sh crear 2> /dev/null; then falla 'crear corrió dos veces'; fi
 mostrar curl -sS --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1:8045/
-mostrar sudo -l -U teo
-mostrar runuser -u rocio -- /usr/local/bin/ver-turnos
-ls -l /var/lib/copias-turnos
+mostrar sudo -l -U dardo
+mostrar runuser -u selva -- /usr/local/bin/ver-agenda
+ls -l /var/lib/copias-agenda
 
 titulo '2. El script como se entrega'
 python3 mirar.py > /tmp/entrega.txt; exigir 'salida del script sin terminar' 2 $?
@@ -40,11 +40,11 @@ titulo 'Lo mismo, sin sudo'
 runuser -u estudiante -- python3 -B mirar.py > /tmp/comun.txt; exigir 'sin sudo' 2 $?
 cat /tmp/comun.txt
 titulo 'Con journalctl -q, sin sudo'
-runuser -u estudiante -- journalctl -q -u turnos.service -n 1 -o cat; echo "(salida: $?)"
-runuser -u estudiante -- journalctl -u turnos.service -n 1 -o cat; echo "(salida: $?)"
+runuser -u estudiante -- journalctl -q -u agenda.service -n 1 -o cat; echo "(salida: $?)"
+runuser -u estudiante -- journalctl -u agenda.service -n 1 -o cat; echo "(salida: $?)"
 echo '-- y si se pregunta si existe el archivo de otra cuenta'
-runuser -u estudiante -- python3 -c 'import os; print("python:", os.path.exists("/home/teo/.ssh/authorized_keys"))'
-runuser -u estudiante -- bash -c '[[ -f /home/teo/.ssh/authorized_keys ]] && echo "bash: existe" || echo "bash: no existe"'
+runuser -u estudiante -- python3 -c 'import os; print("python:", os.path.exists("/home/dardo/.ssh/authorized_keys"))'
+runuser -u estudiante -- bash -c '[[ -f /home/dardo/.ssh/authorized_keys ]] && echo "bash: existe" || echo "bash: no existe"'
 
 titulo '4. La foto'
 python3 grabar.py base /tmp/base.json
@@ -54,7 +54,7 @@ echo "FOTO-BASE $(python3 -c 'import json; print(json.dumps(json.load(open("/tmp
 
 titulo '5. La clave de antes'
 bash check.sh equipo; exigir 'check antes de reparar' 1 $?
-sed -i "\|$(cut -d' ' -f2 claves/teo-vieja.pub)|d" /home/teo/.ssh/authorized_keys
+sed -i "\|$(cut -d' ' -f2 claves/dardo-vieja.pub)|d" /home/dardo/.ssh/authorized_keys
 python3 grabar.py parche /tmp/base.json /tmp/parche-clave-vieja.json
 python3 mirar.py > /tmp/limpia.txt; exigir 'línea de base limpia' 0 $?
 tail -n 2 /tmp/limpia.txt
@@ -98,15 +98,15 @@ PY
 fi
 
 titulo '7. Reiniciar o no: lo que dice la unidad y lo que corre'
-mkdir -p /etc/systemd/system/turnos.service.d
-printf '[Service]\nUser=root\n' > /etc/systemd/system/turnos.service.d/prueba.conf
-systemctl daemon-reload; systemctl restart turnos.service; sleep 1
-rm -r /etc/systemd/system/turnos.service.d; systemctl daemon-reload
-echo "la unidad: $(systemctl show turnos.service -p User)"; echo "el proceso: $(ps -o user= -p "$(systemctl show turnos.service -p MainPID --value)")"
+mkdir -p /etc/systemd/system/agenda.service.d
+printf '[Service]\nUser=root\n' > /etc/systemd/system/agenda.service.d/prueba.conf
+systemctl daemon-reload; systemctl restart agenda.service; sleep 1
+rm -r /etc/systemd/system/agenda.service.d; systemctl daemon-reload
+echo "la unidad: $(systemctl show agenda.service -p User)"; echo "el proceso: $(ps -o user= -p "$(systemctl show agenda.service -p MainPID --value)")"
 python3 mirar.py > /tmp/engaño.txt; exigir 'el script no ve el proceso viejo' 0 $?
 bash check.sh equipo && falla 'check no vio que el proceso sigue como root'
-systemctl restart turnos.service; sleep 1
-echo "el proceso, después de restart: $(ps -o user= -p "$(systemctl show turnos.service -p MainPID --value)")"
+systemctl restart agenda.service; sleep 1
+echo "el proceso, después de restart: $(ps -o user= -p "$(systemctl show agenda.service -p MainPID --value)")"
 bash check.sh equipo || falla 'check después de reiniciar'
 
 titulo '8. Una ronda al azar'
@@ -114,7 +114,7 @@ if echo no | python3 cambiar.py > /dev/null 2>&1; then falla 'cambió sin confir
 mostrar python3 cambiar.py --semilla 15
 if python3 cambiar.py respuesta > /dev/null 2>&1; then falla 'mostró la respuesta sin hallazgos'; fi
 if python3 cambiar.py --semilla 1 > /dev/null 2>&1; then falla 'cambió dos veces'; fi
-cat /var/lib/vivero-15/respuesta; stat -c '%a %U' /var/lib/vivero-15/respuesta
+cat /var/lib/tornavira-15/respuesta; stat -c '%a %U' /var/lib/tornavira-15/respuesta
 mostrar python3 mirar.py
 mkdir -p trabajo; echo 'prueba' > trabajo/hallazgos.txt
 mostrar python3 cambiar.py respuesta
@@ -131,7 +131,7 @@ sed -n '/== versiones/,/== registros/p' /tmp/vencido.txt
 
 titulo '10. Borrar, con cambios sin reparar'
 python3 cambiar.py --semilla 3 <<< 'es una copia'
-mostrar bash vivero.sh borrar
+mostrar bash taller.sh borrar
 restos > /tmp/restos-despues
 diff /tmp/restos-antes /tmp/restos-despues && echo 'No quedó nada.' || falla 'quedaron restos'
 getent passwd | tail -n 3

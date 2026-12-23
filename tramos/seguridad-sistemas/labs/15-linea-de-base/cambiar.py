@@ -4,7 +4,7 @@
     sudo python3 cambiar.py              en tu máquina virtual, con una snapshot recién hecha
     python3 cambiar.py --foto            en trabajo/foto.json
     ... respuesta                        muestra qué cambió, cuando ya escribiste trabajo/hallazgos.txt
-    python3 cambiar.py --foto reparar claves     en la foto, deja un área como la dejó vivero.sh
+    python3 cambiar.py --foto reparar claves     en la foto, deja un área como la dejó taller.sh
 """
 import sys
 
@@ -21,7 +21,7 @@ from cambios import CAMBIOS, elegir
 
 AQUI = pathlib.Path(__file__).resolve().parent
 TRABAJO = AQUI / "trabajo"
-DATOS = pathlib.Path("/var/lib/vivero-15")
+DATOS = pathlib.Path("/var/lib/tornavira-15")
 
 
 def falla(texto):
@@ -104,13 +104,13 @@ def main():
         if os.geteuid() != 0:
             falla("hace falta root: sudo python3 cambiar.py. Sin máquina virtual: python3 cambiar.py --foto")
         if not DATOS.exists():
-            falla("el equipo del vivero no está armado: sudo bash vivero.sh crear")
+            falla("el equipo del taller no está armado: sudo bash taller.sh crear")
     mostrada = respuesta.with_name("mostrada")
 
     if accion == "respuesta":
         return mostrar(respuesta)
 
-    if accion == "limpiar" and not foto:               # lo usa vivero.sh borrar
+    if accion == "limpiar" and not foto:               # lo usa taller.sh borrar
         for nombre in (leer_respuesta(respuesta) if respuesta.exists() else []):
             try:
                 orden(CAMBIOS[nombre]["reparar"])

@@ -9,7 +9,7 @@ case ${1:-} in
     '') exec python3 -B revisar.py script ;;
     equipo)
         if [[ $(id -u) != 0 ]]; then echo 'Hace falta root para mirarlo todo: sudo bash check.sh equipo' >&2; exit 2; fi
-        if [[ ! -d /var/lib/vivero-15 ]]; then echo 'El equipo del vivero no está armado: sudo bash vivero.sh crear' >&2; exit 2; fi
+        if [[ ! -d /var/lib/tornavira-15 ]]; then echo 'El equipo del taller no está armado: sudo bash taller.sh crear' >&2; exit 2; fi
         exec python3 -B revisar.py decisiones
         ;;
     foto)
