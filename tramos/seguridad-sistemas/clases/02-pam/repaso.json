@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el servidor Linux de una escuela de vela, el archivo con los hashes de las contraseñas tiene los permisos `-rw-r-----`, con dueño `root` y grupo `shadow`. La cuenta `marea` no es `root` ni está en ese grupo. ¿Qué puede hacer con el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leerlo, pero no cambiarlo",
+        "Nada: no puede leerlo ni escribirlo",
+        "Leer solo el renglón de su propia cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. A `marea` le toca la clase de los demás, que tiene tres guiones, como en la clase 9 de Arquitectura de computadoras. El error más probable es ver la `r` del medio y contarla para todos: es la del grupo. Tampoco hay permisos por renglón: valen para el archivo entero. Hoy vas a mirar qué hay adentro y por eso la práctica usa `sudo`."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El sistema de una bicicletería guarda el hash de cada contraseña. Dos personas eligieron la misma, y sus hashes son distintos. ¿Qué lo explica mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una de las dos se guardó mal",
+        "Que un hash da un resultado distinto cada vez, aunque reciba lo mismo",
+        "Que a cada contraseña se le sumó un valor al azar antes de hacer la cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "El valor al azar, que se llama sal. Un hash da siempre lo mismo si recibe lo mismo, como en la clase 2 de Introducción a la seguridad: si el resultado cambió, cambió lo que entró. El error más probable es la segunda opción. Si fuera cierta, el sistema no podría comparar mañana con lo que guardó hoy."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Vas a probar en tu máquina virtual un cambio en un archivo de `/etc` que no conocés bien. ¿Qué conviene hacer antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotar cómo está ahora y cómo se vuelve atrás",
+        "Hacer el cambio y, si algo falla, buscar qué tocaste",
+        "Probarlo directo en el servidor, que es donde importa"
+      ],
+      "correcta": 0,
+      "explicacion": "Anotar el estado y la vuelta atrás, como en la clase 13 de Arquitectura de computadoras. El error más probable es dejarlo para cuando algo falle: ahí ya no sabés cómo estaba. Hoy importa más que otras veces, porque son las reglas que deciden quién entra."
+    }
+  ]
+}

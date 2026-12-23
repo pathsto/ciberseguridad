@@ -56,6 +56,72 @@
       "revisado": null
     },
     {
+      "id": "passwd-man",
+      "titulo": "passwd(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/passwd/passwd.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: las opciones -l, -u, -S y -e. Aclara que bloquear la contraseña no deshabilita la cuenta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "chage-man",
+      "titulo": "chage(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/passwd/chage.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: las opciones -E y -l. Define la fecha de vencimiento como el día en que la cuenta ya no se puede usar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pam-unix-man",
+      "titulo": "pam_unix(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/libpam-runtime/pam_unix.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: qué comprueba para la cuenta. Es el módulo que mira el vencimiento. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "userdel-man",
+      "titulo": "userdel(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/passwd/userdel.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: la descripción y la opción -r. Dice qué archivos hay que buscar a mano. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "find-man",
+      "titulo": "find(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/findutils/find.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: -user, -nouser, -prune y -printf. Sirve para encontrar los archivos de una cuenta y los que quedaron sin dueño. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-politica-uid",
+      "titulo": "Debian Policy Manual, §9.2.2, UID and GID classes",
+      "autor": "Proyecto Debian",
+      "url": "https://www.debian.org/doc/debian-policy/ch-opersys.html#uid-and-gid-classes",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: §9.2.2. Dice qué rango de números usa cada clase de cuenta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "pam-man",
       "titulo": "pam.d(5)",
       "autor": "Debian Manpages, con los autores de cada programa",
@@ -85,6 +151,39 @@
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 2. Leído: las opciones y los ejemplos. Muestra dónde van las líneas que cuentan los intentos fallidos y cómo se libera una cuenta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "faillock-conf-man",
+      "titulo": "faillock.conf(5)",
+      "autor": "Linux-PAM, en man7.org",
+      "url": "https://man7.org/linux/man-pages/man5/faillock.conf.5.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: las opciones. Da los valores por defecto de `deny`, `fail_interval` y `unlock_time`, y avisa el costo de bloquear para siempre. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pam-unix-man7",
+      "titulo": "pam_unix(8)",
+      "autor": "Linux-PAM, en man7.org",
+      "url": "https://man7.org/linux/man-pages/man8/pam_unix.8.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: la descripción y las opciones. Dice qué comprueba el módulo en `auth` y qué fechas mira en `account`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "linux-pam-codigo",
+      "titulo": "Linux-PAM 1.7.0, código fuente",
+      "autor": "Linux-PAM",
+      "url": "https://github.com/linux-pam/linux-pam/tree/v1.7.0",
+      "licencia": "BSD de tres cláusulas o GPL (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído en parte: `libpam/pam_dispatch.c`, `modules/pam_faillock/pam_faillock.c` y `modules/pam_unix/pam_unix_acct.c`. Muestra cómo se recorre la lista de reglas y en qué fallo se bloquea una cuenta. Es la versión de Debian 13. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -260,7 +359,7 @@
       "url": "https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods y ForceCommand. Muestra por qué apagar una sola opción puede dejar abierta la contraseña. Solo enlace.",
+      "por_que": "Clases 1 y 4. Leído: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods y ForceCommand. Muestra por qué apagar una sola opción puede dejar abierta la contraseña. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -276,13 +375,57 @@
       "revisado": null
     },
     {
+      "id": "ssh-man",
+      "titulo": "ssh(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: «Verifying host keys» y las opciones que usa la práctica. Explica cómo se compara la huella de un servidor antes de aceptarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ssh-keygen-man",
+      "titulo": "ssh-keygen(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/openssh-client/ssh-keygen.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: la descripción, la frase y las opciones -t, -b, -C, -f, -l y -N. Dice qué tipo de clave crea si no se elige uno. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "openssh-notas",
+      "titulo": "OpenSSH Release Notes",
+      "autor": "Proyecto OpenSSH",
+      "url": "https://www.openssh.com/releasenotes.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: las versiones 10.0, 10.4 y 10.6. Muestra desde cuándo OpenSSH firma con un método que combina ML-DSA y Ed25519; la 10.0 de Debian 13 es anterior. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-ir-8547",
+      "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "autor": "Dustin Moody y colegas, NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído en parte: el §4.1.1 y la tabla 2. Es de octubre de 2026: desaconseja después de 2030 y deja de permitir después de 2035, en sus estándares, las firmas que no son poscuánticas. El aviso de diciembre anuncia plazos más exigentes: hay que volver a mirarlo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "debian-sudo-es",
       "titulo": "El manual del Administrador de Debian, §8.9, «Otras configuraciones: sincronización de tiempo, registros, acceso compartido…» (edición para Debian 11)",
       "autor": "Raphaël Hertzog y Roland Mas",
       "url": "https://debian-handbook.info/browse/es-ES/stable/sect.config-misc.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "es",
-      "por_que": "Clase 5. Leído: §8.9.4. Presenta sudo y una regla para una sola tarea.",
+      "por_que": "Clase 5. Leído: §8.9.4. Presenta sudo, el grupo sudo y dónde van las reglas. Su ejemplo da permiso para todo; para una sola tarea remite a sudoers(5).",
       "tipo": "documento",
       "revisado": null
     },
@@ -305,6 +448,50 @@
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 5. Leído: el orden de las reglas, los comodines y «Preventing shell escapes». Dice que gana la última regla que coincide y por qué un comodín en los argumentos abarca más de lo que parece. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sudo-man",
+      "titulo": "sudo(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/sudo/sudo.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la descripción y las opciones -e y -l. Explica los pasos de sudoedit y cómo consultar si un pedido está permitido sin ejecutarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "execve-man",
+      "titulo": "execve(2)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/manpages-dev/execve.2.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: qué hacen los bits setuid y setgid al ejecutar un programa, y cuándo se ignoran. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dpkg-query-man",
+      "titulo": "dpkg-query(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/dpkg/dpkg-query.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la opción -S. Dice qué paquete trae un archivo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dpkg-man",
+      "titulo": "dpkg(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/dpkg/dpkg.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la opción -V. Compara los archivos con lo que anotó el paquete, y aclara que no es un control de seguridad. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -348,7 +535,7 @@
       "url": "https://man7.org/linux/man-pages/man7/capabilities.7.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: la descripción y CAP_NET_BIND_SERVICE. Muestra las partes en que se divide el poder de root. Solo enlace.",
+      "por_que": "Clases 5 y 6. Leído: la descripción y CAP_NET_BIND_SERVICE. Muestra las partes en que se divide el poder de root. La clase 5 usa solo el comienzo: a un programa se le puede prestar una de esas partes, sin setuid. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

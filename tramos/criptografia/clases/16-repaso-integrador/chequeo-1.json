@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una librería de libros usados tiene una sola computadora. Cada semana copia su inventario a un disco y lo deja en la imprenta de al lado, por si hay un incendio. Los de la imprenta no tienen que poder leerlo ni cambiarlo sin que se note. Solo la librería lo abre. ¿Qué alcanza, con menos piezas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cifrado autenticado, con la clave en otro lado",
+        "HPKE y una firma, porque el disco sale del local",
+        "Un hash del archivo, anotado en la librería"
+      ],
+      "correcta": 0,
+      "explicacion": "El cifrado autenticado. Escribe y abre el mismo negocio, así que alcanza una clave secreta, que no puede estar en el disco. Como el disco es para un incendio, tampoco puede quedar solo en la librería. HPKE con firma funciona y suma dos pares de claves para cuidar, sin cubrir nada que falte: que el disco salga pide cifrar, no pide clave pública. El hash anotado muestra cambios y deja leer todo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Cuarenta directores de coro se mandan partituras inéditas, siempre de a dos. Todos los meses entra o sale alguno. Proponen una clave secreta distinta para cada pareja. ¿Cuál es la dificultad principal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una clave secreta protege menos que un par de claves",
+        "Que cifrar partituras largas va a ser demasiado lento",
+        "Repartir y renovar cientos de claves a salvo"
+      ],
+      "correcta": 2,
+      "explicacion": "Repartir cientos de claves. Cuarenta personas forman 780 parejas, y cada director que entra necesita 39 claves nuevas, entregadas sin que nadie las vea. Con clave pública alcanza un par por persona, aunque queda por comprobar de quién es cada pública. El cifrado con clave secreta no protege menos, y es el más rápido de los dos: el problema es el reparto."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una cooperativa de apicultores guarda sus registros cifrados con AES-GCM. La clave sale de pasar la frase `miel2026` por HKDF, «porque así queda de 256 bits». Alguien copia el archivo cifrado y sabe cómo se arma la clave. ¿Alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: nadie puede probar todas las claves de 256 bits",
+        "No: puede probar frases comunes hasta que una abra",
+        "Sí, si cada archivo usa un `info` distinto en HKDF"
+      ],
+      "correcta": 1,
+      "explicacion": "No alcanza. Es cierto que nadie recorre todas las claves de 256 bits, pero no hace falta: quien copió el archivo prueba frases, y HKDF es rápido. AES-GCM le avisa cuál abre. Un `info` distinto separa usos, y con él la frase sigue siendo igual de fácil de probar. Lo mejor es una clave al azar. Si tiene que salir de algo que alguien recuerda, va una función lenta con salt y una frase larga que no esté en las listas."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "original": "9a83dc244c24",
+  "original": "f1ea8a551a92",
   "titulo": "Passwords: storing what cannot be read back",
   "objetivos": [
     "Explain why a site’s lock doesn’t stop someone who has a copy of the table.",
@@ -26,7 +26,7 @@
     "contrasenas-owasp": {
       "para_que": "In English. “Salting”, “Using Work Factors” and “Argon2id” are the reading for part 1. The minimum values come from here."
     },
-    "contrasenas-nist": {
+    "recuperacion-nist": {
       "para_que": "In English. §3.1.1.2, what’s stored for each password and rejecting the most common ones; and appendix A, why nobody limits the attempts against a copy."
     },
     "cryptography-kdf": {

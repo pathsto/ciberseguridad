@@ -106,7 +106,7 @@
       "url": "https://docs.python.org/es/3/library/secrets.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 2. Leído: la introducción, «Números aleatorios» y «Generando tokens». La edición en español tiene párrafos en inglés. Dice cuándo usar secrets en lugar de random. Solo enlace.",
+      "por_que": "Clases 2, 4 y 7. Leído: la introducción, «Números aleatorios» y «Generando tokens». La edición en español tiene párrafos en inglés. Dice cuándo usar secrets en lugar de random. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -117,7 +117,7 @@
       "url": "https://docs.python.org/3/library/secrets.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 2. Leído: la introducción, «Números aleatorios» y «Generando tokens». Es la edición en inglés. Dice cuándo usar secrets en lugar de random. Solo enlace.",
+      "por_que": "Clases 2, 4 y 7. Leído: la introducción, «Números aleatorios» y «Generando tokens». Es la edición en inglés. Dice cuándo usar secrets en lugar de random. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -172,7 +172,7 @@
       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
       "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 2. Leído: el comienzo del §3.2.2 (tope de fallos), los verificadores del §3.1.3.2, el §3.2.12, los §§4.2 a 4.2.1.2 (recuperar una cuenta) y «entropy» en el glosario. Pide seis dígitos como mínimo, tope de fallos y vencimiento. Obliga a organismos federales de Estados Unidos; para los demás es una referencia. Solo enlace.",
+      "por_que": "Clases 2 y 7. Leído, para la 2: el comienzo del §3.2.2 (tope de fallos), los verificadores del §3.1.3.2, el §3.2.12, los §§4.2 a 4.2.1.2 (recuperar una cuenta) y «entropy» en el glosario. Pide seis dígitos como mínimo, tope de fallos y vencimiento. Para la 7: el §3.1.1.2 y, en el apéndice A, la parte sobre el largo. Pide guardar cada contraseña con un salt, una función con costo y los datos para subirlo después, y explica por qué contra una copia nadie limita los intentos. Obliga a organismos federales de Estados Unidos; para los demás es una referencia. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -249,7 +249,7 @@
       "url": "https://docs.python.org/es/3/library/hmac.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 4. Leído completo. Trae hmac.new, hmac.digest y por qué conviene comparar con compare_digest. Solo enlace.",
+      "por_que": "Clases 1, 4, 7 y 11. Leído completo. Trae hmac.new, hmac.digest y por qué conviene comparar con compare_digest. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -260,7 +260,7 @@
       "url": "https://docs.python.org/3/library/hmac.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: desde el comienzo hasta la advertencia de digest(); la edición en español se leyó completa. Trae hmac.new, hmac.digest y por qué conviene comparar con compare_digest. Solo enlace.",
+      "por_que": "Clases 1, 4, 7 y 11. Leído: desde el comienzo hasta la advertencia de digest(); la edición en español se leyó completa. Trae hmac.new, hmac.digest y por qué conviene comparar con compare_digest. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -293,7 +293,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Webhook_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: desde la introducción hasta «Idempotency and Duplicate Events». Trae verificar los bytes tal como llegaron, comparar en tiempo constante y rechazar repetidos. Llama «firma» al resultado de HMAC: la clase tiene que aclarar que es un MAC.",
+      "por_que": "Clases 1 y 4. Leído: desde la introducción hasta «Idempotency and Duplicate Events». Trae verificar los bytes tal como llegaron, comparar en tiempo constante y rechazar repetidos. Llama «firma» al resultado de HMAC: la clase tiene que aclarar que es un MAC.",
       "tipo": "documento",
       "revisado": null
     },
@@ -304,7 +304,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5116.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 5 y 6. Leído: el §2.1, casi completo, el comienzo del §2.2 y los §§3.1 y 5.1.1. Separa los datos que se cifran de los que solo se autentican, y dice cómo repartir los nonces entre varios equipos y qué se pierde en GCM al repetirlos. Solo enlace.",
+      "por_que": "Clases 1, 5, 6 y 16. Leído: el §2.1, casi completo, el comienzo del §2.2 y los §§3.1 y 5.1.1. Separa los datos que se cifran de los que solo se autentican, y dice cómo repartir los nonces entre varios equipos y qué se pierde en GCM al repetirlos. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -353,17 +353,6 @@
       "revisado": null
     },
     {
-      "id": "contrasenas-nist",
-      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
-      "autor": "David Temoshok y otros, NIST",
-      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
-      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
-      "idioma": "en",
-      "por_que": "Clase 7. Leído: el §3.1.1.2 y, en el apéndice A, la parte sobre el largo. Pide guardar cada contraseña con un salt, una función con costo y los datos para subirlo después, y explica por qué contra una copia nadie limita los intentos.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
       "id": "argon2-rfc",
       "titulo": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
       "autor": "A. Biryukov, D. Dinu, D. Khovratovich y S. Josefsson",
@@ -392,7 +381,7 @@
       "url": "https://docs.python.org/es/3/library/hashlib.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 3 y 7. Leído en parte: el índice y la función scrypt, que permite hacer la clase 7 sin instalar nada. La edición en español traduce a veces hash como «cifrado», que es otra cosa: conviene avisarlo. Con los valores de OWASP, scrypt necesita maxmem=256*1024*1024; sin eso falla por el límite de memoria. El /usr/bin/python3 de macOS no trae esa función. Solo enlace.",
+      "por_que": "Clases 1, 3 y 7. Leído en parte: el índice y la función scrypt, que permite hacer la clase 7 sin instalar nada. La edición en español traduce a veces hash como «cifrado», que es otra cosa: conviene avisarlo. Con los valores de OWASP, scrypt necesita maxmem=256*1024*1024; sin eso falla por el límite de memoria. El /usr/bin/python3 de macOS no trae esa función. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -403,7 +392,7 @@
       "url": "https://docs.python.org/3/library/hashlib.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3 y 7. La misma página en inglés, sin ese problema de traducción. Leído en parte: el aviso sobre colisiones y scrypt. Con los valores de OWASP, scrypt necesita maxmem=256*1024*1024; sin eso falla por el límite de memoria. El /usr/bin/python3 de macOS no trae esa función. Solo enlace.",
+      "por_que": "Clases 1, 3 y 7. La misma página en inglés, sin ese problema de traducción. Leído en parte: el aviso sobre colisiones y scrypt. Con los valores de OWASP, scrypt necesita maxmem=256*1024*1024; sin eso falla por el límite de memoria. El /usr/bin/python3 de macOS no trae esa función. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -425,7 +414,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 8, 10, 13 y 15. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable). Para la 10: el apéndice B.3.8.1 (respaldar una clave privada que abre algo guardado). Para la 13, además: los §§5.3 a 5.3.3, el §5.3.5 y el §5.3.6, punto 7 (qué acorta el plazo de una clave y cuánto puede durar una que envuelve otras), y el §5.5 completo, con su plan de recuperación.",
+      "por_que": "Clases 8, 10, 13, 15 y 16. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable). Para la 10: el apéndice B.3.8.1 (respaldar una clave privada que abre algo guardado). Para la 13, además: los §§5.3 a 5.3.3, el §5.3.5 y el §5.3.6, punto 7 (qué acorta el plazo de una clave y cuánto puede durar una que envuelve otras), y el §5.5 completo, con su plan de recuperación.",
       "tipo": "documento",
       "revisado": null
     },
@@ -513,7 +502,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9180.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: los §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 y 9.8. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe, que no protege de repeticiones y que no oculta el largo. Solo enlace.",
+      "por_que": "Clases 10 y 16. Leído: los §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 y 9.8. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe, que no protege de repeticiones y que no oculta el largo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -524,7 +513,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/hpke/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído en parte: el ejemplo y las listas de claves admitidas. Muestra el cifrado con una clave híbrida ML-KEM-768 y X25519 y el campo info. La clave híbrida no tiene un método para exportarla: se guardan sus dos partes con private_bytes_raw() y se vuelve a armar. Solo enlace.",
+      "por_que": "Clases 10 y 16. Leído en parte: el ejemplo y las listas de claves admitidas. Muestra el cifrado con una clave híbrida ML-KEM-768 y X25519 y el campo info. La clave híbrida no tiene un método para exportarla: se guardan sus dos partes con private_bytes_raw() y se vuelve a armar. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -546,7 +535,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 11 y 14. Leído en parte: «Signing & Verification», «Context-based Signing & Verification» y los métodos de las claves de ML-DSA. Muestra cómo firmar, comprobar y atar una firma a un uso. El mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
+      "por_que": "Clases 11, 14 y 16. Leído en parte: «Signing & Verification», «Context-based Signing & Verification» y los métodos de las claves de ML-DSA. Muestra cómo firmar, comprobar y atar una firma a un uso. El mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -656,7 +645,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 8, 10 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Zeroization and Destruction». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
+      "por_que": "Clases 8, 10, 13 y 16. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Zeroization and Destruction». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -678,7 +667,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 10, 12 y 14. Leído: el comienzo del §3, el del §4, el §3.2, las definiciones de «deprecated» y «disallowed», las tablas 2 y 4 con su texto y la introducción a las tablas 6 a 8. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
+      "por_que": "Clases 10, 12, 14 y 16. Leído: el comienzo del §3, el del §4, el §3.2, las definiciones de «deprecated» y «disallowed», las tablas 2 y 4 con su texto y la introducción a las tablas 6 a 8. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
       "tipo": "documento",
       "revisado": null
     },
@@ -689,7 +678,7 @@
       "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 12 y 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. El 23 de diciembre de 2026 todavía no había un calendario nuevo.",
+      "por_que": "Clases 12, 14 y 16. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. El 23 de diciembre de 2026 todavía no había un calendario nuevo.",
       "tipo": "documento",
       "revisado": null
     },

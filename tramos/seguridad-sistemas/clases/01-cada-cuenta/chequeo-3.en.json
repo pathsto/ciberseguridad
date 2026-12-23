@@ -1,0 +1,32 @@
+{
+  "original": "741520eac072",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Someone's account is closed at 10, with no mistakes: password locked and account expired. At 10:05 they're still reading files from a session they opened at 9. What happened?",
+      "opciones": [
+        "They got in after 10 with their key, which closing doesn't touch",
+        "Closing only takes effect the next day, because expiry is counted in days",
+        "Expiry is looked at on the way in, and they were already in"
+      ],
+      "explicacion": "They were already in. An expired account doesn't let new sessions open, but nobody goes back to check the ones that are open: their processes have to be ended. The first option contradicts the case, because the session is from 9, and besides, with the account expired the key doesn't open either. The second starts from something true, that it's counted in days, but `usermod -e 1` sets a date in 1970: it has already passed."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On a Linux machine, the account of someone who left is deleted, and their files stay where they were. A month later, someone else's account is created. Who may those files belong to now?",
+      "opciones": [
+        "Root: the system hands them over when the account is deleted",
+        "The new person, without anyone having decided it",
+        "Nobody: until someone reassigns them, they can't be opened"
+      ],
+      "explicacion": "They may belong to the new person. The file stores a number, not a name, and the number that was freed can be given to the next account. The first option would be prudent, but the system doesn't do it. The third is the most tempting: a file without an owner looks odd in a listing, but its permissions still apply. If other accounts could read it, they still can."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A machine stores blueprints. The person who made them left yesterday and nobody knows yet which files they left. The boss asks “that they can't get in as of today, and that nothing is lost”. What do you do today?",
+      "opciones": [
+        "Close the account and end its sessions; the decision to delete it is left until the files have been reviewed",
+        "Delete the account without deleting its folder: they can't get in and the blueprints stay on the disk",
+        "Look for all their files first and close the account once the list is complete"
+      ],
+      "explicacion": "Close and cut off today, and review in your own time. It meets both requests and can be undone. Deleting the account also stops them getting in and doesn't delete the blueprints, but it leaves them under a number that may pass to someone else, and the record of whose they were is lost. The third does the search well and the order badly: meanwhile, the way in stays open."
+    }
+  }
+}

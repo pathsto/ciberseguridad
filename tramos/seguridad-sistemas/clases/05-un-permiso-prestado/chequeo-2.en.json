@@ -1,0 +1,32 @@
+{
+  "original": "455e749cb405",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Someone is given permission to run any program with root's privileges, except one that's forbidden by its path. What's really forbidden?",
+      "opciones": [
+        "That program, wherever it is and whatever it's called",
+        "Almost nothing: they can get to the same place another way",
+        "That program and the ones like it"
+      ],
+      "explicacion": "Almost nothing. The ban names one path. The same program copied under another name no longer matches, and many others let you do the same thing. With everything else allowed, there's always a way left. The first option is what whoever wrote it wanted, but sudo compares paths and not intentions. A list of what's forbidden is never complete. A short list of what's allowed can be reviewed in full."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Mora has an exact rule: restarting the listings service. With her account she tries stopping another service, and it works. The rule is well written. What do you look at first?",
+      "opciones": [
+        "`visudo -c`, to find the mistake in the rule",
+        "The log of the service that stopped",
+        "`sudo -l -U mora`, to see which other rules apply to her"
+      ],
+      "explicacion": "`sudo -l -U mora`. Rules add up: if Mora is in the `sudo` group, for example, another rule gives her everything and the exact one doesn't narrow it. The first option reviews how the file is written, and you already know that's fine. The service's log would say it stopped, which you've already seen, but not which permission allowed it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. With `sudoedit /etc/cartelera.conf`, allowed by a rule, Mora opens the file in her editor. From there she tries to open `/etc/shadow`, which only root and the `shadow` group can read. What happens?",
+      "opciones": [
+        "She can't: the editor runs with Mora's account",
+        "It opens: the rule authorised her to use the editor as root",
+        "It opens, but she can't save it"
+      ],
+      "explicacion": "She can't. `sudoedit` makes a temporary copy in Mora's name and opens the editor with Mora's account. root steps in before, to copy, and after, to write the result. The second option describes what would happen with `sudo nano /etc/cartelera.conf`: there the whole editor runs as root. That difference is the reason `sudoedit` exists."
+    }
+  }
+}

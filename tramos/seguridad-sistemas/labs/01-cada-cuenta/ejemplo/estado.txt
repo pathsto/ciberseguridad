@@ -1,0 +1,64 @@
+$ getent passwd irupe
+irupe:x:1001:1001:Irupé Sosa:/home/irupe:/bin/bash
+$ passwd -S irupe
+irupe P 2026-12-23 0 99999 7 -1
+$ chage -l irupe
+Last password change					: Dec 23, 2026
+Password expires					: never
+Password inactive					: never
+Account expires						: never
+Minimum number of days between password change		: 0
+Maximum number of days between password change		: 99999
+Number of days of warning before password expires	: 7
+$ getent passwd bruno
+bruno:x:1002:1002:Bruno Ledesma:/home/bruno:/bin/bash
+$ passwd -S bruno
+bruno P 2026-12-23 0 99999 7 -1
+$ chage -l bruno
+Last password change					: Dec 23, 2026
+Password expires					: never
+Password inactive					: never
+Account expires						: Jun 01, 2026
+Minimum number of days between password change		: 0
+Maximum number of days between password change		: 99999
+Number of days of warning before password expires	: 7
+$ getent passwd nahuel
+nahuel:x:1003:1003:Nahuel Ortega:/home/nahuel:/bin/bash
+$ passwd -S nahuel
+nahuel L 2026-12-23 0 99999 7 -1
+$ chage -l nahuel
+Last password change					: Dec 23, 2026
+Password expires					: never
+Password inactive					: never
+Account expires						: never
+Minimum number of days between password change		: 0
+Maximum number of days between password change		: 99999
+Number of days of warning before password expires	: 7
+$ getent passwd turnos
+turnos:x:996:996:Servicio de turnos:/srv/vivero-quintral:/usr/sbin/nologin
+$ passwd -S turnos
+turnos L 2026-12-23 -1 -1 -1 -1
+$ chage -l turnos
+Last password change					: Dec 23, 2026
+Password expires					: never
+Password inactive					: never
+Account expires						: never
+Minimum number of days between password change		: -1
+Maximum number of days between password change		: -1
+Number of days of warning before password expires	: -1
+$ getent passwd etiquetas
+etiquetas:x:995:995:Etiquetas:/nonexistent:/usr/sbin/nologin
+$ passwd -S etiquetas
+etiquetas L 2026-12-23 -1 -1 -1 -1
+$ chage -l etiquetas
+Last password change					: Dec 23, 2026
+Password expires					: never
+Password inactive					: never
+Account expires						: never
+Minimum number of days between password change		: -1
+Maximum number of days between password change		: -1
+Number of days of warning before password expires	: -1
+$ getent passwd teo
+(salida: 2)
+$ find /home -name authorized_keys -printf '%u %p\n'
+nahuel /home/nahuel/.ssh/authorized_keys

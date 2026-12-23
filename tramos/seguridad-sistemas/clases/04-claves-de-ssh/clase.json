@@ -1,0 +1,124 @@
+{
+  "id": "seguridad-sistemas/04",
+  "titulo": "Entrar a distancia con claves de SSH",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar una terminal en una máquina virtual con Debian: entrar en una carpeta, editar un archivo de texto e instalar un paquete con sudo, como en Arquitectura de computadoras y sistemas operativos. Sin máquina virtual, la clase se hace con salidas guardadas.",
+    "Leer los permisos que muestra `ls -l`, como en la clase 9 de ese tramo.",
+    "Distinguir dos factores de dos pasos y reconocer el privilegio mínimo, como en las clases 5 y 14 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué en una conexión se presentan los dos lados, y qué se comprueba de cada uno.",
+    "Por qué limitar, vencer y retirar una clave son tres cosas distintas, y cuál no corta lo que ya está abierto."
+  ],
+  "construir": {
+    "que": "Un servidor de SSH de práctica donde cada clave tiene su alcance, sin entrada con contraseña, y una tabla de quién entra, con qué y a hacer qué.",
+    "comprobar": "Antes de cada cambio, escribí quién va a poder entrar y quién no. Después probá los dos lados con un cliente nuevo y corré `bash check.sh`. Si solo probás que entra quien corresponde, un servidor que deje pasar a todos también aprueba."
+  },
+  "objetivos": [
+    "Comprobar la huella de un servidor antes de aceptarla y entrar con una clave ECDSA P-384 protegida con una frase.",
+    "Predecir y comprobar qué permite y qué rechaza una clave con `command`, `restrict` y `expiry-time`, juntos y por separado.",
+    "Cerrar la entrada con contraseña con una sesión abierta y una vuelta atrás, y mostrar con dos pruebas que quedó cerrada.",
+    "Retirar una clave por su huella y cerrar la sesión que ya estaba abierta con ella.",
+    "Decidir, con una configuración y un registro, quién puede entrar, a hacer qué y qué falta corregir."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "intro-seguridad/14",
+    "arquitectura-so/09"
+  ],
+  "minutos": 309,
+  "bibliografia": [
+    {
+      "ref": "sshd-man",
+      "grupo": "base",
+      "para_que": "En inglés. «AUTHORIZED_KEYS FILE FORMAT» es la primera lectura de la práctica: qué limita cada opción de un renglón."
+    },
+    {
+      "ref": "debian-ssh-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. El §9.2.1 es la segunda lectura: para qué sirve la frase y qué hacer si copian una clave."
+    },
+    {
+      "ref": "debian-ssh-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    },
+    {
+      "ref": "sshd-config-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones del servidor, qué trae Debian y por qué vale el primer valor que se lee."
+    },
+    {
+      "ref": "ssh-man",
+      "grupo": "base",
+      "para_que": "En inglés. «Verifying host keys» explica cómo se compara la huella del servidor."
+    },
+    {
+      "ref": "ssh-keygen-man",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se elige el tipo de clave, cuál crea si no elegís y cómo es una buena frase."
+    },
+    {
+      "ref": "openssh-poscuantica",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué urge más acordar el cifrado que firmar, explicado por quienes hacen OpenSSH."
+    },
+    {
+      "ref": "openssh-notas",
+      "grupo": "base",
+      "para_que": "En inglés. En las versiones 10.4 y 10.6: desde cuándo OpenSSH firma con ML-DSA."
+    },
+    {
+      "ref": "nist-ir-8547",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.1.1, con la tabla 2: hasta cuándo permite el NIST las firmas como P-384."
+    },
+    {
+      "ref": "nist-poscuantica",
+      "grupo": "base",
+      "para_que": "En inglés. Media página: el pedido de apurar el cambio y el anuncio de plazos más exigentes."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El cartel, la contraseña y la tablet (8 min)",
+      "texto": "Caso ficticio. Una computadora maneja la esclusa de un canal desde una cabina. Renata, la encargada, entra a distancia desde su casa, con usuario y contraseña. Hoy tiene tres cosas para resolver. Una: en el muelle hay un cartel que muestra el nivel del agua, y para preguntarlo entra solo en esa computadora, cada minuto. Alguien propone darle el usuario y la contraseña de Renata. Dos: quiere que nadie más pueda entrar a distancia con contraseña, y la cabina queda a dos horas de viaje. Tres: ayer se perdió una de las dos tablets de mantenimiento, que también entraba. ¿Qué podría hacer quien abra el cartel? ¿Cómo apagarías la contraseña sin quedarte afuera, y cómo sabrías que quedó apagada? Si Renata borra el permiso de la tablet, ¿alcanza? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    { "id": "repaso", "tipo": "autoevaluacion", "archivo": "repaso.json", "sin_ia": true, "titulo": "Lo que ya traés (5 min)" },
+    { "id": "lectura", "tipo": "lectura", "archivo": "lectura-1.md", "titulo": "Dos claves y una huella (8 min)" },
+    { "id": "chequeo-1", "tipo": "autoevaluacion", "archivo": "chequeo-1.json", "sin_ia": true, "titulo": "¿Quién está del otro lado? (5 min)" },
+    { "id": "lectura-2", "tipo": "lectura", "archivo": "lectura-2.md", "titulo": "Una clave que sirve para una sola cosa (8 min)" },
+    { "id": "chequeo-2", "tipo": "autoevaluacion", "archivo": "chequeo-2.json", "sin_ia": true, "titulo": "¿Qué queda abierto? (5 min)" },
+    { "id": "lectura-3", "tipo": "lectura", "archivo": "lectura-3.md", "titulo": "Cerrar la contraseña sin quedarse afuera (12 min)" },
+    { "id": "chequeo-3", "tipo": "autoevaluacion", "archivo": "chequeo-3.json", "sin_ia": true, "titulo": "¿Quedó cerrado? (5 min)" },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/04-claves-de-ssh",
+      "verifica": "labs/04-claves-de-ssh/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Quién entra a la cabina (190 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate en qué momento se comprueba cada cosa y quién la comprueba.",
+      "titulo": "La guía para el cartel de la otra orilla (18 min)"
+    },
+    { "id": "final", "tipo": "autoevaluacion", "archivo": "autoevaluacion.json", "sin_ia": true, "titulo": "Casos nuevos (25 min)" },
+    { "id": "entrega", "tipo": "entrega", "plantilla": "entrega.md", "va_a": "progreso", "titulo": "Tu decisión revisada (20 min)" }
+  ]
+}
