@@ -1,5 +1,5 @@
 ---
-original: 144e29e1ca79
+original: ced82557e48e
 ---
 # Solution: four submissions the screen does not offer
 
@@ -165,6 +165,8 @@ If you chose to reject, add this before `if errores:`. What arrives is a text, a
     if tipo in COSTOS and "costo" in datos and datos["costo"] != str(COSTOS[tipo]):
         errores.append("El costo cambió: revisalo y volvé a cargar.")
 ```
+
+If the page does not run `costo.js`, the hidden field arrives with 45000 and this version rejects the other types. Removing the field avoids that.
 
 With the fix, the same seven tests pass. These are the ones added, also inside `Crear`:
 

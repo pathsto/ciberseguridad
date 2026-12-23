@@ -102,7 +102,7 @@ A mano, en papel o donde te resulte cómodo.
 2. El agente va aparte. ¿Quién le da los datos? ¿Abre la base?
 3. Buscá lo que se guarda. Hay tres lugares, y uno solo es la base. `create_app` dice dónde están.
 4. Uní las piezas con flechas rotuladas con datos, no con botones. Una flecha por cada sentido.
-5. Marcá los límites con línea cortada y poneles nombre. Fijate en `/exportar`. Un dato del taller que el código no dice: ese listado se hizo para coordinación. ¿De qué lado de cada límite está hoy, según el código? ¿De cuál tendría que estar?
+5. Marcá los límites con línea cortada y poneles nombre. Fijate en `/exportar`. Un dato del taller que el código no dice: ese listado se hizo para coordinación. ¿De qué lado de cada límite está hoy, según el código? ¿De cuál tendría que estar? Si hace falta, corregí esa fila de tu tabla.
 6. Al lado, anotá por lo menos una **pregunta abierta**: algo que el código no contesta.
 
 **Para retomar:** guardá el dibujo, aunque te parezca desprolijo.

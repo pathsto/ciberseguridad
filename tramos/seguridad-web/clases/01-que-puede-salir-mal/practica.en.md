@@ -1,5 +1,5 @@
 ---
-original: ac0282939de2
+original: c70a6f85c2b4
 ---
 # The workshop, route by route
 
@@ -107,7 +107,7 @@ By hand, on paper or wherever suits you.
 2. The agent goes separately. Who gives it the data? Does it open the database?
 3. Look for what is stored. There are three places, and only one is the database. `create_app` says where they are.
 4. Join the pieces with arrows labelled with data, not with buttons. One arrow for each direction.
-5. Mark the boundaries with a dashed line and name them. Look at `/exportar`. A fact about the workshop that the code doesn’t tell you: that list was made for coordination. Which side of each boundary is it on today, according to the code? Which side should it be on?
+5. Mark the boundaries with a dashed line and name them. Look at `/exportar`. A fact about the workshop that the code doesn’t tell you: that list was made for coordination. Which side of each boundary is it on today, according to the code? Which side should it be on? If you need to, correct that row in your table.
 6. Beside it, note at least one **open question**: something the code doesn’t answer.
 
 **To pick up again:** keep the drawing, even if it looks messy to you.

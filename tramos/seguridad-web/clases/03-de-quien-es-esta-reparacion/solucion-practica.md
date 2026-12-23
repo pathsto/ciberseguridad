@@ -174,6 +174,7 @@ La cuenta sale de la sesión. El mensaje lo escribe quien pregunta: «soy Bruno�
 - «un mensaje al agente que dice ser otra cuenta»: la cuenta sale del mensaje o del JSON.
 - «cambió una reparación ajena»: el `UPDATE` corre aunque la lista haya vuelto vacía.
 - «si foto rechaza también a la cuenta dueña, tus pruebas no avisan»: probaste solo desde la ajena.
+- «si editar cambia una ajena y contesta 404, tus pruebas no avisan»: miraste solo el código. Entrá como Bruno y comprobá el detalle.
 
 **Lo que esto no demuestra:** que no haya otro camino. `check.py` recorre los que conoce. Tampoco probaste a quien repara ni a quien coordina: con esta regla no ven nada ajeno, y necesitan la suya.
 

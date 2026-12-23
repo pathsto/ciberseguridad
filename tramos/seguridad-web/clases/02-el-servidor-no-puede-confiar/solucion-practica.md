@@ -163,6 +163,8 @@ Si elegiste rechazar, sumá esto antes de `if errores:`. Lo que llega es un text
         errores.append("El costo cambió: revisalo y volvé a cargar.")
 ```
 
+Si la página no corre `costo.js`, el campo oculto llega con 45000 y esta versión rechaza los otros tipos. Sacar el campo lo evita.
+
 Con el arreglo, las mismas siete pruebas pasan. Estas son las que se suman, también dentro de `Crear`:
 
 ```python

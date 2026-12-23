@@ -1,5 +1,5 @@
 ---
-original: 43ae677f5d30
+original: 519636b7f860
 ---
 # A reference solution
 
@@ -177,6 +177,7 @@ The account comes from the session. The message is written by whoever is asking:
 - “un mensaje al agente que dice ser otra cuenta” (a message to the agent claiming to be another account): the account comes from the message or from the JSON.
 - “cambió una reparación ajena” (someone else’s repair changed): the `UPDATE` runs even though the list came back empty.
 - “si foto rechaza también a la cuenta dueña, tus pruebas no avisan” (if foto rejects the owner’s account too, your tests don’t warn you): you only tested from the other account.
+- “si editar cambia una ajena y contesta 404, tus pruebas no avisan”: you only looked at the code. Sign in as Bruno and check the details.
 
 **What this doesn’t prove:** that there’s no other path. `check.py` goes through the ones it knows. You didn’t test technicians or coordination staff either: with this rule they see nothing that belongs to others, and they need their own.
 
