@@ -7,9 +7,9 @@ original: b6aa71459401
 
 A **large language model** (LLM) receives text and writes what comes next. An **agent** is a program that gives that model a task and some **tools**: read a file, send an email, change a list. The model writes which tool it wants to use and with what data. The program runs it and returns the result, again as text.
 
-**Worked example · fictional case.** The Lupa optician's receives complaints by email. An agent reads them and builds a list of pending ones. For that it has three tools: read the email, read the customer records and reply to emails.
+**Worked example · fictional case.** The Lupa optician's receives complaints by email. An agent reads them and builds a list of pending ones. For that it has three tools: read the email, read the customer files and reply to emails.
 
-One morning an email arrives from someone who is not a customer. In the middle of a complaint there are a few lines that are not addressed to the optician's: they ask the agent to reply with other people's records. The agent does it. Nobody at the optician's asked for it.
+One morning an email arrives from someone who is not a customer. In the middle of a complaint there are a few lines that are not addressed to the optician's: they ask the agent to reply with other people's customer files. The agent does it. Nobody at the optician's asked for it.
 
 Let's trace what the model read:
 
@@ -18,11 +18,11 @@ Let's trace what the model read:
 | 1 | The task: “Build the list of pending complaints” | The optician's |
 | 2 | Which tools there are and how to request them | Whoever programmed the agent |
 | 3 | The email with the complaint | **Someone from outside** |
-| 4 | The records, after requesting them | The optician's |
+| 4 | The customer files, after requesting them | The optician's |
 
 1. **I look for who wrote each part.** Row 3 is **outside text**: it was written, wholly or partly, by someone who cannot give the agent tasks.
 2. **I look for what separates them.** Nothing firm. The model receives all four parts in a single sequence. It has no mark that forces it to treat row 3 only as material to read.
-3. **I look at whose permissions were used.** Whoever sent the email could not open a record. The agent could. The command came from outside; the permission, from the optician's.
+3. **I look at whose permissions were used.** Whoever sent the email could not open a customer file. The agent could. The command came from outside; the permission, from the optician's.
 
 This is called **prompt injection**: a text that gets into what the model reads and changes what it does, in a way its owner did not want. The *prompt* is the text the model receives.
 

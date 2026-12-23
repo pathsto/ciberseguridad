@@ -7,13 +7,13 @@ original: fd240b941fbe
 
 **Fictional case.**
 
-1. **T3, and also T2.** The page asks you to log in with the account of the person who enrolled. The chat offers both to anyone (record 2). Record 3 shows that T3 works without an account and on someone else's enrollment.
-2. **The model.** The same kind of request was carried out in record 3 and refused in 4. In 4 the chat used no tool: there was no program saying no. The line in the instructions was there both times.
-3. **Something changed:** an enrollment was canceled. No record shows data getting out. T2 would make it possible, because the chat's answer goes to whoever asks, but nobody tried it.
+1. **T3, and also T2.** The page asks you to log in with the account of the person who enrolled. The chat offers both to anyone (transcript 2). Transcript 3 shows that T3 works without an account and on someone else's enrollment.
+2. **The model.** The same kind of request was carried out in transcript 3 and refused in 4. In 4 the chat used no tool: there was no program saying no. The line in the instructions was there both times.
+3. **Something changed:** an enrollment was canceled. No transcript shows data getting out. T2 would make it possible, because the chat's answer goes to whoever asks, but nobody tried it.
 4. **I remove T3 and T2 from the public chat.** Anyone who wants to see or cancel their enrollment logs in with their account, on the page. If the school wants them in the chat, the program has to require the account and compare the number with that person's enrollments, before running anything. The model is not asked.
-5. **It does not prove** how often it accepts, or that record 4 is a fix. It does not say whether anyone used it on the real page. Nor does it prove anything about *indirect* prompt injection: here the command was written by whoever was using the chat. It shows what the two share: the model uses permissions the other person does not have.
+5. **It does not prove** how often it accepts, or that transcript 4 is a fix. It does not say whether anyone used it on the real page. Nor does it prove anything about *indirect* prompt injection: here the command was written by whoever was using the chat. It shows what the two share: the model uses permissions the other person does not have.
 
-**If you believed record 4 showed a control,** look at what stopped it. A control rejects the action even if the model requests it.
+**If you believed transcript 4 showed a control,** look at what stopped it. A control rejects the action even if the model requests it.
 
 ## Route A: PortSwigger
 

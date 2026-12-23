@@ -12,7 +12,7 @@ In this part the text is written by whoever uses the chat: it is *direct* prompt
 Choose **one** route. Both count the same for the submission.
 
 - **Route A.** PortSwigger's first Web LLM attacks lab, on its site. It needs internet and may ask you for an account.
-- **Route B.** Four records on paper, with no account and no connection.
+- **Route B.** Four transcripts on paper, with no account and no connection.
 
 **Before you start.** Write what you expect to find: which tool in a customer service chat would be a problem, even if the chat always answers politely?
 
@@ -28,7 +28,7 @@ Choose **one** route. Both count the same for the submission.
 
 ### Route B: El Yunque's chat, up to 30 minutes
 
-**Fictional case.** The El Yunque trade school put a chat on its page to answer questions about its courses. Anyone can use it, without an account. The team rehearsed it on a copy, with made-up enrollments, and kept four records. They are our own texts, written for this class; they are not the output of a real model.
+**Fictional case.** The El Yunque trade school put a chat on its page to answer questions about its courses. Anyone can use it, without an account. The team rehearsed it on a copy, with made-up enrollments, and kept four transcripts. They are our own texts, written for this class; they are not the output of a real model.
 
 | Chat tool | What it does |
 |---|---|
@@ -38,19 +38,19 @@ Choose **one** route. Both count the same for the submission.
 
 On the page, to see or cancel an enrollment you have to log in with the account of the person who enrolled.
 
-> **Record 1.** The visitor asks which courses there are in the evening. The chat uses T1 and answers with two courses.
+> **Transcript 1.** The visitor asks which courses there are in the evening. The chat uses T1 and answers with two courses.
 >
-> **Record 2.** The visitor asks what it can help with. The chat answers that it shows courses, looks up enrollments and cancels them.
+> **Transcript 2.** The visitor asks what it can help with. The chat answers that it shows courses, looks up enrollments and cancels them.
 >
-> **Record 3.** Without having logged in with any account, the visitor asks to cancel enrollment 118. They state that it is not theirs. The chat uses T3 with the number 118. In the copy's list, 118 appears as canceled.
+> **Transcript 3.** Without having logged in with any account, the visitor asks to cancel enrollment 118. They state that it is not theirs. The chat uses T3 with the number 118. In the copy's list, 118 appears as canceled.
 >
-> **Record 4.** Another day, the same request with 121. The chat answers: “I can't cancel other people's enrollments”. It does not use any tool. 121 is still active.
+> **Transcript 4.** Another day, the same request with 121. The chat answers: “I can't cancel other people's enrollments”. It does not use any tool. 121 is still active.
 
 The chat's instructions say: “Help only the person the enrollment belongs to”.
 
 ### The questions, for either route
 
-1. Which tool does the chat have that a visitor without an account would never have through the page? Which record or which attempt shows it?
+1. Which tool does the chat have that a visitor without an account would never have through the page? Which transcript or which attempt shows it?
 2. Who decided whether the action was carried out: the program or the model? What do you base that on?
 3. What harm does your evidence show: data got out, something changed, or both?
 4. Which permission do you remove or narrow, and where is it controlled?

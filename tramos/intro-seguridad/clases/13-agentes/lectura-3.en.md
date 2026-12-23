@@ -10,7 +10,7 @@ Design on the assumption that at some point the model will obey an outside text.
 There are four possible changes. They go from the firmest to the one that depends most on a person:
 
 1. **Remove.** The tool the task does not use is disconnected.
-2. **Narrow.** The tool does or shows only what the task needs. Instead of the whole record, a number and a status.
+2. **Narrow.** The tool does or shows only what the task needs. Instead of the whole file, a number and a status.
 3. **Fix.** What the model does not need to decide is set by the program: the recipient, the text, the format.
 4. **Pause.** A person approves each action and sees what is going to be done: the full text and who receives it. A summary written by the agent is not enough. And someone who approves a hundred a day ends up looking at very little.
 
