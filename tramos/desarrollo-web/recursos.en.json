@@ -1,0 +1,277 @@
+{
+  "original": "439fdc2b33a6",
+  "recursos": {
+    "mdn-http-es": {
+      "titulo": "Overview of HTTP (in Spanish)",
+      "por_que": "Class 1. Read: “Arquitectura de los sistemas basados en HTTP” (components of HTTP-based systems). It explains that the browser requests the HTML and then whatever that HTML needs."
+    },
+    "mdn-http-en": {
+      "titulo": "Overview of HTTP",
+      "por_que": "Class 1. Read: “Components of HTTP-based systems”. It explains that the browser requests the HTML and then whatever that HTML needs."
+    },
+    "mdn-metodos-en": {
+      "titulo": "HTTP request methods",
+      "por_que": "Class 1. Read: “Safe, idempotent, and cacheable request methods”. The table says which methods are safe and which can be repeated; the Spanish edition does not have it."
+    },
+    "mdn-herramientas-en": {
+      "titulo": "What are browser developer tools?",
+      "por_que": "Classes 1 and 4. Read: “The JavaScript console” and “The Network inspector”. It shows where to see the browser’s requests and errors; the Spanish edition lacks the Network part."
+    },
+    "python-http-server": {
+      "titulo": "http.server — HTTP servers",
+      "por_que": "Class 1. Read: “Command-line interface” and “Security considerations”. It is the server for the first practice. It warns that it is not for production and that, without --bind, it listens on every interface."
+    },
+    "mdn-estructura-es": {
+      "titulo": "Structuring documents (in Spanish)",
+      "por_que": "Class 2. Read: “HTML para estructurar el contenido” (HTML for structuring content). It matches each part of a page with the element that names it."
+    },
+    "mdn-estructura-en": {
+      "titulo": "Structuring documents",
+      "por_que": "Class 2. Read: “HTML for structuring content”. It matches each part of a page with the element that names it."
+    },
+    "mdn-adaptable-es": {
+      "titulo": "Responsive web design (in Spanish)",
+      "por_que": "Class 2. Read: “Consultas de medios” (media queries) and “La etiqueta meta viewport” (the viewport meta tag). It shows how the same page adapts to a narrow screen."
+    },
+    "mdn-adaptable-en": {
+      "titulo": "Responsive web design",
+      "por_que": "Class 2. Read: “Media Queries” and “The viewport meta tag”. It shows how the same page adapts to a narrow screen."
+    },
+    "mdn-label-es": {
+      "titulo": "<label> HTML label element (in Spanish)",
+      "por_que": "Class 2. Read: the whole page. It explains what the person using the form gains when a label is tied to its field."
+    },
+    "mdn-label-en": {
+      "titulo": "<label> HTML label element",
+      "por_que": "Class 2. Read: “Usage notes” and “Examples”. It explains what the person using the form gains when a label is tied to its field."
+    },
+    "python-html-parser": {
+      "titulo": "html.parser — Simple HTML and XHTML parser",
+      "por_que": "Class 2. Read: “Example HTML Parser Application” and “HTMLParser Methods”. It is enough to write the program that checks the pages; it does not say whether HTML is valid."
+    },
+    "progit-cambios-es": {
+      "titulo": "Pro Git, 2nd edition, §2.2, “Recording Changes to the Repository” (in Spanish)",
+      "por_que": "Classes 3 and 16. Read: the Spanish edition’s parts on ignoring files, viewing staged changes and committing. It explains what goes into each commit and how to look at it first."
+    },
+    "progit-cambios-en": {
+      "titulo": "Pro Git, 2nd edition, §2.2, “Recording Changes to the Repository”",
+      "por_que": "Classes 3 and 16. Read: “Ignoring Files”, “Viewing Your Staged and Unstaged Changes” and “Committing Your Changes”. It explains what goes into each commit and how to look at it first."
+    },
+    "progit-ramas-es": {
+      "titulo": "Pro Git, 2nd edition, §3.2, “Basic Branching and Merging” (in Spanish)",
+      "por_que": "Classes 3 and 13. Read: the Spanish edition’s parts on basic branching and basic merging. It shows a branch and a merge without conflicts."
+    },
+    "progit-ramas-en": {
+      "titulo": "Pro Git, 2nd edition, §3.2, “Basic Branching and Merging”",
+      "por_que": "Classes 3 and 13. Read: “Basic Branching” and “Basic Merging”. It shows a branch and a merge without conflicts."
+    },
+    "git-revert": {
+      "titulo": "git-revert, Git manual",
+      "por_que": "Class 3. Read: “Description”. It makes clear that git revert records a new commit that undoes another one, without deleting it from the history."
+    },
+    "mdn-js-es": {
+      "titulo": "JavaScript language overview (in Spanish)",
+      "por_que": "Class 4. Read: the Spanish edition’s parts on variables, control structures, arrays and functions. It helps move from Python to JavaScript without starting from scratch. It is older than the English edition."
+    },
+    "mdn-js-en": {
+      "titulo": "JavaScript language overview",
+      "por_que": "Class 4. Read: “Variables”, “Control structures”, “Arrays” and “Functions”. It helps move from Python to JavaScript without starting from scratch."
+    },
+    "mdn-eventos-es": {
+      "titulo": "Introduction to events (in Spanish)",
+      "por_que": "Class 4. Read: “Uso de addEventListener()” and “Evitar el comportamiento por defecto” (preventing default behavior). It explains how to respond to a click or a submission."
+    },
+    "mdn-eventos-en": {
+      "titulo": "Introduction to events",
+      "por_que": "Class 4. Read: “Using addEventListener()” and “Preventing default behavior”. It explains how to respond to a click or a submission."
+    },
+    "mdn-textcontent-es": {
+      "titulo": "Node: textContent property (in Spanish)",
+      "por_que": "Class 4. Read: “Diferencias con innerHTML” (differences from innerHTML). It says why textContent is the better choice when what you add is text."
+    },
+    "mdn-textcontent-en": {
+      "titulo": "Node: textContent property",
+      "por_que": "Class 4. Read: “Differences from innerHTML”. It says why textContent is the better choice when what you add is text."
+    },
+    "python-venv-es": {
+      "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages” (in Spanish)",
+      "por_que": "Classes 5 and 13. Read: §§12.1 to 12.3. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+    },
+    "python-venv-en": {
+      "titulo": "The Python Tutorial, §12, “Virtual Environments and Packages”",
+      "por_que": "Classes 5 and 13. Read: §§12.1 to 12.3. It explains how to keep an application’s packages apart from the rest of the machine, on Windows, macOS and Linux."
+    },
+    "flask-inicio": {
+      "titulo": "Flask: Quickstart",
+      "por_que": "Classes 5 and 9. Read: “HTML Escaping”, “Routing”, “Rendering Templates”, “Redirects and Errors” and “Sessions”. It is the basis of the server. Flask’s own session is signed but readable, and cannot be withdrawn from the server; that is why class 9 builds its own."
+    },
+    "flask-instalar": {
+      "titulo": "Flask: Installation",
+      "por_que": "Classes 5 and 13. Read: “Dependencies” and “Virtual environments”. It names the packages that arrive with Flask and what each one is for."
+    },
+    "flask-depurar": {
+      "titulo": "Flask: Debugging Application Errors",
+      "por_que": "Classes 5 and 14. Read: “In Production” and “The Built-In Debugger”. It warns that the debugger allows running code from the browser."
+    },
+    "flask-base": {
+      "titulo": "Flask tutorial: Define and Access the Database",
+      "por_que": "Class 6. Read: the whole page. It shows one connection per request and how to close it. Its schema drops the tables every time the database is created: fine for starting out, not for a database with data."
+    },
+    "python-sqlite-es": {
+      "titulo": "sqlite3 — DB-API 2.0 interface for SQLite databases (in Spanish)",
+      "por_que": "Classes 6 and 15. Read: the parts on placeholders and transaction control. You need it to know when a transaction begins and ends: executescript commits whatever was pending."
+    },
+    "python-sqlite-en": {
+      "titulo": "sqlite3 — DB-API 2.0 interface for SQLite databases",
+      "por_que": "Classes 6 and 15. Read: the parts on placeholders and transaction control. You need it to know when a transaction begins and ends: executescript commits whatever was pending."
+    },
+    "mdn-envio-es": {
+      "titulo": "Sending form data (in Spanish)",
+      "por_que": "Class 7. Read: “El método POST” (the POST method) and the part on never trusting what users send. It shows what the browser sends when a form is submitted. The translation is clumsy in places; if a sentence is unclear, check the English edition."
+    },
+    "mdn-envio-en": {
+      "titulo": "Sending form data",
+      "por_que": "Class 7. Read: “The POST method” and “Be paranoid: Never trust your users”. It shows what the browser sends when a form is submitted."
+    },
+    "mdn-validacion-es": {
+      "titulo": "Client-side form validation (in Spanish)",
+      "por_que": "Class 7. Read: the beginning, the part on what form validation is and the one on the required attribute. It says what the browser can check and that this is not enough as a security measure."
+    },
+    "mdn-validacion-en": {
+      "titulo": "Client-side form validation",
+      "por_que": "Class 7. Read: the beginning, “What is form validation?” and “The required attribute”. It says what the browser can check and that this is not enough as a security measure."
+    },
+    "owasp-validacion": {
+      "titulo": "Input Validation Cheat Sheet",
+      "por_que": "Class 7. Read: “Input Validation Strategies” and “Allowlist vs Denylist”. It separates the form of a value from its meaning and explains why banning the apostrophe rejects real surnames."
+    },
+    "rfc9110": {
+      "titulo": "RFC 9110: HTTP Semantics",
+      "por_que": "Classes 1, 7, 10, 11 and 12. Read: §§9.2.1, 9.2.2, 15.4.4, 15.5.2, 15.5.4 and 15.5.21. It is the standard: which methods can be repeated and what 303, 401, 403 and 422 mean."
+    },
+    "python-unittest-es": {
+      "titulo": "unittest — Unit testing framework (in Spanish)",
+      "por_que": "Class 8. Read: the Spanish edition’s basic example, and its parts on organizing test code and on subtests. It comes with Python: there is nothing else to install in order to test."
+    },
+    "python-unittest-en": {
+      "titulo": "unittest — Unit testing framework",
+      "por_que": "Class 8. Read: “Basic example”, “Organizing test code” and “Distinguishing test iterations using subtests”. It comes with Python: there is nothing else to install in order to test."
+    },
+    "flask-pruebas": {
+      "titulo": "Flask: Testing Flask Applications",
+      "por_que": "Class 8. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
+    },
+    "mdn-cookies-es": {
+      "titulo": "Using HTTP cookies (in Spanish)",
+      "por_que": "Class 9. Read: “Cookies Secure y HttpOnly” and “Cookies SameSite”. It explains what each attribute of a cookie limits. The English edition is more up to date."
+    },
+    "mdn-cookies-en": {
+      "titulo": "Using HTTP cookies",
+      "por_que": "Class 9. Read: “Security” and “Controlling third-party cookies with SameSite”. It explains what each attribute of a cookie limits."
+    },
+    "owasp-sesiones": {
+      "titulo": "Session Management Cheat Sheet",
+      "por_que": "Class 9. Read: “Server-Side Session Token Storage”, “Renew the Session ID After Any Privilege Level Change”, “Absolute Timeout” and “Logout Button”. It says what has to happen on the server when signing in and out."
+    },
+    "werkzeug-claves": {
+      "titulo": "Werkzeug: Utilities",
+      "por_que": "Class 9. Read: “Security Helpers”. It documents generate_password_hash and check_password_hash, which arrive with Flask."
+    },
+    "flask-seguridad": {
+      "titulo": "Flask: Security Considerations",
+      "por_que": "Classes 9 and 14. Read: “Cross-Site Scripting (XSS)”, “Cross-Site Request Forgery (CSRF)” and “Set-Cookie options”. It makes clear what Flask does not solve for you; Web security works on it."
+    },
+    "owasp-autorizacion": {
+      "titulo": "Authorization Cheat Sheet",
+      "por_que": "Class 10. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It is the rule of the class: deny what was not provided for and always ask on the server."
+    },
+    "owasp-rest": {
+      "titulo": "REST Security Cheat Sheet",
+      "por_que": "Class 11. Read: “Validate content types”, “Error handling” and “HTTP Return Code”. It helps write which code each failure returns."
+    },
+    "mdn-fetch-es": {
+      "titulo": "Using the Fetch API (in Spanish)",
+      "por_que": "Class 11. Read: the Spanish edition’s parts on checking that the request succeeded and on sending JSON data. It makes clear that fetch does not fail on a 404 or a 500: you have to look at the response."
+    },
+    "mdn-fetch-en": {
+      "titulo": "Using the Fetch API",
+      "por_que": "Class 11. Read: “Checking response status” and “Setting a body”. It makes clear that fetch does not fail on a 404 or a 500: you have to look at the response."
+    },
+    "python-urllib-request": {
+      "titulo": "urllib.request — Extensible library for opening URLs",
+      "por_que": "Classes 7, 11 and 12. Read: urlopen, with its timeout parameter, and “Request Objects”. It is the client used in the practices and does not need installing."
+    },
+    "flask-errores": {
+      "titulo": "Flask: Handling Application Errors",
+      "por_que": "Classes 11 and 12. Read: “Error Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
+    },
+    "owasp-registros": {
+      "titulo": "Logging Cheat Sheet",
+      "por_que": "Class 12. Read: “Event attributes” and “Data to exclude”. It gives the list of what to record and what not to, such as passwords and tokens."
+    },
+    "mdn-idempotencia": {
+      "titulo": "Idempotency-Key header",
+      "por_que": "Class 12. Read: the whole page. It shows the header the practice uses. It is still experimental and not a standard: the server has to say in its contract how it treats it."
+    },
+    "python-logging-es": {
+      "titulo": "Logging guide (in Spanish)",
+      "por_que": "Class 12. Read: the Spanish edition’s basic tutorial and its part on logging levels. It explains how to write the log with what Python already includes."
+    },
+    "python-logging-en": {
+      "titulo": "Logging guide",
+      "por_que": "Class 12. Read: “Basic Logging Tutorial” and “Logging Levels”. It explains how to write the log with what Python already includes."
+    },
+    "pip-repetible": {
+      "titulo": "pip: Repeatable Installs",
+      "por_que": "Class 13. Read: the whole page. It compares pinning versions, adding hashes and keeping the packages, and says what each step solves."
+    },
+    "pip-hashes": {
+      "titulo": "pip: Secure installs",
+      "por_que": "Class 13. Read: “Hash-checking Mode” and “Additional restrictions”. It explains why, once there is one hash, every package has to carry its own."
+    },
+    "aviso-flask": {
+      "titulo": "GHSA-68rp-wp8r-4726 (CVE-2026-27205), Flask advisory",
+      "por_que": "Class 13. Read: the full advisory. It gives the affected versions and the conditions: you have to use Flask’s session behind a cache that stores those responses."
+    },
+    "aviso-werkzeug": {
+      "titulo": "GHSA-g6x2-hccm-hh4m (CVE-2026-102598), Werkzeug advisory",
+      "por_que": "Class 13. Read: the full advisory. It only affects Windows: it helps to see that the same version may matter on one machine and not on another."
+    },
+    "flask-config": {
+      "titulo": "Flask: Configuration Handling",
+      "por_que": "Classes 7 and 14. Read: MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
+    },
+    "doce-config-es": {
+      "titulo": "The Twelve-Factor App, III. Config (in Spanish)",
+      "por_que": "Class 14. Read: the whole page. It gives a simple test: whether the code could be published right now without revealing any credential."
+    },
+    "doce-config-en": {
+      "titulo": "The Twelve-Factor App, III. Config",
+      "por_que": "Class 14. Read: the whole page. It gives a simple test: whether the code could be published right now without revealing any credential."
+    },
+    "flask-waitress": {
+      "titulo": "Flask: Waitress",
+      "por_que": "Class 14. Read: “Installing”, “Running” and “Binding Externally”. It gives the command to serve the application only on your own machine, on Windows too."
+    },
+    "sqlite-alter": {
+      "titulo": "SQLite: ALTER TABLE",
+      "por_que": "Class 15. Read: “ALTER TABLE ADD COLUMN” and “Making Other Kinds Of Table Schema Changes”. It says which columns can be added to a table with rows and what to do for the other changes."
+    },
+    "sqlite-pragma": {
+      "titulo": "SQLite: PRAGMA",
+      "por_que": "Classes 6 and 15. Read: foreign_keys and user_version. The first is turned on in each connection; the second stores a number SQLite does not use and serves to record the version of the database."
+    },
+    "sqlite-vacuum": {
+      "titulo": "SQLite: VACUUM",
+      "por_que": "Class 15. Read: “VACUUM with an INTO clause”. It explains how to take a copy of a database in use before changing it."
+    },
+    "google-cambios-chicos": {
+      "titulo": "Google Engineering Practices: Small CLs",
+      "por_que": "Classes 3 and 16. Read: “Why Write Small CLs?”, “What is Small?” and “Separate Out Refactorings”. It gives reasons for each change to do a single thing."
+    },
+    "google-revision": {
+      "titulo": "Google Engineering Practices: What to look for in a code review",
+      "por_que": "Classes 8 and 16. Read: “Tests”, “Every Line” and “Context”. It asks whether the tests really fail when the code is broken."
+    }
+  }
+}
