@@ -223,7 +223,7 @@ Y el informe:
 
 > **Ayuda recibida.** Ejemplo: «Pedí una revisión del 3. Descarté la sugerencia de agregar `chmod -R 755` porque también les daba `x` a los archivos. Acepté `--retry-connrefused`, después de leer qué hace en curl(1) y de probar con el puerto cerrado».
 
-Este informe **no alcanza para aprobar**: el plan pide la instalación en una máquina virtual propia. Es honesto sobre lo que falta, y eso es lo que tiene que mostrar hasta que se corra.
+Con este informe el proyecto **todavía no está**: el plan pide la instalación en una máquina virtual propia. Es honesto sobre lo que falta, y eso es lo que tiene que mostrar hasta que se corra.
 
 **El buscador.** Encuentra `192.168.77.5` y no la dirección postal: no hay ningún patrón para ella. Sale con 1 también por `127.0.0.1`, que se queda. En la lectura, lo que suele aparecer es el nombre de un negocio real en un comentario, una ciudad o una fecha que junto con otra dice de quién es.
 

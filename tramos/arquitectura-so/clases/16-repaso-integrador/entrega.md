@@ -24,7 +24,7 @@ Dejá en limpio:
 
 Al lado de cada resultado, poné si lo **ejecutaste**, si fue **con el imitador** o si lo **predijiste**.
 
-Después elegí una: **estoy para pedir el oral** o **todavía no**, y copiá las dos pruebas en las que te apoyás. El proyecto con la revisión de los dos pares y de quien mantiene el camino, la práctica en vivo, el oral y los tres desafíos previstos siguen pendientes: esta clase no los reemplaza. No hay ningún desafío publicado, así que hoy nadie puede aprobar todavía el tramo.
+Después elegí una: **estoy para la evaluación final** o **todavía no**, y copiá las dos pruebas en las que te apoyás. La evaluación final la hacés y la corregís vos, y el proyecto lo validás con el prompt o la lista corta de [`validar-proyecto.md`](https://github.com/pathsto/ciberseguridad/blob/main/tramos/arquitectura-so/evaluacion/validar-proyecto.md). No hay que esperar a nadie. Los desafíos del tramo son para practicar: todavía no hay ninguno publicado, y eso no frena nada.
 
 ## Informe de verificación (5 min)
 

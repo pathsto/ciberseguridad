@@ -1,5 +1,5 @@
 ---
-original: dc2aa18c27e4
+original: 455be35d8be9
 ---
 **Help allowed:** None. Classes, notes and project closed. A blank sheet, a pencil and a clock.
 
@@ -7,17 +7,17 @@ original: dc2aa18c27e4
 
 ## Thirty minutes with a new system (50 min)
 
-It is a rehearsal with a case written for this class. It does not decide whether you pass. Do not open the reference or read the case before starting the clock.
+It is a rehearsal with a case written for this class. It shows you what to practise. Do not open the reference or read the case before starting the clock.
 
 **1. Get the place ready (4 min).** Choose a route:
 
-| | **With someone else** | **On your own** |
+| | **On your own** | **With someone asking, if you like** |
 |---|---|---|
-| Who does what | The other person reads you the case, can repeat it, watches the clock and asks follow-ups. At minute 24 they read you the new fact. You do not look at the page | Before you start, cover the end of the page. You read the case, speak out loud and record yourself, voice only. If you cannot record yourself, note one word for each thing you say |
-| What to answer if you ask for a fact | What is in the case. If it is not there: “Not on record” | Look for it in the case. If it is not there, it is “Not on record” |
-| Follow-up questions | They choose three from the list below. They do not say whether you are doing well or badly | Ask yourself the first three, out loud |
+| Who does what | Before you start, cover the end of the page. You read the case, speak out loud and record yourself, voice only. If you cannot record yourself, note one word for each thing you say | Another person reads you the case, can repeat it, watches the clock and asks follow-ups. At minute 24 they read you the new fact. You do not look at the page |
+| What to answer if you ask for a fact | Look for it in the case. If it is not there, it is “Not on record” | What is in the case. If it is not there: “Not on record” |
+| Follow-up questions | Ask yourself the first three, out loud | They choose three from the list below. They do not say whether you are doing well or badly |
 
-The other person does not need to know about security. Tell them that your recording, if you make one, is just for you. If speaking out loud is not possible for you, do it the way you always communicate (in writing, in sign language or with a text reader), with the same clock and without going back to edit. If you sign, record yourself on video only if you want to, or note one word for each thing you say.
+Both routes are worth the same. If someone joins you, they do not need to know about security: tell them that your recording, if you make one, is just for you. If speaking out loud is not possible for you, do it the way you always communicate (in writing, in sign language or with a text reader), with the same clock and without going back to edit. If you sign, record yourself on video only if you want to, or note one word for each thing you say.
 
 **Follow-up questions:**
 
@@ -48,9 +48,9 @@ The other person does not need to know about security. Tell them that your recor
 
 **3. Compare (16 min).** Write in the result field your three threats, the one you chose with its reason and what changed with the new fact. Add which part went worst. Only then open the reference and fill in the list with **sentences of your own**, listening to the recording or looking at your notes.
 
-**This rehearsal does not replace the oral.** Listening to yourself is good practice. There is nobody to notice what you did not say or to take you somewhere you did not think of. If you did it on your own, note that the stage oral is still pending.
+**What you may miss.** When you listen to yourself it is easy not to notice what you did not say. That is why each box asks for a sentence of yours, and a box without a sentence stays empty.
 
-**To pick up later:** keep the completed list. If you want to rehearse again, wait at least a day and ask someone to tell you about an invented everyday system.
+**To pick up later:** keep the completed list. If you want to rehearse again, wait at least a day and use another system: there are more in the cases of the stage assessment, or ask your assistant for an invented one with the examiner.
 
 ---
 

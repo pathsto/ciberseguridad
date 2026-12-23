@@ -18,7 +18,7 @@ Una observación habla del momento en que se hizo. Si a las 10 los permisos esta
 
 ## Los tres pasos del oral
 
-El oral del tramo pide tres cosas sobre una decisión: explicarla, predecir qué pasa si algo cambia y comprobarlo. Son los mismos pasos de una reparación. Un ejemplo con el servidor de precios de la ferretería, que contesta en `127.0.0.1:8080`:
+El oral es la parte hablada de la evaluación final, y te lo tomás vos. Pide tres cosas sobre una decisión: explicarla, predecir qué pasa si algo cambia y comprobarlo. Son los mismos pasos de una reparación. Un ejemplo con el servidor de precios de la ferretería, que contesta en `127.0.0.1:8080`:
 
 | Paso | Respuesta que no alcanza | Respuesta que alcanza |
 | --- | --- | --- |

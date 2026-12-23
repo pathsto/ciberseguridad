@@ -2,9 +2,9 @@
 
 ## Leer el modelo de otra persona (10 min)
 
-Tu proyecto del tramo es el modelo de amenazas de un sistema cotidiano. Lo van a leer dos pares. Un **par** es alguien que lee con las mismas reglas que vos: no tiene que saber más.
+Tu proyecto del tramo es el modelo de amenazas de un sistema cotidiano. Lo validás vos. Para encontrar lo que falta, conviene leerlo como si fuera de otra persona. Se practica primero con modelos ajenos y después con el propio.
 
-Cada revisión mira una mitad, para que las dos no digan lo mismo:
+Se lee en dos revisiones. Cada una mira una mitad, para no buscar todo a la vez:
 
 | | Qué mira | Preguntas |
 |---|---|---|

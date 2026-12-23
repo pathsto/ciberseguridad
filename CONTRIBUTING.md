@@ -7,7 +7,7 @@ Este repo sigue la [guía general de Paths To](https://github.com/pathsto/.githu
 ## Las guías de este repo
 
 - [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md): la forma de una clase, de dónde sale el material, cómo se traduce, qué controla el validador y la lista de quien revisa.
-- [DESAFIOS.md](DESAFIOS.md): qué es un desafío, cómo se arma, cómo se corrige y el kit de evaluación de cada tramo.
+- [DESAFIOS.md](DESAFIOS.md): qué es un desafío, cómo se arma, cómo se valida y el kit de evaluación de cada tramo.
 - [Idiomas](https://github.com/pathsto/app/blob/main/docs/idiomas.md) y [formato](https://github.com/pathsto/app/blob/main/docs/formato.md), en el repo de la app.
 
 Los tramos con `"desde": "pathsto/base"` en `camino.json` (Pensamiento crítico, Programación, Lógica, Escritura, Probabilidad y Modelos de IA) no están acá: sus clases se proponen en [pathsto/base](https://github.com/pathsto/base).

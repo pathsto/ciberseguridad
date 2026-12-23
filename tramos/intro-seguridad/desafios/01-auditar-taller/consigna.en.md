@@ -1,5 +1,5 @@
 ---
-original: 525a1e3c7235
+original: 1b6f45833815
 ---
 # Audit a workshop's server
 
@@ -60,4 +60,4 @@ Write it for whoever runs the workshop:
 - What is the evidence for each finding, and what does it **not** prove? For example, the extra permission shows that it *could* be read, not that someone read it.
 - What would you do so that an unauthorized change does not happen again without anyone noticing, and how would you check that it works?
 
-It is graded with [rubrica.en.md](rubrica.en.md).
+You validate it yourself with [rubrica.en.md](rubrica.en.md), which has examples and a prompt for your assistant.

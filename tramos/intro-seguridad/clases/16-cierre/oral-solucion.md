@@ -28,7 +28,7 @@ Sirve para cualquier sistema. Marcá una casilla solo si podés copiar al lado *
 - [ ] Dije qué cambia y también qué sigue igual.
 - [ ] Contesté con un dato del caso, o dije que no lo sé y a quién preguntaría.
 
-Las que quedaron vacías dicen qué ensayar. No hay un puntaje que apruebe: lo decide el oral, con otra persona y otro sistema.
+Las que quedaron vacías dicen qué ensayar. No hay un puntaje que apruebe. Cuando con un sistema nuevo no te quede ninguna vacía, el oral está: lo decidís vos, con tus frases a la vista.
 
 ## Qué se podía dibujar
 

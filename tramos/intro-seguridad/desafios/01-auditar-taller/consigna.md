@@ -57,4 +57,4 @@ Escribila para quien atiende el taller:
 - ¿Cuál es la evidencia de cada hallazgo y qué **no** demuestra? Por ejemplo, el permiso de más muestra que se *podía* leer, no que alguien leyó.
 - ¿Qué harías para que un cambio sin autorización no vuelva a pasar sin que nadie lo note, y cómo comprobarías que funciona?
 
-Se corrige con [rubrica.md](rubrica.md).
+La validás vos con [rubrica.md](rubrica.md), que trae ejemplos y un prompt para tu asistente.

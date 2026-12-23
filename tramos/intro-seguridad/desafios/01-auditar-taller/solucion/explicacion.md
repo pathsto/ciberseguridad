@@ -75,4 +75,4 @@ Las trampas de [`trampas/`](../trampas) son atajos que alguien va a intentar. El
 
 ## Lo que las pruebas no ven
 
-Las pruebas comprueban el estado final. No pueden juzgar si la prioridad está bien defendida ni si la evidencia sostiene lo que se afirma: eso lo corrige la parte escrita con la [rúbrica](../rubrica.md).
+Las pruebas comprueban el estado final. No pueden juzgar si la prioridad está bien defendida ni si la evidencia sostiene lo que se afirma: eso va en la parte escrita, que validás vos con la [rúbrica](../rubrica.md).

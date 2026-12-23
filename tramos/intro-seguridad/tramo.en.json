@@ -1,5 +1,5 @@
 {
-  "original": "b196afc5bcb5",
+  "original": "75b37911f16a",
   "titulo": "Introduction to security and threat modeling",
   "saber_antes": [
     "No previous stage is required. For class 1, it helps to be able to read a short case and explain in your own words what concerns you and why, without sharing personal information."
@@ -10,7 +10,7 @@
   ],
   "construir": {
     "que": "A threat model for an everyday system with a diagram, threats grouped by STRIDE category, an attack tree and proposed controls.",
-    "comprobar": "Ask two peers to compare the model with how the system works and with your verification report. If a threat affects no asset in the diagram, check for omissions or unsupported assumptions."
+    "comprobar": "Compare the model with how the system works and with your verification report. Follow one control backwards: tree leaf, threat, diagram arrow and record. If a threat affects no asset in the diagram, check for omissions or unsupported assumptions."
   },
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
@@ -24,8 +24,8 @@
     "Agents as a new attack surface",
     "The law and authorization"
   ],
-  "proyecto": "The complete threat model of an everyday system chosen by the student, with a diagram, threats by STRIDE, an attack tree and proposed controls. It is published with its verification report and reviewed by two peers.",
-  "evaluacion_sin_ia": "30-minute oral exam: a system the student has not seen; they draw its diagram, find three threats and defend which one they would deal with first.",
+  "proyecto": "The complete threat model of an everyday system chosen by the student, with a diagram, threats by STRIDE, an attack tree and proposed controls. It is published with its verification report. You validate it yourself: in tramos/intro-seguridad/evaluacion/validar-proyecto.en.md, in the path’s repository, there is a prompt for your assistant and a checklist to do it without one.",
+  "evaluacion_sin_ia": "Thirty minutes against the clock and without help, out loud or in writing: a system you have not seen. You draw its diagram, find three threats and defend which one you would deal with first. You mark it yourself with the checklist in the stage assessment. If you want follow-up questions, your assistant can ask them with the examiner.",
   "clases": {
     "1": {
       "titulo": "What is protected: confidentiality, integrity, availability and assets",

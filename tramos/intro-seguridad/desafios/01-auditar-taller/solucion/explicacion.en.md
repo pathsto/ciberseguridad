@@ -1,5 +1,5 @@
 ---
-original: 311861afc90b
+original: 5bde4490d509
 ---
 # How to solve «Audit a workshop's server»
 
@@ -78,4 +78,4 @@ The traps in [`trampas/`](../trampas) are shortcuts someone is going to try. The
 
 ## What the tests do not see
 
-The tests check the final state. They cannot judge whether the priority is well defended or whether the evidence supports what is stated: that is graded in the written part with the [rubric](../rubrica.en.md).
+The tests check the final state. They cannot judge whether the priority is well defended or whether the evidence supports what is stated: that goes in the written part, which you validate yourself with the [rubric](../rubrica.en.md).

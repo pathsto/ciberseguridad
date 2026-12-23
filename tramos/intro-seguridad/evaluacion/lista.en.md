@@ -1,13 +1,13 @@
 ---
-original: ab89e245b61a
+original: de80ed815085
 ---
 
 # Checklist for Introduction to Security
 
 This is the stage's rubric, written as boxes you can observe. Use it after answering a [case](casos.md), a practice run with a new case, or the [examiner](examinador.md):
 
-- **On your own:** from what you wrote or recorded.
-- **With another person:** they give you a case you have not seen and tick the boxes while you answer, or afterwards from the recording or the text.
+- **With a case:** from what you wrote or recorded.
+- **With the examiner:** from your own sentences, copied from the chat. You tick the boxes yourself.
 
 **How to tick.**
 
@@ -20,7 +20,7 @@ Style, length and fluency earn nothing.
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
 
-**All eight criteria are essential.** For the stage to count as passed for you, all eight have to be achieved or outstanding in a new case **and** in its variant, on another day. The full rule, with the true or false test and the challenge's tests, is in the [assessment rule](README.md). Criteria 6, 7 and 8 train what the stage's oral exam asks for, and practising them here does not replace it. The layers and the two tests in 8 are added by this kit. There is no grade and no average: a criterion at “not yet” is not offset by another one at outstanding.
+**All eight criteria are essential.** For the stage to count as passed for you, all eight have to be achieved or outstanding in a new case **and** in its variant, on another day. The full rule, with the true or false test, is in the [assessment rule](README.md). Criteria 6, 7 and 8 are those of the stage's final assessment. The layers and the two tests in 8 are added by this kit. There is no grade and no average: a criterion at “not yet” is not offset by another one at outstanding.
 
 ## 1. What is protected · essential
 
@@ -135,7 +135,7 @@ Outstanding:
 | 7. Three threats | 11 · Threat modeling II: STRIDE; 8 · Social engineering and phishing; 9 · Malware and ransomware: how they get in and what they do; 13 · Agents as a new attack surface: indirect prompt injection and the lethal trifecta |
 | 8. Which one first, and with which layers | 12 · Attack trees and how to prioritize; 14 · Defense in depth: prevent, detect, respond and least privilege; 9, to tell recovering data apart from being back at work |
 
-Classes 15 and 16 have no criterion of their own in this checklist: `vf-rev` covers them in the true or false test, and above all the project with its two peers.
+Classes 15 and 16 have no criterion of their own in this checklist: `vf-rev` covers them in the true or false test, and above all the project, which you validate yourself with [this prompt or its short checklist](validar-proyecto.en.md).
 
 ## Where it comes from
 

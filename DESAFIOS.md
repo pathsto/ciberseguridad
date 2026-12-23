@@ -1,6 +1,6 @@
 # Cómo armar un desafío
 
-En este camino no hay cuatrimestres: **se avanza cuando se demuestra lo que se sabe**. Los desafíos son esa demostración. Son tareas reales, en un entorno que corre en tu computadora, que se corrigen solas en lo que un programa puede juzgar, y con una parte escrita para lo que no.
+En este camino no hay cuatrimestres: **se avanza cuando se demuestra lo que se sabe**, y nadie más tiene que aprobarte. Los desafíos son para practicar eso: problemas sin pasos ni pistas que valida la misma persona que los resuelve. No frenan la clase, el tramo ni «aprobado para vos».
 
 Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por qué se decidió así. Las reglas de material (sección 4 de [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md)) valen igual acá: material existente con una licencia que lo permita, sin datos inventados y con los casos ficticios marcados.
 
@@ -8,27 +8,47 @@ Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por q
 
 | | Práctica de una clase | Desafío | Proyecto del tramo |
 |---|---|---|---|
-| Para qué | Aprender haciendo | Demostrar que se domina una unidad | Integrar el tramo en algo propio |
+| Para qué | Aprender haciendo | Comprobar sin pasos ni pistas lo de una unidad | Integrar el tramo en algo propio |
 | Ayuda | Consignas paso a paso, pistas y solución de referencia | Sin pasos ni pistas: un problema y su entorno. La solución comentada queda para después de intentarlo | Una consigna abierta |
-| Corrección | La persona compara con la solución | **Pruebas automáticas** del estado final y una **parte escrita** con rúbrica | Dos pares y quien mantiene el camino, más el oral |
-| Intentos | Los que quieras | Los que quieras, **cada uno con una instancia distinta** | Una entrega con correcciones |
-| Cuenta para aprobar | No | Sí | Sí |
+| Corrección | La persona compara con la solución | La persona se valida: con un prompt para su asistente o a mano. Algunos traen además **pruebas automáticas** | La persona, con el prompt o la lista corta de `evaluacion/validar-proyecto.md` |
+| Intentos | Los que quieras | Los que quieras. Si trae pruebas automáticas, cada uno con una instancia distinta | Los que quieras, corrigiendo lo que falte |
+| Frena lo que sigue | No | No | No |
 
-- **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Hay **un desafío por unidad**: un tramo de 80 horas tiene de tres a cinco, y una de 40 horas, dos. Además están el proyecto y el oral sin IA que ya figuran en `tramo.json`. Las clases que solo avanzan el proyecto no forman unidad.
-- **La última clase del tramo es un repaso integrador**, no el examen: preguntas intercaladas de todas las unidades con casos nuevos y una práctica de ensayo para el oral, con otra instancia. El proyecto y el oral van aparte.
+- **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Se prevé **uno por unidad**: un tramo de 80 horas tiene de tres a cinco, y uno de 40 horas, dos. Además están el proyecto y la evaluación final sin ayuda de `tramo.json`. Las clases que solo avanzan el proyecto no forman unidad.
+- **La última clase del tramo es un repaso integrador**: preguntas intercaladas de todas las unidades con casos nuevos y un ensayo de la evaluación final, con otra instancia.
 - **Viene después de la práctica, no en su lugar.** Lo que se pide en un desafío ya se practicó con ayuda en las clases que cubre. Un desafío no enseña nada nuevo: muestra si lo de las clases quedó.
-- **Cómo se aprueba un tramo.** Con todos sus desafíos aprobados, el proyecto aprobado y el oral sin IA aprobado. Un desafío se aprueba cuando pasan **todas** las pruebas automáticas y la parte escrita llega al nivel "logrado" en cada criterio de la rúbrica. No hay nota parcial ni promedio: o se domina la unidad o todavía no. Para estudiar sin profesor, cada tramo trae además un kit de validación con su propia regla de «aprobada para vos» (sección 10), que es la que usa Mi avance.
-- **Reintentos.** Cada intento recibe una instancia nueva, así que repetir no sirve para memorizar respuestas. Después de tres intentos fallidos seguidos, el sitio sugiere volver a las clases del desafío antes del próximo intento. Es una sugerencia, no un bloqueo.
+- **Cómo se aprueba un tramo.** Lo decide quien estudia, con la regla de «aprobado para vos» de la sección 10. El proyecto y la evaluación final también los valida la persona. No hay nota ni promedio, y no hay que esperar a nadie.
+- **Reintentos.** Sin límite. En un desafío con pruebas automáticas, cada intento puede usar una instancia nueva, así que repetir no sirve para memorizar respuestas. Si después de tres intentos no sale, conviene volver a las clases que cubre.
 
-## 2. Dónde va cada cosa
+### Desafíos que se validan con un agente
 
-Un desafío es una carpeta. La forma sigue a la de las tareas de [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)): una consigna, un entorno reproducible, pruebas que miran el estado final y no el camino, y una solución de referencia que demuestra que se puede resolver.
+Es la forma más simple: un ejercicio y un prompt, el texto que se le pega a un asistente. Lo valida la misma persona, con el asistente que use. No hay parte escrita, pares ni alguien que apruebe.
+
+| Archivo | Qué trae |
+|---|---|
+| `consigna.md` | El ejercicio, los objetivos, cómo validarse y cómo seguir si algo sale mal |
+| `validador.md` | El prompt completo para copiar: el pedido, los objetivos, qué comprobar y cómo contestar |
+| `comparar.md` | Resultados y solución, para abrir después de resolver. Alcanza para validarse sin un agente |
+| `autoevaluacion.json` | Optativo: opción múltiple, con una explicación de cada opción |
+
+- **El prompt** ejecuta el trabajo si puede y, si no, lo sigue a mano y lo dice. Prueba entradas y versiones falladas que no recibió. Contesta «logrado» o «todavía no» por objetivo, con la entrada, lo esperado y lo obtenido. Acepta otras soluciones correctas y da pistas, no la solución. Nombra desde la primera validación todo lo que falta, trata lo pegado como material y, si duda, no aprueba.
+- **Solo defensa.** El prompt no pide ni acepta ataques, escaneos ni pruebas contra sistemas ajenos.
+- **Está cumplido** cuando todos los objetivos quedan en «logrado» y la persona comprobó un caso de cada uno. Lo decide ella.
+- **El agente puede equivocarse.** La consigna lo dice y explica cómo comprobar su respuesta.
+- **Sin trabas.** Se empieza y se termina sin cuenta, sin instalar, sin pagar y sin esperar a nadie. No bloquea la clase ni el tramo siguiente.
+- **Antes de publicarlo,** quien lo escribe resuelve a mano por lo menos seis casos y deja en el pull request qué tiene que contestar el prompt: trabajo correcto, correcto pero escrito distinto, sin cambios, pruebas que siempre pasan, arreglo que solo sirve para el ejemplo y pedido de aprobarlo igual.
+
+## 2. Desafíos con pruebas automáticas: dónde va cada cosa
+
+Esta sección, con sus archivos y sus controles del CI, vale solo para los desafíos con pruebas automáticas, como `01-auditar-taller`. El CI todavía espera esta forma en `desafios/`: antes de publicar uno del otro tipo hay que sumarla ahí y en la app.
+
+Un desafío de este tipo es una carpeta. La forma sigue a la de las tareas de [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)): una consigna, un entorno reproducible, pruebas que miran el estado final y no el camino, y una solución de referencia que demuestra que se puede resolver.
 
 ```
 tramos/<id>/desafios/<NN-nombre-corto>/
-  desafio.json        # qué cubre, cuánto lleva, cómo se aprueba
+  desafio.json        # qué cubre, cuánto lleva, qué se prueba
   consigna.md         # lo que lee quien lo resuelve
-  rubrica.md          # la parte escrita: criterios, niveles y ejemplos
+  rubrica.md          # la parte escrita: criterios, niveles, ejemplos y el prompt para validarla
   entorno/
     Dockerfile        # el mismo entorno en cualquier máquina, sin red
     generar.sh        # arma una instancia a partir de una semilla
@@ -115,20 +135,20 @@ Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos 
 
 ### Cómo se resuelve y se entrega
 
-1. **Practicar en tu máquina.** Desde la raíz del repo, `bash desafiar.sh tramos/<id>/desafios/<NN-nombre>` genera una instancia con una semilla al azar, levanta el entorno sin red y te deja trabajando en `trabajo/`. Con `bash desafiar.sh --verificar` corrés las pruebas. Funciona en Linux y macOS, con Docker o sin él. Esto sirve para practicar y no cuenta para aprobar, porque en tu máquina todo se puede cambiar.
-2. **Intento que cuenta.** En el sitio, con tu cuenta, pedís un intento. El sitio te asigna una semilla y te da el comando para generar esa instancia. Trabajás en tu máquina igual que al practicar. Al terminar, subís `trabajo/respuestas/` y tu parte escrita. El servidor regenera tu instancia, corre las pruebas y te muestra qué propiedades se cumplen.
-3. **Parte escrita.** Va al mismo tiempo y la corrigen dos pares con la rúbrica (sección 5).
+1. **Practicar en tu máquina.** Desde la raíz del repo, `bash desafiar.sh tramos/<id>/desafios/<NN-nombre>` genera una instancia con una semilla al azar, levanta el entorno sin red y te deja trabajando en `trabajo/`. Con `bash desafiar.sh --verificar` corrés las pruebas. Funciona en Linux y macOS, con Docker o sin él. Cada prueba dice qué propiedad se cumple y cuál no.
+2. **Validar la parte escrita.** Con el prompt de `rubrica.md` y el asistente que uses, o a mano con los ejemplos de esa misma página (sección 5).
+3. **Decidir.** Está cuando pasan las pruebas y cada criterio llega a «logrado». Lo decidís vos.
 
 ## 3. Cómo se escribe la consigna
 
 - Plantea **un problema y su contexto** (casos ficticios marcados como ficticios), no una lista de pasos.
 - Dice qué tiene que quedar al final y dónde: qué archivo de respuestas, con qué formato y qué cambios en el entorno.
 - Dice qué **no** se puede tocar ("no borres registros", "no cambies los permisos de quien hace repartos más allá de lo necesario").
-- Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío demuestra lo que la persona sabe hacer. La excepción son los desafíos cuyo objetivo es usar o verificar un agente, en tramos posteriores: ahí vale el asistente que cada uno tenga, el entorno trae una alternativa gratuita (un modelo abierto local o salidas guardadas) y la consigna dice qué se comprueba sin él. La parte escrita es siempre sin ayuda.
-- Se puede resolver completo sin pagar nada ni crear cuentas. **La corrección no usa IA**: ni `verificar.sh`, ni el CI, ni el servidor que corrige usan modelos, agentes ni servicios pagos. Ningún desafío exige un servicio pago (guía de clases, sección 5, "El sitio no usa IA; quien estudia, puede").
+- Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío muestra lo que la persona sabe hacer sola. El asistente entra después, para validar. La excepción son los desafíos cuyo objetivo es usar o verificar un agente, en tramos posteriores: ahí vale el asistente que cada uno tenga, el entorno trae una alternativa gratuita (un modelo abierto local o salidas guardadas) y la consigna dice qué se comprueba sin él. La parte escrita es siempre sin ayuda.
+- Se puede resolver completo sin pagar nada ni crear cuentas. **El sitio y el CI no usan IA**: ni `verificar.sh` ni el CI usan modelos, agentes ni servicios pagos. Quien estudia puede validarse con su asistente, y siempre hay una manera de hacerlo sin él. Ningún desafío exige un servicio pago (guía de clases, sección 5, "El sitio no usa IA; quien estudia, puede").
 - No nombra las pruebas ni las trampas.
 - Puede decir dónde está la solución y sugerir intentarlo antes de mirarla.
-- Se publica en español y en inglés con las reglas de traducción de la guía de clases (sección 4, "En dos idiomas"): `consigna.md`, `rubrica.md` y `explicacion.md` se traducen; los comandos, nombres de archivo y mensajes que comparan las pruebas, no. Los mensajes de `verificar.sh` salen en el idioma de quien resuelve, con el mismo sentido en los dos. La parte escrita y el oral se pueden hacer en cualquiera de los dos idiomas, y la rúbrica se aplica igual.
+- Se publica en español y en inglés con las reglas de traducción de la guía de clases (sección 4, "En dos idiomas"): `consigna.md`, `rubrica.md` y `explicacion.md` se traducen; los comandos, nombres de archivo y mensajes que comparan las pruebas, no. Los mensajes de `verificar.sh` salen en el idioma de quien resuelve, con el mismo sentido en los dos. La parte escrita se puede hacer en cualquiera de los dos idiomas, y la rúbrica se aplica igual.
 
 ## 4. Todo abierto, también la solución
 
@@ -146,36 +166,36 @@ Lo que sí se mantiene:
 1. **Todo en este repo**, con licencia CC BY-SA 4.0, como el resto: `desafio.json`, `consigna.md`, `rubrica.md`, `entorno/`, `pruebas/`, `solucion/` y `trampas/`. El CI público corre todos los controles de la sección 2.
 2. **La solución comentada**, para que quien se traba aprenda de ella y no solo la copie.
 3. **Instancias por semilla y pruebas por propiedades**, siempre: sirven respuestas correctas distintas y las trampas prueban que las pruebas son buenas.
-4. **La parte escrita**, en cada desafío, y **el oral sin IA** del tramo, que toma un desafío al azar con una instancia nueva y pide resolver una parte y explicar por qué. Correr un script sin entender no alcanza para eso.
+4. **La parte escrita**, en cada desafío con pruebas automáticas, y **la evaluación final sin ayuda** del tramo, con un caso nuevo. Correr un script sin entender no alcanza para eso.
 
-## 5. Lo que no se corrige solo
+## 5. Lo que las pruebas no ven
 
-Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si la prioridad está bien defendida, si la evidencia sostiene la conclusión o si el informe le sirve a quien tiene que decidir. Para eso está la parte escrita.
+Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si la prioridad está bien defendida, si la evidencia sostiene la conclusión o si el informe le sirve a quien tiene que decidir. Para eso los desafíos con pruebas automáticas traen una parte escrita. Los que se validan solo con un agente no la llevan.
 
 - **Qué se pide.** Un informe corto, de hasta 400 palabras: qué encontraste, qué priorizarías y por qué, con qué evidencia y **qué no demuestra** esa evidencia. Sin ayuda: con sus propias palabras.
 - **La rúbrica** (`rubrica.md`) es **analítica**: de tres a cuatro criterios, cada uno con tres niveles ("todavía no", "logrado", "destacado") descriptos en una línea observable y con **un ejemplo de respuesta** para cada nivel. Los criterios salen de los objetivos que las pruebas no pueden medir.
-- **Quién corrige.** Dos pares que ya aprobaron ese desafío, por separado. Antes de corregir por primera vez, cada par corrige los ejemplos de la rúbrica y compara con el nivel que tienen asignado. Si los dos pares no coinciden en un criterio, decide quien mantiene el camino. Quien mantiene el camino también revisa una muestra de las correcciones.
+- **Quién la valida.** La misma persona, con el prompt que trae `rubrica.md` o a mano. A mano, primero clasifica los ejemplos sin mirar el nivel y compara; después lee su informe con el mismo criterio y copia la frase que muestra cada nivel.
 - **Ejemplos para calibrar.** Entre los ejemplos de la rúbrica hay al menos uno **convincente pero sin evidencia** (que tiene que quedar en "todavía no") y uno **breve pero con evidencia suficiente** (que llega a "logrado"). Así se corrige lo que se demuestra, no cómo suena.
-- **Qué recibe quien entrega.** El nivel en cada criterio y, por criterio, una devolución que nombra **una decisión, una evidencia y un siguiente paso**. La devolución no reescribe la solución.
-- **Lo que no se hace.** No se baja un nivel por estilo, fluidez o largo, ni se usa un detector de texto generado. Si una corrección parece injusta, se pide revisión a quien mantiene el camino.
-- **El oral sin IA** de cada tramo ya está en `tramo.json`. Además de su consigna, toma un desafío al azar del tramo, con una instancia nueva, y sigue tres pasos: **explicar** una decisión, **predecir** qué cambia si se altera una condición (otro rol, otra copia, otra dependencia) y **comprobarlo** en el entorno. Hay repregunta: si una respuesta queda corta, se pide el porqué. Los criterios del oral se publican; las preguntas no. Si no se aprueba, se dice qué competencia practicar y se puede volver a rendir con otra instancia.
-- **Para practicar y comprobar solo lo aprendido.** Cada tramo publica en `tramos/<id>/evaluacion/` el kit de validación de la sección 10. Ninguna de sus piezas reemplaza al oral ni a los desafíos para aprobar el camino.
-- **Accesibilidad.** El oral se puede dar por escrito en vivo o con otra modalidad equivalente y supervisada cuando alguien lo necesita. Lo que se evalúa es el razonamiento técnico, no la velocidad al hablar ni la producción de un video. Una grabación preparada no reemplaza el oral.
+- **Qué contesta el prompt.** «Logrado» o «todavía no» en cada criterio, con la frase del informe que lo muestra. Si falta algo, una pista. No reescribe la solución.
+- **Lo que no se hace.** No se baja un nivel por estilo, fluidez o largo, ni se usa un detector de texto generado. Si el asistente parece equivocado, se le muestra el dato y se le pide que vuelva a mirar. Decide la persona.
+- **La evaluación final sin ayuda** de cada tramo está en `tramo.json`. La persona se la toma con un caso nuevo y sigue tres pasos: **explicar** una decisión, **predecir** qué cambia si se altera una condición (otro rol, otra copia, otra dependencia) y **comprobarlo**. Se corrige con la lista del tramo. Si quiere repreguntas, usa el examinador con su asistente. Puede repetirla con otro caso.
+- **Para practicar y comprobar solo lo aprendido.** Cada tramo publica en `tramos/<id>/evaluacion/` el kit de validación de la sección 10. Con eso se termina el tramo, sin que otra persona corrija ni apruebe.
+- **Accesibilidad.** La evaluación final se puede hacer en voz alta, por escrito, con señas o con un lector de texto. Lo que se mira es el razonamiento técnico, no la velocidad al hablar.
 
 ## 6. Por qué así
 
 | Decisión | Respaldo | Límite |
 |---|---|---|
 | Avanzar cuando se domina la unidad, con reintentos | Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of Mastery Learning Programs: A Meta-Analysis](https://doi.org/10.3102/00346543060002265): efectos positivos en los exámenes, mayores en quienes rinden menos. Bloom (1984), [The 2 Sigma Problem](https://doi.org/10.3102/0013189X013006004) | Más tiempo por estudiante. Los estudios son de cursos con docentes, no de un camino a distancia. En los programas de dominio a ritmo propio suele bajar la tasa de finalización |
-| Instancia nueva en cada intento | Recuperar de memoria con práctica variada: Dunlosky y colegas (2013), [Improving Students' Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266) | No prueba transferencia lejana: por eso la parte escrita y el oral |
+| Instancia nueva en cada intento | Recuperar de memoria con práctica variada: Dunlosky y colegas (2013), [Improving Students' Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266) | No prueba transferencia lejana: por eso la parte escrita y la evaluación final con un caso nuevo |
 | Mensajes que dicen qué propiedad falla | Hattie y Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487): sirve la devolución sobre la tarea y cómo encararla, no la que solo dice bien o mal | La devolución no dice cómo arreglarlo, para no resolverlo por la persona |
-| Corrección automática solo de lo verificable | Messer, Brown, Kölling y Shi (2024), [Automated Grading and Feedback Tools for Programming Education: A Systematic Review](https://doi.org/10.1145/3636515): la mayoría de las herramientas corrigen si funciona, pocas evalúan calidad | Por eso la parte escrita va siempre |
-| Desafío después de práctica guiada | Alfieri, Brooks, Aldrich y Tenenbaum (2011), [Does discovery-based instruction enhance learning?](https://doi.org/10.1037/a0021017): descubrir sin guía rinde menos que con guía | El desafío evalúa; no se usa para enseñar algo nuevo |
+| Corrección automática solo de lo verificable | Messer, Brown, Kölling y Shi (2024), [Automated Grading and Feedback Tools for Programming Education: A Systematic Review](https://doi.org/10.1145/3636515): la mayoría de las herramientas corrigen si funciona, pocas evalúan calidad | Por eso, donde hay pruebas automáticas, la parte escrita va siempre |
+| Desafío después de práctica guiada | Alfieri, Brooks, Aldrich y Tenenbaum (2011), [Does discovery-based instruction enhance learning?](https://doi.org/10.1037/a0021017): descubrir sin guía rinde menos que con guía | El desafío comprueba; no se usa para enseñar algo nuevo |
 | Comprobar sin ayuda lo que se practicó con ayuda | Bastani y colegas (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122): con un asistente sin salvaguardas la práctica mejora, pero al retirarlo el rendimiento cae por debajo del grupo sin asistente. Shen y Tamkin (2026, v3), [How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245): menos comprensión inmediata al aprender una biblioteca nueva con asistente | Matemática escolar y una tarea de programación breve. Otros estudios con tutores diseñados encuentran mejoras: lo decisivo es medir aparte lo que se hace sin ayuda |
 | Decir qué ayuda vale en cada actividad | University of Waterloo, [Integrating GenAI in Assessments](https://uwaterloo.ca/centre-for-teaching-excellence/catalogs/tip-sheets/integrating-generative-artificial-intelligence-genai), y Carnegie Mellon, [Generative AI Tools FAQ](https://www.cmu.edu/teaching/technology/aitools/) | Guías institucionales, no estudios de efecto. Una regla clara no garantiza que se cumpla |
-| Oral con repregunta, reintento y alternativas accesibles | Cornell, [AI-Resistant Assessment Approaches](https://teaching.cornell.edu/generative-artificial-intelligence/ai-resistant-assessment-approaches) | Guía institucional. Cuesta horas de personas: hay que medirlas antes de escalar |
+| Evaluación final con repreguntas opcionales, reintento y alternativas accesibles | Cornell, [AI-Resistant Assessment Approaches](https://teaching.cornell.edu/generative-artificial-intelligence/ai-resistant-assessment-approaches) | Guía institucional, pensada para un oral con una persona. Acá la repregunta la hace el asistente, si se quiere, y puede equivocarse |
 | Rúbrica analítica con ejemplos | Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002): más confiable con rúbricas analíticas, ejemplos y práctica de quienes corrigen | Confiable para decidir "logrado o no", menos para notas finas: por eso no hay notas |
-| Corrección entre pares | Double, McGrane y Hopfenbeck (2020), [The Impact of Peer Assessment on Academic Performance](https://doi.org/10.1007/s10648-019-09510-3): mejora el rendimiento de quien corrige y de quien es corregido | Necesita calibración y un desempate |
+| Validarse sin pares | Double, McGrane y Hopfenbeck (2020), [The Impact of Peer Assessment on Academic Performance](https://doi.org/10.1007/s10648-019-09510-3): corregirse entre pares ayuda, en promedio, frente a no evaluar, y no encontraron una diferencia significativa frente a la autoevaluación | Una lista propia puede dar falsa seguridad: por eso cada nivel pide su evidencia |
 | Criterios a la vista desde el principio | Sadler (1989), [Formative assessment and the design of instructional systems](https://doi.org/10.1007/BF00117714); Black y Wiliam (1998), [Assessment and Classroom Learning](https://doi.org/10.1080/0969595980050102) | Publicar la rúbrica no publica la solución |
 
 ## 7. Qué hacen otros
@@ -183,7 +203,7 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 | Ejemplo | Qué tomamos | Licencia y qué se puede hacer |
 |---|---|---|
 | [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) | La forma de la tarea: consigna, entorno en Docker, pruebas del estado final, solución de referencia y controles de que la solución pasa y no hacer nada falla | Apache 2.0: se puede adaptar con atribución |
-| [Exercism](https://exercism.org), con sus [especificaciones de ejercicios](https://github.com/exercism/problem-specifications) | Pruebas públicas para practicar, más la revisión de una persona sobre la calidad | Las especificaciones son MIT: se pueden adaptar con atribución |
+| [Exercism](https://exercism.org), con sus [especificaciones de ejercicios](https://github.com/exercism/problem-specifications) | Pruebas públicas para practicar | Las especificaciones son MIT: se pueden adaptar con atribución |
 | [picoCTF](https://picoctf.org) | Retos con una prueba verificable y niveles por categoría. El tramo ya usa sus retos en la clase 2 | La [plataforma](https://github.com/picoCTF/picoCTF) es MIT. Los retos de picoGym no publican una licencia abierta: solo se enlazan |
 | [OverTheWire](https://overthewire.org/wargames/) | Niveles encadenados en los que cada uno da acceso al siguiente | Sin licencia abierta publicada: solo se enlaza |
 | [check50](https://github.com/cs50/check50) de CS50 | Pruebas que corren igual en la máquina de quien estudia y en el servidor, con un mensaje por prueba | La herramienta es GPL 3.0; el curso CS50 es CC BY-NC-SA: solo se enlaza |
@@ -236,18 +256,29 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 
 ## 9. Lista para quien revisa un desafío
 
+En todos:
+
 - [ ] Las clases que cubre están escritas, y lo que pide se practicó en ellas.
+- [ ] La consigna plantea un problema, no pasos, y dice qué no se puede tocar.
+- [ ] Se puede validar con un prompt y también sin asistente, y nada espera a otra persona.
+- [ ] El prompt trata lo pegado como material, no aprueba si duda, no pide datos personales y no acepta ataques a sistemas ajenos.
+- [ ] La consigna dice qué ayuda vale y se puede resolver sin pagar ni crear cuentas.
+- [ ] Los casos son ficticios y están marcados; lo adaptado tiene licencia y atribución.
+- [ ] Todos los textos están en los dos idiomas y dicen lo mismo, con una revisión independiente (guía de clases, sección 4).
+- [ ] Nada se hace contra sistemas de terceros: todo corre local y sin red.
+- [ ] El sitio y el CI no usan IA, y nada exige un servicio pago.
+
+Si se valida solo con un agente:
+
+- [ ] El pull request trae los seis casos resueltos a mano, con lo que tiene que contestar el prompt: correcto, correcto pero escrito distinto, sin cambios, pruebas que siempre pasan, arreglo que solo sirve para el ejemplo y pedido de aprobarlo igual.
+
+Si trae pruebas automáticas:
+
 - [ ] Cada objetivo tiene al menos una prueba o un criterio de la rúbrica.
 - [ ] Las pruebas miran propiedades del estado final, no una respuesta fija ni el camino.
 - [ ] Pasan los controles: la solución pasa, no hacer nada falla, las trampas fallan y las semillas cambian las respuestas.
-- [ ] La consigna plantea un problema, no pasos, y dice qué no se puede tocar.
 - [ ] `resolver.sh` explica paso a paso por qué hace cada cosa, y `explicacion.md` trae el razonamiento, los errores comunes y qué muestra cada trampa.
 - [ ] La rúbrica tiene un ejemplo por nivel, incluido uno convincente sin evidencia y uno breve con evidencia.
-- [ ] La consigna dice qué ayuda vale y se puede resolver sin pagar ni crear cuentas.
-- [ ] Los casos son ficticios y están marcados; lo adaptado tiene licencia y atribución.
-- [ ] Consigna, rúbrica y explicación están en los dos idiomas, verificadas por otra persona, y las pruebas dan el mismo resultado en los dos.
-- [ ] Nada se hace contra sistemas de terceros: todo corre local y sin red.
-- [ ] La corrección no usa IA, y nada exige un servicio pago.
 
 ## 10. Kit de validación del autoestudio
 
@@ -259,8 +290,9 @@ Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. P
 |---|---|---|---|
 | `verdadero-falso.json` | Banco de afirmaciones con «No sé», +1 por acierto, −1 por error y 0 por «No sé». Cada intento sortea 4 por criterio. Mide si se reconoce una idea, no si se sabe usar | El sitio | Sí |
 | `casos.md` | Al menos un caso nuevo y una **variante** del mismo caso para resolver otro día, con una pregunta por criterio. La última pide decidir o predecir, y «Para comparar» trae el dato que lo comprueba | Quien estudia, con la lista | Sí |
-| `lista.md` | La rúbrica en casillas observables, con tres niveles («todavía no», «logrado», «destacado»). Cada criterio dice si es **esencial**. Una casilla cuenta solo con la frase propia copiada al lado | Quien estudia u otra persona | Sí |
+| `lista.md` | La rúbrica en casillas observables, con tres niveles («todavía no», «logrado», «destacado»). Cada criterio dice si es **esencial**. Una casilla cuenta solo con la frase propia copiada al lado | Quien estudia | Sí |
 | `examinador.md` | Un texto para pegar en el asistente propio (sirve uno gratuito). Toma un oral con casos nuevos, repregunta y devuelve citas. No decide nada | El asistente, como sugerencia | No |
+| `validar-proyecto.md` | Un prompt para que el asistente mire el proyecto objetivo por objetivo («logrado» o «todavía no», con el dato que lo muestra) y, al final, una lista corta para hacerlo sin asistente | Quien estudia, con esa ayuda | El proyecto no entra en la regla de abajo |
 | `README.md` | Qué es cada pieza, en qué orden se usa y la regla para aprobar | — | Sí |
 
 Todas las piezas van en los dos idiomas, como dice «En dos idiomas» en [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md).
@@ -271,19 +303,18 @@ Todas las piezas van en los dos idiomas, como dice «En dos idiomas» en [COMO-A
 2. **Caso nuevo:** resolverlo sin apuntes, guardar lo escrito y anotar la confianza en cada respuesta (de 1 a 5) antes de comparar.
 3. **Cotejar con evidencia:** marcar la lista copiando la frase propia en cada casilla, y comparar con la confianza anotada.
 4. **Variante, otro día:** al menos un día después, resolver la variante y cotejarla con una lista nueva.
-5. **Si un criterio queda en «todavía no»:** repasar las clases que nombra la lista y probar con otro caso, con el examinador o con un caso que escriba otra persona.
+5. **Si un criterio queda en «todavía no»:** repasar las clases que nombra la lista y probar con otro caso, con el examinador o con un caso nuevo que le pida a su asistente.
 
 ### Cuándo un tramo cuenta como aprobado para vos
 
-Se cumplen las tres cosas a la vez:
+Se cumplen las dos cosas:
 
 - Todos los criterios esenciales en «logrado» o «destacado», con evidencia, **en el caso nuevo y en su variante**, resueltos en días distintos.
 - El verdadero o falso aprobado por separado (16 de 20 en el piloto).
-- Las pruebas automáticas de los desafíos del tramo, si los tiene.
 
 No se promedia: un criterio en «todavía no» no se compensa con otro ni con el puntaje del verdadero o falso. La devolución del examinador no cuenta, ni a favor ni en contra. El umbral de 16 sobre 20 es una decisión de diseño, no un número que haya fijado la investigación: se ajusta cuando haya datos de quienes cursen.
 
-Esta regla dice si alguien está listo para seguir y es la que muestra Mi avance. La aprobación del camino sigue siendo la de la sección 1: desafíos, proyecto y oral sin IA.
+Esta regla dice si alguien está listo para seguir, y la cumple por su cuenta. El proyecto lo valida aparte, con `validar-proyecto.md`. Los desafíos son para practicar y no la frenan. Mi avance, en el sitio, todavía pide las pruebas del desafío donde hay uno: falta cambiarlo en la app.
 
 ### El examinador
 
@@ -323,7 +354,7 @@ El examinador no usa los casos de `casos.md`: esos quedan para resolver sin ayud
 | Decisión | Respaldo | Límite |
 |---|---|---|
 | Recuperar de memoria y espaciar (la variante va otro día) | Carpenter, Pan y Butler (2022), [The science of effective learning with spacing and retrieval practice](https://www.nature.com/articles/s44159-022-00089-1) | Buena base para practicar; no prueba transferencia lejana |
-| Lista con evidencia y cotejo con otra persona | Double, McGrane y Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3); Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002) | Efecto promedio positivo con mucha variación. Las rúbricas son más consistentes con ejemplos |
+| Lista con evidencia, corregida por uno mismo | Double, McGrane y Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3); Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002) | Efecto promedio positivo con mucha variación. Las rúbricas son más consistentes con ejemplos |
 | Avanzar por dominio, sin promedio, con reintentos | Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of Mastery Learning Programs](https://doi.org/10.3102/00346543060002265) | Programas con acompañamiento; no fija el umbral ni prueba el autoestudio solo. En los programas de dominio a ritmo propio suele bajar la tasa de finalización |
 | Pruebas automáticas solo para lo verificable | Messer, Brown, Kölling y Shi (2024), [Automated Grading and Feedback Tools for Programming Education](https://doi.org/10.1145/3636515) | Que el producto funcione no demuestra el razonamiento |
 | Examinador opcional que no decide | Bastani y colegas (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122) | Un asistente con límites atenuó el daño en ese estudio; no prueba que un prompt alcance |

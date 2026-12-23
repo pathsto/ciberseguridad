@@ -4,26 +4,11 @@
 
 ## Del otro lado de la mesa (60 min)
 
-Ahora el modelo es tuyo y las observaciones son de otras personas. Elegí una vía. Las dos llevan más o menos lo mismo, sin contar la espera.
+Ahora te toca estar del lado de quien escribió el modelo. Primero contestás ocho observaciones sobre El Banco Largo. Después te revisás a vos. Todo lo que necesitás está en esta página.
 
-| | **Vía con pares** | **Vía sin pares** |
-|---|---|---|
-| Qué necesitás | Tu borrador y dos personas que lo lean, mejor si traen el suyo | Esta página |
-| Qué hacés | Revisás la mitad de cada proyecto y contestás lo que recibís | Contestás las devoluciones de El Banco Largo y te revisás a vos |
+### 1. Contestá como autor (40 min)
 
-**Un borrador alcanza.** Tiene que tener un sistema elegido, un diagrama, algunas amenazas, el árbol empezado, algún control y qué falta saber. La entrega final es otra clase. Si todavía no tenés borrador, usá la vía sin pares.
-
-### Vía con pares
-
-1. **Acuerden antes de mandar nada (5 min).** Cada borrador va sin nombres, teléfonos, direcciones, contraseñas ni capturas. Decidan quién hace la Revisión 1 y quién la 2 de cada proyecto.
-2. **Revisá (35 min).** Una mitad de cada proyecto ajeno, unos 17 minutos cada una. Máximo cinco observaciones, las que más cambian una decisión, y una cosa que esté bien. Solo leés: no pruebes nada.
-3. **Contestá (20 min).** Completá la tabla de respuestas de más abajo con lo que recibiste.
-
-Si no tienen borrador propio, ellas leen el tuyo y vos hacés la parte 1 de la otra vía. Si una de las dos no llega, hacé vos la mitad que falta, otro día, y anotá que esa revisión fue tuya y que te falta un par: la tuya no lo reemplaza. Si las dos fallan, pasá a la otra vía.
-
-### Vía sin pares
-
-**1. Contestá como autor (40 min).** **Caso ficticio.** Nahir corrigió las siete fallas y mandó la segunda versión a dos personas. Te pide que contestes en su lugar. La segunda versión dice:
+**Caso ficticio.** Nahir corrigió las siete fallas y mandó la segunda versión a dos personas. Te pide que contestes en su lugar. La segunda versión dice:
 
 > **Diagrama:** se agregó E3, empresa de mensajes; F11, P2 → E3, con teléfono y herramienta; y un límite entre las dos.
 > **Fila 2:** en parte (B6). **Fila 3:** se sacó (B4). **Fila 4:** en parte (B7).
@@ -55,10 +40,12 @@ Antes de contestar, anotá cuántas esperás aceptar. Después completá la tabl
 
 Hay dos pares que no coinciden. Encontralos y aplicá los cuatro pasos de la lectura: ¿lo decide una constancia o las dos se sostienen?
 
-**2. Revisate vos (20 min).** Tomá tu borrador. Si no tenés, usá tu trabajo de La Hornalla (clases 10 a 12). Si tampoco lo guardaste, usá la segunda versión de Nahir: todavía le quedan cosas para mejorar que las ocho observaciones no nombran. Hacé una sola de las dos revisiones, la que más te cueste, y escribí tres observaciones con sus cuatro partes. Si podés, dejá pasar un día entre escribirlo y revisarlo.
+### 2. Revisate vos (20 min)
 
-**Lo que esta vía no reemplaza.** Aprendés a revisar y a contestar, pero nadie más leyó tu modelo. El proyecto del tramo pide dos pares: anotá en tu informe que ese paso está pendiente. Puede leerlo alguien que no estudie seguridad, si sabe cómo funciona el sistema.
+Tomá tu borrador del proyecto. Alcanza con un sistema elegido, un diagrama, algunas amenazas, el árbol empezado, algún control y qué falta saber: la entrega final es otra clase. Si no tenés, usá tu trabajo de La Hornalla (clases 10 a 12). Si tampoco lo guardaste, usá la segunda versión de Nahir: todavía le quedan cosas para mejorar que las ocho observaciones no nombran. Hacé una sola de las dos revisiones, la que más te cueste, y escribí tres observaciones con sus cuatro partes. Si podés, dejá pasar un día entre escribirlo y revisarlo.
+
+**Lo que esta práctica no muestra.** Comparás las partes del modelo entre sí. Si el sistema existe, eso no prueba que el dibujo coincida con cómo funciona: anotalo en tu informe. Cuando termines el proyecto, lo validás con el prompt o con la lista corta de la [evaluación del tramo](https://github.com/pathsto/ciberseguridad/blob/main/tramos/intro-seguridad/evaluacion/validar-proyecto.md).
 
 ### Tabla de respuestas
 
-Escribí en el campo de resultado qué vía hiciste, tus respuestas con su razón, y qué decidiste donde no coincidían. No pegues el proyecto de otra persona. Recién entonces abrí la referencia.
+Escribí en el campo de resultado tus respuestas con su razón, qué decidiste donde no coincidían y las tres observaciones sobre el modelo que revisaste. No pegues datos de nadie. Recién entonces abrí la referencia.

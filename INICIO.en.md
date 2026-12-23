@@ -1,5 +1,5 @@
 ---
-original: c1f840c67c0d
+original: 69dfe661f0ec
 ---
 # Cybersecurity for a world of agents
 
@@ -13,7 +13,7 @@ The title above is not shown (the page already has it). Each "##" is a section.
 
 This path trains someone who defends, attacks with permission and investigates systems where AI agents already work, and who verifies what those agents do instead of believing them.
 
-It has 27 stages and a final project, with no semesters: you move forward when you show what you know. It is open and free, and it is under construction: the complete plan is already there, and stages and classes are being added little by little.
+It has 27 stages and a final project, with no semesters: you move forward when you show what you know. You validate your own work, with your assistant or with a checklist, without waiting for anyone to approve it. It is open and free, and it is under construction: the complete plan is already there, and stages and classes are being added little by little.
 
 ## Path rules
 

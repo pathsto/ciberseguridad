@@ -1,5 +1,5 @@
 ---
-original: 6551de20bdce
+original: 3eda7452b19d
 ---
 **Help allowed:** Documentation. You can use your earlier work and the readings from classes 10 to 15. If you work with the prepared system, do not open the reference until you finish.
 
@@ -19,7 +19,7 @@ The stage project is the threat model of an everyday system: diagram, threats wi
 
 A system of the right size has between six and ten pieces. If yours is bigger, choose one part and say what you leave out. **Do not test anything on someone else's system**, nor on your own if it may affect other people. For the model, asking and looking at what you already use is enough.
 
-**The prepared system is for practice and does not count as an approved project,** because its reference is published. If you do not have a system of your own, choose another one later for the project: a fictional one you make up, or a disposable one you set up for practice.
+**The prepared system is for practice and does not count as your project,** because its reference is published. If you do not have a system of your own, choose another one later for the project: a fictional one you make up, or a disposable one you set up for practice.
 
 If you have already finished the first three parts of your project, check them with the tables in the references and go on to the report.
 

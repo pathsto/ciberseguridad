@@ -4,17 +4,17 @@
 
 ## Treinta minutos con un sistema nuevo (50 min)
 
-Es un ensayo con un caso escrito para esta clase. No decide si aprobás. No abras la referencia ni leas el caso antes de poner el reloj.
+Es un ensayo con un caso escrito para esta clase. Te muestra qué practicar. No abras la referencia ni leas el caso antes de poner el reloj.
 
 **1. Prepará el lugar (4 min).** Elegí una vía:
 
-| | **Con otra persona** | **Sin nadie** |
+| | **Por tu cuenta** | **Con alguien que pregunte, si querés** |
 |---|---|---|
-| Quién hace qué | La otra persona te lee el caso, puede repetirlo, mira el reloj y repregunta. En el minuto 24 te lee el dato nuevo. Vos no mirás la página | Antes de empezar, tapá el final de la página. Leés el caso, hablás en voz alta y te grabás, solo la voz. Si no podés grabarte, anotá una palabra por cada cosa que decís |
-| Qué contesta si preguntás un dato | Lo que está en el caso. Si no está: «No consta» | Buscalo en el caso. Si no está, es «No consta» |
-| Repreguntas | Elige tres de la lista de abajo. No dice si vas bien o mal | Hacete las tres primeras, en voz alta |
+| Quién hace qué | Antes de empezar, tapá el final de la página. Leés el caso, hablás en voz alta y te grabás, solo la voz. Si no podés grabarte, anotá una palabra por cada cosa que decís | Otra persona te lee el caso, puede repetirlo, mira el reloj y repregunta. En el minuto 24 te lee el dato nuevo. Vos no mirás la página |
+| Qué contesta si preguntás un dato | Buscalo en el caso. Si no está, es «No consta» | Lo que está en el caso. Si no está: «No consta» |
+| Repreguntas | Hacete las tres primeras, en voz alta | Elige tres de la lista de abajo. No dice si vas bien o mal |
 
-La otra persona no necesita saber de seguridad. Decile que tu grabación, si la hacés, es solo para vos. Si hablar en voz alta no es posible para vos, hacelo como te comunicás siempre (por escrito, con señas o con un lector de texto), con el mismo reloj y sin volver atrás a corregir. Si usás señas, grabate en video solo si querés, o anotá una palabra por cada cosa que decís.
+Las dos vías valen lo mismo. Si te acompaña alguien, no necesita saber de seguridad: decile que tu grabación, si la hacés, es solo para vos. Si hablar en voz alta no es posible para vos, hacelo como te comunicás siempre (por escrito, con señas o con un lector de texto), con el mismo reloj y sin volver atrás a corregir. Si usás señas, grabate en video solo si querés, o anotá una palabra por cada cosa que decís.
 
 **Repreguntas:**
 
@@ -45,9 +45,9 @@ La otra persona no necesita saber de seguridad. Decile que tu grabación, si la 
 
 **3. Compará (16 min).** Escribí en el campo de resultado tus tres amenazas, la que elegiste con su razón y qué cambió con el dato nuevo. Agregá qué parte te salió peor. Recién entonces abrí la referencia y completá la lista con **frases tuyas**, escuchando la grabación o mirando tus notas.
 
-**Este ensayo no reemplaza al oral.** Escucharte sirve para practicar. No hay quien note lo que no dijiste ni quien te lleve a un lugar que no pensaste. Si lo hiciste sin nadie, anotá que el oral del tramo queda pendiente.
+**Lo que se te puede escapar.** Al escucharte es fácil no notar lo que no dijiste. Por eso cada casilla pide una frase tuya, y una casilla sin frase queda vacía.
 
-**Para retomar:** guardá la lista completa. Si querés ensayar otra vez, esperá al menos un día y pedile a alguien que te cuente un sistema cotidiano inventado.
+**Para retomar:** guardá la lista completa. Si querés ensayar otra vez, esperá al menos un día y usá otro sistema: hay más en los casos de la evaluación del tramo, o pedile uno inventado a tu asistente con el examinador.
 
 ---
 
