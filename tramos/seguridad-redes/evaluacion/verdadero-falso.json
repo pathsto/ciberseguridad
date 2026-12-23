@@ -1,0 +1,772 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-inv-01",
+      "tipo": "opcion",
+      "enunciado": "En un servidor, `ss -ltunp` muestra `0.0.0.0:8081` con la columna del programa vacía. Entonces ningún programa está escuchando en ese puerto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El renglón ya dice que algo escucha ahí. La columna vacía quiere decir que `ss` no te mostró el programa: pasa cuando es de otro usuario y se corre sin `sudo`. Clase 1."
+    },
+    {
+      "id": "vf-inv-02",
+      "tipo": "opcion",
+      "enunciado": "`ss` muestra un programa en `[::1]:5984` y en ninguna otra dirección. Un equipo de la misma red no puede abrirle una conexión, aunque ningún filtro lo corte.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `::1` es la dirección que cada máquina usa para hablar consigo misma. Desde otro equipo no se llega a ella. Clase 1."
+    },
+    {
+      "id": "vf-inv-03",
+      "tipo": "opcion",
+      "enunciado": "El plano dice que `balanza` es la `10.40.1.7`. Hoy la `10.40.1.9` tiene la MAC de `balanza` en los préstamos y en los vecinos. Eso muestra que se conectó un equipo que nadie anotó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La MAC es la de un equipo anotado. Lo que muestran las dos fuentes es que `balanza` figura con otra dirección, y lo que hay que corregir es el plano. Clase 1."
+    },
+    {
+      "id": "vf-inv-04",
+      "tipo": "opcion",
+      "enunciado": "Un tablero sin uso escucha en `*:9200`. Una regla del router que corta ese puerto no impide que un equipo de la misma subred se conecte con él.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Dos equipos de la misma subred se hablan sin pasar por el router. Apagado, en cambio, no atiende a nadie. Clase 1."
+    },
+    {
+      "id": "vf-inv-05",
+      "tipo": "opcion",
+      "enunciado": "El router permite `cocina -> stock 443` y `stock -> cuentas 5432`, con cada equipo en su zona. En la cuenta de alcance, desde `cocina` se llega también a `cuentas`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se llega pasando por `stock`. La cuenta supone que cada equipo alcanzado también puede caer, y sigue hasta que no aparece ninguno nuevo. Clase 2."
+    },
+    {
+      "id": "vf-inv-06",
+      "tipo": "opcion",
+      "enunciado": "Un switch tiene tres VLAN y el router que las une deja pasar todo entre ellas. Un equipo comprometido alcanza solo a los de su VLAN, porque ella es el límite.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La VLAN dibuja el borde y la regla decide qué lo cruza. Si el router deja pasar todo, el alcance es el de una sola red. Clase 2."
+    },
+    {
+      "id": "vf-inv-07",
+      "tipo": "opcion",
+      "enunciado": "La única regla entre los dos es `copias -> servidor 22`: `copias` va a buscar los datos cada noche. Quien tome el servidor puede usarla para abrir una conexión hacia `copias`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La regla deja que empiece `copias`. En el otro sentido solo vuelven las respuestas de esa conexión. Clase 2."
+    },
+    {
+      "id": "vf-inv-08",
+      "tipo": "opcion",
+      "enunciado": "Dos equipos de la misma subred no se necesitan. Aislar sus puertos en el switch frena lo que se mandan entre sí; prohibirlo en el router, no.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo que se mandan va por el switch y no cruza el router. Con los dos puertos aislados no se hablan, y los dos siguen llegando al router. Clase 2."
+    },
+    {
+      "id": "vf-loc-01",
+      "tipo": "opcion",
+      "enunciado": "Una computadora recibe una respuesta de ARP que nadie pidió, con otra MAC para la impresora. Eso prueba que llegó ese mensaje, y no que la impresora haya cambiado de placa.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Quien contesta escribe la MAC y la IP que quiere, y nadie lo comprueba. Un cambio de placa es una de las explicaciones. Clase 3."
+    },
+    {
+      "id": "vf-loc-02",
+      "tipo": "opcion",
+      "enunciado": "Llegan dos ofertas de DHCP para un mismo pedido, de dos servidores distintos. Con eso queda probado que alguien quiere desviar el tráfico de la red.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Puede ser un router hogareño mal enchufado o un segundo servidor previsto. Dos ofertas son una pregunta abierta. La lista y el puerto del switch ayudan a contestarla. Clase 3."
+    },
+    {
+      "id": "vf-loc-03",
+      "tipo": "opcion",
+      "enunciado": "La `.30` aparece con una MAC que no está en la lista. Para saber si es el equipo de siempre alcanza con preguntar otra vez por ARP y ver si contesta la misma.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Es volver a creerle a la misma fuente. El dato que separa las explicaciones viene de otro lado, como el propio equipo o el puerto del switch. Clase 3."
+    },
+    {
+      "id": "vf-loc-04",
+      "tipo": "opcion",
+      "enunciado": "Un switch acepta anuncios de router de IPv6 solo por el puerto del router. Un equipo enchufado en otro puerto todavía puede contestar con una MAC falsa por ARP.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Ese filtro descarta anuncios de router. ARP es otro protocolo y sigue pasando: hace falta otra medida, como aislar puertos o vigilar los cambios. Clase 3."
+    },
+    {
+      "id": "vf-loc-05",
+      "tipo": "opcion",
+      "enunciado": "Una regla que acepta TCP 3306 tiene el contador en cero desde hace un mes. Ese dato alcanza para saber que se puede borrar sin cortar nada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El cero no dice por qué. Puede esperar algo que pasa una vez por año, o estar tapada por otra. Se mira quién decide antes y se pregunta por la tarea. Clase 4."
+    },
+    {
+      "id": "vf-loc-06",
+      "tipo": "opcion",
+      "enunciado": "La primera regla que mira TCP 443 desde `oficina` lo acepta hacia todos los servidores. Más abajo, otra lo descarta hacia `nomina`. Ese tráfico pasa igual.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Decide la primera que coincide, y acepta. La de abajo está tapada: alguien quiso prohibir algo que sigue pasando. Clase 4."
+    },
+    {
+      "id": "vf-loc-07",
+      "tipo": "opcion",
+      "enunciado": "En una tabla `inet`, una regla acepta lo que trae `ip saddr 10.41.2.6`. Si ese equipo hace el mismo pedido por IPv6, esa regla no coincide.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `ip` mira solo IPv4. El pedido por IPv6 lo decide otra regla o la política, y por eso se prueba por las dos familias. Clase 4."
+    },
+    {
+      "id": "vf-loc-08",
+      "tipo": "opcion",
+      "enunciado": "El comentario de una regla dice «revisar: 2026-10-01» y esa fecha ya pasó. Desde ese día `nft` no la aplica, hasta que alguien la renueve.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Para `nft` el comentario es un texto. La regla sigue igual, y la fecha sirve solo si alguien la mira. Clase 4."
+    },
+    {
+      "id": "vf-sal-01",
+      "tipo": "opcion",
+      "enunciado": "Un equipo sale solo por un proxy que no descifra nada, y le pide `CONNECT clima.test:443`. Si adentro del túnel usa HTTPS, el registro del proxy puede decir qué página pidió.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El proxy sabe el nombre, el puerto y cuántos bytes pasaron. La página va cifrada adentro del túnel. Clase 5."
+    },
+    {
+      "id": "vf-sal-02",
+      "tipo": "opcion",
+      "enunciado": "Un equipo le pregunta nombres solo al servidor de DNS de su red, que busca afuera lo que no sabe. Aun así puede sacar datos, escritos en los nombres que pregunta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El dueño del nombre recibe la pregunta igual, con un intermediario. Elegir el servidor no limita qué se pregunta. Clase 5."
+    },
+    {
+      "id": "vf-sal-03",
+      "tipo": "opcion",
+      "enunciado": "En una semana de registro, `agente` se conectó con cinco nombres. Los cinco van a la lista de salidas permitidas, porque el registro muestra lo que hace falta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El registro muestra lo que pasó. Lo que hace falta sale de las tareas, y un nombre sin tarea se pregunta antes de permitirlo. Clase 5."
+    },
+    {
+      "id": "vf-sal-04",
+      "tipo": "opcion",
+      "enunciado": "El filtro deja salir hacia `203.0.113.70`, puerto 443, para usar un servicio. Si otro sitio atiende en esa misma dirección y puerto, el filtro también deja llegar a él.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El filtro ve direcciones y puertos, no nombres. Muchos sitios de dueños distintos comparten una dirección. Clase 5."
+    },
+    {
+      "id": "vf-sal-05",
+      "tipo": "opcion",
+      "enunciado": "En el router, el peer `ana` tiene `AllowedIPs = 10.42.9.5/32`. Esa línea dice qué dirección puede usar `ana` como propia, y no a qué servidores puede llegar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. A qué llega lo decide un filtro, y después cada servicio. WireGuard comprueba que el origen corresponda a la clave. Clase 6."
+    },
+    {
+      "id": "vf-sal-06",
+      "tipo": "opcion",
+      "enunciado": "Se perdió una notebook que entra por WireGuard. Con borrar su `[Peer]` del archivo del router, su clave deja de servir en ese momento.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La interfaz que está andando sigue aceptándola hasta que se vuelva a leer el archivo. Hay que sacarla de los dos lados. Clase 6."
+    },
+    {
+      "id": "vf-sal-07",
+      "tipo": "opcion",
+      "enunciado": "Una clave de SSH tiene `command=\"/usr/bin/false\"` y ninguna otra opción, y el servidor permite redirigir puertos. Esa clave no puede usar `-L`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `command` cambia qué programa se ejecuta y no toca las redirecciones. Para limitarlas están `restrict` y `permitopen`. Clase 6."
+    },
+    {
+      "id": "vf-sal-08",
+      "tipo": "opcion",
+      "enunciado": "Alguien entra por SSH a `puente` y redirige un puerto hacia `camara`, que está en la misma subred. El router no ve la conexión de `puente` a `camara`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La abre `puente` y no cruza el router, que solo ve la conexión al puerto 22. El límite va en `puente` o en `camara`. Clase 6."
+    },
+    {
+      "id": "vf-sen-01",
+      "tipo": "opcion",
+      "enunciado": "Un sensor mira del lado de internet, después del NAT. Ve una conexión hacia un sitio, pero con esa captura sola no se sabe qué computadora de adentro la hizo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Todas salen con la dirección del router. Para saberlo hay que mirar antes del NAT, o tener el registro de las traducciones. Clase 7."
+    },
+    {
+      "id": "vf-sen-02",
+      "tipo": "opcion",
+      "enunciado": "Una captura del router termina con `0 packets dropped by kernel`. Eso prueba que el sensor guardó todo lo que se mandaron los equipos de la red en ese rato.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El contador habla de lo que llegó a ese sensor. Lo que va de un equipo a otro por el switch no pasa por ahí, y no figura como perdido. Clase 7."
+    },
+    {
+      "id": "vf-sen-03",
+      "tipo": "opcion",
+      "enunciado": "Un registro dice `2026-12-02T22:15:00-03:00`. Pasado a UTC, ese momento es el 2 de diciembre a las 19:15.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La hora local está tres horas detrás, así que se suman tres: es la 01:15 del 3 de diciembre. Clase 7."
+    },
+    {
+      "id": "vf-sen-04",
+      "tipo": "opcion",
+      "enunciado": "El mismo paquete figura a las 10:02:30 en `horno` y a las 10:00:00 en el router, que ajusta su hora por la red. El reloj de `horno` adelanta 150 segundos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La referencia es el router. A las horas de `horno` de ese rato hay que restarles 2 minutos y 30 segundos. Clase 7."
+    },
+    {
+      "id": "vf-sen-05",
+      "tipo": "opcion",
+      "enunciado": "Una pregunta y su respuesta van entre los mismos dos equipos y los mismos dos puertos. Con los cinco datos que usa el tramo, son un solo flujo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En la respuesta, el origen y el destino están cambiados de lugar. La ida es un flujo y la vuelta, otro. Clase 8."
+    },
+    {
+      "id": "vf-sen-06",
+      "tipo": "opcion",
+      "enunciado": "Los mismos paquetes se resumen con un silencio de 20 segundos y con uno de 90. Puede cambiar cuántos flujos hay, y la suma de bytes da igual.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El silencio decide en cuántos renglones se reparten los paquetes. No agrega ni quita ninguno. Clase 8."
+    },
+    {
+      "id": "vf-sen-07",
+      "tipo": "opcion",
+      "enunciado": "Un flujo muestra 3.000.000 de bytes de IP hacia un servicio de copias. Ese renglón alcanza para afirmar que se subió un archivo de 3 MB.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Ahí hay también cabeceras, y puede haber datos repetidos o varias cosas. El flujo dice cuánto pasó, no qué era. Clase 8."
+    },
+    {
+      "id": "vf-sen-08",
+      "tipo": "opcion",
+      "enunciado": "Hay un flujo de ida con un paquete de 60 bytes y ninguno de vuelta. Eso no alcanza para saber si el servidor estaba apagado o si un filtro descartó el pedido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Las dos cosas dejan el mismo renglón. También pudo volver la respuesta por otro camino. Clase 8."
+    },
+    {
+      "id": "vf-dns-01",
+      "tipo": "opcion",
+      "enunciado": "`10.43.1.9` preguntó por `pasajes.test` y recibió una dirección. Con ese renglón queda probado que después se conectó con el sitio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Preguntar y conectarse son dos pasos. Para el segundo hace falta un flujo posterior, del mismo equipo, hacia esa dirección. Clase 9."
+    },
+    {
+      "id": "vf-dns-02",
+      "tipo": "opcion",
+      "enunciado": "Un préstamo de DHCP va de 09:00 a 11:00, hora local `-03:00`. Una consulta hecha desde esa dirección a las 13:30 UTC cae adentro del préstamo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. En UTC el préstamo va de 12:00 a 14:00. Primero se pasa todo a la misma zona y después se compara. Clase 9."
+    },
+    {
+      "id": "vf-dns-03",
+      "tipo": "opcion",
+      "enunciado": "Hay un flujo hacia una dirección de internet y ninguna consulta de DNS que la haya dado. Una explicación posible es que el programa la trajera escrita.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. También pudo guardarla de una pregunta anterior, preguntar por DNS cifrado a otro servidor o faltar una parte del registro. Clase 9."
+    },
+    {
+      "id": "vf-dns-04",
+      "tipo": "opcion",
+      "enunciado": "`10.43.1.16` preguntó una sola vez por `horarios.test`, y la respuesta se puede reutilizar durante una hora. Entonces en esa hora se conectó una sola vez con el sitio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Con la respuesta guardada pudo conectarse muchas veces, o ninguna, sin volver a preguntar. Las conexiones se cuentan en los flujos. Clase 9."
+    },
+    {
+      "id": "vf-dns-05",
+      "tipo": "opcion",
+      "enunciado": "En un registro de TLS 1.3 falta el certificado del servidor. Eso muestra que el sitio no presentó ninguno al conectarse.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En TLS 1.3 el certificado viaja cifrado. El sensor no lo puede anotar, aunque el servidor lo haya mandado. Clase 10."
+    },
+    {
+      "id": "vf-dns-06",
+      "tipo": "opcion",
+      "enunciado": "Una línea de TLS muestra el nombre `entrada.test` y dice que hubo ECH. Con ese renglón no se sabe si el sitio que se pidió era ese u otro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con ECH, el nombre de afuera puede ser uno público, y el verdadero va cifrado. También hay programas que mandan una extensión parecida sin esconder nada. Clase 10."
+    },
+    {
+      "id": "vf-dns-07",
+      "tipo": "opcion",
+      "enunciado": "Alguien dice que un envío lo encargó otra empresa. Ningún registro habla de eso y ninguno lo contradice, así que la frase se anota como compatible.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Va como «sin evidencia». Para que sea compatible, alguna línea tiene que apuntar a eso. Que nada la contradiga no es una pista. Clase 10."
+    },
+    {
+      "id": "vf-dns-08",
+      "tipo": "opcion",
+      "enunciado": "Hay que saber si un programa mandó cierto archivo a las 10. Su propio registro puede decirlo con menos datos de personas que descifrar el tráfico de todos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El programa conoce el archivo antes de cifrarlo. Se piden solo esos campos y esa hora, y no los mensajes de los demás. Clase 10."
+    },
+    {
+      "id": "vf-lin-01",
+      "tipo": "opcion",
+      "enunciado": "Un equipo mandó 12, 14, 15, 13 y 800 MB en cinco días. La mediana es 14 MB, aunque el promedio pase de 150.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Ordenados son 12, 13, 14, 15 y 800, y el del medio es 14. Un solo día raro mueve mucho el promedio y casi nada la mediana. Clase 11."
+    },
+    {
+      "id": "vf-lin-02",
+      "tipo": "opcion",
+      "enunciado": "Un destino aparece todos los días en los que se tomó la línea de base. Eso muestra que alguien autorizó esa conexión.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La línea describe lo que pasó, también lo que ya estaba mal. Si está permitido lo dice quien responde por el equipo. Clase 11."
+    },
+    {
+      "id": "vf-lin-03",
+      "tipo": "opcion",
+      "enunciado": "El rango de catorce días va de 20 a 90 MB. Hoy el equipo mandó 4 MB: como no pasó el máximo, queda dentro de la línea de base.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. No llegó al mínimo, y eso también es quedar fuera. Algo que se hacía todos los días puede haber dejado de hacerse. Clase 11."
+    },
+    {
+      "id": "vf-lin-04",
+      "tipo": "opcion",
+      "enunciado": "Un servicio se mudó y varios equipos tienen un destino nuevo. Para recalcular la línea de base se usan los días de después, sin mezclarlos con los de antes.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La mezcla no describe ninguna de las dos situaciones. Conviene guardar la línea anterior para ver cuánto cambió. Clase 11."
+    },
+    {
+      "id": "vf-lin-05",
+      "tipo": "opcion",
+      "enunciado": "Una regla de Suricata dice `http.method; content:\"PUT\";`. Si alguien pide `GET /PUT`, avisa, porque el texto está en el pedido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `http.method` le dice que mire solo el método, y ahí hay `GET`. El `PUT` de la ruta queda afuera. Clase 12."
+    },
+    {
+      "id": "vf-lin-06",
+      "tipo": "opcion",
+      "enunciado": "Una regla busca `/admin` en `http.uri` y avisa bien. Si el mismo pedido viaja por HTTPS y el sensor no lo descifra, no va a avisar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El sensor ve las direcciones, los puertos y el comienzo de TLS, pero no la ruta. Que calle no quiere decir que nadie la pidió. Clase 12."
+    },
+    {
+      "id": "vf-lin-07",
+      "tipo": "opcion",
+      "enunciado": "Una alerta de `eve.json` trae `action: allowed`. Ese campo dice que el pedido estaba autorizado por alguien de la organización.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Dice que Suricata no frenó el paquete. Una regla que solo avisa pone `allowed` también cuando el pedido no tenía permiso. Clase 12."
+    },
+    {
+      "id": "vf-lin-08",
+      "tipo": "opcion",
+      "enunciado": "Suricata recibe una copia del tráfico. Aunque una regla cambie `alert` por `drop`, el pedido llega igual, porque el original no pasa por ahí.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Para frenar hay que estar en línea, en el medio del camino. Con una copia, el original ya siguió. Clase 12."
+    },
+    {
+      "id": "vf-ale-01",
+      "tipo": "opcion",
+      "enunciado": "De 5.000 conexiones, 5 son un problema. Una regla detecta las 5 y se equivoca en el 1 % de las demás. Da más avisos inútiles que útiles.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El 1 % de 4.995 son unos 50 avisos, contra 5 útiles. Cuánto sirve la cola depende también de cuántos problemas hay. Clase 13."
+    },
+    {
+      "id": "vf-ale-02",
+      "tipo": "opcion",
+      "enunciado": "Un `suppress` calla la regla 1000300 para el origen `10.44.1.8`, por una tarea permitida. Si ese equipo la dispara por otro motivo, la alerta se escribe igual.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. No distingue motivos ni destinos: calla la regla para todo lo que haga esa dirección. Por eso la excepción lleva fecha de revisión. Clase 13."
+    },
+    {
+      "id": "vf-ale-03",
+      "tipo": "opcion",
+      "enunciado": "Una regla pasa a dar un aviso por equipo y por hora. Como el primero sale, ese límite saca repeticiones y no puede esconder un problema distinto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El límite mira el equipo y la hora, no el contenido. El primero puede ser ruido y el que se calla, el que importaba. Clase 13."
+    },
+    {
+      "id": "vf-ale-04",
+      "tipo": "opcion",
+      "enunciado": "Un aviso dice que abrieron la consola, y la abrió la encargada, que tiene permiso. La regla acertó: falta anotar el permiso, no cambiar qué busca.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Pasó lo que dice el aviso y estaba permitido. Si la regla se hubiera equivocado, ahí sí habría que corregirla. Clase 13."
+    },
+    {
+      "id": "vf-ale-05",
+      "tipo": "opcion",
+      "enunciado": "En Suricata hay una alerta de prioridad 1 y otra de prioridad 3. Se atiende antes la de 1, porque ese número ya tiene en cuenta qué guarda tu servidor.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El número suele salir de la clase de la regla, que escribió alguien que no conoce tu red. El orden sale de lo que hay en juego, la evidencia y qué cambia si espera. Clase 14."
+    },
+    {
+      "id": "vf-ale-06",
+      "tipo": "opcion",
+      "enunciado": "Como primer paso, una ficha propone cortar el paso entre dos equipos y dice cómo deshacerlo. Es mejor comienzo que reinstalar uno, que borra registros.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Al principio se sabe poco y es fácil equivocarse. Por eso se empieza por algo que frene o averigüe y se pueda volver atrás. Clase 14."
+    },
+    {
+      "id": "vf-ale-07",
+      "tipo": "opcion",
+      "enunciado": "El `User-Agent` de un pedido dice «origen autorizado por sistemas». Eso prueba que el pedido traía ese texto, y no que alguien lo haya autorizado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo escribió quien mandó el pedido. Se cita con su origen y se comprueba en otra fuente, como el calendario. Clase 14."
+    },
+    {
+      "id": "vf-ale-08",
+      "tipo": "opcion",
+      "enunciado": "Un agente resume avisos y también puede cerrarlos. Con pedirle que no obedezca lo que digan, un texto de afuera ya no puede hacerle cerrar uno.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pedírselo ayuda y no alcanza. El límite va afuera del modelo: que no tenga permiso para cerrarlos. Clase 14."
+    },
+    {
+      "id": "vf-mon-01",
+      "tipo": "opcion",
+      "enunciado": "La lista de avisos está vacía, y la prueba de esta hora tampoco llegó. Con eso no se puede decir que la red estuvo tranquila.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Algo se cortó entre el pedido de prueba y la lista. Lo mismo pudo pasar con cualquier otro aviso. Clase 15."
+    },
+    {
+      "id": "vf-mon-02",
+      "tipo": "opcion",
+      "enunciado": "Un pedido está en la captura, y Suricata, a mano sobre ella, da la alerta. El `eve.json` que lee el script no la tiene. El corte está en la regla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La regla coincide cuando se la prueba. El corte está en el registro: la alerta no llegó al archivo que se consulta. Clase 15."
+    },
+    {
+      "id": "vf-mon-03",
+      "tipo": "opcion",
+      "enunciado": "La prueba sale cada hora de la zona `deposito` y llega bien. Eso muestra que el sensor también ve lo que pide `agente`, desde otra zona.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Una prueba vale para su zona, su camino y su regla. Por eso conviene hacer una desde cada zona. Clase 15."
+    },
+    {
+      "id": "vf-mon-04",
+      "tipo": "opcion",
+      "enunciado": "Un `eve.json` guarda varias rondas y el script busca cualquier alerta de prueba. Con el sensor apagado, puede decir que está todo bien.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Encuentra la alerta de una ronda anterior. Por eso cada prueba lleva una marca que no se repite, y se busca la de esta ronda. Clase 15."
+    },
+    {
+      "id": "vf-mon-05",
+      "tipo": "opcion",
+      "enunciado": "Un script escribe `FALLA` cuando falta una prueba. Si hoy no hay ninguna `FALLA`, se sabe que corrió y que encontró todas las pruebas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Si el script no corre, tampoco escribe `FALLA`. La buena noticia es un renglón de prueba correcta con la hora de hoy. Clase 15."
+    },
+    {
+      "id": "vf-mon-06",
+      "tipo": "opcion",
+      "enunciado": "Un pedido está en el registro del servidor y no en la captura. Cambiar la regla de Suricata no va a hacer que esa alerta llegue.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La regla no tuvo nada que comparar. El corte está en el sensor: en su lugar, en su orden o en lo que perdió. Clase 15."
+    },
+    {
+      "id": "vf-mon-07",
+      "tipo": "opcion",
+      "enunciado": "Alguien achica el filtro para sacar un permiso de más. Después se vuelve a mirar también la prueba del sensor, porque ese cambio pudo cortarla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un cambio en un paso puede romper otro. Se repite la tabla entera: lo permitido, lo prohibido, los avisos y el sensor apagado. Clase 15."
+    },
+    {
+      "id": "vf-mon-08",
+      "tipo": "opcion",
+      "enunciado": "Un sensor perdió el 0,5 % de los paquetes. Como es menos del 1 %, un pedido que no figura en la captura no pasó por ahí.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El número dice cuánto falta, no qué falta. El pedido buscado puede estar entre los perdidos. Clase 15."
+    }
+  ]
+}

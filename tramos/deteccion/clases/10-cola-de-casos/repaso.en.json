@@ -1,0 +1,32 @@
+{
+  "original": "7cc82a8ff9e6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a go-kart track, an alert from 09:00 and another from 17:00 carry the same address, `10.9.4.15`. On that network, addresses are lent out for a few hours. With only that, what can be said about the two alerts?",
+      "opciones": [
+        "They came from the same computer, at two different hours",
+        "They came from two computers, because eight hours went by",
+        "They share the address, and it isn’t known if the computer too"
+      ],
+      "explicacion": "That they share the address. As in class 9 of Network security, a lent address can pass to another machine, and to know that you need the lease log for those hours. The first is the most common reading and may be true, but nothing here shows it. Nor does anything show the second: the lease may have been renewed. Today the address is going to tempt you again, with another problem."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A photography club has two tables, `visitas` (visits) and `prestamos` (loans), and joins them with `visitas.carne = prestamos.carne`. One visit and one loan have no membership card recorded: both are `NULL`. Does the query join them?",
+      "opciones": [
+        "No: comparing two `NULL`s doesn’t give true",
+        "Yes: both have the same value",
+        "It depends on which of the two tables is written first"
+      ],
+      "explicacion": "It doesn’t join them. `NULL` means it isn’t known, and there’s no way to claim that two unknown values are the same one. It’s the care from class 3 of Data and databases, now in a join. The second treats `NULL` as just another value. The order of the tables doesn’t change the comparison. In other languages, two empty strings are equal: there, the care is up to you."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An alert says that `copias` read 12 GB of `planos` on Tuesday at 03:00. The calendar says: “Tuesdays at 03:00, `copias` reads `planos`, about 2 GB”. What do you do with the alert?",
+      "opciones": [
+        "You close it: the account, the machine, the day and the time match",
+        "You leave it open: the calendar doesn’t explain it in full",
+        "You put it first: someone used the service’s account"
+      ],
+      "explicacion": "It stays open. As in class 14 of Network security, you close it when a log explains it in full, and here there are 10 GB too many. Maybe the drawings grew, or someone read more than planned: it isn’t known. The first counts matches and skips the one that fails. The third picks a cause with no evidence."
+    }
+  }
+}

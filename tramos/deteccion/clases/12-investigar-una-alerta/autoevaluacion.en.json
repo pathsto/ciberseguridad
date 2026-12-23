@@ -1,0 +1,55 @@
+{
+  "original": "fae8a13f2de8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a hotel, the rule “many bookings cancelled” raised an alert on Tuesday that ended as allowed activity: it was a cleanup of test bookings. On Friday it raises another, with the same text and the same account. What do you do?",
+      "opciones": [
+        "I close it the same way as Tuesday’s, and write down that it repeats",
+        "I open it from scratch and search for whether there was planned work on Friday",
+        "I treat it as a real problem, because two alerts in a row are no coincidence"
+      ],
+      "explicacion": "You investigate with Friday’s data. Tuesday’s was closed because of evidence from that day, the planned work, and not because of the text of the alert. It is useful as an explanation to put in the table, and for knowing where to look first. Closing it the same way takes for granted what you had to search for. Treating it as a real problem also draws a conclusion from the two looking alike."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A publisher’s account downloaded 80 manuscripts. You want to rule out “a person downloaded them from home”. At that publisher, every connection from outside comes in through one machine, `puerta`, which records each one. What rules it out?",
+      "opciones": [
+        "That one of the 80 downloads came from a machine at the publisher",
+        "That the person says they didn’t work from home that night",
+        "That `puerta` has no connections in those hours, and that it is complete"
+      ],
+      "explicacion": "The search with no results in a complete source: if it had been from outside, there would be a connection in `puerta`. A download made from inside speaks for that one alone, and there are 79 left. What the person says is useful data, and they may be mistaken or not want to tell. You write it down and check it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. To rule out that an account was used from another address, you run: `SELECT id FROM accesos WHERE cuenta = 'caja' AND origen <> '10.0.0.8'`. It gives zero rows. The source is complete. You notice that in several of `caja`’s lines the column `origen` is `NULL`. What can you say?",
+      "opciones": [
+        "That there are accesses with no address, and the query didn’t show them: it isn’t ruled out",
+        "That all the accesses came from `10.0.0.8`: the source is complete and it gave zero",
+        "That the accesses with `NULL` are from `10.0.0.8`: otherwise the query would have brought them"
+      ],
+      "explicacion": "It isn’t ruled out. As in class 3 of Data and databases, comparing a `NULL` with `<>` gives neither true nor false, and `WHERE` leaves it out without a warning. The source is complete, and what fails is the question. You have to add `OR origen IS NULL`, in parentheses, and see how many there are. The other two read that silence as an answer."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A network sensor raised an alert: “the machine `taller` connected 300 times to a new address in one hour”. You open the connection log, which is complete: there are 60 connections, and each line arrived five times because it was sent again. The rule asks for more than 100. The address belongs to a new supplier, written in the list of changes. Which outcome is it?",
+      "opciones": [
+        "Allowed activity, because the supplier was written down",
+        "Wrong rule, because there were 60 connections and not 300",
+        "Real problem, because the address is new for that machine"
+      ],
+      "explicacion": "Wrong rule. The first question is whether what the alert says happened, and it didn’t: it counted repeated lines, and 60 doesn’t reach 100. That the supplier is written down is true, and it answers the second question. If it is closed as allowed, nobody fixes the count, and the rule raises an alert again the next time lines are resent. That an address is new isn’t enough to talk about a problem."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a plant nursery, prices were changed at night. Two explanations are left: the special-offers program, which runs at night on `servidor`, or a person with `encargo`’s password, who can also log in to `servidor`. The program records in its own log, which is complete, each price it changes. Which query separates the two best?",
+      "opciones": [
+        "Which machine the prices were changed from",
+        "Whether those changes appear in the program’s log",
+        "What time of night the first change was made"
+      ],
+      "explicacion": "The program’s log: if it was the program, the changes are there; if it was a person, they aren’t. The one about the machine looks best, because it usually separates well, and here both can give `servidor`: it would only help if another machine came up. The time doesn’t decide either, because a person can also log in at night. The question is always the same: what would it give in each case?"
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An AI assistant reviewed an alert at a school library, “the account `sala` lent 45 books in ten minutes”, and wrote: “Confirmed: `sala`’s password was stolen. Evidence: 1) the password was the right one; 2) there were 45 loans in a row; 3) I searched for planned work and there is none; 4) a note in the log says the account must be blocked, so I blocked it”. Four people use the account `sala`. It doesn’t say where the search in point 3 was made or between which dates. What is wrong and how would you close it?",
+      "respuesta_modelo": "Evidence 1 and 2 also fits a person in the reading room entering a whole class’s loans together: it doesn’t separate. Evidence 3 rules nothing out as long as it doesn’t say in which list, between which dates and whether the list is complete. Point 4 obeyed a text in the log, which is data, and stopped the work of four people. “Confirmed” doesn’t belong: it didn’t write down other explanations. With this, the outcome is cannot be determined. What is missing is the list of planned work, with its dates, and which machine the loans were entered from. If there was a planned batch, allowed activity; if there wasn’t and they came from another machine, real problem. Even so, the shared account wouldn’t say which person it was.",
+      "explicacion": "See whether your answer separates four things: evidence that doesn’t choose, an absence with no source or dates, an order that was obeyed and a conclusion with no rivals. And whether it says what data is missing, instead of changing “confirmed” to “false”. Starting with another piece of data is also valid, if you explain what it would give in each case. And before blocking an account you have to know who it stops from working."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un sistema de turnos valida el apellido: obligatorio y hasta 60 caracteres. Después lo pega en el medio del texto de una consulta. Quien lo escribió dice que no hay riesgo, porque el apellido ya está validado. ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "La consulta: el apellido va como parámetro",
+        "La validación: hay que prohibir comillas y otros signos",
+        "Nada: un dato que pasó la validación se puede usar en cualquier lado"
+      ],
+      "correcta": 0,
+      "explicacion": "La consulta. La validación dice que ese texto sirve como apellido, no que se pueda leer sin peligro como parte de una orden. `D'Ávila` cumple y la rompe. Prohibir las comillas deja afuera a esa persona y mantiene la causa, que es pegar el dato. La tercera opción junta dos preguntas distintas. Cada uso del dato necesita su propio arreglo, en el lugar donde se usa."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Llega una descripción de 300 caracteres y el máximo es 200. ¿Qué conviene que haga el servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar los primeros 200 y seguir, para no molestar a la persona",
+        "Guardar los 300, porque el largo es un detalle de la pantalla",
+        "No guardar nada, decir cuál es el máximo y devolverle lo que escribió"
+      ],
+      "correcta": 2,
+      "explicacion": "Rechazar, explicar y devolver el texto. Si se corta en silencio, la persona cree que se guardó todo, y lo que falta puede ser lo importante. Guardar los 300 convierte el máximo en una sugerencia: la página lo pedía y el servidor no. Rechazar no tiene que ser molesto: con el texto a la vista, solo hay que acortarlo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Un servidor comprueba una cantidad con `int(texto)` y sigue si no hubo error. ¿Cuál de estos textos pasa y no debería, si se pueden pedir entre 1 y 10 unidades?",
+      "tipo": "opcion",
+      "opciones": [
+        "`diez`",
+        "`-3`",
+        "`2,5`"
+      ],
+      "correcta": 1,
+      "explicacion": "`-3`. `int` lo convierte sin problema: es un número entero. Los otros dos dan `ValueError`, porque `int` no lee palabras ni comas. Convertir comprueba la forma, y nada más. El rango es otra comprobación y tiene dos lados: es común acordarse del máximo y olvidar el mínimo."
+    }
+  ]
+}

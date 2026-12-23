@@ -1,0 +1,52 @@
+{
+  "original": "ae044e9f212e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Delfina reported a flaw in an inventory program. The vendor answered on day 3, they agreed on day 50 and it has sent news every week since. It’s day 41, there are no signs of use and no measure for the meantime is known. A colleague tells her: “It’s been more than a month: publish a warning”. What should she do today?",
+      "opciones": [
+        "Publish it: people have a right to find out about it",
+        "Wait until 50: it’s moving and nobody could act today",
+        "Ask for a coordinator: a month is much too long"
+      ],
+      "explicacion": "Wait until 50: it’s moving and nobody could act today. The agreed date hasn’t come, the vendor answers and the warning wouldn’t bring a measure. The first has a serious reason, the right to find out, but in this case the message would give a clue without giving protection. A coordinator helps when something is stuck, and here it isn’t. If a sign of use appears tomorrow, the answer changes."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. This report is about to go out: “In your hairdressers’ program, version 2, other clients’ appointments can be seen. It surely happens in every version. I confirmed it by getting into the diary of a hairdresser’s in my neighbourhood. Answer me”. Name three problems and say how each one is fixed.",
+      "respuesta_modelo": "It doesn’t say how to repeat it: add the steps on a copy of one’s own with made-up clients. “Surely in every version” isn’t proved: put “I saw it in 2, I didn’t test others”. They got into a hairdresser’s diary: that shouldn’t have been done. They have to stop, copy nothing and say so without hiding it.",
+      "explicacion": "It’s also valid to say that a contact or a measure is missing. The most serious is the third, and it isn’t fixed by changing a sentence: they tested someone else’s system without permission. Deleting it from the report would hide something that hairdresser’s needs to know to understand its log. The most common mistake is to correct only the tone."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A team has a 60-day rule, without exceptions, and states it in every report. The vendor of a program for school radio stations asks for 5 more days: the fix is ready and it’s testing it. Nobody is using the flaw. What’s the best reason **in favour** of not moving from the 60?",
+      "opciones": [
+        "That a vendor who asks for time doesn’t plan to fix it",
+        "That publishing the steps before the fix carries no risk",
+        "That nobody has to decide which excuse is good enough"
+      ],
+      "explicacion": "That nobody has to decide which excuse is good enough. The strength of a fixed date is that everyone knows it and it’s the same for everyone. The other two are false given the facts of the case: the fix is ready, and publishing the steps five days earlier does expose the stations. You can recognize a position’s best reason and choose the other one."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Report, day 0. Agreed date, day 70. First sign of use, day 58; that same day a measure that works becomes known. Fix, day 70. Under the rule of 90 days, or 7 from the first sign, on which day is everything published? What would you do on day 58 deciding case by case? Who does each approach protect?",
+      "respuesta_modelo": "The rule publishes on day 65: 58 + 7, five days before the fix. Case by case, on 58 I publish a warning with version, risk and measure, without the steps, and I tell the vendor. That protects, that same day, those who read it. The rule gives everyone the details on 65 and doesn’t depend on my judging well.",
+      "explicacion": "The calculation has one answer: 65. If you put 70 or 90, compare the three dates. The choice allows another if it says who it leaves exposed: for example, publishing everything on 58 because the steps help each one check their log. What doesn’t hold up is waiting in silence until 70: it’s already happening to people and there’s something to tell them."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A vendor writes: “Nobody has reported an attack with this flaw to us. Therefore, nobody used it and there’s no need to mention it when the fix comes out”. What do you answer?",
+      "opciones": [
+        "That having no reports doesn’t show nobody used it",
+        "That it’s certain someone used it and didn’t report it",
+        "That they’re right, as long as no report turns up"
+      ],
+      "explicacion": "That having no reports doesn’t show nobody used it. Perhaps someone used it and it wasn’t noticed, or nobody knew who to tell. The second option is wrong the other way round: there’s no evidence for asserting that it happened either. Besides, mentioning the flaw along with the fix is useful for another reason: without knowing it’s urgent, many people leave the update for later."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Gema found, on her own device, a flaw in a doorbell with a camera. She reported it 100 days ago and has written four times by two routes. Nobody has ever answered. There are thousands in use, and disconnecting the doorbell from the internet avoids the problem. Nobody is using it, as far as is known. Someone suggests: “Charge them for your silence and that’s that”. Write what you answer, two paths she can take and which you choose.",
+      "respuesta_modelo": "No: asking for money to keep quiet can be extortion and leaves people not knowing. One path is a coordinator who tries to reach the vendor. Another is publishing a warning: which model, what can happen and that they should disconnect it from the internet, with a copy to the vendor a few days before. I choose the warning because 100 days have already passed and there’s a measure, and I write to the coordinator at the same time.",
+      "explicacion": "You can choose the coordinator first if you set a date for deciding again. Publishing everything can also be defended, if you say what those who have the doorbell gain from the steps. Notice that the silence isn’t solved by waiting longer: after four attempts, another “wait” without a date leaves people not finding out. Charging isn’t a third path."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. Tamara is testing a fair’s page with an authorization signed by whoever runs it: “Only the fair’s page, until Friday”. On Thursday, a link on that page takes her to a bank’s page, and she sees someone else’s account statement on the screen. What does she do, who does she tell and what use is the authorization there?",
+      "respuesta_modelo": "She stops, doesn’t save the statement and doesn’t test again. She notes the time, the link and how she got there. She tells the bank, which can fix it, and whoever signed, because the link is on their page. The authorization covers the fair’s page; on the bank’s it allows nothing.",
+      "explicacion": "Two things come together here: she had permission to test something, and something belonging to someone else turned up. The permission is valid for what it names, and the bank’s page isn’t there. The most likely mistake is to think that, since she’s working with an authorization, she can confirm a little more. Telling only the fair isn’t enough either: the one who can fix it is the bank."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En la tabla del club de ajedrez, ¿cuánto dan los totales de Terminar y de Cambiar?",
+      "opciones": [
+        "450 y 420",
+        "450 y 290",
+        "450 y 550"
+      ],
+      "correcta": 1,
+      "explicacion": "450 y 290: conviene cambiar, por 160. Cambiar suma el servicio, 360, y la cancelación, 60, y resta la venta, 130. El nombre del sitio queda afuera, porque se renueva en los dos casos; si lo pusiste en los dos, te dio 470 y 310, con la misma diferencia. 420 se olvida de la venta. 550 la suma como si fuera un gasto, y con eso da vuelta la decisión."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "En el club de ajedrez, la cancelación todavía se está discutiendo. ¿Desde qué monto convendría terminar? Escribí la cuenta y cómo la comprobás.",
+      "respuesta_modelo": "Más de 220. Cambiar cuesta 360 menos 130, 230, más la cancelación. Para llegar a 450 faltan 220. Lo compruebo poniendo 220: las dos dan 450. Con 230, cambiar da 460 y conviene terminar.",
+      "explicacion": "El empate está en 220. Si te dio 90, te olvidaste de la venta: 450 menos 360. El número solo no alcanza; hace falta probar uno apenas más grande para ver hacia qué lado se da vuelta."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller paga 70 por mes por un programa. El contrato obliga a pagarlo hasta diciembre, lo use o no. Otro programa que hace lo mismo cuesta 50 por mes. Si se pasa hoy, ¿qué cambia en su gasto mensual hasta diciembre?",
+      "opciones": [
+        "Baja 20 por mes",
+        "Sube 50 por mes",
+        "Sube 120 por mes"
+      ],
+      "correcta": 1,
+      "explicacion": "Sube 50. Los 70 se pagan en los dos casos, así que quedan afuera aunque sean un pago futuro. La primera opción compara los dos precios como si el contrato se pudiera cortar. 120 es lo que pagaría en total, no lo que cambia. Desde enero la cuenta es otra: ahí sí se comparan 70 y 50."
+    }
+  ]
+}
