@@ -1,0 +1,32 @@
+{
+  "original": "3423934cec2c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a sundial workshop, the router does NAT with a single public address. Two computers open a page on the same server at once. What does the server see?",
+      "opciones": [
+        "Two connections from the same address, with different ports",
+        "Two connections from two addresses, with the same port",
+        "A single connection, which the two computers share"
+      ],
+      "explicacion": "Two connections from the router’s address, with different source ports. As in class 14 of Data networks, NAT replaces the inside address, and the port makes it possible to separate the replies. The second option forgets about NAT: the inside addresses don’t go out. The third confuses sharing the address with sharing the connection. Today you’ll look at that change from both sides of the router."
+    },
+    "rep-2": {
+      "enunciado": "In a capture, `10.2.1.8` sends a `SYN` to port 8443 on a server. A packet with `RST` and `ACK` comes back. What happened?",
+      "opciones": [
+        "The server accepted, and `10.2.1.8` still has to confirm",
+        "Something received the request and rejected it",
+        "The request got lost before arriving"
+      ],
+      "explicacion": "There was a rejection. As in class 8 of Data networks, if nobody is serving that port the usual thing is for an `RST` to come back. Accepting looks different: `SYN` and `ACK`. And if the request had been lost, nothing would have come back, which looks more like a filter that drops without notice. Today one of the questions depends on being able to see that flag."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a chess club, the network’s logs are kept in a folder. Which access follows least privilege?",
+      "opciones": [
+        "The whole team reads them, so anyone can raise the alarm",
+        "Nobody reads them, because they’re about people",
+        "Whoever looks into faults reads them and can’t delete them"
+      ],
+      "explicacion": "Whoever has the task gets the permission that task needs, and no more. As in class 14 of Introduction to security, reading and deleting are different permissions. Giving them to everyone adds people who don’t need them. Giving them to nobody makes it pointless to have kept the logs. Today you’ll write who reads each record."
+    }
+  }
+}

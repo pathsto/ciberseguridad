@@ -1,0 +1,28 @@
+{
+  "original": "661cd716b1d1",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Two computers in an ice cream shop are plugged into the same switch, on the same network. A sensor saves everything that passes through the router that joins them to the internet, without losing a packet. One copies files to the other. What does the sensor show of that copy?",
+      "opciones": [
+        "The whole copy, because the router connects the two",
+        "Nothing, because that copy doesn’t pass through the router",
+        "The time and the size, but not the files"
+      ],
+      "explicacion": "Nothing. Between two hosts on the same subnet the traffic goes through the switch, and the router doesn’t receive it. The first option imagines the router in the middle of everything: it’s in the middle of what **leaves** that network. The third describes well what you see of a tunnel, where the packet does pass and can’t be read. The sensor not losing packets changes nothing: you can’t lose what never arrived."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a bonsai nursery, a sensor is on the outside cable of the router, which does NAT. It shows a connection to an address that raises concern. What can you say from that alone?",
+      "opciones": [
+        "Which of the nursery’s computers opened the connection",
+        "That none of the nursery’s computers opened it",
+        "That it left the router, without knowing which host asked for it"
+      ],
+      "explicacion": "That it left with the router’s address. Any of the inside hosts could have asked for it, or the router itself. The first asks for a piece of data that NAT has already replaced. The second turns “I can’t see which one” into “it was none of them”. To know, you have to look before NAT, or have the translation table from that moment."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a tattoo studio there are five computers. Someone captures on just one, finds a connection to `198.51.100.20` and writes: “Only this computer talked to that address.” What’s right and what’s wrong? Where would you look?",
+      "respuesta_modelo": "It’s proven that this computer talked to it. The “only” isn’t: from there you can’t see what the other four send. I’d look on the router, on the inside, before NAT: what all five send passes through there and each one’s address can still be read.",
+      "explicacion": "The error is in one word. That place answers “did this one talk to it?” and doesn’t answer “which ones talked to it?”. If you put “after NAT”, the packets from all five do pass through there, but with a single address."
+    }
+  }
+}

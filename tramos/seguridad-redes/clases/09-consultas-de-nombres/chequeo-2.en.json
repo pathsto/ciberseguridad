@@ -1,0 +1,28 @@
+{
+  "original": "9c0eac9532c8",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A query log, in UTC, shows `10.5.0.18` at 18:40:00. That address’s leases are in local time, `-03:00`: `caja` had it from 10:00 to 15:30, and `portero` from 15:50 to 21:00. Which host asked?",
+      "opciones": [
+        "`portero`: 18:40 falls between 15:50 and 21:00",
+        "It can’t be said: at that time no lease shows it on loan to anyone",
+        "`caja`: 18:40 UTC is 15:40 in local time"
+      ],
+      "explicacion": "The conversion gives 15:40 local, and there’s no lease at that time: `caja`’s ended at 15:30 and `portero`’s started at 15:50. The first option compares times from different zones. The third converts correctly and doesn’t look at whether it falls inside. A gap is a piece of data: someone may have used that address typed in by hand, or gone on using it after it expired, or a line may be missing from the leases."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. `estafa.example` and `recetas.example` have the same address, `198.51.100.70`. The host `cocina` asked only for `recetas.example`, and one second later it has a flow towards that address, with a way back. What do you write?",
+      "opciones": [
+        "It went to `estafa.example`: the flow’s address is that site’s",
+        "Nothing is known: a shared address doesn’t let you say anything",
+        "It connected to `198.51.100.70`, which fits its query for `recetas.example`"
+      ],
+      "explicacion": "The connection to the address is proven, and the query one second earlier makes it compatible with `recetas.example`. The first option picks the worrying name with nothing that brings it closer to that host: that’s what happens when you search the flows for the address in a warning. The second goes to the other extreme and throws away two good pieces of data. Which of the two names it asked for is confirmed with another log, for example the host’s own."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A network’s leases say that `10.5.0.60` belonged to `deposito` (the warehouse) all day. A report concludes: “Rita, who works in the warehouse, queried this name.” Which step has a log behind it and which doesn’t?",
+      "respuesta_modelo": "That the address belonged to `deposito` has the lease, and that the name was queried has the query log. That Rita did it has nothing: the lease identifies a network card, not who was using the host or which program asked. That would take, for example, that host’s sign-in log.",
+      "explicacion": "The chain gets as far as the host and breaks there. It also helps to ask whether anyone else uses that computer or whether a program asks on its own. Putting a person’s name where there was an address is the jump that does the most harm, because it falls on a person."
+    }
+  }
+}
