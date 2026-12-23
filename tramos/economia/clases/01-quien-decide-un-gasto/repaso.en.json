@@ -1,0 +1,28 @@
+{
+  "original": "d37fea754445",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A rule says: “IT gives its opinion if what is bought stores personal data or connects to the internet”. A program arrives that does both. Does IT give its opinion?",
+      "opciones": [
+        "No: the rule says “or”, and here both happen",
+        "Yes: one was enough, and here both happen",
+        "Yes, and it has to write two opinions"
+      ],
+      "explicacion": "Yes. In a rule, “or” is met by one condition, by the other or by both, like the disjunction in class 1 of Logic. If it wanted to leave out the double case, it would have to say so. Meeting both doesn't call for two opinions: the rule asks IT to give its opinion."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. “If a request is above 500, the management approves it. The management approved this one. Therefore, it is above 500.” Imagine a possible case where the first two sentences are true and the last one is false.",
+      "respuesta_modelo": "For example: the request is for 200, but the head of the area signed it, and another rule sends those requests to the management.",
+      "explicacion": "The rule says what happens with requests above 500. It doesn't say that the management approves only those. Reading it backwards is confusing an implication with its converse, as in class 2 of Logic. Your case may be another one: it works if the amount is not above 500 and the management approved it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An office's complete log shows that a letter came in on Monday, that nobody touched it and that it went out on Friday of that week. What can you claim from that alone?",
+      "opciones": [
+        "That the letter sat still for three days",
+        "That the office worked half-heartedly",
+        "That the office was short of people that week"
+      ],
+      "explicacion": "That it sat still on Tuesday, Wednesday and Thursday. The log says what happened and when; the reason isn't there. The other two are possible explanations, and it would take other facts to support them. Today you will count days with that same caution."
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "id": "seguridad-web/02",
+  "titulo": "El servidor no puede confiar en la pantalla",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un pedido y una respuesta HTTP: método, ruta, cuerpo y código de estado, como en la clase 12 de Redes de datos.",
+    "Leer y completar un programa corto en Python, con funciones, diccionarios, `if` y `try`, como en Resolución de problemas y programación y en la clase 12 de Datos y bases de datos.",
+    "Decir por qué un dato no se pega dentro del texto de una consulta, como en la clase 12 de Datos y bases de datos. El repaso lo recuerda.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Los formularios, Flask y las pruebas se explican acá."
+  ],
+  "entender": [
+    "Por qué los límites de una página no llegan con el pedido, y qué tiene que repetir el servidor.",
+    "Qué muestra una prueba que falla antes del arreglo y pasa después, y qué no muestra una que pasa siempre.",
+    "Por qué un dato válido puede romper una consulta o una página, y dónde va cada arreglo."
+  ],
+  "construir": {
+    "que": "La validación en el servidor de un formulario de una aplicación en Flask, con las pruebas que fallan sin ella y pasan con ella.",
+    "comprobar": "Corré las pruebas antes de tocar la aplicación: las cuatro tienen que fallar, y el envío válido tiene que pasar. Después del arreglo pasan todas. El caso que descubre un trabajo mal hecho es sacar una regla: si ninguna prueba falla, esa regla no estaba cuidada. Comprobá también que `D'Ávila` y un título con un emoji queden guardados igual que como se mandaron."
+  },
+  "objetivos": [
+    "Identificar qué límites de un formulario aplica solo el navegador y decir cuáles tiene que repetir el servidor.",
+    "Escribir una prueba que falle por el motivo esperado antes del arreglo, con un control que muestre que los pedidos llegan.",
+    "Validar en el servidor con lista de valores permitidos, rango, largo y campos obligatorios, sin dejar afuera datos legítimos.",
+    "Decidir qué datos no se toman del envío porque el servidor ya los sabe.",
+    "Explicar por qué validar no reemplaza los parámetros en una consulta ni el escape en una página."
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "validacion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Input Validation Strategies» es la lectura de la parte 1: sintaxis, semántica y qué regla lleva cada tipo de dato."
+    },
+    {
+      "ref": "validacion-owasp-es",
+      "grupo": "base",
+      "para_que": "En castellano. Lista corta para repasar tu función: rango, largo, lista de permitidos y rechazar lo que no cumple."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. «Sending Requests with the Test Client» y «Form Data»: cómo se manda un pedido sin levantar un servidor. Usa pytest; acá se usa unittest."
+    },
+    {
+      "ref": "validacion-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano. Qué comprueba el navegador, y el aviso de no confiar en los datos que manda el cliente."
+    },
+    {
+      "ref": "validacion-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma guía."
+    },
+    {
+      "ref": "oculto-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano, con una parte en inglés. Un campo oculto se puede ver y cambiar."
+    },
+    {
+      "ref": "oculto-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma página, con el mismo aviso."
+    },
+    {
+      "ref": "unittest-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. `setUp`, `addCleanup`, `subTest` y cómo se corren las pruebas."
+    },
+    {
+      "ref": "unittest-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma documentación."
+    },
+    {
+      "ref": "fechas-python",
+      "grupo": "profundizar",
+      "para_que": "En inglés. `date.fromisoformat`: qué textos acepta y qué cambió en la versión 3.11."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una sala de cine chica vende entradas en su página. El formulario tiene un menú con tres películas, no deja elegir una fecha pasada y lleva el precio en un campo que no se ve. Un lunes, en la base aparece una venta de una película que nunca estuvo en el menú, para el martes de la semana anterior y a 1 peso. ¿Cómo pudo llegar, si la página no lo permite? Escribí por lo menos dos maneras. ¿Dónde pondrías cada comprobación, y qué harías con el precio? Por último, ¿cómo sabrías que tu arreglo funciona, y que las ventas comunes siguen entrando? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final.",
+      "titulo": "La venta que la página no permite (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que la pantalla da por hecho (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué llegó y qué se sabe (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una prueba que falla antes del arreglo (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué muestra cada prueba (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Reglas en el servidor, y lo que no arreglan (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Rechazar, convertir y usar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-lo-que-la-pantalla-no-permite",
+      "verifica": "labs/02-lo-que-la-pantalla-no-permite/check.sh",
+      "titulo": "Cuatro envíos que la pantalla no ofrece (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate quién aplica el límite: la página, el servidor o la consulta. Si habla de una prueba, preguntate qué haría esa prueba con la aplicación sin reglas.",
+      "titulo": "Las notas sobre el arreglo (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "original": "e492b78ceffa",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A team is going to use a tool for 24 months, and each hour of its work is worth 15 pesos. A program with no fee needs 30 hours to install and 5 hours per month to maintain. A service charges 50 pesos per month, is installed in 2 hours and doesn’t need maintaining. There are no other costs. Which one costs less?",
+      "opciones": [
+        "The program with no fee: 0 against 1,200",
+        "The service: 1,230 against 2,250",
+        "The program with no fee: 450 against 1,230"
+      ],
+      "explicacion": "The service. The program with no fee costs 450 to install plus 75 per month for 24 months: 2,250. The service costs 30 to install plus 1,200 in fees: 1,230. The first option looks only at what’s invoiced. The third counts the installation and forgets the maintenance, which is the biggest row."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. To decide whether to hire a new tool, someone made a table with installing, learning, each month’s fee and maintenance. Which row is missing for the total cost?",
+      "opciones": [
+        "What was paid for the previous tool",
+        "The full salary of whoever will maintain it",
+        "What it will cost to get the data out and leave it"
+      ],
+      "explicacion": "Leaving is missing. What was paid for the previous tool has already been spent and won’t come back, whether the new one is hired or not. The full salary counts too much: what matters are the hours of that person that the tool needs, and they’re already in the maintenance."
+    },
+    "c1-3": {
+      "enunciado": "The dance school pays 520 pesos once for installing, learning and leaving, and 50 per month for the fee and maintenance. Over 24 months that’s 1,720. How much would it cost over 36 months, with the same prices? Which rows change and which don’t?",
+      "respuesta_modelo": "2,320 pesos: 520 plus 50 times 36, which is 1,800. The fee and the maintenance change. Installing, learning and leaving stay the same.",
+      "explicacion": "You also get there by adding the 12 extra months to 1,720: 600. If you got 2,580, you multiplied the whole total by one and a half, as if the school installed the tool one and a half times."
+    }
+  }
+}

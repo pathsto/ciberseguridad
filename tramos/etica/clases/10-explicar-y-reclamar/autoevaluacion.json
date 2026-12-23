@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cochera cobra un extra a quien deja el auto más de 200 horas en el mes, sumando todos los días. La barrera registró 230 horas de Ulises. Él dice: «Me muestran el total y no qué días vine. Con un total no se puede probar nada». ¿Qué contestás?",
+      "opciones": [
+        "Que tiene razón: sin el detalle por día no se sabe si pasó el límite",
+        "Que para esta regla el total alcanza, y que igual puede discutir el registro",
+        "Que el total alcanza, y como lo midió una barrera no hay nada que discutir"
+      ],
+      "correcta": 1,
+      "explicacion": "La regla mira el total del mes, así que el total la contesta. En Robodebt fallaba porque la regla miraba cada quincena y el dato era de todo el período. La pregunta es siempre la misma: ¿el dato mide lo que la regla pide? La tercera opción acierta en eso, pero una barrera también se equivoca: Ulises puede necesitar el detalle por día para encontrar un error."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En Argentina, una tienda privada cierra la cuenta de una clienta con un programa que arma su perfil. Un amigo le dice: «El artículo 20 de la Ley 25.326 prohíbe eso». El artículo dice que «las decisiones judiciales o los actos administrativos» que valoren conductas no pueden tener como único fundamento ese perfil. ¿Qué se puede decir solo con ese texto?",
+      "opciones": [
+        "Que la prohibición alcanza a toda decisión basada en un perfil automático",
+        "Que el cierre es válido, porque la ley no lo prohíbe en ningún lado",
+        "Que el artículo no nombra las decisiones de una tienda privada"
+      ],
+      "correcta": 2,
+      "explicacion": "El texto nombra dos clases de decisiones, y el cierre de una tienda privada no es ninguna de las dos. La primera opción lo estira. La segunda da el salto contrario: que este artículo no lo nombre no prueba que nada más lo alcance. Para saber qué corresponde en un caso real hace falta quien sepa de derecho."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «Hola, Tobías. Un programa pausó tu inscripción a natación el 3 de mayo, porque figura vencido tu certificado del 2 de abril. Si tenés uno más nuevo, mostralo en el mostrador o mandá una foto al 555-0128. Lo ve Greta, que puede reactivarla. Mientras tanto te guardamos el lugar.» ¿Qué pregunta de Tobías queda sin contestar?",
+      "opciones": [
+        "¿Quién lo puede cambiar?",
+        "¿Qué dato usaron?",
+        "¿Cuándo me contestan?"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta el plazo. El aviso dice qué se decidió, con qué dato, cómo corregirlo, quién revisa y qué pasa mientras tanto. Sin una fecha, Tobías no sabe si esperar o volver a preguntar. Se arregla con una frase, por ejemplo «te contesta en el día», si Greta puede cumplirla."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un vivero suspende la cuenta de Joel. En el expediente dice: «Nora, otra clienta, vio a otra persona comprando con su tarjeta el sábado a la tarde». Esa tarde había mucha gente. Joel necesita saber qué pasó para contestar. ¿Qué le decís?",
+      "opciones": [
+        "«El sábado a la tarde, otra persona habría comprado con tu tarjeta»",
+        "«Nora, otra clienta, informó que otra persona usó tu tarjeta»",
+        "«Recibimos información sobre tu cuenta que no podemos contarte»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera le da a Joel el hecho, con día y hora, y puede contestar: prestó la tarjeta, se la robaron o es un error. El nombre de Nora no le hace falta para eso y la expone. La tercera protege a Nora, pero deja a Joel sin nada que corregir. El «habría» también cuenta: todavía no se comprobó."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una editorial no le paga a Mirta una traducción. Le escribe: «Nuestro sistema no registra tu entrega. Demostrá que la mandaste». Los archivos se suben a la página de la editorial, que guarda un registro de cada subida. Mirta no recibió ningún comprobante. ¿Quién afirma, quién puede conseguir el dato y qué debería hacer cada parte?",
+      "respuesta_modelo": "La editorial afirma que no hubo entrega, y el registro de subidas es suyo: tiene que mirarlo antes de negarle el pago. Mirta puede ayudar con el día aproximado y el nombre del archivo. Si el registro tampoco muestra nada, la editorial se lo dice y le explica qué más miró.",
+      "explicacion": "Pedirle a Mirta un comprobante que nadie le dio repite lo de las cartas de Robodebt: carga con la prueba quien menos puede conseguirla. Eso no quiere decir que ella no aporte nada. Si contestaste que Mirta tiene que probar porque es quien quiere cobrar, fijate quién tiene el registro."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. «El mes pasado hubo 500 suspensiones. Reclamaron 40 personas, por internet, que es el único medio, y en 38 casos la suspensión estaba bien. Por lo tanto, el 95 % de las 500 está bien.» ¿Qué premisa usa sin decirla? Inventá un caso que la rompa.",
+      "respuesta_modelo": "Que las 460 que nadie reclamó se parecen a las 40 que sí. Se rompe si muchas personas mal suspendidas no tienen internet: no pudieron reclamar, y sus errores no aparecen en la cuenta.",
+      "explicacion": "38 de 40 es el 95 % de los reclamos, no de las suspensiones. Es la prueba de la clase 2 de Pensamiento crítico: imaginá que la premisa es falsa y mirá si la conclusión se cae. Acá además hay una razón para dudar: si el reclamo tiene una sola puerta, los errores de quien no puede usarla no se ven."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una guardería de mascotas usa un programa que rechaza reservas si el dueño canceló más de tres veces en el año. Alguien propone publicar la regla con el número. No hay noticias de que nadie haya intentado esquivarla. ¿La publicarías? Contestá con un hecho del caso, la mejor razón en contra y qué te haría cambiar.",
+      "respuesta_modelo": "La publico: no hay señales de que alguien la esquive, y saberla ayuda a la gente a avisar antes de cancelar. En contra: alguien puede cancelar justo tres veces y reservar con otro nombre. Cambiaría si empezaran a aparecer reservas con nombres falsos. También se puede sostener que no: alcanza con decirle a cada persona cuántas cancelaciones figuran y quién revisa. Ahí cambiaría si la gente dijera que no entiende por qué la rechazan.",
+      "explicacion": "Las dos respuestas valen si usan un hecho del caso y no solo «por seguridad» o «por transparencia». En la cooperativa había una prueba de que el límite publicado se usó para robar; acá no, y eso cambia el peso de cada razón. Revisá que tu cambio de opinión dependa de algo que se pueda averiguar."
+    }
+  ]
+}

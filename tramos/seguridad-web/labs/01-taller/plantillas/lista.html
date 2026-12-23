@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Reparaciones{% endblock %}
+{% block cuerpo %}
+  <ul>
+    {% for r in reparaciones %}
+    <li><a href="/reparaciones/{{ r.numero }}">{{ r.numero }}. {{ r.titulo }}</a>: {{ r.estado }}</li>
+    {% else %}
+    <li>No hay reparaciones para mostrar.</li>
+    {% endfor %}
+  </ul>
+  {% if cuenta.rol == "cliente" %}<p><a href="/reparaciones/nueva">Cargar una reparación</a></p>{% endif %}
+{% endblock %}

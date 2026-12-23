@@ -1,0 +1,32 @@
+{
+  "original": "48ab7b7fe8d4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A market’s page lists the stalls with `SELECT id, nombre FROM puestos`; the table has several more columns. For a year they came out by number. One day someone adds an index, changes no data, and they come out by name. What has to be corrected?",
+      "opciones": [
+        "The index: an index shouldn’t change what is seen",
+        "The query: it never said in which order it wanted the rows",
+        "The data: some `id` was stored wrongly"
+      ],
+      "explicacion": "The query. Without `ORDER BY`, SQLite returns the rows however suits it, and reading the new index may be shorter than reading the whole table. The index did its job: the rows are the same. A year of coming out by number is a habit, not a promise, and it’s no use as proof. It’s fixed by writing the order you want, for example `ORDER BY id`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A periodicals library’s function does `fila = conexion().execute(\"SELECT id, titulo FROM revistas WHERE id = ?\", (numero,)).fetchone()` and ends with `return render_template(\"revista.html\", revista=fila)`. The template is `<h1>{{ revista.titulo }}</h1>`. `GET /revistas/900` arrives, and it isn’t there. What does whoever asked for it receive?",
+      "opciones": [
+        "A 200, with the title blank",
+        "A 404, because the row doesn’t exist",
+        "A 500, because `None` has no title"
+      ],
+      "explicacion": "A 200 with the title blank. `fetchone()` returns `None` without complaining, and the template writes nothing when it doesn’t find what it’s asked for. The 500 is reasonable if you think of Python, where `None.titulo` stops; Flask’s templates, on the other hand, let it through. And the 404 doesn’t come out by itself: the function has to look at whether the row is `None` and say so. A page that looks broken and answers 200 confuses the person and also the program that only looks at the code."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The template of a list of workshops has `{% else %}<li>There are no workshops.</li>` in its `for`. On opening the page a 500 arrives, and the terminal says `no such table: talleres`. What is missing?",
+      "opciones": [
+        "Loading at least one workshop",
+        "Correcting the template, which didn’t show its notice",
+        "Creating the tables in the file the application opens"
+      ],
+      "explicacion": "Creating the tables, in that file. The `else` is used when the query worked and brought zero rows. Here the query failed and the function never reached the template. Loading a workshop isn’t possible either, because there’s nowhere to put it. The words “in the file the application opens” matter: if the name is misspelled, SQLite created another file, empty, and the usual tables are still in the first one."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "original": "d5e3de1f26ba",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A hotel uses a booking program that runs on another company’s computers, and pays for it monthly. The contract says nothing about security tests. The hotel’s owner signs: “I authorize looking for flaws in the booking program and in the computers it runs on, from 3 to 5 May, from 9 to 12.” Before touching those computers, what is missing?",
+      "opciones": [
+        "For the owner to sign another sheet, only for those computers",
+        "For the owner to show that the service payments are up to date",
+        "For the company with the computers to give written permission"
+      ],
+      "explicacion": "For the company with the computers to give written permission. They belong to it: the hotel’s owner decides about the hotel. A more precise sheet would still be signed by someone who does not decide about those computers. And paying gives you the right to use the service, not to test it. The most likely mistake is to complete the paperwork without looking at who signs it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Damián maintains a club’s website: he has all the passwords and goes in whenever he wants. A team asks him if they can test it and he answers: “Go ahead, I’m the one who runs it.” Is that enough? What would you do?",
+      "respuesta_modelo": "Not yet. Damián can go in to maintain it, and that does not show that the club gave him the power to authorize tests. I would ask him who decides for the club and request that person’s written permission, or a note from the club saying that Damián can give it.",
+      "explicacion": "It is not enough with what we know. Having the passwords shows that he can go in, not that he can authorize others. The club may have given him that power: that is why you ask instead of ruling it out. The most likely mistake is to take whoever answers fastest for the owner."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A shipping service publishes: “Any customer may test their account in our simulator, without asking permission. The real system is not to be tested.” A bookstore is a customer and authorizes in writing the testing of its shipments. What can be done today?",
+      "opciones": [
+        "Use the simulator with the bookstore’s account",
+        "Use the real system, but with the bookstore’s shipments",
+        "Nothing, until the service answers a request"
+      ],
+      "explicacion": "Use the simulator with the bookstore’s account. The owner of the service already allowed it in writing, and so did the bookstore. Asking for another permission for that adds nothing. The real system is left out even if the shipments are its own: the shipments belong to the bookstore, the system does not. The most likely mistake is to believe that everything belonging to others is waiting for an answer, without reading whether they already gave it."
+    }
+  }
+}

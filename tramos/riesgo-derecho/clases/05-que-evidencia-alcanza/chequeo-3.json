@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. De 6 llaves prestadas, una no se devolvió. Se sortean 2 para revisar. ¿En cuántas de las parejas posibles no aparece la que falta?",
+      "opciones": [
+        "En 5 de 15",
+        "En 10 de 15",
+        "En 5 de 6"
+      ],
+      "correcta": 1,
+      "explicacion": "En 10 de 15. Todas las parejas: 6 × 5 = 30, y 30 ÷ 2 = 15. Sin la que falta quedan 5 llaves: 5 × 4 = 20, y 20 ÷ 2 = 10. Las 5 de la primera opción son las parejas donde sí aparece. La tercera cuenta llaves, 5 buenas de 6, y no parejas."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un camping hizo 20 simulacros de evacuación. Quien los organiza te muestra 3, elegidos por él, y salieron bien. ¿Qué podés decir de los otros 17?",
+      "opciones": [
+        "Nada, con esos tres casos",
+        "Que casi seguro salieron bien",
+        "Que alguno seguro salió mal"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada, con esos tres casos. No hubo sorteo, así que tampoco podés calcular qué tan probable es que escondan una falla. Desconfiar tanto que des por hecho que algo salió mal es el error contrario: tampoco lo muestran. Lo que sigue es pedir los 20, o sortear vos."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Hay 12 casos y te alcanza la tarde para mirarlos todos. Alguien propone sortear 4, «así es más justo». ¿Qué le contestás?",
+      "respuesta_modelo": "Que el sorteo es más justo que dejar que alguien elija, pero mirar los 12 es mejor que las dos cosas: no queda ningún caso sin ver. El sorteo sirve cuando no se puede mirar todo.",
+      "explicacion": "Un sorteo evita que alguien elija lo que conviene mostrar. No evita que una falla quede entre los 8 que no salieron. Si contestaste que sortear está mal, le falta un matiz: con doscientos casos y una tarde puede ser lo mejor que hay, siempre que lo digas en la conclusión."
+    }
+  ]
+}

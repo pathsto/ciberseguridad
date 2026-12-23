@@ -1,0 +1,10 @@
+{% extends "marco.html" %}
+{% block titulo %}Resumen{% endblock %}
+{% block cuerpo %}
+<h1>Resumen</h1>
+<p>Reparaciones a la vista: {{ reparaciones | length }}.</p>
+<ul>
+{% for r in reparaciones %}<li>{{ r.titulo }}: {{ r.estado }}</li>
+{% endfor %}
+</ul>
+{% endblock %}

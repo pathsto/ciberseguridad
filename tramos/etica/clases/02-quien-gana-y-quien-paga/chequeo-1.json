@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller cambia la manera de dar los turnos. Atiende a la misma cantidad de clientes que antes, y la espera promedio baja de 10 a 8 días. ¿Qué podés afirmar solo con eso?",
+      "opciones": [
+        "Que la mayoría de los clientes espera menos que antes",
+        "Que, sumando a todos los clientes, se espera menos",
+        "Que ahora ningún cliente espera más de 10 días"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que la suma bajó. Imaginá 10 clientes que esperaban 10 días. Si 2 pasan a que los atiendan en el día y 8 siguen igual, el promedio baja a 8 y la mayoría no ganó nada. También podría haber alguien que espere 20 días, si otros esperan mucho menos. Las opciones primera y tercera son los errores más comunes: leer en el promedio lo que le pasa a cada uno."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una oficina, 90 personas esperan 10 minutos y 10 personas esperan 60. ¿Cuánto se espera en promedio?",
+      "opciones": [
+        "35 minutos",
+        "10 minutos",
+        "15 minutos"
+      ],
+      "correcta": 2,
+      "explicacion": "15 minutos: 90 × 10 + 10 × 60 son 1500, y 1500 dividido 100 da 15. El 35 sale de promediar 10 y 60 sin mirar cuántas personas hay en cada grupo. El 10 es lo que espera la mayoría, y deja afuera a las otras 10 personas. Fijate que ese 15 no describe a nadie: nadie espera 15 minutos."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "La empresa del colectivo escribe: «El viaje promedio baja de 22,5 a 20 minutos, así que mejoramos para todos». ¿Qué parte es cierta y qué parte no? Usá un número de la lectura.",
+      "respuesta_modelo": "El promedio es cierto. «Para todos», no: las 5 personas del paraje pasan de 40 a 70 minutos y llegan tarde a la escuela. Y las 15 del barrio Norte viajan igual que antes.",
+      "explicacion": "Si no recordás los números, alcanza con la idea: un grupo gana, otro queda igual y otro pierde. No hace falta decir que la cuenta está mal, porque está bien. Tampoco se sigue que haya que dejar el recorrido de hoy: falta decidir, sabiendo quién paga."
+    }
+  ]
+}

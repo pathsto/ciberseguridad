@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un vivero probó un agente para ahorrar tiempo. Las etiquetas llevan 240 minutos por semana; si el agente las hace, revisarlas lleva 70. Armar los pedidos lleva 400; si el agente ayuda, una persona sigue haciendo 250 y revisar lleva 170. ¿Dónde conviene que entre?",
+      "opciones": [
+        "Solo en las etiquetas",
+        "En las dos tareas",
+        "Solo en los pedidos"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo en las etiquetas: quedan libres 170 minutos. En los pedidos, 250 + 170 = 420, veinte más que sin el agente. Si entra en las dos, quedan 150. Lo que confunde es que en los pedidos una persona deja de hacer 150 minutos: eso se libera, pero revisar se lleva más."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un camping, un agente puede contestar consultas y cancelar reservas viejas. Se probó en las dos tareas, y en las dos ahorra tiempo, también si solo ayuda. Una respuesta equivocada se corrige con otro mensaje. Una parcela cancelada se vende en minutos y no se recupera. ¿Dónde piden las tres preguntas que una persona decida antes?",
+      "opciones": [
+        "En las dos tareas",
+        "En ninguna: alcanza con revisar después",
+        "Solo en las cancelaciones"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo en las cancelaciones, porque ese error no se deshace: revisar después encuentra la parcela ya vendida. En las consultas se puede corregir, así que el tope es que el agente las haga. El camping puede preferir que alguien mire también las consultas, pero sería una elección suya y no algo que pidan las preguntas."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El director de un teatro dice: «El agente ya vende las entradas. Por lo tanto, el puesto de boletería desaparece». Quien trabaja ahí también atiende a quien llega sin entrada y resuelve los asientos repetidos. ¿Qué dos cosas faltan para llegar a esa conclusión? Reescribí la frase para que diga solo lo que se sabe.",
+      "respuesta_modelo": "Falta saber cuántas horas llevaba vender entradas y cuántas llevan las otras tareas y la revisión. Y falta que alguien decida qué hacer con las horas que queden. Reescrita: «El agente ya vende las entradas. Todavía no sabemos cuántas horas quedan libres ni decidimos qué hacer con ellas».",
+      "explicacion": "Sirve si nombraste una medida que falta y una decisión que falta. Si escribiste «el puesto no va a desaparecer», pasaste de una conclusión sin apoyo a la contraria: el director podría decidirlo, y el caso no lo dice."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un informe compara bibliotecas. Las que pusieron un agente contrataron a menos gente joven que las demás. Sus autores avisan que en algunas la diferencia ya había empezado antes. ¿Qué titular respeta el informe?",
+      "opciones": [
+        "Un agente deja sin trabajo a la gente joven de las bibliotecas",
+        "Las bibliotecas con agente contratan a menos jóvenes; la causa no está clara",
+        "Las bibliotecas ya contrataban menos: el agente no tuvo nada que ver"
+      ],
+      "correcta": 1,
+      "explicacion": "El segundo dice lo que se contó y lo que no se sabe. El primero cambia dos cosas: habla de gente que pierde su trabajo, cuando se contaron contrataciones, y da la causa por probada. El tercero usa el aviso para descartar al agente, y el aviso habla solo de algunas bibliotecas."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una radio, un agente escribe los resúmenes de los programas. Quedan libres 15 horas por semana, ya restada la revisión. Hay 60 horas de grabaciones viejas para ordenar. Un contrato de 15 horas termina este mes. La directora decide los contratos y las tareas. Escribí la mejor razón para no renovar, la mejor razón para renovar y ordenar las grabaciones, y qué pasa en la quinta semana.",
+      "respuesta_modelo": "No renovar: el trabajo de cada semana queda cubierto y la radio puede gastar en otra cosa. Renovar: con esas 15 horas las grabaciones se terminan en cuatro semanas, y sin ellas no hay quien las ordene. En la quinta semana vuelven a quedar 15 horas libres y la directora tiene que decidir otra vez.",
+      "explicacion": "Las dos razones usan las mismas 15 horas y las dos pueden firmarse. Fijate si escribiste que decide la directora y no «el agente». La cuenta es 60 ÷ 15 = 4. Que el pendiente se termine no prueba que después sobre la persona: vuelve la misma pregunta."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «Durante la prueba, el agente contestó 300 mensajes y nadie se quejó. Por lo tanto, contestó bien». ¿Qué premisa usa sin decirla?",
+      "opciones": [
+        "Que quien recibe una mala respuesta se queja",
+        "Que 300 mensajes son muchos para una prueba",
+        "Que una persona habría contestado peor"
+      ],
+      "correcta": 0,
+      "explicacion": "Que quien recibe una mala respuesta se queja. Si alguien la recibió y se arregló por su cuenta, no hubo queja y la respuesta estaba mal igual. Que 300 sean muchos o pocos no arregla ese problema. Compararlo con una persona es otra pregunta."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un laboratorio de fotos, el agente hace todos los retoques simples y quedan libres 10 horas por semana. Entra alguien nuevo. Va a hacer retoques simples a mano 3 horas por semana, y una persona con experiencia lo va a mirar 1 hora. ¿Cuánto queda libre durante ese tiempo? ¿Qué le contestás a quien dice que es tiempo perdido, porque el agente ya lo hace?",
+      "respuesta_modelo": "Quedan 6 horas: 10 − 3 − 1. Le contesto que esas horas no son para tener los retoques hechos, sino para que la persona aprenda a hacerlos y a notar cuándo el agente los hizo mal. Es un costo, y conviene decirlo.",
+      "explicacion": "Si te dio 7, olvidaste la hora de quien acompaña. Tu respuesta sirve si dice para qué es la práctica y no niega que cuesta. También se puede decidir que son demasiadas horas: entonces hay que decir de qué otra manera aprende."
+    }
+  ]
+}

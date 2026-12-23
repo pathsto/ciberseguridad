@@ -1,0 +1,28 @@
+{
+  "original": "99dc9adf5288",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A choir has four new songs: 1, 2, 3 and 4. This week it will rehearse exactly two, and it doesn’t matter which goes first. Write down every possibility. How do you know none is missing?",
+      "respuesta_modelo": "There are six: 1-2, 1-3, 1-4, 2-3, 2-4 and 3-4. None is missing because I kept 1 fixed and went through the ones that follow, then 2 with the ones that follow, and then 3.",
+      "explicacion": "There are six. What keeps any from going missing is the order: you keep one fixed and pair it only with the ones that come after it. If you got twelve, you counted 1-2 and 2-1 as if they were different, and here the order doesn’t matter. Today you’ll put together a list like this one, a bit longer."
+    },
+    "rep-2": {
+      "enunciado": "“If a program is paid for, using it has a cost. This program isn’t paid for. Therefore, using it has no cost”. What’s going on with this argument?",
+      "opciones": [
+        "It’s well built: if it isn’t paid for, the cost disappears",
+        "The first sentence is false: some paid programs have no cost at all",
+        "It doesn’t follow: the first sentence doesn’t say what happens when it isn’t paid for"
+      ],
+      "explicacion": "The conclusion doesn’t follow. The first sentence talks only about programs that are paid for. It says nothing about the ones that aren’t, so they can have other costs. The first option is the most common mistake: reading “if it’s paid for, it costs” as if it said “it costs only if it’s paid for”. The second can’t be right: if a program is paid for, that payment is already a cost."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A fix works 1 time in 4. If it works, it saves 80 hours; if not, it saves nothing. How much does it save on average, if it’s repeated many times?",
+      "opciones": [
+        "20 hours",
+        "40 hours",
+        "80 hours"
+      ],
+      "explicacion": "20 hours: out of every 4 times, one saves 80 and three save 0. 80 divided by 4 is 20. 40 is the average of 80 and 0, as if the two things happened equally often. 80 is what it saves when it works, not on average."
+    }
+  }
+}

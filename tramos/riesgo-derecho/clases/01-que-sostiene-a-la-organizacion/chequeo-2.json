@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En la lavandería ficticia, Paula tiene una cuenta en la página de pedidos y no figura entre quienes trabajan. Las listas están completas y no dicen nada más. ¿Qué va en «Destino»?",
+      "opciones": [
+        "Por averiguar: quién es y para qué entra; se le pregunta a Delia",
+        "Borrar la cuenta hoy: es de alguien que ya se fue",
+        "Ninguna fila: si no trabaja ahí, no es parte del inventario"
+      ],
+      "correcta": 0,
+      "explicacion": "Por averiguar. De Paula se sabe que tiene cuenta y que no trabaja ahí. Que se haya ido es una suposición: también podría ser alguien de la contaduría que entra una vez por mes. Borrar sin preguntar puede cortar un trabajo que nadie anotó. No poner nada deja una cuenta que puede leer pedidos sin que nadie la mire. La pregunta lleva fecha, para que no quede ahí."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una escuela de danza compara sus facturas con las cuentas de su propio sistema. Encuentra una factura mensual de un programa para editar video. El programa no figura entre las cuentas de la escuela. ¿Qué se puede afirmar?",
+      "opciones": [
+        "Que esa lista de cuentas no muestra quién lo usa",
+        "Que se está pagando un programa que ya no usa nadie en la escuela",
+        "Que alguien lo contrató por su cuenta, sin pedir permiso"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo primero. La lista de cuentas sale del sistema de la escuela y no ve las de otros servicios. Puede haber alguien que entra todos los días con otra cuenta, y puede tener permiso. Las otras dos opciones son posibles, pero convierten un hueco de la lista en un hecho. Antes de dar de baja o de reclamar, hay que preguntar."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una organización cruza sus facturas pagadas, las cuentas de su sistema y el organigrama. Todo coincide. ¿Puede haber todavía una herramienta de trabajo que nadie anotó? Explicalo con un ejemplo y decí cómo la encontrarías.",
+      "respuesta_modelo": "Sí. Por ejemplo, una planilla gratuita que alguien abrió con su cuenta personal: no deja factura y no figura en las cuentas de la organización. La encontraría preguntándole a cada persona qué abre en un día de trabajo.",
+      "explicacion": "Que las listas coincidan muestra que dicen lo mismo, no que lo digan todo. Cada una tiene su hueco: las facturas no ven lo gratuito y las cuentas no ven otros servicios. También sirve un ejemplo de algo que se paga en otro mes, si la lista es de uno solo."
+    }
+  ]
+}

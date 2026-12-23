@@ -1,0 +1,60 @@
+body {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: sans-serif;
+  line-height: 1.5;
+}
+
+nav a {
+  margin-right: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  text-align: left;
+}
+
+th, td {
+  padding: 0.25rem;
+  border-bottom: 1px solid #767676;
+  text-align: left;
+  vertical-align: top;
+}
+
+td:nth-child(2) {
+  overflow-wrap: anywhere;
+}
+
+label {
+  display: block;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+
+button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid #b3261e;
+  outline-offset: 2px;
+}
+
+@media (width >= 40rem) {
+  th, td {
+    padding: 0.5rem 1rem;
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "original": "0113dd24c89d",
+  "titulo": "Prioritizing: from a list of alerts to a queue of cases",
+  "objetivos": [
+    "Put into one case the alerts from the same identity, the same machine and the same stretch of time, and explain what mistake grouping by address alone makes.",
+    "Write an ordering criterion with what is at stake, how firm the evidence is and what changes by waiting, and justify each weight.",
+    "Program that criterion so that the same data always give the same order and a missing value stays in plain sight.",
+    "Compare your order with the one from the tool’s severity and explain the differences with data from the cases.",
+    "Move a weight and say which places hold, which don’t and which value would be worth finding out."
+  ],
+  "saber_antes": [
+    "Decide which of two alerts goes first by what is at stake, the evidence and what changes if it waits, as in class 14 of Network security and monitoring.",
+    "Read a short Python program with a list, a dictionary and a function, and fill in a condition in it. `sorted` is explained here.",
+    "Use a terminal to run a command and edit a text file.",
+    "You don’t need to have done another class in this stage: the alerts already carry who acted, the machine’s importance and the planned jobs."
+  ],
+  "entender": [
+    "Why two alerts from the same address can be two matters, and two addresses can be a single one.",
+    "Why a missing value has to be visible in the queue and not count as unimportant.",
+    "Why a queue that comes out the same every time can have an order that isn’t very firm."
+  ],
+  "construir": {
+    "que": "A short program that groups 60 alerts into cases and orders them with your criterion, and that criterion written on a page, with what it doesn’t look at.",
+    "comprobar": "Compare the cases of the first fifteen alerts with the ones you built by hand. Then shuffle the alerts: the same cases have to come out in the same order. If a case changes place, a tie is still undecided. Finally, move each weight and write down who enters and who leaves the first five."
+  },
+  "bibliografia": {
+    "nist-incidentes": {
+      "para_que": "In English: RS.MA, RS.MA-02 and RS.MA-03, the reading for part 1 of the practice. It’s where not handling incidents in order of arrival comes from. DE.AE-03 talks about gathering related data from several sources."
+    },
+    "nist-registros": {
+      "para_que": "In English, §5.2.2. Why the priorities that tools assign can’t be compared with each other, and which factors to build your own with."
+    },
+    "cisa-puntaje": {
+      "para_que": "In English: “Overview” and “Formula”. A score with weights that is used in practice and says what it doesn’t claim to measure."
+    },
+    "python-orden-es": {
+      "para_que": "In Spanish: the part on stability. What `sorted` does when two items tie. The page has a language menu with the English edition."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Nine alerts and a little time (8 min)",
+      "texto": "Fictional case. In a museum of old radios there are nine alerts waiting. Six, with “high” severity, say that someone tried a closed port on the printer over and over. Two, with “medium” severity, came from the computer at the entrance ten minutes apart: in one, Abril’s account changed a permission; in the other, Simón’s account deleted records from the archive. The last one, with “low” severity, is about a computer nobody wrote down in the inventory. How many separate matters do you see, and what did you group them by? Which one would you start with? What would you do with the computer that isn’t written down? Answer without looking anything up and explain why. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "Which alerts tell the same story"
+    },
+    "chequeo-1": {
+      "titulo": "Together or separate (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A written criterion for ordering"
+    },
+    "chequeo-2": {
+      "titulo": "What goes before what (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "How well the order holds"
+    },
+    "chequeo-3": {
+      "titulo": "Ties, weights and gaps (5 min)"
+    },
+    "practica": {
+      "titulo": "Sixty alerts and five places"
+    },
+    "error": {
+      "titulo": "The shift change note (18 min)",
+      "pista": "For each claim, look for the cell it rests on. If it’s a sum, do the whole sum."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your queue and your criterion (20 min)"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "La agencia de viajes paga 200 fijos por mes más 3 por persona. Son 40 y suman a 10. ¿Cuánto más paga por mes?",
+      "opciones": [
+        "80, porque el promedio es 8",
+        "350, el total con 50 personas",
+        "30, lo que cambia en el total"
+      ],
+      "correcta": 2,
+      "explicacion": "30: pasa de 320 a 350. Los 200 fijos no se mueven. El promedio de hoy es 8, 320 dividido 40, y lleva adentro una parte de esos 200; por eso multiplicarlo por 10 da de más. 350 es lo que paga en total, no lo que se agrega."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un servicio de correo vende las casillas de a 10, a 60 por mes cada grupo. Una oficina usa 28 y paga 3 grupos. Las libres no tienen otro uso. Van a entrar 5 personas juntas. ¿Cuánto más va a pagar por mes?",
+      "opciones": [
+        "60",
+        "30",
+        "180"
+      ],
+      "correcta": 0,
+      "explicacion": "60: 28 más 5 son 33 y hacen falta 4 grupos. Pasa de 180 a 240. 30 sale de multiplicar 6, el promedio con los grupos llenos, por 5. 180 cobra un grupo por cada persona que no entra en los tres de hoy: la 31, la 32 y la 33 comparten el mismo."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Con ese mismo servicio, tres áreas quieren repartirse la factura según cuántas casillas usa cada una. ¿Sirve acá el promedio? ¿Por qué no servía antes?",
+      "respuesta_modelo": "Sí. Repartir pregunta cuánto le toca a cada una de un total que ya se conoce, y para eso está el promedio. Antes la pregunta era cuánto cambia el total al agregar, y eso se saca con una resta.",
+      "explicacion": "El promedio no es un error: contesta cuánto toca por unidad. El error es usarlo para predecir la próxima factura. Antes de dividir, preguntate si estás repartiendo un total o decidiendo si agregar algo."
+    }
+  ]
+}

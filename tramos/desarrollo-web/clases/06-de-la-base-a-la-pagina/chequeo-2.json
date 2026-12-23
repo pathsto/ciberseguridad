@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. La página de una feria lista los puestos con `SELECT id, nombre FROM puestos`; la tabla tiene varias columnas más. Durante un año salieron por número. Un día alguien agrega un índice, no cambia ningún dato, y salen por nombre. ¿Qué hay que corregir?",
+      "tipo": "opcion",
+      "opciones": [
+        "El índice: un índice no tendría que cambiar lo que se ve",
+        "La consulta: nunca dijo en qué orden quería las filas",
+        "Los datos: algún `id` quedó mal guardado"
+      ],
+      "correcta": 1,
+      "explicacion": "La consulta. Sin `ORDER BY`, SQLite devuelve las filas como le convenga, y leer el índice nuevo puede ser más corto que leer la tabla entera. El índice hizo lo suyo: las filas son las mismas. Un año de salir por número es una costumbre, no una promesa, y no sirve como prueba. Se arregla escribiendo el orden que se quiere, por ejemplo `ORDER BY id`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La función de una hemeroteca hace `fila = conexion().execute(\"SELECT id, titulo FROM revistas WHERE id = ?\", (numero,)).fetchone()` y termina con `return render_template(\"revista.html\", revista=fila)`. La plantilla es `<h1>{{ revista.titulo }}</h1>`. Llega `GET /revistas/900`, que no está. ¿Qué recibe quien lo pidió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un 200, con el título en blanco",
+        "Un 404, porque la fila no existe",
+        "Un 500, porque `None` no tiene título"
+      ],
+      "correcta": 0,
+      "explicacion": "Un 200 con el título en blanco. `fetchone()` devuelve `None` sin quejarse, y la plantilla escribe nada cuando no encuentra lo que le piden. El 500 es razonable si pensás en Python, donde `None.titulo` se frena; las plantillas de Flask, en cambio, lo dejan pasar. Y el 404 no sale solo: la función tiene que mirar si la fila es `None` y decirlo. Una página que parece rota y contesta 200 confunde a la persona y también al programa que solo mira el código."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La plantilla de una lista de talleres tiene `{% else %}<li>No hay talleres.</li>` en su `for`. Al abrir la página llega un 500, y en la terminal se lee `no such table: talleres`. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cargar al menos un taller",
+        "Corregir la plantilla, que no mostró su aviso",
+        "Crear las tablas en el archivo que abre la aplicación"
+      ],
+      "correcta": 2,
+      "explicacion": "Crear las tablas, en ese archivo. El `else` se usa cuando la consulta anduvo y trajo cero filas. Acá la consulta falló y la función nunca llegó a la plantilla. Cargar un taller tampoco se puede, porque no hay dónde. Las palabras «en el archivo que abre» importan: si el nombre está mal escrito, SQLite creó otro archivo, vacío, y las tablas de siempre siguen en el primero."
+    }
+  ]
+}

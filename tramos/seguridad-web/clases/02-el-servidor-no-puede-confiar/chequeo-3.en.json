@@ -1,0 +1,32 @@
+{
+  "original": "77265effae4b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An appointment system validates the surname: required and up to 60 characters. Then it pastes it into the middle of the text of a query. Whoever wrote it says there is no risk, because the surname has already been validated. What would you change?",
+      "opciones": [
+        "The query: the surname goes as a parameter",
+        "The validation: quotes and other signs have to be forbidden",
+        "Nothing: data that passed validation can be used anywhere"
+      ],
+      "explicacion": "The query. Validation says that this text works as a surname, not that it can safely be read as part of a command. `D'Ávila` complies and breaks it. Forbidding quotes leaves that person out and keeps the cause, which is pasting the data. The third option joins two different questions. Each use of the data needs its own fix, in the place where it is used."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A description of 300 characters arrives and the maximum is 200. What should the server do?",
+      "opciones": [
+        "Save the first 200 and carry on, so as not to bother the person",
+        "Save all 300, because length is a detail of the screen",
+        "Save nothing, say what the maximum is and give them back what they wrote"
+      ],
+      "explicacion": "Reject, explain and give the text back. If it is cut silently, the person believes everything was saved, and what is missing may be the important part. Saving all 300 turns the maximum into a suggestion: the page asked for it and the server did not. Rejecting does not have to be annoying: with the text in view, all that is left is to shorten it."
+    },
+    "c3-3": {
+      "enunciado": "A server checks a quantity with `int(texto)` and carries on if there was no error. Which of these texts passes and should not, if you can order between 1 and 10 units?",
+      "opciones": [
+        "`diez`",
+        "`-3`",
+        "`2,5`"
+      ],
+      "explicacion": "`-3`. `int` converts it without trouble: it is a whole number. The other two give `ValueError`, because `int` does not read words (`diez` is ten) or commas. Converting checks the form, and nothing more. The range is another check and has two sides: it is common to remember the maximum and forget the minimum."
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "id": "etica/08",
+  "titulo": "Qué cambia en un trabajo cuando entra un agente",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar la premisa que un argumento usa sin decirla, como en la clase 2 de Pensamiento crítico y argumentación.",
+    "Reconocer cuándo una conclusión no se sigue de sus premisas, como en la clase 3 de ese mismo tramo.",
+    "Sumar, restar y calcular un porcentaje a mano o en una planilla. No hace falta programar.",
+    "No hace falta otra clase de este tramo ni saber cómo funciona un agente."
+  ],
+  "entender": [
+    "Por qué que un agente pueda hacer una tarea no dice qué va a pasar con el puesto.",
+    "Qué permite afirmar un estudio sobre inteligencia artificial y empleo, y qué no."
+  ],
+  "construir": {
+    "que": "La tabla de las doce tareas de una mesa de ayuda ficticia, con el tiempo que queda libre después de revisar, y dos semanas distintas hechas con esas mismas horas, cada una con su mejor razón.",
+    "comprobar": "Cada fila tiene que dar los minutos de su tarea, y las tres columnas juntas, los 7.200 de la semana. Dejá una fila sin restar la revisión: el total no puede cerrar. Después leé la mejor razón de la semana que no elegirías: si nadie la firmaría, todavía no es la mejor."
+  },
+  "objetivos": [
+    "Clasificar tareas en «la hace», «ayuda» o «no entra» con tres preguntas escritas.",
+    "Calcular cuánto tiempo queda libre después de revisar lo que hizo el agente y comprobarlo con el total de la semana.",
+    "Armar dos usos opuestos de las mismas horas y decir quién decide, quién gana y quién pierde en cada uno.",
+    "Proponer cómo aprende alguien nuevo cuando el agente hace las tareas fáciles, y contar lo que cuesta.",
+    "Separar lo que un estudio sobre empleo permite afirmar de lo que no."
+  ],
+  "requiere": [
+    "pensamiento-critico/02",
+    "pensamiento-critico/03"
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "oit-exposicion",
+      "grupo": "base",
+      "para_que": "En inglés. El resumen, la sección 10 y la fila 3512 de la tabla A1: qué es la exposición, por qué es un techo y dónde queda el soporte a usuarios."
+    },
+    {
+      "ref": "canarios",
+      "grupo": "base",
+      "para_que": "En inglés. La página con el resumen: qué diferencia encontró en el empleo joven de Estados Unidos y qué avisan sus autores sobre la causa. Cambia con cada versión."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Dos de cinco tareas (8 min)",
+      "texto": "Caso ficticio. En una biblioteca, un agente empezó a contestar mensajes y a renovar préstamos. Alguien de la dirección dice: «Dos de las cinco tareas del sector Préstamos ya las hace el agente. Por lo tanto, sobra un puesto». ¿Estás de acuerdo? ¿Qué querrías averiguar antes de contestar? Si sobraran horas, ¿quién decide qué se hace con ellas? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "De una lista de tareas a las horas de una semana",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Tareas y horas (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Las mismas horas, dos decisiones",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Quién decide y quién aprende (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué contó cada estudio",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que un número permite decir (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La semana de una mesa de ayuda",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las valijas (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate qué contó y quién lo decidió. Si hay una cuenta, mirá si falta restar algo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu tabla y tus dos semanas (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "original": "6608d51d5b2b",
+  "titulo": "Confirming one specific action",
+  "objetivos": [
+    "Classify an action by whether it can be fully undone and who it reaches, and decide whether it waits.",
+    "Write an agent’s pause: store the exact action, show it, stop and resume.",
+    "Check that a confirmation is for that action, has a yes, hasn’t expired and hasn’t been used.",
+    "Count how many questions an agent would ask and remove the ones that prevent no harm, saying what you stop seeing.",
+    "Tell apart what a recorded confirmation shows from what it doesn’t prove."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with dictionaries, `if` and `return`, as in Problem solving and programming.",
+    "Know that a language model returns text and can write something false with confidence, as in How AI models work.",
+    "Open a terminal, move between folders and run a program. What an agent is and what the program around it decides are explained here.",
+    "Read a `SELECT` and an `UPDATE` with `WHERE`, and know what a database role is, as in Data and databases. The opening review and one final question use it; the practice doesn’t."
+  ],
+  "entender": [
+    "Which actions should wait for a person and which ones only waste their time.",
+    "Why a yes is good for one exact action, only once and for a while.",
+    "What someone having said yes shows, and what it doesn’t."
+  ],
+  "construir": {
+    "que": "The pause for a fictional help desk agent: a Python program that stores the action, shows it, stops and runs it only if the confirmation is good.",
+    "comprobar": "Run the five cases and count the notices left in the database: there should be only one in the confirmed case and one in the case where it’s used twice. The one that shows the mistake is the changed time: if the program stores a “confirmed” flag instead of the action, the notice goes out with the time nobody accepted. Look at the database, not at the agent’s message."
+  },
+  "bibliografia": {
+    "owasp-agentes": {
+      "para_que": "In English. “Human-in-the-Loop Controls” and “High-Impact Action Integrity Controls”, the first reading in part 1: what to show, what to store and when not to run."
+    },
+    "doce-factores-8": {
+      "para_que": "In English. The second reading in part 1: breaking the loop between the model choosing a tool and the program running it."
+    },
+    "estudio-permisos": {
+      "para_que": "In English. The study in reading 3, with 113 people: table 4 gives what proportion of out-of-scope actions they approved, and §9.6, its limits."
+    },
+    "owasp-exceso": {
+      "para_que": "In English. Measure 6, “Require user approval”, and measure 7, which proposes letting through what’s easily reverted and sending to a person what isn’t."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Nora’s yes (10 min)",
+      "texto": "Fictional case. A craft fair uses an agent to get organised. Nora coordinates it. The agent can do three things: put together a draft of the list of stalls, which only Nora sees; change the opening time on the fair’s web page; and send a message to the 60 stallholders. Yesterday it showed “Shall I tell the stallholders we open at 9?” and Nora answered yes. The program noted “Nora confirmed”. Twenty minutes later, the agent sent: “We open at 11”. For which of the three actions do you think it should have to wait for Nora, and why? What was that yes for? What should the program have noted so that this message didn’t go out? Answer without looking anything up and explain why. Keep it: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Which actions wait for a person (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Goes ahead or waits (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A yes for a single action (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Whether that yes is still good (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What a yes doesn’t prove (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What was shown and what’s known (6 min)"
+    },
+    "practica": {
+      "titulo": "Stop, show and come back (165 min)"
+    },
+    "error": {
+      "titulo": "The notes for cancelling a visit (18 min)",
+      "pista": "For each note, ask yourself what the program compares and when. Then look for a run that contradicts it."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

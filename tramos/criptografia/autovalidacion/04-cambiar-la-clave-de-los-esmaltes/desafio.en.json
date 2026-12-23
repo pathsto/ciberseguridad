@@ -1,0 +1,10 @@
+{
+  "original": "524af1fecdd9",
+  "titulo": "Change an exposed key and an old algorithm without losing the data",
+  "objetivos": [
+    "Decide which keys were exposed, what is changed for each one and what cannot be recovered.",
+    "Decide which algorithms are replaced, which are planned and which are left, with the fact that decides it.",
+    "Fix a program that changes the master key so that it does not lose any data.",
+    "Write tests that fail with the bad program and pass with the good one."
+  ]
+}

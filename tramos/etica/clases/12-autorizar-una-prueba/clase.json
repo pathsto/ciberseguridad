@@ -1,0 +1,152 @@
+{
+  "id": "etica/12",
+  "titulo": "Autorizar una prueba: quién puede dar permiso y hasta dónde",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar lo que un argumento da por supuesto y separar lo que está probado de lo que se supone, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "Ayuda, pero no hace falta: haber comparado un pedido con un permiso escrito, como en la clase 4 de Introducción a la seguridad y modelado de amenazas."
+  ],
+  "entender": [
+    "Por qué una firma sincera y completa puede no autorizar nada.",
+    "Qué queda sin resolver aunque el permiso esté bien dado."
+  ],
+  "construir": {
+    "que": "La autorización escrita de una prueba ficticia sobre una tienda con proveedores y un agente: quién decide sobre cada sistema, qué se puede, qué espera otro permiso, qué queda afuera, cuándo se frena y a quién se avisa.",
+    "comprobar": "Tapá el caso y clasificá las diez acciones solo con tu texto, copiando la frase que decide cada una. Tiene que dar lo mismo que con el caso a la vista. Si una acción no encuentra su frase, falta algo en la autorización. Después tapá la línea de las fechas: la acción del sábado tiene que perder la frase que la decide."
+  },
+  "objetivos": [
+    "Identificar quién puede autorizar cada parte de una prueba y qué permiso falta pedir.",
+    "Clasificar una acción con la primera respuesta que corresponda: prohibida, falta el permiso de otra parte, permitida con un daño que hay que evitar, o permitida.",
+    "Redactar una autorización que dos lecturas distintas entiendan igual, con límites para un agente.",
+    "Decidir qué se hace, qué se guarda y a quién se avisa cuando aparece una entrada a un sistema ajeno."
+  ],
+  "requiere": [],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "ptes-acuerdo",
+      "grupo": "base",
+      "para_que": "En inglés. «Dealing with Third Parties» y «Permission to Test»: el permiso de quien contrata no alcanza a sus proveedores. Se lee en la práctica."
+    },
+    {
+      "ref": "first-etica-es",
+      "grupo": "base",
+      "para_que": "En español. El deber de autorización: actuar solo en los sistemas autorizados y no causar más daño."
+    },
+    {
+      "ref": "first-etica",
+      "grupo": "base",
+      "para_que": "En inglés. El mismo deber, en la edición original."
+    },
+    {
+      "ref": "acm-codigo-es",
+      "grupo": "base",
+      "para_que": "En español. El principio 2.8: que un sistema esté a la vista no alcanza para entrar, y qué excepción admite el código."
+    },
+    {
+      "ref": "acm-codigo",
+      "grupo": "base",
+      "para_que": "En inglés. El mismo principio, en la edición original."
+    },
+    {
+      "ref": "nist-reglas",
+      "grupo": "base",
+      "para_que": "En inglés. El §6.5, sobre sistemas en la red de otro dueño, y el apéndice B, de donde salen varias partes de la autorización."
+    },
+    {
+      "ref": "aws-pruebas",
+      "grupo": "base",
+      "para_que": "En español e inglés. Un ejemplo de permiso publicado de antemano por un proveedor, con lo que deja afuera."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La firma de la dueña (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Irene tiene una tienda de telas que vende por internet. La tienda funciona en las computadoras de otra empresa, que se las alquila a muchos negocios, y las tarjetas las cobra un servicio de pagos. Irene te escribe: «Los autorizo a revisar toda mi tienda y todo lo que usa para vender, así quedo tranquila. Si un agente les ahorra tiempo, úsenlo». Sin buscar nada, contestá: ¿qué podés probar con ese mensaje?, ¿a quién más le preguntarías?, ¿qué frase le cambiarías primero? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "De quién es cada parte (9 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Quién puede decir que sí (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La primera respuesta que corresponde (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Permitida, y después qué (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un texto que se lea igual dos veces (10 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Dónde se frena (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "El permiso de la tienda de telas (150 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del centro cultural (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación buscá dos cosas: la frase del permiso que la decide y de quién es lo que se toca."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

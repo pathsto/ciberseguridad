@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una herramienta gratis pide 10 horas de instalación y ahorra 30 horas de trabajo por año. Con esas mismas 10 horas, el equipo podría hacer uno solo de otros dos trabajos: el primero ahorra 45 horas por año y el segundo, 20. No hay más horas. ¿Cuánto cuesta instalar la herramienta?",
+      "opciones": [
+        "Nada: es gratis y encima ahorra 30 horas por año",
+        "45 horas por año, lo que ahorra el primer trabajo",
+        "65 horas por año, lo que ahorran los dos trabajos"
+      ],
+      "correcta": 1,
+      "explicacion": "45 horas por año. Esas 10 horas tenían un uso mejor, y al instalar la herramienta se deja de hacer. Como ahorra 30, el equipo pierde 15 por año. La primera opción mira solo la factura. La tercera suma dos trabajos que nunca se podían hacer juntos: con 10 horas entraba uno, y habría sido el mejor."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller de afinación de pianos cierra una tarde para que Bruna haga un curso. El curso sale 300 pesos. Esa tarde, Bruna iba a cobrar 450 por afinar un piano que otro taller va a atender. ¿Cuál es el costo económico del curso?",
+      "opciones": [
+        "300 pesos",
+        "450 pesos",
+        "750 pesos"
+      ],
+      "correcta": 2,
+      "explicacion": "750 pesos: los 300 que salen de la caja más los 450 que se dejan de cobrar. 300 es lo que queda anotado como gasto. 450 es solo el costo de oportunidad, sin el precio del curso. Para decidir se cuentan los dos, porque los dos dependen de hacer el curso."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En el taller de vitrales, alguien le dice a Lidia: «El programa no te cuesta nada. Tus horas ya están pagas». ¿Qué parte es cierta y qué falta?",
+      "respuesta_modelo": "Es cierto que no hay que pagar nada nuevo: ni licencia ni horas extra. Falta decir qué harían esas 12 horas si no se instala el programa. Harían las copias, que ahorran 40 horas por año, y eso es lo que cuesta.",
+      "explicacion": "Que las horas ya estén pagas dice que la plata no cambia. No dice que las horas no sirvan para otra cosa. Si contestaste que la frase es toda falsa, volvé a mirarla: la primera mitad de la respuesta es darle la razón en la plata."
+    }
+  ]
+}

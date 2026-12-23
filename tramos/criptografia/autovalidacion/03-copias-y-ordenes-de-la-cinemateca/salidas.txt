@@ -1,0 +1,75 @@
+Salidas del programa envios.py y de openssl verify, del 23 de diciembre de 2026. Las claves y los envíos son inventados.
+En Ubuntu 24.04, con Python 3.12.3, cryptography 51.0.1 y OpenSSL 3.0.13.
+
+== A. Qué comprobó la sala 3 en cada envío
+
+A  orden 51 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+B  orden 47 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-1
+   la firma pasa, para proyectar, con: programacion-1
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+C  orden 52 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: ninguna clave de la lista
+   trae una clave pública adjunta. Con esa, pasa
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+D  orden 52 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+E  orden 53 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó NO es el de la orden. Con la clave de la sala 3, abre
+F  orden 51 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+G  orden 54 para sala-5, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, NO abre
+H  orden 55 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, NO abre
+I  orden 50 para sala-3, del 2027-08-01 al 2027-08-06. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+J  orden 56 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: ninguna clave de la lista
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+K  orden 57 para sala-3, del 2027-08-06 al 2027-08-09. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: tecnica-1
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+L  orden 58 para sala-3, del 2027-08-08 al 2027-08-10. Dice ser de programacion-2
+   la firma pasa, para proyectar, con: programacion-2
+   el SHA-256 de lo que llegó es el de la orden. Con la clave de la sala 3, abre
+
+== B. Los certificados de seis proyectores
+
+$ openssl verify -trusted raiz.crt -untrusted interior.crt -crl_check_all -CRLfile raiz.crl -CRLfile interior.crl proy-04.crt
+proy-04.crt: OK
+
+$ openssl verify -trusted raiz.crt -untrusted interior.crt -CRLfile raiz.crl -CRLfile interior.crl proy-09.crt
+proy-09.crt: OK
+
+$ openssl verify -trusted raiz.crt -untrusted interior.crt -crl_check_all -CRLfile raiz.crl -CRLfile interior.crl proy-12.crt
+CN = proy-12
+error 23 at 0 depth lookup: certificate revoked
+error proy-12.crt: verification failed
+
+$ openssl verify -trusted raiz.crt -untrusted litoral.crt -crl_check_all -CRLfile raiz.crl -CRLfile litoral.crl proy-15.crt
+CN = litoral
+error 23 at 1 depth lookup: certificate revoked
+error proy-15.crt: verification failed
+
+$ openssl verify -trusted raiz.crt -untrusted interior.crt -crl_check_all -CRLfile raiz.crl -CRLfile interior-vieja.crl proy-18.crt
+CN = proy-18
+error 12 at 0 depth lookup: CRL has expired
+error proy-18.crt: verification failed
+
+$ openssl verify -trusted raiz.crt -untrusted interior.crt -untrusted proy-04.crt proy-21.crt
+CN = proy-04
+error 79 at 1 depth lookup: invalid CA certificate
+CN = interior
+error 25 at 2 depth lookup: path length constraint exceeded
+CN = proy-04
+error 32 at 1 depth lookup: key usage does not include certificate signing
+error proy-21.crt: verification failed
+

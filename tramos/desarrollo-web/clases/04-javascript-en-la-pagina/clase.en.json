@@ -1,0 +1,131 @@
+{
+  "original": "67f9a43cf762",
+  "titulo": "JavaScript: changing the page that has already arrived",
+  "objetivos": [
+    "Compare a short Python program with the same one in JavaScript and predict what a version with one change does.",
+    "Complete a filter that hides and shows rows, and check it with no match, one and several.",
+    "Write, without a guide, the script that adds a row from a form, without leaving the page.",
+    "Choose between `innerHTML` and `textContent` with a test that shows the difference.",
+    "Explain, from what you observed on reloading, what changed in the browser and what was not saved."
+  ],
+  "saber_antes": [
+    "Write and test a short function in Python with lists, `for` and `if`, and read an error to find the cause, as in the stage Problem solving and programming.",
+    "Open a terminal, move between folders and run a program. The practice brings the pages ready-made, and the class recalls the HTML you need."
+  ],
+  "entender": [
+    "What a program changes in the browser, and why that change is lost on reloading.",
+    "Why what a person wrote is shown as text and not as part of the page."
+  ],
+  "construir": {
+    "que": "The script of a list of repairs: a filter by status with its notice and a form that adds a row, with the table of the cases you tested.",
+    "comprobar": "Test the filter with no match, with one and with all, and add a repair called `<b>gotera</b>`. The case that exposes incomplete testing is that one: with “Timbre roto”, a script that treats the title as HTML looks the same as one that treats it as text. At the end, reload: if you expected the row to still be there, go over what the page saves."
+  },
+  "bibliografia": {
+    "mdn-js-es": {
+      "para_que": "In Spanish, older than the English one. “Variables”, “Estructuras de control” and “Funciones”: they are read in part 1 of the practice. There, «arreglo» means an array."
+    },
+    "mdn-js-en": {
+      "para_que": "The same page, in English and more up to date: “Variables”, “Control structures” and “Functions”."
+    },
+    "mdn-eventos-es": {
+      "para_que": "In Spanish. “Uso de addEventListener()” and “Evitar el comportamiento por defecto”: how to respond to a click or to a form being sent. It is read in part 1."
+    },
+    "mdn-eventos-en": {
+      "para_que": "The same page, in English: “Using addEventListener()” and “Preventing default behavior”."
+    },
+    "mdn-textcontent-es": {
+      "para_que": "In Spanish. “Diferencias con innerHTML”: why to use `textContent` when what you insert is text."
+    },
+    "mdn-textcontent-en": {
+      "para_que": "The same page, in English: “Differences from innerHTML”."
+    },
+    "mdn-innerhtml-es": {
+      "para_que": "In Spanish. “Consideración de seguridad”: what the risk is in using `innerHTML` to insert something another person wrote."
+    },
+    "mdn-innerhtml-en": {
+      "para_que": "The same page, in English and more up to date: “Security considerations”."
+    },
+    "mdn-script-es": {
+      "para_que": "In Spanish. What `defer` does and why it matters when the program looks for elements of the page."
+    },
+    "mdn-script-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-dom-en": {
+      "para_que": "In English, with no Spanish edition. How to find, create and place elements with `querySelector`, `createElement` and `textContent`."
+    },
+    "mdn-datos-es": {
+      "para_que": "In Spanish. What `data-*` attributes are and how to read them with `dataset`."
+    },
+    "mdn-datos-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-hidden-en": {
+      "para_que": "In English. What the browser does with an element that has `hidden`."
+    },
+    "mdn-change-en": {
+      "para_que": "In English. When `change` happens, depending on the field."
+    },
+    "mdn-casilla-es": {
+      "para_que": "In Spanish. The note saying that Firefox may keep a box ticked on reloading."
+    },
+    "mdn-casilla-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-submit-en": {
+      "para_que": "In English. When `submit` happens, and why it does not happen if a field fails validation."
+    },
+    "mdn-consola-es": {
+      "para_que": "In Spanish. How to open the browser’s tools and what the console is for."
+    },
+    "mdn-herramientas-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-bfcache-es": {
+      "para_que": "Why going “Back” may show the page as you left it, with the row that is lost on reloading."
+    },
+    "mdn-bfcache-en": {
+      "para_que": "The same page, in English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The selector that works offline (8 min)",
+      "texto": "Fictional case. A hairdresser’s page shows the week’s forty appointments. At the top there is a selector: when you choose “Only today’s”, the list gets shorter instantly. Someone tries it on a phone with no connection, with the page already open, and it works too. Who did the work, and what had to arrive beforehand for it to be possible? Second part: in the “Name” field someone typed `Teo <Tuesday’s one>`. One list reads “Teo <Tuesday’s one>” and another, made by someone else, reads only “Teo”. What may each of them have done differently? Which do you prefer, and why? Answer without looking anything up. Also write down what you would do to check each answer. Keep it: you will go over it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "From Python to JavaScript (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What this line does (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The page responds (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What changed and for whom (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What someone wrote is text (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Staying on the page and showing text (6 min)"
+    },
+    "practica": {
+      "titulo": "The filter and the new row (180 min)"
+    },
+    "error": {
+      "titulo": "The explanation of the change (16 min)",
+      "pista": "For each sentence, separate what was seen on the screen from the explanation it gives. Then look for a test in which that explanation would lead you to expect something else."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

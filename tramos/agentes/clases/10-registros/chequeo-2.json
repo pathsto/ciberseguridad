@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El agente del albergue de la lectura usa `abrir_casillero(numero, codigo)`, que devuelve `abierto` y `huesped`. Un mes después, alguien pregunta: «¿Se abrió el casillero 12 el martes a la noche?». Además de la hora, ¿qué es lo mínimo que hay que copiar para contestar?",
+      "tipo": "opcion",
+      "opciones": [
+        "`numero`, `codigo` y `abierto`, porque el código muestra que era quien decía ser",
+        "`numero` y `abierto`, con `codigo` y `huesped` tapados",
+        "`numero`, `abierto` y `huesped`, y taparle solo el código"
+      ],
+      "correcta": 1,
+      "explicacion": "Con `numero` y `abierto`. `codigo` abre el casillero: anotado, se lo das a todo el que lea el registro. `huesped` es el nombre de una persona, y esta pregunta no lo necesita. La tercera opción no es absurda: si hiciera falta saber quién, habría que decidirlo a propósito, o anotar un número interno del huésped. Lo que se pierde es a nombre de quién estaba; se busca en la lista de ingresos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Dos programas anotan lo que devuelve `ver_socio`. Uno tapa `telefono` y `clave`, y copia lo demás. El otro copia `numero` y `estado`, y tapa lo demás. Mañana la herramienta empieza a devolver también `documento`. Nadie toca los programas. ¿Qué pasa con ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Queda escrito en el primer registro y tapado en el segundo",
+        "Queda tapado en los dos, porque es un dato personal",
+        "Queda escrito en los dos, porque nadie lo agregó a ninguna lista"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda escrito en el primero y tapado en el segundo. Ninguna lista nombra `documento`; la diferencia es qué hace cada programa con lo que no conoce. El primero lo copia; el segundo lo tapa. Un programa no sabe que un dato es personal: solo compara nombres. Por eso conviene que lo desconocido caiga del lado que hace menos daño."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Después de agregar un registro al agente de un consorcio, los vecinos reciben avisos que dicen «[tapado]». El registro está bien. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La herramienta de avisos leyó el texto del registro",
+        "El programa tapó los argumentos originales en vez de una copia",
+        "El modelo empezó a escribir «[tapado]» en los avisos"
+      ],
+      "correcta": 1,
+      "explicacion": "Tapó los originales. El mismo diccionario iba al registro y a la herramienta, así que el cambio llegó a los dos lados. Se arregla tapando una copia. La herramienta no lee el registro: recibe los argumentos que le pasa el programa. La tercera es posible en teoría, y no explica por qué empezó justo al agregar el registro."
+    }
+  ]
+}
