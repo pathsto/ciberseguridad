@@ -1,0 +1,32 @@
+{
+  "original": "f3623ac90d0f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A building writes down who has each key: key 1, Marta; key 2, Raúl; key 2, Celia; key 3, Raúl. There are four keys, numbered 1 to 4. You want to use that list to answer “who has this key?” with a single name, for any of the four. What stops you?",
+      "opciones": [
+        "That Raúl appears with two keys: each person would have to have only one",
+        "Key 2, which leads to two people, and key 4, which leads to nobody",
+        "Only key 4: where there are two names, taking the first one is enough"
+      ],
+      "explicacion": "Keys 2 and 4. As in class 6 of Logic, a relation is a function if each element of the first set has exactly one image. Key 2 has two and key 4 has none. The first option looks at the wrong side: two keys leading to the same person doesn’t stop you from answering. The third picks a name for no reason: the list doesn’t say which one is right. Today you’ll see both faults inside a database: the one that leads to nobody is lost and the one that leads to two is repeated."
+    },
+    "rep-2": {
+      "enunciado": "This Python program goes through two lists:\n\n```python\npedidos = [7, 7, 9, 5]\nclientes = [7, 9, 9]\ntotal = 0\nfor p in pedidos:\n    for c in clientes:\n        if p == c:\n            total = total + 1\nprint(total)\n```\n\nWhat does it show?",
+      "opciones": [
+        "3, because three of the four orders (`pedidos`) are in the list of customers (`clientes`)",
+        "12, because the inner loop repeats in full for each order",
+        "4, because order 9 adds two and order 5 adds none"
+      ],
+      "explicacion": "It shows 4. Each 7 finds a single 7 and adds 1; the 9 finds two and adds 2; the 5 finds none. The first option counts orders, and the program counts pairs. The second gives the number of times the comparison is made, not the times it turns out true. If you hesitated, trace the loop as in class 12 of Programming. Joining two tables gives the same result as this program: one row for each pair that meets the condition."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program adds each person’s phone number to their workshop appointment, looking them up by name. It was tested with five people and it worked. You can run just one more test. Which one is more useful for finding a fault?",
+      "opciones": [
+        "Load two people who have the same name, with different phone numbers",
+        "Load fifty more people, all of them with different names",
+        "Repeat the five from the beginning, loaded in the reverse order"
+      ],
+      "explicacion": "The two with the same name. As in class 14 of Programming, a test is worth as much as the case that could contradict what you believe. Here it’s taken for granted that a name points to a single person, and that is the case that breaks it. Fifty different names repeat the situation that already worked. Changing the order may find other faults, but it doesn’t touch that assumption. Today you’ll put it to the test with a query."
+    }
+  }
+}

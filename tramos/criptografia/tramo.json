@@ -1,0 +1,140 @@
+{
+  "id": "criptografia",
+  "titulo": "Criptografía aplicada",
+  "version": "0.1.0",
+  "saber_antes": [
+    "Escribir y probar una función corta en Python, como en Resolución de problemas y programación. No hace falta más: la clase 1 muestra cómo correr un programa en tu computadora, y cada práctica trae un programa empezado y explica lo que use de bytes, archivos o excepciones.",
+    "Calcular restos y potencias con aritmética modular, como en las clases 9 y 10 de Lógica y matemática discreta.",
+    "Decir quién ataca, qué quiere y qué activo está en juego, y distinguir factores de autenticación, como en Introducción a la seguridad y modelado de amenazas.",
+    "Ayuda, pero no hace falta: la clase 13 de Redes de datos, sobre por qué un cliente acepta un certificado. El plan de la clase 12 incluye recordar lo mínimo."
+  ],
+  "entender": [
+    "Qué promete cada herramienta, qué necesita para cumplirlo y qué deja afuera: que un mensaje sea auténtico no dice que sea nuevo ni que sea cierto.",
+    "Por qué casi todo falla en el uso: un nonce repetido, una clave expuesta o un error de verificación que nadie mira.",
+    "Cómo decidir cuándo cambiar una clave o un algoritmo, según lo que protege y por cuánto tiempo."
+  ],
+  "construir": {
+    "que": "Un canal de copias entre un agente y una organización ficticia, hecho con una biblioteca mantenida: el agente cifra y firma cada copia sin poder abrirla. Para restaurar, la organización abre la copia en su equipo y le pasa los datos con una orden firmada. El agente los acepta solo si la orden es para él, está vigente, no se usó y trae el hash de esos datos.",
+    "comprobar": "Escribí antes una tabla con lo que se tiene que aceptar y lo que se tiene que rechazar: un byte cambiado, otro destinatario, una orden firmada con una clave retirada, una orden repetida, una vencida y una firmada para otro uso. Corré cada fila y compará. Si solo probás que lo cifrado se descifra, un programa que ignore las firmas también pasa."
+  },
+  "objetivo": "Elegir la herramienta criptográfica que corresponde a cada necesidad, usarla con bibliotecas mantenidas y mostrar con pruebas qué rechaza, sin inventar algoritmos.",
+  "contenidos": [
+    "Propiedades: confidencialidad, integridad y autenticidad",
+    "Aleatoriedad",
+    "Hash y MAC",
+    "Cifrado autenticado y nonces",
+    "Contraseñas y derivación de claves",
+    "Claves públicas, intercambio y cifrado para un destinatario",
+    "Firmas y certificados",
+    "Manejo, cambio y exposición de claves",
+    "Reemplazo de algoritmos y criptografía poscuántica",
+    "Errores de uso y pruebas que tienen que fallar"
+  ],
+  "horas": 80,
+  "proyecto": "Un canal de copias para una organización ficticia, con datos inventados y en tu computadora. Un agente (alcanza con un script que haga su papel) corre en un servidor que podría caer en manos de otro. Tiene que cifrar cada copia para la organización sin poder abrirla y firmar un registro con el hash de la copia cifrada, el número, la fecha y el destinatario. Como no puede abrirlas, para restaurar una la organización la abre en su equipo y le pasa los datos junto con una orden. El agente los escribe solo si la orden está firmada por una persona, dirigida a él, vigente, no usada y con el hash de esos datos. Usá una biblioteca mantenida y no escribas algoritmos propios. Incluí el inventario de claves: quién tiene cada una, para qué, cómo se reemplaza y qué se hace si se expone. Mostrá el cambio de la clave que firma las órdenes: con la nueva funciona, y una orden firmada con la retirada se rechaza. Escribí también cómo se comprobarían los registros de las copias viejas si cambiara la clave del agente. Publicá en un repositorio el diseño, el código, la tabla de pruebas con su resultado y lo que tu canal no protege, sin claves privadas ni datos reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos: corré la tabla completa en una carpeta limpia y revisá que cada rechazo ocurra por el motivo que escribiste. Si querés, pedile a tu asistente: «Leé este diseño y esta tabla. Nombrá un caso que tendría que rechazarse y no está en la tabla, y decime con qué dato del diseño lo justificás. Si no encontrás ninguno, decilo. No me pidas claves». Comprobá vos lo que proponga.",
+  "evaluacion_sin_ia": "Sin ayuda, en tu computadora, con las herramientas ya instaladas y con la documentación de la biblioteca: leer un programa corto que cifra, firma o guarda contraseñas y tiene más de una falla, decir qué promesa rompe cada una y escribir, antes de corregir, qué prueba tendría que fallar. Después, en voz alta o por escrito, elegir herramientas para un caso nuevo, explicar qué queda sin proteger, predecir el efecto de repetir un nonce o exponer una clave, y contestar preguntas de dos tramos anteriores. Te corregís vos: corrés cada prueba antes y después del arreglo y comparás el resultado con lo que escribiste.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "Elegir por lo que hay que proteger",
+      "practica": "Idea: primero se dice qué hay que proteger, de quién y quién puede tener una clave; recién después se elige la herramienta. Leer en inglés los §§4.1 y 4.2 de la SP 800-175B del NIST. Clasificar a mano diez pedidos de una cooperativa ficticia (por ejemplo, «que nadie lea la copia» o «que se note si cambió») según la propiedad, contra quién y quién tiene la clave, y elegir entre codificar, hash, MAC, cifrado autenticado y firma. Uno de los pedidos propone un algoritmo propio y secreto: decidir qué se le contesta. Aprender a correr un programa propio desde la terminal y a usar import. Comprobar tres respuestas con la biblioteca estándar de Python: Base64 se revierte sin clave, cualquiera puede recalcular un hash y un MAC no sale igual sin la clave. No depende de otra clase del tramo."
+    },
+    {
+      "numero": 2,
+      "titulo": "Aleatoriedad: claves y tokens que no se adivinan",
+      "practica": "Idea: un token vale por la cantidad de valores que habría que probar, no por lo raro que se ve. Leer en inglés los §§3.4 y 6.1.1 del RFC 4086. Un script propio genera un token con el módulo random y la hora como semilla; predecir cuántos intentos hacen falta para reproducirlo si se conoce la hora aproximada, y comprobarlo. Generar otro con secrets, repetir la misma búsqueda y explicar qué demuestra que no aparezca y qué no. Calcular cuántos bits tienen cuatro formatos de token y decidir cuáles sirven para recuperar una cuenta. Todo con tokens propios. No depende de otra clase del tramo."
+    },
+    {
+      "numero": 3,
+      "titulo": "Hash: qué prueba una huella y qué no",
+      "practica": "Idea: un hash detecta un cambio solo si la referencia está fuera del alcance de quien pudo hacerlo. Leer en inglés el §3.1 y el §4.2.1 de la SP 800-175B del NIST y el §2 del RFC 6151, sobre MD5. Con SHA-256 recortado a 24 bits, predecir cuántos intentos piden dos tareas distintas, encontrar dos archivos cualesquiera que coincidan y encontrar uno que coincida con otro ya dado, y contarlos con un script. Después, cambiar un archivo ficticio junto con su lista de hashes, ver que el control pasa y decidir dónde tendría que estar la lista. El recorte es una demostración: no se usa para proteger nada. Retoma los manifiestos de Introducción a la seguridad 2 sin repetirlos. No depende de otra clase del tramo."
+    },
+    {
+      "numero": 4,
+      "titulo": "MAC: quién pudo mandar este mensaje",
+      "practica": "Idea: un MAC válido dice que lo calculó alguien que tiene la clave; no dice cuál de ellos ni que el mensaje sea nuevo. Leer «Signature Verification» y «Replay Attack Protection» en la guía de webhooks de OWASP, en inglés. Con el módulo hmac de Python, reproducir los dos primeros casos del RFC 4231 y verificar avisos de una panadería ficticia: uno intacto, uno alterado, uno con el mismo JSON reescrito con otros espacios y uno auténtico repetido. Predecir cuáles pasan, agregar un número de aviso y una hora dentro de lo autenticado y rechazar el repetido. Comparar con compare_digest. Se apoya en la clase 3: un hash sin clave lo recalcula cualquiera."
+    },
+    {
+      "numero": 5,
+      "titulo": "Cifrado autenticado: que no se lea ni se cambie sin que se note",
+      "practica": "Idea: cifrar no alcanza para detectar cambios; el cifrado autenticado hace las dos cosas y no entrega nada si algo no coincide. Leer en inglés los §§2.1 y 2.2 del RFC 5116. Con la biblioteca cryptography, versión 48.0.1 o posterior, instalada en un entorno virtual con los comandos que da y explica la clase, cifrar un pago ficticio con AES-CTR, cambiar un byte del texto cifrado y predecir qué monto aparece al descifrar. Repetirlo con AES-GCM y ver que se rechaza. Después, intercambiar los registros cifrados de dos personas ficticias: encontrar por qué los dos abren y corregirlo poniendo a quién pertenece cada uno en los datos asociados (associated data). AES-CTR solo aparece como demostración. Se apoya en la clase 4: qué comprueba un MAC."
+    },
+    {
+      "numero": 6,
+      "titulo": "Nonces: una sola vez con cada clave",
+      "practica": "Idea: un nonce puede ser público, pero no puede repetirse con la misma clave. Leer en inglés el §3.1 y el §5.1.1 del RFC 5116 y el §8.3 de la SP 800-38D del NIST. Cifrar con AES-CTR dos mensajes propios con la misma clave y el mismo nonce, y recuperar uno a partir del otro y de los dos textos cifrados. Después, con nonces de 16 bits al azar, predecir y contar cuántos mensajes pasan hasta la primera repetición. Por último, revisar tres diseños en papel (al azar, contador guardado en un archivo y contador en dos equipos con la misma clave) y decir en cuáles una copia restaurada o un reinicio repite un nonce. Los dos experimentos son demostraciones con datos inventados. Se apoya en la clase 5 y usa la cuenta de coincidencias de la clase 3."
+    },
+    {
+      "numero": 7,
+      "titulo": "Contraseñas: guardar lo que no se puede leer",
+      "practica": "Idea: una contraseña se guarda con una función lenta y un salt distinto por cuenta, porque quien se lleva la tabla puede probar sin que nadie lo frene. Leer «Salting», «Using Work Factors» y «Argon2id» en la guía de contraseñas de OWASP, en inglés. Medir en la propia máquina cuántos cálculos por segundo permiten SHA-256 y Argon2id con los valores de la guía, y calcular cuánto llevaría probar una lista de diez millones con cada uno, sin probar ninguna contraseña ajena. Escribir el alta y el ingreso de tres cuentas ficticias, comprobar que dos contraseñas iguales dejan registros distintos y subir el costo sin pedir a nadie que la cambie. Sin instalar nada, se hace con hashlib.scrypt. Introducción a la seguridad 5 trató qué exigirle a una contraseña; acá se ve cómo guardarla. Usa ideas de las clases 2 y 3."
+    },
+    {
+      "numero": 8,
+      "titulo": "Derivar claves: una para cada uso",
+      "practica": "Idea: de un secreto fuerte salen varias claves separadas, una por uso; una contraseña no es un secreto fuerte. Leer en inglés los §§3.2 y 4 del RFC 5869 y el §5.2 de la SP 800-57 del NIST. Con HKDF de la biblioteca cryptography, reproducir el primer caso del apéndice A y derivar dos claves que cambian solo en el campo info. Predecir qué se puede abrir si se filtra una de las dos y comprobarlo; repetir con el mismo salt y el mismo info y ver qué se perdió. Después, decidir para cinco secretos ficticios si va HKDF o una función lenta, y justificar por qué HKDF no arregla una contraseña débil. Se apoya en las clases 4, 5 y 7."
+    },
+    {
+      "numero": 9,
+      "titulo": "Acordar un secreto a la vista de todos",
+      "practica": "Idea: con claves públicas, dos partes acuerdan un secreto que quien solo mira no obtiene, pero el intercambio no dice con quién se acordó. Leer la versión básica y «Ataques» en «Diffie-Hellman» de Wikipedia. Hacer un intercambio con números chicos, a mano y con Python, y recuperar el secreto probando todos los valores: es una demostración de por qué el tamaño importa. Después, acordar un secreto con ML-KEM-768 de la biblioteca cryptography. Cumple la misma función, pero no es Diffie-Hellman: una parte publica una clave y la otra la usa para crear el secreto y mandarlo encapsulado. Alterar lo que viaja y comparar qué secreto obtiene cada parte. Por último, volver a los números chicos y, en un solo programa con tres funciones que la clase da empezado, sustituir las dos claves públicas en el camino, ver que cada parte acuerda con quien no esperaba y detectarlo comparando las huellas por otro canal. Se puede cortar antes de volver a los números chicos. Se apoya en la clase 8 y en el cálculo modular de Lógica."
+    },
+    {
+      "numero": 10,
+      "titulo": "Cifrar para quien tiene la clave privada",
+      "practica": "Idea: con la clave pública del destinatario, un equipo puede cifrar copias que él mismo no puede abrir; eso no dice quién las mandó. Leer en inglés los §§9.1 y 9.7.3 del RFC 9180. Con HPKE de la biblioteca cryptography y una clave híbrida (ML-KEM-768 con X25519), un programa ficticio de respaldos cifra tres archivos teniendo solo la clave pública. Predecir y comprobar qué pasa si intenta abrirlos, si se usa otra clave privada, si cambia el campo info y si un tercero cifra un archivo falso para el mismo destinatario, y explicar ese último resultado con el §9.1. Cerrar con la prueba de recuperación: qué queda si se pierde la clave privada. Para separar los programas, la clase muestra cómo guardar las dos partes de la clave híbrida y volver a armarla. Se apoya en las clases 5 y 9."
+    },
+    {
+      "numero": 11,
+      "titulo": "Firmas: qué se aprobó y con qué clave",
+      "practica": "Idea: una firma válida une unos bytes con una clave; no dice que el contenido sea correcto ni que la orden siga vigente. Leer en inglés el §4.2.3 de la SP 800-175B del NIST y la primera pregunta de la guía de OWASP sobre evidencia de agentes de terceros. Con ML-DSA de la biblioteca cryptography, firmar órdenes ficticias que una persona le da a un agente y verificarlas contra una lista de claves permitidas guardada aparte. Predecir el resultado de seis casos: intacta, alterada, firmada con otra clave, con la clave pública adjunta al mensaje, firmada para otro uso (el parámetro context) y una orden válida repetida. Explicar por qué quien verifica una firma no puede fabricarla y con un MAC sí. Se apoya en las clases 3 y 4."
+    },
+    {
+      "numero": 12,
+      "titulo": "Certificados: quién puede firmar y cómo se retira la confianza",
+      "practica": "Idea: un certificado vale por quien lo firmó y por los límites que le puso, y anularlo solo sirve si quien verifica lo consulta. Leer en inglés los §§3.3 y 4.2.1.9 del RFC 5280. Recordar lo mínimo: un certificado une un nombre con una clave pública. Con OpenSSL 3.0 o posterior (se mira con openssl version, porque macOS trae otro programa con el mismo nombre) y solo archivos, sin servidores, crear una raíz, una intermedia y un certificado final con claves P-384. Decir por qué P-384: en este tramo usamos lo que ya trae la biblioteca instalada con pip, ML-KEM para acordar claves y ML-DSA para firmar; donde una herramienta todavía no trae ML-DSA, como OpenSSL 3.0, usamos P-384 por ahora. P-384 no es poscuántica: habrá que reemplazarla. El NIST pidió apurar ese cambio y todavía no publicó las fechas nuevas. Predecir qué responde openssl verify si el certificado final firma a otro, si falta la intermedia y si se revocó el certificado: antes y después de pedirle que mire la lista de revocación, y también cuando esa lista falta. Redes 13 enseña por qué un cliente acepta o rechaza; acá se ve el lado de quien emite. Sin OpenSSL 3.0 o posterior se trabaja con salidas guardadas. Se apoya en la clase 11."
+    },
+    {
+      "numero": 13,
+      "titulo": "Claves: dónde viven, quién las usa y cómo se cambian",
+      "practica": "Idea: el cifrado traslada el problema a la clave, así que hay que decidir de antemano quién la usa, cómo se reemplaza y qué se hace si se expone. Leer en inglés el §5.5 de la SP 800-57 del NIST y «Cryptoperiods and Rotation» en la guía de claves de OWASP. Armar con AES-GCM un depósito ficticio donde cada archivo tiene su clave de datos, cifrada con una clave maestra y con un identificador (envelope encryption). Cambiar la clave maestra sin tocar los archivos y comprobarlo con sus hashes. Después, suponer que se copió una clave de datos: predecir si cambiar la maestra alcanza y qué pasa con la copia que alguien ya se llevó. Cerrar con dos formas de darle trabajo a un agente, entregarle la clave o dejar que pida la operación a otro programa, y qué queda expuesto en cada una. Se apoya en las clases 5 y 8."
+    },
+    {
+      "numero": 14,
+      "titulo": "Algoritmos que envejecen: inventario y reemplazo",
+      "practica": "Idea: un algoritmo se elige con fecha; hace falta saber dónde está cada uno, qué protege y cuánto tiene que durar. Leer en inglés las tablas 2 y 4 del IR 8547 del NIST, su comunicado del 3 de diciembre de 2026 y el §3.2.3 del CSWP 39. Con el inventario de una organización ficticia, aplicar una regla dada: se reemplaza ya lo que cifra datos que tienen que seguir secretos después de 2030; se planifica, con fecha y responsable, el resto de la clave pública anterior a la poscuántica; se deja anotado lo que no urge, como HMAC-MD5 en un sistema viejo. Si otra fuente pide un plazo más corto, como OWASP con P-256, anotar quién lo pide y a quién obliga: las normas del NIST obligan a organismos federales de Estados Unidos, y para los demás son una referencia. Distinguir «desaconsejado» (deprecated: se puede usar asumiendo el riesgo) de «prohibido» (disallowed), y lo que afirma un organismo de lo que alguien deduce, por ejemplo sobre las curvas elípticas de 256 bits. Hasta acá llega una primera parte. Después, en un programa que la clase da empezado, pasar un formato de archivo propio de la versión 1 a la 2 y comprobar que quien recibe rechaza un mensaje marcado como versión 1 cuando ya no la permite. Fijarse primero si las fechas cambiaron: el NIST anunció que va a publicar un calendario más exigente. Usa ideas de las clases 9, 11 y 13."
+    },
+    {
+      "numero": 15,
+      "titulo": "Errores que pasan las pruebas",
+      "practica": "Idea: que un programa cifre y descifre bien no muestra que proteja; hacen falta pruebas que tengan que fallar. Leer «Description» en A04:2025 de OWASP y el comienzo del README de Wycheproof, los dos en inglés. Recibir un programa ficticio de copias, escrito como lo entregaría un asistente, cuya única prueba pasa y que tiene cinco fallas de uso: nonce fijo, error de verificación ignorado, clave en el código, random para un token y contraseña usada como clave. Para cada una, escribir primero una prueba que falle o, si ninguna prueba la muestra, decir qué línea la delata; después corregir y repetir. Sumar a las pruebas los casos ModifiedTag de AES-GCM de Wycheproof: todos se tienen que rechazar. Reúne las clases 2, 4, 5, 6, 7, 8 y 13."
+    },
+    {
+      "numero": 16,
+      "titulo": "Repaso integrador",
+      "practica": "Idea: en un sistema real hay que elegir la herramienta y decir qué queda sin cubrir. Releer en inglés el §4.5 de la SP 800-175B del NIST. Resolver sin ayuda preguntas intercaladas de todo el tramo con casos nuevos, revisar un intercambio ficticio de archivos entre una organización y un agente que tiene más de una falla, y corregirlo sin sumar piezas que no hagan falta. Ensayar el proyecto con la tabla de pruebas: escribir qué tiene que aceptar y rechazar cada fila antes de correrla. Cierra el tramo: se apoya en todas las clases."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Elegir la herramienta y comprobar qué detecta en los avisos de una organización",
+      "clases": [1, 2, 3, 4]
+    },
+    {
+      "numero": 2,
+      "titulo": "Encontrar por qué unos datos guardados no están protegidos y corregirlo",
+      "clases": [5, 6, 7, 8]
+    },
+    {
+      "numero": 3,
+      "titulo": "Decidir qué copias y qué órdenes se aceptan, y con qué claves",
+      "clases": [9, 10, 11, 12]
+    },
+    {
+      "numero": 4,
+      "titulo": "Cambiar una clave expuesta y un algoritmo viejo sin perder los datos",
+      "clases": [13, 14, 15]
+    }
+  ]
+}
