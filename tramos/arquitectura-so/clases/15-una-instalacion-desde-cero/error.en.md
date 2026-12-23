@@ -1,5 +1,5 @@
 ---
-original: 03a4d3a258af
+original: fa055966734d
 ---
 # The second machine’s report
 

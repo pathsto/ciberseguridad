@@ -14,7 +14,7 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. En `/srv/caja`, `drwxr-x---`, de marta y el grupo `caja`, Lucía y Beto buscan un archivo. `stat /srv/caja/julio.txt` le da a Lucía `Permission denied`, y a Beto, que es del grupo `caja`, `No such file or directory`. ¿Quién tiene evidencia de que `julio.txt` no existe?",
+      "enunciado": "Caso ficticio. En `/srv/caja`, `drwxr-x---`, de marta y el grupo `caja`, Lucía y Beto buscan un archivo. El kernel (el núcleo del sistema operativo) controla los permisos. `stat /srv/caja/julio.txt` le da a Lucía `Permission denied`, y a Beto, que es del grupo `caja`, `No such file or directory`. ¿Quién tiene evidencia de que `julio.txt` no existe?",
       "tipo": "opcion",
       "opciones": [
         "Beto: pudo pasar por la carpeta y el kernel buscó el nombre; a Lucía la frenó antes de buscarlo",
@@ -22,7 +22,7 @@
         "Ninguno: para saber si un archivo existe hay que ser root, porque las demás cuentas ven una parte"
       ],
       "correcta": 0,
-      "explicacion": "Beto. Como en la clase 9, a Beto le toca `r-x` en la carpeta: el kernel (el núcleo del sistema operativo) lo dejó pasar, buscó el nombre y no lo encontró (`ENOENT`). A Lucía le toca `---`: el kernel la frenó en la carpeta (`EACCES`) y nunca buscó `julio.txt`, así que su error no dice si existe. La segunda opción junta dos respuestas distintas del kernel. La tercera exagera: no hace falta ser root, alcanza con poder pasar por cada carpeta del camino. Hoy la misma pregunta vuelve con procesos: ¿no está, o tu sesión no lo puede ver?"
+      "explicacion": "Beto. Como en la clase 9, a Beto le toca `r-x` en la carpeta: el kernel lo dejó pasar, buscó el nombre y no lo encontró (`ENOENT`). A Lucía le toca `---`: el kernel la frenó en la carpeta (`EACCES`) y nunca buscó `julio.txt`, así que su error no dice si existe. La segunda opción junta dos respuestas distintas del kernel. La tercera exagera: no hace falta ser root, alcanza con poder pasar por cada carpeta del camino. Hoy la misma pregunta vuelve con procesos: ¿no está, o tu sesión no lo puede ver?"
     },
     {
       "id": "rep-3",

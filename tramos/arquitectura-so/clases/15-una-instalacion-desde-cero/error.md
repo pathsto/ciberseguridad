@@ -11,7 +11,7 @@ Podés probar en `/tmp/otra`, sin `sudo` y con el imitador. Lo que necesita `/` 
 > 1. La primera vez, el 2 dijo que faltaba la carpeta `precios` y salió con 1. Podían faltar más cosas: se detiene en la primera que no encuentra.
 > 2. Más tarde corrí los tres en una sola línea, separados con `;`, y el `echo $?` del final dio 0. Los tres terminaron bien.
 > 3. Al correr sin `sudo` el 2 recién copiado vi `bash: ./2-sitio.sh: Permission denied` y un 126. No dice nada del sitio: el script no llegó a empezar, así que no se comprobó ni se cambió nada.
-> 4. El 3 falló con un 403, y en `error.log`, el log (archivo de registro) de errores de nginx, figura la ruta de la lista con `Permission denied`. El sitio estaba cargado; faltaban permisos en el camino.
+> 4. El 3 falló con un 403, y en `error.log`, el log de errores de nginx, figura la ruta de la lista con `Permission denied`. El sitio estaba cargado; faltaban permisos en el camino.
 > 5. El archivo del sitio tiene el mismo hash en las dos máquinas. Eso confirma que el 2 escribió lo mismo en las dos, y no dice nada de los precios.
 > 6. Puse los permisos a mano, sin tocar la hoja, corrí de nuevo el 3 y dio `listo`. La hoja y los scripts alcanzan para montar una tercera máquina.
 > 7. El 3 confirma que el 8080 entrega `lista.txt`. Si contestara otro sitio en lugar del nuestro, habría salido con 1.
