@@ -1,0 +1,193 @@
+{
+  "original": "544429ac4ebc",
+  "recursos": {
+    "nist-criptografia": {
+      "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
+      "por_que": "Classes 1, 3, 11 and 16. Read: the start of §§3.1 and 4.1, §§4.2 and 4.2.1, the start of §§4.2.2 and 4.2.3, and §4.5. It says which service each mechanism provides and why a hash alone does not protect against someone who changes the data and recomputes it. It dates from 2020: for choosing public-key algorithms, class 14 takes precedence."
+    },
+    "azar-rfc": {
+      "titulo": "RFC 4086: Randomness Requirements for Security",
+      "por_que": "Class 2. Read: §3.4 and §§6.1.1 and 6.1.3. It explains why the time and serial numbers contribute little, and why a complicated calculation does not fix a seed that can be tried. It dates from 2005: its system examples are old. Link only."
+    },
+    "python-secrets-es": {
+      "titulo": "secrets: Genera números aleatorios seguros para trabajar con secretos",
+      "por_que": "Class 2. Read: the introduction, “Random numbers” and “Generating tokens”. This is the Spanish edition, with some paragraphs in English. It says when to use secrets instead of random. Link only."
+    },
+    "python-secrets-en": {
+      "titulo": "secrets: Generate secure random numbers for managing secrets",
+      "por_que": "Class 2. Read: the introduction, “Random numbers” and “Generating tokens”. It says when to use secrets instead of random. Link only."
+    },
+    "md5-rfc": {
+      "titulo": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
+      "por_que": "Classes 3 and 14. Read: the start of §2 and §2.1. It separates two uses of the same algorithm: MD5 is unacceptable where collisions matter, while for HMAC-MD5 the change was not urgent. It dates from 2011. Link only."
+    },
+    "cumpleanos-wiki-es": {
+      "titulo": "Ataque de cumpleaños",
+      "por_que": "Classes 3 and 6. Read: the introduction and the start of “La matemática”. In Spanish; there is an English page in the next entry. It helps estimate how many attempts it takes for any two values to match. The formula is checked by counting in the practice."
+    },
+    "cumpleanos-wiki-en": {
+      "titulo": "Birthday attack",
+      "por_que": "Classes 3 and 6. Read: the introduction, “Understanding the problem” and the start of “Mathematics”. It is the English page for the same calculation. By attack it means looking for matches between two groups of values: the practice looks within a single group."
+    },
+    "python-hmac-es": {
+      "titulo": "hmac: Hash con clave para autenticación de mensajes",
+      "por_que": "Class 4. Read in full. This is the Spanish edition. It covers hmac.new, hmac.digest and why to compare with compare_digest. Link only."
+    },
+    "python-hmac-en": {
+      "titulo": "hmac: Keyed-Hashing for Message Authentication",
+      "por_que": "Class 4. Read: from the start to the warning on digest(); the Spanish edition was read in full. It covers hmac.new, hmac.digest and why to compare with compare_digest. Link only."
+    },
+    "hmac-rfc": {
+      "titulo": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+      "por_que": "Class 4. Read: §§3 to 5 and the start of §6. It says what the key has to be like and how far the result may be truncated. Link only."
+    },
+    "hmac-casos-rfc": {
+      "titulo": "RFC 4231: Identifiers and Test Vectors for HMAC-SHA-224, HMAC-SHA-256, HMAC-SHA-384, and HMAC-SHA-512",
+      "por_que": "Class 4. Read: §§4.2 and 4.3. They are cases with a known key, data and result: the external reference for checking your own code. The first one, with SHA-256, was checked with Python. Link only."
+    },
+    "webhooks-owasp": {
+      "titulo": "Webhook Security Cheat Sheet",
+      "por_que": "Class 4. Read: from the introduction to “Idempotency and Duplicate Events”. It covers verifying the bytes exactly as they arrived, comparing in constant time and rejecting repeats. It calls the HMAC result a “signature”: the class has to make clear that it is a MAC."
+    },
+    "aead-rfc": {
+      "titulo": "RFC 5116: An Interface and Algorithms for Authenticated Encryption",
+      "por_que": "Classes 5 and 6. Read: §2.1, almost in full, the start of §2.2, and §§3.1 and 5.1.1. It separates the data that is encrypted from the data that is only authenticated, and says how to share out nonces among several machines and what is lost in GCM when they repeat. Link only."
+    },
+    "gcm-nist": {
+      "titulo": "SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
+      "por_que": "Classes 5 and 6. Read: the start of §8, §8.3 and part of appendix A. It sets the limit of 2^32 uses per key with random nonces and explains why counter mode lets bits be changed. It calls the nonce an IV."
+    },
+    "cryptography-aead": {
+      "titulo": "cryptography: Authenticated encryption",
+      "por_que": "Classes 5, 6 and 13. Partly read: the examples and warnings for ChaCha20Poly1305 and AESGCM. It shows encrypt and decrypt with associated data and the InvalidTag exception. The class has to pin the library version. Link only."
+    },
+    "contrasenas-owasp": {
+      "titulo": "Password Storage Cheat Sheet",
+      "por_que": "Class 7. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: check them when writing the class."
+    },
+    "argon2-rfc": {
+      "titulo": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+      "por_que": "Class 7. Read: §4. It gives an order for choosing memory, passes and time. Its values are higher than the OWASP minimums: a good case for deciding according to the machine. Link only."
+    },
+    "cryptography-kdf": {
+      "titulo": "cryptography: Key derivation functions",
+      "por_que": "Classes 7 and 8. Partly read: the presentation of Argon2, and the example, parameters and warning for HKDF, which is not to be used for storing passwords. Link only."
+    },
+    "python-hashlib-es": {
+      "titulo": "hashlib: Secure hashes and message digests (Spanish edition)",
+      "por_que": "Classes 3 and 7. Partly read: the table of contents and the scrypt function, which lets you do class 7 without installing anything. This is the Spanish edition, which sometimes translates hash as “cifrado” (encryption), a different thing. Link only."
+    },
+    "python-hashlib-en": {
+      "titulo": "hashlib: Secure hashes and message digests",
+      "por_que": "Classes 3 and 7. The same page in English, without that translation problem. Partly read: the note on collisions and scrypt. Link only."
+    },
+    "hkdf-rfc": {
+      "titulo": "RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
+      "por_que": "Classes 8 and 9. Read: §§3 and 4. It explains what info is for and why HKDF is not enough for a password. Appendix A has cases with known results. Link only."
+    },
+    "claves-nist": {
+      "titulo": "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
+      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it)."
+    },
+    "dh-wiki-es": {
+      "titulo": "Diffie–Hellman key exchange (Spanish edition)",
+      "por_que": "Class 9. Read: “Versión básica” and “Ataques”. In Spanish. It shows the calculation and separates someone who only watches from someone who gets in the middle. It is for the demonstration with small numbers, not for choosing an algorithm."
+    },
+    "dh-wiki-en": {
+      "titulo": "Diffie–Hellman key exchange",
+      "por_que": "Class 9. Read: “General overview”, the start of “Cryptographic explanation” and the start of “Security and practical considerations”. It is the English page for the same demonstration."
+    },
+    "huellas-eff-es": {
+      "titulo": "Verificación de claves",
+      "por_que": "Class 9. Read in full. This is the official Spanish translation. It explains why a key's fingerprint is compared over another channel."
+    },
+    "huellas-eff-en": {
+      "titulo": "Key Verification",
+      "por_que": "Class 9. This is the original edition. Read: from “When and How to Manually Verify Keys” to “Verifying keys over another medium”. It explains why a key's fingerprint is compared over another channel."
+    },
+    "mlkem-nist": {
+      "titulo": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "por_que": "Class 9. Partly read: the explanation of implicit rejection in §6.3. It says why an altered ciphertext gives a different secret and not an error. This was checked with OpenSSL. The rest is for implementers and is not needed."
+    },
+    "cryptography-mlkem": {
+      "titulo": "cryptography: ML-KEM key encapsulation",
+      "por_que": "Class 9. Read: “Encapsulation & Decapsulation”. It has the example for agreeing on a secret. Published versions include it from version 48. It was not run: test it when writing the class. Link only."
+    },
+    "hpke-rfc": {
+      "titulo": "RFC 9180: Hybrid Public Key Encryption",
+      "por_que": "Class 10. Read: §§8.1, 9.1 and 9.7.3. It says which modes prove who sent the message, what happens if the recipient's key is exposed, and that it does not protect against replays. Link only."
+    },
+    "cryptography-hpke": {
+      "titulo": "cryptography: HPKE (Hybrid Public Key Encryption)",
+      "por_que": "Class 10. Partly read: the example and the lists of supported keys. It shows encryption with a hybrid ML-KEM-768 and X25519 key and the info field. It was not run. Link only."
+    },
+    "cryptography-mldsa": {
+      "titulo": "cryptography: ML-DSA signing",
+      "por_que": "Class 11. Partly read: “Context-based Signing & Verification”. It shows how to tie a signature to a use. It was not run with this library; the same behavior was checked with OpenSSL. Link only."
+    },
+    "evidencia-agentes-owasp": {
+      "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
+      "por_que": "Classes 11 and 16. Read in full. It separates what a signature shows (which key asserted those bytes) from what it does not: that the action happened or that the record is complete."
+    },
+    "x509-rfc": {
+      "titulo": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "por_que": "Class 12. Read: the start of §3.3 and of §4.2.1.9. It says which certificates may sign others and how a revocation list works. Data networks 13 uses other sections of the same document. Link only."
+    },
+    "man-verify": {
+      "titulo": "openssl-verify (OpenSSL 3.5)",
+      "por_que": "Class 12. Partly read: the description and the revocation list options. Unlike the client in Data networks 13, it tries to show every fault in the chain. Link only."
+    },
+    "man-verificacion": {
+      "titulo": "openssl-verification-options (OpenSSL 3.5)",
+      "por_que": "Class 12. Partly read: -crl_check, -crl_check_all, -partial_chain and -untrusted. It says that -crl_check gives an error if it cannot find a valid list; this was checked. Link only."
+    },
+    "revocar-letsencrypt": {
+      "titulo": "Revoking Certificates",
+      "por_que": "Class 12, to go deeper. Read: the introduction and the reasons. It is a real case of when to revoke, and it makes clear that only some browsers check the lists. The page's license was not found: link only."
+    },
+    "claves-owasp": {
+      "titulo": "Key Management Cheat Sheet",
+      "por_que": "Class 13. Read: from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
+    },
+    "secretos-owasp": {
+      "titulo": "Secrets Management Cheat Sheet",
+      "por_que": "Class 13, to go deeper. Read: the table of contents and sections 7.3 and 7.4. It says not to store a key next to what it encrypts, unless the key is itself encrypted, and presents encryption as a service."
+    },
+    "transicion-nist": {
+      "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
+      "por_que": "Class 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced a more aggressive timeline."
+    },
+    "comunicado-nist": {
+      "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
+      "por_que": "Class 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces new deadlines. It does not say that any curve is broken. Check it again before publishing."
+    },
+    "aviso-nsa": {
+      "titulo": "Immediate Actions to Push Toward Post-Quantum (PP-26-4956)",
+      "por_que": "Class 14. Read: the six actions. It asks for an inventory of, among others, EdDSA and curves other than P-384 or P-521, and does not give the reason. It is aimed at United States national security systems. This is a copy published by the American Hospital Association; the original still has to be located."
+    },
+    "lectura-valsorda": {
+      "titulo": "What to Make of the NSA Advisory",
+      "por_que": "Class 14. Read in full. From the NSA advisory it infers that 256-bit curves are broken or weaker than was thought. It is a specialist's interpretation, not a published result: useful for practising that difference. Link only."
+    },
+    "poscuantica-owasp": {
+      "titulo": "Post-Quantum Cryptography Cheat Sheet",
+      "por_que": "Classes 9, 10, 11 and 14. Read in full. It covers what to record in an inventory and how to order replacements. It retires P-256 and deprecates standalone X25519 and Ed25519: that is this guide's policy, stricter than NIST's timeline."
+    },
+    "agilidad-nist": {
+      "titulo": "CSWP 39-upd1: Considerations for Achieving Cryptographic Agility",
+      "por_que": "Class 14. Read: §3.2.3. It explains why negotiating the algorithm without protecting that choice lets an attacker impose the weakest one."
+    },
+    "fallas-owasp": {
+      "titulo": "A04:2025 Cryptographic Failures",
+      "por_que": "Class 15. Read in full. The list of questions in “Description” is useful for reviewing a program."
+    },
+    "wycheproof": {
+      "titulo": "Project Wycheproof",
+      "por_que": "Class 15. Read: the README. It has public test cases, including inputs that must be rejected. The aes_gcm_test.json file has cases marked as invalid, ModifiedTag among them; if part of it is copied, its license goes with it."
+    },
+    "almacenamiento-owasp": {
+      "titulo": "Cryptographic Storage Cheat Sheet",
+      "por_que": "Classes 1 and 15. Read: “Custom Algorithms” and “Cipher Modes”, and the table of contents. It says not to use home-made algorithms and to prefer authenticated modes."
+    }
+  }
+}
