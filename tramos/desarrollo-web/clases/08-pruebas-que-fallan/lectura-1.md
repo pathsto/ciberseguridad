@@ -73,7 +73,7 @@ Ran 2 tests in 0.000s
 FAILED (failures=1)
 ```
 
-Se lee así: falló `test_descuento`, en la línea 11, porque llegó 4500 y se esperaba 4050. La otra pasó. Con eso ya sabés **qué regla** se rompió, sin buscar en todo el programa.
+Se lee así: falló `test_descuento`, en la línea 11, porque llegó 4500 y se esperaba 4050. La otra pasó. Con eso ya sabés **qué regla** se rompió, sin buscar en todo el programa. Un Python más nuevo puede sumar, debajo del renglón de código, otro con marcas como `~~~^^^`: señalan en qué parte falló.
 
 En lugar de una `F` puede salir una **`E`**, de *error*: la prueba no llegó a comparar, porque algo se frenó antes. Un nombre mal escrito, por ejemplo. Las dos avisan, pero dicen cosas distintas. `F`: el resultado no es el esperado. `E`: hubo un problema en el camino, que puede estar en la aplicación o en la prueba.
 
@@ -81,4 +81,4 @@ En lugar de una `F` puede salir una **`E`**, de *error*: la prueba no llegó a c
 
 `OK` quiere decir que ninguna comprobación escrita falló. No dice nada de lo que nadie escribió. En este ejemplo, ninguna de las dos pruebas pide **tres** docenas, justo donde empieza el descuento. Guardá esa idea para la última lectura.
 
-> **Fuente:** cómo se arma una prueba, la diferencia entre falla y error y cómo se corren, de «Ejemplo sencillo», «Organización del código de pruebas» y «Descubrimiento de pruebas», en la documentación de [unittest](https://docs.python.org/es/3/library/unittest.html), de la Python Software Foundation: solo enlace y paráfrasis. El caso es propio. Las salidas son del registro de la prueba del laboratorio, con Python 3.12; se acortó la ruta del archivo.
+> **Fuente:** cómo se arma una prueba, la diferencia entre falla y error y cómo se corren, de «Ejemplo sencillo», «Organización del código de pruebas» y «Descubrimiento de pruebas», en la documentación de [unittest](https://docs.python.org/es/3/library/unittest.html), de la Python Software Foundation: solo enlace y paráfrasis. El caso es propio. Las salidas son del registro de la prueba del laboratorio, con Python 3.12; se acortó la ruta del archivo y los tiempos se pusieron en cero.

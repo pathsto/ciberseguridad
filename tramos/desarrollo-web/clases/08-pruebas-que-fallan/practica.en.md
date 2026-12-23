@@ -1,5 +1,5 @@
 ---
-original: dc3f5a8b292b
+original: 2e23dba270cb
 ---
 # Three tests and six changes
 
@@ -190,26 +190,93 @@ Hand in:
 
 ## Saved output
 
-This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3, Flask 3.1.3 and the solution’s tests. It shows test names and reasons: look at it only after writing yours. The file paths were shortened, and the times change on every run.
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3, Flask 3.1.3 and the solution’s tests. It shows test names and reasons: look at it only after writing yours. The file paths were shortened, and the times, which change on every run, were set to zero.
 
 **A. The first three tests, with no changes**, with `python -m unittest -v`:
 
-SALIDA_A
+```text
+test_envio_sin_titulo (test_arreglos.PruebasDeArreglos.test_envio_sin_titulo) ... ok
+test_envio_valido (test_arreglos.PruebasDeArreglos.test_envio_valido) ... ok
+test_lista (test_arreglos.PruebasDeArreglos.test_lista) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+```
 
 **B. Change 2 with those three tests:**
 
-SALIDA_B
+```text
+.F.
+======================================================================
+FAIL: test_envio_valido (test_arreglos.PruebasDeArreglos.test_envio_valido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/cambio-2/test_arreglos.py", line 49, in test_envio_valido
+    self.assertEqual(self.guardados(), [{
+AssertionError: Lists differ: [] != [{'titulo': 'Portón que no cierra', 'detal[74 chars]: 1}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'titulo': 'Portón que no cierra', 'detalle': 'Queda abierto.', 'sector': 'Garaje', 'estado': 'nuevo', 'creado_por': 1}
+
+- []
++ [{'creado_por': 1,
++   'detalle': 'Queda abierto.',
++   'estado': 'nuevo',
++   'sector': 'Garaje',
++   'titulo': 'Portón que no cierra'}]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=1)
+```
 
 **C. Change 3 with those three tests:**
 
-SALIDA_C
+```text
+F..
+======================================================================
+FAIL: test_envio_sin_titulo (test_arreglos.PruebasDeArreglos.test_envio_sin_titulo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/cambio-3/test_arreglos.py", line 57, in test_envio_sin_titulo
+    self.assertEqual(self.guardados(), [])
+AssertionError: Lists differ: [{'titulo': '', 'detalle': 'Queda abierto.[54 chars]: 1}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'titulo': '', 'detalle': 'Queda abierto.', 'sector': 'Garaje', 'estado': 'nuevo', 'creado_por': 1}
+
++ []
+- [{'creado_por': 1,
+-   'detalle': 'Queda abierto.',
+-   'estado': 'nuevo',
+-   'sector': 'Garaje',
+-   'titulo': ''}]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=1)
+```
 
 **D. Change 6 with those three tests:**
 
-SALIDA_D
+```text
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+```
 
 **E. The working database**, at the start and at the end. Your fingerprint will be a different one, because the file also holds the time it was created. If you prepared your copy in English, it says `4 repairs, fingerprint`:
 
-SALIDA_E
+```text
+arreglos.db: 4 arreglos, huella 0e75536abaf0eb08
+```
 
 > **Source:** “Organizing test code” and “Test Discovery”, from the [unittest](https://docs.python.org/3/library/unittest.html) documentation, and virtual environments, from the [Python tutorial](https://docs.python.org/3/tutorial/venv.html), by the Python Software Foundation: link and paraphrase only. The test client, from [Testing Flask Applications](https://flask.palletsprojects.com/en/stable/testing/), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt); changes: summary, and our own examples with `unittest`. The lab and the cases are our own.

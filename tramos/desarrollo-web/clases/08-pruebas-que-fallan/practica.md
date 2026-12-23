@@ -187,26 +187,93 @@ Entregá:
 
 ## Salidas guardadas
 
-Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3, Flask 3.1.3 y las pruebas de la solución. Muestran nombres de pruebas y motivos: miralas recién después de escribir las tuyas. Se acortaron las rutas de los archivos, y los tiempos cambian en cada corrida.
+Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3, Flask 3.1.3 y las pruebas de la solución. Muestran nombres de pruebas y motivos: miralas recién después de escribir las tuyas. Se acortaron las rutas de los archivos, y los tiempos, que cambian en cada corrida, se pusieron en cero.
 
 **A. Las tres primeras pruebas, sin cambios**, con `python -m unittest -v`:
 
-SALIDA_A
+```text
+test_envio_sin_titulo (test_arreglos.PruebasDeArreglos.test_envio_sin_titulo) ... ok
+test_envio_valido (test_arreglos.PruebasDeArreglos.test_envio_valido) ... ok
+test_lista (test_arreglos.PruebasDeArreglos.test_lista) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+```
 
 **B. El cambio 2 con esas tres pruebas:**
 
-SALIDA_B
+```text
+.F.
+======================================================================
+FAIL: test_envio_valido (test_arreglos.PruebasDeArreglos.test_envio_valido)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/cambio-2/test_arreglos.py", line 49, in test_envio_valido
+    self.assertEqual(self.guardados(), [{
+AssertionError: Lists differ: [] != [{'titulo': 'Portón que no cierra', 'detal[74 chars]: 1}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'titulo': 'Portón que no cierra', 'detalle': 'Queda abierto.', 'sector': 'Garaje', 'estado': 'nuevo', 'creado_por': 1}
+
+- []
++ [{'creado_por': 1,
++   'detalle': 'Queda abierto.',
++   'estado': 'nuevo',
++   'sector': 'Garaje',
++   'titulo': 'Portón que no cierra'}]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=1)
+```
 
 **C. El cambio 3 con esas tres pruebas:**
 
-SALIDA_C
+```text
+F..
+======================================================================
+FAIL: test_envio_sin_titulo (test_arreglos.PruebasDeArreglos.test_envio_sin_titulo)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "copias/cambio-3/test_arreglos.py", line 57, in test_envio_sin_titulo
+    self.assertEqual(self.guardados(), [])
+AssertionError: Lists differ: [{'titulo': '', 'detalle': 'Queda abierto.[54 chars]: 1}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'titulo': '', 'detalle': 'Queda abierto.', 'sector': 'Garaje', 'estado': 'nuevo', 'creado_por': 1}
+
++ []
+- [{'creado_por': 1,
+-   'detalle': 'Queda abierto.',
+-   'estado': 'nuevo',
+-   'sector': 'Garaje',
+-   'titulo': ''}]
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+FAILED (failures=1)
+```
 
 **D. El cambio 6 con esas tres pruebas:**
 
-SALIDA_D
+```text
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+```
 
 **E. La base de trabajo**, al empezar y al terminar. La huella de la tuya va a ser otra, porque guarda también la hora en que se creó:
 
-SALIDA_E
+```text
+arreglos.db: 4 arreglos, huella 0e75536abaf0eb08
+```
 
 > **Fuente:** «Organización del código de pruebas» y «Descubrimiento de pruebas», de la documentación de [unittest](https://docs.python.org/es/3/library/unittest.html), y los entornos virtuales, del [tutorial de Python](https://docs.python.org/es/3/tutorial/venv.html), de la Python Software Foundation: solo enlace y paráfrasis. El cliente de prueba, de [Testing Flask Applications](https://flask.palletsprojects.com/en/stable/testing/), en inglés, de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt); cambios: resumen, y ejemplos propios con `unittest`. El laboratorio y los casos son propios.

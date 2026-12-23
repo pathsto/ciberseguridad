@@ -1,5 +1,5 @@
 ---
-original: 1447affafc21
+original: 6c013dd16408
 ---
 # What a test does
 
@@ -76,7 +76,7 @@ Ran 2 tests in 0.000s
 FAILED (failures=1)
 ```
 
-You read it like this: `test_descuento` failed, on line 11, because 4500 arrived and 4050 was expected. The other one passed. That already tells you **which rule** broke, without searching the whole program.
+You read it like this: `test_descuento` failed, on line 11, because 4500 arrived and 4050 was expected. The other one passed. That already tells you **which rule** broke, without searching the whole program. A newer Python may add, under the line of code, another one with marks such as `~~~^^^`: they point at the part that failed.
 
 Instead of an `F` you may get an **`E`**, for *error*: the test never got to compare, because something stopped earlier. A misspelled name, for example. Both warn you, but they say different things. `F`: the result isn’t the expected one. `E`: there was a problem along the way, which may be in the application or in the test.
 
@@ -84,4 +84,4 @@ Instead of an `F` you may get an **`E`**, for *error*: the test never got to com
 
 `OK` means that no check that was written failed. It says nothing about what nobody wrote. In this example, neither test asks for **three** dozen, right where the discount starts. Keep that idea for the last reading.
 
-> **Source:** how a test is put together, the difference between a failure and an error and how to run them, from “Basic example”, “Organizing test code” and “Test Discovery”, in the [unittest](https://docs.python.org/3/library/unittest.html) documentation, by the Python Software Foundation: link and paraphrase only. The case is our own. The output comes from the log of the lab’s test run, with Python 3.12; the file path was shortened.
+> **Source:** how a test is put together, the difference between a failure and an error and how to run them, from “Basic example”, “Organizing test code” and “Test Discovery”, in the [unittest](https://docs.python.org/3/library/unittest.html) documentation, by the Python Software Foundation: link and paraphrase only. The case is our own. The output comes from the log of the lab’s test run, with Python 3.12; the file path was shortened and the times were set to zero.
