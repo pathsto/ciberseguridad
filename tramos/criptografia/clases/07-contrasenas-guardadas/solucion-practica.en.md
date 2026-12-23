@@ -1,5 +1,5 @@
 ---
-original: e298a2ee5a04
+original: 7264d3719c3d
 ---
 # Solution: three accounts to book the kiln
 
@@ -42,8 +42,6 @@ scrypt: 4.8 por segundo
 The numbers change between runs because the machine shares its time with other programs. The control never changes.
 
 One Argon2id calculation took 1 ÷ 56.3 = 0.018 seconds. One of scrypt, 0.21. Both meet the rule.
-
-**A result we didn’t expect.** On the same machine, with `cryptography` 50.0.1 instead of 50.0.2, the program gave 9.0 per second: about six times fewer, with the same control. We didn’t investigate the cause. It’s a good example that your measurement is about **your program**, not about what the calculation costs someone else.
 
 **What it shows:** how many times more expensive one function is than another, here. **What it doesn’t:** how fast an attacker works.
 
@@ -155,7 +153,7 @@ If you put the change **before** comparing, `irma, una errada` gives `True`: any
 
 **1. Account by account**
 
-- **abril: not properly stored.** The function decides: SHA-256 is fast, even though the salt is only theirs. It moves to Argon2id at the next sign-in, or it’s wrapped right now.
+- **abril: not properly stored.** The function decides: SHA-256 is fast, even though the salt is only theirs. It moves to Argon2id at the next sign-in, or it’s wrapped right now. Asking for a new password also works: it’s what the guide recommends when the old function was weak.
 - **bruno and carla: not properly stored.** The function and the cost are fine. The repeated salt decides: with the same result, you can see they have the same password. The sign-up, which is repeating salts, has to be corrected, and each of them given a new salt when they sign in.
 - **dario: not properly stored.** With 9216 KiB, the guide asks for 4 passes and it has 2. And he hasn’t signed in for two years: waiting for the next sign-in may mean waiting forever. The record is deleted and he’s asked to recover the account if he comes back, or it’s wrapped.
 - **elsa: fine.** A single pass looks like little, but with 47104 KiB (46 MiB) it’s one of the guide’s combinations.
@@ -164,6 +162,6 @@ If you put the change **before** comparing, `irma, una errada` gives `True`: any
 
 **3. The owner’s note is wrong.** The new record protects today’s table. The copy is from 1 May, and there `abril` still has SHA-256: whoever has it tries the list in seconds. What cuts it off is **changing the password**, and not using the old one anywhere again.
 
-I’d ask all five, because all five records are in the copy and a high cost gives time, not a guarantee. [NIST](https://pages.nist.gov/800-63-4/sp800-63b.html) (§3.1.1.2) requires forcing the change when there’s evidence that a password has been compromised. `abril` goes first. Then `dario`, `bruno` and `carla`: one has a cost below the minimum, and the other two share a password. Last, `elsa`. Another order after `abril` is also fine if you justified it with a piece of data from the table. For `dario`, who doesn’t sign in, the record is cancelled and he’s told. And the copy has to be taken out of that folder, although that doesn’t recover the ones already downloaded.
+I’d ask all five, because all five records are in the copy and a high cost gives time, not a guarantee. [NIST](https://pages.nist.gov/800-63-4/sp800-63b.html) (§3.1.1.2) requires forcing the change when there’s evidence that a password has been compromised. `abril` goes first. Then `dario`, `bruno` and `carla`: one has a cost below the minimum, and the other two share a password. Last, `elsa`. Another order after `abril` is also fine if you justified it with a piece of data from the table. For `dario`, who doesn’t sign in, the record is cancelled and he’s told. In question 1, wrapping it was also fine; against the copy it’s no longer enough, because his password would still be the same. And the copy has to be taken out of that folder, although that doesn’t recover the ones already downloaded.
 
 **4. What isn’t known.** Who downloaded the copy and how many times, whether anyone found a password, whether they’re common passwords, whether they’re reused on other sites and whether there are other copies.

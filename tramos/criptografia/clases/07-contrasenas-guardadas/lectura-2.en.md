@@ -1,5 +1,5 @@
 ---
-original: b1f9b8d7f1a6
+original: b6c55090ef0a
 ---
 # Make every try cost something (8 min)
 
@@ -18,7 +18,7 @@ A sign-in with the second one takes a fiftieth of a second.
 
 **Argon2id** is the one the OWASP guide recommends. It has three numbers:
 
-- **memory**, in KiB (1 KiB is 1024 bytes): how much space each calculation takes while it runs;
+- **memory**, in KiB (1 KiB is 1024 bytes; 1 MiB, 1024 KiB; 1 GiB, 1024 MiB): how much space each calculation takes while it runs;
 - **passes**: how many times it goes over that memory;
 - **lanes**: how many parts it’s split into to work at the same time.
 

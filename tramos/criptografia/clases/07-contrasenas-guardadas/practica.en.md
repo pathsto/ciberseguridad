@@ -267,7 +267,7 @@ mostrar(tabla)
    python ciberseguridad-main/tramos/criptografia/labs/07-contrasenas-guardadas/comprobar.py .
    ```
 
-   It says `bien` (“right”) or `FALLA` (“fails”) on each line. If you can’t download it, `subir.py` gives you the main part: see that the wrong one changes nothing and the correct one changes a single account.
+   It says `bien` (“right”) or `FALLA` (“fails”) on each line. What follows says which part it checks: `alta` is the sign-up, `ingreso` the sign-in and `subir` raising the cost; `la correcta` is the right password and `una errada`, a wrong one. If you can’t download it, `subir.py` gives you the main part: see that the wrong one changes nothing and the correct one changes a single account.
 5. What happens to the record of `tobias`, who didn’t come back? Choose one of the two ways out in reading 3 and write what he’s going to notice.
 
 **To pick up again:** keep `cuentas.py`, the output of `subir.py` and the checker’s.

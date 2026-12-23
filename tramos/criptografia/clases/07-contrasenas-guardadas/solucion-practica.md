@@ -40,8 +40,6 @@ Los números cambian entre corridas porque la máquina reparte su tiempo con otr
 
 Un cálculo de Argon2id tardó 1 ÷ 56,3 = 0,018 segundos. Uno de scrypt, 0,21. Los dos cumplen la regla.
 
-**Un resultado que no esperábamos.** En la misma máquina, con `cryptography` 50.0.1 en lugar de la 50.0.2, el programa dio 9.0 por segundo: unas seis veces menos, con el mismo control. No investigamos la causa. Es un buen ejemplo de que tu medición habla de **tu programa**, no de lo que cuesta el cálculo para otro.
-
 **Lo que demuestra:** cuántas veces más cara es una función que otra, acá. **Lo que no:** a qué velocidad trabaja quien ataca.
 
 ## 3. Cuánto lleva la lista
@@ -152,7 +150,7 @@ Si pusiste el cambio **antes** de comparar, `irma, una errada` da `True`: cualqu
 
 **1. Cuenta por cuenta**
 
-- **abril: mal.** Decide la función: SHA-256 es rápida, aunque el salt sea solo suyo. Se pasa a Argon2id en el próximo ingreso o se envuelve ya.
+- **abril: mal.** Decide la función: SHA-256 es rápida, aunque el salt sea solo suyo. Se pasa a Argon2id en el próximo ingreso o se envuelve ya. También sirve pedirle una contraseña nueva: es lo que recomienda la guía cuando la función vieja era débil.
 - **bruno y carla: mal.** La función y el costo están bien. Decide el salt repetido: con el mismo resultado, se ve que tienen la misma contraseña. Hay que corregir el alta, que está repitiendo salts, y darle a cada uno un salt nuevo cuando entre.
 - **dario: mal.** Con 9216 KiB, la guía pide 4 pasadas y tiene 2. Y no entra hace dos años: esperar el próximo ingreso puede ser esperar siempre. Se borra y se le pide recuperar la cuenta si vuelve, o se envuelve.
 - **elsa: bien.** Una sola pasada parece poco, pero con 47104 KiB (46 MiB) es una de las combinaciones de la guía.
@@ -161,6 +159,6 @@ Si pusiste el cambio **antes** de comparar, `irma, una errada` da `True`: cualqu
 
 **3. La nota de la dueña está equivocada.** El registro nuevo protege la tabla de hoy. La copia es del 1 de mayo y ahí `abril` sigue con SHA-256: quien la tenga prueba la lista en segundos. Lo que la corta es **cambiar la contraseña**, y no volver a usar la vieja en ningún lado.
 
-Se lo pediría a las cinco, porque los cinco registros están en la copia y un costo alto da tiempo, no una garantía. El [NIST](https://pages.nist.gov/800-63-4/sp800-63b.html) (§3.1.1.2) manda forzar el cambio cuando hay evidencia de que una contraseña quedó comprometida. `abril` va primero. Después, `dario`, `bruno` y `carla`: el costo de uno está por debajo del mínimo, y las otras dos comparten contraseña. Al final, `elsa`. Otro orden después de `abril` también sirve si lo justificaste con un dato de la tabla. A `dario`, que no entra, se le anula el registro y se le avisa. Y hay que retirar la copia de esa carpeta, aunque eso no recupera las que ya se bajaron.
+Se lo pediría a las cinco, porque los cinco registros están en la copia y un costo alto da tiempo, no una garantía. El [NIST](https://pages.nist.gov/800-63-4/sp800-63b.html) (§3.1.1.2) manda forzar el cambio cuando hay evidencia de que una contraseña quedó comprometida. `abril` va primero. Después, `dario`, `bruno` y `carla`: el costo de uno está por debajo del mínimo, y las otras dos comparten contraseña. Al final, `elsa`. Otro orden después de `abril` también sirve si lo justificaste con un dato de la tabla. A `dario`, que no entra, se le anula el registro y se le avisa. En la pregunta 1 también servía envolverlo; contra la copia ya no alcanza, porque su contraseña seguiría siendo la misma. Y hay que retirar la copia de esa carpeta, aunque eso no recupera las que ya se bajaron.
 
 **4. Lo que no se sabe.** Quién bajó la copia y cuántas veces, si alguien encontró alguna contraseña, si son contraseñas comunes, si las repiten en otros sitios y si hay otras copias.

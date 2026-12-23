@@ -15,7 +15,7 @@ Un ingreso con la segunda tarda un cincuentavo de segundo.
 
 **Argon2id** es la que recomienda la guía de OWASP. Tiene tres números:
 
-- **memoria**, en KiB (1 KiB son 1024 bytes): cuánto espacio ocupa cada cálculo mientras corre;
+- **memoria**, en KiB (1 KiB son 1024 bytes; 1 MiB, 1024 KiB; 1 GiB, 1024 MiB): cuánto espacio ocupa cada cálculo mientras corre;
 - **pasadas**: cuántas veces recorre esa memoria;
 - **carriles** (*lanes*): en cuántas partes se reparte para trabajar a la vez.
 

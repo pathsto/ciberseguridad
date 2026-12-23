@@ -1,5 +1,5 @@
 ---
-original: b1a10b9ed530
+original: 4195cfe9ba24
 ---
 # Solution: how we store passwords
 
@@ -11,7 +11,7 @@ The wrong ones are **3**, **6** and **8**.
 
 **6. Without the password, you can’t make a record like the one from a sign-up.** The night program has the function, the cost, the salt and the old result, and none of them lets it go back to the password. **Evidence:** `alta` asks for the password, and the table doesn’t have it. **Smallest test:** try to write the call to `alta` for `tobias` using only what’s in `tabla`; an argument is missing. **What it took to notice:** asking where each piece of data in the calculation comes from. At night you can **wrap** the old result, but that record carries two steps and has to say so: it doesn’t end up the same as one from today.
 
-**8. The measurement belongs to that computer, not to anyone’s.** The division is right: 10,000,000 ÷ 60 is about 46 hours. What can’t be written is “anyone” or “at least”. **Evidence:** the practice solution shows that, on one machine, changing the version of the library changed the speed about six times. **Smallest test:** run `medir.py` in two terminals at once and add them up; if the machine has more than one free core, expect a higher total than with one alone. **What it took to notice:** asking who measured, with what and doing how many calculations at once.
+**8. The measurement belongs to that computer, not to anyone’s.** The division is right: 10,000,000 ÷ 60 is about 46 hours. What can’t be written is “anyone” or “at least”. **Evidence:** your measurement comes from one program doing one calculation at a time, and nothing forces someone else to use a single machine or a single program. In the practice solution, even the same computer gave 46.6 and 58.2 per second in two runs. **Smallest test:** run `medir.py` in two terminals at once and add them up; if the machine has more than one free core, expect a higher total than with one alone. **What it took to notice:** asking who measured, with what and doing how many calculations at once.
 
 ## The correct ones that look like them
 
