@@ -1,0 +1,55 @@
+{
+  "original": "78bd5281b229",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a marina, the gate’s clock was 90 seconds ahead (±3) until it was set right, when it showed 12:00:00. From then on it is 0 ahead (±1). The gate recorded “opens” at 12:20:10. The fuel pump’s clock is 30 seconds slow (±4) and recorded “fuelling starts” at 12:19:20. What can you say?",
+      "opciones": [
+        "The gate opened first, 70 seconds before the fuelling",
+        "The fuelling started first, 20 seconds before the gate opened",
+        "The fuelling started first, 50 seconds before the gate opened"
+      ],
+      "explicacion": "The gate had already been set right: 12:20:10 ±1. The pump is slow, so you add 30: 12:19:50 ±4. They are 20 seconds apart and the margins add up to 5. The first option subtracts from the gate the 90 from before the adjustment, which no longer held. The last one compares the marked times, without correcting the pump’s. Two things decided it: which error held at that time and which way to correct."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A computer at a map archive writes two logs: `ingresos` (sign-ins) and `copias` (copies). Its clock has a margin of ±6 seconds and nobody touched it that day. `ingresos` records that `lía` signed in at 16:40:02; `copias` records that a map was copied at 16:40:05. Is the order known?",
+      "opciones": [
+        "No: they are two sources, and the margins add up to 12",
+        "Yes: the sign-in came first",
+        "No: three seconds is less than the clock’s margin"
+      ],
+      "explicacion": "The sign-in came first. They are two files and a single clock, so both times carry the same error. The first option counts sources instead of clocks. The third uses the margin, which is for saying what time each thing happened and not for comparing two marks from the same clock. And careful with the next step: that `lía` signed in before doesn’t say `lía` copied the map."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A rule raises an alert if someone fails five times and then gets in, all within 600 seconds, with the edge included. The door recorded the first failure, at 10:00:00 ±5, and the computer the successful sign-in, at 10:09:58 ±5. The times are already corrected, they are two different clocks and the other four failures are in between. What is the right result?",
+      "opciones": [
+        "Alert: 598 seconds is less than 600",
+        "No alert: with the margins it may have taken 608",
+        "Doubtful: it may have taken between 588 and 608"
+      ],
+      "explicacion": "Doubtful. The distance is 598 and it can be off by the sum of the margins, 10 on each side. Part of that range meets the time limit and part doesn’t. It is the idea from class 4, where what caused the doubt was a repeated line: if the result depends on something that isn’t known, it goes on the doubtful list. Here the order is known; what isn’t known is whether it was within the limit."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a book fair, people are investigating who took a price list from `stand-4`. For `stand-7`, which has the same list, the log of copies is complete and shows none. For `stand-9`, which also has it, the log didn’t arrive. How do `stand-7` and `stand-9` stand?",
+      "opciones": [
+        "`stand-7`, out; `stand-9`, maybe",
+        "Both maybe, because they have the same list",
+        "Both out, because no event shows them"
+      ],
+      "explicacion": "No event shows either of them, and the difference is in the gap. For `stand-7` it could be seen and there is nothing: out. For `stand-9` it couldn’t be seen: maybe, with “its log of copies is missing” next to it. Putting both in “maybe” wastes time on one that has already been answered. Putting both out uses as proof a log nobody read. It is the difference from class 1 between “there was none” and “there is no data”."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a campsite, with the times corrected, the generator went off at 23:10:00 ±2 and at 23:10:20 ±3 a booking was deleted. Which sentence goes in the timeline as a fact?",
+      "opciones": [
+        "The booking was deleted as the generator went off",
+        "The power cut came first and may have caused the deletion",
+        "The booking was deleted about 20 seconds after the power cut"
+      ],
+      "explicacion": "The order is assured, because 20 is more than 5, so “after” can be written. The first, with “as the generator went off”, presents the two things as one. The second starts well and adds a possible explanation: it goes in “deduced”, and with a reason, which nobody gave here. A certain order is necessary to talk about a cause and it isn’t enough."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a photography lab a folder disappeared. On Tuesday, the report said there was no copy. On Thursday, an agent read the logs and wrote: “10:31:00, Ema enters the lab. 10:31:04, the `equipo` account deletes the folder. Ema came in and deleted it. The folder had been copied earlier to a disk, at 10:30:20. I corrected Tuesday’s report”. The data: the door’s clock is 0 seconds ahead, with ±5; the computer’s, 0 seconds, with ±2. The same computer recorded the copy, and that line arrived on Thursday. Five people use the `equipo` account. Rewrite the text: what holds, what doesn’t, what is missing and what should have stayed in writing from Tuesday.",
+      "respuesta_modelo": "It holds that the copy came before the deletion: 44 seconds on the same clock. Also that the copy came before Ema entered: 40 seconds between two clocks, with margins that add up to 7. It doesn’t hold that Ema entered before the deletion: they are 4 seconds apart and the margins add up to 7, so it isn’t known. Nor that Ema did it: the log names an account that five people use. What is missing is who else was inside. And Tuesday’s report isn’t overwritten: what it said has to stay. Text: “10:30:20 ±2, the `equipo` account copies the folder to a disk. 10:31:00 ±5, Ema enters the lab. 10:31:04 ±2, the `equipo` account deletes the folder. It isn’t known whether Ema entered before or after the deletion, or who used the account. On Tuesday it was believed there was no copy; it changed because of the 10:30:20 line, which arrived on Thursday”.",
+      "explicacion": "Four things are mixed here. The order between the door and the computer is in doubt, and that of the computer’s two lines isn’t. From the account to the person there is a leap. And correcting a report without saying what it said before erases what was known on Tuesday. The copy adds something worth looking at: if it was made before Ema entered, someone was already using the account. Your version can be different: check that it doesn’t claim the order of those 4 seconds, that it doesn’t name a person as a fact and that it says from when the copy is known."
+    }
+  }
+}
