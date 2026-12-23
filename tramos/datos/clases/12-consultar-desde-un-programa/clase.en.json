@@ -1,0 +1,103 @@
+{
+  "original": "55c63ef26cf4",
+  "titulo": "Querying from a program",
+  "objetivos": [
+    "Write queries that receive values as parameters, and check it with a surname containing an apostrophe and with an empty text.",
+    "Record a loan that is saved whole or not at all, and show which case checks it.",
+    "Predict what ends up saved depending on where an exception is caught.",
+    "Give an agent a query-only function, check that its connection cannot write and say what it does not limit.",
+    "Explain why the name of a column cannot be passed as a parameter and choose it from an allowed list."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python program with functions, lists, dictionaries and `if`, as in the Problem solving and programming stage. `import`, `with` and exceptions are explained here.",
+    "Read a short SQL query, with `SELECT`, `FROM` and `WHERE`. The review recalls what each part does.",
+    "Open a terminal, move between folders and run a program."
+  ],
+  "entender": [
+    "Why data that travels separately from the query cannot change what the query does.",
+    "Who decides that two writes are saved together, and how an error caught in the wrong place leaves half.",
+    "What an attempt to write that fails does and does not prove."
+  ],
+  "construir": {
+    "que": "A Python program that looks up members and records loans in an SQLite database, and a query-only function like the one you would give to an agent.",
+    "comprobar": "After each case, look at the database from another connection and not at what the program showed. The case that exposes a badly made version is lending equipment with no units: if the loan is left recorded and the quantity did not change, the program saved half. For the query-only function, the same `INSERT` has to work on an ordinary connection and give a read-only error on the other."
+  },
+  "bibliografia": {
+    "python-sqlite-es": {
+      "para_que": "In Spanish, with parts in English. The same guide as the next entry."
+    },
+    "python-sqlite-en": {
+      "para_que": "In English. “How to use placeholders to bind values in SQL queries” and “How to use the connection context manager” are the reading for part 1. “How to work with SQLite URIs” is useful for part 4."
+    },
+    "python-errores-es": {
+      "para_que": "In Spanish, with parts in English. The same chapter as the next entry."
+    },
+    "python-errores-en": {
+      "para_que": "In English. §§8.3 and 8.4: how an exception is caught and how one is raised."
+    },
+    "swc-programa": {
+      "para_que": "In English. Another short program explained line by line, with the cursor written separately. It says that the library “translates” special characters; in SQLite the value is handed over separately and nothing needs translating."
+    },
+    "sqlite-expresiones": {
+      "para_que": "In English. §4: what a parameter is for SQLite and which forms it can take."
+    },
+    "sqlite-foraneas": {
+      "para_que": "In English. §2: why foreign keys have to be turned on for each connection, and when turning them on has no effect."
+    },
+    "sqlite-conflicto": {
+      "para_que": "In English. ABORT: a constraint that fails undoes its own statement and leaves the transaction open."
+    },
+    "sqlite-uri": {
+      "para_que": "In English. §1 and `mode`: how to ask for a read-only connection."
+    },
+    "sqlite-sin-permisos": {
+      "para_que": "In English. “GRANT and REVOKE”: in SQLite, the permissions are the file’s."
+    },
+    "owasp-acceso-datos": {
+      "para_que": "In Spanish. A short list for reviewing a program that uses a database. Compare its points with yours."
+    },
+    "owasp-parametros": {
+      "para_que": "In English. The same idea in other languages, to recognize a parameter even if you do not use Python."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The surname that breaks the program (10 min)",
+      "texto": "Fictional case. An amateur astronomy group lends telescopes. At the counter, a program looks up each member by the surname someone types. With “Luna” it works. With “D'Angelo” it stops with an error. What may be different about that surname for the program? What would you change? Second part: when lending a telescope, the program records the loan and then subtracts one from those available. One day it fails right between the two. What does the database say afterwards, and what should it say? Third: they want an agent to answer what there is to borrow. Would you give it the whole database, a copy, a function that does one single thing or something else? Answer without looking anything up and explain why. Also write down what you would look at to check each answer. Keep it: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The query on one side, the value on the other (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What is read as an instruction (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two writes that count together (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What ended up saved (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the program does not delegate (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "A name, a test and an agent (6 min)"
+    },
+    "practica": {
+      "titulo": "The telescope counter (170 min)"
+    },
+    "error": {
+      "titulo": "The notes on the loans program (17 min)",
+      "pista": "For each note, ask yourself what was looked at: what the program showed, the reason for the error or what ended up saved. Then look for whether another cause would give the same."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (16 min)"
+    }
+  }
+}

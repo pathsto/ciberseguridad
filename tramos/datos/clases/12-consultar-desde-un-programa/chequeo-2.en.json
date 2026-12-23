@@ -1,0 +1,32 @@
+{
+  "original": "3e6625be8a54",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A function records a sale and subtracts from the stock, both inside a `with con`. The subtraction raises `IntegrityError`. A `try` **inside** the same block catches the exception and writes “out of stock”. What ends up saved?",
+      "opciones": [
+        "Nothing: `with con` undoes everything when there was an error inside",
+        "The sale, without the subtraction: the block ended with no exception",
+        "Nothing: the program stops before it gets to save"
+      ],
+      "explicacion": "The sale alone. `with con` looks at how the block ends. The `except` caught the exception before the edge, so as far as `with` can tell everything went well and it does a `COMMIT`. The first option is what one expects when reading fast: it holds when the exception leaves the block. The third cannot be: the program carried on and wrote “out of stock”. The message on screen is the same in the good version and in the bad one; you have to look at the database."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In an SQLite database, `turnos.paciente_id` (appointments) is a foreign key to `pacientes` (patients). The front desk program rejects an appointment for patient 500, who does not exist. A loading script, which opens the same file, saves it without an error. What is the most likely cause?",
+      "opciones": [
+        "The script did not turn on foreign keys on its connection",
+        "The script did not close its connection after saving the appointment",
+        "The script passed the 500 without using a `?`, and so skips the rule"
+      ],
+      "explicacion": "It did not turn them on. In SQLite, declaring the foreign key is not enough: it is checked on each connection that runs `PRAGMA foreign_keys = ON`. Closing the connection or not does not change which rules are checked. Neither does the `?`: it is a way of handing over values, and the constraint looks at the final value, however it arrives. That is why it is best for all the programs to open the database with the same function."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a database without foreign keys, a program runs `UPDATE salas SET lugares = lugares - 1 WHERE id = ?` (rooms and seats) with a room that does not exist, inside a `with con`. What happens?",
+      "opciones": [
+        "An exception comes out, and `with con` undoes the transaction",
+        "SQLite creates the missing room, with one seat fewer than zero",
+        "No row changes, there is no error and the block is saved"
+      ],
+      "explicacion": "Nothing changes and it does not say so. For SQL, an `UPDATE` that finds zero rows was carried out. The first option expects an exception that nobody raises: if the program needs there to be exactly one row, it has to look at `cursor.rowcount` and raise it itself. The second confuses `UPDATE` with `INSERT`: one changes rows that exist, the other adds them."
+    }
+  }
+}

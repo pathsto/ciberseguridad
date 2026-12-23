@@ -1,0 +1,181 @@
+{
+  "id": "datos/12",
+  "titulo": "Consultar desde un programa",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar un programa corto en Python con funciones, listas, diccionarios y `if`, como en el tramo Resolución de problemas y programación. `import`, `with` y las excepciones se explican acá.",
+    "Leer una consulta corta de SQL, con `SELECT`, `FROM` y `WHERE`. El repaso recuerda qué hace cada parte.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa."
+  ],
+  "entender": [
+    "Por qué un dato que viaja separado de la consulta no puede cambiar lo que la consulta hace.",
+    "Quién decide que dos escrituras se guarden juntas, y cómo un error atrapado en el lugar equivocado deja la mitad.",
+    "Qué prueba y qué no prueba un intento de escritura que falla."
+  ],
+  "construir": {
+    "que": "Un programa en Python que busca socios y registra préstamos en una base de SQLite, y una función de solo consulta como la que se le daría a un agente.",
+    "comprobar": "Después de cada caso, mirá la base desde otra conexión y no lo que mostró el programa. El caso que descubre una versión mal hecha es prestar un equipo sin unidades: si queda el préstamo anotado y no cambió la cantidad, el programa guardó la mitad. Para la función de solo consulta, el mismo `INSERT` tiene que funcionar en una conexión común y dar un error de solo lectura en la otra."
+  },
+  "objetivos": [
+    "Escribir consultas que reciban los valores como parámetros, y comprobarlo con un apellido con apóstrofo y con un texto vacío.",
+    "Registrar un préstamo que se guarde entero o no se guarde, y mostrar con qué caso se comprueba.",
+    "Predecir qué queda guardado según dónde se atrape una excepción.",
+    "Dar a un agente una función de solo consulta, comprobar que su conexión no puede escribir y decir qué no limita.",
+    "Explicar por qué el nombre de una columna no se puede pasar como parámetro y elegirlo de una lista permitida."
+  ],
+  "minutos": 291,
+  "bibliografia": [
+    {
+      "ref": "python-sqlite-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. «Cómo usar marcadores de posición» y «Como usar la conexión con un administrador de contexto» son la lectura de la parte 1. «Como trabajar con URIs SQLite» sirve para la parte 4."
+    },
+    {
+      "ref": "python-sqlite-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma guía."
+    },
+    {
+      "ref": "python-errores-es",
+      "grupo": "base",
+      "para_que": "En castellano, con partes en inglés. §§8.3 y 8.4: cómo se atrapa y cómo se lanza una excepción."
+    },
+    {
+      "ref": "python-errores-en",
+      "grupo": "base",
+      "para_que": "En inglés. Las mismas secciones."
+    },
+    {
+      "ref": "swc-programa",
+      "grupo": "base",
+      "para_que": "En inglés. Otro programa corto explicado línea por línea, con el cursor escrito aparte. Dice que la biblioteca «traduce» los caracteres especiales; en SQLite el valor se entrega aparte y no hace falta traducir nada."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "base",
+      "para_que": "En inglés. §4: qué es un parámetro para SQLite y qué formas puede tener."
+    },
+    {
+      "ref": "sqlite-foraneas",
+      "grupo": "base",
+      "para_que": "En inglés. §2: por qué hay que activar las claves foráneas en cada conexión, y cuándo activarlas no tiene efecto."
+    },
+    {
+      "ref": "sqlite-conflicto",
+      "grupo": "base",
+      "para_que": "En inglés. ABORT: una restricción que falla deshace su instrucción y deja abierta la transacción."
+    },
+    {
+      "ref": "sqlite-uri",
+      "grupo": "base",
+      "para_que": "En inglés. §1 y `mode`: cómo pedir una conexión de solo lectura."
+    },
+    {
+      "ref": "sqlite-sin-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. «GRANT and REVOKE»: en SQLite, los permisos son los del archivo."
+    },
+    {
+      "ref": "owasp-acceso-datos",
+      "grupo": "base",
+      "para_que": "En castellano. Lista corta para revisar un programa que usa una base. Compará sus puntos con el tuyo."
+    },
+    {
+      "ref": "owasp-parametros",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La misma idea en otros lenguajes, para reconocer un parámetro aunque no uses Python."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una agrupación de aficionados a la astronomía presta telescopios. En el mostrador, un programa busca a cada socio por el apellido que alguien escribe. Con «Luna» funciona. Con «D'Angelo» se corta con un error. ¿Qué puede tener de distinto ese apellido para el programa? ¿Qué cambiarías? Segunda parte: al prestar un telescopio, el programa anota el préstamo y después descuenta uno de los disponibles. Un día falla justo entre las dos cosas. ¿Qué dice la base después, y qué debería decir? Tercera: quieren que un agente conteste qué hay para prestar. ¿Le darías la base completa, una copia, una función que haga una sola cosa u otra cosa? Contestá sin buscar y explicá por qué. Anotá también qué mirarías para comprobar cada respuesta. Guardala: la vas a revisar al final.",
+      "titulo": "El apellido que rompe el programa (10 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "La consulta por un lado, el valor por el otro (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se lee como instrucción (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dos escrituras que valen juntas (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué quedó guardado (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que el programa no delega (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Un nombre, una prueba y un agente (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/12-consultar-desde-un-programa",
+      "verifica": "labs/12-consultar-desde-un-programa/check.sh",
+      "titulo": "El mostrador de los telescopios (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué se miró: lo que mostró el programa, el motivo del error o lo que quedó guardado. Después buscá si otra causa daría lo mismo.",
+      "titulo": "Las notas del programa de préstamos (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (16 min)"
+    }
+  ]
+}

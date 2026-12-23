@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. La tabla `equipos` tiene tres filas: lupa, con 4 disponibles; telescopio, con 0; y brújula, con 2. En SQL, `SELECT` dice qué columnas traer, `FROM` de qué tabla y `WHERE` qué condición cumple cada fila. ¿Qué trae `SELECT nombre FROM equipos WHERE disponibles >= 1 ORDER BY nombre`?",
+      "tipo": "opcion",
+      "opciones": [
+        "brújula y lupa, en ese orden",
+        "lupa y brújula, en ese orden",
+        "lupa 4 y brújula 2, en ese orden"
+      ],
+      "correcta": 0,
+      "explicacion": "Brújula y lupa. `WHERE` deja las filas con al menos 1 y descarta el telescopio; `ORDER BY nombre` las pone en orden alfabético. La segunda opción respeta el orden en que se nombraron las filas, que la consulta no pide. La tercera agrega la cantidad: `disponibles` se usa para filtrar, pero después de `SELECT` está solo `nombre`. Hoy un programa va a hacer esta clase de preguntas con valores que escribe otra persona."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un vivero mueve 3 macetas de un local a otro con dos cambios en la base: resta 3 en el primero y suma 3 en el segundo. Cada cambio se guarda por separado, apenas se hace. El programa se corta entre los dos. ¿Qué queda en la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo mismo que antes: como el movimiento no terminó, la base descarta la resta",
+        "Tres macetas menos en total: quedó guardada la resta y falta la suma",
+        "El movimiento completo: la base termina la suma cuando el programa vuelve a abrir"
+      ],
+      "correcta": 1,
+      "explicacion": "Faltan tres macetas. La resta ya estaba guardada y nadie le dijo a la base que dependía de otra. Para que valgan juntas van en una transacción: un grupo de cambios que se guarda entero o no se guarda. La primera opción describe lo que pasaría **con** una transacción sin terminar. La tercera le pide a la base que adivine un cambio que nunca recibió. Hoy es el programa el que tiene que marcar dónde empieza y dónde termina ese grupo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Una función devuelve la lista de resultados de una búsqueda. Con cierto texto devuelve `[]`. El programa sigue con `primero = resultados[0]`. ¿Qué pasa en Python?",
+      "tipo": "opcion",
+      "opciones": [
+        "`primero` queda vacío y el programa sigue como si nada",
+        "`primero` vale 0, porque la lista tiene cero elementos",
+        "El programa se corta: la lista no tiene un primer elemento"
+      ],
+      "correcta": 2,
+      "explicacion": "Se corta con `IndexError`. Una lista vacía es un valor válido, pero no tiene posición 0. Las otras dos opciones suponen que Python inventa un valor para lo que no está. Conviene probar siempre este límite: preguntar primero si la lista tiene elementos y decidir qué hacer cuando no los tiene. Hoy muchas búsquedas van a devolver cero filas sin que haya ningún error."
+    }
+  ]
+}
