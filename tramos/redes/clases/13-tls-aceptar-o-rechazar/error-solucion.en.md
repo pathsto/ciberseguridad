@@ -22,4 +22,4 @@ The wrong ones are **3**, **5** and **8**.
 - **7** is correct and resembles 8: both talk about someone passing themselves off as the server. Here verification is on, and `CertificateVerify` demands a signature with the private key.
 - **9** is correct: trusting an authority isn’t limited to one server.
 
-Shortcuts don’t work here: the wrong ones aren’t the longest or the shortest, and the similar ones don’t come in pairs of one right and one wrong.
+Shortcuts don’t work here: the wrong ones aren’t the longest or the shortest.
