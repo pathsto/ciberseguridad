@@ -21,7 +21,7 @@ sudo    =
 cambio  =
 abrio   =
 falso   =
-# Del registro SYSCALL del cambio
+# Del registro SYSCALL del cambio. Solo el valor: 7, no ses=7
 sesion  =
 auid    =
 uid     =

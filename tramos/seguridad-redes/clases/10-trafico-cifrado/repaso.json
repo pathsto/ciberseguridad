@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un registro resume una conexión en dos renglones. De `tornos` a un servidor: 900 paquetes y 1.250.000 bytes de IP. Del servidor a `tornos`: 450 paquetes y 23.400 bytes. Cada paquete lleva 52 bytes de cabeceras. ¿Qué dicen esos números?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los datos fueron del servidor a `tornos`, que los estaba pidiendo",
+        "Que la vuelta fueron solo cabeceras: los datos salieron de `tornos`",
+        "Que se perdió la mitad de la vuelta, porque hay la mitad de paquetes"
+      ],
+      "correcta": 1,
+      "explicacion": "450 × 52 da justo 23.400: la vuelta no llevó datos, solo avisos de que llegaba lo mandado. Es la cuenta de la clase 8, sobre flujos. La primera opción lee el sentido al revés. La tercera espera la misma cantidad de paquetes en los dos sentidos, y no hace falta: quien recibe suele confirmar varios paquetes juntos. Hoy vas a usar tamaños así y a cuidarte de lo que no dicen."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un wifi compartido, alguien abre dos páginas del mismo sitio con `https://`: `/horarios` y después `/reclamos`. Otra persona copia los paquetes. ¿Qué puede notar entre las dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "La hora y el tamaño de cada una, sin leer cuál es",
+        "Las dos rutas, porque viajan antes de que se cifre",
+        "Nada: lo cifrado se ve igual, sea la página que sea"
+      ],
+      "correcta": 0,
+      "explicacion": "La hora y, más o menos, el tamaño. Como en la clase 13 de Redes de datos, la ruta va adentro de lo cifrado. La segunda opción confunde la ruta con el nombre del sitio, que sí puede verse antes de cifrar. La tercera se pasa para el otro lado: el tamaño y los tiempos siguen ahí, y si un sitio tiene pocas páginas pueden alcanzar para adivinar. Adivinar tampoco es probar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El servidor de nombres de una biblioteca anotó que `sala-2` preguntó por `cursos.example` y que le contestó `192.0.2.140`. ¿Qué prueba ese renglón sobre `sala-2`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se conectó a `192.0.2.140` después de preguntar",
+        "Que alguien en `sala-2` abrió la página de los cursos",
+        "Que le preguntó a ese servidor qué dirección usar"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo la pregunta. El DNS, que viste en la clase 11 de Redes de datos, traduce nombres; usarlos es otro paso. Un navegador puede preguntar por adelantado los nombres de los enlaces de una página, sin que nadie los toque. Para la primera opción falta un flujo hacia esa dirección. La segunda agrega, además, una persona y una página."
+    }
+  ]
+}

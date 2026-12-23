@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un laboratorio de fósiles y la tienda de un museo aceptan mensajes firmados por el mismo servicio. Al laboratorio le llega uno auténtico y vigente, que dice estar hecho para la tienda. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo acepta: la firma es del servicio que conoce",
+        "Lo rechaza: se hizo para otro",
+        "Lo acepta, porque todavía no venció"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo rechaza. Un mensaje firmado de este tipo, un token, dice para quién se hizo. Si el laboratorio aceptara los de la tienda, quien maneje la tienda podría presentar ahí todo lo que recibe. El error más probable es el primero: que sea auténtico no quiere decir que sea para vos. Hoy ese destinatario va a decidir ante quién sirve un permiso."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa manda cada noche un resumen de ventas. Usa una cuenta que puede leer, cambiar y borrar ventas. ¿Qué cambio reduce más lo que se puede romper si el programa falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la cuenta tenga una contraseña más larga",
+        "Que el resumen salga una vez por semana",
+        "Que la cuenta pueda solo leer ventas"
+      ],
+      "correcta": 2,
+      "explicacion": "Que pueda solo leer. Es el privilegio mínimo de la clase 14 de Introducción a la seguridad: un programa que falla puede hacer todo lo que su cuenta permite, no lo que su tarea necesitaba. La contraseña más larga frena a otro, no a este programa. Correrlo menos veces no cambia el permiso. Hoy el programa va a elegir sus propios pasos, y eso importa más."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Rita entra en el sistema de una hemeroteca con su contraseña y un código. Después intenta borrar un diario digitalizado, y el sistema no la deja. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El sistema sabe quién es, y ella no tiene permiso para eso",
+        "El sistema falló: si la reconoció, tenía que dejarla",
+        "El segundo factor no alcanzó para saber que era Rita"
+      ],
+      "correcta": 0,
+      "explicacion": "Sabe quién es, y no tiene permiso para borrar. Son dos preguntas: quién sos y qué podés hacer. La viste en la clase 5 de Introducción a la seguridad. El error más probable es el segundo, que las junta en una. Hoy se separan todavía más: un agente va a tener su propia identidad siempre, y un permiso solo mientras dure una tarea."
+    }
+  ]
+}

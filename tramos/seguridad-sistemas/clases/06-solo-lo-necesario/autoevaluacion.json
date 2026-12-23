@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un observatorio desactivan el servicio `imagenes-viejas` con `disable --now`. Comprueban que no corre y que está deshabilitado. A la mañana siguiente, el registro muestra que corrió a las 3 de la madrugada y terminó. El equipo no se reinició. ¿Qué explica todo eso junto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un temporizador lo arranca a esa hora",
+        "`disable` no tuvo efecto, y por eso volvió",
+        "systemd vuelve a habilitar cada noche lo que se desactiva a mano"
+      ],
+      "correcta": 0,
+      "explicacion": "Un temporizador. `disable` saca al servicio del arranque del equipo, y no impide que otra unidad lo pida. `systemctl list-timers` muestra cuáles hay y a qué hora: hay que desactivar ese. La segunda opción contradice lo que comprobaron, porque `is-enabled` decía `disabled`. La tercera no ocurre. Comprobar que no corre en este momento no alcanza para saber quién lo puede arrancar después."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un servicio de un laboratorio de fotos deja cada tarde un archivo en `/tmp`, y otro programa lo recoge. Le agregan `PrivateTmp=yes`. El servicio sigue contestando y no muestra errores, pero el otro programa ya no encuentra nada. ¿Qué cambio arregla la entrega sin que el servicio vuelva a ver el `/tmp` de todos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar `PrivateTmp=yes`, porque el servicio usa `/tmp`",
+        "Agregar `ReadWritePaths=/tmp`, para que pueda escribir",
+        "Entregarlo en una carpeta propia para eso, que los dos puedan abrir"
+      ],
+      "correcta": 2,
+      "explicacion": "Una carpeta para la entrega. El servicio escribe bien, pero en su propio `/tmp`, que el otro programa no ve. Sacar la directiva arregla la entrega y deja todo como antes, que es lo que se quería evitar. La segunda opción resuelve algo que no falla: escribir, ya puede. Este error no aparece en el servicio que cambiaste, sino en el que depende de él. Por eso la lista de lo que necesita incluye quién recoge lo que deja."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una escuela de música, alguien agrega `User=partituras` a la unidad y guarda el archivo. `systemctl cat` muestra la línea nueva. `ps` muestra que el proceso sigue corriendo como root. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "`User=` no sirve si el servicio ya se instaló como root",
+        "La línea está escrita y el proceso es el de antes",
+        "`ps` muestra quién arrancó el servicio, no con qué cuenta corre"
+      ],
+      "correcta": 1,
+      "explicacion": "Está escrita y no cargada, como los archivos de nginx en El servidor Linux de base. `systemctl cat` lee el disco. Falta `sudo systemctl daemon-reload`, para que systemd lea la unidad, y `sudo systemctl restart`, para que haya un proceso nuevo. La primera opción inventa una regla. La tercera se equivoca con `ps`: su columna es la cuenta del proceso, y es justamente la prueba que hacía falta mirar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Dos servicios de un club corren con la cuenta `nobody`. Uno guarda las claves de los casilleros en un archivo con permisos `-rw-------`, a nombre de `nobody`. El otro publica el menú del bufet. ¿Quién puede leer las claves, además de root?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo el primero: los permisos dejan pasar nada más que al dueño",
+        "Nadie: `nobody` es una cuenta sin permisos",
+        "Los dos servicios"
+      ],
+      "correcta": 2,
+      "explicacion": "Los dos. El permiso es solo para el dueño, y el dueño es la cuenta que comparten. La primera opción lee bien los permisos y toma «el dueño» por «el programa que lo escribió». La segunda se deja llevar por el nombre: `nobody` es una cuenta como otra, y tiene lo que se le dé. Con una cuenta por servicio, los mismos permisos sí separan. Es lo que pide R35."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un cuartel de bomberos voluntarios, un servicio propio lee `/srv/cuartel/guardias`, escribe un parte diario en `/srv/cuartel/partes` y atiende en el puerto 8090. Hoy corre como root. En `/srv/cuartel/medico` hay fichas de salud que, por error, puede leer cualquier cuenta. Escribí qué necesita el servicio, qué líneas pondrías en `[Service]` y para qué sirve cada una, y con qué pruebas mostrarías los dos lados. ¿Qué parte del problema no resuelve la unidad?",
+      "respuesta_modelo": "Necesita leer `guardias`, escribir en `partes` y el puerto 8090. Líneas: `User=cuartel`, una cuenta creada solo para él; `CapabilityBoundingSet=` vacío, porque 8090 no pide ninguna capability; `NoNewPrivileges=yes`; `ProtectSystem=strict` con `ReadWritePaths=/srv/cuartel/partes`, y esa carpeta tiene que dejar escribir a la cuenta `cuartel`; `PrivateTmp=yes`; `InaccessiblePaths=/srv/cuartel/medico`, sin guion. Un lado: contesta en el 8090 y aparece el parte del día. El otro, con una sonda en la misma unidad: no escribe en `guardias` ni en otra carpeta, no lee `medico` y no llega a root con un programa setuid. También miro la cuenta con `ps`. Lo que la unidad no resuelve: las fichas siguen abiertas para todas las demás cuentas del equipo, y hay que corregir esos permisos. Tampoco impide que el servicio muestre lo que sí puede leer.",
+      "explicacion": "Hay tres decisiones que cambian respecto de `turnos`. El puerto es alto, así que copiar `AmbientCapabilities=` da un permiso que nadie necesita. La carpeta donde escribe no está en `/var/lib`, así que `StateDirectory=` no sirve y va `ReadWritePaths=`, que quita el solo lectura y no cambia de dueño nada. Y las fichas de salud se tapan nombrándolas: el solo lectura las deja a la vista. El olvido más común es la última pregunta: tapar la carpeta para un servicio no la cierra para los demás. Vale otra lista de líneas si cada una tiene su motivo y su prueba."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una unidad tiene `User=mapas`, `ProtectSystem=strict` y ninguna línea más de protección. En `/srv/mapas/borradores`, que es de la cuenta `mapas`, la sonda contesta «no: Read-only file system». El servicio tiene que guardar ahí. ¿Cuál es el cambio más chico que lo resuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "`sudo chmod 777 /srv/mapas/borradores`",
+        "`ReadWritePaths=/srv/mapas/borradores`",
+        "`ProtectSystem=no`"
+      ],
+      "correcta": 1,
+      "explicacion": "Exceptuar esa carpeta. El mensaje dice quién frenó: el solo lectura, no los permisos. `chmod 777` abre la carpeta a todas las cuentas y no arregla nada, porque lo que la frena es otra cosa. `ProtectSystem=no` lo resuelve y devuelve también la escritura en todas las demás. Leer el mensaje completo ahorra los dos errores: con `Permission denied` habría que mirar el dueño y los permisos."
+    }
+  ]
+}

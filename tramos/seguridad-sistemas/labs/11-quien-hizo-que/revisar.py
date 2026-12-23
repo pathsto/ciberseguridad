@@ -11,7 +11,7 @@ from pathlib import Path
 PLANILLA = "/srv/fundicion/aleaciones.txt"
 CUENTA = "maia"
 CITAS = ("fallido", "ingreso", "sudo", "cambio", "abrio", "falso")
-DATOS = ("sesion", "auid", "uid")
+DATOS = {"sesion": "ses=", "auid": "auid=", "uid": "uid="}  # y cómo se llaman en el registro
 MARGEN = 0.05  # segundos: abrir el archivo y escribirlo no pasan en el mismo instante
 PISTAS = {
     "fallido": "buscá en el journal los mensajes de sshd-session, o en audit los de tipo USER_LOGIN.",
@@ -111,10 +111,11 @@ def leer_linea(ruta):
             continue
         nombre, igual, valor = linea.partition("=")
         nombre = nombre.strip().lower().replace("ó", "o")
-        if not igual or nombre not in CITAS + DATOS:
+        if not igual or nombre not in (*CITAS, *DATOS):
             raros.append(linea)
         elif valor.strip():
-            dadas[nombre] = valor.strip().lower()
+            # Vale también copiado del registro, con su propio nombre: ses=1
+            dadas[nombre] = valor.strip().lower().removeprefix(DATOS.get(nombre, "")).strip()
     return dadas, raros
 
 
@@ -182,7 +183,7 @@ def main():
         print("Mirá «Si algo falla» en el README: puede faltar un paso, o la regla no estaba puesta.")
         return 1
     dice, horas = revisar(registros, dadas)
-    for nombre in CITAS + DATOS:
+    for nombre in (*CITAS, *DATOS):
         print(f"{nombre:8} {'bien' if not dice[nombre] else 'revisar: ' + dice[nombre]}")
     if raros or any(dice.values()):
         return 1

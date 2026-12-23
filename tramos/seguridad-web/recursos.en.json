@@ -1,0 +1,237 @@
+{
+  "original": "1f1ac5ac8f86",
+  "recursos": {
+    "amenazas-owasp": {
+      "titulo": "Threat Modeling Cheat Sheet",
+      "por_que": "Class 1. Read: “System Modeling”, “Threat Identification” and “Response and Mitigations”. It gives the order of work: draw, look for what can go wrong, decide and review."
+    },
+    "asvs-owasp": {
+      "titulo": "OWASP Application Security Verification Standard (ASVS) 5.0",
+      "por_que": "Classes 1, 3 to 5, 7 to 9 and 11 to 16. Read: V8.1 to V8.3, and parts of V1.2, V3.4, V3.5, V5.2 to V5.4, V6.3, V6.4, V7.2 to V7.4, V13.2 to V13.4, V15.1 to V15.3 and V16.2 to V16.5. It is a numbered list of requirements that can be checked; use it to compare with your own list, not to copy it whole."
+    },
+    "validacion-owasp": {
+      "titulo": "Input Validation Cheat Sheet",
+      "por_que": "Classes 2 and 5. Read: “Input Validation Strategies” and the advice on allowlists and free text. It separates the form of a value from its meaning, and makes clear that validation is not the main defence against XSS or injection."
+    },
+    "validacion-owasp-es": {
+      "titulo": "Validate all Inputs (OWASP Developer Guide, in Spanish)",
+      "por_que": "Class 2. Read in full. A short checklist of what to check on the server. This card opens the Spanish edition."
+    },
+    "flask-pruebas": {
+      "titulo": "Testing Flask Applications",
+      "por_que": "Classes 2 to 4, 6 to 11, 13, 15 and 16. Read: “Sending Requests with the Test Client”, “Form Data” and “Accessing and Modifying the Session”. It shows how to send requests to the application without opening a port. Its examples use pytest; the practices use unittest. Link only."
+    },
+    "idor-owasp": {
+      "titulo": "Insecure Direct Object Reference Prevention Cheat Sheet",
+      "por_que": "Class 3. Read: “Identifier complexity”, “Verifying access controls” and “Mitigation”. It shows the query limited by account and explains why an identifier that is hard to guess does not replace the permission."
+    },
+    "acceso-top10": {
+      "titulo": "A01:2025 Broken Access Control",
+      "por_que": "Classes 3 and 4. Read: “Description” and “How to prevent”. It gathers the commonest forms of this flaw, so you can check whether your own table missed one."
+    },
+    "autorizacion-owasp": {
+      "titulo": "Authorization Cheat Sheet",
+      "por_que": "Classes 3, 4 and 16. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It gives the principles behind the permission matrix and its tests."
+    },
+    "autorizacion-owasp-es": {
+      "titulo": "Enforce Access Controls (OWASP Developer Guide, in Spanish)",
+      "por_que": "Classes 3 and 4. Read in full. A checklist: deny by default, check every request and use a single component to decide. This card opens the Spanish edition."
+    },
+    "asignacion-owasp": {
+      "titulo": "Mass Assignment Cheat Sheet",
+      "por_que": "Class 4. Read: “Definition”, “Example” and “Solutions”. It shows what happens when every incoming field is saved and how an allowlist of fields prevents it."
+    },
+    "agente-owasp": {
+      "titulo": "AI Agent Security Cheat Sheet",
+      "por_que": "Classes 3, 5, 12 and 15. Read: §§1, 2 and 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
+    },
+    "subtest-python": {
+      "titulo": "unittest: Distinguishing test iterations using subtests",
+      "por_que": "Classes 4 and 16. Read: that section. With subTest, one failing row does not hide the others. Link only."
+    },
+    "inyeccion-owasp": {
+      "titulo": "Injection Prevention Cheat Sheet",
+      "por_que": "Class 5. Read: “Injection Prevention Rules” and the part on SQL. It joins the different cases into a single cause: data and commands mixed together."
+    },
+    "comandos-owasp": {
+      "titulo": "OS Command Injection Defense Cheat Sheet",
+      "por_que": "Class 5. Read: “Argument Injection” and the defence options. It explains why avoiding the shell is not enough if a value can be read as an option of the program."
+    },
+    "subprocess-python-es": {
+      "titulo": "subprocess: Security Considerations (Spanish edition)",
+      "por_que": "Class 5. Read: that section. It says what changes with shell=True and which exception applies on Windows. This card opens the Spanish edition, where part of the text is still in English. Link only."
+    },
+    "subprocess-python-en": {
+      "titulo": "subprocess: Security Considerations",
+      "por_que": "Class 5. Read: that section. It says what changes with shell=True and which exception applies on Windows. Link only."
+    },
+    "xss-owasp": {
+      "titulo": "Cross Site Scripting Prevention Cheat Sheet",
+      "por_que": "Class 6. Read: “Output Encoding”, the output contexts and “Safe Sinks”. It matches each place in the page with its safe output."
+    },
+    "salida-owasp-es": {
+      "titulo": "Encode and Escape Data (OWASP Developer Guide, in Spanish)",
+      "por_que": "Classes 5 and 6. Read in full. A checklist on adapting each output to the place that receives it. This card opens the Spanish edition."
+    },
+    "flask-seguridad": {
+      "titulo": "Security Considerations (Flask)",
+      "por_que": "Classes 6, 7, 9 and 10. Read: “Cross-Site Scripting (XSS)”, “Cross-Site Request Forgery (CSRF)” and “Security Headers”. It says what Jinja escapes by itself and which cases are left to whoever writes the code. Link only."
+    },
+    "jinja-plantillas": {
+      "titulo": "Template Designer Documentation (Jinja)",
+      "por_que": "Class 6. Read: “HTML Escaping” and the tojson filter. It explains how to pass a value to JavaScript from a template. Link only."
+    },
+    "salida-modelos-owasp": {
+      "titulo": "LLM10:2026 Improper Output Handling",
+      "por_que": "Classes 5 and 6. Read in full. It treats what a model writes as someone else’s text before passing it to a page, a query or a program."
+    },
+    "csp-owasp": {
+      "titulo": "Content Security Policy Cheat Sheet",
+      "por_que": "Class 7. Read: “Defense in Depth”, “Policy Delivery” and “Strict CSP”. It shows a policy with a nonce and the report-only mode."
+    },
+    "csp-mdn": {
+      "titulo": "Content Security Policy (CSP)",
+      "por_que": "Class 7. Read: the parts on nonces, inline scripts, protection against framing and testing a policy. It expands on how the browser applies the policy."
+    },
+    "cabeceras-owasp": {
+      "titulo": "HTTP Security Response Headers Cheat Sheet",
+      "por_que": "Classes 7 and 11. Read: “X-Content-Type-Options”, “Referrer-Policy” and “Strict-Transport-Security”. It says what each header limits and what care to take when turning it on."
+    },
+    "nosniff-mdn": {
+      "titulo": "X-Content-Type-Options header",
+      "por_que": "Classes 7 and 11. Read in full. It explains what the browser does with the declared type when it receives nosniff."
+    },
+    "ingreso-owasp": {
+      "titulo": "Authentication Cheat Sheet",
+      "por_que": "Class 8. Read: “Authentication and Error Messages” and “Login Throttling”. It compares responses that reveal whether an account exists, and ways to limit attempts."
+    },
+    "ingreso-owasp-es": {
+      "titulo": "Implement Digital Identity (OWASP Developer Guide, in Spanish)",
+      "por_que": "Classes 8 and 9. Read in full. A checklist on sign-in, passwords and sessions. This card opens the Spanish edition."
+    },
+    "recuperacion-owasp": {
+      "titulo": "Forgot Password Cheat Sheet",
+      "por_que": "Class 8. Read: “Forgot Password Request”, “URL Tokens” and the notes on the Host header. It gives the conditions a recovery link has to meet."
+    },
+    "intentos-nist": {
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "por_que": "Class 8. Read: §3.2.2. It sets a maximum of consecutive failed attempts and suggests increasing waits. Link only."
+    },
+    "sesiones-owasp": {
+      "titulo": "Session Management Cheat Sheet",
+      "por_que": "Class 9. Read: “Renew the Session ID After Any Privilege Level Change”, “Session Expiration” and the cookie attributes. It explains when to change the identifier and why the cut-off happens on the server."
+    },
+    "flask-sesiones": {
+      "titulo": "Quickstart: Sessions (Flask)",
+      "por_que": "Class 9. Read: that section. It warns that Flask’s session cookie is signed, but its content can be read. Link only."
+    },
+    "cookies-mdn": {
+      "titulo": "Set-Cookie header",
+      "por_que": "Classes 9 and 10. Read: the HttpOnly, Secure and SameSite attributes, and the name prefixes. It describes what each one asks of the browser."
+    },
+    "csrf-mdn": {
+      "titulo": "Cross-site request forgery (CSRF)",
+      "por_que": "Class 10. Read in full, above all “Fetch metadata” and “Defense in depth: SameSite cookies”. It explains each defence and what SameSite leaves uncovered."
+    },
+    "csrf-owasp": {
+      "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "por_que": "Class 10. Read: “Synchronizer Token Pattern” and the origin check. It gives the conditions for the token and warns that XSS can get round it."
+    },
+    "fetch-site-mdn": {
+      "titulo": "Sec-Fetch-Site header",
+      "por_que": "Class 10. Read in full. It defines the values same-origin, same-site, cross-site and none."
+    },
+    "sitio-mdn": {
+      "titulo": "Site (MDN glossary)",
+      "por_que": "Class 10. Read in full. It helps tell a site from an origin: the port counts for the origin, not for the site."
+    },
+    "sitio-whatwg": {
+      "titulo": "HTML Standard, “Sites”",
+      "por_que": "Class 10. Read: §7.1.1.1. It is the definition browsers use to decide whether two addresses belong to the same site. Optional reading."
+    },
+    "archivos-owasp": {
+      "titulo": "File Upload Cheat Sheet",
+      "por_que": "Class 11. Read: “File Upload Protection” and its parts on extension, type, signature, name, location and limits. It makes clear that no single check is enough."
+    },
+    "rutas-owasp": {
+      "titulo": "Path Traversal Prevention Cheat Sheet",
+      "por_que": "Class 11. Read: “Validate the Resolved Path”. It shows how to check that the final path is still inside the intended folder."
+    },
+    "flask-archivos": {
+      "titulo": "Uploading Files (Flask)",
+      "por_que": "Class 11. Read in full. It shows how to limit the size and receive the file in Flask. Link only."
+    },
+    "ssrf-owasp": {
+      "titulo": "Server-Side Request Forgery Prevention Cheat Sheet",
+      "por_que": "Class 12. Read: “Case 1” and “Case 2”, both the application and the network parts. It separates the case where the destinations are known from the case where they are not."
+    },
+    "ssrf-mdn": {
+      "titulo": "Server-side request forgery (SSRF)",
+      "por_que": "Class 12. Read in full. A short explanation of the flaw and its defences, and a good place to start."
+    },
+    "ipaddress-python": {
+      "titulo": "ipaddress: IPv4/IPv6 manipulation library",
+      "por_que": "Class 12. Read: is_global, is_private and is_multicast. A multicast address can return true for is_global, so it is checked separately. Link only."
+    },
+    "url-python": {
+      "titulo": "urllib.parse: URL parsing security",
+      "por_que": "Class 12. Read: that section. It warns that splitting an address into parts is not the same as validating it. Link only."
+    },
+    "secretos-owasp": {
+      "titulo": "Secrets Management Cheat Sheet",
+      "por_que": "Class 13. Read: §§8.1 and 9.2. It compares ways to detect a key and sets out the response once it has leaked."
+    },
+    "historial-github-es": {
+      "titulo": "Removing sensitive data from a repository (Spanish edition)",
+      "por_que": "Class 13. Read: the section on sensitive data exposure, about what remains in clones, forks and cached views. It explains why you start by revoking the key. This card opens the Spanish edition."
+    },
+    "historial-github-en": {
+      "titulo": "Removing sensitive data from a repository",
+      "por_que": "Class 13. Read: “About sensitive data exposure”. It explains what remains in clones, forks and cached views, and why you start by revoking the key."
+    },
+    "git-log": {
+      "titulo": "git-log: the -S option",
+      "por_que": "Class 13. Read: the -S option. It finds the commits that added or removed a piece of text. Link only."
+    },
+    "pip-hashes": {
+      "titulo": "Secure installs (pip)",
+      "por_que": "Class 14. Read: “Hash-checking Mode”. It explains why pinning a name and a version does not pin the content."
+    },
+    "dependencias-owasp": {
+      "titulo": "Vulnerable Dependency Management Cheat Sheet",
+      "por_que": "Class 14. Read: “Prioritizing which issues to handle first” and the cases with and without a fixed version. It helps you decide the order."
+    },
+    "suministro-top10": {
+      "titulo": "A03:2025 Software Supply Chain Failures",
+      "por_que": "Class 14. Read: “Description” and “How to prevent”. It widens the view: indirect dependencies and working tools count too."
+    },
+    "pip-audit": {
+      "titulo": "pip-audit",
+      "por_que": "Class 14. Read: the README. It looks up known advisories for the installed versions; it needs a connection and is optional."
+    },
+    "errores-top10": {
+      "titulo": "A10:2025 Mishandling of Exceptional Conditions",
+      "por_que": "Class 15. Read: “Description”, “How to prevent” and the examples. It explains why a failed operation is denied and undone as a whole."
+    },
+    "errores-owasp-es": {
+      "titulo": "Handle all Errors and Exceptions (OWASP Developer Guide, in Spanish)",
+      "por_que": "Class 15. Read in full. A short checklist on errors that neither grant permission nor show internal data. This card opens the Spanish edition."
+    },
+    "registros-owasp": {
+      "titulo": "Logging Cheat Sheet",
+      "por_que": "Class 15. Read: “Which events to log”, “Event attributes”, “Data to exclude” and the part on log injection. It says what to record and what to leave out."
+    },
+    "registros-owasp-es": {
+      "titulo": "Implement Security Logging and Monitoring (OWASP Developer Guide, in Spanish)",
+      "por_que": "Class 15. Read in full. A checklist on what to log and how to protect the log. This card opens the Spanish edition."
+    },
+    "pruebas-permisos-owasp": {
+      "titulo": "Authorization Testing Automation Cheat Sheet",
+      "por_que": "Class 16. Read: “Preparing to automate the authorization matrix”. It shows the matrix written as data that the tests then read."
+    },
+    "ast-python": {
+      "titulo": "ast: Abstract Syntax Trees",
+      "por_que": "Class 16. Read: NodeVisitor. It is the tool the practice’s searcher uses to walk through the code. Link only."
+    }
+  }
+}

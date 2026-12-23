@@ -1,5 +1,5 @@
 {
-  "original": "14ddc9878991",
+  "original": "1ddd2793e329",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -39,11 +39,11 @@
     },
     "python-secrets-es": {
       "titulo": "secrets: Genera números aleatorios seguros para trabajar con secretos",
-      "por_que": "Class 2. Read: the introduction, “Random numbers” and “Generating tokens”. This is the Spanish edition, with some paragraphs in English. It says when to use secrets instead of random. Link only."
+      "por_que": "Classes 2, 4 and 7. Read: the introduction, “Random numbers” and “Generating tokens”. This is the Spanish edition, with some paragraphs in English. It says when to use secrets instead of random. Link only."
     },
     "python-secrets-en": {
       "titulo": "secrets: Generate secure random numbers for managing secrets",
-      "por_que": "Class 2. Read: the introduction, “Random numbers” and “Generating tokens”. It says when to use secrets instead of random. Link only."
+      "por_que": "Classes 2, 4 and 7. Read: the introduction, “Random numbers” and “Generating tokens”. It says when to use secrets instead of random. Link only."
     },
     "python-random-es": {
       "titulo": "random: Generate pseudo-random numbers (Spanish edition)",
@@ -63,7 +63,7 @@
     },
     "recuperacion-nist": {
       "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
-      "por_que": "Class 2. Read: the start of §3.2.2 (cap on failures), the verifiers in §3.1.3.2, §3.2.12, §§4.2 to 4.2.1.2 (recovering an account) and “entropy” in the glossary. It asks for at least six digits, a cap on failures and an expiry. It binds United States federal agencies; for everyone else it is a reference. Link only."
+      "por_que": "Classes 2 and 7. Read, for class 2: the start of §3.2.2 (cap on failures), the verifiers in §3.1.3.2, §3.2.12, §§4.2 to 4.2.1.2 (recovering an account) and “entropy” in the glossary. It asks for at least six digits, a cap on failures and an expiry. For class 7: §3.1.1.2 and, in appendix A, the part on length. It asks for each password to be stored with a salt, a function with a cost and the data needed to raise it later, and explains why nobody limits the attempts against a copy. It binds United States federal agencies; for everyone else it is a reference. Link only."
     },
     "recuperacion-owasp": {
       "titulo": "Forgot Password Cheat Sheet",
@@ -91,11 +91,11 @@
     },
     "python-hmac-es": {
       "titulo": "hmac: Hash con clave para autenticación de mensajes",
-      "por_que": "Class 4. Read in full. This is the Spanish edition. It covers hmac.new, hmac.digest and why to compare with compare_digest. Link only."
+      "por_que": "Classes 1, 4, 7 and 11. Read in full. This is the Spanish edition. It covers hmac.new, hmac.digest and why to compare with compare_digest. Link only."
     },
     "python-hmac-en": {
       "titulo": "hmac: Keyed-Hashing for Message Authentication",
-      "por_que": "Class 4. Read: from the start to the warning on digest(); the Spanish edition was read in full. It covers hmac.new, hmac.digest and why to compare with compare_digest. Link only."
+      "por_que": "Classes 1, 4, 7 and 11. Read: from the start to the warning on digest(); the Spanish edition was read in full. It covers hmac.new, hmac.digest and why to compare with compare_digest. Link only."
     },
     "hmac-rfc": {
       "titulo": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
@@ -107,11 +107,11 @@
     },
     "webhooks-owasp": {
       "titulo": "Webhook Security Cheat Sheet",
-      "por_que": "Class 4. Read: from the introduction to “Idempotency and Duplicate Events”. It covers verifying the bytes exactly as they arrived, comparing in constant time and rejecting repeats. It calls the HMAC result a “signature”: the class has to make clear that it is a MAC."
+      "por_que": "Classes 1 and 4. Read: from the introduction to “Idempotency and Duplicate Events”. It covers verifying the bytes exactly as they arrived, comparing in constant time and rejecting repeats. It calls the HMAC result a “signature”: the class has to make clear that it is a MAC."
     },
     "aead-rfc": {
       "titulo": "RFC 5116: An Interface and Algorithms for Authenticated Encryption",
-      "por_que": "Classes 5 and 6. Read: §2.1, almost in full, the start of §2.2, and §§3.1 and 5.1.1. It separates the data that is encrypted from the data that is only authenticated, and says how to share out nonces among several machines and what is lost in GCM when they repeat. Link only."
+      "por_que": "Classes 1, 5, 6 and 16. Read: §2.1, almost in full, the start of §2.2, and §§3.1 and 5.1.1. It separates the data that is encrypted from the data that is only authenticated, and says how to share out nonces among several machines and what is lost in GCM when they repeat. Link only."
     },
     "gcm-nist": {
       "titulo": "SP 800-38D: Recommendation for Block Cipher Modes of Operation: Galois/Counter Mode (GCM) and GMAC",
@@ -129,10 +129,6 @@
       "titulo": "Password Storage Cheat Sheet",
       "por_que": "Classes 7, 8 and 15. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: the ones in the classes were checked on 23 December 2026. Class 8 uses the Argon2id minimums."
     },
-    "contrasenas-nist": {
-      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
-      "por_que": "Class 7. Read: §3.1.1.2 and, in appendix A, the part on length. It asks for each password to be stored with a salt, a function with a cost and the data needed to raise it later, and explains why nobody limits the attempts against a copy."
-    },
     "argon2-rfc": {
       "titulo": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
       "por_que": "Class 7. Read: §4. It gives an order for choosing memory, passes and time. Its values are higher than the OWASP minimums: a good case for deciding according to the machine. Link only."
@@ -143,11 +139,11 @@
     },
     "python-hashlib-es": {
       "titulo": "hashlib: Secure hashes and message digests (Spanish edition)",
-      "por_que": "Classes 3 and 7. Partly read: the table of contents and the scrypt function, which lets you do class 7 without installing anything. This is the Spanish edition, which sometimes translates hash as “cifrado” (encryption), a different thing. With the OWASP values, scrypt needs maxmem=256*1024*1024; without it, it fails because of the memory limit. The /usr/bin/python3 in macOS does not include this function. Link only."
+      "por_que": "Classes 1, 3 and 7. Partly read: the table of contents and the scrypt function, which lets you do class 7 without installing anything. This is the Spanish edition, which sometimes translates hash as “cifrado” (encryption), a different thing. With the OWASP values, scrypt needs maxmem=256*1024*1024; without it, it fails because of the memory limit. The /usr/bin/python3 in macOS does not include this function. Link only."
     },
     "python-hashlib-en": {
       "titulo": "hashlib: Secure hashes and message digests",
-      "por_que": "Classes 3 and 7. The same page in English, without that translation problem. Partly read: the note on collisions and scrypt. With the OWASP values, scrypt needs maxmem=256*1024*1024; without it, it fails because of the memory limit. The /usr/bin/python3 in macOS does not include this function. Link only."
+      "por_que": "Classes 1, 3 and 7. The same page in English, without that translation problem. Partly read: the note on collisions and scrypt. With the OWASP values, scrypt needs maxmem=256*1024*1024; without it, it fails because of the memory limit. The /usr/bin/python3 in macOS does not include this function. Link only."
     },
     "hkdf-rfc": {
       "titulo": "RFC 5869: HMAC-based Extract-and-Expand Key Derivation Function (HKDF)",
@@ -155,7 +151,7 @@
     },
     "claves-nist": {
       "titulo": "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
-      "por_que": "Classes 8, 10, 13 and 15. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it). For class 8, also: §8.2.4 (deriving keys) and table 4 (128 bits as an acceptable strength). For class 10: appendix B.3.8.1 (backing up a private key that opens something stored). For class 13, also: §§5.3 to 5.3.3, §5.3.5 and §5.3.6, item 7 (what shortens a key's period and how long one that wraps others can last), and all of §5.5, with its recovery plan."
+      "por_que": "Classes 8, 10, 13, 15 and 16. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it). For class 8, also: §8.2.4 (deriving keys) and table 4 (128 bits as an acceptable strength). For class 10: appendix B.3.8.1 (backing up a private key that opens something stored). For class 13, also: §§5.3 to 5.3.3, §5.3.5 and §5.3.6, item 7 (what shortens a key's period and how long one that wraps others can last), and all of §5.5, with its recovery plan."
     },
     "dh-wiki-es": {
       "titulo": "Diffie–Hellman key exchange (Spanish edition)",
@@ -187,11 +183,11 @@
     },
     "hpke-rfc": {
       "titulo": "RFC 9180: Hybrid Public Key Encryption",
-      "por_que": "Class 10. Read: §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 and 9.8. It says which modes prove who sent the message, what happens if the recipient's key is exposed, that it does not protect against replays and that it does not hide the length. Link only."
+      "por_que": "Classes 10 and 16. Read: §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 and 9.8. It says which modes prove who sent the message, what happens if the recipient's key is exposed, that it does not protect against replays and that it does not hide the length. Link only."
     },
     "cryptography-hpke": {
       "titulo": "cryptography: HPKE (Hybrid Public Key Encryption)",
-      "por_que": "Class 10. Partly read: the example and the lists of supported keys. It shows encryption with a hybrid ML-KEM-768 and X25519 key and the info field. The hybrid key has no method for exporting it: its two parts are stored with private_bytes_raw() and it is put back together. Link only."
+      "por_que": "Classes 10 and 16. Partly read: the example and the lists of supported keys. It shows encryption with a hybrid ML-KEM-768 and X25519 key and the info field. The hybrid key has no method for exporting it: its two parts are stored with private_bytes_raw() and it is put back together. Link only."
     },
     "cryptography-x25519": {
       "titulo": "cryptography: X25519 key exchange",
@@ -199,7 +195,7 @@
     },
     "cryptography-mldsa": {
       "titulo": "cryptography: ML-DSA signing",
-      "por_que": "Classes 11 and 14. Partly read: “Signing & Verification”, “Context-based Signing & Verification” and the methods of the ML-DSA keys. It shows how to sign, verify and tie a signature to a use. The same behavior was checked with OpenSSL. Link only."
+      "por_que": "Classes 11, 14 and 16. Partly read: “Signing & Verification”, “Context-based Signing & Verification” and the methods of the ML-DSA keys. It shows how to sign, verify and tie a signature to a use. The same behavior was checked with OpenSSL. Link only."
     },
     "mldsa-nist": {
       "titulo": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
@@ -239,7 +235,7 @@
     },
     "claves-owasp": {
       "titulo": "Key Management Cheat Sheet",
-      "por_que": "Classes 8, 10 and 13. Read: “Key Usage” (one key, one use) and from “Storage” to “Zeroization and Destruction”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
+      "por_que": "Classes 8, 10, 13 and 16. Read: “Key Usage” (one key, one use) and from “Storage” to “Zeroization and Destruction”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
     },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",
@@ -247,11 +243,11 @@
     },
     "transicion-nist": {
       "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
-      "por_que": "Classes 10, 12 and 14. Read: the start of §3, that of §4, §3.2, the definitions of “deprecated” and “disallowed”, tables 2 and 4 with their text and the introduction to tables 6 to 8. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
+      "por_que": "Classes 10, 12, 14 and 16. Read: the start of §3, that of §4, §3.2, the definitions of “deprecated” and “disallowed”, tables 2 and 4 with their text and the introduction to tables 6 to 8. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
     },
     "comunicado-nist": {
       "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
-      "por_que": "Classes 12 and 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. On December 23, 2026 there was no new timeline yet."
+      "por_que": "Classes 12, 14 and 16. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. On December 23, 2026 there was no new timeline yet."
     },
     "aviso-nsa": {
       "titulo": "Immediate Actions to Push Toward Post-Quantum (PP-26-4956)",

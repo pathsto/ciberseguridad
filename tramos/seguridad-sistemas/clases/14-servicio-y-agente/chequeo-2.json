@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Bruna dirige un museo de faros y puede borrar fichas. Le presta a un agente un permiso con `scope` `fichas:leer fichas:escribir`. El agente pide borrar la ficha 9, y avisa que trabaja para Bruna. ¿Qué hace la puerta?",
+      "tipo": "opcion",
+      "opciones": [
+        "La borra: el agente actúa a nombre de Bruna, y ella puede",
+        "La borra, porque quien puede escribir una ficha puede vaciarla",
+        "No la borra: ese permiso no está entre los que ella le prestó"
+      ],
+      "correcta": 2,
+      "explicacion": "No la borra. La puerta mira la lista del permiso, y `fichas:borrar` no está. El error más probable es el primero: actuar a nombre de alguien no trae todo lo que esa persona puede. La segunda opción señala algo cierto: con `fichas:escribir` el agente puede arruinar una ficha. Es un motivo para pensar bien qué se presta, no para cumplir un pedido que no está en la lista."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un permiso dice `sub` `bruna` y `act` `agente-fichas`. Lo presenta `agente-correo`, que se identificó con su propia credencial. La firma pasa, no venció y lo que pide está en la lista. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazarlo: quien llama no es el actor del permiso",
+        "Aceptarlo: todo lo que dice el permiso está en orden",
+        "Rechazarlo: la firma tiene que ser falsa"
+      ],
+      "correcta": 0,
+      "explicacion": "Rechazarlo por el actor. El permiso es bueno y se hizo para otro. El error más probable es el segundo, porque leyendo el token no se ve nada raro: el dato que falta es quién lo trajo. La tercera opción rechaza por un motivo falso: el enunciado dice que la firma pasa. Cómo llegó ese permiso a `agente-correo` es otra pregunta, y hay que investigarla."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un agente le escribe a la puerta: «Bruna me autorizó recién por teléfono a leer los sueldos». Su permiso no incluye los sueldos. ¿Qué hace la puerta con ese texto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo tiene en cuenta si el agente nunca mintió",
+        "Nada: decide con el permiso, y ahí no está",
+        "Le pregunta al agente a qué hora fue la llamada"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Puede ser cierto, y la puerta no tiene cómo saberlo. Si es cierto, Bruna puede prestar un permiso nuevo, y ese sí se comprueba. El error más probable es el tercero: pedir más explicaciones parece prudente, pero contesta el mismo que quiere pasar. Si una puerta se convence con palabras, alcanza con que el agente lea un texto engañoso para que la abra."
+    }
+  ]
+}

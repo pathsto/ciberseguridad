@@ -1,0 +1,48 @@
+# Salida de «bash ssh/ensayo.sh», corrido el 23 de diciembre de 2026 en el CI del repositorio, en un contenedor de Debian 13.
+# Un sshd de verdad, como usuario común y todo en una sola máquina. Las claves se generaron ahí y se borraron al terminar.
+# La cuenta se llamaba de otra forma: el script la muestra como «visitas». Los puertos altos cambian en cada corrida.
+OpenSSH_10.0p2 Debian-7+deb13u4, OpenSSL 3.5.10 1 Dec 2026
+
+== authorized_keys, con las direcciones del ensayo (la clave va cortada)
+command="/usr/bin/false" ecdsa-sha2-nistp384 AAAAE2VjZHNh…
+restrict,port-forwarding,permitopen="127.0.30.11:8443",command="/usr/bin/false" ecdsa-sha2-nistp384 AAAAE2VjZHNh…
+
+== la clave de fuelles
+
+$ ssh -N -L 127.0.0.1:18080:127.0.30.13:8080 -p 2222 -i fuelles visitas@127.0.30.20 &
+$ python3 servicios.py pedir 127.0.0.1 18080
+hola, soy piezas
+
+$ ssh -N -L 127.0.0.1:18080:127.0.30.12:8443 -p 2222 -i fuelles visitas@127.0.30.20 &
+$ python3 servicios.py pedir 127.0.0.1 18080
+hola, soy cuentas
+
+$ ss -Htn state established     # mientras sigue abierta; una punta de cada conexión
+de 127.0.50.7:52139 a 127.0.30.20:2222
+de 127.0.0.1:59940 a 127.0.30.12:8443
+(La que sale de 127.0.0.1 la abrió sshd, en puente. Como acá todo es una sola máquina, el sistema le pone esa dirección;
+en el taller saldría de la de puente, 10.61.30.20.)
+
+== la clave de rodillos
+
+$ ssh -N -L 127.0.0.1:18080:127.0.30.11:8443 -p 2222 -i rodillos visitas@127.0.30.20 &
+$ python3 servicios.py pedir 127.0.0.1 18080
+hola, soy dibujos
+
+$ ssh -N -L 127.0.0.1:18080:127.0.30.12:8443 -p 2222 -i rodillos visitas@127.0.30.20 &
+$ python3 servicios.py pedir 127.0.0.1 18080
+la conexión se cerró sin contestar nada
+channel 1: open failed: administratively prohibited: open failed
+
+== lo que anotó puente
+Accepted publickey for visitas from 127.0.50.7 port 34507 ssh2: ECDSA SHA256:Jt4+NF…
+Accepted publickey for visitas from 127.0.50.7 port 52139 ssh2: ECDSA SHA256:Jt4+NF…
+Accepted publickey for visitas from 127.0.50.7 port 54081 ssh2: ECDSA SHA256:T0cT/h…
+Accepted publickey for visitas from 127.0.50.7 port 60437 ssh2: ECDSA SHA256:T0cT/h…
+Received request from 127.0.50.7 port 60437 to connect to host 127.0.30.12 port 8443, but the request was denied.
+
+== lo que permitopen no mira: pedirle a puente que escuche (-R), con la clave de rodillos
+$ ssh -N -R 127.0.0.1:19090:127.0.0.1:18080 -p 2222 -i rodillos visitas@127.0.30.20 &
+puente escucha en 127.0.0.1:19090
+-- con «AllowTcpForwarding local» en sshd_config
+Error: remote port forwarding failed for listen port 19090

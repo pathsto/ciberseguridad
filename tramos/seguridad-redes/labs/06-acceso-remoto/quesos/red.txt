@@ -1,0 +1,13 @@
+# La quesería de montaña de las lecturas y del error plantado. Caso ficticio.
+interfaz servicios 10.34.30.1/24
+interfaz wg0       10.34.99.1/24
+interfaz afuera    203.0.113.34/24          # internet: por acá puede llegar cualquier dirección
+
+equipo recetas  servicios 10.34.30.11
+equipo camaras  servicios 10.34.30.12       # temperatura de las cámaras donde madura el queso
+equipo pedidos  servicios 10.34.30.13
+equipo puente   servicios 10.34.30.20       # el servidor de SSH
+
+peer sabina       SABINA/clave/inventada/para/la/clase//////0= 10.34.99.2
+peer distribuidor DISTRIBUIDOR/clave/inventada/para/la/clase0= 10.34.99.3
+peer refugio      REFUGIO/clave/inventada/para/la/clase/////0= 10.34.99.4

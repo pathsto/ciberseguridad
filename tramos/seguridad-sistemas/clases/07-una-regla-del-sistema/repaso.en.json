@@ -1,0 +1,32 @@
+{
+  "original": "cd102ba6b829",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case, on Linux. `ls -l` shows `-rw------- 1 ofelia ofelia 310 May 9 08:20 recetas.txt`. A program running as root opens that file to read it. What happens?",
+      "opciones": [
+        "It opens it: root can read it even if the permissions do not name it",
+        "It does not open it: only Ofelia has `r`",
+        "It opens it only if Ofelia is logged in"
+      ],
+      "explicacion": "It opens it. Read and write permissions hardly stop root, as in class 9 of Architecture. The second option would be true for any other account. Ofelia’s session changes nothing: the kernel looks at the account of the process that asks and at the file’s permissions. Today you will see a rule that does stop a program run by root."
+    },
+    "rep-2": {
+      "enunciado": "`/opt/coro/avisos.sh` starts with `#!/bin/bash` and has execute permission. Someone runs it with `bash /opt/coro/avisos.sh`. Which file is executed as a program?",
+      "opciones": [
+        "`/opt/coro/avisos.sh`, which then opens `bash`",
+        "`bash`, which opens `avisos.sh` to read it",
+        "Both at once, each in its own process"
+      ],
+      "explicacion": "`bash` is executed, and the script is a file that `bash` reads. That is why in class 9 of Architecture a script without `x` worked with `bash script.sh` and failed with `./script.sh`. The first option describes `./avisos.sh`: there the script itself is asked to be executed. In the last reading section this difference decides whether a rule applies or not."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program puts together a canteen’s menu: it reads the recipes and writes `menu.txt`. It runs with an account that can also read the medical records. It has never opened them. What do you say?",
+      "opciones": [
+        "It is fine: what matters is what the program does",
+        "It is fine as long as someone reviews the access log every month",
+        "It has permission to spare: if the program fails or someone controls it, the records are within its reach"
+      ],
+      "explicacion": "It has permission to spare. Least privilege, from class 14 of Introduction to security, looks at what could be done and not only at what was done. The first option trusts the program to always behave. Reviewing every month may help you find out, but it does not reduce the damage."
+    }
+  }
+}

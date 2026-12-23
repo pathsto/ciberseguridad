@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En tu tabla, la fila «orden repetida» espera un rechazo por **repetida**. Corrés la prueba y da rechazo por **vencida**. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa detecta repetidas, porque la rechazó",
+        "Que todavía no sé, y repito con una orden vigente",
+        "Que el motivo de la tabla estaba mal, y escribo «vencida»"
+      ],
+      "correcta": 1,
+      "explicacion": "Que todavía no se sabe. La orden cambió en dos cosas: era repetida y además venció antes del segundo intento. La frenó la fecha, y un programa que no mira los números daría lo mismo. Hay que repetir la prueba con una orden que siga vigente las dos veces. Cambiar la tabla para que coincida borra la pregunta que esa fila hacía."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un museo de relojes de sol manda a un agente el horario del día, que también está en la puerta. Va firmado, con fecha y destinatario adentro, y el agente comprueba todo. Alguien propone cifrarlo con HPKE. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Conviene: así nadie puede cambiar el horario en el camino",
+        "Conviene: así el agente sabe quién lo mandó",
+        "No hace falta: es público, y no cambia nada más"
+      ],
+      "correcta": 2,
+      "explicacion": "No hace falta. Lo decide la primera pregunta: ¿quién no tiene que leerlo? Nadie. Los cambios y el origen ya los cubre la firma, y HPKE en modo Base no dice quién mandó. Tu respuesta puede nombrar otras dos cosas sin cubrir: que alguien borre el mensaje, que la oficina firme un horario equivocado o que controlen la computadora que firma. Ninguna mejora con el cifrado."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un estudio que diseña jardines firma sus planos. Cambia la clave porque se cumplió el plazo previsto. Nadie sospecha que la hayan copiado. Los planos viejos tienen que poder comprobarse diez años más. ¿Qué hace con la clave **pública** anterior?",
+      "tipo": "opcion",
+      "opciones": [
+        "La guarda aparte y la saca de la lista que autoriza planos",
+        "La deja donde estaba, porque una clave pública no es un secreto",
+        "La borra de todos lados, para que nadie firme con ella"
+      ],
+      "correcta": 0,
+      "explicacion": "La guarda para lo viejo y la saca de lo nuevo. Son dos trabajos distintos. Es cierto que no es un secreto, pero estar en la lista es un permiso, y ese permiso se terminó. Borrarla deja diez años de planos sin comprobar, y no evita nada: con la pública no se firma. Lo que se destruye es la privada."
+    }
+  ]
+}

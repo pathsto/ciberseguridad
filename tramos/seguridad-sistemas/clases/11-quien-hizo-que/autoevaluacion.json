@@ -6,11 +6,11 @@
       "tipo": "opcion",
       "opciones": [
         "Se abrió para escribir, y no se sabe si alguien llegó a cambiar su contenido",
-        "Se cambiaron sus permisos desde una sesión de la cuenta `iris`",
+        "Desde una sesión de la cuenta `iris` se le fijaron permisos, y no se sabe si son distintos de los que tenía",
         "Nada: la regla es para escrituras y `chmod` no escribe"
       ],
       "correcta": 1,
-      "explicacion": "Se cambiaron sus permisos. En `perm=wa`, la `a` es de atributos: permisos, cuenta dueña y otros datos del archivo. Acá no hubo `openat`, así que la duda de la primera opción no corresponde: la llamada que tuvo éxito es la que cambia permisos. El contenido no lo tocó este evento. Falta saber qué permisos quedaron: se miran con `ls -l`, o en los argumentos del evento."
+      "explicacion": "Se le fijaron permisos. En `perm=wa`, la `a` es de atributos: permisos, cuenta dueña y otros datos del archivo. Acá no hubo `openat`, así que la duda de la primera opción no corresponde, y este evento no tocó el contenido. Que la llamada haya funcionado no dice que algo quedó distinto: `chmod` también da `success=yes` si pide los permisos que el archivo ya tenía. Con `ls -l` se ve cómo están ahora; para saber si cambiaron hace falta también cómo estaban antes."
     },
     {
       "id": "final-2",

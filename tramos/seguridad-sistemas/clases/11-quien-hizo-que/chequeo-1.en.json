@@ -1,5 +1,5 @@
 {
-  "original": "ca9d5f4a53f5",
+  "original": "887161a31ee4",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. On a Linux machine, three people each sign in with their own account and all three can use `sudo`. A file owned by root changed at 10:14. Of these facts, recorded by the system at the moment of the change, which brings you closest to who did it?",
@@ -17,7 +17,7 @@
         "Which service did it and who configured it",
         "Which `sudo` session that `python3` ran in"
       ],
-      "explicacion": "Which service did it and who configured it. Process 1 created that `python3`: it wasn’t born from a session, so there was no auid to record. The first option takes a normal fact as if it were a sign of deletion. The third looks for a session that never existed: a `sudo` asked for from a session would have kept its auid and its ses."
+      "explicacion": "Which service did it and who configured it. `auid=unset` and `ses=unset` show that this `python3` wasn’t born from a session, and `ppid=1`, that its parent is systemd: there was no auid to record. The first option takes a normal fact as if it were a sign of deletion. The third looks for a session that never existed: a `sudo` asked for from a session would have kept its auid and its ses."
     },
     "c1-3": {
       "enunciado": "Fictional case. Tomás signs in over SSH with their account and then types `su - renata`, with Renata’s password. From there they delete a watched file. What does the event say?",

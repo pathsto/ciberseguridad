@@ -1,0 +1,179 @@
+{
+  "id": "seguridad-sistemas/14",
+  "titulo": "La identidad de un servicio y la de un agente",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, diccionarios y `return`, como en Resolución de problemas y programación. Los tokens y los agentes están explicados.",
+    "Achicar un permiso a lo que una tarea necesita, como en la clase 14 de Introducción a la seguridad.",
+    "Distinguir mostrar quién sos de tener permiso para algo, como en la clase 5 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Qué se pierde cuando un agente trabaja con la cuenta de una persona.",
+    "Qué corta el vencimiento de un permiso y qué exige una lista de retirados."
+  ],
+  "construir": {
+    "que": "Una puerta en Python entre un agente y unos archivos: acepta o rechaza cada acción según un permiso prestado, corto y con destinatario, y deja un registro con quién lo pidió y quién lo hizo.",
+    "comprobar": "Escribí antes qué va a pasar con cada una de las diez acciones. Después corré `python agente.py prestado` y `python check.py`: las tres que sobran no se cumplen, la última llega vencida y un permiso presentado por otro programa se rechaza. Si solo probás que el agente termina su tarea, una puerta que acepte todo también pasa."
+  },
+  "objetivos": [
+    "Distinguir un servicio que actúa por su cuenta, un agente con permiso prestado y un agente que usa la cuenta de una persona.",
+    "Decidir si se cumple cada acción a partir del destinatario, el actor, los permisos y el vencimiento.",
+    "Escribir la puerta en Python y probar cada motivo de rechazo.",
+    "Comparar dos registros y decir qué demuestra cada uno sobre quién actuó.",
+    "Elegir entre un vencimiento corto y una lista de retirados según cuánto se puede esperar."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "intro-seguridad/14"
+  ],
+  "minutos": 286,
+  "bibliografia": [
+    {
+      "ref": "delegacion-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§1.1 y 4.1 son la primera lectura de la práctica: actuar en nombre de alguien, hacerse pasar por esa persona y el campo `act`."
+    },
+    {
+      "ref": "nist-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. Los principios 01 a 04 son la segunda lectura de la práctica. El 07 y el 08 explican por qué decide la puerta y no el modelo."
+    },
+    {
+      "ref": "token-acceso-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2.2 y 4: qué campos lleva un token de acceso y qué comprueba quien lo recibe."
+    },
+    {
+      "ref": "jwt-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.1.4: desde la hora de `exp`, el token ya no se acepta."
+    },
+    {
+      "ref": "retiro-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3: por qué retirar un token que se comprueba solo necesita algo más, y qué se gana con uno corto."
+    },
+    {
+      "ref": "owasp-agencia",
+      "grupo": "base",
+      "para_que": "En inglés. Las medidas 4, 5 y 7: permisos mínimos, el contexto de la persona y una decisión fuera del modelo."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Coding Agents: Pre-Execution Hooks»: rechazar si la comprobación falla y guardar el registro donde el agente no escribe."
+    },
+    {
+      "ref": "pyjwt-uso",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se piden el algoritmo, el emisor, el destinatario y los campos obligatorios."
+    },
+    {
+      "ref": "nist-poscuantica",
+      "grupo": "base",
+      "para_que": "En inglés. El aviso que pide apurar el paso a la criptografía poscuántica: por qué P-384 es una elección por ahora."
+    },
+    {
+      "ref": "spiffe-conceptos",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo recibe un servicio su identidad sin guardar antes un secreto."
+    },
+    {
+      "ref": "openid-agentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los §§2.11 y 3.2: el registro que nombra a los dos y qué pasa cuando un agente le pasa la tarea a otro."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El ayudante que usa tu cuenta (8 min)",
+      "texto": "Caso ficticio. En Vivero Quintral, Irupé lleva los turnos de riego en unas planillas. Quiere que un agente, un programa que recibe un pedido en palabras y elige solo los pasos, le arme el borrador de la semana que viene. Lo más rápido es darle su usuario y su contraseña: con eso ya puede abrir todo. ¿Qué cambiarías de ese plan? Escribí qué debería poder hacer el agente y qué no, hasta cuándo, y qué tendría que decir el registro para que dentro de un mes se sepa quién tocó cada archivo. Y otra cosa: si a mitad de la tarea Irupé se arrepiente, ¿cómo lo frena? Contestá sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién lo pidió y quién lo hizo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿De quién es ese nombre? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un permiso prestado, por dentro (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que decide la puerta (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Corto, y que se pueda retirar (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Desde cuándo deja de valer (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/14-permiso-prestado",
+      "verifica": "labs/14-permiso-prestado/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "La puerta entre el agente y los archivos (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué mira la puerta de verdad y en qué momento lo mira.",
+      "titulo": "La guía para sumar otro agente (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

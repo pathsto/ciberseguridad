@@ -27,7 +27,7 @@ type=SYSCALL  ...:47) : syscall=openat success=yes ppid=534 pid=535 auid=maia ui
 
 El número antes del paréntesis es el del **evento**. Leídos de abajo hacia arriba:
 
-1. **Evento 47.** Un proceso `tee` pidió abrir la planilla y lo consiguió. Corría como root (`uid=root`), pero la sesión era de maia (`auid=maia`, `ses=1`). `tee -a` agrega al final de un archivo lo que recibe.
+1. **Evento 47.** Un proceso `tee` pidió abrir la planilla y lo consiguió. Corría como root (`uid=root`), pero la sesión era de maia (`auid=maia`, `ses=1`). `tee -a` agrega al final de un archivo lo que recibe. `comm` es el nombre del proceso.
 2. **Evento 44.** En la misma sesión, maia pidió ese comando con `sudo`. Todavía figura `uid=maia`.
 3. **Evento 32.** La sesión 1 empezó acá. Antes no había auid (`unset`, sin asignar) y después es maia.
 
@@ -41,7 +41,7 @@ Un proceso que no nació de una sesión no tiene auid. `ausearch`, el programa q
 type=SYSCALL  ...:66) : syscall=openat success=yes ppid=1 pid=559 auid=unset uid=root ses=unset comm=sh
 ```
 
-`ppid=1` dice que lo creó el proceso 1, que es systemd. No falta un dato: nadie entró para hacerlo. La pregunta pasa a ser quién configuró ese servicio.
+`auid=unset` y `ses=unset` dicen que no nació de una sesión. `ppid=1` dice que su padre es el proceso 1, que es systemd: acá lo arrancó él. Solo, `ppid=1` no alcanza: un programa que maia deja corriendo puede quedar a cargo del proceso 1 cuando termina el que lo creó, y conserva `auid=maia`. En este evento no falta un dato: nadie entró para hacerlo. La pregunta pasa a ser quién configuró ese servicio.
 
 ## Lo que el auid no dice
 

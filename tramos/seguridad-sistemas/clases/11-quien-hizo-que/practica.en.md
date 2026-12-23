@@ -1,5 +1,5 @@
 ---
-original: 5b57b4df652b
+original: a9ce4e95972f
 ---
 # Reconstructing a change
 
@@ -148,7 +148,7 @@ Don’t open the saved output before writing your prediction.
    ```
 
    With saved logs: **output E**.
-4. Complete `trabajo/linea.txt` with a text editor. For each fact put the source and the number, like `journal 9000` or `audit 9000`. Several facts ended up in more than one record: any one that shows it counts. The last three items come from the `SYSCALL` line of the change: `sesion` is the session, `ses`.
+4. Complete `trabajo/linea.txt` with a text editor. For each fact put the source and the number, like `journal 9000` or `audit 9000`. Several facts ended up in more than one record: any one that shows it counts. The last three items come from the `SYSCALL` line of the change: `sesion` is the session, `ses`. Write only the value: `7`, not `ses=7`.
 5. Write down which of the nine lines you have doubts about and then run:
 
    ```sh
@@ -249,7 +249,7 @@ Someone wrote this report:
 
 Hand in:
 
-- a ruling on each point (it holds, it’s false or it isn’t enough), with the fact that decides it;
+- a ruling on each point, with the fact that decides it: **it holds** if the facts show it; **it’s false** if a fact contradicts what it states or the reason it gives; **it isn’t enough** if it could be true and these facts don’t show it;
 - the timeline, with the source of each fact;
 - what made the last modification, and who you’d ask something before accusing anyone;
 - what is missing: at least three things these facts can’t answer;

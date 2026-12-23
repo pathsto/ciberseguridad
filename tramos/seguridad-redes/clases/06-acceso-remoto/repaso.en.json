@@ -1,0 +1,32 @@
+{
+  "original": "6982c50e691c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a circus’s router, the `forward` chain has policy `drop` and three rules, in this order: 1, accept `established,related`; 2, accept everything that comes in through `carpa` (tent); 3, accept from `carpa` to `boletos` (tickets), TCP 443. Someone added 3 so that only `boletos` can be reached from `carpa`. What happens to a new connection from `carpa` to `sueldos` (payroll), TCP 443?",
+      "opciones": [
+        "The policy drops it, because 3 names only `boletos`",
+        "Rule 2 accepts it: 3 takes nothing away from it",
+        "Rule 1 accepts it, because `sueldos` replies and that is `established`"
+      ],
+      "explicacion": "Rule 2 accepts it. In a chain the first rule that matches decides, and 2 matches everything that comes in through `carpa`. Adding a more precise permission below doesn’t shrink the one that was already above: you have to remove it. The first option describes what would happen without 2. As for the third, the connection is new: `established` only appears if something let it start."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In an `inet` table with policy `accept`, a rule says `ip daddr 192.168.40.7 tcp dport 5432 drop`. From another network, over IPv4, that port doesn’t open. The machine also has an IPv6 address. What is known about access over IPv6?",
+      "opciones": [
+        "That it’s still open in the filter: that rule doesn’t see IPv6 and the policy accepts",
+        "That it’s closed: an `inet` table applies each rule to both families",
+        "That it’s closed: port 5432 is the same in both families"
+      ],
+      "explicacion": "That the filter lets it through. The `inet` table sees packets from both families, but only an IPv4 one meets the condition `ip daddr`. The IPv6 one carries on to the policy, which accepts. Closing it takes another rule with `ip6 daddr`, and testing it over IPv6. What the filter lets through may still fail for another reason, for example if the service isn’t listening there."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a library, each person logs in to the computer with their username and password. Once inside, anyone can open the payroll spreadsheet. What is failing?",
+      "opciones": [
+        "Authentication: a second factor is needed to know better who is coming in",
+        "Authorisation: each person is known, but nothing decides what they can open",
+        "Logging: nobody records who opened the spreadsheet, so nobody finds out"
+      ],
+      "explicacion": "Authorisation. The system checks who each person is and then decides nothing with that. A second factor would make the first question safer, and the spreadsheet would still be open to everyone who gets in. A log helps you find out afterwards, but doesn’t prevent it."
+    }
+  }
+}

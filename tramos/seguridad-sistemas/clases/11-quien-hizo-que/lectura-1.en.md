@@ -1,5 +1,5 @@
 ---
-original: 43a6084b8165
+original: e2bfafa5cc74
 ---
 # The account that stays on record (8 min)
 
@@ -30,7 +30,7 @@ type=SYSCALL  ...:47) : syscall=openat success=yes ppid=534 pid=535 auid=maia ui
 
 The number before the bracket is the **event** number. Read from the bottom up:
 
-1. **Event 47.** A `tee` process asked to open the sheet and got it. It ran as root (`uid=root`), but the session was maia’s (`auid=maia`, `ses=1`). `tee -a` adds what it receives to the end of a file.
+1. **Event 47.** A `tee` process asked to open the sheet and got it. It ran as root (`uid=root`), but the session was maia’s (`auid=maia`, `ses=1`). `tee -a` adds what it receives to the end of a file. `comm` is the process’s name.
 2. **Event 44.** In the same session, maia asked for that command with `sudo`. It still shows `uid=maia`.
 3. **Event 32.** Session 1 started here. Before it there was no auid (`unset`), and afterwards it’s maia.
 
@@ -44,7 +44,7 @@ A process that wasn’t born from a session has no auid. `ausearch`, the program
 type=SYSCALL  ...:66) : syscall=openat success=yes ppid=1 pid=559 auid=unset uid=root ses=unset comm=sh
 ```
 
-`ppid=1` says it was created by process 1, which is systemd. No fact is missing: nobody signed in to do it. The question becomes who configured that service.
+`auid=unset` and `ses=unset` say it wasn’t born from a session. `ppid=1` says its parent is process 1, which is systemd: here systemd started it. On its own, `ppid=1` isn’t enough: a program maia leaves running can be handed over to process 1 when the one that created it ends, and it keeps `auid=maia`. No fact is missing in this event: nobody signed in to do it. The question becomes who configured that service.
 
 ## What the auid doesn’t say
 

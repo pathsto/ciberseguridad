@@ -1,0 +1,32 @@
+{
+  "original": "0afb5443a10b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A record summarizes a connection in two lines. From `tornos` to a server: 900 packets and 1,250,000 bytes of IP. From the server to `tornos`: 450 packets and 23,400 bytes. Each packet carries 52 bytes of headers. What do those numbers say?",
+      "opciones": [
+        "That the data went from the server to `tornos`, which was asking for it",
+        "That the return was only headers: the data came out of `tornos`",
+        "That half the return was lost, because there are half as many packets"
+      ],
+      "explicacion": "450 × 52 is exactly 23,400: the return direction carried no data, only notices that what was sent was arriving. It is the calculation from class 8, on flows. The first option reads the direction backwards. The third expects the same number of packets both ways, and that isn’t needed: the receiver usually acknowledges several packets together. Today you’ll use sizes like these and be careful with what they don’t say."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On a shared wifi, someone opens two pages of the same site with `https://`: `/horarios` and then `/reclamos`. Another person copies the packets. What can they notice between the two?",
+      "opciones": [
+        "The time and size of each one, without reading which it is",
+        "Both paths, because they travel before anything is encrypted",
+        "Nothing: encrypted data looks the same, whatever the page"
+      ],
+      "explicacion": "The time and, more or less, the size. As in class 13 of Data networks, the path travels inside the encrypted part. The second option confuses the path with the site’s name, which can be seen before encryption. The third goes too far the other way: size and timing are still there, and if a site has few pages they may be enough to guess. Guessing isn’t proving either."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library’s name server logged that `sala-2` asked for `cursos.example` and that it answered `192.0.2.140`. What does that line prove about `sala-2`?",
+      "opciones": [
+        "That it connected to `192.0.2.140` after asking",
+        "That someone at `sala-2` opened the courses page",
+        "That it asked that server which address to use"
+      ],
+      "explicacion": "Only the question. DNS, which you saw in class 11 of Data networks, translates names; using them is another step. A browser can ask in advance for the names in a page’s links, without anyone touching them. The first option is missing a flow to that address. The second also adds a person and a page."
+    }
+  }
+}

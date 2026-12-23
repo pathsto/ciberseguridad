@@ -86,7 +86,7 @@ Si falta algo en la copia, el hueco también es un dato, pero solo se nota si se
 ## Parte 6
 
 1. **Falso.** El mensaje dice `sudo` y nombra a Noemí, pero lo mandó `logger` desde la sesión 14, de la cuenta de Ulises (dato D). No muestra ningún `sudo` de Noemí, y la cercanía de las horas no lo arregla. Si escribiste «no alcanza» porque Noemí pudo tener que ver con `sync.py`, también vale: esa pregunta sigue abierta, pero la razón que da el informe es falsa.
-2. **Falso.** `ppid=1` y el dato G lo explican: lo hizo un servicio que arrancó systemd. No había una sesión de la que tomar el auid.
+2. **Falso.** La razón que da no sirve: un proceso que arranca systemd no tiene auid desde el comienzo, y `ppid=1` y el dato G muestran que es ese caso. Si escribiste «no alcanza» porque alguien con root pudo tocar los registros, también vale: eso sigue abierto, pero que falte el auid no es una señal de que pasó.
 3. **No alcanza.** El evento 812 muestra que se abrió para escribir desde la sesión de Ulises. Pudo cambiar o no: `stat` guarda solo la última modificación, que es de las 08:20:03.
 4. **Se sostiene.** `_UID=1002` y `_AUDIT_SESSION=14` lo muestran, y el `LOGIN` 801 abrió esa sesión. Habla de la cuenta, no de la persona.
 5. **No alcanza.** Misma dirección no es misma persona. El ingreso fallido no tiene auid ni sesión que lo una a Ulises.

@@ -1,0 +1,28 @@
+{
+  "original": "cadcf42b2814",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An archive of lullabies receives signed recordings. It accepts the new format, with ML-DSA, and also the old one, with RSA, “for compatibility.” One day someone manages to forge RSA signatures. How much protection does having added the new format give?",
+      "opciones": [
+        "Almost all: most people already send with the new one",
+        "None against that person: they send with the old one",
+        "Half: they would have to break both formats"
+      ],
+      "explicacion": "None against that person. The attacker chooses which format to send, and will choose the one they can forge. That most people use the new one doesn't count, because the attacker isn't most people. They don't have to break both either: it's enough for one to be accepted. Adding the new one is the first half of the change. The second is to stop accepting the old one."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A botanical garden keeps forty encrypted records. Each one has its own key, and those forty keys are stored, themselves encrypted with a master key. Someone copied the folder with the forty records and the key to just **one**, the orchids. The master key never left its place. What do you change, what do you leave as it is, and what can no longer be fixed?",
+      "respuesta_modelo": "I change the orchids' key: I create a new one, encrypt that record again with it and store the new key encrypted with the master key. I leave the master key and the other 39 keys, because they can't be worked out from what was copied. What can't be fixed is the orchid record they already took: that copy opens with the copied key, forever.",
+      "explicacion": "You look at what can be opened with what was copied. Changing only the master key is the most common mistake: it encrypts the keys again and leaves the same data key, so the copied one would still open the record. Changing everything isn't wrong, but it's work this case doesn't ask for. Compare your answer with the three parts: did you name the copy they already took?"
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A cycling club receives results encrypted with HPKE, in Base mode. The public key is on its web page. One opens without any error and inside it says “sent by the finish judge.” What do you know?",
+      "opciones": [
+        "That the judge sent it, because it's written inside what was encrypted",
+        "That someone who has the club's private key sent it",
+        "That it hasn't changed since it was encrypted, but not who did it"
+      ],
+      "explicacion": "That it hasn't changed, and not who encrypted it. The key on the web page is enough to encrypt, and everyone has it. The sentence inside was written by that same person, whoever they are. The private key is for opening, not for sending. If you need to know who it was, the judge signs the result and the club checks it with a key it already had."
+    }
+  }
+}

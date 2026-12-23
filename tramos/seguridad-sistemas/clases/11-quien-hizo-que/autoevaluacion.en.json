@@ -1,14 +1,14 @@
 {
-  "original": "20d7e37f0d70",
+  "original": "66a544c7e86d",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. In a puppet theatre, a rule watches `funciones.txt` with `perm=wa`. This event appears: `syscall=fchmodat success=yes auid=iris uid=root ses=8 comm=chmod key=funciones`. What happened to the file?",
       "opciones": [
         "It was opened for writing, and it isn’t known whether anyone got to change its content",
-        "Its permissions were changed from a session of the account `iris`",
+        "Its permissions were set from a session of the account `iris`, and it isn’t known whether they differ from the ones it had",
         "Nothing: the rule is for writes and `chmod` doesn’t write"
       ],
-      "explicacion": "Its permissions were changed. In `perm=wa`, the `a` stands for attributes: permissions, owner account and other data about the file. There was no `openat` here, so the first option’s doubt doesn’t apply: the call that succeeded is the one that changes permissions. This event didn’t touch the content. What is missing is which permissions it ended up with: look with `ls -l`, or at the event’s arguments."
+      "explicacion": "Its permissions were set. In `perm=wa`, the `a` stands for attributes: permissions, owner account and other data about the file. There was no `openat` here, so the first option’s doubt doesn’t apply, and this event didn’t touch the content. That the call worked doesn’t say anything ended up different: `chmod` also gives `success=yes` when it asks for the permissions the file already had. `ls -l` shows how they are now; to know whether they changed you also need how they were before."
     },
     "final-2": {
       "enunciado": "Fictional case. The gate’s log says Abril left at 18:02:10. The server’s log, on another machine, says that at 18:01:40 a session of their account was opened from the desk inside. Nobody compared the clocks. What can be concluded?",

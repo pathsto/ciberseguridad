@@ -1,5 +1,5 @@
 {
-  "original": "e48a321d4b0b",
+  "original": "e8ead2fa97e2",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -91,7 +91,7 @@
     },
     "nft-contadores": {
       "titulo": "nft(8)",
-      "por_que": "Class 4. Read: the --check and --stateless options, “RULESET”, “RULES”, “FIB EXPRESSIONS”, “LOG STATEMENT”, “COUNTER STATEMENT” and “XT STATEMENT”. Says how to check a rule set without applying it, save it and load it again, comment each rule, count packets and log the ones a rule decides."
+      "por_que": "Classes 4 and 6. Read: for class 4, the --check and --stateless options, “RULESET”, “RULES”, “FIB EXPRESSIONS”, “LOG STATEMENT”, “COUNTER STATEMENT” and “XT STATEMENT”; for class 6, “CHAINS”, “META EXPRESSIONS” and “VERDICT STATEMENT”. Says how to check a rule set without applying it, save it and load it again, comment each rule, count packets and log the ones a rule decides; also what each condition looks at and what happens when a rule accepts or none matches."
     },
     "origen-falso-rfc": {
       "titulo": "RFC 2827: Network Ingress Filtering",
@@ -107,7 +107,7 @@
     },
     "man-netns-filtro": {
       "titulo": "ip-netns(8): network namespace management",
-      "por_que": "Class 4. Read: the description and the add, delete, exec and pids commands. It’s the basis of the optional part, which builds the simulated network. Link only."
+      "por_que": "Classes 4 and 6. Read: the description and the add, delete, exec and pids commands. It’s the basis of the optional part of both, which builds the simulated network. Link only."
     },
     "man-veth-filtro": {
       "titulo": "veth(4): Virtual Ethernet Device",
@@ -119,7 +119,7 @@
     },
     "connect-rfc": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Classes 5 and 9. Read: for class 5, §9.3.6, which defines CONNECT and asks for it to be limited to known ports or a list of destinations; for class 9, §7.2, which explains how a server tells apart several names that share its address. Link only."
+      "por_que": "Classes 5, 9 and 10. Read: for classes 5 and 10, §9.3.6, which defines CONNECT and asks for it to be limited to known ports or a list of destinations; for class 9, §7.2, which explains how a server tells apart several names that share its address. Link only."
     },
     "tinyproxy-filtro": {
       "titulo": "tinyproxy.conf(5)",
@@ -135,11 +135,11 @@
     },
     "wireguard-articulo": {
       "titulo": "WireGuard: Next Generation Kernel Network Tunnel",
-      "por_que": "Class 6. Read: §5.1. Explains why the server does not reply to those it does not know, which helps when diagnosing a tunnel that does not come up. Link only."
+      "por_que": "Class 6. Read: §§2, 3 and 5.1. Explains how a single table decides who a packet is sent to and which source is accepted, and why it does not reply to those it does not know. Link only."
     },
     "wg-manual": {
       "titulo": "wg(8)",
-      "por_que": "Class 6. Read: AllowedIPs. Confirms that it limits the source addresses accepted from a peer and decides which one each packet is sent to. Link only."
+      "por_que": "Class 6. Read: AllowedIPs and the show, set, setconf and syncconf commands. Confirms that it limits the source addresses accepted from a peer and decides which one each packet is sent to, and says how to remove a peer from the running interface. Link only."
     },
     "nist-acceso-remoto": {
       "titulo": "NIST SP 800-46 Rev. 2: Guide to Enterprise Telework, Remote Access, and BYOD Security",
@@ -155,7 +155,7 @@
     },
     "sshd-config": {
       "titulo": "sshd_config(5)",
-      "por_que": "Class 6. Read: AllowTcpForwarding, DisableForwarding and PermitOpen. Warns that forbidding forwarding is not enough if the person still has a shell. Link only."
+      "por_que": "Class 6. Read: AllowTcpForwarding, DisableForwarding, PermitListen and PermitOpen. Warns that forbidding forwarding is not enough if the person still has a shell. Link only."
     },
     "ssh-arquitectura-rfc": {
       "titulo": "RFC 4251: The Secure Shell (SSH) Protocol Architecture",
@@ -165,9 +165,25 @@
       "titulo": "The Debian Administrator’s Handbook, §9.2 Remote Login (in Spanish)",
       "por_que": "Class 6. Read: §9.2.1, in Spanish. Shows port forwarding with a drawing. It corresponds to Debian 11: check the options against the current manuals."
     },
+    "wg-quick-manual": {
+      "titulo": "wg-quick(8)",
+      "por_que": "Class 6. Read: the description, Address, SaveConfig and the strip command. Says what the file read on start-up does and when it gets overwritten. Link only."
+    },
+    "wireguard-allowedips": {
+      "titulo": "Linux 6.12: drivers/net/wireguard/allowedips.c",
+      "por_que": "Class 6. Read: find_node and lookup. Shows that, if two networks overlap, the more specific one wins. Link only."
+    },
+    "ssh-cliente": {
+      "titulo": "ssh(1)",
+      "por_que": "Class 6. Read: -D, -L, -N, -R and -W. Defines port forwarding in both directions. Link only."
+    },
+    "ip-link-acceso": {
+      "titulo": "ip-link(8): network device configuration",
+      "por_que": "Class 6. Read: ip link add and the bridge and veth types. The optional part joins the simulated machines with them. Link only."
+    },
     "nist-ids": {
       "titulo": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems (IDPS)",
-      "por_que": "Classes 7, 8 and 10 to 14. Read: end of §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3 and 6.1.3 to 6.2.3.2. It is the main source for monitoring: sensor placement, signatures, baselines, tuning and limits. It dates from 2007: the concepts hold, the product examples do not."
+      "por_que": "Classes 7, 8 and 10 to 14. Read: end of §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3, 4.3.4 and 6.1.3 to 6.2.3.3. It is the main source for monitoring: sensor placement, signatures, baselines, tuning and limits. It dates from 2007: the concepts hold, the product examples do not."
     },
     "ncsc-registros": {
       "titulo": "Introduction to logging for security purposes",
@@ -179,7 +195,7 @@
     },
     "privacidad-rfc": {
       "titulo": "RFC 6973: Privacy Considerations for Internet Protocols",
-      "por_que": "Class 7. Read: §§5.2.3 and 6.1. Gives reasons to keep the minimum and not use the data for another purpose. Link only."
+      "por_que": "Classes 7 and 10. Read: §§5.2.3 and 6.1. Class 10 uses §6.1. Gives reasons to keep the minimum and not use the data for another purpose. Link only."
     },
     "tcpdump-perdidos": {
       "titulo": "tcpdump(1)",
@@ -235,7 +251,15 @@
     },
     "ech-9849": {
       "titulo": "RFC 9849: TLS Encrypted Client Hello",
-      "por_que": "Class 10. Read: §§1, 8.2 and 10.7. Explains what ECH hides and why a sensor cannot always count on the site’s name. Link only."
+      "por_que": "Class 10. Read: §§1, 6.1, 6.2, 8.2 and 10.7. Explains what ECH hides, which name stays visible and why a sensor cannot always count on the site’s own. Link only."
+    },
+    "tls-9846": {
+      "titulo": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "por_que": "Class 10. Read: §§1 and 1.3 and appendix F.3. Says which part of the start of a connection is encrypted since TLS 1.3, and that the size of what travels is not hidden. It replaces RFC 8446 since July 2026. Link only."
+    },
+    "cisa-intercepcion": {
+      "titulo": "HTTPS Interception Weakens TLS Security",
+      "por_que": "Class 10. Read in full. Explains what has to be installed on the devices to decrypt in the middle, and what each device can no longer check. It is from 2017. Link only."
     },
     "zeek-ssl": {
       "titulo": "Zeek: ssl.log",
@@ -263,11 +287,23 @@
     },
     "suricata-opciones": {
       "titulo": "Suricata 7.0.10: Command Line Options",
-      "por_que": "Class 12. Read: -r, -S, -l, -k and -T. Makes it possible to test a rule on a file, without listening to a network. Link only."
+      "por_que": "Class 12. Read: -r, -S, -l, -k, -T and --simulate-ips. Makes it possible to test a rule on a file, without listening to a network. Link only."
     },
     "suricata-eve": {
       "titulo": "Suricata 7.0.10: Eve JSON Format",
       "por_que": "Classes 12 and 14. Read: the common fields, flow_id and the alert event. Makes it possible to go from an alert to the other records of the same connection. Link only."
+    },
+    "suricata-http": {
+      "titulo": "Suricata 7.0.10: HTTP Keywords",
+      "por_que": "Class 12. Read: §8.12.3. Explains how to search only in what is requested, with http.uri, and not in the whole packet. Link only."
+    },
+    "suricata-contenido": {
+      "titulo": "Suricata 7.0.10: Payload Keywords",
+      "por_que": "Class 12. Read: §§8.7.1, 8.7.4 and 8.7.5. Explains how to write the text to search for and how to require it at the start or at the end. Link only."
+    },
+    "suricata-config": {
+      "titulo": "Suricata 7.0.10: Suricata.yaml",
+      "por_que": "Class 12. Read: §12.1.13.3. Says what Suricata does, by default, with connections that were already open when it started. Link only."
     },
     "indicadores-rfc": {
       "titulo": "RFC 9424: Indicators of Compromise (IoCs) and Their Role in Attack Defence",
@@ -279,7 +315,7 @@
     },
     "suricata-excepciones": {
       "titulo": "Suricata 7.0.10: Global-Thresholds",
-      "por_que": "Class 13. Read: §12.2.1.3. Shows how to silence a rule for a single host instead of turning it off for everyone. Link only."
+      "por_que": "Class 13. Read: §§12.2.1.3 and 12.2.2.1. Shows how to silence a rule for a single host instead of turning it off for everyone, and that `suppress` without an address silences it always. Link only."
     },
     "alarmas-soc": {
       "titulo": "99% False Positives: A Qualitative Study of SOC Analysts’ Perspectives on Security Alarms",
@@ -288,6 +324,14 @@
     "sre-avisos": {
       "titulo": "Site Reliability Engineering, ch. 6: Monitoring Distributed Systems",
       "por_que": "Class 14. Read in full. Asks that every notice that interrupts a person have a possible action. It deals with service failures, not attacks: the class takes only that criterion. Link only."
+    },
+    "nist-incidentes": {
+      "titulo": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
+      "por_que": "Class 14. Read: RS.MA and RS.MA-01 to RS.MA-05, in the table for the Respond function. Asks not to handle incidents in order of arrival, gives factors for deciding and tells adding resources apart from going up a level."
+    },
+    "suricata-meta": {
+      "titulo": "Suricata 7.0.10: Meta Keywords",
+      "por_que": "Class 14. Read: classtype and priority. Explains that an alert’s priority usually comes from the rule’s class and that 1 is the highest. Link only."
     },
     "owasp-inyeccion-2026": {
       "titulo": "LLM01:2026 Prompt Injection",

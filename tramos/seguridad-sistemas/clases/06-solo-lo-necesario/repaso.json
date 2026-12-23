@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `ls -l` muestra `-rw-r--r-- 1 berta archivo padron.csv`. Un programa corre con la cuenta `carteles`, que no es `berta` ni está en el grupo `archivo`. Puede entrar en la carpeta. ¿Qué puede hacer con el contenido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque el archivo es de otra persona",
+        "Leerlo, pero no modificarlo",
+        "Leerlo y modificarlo, porque un programa no es una persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Leerlo. Como viste en Permisos de archivos, el kernel elige una clase según la cuenta del proceso. `carteles` no es la dueña ni está en el grupo, así que le tocan los tres caracteres del final, `r--`. La primera opción confunde «no es mío» con «no puedo leerlo». La tercera supone que los programas tienen reglas aparte: valen las de la cuenta con la que corren. Hoy vas a elegir esa cuenta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un servidor, `systemctl is-active buscador` contesta `active` y `systemctl is-enabled buscador` contesta `disabled`. Esta noche hay un corte de luz. ¿Qué va a pasar con `buscador` cuando el equipo vuelva?",
+      "tipo": "opcion",
+      "opciones": [
+        "Va a arrancar, porque estaba andando antes del corte",
+        "Va a arrancar y se va a detener enseguida, porque está deshabilitado",
+        "No va a arrancar por su cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "No arranca por su cuenta. Como viste en El servidor Linux de base, systemd guarda por separado si un servicio está andando y si va a arrancar con la máquina. La primera opción usa el dato de hoy para predecir el próximo encendido. La segunda imagina que `disabled` detiene algo: solo quiere decir que el arranque no lo incluye. Hoy vas a necesitar los dos datos para apagar un servicio de verdad."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A una impresora compartida le cambian los permisos para que solo la use el turno tarde. Alguien del turno tarde imprime sin problemas. ¿Qué falta para dar el cambio por bueno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien del turno mañana lo intente y no pueda",
+        "Que impriman otras personas del turno tarde",
+        "Nada: quien tenía que poder, pudo"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta el otro lado. Como viste en Defensa en capas, un privilegio se comprueba con dos pruebas: que pueda quien tiene que poder y que no pueda quien no. Si nadie del turno mañana lo intenta, el cambio podría no haber tenido ningún efecto y todo se vería igual. Sumar más gente del turno tarde repite la primera prueba. En esta clase, cada línea que agregues va a tener las dos."
+    }
+  ]
+}

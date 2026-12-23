@@ -22,7 +22,7 @@
         "En qué sesión de `sudo` corrió ese `python3`"
       ],
       "correcta": 1,
-      "explicacion": "Qué servicio lo hizo y quién lo configuró. El proceso 1 creó a ese `python3`: no nació de una sesión, así que no había auid para anotar. La primera opción toma un dato normal como si fuera una señal de borrado. La tercera busca una sesión que no hubo: un `sudo` pedido desde una sesión habría conservado su auid y su ses."
+      "explicacion": "Qué servicio lo hizo y quién lo configuró. `auid=unset` y `ses=unset` muestran que ese `python3` no nació de una sesión, y `ppid=1`, que depende de systemd: no había auid para anotar. La primera opción toma un dato normal como si fuera una señal de borrado. La tercera busca una sesión que no hubo: un `sudo` pedido desde una sesión habría conservado su auid y su ses."
     },
     {
       "id": "c1-3",

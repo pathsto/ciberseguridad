@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una captura de HTTP sin cifrar ves `GET /tarifas/2023` y, después, una respuesta con el código 404. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el cliente pidió esa ruta y el servidor contestó",
+        "Que el pedido se perdió antes de llegar al servidor",
+        "Que el servidor nunca tuvo una página en esa ruta"
+      ],
+      "correcta": 0,
+      "explicacion": "El cliente pidió la ruta y el servidor contestó. Como en la clase 12 de Redes de datos, 404 es una respuesta: dice que ahora no hay nada en esa ruta. Si el pedido se hubiera perdido, no habría código. La tercera estira el dato al pasado: la página pudo existir y haberse sacado. Hoy importa la diferencia entre lo que se pide y lo que se contesta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una captura empieza con un paquete TCP que ya lleva datos de una computadora a un servidor. En todo el archivo no hay ningún `SYN` de esa conexión. ¿Cuál es la explicación más directa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La conexión se abrió sin los tres pasos de la apertura",
+        "La captura empezó cuando la conexión ya estaba abierta",
+        "El servidor rechazó la conexión y los datos no llegaron"
+      ],
+      "correcta": 1,
+      "explicacion": "La captura empezó tarde. Una conexión TCP se abre con `SYN`, `SYN+ACK` y `ACK`, como en la clase 8 de Redes de datos: si no están en el archivo, pasaron antes o por otro lado. La primera supone que TCP se saltea su apertura. La tercera no cierra, porque un rechazo se vería como un `RST`. Hoy vas a ver qué le pasa a un programa que necesita ese comienzo."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una computadora abre `https://agenda.example/turnos/85`. Alguien mira esa conexión desde el router, sin las claves. ¿Qué puede leer y qué no?",
+      "respuesta_modelo": "Puede leer las direcciones, los puertos, cuándo pasó y cuánto se mandó en cada sentido. Es habitual que vea también el nombre `agenda.example`, en el comienzo de TLS. No puede leer la ruta `/turnos/85`, ni las cabeceras, ni lo que contestó el servidor: van cifradas.",
+      "explicacion": "Lo que más se confunde es el nombre con la ruta. El nombre suele ir a la vista al comienzo, para que el servidor sepa qué certificado mostrar; la ruta va en el pedido HTTP, que viaja adentro de TLS. Es lo de la clase 13 de Redes de datos. Un programa que busque `/turnos/85` en esos paquetes no lo va a encontrar, y eso no dice que nadie lo haya pedido."
+    }
+  ]
+}

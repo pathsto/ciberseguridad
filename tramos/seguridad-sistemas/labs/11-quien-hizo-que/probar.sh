@@ -63,6 +63,10 @@ sudo audit 39
 falso journal 531
 auid 1000
 uid 0
+sesion ses=1
+auid auid=maia
+auid auid=1000
+uid uid=root
 FIN
 while read -r nombre valor; do con "$nombre" "$valor"; rechaza "$nombre" "$nombre = $valor"; done <<'FIN'
 fallido audit 27
@@ -83,6 +87,12 @@ auid root
 uid maia
 auid 0
 uid 1000
+sesion ses=2
+sesion ses=
+auid uid=maia
+auid auid=root
+uid auid=root
+uid uid=maia
 FIN
 con abrio '49'; rechaza abrio 'sin la fuente'; grep -q 'no lo entiendo' caso || falla 'no explicó cómo se escribe'
 con sesion ''; rechaza sesion 'sin completar'

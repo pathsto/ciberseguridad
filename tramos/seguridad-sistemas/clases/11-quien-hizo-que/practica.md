@@ -145,7 +145,7 @@ No abras las salidas guardadas antes de escribir tu predicción.
    ```
 
    Con registros guardados: **salida E**.
-4. Completá `trabajo/linea.txt` con un editor de texto. Para cada hecho va la fuente y el número, como `journal 9000` o `audit 9000`. Varios hechos quedaron en más de un registro: vale cualquiera que lo muestre. Los tres últimos datos salen del renglón `SYSCALL` del cambio.
+4. Completá `trabajo/linea.txt` con un editor de texto. Para cada hecho va la fuente y el número, como `journal 9000` o `audit 9000`. Varios hechos quedaron en más de un registro: vale cualquiera que lo muestre. Los tres últimos datos salen del renglón `SYSCALL` del cambio. Poné solo el valor: `7`, no `ses=7`.
 5. Escribí en cuáles de los nueve renglones tenés dudas y después corré:
 
    ```sh
@@ -246,7 +246,7 @@ Alguien escribió este informe:
 
 Entregá:
 
-- un dictamen de cada punto (se sostiene, es falso o no alcanza), con el dato que decide;
+- un dictamen de cada punto, con el dato que decide: **se sostiene** si los datos lo muestran; **es falso** si un dato contradice lo que afirma o la razón que da; **no alcanza** si podría ser cierto y estos datos no lo muestran;
 - la línea de tiempo, con la fuente de cada hecho;
 - qué hizo la última modificación, y a quién le preguntarías algo antes de acusar a nadie;
 - qué falta: al menos tres cosas que estos datos no pueden contestar;

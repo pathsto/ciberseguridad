@@ -1,5 +1,5 @@
 ---
-original: f789a60a7e63
+original: b44437848bd4
 ---
 # Solution: reconstructing a change
 
@@ -89,7 +89,7 @@ If something is missing from the copy, the gap is a fact too, but you only notic
 ## Part 6
 
 1. **False.** The message says `sudo` and names Noemí, but it was sent by `logger` from session 14, of Ulises’s account (fact D). It doesn’t show any `sudo` by Noemí, and the times being close doesn’t fix that. If you wrote “it isn’t enough” because Noemí could have had something to do with `sync.py`, that counts too: the question is still open, but the reason the report gives is false.
-2. **False.** `ppid=1` and fact G explain it: it was done by a service that systemd started. There was no session to take the auid from.
+2. **False.** The reason it gives doesn’t work: a process started by systemd has no auid from the beginning, and `ppid=1` and fact G show that this is that case. If you wrote “it isn’t enough” because someone with root could have touched the logs, that counts too: that is still open, but a missing auid isn’t a sign that it happened.
 3. **Not enough.** Event 812 shows it was opened for writing from Ulises’s session. It may have changed or not: `stat` keeps only the last modification, which is at 08:20:03.
 4. **It holds.** `_UID=1002` and `_AUDIT_SESSION=14` show it, and `LOGIN` 801 opened that session. It speaks about the account, not the person.
 5. **Not enough.** The same address isn’t the same person. The failed sign-in has no auid and no session to tie it to Ulises.
