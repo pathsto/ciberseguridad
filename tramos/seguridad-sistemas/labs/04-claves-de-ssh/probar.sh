@@ -15,7 +15,7 @@ limpiar() {
 trap limpiar EXIT
 falla() {
     echo "FALLA: $*" >&2
-    if [[ -f $servidor/registro.txt ]]; then tail -n 25 "$servidor/registro.txt" >&2; fi
+    if [[ -f $servidor/registro.txt ]]; then tail -n 60 "$servidor/registro.txt" >&2; fi
     exit 1
 }
 # mostrar CÓDIGO TEXTO COMANDO...: el comando termina con ese código (x: cualquiera menos 0) y dice ese texto.
@@ -82,7 +82,7 @@ cp $S/authorized_keys "$tmp/base"
 clave=$(cat trabajo/cartel.pub)
 # renglon OPCIONES: deja al cartel con esas opciones.
 renglon() { { cat "$tmp/base"; echo "${1:+$1 }$clave"; } > $S/authorized_keys; }
-pide='echo hola; ls trabajo'
+solo=("${con[@]}" -o BatchMode=yes -i trabajo/cartel esclusa)
 paso=(-W "127.0.0.1:$(puerto)" esclusa)
 renglon ''
 echo '-- sin límites'
@@ -116,8 +116,8 @@ mostrar 0 'PTY allocation request failed' script -qec "${cartel[*]} esclusa" /de
 grep -q 'Nivel del canal' "$tmp/salida" || falla 'sin -t tenía que mostrar el nivel'
 echo '-- vencida ayer'
 renglon "restrict,$mandato,expiry-time=\"$(date -d yesterday +%Y%m%d)\""
-mostrar 255 'Permission denied' "${cartel[@]}" esclusa
-tail -n 5 $S/registro.txt
+mostrar 255 'Permission denied' "${solo[@]}"
+grep expired $S/registro.txt | tail -n 1 | grep . || falla 'el registro no dice que venció'
 echo '-- vence dentro de 30 días'
 dentro=$(date -d '+30 days' +%Y%m%d)
 renglon "restrict,$mandato,expiry-time=\"$dentro\""
@@ -127,14 +127,14 @@ renglon "restrict,command=\"bash -c 'for i in 1 2 3 4 5 6 7 8 9 10; do echo sigo
 "${cartel[@]}" esclusa > "$tmp/larga" 2>&1 < /dev/null &
 larga=$!
 sleep 7
-mostrar 255 'Permission denied' "${cartel[@]}" esclusa
+mostrar 255 'Permission denied' "${solo[@]}"
 wait "$larga" || falla 'la sesión se cortó al vencer la clave'
 [[ $(grep -c sigo "$tmp/larga") == 10 ]] || falla 'la sesión no terminó'
 echo 'La sesión que estaba abierta terminó sola, con sus 10 renglones.'
 echo '-- con una opción mal escrita'
 renglon "restric,$mandato"
-mostrar 255 'Permission denied' "${cartel[@]}" esclusa
-tail -n 5 $S/registro.txt
+mostrar 255 'Permission denied' "${solo[@]}"
+grep 'bad key options' $S/registro.txt | tail -n 1 | grep . || falla 'el registro no dice que la opción está mal'
 renglon "restrict,$mandato,expiry-time=\"$dentro\""
 
 echo '== parte 4'
@@ -223,6 +223,7 @@ grep -E 'Accepted|Failed' $S/registro.txt | tail -n 4
 grep -F "$perdida" $S/registro.txt | tail -n 2
 sesion=$(grep -F "$perdida" $S/registro.txt | grep Accepted | tail -n 1 | grep -oE 'port [0-9]+' | cut -d' ' -f2)
 echo "puerto del cliente: $sesion"
+if grep -F 'echo adentro' $S/registro.txt; then falla 'el registro muestra los comandos: hay que cambiar la solución'; fi
 terminal=$(sed 's|^/dev/||' trabajo/tty.txt)
 kill "$(ps -u "$(id -u)" -o pid,args | grep '[s]shd' | grep -F "@$terminal" | awk '{ print $1 }')"
 for _ in {1..20}; do kill -0 "$abierta" 2> /dev/null || break; sleep 0.25; done

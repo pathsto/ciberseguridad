@@ -39,9 +39,9 @@ En Debian 13, `kex: algorithm` dice `mlkem768x25519-sha256` y `host key algorith
 
 Las dos filas del medio son la clase entera: cada opción deja abierto justo lo que cierra la otra.
 
-Con `-t`, el servidor contesta `PTY allocation request failed` y la conexión termina sin mostrar el nivel. `PTY` es la terminal que se pidió. Sin `-t`, desde una terminal, puede aparecer el mismo aviso, porque `ssh` también la pide; pero ahí sigue y muestra el nivel.
+Con `-t`, el servidor contesta `PTY allocation request failed` y la conexión termina sin mostrar el nivel. `PTY` es la terminal que se pidió. Sin `-t`, desde una terminal, aparece el mismo aviso, porque `ssh` también la pide; pero ahí sigue y muestra el nivel.
 
-**El vencimiento.** Con la fecha de ayer, el cartel ve `Permission denied`, lo mismo que con cualquier clave que no sirve. El motivo está en el registro del servidor: el cliente no tiene por qué saberlo. Antes de que se cumplan los 30 días, alguien tiene que renovar la fecha o poner una clave nueva. Conviene anotar quién y cuándo: si no, un día el cartel deja de andar.
+**El vencimiento.** Con la fecha de ayer, el cartel ve `Permission denied`, lo mismo que con cualquier clave que no sirve. El motivo está solo en el registro del servidor: el cliente no tiene por qué saberlo. Está porque este servidor usa `LogLevel DEBUG`. Uno de verdad, como se instala, no anota el motivo: ahí se mira la fecha del renglón. Antes de que se cumplan los 30 días, alguien tiene que renovar la fecha o poner una clave nueva. Conviene anotar quién y cuándo: si no, un día el cartel deja de andar.
 
 El renglón final:
 

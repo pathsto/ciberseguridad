@@ -42,9 +42,9 @@ In Debian 13, `kex: algorithm` says `mlkem768x25519-sha256` and `host key algori
 
 The two middle rows are the whole class: each option leaves open exactly what the other closes.
 
-With `-t`, the server answers `PTY allocation request failed` and the connection ends without showing the level. `PTY` is the terminal that was asked for. Without `-t`, from a terminal, the same warning may appear, because `ssh` asks for one too; but then it carries on and shows the level.
+With `-t`, the server answers `PTY allocation request failed` and the connection ends without showing the level. `PTY` is the terminal that was asked for. Without `-t`, from a terminal, the same warning appears, because `ssh` asks for one too; but then it carries on and shows the level.
 
-**The expiry.** With yesterday's date, the sign sees `Permission denied`, the same as with any key that's no good. The reason is in the server's log: the client has no need to know it. Before the 30 days are up, someone has to renew the date or put in a new key. It's best to write down who and when: otherwise, one day the sign stops working.
+**The expiry.** With yesterday's date, the sign sees `Permission denied`, the same as with any key that's no good. The reason is only in the server's log: the client has no need to know it. It's there because this server uses `LogLevel DEBUG`. A real one, as installed, doesn't record the reason: there, you look at the date on the line. Before the 30 days are up, someone has to renew the date or put in a new key. It's best to write down who and when: otherwise, one day the sign stops working.
 
 The final line:
 

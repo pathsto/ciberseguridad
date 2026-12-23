@@ -161,7 +161,14 @@ With saved output: **output A**.
    date -d '+30 days' +%Y%m%d
    ```
 
-   Add `,expiry-time="…"` after the `command`, first with **yesterday's** date. Predict what the sign sees, try it and look for the reason with `tail -n 5 trabajo/servidor/registro.txt`. Who learns the reason, the client or the server?
+   Add `,expiry-time="…"` after the `command`, first with **yesterday's** date. Predict what the sign sees. Then try it and look for the reason in the server's log:
+
+   ```sh
+   ssh -F trabajo/cliente.conf -o BatchMode=yes -i trabajo/cartel esclusa
+   grep expired trabajo/servidor/registro.txt | tail -n 1
+   ```
+
+   `BatchMode=yes` keeps `ssh` from asking anything, as on the dock, where nobody is around. Who learns the reason, the client or the server?
 9. Change the date to the one 30 days from now and check that the level comes back. What has to happen in real life before that time is up?
 
 With saved output: **output B**.

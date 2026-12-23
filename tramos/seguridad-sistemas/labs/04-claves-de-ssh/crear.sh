@@ -48,8 +48,9 @@ HostKey $servidor/clave_host
 AuthorizedKeysFile $servidor/authorized_keys
 PidFile $servidor/sshd.pid
 
-# Anota la huella de cada clave que se presenta.
-LogLevel VERBOSE
+# Anota también por qué rechaza una clave. Es solo para la práctica: DEBUG anota de más.
+# Con VERBOSE queda la huella de cada clave que se presenta, y no el motivo.
+LogLevel DEBUG
 
 # Corre con un usuario común: no puede usar PAM ni comprobar contraseñas.
 UsePAM no

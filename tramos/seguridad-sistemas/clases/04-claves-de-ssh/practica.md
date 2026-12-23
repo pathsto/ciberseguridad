@@ -142,7 +142,14 @@ Con salidas guardadas: **salidas A**.
    date -d '+30 days' +%Y%m%d
    ```
 
-   Agregá `,expiry-time="…"` después del `command`, primero con la fecha de **ayer**. Predecí qué ve el cartel, probá y buscá la razón con `tail -n 5 trabajo/servidor/registro.txt`. ¿Quién se entera del motivo, el cliente o el servidor?
+   Agregá `,expiry-time="…"` después del `command`, primero con la fecha de **ayer**. Predecí qué ve el cartel. Después probá y buscá la razón en el registro del servidor:
+
+   ```sh
+   ssh -F trabajo/cliente.conf -o BatchMode=yes -i trabajo/cartel esclusa
+   grep expired trabajo/servidor/registro.txt | tail -n 1
+   ```
+
+   `BatchMode=yes` hace que `ssh` no pregunte nada, como en el muelle, donde no hay nadie. ¿Quién se entera del motivo, el cliente o el servidor?
 9. Cambiá la fecha por la de dentro de 30 días y comprobá que el nivel vuelve. ¿Qué tiene que pasar en la vida real antes de que se cumpla ese plazo?
 
 Con salidas guardadas: **salidas B**.
