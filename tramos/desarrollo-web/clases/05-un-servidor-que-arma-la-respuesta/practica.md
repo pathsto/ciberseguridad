@@ -168,8 +168,8 @@ Entregá:
 
 - un dictamen de cada frase: qué línea la sostiene, la contradice o no alcanza;
 - los dos cambios que harías en el código, escritos;
-- después de tus cambios, qué código daría cada pedido del registro, y de cuál no podés estar seguro sin ver `TURNOS`;
-- qué pedido harías para comprobar el segundo cambio, y qué mirarías en lo que llega.
+- después de tus cambios, qué código daría cada pedido del registro, y de cuáles no podés estar seguro sin ver `TURNOS`;
+- qué pedido harías para comprobar cada cambio, y qué mirarías en lo que llega.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

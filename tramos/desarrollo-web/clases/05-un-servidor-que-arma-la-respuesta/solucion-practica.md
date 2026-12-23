@@ -114,7 +114,7 @@ La primera muestra lo que se escribió. La diferencia está en el `return` de `v
 
 ## 6. Los turnos de la veterinaria
 
-1. **«El turno 70 está cargado»: no alcanza.** `ver_turno` contesta 200 si lo encuentra y también si no, porque devuelve `no-esta.html` sin decir otro código. Hay que leer la página o la lista.
+1. **«El turno 70 está cargado»: no alcanza.** `ver_turno` contesta 200 si lo encuentra y también si no, porque devuelve `no-esta.html` sin decir otro código. Hay que leer la página o la lista. El código refuta el motivo, no la afirmación: el turno 70 puede estar cargado igual.
 2. **«Dio 404 porque el turno 7 no está»: el código la contradice.** Ninguna ruta empieza con `/turno/`, en singular. Daría 404 aunque el turno estuviera, y ninguna de las dos funciones contesta 404.
 3. **«Lo atendió `ver_dia`»: se sostiene.** `martes` no es un entero, así que la primera ruta no coincide. La segunda acepta ese texto.
 4. **«Llegó a `ver_turno`»: el código y el 405 la contradicen.** Las dos rutas son `@app.get`. Flask contestó sin llamar a ninguna, y en `ver_turno` no hay nada que rechace.
@@ -141,6 +141,6 @@ En `dia.html` se agrega `<h1>Turnos del {{ dia }}</h1>`. También vale conservar
 
 **Después:** `/turnos/martes` sigue en 200, `/turno/7` en 404 y el `POST` en 405. De `/turnos/7` y de `/turnos/70` no hay seguridad: 200 si están cargados, 404 si no. Antes daban 200 en los dos casos.
 
-**La comprobación:** pedir `/turnos/<b>martes` con un programa que muestre el HTML. Antes llega `<b>`; después tiene que llegar `&lt;b&gt;`. Mirar solo la pantalla no alcanza para saber qué caracteres viajaron. El `</b>` de cierre no se puede poner en esa dirección, porque lleva una barra y la ruta no la acepta.
+**Las comprobaciones:** para el 404, pedir un número que sepas que no está cargado y mirar el código: antes da 200; después, 404. Para el día, pedir `/turnos/<b>martes` con un programa que muestre el HTML. Antes llega `<b>`; después tiene que llegar `&lt;b&gt;`. Mirar solo la pantalla no alcanza para saber qué caracteres viajaron. El `</b>` de cierre no se puede poner en esa dirección, porque lleva una barra y la ruta no la acepta.
 
 > **Fuente:** la frase sobre `GET` y para qué está cada paquete, de [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/#http-methods) e [Installation](https://flask.palletsprojects.com/en/stable/installation/#dependencies); el PIN, de [Debugging Application Errors](https://flask.palletsprojects.com/en/stable/debugging/). Todo de Flask, de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). El código y los casos son propios.

@@ -1,5 +1,5 @@
 ---
-original: 89ba764ca9de
+original: 723146926091
 ---
 # The two repair pages
 
@@ -171,8 +171,8 @@ Hand in:
 
 - a ruling on each sentence: which line supports it, contradicts it or isn’t enough;
 - the two changes you’d make to the code, written out;
-- after your changes, what code each request in the log would give, and which one you can’t be sure of without seeing `TURNOS`;
-- which request you’d make to check the second change, and what you’d look at in what arrives.
+- after your changes, what code each request in the log would give, and which ones you can’t be sure of without seeing `TURNOS`;
+- which request you’d make to check each change, and what you’d look at in what arrives.
 
 **To pick up again:** save your ruling before opening the solution.
 
@@ -215,7 +215,7 @@ Content-Type: text/html; charset=utf-8
 <p>Luz quemada en el pasillo</p>
 ```
 
-**D. The six requests**, with the application from the solution. Look at them only after predicting. Only a part of the list and of the detail is shown; `[…]` marks what’s missing. In `Allow`, the order of the methods may change from one time to another:
+**D. The six requests**, with the application from the solution. Look at them only after predicting. Only a part of the list and of the detail is shown; `[…]` marks what’s missing. The solution’s `description` is in Spanish: “Ese arreglo no está en la lista.” means “That repair isn’t in the list.”. In `Allow`, the order of the methods may change from one time to another:
 
 ```text
 GET /arreglos -> 200 OK

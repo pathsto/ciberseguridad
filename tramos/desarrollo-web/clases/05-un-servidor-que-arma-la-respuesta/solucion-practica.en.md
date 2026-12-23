@@ -1,5 +1,5 @@
 ---
-original: b5487f504d5b
+original: 4d037560369b
 ---
 # A reference solution
 
@@ -117,7 +117,7 @@ The first one shows what was written. The difference is in the `return` of `ver_
 
 ## 6. The vet’s appointments
 
-1. **“Appointment 70 is in the data”: not enough.** `ver_turno` answers 200 if it finds it and also if it doesn’t, because it returns `no-esta.html` without giving another code. You have to read the page or the list.
+1. **“Appointment 70 is in the data”: not enough.** `ver_turno` answers 200 if it finds it and also if it doesn’t, because it returns `no-esta.html` without giving another code. You have to read the page or the list. The code refutes the reason, not the claim: appointment 70 may be in the data all the same.
 2. **“It gave 404 because appointment 7 isn’t there”: the code contradicts it.** No route starts with `/turno/`, in the singular. It would give 404 even if the appointment were there, and neither of the two functions answers 404.
 3. **“It was handled by `ver_dia`”: it holds.** `martes` isn’t an integer, so the first route doesn’t match. The second accepts that text.
 4. **“It reached `ver_turno`”: the code and the 405 contradict it.** Both routes are `@app.get`. Flask answered without calling either, and there’s nothing in `ver_turno` that rejects anything.
@@ -144,6 +144,6 @@ In `dia.html` you add `<h1>Turnos del {{ dia }}</h1>`. Keeping `no-esta.html` is
 
 **Afterwards:** `/turnos/martes` stays at 200, `/turno/7` at 404 and the `POST` at 405. There’s no certainty about `/turnos/7` and `/turnos/70`: 200 if they’re in the data, 404 if not. Before, they gave 200 in both cases.
 
-**The check:** request `/turnos/<b>martes` with a program that shows the HTML. Before, `<b>` arrives; afterwards, `&lt;b&gt;` has to arrive. Looking only at the screen isn’t enough to know which characters travelled. The closing `</b>` can’t be put in that address, because it contains a slash and the route doesn’t accept it.
+**The checks:** for the 404, request a number you know isn’t in the data and look at the code: before, it gives 200; afterwards, 404. For the day, request `/turnos/<b>martes` with a program that shows the HTML. Before, `<b>` arrives; afterwards, `&lt;b&gt;` has to arrive. Looking only at the screen isn’t enough to know which characters travelled. The closing `</b>` can’t be put in that address, because it contains a slash and the route doesn’t accept it.
 
 > **Source:** the sentence about `GET` and what each package is for, from [Quickstart](https://flask.palletsprojects.com/en/stable/quickstart/#http-methods) and [Installation](https://flask.palletsprojects.com/en/stable/installation/#dependencies); the PIN, from [Debugging Application Errors](https://flask.palletsprojects.com/en/stable/debugging/). All from Flask, by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). The code and the cases are our own.

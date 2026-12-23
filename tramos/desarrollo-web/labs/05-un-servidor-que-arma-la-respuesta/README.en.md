@@ -1,5 +1,5 @@
 ---
-original: 74eaeb8bde7a
+original: 6f53749f8a11
 ---
 # The repair pages, in Flask
 
@@ -54,6 +54,7 @@ python ../laboratorio.py revisar
 ## If something fails
 
 - **`No module named flask`** or “This Python doesn’t have Flask”: the environment isn’t activated in that terminal. Activate it again.
+- **`No matching distribution found`** when installing: your Python may be older than 3.10. Check with `python --version`. If you have a newer one, delete `.venv` and create the environment with that one; if not, carry on with the saved output.
 - **On Debian or Ubuntu, `ensurepip is not available`** when creating the environment: the system package `python3-venv` is missing. Installing it requires administrator permissions. If you don’t have them, carry on with the practice’s saved output.
 - **On Windows, PowerShell won’t run `activate`**: there’s no need to activate it. Type `.venv\Scripts\python` instead of `python` in each command.
 - **`pip` says that the packages don’t match the hashes** (`DO NOT MATCH THE HASHES`): the file that arrived isn’t one of those in the list. Don’t install it some other way. Try on another network and, if it happens again, carry on with the saved output.
