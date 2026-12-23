@@ -1,10 +1,11 @@
 {
-  "original": "2e9f70d6ce75",
+  "original": "c84116dd2640",
   "titulo": "Encrypting for whoever holds the private key",
   "saber_antes": [
     "Read a short Python function and complete it, as in Problem solving and programming. The terminal, `import`, bytes, files and exceptions are explained here.",
     "Say what it shows when authenticated encryption opens or is rejected, and what associated data does, as in class 5.",
-    "Know that a hash is only good for comparing if the reference is out of reach of whoever could have changed the file, as in class 3. What a public key and a signature are is explained in the readings."
+    "Know that a hash is only good for comparing if the reference is out of reach of whoever could have changed the file, as in class 3. What a public key and a signature are is explained in the readings.",
+    "Know that an altered ML-KEM encapsulated secret gives another secret and not an error, as in class 9."
   ],
   "entender": [
     "Why a machine can encrypt backups that it can’t open afterwards, and what’s left unprotected.",
