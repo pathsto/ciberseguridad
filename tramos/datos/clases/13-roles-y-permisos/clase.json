@@ -1,0 +1,174 @@
+{
+  "id": "datos/13",
+  "titulo": "Quién puede hacer qué: roles y permisos",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Correr comandos en una máquina virtual Linux propia e instalar un paquete, como en las clases 3 y 13 de Arquitectura de computadoras y sistemas operativos. Quien no la tenga puede hacer la vía con salidas guardadas.",
+    "Decir qué puede hacer una cuenta con un archivo según sus permisos, como en la clase 9 de Arquitectura de computadoras y sistemas operativos.",
+    "Distinguir un control que consta que funciona de un pedido, como en la clase 14 de Introducción a la seguridad. Lo que hace falta de tablas y de SQL se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué un rol no puede hacer nada con una tabla hasta que se lo dan, y qué permiso pide cada necesidad.",
+    "Qué muestra un intento rechazado, y por qué cero filas, otro error o una prueba como superusuario no muestran lo mismo."
+  ],
+  "construir": {
+    "que": "Una tabla con lo que cada uno de cuatro roles puede hacer sobre cada tabla, los permisos de PostgreSQL que la cumplen, una vista que esconde los teléfonos y la evidencia de cada fila. Además, el dictamen de los permisos de otra organización.",
+    "comprobar": "Entrá con cada rol y probá también lo que tiene que fallar: el código tiene que ser `42501`. `check.sh` recorre todas las celdas de esa manera. Después dale un permiso de más al agente y correlo de nuevo: tiene que marcarlo. Si probás como superusuario, ese permiso de más no se nota."
+  },
+  "objetivos": [
+    "Escribir, a partir de una necesidad, qué acciones necesita cada rol sobre cada tabla y darlas con GRANT.",
+    "Distinguir un permiso denegado de otro error y de un cambio que no encontró filas.",
+    "Comprobar los permisos de un rol conectándose con ese rol, y explicar por qué hacerlo como superusuario no muestra nada.",
+    "Esconder una columna con una vista y comprobar que no quede otro camino hacia ella."
+  ],
+  "minutos": 256,
+  "bibliografia": [
+    {
+      "ref": "pg-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. La lectura de la parte 1 de la práctica: quién puede usar un objeto nuevo, qué deja cada permiso y cuáles se dan por columna."
+    },
+    {
+      "ref": "pg-atributos",
+      "grupo": "base",
+      "para_que": "En inglés. Un párrafo, «superuser status»: por qué probar con un superusuario no muestra los permisos de nadie."
+    },
+    {
+      "ref": "pg-vistas",
+      "grupo": "base",
+      "para_que": "En inglés. El ejemplo del asistente que ve una parte de los teléfonos, y por qué funciona. Avisa que esconder filas pide algo más, que esta clase no usa."
+    },
+    {
+      "ref": "pg-crear-vista",
+      "grupo": "base",
+      "para_que": "En inglés. En las notas: con qué permisos se lee la tabla de abajo y cuándo se puede escribir a través de una vista."
+    },
+    {
+      "ref": "pg-errores",
+      "grupo": "base",
+      "para_que": "En inglés. La lista de códigos: buscá ahí el de cada error que te aparezca."
+    },
+    {
+      "ref": "pg-peer",
+      "grupo": "base",
+      "para_que": "En inglés. Media página que explica el primer error que ve casi todo el mundo al entrar con otro rol."
+    },
+    {
+      "ref": "pg-set-role",
+      "grupo": "base",
+      "para_que": "En inglés. Qué cambia y qué no al pasar a otro rol sin volver a entrar."
+    },
+    {
+      "ref": "pg-psql",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones de `psql` que usa la práctica: `-X`, `-U`, `-h`, `-1`, `ON_ERROR_STOP` y `SQLSTATE`."
+    },
+    {
+      "ref": "sqlite-sin-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. Un párrafo: por qué SQLite no tiene `GRANT`."
+    },
+    {
+      "ref": "owasp-acceso-datos",
+      "grupo": "profundizar",
+      "para_que": "En castellano. Una lista corta para revisar otra base: menor privilegio y una credencial por nivel de confianza. No reemplaza probar cada permiso."
+    },
+    {
+      "ref": "pg-esquemas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. §§5.10.4 a 5.10.6: el otro permiso que hace falta, `USAGE` sobre el esquema, cuando las tablas no están en `public`."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Una cuenta para todos (8 min)",
+      "texto": "Caso ficticio. Una mapoteca, que es una biblioteca de mapas, guarda en una base de datos tres listas: los mapas, los socios con su teléfono y los pedidos, que alguien tiene que aprobar. La usan cuatro: quien la armó, el programa del mostrador, un informe que se hace una vez por mes y un agente de IA que contesta consultas y anota pedidos. Hoy los cuatro entran con la misma cuenta, que puede todo. Cuando preguntás, te dicen: «No hay problema: al agente le pedimos que no mire los teléfonos ni apruebe pedidos». ¿Qué dejarías hacer a cada uno con cada lista? Y si alguien no te cree, ¿cómo le mostrarías que el agente no puede aprobar un pedido? Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que no se da, no se puede (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "El permiso justo (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué demuestra un intento (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Leer un rechazo (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Mostrar una parte (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que queda abierto (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/13-roles-y-permisos",
+      "verifica": "labs/13-roles-y-permisos/check.sh",
+      "titulo": "La tabla primero, los permisos después (140 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá qué intento la probaría, con qué rol y qué código daría. Después fijate si lo que afirma habla de ese código o de otra cosa.",
+      "titulo": "Las notas para quien cuide la mapoteca (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

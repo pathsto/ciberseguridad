@@ -1,5 +1,5 @@
 {
-  "original": "de9dd3dc8ca8",
+  "original": "6a0a97ce7005",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -197,6 +197,10 @@
       "titulo": "SQLite: VACUUM",
       "por_que": "Class 14. Read: §2.1. VACUUM INTO takes a consistent copy of a database in use. If it is interrupted halfway, the copy may be incomplete."
     },
+    "sqlite-wal": {
+      "titulo": "Write-Ahead Logging",
+      "por_que": "Class 14. Read: §§1, 2.1 and 4. In this mode, committed changes can stay in the -wal file for a while. It says that file is part of the database and that copying without it can lose committed transactions."
+    },
     "python-sqlite-es": {
       "titulo": "sqlite3: Python interface for SQLite databases (in Spanish)",
       "por_que": "Classes 9 and 12, in Spanish. Read: the sections on the command-line interface, placeholders, the connection as a context manager, SQLite URIs and transaction control. It also gives a SQLite shell from Python 3.12, for anyone who cannot install another. Some paragraphs are still in English. Class 9: by default, the module opens a transaction before an UPDATE even if BEGIN is not written; with `isolation_level=None`, it does not."
@@ -257,9 +261,37 @@
       "titulo": "PostgreSQL 17, §39.5: Rules and Privileges",
       "por_que": "Class 13. Read: up to the use of security_barrier. Shows how a view hides a column and warns that hiding rows takes something more: the practice hides only a column."
     },
+    "pg-crear-vista": {
+      "titulo": "PostgreSQL 17: CREATE VIEW",
+      "por_que": "Class 13. Read: security_invoker, the notes and “Updatable Views”. Says whose privileges are used to read the underlying table, by default those of the view’s owner, and when you can write through a view."
+    },
+    "pg-errores": {
+      "titulo": "PostgreSQL 17, Appendix A: PostgreSQL Error Codes",
+      "por_que": "Class 13. Read: the introduction and rows 00000, 23503, 23514, 42501, 42703 and 42P01. Asks you to look at the code and not the text, which can change with the version or the language."
+    },
+    "pg-peer": {
+      "titulo": "PostgreSQL 17, §20.9: Peer Authentication",
+      "por_que": "Class 13. Read: complete. The method compares the operating system user with the requested role, on local connections only. Debian sets it for the socket."
+    },
+    "pg-set-role": {
+      "titulo": "PostgreSQL 17: SET ROLE",
+      "por_que": "Class 13. Read: description and notes. The privileges become those of the other role, but session_user is still the one that logged in: it doesn’t test that the other one can connect."
+    },
+    "pg-psql": {
+      "titulo": "PostgreSQL 17: psql",
+      "por_que": "Classes 13 and 14. Read: options -1, -U, -X, -w and -v, “Exit Status” and the ON_ERROR_STOP and SQLSTATE variables. It says psql ends with 0 if it reached the end and with 3 if an error stopped it with ON_ERROR_STOP. It’s a long reference: use it to look up an option, not to read it through."
+    },
     "pg-dump": {
       "titulo": "PostgreSQL 17, §25.1: SQL Dump",
       "por_que": "Class 14. Read: §§25.1.1 and 25.1.2. States that pg_dump does not save roles, that they have to be created before restoring, and that psql carries on after an error unless told to stop."
+    },
+    "pg-dump-opciones": {
+      "titulo": "PostgreSQL 17: pg_dump",
+      "por_que": "Class 14. Read: --create, --no-owner, --no-privileges and the notes. The permissions of the database itself, such as who can connect, go in the backup only with --create."
+    },
+    "pg-dump-roles": {
+      "titulo": "PostgreSQL 17: pg_dumpall",
+      "por_que": "Class 14. Read: --roles-only, --no-role-passwords and the notes. It copies the roles with their stored passwords, and warns that the administrator will give “role already exists” when restoring."
     },
     "pg-trigger": {
       "titulo": "PostgreSQL 17, §41.10: Trigger Functions",
@@ -312,6 +344,10 @@
     "copias-sib-es": {
       "titulo": "Back up and recover from information loss (in Spanish)",
       "por_que": "Class 14, in Spanish. Read: “Recuperación de la práctica” and “Otras consideraciones”. Says that what matters is being able to restore, not having made a copy. It is about files, not databases."
+    },
+    "nist-contingencia": {
+      "titulo": "Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1",
+      "por_que": "Class 14. Read: §3.2.1, where it defines RTO and RPO. It dates from 2010 and is written for United States federal agencies; both definitions are still in use. It says it is not subject to copyright and that attribution is appreciated."
     },
     "copias-321": {
       "titulo": "Data Backup Options",

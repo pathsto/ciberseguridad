@@ -1,0 +1,32 @@
+{
+  "original": "37bda21e8ad4",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a Linux server, `ls -l` shows `-rw-r----- 1 nora recepcion 812 turnos.txt`. The `visita` account isn’t in the `recepcion` group. Which test shows that `visita` can’t read that file?",
+      "opciones": [
+        "`sudo cat turnos.txt`, and see whether the system lets it be opened",
+        "`sudo -u visita cat turnos.txt`, and see that it gives “Permission denied”",
+        "`cat turnos.txt` from Nora’s account, and see that it shows it"
+      ],
+      "explicacion": "The one that runs as `visita`. `sudo cat` runs as root, and root doesn’t go through the read permissions: it opens it anyway. Nora’s shows what the owner can do, which is another question. As in class 9 of Architecture, the kernel decides by the account the process runs with: to know what an account can do you have to run with that account. Today you’ll do the same with a database."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An AI agent sorts a club’s photos. Its instructions say “don’t delete any”. The account it uses can delete any file in the folder. What does the club have today against a deletion?",
+      "opciones": [
+        "Prevention: the instruction is written down and the agent always receives it",
+        "Detection: if a photo is missing, someone will notice sooner or later",
+        "A request: nothing yet shows that the agent can’t delete"
+      ],
+      "explicacion": "A request. It may help, but the agent can make a mistake or receive another instruction, and the account lets it. As in class 14 of Introduction to security, a control counts if it’s on record that it works today and it can be checked again. The second option counts on someone noticing, and nobody was put in charge of looking. For real prevention, the agent’s account shouldn’t be able to delete, and that would have to be tested."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A query joins 12 accesses with the people responsible for them using an `INNER JOIN`. It gives 9 rows and no error. What can you state?",
+      "opciones": [
+        "That at least 3 accesses found no match",
+        "That 3 accesses were deleted from their table",
+        "That you don’t have permission to see 3 accesses"
+      ],
+      "explicacion": "That at least 3 were left without a match. Nine rows can show nine different accesses at most, and fewer if one repeats. The others are still in their table: an `INNER JOIN` drops from the result, without warning, whatever finds no match. That’s from class 4 of this stage. The third option mixes up two things you’ll separate today: when a role lacks the privilege to read a table, PostgreSQL doesn’t hand over a shorter result, but an error."
+    }
+  }
+}

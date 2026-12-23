@@ -1,0 +1,32 @@
+{
+  "original": "597e22bd3c57",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the map library. The agent can read `mapas`, `pedidos` and `socios_sin_telefono`, and add requests with `mapa` and `socio`. Which of these things can it do?",
+      "opciones": [
+        "Approve a request, if it recorded it itself a moment before",
+        "Say which maps Greta asked for, even though it doesn’t read the `socios` table",
+        "Find out Greta’s phone number, by looking her up by number in the view"
+      ],
+      "explicacion": "Say which maps she asked for. The view gives it Greta’s number, and `pedidos` says which maps that number asked for. Each privilege on its own looks harmless, and together they answer something about a person: it’s worth deciding whether that’s all right. It can’t approve, because having recorded a row doesn’t make it its owner and it lacks `UPDATE`. The phone number isn’t in the view, however you look for it. And it can indeed record a hundred requests in Greta’s name: the privilege doesn’t tell a good one from a bad one."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A plant nursery created the view `clientes_sin_correo` (customers without email) for the role `informes`. Then, so as not to forget anything, it ran `GRANT SELECT ON ALL TABLES IN SCHEMA public TO informes;`. It logged in as `informes`, queried the view and saw no email addresses. What is left to test?",
+      "opciones": [
+        "That `informes` can’t read the `clientes` table: with that `GRANT`, it can",
+        "That the view doesn’t show email addresses when `postgres` queries it either",
+        "Nothing: it logged in with the right role and the view doesn’t show the column"
+      ],
+      "explicacion": "The table. “All tables” includes `clientes`, and with that `informes` reads the email addresses without going through the view. The test was made with the right role and on the wrong object. Querying the view as `postgres` gives the same columns and adds nothing. When something is hidden, test the direct way, not only the one you prepared."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In `\\dp`, the `reservas` table shows `bot=r/duenia` in the table’s privileges and, in the per-column privileges, `bot=a/duenia` for `cancha` and for `dia`. The table also has the column `pagada`. What can `bot` do?",
+      "opciones": [
+        "Read only `cancha` and `dia`, and add complete rows",
+        "Read the whole table, and add rows giving `pagada` too",
+        "Read the whole table, and add rows giving only `cancha` and `dia`"
+      ],
+      "explicacion": "Read everything and add giving two columns. `r` is `SELECT` and it’s in the table’s privileges, so it holds for every column. `a` is `INSERT` and appears only on two columns. The first option swaps the two parts. The second sees the `a` and doesn’t look at what it’s next to. If `pagada` has a default value, the row takes it; if it’s mandatory and has none, `bot` won’t be able to add any."
+    }
+  }
+}

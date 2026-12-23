@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Volvé a la mapoteca. El agente puede leer `mapas`, `pedidos` y `socios_sin_telefono`, y agregar pedidos con `mapa` y `socio`. ¿Cuál de estas cosas puede hacer?",
+      "opciones": [
+        "Aprobar un pedido, si lo anotó él mismo un momento antes",
+        "Decir qué mapas pidió Greta, aunque no lea la tabla `socios`",
+        "Averiguar el teléfono de Greta, buscándola por su número en la vista"
+      ],
+      "correcta": 1,
+      "explicacion": "Decir qué mapas pidió. La vista le da el número de Greta, y `pedidos` dice qué mapas pidió ese número. Cada permiso por separado parece inofensivo, y juntos contestan algo sobre una persona: conviene decidir si está bien. No puede aprobar, porque haber anotado una fila no lo hace dueño de ella y le falta `UPDATE`. El teléfono no está en la vista, se busque como se busque. Y sí puede anotar cien pedidos a nombre de Greta: el permiso no distingue uno bueno de uno malo."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un vivero creó la vista `clientes_sin_correo` para el rol `informes`. Después, para no olvidarse de nada, corrió `GRANT SELECT ON ALL TABLES IN SCHEMA public TO informes;`. Entró como `informes`, consultó la vista y no vio ningún correo. ¿Qué falta probar?",
+      "opciones": [
+        "Que `informes` no pueda leer la tabla `clientes`: con ese `GRANT`, puede",
+        "Que la vista tampoco muestre correos cuando la consulta `postgres`",
+        "Nada: entró con el rol correcto y la vista no muestra la columna"
+      ],
+      "correcta": 0,
+      "explicacion": "La tabla. «Todas las tablas» incluye `clientes`, y con eso `informes` lee los correos sin pasar por la vista. La prueba se hizo con el rol correcto y sobre el objeto equivocado. Consultar la vista como `postgres` da las mismas columnas y no agrega nada. Cuando algo se esconde, probá el camino directo, no solo el que preparaste."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En `\\dp`, la tabla `reservas` muestra `bot=r/duenia` en los permisos de la tabla y, en los permisos por columna, `bot=a/duenia` para `cancha` y para `dia`. La tabla tiene además la columna `pagada`. ¿Qué puede hacer `bot`?",
+      "opciones": [
+        "Leer solo `cancha` y `dia`, y agregar filas completas",
+        "Leer toda la tabla, y agregar filas dando también `pagada`",
+        "Leer toda la tabla, y agregar filas dando solo `cancha` y `dia`"
+      ],
+      "correcta": 2,
+      "explicacion": "Leer todo y agregar dando dos columnas. `r` es `SELECT` y está en los permisos de la tabla, así que vale para todas las columnas. `a` es `INSERT` y figura solo en dos columnas. La primera opción cruza las dos partes. La segunda ve la `a` y no mira al lado de qué está. Si `pagada` tiene un valor por defecto, la fila lo toma; si es obligatoria y no lo tiene, `bot` no va a poder agregar ninguna."
+    }
+  ]
+}

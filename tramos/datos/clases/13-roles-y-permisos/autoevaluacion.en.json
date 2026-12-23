@@ -1,0 +1,55 @@
+{
+  "original": "da3ec1f02f47",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A pigeon loft keeps its homing pigeons in `palomas` and its releases in `sueltas`. Someone logs in as `visitante` and writes down: `SELECT * FROM sueltas` gives `42501`; `DELETE FROM palomas WHERE anillo = 0` gives `00000` and `DELETE 0`; `SELECT * FROM paloma` gives `42P01`. Which privilege should be reviewed first?",
+      "opciones": [
+        "The one to read `sueltas`: it’s the only attempt rejected because of a privilege",
+        "The one to delete in `palomas`: the database accepted the statement",
+        "The one to read `palomas`: the third attempt shows that it doesn’t have it"
+      ],
+      "explicacion": "The one to delete. `DELETE 0` means there was no pigeon with ring 0, not that it’s forbidden: with another number, it deletes. The `42501` on `sueltas` may be exactly what was wanted for a visitor. The third attempt has the name misspelled and says nothing about reading `palomas`; the second suggests it can, because looking up by `anillo` requires reading that column. The most reassuring result of the three is the one hiding the problem."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A club keeps its members in `socios.db`, a SQLite file. An agent runs on the same machine with its own Linux account. It has to be able to read the names and not the home addresses. Which option achieves it?",
+      "opciones": [
+        "Creating a view without home addresses in `socios.db` and telling the agent to query only the view",
+        "Taking away the agent’s account’s write permission on `socios.db` and leaving it read",
+        "Giving it another file, without the home address column, and no permission on `socios.db`"
+      ],
+      "explicacion": "Giving it another file. SQLite has no roles: only the file’s permissions count, and whoever can read it reads all of it. With the view, the agent opens the same file and can query the table; telling it not to is a request. Without write permission nothing changes, and it still reads the home addresses. It’s class 9 of Architecture: `r` holds for the whole file, not for a part. The other way out is moving the database to a server with roles. The separate file brings new work: keeping it up to date."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a warehouse, an electronic sign reads the `avisos` (notices) table and marks each one with `UPDATE avisos SET mostrado = true WHERE id = 12`. It mustn’t be able to change the `texto` column. Which privilege is right?",
+      "opciones": [
+        "`GRANT SELECT, UPDATE (mostrado) ON avisos TO cartel;`",
+        "`GRANT UPDATE (mostrado) ON avisos TO cartel;`",
+        "`GRANT SELECT, UPDATE ON avisos TO cartel;`"
+      ],
+      "explicacion": "`SELECT` on the table and `UPDATE` only on `mostrado`. `UPDATE`, like `INSERT`, can be given per column. The second option looks the tightest and isn’t enough: the sign couldn’t read the notices, or find number 12. The third works, and lets it rewrite the text of any notice. Test both things: that `mostrado` works and that `texto` gives `42501`."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A museum moved the privileges it has given to a table, `permisos` (`rol`, `tabla`), with no repeats, and recorded in `usos` (`rol`, `tabla`, `dia`) each time a role used a table in the last 30 days. It wants the list of privileges nobody used, to review whether they’re surplus. Which query gives it and what does it say?",
+      "opciones": [
+        "`INNER JOIN` of the two by role and table: the ones that don’t come out can be taken away",
+        "`LEFT JOIN` from `permisos` by role and table, keeping the ones with no use: you have to find out whether they’re needed",
+        "`LEFT JOIN` from `usos` by role and table, keeping the ones with no privilege: those are the surplus ones"
+      ],
+      "explicacion": "The `LEFT JOIN` from `permisos`. What may be missing is the use, so the list of privileges has to come out whole, as in class 4. The `INNER JOIN` shows only the used ones, and to know which are missing you’d have to compare by hand. The one that starts from `usos` answers something else: uses without a recorded privilege, for example a superuser’s. And careful with the conclusion: a report that runs once a year doesn’t appear in 30 days, and taking away its privilege breaks it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A philately club, which collects stamps, has the tables `estampillas` (stamps: `id`, `pais`, `anio`, `precio`) and `ofertas` (offers: `id`, `estampilla`, `socio`, `estado`). An agent answers which stamps there are, without giving the price, and records offers, which always start with `estado` as “pendiente” (pending), the default value. It also reads the offers. Whoever configured it ran:\n\n```sql\nCREATE VIEW catalogo AS SELECT id, pais, anio FROM estampillas;\nGRANT SELECT ON catalogo TO agente;\nGRANT SELECT, INSERT ON ofertas TO agente;\n```\n\nThey logged in as `agente` and wrote down two tests: `SELECT precio FROM catalogo` gives `42703`, and `UPDATE ofertas SET estado = 'aceptada' WHERE id = 1` gives `42501`. They conclude: “it doesn’t see prices and can’t accept offers”. Say, for each half of the conclusion, whether it’s true and whether those tests support it. Fix the privileges if needed. Write the missing attempts, with the role and the code you expect, and something that wouldn’t be proven even then.",
+      "respuesta_modelo": "“It doesn’t see prices” is true with these privileges: it was only given the view, which doesn’t have the column. The test doesn’t support it: `42703` says that the view has no `precio`, and says nothing about the table. What’s missing is `SELECT precio FROM estampillas` as `agente`, and I expect `42501`. “It can’t accept offers” is false. It can’t change one that’s already there, and the `42501` does show that. But `INSERT` was given on the whole table: it can record an offer that starts out accepted. `INSERT INTO ofertas (estampilla, socio, estado) VALUES (1, 5, 'aceptada')` as `agente` would show it, inside a transaction that’s undone and with a stamp and a member that exist: today it gives `00000`. Fix: `REVOKE INSERT ON ofertas FROM agente;` and `GRANT INSERT (estampilla, socio) ON ofertas TO agente;`. Afterwards, that attempt has to give `42501`, and the same one without `estado`, `00000`, to know that the agent can still work. It isn’t proven that the offers it records are true, or that nobody else uses its password, or what happens if it’s given another privilege tomorrow.",
+      "explicacion": "There’s a weak test with a true conclusion and a good test with a conclusion that goes further. It’s worth separating the two questions: which privileges there are and what each attempt shows. The most common mistake is accepting the second half, because the code is the right one: it answers for `UPDATE`, and you can also get to “aceptada” with `INSERT`. The other is running only the per-column `GRANT`: without the `REVOKE`, the privilege on the whole table is still there. Using only attempts that fail isn’t enough either: an agent with no privileges at all would pass them all."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A gym has the table `clientes` and the view `nombres`, both created by `duenia`. The view is `SELECT numero, nombre FROM clientes`. The role `cartelera` was given `GRANT ALL ON nombres` and nothing on `clientes`. No other table references `clientes`. Can `cartelera` delete a customer?",
+      "opciones": [
+        "No: deleting in `clientes` would give it `42501`, because it has nothing on the table",
+        "No: a view is a saved query, and through a query you can only read",
+        "Yes: by deleting in the view, which acts on the table with `duenia`’s privileges"
+      ],
+      "explicacion": "Yes. `DELETE FROM nombres WHERE numero = 8` deletes the row from `clientes`. In PostgreSQL you can write through a simple view, and that change is checked with the privileges of the view’s owner. The first option says something true about the direct way and doesn’t look at the other. `GRANT SELECT` was enough. To show it, log in as `cartelera` and try to delete in the view: it has to give `42501`."
+    }
+  }
+}
