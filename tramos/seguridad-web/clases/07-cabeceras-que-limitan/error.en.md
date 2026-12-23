@@ -1,5 +1,5 @@
 ---
-original: d51ced92adf7
+original: 74dd54d232e4
 ---
 # The notes of whoever enforced the policy
 
@@ -11,7 +11,7 @@ Decide whether each one is correct. For each one you mark as wrong, write **the 
 >
 > 1. A comment with `<strong>` still appears in bold. It has no code, and the policy does not look at it.
 > 2. With the policy enforced, the button did not work until I moved its code to `reparacion.js`, even though that file already carried the nonce. The nonce counts for a tag, not for an attribute.
-> 3. `costo.js` comes from our own server, so it also worked without the nonce. I added it to keep the templates consistent.
+> 3. `costo.js` comes from our own server, so with the policy enforced it also worked without the nonce. I added it to keep the templates consistent.
 > 4. I had the policy in report-only for a few days. During those days, the code in the comments kept running.
 > 5. If someone copies the nonce they see on the page and puts it in the `<script>` of a comment, that script runs when the repair is opened again.
 > 6. A page on another port cannot show the workshop in a frame. It can have a link that opens it, and this policy does not prevent that.

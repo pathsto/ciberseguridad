@@ -1,5 +1,5 @@
 ---
-original: cb7ae7f83968
+original: 6f79f42c2223
 ---
 # A policy for the workshop
 
@@ -24,7 +24,7 @@ python3 -m pip install -r requirements.txt
 
 `-m venv .venv` creates the environment, and `. .venv/bin/activate` activates it in that terminal. `pip` is Python’s installer, and `requirements.txt` says which version of Flask to install. If you open another terminal, go back to the folder and repeat only the line that activates it.
 
-Without `git`, download the ZIP from the repository page and copy that folder by hand. On Windows, create the environment with `py -m venv .venv`, activate it with `.venv\Scripts\activate` and then write `python` wherever it says `python3`. We have not tried the practice on Windows or on Mac: if something comes out differently, note it down.
+Without `git`, download the ZIP from the repository page and copy that folder by hand. The one in the ZIP is called `ciberseguridad-main`: write that name wherever the practice says `ciberseguridad`. On Windows, create the environment with `py -m venv .venv`, activate it with `.venv\Scripts\activate` and then write `python` wherever it says `python3`. We have not tried the practice on Windows or on Mac: if something comes out differently, note it down.
 
 The programs keep their names and messages in Spanish. `taller` is workshop, `reparación` is repair and `cabeceras` is headers.
 
@@ -93,7 +93,7 @@ Now the workshop:
 **Do not touch the templates yet, and do not remove `| safe`.**
 
 1. In `taller/cabeceras.py`, write:
-   - the `nonce()` function from reading 2, complete;
+   - the `nonce()` function from reading 2, complete. At the very top go `import secrets` and `from flask import g`: without them, `servir.py` shows `NameError`;
    - a function `agregar(respuesta)` that sets `Content-Security-Policy-Report-Only` with `script-src` and the nonce, `object-src 'none'` and `base-uri 'none'`, and returns the response;
    - in `instalar(app)`, two lines: `app.after_request(agregar)` and `app.jinja_env.globals["nonce"] = nonce`. The second one lets the templates use `nonce()`.
 
@@ -130,6 +130,8 @@ If the console shows nothing, look in the network tab, in the response headers, 
 ## 4. In every response, with tests (35 min)
 
 **The tests first.** In `pruebas/test_cabeceras.py`, write three. `respuestas(self.taller)` gives you the name and the response of each request in the round.
+
+A test is a function whose name starts with `test_`, inside the `Cabeceras` class; it receives `self`, which brings the test workshop. `self.assertEqual(a, b)` fails if the two values are different, and `self.assertIn(a, b)`, if the text `a` is not in `b`. `respuesta.headers.get("X-Content-Type-Options")` gives a header’s value, or `None` if it is not there.
 
 1. **Every response** brings `X-Content-Type-Options: nosniff`, the `Referrer-Policy` you choose and an **enforced** CSP with the three directives you already have and `frame-ancestors 'none'`. `with self.subTest(nombre):` means that, if one fails, the rest are still looked at.
 2. **The nonce changes** in each response.

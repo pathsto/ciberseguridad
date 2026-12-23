@@ -21,7 +21,7 @@ python3 -m pip install -r requirements.txt
 
 `-m venv .venv` crea el entorno, y `. .venv/bin/activate` lo activa en esa terminal. `pip` es el instalador de Python, y `requirements.txt` dice qué versión de Flask instalar. Si abrís otra terminal, volvé a la carpeta y repetí solo la línea que activa.
 
-Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a mano. En Windows, creá el entorno con `py -m venv .venv`, activalo con `.venv\Scripts\activate` y después escribí `python` donde dice `python3`. No probamos la práctica en Windows ni en Mac: si algo da distinto, anotalo.
+Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a mano. La del ZIP se llama `ciberseguridad-main`: escribí ese nombre donde la práctica dice `ciberseguridad`. En Windows, creá el entorno con `py -m venv .venv`, activalo con `.venv\Scripts\activate` y después escribí `python` donde dice `python3`. No probamos la práctica en Windows ni en Mac: si algo da distinto, anotalo.
 
 | Archivo | Qué es |
 | --- | --- |
@@ -88,7 +88,7 @@ Ahora el taller:
 **Todavía no toques las plantillas ni saques `| safe`.**
 
 1. En `taller/cabeceras.py`, escribí:
-   - la función `nonce()` de la lectura 2, completa;
+   - la función `nonce()` de la lectura 2, completa. Arriba de todo van `import secrets` y `from flask import g`: sin ellos, `servir.py` muestra `NameError`;
    - una función `agregar(respuesta)` que ponga `Content-Security-Policy-Report-Only` con `script-src` y el nonce, `object-src 'none'` y `base-uri 'none'`, y devuelva la respuesta;
    - en `instalar(app)`, dos líneas: `app.after_request(agregar)` y `app.jinja_env.globals["nonce"] = nonce`. La segunda deja usar `nonce()` en las plantillas.
 
@@ -125,6 +125,8 @@ Si la consola no muestra nada, mirá en la pestaña de red, en las cabeceras de 
 ## 4. En todas las respuestas, con pruebas (35 min)
 
 **Primero las pruebas.** En `pruebas/test_cabeceras.py`, escribí tres. `respuestas(self.taller)` te da el nombre y la respuesta de cada pedido del recorrido.
+
+Una prueba es una función cuyo nombre empieza con `test_`, adentro de la clase `Cabeceras`; recibe `self`, que trae el taller de prueba. `self.assertEqual(a, b)` falla si los dos valores son distintos, y `self.assertIn(a, b)`, si el texto `a` no está en `b`. `respuesta.headers.get("X-Content-Type-Options")` da el valor de una cabecera, o `None` si no está.
 
 1. **Todas las respuestas** traen `X-Content-Type-Options: nosniff`, la `Referrer-Policy` que elijas y una CSP **activa** con las tres directivas que ya tenés y `frame-ancestors 'none'`. `with self.subTest(nombre):` hace que, si falla una, se sigan mirando las demás.
 2. **El nonce cambia** en cada respuesta.

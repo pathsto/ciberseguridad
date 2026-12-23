@@ -8,7 +8,7 @@ Decidí si cada una es correcta. Para cada una que marques como equivocada, escr
 >
 > 1. Un comentario con `<strong>` todavía aparece en negrita. No tiene código, y la política no lo mira.
 > 2. Con la política activa, el botón no anduvo hasta que pasé su código a `reparacion.js`, aunque ese archivo ya llevaba el nonce. El nonce vale para una etiqueta, no para un atributo.
-> 3. `costo.js` sale de nuestro propio servidor, así que andaba también sin el nonce. Se lo puse para que las plantillas queden parejas.
+> 3. `costo.js` sale de nuestro propio servidor, así que con la política activa andaba también sin el nonce. Se lo puse para que las plantillas queden parejas.
 > 4. Tuve la política unos días en solo aviso. Durante esos días, el código de los comentarios se siguió ejecutando.
 > 5. Si alguien copia el nonce que ve en la página y lo pone en el `<script>` de un comentario, ese script se ejecuta cuando se vuelve a abrir la reparación.
 > 6. Una página en otro puerto no puede mostrar el taller en un marco. Un enlace que lo abra sí puede tener, y esta política no lo impide.
