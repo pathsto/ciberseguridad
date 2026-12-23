@@ -1,0 +1,32 @@
+{
+  "original": "5b759cb8ff63",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. To sign, a private key is used, and anyone can verify the signature with the public key that pairs with it. You receive a payment request that claims to be from your supplier. It brings the signature and, inside the same message, the public key to verify it with. The verification succeeds. What do you know?",
+      "opciones": [
+        "That your supplier signed it: with anyone else the verification would have failed",
+        "That whoever put the message together had that pair’s private key, whoever they are",
+        "That the request is false: a public key never travels along with what it verifies"
+      ],
+      "explicacion": "That whoever put it together had that pair’s private key. Anyone can create a key pair, sign whatever they like and attach the public one: the verification always succeeds. The most likely mistake is the first option, because “the signature checks out” sounds like “it’s from her”. What’s missing is whose key it is, and you find that out by another route: a list you already had. The third option exaggerates: attaching the key doesn’t prove a deception, it just proves nothing in its favour."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A museum uses one same key to sign loans of paintings and rehearsals of those loans. The text of a rehearsal is identical to that of a loan. What stops a signed rehearsal from being used to take a painting out?",
+      "opciones": [
+        "That the name of the person signing is written in the text",
+        "That the list of allowed keys is kept on another machine",
+        "That signing and verifying use a different label for each use"
+      ],
+      "explicacion": "One label per use: it’s the context. Whoever hands over paintings always verifies with the label for loans, and a rehearsal doesn’t pass. The name doesn’t help, because it’s the same person in both. Keeping the list apart is necessary, but here the key is the allowed one: the problem is what it was used for. Having one key for loans and another for rehearsals would work too."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent’s log shows: “order 212, key `marta`, the signature doesn’t pass”. What can be written in the report without saying too much?",
+      "opciones": [
+        "That the order was rejected, and that why it didn’t pass is still to be found out",
+        "That someone altered order 212 after Marta signed it",
+        "That someone who isn’t Marta tried to pass themselves off as her"
+      ],
+      "explicacion": "That it was rejected and that the cause isn’t known. The result is the same if a space changed, if another key was used or if it was signed for another use. The other two options are possible, and neither is proven: even the name `marta` was written by whoever put the message together. To go further, you compare the text received with the one Marta says she sent."
+    }
+  }
+}
