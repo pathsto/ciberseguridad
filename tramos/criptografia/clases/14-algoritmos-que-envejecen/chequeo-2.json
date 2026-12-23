@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Es 2032 y el calendario que viste sigue igual. Un organismo federal de Estados Unidos usa RSA para firmar un boletín interno, en un sistema sin prioridad. Según las definiciones del NIST, ¿en qué situación está?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puede seguir, si quien responde por los datos examinó el riesgo y lo acepta",
+        "Está incumpliendo: después de 2030 ya no se permite firmar con RSA",
+        "Puede seguir sin decidir nada: el riesgo empieza recién después de 2035"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede seguir, con una decisión tomada por alguien. En 2032 RSA estaría desaconsejado: se puede usar, hay un riesgo y quien es dueño de los datos decide. El error más probable es la segunda opción, que confunde desaconsejado con prohibido; eso llega después de 2035. La tercera se equivoca para el otro lado: el riesgo no empieza en una fecha del calendario. El enunciado aclara que el sistema no tiene prioridad, porque los más importantes tienen plazos anteriores."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una escuela de cerámica de Tandil firma sus certificados de asistencia con P-256. OWASP pide retirar P-256 ya; el calendario del NIST la desaconseja después de 2030. Ninguna ley ni contrato le exige seguir a uno de los dos. ¿Qué anotación es correcta?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Hay que cambiarla esta semana: una fuente seria lo exige»",
+        "«Planificar. OWASP pide hacerlo ya; no nos obliga. Fecha: marzo, lo hace Nahir»",
+        "«Sin acción hasta 2030: el NIST es un organismo oficial y OWASP no»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Aplica la regla, anota quién pide un plazo más corto y a quién obliga, y pone fecha y responsable. La primera convierte una recomendación en una exigencia. Cambiarla esta semana puede ser una buena decisión, pero el motivo escrito es falso. La tercera compara quién es más oficial, cuando ninguno de los dos obliga a la escuela, y deja el cambio sin fecha ni responsable."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un fabricante de cerraduras electrónicas publica: «Recomendamos reemplazar el modelo K2 antes de junio», sin decir el motivo. Una especialista escribe: «Si piden eso, lo más probable es que ya sepan abrirlo». Un portal titula: «El fabricante confirmó que la K2 se puede abrir». ¿Qué se puede escribir en un informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el fabricante confirmó la falla, porque el portal lo cita",
+        "Que no hay nada que hacer, porque nadie mostró una prueba",
+        "Que el fabricante recomienda el cambio y una especialista deduce una falla"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: dice qué hizo cada uno. El fabricante recomendó y no explicó; la especialista dedujo, y lo aclaró con «lo más probable»; el portal le atribuyó al fabricante algo que no dijo. El error más probable es el primero, porque el titular es la versión más clara y más fácil de repetir. La segunda opción va al otro extremo: que falte la prueba pública no quita que haya una recomendación, y puede alcanzar para cambiar la cerradura."
+    }
+  ]
+}

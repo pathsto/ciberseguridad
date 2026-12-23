@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un teatro guarda cada reserva con AES-GCM y pone el número de función como dato asociado. Al abrir una reserva, el programa da `InvalidTag`. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien sin permiso modificó esa reserva",
+        "Que algo de lo que se usó para abrir no coincide con lo que se usó para cifrar",
+        "Que la clave es la correcta y el dato asociado no"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que algo no coincide: la clave, el nonce, el texto cifrado, el tag o el número de función. El mensaje no dice cuál, ni si fue a propósito. La primera opción es el error más común: un ataque da ese mensaje, y también lo da usar por equivocación la clave de otro año. Hoy vas a trabajar con varias claves a la vez, y `InvalidTag` va a aparecer cuando una no es la que corresponde."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un club de remo tiene una carpeta y una lista con el SHA-256 de cada archivo, hecha ayer. La lista está en una memoria USB que nadie más pudo tocar. Hoy se vuelven a calcular los hashes y uno solo es distinto. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese archivo cambió desde ayer, y los demás no",
+        "Que ese archivo lo cambió alguien de afuera del club",
+        "Que la lista ya no sirve para los demás archivos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cambió ese archivo. Con SHA-256, el mismo contenido da el mismo hash, y no se conoce manera de armar otro contenido que dé el mismo. Vale porque la lista estaba fuera del alcance de quien pudiera cambiar los archivos: si estuviera en la misma carpeta, se podría haber rehecho. No dice quién hizo el cambio ni para qué. Hoy vas a usar hashes para lo contrario: mostrar que unos archivos **no** cambiaron."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una biblioteca de partituras deriva con HKDF una clave por colección, a partir de un solo secreto. El salt y los info están escritos en un programa que cualquiera puede leer. Alguien copió **el secreto**. La biblioteca lo conserva, pasa todos los info de `v1` a `v2` y vuelve a cifrar todo. ¿Qué puede abrir ahora quien tiene la copia, si consigue los archivos nuevos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: con otro info, las claves son otras",
+        "Solo los de una colección: cada una tiene su propia clave",
+        "Todos: con el secreto calcula también las claves de `v2`"
+      ],
+      "correcta": 2,
+      "explicacion": "Todos. Las claves de `v2` son distintas de las de `v1`, pero salen del mismo secreto, y el salt y los info están a la vista: hace la misma cuenta que la biblioteca. Pasar a `v2` serviría si se hubiera filtrado una clave derivada, porque de ella no se vuelve al secreto. La segunda opción también vale para ese otro caso. Acá hacía falta otro secreto y volver a cifrar. Hoy vas a hacerte la misma pregunta con otras claves: qué se puede sacar con lo que se copió."
+    }
+  ]
+}

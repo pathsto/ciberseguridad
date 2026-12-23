@@ -1,0 +1,55 @@
+{
+  "original": "1f06cb0a3ccf",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a plant nursery, an agent waters according to the requests that reach it at an open address. Each request comes encrypted with the agent’s public key. The program carries out everything that opens fine. What’s the problem?",
+      "opciones": [
+        "That someone can read the requests while they travel",
+        "That someone can change the amount of water in a request",
+        "That someone can send a request of their own, and it’s carried out"
+      ],
+      "explicacion": "That anyone can send one. The agent’s key is public and the address is open. The encryption does its part: nobody reads the requests on the way and, if a byte is changed, they don’t open. What’s missing is knowing who sends them. Using “it opens fine” as permission is the same mistake as with the workshop’s file, and here it ends in an action."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A publisher keeps the second copy of its private key in a file encrypted with the password `Editorial2026` (“Publisher2026”), protected with a slow function. Someone takes that file and the backups of the manuscripts, made with HPKE and a hybrid key. Where is it easiest for them to get in?",
+      "opciones": [
+        "Through the password: they can try the most common ones with nobody to stop them",
+        "Through the X25519 half, because it’s an earlier method than ML-KEM’s",
+        "Through the shortest manuscripts, because their backup has fewer bytes"
+      ],
+      "explicacion": "Through the password. It’s a predictable word and a year: it’s among the first to be tried, and the slow function from class 7 only makes each attempt slower. It gives the private key, and the key gives every manuscript. The X25519 half alone isn’t enough to open, even if someone managed to break it. The length of the text doesn’t weaken the encryption. A strong key is only as protected as the place where it’s kept."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A honey cooperative makes one backup a night with HPKE, and the info carries the date. To recover, the program takes the newest file in the folder and builds the info with the date in its name. Someone who can write to the folder deletes today’s backup. What happens on recovery?",
+      "opciones": [
+        "It doesn’t open: yesterday’s info doesn’t match today’s date",
+        "Yesterday’s opens and nothing warns that today’s is missing",
+        "Yesterday’s opens only if whoever deleted it had the public key"
+      ],
+      "explicacion": "Yesterday’s opens, with no warning. The program builds the info with what the file it found says, so it always matches. The first option would be true if it used the date it **expects**. And deleting takes no key at all. The fix is for the program to know from its own record which backup there has to be, and to warn if it isn’t there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Someone gets into the laptop of a well-drilling firm and replaces the file with the company’s public key with a public key of their own. They touch nothing else. What’s seen that night?",
+      "opciones": [
+        "The backup gives an error, because the key isn’t the company’s",
+        "The backup finishes fine, and the company can’t open it",
+        "The backup finishes fine, and the company opens a changed text"
+      ],
+      "explicacion": "The backup finishes fine. The laptop encrypts for the key it has and doesn’t know whose it is. That backup is opened by whoever put in their key; the company sees `InvalidTag`. If nobody tests a recovery, it can go unnoticed for months, and meanwhile the company has no backup. It’s prevented by comparing the full fingerprint of the laptop’s key with the one the company gives over another channel, and it’s discovered by testing recovery."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. To avoid storing the private key, a dance studio builds it each time: it writes its founding date and the studio’s name, repeats that text until it has 64 and 32 bytes, and loads them as the two parts. What does someone who knows the recipe and has the public key have to try?",
+      "opciones": [
+        "A few combinations of date and name",
+        "Every possible 96-byte key",
+        "Every possible 32-byte key, because the short half is enough"
+      ],
+      "explicacion": "A few combinations: the date and the name can be found out. With each one they build the key, calculate the public one and compare. It’s the point of class 2: what counts is how many values have to be tried, not how long the result is. Repeating the text makes it longer and adds no possibilities. The parts are created with `generate()`, which uses the system’s randomness, and they’re stored."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A lighthouse museum has three tablets that every night encrypt the visitor log for the office, with HPKE in Base mode and the same public key. The info carries the tablet number, and the office builds it with the one it’s looking for. The tablets delete their originals after 7 days. Many people can read and change the backup folder. There’s a single copy of the private key. Say what happens in each case: **(a)** someone puts tablet 1’s backup in the place of tablet 2’s; **(b)** a visitor who saw the public key encrypts a log of their own with tablet 3’s info and puts it in its place; **(c)** the ML-KEM half of the private key is deleted by mistake; **(d)** someone copies the whole private key, and the office creates a new pair that same day. Then choose the first change you’d make and say which observation would make you change your mind.",
+      "respuesta_modelo": "(a) It doesn’t open: the office is looking for 2, it uses 2’s info, and that backup was made with 1’s. (b) It opens: the public key and the info are enough to make it, and nothing says who it was. (c) No backup opens any more, even though the X25519 half is left. The last 7 days are recovered, from the tablets, and backed up again with a new pair. (d) That person still opens every earlier backup they may have downloaded; the new pair protects the ones to come. First change: keep a second copy of the private key in another building and test a recovery, because (c) is a single mistake and loses everything older than 7 days. I’d change my mind if I knew that a made-up log had already appeared, or that those data are used to decide something important: then I’d put each tablet’s signature first.",
+      "explicacion": "The case joins four things that look alike: moving, making up, losing and exposing. The most likely mistake is to solve (b) with the info: the visitor writes it just as well as the tablet. The second is to believe that in (c) half the protection or half the reading is left: without one of the parts nothing opens. The third is to consider (d) solved with the new pair. On the first change there can be more than one good answer. The signature helps if you’re worried about who’s sending; closing write access to the folder reduces (a) and (b). What matters is that you say which case your change solves and which it leaves the same."
+    }
+  }
+}

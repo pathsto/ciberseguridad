@@ -1,0 +1,32 @@
+{
+  "original": "7b9aacebe49a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A program stores the diary of an expedition encrypted. Whoever made it encrypted and opened a thousand pages, and they all came back the same. What did that show about protection?",
+      "opciones": [
+        "That it protects, at least those thousand pages",
+        "Very little: a program that doesn't protect can give the same",
+        "That it encrypts well; it should be tested with much longer pages"
+      ],
+      "explicacion": "Very little. It showed that whoever has the key gets the text back. A program that barely disguises the pages, or that doesn't say if someone changed them, gives the same result. The most common mistake is counting repetitions: the same question a thousand times gives the same answer a thousand times. With longer pages you're asking again whether they go and come back. What was missing was giving it something bad and seeing whether it rejects it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A test changes one byte of an encrypted file and opens it. It's written properly. The program stops with an error and shows no text. How does the test have to end?",
+      "opciones": [
+        "It has to fail, because the program ended in an error",
+        "It has to pass: rejecting was the right thing",
+        "It can't be said without knowing the key"
+      ],
+      "explicacion": "It has to pass. The program rejected something bad, and that's what was expected. “Rejecting” is what the program does; “failing,” what happens to the test when the program doesn't do what it should. They're easy to mix up, because on the screen both look like an error. The question that sorts it out is: faced with this, what did the program have to do?"
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. When an encrypted recipe that was altered is opened, the library stops with `InvalidTag`. The program catches that error and shows the last recipe that opened correctly. Where is the flaw?",
+      "opciones": [
+        "In the library, which should have corrected the recipe",
+        "In whoever altered the recipe, because the program did what it could",
+        "In the program, which received the warning and covered it up"
+      ],
+      "explicacion": "In the program. The library detected the change and said so, which is what it promises: it can't correct, because it doesn't know what was there. The program swapped that warning for something that looks normal, and the person reading never finds out. That there's someone altering things isn't a flaw in the program, but it's exactly the situation AES-GCM was chosen for. Showing something old sounds kind and hides the problem."
+    }
+  }
+}
