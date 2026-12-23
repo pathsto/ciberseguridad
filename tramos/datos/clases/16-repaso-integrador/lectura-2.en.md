@@ -1,7 +1,9 @@
 ---
-original: 1aa8b4005373
+original: a9d6f9a36985
 ---
 # Repairing without breaking something else
+
+**The gaps from the last reading:** `LEFT` and `c.nombre IS NULL`. It’s worth running because SQLite only enforces the foreign key on connections that switch it on.
 
 ## Two repairs that silence the same alarm
 

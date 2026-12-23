@@ -1,5 +1,5 @@
 ---
-original: 976e2b946e2c
+original: 1f59e5e8f1b7
 ---
 # Solution: the hat workshop
 
@@ -115,7 +115,7 @@ COMMIT;
 
 **The two tests.** With the rule before the delete, the database answers `UNIQUE constraint failed: encargos.talon` and nothing is left. If you delete 8, it answers `FOREIGN KEY constraint failed`: its withdrawal names it. You can also keep 5 if you move 8’s withdrawal and status over to it, and `check.sh` accepts that. It’s three changes instead of one.
 
-**The `quedan` column.** It’s a value that can be calculated, so it can contradict the rest, as in class 7. Without it there’d be no subtraction to forget. But in this database it was the withdrawal that was missing, and without `quedan` nobody would have noticed until they counted the shelf. You’d also lose the rule that prevents negative pieces. Storing it is a decision, with a cost: every change has to keep it up to date.
+**The `quedan` column.** It’s a value that can be calculated, so it can contradict the rest, as in class 7. Both of today’s faults would exist without it. The one that would stop being possible is a forgotten subtraction. But you’d lose a clue: the rule C query would still show that order 9 has no withdrawal, and nobody would know it was 4 pieces, not the 3 ordered, until they counted the shelf. You’d also lose the rule that prevents negative pieces. Storing it is a decision, with a cost: every change has to keep it up to date.
 
 ## 4. Review the permissions
 
@@ -170,7 +170,7 @@ Going back to this copy loses which pieces went out for each order. Also, `infor
 
 The new copy gives code `0`, has all four tables and the view, and each `diff` answers `iguales`. `check.sh postgres` ends with `Está todo.` (everything is there).
 
-**Why it never gave an error.** `como-se-copia.txt` names the tables one by one: `-t fieltros -t clientes -t encargos`. `pg_dump` did what it was asked. A new table won’t go in either, and again without a warning. A `pg_dump` of the whole database doesn’t depend on somebody updating the list. The roles still don’t go in that copy.
+**Why it never gave an error.** `como-se-copia.txt` names the tables one by one: `-t fieltros -t clientes -t encargos`. `pg_dump` did what it was asked. A new table won’t go in either, and again without a warning. A `pg_dump` of the whole database doesn’t depend on somebody updating the list. The roles still don’t go in that copy, and neither does who can connect to the database: that only goes with `--create`.
 
 **A possible report:**
 

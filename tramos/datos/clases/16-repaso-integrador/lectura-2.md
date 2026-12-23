@@ -1,5 +1,7 @@
 # Reparar sin romper otra cosa
 
+**Lo que quedó para completar:** `LEFT` y `c.nombre IS NULL`. Conviene correrla porque SQLite solo cuida la clave foránea en las conexiones que la activan.
+
 ## Dos arreglos que apagan la misma alarma
 
 Seguimos en la salina ficticia. La venta 6 dice `pagada` y no tiene cobro. Hay dos maneras de que la consulta deje de mostrarla:

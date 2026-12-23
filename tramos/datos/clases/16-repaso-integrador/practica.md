@@ -47,7 +47,7 @@ cd ciberseguridad/tramos/datos/labs/16-repaso-integrador
 bash preparar.sh
 ```
 
-En Windows sin Bash, `py sombreros.py preparar` hace lo mismo, y donde dice `python3` va `py`. No leas `sombreros.py` ni `mantenimiento/`: ahí están las respuestas.
+En Windows sin Bash, `py sombreros.py preparar` reemplaza a `bash preparar.sh`, `py sombreros.py revisar` reemplaza a `bash check.sh`, y donde dice `python3` va `py`. Para otra base, `py sombreros.py preparar 2`. No leas `sombreros.py` ni `mantenimiento/`: ahí están las respuestas.
 
 `preparar.sh` muestra cuántas piezas contó Renata a mano y deja en `trabajo/` la base, `sombrereria.db`, y una copia sin tocar, `original.db`.
 
@@ -94,7 +94,7 @@ En Windows sin Bash, `py sombreros.py preparar` hace lo mismo, y donde dice `pyt
 5. Corré otra vez `python3 sombreros.py usar` y comparalo con la línea de base. ¿Qué renglón tenía que cambiar? ¿Cambió alguno más?
 6. Escribí qué esperás de `bash check.sh` y corrélo. Tienen que quedar solo los cuatro últimos campos del dictamen.
 7. Dos pruebas más, en copias nuevas de `original.db`. ¿Qué contesta la base si ponés la regla **antes** de borrar el encargo que sobra? ¿Y si borrás el otro de los dos?
-8. Las piezas que quedan se podrían calcular restando las salidas a las compradas. ¿Qué falla de hoy no podría existir si la columna `quedan` no estuviera? ¿Qué se perdería?
+8. Las piezas que quedan se podrían calcular restando las salidas a las compradas. ¿Alguna de las fallas de hoy no podría existir si la columna `quedan` no estuviera? ¿Qué otra falla dejaría de ser posible y qué se perdería?
 
 **Para retomar:** guardá `reparar.sql` y la salida de `check.sh`.
 
@@ -109,7 +109,7 @@ bash servidor.sh iniciar
 . trabajo/entorno
 ```
 
-Si hiciste las partes anteriores en otra computadora, corré antes `bash preparar.sh` y traé tu `reparar.sql` a `trabajo/`.
+Si hiciste las partes anteriores en otra computadora, cloná el camino en la máquina virtual si todavía no está y, en la carpeta del laboratorio, corré `bash preparar.sh` con el mismo número de base antes de `servidor.sh`. Después traé a `trabajo/` tus archivos `reparar.sql`, `dictamen.txt` y `sombrereria.db`, ya reparada: `check.sh` los necesita.
 
 El script arma un servidor tuyo dentro de `trabajo/`. No abre puertos ni toca el que instala Debian. Deja entrar con cualquier rol sin contraseña, porque solo llega tu cuenta: no lo copies en un servidor real. `. trabajo/entorno` se repite en cada terminal nueva y hace que `psql` entre a `sombrereria` como `postgres`, el superusuario.
 
@@ -143,7 +143,7 @@ Esto es lo que necesita cada uno. Nadie más recibe permisos:
 
    `reparar.sql` es el mismo archivo de la parte 3. Si falla una línea, `psql` corta y no queda nada: corregila y corrélo de nuevo.
 6. Repetí el intento del punto 3 y las dieciséis tareas. ¿Qué cambió y qué no?
-7. Completá los tres campos del permiso en `dictamen.txt`. Volvé a tu tabla de la parte 1 y poné en cada renglón **cumple**, **no cumple** o **desde acá no se ve**, con la salida que lo muestra.
+7. Completá los tres campos del permiso en `dictamen.txt` (el permiso va con su nombre, como `SELECT`, no con la letra de `\dp`). Volvé a tu tabla de la parte 1 y poné en cada renglón **cumple**, **no cumple** o **desde acá no se ve**, con la salida que lo muestra.
 8. Alguien dice: «El permiso de más explica la operación que quedó a medias». Contestale con lo que sabés.
 
 **Si algo falla:** `No encuentro PostgreSQL` quiere decir que falta el paquete. `connection to server on socket … failed`, que el servidor está apagado o que falta cargar `trabajo/entorno` en esa terminal. Si `. trabajo/entorno` no existe, corré `iniciar` primero.

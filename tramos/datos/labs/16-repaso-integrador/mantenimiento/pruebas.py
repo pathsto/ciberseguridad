@@ -82,6 +82,7 @@ for numero in range(1, 121):
             " AND a.fieltro = b.fieltro AND a.piezas = b.piezas AND a.talon <> b.talon")[0][0] >= 1)
 
         igual("revisar sin tocar nada", 1, correr("revisar")[0])
+        igual("la plantilla pide el nombre", True, "no la letra de \\dp." in (sombreros.TRABAJO / "dictamen.txt").read_text(encoding="utf-8"))
         (sombreros.TRABAJO / "dictamen.txt").write_text(solucion.dictamen(caso), encoding="utf-8")
         salida_uso = correr("usar")[1]
         igual(f"uso antes\n{salida_uso}", 5, salida_uso.count("entra   "))
@@ -102,6 +103,12 @@ for numero in range(1, 121):
         (sombreros.TRABAJO / "dictamen.txt").write_text(
             "".join(f"{c} = {caso['permiso'][3].lower() if c == 'permiso_de_mas' else v.upper()}\n" for c, v in d.items()), encoding="utf-8")
         igual("mayúsculas y columna", 8, sum(correr("revisar")[1].count(f"bien  {campo}\n") for campo in d))
+
+        # La letra de \dp no es el nombre del permiso, y la plantilla lo avisa.
+        plantilla = sombreros.TRABAJO / "dictamen.txt"
+        plantilla.write_text(solucion.dictamen(caso).replace(f"permiso_de_mas={d['permiso_de_mas']}", "permiso_de_mas=w"), encoding="utf-8")
+        igual("la letra del permiso", True, "MAL   permiso_de_mas" in correr("revisar")[1])
+        plantilla.write_text(solucion.dictamen(caso), encoding="utf-8")
 
         # Reparaciones que no sirven.
         texto = aplicar(bien.replace(borrar, f"DELETE FROM encargos WHERE id = {vale};"), 1)

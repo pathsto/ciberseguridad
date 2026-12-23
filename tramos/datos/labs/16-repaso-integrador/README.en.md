@@ -1,5 +1,5 @@
 ---
-original: e8a8c941bb1c
+original: 781afaf62032
 ---
 # A database with several faults
 
@@ -23,7 +23,7 @@ bash preparar.sh
 | `. trabajo/entorno` | In each terminal: makes `psql` go to that server |
 | `bash intentar.sh agente "SELECT * FROM fieltros"` | Tries a statement as that role, shows its code and undoes it |
 | `python3 sombreros.py usar postgres` | Tries sixteen tasks, each as the role that needs it, and undoes them |
-| `bash check.sh` | Checks `trabajo/dictamen.txt`, the SQLite database and the seven everyday things |
+| `bash check.sh` | Checks `trabajo/dictamen.txt`, the SQLite database and the seven everyday things. On Windows without Bash, `py sombreros.py revisar` |
 | `bash check.sh postgres` | Checks the data, each role’s permissions and that `ensayo2` is the same as `sombrereria` |
 
 `check.sh` prints one line per test, with **`bien`** (right), **`MAL`** (wrong) or **`falta`** (missing), and exits with 0 only if everything is there. It doesn’t check the OWASP list, your explanations or the report.

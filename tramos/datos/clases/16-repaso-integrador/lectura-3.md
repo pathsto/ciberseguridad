@@ -1,5 +1,7 @@
 # Lo que las filas no muestran
 
+**Lo que quedó para completar:** el 804 se rechaza; el 806 entra, aunque Nerea ya haya comprado 10 bolsas; las dos ventas sin remito entran, porque dos `NULL` no cuentan como iguales.
+
 ## Un permiso no deja huella hasta que se usa
 
 La salina pasó su base a PostgreSQL. Un rol `informe` arma los resúmenes y, sin que nadie lo pidiera, también puede borrar cobros. Todas las filas están bien. Ninguna consulta sobre las ventas lo va a mostrar.

@@ -20,7 +20,7 @@ bash preparar.sh
 | `. trabajo/entorno` | En cada terminal: hace que `psql` entre a ese servidor |
 | `bash intentar.sh agente "SELECT * FROM fieltros"` | Prueba una instrucción con ese rol, muestra su código y la deshace |
 | `python3 sombreros.py usar postgres` | Prueba dieciséis tareas, cada una con el rol que la necesita, y las deshace |
-| `bash check.sh` | Revisa `trabajo/dictamen.txt`, la base de SQLite y las siete cosas de todos los días |
+| `bash check.sh` | Revisa `trabajo/dictamen.txt`, la base de SQLite y las siete cosas de todos los días. En Windows sin Bash, `py sombreros.py revisar` |
 | `bash check.sh postgres` | Revisa los datos, los permisos de cada rol y que `ensayo2` sea igual a `sombrereria` |
 
 `check.sh` escribe un renglón por prueba, con **`bien`**, **`MAL`** o **`falta`**, y sale con 0 solo si está todo. No revisa la lista de OWASP, tus explicaciones ni el informe.

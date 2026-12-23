@@ -4,7 +4,7 @@ Es la solución de la base número **2**. Con otro número, `check.sh` dice qué
 
 ## Los datos
 
-**El talón repetido** es el 238, en los encargos 3 y 6. El 3 está armado y tiene su salida; el 6 está pendiente. Sobra el **6**. Es al revés que la otra vez: el que sobra tiene el número más alto. Quien aprendió «se borra el primero» rompe la base. Los tres sin talón son el 2, el 5 y el 8. Los encargos 11 y 12 son iguales y tienen talones distintos: están bien.
+**El talón repetido** es el 238, en los encargos 3 y 6. El 3 está armado y tiene su salida; el 6 está pendiente. Sobra el **6**. Es al revés que la otra vez: el que sobra tiene el número más alto. A quien aprendió «se borra el primero» la base se lo rechaza: el 3 tiene una salida que lo nombra. Los tres sin talón son el 2, el 5 y el 8. Los encargos 11 y 12 son iguales y tienen talones distintos: están bien.
 
 **La operación a medias.** Ningún armado está sin salida y ningún pendiente la tiene. La que habla es la cuenta por fieltro:
 

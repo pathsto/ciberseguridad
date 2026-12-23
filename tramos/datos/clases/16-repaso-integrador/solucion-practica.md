@@ -112,7 +112,7 @@ COMMIT;
 
 **Las dos pruebas.** Con la regla antes de borrar, la base contesta `UNIQUE constraint failed: encargos.talon` y no queda nada. Si borrás el 8, contesta `FOREIGN KEY constraint failed`: su salida lo nombra. También se puede dejar el 5 si pasás a él la salida y el estado del 8, y `check.sh` lo acepta. Son tres cambios en lugar de uno.
 
-**La columna `quedan`.** Es un dato que se puede calcular, así que puede contradecirse con el resto, como en la clase 7. Sin ella no habría un descuento por olvidar. Pero en esta base faltó la salida, y sin `quedan` nadie se habría enterado hasta contar el estante. También se perdería la regla que impide piezas en negativo. Guardarla es una decisión, con un costo: cada cambio la tiene que mantener.
+**La columna `quedan`.** Es un dato que se puede calcular, así que puede contradecirse con el resto, como en la clase 7. Las dos fallas de hoy existirían igual sin ella. La que dejaría de ser posible es un descuento olvidado. Pero se perdería una pista: la consulta de la regla C seguiría mostrando que al encargo 9 le falta la salida, y nadie sabría que fueron 4 piezas, y no las 3 pedidas, hasta contar el estante. También se perdería la regla que impide piezas en negativo. Guardarla es una decisión, con un costo: cada cambio la tiene que mantener.
 
 ## 4. Revisar los permisos
 
@@ -167,7 +167,7 @@ Volviendo con esta copia se pierde qué piezas salieron para cada encargo. Adem�
 
 La copia nueva da código `0`, tiene las cuatro tablas y la vista, y cada `diff` contesta `iguales`. `check.sh postgres` termina en `Está todo.`
 
-**Por qué nunca dio error.** `como-se-copia.txt` nombra las tablas una por una: `-t fieltros -t clientes -t encargos`. `pg_dump` hizo lo que le pidieron. Una tabla nueva tampoco va a entrar, y otra vez sin aviso. `pg_dump` de la base entera no depende de que alguien actualice la lista. Los roles siguen sin ir en esa copia.
+**Por qué nunca dio error.** `como-se-copia.txt` nombra las tablas una por una: `-t fieltros -t clientes -t encargos`. `pg_dump` hizo lo que le pidieron. Una tabla nueva tampoco va a entrar, y otra vez sin aviso. `pg_dump` de la base entera no depende de que alguien actualice la lista. Los roles siguen sin ir en esa copia, y tampoco va quién puede conectarse a la base: eso va solo con `--create`.
 
 **Un informe posible:**
 

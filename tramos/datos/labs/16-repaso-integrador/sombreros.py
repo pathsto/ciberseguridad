@@ -200,6 +200,7 @@ def preparar(numero):
     recuento += "".join(f"{f[0]}  {f[1]:<8} {f[3]:>3}\n" for f in caso["sana"]["fieltros"])
     dictamen = "# Escribí después de cada signo igual. Los nombres van como en la base.\n"
     dictamen += "# cambio_que_falta es salida, descuento o estado.\n"
+    dictamen += "# permiso_de_mas es SELECT, INSERT, UPDATE o DELETE, no la letra de \\dp.\n"
     dictamen += "".join(f"{campo}=\n" for campo in CAMPOS)
     for nombre, texto in (
         ("numero", f"{numero}\n"), ("recuento.txt", recuento), ("dictamen.txt", dictamen),

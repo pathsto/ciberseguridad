@@ -1,7 +1,9 @@
 ---
-original: b05e58b6e5a8
+original: 341417ae6ee9
 ---
 # What the rows don’t show
+
+**The gaps from the last reading:** 804 is refused; 806 goes in, even though Nerea has already bought 10 bags; both sales without a delivery note go in, because two `NULL`s don’t count as equal.
 
 ## A permission leaves no trace until it’s used
 

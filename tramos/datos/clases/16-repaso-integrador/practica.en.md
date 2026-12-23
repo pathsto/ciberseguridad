@@ -1,5 +1,5 @@
 ---
-original: 1d39d569ab6c
+original: 843ff9f34c50
 ---
 # The hat workshop
 
@@ -50,7 +50,7 @@ cd ciberseguridad/tramos/datos/labs/16-repaso-integrador
 bash preparar.sh
 ```
 
-On Windows without Bash, `py sombreros.py preparar` does the same, and wherever it says `python3` use `py`. Don’t read `sombreros.py` or `mantenimiento/`: the answers are in there. The programs print their messages in Spanish; the English for the ones you need is given below.
+On Windows without Bash, `py sombreros.py preparar` replaces `bash preparar.sh`, `py sombreros.py revisar` replaces `bash check.sh`, and wherever it says `python3` use `py`. For another database, `py sombreros.py preparar 2`. Don’t read `sombreros.py` or `mantenimiento/`: the answers are in there. The programs print their messages in Spanish; the English for the ones you need is given below.
 
 `preparar.sh` shows how many pieces Renata counted by hand and leaves in `trabajo/` the database, `sombrereria.db`, and an untouched copy, `original.db`.
 
@@ -97,7 +97,7 @@ On Windows without Bash, `py sombreros.py preparar` does the same, and wherever 
 5. Run `python3 sombreros.py usar` again and compare it with the baseline. Which line had to change? Did any other change?
 6. Write what you expect from `bash check.sh` and run it. Only the last four fields of the `dictamen` should be left.
 7. Two more tests, in new copies of `original.db`. What does the database answer if you add the rule **before** deleting the extra order? And if you delete the other one of the two?
-8. The pieces left could be calculated by subtracting the withdrawals from the purchases. Which of today’s faults couldn’t exist without the `quedan` column? What would be lost?
+8. The pieces left could be calculated by subtracting the withdrawals from the purchases. Is there any of today’s faults that couldn’t exist without the `quedan` column? Which other fault would stop being possible, and what would be lost?
 
 **To pick up again:** keep `reparar.sql` and the output of `check.sh`.
 
@@ -112,7 +112,7 @@ bash servidor.sh iniciar
 . trabajo/entorno
 ```
 
-If you did the earlier parts on another computer, first run `bash preparar.sh` and bring your `reparar.sql` into `trabajo/`.
+If you did the earlier parts on another computer, clone the path on the virtual machine if it isn’t there yet and, in the lab folder, run `bash preparar.sh` with the same database number before `servidor.sh`. Then bring your `reparar.sql`, `dictamen.txt` and `sombrereria.db`, already repaired, into `trabajo/`: `check.sh` needs them.
 
 The script sets up a server of your own inside `trabajo/`. It opens no ports and doesn’t touch the one Debian installs. It lets you in as any role without a password, because only your account can reach it: don’t copy that on a real server. Repeat `. trabajo/entorno` in each new terminal; it makes `psql` enter `sombrereria` as `postgres`, the superuser.
 
@@ -146,7 +146,7 @@ This is what each one needs. Nobody else gets permissions:
 
    `reparar.sql` is the same file as in part 3. If a line fails, `psql` stops and nothing is left: correct it and run it again.
 6. Repeat the attempt from step 3 and the sixteen tasks. What changed and what didn’t?
-7. Fill in the three permission fields in `dictamen.txt`: the role with the extra permission (`rol_con_permiso_de_mas`), the table it is on (`tabla_de_ese_permiso`) and the permission (`permiso_de_mas`). Go back to your table from part 1 and put **met**, **not met** or **can’t be seen from here** on each row, with the output that shows it.
+7. Fill in the three permission fields in `dictamen.txt`: the role with the extra permission (`rol_con_permiso_de_mas`), the table it is on (`tabla_de_ese_permiso`) and the permission (`permiso_de_mas`), by its name, such as `SELECT`, not the letter in `\dp`. Go back to your table from part 1 and put **met**, **not met** or **can’t be seen from here** on each row, with the output that shows it.
 8. Somebody says: “The extra permission explains the operation that was left half done.” Answer with what you know.
 
 **If something fails:** `No encuentro PostgreSQL` means the package is missing. `connection to server on socket … failed` means the server is off or you haven’t loaded `trabajo/entorno` in that terminal. If `. trabajo/entorno` doesn’t exist, run `iniciar` first.

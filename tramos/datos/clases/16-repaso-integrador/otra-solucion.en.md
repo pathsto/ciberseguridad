@@ -1,5 +1,5 @@
 ---
-original: 3f7a927d83c2
+original: a1222fd890c2
 ---
 # Solution: another database, another day
 
@@ -7,7 +7,7 @@ This is the solution for database number **2**. With another number, `check.sh` 
 
 ## The data
 
-**The repeated slip** is 238, on orders 3 and 6. Order 3 is made and has its withdrawal; 6 is pending. The extra is **6**. It’s the opposite of last time: the extra one has the higher number. Whoever learned “delete the first one” breaks the database. The three without a slip are 2, 5 and 8. Orders 11 and 12 are identical and have different slips: they’re fine.
+**The repeated slip** is 238, on orders 3 and 6. Order 3 is made and has its withdrawal; 6 is pending. The extra is **6**. It’s the opposite of last time: the extra one has the higher number. Whoever learned “delete the first one” gets refused by the database: order 3 has a withdrawal that names it. The three without a slip are 2, 5 and 8. Orders 11 and 12 are identical and have different slips: they’re fine.
 
 **The operation left half done.** No made order lacks its withdrawal and no pending order has one. The one that speaks up is the count per felt:
 
