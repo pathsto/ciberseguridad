@@ -14,7 +14,7 @@ mal=0
 decir() {
     if [[ "$2" == "$3" ]]; then echo "bien  $1"; return; fi
     echo "MAL   $1 (con < lo que tenía la original; con >, lo que hay en ensayo2)"
-    diff <(echo "$2") <(echo "$3") | sed -n 's/^[<>]/      &/p'
+    diff <(echo "$2") <(echo "$3") | sed -n 's/^[<>]/      &/p' || true
     mal=1
 }
 # comparar <qué> <consulta>: tiene que dar lo mismo en las dos.
