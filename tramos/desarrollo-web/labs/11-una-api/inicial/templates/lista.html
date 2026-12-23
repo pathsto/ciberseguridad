@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Arreglos de la cooperativa</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+  </head>
+  <body>
+    <main>
+      <h1>Arreglos</h1>
+      {% if carga %}<p><a href="/arreglos/nuevo">Pedir un arreglo</a></p>{% endif %}
+      <table>
+        <thead>
+          <tr><th scope="col">Arreglo</th><th scope="col">Sector</th><th scope="col">Estado</th></tr>
+        </thead>
+        <tbody>
+          {% for arreglo in arreglos %}
+          <tr>
+            <td><a href="/arreglos/{{ arreglo.id }}">{{ arreglo.titulo }}</a></td>
+            <td>{{ arreglo.sector }}</td>
+            <td>{{ arreglo.estado }}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="3">No hay arreglos.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <form method="post" action="/salir"><button>Salir</button></form>
+    </main>
+  </body>
+</html>

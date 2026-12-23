@@ -1,0 +1,37 @@
+# idioma: en
+# The API's contract. Write it BEFORE programming.
+#
+# Already agreed:
+# - A repair comes out with six fields and no more: id, titulo, detalle, sector, estado, creado_en.
+# - The list comes out as {"arreglos": [...]}. An error, as {"error": "..."}.
+# - What gets sent is a JSON object, such as {"titulo": "...", "sector": "..."}.
+# - titulo, detalle and sector are text; detalle can be left out. Anything else gives 422.
+# - Whatever else the request carries is ignored: a new repair always starts as nuevo.
+#
+# 1. The four operations.
+# operation | receives | returns | which codes it fails with
+GET /api/arreglos | | |
+GET /api/arreglos/<number> | | |
+POST /api/arreglos | | |
+POST /api/arreglos/<number>/estado | | |
+#
+# 2. The cases. Complete the code. Repair 1 was added by vive; repair 2, by someone else.
+# who: vive and mantenimiento use the cookie; agente, its token; nadie is nobody; token-falso, a false token.
+# case | who | request | type | body | code
+1 | agente | GET /api/arreglos | | |
+2 | nadie | GET /api/arreglos | | |
+3 | token-falso | GET /api/arreglos | | |
+4 | mantenimiento | GET /api/arreglos/2 | | |
+5 | vive | GET /api/arreglos/2 | | |
+6 | agente | GET /api/arreglos/99 | | |
+7 | agente | POST /api/arreglos | json | {"titulo": "Persiana trabada", "sector": "Lavadero"} |
+8 | agente | POST /api/arreglos | json | {"titulo": "", "sector": "Lavadero"} |
+9 | agente | POST /api/arreglos | json | {"titulo": 5, "sector": "Lavadero"} |
+10 | agente | POST /api/arreglos | json | {"titulo": "Persiana |
+11 | agente | POST /api/arreglos | texto | {"titulo": "Persiana trabada", "sector": "Lavadero"} |
+12 | mantenimiento | POST /api/arreglos | json | {"titulo": "Persiana trabada", "sector": "Lavadero"} |
+13 | mantenimiento | POST /api/arreglos/2/estado | json | {"estado": "en_curso"} |
+14 | mantenimiento | POST /api/arreglos/2/estado | json | {"estado": "roto"} |
+15 | agente | POST /api/arreglos/2/estado | json | {"estado": "cerrado"} |
+16 | vive | POST /api/arreglos/1/estado | json | {"estado": "cerrado"} |
+# Add two cases of your own here, 17 and 18.
