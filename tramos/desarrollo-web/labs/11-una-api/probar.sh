@@ -39,8 +39,12 @@ export TRABAJO=$tmp/trabajo
 "$python" mantenimiento.py resolver solucion-practica.md
 bash check.sh
 
-echo '== versiones válidas e inválidas'
-"$python" mantenimiento.py variantes
-echo '== el botón en Chrome, y las salidas publicadas'
-"$python" mantenimiento.py salidas
+echo '== a la vez: el botón en Chrome y las salidas publicadas; las versiones válidas e inválidas'
+"$python" mantenimiento.py variantes > "$tmp/variantes" 2>&1 &
+variantes=$!
+bien=si
+"$python" mantenimiento.py salidas || bien=no
+wait "$variantes" || bien=no
+cat "$tmp/variantes"
+[[ $bien = si ]] || falla 'mirá más arriba'
 echo '== todo bien'

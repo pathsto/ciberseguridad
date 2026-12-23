@@ -14,6 +14,7 @@ import tempfile
 import time
 import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -169,7 +170,7 @@ INVALIDAS = {
     "silent": [(api, "request.get_json()", "request.get_json(silent=True)")],
     "no mira que sea un objeto": [(api, "if not isinstance(datos, dict)", "if False")],
     "Basic lo frena": [(cuentas, AUTH, "        return persona_del_token(request.authorization.token)\n")],
-    "token sin mirar la base": [(cuentas, "WHERE hash_token = ?", "WHERE hash_token = ? OR 1")],
+    "token sin mirar la base": [(cuentas, "tokens.persona_id WHERE hash_token = ?", "tokens.persona_id WHERE hash_token = ? OR 1")],
     "no usa el token": [(cuentas, 'if "Authorization" in request.headers', "if False")],
     "401 sin la cabecera": [(api, CABECERA, "            pass\n")],
     "Bearer sin parámetro": [(api, """'Bearer realm="arreglos"'""", '"Bearer"')],
@@ -211,21 +212,34 @@ INVALIDAS = {
 }
 
 
+def probar_variante(caso):
+    nombre, cambios, sale = caso
+    with tempfile.TemporaryDirectory() as tmp:
+        carpeta = copiar(Path(tmp) / "trabajo")
+        for archivo, antes, despues in cambios:
+            if antes is None:
+                (carpeta / archivo).write_text(despues, encoding="utf-8")
+            else:
+                cambiar(carpeta / archivo, antes, despues)
+        salida = correr(carpeta, AQUI / "laboratorio.py", "revisar")
+    motivo = [renglon for renglon in salida.stdout.splitlines() if renglon.startswith("falta")]
+    bien = salida.returncode == sale and "Traceback" not in salida.stdout and bool(motivo) == bool(sale)
+    return bien, " | ".join(["rechaza" if sale else "acepta ", nombre, *motivo]), salida.stdout
+
+
 def variantes():
-    for grupo, sale in ((VALIDAS, 0), (INVALIDAS, 1)):
-        for nombre, cambios in grupo.items():
-            with tempfile.TemporaryDirectory() as tmp:
-                carpeta = copiar(Path(tmp) / "trabajo")
-                for archivo, antes, despues in cambios:
-                    if antes is None:
-                        (carpeta / archivo).write_text(despues, encoding="utf-8")
-                    else:
-                        cambiar(carpeta / archivo, antes, despues)
-                salida = correr(carpeta, AQUI / "laboratorio.py", "revisar")
-            motivo = [renglon for renglon in salida.stdout.splitlines() if renglon.startswith("falta")]
-            if salida.returncode != sale or "Traceback" in salida.stdout or bool(motivo) != bool(sale):
-                falla(f"«{nombre}»: salió con {salida.returncode}\n{salida.stdout}")
-            print("rechaza" if sale else "acepta ", nombre, *motivo, sep=" | ")
+    """Cada versión es independiente de las demás: corren a la vez, una por procesador."""
+    casos = [(nombre, cambios, sale) for grupo, sale in ((VALIDAS, 0), (INVALIDAS, 1)) for nombre, cambios in grupo.items()]
+    mal = []
+    with ThreadPoolExecutor(os.cpu_count()) as grupo:
+        for bien, renglon, salida in grupo.map(probar_variante, casos):
+            print(renglon, flush=True)
+            if not bien:
+                mal.append(renglon)
+                print(f"^^^ NO ES LO ESPERADO\n{salida}")
+    if mal:
+        falla("versiones mal juzgadas:\n" + "\n".join(mal))
+    print(len(VALIDAS), "válidas y", len(INVALIDAS), "inválidas")
 
 
 # --- las salidas publicadas
