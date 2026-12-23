@@ -1,0 +1,32 @@
+{
+  "original": "abdf97faea11",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A bicycle workshop wrote down 300 repairs, each with the customer and the day. The combination of customer and day isn’t repeated in any of them. Is that enough for that combination to identify each repair, including the ones to come?",
+      "opciones": [
+        "Yes: in 300 repairs some repetition would have appeared",
+        "No: we don’t know whether someone can leave two bicycles on the same day",
+        "No: identifying takes a number, and not a name with a date"
+      ],
+      "explicacion": "It isn’t enough. The 300 rows say that it hasn’t happened so far. For the ones to come you need a rule from the workshop: if a customer can leave two bicycles on the same day, the second would be rejected and it would be true. The first option takes many cases in favor as a proof, and it’s the most tempting: 300 looks like a lot, but a single family with two bicycles refutes it. The third gets the “no” right for another reason: a key can be text and have several columns."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a gym, each locker is assigned to only one person at a time, and a person can have two. The table holds the current assignments, with two columns: locker and person. Which key makes the database stop a second person on the same locker?",
+      "opciones": [
+        "`locker`",
+        "`person`",
+        "(locker, person)"
+      ],
+      "explicacion": "`locker`. The rule says “there can’t be two rows with the same locker”, and that’s the key. With (locker, person), “12, Ada” and “12, Leo” are different combinations and both get in: it’s the option that looks most complete and it’s the one that lets through exactly what’s forbidden. With `person`, someone’s second locker would be rejected, and that’s permitted."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An agent records an order with the number 87. It doesn’t get the confirmation, so it records it again, and the program gives it the number 88. The table’s key is `number`. What’s left?",
+      "opciones": [
+        "One order: the database sees that the content is the same and rejects the second",
+        "One order: 88 replaces 87, because it’s the most recent attempt",
+        "Two orders: the numbers are different, and that’s all the key compares"
+      ],
+      "explicacion": "Two. The key looks only at its own columns, and 87 isn’t 88. The first option expects the database to compare the content: it doesn’t if nobody asks it to. The second assumes a replacement that nobody asked for. For the retry to be noticed, both attempts would have to carry the same identifier, decided before the first one. It isn’t a problem with agents: the same happens with a person who presses a button twice."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un predio hay una tabla `turnos` con tres columnas: persona, puesto y noche. Cada fila se lee «a ___ le asignaron el puesto ___ la noche ___». Una fila dice: Lía, portón, 3 de mayo. ¿Qué afirma?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa noche a Lía le tocaba el portón",
+        "Que esa noche Lía estuvo en el portón",
+        "Que a Lía le toca siempre el portón"
+      ],
+      "correcta": 0,
+      "explicacion": "Que le tocaba. La oración de la tabla habla de una asignación. La segunda opción es el error más probable: cambia «le asignaron» por «estuvo», y Lía pudo haber faltado. Para saberlo haría falta otra tabla, con quién se presentó. La tercera saca una regla de una sola fila. Antes de usar un dato, volvé a la oración con huecos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un edificio tiene pisos del 1 al 9. En su base, la columna se declaró `piso INTEGER NOT NULL`, en una tabla `STRICT` y sin ninguna otra condición. Alguien carga una fila con el piso 40. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza: el 40 está fuera del dominio de la columna",
+        "Entra: el 40 es un entero, y eso es todo lo que se pidió",
+        "Entra, pero la base lo cambia por 9, el piso más alto"
+      ],
+      "correcta": 1,
+      "explicacion": "Entra. `INTEGER` y `STRICT` piden un entero, y 40 lo es. Que los pisos vayan del 1 al 9 es el dominio, y nadie se lo dijo a la base. La primera opción confunde lo que sabés vos con lo que sabe la base: es el error que conviene sacarse hoy. La tercera inventa una corrección: no se le pidió ninguna."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un programa carga en una tabla sin clave un archivo con 50 filas distintas. Por error, lo corre dos veces. ¿Qué queda en la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "50 filas: las iguales se guardan una sola vez",
+        "50 filas y 50 avisos: la base rechaza la segunda carga",
+        "100 filas: cada una quedó dos veces"
+      ],
+      "correcta": 2,
+      "explicacion": "100 filas. Sin una clave, la base no tiene con qué decidir que una fila ya estaba, y acepta la segunda carga sin avisar. Las otras dos opciones le dan a la base una regla que nadie escribió. El problema aparece después, cuando alguien cuenta o suma. Para que rechace la segunda carga hay que decirle qué distingue a una fila de otra."
+    }
+  ]
+}

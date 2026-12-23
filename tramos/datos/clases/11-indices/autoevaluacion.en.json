@@ -1,0 +1,55 @@
+{
+  "original": "afc05b551ba2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A car park has the table `estadias`, of stays, with a single index, on `(patente, entrada)`, license plate and entry date, and no statistics. The columns asked for aren’t in the index. Which of these conditions forces it to scan everything?",
+      "opciones": [
+        "`entrada >= '2026-05-01' AND patente = 'QX204'`",
+        "`entrada BETWEEN '2026-05-01' AND '2026-05-02'`",
+        "`patente = 'QX204'`, without giving any date"
+      ],
+      "explicacion": "The second: it’s the only one that doesn’t fix the license plate, and the entries for those two days are spread among all the plates. The first may look badly written because it names the entry date first, but the order inside the `WHERE` doesn’t matter: it uses both columns. The third uses only the first one, and that’s enough."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A lift company has 80 technicians and a year of visits, evenly spread. The question is always “the visits of **one** technician in **one** month”. With an index on `(fecha, tecnico)`, date and technician, the plan says SEARCH, and with one on `(tecnico, fecha)`, it does too. Which one suits that question?",
+      "opciones": [
+        "`(tecnico, fecha)`: it reads only that technician’s visits in that month",
+        "`(fecha, tecnico)`: a month narrows more than a technician",
+        "Either: if both plans say SEARCH, they read the same"
+      ],
+      "explicacion": "`(tecnico, fecha)`. With the technician fixed, their dates are together: it goes to the first day of the month and reads to the last. With `(fecha, tecnico)` it goes to the month and reads the visits of **all 80**, to keep one technician’s. The second option also gets the arithmetic wrong: a month leaves 1 in every 12 rows and a technician, 1 in every 80. Even if it were the other way round, the one compared with `=` goes first. The third stays with the word in the plan."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The script that installs a municipal archive’s database creates an index with `CREATE INDEX IF NOT EXISTS por_legajo ON prestamos (fecha, legajo)`. Someone notices the columns are the wrong way round, corrects that line to `(legajo, fecha)` and runs the script again on the same database. It ends with code 0. Which index is there now?",
+      "opciones": [
+        "Both: the old one and the new one, because they have different columns",
+        "The new one: the corrected line replaces the one that had that name",
+        "The old one: there already was one with that name and the line did nothing"
+      ],
+      "explicacion": "The old one. `IF NOT EXISTS` looks at whether there’s an index **with that name**, not at whether it has those columns. As in class 14 of Architecture, a script ending without errors doesn’t tell you what state the machine was left in: you have to look. Here you look with `SELECT sql FROM sqlite_master WHERE name = 'por_legajo'`, or with the plan of the query that had to improve. To change it, first `DROP INDEX por_legajo`, which doesn’t touch the data."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a club’s table of 500,000 messages, `leido`, which says whether it was read, is 1 in 496,000 and 0 in the rest. There’s an index on `(leido)`. A colleague shows that `WHERE leido = 1` gives SEARCH and says: “It no longer scans the table: the query is sorted out.” What do you answer?",
+      "opciones": [
+        "That they’re right, because SEARCH visits only part of the rows",
+        "That this part is almost the whole table: it’s best to measure before calling it sorted out",
+        "That the plan is wrong: with so many equal rows SQLite should say SCAN"
+      ],
+      "explicacion": "The second. It goes to one part, and that part is 496,000 out of 500,000. On top of that, it may have to go back to the table for each one. Counting steps or measuring the time with the index and without it shows it. The first option is true word for word and doesn’t answer whether it improved. The third assumes the plan looks at the values: without statistics, SQLite doesn’t know how many there are of each. For `leido = 0`, the same index does save."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An ice factory records the temperature of 30 cold rooms every second in the table `lecturas (id, momento, camara, grados)`: moment, room and degrees. 30 rows come in per second, all day. Once a week, someone asks for the readings of **one** room during **one** hour, and today they wait four minutes. Three indexes are proposed: `(camara)`, `(momento)` and `(camara, momento)`. Which would you create and which not? Say which plan you expect for that query before and after, how you would check that the rows are the same, what you would measure before leaving it in place and what would make you go back.",
+      "respuesta_modelo": "I would create only `(camara, momento)`. The query fixes the room and asks for a range of moments: with that order, that hour’s 3,600 rows are together. `(camara)` is redundant, because it’s the start of the other one. `(momento)` would lead to the hour, but would read all 30 rooms, 108,000 rows, to keep one. If no other query asks for it, I wouldn’t create it: each index is written 30 times per second. I expect SCAN before and SEARCH with both columns after. To compare the rows, on a copy: the same query without the index and with it, both with `ORDER BY momento, id`, and compare the two full listings, not just the count. Before leaving it I would measure, on the copy and with rows coming in at the same rate as in the factory, whether the loading still keeps up, and how much space it adds. I would go back, with `DROP INDEX`, if the loading falls behind or there isn’t enough space. I would also check whether the four minutes come from there: if after the index the query is still slow, the cause was something else.",
+      "explicacion": "The most likely mistake is creating all three “just in case”: in a table that receives 30 rows per second, each one is paid for all day for a weekly query. The second is calling the work finished when the plan says SEARCH: with `(momento)` it would say so too. There isn’t a number that decides on its own. If someone prefers to create none and wait four minutes a week, the answer holds up if they measured that the loading can’t take another index."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. After creating an index, someone compares two listings of the same query without `ORDER BY`: the one from before and the one from after. They have 212 lines each. Which check lets them say the rows are the same?",
+      "opciones": [
+        "Seeing that both have 212 lines and that the first and the last match",
+        "Seeing that the query’s plan says SEARCH and names the new index",
+        "Sorting the lines of both the same way and seeing that there’s no difference"
+      ],
+      "explicacion": "Sorting both the same way and comparing everything. The count can match even if one row is missing and another is extra. Besides, without `ORDER BY` the first and the last can change without anything missing: that test gives false alarms and also false all-clears. The plan says which path it’s going to take, not which rows it returned. It helps if each line carries the `id`: that way two different rows never look the same."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "d31241be68d6",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A spreadsheet has 12 rows, none repeated. After splitting it and joining it again, the join gives 24. The two queries with `EXCEPT`, one in each direction, return nothing. What happened?",
+      "opciones": [
+        "The join repeats rows that were already in the spreadsheet: `EXCEPT` doesn’t show it and the count does",
+        "The 24 rows are fine: if none is missing and none is extra, the count doesn’t matter",
+        "There are 12 false rows: the queries should have shown them, so they’re written wrong"
+      ],
+      "explicacion": "There are repeated rows. `EXCEPT` asks whether a row is on the other side, not how many times. If each row of the spreadsheet comes out twice, both queries are empty. A false row, on the other hand, would appear in unida `EXCEPT` planilla: that’s why the third option doesn’t fit. The second confuses “there are no different rows” with “they’re the same rows”: whoever adds up a column of that join will count double."
+    },
+    "c3-2": {
+      "enunciado": "The radio station from the reading adds Alba, a show that Ciro does and that has no studio yet. The spreadsheet now has six rows. It’s split into `equipo`, `programas`, `estudios` and `personas`, and everything is joined with `JOIN`. What do you get?",
+      "opciones": [
+        "Six rows: Alba appears with the studio and the floor empty",
+        "Five rows: Alba’s finds no studio to join with and disappears",
+        "Seven or more rows: having no studio, Alba is combined with all of them"
+      ],
+      "explicacion": "Five. `JOIN` keeps only the rows that found a match, and an empty value (`NULL`) isn’t equal to any other, not even to another empty one. The fact wasn’t lost: Alba is in `programas` and in `equipo`. What loses it is the query. To get the first option you have to ask for `LEFT JOIN estudios`, which keeps the rows on the left and leaves empty whatever it didn’t find. The third happens when the join condition is missing, not when the value is."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A spreadsheet `(alumno, curso, aula)`, with student, course and classroom, follows two rules: each course is given in a single classroom, and several courses can be given in one classroom. Each student can take several courses. With which pair of tables do you always get the same rows when you join them?",
+      "opciones": [
+        "`(alumno, aula)` and `(curso, aula)`, joined by `aula`",
+        "`(alumno, curso)` and `(alumno, aula)`, joined by `alumno`",
+        "`(alumno, curso)` and `(curso, aula)`, joined by `curso`"
+      ],
+      "explicacion": "The one that shares `curso`. In `(curso, aula)`, the course is the key: each row of the other table finds a single classroom. With `aula`, which isn’t the key of either, if harp and flute are given in classroom 2, a harp student also comes out in flute. With `alumno` something similar happens: whoever takes two courses in different classrooms comes out with all four combinations. The first two can turn out fine with few rows; the question says “always.”"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "70755513a9e4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. The `alquileres` (rentals) table of a costume shop has 200 rows, one per rental. There are 35 costumes, and 5 were never rented. How many rows does `SELECT disfraz, COUNT(*) FROM alquileres GROUP BY disfraz;` return? (`disfraz` is the costume.)",
+      "opciones": [
+        "200",
+        "35",
+        "30"
+      ],
+      "explicacion": "30: one for each costume that appears in `alquileres`. The most likely mistake is 35, which assumes that the five never rented come out with a 0. They don’t come out, because this table has no row of theirs to make a group from. 200 is the number of rentals: the rows that go in, not the ones that come out. The control total is a different one: the 30 numbers have to add up to 200."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On the same table, someone runs `SELECT disfraz, cliente, COUNT(*) FROM alquileres GROUP BY disfraz;` in SQLite. `cliente` is the customer. One row says `pirata`, `Olga`, `12`. What can you say?",
+      "opciones": [
+        "That the pirate costume was rented 12 times, and that Olga rented it at least once",
+        "That Olga rented the pirate costume 12 times, counting all her rentals",
+        "That Olga was the last of the 12 people who rented the pirate costume"
+      ],
+      "explicacion": "The group is the costume: the 12 belongs to the pirate, not to Olga. `cliente` isn’t in the `GROUP BY`, so SQLite shows the value from one of the 12 rows. That’s enough to know that Olga is in one. The second option is the most natural reading and the most dangerous one. The third assumes an order nobody asked for; besides, 12 rentals can be by fewer than 12 people. Most other engines wouldn’t let this query run."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A mill writes a row in `paradas` (stoppages) every time a machine stops, with date and time in `momento`. There are 60 rows from three weeks. They’re grouped by `strftime('%H', momento)` and the numbers add up to 60. What does that summary answer?",
+      "opciones": [
+        "How many stoppages there were in each hour of each day: since the sum is 60, the groups are right",
+        "At what time of day there are most stoppages, putting the three weeks together",
+        "Nothing: a sum of 60 isn’t enough, because each group may be missing a row"
+      ],
+      "explicacion": "`%H` leaves only the hour, without the day: 9 o’clock on all 21 days lands in the same group. It’s a valid question, but it doesn’t say when each thing happened. The most likely mistake is the first option: the sum proves that no row was lost or repeated, not that the groups separate what they need to. To separate by day you have to include the date. The third asks for too much: in this summary each row lands in only one group, and if any were missing, the sum wouldn’t be 60."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "467690d3a663",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An office writes down which person is in charge of each server: (web, Ale), (db, Ale), (vpn, Bruno). Is the relation from server to person a function on those three servers?",
+      "opciones": [
+        "No: Ale gets two servers, and in a function an output can’t be repeated",
+        "Yes: each server gets a single person, even if one person has several",
+        "It can’t be decided: you need to know whether each person has a single server"
+      ],
+      "explicacion": "Yes. As in class 6 of Logic and discrete mathematics, a function asks that each input have a single output. The inputs are web, db and vpn, and each appears once. The first option looks at the outputs: it doesn’t matter that Ale is repeated. The third asks about the relation the other way around, from person to server, which is a different one: that isn’t a function, because Ale has two. Today you’ll ask the same question about columns: if I know the server, is the person settled?"
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A script adds a line to a configuration file. You run it twice and both times it ends with code 0. You want to know whether the second run left the line repeated. What shows it?",
+      "opciones": [
+        "The exit code of the second run: with 0, the script found everything the way it wanted",
+        "The script’s final message, if it says that the file was already in order",
+        "Comparing the file after the first run with the file after the second"
+      ],
+      "explicacion": "Comparing the two files. As in class 14 of Architecture, a code 0 says that the script ended without reporting a failure, not how the machine ended up. The message is written by the same script: if it thinks everything is in order and it’s mistaken, so is the message. Today you’ll check a design change the same way: it’s not enough for the statement to end well, you have to compare the rows from before with those from after."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A is the set of machines in an office’s inventory and B, the set of machines seen on the network today. The difference A \\ B, the elements of A that aren’t in B, came out empty. What can you say?",
+      "opciones": [
+        "That all the ones in the inventory were seen on the network; some other one may have been seen too",
+        "That the two sets are equal: if nothing is left after subtracting, they have the same elements",
+        "That none of the ones in the inventory was seen on the network: that’s why the difference has no elements"
+      ],
+      "explicacion": "All of A’s are in B, and nothing more. As in class 4 of Logic and discrete mathematics, the difference has a direction: A \\ B says nothing about the elements that are only in B. An unknown machine on the network wouldn’t appear there. To say that they’re equal, B \\ A has to be empty too. The third option reads it backwards: if none had been seen, the difference would be all of A. Today you’ll do those two subtractions with rows."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una pila de 40 fichas de socios está sin ordenar. Alguien mira de a una, desde arriba, y busca **todas** las fichas de apellido Sosa. En el lugar 12 encuentra una. ¿Cuántas fichas tiene que mirar en total para poder decir que las encontró todas?",
+      "tipo": "opcion",
+      "opciones": [
+        "12: ahí apareció Sosa y puede parar",
+        "40: cualquiera de las que faltan puede ser otra Sosa",
+        "Depende de cuántas haya: cuando deja de encontrar, para"
+      ],
+      "correcta": 1,
+      "explicacion": "Las 40. Como en la clase 7 de Programación, para firmar «no hay más» no puede quedar ninguna sin mirar. Parar en la 12 alcanza si se busca una sola ficha y se sabe que no hay repetidas. La tercera opción no tiene cómo cumplirse: en una pila sin orden, que hayan pasado diez sin una Sosa no dice nada de la siguiente. Hoy importa porque una tabla cargada por orden de llegada es esa pila."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa tarda. Una persona cambia dos cosas a la vez: el orden en que lee los datos y la computadora donde corre. Ahora tarda la mitad y dice: «Era el orden». ¿Qué le falta para afirmarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrlo varias veces más en la computadora nueva, para ver si el tiempo se repite",
+        "Nada: antes tardaba el doble, y la diferencia es demasiado grande para ser casualidad",
+        "Correrlo en una misma computadora con los dos órdenes, sin cambiar nada más"
+      ],
+      "correcta": 2,
+      "explicacion": "Cambiar una sola cosa. Como en la clase 15 de Programación, una prueba separa dos causas si una cambia y la otra queda quieta. Repetir en la computadora nueva muestra que el tiempo es estable, no de dónde viene la mejora. Que la diferencia sea grande tampoco dice cuál de los dos cambios la produjo. En la práctica vas a comparar la misma base con un índice y sin él."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Un programa guarda las fechas como texto y ordena los textos letra por letra, de izquierda a derecha, como un diccionario. ¿Con cuál de estas formas de escribirlas quedan también en orden de tiempo?",
+      "tipo": "opcion",
+      "opciones": [
+        "`2026-07-14`: año, mes y día, siempre con las mismas cifras",
+        "`14-07-2026`: día, mes y año, siempre con las mismas cifras",
+        "`2026-7-14`: año, mes y día, sin ceros de relleno"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como en la clase 7 de Programación, ordenar depende de qué se compara. Acá primero se compara el año, después el mes y al final el día, y los ceros hacen que cada cifra se compare con la que corresponde. Con el día adelante, el 2 de agosto queda antes que el 14 de julio. Sin ceros, `2026-10-01` queda antes que `2026-9-30`, porque el 1 va antes que el 9. La base de hoy guarda los momentos de la primera forma, y por eso se pueden poner en orden."
+    }
+  ]
+}

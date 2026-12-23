@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa anota en una base que 5 libros salen de una biblioteca y entran en otra: primero resta 5 en una, después suma 5 en la otra. Son dos instrucciones, y no le dice a la base nada más. Se cierra de golpe entre las dos. ¿Qué hay en la base cuando la volvés a abrir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo de antes: como el programa no terminó, la base descarta lo que había hecho",
+        "La resta sin la suma: para la base eran dos pedidos, y el primero ya estaba cumplido",
+        "Nada que se pueda leer: un corte en el medio deja dañado el archivo de la base"
+      ],
+      "correcta": 1,
+      "explicacion": "La resta sin la suma. Si nadie dice que dos instrucciones van juntas, cada una se guarda cuando termina. Faltan 5 libros y ningún mensaje lo avisa. La primera opción es la más común si contestaste antes de leer: es lo que una base puede hacer, pero hay que pedírselo con `BEGIN`. La base no sabe qué es un traslado. La tercera confunde datos equivocados con un archivo roto: la base abre bien y contesta, y por eso la falla se nota tarde."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un programa corre `BEGIN`, un `UPDATE` que resta 3 en una sede y otro que suma 3 en la otra. Los dos salen bien. Antes de llegar al `COMMIT`, alguien lo cierra de golpe. Las sedes tenían 12 y 8. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "12 y 8: sin `COMMIT`, no se guarda ninguno de los dos cambios",
+        "9 y 11: los dos cambios ya habían terminado bien, así que están guardados",
+        "9 y 8: se deshace el último cambio, que es el que quedó sin confirmar"
+      ],
+      "correcta": 0,
+      "explicacion": "12 y 8. Dentro de una transacción, correr no es guardar: hasta el `COMMIT`, todo lo anterior está pendiente. La segunda opción es el error más probable, porque sin `BEGIN` sería la correcta. La tercera supone que se deshace de a una instrucción; un corte antes del `COMMIT` deshace todas las de la transacción. Es la fila «el segundo `UPDATE`» de la tabla de cortes."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un programa de Python usa el módulo `sqlite3` tal como viene. Corre un `UPDATE`, muestra «Listo» y termina, sin errores ni cortes. Al mirar la base, el cambio no está. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el programa se cerró demasiado rápido y la base no alcanzó a escribir",
+        "Si el `UPDATE` necesitaba un `BEGIN` antes para que la base lo aceptara",
+        "Si el módulo abrió una transacción por su cuenta y nadie hizo el `COMMIT`"
+      ],
+      "correcta": 2,
+      "explicacion": "Si quedó una transacción sin cerrar. Por defecto, ese módulo abre una antes de un `UPDATE` y espera que el programa la confirme. Como terminó sin hacerlo, el cambio se deshizo. La primera opción supone una carrera de velocidad que no existe: esperar más no cambia nada. La segunda es al revés: un `UPDATE` sin `BEGIN` funciona, y acá el problema es que hubo uno que nadie escribió. Se comprueba leyendo la documentación de la herramienta o repitiendo la prueba con un `COMMIT` al final."
+    }
+  ]
+}

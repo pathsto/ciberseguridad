@@ -1,0 +1,32 @@
+{
+  "original": "ed62e2d366f5",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club has two workshops. There are 9 people on the pottery list and 7 on the weaving list. Three people are on both lists. The club wants to send one invitation to each person. How many does it print?",
+      "opciones": [
+        "16: that’s 9 from one list plus 7 from the other",
+        "13: that’s 16 entries, and 3 are for people who were already counted",
+        "10: that’s 16 minus the 3 from pottery and the 3 from weaving"
+      ],
+      "explicacion": "13. As in class 4 of Logic and discrete mathematics, |A ∪ B| = |A| + |B| − |A ∩ B|: 9 + 7 − 3. The most likely mistake is 16, which is a correct count of something else: it counts entries, not people. The third option takes those three people off both lists and leaves them without an invitation. Today the same thing is going to happen to you with rows: before adding up, you have to know whether you’re counting people or entries."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a plant nursery, the relation “can open” links people to storerooms: Ada to the north one and the south one, Beto to the south one, and Ciro to none. Is it a function from people to storerooms?",
+      "opciones": [
+        "Yes: each pair is written only once and none contradicts another",
+        "No, and there’s a single cause: the south one appears with two people",
+        "No, and there are two causes: Ada has two storerooms and Ciro has none"
+      ],
+      "explicacion": "No, for two causes. As in class 6 of Logic and discrete mathematics, in a function each element of the first set has exactly one image. Ada has two and Ciro has none; either of the two is enough. The most likely mistake is the second option: two people sharing the south one doesn’t stop it from being a function, it only makes it non-injective. Today you’ll see what happens to Ada’s rows and to Ciro’s when a table of people is joined with one of storerooms."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. This program goes through a list with a course’s grades:\n\n```python\nnotas = [4, 9, 7, 2]\naprobados = 0\nfor nota in notas:\n    aprobados = 0\n    if nota >= 6:\n        aprobados = aprobados + 1\nprint(aprobados)\n```\n\n`notas` are the grades and `aprobados`, the ones that pass. What does it show?",
+      "opciones": [
+        "0: the last grade, 2, doesn’t reach 6, and the counter had just been set to 0",
+        "2: there are two grades of 6 or more, the 9 and the 7",
+        "1: the counter goes back to 0 on each pass and keeps the last grade that passes"
+      ],
+      "explicacion": "0. As in class 12 of Problem solving and programming, a counter starts at 0 only once, before the loop. Here it goes back to 0 on each pass, and the last grade, 2, doesn’t add anything. The most likely mistake is answering 2, which is what the program was meant to count. The third option sees the problem but forgets that the 0 is also set on the pass for the 2. Today you’re going to ask the database to keep one counter per group, and it helps to know when each one starts."
+    }
+  }
+}

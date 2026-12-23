@@ -1,0 +1,55 @@
+{
+  "original": "13274e2f7bcd",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A program wants to bring orders 4, 7 and 9. It uses `SELECT id FROM pedidos WHERE id IN (?)` and passes `(\"4,7,9\",)`. All three orders exist. What does it return?",
+      "opciones": [
+        "All three orders: the database separates the numbers at the commas",
+        "An empty list: it compares each `id` with a single text, `4,7,9`",
+        "An error: three values were passed and there is only one placeholder"
+      ],
+      "explicacion": "An empty list. One `?` is one value, and here that value is the whole text `4,7,9`. No `id` is equal to that. The first option expects the database to read the comma as part of the query, which is just what a parameter prevents. The third counts wrong: the tuple has a single element. Three numbers need three placeholders, `IN (?, ?, ?)`, and a tuple with all three."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Inside a `with con`, a program saves an enrolment and subtracts a place; both writes go well. On the last line of the block it builds the receipt, and there it fails with `KeyError`, a Python error that has nothing to do with the database. Nobody catches it. What ends up saved?",
+      "opciones": [
+        "Nothing: the exception left the block, and it does not matter what caused it",
+        "The enrolment and the place: the database had already accepted both",
+        "The enrolment and the place: `with con` only looks at database errors"
+      ],
+      "explicacion": "Nothing. `with con` undoes if **any** exception leaves the block. That the database accepted both writes does not save them: the `COMMIT` does that, and it comes at the end of the block. The other two options look for the cause in the database. The question that decides is whether the exception crossed the edge. If the receipt should not cancel the enrolment, it is built after the block."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A program records a donation with `con.execute(...)`. Right away it looks it up with the same connection and finds it. It ends with `con.close()`. A while later, another program does not find it. There was no error. What is most likely?",
+      "opciones": [
+        "That the other program has its connection in read-only mode",
+        "That the first program’s search was done without a parameter",
+        "That the first program never saved: the `COMMIT` is missing"
+      ],
+      "explicacion": "That it was not saved. The module opens the transaction before the `INSERT`, and the connection that wrote sees its own changes even while they are pending. On closing without a `COMMIT`, they are lost. A read-only connection sees the same as any other: it just cannot change anything. Using a parameter or not does not affect what is saved. That is why, to check a write, you look from **another** connection."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On a Linux server, the file `museo.db` belongs to `encargada` and has permissions `-rw-rw-rw-`. An agent runs as the user `agente` and uses a function that opens the database with `mode=ro`. It can also write and run its own scripts on that server. What prevents one of those scripts from changing the database?",
+      "opciones": [
+        "The read-only mode, which stays set on the file",
+        "Nothing in what is described: the permissions let anyone write",
+        "That the file belongs to someone else, and only they can write to it"
+      ],
+      "explicacion": "Nothing. `mode=ro` counts for the connection that asked for it, not for the file: a script of its own can open it in ordinary mode. And the permissions allow it. As in class 9 of Architecture, the third `rw-` group is that of all the other users, so belonging to someone else is not enough. It would take removing `agente`’s write permission on the file and the folder, or not letting it run scripts there."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A chess club enrols people in tournaments. `torneos` (tournaments) has `id` and `cupos` (places); `inscripciones` (enrolments) has `torneo_id` and `nombre`, with no foreign keys or other constraints. The function does this, inside a `with con`: `INSERT INTO inscripciones (torneo_id, nombre) VALUES (?, ?)` and `UPDATE torneos SET cupos = cupos - 1 WHERE id = ?`. Someone enrols Noa in tournament 12, which does not exist. No error comes out. What ends up saved, and why did `with con` not prevent it? Propose one change in the program and one in the database. For each, say which test would show that it works. What other problem does this database have, which neither change solves on its own?",
+      "respuesta_modelo": "Noa’s enrolment in a tournament that does not exist is saved, and no number of places changes. The `UPDATE` found zero rows, and for SQL that is not an error. With no exception, `with con` did a `COMMIT`. In the program: keep the cursor from the `UPDATE` and, if `cursor.rowcount` is not 1, raise an exception with `raise` inside the block, so that everything is undone. In the database: make `inscripciones.torneo_id` a foreign key to `torneos`, and turn on foreign keys on every connection. The test is the same for both: count the enrolments, enrol in tournament 12, see the error and count again from another connection; it has to give the same. In addition, an enrolment in a tournament that exists has to keep working and subtract a place. Another problem remains: nothing prevents the places from going below zero. It is fixed with `CHECK (cupos >= 0)`.",
+      "explicacion": "The most common mistake is trusting `with con` as if it reviewed the result. It only looks at whether an exception came out: someone has to raise it, the database with a constraint or the program with `raise`. The two changes are not the same. The foreign key holds for every program that turns it on; `rowcount` holds for this function. They can go together. It is also easy to forget the second half of the test: a function that rejects everything would pass the first."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A page shows a menu with three columns to order by. The program receives the chosen name and builds `\"... ORDER BY \" + columna`. Whoever wrote it says: “it is safe, because the menu only offers those three”. What do you answer?",
+      "opciones": [
+        "That it should compare what it receives with its own list before building the query",
+        "That they are right: the menu already does the job of an allowed list",
+        "That they should replace the column with a `?` and pass it as a parameter"
+      ],
+      "explicacion": "That it should compare in the program. The menu decides what is offered, not what is received: whoever handles the request gets a text, and it may not have come from the menu. The second option confuses the two places. The third sounds good because it is right for a value, but a column is not one: the list would come out unordered and with no warning. The allowed list goes where the query is built."
+    }
+  }
+}

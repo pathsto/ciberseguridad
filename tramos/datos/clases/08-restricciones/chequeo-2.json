@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "La regla dice «todo examen lleva una nota del 1 al 10». En una tabla `STRICT`, la columna quedó así: `nota INTEGER CHECK (nota BETWEEN 1 AND 10)`. ¿Qué examen rompe la regla y entra igual?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno con la nota 11",
+        "Uno con la nota escrita `'diez'`",
+        "Uno con la nota en `NULL`"
+      ],
+      "correcta": 2,
+      "explicacion": "El que no tiene nota. `NULL BETWEEN 1 AND 10` no da verdadero ni falso, y `CHECK` frena solo lo falso. El 11 da falso: no entra. `'diez'` no se puede convertir a número y lo frena `STRICT`. Lo que falta es `NOT NULL`: `nota INTEGER NOT NULL CHECK (nota BETWEEN 1 AND 10)`. Es la misma respuesta que para la columna `nota` de Irma."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Un estacionamiento anota vehículos. La patente puede faltar, porque algunos son bicicletas, pero no hay dos vehículos con la misma. La tabla es `STRICT`. ¿Cómo declarás la columna?",
+      "tipo": "opcion",
+      "opciones": [
+        "`patente TEXT UNIQUE`",
+        "`patente TEXT PRIMARY KEY`",
+        "`patente TEXT NOT NULL UNIQUE`"
+      ],
+      "correcta": 0,
+      "explicacion": "`TEXT UNIQUE`. Frena la patente repetida y deja entrar todas las bicicletas, porque para `UNIQUE` cada `NULL` es distinto de los demás. Las otras dos frenan de más: en una tabla `STRICT`, la clave primaria de texto tampoco admite que falte. Con cualquiera de ellas, alguien terminaría inventando una patente para poder cargar la bicicleta. Una regla demasiado estricta también ensucia los datos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Un centro cultural alquila salas por día entero. No puede haber dos reservas de la misma sala el mismo día. Alguien declaró `sala TEXT UNIQUE` y `dia TEXT UNIQUE`. Ya está reservada la sala Azul para el 5 de mayo. ¿Qué pasa al reservar la sala Verde para ese día?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra, porque es otra sala y la combinación no se repite",
+        "No entra, porque ese día ya aparece en otra fila",
+        "Entra, y también entraría otra reserva de la Azul para ese día"
+      ],
+      "correcta": 1,
+      "explicacion": "No entra. Cada `UNIQUE` se revisa por su cuenta, y el 5 de mayo ya está usado. Así escrita, la tabla admite una sola reserva por día en todo el centro, y una sola por sala en toda la historia. La primera opción describe la regla que se quería, que se escribe en un renglón aparte: `UNIQUE (sala, dia)`. La tercera está al revés: estas reglas frenan de más, no de menos."
+    }
+  ]
+}

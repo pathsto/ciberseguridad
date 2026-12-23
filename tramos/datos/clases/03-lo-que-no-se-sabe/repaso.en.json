@@ -1,0 +1,32 @@
+{
+  "original": "64a652fd4374",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a storeroom an alarm sounds when it is **not** true that “the door is closed **and** the light is off.” Now the door is closed and the light is on. What happens with the alarm?",
+      "opciones": [
+        "It doesn’t sound: the door, which is what matters most, is closed",
+        "It doesn’t sound: for it to sound, both things have to fail",
+        "It sounds: with one of the two parts false, the whole “and” is false"
+      ],
+      "explicacion": "It sounds. As in class 1 of Logic, a conjunction asks for both parts to be met. The light is on, so “closed and off” is false, and its negation is true. The second option negates each part separately: that would be “neither closed nor off,” another condition. The first gives more weight to one part, and “and” doesn’t do that. Today you will use this table with something new: sometimes it is not known whether one of the parts is true."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A club has 12 members. The tournament list has 5 and the outing list, 4. Nobody is on both. Someone says: “Between the two lists we have the whole club.” What do you answer?",
+      "opciones": [
+        "It’s false: there are 3 members who are on neither of the two",
+        "It’s true: if nobody is repeated, each member is on a single list",
+        "Data is missing: you have to see the names to know whether anyone is left out"
+      ],
+      "explicacion": "It’s false. As in class 4 of Logic, if two sets share no elements, the union has the sum of the two: 5 + 4 = 9, and the club has 12. There are 3 left in the complement. The second option confuses “nobody on two lists” with “everybody on some list”: they are two different conditions, and here only the first one is met. The third asks for more than is needed: the names say who they are, but to know that 3 are missing, counting is enough. That is the count you will do today with the rows of a table."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A script runs with an ordinary account and asks `[ -d /srv/legajos/2025 ]`. It gives false, and the script writes “The folder doesn’t exist.” You know that account doesn’t have the `x` permission on `/srv/legajos`. What do you think of that message?",
+      "opciones": [
+        "It’s correct: if it existed, the test would give true for any account",
+        "It says too much: the folder may exist, and the account can’t see it",
+        "It’s false: the test gave false because of the permission, so the folder exists"
+      ],
+      "explicacion": "It says too much. As in classes 9 and 11 of Architecture, without the `x` on `/srv/legajos` you can’t reach what is inside, and `-d` answers false both if the folder isn’t there and if it couldn’t be looked at. The first option forgets that the answer depends on who asks. The third goes to the other extreme: the permission explains the false, but doesn’t show that the folder is there. With another account or with `sudo` you find out. That false joins “no” with “I couldn’t look”; today you will see how a database separates them."
+    }
+  }
+}

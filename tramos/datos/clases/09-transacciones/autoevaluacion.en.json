@@ -1,0 +1,55 @@
+{
+  "original": "1f9bc3669266",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A person who left the company has to lose access in two tables of a SQLite database: their card has to be deactivated and their room permissions deleted. The script makes both changes without `BEGIN`. It was cut off after the first. The next day, the card check says “inactive.” What do you conclude?",
+      "opciones": [
+        "That they have no access left: if the card shows as inactive, the script reached the end",
+        "That nothing changed: the card must have been inactive from before",
+        "That they may still have the room permissions: the other table has to be looked at"
+      ],
+      "explicacion": "That the other table has to be looked at. Without `BEGIN`, the first change was saved and the second wasn’t made. The “inactive” card is true and says nothing about the permissions: if something uses them without going through the card, the access is still there. The first option takes one step as proof of both. The second assumes that the cut undid the first, and that would have needed a transaction. With both changes together, the cut would have left everything as before, which is easier to notice and to repeat."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A file has `BEGIN;`, 500 `INSERT`s and `COMMIT;`, one statement per line. Each `INSERT` adds a row. Someone runs it in the SQLite shell, without `-bail`. Number 212 runs into a constraint and the others are fine. How many rows are left?",
+      "opciones": [
+        "499: the shell carried on, and `COMMIT` saved all the ones that didn’t fail",
+        "211: the shell stopped at the error and the previous ones stayed saved",
+        "None: they’re inside a `BEGIN`, so one error takes all of them away"
+      ],
+      "explicacion": "499. Without `-bail`, the shell shows the error and carries on with the next line. The error undid only `INSERT` 212, and the `COMMIT` at the end saved the rest. With `-bail` none would be left: it stops before `COMMIT` and, on closing, undoes. The second option would be true with `-bail` and without `BEGIN`. The third is what whoever wrote the file wanted. 499 out of 500 is worse than zero in one sense: it looks complete."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An agent records payments with a tool that does everything in one transaction and writes down each payment with its number. It asks for payment 90, and after 30 seconds it gets a timeout: no response arrived. What does it have to do first?",
+      "opciones": [
+        "Repeat the request: if there was no response, the transaction undid itself",
+        "Look in the database for whether payment 90 is recorded, and decide from that",
+        "Report that it’s done: a transaction that started always finishes"
+      ],
+      "explicacion": "Look for payment 90. The timeout says that the response didn’t arrive, not what happened on the other side, as in Networks. The transaction promises all or nothing; it doesn’t say which of the two it was. `COMMIT` may have happened and the response been lost. If it repeats without looking, it may pay twice; if it reports that it’s done, it may not have been paid. If it doesn’t show up, it’s also worth checking whether the tool is still working before repeating. That’s why it helps for each payment to have a number that can’t be repeated."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A plant nursery sells with gift cards. A Python program, on SQLite and with `isolation_level=None`, does each sale like this: `BEGIN`; subtracts 1 from the plant’s stock; adds a row to `ventas` (sales); subtracts the price from the card’s balance; `COMMIT`; shows “Sale done.” A constraint doesn’t let the balance go negative. If the database rejects something, the program writes the error to a file and goes on with the line below. Today someone bought a 900 plant with a card that had 500. Say what was left in the three tables and what the program showed. Say what you’d change. And choose a check to find other sales like this one in what’s already saved, and say what it wouldn’t see.",
+      "respuesta_modelo": "There was one plant less in the stock, one more row in `ventas` and the card with 500. The program showed “Sale done.” The constraint rejected only the third change, and since the program went on, `COMMIT` saved the other two: the nursery handed over a plant that nobody paid for. I’d change the ending: if each of the three steps changed exactly one row, `COMMIT` and “Sale done”; if not, `ROLLBACK` and a message saying nothing was sold. A check: for each card, compare the balance with the one it had at the start minus the sum of its sales. Where they don’t match, a charge is missing. It wouldn’t see a sale that wasn’t recorded in `ventas`, and it doesn’t say whether the plant left the nursery.",
+      "explicacion": "The key is that there’s `BEGIN` and `COMMIT`, and it was still left half done: the program found out about the error and decided nothing. There was one plant less, one more row in `ventas`, the balance at 500 and the message “Sale done.” A common mistake is to say that nothing was left, because “there was an error in the transaction.” Another is to change only the message and leave the `COMMIT`. Charging the card first also helps, since it’s what fails most, but it doesn’t replace the decision: another step may fail afterwards. Any check that compares two tables that should match will do, such as sales and balances. Comparing stock with sales isn’t enough: those two were left right. Looking in the error file helps, but it doesn’t show what was saved."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A Bash script runs `sqlite3 datos.db < cambios.sql` and looks at `$?`. The file has `BEGIN;`, three `UPDATE`s and `COMMIT;`, one per line. Today `$?` gave 1, and the script wrote: “It failed, so the database was left as it was. It can be run again.” What do you correct?",
+      "opciones": [
+        "The 1: the file reached `COMMIT`, so the shell should have exited with 0",
+        "Nothing: if the shell exited with an error, the transaction was never saved",
+        "The conclusion: 1 says that something failed, not that the rest was undone"
+      ],
+      "explicacion": "The conclusion. The exit code says that there was at least one error. It doesn’t say what was saved. Without `-bail`, the shell went on to `COMMIT` and may have saved two `UPDATE`s out of three. Running it again would do them again. The first option assumes that reaching the end wipes out the error, and the shell remembers it. The second is what the script wrote. With `-bail`, if one of the `UPDATE`s fails, a 1 does mean that nothing was left: it stopped before `COMMIT`. It’s the same idea as in Bash: a code says what its program meant to say, and nothing more."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An `UPDATE` raises the prices of a list of 80 products by 10%, without `BEGIN`. A constraint doesn’t allow prices over 1000, and three products would go past it. SQLite shows an error. How many prices changed?",
+      "opciones": [
+        "None: it’s a single statement, and if it fails it’s undone entirely",
+        "77: the constraint stops only the three rows that don’t meet it",
+        "It depends on the order: the ones before the first that fails stay changed"
+      ],
+      "explicacion": "None. Even though nobody wrote `BEGIN`, each statement is its own transaction, and by default a constraint that fails undoes everything that statement had done. It holds for one row or for eighty. The third option describes what would happen with 80 separate statements in a program that stops at the first one that fails. The second, what would happen if the program went on. To raise the ones that can be raised you have to ask for it, with a `WHERE` that leaves out the other three."
+    }
+  }
+}

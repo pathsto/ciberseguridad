@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un gimnasio promete: «si el pase es diario, cuesta 3000». Tenés tres recibos. ¿Cuál desmiente la promesa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pase mensual, 3000",
+        "Pase diario, 2500",
+        "Pase mensual, 18000"
+      ],
+      "correcta": 1,
+      "explicacion": "El pase diario de 2500. Como en la clase 2 de Lógica y matemática discreta, un «si… entonces…» se rompe en un solo caso: cuando la primera parte se cumple y la segunda no. Los pases mensuales quedan fuera de la promesa, cuesten lo que cuesten. El error más común es marcar el mensual de 3000, porque «ese precio era del diario»: la promesa no dice que solo el diario cueste eso. Hoy vas a escribir reglas con esta forma para que las revise una base."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un guardarropa anota de quién es cada ficha: 12 de Ana, 13 de Bruno, 14 de Ana. ¿La relación que va del número de ficha a la persona es una función?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: cada número de esos tres lleva a una sola persona",
+        "No: Ana aparece con dos números distintos",
+        "No se sabe: falta la lista de todas las personas"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. Como en la clase 6 de Lógica y matemática discreta, lo que importa es que de cada elemento de partida salga uno solo. El 12, el 13 y el 14 llevan cada uno a una persona. Que Ana tenga dos fichas no molesta: sería un problema en el otro sentido, de la persona al número. La lista completa de personas tampoco hace falta. Si apareciera otra fila con el 12 a nombre de Bruno, dejaría de ser una función, y nadie sabría de quién es ese abrigo. Eso es lo que hoy va a impedir una clave."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una imprenta, una persona compara cada mañana los trabajos cargados el día anterior con los pedidos en papel y corrige los que tienen mal la cantidad. ¿Qué hace esa medida con los errores de carga?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los previene: ninguno llega a quedar guardado",
+        "Los previene los días en que alguien compara",
+        "Los detecta después de que entraron"
+      ],
+      "correcta": 2,
+      "explicacion": "Los detecta. Como en la clase 14 de Introducción a la seguridad, prevenir es que no pase, y detectar es enterarse de que pasó. Acá el dato malo estuvo guardado hasta la mañana siguiente, y en el medio alguien pudo usarlo. La segunda opción confunde hacer la revisión con frenar el error: por más que se haga todos los días, siempre llega después. Las dos medidas sirven. Hoy vas a ver una que frena antes de guardar y qué cosas igual hay que revisar después."
+    }
+  ]
+}

@@ -1,9 +1,13 @@
 {
-  "original": "717e0411fc84",
+  "original": "10ac37c2db41",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
       "por_que": "Class 1. Read: “Fundamental Concepts in the Relational Data Model” up to “Records”. Defines relation, row, column and domain with a small example. The page says CC BY with no version number: it can be adapted with attribution. It gets Codd’s initials wrong; they are E. F."
+    },
+    "watt-claves": {
+      "titulo": "Database Design, 2nd edition, ch. 8: The Entity Relationship Data Model",
+      "por_que": "Class 1. Read: “Types of Keys”, up to “Primary key”. Defines candidate, composite and primary keys, and says what you have to assume about the company for each one to hold. The page says CC BY with no version number: it can be adapted with attribution."
     },
     "watt-integridad": {
       "titulo": "Database Design, 2nd edition, ch. 9: Integrity Rules and Constraints",
@@ -20,6 +24,10 @@
     "normalizacion-wiki": {
       "titulo": "Database normalization (in Spanish)",
       "por_que": "Class 7, in Spanish. Read: from “Objetivo” to “Tercera Forma Normal (3FN)”. Useful for the Spanish names of keys and normal forms. Some sentences are confusing and some examples weak: check the definitions against Watt’s chapter 12."
+    },
+    "union-sin-perdida": {
+      "titulo": "Lossless join decomposition",
+      "por_que": "Class 7. Read: from the start to “Criteria”. Says what two tables have to share so that joining them gives back the original. It uses set notation: the class reduces it to the case of two tables."
     },
     "swc-select": {
       "titulo": "Databases and SQL: Selecting Data",
@@ -71,11 +79,15 @@
     },
     "sqlite-expresiones": {
       "titulo": "SQLite: SQL Language Expressions",
-      "por_que": "Class 3. Read: §8, “The IN and NOT IN operators”. Has the table that explains what NOT IN gives when the list contains NULL."
+      "por_que": "Class 3. Read: §2, from the precedence table to IS and IS NOT, the paragraph on TRUE and FALSE in §14, and §8, “The IN and NOT IN operators”. Says what AND and OR give when one part is NULL, and has the table that explains what NOT IN gives when the list contains NULL."
     },
     "sqlite-null": {
       "titulo": "NULL Handling in SQLite Versus Other Database Engines",
       "por_que": "Classes 3 and 8. Read: the text and the first table. Shows that NULL does not behave the same in UNIQUE and in DISTINCT. The tests are from 2002, with changes from 2003: useful for SQLite, not for claiming what another engine does today."
+    },
+    "pg-logica": {
+      "titulo": "PostgreSQL 17, §9.1: Logical Operators",
+      "por_que": "Class 3. Read: all of it. Has the truth table for AND, OR and NOT with three values, and calls the third one “unknown”. It is the same one you get in SQLite."
     },
     "sqlite-rarezas": {
       "titulo": "Quirks, Caveats, and Gotchas In SQLite",
@@ -83,7 +95,15 @@
     },
     "sqlite-fechas": {
       "titulo": "SQLite: Date And Time Functions",
-      "por_que": "Class 5. Read: §4, the examples. Useful for grouping events by hour and for turning Unix seconds into a date."
+      "por_que": "Class 5. Read: the table of strftime() letters in §1 and the examples in §4. Useful for grouping events by hour and for turning Unix seconds into a date."
+    },
+    "sqlite-agregados": {
+      "titulo": "SQLite: Built-in Aggregate Functions",
+      "por_que": "Class 5. Read: the end of §1 and the entries for count(), avg() and sum() in §3. It distinguishes count(*), which counts rows, from count(X), which skips NULLs, and says that DISTINCT discards repeated values before aggregating."
+    },
+    "pg-resumen": {
+      "titulo": "PostgreSQL 17, §2.7: Aggregate Functions",
+      "por_que": "Class 5. Read: in full. It explains GROUP BY and HAVING with a small table and says how HAVING differs from WHERE: one chooses rows before grouping and the other, groups afterwards."
     },
     "sqlite-update": {
       "titulo": "SQLite: UPDATE",
@@ -107,15 +127,27 @@
     },
     "sqlite-create": {
       "titulo": "SQLite: CREATE TABLE",
-      "por_que": "Class 8. Read: §§3.7 and 3.8 and the paragraph on NULL in primary keys. Says when a CHECK is verified and that it cannot contain a subquery."
+      "por_que": "Classes 1 and 8. Read: §§3.5 to 3.8. Says when a primary key allows NULL, when a CHECK is verified and that it cannot contain a subquery."
     },
     "sqlite-foraneas": {
       "titulo": "SQLite Foreign Key Support",
-      "por_que": "Class 8. Read: §2. Foreign keys come turned off and have to be turned on for each connection: declaring them is not enough."
+      "por_que": "Class 8. Read: §§1 and 2. Foreign keys come turned off and have to be turned on for each connection: declaring them is not enough."
     },
     "sqlite-strict": {
       "titulo": "SQLite: STRICT Tables",
-      "por_que": "Class 8. Read: §§1 and 2. Explains why an ordinary INTEGER column accepts text and what STRICT changes. Needs SQLite 3.37 or newer."
+      "por_que": "Classes 1 and 8. Read: §§1 and 2. Explains why an ordinary INTEGER column accepts text and what STRICT changes. Needs SQLite 3.37 or newer."
+    },
+    "sqlite-pragma": {
+      "titulo": "SQLite: PRAGMA Statements",
+      "por_que": "Class 8. Read: the foreign_keys and foreign_key_check entries. Says what each one answers and how to look for rows that point to something that does not exist."
+    },
+    "sqlite-codigos": {
+      "titulo": "SQLite: Result and Error Codes",
+      "por_que": "Class 8. Read: entry 19, SQLITE_CONSTRAINT. Explains the number that comes with a constraint’s messages."
+    },
+    "pg-restricciones": {
+      "titulo": "PostgreSQL 17, §5.5: Constraints",
+      "por_que": "Class 8, to go deeper. Read: §§5.5.1, 5.5.3 and 5.5.6, and the beginning of §5.5.5. Shows the same constraints in another engine and EXCLUDE, which compares rows in a different way from UNIQUE."
     },
     "sqlite-transacciones": {
       "titulo": "SQLite: Transaction",
@@ -125,17 +157,33 @@
       "titulo": "SQLite: The ON CONFLICT Clause",
       "por_que": "Class 9. Read: ROLLBACK, ABORT and FAIL. By default, a constraint that fails undoes only that statement: the earlier changes stay and the transaction remains open."
     },
+    "sqlite-commit-atomico": {
+      "titulo": "Atomic Commit In SQLite",
+      "por_que": "Class 9. Read: §§1, 3.5, 3.6 and 4. Explains what the -journal file keeps, why another connection does not see uncommitted changes, and how SQLite goes back when the database is opened after being cut off. It applies to the default mode, not to WAL."
+    },
     "sqlite-aislamiento": {
       "titulo": "Isolation In SQLite",
       "por_que": "Class 10. Read: “Isolation Between Database Connections”. Useful for comparison: SQLite takes writes one at a time and PostgreSQL lets several sessions move forward."
     },
     "sqlite-planes": {
       "titulo": "SQLite: Query Planning",
-      "por_que": "Class 11. Read: §§1.1 to 1.6. Follows with drawings a search with no index, with one, and with a two-column one, and says that an index never changes the answer."
+      "por_que": "Class 11. Read: §§1.1 to 1.7. Follows with drawings a search with no index, with one, and with a two-column one, and says that an index never changes the answer."
     },
     "sqlite-explain": {
       "titulo": "SQLite: EXPLAIN QUERY PLAN",
       "por_que": "Class 11. Read: §§1 and 1.1. Tells SCAN from SEARCH. It warns that the output format changes between versions: the practice compares those two words, not the exact text."
+    },
+    "sqlite-optimizador": {
+      "titulo": "The SQLite Query Optimizer Overview",
+      "por_que": "Class 11. Read: §2.1 and §6. Shows with examples which columns of an index are put to use depending on the condition, and explains the exception that only appears after ANALYZE."
+    },
+    "luke-dos-columnas-es": {
+      "titulo": "Use The Index, Luke: the right column order in multi-column indexes (Spanish edition)",
+      "por_que": "Class 11. Read: up to figure 2.1 and its explanation. Shows with another database what happens when you search only by the second column of an index."
+    },
+    "luke-dos-columnas-en": {
+      "titulo": "Use The Index, Luke: The right column order in multi-column indexes",
+      "por_que": "Class 11. The English edition of the same page."
     },
     "sqlite-sin-permisos": {
       "titulo": "SQL Features That SQLite Does Not Implement",
@@ -151,11 +199,23 @@
     },
     "python-sqlite-es": {
       "titulo": "sqlite3: Python interface for SQLite databases (in Spanish)",
-      "por_que": "Class 12, in Spanish. Read: the sections on the command-line interface, placeholders, the connection as a context manager, SQLite URIs and transaction control. It also gives a SQLite shell from Python 3.12, for anyone who cannot install another. Some paragraphs are still in English."
+      "por_que": "Classes 9 and 12, in Spanish. Read: the sections on the command-line interface, placeholders, the connection as a context manager, SQLite URIs and transaction control. It also gives a SQLite shell from Python 3.12, for anyone who cannot install another. Some paragraphs are still in English. Class 9: by default, the module opens a transaction before an UPDATE even if BEGIN is not written; with `isolation_level=None`, it does not."
     },
     "python-sqlite-en": {
       "titulo": "sqlite3: DB-API 2.0 interface for SQLite databases",
       "por_que": "Classes 9, 12 and 14. Read: the parameters of connect(), the isolation_level attribute, and the iterdump() and backup() methods. It is the English edition of the same guide. backup() can copy a database in use if the SQLite version has no VACUUM INTO. Class 9: by default the module opens a transaction before an UPDATE even if BEGIN is not written. To see what happens without one, use `isolation_level=None`."
+    },
+    "python-errores-es": {
+      "titulo": "Python tutorial in Spanish: Errors and exceptions",
+      "por_que": "Class 12, in Spanish. Read: §§8.3 and 8.4. Explains what try and except do, what happens to an exception nobody catches and how to raise one with raise. Some paragraphs are still in English."
+    },
+    "python-errores-en": {
+      "titulo": "The Python Tutorial: Errors and Exceptions",
+      "por_que": "Class 12. Read: §§8.3 and 8.4. It is the English edition of the same chapter."
+    },
+    "sqlite-uri": {
+      "titulo": "Uniform Resource Identifiers In SQLite",
+      "por_que": "Class 12. Read: §§1 and 2 and the mode parameter. Explains how to open a database in read-only mode, that the mode does not carry over to databases added with ATTACH, and that addresses are turned off unless requested."
     },
     "pg-licencia": {
       "titulo": "PostgreSQL License",

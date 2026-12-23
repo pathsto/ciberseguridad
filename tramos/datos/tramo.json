@@ -36,6 +36,7 @@
     {
       "numero": 1,
       "titulo": "Una tabla dice hechos: filas, columnas y claves",
+      "carpeta": "01-una-tabla-dice-hechos",
       "practica": "Leer en Database Design de Adrienne Watt en inglés, capítulo 7, qué son una fila, una columna y un dominio. Con la planilla de préstamos de una biblioteca de herramientas ficticia, escribir qué hecho afirma cada fila y buscar en papel dos filas que descarten cada clave propuesta. Después, con un script dado donde solo se cambia la clave, crear en SQLite una tabla por cada clave propuesta y cargar los datos: la base rechaza la fila que repite la clave. Anotar por qué una clave que no falló con estos datos todavía necesita una regla de la biblioteca que la respalde."
     },
     {
@@ -47,6 +48,7 @@
     {
       "numero": 3,
       "titulo": "Lo que no se sabe: NULL",
+      "carpeta": "03-lo-que-no-se-sabe",
       "practica": "Leer «Missing Data» en Databases and SQL de Software Carpentry en inglés y completar a mano la tabla de verdad de AND, OR y NOT con un tercer valor, desconocido. Sobre un listado ficticio de accesos donde a veces falta quién los aprobó, partir las filas en tres consultas (aprobó Vera, aprobó otra persona, no se sabe) y comprobar que las tres cuentas suman el total. Encontrar por qué una consulta con NOT IN no devuelve nada y corregirla."
     },
     {
@@ -58,7 +60,8 @@
     {
       "numero": 5,
       "titulo": "Contar y resumir por grupos",
-      "practica": "Leer «Aggregation» en Databases and SQL de Software Carpentry en inglés. Con un registro ficticio de intentos de acceso, contar a mano los fallos por cuenta y por hora y contrastarlos con GROUP BY y HAVING. Buscar por qué COUNT(*) y COUNT(columna) dan distinto, y por qué un total creció después de unir dos tablas: decir qué representa una fila antes de sumar. Comprobar cada resumen contra el total de filas de origen."
+      "practica": "Leer «Aggregation» en Databases and SQL de Software Carpentry en inglés. Con un registro ficticio de intentos de acceso, contar a mano los fallos por cuenta y por hora y contrastarlos con GROUP BY y HAVING. Buscar por qué COUNT(*) y COUNT(columna) dan distinto, y por qué un total creció después de unir dos tablas: decir qué representa una fila antes de sumar. Comprobar cada resumen contra el total de filas de origen.",
+      "carpeta": "05-contar-y-resumir"
     },
     {
       "numero": 6,
@@ -69,17 +72,20 @@
     {
       "numero": 7,
       "titulo": "Diseñar tablas: cada dato en un solo lugar",
-      "practica": "Seguir la primera, la segunda y la tercera forma normal en Database Design de Adrienne Watt en inglés, capítulo 12. En una planilla ancha de un club ficticio, anotar qué columna determina a cuál según las reglas del club y mostrar con filas concretas tres problemas: un cambio que queda a medias, un dato que no se puede cargar y otro que se pierde al borrar. Partirla en tablas y comprobar que, al unirlas de nuevo, salen las mismas filas, ni una más ni una menos."
+      "practica": "Seguir la primera, la segunda y la tercera forma normal en Database Design de Adrienne Watt en inglés, capítulo 12. En una planilla ancha de un club ficticio, anotar qué columna determina a cuál según las reglas del club y mostrar con filas concretas tres problemas: un cambio que queda a medias, un dato que no se puede cargar y otro que se pierde al borrar. Partirla en tablas y comprobar que, al unirlas de nuevo, salen las mismas filas, ni una más ni una menos.",
+      "carpeta": "07-disenar-tablas"
     },
     {
       "numero": 8,
       "titulo": "Restricciones: lo que la base no deja entrar",
+      "carpeta": "08-restricciones",
       "practica": "Leer en la documentación de SQLite en inglés las restricciones de CREATE TABLE y el §2 de «SQLite Foreign Key Support». Convertir en restricciones las reglas de un consultorio ficticio (PRIMARY KEY, NOT NULL, UNIQUE, CHECK y claves foráneas, en tablas STRICT). Preparar tres filas válidas y diez que no tienen que entrar, predecir qué restricción frena cada una y comprobarlo. Repetir la prueba de las claves foráneas en una conexión nueva sin activarlas y señalar una regla que estas restricciones no alcanzan a expresar."
     },
     {
       "numero": 9,
       "titulo": "Transacciones: todo o nada",
-      "practica": "Leer «Transactions» en el tutorial de PostgreSQL en inglés y el §2 de la página de transacciones de SQLite. Con un script dado que mueve herramientas entre dos sedes ficticias, cortar el programa entre los dos UPDATE y comparar qué queda con BEGIN y COMMIT y sin ellos: la suma de las dos sedes no puede cambiar. Después, hacer que falle una restricción en el medio, ver que en SQLite la transacción sigue abierta y que un COMMIT guardaría la mitad, y corregir el script para que termine en ROLLBACK."
+      "practica": "Leer «Transactions» en el tutorial de PostgreSQL en inglés y el §2 de la página de transacciones de SQLite. Con un script dado que mueve herramientas entre dos sedes ficticias, cortar el programa entre los dos UPDATE y comparar qué queda con BEGIN y COMMIT y sin ellos: la suma de las dos sedes no puede cambiar. Después, hacer que falle una restricción en el medio, ver que en SQLite la transacción sigue abierta y que un COMMIT guardaría la mitad, y corregir el script para que termine en ROLLBACK.",
+      "carpeta": "09-transacciones"
     },
     {
       "numero": 10,
@@ -89,11 +95,13 @@
     {
       "numero": 11,
       "titulo": "Índices: encontrar sin leer todo",
+      "carpeta": "11-indices",
       "practica": "Leer el §1 de «Query Planning» en la documentación de SQLite en inglés. Generar con un script de semilla fija una tabla de eventos de cientos de miles de filas y predecir, para cinco consultas, si van a recorrer toda la tabla o a buscar en un índice. Comprobarlo con EXPLAIN QUERY PLAN antes y después de crear un índice de dos columnas, y explicar por qué el orden de las columnas deja una consulta afuera. Confirmar que los resultados son los mismos y medir qué cuesta el índice en espacio y al insertar."
     },
     {
       "numero": 12,
       "titulo": "Consultar desde un programa",
+      "carpeta": "12-consultar-desde-un-programa",
       "practica": "Leer cómo usar marcadores de posición en la guía del módulo sqlite3 de Python. Completar un programa corto con dos funciones, buscar un socio y registrar un préstamo, que pasen los valores como parámetros y guarden todo o nada. Probarlo con un apellido con apóstrofo, un texto vacío, un socio que no existe y un préstamo que falla por una restricción. Agregar una función de solo consulta, como la que se le daría a un agente, que abra la base en modo de solo lectura, y comprobar que no puede escribir. Explicar por qué el nombre de una columna no se puede pasar como parámetro."
     },
     {

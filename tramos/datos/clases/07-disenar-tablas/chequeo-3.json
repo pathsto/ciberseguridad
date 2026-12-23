@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Una planilla tiene 12 filas, ninguna repetida. Después de partirla y volver a unirla, la unión da 24. Las dos consultas con `EXCEPT`, una en cada sentido, no devuelven nada. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La unión repite filas que ya estaban en la planilla: `EXCEPT` no lo muestra y la cuenta sí",
+        "Las 24 filas están bien: si ninguna falta y ninguna sobra, la cuenta no importa",
+        "Hay 12 filas falsas: las consultas tendrían que haberlas mostrado, así que están mal escritas"
+      ],
+      "correcta": 0,
+      "explicacion": "Hay filas repetidas. `EXCEPT` pregunta si una fila está en el otro lado, no cuántas veces. Si cada fila de la planilla sale dos veces, las dos consultas quedan vacías. Una fila falsa, en cambio, aparecería en unida `EXCEPT` planilla: por eso la tercera opción no cuadra. La segunda confunde «no hay filas distintas» con «son las mismas filas»: quien sume una columna de esa unión va a contar el doble."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "La radio de la lectura agrega Alba, un programa que hace Ciro y todavía no tiene estudio. La planilla pasa a tener seis filas. Se parte en `equipo`, `programas`, `estudios` y `personas`, y se une todo con `JOIN`. ¿Qué sale?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seis filas: Alba aparece con el estudio y el piso vacíos",
+        "Cinco filas: la de Alba no encuentra un estudio con el que unirse y desaparece",
+        "Siete o más filas: al no tener estudio, Alba se combina con todos"
+      ],
+      "correcta": 1,
+      "explicacion": "Cinco. `JOIN` conserva solo las filas que encontraron pareja, y un valor vacío (`NULL`) no es igual a ningún otro, ni siquiera a otro vacío. El dato no se perdió: Alba está en `programas` y en `equipo`. La que lo pierde es la consulta. Para que salga la primera opción hay que pedir `LEFT JOIN estudios`, que conserva las filas de la izquierda y deja vacío lo que no encontró. La tercera pasa cuando falta la condición de la unión, no cuando falta el valor."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una planilla `(alumno, curso, aula)` cumple dos reglas: cada curso se da en una sola aula, y en un aula se pueden dar varios cursos. Cada alumno puede hacer varios cursos. ¿Con qué par de tablas salen siempre las mismas filas al unirlas?",
+      "tipo": "opcion",
+      "opciones": [
+        "`(alumno, aula)` y `(curso, aula)`, unidas por `aula`",
+        "`(alumno, curso)` y `(alumno, aula)`, unidas por `alumno`",
+        "`(alumno, curso)` y `(curso, aula)`, unidas por `curso`"
+      ],
+      "correcta": 2,
+      "explicacion": "La que comparte `curso`. En `(curso, aula)`, el curso es la clave: cada fila de la otra tabla encuentra una sola aula. Con `aula`, que no es clave de ninguna de las dos, si en el aula 2 se dan arpa y flauta, un alumno de arpa sale también en flauta. Con `alumno` pasa algo parecido: quien hace dos cursos en aulas distintas sale con las cuatro combinaciones. Las dos primeras pueden dar bien con pocas filas; la pregunta dice «siempre»."
+    }
+  ]
+}
