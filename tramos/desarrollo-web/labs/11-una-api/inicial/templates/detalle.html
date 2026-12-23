@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>{{ arreglo.titulo }}</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+    <script defer src="/static/estado.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>{{ arreglo.titulo }}</h1>
+      <p>{{ arreglo.detalle }}</p>
+      <dl>
+        <dt>Sector</dt>
+        <dd>{{ arreglo.sector }}</dd>
+        <dt>Estado</dt>
+        <dd id="estado">{{ arreglo.estado }}</dd>
+        {% if cambia %}
+        <dt>Lo cargó</dt>
+        <dd>{{ arreglo.nombre }}, {{ arreglo.contacto }}</dd>
+        {% endif %}
+      </dl>
+      {% if cambia %}
+      <button id="empezar" type="button" data-numero="{{ arreglo.id }}">Marcar en curso</button>
+      <p id="aviso" role="status"></p>
+      <form method="post" action="/arreglos/{{ arreglo.id }}/estado">
+        <label for="nuevo-estado">Otro estado</label>
+        <select id="nuevo-estado" name="estado">
+          {% for estado in estados %}
+          <option{% if estado == arreglo.estado %} selected{% endif %}>{{ estado }}</option>
+          {% endfor %}
+        </select>
+        <button>Guardar</button>
+      </form>
+      {% endif %}
+      <p><a href="/arreglos">Volver a la lista</a></p>
+    </main>
+  </body>
+</html>

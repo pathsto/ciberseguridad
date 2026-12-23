@@ -1,0 +1,37 @@
+# idioma: es
+# El contrato de la API. Escribilo ANTES de programar.
+#
+# Ya está acordado:
+# - Un arreglo sale con seis campos y ninguno más: id, titulo, detalle, sector, estado, creado_en.
+# - La lista sale como {"arreglos": [...]}. Un error, como {"error": "..."}.
+# - Lo que se manda es un objeto en JSON, como {"titulo": "...", "sector": "..."}.
+# - titulo, detalle y sector son texto; detalle se puede omitir. Otra cosa da 422.
+# - Lo que el pedido trae de más se ignora: un arreglo nuevo entra siempre como nuevo.
+#
+# 1. Las cuatro operaciones.
+# operación | recibe | devuelve | con qué códigos falla
+GET /api/arreglos | | |
+GET /api/arreglos/<número> | | |
+POST /api/arreglos | | |
+POST /api/arreglos/<número>/estado | | |
+#
+# 2. Los casos. Completá el código. El arreglo 1 lo cargó quien vive; el 2, otra persona.
+# quién: vive y mantenimiento usan la cookie; agente, su token.
+# caso | quién | pedido | tipo | cuerpo | código
+1 | agente | GET /api/arreglos | | |
+2 | nadie | GET /api/arreglos | | |
+3 | token-falso | GET /api/arreglos | | |
+4 | mantenimiento | GET /api/arreglos/2 | | |
+5 | vive | GET /api/arreglos/2 | | |
+6 | agente | GET /api/arreglos/99 | | |
+7 | agente | POST /api/arreglos | json | {"titulo": "Persiana trabada", "sector": "Lavadero"} |
+8 | agente | POST /api/arreglos | json | {"titulo": "", "sector": "Lavadero"} |
+9 | agente | POST /api/arreglos | json | {"titulo": 5, "sector": "Lavadero"} |
+10 | agente | POST /api/arreglos | json | {"titulo": "Persiana |
+11 | agente | POST /api/arreglos | texto | {"titulo": "Persiana trabada", "sector": "Lavadero"} |
+12 | mantenimiento | POST /api/arreglos | json | {"titulo": "Persiana trabada", "sector": "Lavadero"} |
+13 | mantenimiento | POST /api/arreglos/2/estado | json | {"estado": "en_curso"} |
+14 | mantenimiento | POST /api/arreglos/2/estado | json | {"estado": "roto"} |
+15 | agente | POST /api/arreglos/2/estado | json | {"estado": "cerrado"} |
+16 | vive | POST /api/arreglos/1/estado | json | {"estado": "cerrado"} |
+# Agregá acá dos casos tuyos, 17 y 18.
