@@ -1,0 +1,17 @@
+# El filtro del router de la quesería. Caso ficticio.
+flush ruleset
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept                                                     # 1
+        iifname "afuera" udp dport 51820 accept                                                 # 2
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept                                                     # 1
+        iifname "wg0" ip saddr 10.34.99.2 ip daddr 10.34.30.12 tcp dport 8080 accept            # 2
+        iifname "wg0" ip saddr 10.34.99.3 ip daddr 10.34.30.13 tcp dport 8443 accept            # 3
+        iifname "wg0" ip saddr 10.34.99.4 ip daddr 10.34.30.12 tcp dport 8080 accept            # 4
+        iifname "afuera" ip daddr 10.34.30.20 tcp dport 22 accept                               # 5
+    }
+}

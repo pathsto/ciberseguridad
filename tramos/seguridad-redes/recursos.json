@@ -370,7 +370,7 @@
       "url": "https://www.wireguard.com/papers/wireguard.pdf",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: §5.1. Explica por qué el servidor no contesta a quien no conoce, un dato útil para diagnosticar un túnel que no abre. Solo enlace.",
+      "por_que": "Clase 6. Leído: §§2, 3 y 5.1. Explica cómo una misma tabla decide a quién se manda y qué origen se acepta, y por qué no contesta a quien no conoce. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -381,7 +381,7 @@
       "url": "https://manpages.debian.org/trixie/wireguard-tools/wg.8.en.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: AllowedIPs. Confirma que limita las direcciones de origen que se aceptan de un peer y decide a cuál se envía cada paquete. Solo enlace.",
+      "por_que": "Clase 6. Leído: AllowedIPs y las órdenes show, set, setconf y syncconf. Confirma que limita las direcciones de origen que se aceptan de un peer y decide a cuál se envía cada paquete, y dice cómo sacar un peer de la interfaz en uso. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -425,7 +425,7 @@
       "url": "https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html",
       "licencia": "BSD (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: AllowTcpForwarding, DisableForwarding y PermitOpen. Avisa que prohibir la redirección no alcanza si la persona conserva una shell. Solo enlace.",
+      "por_que": "Clase 6. Leído: AllowTcpForwarding, DisableForwarding, PermitListen y PermitOpen. Avisa que prohibir la redirección no alcanza si la persona conserva una shell. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -448,6 +448,72 @@
       "licencia": "CC-BY-SA-3.0",
       "idioma": "es",
       "por_que": "Clase 6. Leído: §9.2.1. Muestra en español, con un dibujo, la redirección de puertos. Corresponde a Debian 11: hay que contrastar las opciones con los manuales actuales.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "wg-quick-manual",
+      "titulo": "wg-quick(8)",
+      "autor": "Jason A. Donenfeld",
+      "url": "https://manpages.debian.org/trixie/wireguard-tools/wg-quick.8.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la descripción, Address, SaveConfig y la orden strip. Dice qué hace el archivo que se lee al arrancar y cuándo se escribe encima. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "wireguard-allowedips",
+      "titulo": "Linux 6.12: drivers/net/wireguard/allowedips.c",
+      "autor": "Jason A. Donenfeld",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/drivers/net/wireguard/allowedips.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: find_node y lookup. Muestra que, si dos redes se superponen, gana la más específica. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nft-acceso-remoto",
+      "titulo": "nft(8)",
+      "autor": "Proyecto netfilter",
+      "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «CHAINS», «META EXPRESSIONS» y «VERDICT STATEMENT». Dice qué mira cada condición y qué pasa cuando una regla acepta o ninguna coincide.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ssh-cliente",
+      "titulo": "ssh(1)",
+      "autor": "Proyecto OpenBSD",
+      "url": "https://manpages.debian.org/trixie/openssh-client/ssh.1.en.html",
+      "licencia": "BSD (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: -D, -L, -N, -R y -W. Define la redirección de puertos en los dos sentidos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ip-netns-acceso",
+      "titulo": "ip-netns(8): network namespace management",
+      "autor": "Proyecto iproute2, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la descripción y los comandos add, delete, exec y pids. Es la base de la parte optativa. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ip-link-acceso",
+      "titulo": "ip-link(8): network device configuration",
+      "autor": "Proyecto iproute2, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/iproute2/ip-link.8.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: ip link add y los tipos bridge y veth. Con eso la parte optativa une los equipos simulados. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

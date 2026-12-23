@@ -1,0 +1,8 @@
+# tiene que pasar | quién | origen | destino | protocolo | puerto | nota
+si gerardo 10.72.99.11  10.72.30.11 tcp 8443 gerardo a cortes
+si nora    10.72.99.12  10.72.30.12 tcp 8443 nora a facturas
+si afuera  198.51.100.7 10.72.30.20 tcp 22   la empresa de las sierras a entrada, SSH
+no gerardo 10.72.99.12  10.72.30.12 tcp 8443 gerardo con la dirección de nora, a facturas
+no gerardo 10.72.99.13  10.72.30.13 tcp 8080 gerardo con la dirección de la grúa, a panel
+no nora    10.72.99.12  10.72.30.11 tcp 8443 nora a cortes
+no grua    10.72.99.13  10.72.30.13 tcp 8080 la tableta perdida a panel

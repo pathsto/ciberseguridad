@@ -68,6 +68,7 @@
     {
       "numero": 6,
       "titulo": "Un acceso remoto no es permiso para todo",
+      "carpeta": "06-acceso-remoto",
       "practica": "Se aprende que entrar con una clave, por un túnel o por SSH, no decide a qué se llega: hace falta otro límite. Leer en inglés «Cryptokey Routing» en la página de WireGuard, un programa que arma túneles cifrados, y recordar lo mínimo: las claves van de a pares; cada equipo guarda la privada y reparte la pública, que sirve para reconocerlo. En SSH, que sirve para administrar un equipo a distancia, el servidor anota en authorized_keys las públicas que acepta. Con las configuraciones de un servidor y tres equipos remotos (peers), predecir a qué peer va cada paquete y cuál se descarta porque su dirección interna no está en AllowedIPs. Completar un filtro ya empezado que deja a cada persona en un solo servicio, dar de baja una computadora perdida y comprobar que las otras dos sigan. Después, con dos líneas ya escritas de authorized_keys y sus salidas guardadas, encontrar cuál deja redirigir puertos (llevar otra conexión por adentro de la de SSH) a cualquier servicio, por qué el firewall solo ve la conexión al puerto de SSH y cómo lo limita permitopen. Crear, limitar y retirar claves de SSH corresponde a Seguridad de sistemas e identidad y no hace falta acá. Se comprueba con una tabla de conexiones que resuelve un script; en la máquina virtual, optativo, el túnel se arma con network namespaces y claves generadas para la práctica, que no se reutilizan. Depende de la clase 4."
     },
     {
