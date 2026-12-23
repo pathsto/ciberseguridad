@@ -39,7 +39,8 @@ Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje.
 
 - `no such table`: no estás en la carpeta `datos12` o falta correr `crear_base.py`. Si quedó un `agrupacion.db` vacío en otro lado, borralo.
-- `SyntaxError` o `IndentationError`: mirá la línea que indica y la anterior. Puede haber quedado un `____` sin completar.
+- `NameError: name '____' is not defined` o `no such column: ____`: quedó un hueco sin completar.
+- `SyntaxError` o `IndentationError`: mirá la línea que indica y la anterior. El hueco del `with` también da ese error.
 - `Incorrect number of bindings supplied`: contá los `?` y los valores. Si hay un solo valor, mirá la coma.
 - `database is locked`: otro programa dejó un cambio sin terminar. Cerrá las otras ventanas de Python.
 
@@ -54,7 +55,7 @@ Abrí la [guía de sqlite3](https://docs.python.org/es/3/library/sqlite3.html), 
 3. ¿En qué dos situaciones se deshace la transacción al salir de `with con`?
 4. ¿Qué **no** hace `with con` al entrar y al salir?
 
-Después leé `crear_base.py`. Anotá qué restricciones tiene cada tabla y qué préstamo ya está cargado.
+Después leé `crear_base.py`. Anotá qué restricciones tiene cada tabla y qué préstamo ya está cargado. Para leerlo: `INSERT` agrega filas y `UPDATE` cambia las que ya están. `PRIMARY KEY` marca la columna que identifica cada fila, sin repetidos. `NOT NULL` no admite que falte el valor. `STRICT` hace que cada columna acepte solo su tipo. En `'D''Angelo'`, las dos comillas seguidas son un apóstrofo dentro del texto.
 
 Si la página no abre, contestá con las lecturas 1 y 2 y anotá que no lo cotejaste con la guía.
 
@@ -142,7 +143,7 @@ sh ../ciberseguridad/tramos/datos/labs/12-consultar-desde-un-programa/check.sh .
 
 En Windows: `py ..\ciberseguridad\tramos\datos\labs\12-consultar-desde-un-programa\comprobar.py .`
 
-El verificador usa sus propias bases, en una carpeta temporal, y revisa todas las funciones de `prestamos.py`. Un «Todo bien» no dice que tus predicciones y tus explicaciones estén bien.
+El verificador usa sus propias bases, en una carpeta temporal, y revisa todas las funciones de `prestamos.py`. Si dejaste líneas sueltas fuera de las funciones, sacalas antes: también se ejecutan. Un «Todo bien» no dice que tus predicciones y tus explicaciones estén bien.
 
 **Para retomar:** guardá tu programa y la salida del verificador.
 

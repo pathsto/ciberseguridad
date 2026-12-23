@@ -1,5 +1,5 @@
 ---
-original: c605fd60560d
+original: 31208f47cee0
 ---
 # What the program does not delegate
 
@@ -29,7 +29,7 @@ def equipos_ordenados(con, columna):
     return con.execute(CONSULTAS_EQUIPOS[columna]).fetchall()
 ```
 
-What the person typed is used to **look up** the dictionary. It never reaches the database.
+What the person typed is only **looked up** in the dictionary. It never reaches the database.
 
 ## A function for an agent
 
@@ -61,7 +61,7 @@ By trying to write. But an attempt that fails is not enough: it may have failed 
 `mode=ro` limits **that connection**. It does not limit the agent or the file:
 
 - **It reads everything.** The same connection can read the members’ email addresses. What protects the addresses is that the function has a fixed query and does not return them.
-- **It depends on the query being fixed.** If the function ran any SQL it was sent, the mode would not be enough. In our test, from a read-only connection it was possible to add the same file with the `ATTACH` statement, which adds another database to the connection, and write that way.
+- **It depends on the query being fixed.** If the function ran any SQL it was sent, the mode would not be enough: any table could be read. And if the connection stays open, it could also write: the `ATTACH` statement adds another database to the connection, and read-only mode does not apply to it. That is why the function receives a value and never a query.
 - **The program chooses it.** If the agent can run its own programs as a user with write permission on the file, it can open it another way.
 
 SQLite has no users or permissions of its own: the file’s are the ones that count. Databases with a server, such as PostgreSQL, do have them, and there the database sets the limit.
@@ -77,4 +77,4 @@ The agent now has to say whether a member, whose number it is given, has any loa
 - `with con` saves all or nothing if the exception leaves the block. The `try` goes outside.
 - An attempt that fails proves a limit only if it failed because of that limit.
 
-> **Source:** that a parameter takes the place of a value, from §4 of [SQL Language Expressions](https://www.sqlite.org/lang_expr.html); `mode=ro` and that addresses are turned off unless requested, from [Uniform Resource Identifiers](https://www.sqlite.org/uri.html); that in SQLite the file’s permissions are the ones that count, from “GRANT and REVOKE” in [SQL Features That SQLite Does Not Implement](https://www.sqlite.org/omitted.html). All three are in the public domain. `uri=True` and the read-only error, from “How to work with SQLite URIs” in the [sqlite3 guide](https://docs.python.org/3/library/sqlite3.html), which is only linked. Giving each access the permissions it needs, from [Acceso Seguro a Bases de Datos](https://devguide.owasp.org/es/04-design/02-web-app-checklist/03-secure-database-access/), by OWASP, in Spanish, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: a summary of one point on the list. The case, the programs and the `ATTACH` test are our own.
+> **Source:** that a parameter takes the place of a value, from §4 of [SQL Language Expressions](https://www.sqlite.org/lang_expr.html); `mode=ro`, that it does not carry over to databases added with `ATTACH`, and that addresses are turned off unless requested, from [Uniform Resource Identifiers](https://www.sqlite.org/uri.html); that in SQLite the file’s permissions are the ones that count, from “GRANT and REVOKE” in [SQL Features That SQLite Does Not Implement](https://www.sqlite.org/omitted.html). All three are in the public domain. `uri=True` and the read-only error, from “How to work with SQLite URIs” in the [sqlite3 guide](https://docs.python.org/3/library/sqlite3.html), which is only linked. Giving each access the permissions it needs, from [Acceso Seguro a Bases de Datos](https://devguide.owasp.org/es/04-design/02-web-app-checklist/03-secure-database-access/), by OWASP, in Spanish, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: a summary of one point on the list. The case and the programs are our own.

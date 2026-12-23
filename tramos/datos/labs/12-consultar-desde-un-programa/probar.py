@@ -164,6 +164,11 @@ print(con.execute("SELECT visitante_id, ducha_id FROM usos ORDER BY id").fetchal
         "INSERT INTO otra.prestamos (socio_id, equipo_id, nota) VALUES (1, 1, 'x')").rowcount), "fila")
     ro.commit()
     ro.close()
+    # Con una conexión nueva por instrucción, lo que sumó ATTACH ya no está.
+    ro = sqlite3.connect(ruta.resolve().as_uri() + "?mode=ro", uri=True)
+    assert "no such table" in intentar(lambda: ro.execute(
+        "INSERT INTO otra.prestamos (socio_id, equipo_id, nota) VALUES (1, 1, 'x')"))
+    ro.close()
     con = sqlite3.connect(ruta)
     assert con.execute("SELECT count(*) FROM prestamos").fetchone() == (2,), "ATTACH no escribió: revisar la lectura 3"
     assert con.execute("PRAGMA foreign_keys").fetchone() == (0,), "las claves foráneas vienen activadas"
@@ -225,6 +230,12 @@ print(con.execute("SELECT visitante_id, ducha_id FROM usos ORDER BY id").fetchal
                                               + "        except sqlite3.IntegrityError:\n            return None\n"),
         "sin claves foráneas": buena.replace("foreign_keys = ON", "foreign_keys = OFF"),
         "conexión común para el agente": buena.replace("?mode=ro", "?mode=rwc"),
+        "función del agente con conexión común": buena.replace("con = abrir_solo_lectura(ruta)", "con = abrir(ruta)"),
+        "función del agente con mode=rw": buena.replace(
+            "con = abrir_solo_lectura(ruta)",
+            "con = sqlite3.connect(Path(ruta).resolve().as_uri() + '?mode=rw', uri=True)"),
+        "mínimo pegado": buena.replace("disponibles >= ? ORDER BY nombre\",\n        (minimo,))",
+                                       "disponibles >= \" + str(minimo) + \" ORDER BY nombre\")"),
         "columna como parámetro": buena.replace("con.execute(CONSULTAS_SOCIOS[columna])", "con.execute("
                                                 "'SELECT id, nombre, apellido FROM socios ORDER BY ?', (columna,))"),
         "columna sin revisar": buena.replace("    if columna not in CONSULTAS_SOCIOS:\n        raise ValueError(\"columna no permitida\")\n", "").replace(
@@ -239,6 +250,16 @@ print(con.execute("SELECT visitante_id, ducha_id FROM usos ORDER BY id").fetchal
     # Escribir primero el UPDATE también vale.
     otro_orden = buena.replace(insertar + descontar, descontar + insertar)
     assert otro_orden != buena and check(otro_orden)[0] == 0, "rechaza el otro orden"
+    # Validar el mínimo, abrir en solo lectura sin la función propia o importar connect también.
+    abre = "con = abrir_solo_lectura(ruta)"
+    direccion = "Path(ruta).resolve().as_uri() + '?mode=ro', uri=True)"
+    for motivo, vale in {
+        "mínimo validado": buena.replace(abre, "minimo = int(minimo)\n    " + abre),
+        "solo lectura escrita ahí mismo": buena.replace(abre, "con = sqlite3.connect(" + direccion),
+        "from sqlite3 import connect": buena.replace(abre, "from sqlite3 import connect\n    con = connect(" + direccion),
+    }.items():
+        assert vale != buena and check(vale)[0] == 0, "rechaza: " + motivo
+        print("check.sh acepta:", motivo)
 
 if problemas:
     sys.exit("\n".join(problemas))

@@ -15,6 +15,6 @@ Qué espera de `prestamos.py`:
 - `equipos_disponibles(ruta, minimo)`: una lista de `(nombre, disponibles)`, ordenada por nombre.
 - `socios_ordenados(con, columna)`: una lista de `(id, nombre, apellido)`, por `nombre` o por `apellido` y, si empatan, por `id`. Con otro texto, `ValueError`.
 
-El verificador corre tu programa con bases propias, en una carpeta temporal: no toca la tuya. Cada renglón empieza con `bien` o con `FALLA`. Un «Todo bien» no comprueba tus predicciones ni tus explicaciones.
+El verificador usa bases propias, en una carpeta temporal. Si dejaste líneas sueltas en `prestamos.py`, fuera de las funciones, también se ejecutan y pueden cambiar tu base: sacalas antes. Cada renglón empieza con `bien` o con `FALLA`. Un «Todo bien» no comprueba tus predicciones ni tus explicaciones.
 
-Mantenimiento: `sh probar.sh` toma los programas publicados en la clase, los corre, compara sus salidas con las de la solución y comprueba que `check.sh` acepte esa solución y rechace nueve versiones que no cumplen. Tiene las respuestas: no lo uses como referencia del ejercicio.
+Mantenimiento: `sh probar.sh` toma los programas publicados en la clase, los corre, compara sus salidas con las de la solución y comprueba que `check.sh` acepte esa solución y rechace doce versiones que no cumplen. Tiene las respuestas: no lo uses como referencia del ejercicio.

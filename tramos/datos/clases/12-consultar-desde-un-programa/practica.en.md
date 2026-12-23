@@ -1,5 +1,5 @@
 ---
-original: d50ffeb19d62
+original: 1cb244c55dc6
 ---
 # The telescope counter
 
@@ -42,7 +42,8 @@ Without `git`, download the ZIP from the repository’s page and copy that folde
 **If something fails, do not go on to the next step.** Write down the command and the message.
 
 - `no such table`: you are not in the `datos12` folder or `crear_base.py` has not been run. If an empty `agrupacion.db` was left somewhere else, delete it.
-- `SyntaxError` or `IndentationError`: look at the line it points to and the one before. There may be a `____` left to complete.
+- `NameError: name '____' is not defined` or `no such column: ____`: a blank was left to complete.
+- `SyntaxError` or `IndentationError`: look at the line it points to and the one before. The blank for the `with` gives that error too.
 - `Incorrect number of bindings supplied`: count the `?` signs and the values. If there is only one value, look at the comma.
 - `database is locked`: another program left a change unfinished. Close the other Python windows.
 
@@ -57,7 +58,7 @@ Open the [sqlite3 guide](https://docs.python.org/3/library/sqlite3.html) and fin
 3. In which two situations is the transaction undone on leaving `with con`?
 4. What does `with con` **not** do on entering and on leaving?
 
-Then read `crear_base.py`. Write down which constraints each table has and which loan is already loaded.
+Then read `crear_base.py`. Write down which constraints each table has and which loan is already loaded. To read it: `INSERT` adds rows and `UPDATE` changes the ones already there. `PRIMARY KEY` marks the column that identifies each row, with no repeats. `NOT NULL` does not allow the value to be missing. `STRICT` makes each column accept only its own type. In `'D''Angelo'`, the two quotes in a row are one apostrophe inside the text.
 
 If the page does not open, answer with readings 1 and 2 and note that you did not check it against the guide.
 
@@ -145,7 +146,7 @@ sh ../ciberseguridad/tramos/datos/labs/12-consultar-desde-un-programa/check.sh .
 
 On Windows: `py ..\ciberseguridad\tramos\datos\labs\12-consultar-desde-un-programa\comprobar.py .`
 
-The checker uses its own databases, in a temporary folder, and goes through all the functions in `prestamos.py`. Its lines start with `bien` (good) or `FALLA` (fails). “Todo bien” (all good) does not say that your predictions and explanations are right.
+The checker uses its own databases, in a temporary folder, and goes through all the functions in `prestamos.py`. If you left loose lines outside the functions, remove them first: they run too. Its lines start with `bien` (good) or `FALLA` (fails). “Todo bien” (all good) does not say that your predictions and explanations are right.
 
 **To pick up later:** save your program and the checker’s output.
 

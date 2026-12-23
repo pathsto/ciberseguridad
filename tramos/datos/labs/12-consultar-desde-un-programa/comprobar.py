@@ -1,4 +1,7 @@
-"""Comprueba prestamos.py. Arma sus propias bases en una carpeta temporal: no toca la tuya."""
+"""Comprueba prestamos.py con bases propias, en una carpeta temporal.
+
+Las líneas sueltas de prestamos.py, fuera de las funciones, también se ejecutan.
+"""
 import importlib.util
 import sqlite3
 import sys
@@ -17,6 +20,7 @@ INSERT INTO socios VALUES (11, 'Zoe', 'Ferro', 'z@example.org'), (12, 'Ana', 'N'
     (13, 'Luz', 'Ferro', 'l@example.org');
 INSERT INTO equipos VALUES (21, 'filtro', 3), (22, 'ocular', 0), (23, 'cúpula', 1);
 """
+ALTA = "INSERT INTO prestamos (socio_id, equipo_id, nota) VALUES (11, 21, 'prueba')"
 INICIAL = ([(21, 3), (22, 0), (23, 1)], [])
 fallas = 0
 
@@ -48,8 +52,34 @@ def guardado(ruta):
     return equipos, prestamos
 
 
+def conexiones_de(funcion, *args):
+    """Corre la función y devuelve con qué argumentos abrió cada conexión."""
+    abiertas = []
+    original = sqlite3.connect
+
+    def espia(*a, **k):
+        abiertas.append((a, k))
+        return original(*a, **k)
+
+    sqlite3.connect = espia
+    try:
+        intentar(funcion, *args)
+    finally:
+        sqlite3.connect = original
+    return abiertas
+
+
+def puede_escribir(args, opciones):
+    """Abre otra conexión igual e intenta un alta que después deshace."""
+    con = sqlite3.connect(*args, **opciones)
+    _, error = intentar(con.execute, ALTA)
+    con.rollback()
+    con.close()
+    return "readonly" not in str(error)
+
+
 def cargar(archivo):
-    # Al importar corre lo que esté suelto en el archivo: se hace desde la carpeta temporal.
+    # Al importar corre lo que esté suelto en el archivo, desde la carpeta donde se llamó al verificador.
     especificacion = importlib.util.spec_from_file_location("prestamos", archivo)
     modulo = importlib.util.module_from_spec(especificacion)
     especificacion.loader.exec_module(modulo)
@@ -110,10 +140,9 @@ def comprobar(p, carpeta):
             informar(False, f"falta la función {nombre}")
     if hasattr(p, "abrir_solo_lectura"):
         ruta = nueva()
-        alta = "INSERT INTO prestamos (socio_id, equipo_id, nota) VALUES (11, 21, 'prueba')"
         # Control: la misma instrucción funciona con una conexión común.
         control = sqlite3.connect(ruta)
-        control.execute(alta)
+        control.execute(ALTA)
         control.rollback()
         control.close()
         con, e = intentar(p.abrir_solo_lectura, str(ruta))
@@ -123,7 +152,7 @@ def comprobar(p, carpeta):
         informar(r == (3,), "abrir_solo_lectura deja leer" + contar(e))
         e = None
         if con:
-            _, e = intentar(con.execute, alta)
+            _, e = intentar(con.execute, ALTA)
             con.close()
         informar(isinstance(e, sqlite3.OperationalError) and "readonly" in str(e),
                  "abrir_solo_lectura no deja escribir" + contar(e))
@@ -138,6 +167,15 @@ def comprobar(p, carpeta):
         informar(r == [("cúpula", 1), ("filtro", 3)], "equipos_disponibles con mínimo 1" + contar(e))
         r, e = intentar(p.equipos_disponibles, str(ruta), 2)
         informar(r == [("filtro", 3)], "equipos_disponibles con mínimo 2" + contar(e))
+        # Como valor no coincide con nada; pegado en la consulta, sería el nombre de la columna.
+        r, e = intentar(p.equipos_disponibles, str(ruta), "disponibles")
+        informar(r == [] or isinstance(e, (ValueError, TypeError)),
+                 "equipos_disponibles recibe el mínimo como un valor" + contar(e))
+        falta = carpeta / "tampoco-existe.db"
+        intentar(p.equipos_disponibles, str(falta), 1)
+        abiertas = conexiones_de(p.equipos_disponibles, str(ruta), 1)
+        informar(not falta.exists() and not any(puede_escribir(a, k) for a, k in abiertas),
+                 "equipos_disponibles abre la base en modo de solo lectura")
     if hasattr(p, "socios_ordenados"):
         con = p.abrir(str(nueva()))
         for columna, esperado in (("nombre", [12, 13, 11]), ("apellido", [11, 13, 12])):
