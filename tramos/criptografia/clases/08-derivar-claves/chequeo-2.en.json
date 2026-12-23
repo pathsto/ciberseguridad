@@ -1,0 +1,32 @@
+{
+  "original": "cf27bae57ba0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program derives a key, encrypts a report and closes without storing the key anywhere. The secret, the salt and the info are still where they were. A week later the report has to be read. What happens?",
+      "opciones": [
+        "It was lost: that key existed only while the program was running",
+        "A new key is computed, and it has to be encrypted again",
+        "The same key is computed again, and it opens"
+      ],
+      "explicacion": "The same key is computed and it opens. HKDF uses nothing random: the same inputs give the same key, at any time. The first option would be true of a randomly generated key that nobody stored. The second confuses deriving with generating. That repetition is what lets you store a single secret instead of many keys."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A theater derives one key per scene. The info is built by sticking the numbers of the play (`obra`) and the scene (`escena`) together, with nothing in between: `\"obra\" + obra + escena`. Which two scenes share a key?",
+      "opciones": [
+        "Play 1, scene 12, and play 11, scene 2",
+        "None, because no two scenes are the same",
+        "Play 2, scene 1, and play 1, scene 2"
+      ],
+      "explicacion": "Play 1, scene 12, and play 11, scene 2: both give `obra112`. HKDF doesn't see a play and a scene, it sees a row of characters. The third option gives `obra21` and `obra12`, which are different. The second looks at what the info means and not at what it says. With a separator and the name of each value, such as `obra=1;escena=12`, they don't get confused."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Someone publishes a plant nursery's program by mistake. The salt and the infos are inside. The secret, 32 random bytes, is somewhere else and didn't leak. Which keys have to be changed?",
+      "opciones": [
+        "All of them: without the salt hidden, the derived keys are left in plain view",
+        "None because of this: the salt and the infos can be public",
+        "The ones already used: another salt has to be chosen and everything encrypted again"
+      ],
+      "explicacion": "None. The strength is in the secret, which didn't get out. The most common mistake is treating the salt as another password. Its job isn't to hide: it's a random value that reinforces the calculation. Before answering this way in a real case you have to look at what the question takes for granted: that the secret wasn't in the program too."
+    }
+  }
+}

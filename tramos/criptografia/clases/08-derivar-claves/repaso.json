@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una ludoteca usa la misma contraseña para el sistema de socios y para el de préstamos. Se confirma que la de préstamos quedó publicada. Nadie vio un ingreso raro en ninguno de los dos. ¿Qué hay que dar por expuesto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo préstamos, que es de donde salió",
+        "Los dos sistemas, porque abren con lo mismo",
+        "Ninguno, hasta que aparezca un ingreso ajeno"
+      ],
+      "correcta": 1,
+      "explicacion": "Los dos. Lo que se publicó no es «la contraseña de préstamos»: es un texto que abre dos puertas. En la clase 5 de Introducción a la seguridad buscaste esas dependencias compartidas. La primera opción mira de dónde salió el dato y no qué abre. La última espera una señal que puede no llegar: que no se haya visto un ingreso no muestra que no lo hubo. Hoy vas a ver lo mismo con claves en lugar de contraseñas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un polideportivo, el técnico de las luces entra con la cuenta de administración, que también ve los datos de los socios. Solo necesita leer el horario de encendido. Le crean una cuenta nueva. ¿Qué prueba muestra que el permiso quedó del tamaño justo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrar con la cuenta nueva y ver que el horario abre",
+        "Preguntarle al técnico si pudo hacer su trabajo",
+        "Ver que el horario abre y que los datos de socios se rechazan"
+      ],
+      "correcta": 2,
+      "explicacion": "Hacen falta las dos mitades: que lo necesario abra y que lo demás se rechace. Es la idea de privilegio mínimo de la clase 14 de Introducción a la seguridad. Las otras dos opciones prueban solo la primera mitad, y la cuenta de administración también las pasa. El error más común es quedarse conforme cuando algo funciona. En la práctica de hoy vas a necesitar las dos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, este programa arma la etiqueta de una pieza de museo:\n\n```python\ndef etiqueta(pieza, sala):\n    return \"museo/\" + pieza\n\nprint(etiqueta(\"vasija\", \"3\") == etiqueta(\"vasija\", \"7\"))\n```\n\n¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`True`",
+        "`False`",
+        "Un error, porque `sala` no se usa"
+      ],
+      "correcta": 0,
+      "explicacion": "Muestra `True`. La función recibe `sala` y nunca la usa, así que las dos llamadas devuelven `museo/vasija`. Python no avisa: recibir un dato y no usarlo es válido. El error más probable es contestar `False` porque los datos de entrada son distintos. Importa lo que la función hace con ellos. Hoy vas a corregir una función a la que le pasa lo mismo."
+    }
+  ]
+}

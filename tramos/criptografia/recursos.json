@@ -348,7 +348,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de la clase se miraron el 23 de diciembre de 2026.",
+      "por_que": "Clases 7 y 8. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de las clases se miraron el 23 de diciembre de 2026. La 8 usa los mínimos de Argon2id.",
       "tipo": "documento",
       "revisado": null
     },
@@ -425,7 +425,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla).",
+      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable).",
       "tipo": "documento",
       "revisado": null
     },
@@ -623,7 +623,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
+      "por_que": "Clases 8 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
       "tipo": "documento",
       "revisado": null
     },
