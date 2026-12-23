@@ -1,9 +1,9 @@
 ---
-original: 8b9285e1702c
+original: 451918b71df9
 ---
 # Two alerts with the same text
 
-The practice adds up to 180 minutes in five parts. You can stop at the end of any of them: the “To pick it up again” note says what to save. If you do it in two sessions, the best place to stop is the end of part 3.
+The practice adds up to 215 minutes in five parts. You can stop at the end of any of them: the “To pick it up again” note says what to save. If you do it in two sessions, the best place to stop is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the lab README, the SQLite documentation and Heuer’s chapter. It is for looking up how something is used, not for getting the result. In part 5, **no help**, except your own queries and the README. Everything is free and needs no account.
 
@@ -47,7 +47,7 @@ The addresses: `10.4.1.40` is `agentes`, the agent’s machine; `10.4.1.21`, the
 
 The words in the data are in Spanish: `leer` is read, `cambiar` is change, `conceder` is grant, `ingreso` is login, `señal` is signal and `éxito` is success. `/socios/` holds the members’ records, `/fotos/` the photos and `/catalogo/` the catalogue.
 
-## 1. The seven steps (45 min)
+## 1. The seven steps (60 min)
 
 1. Get the lab, if you don’t have it: `git clone --depth 1 https://github.com/pathsto/ciberseguridad`. Without `git`, on that same page, **Code** and **Download ZIP**. If you downloaded the ZIP, the first folder is called `ciberseguridad-main`. Then:
 
@@ -93,7 +93,7 @@ The words in the data are in Spanish: `leer` is read, `cambiar` is change, `conc
 
 **To pick it up again:** save the table of predictions and your bet.
 
-## 3. AL-31, from start to finish (50 min)
+## 3. AL-31, from start to finish (60 min)
 
 Each alert has its own folder. In `trabajo/alerta-1/` there are three files: `consultas.sql` (queries), `tabla.csv` (table) and `cierre.txt` (closing). You run the queries with `investigar.py`, which opens the logs for reading only. Each time, it writes down the time, the query and how many rows it gave in `trabajo/alerta-1/bitacora.csv`, the investigation log.
 
@@ -103,7 +103,7 @@ Each alert has its own folder. In `trabajo/alerta-1/` there are three files: `co
    python3 investigar.py 1 "SELECT substr(objeto, 1, 8) AS comienzo, COUNT(*) AS lineas, COUNT(DISTINCT objeto) AS distintos FROM eventos WHERE fuente = 'lecturas' AND actor = 'asistente-catalogo' AND hora >= '2027-01-19T14:00:00Z' AND hora < '2027-01-19T15:00:00Z' GROUP BY comienzo"
    ```
 
-   `substr(objeto, 1, 8)` takes the first eight letters. The `1` in the command is the first alert.
+   `substr(objeto, 1, 8)` takes the first eight letters. `COUNT(*)` counts lines, `COUNT(DISTINCT objeto)` counts files without repeats, and `GROUP BY` gives one count per folder. The `1` in the command is the first alert.
 2. **The first query.** Open `trabajo/alerta-1/consultas.sql`. `C1` is already written. Fill in its `espero` line (what I expect) with what you think you are going to see, and run it by name:
 
    ```sh
@@ -171,7 +171,7 @@ Without Linux or macOS: **outputs B**.
 
 **To pick it up again:** save both closings.
 
-## 5. Another alert, without a guide (30 min)
+## 5. Another alert, without a guide (40 min)
 
 `trabajo/otra.db` holds another two weeks, from Monday 25 January to Sunday 7 February 2027, with a single alert. The text is the same. What happened depends on the number in `trabajo/numero.txt`: it can end in any of the four outcomes.
 

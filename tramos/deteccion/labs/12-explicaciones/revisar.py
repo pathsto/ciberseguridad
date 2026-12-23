@@ -163,7 +163,7 @@ class Caso:
             "E1": [[sin_permiso, ("ev", self.ajenas)] + ([] if self.pedidos else [sin_programa])],
             "E2": [[sin_texto, ("ev", self.permisos), ("ev", self.ajenas)] + ([] if self.pedidos else [sin_programa])],
             "E3": [[sin_otra_direccion, ("ev", self.pedidos)]],
-            "E4": [[sin_repetidas, ("ev", pidio)], [sin_previas]],
+            "E4": [[sin_repetidas, ("ev", pidio), ("cuenta",)], [sin_previas]],
         }[explicacion]
 
 
@@ -208,13 +208,38 @@ def encuentra(ruta, sql, filas):
     return bool(consultas.correr(con, sql)[1])
 
 
-def cubre(parte, citas, ceros, ruta, caso):
+def cuenta_distintos(ruta, sql, caso):
+    """¿La consulta cuenta los archivos distintos? None si no da esa cuenta; si la da, se repite en una copia
+    con 68 archivos y el resto como líneas repetidas: quien cuenta líneas sigue viendo todas."""
+    def da(con, numero):
+        filas = consultas.correr(con, sql)[1]
+        return len(filas) == numero or any(numero == v for f in filas for v in f if isinstance(v, int))
+
+    if not da(copia(ruta), caso.distintos):
+        return None
+    con = copia(ruta)
+    for n, e in enumerate(caso.lecturas[68:]):
+        primera = caso.lecturas[n % 68]
+        con.execute("UPDATE eventos SET objeto = ?, repite = ? WHERE id = ?", (primera["objeto"], primera["id"], e["id"]))
+    return da(con, 68)
+
+
+def cubre(parte, citas, ceros, ruta, caso, con_filas=()):
     """¿Lo citado alcanza para esta parte? Devuelve con qué, o levanta Falta con lo que falló."""
     motivo = None
     for opcion in parte:
         if opcion[0] == "ev":
             if set(citas) & set(opcion[1]):
                 return sorted(set(citas) & set(opcion[1]))[0]
+            continue
+        if opcion[0] == "cuenta":
+            for n, sql in con_filas:
+                vale = cuenta_distintos(ruta, sql, caso)
+                if vale:
+                    return n
+                if vale is False:
+                    motivo = (f"{n} cuenta líneas y no archivos distintos: en una copia con 68 archivos y sus líneas repetidas "
+                              "dio otro número")
             continue
         usadas, escapan = set(), []
         for que, filas in opcion[5]:
@@ -338,10 +363,11 @@ def revisar(numero, trabajo):
             raise Falta(f"{e} ({NOMBRES[e]}): ninguna fila tiene una I. ¿Qué evento o qué búsqueda sin resultados la contradice?")
         con_filas = [n for _, _, bus in en_contra for n in bus if resultados[n][1]]
         try:
-            probado[e] = [cubre(parte, citas, ceros, ruta, caso) for parte in caso.pruebas(e)]
+            probado[e] = [cubre(parte, citas, ceros, ruta, caso, [(n, escritas[n]["sql"]) for n in con_filas])
+                          for parte in caso.pruebas(e)]
         except Falta as error:
             extra = ""
-            if con_filas:
+            if con_filas and "cuenta líneas" not in str(error):
                 extra = (f". {con_filas[0]} trae filas: citá el id de la que la contradice, o escribí una consulta que busque "
                          "lo que habría si la explicación fuera cierta y dé cero")
             raise Falta(f"{e} ({NOMBRES[e]}): {error}{extra}") from error

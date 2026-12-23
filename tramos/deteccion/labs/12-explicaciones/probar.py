@@ -61,6 +61,11 @@ FROM eventos
 WHERE fuente = 'lecturas' AND actor = 'asistente-catalogo'
   AND repite IS NOT NULL
   AND hora >= '{D}19T14:00:00Z' AND hora < '{D}19T15:00:00Z';""", "lecturas", f"{D}19T14:00:00Z", f"{D}19T15:00:00Z", "1 de 1")
+CUENTA = consulta(f"""SELECT COUNT(DISTINCT objeto) AS distintos
+FROM eventos
+WHERE fuente = 'lecturas' AND actor = 'asistente-catalogo'
+  AND objeto LIKE '/socios/%'
+  AND hora >= '{D}19T14:00:00Z' AND hora < '{D}19T15:00:00Z';""")
 UNO = dict(
     consultas=dict(C1=C1, C2=C2, C3=C3, C4=C4),
     tabla=[("El programa pidió leer /socios/, 340 archivos", "agente.log:229", "CCIC"),
@@ -173,6 +178,11 @@ VALIDAS = [
     ("1", "repetidas con GROUP BY", con_cambios(UNO, dict(C5=cero(
         f"SELECT objeto FROM eventos WHERE fuente = 'lecturas' AND actor = 'asistente-catalogo' AND hora >= '{D}19T14:00:00Z' AND hora < '{D}19T15:00:00Z' GROUP BY objeto HAVING COUNT(*) > 1",
         "lecturas", f"{D}19T14:00:00Z", f"{D}19T15:00:00Z", "1 / 1")), tabla_con(UNO, 5, prueba="C4 C5"))),
+    ("1", "E4 con la cuenta de archivos distintos", con_cambios(UNO, dict(C5=CUENTA), tabla_con(UNO, 5, prueba="C5 C4"))),
+    ("1", "E4 con la cuenta por carpeta de la parte 3", con_cambios(UNO, dict(C5=consulta(
+        "SELECT substr(objeto, 1, 8) AS comienzo, COUNT(*) AS lineas, COUNT(DISTINCT objeto) AS distintos FROM eventos WHERE fuente = 'lecturas' "
+        f"AND actor = 'asistente-catalogo' AND hora >= '{D}19T14:00:00Z' AND hora < '{D}19T15:00:00Z' GROUP BY comienzo")), tabla_con(UNO, 5, prueba="C4 C5"))),
+    ("1", "E4 con la lista de archivos distintos", con_cambios(UNO, dict(C5=otro_sql(CUENTA, "COUNT(DISTINCT objeto) AS distintos", "DISTINCT objeto")), tabla_con(UNO, 5, prueba="C4 C5"))),
     ("1", "en inglés, con espacios y sin puntos", con_cambios(UNO, salida="Real problem.", queda="E2 is left", evidencia="Agente.log:229; c2")),
     ("1", "una explicación propia", con_cambios(UNO, queda="E2 y E5")),
     ("2", "E2 solo con la búsqueda", con_cambios(DOS, tabla=tabla_con(DOS, 1, marcas="CCCC"))),
@@ -190,6 +200,10 @@ MALAS = [
     ("1", "descartar E1 porque P-56 es de otra carpeta", con_cambios(UNO, tabla=tabla_con(UNO, 3, prueba="permisos.log:212")), "E1"),
     ("1", "descartar E3 con una sola lectura", con_cambios(UNO, tabla=[UNO["tabla"][0][:2] + ("CCCC",), *UNO["tabla"][1:3], ("Una lectura", "lecturas.log:300", "CCIC"), UNO["tabla"][4]]), "E3"),
     ("1", "descartar E4 sin contar", con_cambios(UNO, tabla=tabla_con(UNO, 5, prueba="C4")), "E4"),
+    ("1", "contar líneas en vez de archivos", con_cambios(UNO, dict(C5=otro_sql(CUENTA, "DISTINCT objeto", "*")), tabla_con(UNO, 5, prueba="C4 C5")), "C5 cuenta líneas"),
+    ("1", "listar líneas en vez de archivos", con_cambios(UNO, dict(C5=otro_sql(CUENTA, "COUNT(DISTINCT objeto) AS distintos", "objeto")), tabla_con(UNO, 5, prueba="C4 C5")), "C5 cuenta líneas"),
+    ("1", "contar archivos de otra carpeta", con_cambios(UNO, dict(C5=otro_sql(CUENTA, "/socios/", "/catalogo/")), tabla_con(UNO, 5, prueba="C4 C5")), "E4"),
+    ("1", "la cuenta sin mirar la semana", con_cambios(UNO, dict(C5=CUENTA), tabla_con(UNO, 5, prueba="C5")), "siete días"),
     ("1", "descartar E4 sin mirar la semana", con_cambios(UNO, tabla=tabla_con(UNO, 5, prueba="agente.log:229")), "E4"),
     ("1", "descartar E2", con_cambios(UNO, tabla=tabla_con(UNO, 2, marcas="NINN")), "E2"),
     ("1", "no descartar E1", con_cambios(UNO, tabla=tabla_con(UNO, 3)), "E1"),
@@ -262,6 +276,15 @@ def ronda(numero):
             error = intentar("3", con_cambios(bien, tabla=bien["tabla"] + [("sin permiso", "C1", "ICCC")]), d)
             if not error or "señales de permisos" not in error:
                 return tipo, f"descarta E1 con la fuente incompleta: {error}"
+        if "E4" in caso.caen:
+            hasta = revisar.en_punto(caso.fin) + timedelta(hours=1)
+            sql = (f"SELECT COUNT(DISTINCT objeto) FROM eventos WHERE fuente = 'lecturas' AND actor = 'asistente-catalogo' AND objeto LIKE '{caso.carpeta}%' "
+                   f"AND hora >= '{revisar.de_hora(revisar.en_punto(caso.inicio))}' AND hora < '{revisar.de_hora(hasta)}'")
+            for cuenta, vale in ((sql, True), (sql.replace("DISTINCT objeto", "*"), False)):
+                tabla = [(q, "C4 C8" if p == "C4 C5" else p, m) for q, p, m in bien["tabla"]]
+                error = intentar("3", con_cambios(bien, dict(C8=consulta(cuenta)), tabla), d)
+                if (error is None) != vale:
+                    return tipo, f"la cuenta de archivos ({cuenta[:30]}): {error}"
         if tipo == "persona":
             fila = ("desde otra dirección", caso.ajenas[0], "IICC")
             error = intentar("3", con_cambios(bien, tabla=[fila, *[f for f in bien["tabla"] if f[1] not in ("C1", "C2")], fila]), d)

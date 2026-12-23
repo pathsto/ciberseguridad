@@ -71,6 +71,7 @@ Un dato que la fuente no trae queda en `NULL`. Las `accion` llevan tilde y eñe:
 
 - **Los eventos citados:** que existan y que contradigan de verdad la explicación que marcaste con I.
 - **Las búsquedas sin resultados:** las corre sobre los registros y sobre una copia en memoria a la que le agrega lo que tendría que haber encontrado. También cuenta las señales de esa fuente. Vale cualquier consulta que busque lo mismo.
+- **La cuenta de archivos distintos:** la repite en una copia con menos archivos y líneas repetidas. Si tu consulta cuenta líneas en lugar de archivos, no vale.
 - **La bitácora:** que cada consulta que usaste se haya corrido, y que sea la misma.
 - **El cierre:** la salida, qué queda y que la evidencia incluya la prueba principal.
 

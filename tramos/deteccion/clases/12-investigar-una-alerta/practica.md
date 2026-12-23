@@ -1,6 +1,6 @@
 # Dos alertas con el mismo texto
 
-La práctica suma 180 minutos en cinco partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 215 minutos en cinco partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, el README del laboratorio, la documentación de SQLite y el capítulo de Heuer. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 5, **sin ayuda**, salvo tus propias consultas y el README. Todo es gratis y sin cuenta.
 
@@ -42,7 +42,7 @@ Las direcciones: `10.4.1.40` es `agentes`, el equipo del agente; `10.4.1.21`, el
 - El programa abre una sesión con el paso `empezar`. Dura una hora como mucho y no recuerda las anteriores. En `en_nombre_de` va el permiso con que empezó, aunque después haga otra cosa.
 - El servidor deja leer todo a la cuenta del agente. El permiso es una regla escrita: no traba nada.
 
-## 1. Los siete pasos (45 min)
+## 1. Los siete pasos (60 min)
 
 1. Conseguí el laboratorio, si no lo tenés: `git clone --depth 1 https://github.com/pathsto/ciberseguridad`. Sin `git`, en esa misma página, **Code** y **Download ZIP**. Si bajaste el ZIP, la primera carpeta se llama `ciberseguridad-main`. Después:
 
@@ -88,7 +88,7 @@ Las direcciones: `10.4.1.40` es `agentes`, el equipo del agente; `10.4.1.21`, el
 
 **Para retomar:** guardá la tabla de predicciones y tu apuesta.
 
-## 3. AL-31, de punta a punta (50 min)
+## 3. AL-31, de punta a punta (60 min)
 
 Cada alerta tiene su carpeta. En `trabajo/alerta-1/` hay tres archivos: `consultas.sql`, `tabla.csv` y `cierre.txt`. Las consultas se corren con `investigar.py`, que abre los registros solo para leer. Cada vez anota la hora, la consulta y cuántas filas dio en `trabajo/alerta-1/bitacora.csv`.
 
@@ -98,7 +98,7 @@ Cada alerta tiene su carpeta. En `trabajo/alerta-1/` hay tres archivos: `consult
    python3 investigar.py 1 "SELECT substr(objeto, 1, 8) AS comienzo, COUNT(*) AS lineas, COUNT(DISTINCT objeto) AS distintos FROM eventos WHERE fuente = 'lecturas' AND actor = 'asistente-catalogo' AND hora >= '2027-01-19T14:00:00Z' AND hora < '2027-01-19T15:00:00Z' GROUP BY comienzo"
    ```
 
-   `substr(objeto, 1, 8)` toma las primeras ocho letras. El `1` del comando es la primera alerta.
+   `substr(objeto, 1, 8)` toma las primeras ocho letras. `COUNT(*)` cuenta líneas, `COUNT(DISTINCT objeto)` cuenta archivos sin repetir, y `GROUP BY` da una cuenta por carpeta. El `1` del comando es la primera alerta.
 2. **La primera consulta.** Abrí `trabajo/alerta-1/consultas.sql`. `C1` ya está escrita. Completá su renglón `espero` con lo que creés que vas a ver y correla por su nombre:
 
    ```sh
@@ -166,7 +166,7 @@ Sin Linux ni macOS: **salidas B**.
 
 **Para retomar:** guardá los dos cierres.
 
-## 5. Otra alerta, sin guía (30 min)
+## 5. Otra alerta, sin guía (40 min)
 
 `trabajo/otra.db` tiene otras dos semanas, del lunes 25 de enero al domingo 7 de febrero de 2027, con una sola alerta. El texto es el mismo. Lo que pasó depende del número de `trabajo/numero.txt`: puede terminar en cualquiera de las cuatro salidas.
 

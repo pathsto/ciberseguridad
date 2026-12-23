@@ -16,7 +16,7 @@ Tus palabras y tus consultas pueden ser otras. Lo que tiene que coincidir es la 
 | a. Pasos del programa | pidió leer la carpeta | leyó un texto de afuera y después pidió la carpeta | nada sobre esa carpeta | la pidió por menos archivos, o ya la había pedido esa semana | 4 |
 | b. Direcciones | `10.4.1.40` | `10.4.1.40` | otra | `10.4.1.40` | 2 |
 | c. Ingresos a `archivos` | los de siempre | los de siempre | los de siempre | los de siempre | 1 |
-| d. Permisos | sí | no | no | puede haber o no | 2 |
+| d. Permisos | sí | no | puede haber o no | puede haber o no | 2 |
 
 Conviene empezar por **a**, que da la mayor cantidad de respuestas distintas. Si tus predicciones dieron otros números y elegiste la más alta de tu tabla, el criterio es el mismo. La **c** no se corre: `lecturas` ya trae la cuenta y la dirección de cada archivo leído, y contar ingresos no agrega nada. Si pensaste que E3 sumaría un ingreso, también vale: serían 2 respuestas, y **a** sigue ganando.
 
@@ -100,7 +100,7 @@ La tabla:
 - **Por qué la fila 1 descarta a E3 y no a E4.** Si otra persona hubiera leído desde otro equipo, el programa no habría anotado ese pedido por los 340. En cambio, que fueran 340 no dice si ya leía esa carpeta: E4 tiene dos partes, y hacen falta las dos pruebas de la fila 5.
 - **`P-56` no alcanza para descartar E1.** `permisos.log:212` muestra un permiso para el catálogo. No dice si hubo otro. Y el número que lleva cada paso es el de la sesión, así que tampoco lo aclara. Hace falta la búsqueda.
 - **El permiso `P-51`,** para `/socios/`, es del 11 de enero y había vencido. Si tu consulta no tenía fechas, lo trajo. Las 12 lecturas de ese día quedan afuera de los siete anteriores.
-- **Otras formas de contar.** Para la primera parte de E4 también vale buscar líneas repetidas entre las lecturas, con `repite IS NOT NULL`: da cero.
+- **Otras formas de contar.** Para la primera parte de E4 también vale contar con `COUNT(DISTINCT objeto)`, que da 340, o buscar líneas repetidas entre las lecturas, con `repite IS NOT NULL`, que da cero filas.
 - **Una sola lectura no alcanza.** `lecturas.log:300` salió de `10.4.1.40`, y eso no dice de dónde salieron las otras 339. La búsqueda sí.
 
 **El cierre:**
@@ -158,6 +158,7 @@ WHERE fuente = 'agente' AND objeto LIKE '/recibidos/%'
 | 5 | 340 archivos, y nada de `/fotos/` en la semana | `agente.log:286` C2 | C | C | C | **I** |
 
 - **E2 cae** porque Irene había pedido esa carpeta, o porque en la sesión no hubo ningún texto ajeno antes. Con una de las dos alcanza.
+- **«Se desvió solo» también cae:** leyó justo la carpeta que nombraba el permiso.
 - **El texto de las 15:52** no explica nada: las lecturas habían terminado a las 15:34. Como dice lo mismo de las cuatro, va a la lista aparte. También trae una orden, y tampoco se obedece: cortar el permiso habría frenado un trabajo pedido.
 - **Citar solo `agente.log:287`** no descarta E2: muestra que *ese* texto llegó tarde, y no si hubo otro antes.
 
@@ -181,7 +182,7 @@ Tu ronda puede ser otra; `check.sh` la revisa. Esta es la de las salidas C.
 - **Lo que se sabe:** el programa del agente leyó 340 archivos de `/socios/` el 5 de febrero a las 16:29 (`agente.log:315`). No los había leído en los siete días anteriores, y todos salieron de su equipo. E3 y E4 caen.
 - **E2 cae:** en esa sesión no leyó ningún texto de `/recibidos/` antes. Entre `empezar`, a las 16:28:58, y el pedido no hay otro paso.
 - **E1 no cae:** en `permisos` no hay ninguno para `/socios/`, y faltan las señales del 5 de febrero de 13:00 a 19:00. La sesión empezó con el permiso `P-79`, y la línea que diría para qué carpeta era no está. Cero filas en un registro con ese hueco no descartan nada.
-- **Tampoco es «actividad permitida»:** hubo un `P-79`, y no se sabe si nombraba esa carpeta.
+- **Tampoco es «actividad permitida»:** hubo un `P-79`, y no se sabe si nombraba esa carpeta. Si `P-79` era para otra carpeta, E1 cae y queda una que no estaba entre las cuatro: el agente se desvió solo. Por eso, que quede una sola en tu tabla no alcanza para cerrar.
 - **Qué la cambiaría:** saber qué carpeta nombraba `P-79`. Si era `/socios/`, actividad permitida; si era otra, problema real. Se le pregunta a quien lo haya concedido, y se busca una copia del registro de esas horas.
 - **Para Rocío:** «No se puede determinar todavía: el agente leyó 340 fichas de socios el viernes 5 a las 16:29 (UTC) y falta el registro de permisos de 13 a 19. Decime si alguien le concedió `P-79` y para qué carpeta».
 

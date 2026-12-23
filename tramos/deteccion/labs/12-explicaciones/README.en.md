@@ -1,5 +1,5 @@
 ---
-original: 16e8fae761fb
+original: 61f6ed90e5d6
 ---
 # Three alerts with the same text
 
@@ -74,6 +74,7 @@ Data the source doesn’t give stays as `NULL`. The `accion` values have accents
 
 - **The events cited:** that they exist and really contradict the explanation you marked with I.
 - **The searches with no results:** it runs them on the logs and on an in-memory copy to which it adds what they should have found. It also counts that source’s signals. Any query that searches for the same thing is valid.
+- **The count of different files:** it repeats it on a copy with fewer files and repeated lines. If your query counts lines instead of files, it isn’t valid.
 - **The investigation log:** that each query you used was run, and that it is the same one.
 - **The closing:** the outcome, what is left and that the evidence includes the main proof.
 
