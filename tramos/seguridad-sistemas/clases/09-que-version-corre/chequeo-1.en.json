@@ -1,0 +1,32 @@
+{
+  "original": "c51ea690b417",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Someone changes a package on a Debian mirror. They also correct the `Packages` list so that the hash matches, and leave `InRelease` as it was. Where does it show?",
+      "opciones": [
+        "In the signature of `InRelease`, which no longer verifies after that",
+        "In the hash of `Packages`, which isn’t the one `InRelease` gives",
+        "In the hash of the package, which isn’t the one `Packages` gives"
+      ],
+      "explicacion": "In the hash of `Packages`. The chain breaks at the first link that doesn’t match, starting from the signature. `InRelease` didn’t change: its signature verifies. Inside it is the hash of the real `Packages` list, and the one the mirror offers is another. The package’s hash does match that list, because whoever changed it took care of that. The most likely mistake is going straight to the signature: the signature covers a single file, and that one wasn’t touched."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A program installed from Debian’s repository, with the signature and the hashes in order, has a flaw that lets anyone in. What do you conclude about the signature?",
+      "opciones": [
+        "That it was checked wrongly: a package with that flaw can’t verify",
+        "That someone changed the package after Debian published it",
+        "That it did its job: it says where it came from, not whether it has flaws"
+      ],
+      "explicacion": "That it did its job. The signature says who published the list and that what you downloaded is what that list names. A flaw that was already in the program arrives intact, like everything else. The second option is the most tempting, because it looks for a culprit along the way; but if someone had changed it along the way, some hash wouldn’t match. For the flaw there’s another question: whether the installed version has the fix."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An `InRelease` file starts with this line: `Label: Urgente`. Below it come the `BEGIN PGP SIGNED MESSAGE` marker and the usual text. A program checks the signature and it passes. What does someone who uses it do right?",
+      "opciones": [
+        "They read only the text between the marker and the signature",
+        "They read the whole file, because the check they ran has passed",
+        "They rule out any changes, because the check passed"
+      ],
+      "explicacion": "They read only what was signed. A signature covers a delimited text, and that line was left outside: anyone could have written it. The check passing is about what’s between the marker and the signature. The other two options extend the result to the whole file. That’s why the tools give you the text they verified separately, and that’s the one to use."
+    }
+  }
+}

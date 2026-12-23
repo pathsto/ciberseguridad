@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El reloj del teléfono de Ema atrasa 50 segundos. El sitio de su cooperativa acepta el código del paso actual y el del anterior, con pasos de 30 segundos. Ema abre la aplicación en cualquier momento y escribe enseguida el código que está en la pantalla, aunque le queden pocos segundos. ¿Qué le va a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nunca va a poder entrar",
+        "Unas veces entra y otras no",
+        "Siempre va a poder entrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Unas veces sí y otras no. Si en el sitio pasaron 25 segundos del paso actual, el teléfono está 50 segundos atrás: en el paso anterior, que se acepta. Si pasaron 5, está dos pasos atrás, y se rechaza. El error más probable es comparar 50 con 60 y decir que siempre entra. Lo que cuenta es en qué paso cae cada reloj. Se arregla poniendo en hora el teléfono, no agrandando la ventana para todos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una velería comprueba que el origen de cada respuesta de passkey empiece con `https://velas.example`. ¿Qué cambio corrige esa comprobación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedir además que el origen termine en `.example`",
+        "Mirar el origen antes que la firma, y no después",
+        "Comparar el origen completo con una lista de orígenes permitidos"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparar el origen completo. `https://velas.example.ofertas.example` empieza igual y es de otro. También termina en `.example`, así que la primera opción no lo frena. El orden no cambia lo que se acepta: todos los pasos tienen que pasar. Que el RP ID ayude por otro lado no arregla una comprobación que acepta de más."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una juguetería, la encargada dejó su llave USB puesta en la computadora del mostrador. El sitio de pedidos entra solo con passkey y exige presencia, no verificación. Un empleado toca la llave y entra. La firma pasa y todas las comprobaciones dan bien. ¿Qué sabe el sitio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien tocó una llave que tiene esa clave",
+        "Que la encargada tocó su llave en ese momento",
+        "Que alguien puso el PIN de la encargada en la llave"
+      ],
+      "correcta": 0,
+      "explicacion": "Que alguien tocó la llave. La presencia no dice quién. El error más probable es la segunda opción: la clave está guardada a nombre de la encargada, y eso dice de quién es la cuenta. Con verificación, el empleado habría necesitado el PIN o la huella. Y si la llave se presta, ni el sitio mejor hecho se entera."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una cadena de panaderías, Lidia entra con su passkey y todas las comprobaciones dan bien. Su tarea es cargar recetas de su local. Un minuto después, desde su sesión se borra el recetario de todos los locales. El programa lo permitió «porque entró con passkey». ¿Qué hay que corregir primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle además un código temporal al entrar",
+        "Darle a su cuenta permiso solo sobre las recetas de su local",
+        "Hacer que cada desafío venza en menos segundos"
+      ],
+      "correcta": 1,
+      "explicacion": "Achicar el permiso. La passkey contestó bien una pregunta: qué cuenta entró. Qué puede hacer esa cuenta es otra, y es la del privilegio mínimo de la clase 14 de Introducción a la seguridad. Un código más, o un desafío más corto, refuerzan la entrada, que no falló. Con el permiso justo, el daño tampoco depende de si fue Lidia, un error o alguien que usó su sesión abierta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un taller de globos aerostáticos, el sitio de vuelos es `https://vuelos.globos.example` y su RP ID, `vuelos.globos.example`. Exige passkey con verificación a quien la tiene, y al resto le pide un código. Acepta el código del paso actual y el del anterior, una sola vez. Todos los relojes coinciden. Son las 15:00:10 y llegan, en este orden: **(a)** el código que el teléfono de Iris mostró desde las 14:59:30 hasta las 14:59:59, sin usar; **(b)** dos segundos después, el mismo código de Iris desde otra computadora; **(c)** una respuesta de la passkey de Omar, con el desafío correcto y la firma en orden, y con origen `https://globos.example`, la página pública de la asociación; **(d)** otra respuesta de Omar, con el origen y el desafío correctos, la firma en orden y banderas 29. Decí qué hace el sitio con cada una y por qué, cuál de los resultados te preocupa, qué cambiarías y qué observación te haría cambiar de idea.",
+      "respuesta_modelo": "(a) Se acepta: es del paso anterior y nadie lo usó. (b) Se rechaza: ese código ya se aceptó. (c) Se rechaza por el origen: la firma está bien hecha, para otra página. (d) Se acepta: 29 es 1 + 4 + 8 + 16, así que hay presencia y verificación. Me preocupa (a). Que después llegue el mismo código desde otra computadora muestra que lo tuvieron dos equipos, y el aceptado puede no ser el de Iris. Le avisaría, y cerraría esa sesión si no la reconoce. A la larga, le daría una passkey y dejaría de aceptarle códigos. Me haría cambiar de idea que Iris diga que ella abrió la página en dos computadoras suyas. Sobre (c), que el taller hubiera decidido permitir también ese origen: hoy no está en la lista.",
+      "explicacion": "La clave es mirar en cada una el dato que decide. En (a) y (b) es la hora y si ya se usó. En (c), el origen, aunque la firma pase. En (d), cada bandera por separado. El error más probable es rechazar (a) porque el código ya no está en la pantalla, o (d) porque 29 no es 5. El segundo es quedarse tranquilo con (b): rechazar el repetido está bien, y también es la señal de que el primero pudo ser de otra persona. Hay más de un cambio que vale, si ataca que un código se puede pasar."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un club de remo dejó de aceptar passkeys ES256. Al día siguiente, treinta socios no pueden entrar: su firma pasa y el sitio las rechaza por el algoritmo. ¿Qué corresponde hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a aceptar cualquier passkey cuya firma pase",
+        "Cambiar en la base de datos el algoritmo guardado de esas treinta",
+        "Hacer que entren por otro camino previsto y registren una passkey nueva"
+      ],
+      "correcta": 2,
+      "explicacion": "Que registren otra. El algoritmo queda fijo cuando se crea la passkey, así que cambiar el dato guardado no cambia la clave: el sitio comprobaría con el método equivocado y la firma dejaría de pasar. Aceptar todo lo que pase la firma borra la decisión que se acaba de tomar. Una excepción corta y con fecha también puede servir mientras tanto; aceptar cualquiera, no. Lo que faltó fue avisar y reemplazar antes de retirar."
+    }
+  ]
+}

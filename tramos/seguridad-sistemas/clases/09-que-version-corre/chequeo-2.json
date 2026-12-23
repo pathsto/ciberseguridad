@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Tadeo tiene Debian 13 y un paquete en la versión `2.4.1-3+deb13u2`. El proyecto original avisa: «corregido en la 2.5.0». En el rastreador, la tabla de arreglos tiene una sola fila: `(unstable)`, con `2.4.1-3`. ¿El fallo alcanza a la versión de Tadeo?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: es posterior a la que trae el arreglo",
+        "Sí: la 2.4.1 es anterior a la 2.5.0 que nombra el aviso",
+        "No se sabe: falta una fila que diga `trixie`"
+      ],
+      "correcta": 0,
+      "explicacion": "No la alcanza. Como no hay fila de `trixie`, vale la de `(unstable)`. Ahí dice `2.4.1-3`, y `2.4.1-3+deb13u2` es posterior. Debian puso el arreglo en su versión 2.4.1, sin esperar la 2.5.0. El error más probable es el segundo: el aviso del proyecto habla de sus propios números, y Debian no siempre los sigue. La tercera opción inventa un hueco: la regla ya dice qué fila usar."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Un equipo tiene instalada la versión `6.1-1+deb13u9` de un paquete. El arreglo llegó en `6.1-1+deb13u10`. ¿Qué contesta `dpkg --compare-versions 6.1-1+deb13u9 lt 6.1-1+deb13u10; echo $?`, y qué quiere decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contesta 1: la instalada es posterior, porque el 9 va después del 1",
+        "Contesta 0: la instalada es anterior, y le falta el arreglo",
+        "Contesta 0: no hubo ningún error, y el arreglo está instalado"
+      ],
+      "correcta": 1,
+      "explicacion": "Contesta 0, y 0 quiere decir «sí, es menor»: falta el arreglo. `dpkg` compara 9 con 10 como números. La primera opción los ordena como palabras, letra por letra, y ahí el 9 queda después del 1. La tercera lee el 0 como «todo bien»: en esta orden, el código de salida es la respuesta a la pregunta que hiciste. Conviene escribir la pregunta antes de mirar el número."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un informe automático dice: «paquete vulnerable». Quien administra contesta: «esa función no la usamos, lo cierro para siempre». ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: si la función no se usa, el fallo no está en esa versión",
+        "Reinstalar la misma versión, para que el informe deje de marcarla",
+        "Comprobarlo, anotarlo y actualizar cuando haya arreglo"
+      ],
+      "correcta": 2,
+      "explicacion": "Comprobarlo, dejarlo escrito y actualizar cuando se pueda. No usar una función baja la urgencia. No saca el código: el fallo sigue en esa versión, y mañana alguien puede prender la función o instalar otro programa que la use. La primera opción mezcla «alcanza a la versión» con «se puede aprovechar en este equipo». La segunda no cambia nada: es la misma versión."
+    }
+  ]
+}

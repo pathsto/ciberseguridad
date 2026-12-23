@@ -1,0 +1,55 @@
+{
+  "original": "885fe079c598",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bird observatory has a sensor on the inside interface of its router. The guides connect from home through a tunnel that ends on that router, and from there they reach the records server, on the inside network. What does the sensor see of a guide’s query?",
+      "opciones": [
+        "Encrypted packets between two ends, without the server",
+        "The query already out of the tunnel, addressed to the server",
+        "Nothing: what arrives through a tunnel doesn’t pass through there"
+      ],
+      "explicacion": "The tunnel ends on the router: from there on the packet continues without that layer, and on the inside interface the query’s addresses can be read. The first is what you’d see on the outside cable. The third confuses “encrypted” with “by another path”: to reach the server it has to pass through there. If the query also uses TLS, the content is still encrypted, but the addresses and ports can be read."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A shadow theatre has four questions. Place A answers 1, 2 and 3. B, 1 and 4. C, 2, 3 and 4. Two sensors can be paid for. Which pairs answer all four?",
+      "opciones": [
+        "Only A and C",
+        "A and B, and also A and C",
+        "A and B, A and C, and B and C"
+      ],
+      "explicacion": "All three. A and B: 1, 2, 3 and 4. A and C: also. B and C: 1 and 4 from B, 2 and 3 from C. The first chooses the two that answer the most separately and doesn’t try the others. When there’s a tie, something else decides: which pair has more questions seen by both, so a loss gets noticed, or which costs less to maintain."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The log of a shipyard’s gate says `2026-11-20T22:15:00-03:00` and its clock is right. The router’s sensor, also on time, wrote something down at `2026-11-21T01:10:00Z`. What happened first?",
+      "opciones": [
+        "The gate’s, almost three hours earlier",
+        "The gate’s, because it’s from the day before",
+        "The sensor’s, five minutes earlier"
+      ],
+      "explicacion": "The gate’s, in UTC, is from 01:15 on the 21st: three hours more. The sensor’s is from 01:10, five minutes earlier. The first compares the times as written, as if both were in the same zone. The second compares the dates, which also change when you convert to UTC. You convert everything and only then put it in order."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A candle factory wants to be able to answer, up to six months later, which host talked to an internet address. Which line do you choose?",
+      "opciones": [
+        "Flows, before NAT, 180 days, read by whoever handles incidents",
+        "Headers, after NAT, 180 days, read by whoever handles incidents",
+        "Content, before NAT, 7 days, read by whoever handles incidents"
+      ],
+      "explicacion": "The data is the host’s address, and it can be read before NAT. The second keeps more detail at a place where that address has already been changed: no record gets it back. The third is well placed, but after eight days it can no longer answer, and in the meantime it gathers content nobody asked for."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A sensor receives the copy from a spanning port on a switch under heavy load. Its lost-packet counter reads 0. What does that 0 say?",
+      "opciones": [
+        "That nothing went through the switch that the sensor doesn’t have",
+        "That the sensor reported no losses from what reached it",
+        "That the switch had capacity to spare to copy everything"
+      ],
+      "explicacion": "The counter belongs to the sensor, and speaks of what got as far as the sensor. If the switch didn’t copy everything, the sensor has no way of knowing. The first and the third make it count something that happened in another device. To get closer to that, you look at the switch’s counters and at whether the capture has acknowledgements of data that can’t be seen."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. In a puppetry school, `agente`, an AI agent’s computer, and `caja` (the till) are on the same subnet. The only sensor is on the outside cable of the router, which does NAT, and its counter reads 0. `caja` writes down, in local time with no zone, “04:20 login from agente”. The school is three hours behind UTC. An assistant sums up: “At 04:20 UTC the sensor saw nothing, so `agente` didn’t get into `caja`. So that it doesn’t happen again, let’s keep the full content at that sensor.” Say which errors there are, what holds, what you’d change and which piece of data would make you change your mind.",
+      "respuesta_modelo": "The time is wrong: 04:20 local is 07:20 UTC, if the clock on `caja` is right, which still has to be checked. Even if you look at 07:20, the sensor can’t see that login: the two hosts share a subnet and the traffic doesn’t pass through the router. Its not having seen it says nothing. What there is, is a record on `caja` that does say there was a login. What holds is that the counter reads 0, and only about what reached the sensor. Keeping content there doesn’t change the place. I’d put a spanning port on the switch or keep the login records from `caja` and from `agente`, with time over NTP and in UTC, for six months, read by whoever handles incidents. I’d change my mind if the log on `agente` had no connection at that time, once corrected.",
+      "explicacion": "The case brings together three things: the zone, the place and what to keep. The time is the most visible error, and correcting it alone isn’t enough: at 07:20 the sensor is empty too, and someone could be satisfied with that. The question that puts everything in order is whether that traffic passes through there. Someone else may choose another measure; it has to be one that sees what goes from one host to the other."
+    }
+  }
+}

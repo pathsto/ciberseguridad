@@ -1,0 +1,176 @@
+{
+  "id": "seguridad-sistemas/03",
+  "titulo": "El segundo factor: códigos y passkeys",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, listas y diccionarios, como en Resolución de problemas y programación. Lo demás está explicado: la terminal, los bytes y la biblioteca.",
+    "Distinguir dos pasos de dos factores, como en la clase 5 de Introducción a la seguridad, y decir qué muestra un hash, como en la clase 2.",
+    "Predecir quién puede leer un archivo por sus permisos, como en la clase 9 de Arquitectura de computadoras y sistemas operativos."
+  ],
+  "entender": [
+    "Por qué un código temporal dice que alguien lo tiene ahora y no dice quién es ni en qué página lo escribió.",
+    "Por qué la firma de una passkey vale solo si el servidor mira lo que se firmó, y qué deja afuera."
+  ],
+  "construir": {
+    "que": "Dos comprobaciones de un servidor: una acepta un código temporal una sola vez, y la otra decide si acepta la respuesta de una passkey.",
+    "comprobar": "Antes de correr nada, escribí qué va a pasar con cada caso. Después corré `python apendice_b.py`, que compara tus códigos con los del RFC 6238, y `python check.py`, que tiene que dar bien los casos buenos y rechazar los otros. Si solo probás que entra un código correcto, un programa que acepte dos veces el mismo también pasa."
+  },
+  "objetivos": [
+    "Calcular un código temporal y comprobarlo con los valores del RFC 6238.",
+    "Completar un programa que acepte el código del paso actual y el del anterior, una sola vez.",
+    "Predecir y comprobar cuáles de diez respuestas de passkeys se aceptan y qué dato frena a cada una de las otras.",
+    "Explicar por qué un código pasado a un sitio falso todavía sirve y una firma hecha para otro origen no.",
+    "Encontrar en un registro por qué camino entró alguien y elegir qué camino cerrar."
+  ],
+  "requiere": [
+    "intro-seguridad/02",
+    "intro-seguridad/05",
+    "intro-seguridad/14",
+    "arquitectura-so/09"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "totp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§4.2 y 5.2 son lecturas de la práctica, y el apéndice B trae los valores para comprobar tu programa."
+    },
+    {
+      "ref": "owasp-passkeys",
+      "grupo": "base",
+      "para_que": "En inglés. «Verify the Authentication Response» es la segunda lectura de la práctica: la lista de lo que comprueba un servidor."
+    },
+    {
+      "ref": "mdn-webauthn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué manda el sitio y qué devuelve el navegador, al registrar una passkey y al entrar."
+    },
+    {
+      "ref": "webauthn-w3c",
+      "grupo": "base",
+      "para_que": "En inglés. La norma de las passkeys: el §6.1 dice cuánto vale cada bandera y el §7.2, los pasos completos del servidor."
+    },
+    {
+      "ref": "nist-autenticacion",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2.5 dice por qué un código escrito a mano no resiste a un sitio falso, y el §3.2.2, cómo limitar los intentos."
+    },
+    {
+      "ref": "hotp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §5.3 explica cómo se cortan los cuatro bytes que dan el código."
+    },
+    {
+      "ref": "nist-poscuantica",
+      "grupo": "base",
+      "para_que": "En inglés. El pedido de acelerar el paso a la criptografía poscuántica, que alcanza a las firmas de las passkeys."
+    },
+    {
+      "ref": "python-hmac-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. `hmac.digest`, que usa `totp.py`."
+    },
+    {
+      "ref": "python-hmac-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "cryptography-ec",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo comprueba `passkeys.py` una firma hecha con la curva P-384."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos ingresos en un minuto (8 min)",
+      "texto": "Caso ficticio. En un centro de anillado de aves, los registros se cargan en un panel web. Para entrar, Nadia escribe su contraseña y un código de seis cifras que muestra su teléfono y que cambia cada 30 segundos. Hoy el panel recibió su contraseña y un código correcto, y abrió la sesión. Diez segundos después recibió, desde otra computadora, la misma contraseña y el mismo código. ¿Tiene que aceptar el segundo ingreso? ¿Qué sabe el panel sobre quien mandó el primero? Y otra cosa: Omar, que trabaja con Nadia, no usa códigos. Su teléfono firma un texto al azar que el panel le manda cada vez. ¿Qué cambia con eso y qué no? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué demuestra un código (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Se acepta el código? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué demuestra una passkey (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "La firma pasa, ¿y entonces? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El mismo engaño, dos resultados (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué queda protegido? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/03-segundo-factor",
+      "verifica": "labs/03-segundo-factor/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Dos comprobaciones para un panel (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué dato mira el servidor y qué puede hacer otra persona con ese mismo dato.",
+      "titulo": "La guía para el segundo factor (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El mismo paquete figura a las 10:00:00Z en el sensor de `r`, que usa NTP, y a las 09:59:20Z en el de `caja`, que no lo usa. ¿Cómo corregís las horas de `caja`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Les resto 40 segundos",
+        "Les sumo 40 segundos",
+        "Les sumo 3 horas y 40 segundos"
+      ],
+      "correcta": 1,
+      "explicacion": "Se suman 40 segundos: `caja` atrasa. La primera tiene bien la cuenta y mal el sentido; se descubre aplicándola al mismo paquete, que quedaría a las 09:58:40, más lejos todavía. La tercera mezcla dos problemas: la `Z` dice que `caja` ya escribe en UTC, así que la zona no se toca."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un sensor bien ubicado no aparece el rechazo que esperabas de un servidor. Al terminar informó `1200 packets captured` y `75 packets dropped by kernel`. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor no rechazó la conexión",
+        "El rechazo es uno de los 75 perdidos",
+        "No se puede afirmar si hubo rechazo"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta evidencia. Hay 75 paquetes que el sensor recibió y no guardó, y no se sabe cuáles son. La primera trata la captura como si estuviera completa. La segunda elige la explicación que conviene: es posible, y nada lo muestra. Se resuelve con otra captura del mismo tráfico o con el registro del servidor."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé al taller de vitrales de la lectura. El registro del `horno`, sin zona, dice 21:40, y en el sensor del router no hay ninguna conexión con `horno` a las 21:40 UTC. ¿Qué dos motivos siguen en pie, además de «fue desde el panel», y cómo descartás cada uno?",
+      "respuesta_modelo": "El lugar: el horno y las computadoras comparten subred, así que una conexión entre ellos no pasa por el router. Miraría el registro de cada computadora, o pondría un puerto espejo en el switch. La hora: 21:40 puede ser hora local, y también puede estar mal el reloj del horno. Averiguaría la zona, compararía su reloj con una referencia y buscaría en el sensor a la hora ya convertida.",
+      "explicacion": "El contador en 0 hace menos probable la pérdida, no toca los otros dos motivos. «Desde el panel» puede ser cierto, y lo que hay no lo prueba. Fijate que ninguna corrección de la hora haría aparecer en el router una conexión que nunca pasó por ahí: el lugar se revisa primero."
+    }
+  ]
+}

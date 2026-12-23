@@ -1,0 +1,96 @@
+{
+  "original": "4146a3843402",
+  "titulo": "The second factor: codes and passkeys",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, lists and dictionaries, as in Problem solving and programming. The rest is explained: the terminal, bytes and the library.",
+    "Tell two steps from two factors, as in class 5 of Introduction to security, and say what a hash shows, as in class 2.",
+    "Predict who can read a file from its permissions, as in class 9 of Computer architecture and operating systems."
+  ],
+  "entender": [
+    "Why a temporary code says that someone has it now and doesn’t say who they are or which page they typed it on.",
+    "Why a passkey’s signature is only worth something if the server looks at what was signed, and what it leaves out."
+  ],
+  "construir": {
+    "que": "Two checks for a server: one accepts a temporary code only once, and the other decides whether to accept a passkey response.",
+    "comprobar": "Before running anything, write down what will happen with each case. Then run `python apendice_b.py`, which compares your codes with those in RFC 6238, and `python check.py`, which has to accept the good cases and reject the others. If you only test that a correct code gets in, a program that accepts the same one twice passes too."
+  },
+  "objetivos": [
+    "Compute a temporary code and check it against the values in RFC 6238.",
+    "Complete a program that accepts the code for the current step and the one for the previous step, once only.",
+    "Predict and check which of ten passkey responses are accepted and which piece of data stops each of the others.",
+    "Explain why a code handed to a fake site still works and a signature made for another origin doesn’t.",
+    "Find in a log which route someone got in by and choose which route to close."
+  ],
+  "bibliografia": {
+    "totp-rfc": {
+      "para_que": "In English. §§4.2 and 5.2 are readings in the practice, and Appendix B has the values to check your program with."
+    },
+    "owasp-passkeys": {
+      "para_que": "In English. “Verify the Authentication Response” is the second reading in the practice: the list of what a server checks."
+    },
+    "mdn-webauthn": {
+      "para_que": "In English. What the site sends and what the browser returns, when registering a passkey and when signing in."
+    },
+    "webauthn-w3c": {
+      "para_que": "In English. The passkey standard: §6.1 says how much each flag is worth and §7.2, the server’s full steps."
+    },
+    "nist-autenticacion": {
+      "para_que": "In English. §3.2.5 says why a code typed by hand doesn’t withstand a fake site, and §3.2.2, how to limit attempts."
+    },
+    "hotp-rfc": {
+      "para_que": "In English. §5.3 explains how the four bytes that give the code are cut out."
+    },
+    "nist-poscuantica": {
+      "para_que": "In English. The call to speed up the move to post-quantum cryptography, which covers passkey signatures too."
+    },
+    "python-hmac-es": {
+      "para_que": "In Spanish, with parts in English. `hmac.digest`, which `totp.py` uses."
+    },
+    "python-hmac-en": {
+      "para_que": "The same page, in English."
+    },
+    "cryptography-ec": {
+      "para_que": "In English. How `passkeys.py` verifies a signature made with the P-384 curve."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two sign-ins in a minute (8 min)",
+      "texto": "Fictional case. At a bird-ringing centre, records are entered in a web panel. To get in, Nadia types her password and a six-digit code that her phone shows and that changes every 30 seconds. Today the panel received her password and a correct code, and opened the session. Ten seconds later it received, from another computer, the same password and the same code. Does it have to accept the second sign-in? What does the panel know about whoever sent the first? And another thing: Omar, who works with Nadia, doesn’t use codes. His phone signs a random text that the panel sends him each time. What does that change and what doesn’t it? Answer without looking anything up and explain why. Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What a code proves (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Is the code accepted? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What a passkey proves (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The signature passes, so what? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "The same deception, two results (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What stays protected? (5 min)"
+    },
+    "practica": {
+      "titulo": "Two checks for a panel (185 min)"
+    },
+    "error": {
+      "pista": "For each statement, ask yourself which piece of data the server looks at and what another person can do with that same data.",
+      "titulo": "The guide for the second factor (18 min)"
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
