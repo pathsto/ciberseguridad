@@ -396,4 +396,4 @@ Dec 23 21:04:44 fundicion sudo[525]: pam_unix(sudo:session): session closed for 
 }
 ```
 
-En otra corrida del mismo laboratorio, las dos fichas falsas trajeron también `_AUDIT_LOGINUID`, con el valor 1000.
+En otras corridas del mismo laboratorio, una de las fichas falsas o las dos trajeron también `_AUDIT_LOGINUID`, con el valor 1000.

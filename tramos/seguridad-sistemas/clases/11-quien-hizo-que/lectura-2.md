@@ -37,7 +37,7 @@ El journal garantiza de qué proceso vino el mensaje. No comprueba lo que el men
 - `_EXE`, la ruta completa. `/home/maia/sudo` no es `/usr/bin/sudo`.
 - `_UID` y `_AUDIT_LOGINUID`, la cuenta y la sesión.
 
-También puede **faltar** un campo. En nuestras pruebas, los mensajes de un programa muy corto, `logger`, llegaron siempre con `_PID` y `_UID` y sin `_EXE`; en una de las dos corridas faltó también `_AUDIT_LOGINUID`. Una explicación posible es que el proceso ya había terminado cuando el journal fue a mirar. Un campo que falta no prueba nada malo: obliga a mirar los otros.
+También puede **faltar** un campo. En nuestras pruebas, los mensajes de un programa muy corto, `logger`, llegaron siempre con `_PID` y `_UID` y sin `_EXE`; a veces faltó también `_AUDIT_LOGINUID`. Una explicación posible es que el proceso ya había terminado cuando el journal fue a mirar. Un campo que falta no prueba nada malo: obliga a mirar los otros.
 
 ## Completalo vos
 

@@ -1,5 +1,5 @@
 ---
-original: 2d6a9e8f4d59
+original: 5b57b4df652b
 ---
 # Reconstructing a change
 
@@ -399,4 +399,4 @@ Dec 23 21:04:44 fundicion sudo[525]: pam_unix(sudo:session): session closed for 
 }
 ```
 
-In another run of the same lab, the two fake cards also brought `_AUDIT_LOGINUID`, with the value 1000.
+In other runs of the same lab, one of the fake cards or both also brought `_AUDIT_LOGINUID`, with the value 1000.

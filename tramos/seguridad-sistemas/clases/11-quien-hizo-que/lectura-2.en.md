@@ -1,5 +1,5 @@
 ---
-original: 0ab480247010
+original: 638d35aa6236
 ---
 # Anyone can write a line (8 min)
 
@@ -40,7 +40,7 @@ The journal guarantees which process the message came from. It doesn’t check w
 - `_EXE`, the full path. `/home/maia/sudo` is not `/usr/bin/sudo`.
 - `_UID` and `_AUDIT_LOGINUID`, the account and the session.
 
-A field can also be **missing**. In our tests, the messages from a very short program, `logger`, always arrived with `_PID` and `_UID` and without `_EXE`; in one of the two runs `_AUDIT_LOGINUID` was missing too. One possible explanation is that the process had already ended when the journal went to look. A missing field proves nothing bad: it makes you look at the others.
+A field can also be **missing**. In our tests, the messages from a very short program, `logger`, always arrived with `_PID` and `_UID` and without `_EXE`; sometimes `_AUDIT_LOGINUID` was missing too. One possible explanation is that the process had already ended when the journal went to look. A missing field proves nothing bad: it makes you look at the others.
 
 ## Complete it yourself
 
