@@ -1,0 +1,11 @@
+# Red inventada: una fábrica de hielo. Es el caso de la parte 5.
+interfaz planta    10.83.10.1/24  2001:db8:83:10::1/64
+interfaz despacho  10.83.20.1/24  2001:db8:83:20::1/64
+interfaz servicios 10.83.30.1/24  2001:db8:83:30::1/64
+
+equipo camara       planta    10.83.10.11  2001:db8:83:10::11    # mide el frío de la cámara
+equipo balanza      planta    10.83.10.12                        # pesa las bolsas; solo tiene IPv4
+equipo mostrador    despacho  10.83.20.21  2001:db8:83:20::21
+equipo reparto      despacho  10.83.20.22  2001:db8:83:20::22
+equipo temperaturas servicios 10.83.30.11  2001:db8:83:30::11
+equipo etiquetas    servicios 10.83.30.12  2001:db8:83:30::12

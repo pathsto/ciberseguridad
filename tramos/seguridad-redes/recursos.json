@@ -238,7 +238,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 4 y 5. Leído: §§2.1.4 y 2.1.5, sobre proxies, y §§5.2.2, 5.2.3 y 5.5, sobre reglas, registros y revisión. Da criterios para que cada regla sea específica, tenga un comentario y se revise.",
+      "por_que": "Clases 4 y 5. Leído: §§2.1.4 y 2.1.5, sobre proxies, §4.1.1, sobre orígenes inválidos, y §§5.2.2, 5.2.3 y 5.5, sobre reglas, registros y revisión. Da criterios para que cada regla sea específica, tenga un comentario y se revise.",
       "tipo": "documento",
       "revisado": null
     },
@@ -249,7 +249,7 @@
       "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: la opción --check, «LOG STATEMENT» y «COUNTER STATEMENT». Dice cómo revisar un juego de reglas sin aplicarlo, contar paquetes y registrar los que decide una regla.",
+      "por_que": "Clase 4. Leído: las opciones --check y --stateless, «RULESET», «RULES», «FIB EXPRESSIONS», «LOG STATEMENT», «COUNTER STATEMENT» y «XT STATEMENT». Dice cómo revisar un juego de reglas sin aplicarlo, guardarlo y volver a cargarlo, comentar cada regla, contar paquetes y registrar los que decide una regla.",
       "tipo": "documento",
       "revisado": null
     },
@@ -261,6 +261,50 @@
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 4. Leído: §3. Explica por qué conviene rechazar un paquete cuya dirección de origen no puede venir de esa interfaz, y registrarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nft-comentario",
+      "titulo": "libnftnl 1.2.9: include/libnftnl/udata.h",
+      "autor": "Proyecto netfilter",
+      "url": "https://sources.debian.org/src/libnftnl/1.2.9-1/include/libnftnl/udata.h/",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la definición NFTNL_UDATA_COMMENT_MAXLEN. Dice cuántos bytes entran en el comentario de una regla en Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "systemd-run-vuelta",
+      "titulo": "systemd-run(1)",
+      "autor": "Proyecto systemd",
+      "url": "https://manpages.debian.org/trixie/systemd/systemd-run.1.en.html",
+      "licencia": "LGPL-2.1-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la descripción, --on-active y el ejemplo con un temporizador. Dice cómo pedir que una orden corra dentro de unos minutos, para volver atrás aunque te quedes afuera. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-netns-filtro",
+      "titulo": "ip-netns(8): network namespace management",
+      "autor": "Proyecto iproute2, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la descripción y los comandos add, delete, exec y pids. Es la base de la parte optativa, que arma la red simulada. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-veth-filtro",
+      "titulo": "veth(4): Virtual Ethernet Device",
+      "autor": "Proyecto man-pages de Linux",
+      "url": "https://man7.org/linux/man-pages/man4/veth.4.html",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la descripción completa. Explica el cable virtual que une los equipos simulados. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

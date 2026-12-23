@@ -1,0 +1,14 @@
+# Red inventada: una velería, el taller donde se cortan y cosen velas de barcos.
+# El router une tres redes. Por acá no se sale a internet.
+interfaz oficina    10.47.10.1/24  2001:db8:47:10::1/64
+interfaz taller     10.47.20.1/24  2001:db8:47:20::1/64
+interfaz servidores 10.47.30.1/24  2001:db8:47:30::1/64
+
+equipo diseno   oficina    10.47.10.21  2001:db8:47:10::21
+equipo cuentas  oficina    10.47.10.22  2001:db8:47:10::22
+equipo corte    taller     10.47.20.31  2001:db8:47:20::31    # la mesa que corta la tela
+equipo tableta  taller     10.47.20.32  2001:db8:47:20::32
+equipo medidor  taller     10.47.20.33                        # mide los rollos; solo tiene IPv4
+equipo moldes   servidores 10.47.30.20  2001:db8:47:30::20
+equipo pedidos  servidores 10.47.30.30  2001:db8:47:30::30
+equipo copias   servidores 10.47.30.40  2001:db8:47:30::40
