@@ -1,5 +1,5 @@
 ---
-original: 3a9bae16ecea
+original: 2cfc7f991cd4
 ---
 # A reference solution
 
@@ -116,7 +116,7 @@ The burst started at 17:12:05 UTC, 14:12:05 local: `10.7.1.34` was already `tabl
 | If it were the ordinary one | A known program, and the same shape on other hosts that have it | An installed antivirus with that service in its documentation. The labels are hashes of files on the host |
 | If it were the worrying one | A program nobody installed, and new names every day. Perhaps one that does exist, with a connection right after | A domain nobody recognizes, and labels that don’t match any file |
 
-Your causes may be different. They’re good if they explain the numbers and if the data you ask for would give a different result in each case.
+Your causes may be different. They’re good if they explain the numbers and if the data you ask for would give a different result in each case. Chromium’s test, for example, isn’t enough: it asks for three names, and here there are 36.
 
 - **`127.0.0.2`** isn’t for connecting: it’s an answer with an agreed meaning, such as “this hash is on my list”. That’s how, for example, the service linked in reading 3 answers.
 - **Did nothing leave?** That doesn’t hold for the long one. If the resolver asked outside, the owner of `fichas.example` received the 24 whole names, whether they’re hashes or pieces of something else. In the burst questions went out too, to the servers that answered that those names don’t exist. What changes is that there isn’t a single owner there gathering the pieces.

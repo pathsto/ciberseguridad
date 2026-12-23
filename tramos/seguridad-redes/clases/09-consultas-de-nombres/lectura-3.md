@@ -25,14 +25,14 @@ Dos formas llaman la atención en un registro de consultas. Las dos tienen causa
 
 | Forma | Una causa común | Una preocupante |
 | --- | --- | --- |
-| **Ráfaga de nombres que no existen**: muchos `NXDOMAIN` seguidos | Un navegador que prueba si la red le miente. Chromium pide tres nombres al azar al arrancar. O un resolver que bloquea nombres y contesta que no existen | Un programa malicioso que inventa nombres hasta dar con el que su dueño registró. Se llama *domain generation algorithm* (DGA) |
-| **Nombres largos y todos distintos** bajo un mismo dominio | Un antivirus que consulta por la huella de cada archivo: la escribe dentro del nombre | Un programa que saca datos escribiéndolos, de a pedazos, dentro de los nombres |
+| **Ráfaga de nombres que no existen**: muchos `NXDOMAIN` seguidos | Un resolver que bloquea nombres y contesta que no existen. O un programa que prueba con nombres al azar si la red le miente: Chromium tiene esa prueba, que pide tres, pero hoy viene apagada y solo corre si una política la activa | Un programa malicioso que inventa nombres hasta dar con el que su dueño registró. Se llama *domain generation algorithm* (DGA) |
+| **Nombres largos y todos distintos** bajo un mismo dominio | Un antivirus que consulta por la huella (*hash*) de cada archivo, un código corto que sale de su contenido: la escribe dentro del nombre | Un programa que saca datos escribiéndolos, de a pedazos, dentro de los nombres |
 
 La forma sola no separa las dos columnas. Sirve otro dato: qué programa preguntó, de quién es el dominio, si el resto de los equipos hace lo mismo, si en algún momento un nombre existió y hubo una conexión.
 
 La última fila cambia algo más. Para contestar por un nombre nuevo, el resolver le pregunta al servidor de ese dominio. O sea que el nombre **ya salió** de la red, aunque el equipo nunca se conecte con nadie. Por eso «no hay flujos hacia afuera» no prueba que no salieron datos.
 
-> **Solo consulta:** los nombres al azar, en el [código de Chromium](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/intranet_redirect_detector.cc). La consulta por huellas, en el [servicio de Team Cymru](https://hash.cymru.com/docs_dns), que contesta `NXDOMAIN` si no conoce el archivo. Los nombres generados, en [T1568.002](https://attack.mitre.org/techniques/T1568/002/), de MITRE ATT&CK. Los datos dentro de consultas, en el §4.2.4 de SP 800-81r3. Todo en inglés. Paráfrasis.
+> **Solo consulta:** los nombres al azar, en el [código de Chromium](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/intranet_redirect_detector.cc), y que esa prueba viene apagada, en [otro archivo del mismo proyecto](https://chromium.googlesource.com/chromium/src/+/main/components/omnibox/browser/intranet_redirector_state.cc). La consulta por huellas, en el [servicio de Team Cymru](https://hash.cymru.com/docs_dns), que contesta `NXDOMAIN` si no conoce el archivo. Los nombres generados, en [T1568.002](https://attack.mitre.org/techniques/T1568/002/), de MITRE ATT&CK. Los datos dentro de consultas, en el §4.2.4 de SP 800-81r3. Todo en inglés. Paráfrasis.
 
 ## Un registro que habla de personas
 

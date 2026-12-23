@@ -182,7 +182,7 @@ Sin Linux ni macOS: **salidas C**.
 
 Las dos vías hacen esta parte igual, en papel y **sin ayuda**. Caso ficticio.
 
-Un criadero de caracoles está tres horas detrás de UTC. Sus equipos están en `10.4.1.0/24`. Es el 25 de noviembre de 2026. El sensor está en el router, ve todo lo que sale y no perdió paquetes. Las tablas se escribieron para la clase; no son la salida de un programa.
+Un criadero de caracoles está tres horas detrás de UTC. Sus equipos están en `10.4.1.0/24`. Es el 25 de noviembre de 2026. El sensor está en el router, ve todo lo que sale y todo lo que entra, y no perdió paquetes. Las tablas se escribieron para la clase; no son la salida de un programa.
 
 **A.** Las consultas que recibió el resolver propio desde las 11:00 UTC. Las anteriores se borraron:
 
@@ -217,14 +217,14 @@ Este es el informe que te pasan:
 2. «`notebook-visita` preguntó por `recetas-mar.example`, y el resolver le contestó `192.0.2.120`.»
 3. «A las 15:20, `notebook-visita` descargó algo desde `192.0.2.120`.»
 4. «`sala-cria` usa DNS cifrado: a las 16:40 se conectó con una dirección sin haberla preguntado.»
-5. «Las cuarenta consultas de `sala-cria` son de un programa malicioso que busca a su dueño.»
+5. «Las cuarenta consultas de `sala-cria` las hizo un programa malicioso.»
 6. «En todo el día, solo `empaque` y `notebook-visita` preguntaron por `recetas-mar.example`.»
 7. «A las 12:10, hora local, `10.4.1.15` se conectó con `198.51.100.7`.»
 8. «`empaque` se conectó con `198.51.100.7` un segundo después de preguntar por `clima-valle.example`.»
 
 Entregá:
 
-- un dictamen de cada punto, y con qué renglón o dato: **se sostiene** si los registros lo muestran, **está equivocado** si un registro lo contradice y **falta evidencia** si ninguno lo muestra ni lo contradice;
+- un dictamen de cada punto, y con qué renglón o dato: **se sostiene** si los registros lo muestran, **está equivocado** si un registro lo contradice, o si tendría que figurar en una tabla completa y no figura, y **falta evidencia** si ninguno lo muestra ni lo contradice;
 - para el punto 4, dos explicaciones más y el dato que las separaría;
 - para el punto 5, qué tiene esta serie que no se parece a la ráfaga de la parte 5;
 - el punto 1, reescrito para que se sostenga.

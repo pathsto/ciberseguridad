@@ -1,5 +1,5 @@
 ---
-original: 3a40a583ca9a
+original: 10bb3a869080
 ---
 # One warning, three logs and a wrongly accused host
 
@@ -185,7 +185,7 @@ Without Linux or macOS: **output C**.
 
 Both routes do this part in the same way, on paper and with **no help**. Fictional case.
 
-A snail farm is three hours behind UTC. Its hosts are on `10.4.1.0/24`. It’s 25 November 2026. The sensor is on the router, sees everything that goes out and dropped no packets. The tables were written for the class; they aren’t a program’s output.
+A snail farm is three hours behind UTC. Its hosts are on `10.4.1.0/24`. It’s 25 November 2026. The sensor is on the router, sees everything that goes out and everything that comes in, and dropped no packets. The tables were written for the class; they aren’t a program’s output.
 
 **A.** The queries the farm’s own resolver received since 11:00 UTC. The earlier ones were deleted:
 
@@ -220,14 +220,14 @@ This is the report you’re given:
 2. “`notebook-visita` asked for `recetas-mar.example`, and the resolver answered `192.0.2.120`.”
 3. “At 15:20, `notebook-visita` downloaded something from `192.0.2.120`.”
 4. “`sala-cria` uses encrypted DNS: at 16:40 it connected to an address without having asked for it.”
-5. “The forty queries from `sala-cria` come from a malicious program looking for its owner.”
+5. “The forty queries from `sala-cria` were made by a malicious program.”
 6. “In the whole day, only `empaque` and `notebook-visita` asked for `recetas-mar.example`.”
 7. “At 12:10, local time, `10.4.1.15` connected to `198.51.100.7`.”
 8. “`empaque` connected to `198.51.100.7` one second after asking for `clima-valle.example`.”
 
 Hand in:
 
-- a verdict on each point, and with which line or piece of data: **it holds** if the logs show it, **it’s wrong** if a record contradicts it and **evidence is missing** if none shows it or contradicts it;
+- a verdict on each point, and with which line or piece of data: **it holds** if the logs show it, **it’s wrong** if a record contradicts it, or if it would have to appear in a complete table and doesn’t, and **evidence is missing** if none shows it or contradicts it;
 - for point 4, two more explanations and the piece of data that would separate them;
 - for point 5, what this series has that doesn’t look like the burst in part 5;
 - point 1, rewritten so that it holds.

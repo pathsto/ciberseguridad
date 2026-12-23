@@ -1,11 +1,11 @@
 {
-  "original": "46ffa4207c31",
+  "original": "9c0eac9532c8",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A query log, in UTC, shows `10.5.0.18` at 18:40:00. That address’s leases are in local time, `-03:00`: `caja` had it from 10:00 to 15:30, and `portero` from 15:50 to 21:00. Which host asked?",
       "opciones": [
         "`portero`: 18:40 falls between 15:50 and 21:00",
-        "Neither of them: at that time it wasn’t on loan to anyone",
+        "It can’t be said: at that time no lease shows it on loan to anyone",
         "`caja`: 18:40 UTC is 15:40 in local time"
       ],
       "explicacion": "The conversion gives 15:40 local, and there’s no lease at that time: `caja`’s ended at 15:30 and `portero`’s started at 15:50. The first option compares times from different zones. The third converts correctly and doesn’t look at whether it falls inside. A gap is a piece of data: someone may have used that address typed in by hand, or gone on using it after it expired, or a line may be missing from the leases."

@@ -113,7 +113,7 @@ La ráfaga empezó a las 17:12:05 UTC, las 14:12:05 locales: `10.7.1.34` ya era 
 | Si fuera la común | Un programa conocido, y la misma forma en otros equipos que lo tienen | Un antivirus instalado con ese servicio en su documentación. Las etiquetas son huellas de archivos del equipo |
 | Si fuera la preocupante | Un programa que nadie instaló, y nombres nuevos cada día. Quizás uno que sí existe, con una conexión enseguida | Un dominio que nadie reconoce, y etiquetas que no corresponden a ningún archivo |
 
-Tus causas pueden ser otras. Sirven si explican los números y si el dato que pedís daría un resultado distinto en cada caso.
+Tus causas pueden ser otras. Sirven si explican los números y si el dato que pedís daría un resultado distinto en cada caso. La prueba de Chromium, por ejemplo, no alcanza: pide tres nombres, y acá hay 36.
 
 - **`127.0.0.2`** no es para conectarse: es una respuesta con un significado acordado, como «esta huella está en mi lista». Así contesta, por ejemplo, el servicio enlazado en la lectura 3.
 - **¿No salió nada?** No vale para la larga. Si el resolver preguntó afuera, el dueño de `fichas.example` recibió los 24 nombres enteros, sean huellas o pedazos de otra cosa. En la ráfaga también salieron preguntas, hacia los servidores que contestaron que esos nombres no existen. Lo que cambia es que ahí no hay un mismo dueño que junte las partes.

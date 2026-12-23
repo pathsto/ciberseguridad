@@ -1,5 +1,5 @@
 ---
-original: c0d0c1892bb6
+original: 561f9796dab7
 ---
 # What’s missing and what’s left over (9 min)
 
@@ -28,14 +28,14 @@ Two shapes stand out in a query log. Both have boring causes and serious causes:
 
 | Shape | An ordinary cause | A worrying one |
 | --- | --- | --- |
-| **A burst of names that don’t exist**: many `NXDOMAIN` in a row | A browser testing whether the network lies to it. Chromium asks for three random names when it starts. Or a resolver that blocks names and answers that they don’t exist | A malicious program that makes up names until it hits the one its owner registered. It’s called a *domain generation algorithm* (DGA) |
-| **Long names, all different**, under a single domain | An antivirus that looks up each file’s hash: it writes the hash inside the name | A program that takes data out by writing it, piece by piece, inside the names |
+| **A burst of names that don’t exist**: many `NXDOMAIN` in a row | A resolver that blocks names and answers that they don’t exist. Or a program that uses random names to test whether the network lies to it: Chromium has that test, which asks for three, but today it’s off by default and only runs if a policy turns it on | A malicious program that makes up names until it hits the one its owner registered. It’s called a *domain generation algorithm* (DGA) |
+| **Long names, all different**, under a single domain | An antivirus that looks up each file’s hash, a short code computed from its contents: it writes the hash inside the name | A program that takes data out by writing it, piece by piece, inside the names |
 
 The shape alone doesn’t separate the two columns. Another piece of data helps: which program asked, who owns the domain, whether the other hosts do the same, whether at some point a name did exist and there was a connection.
 
 The last row changes something else. To answer for a new name, the resolver asks that domain’s server. In other words, the name has **already left** the network, even if the host never connects to anyone. That’s why “there are no flows going out” doesn’t prove that no data left.
 
-> **For reference only:** the random names, in the [Chromium source code](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/intranet_redirect_detector.cc). The hash lookup, in [Team Cymru’s service](https://hash.cymru.com/docs_dns), which answers `NXDOMAIN` if it doesn’t know the file. The generated names, in [T1568.002](https://attack.mitre.org/techniques/T1568/002/), from MITRE ATT&CK. Data inside queries, in §4.2.4 of SP 800-81r3. Paraphrase.
+> **For reference only:** the random names, in the [Chromium source code](https://chromium.googlesource.com/chromium/src/+/main/chrome/browser/intranet_redirect_detector.cc), and that the test is off by default, in [another file of the same project](https://chromium.googlesource.com/chromium/src/+/main/components/omnibox/browser/intranet_redirector_state.cc). The hash lookup, in [Team Cymru’s service](https://hash.cymru.com/docs_dns), which answers `NXDOMAIN` if it doesn’t know the file. The generated names, in [T1568.002](https://attack.mitre.org/techniques/T1568/002/), from MITRE ATT&CK. Data inside queries, in §4.2.4 of SP 800-81r3. Paraphrase.
 
 ## A log that talks about people
 

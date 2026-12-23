@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un servidor hay un programa que acepta conexiones de otros equipos. Nadie lo usa, y quien está a cargo confirma que no hace falta. ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregar en el router una regla que bloquee esas conexiones",
+        "Apagarlo y comprobar en el servidor que ya no escucha",
+        "Actualizarlo y vigilar quién se conecta"
+      ],
+      "correcta": 1,
+      "explicacion": "Apagarlo y comprobarlo. Un programa que no corre no atiende a nadie, venga de donde venga, y no hay que actualizarlo ni vigilarlo. La regla en el router es la respuesta más habitual, y deja un hueco: los equipos de la misma subred no pasan por él. Actualizar y vigilar cuesta trabajo todas las semanas para cuidar algo que nadie necesita. Las reglas quedan para lo que sí hace falta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Mirando las conexiones durante una semana, un servicio no recibió ninguna. No figura en la lista de tareas. ¿Qué sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Apagarlo: una semana sin uso muestra que sobra",
+        "Dejarlo: sin una prueba de que sobra no se toca",
+        "Preguntarle a su dueño por tareas menos frecuentes"
+      ],
+      "correcta": 2,
+      "explicacion": "Preguntarle al dueño. Una semana sin conexiones muestra que esa semana no se usó. El cierre de mes, la copia anual o el informe de una inspección no se verían. La primera opción puede cortar algo que se nota tarde. La segunda deja todo como está para siempre, porque nunca va a haber una prueba completa. Se pregunta, se anota cómo volver atrás y se apaga."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Corriste `sudo systemctl disable --now informes` y terminó sin errores. El servicio usaba el puerto 7000. ¿Qué muestra mejor que ya no escucha?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `sudo ss -ltunp`, en ese equipo, no muestra el 7000",
+        "Que desde la oficina el 7000 ya no contesta a ningún intento",
+        "Que el comando terminó sin ningún error"
+      ],
+      "correcta": 0,
+      "explicacion": "`ss` en ese equipo. Muestra directamente si algo espera en el 7000. El silencio desde la oficina también lo produce un filtro con el programa andando. Que el comando termine bien dice que se paró esa unidad; otra parte del sistema puede volver a arrancarla. Conviene mirar de nuevo después de reiniciar el equipo."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "original": "06f35ad4fd05",
+  "original": "4e5b8e7b0253",
   "titulo": "What name queries (DNS) do and do not prove",
   "objetivos": [
     "Match a DNS query with the DHCP leases and the flows to say which host asked, which address it received and whether it tried to connect afterwards.",
@@ -43,7 +43,7 @@
       "para_que": "In English. Why a browser can ask for a name without connecting."
     },
     "chromium-nombres-al-azar": {
-      "para_que": "In English, source code. An ordinary cause of names that don’t exist: three random ones, on startup or when the computer’s address changes."
+      "para_que": "In English, source code. A test a browser runs with three random names that don’t exist. Today it’s off by default: it only runs if a policy turns it on."
     },
     "cymru-huellas-dns": {
       "para_que": "In English. An ordinary cause of long names: looking up a file’s hash. Shows what it answers when it knows it and when it doesn’t."

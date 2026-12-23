@@ -1,0 +1,10 @@
+# La red de la fonoteca, hoy. Caso ficticio.
+# Cada zona es una subred. El router deja pasar de una a otra solo lo que está permitido acá.
+zona trabajo: agente, oficina, impresora, admin
+zona servidores: catalogo, archivo, copias
+zona sala: cabina
+
+permite agente -> catalogo 443
+permite oficina -> catalogo 443
+permite admin -> servidores 22
+permite cabina -> archivo 445

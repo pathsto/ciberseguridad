@@ -1,0 +1,55 @@
+{
+  "original": "33c8bf85b08e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Two programs read the same capture from a heated swimming pool. One wrote one line: 5,400 bytes out and 800 back. The other wrote three: 5,000, 800 and 400 bytes. What’s most reasonable?",
+      "opciones": [
+        "The first lost packets: it has two lines fewer",
+        "They may be the same packets, spread out differently",
+        "The second overcounted: it has two lines too many"
+      ],
+      "explicacion": "Both add up to 6,200. One explanation that fits: the second separates the directions and, besides, cut the outbound traffic into 5,000 and 400 because of a shorter silence. The other two options compare lines, which depend on how they’re built, and not the totals, which don’t. To confirm it you’d still have to compare the packets and the times."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A beehive with sensors sends a packet every 5 minutes, always with the same five pieces of data. You want a break of 20 minutes or more to show up as a new flow, and normal sending to stay in just one. Which silence do you choose?",
+      "opciones": [
+        "60 seconds",
+        "10 minutes",
+        "30 minutes"
+      ],
+      "explicacion": "10 minutes: it’s more than the normal gap, 5, and less than the break you’re looking for, 20. With 60 seconds each packet would be a flow and the break couldn’t be told apart from what’s normal. With 30 minutes, a break of 20 would be hidden inside a line. You choose the silence by looking at which gaps are normal and which have to be noticed, not by copying the value from another network."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a flow log there are 30 lines from `10.9.1.8` to 30 different ports on `10.9.2.4`, and 30 coming back, each with one 40-byte packet. The format doesn’t keep the TCP flags. What can you claim with that alone?",
+      "opciones": [
+        "That `10.9.2.4` has those 30 ports open",
+        "That the 30 services on `10.9.2.4` are down",
+        "That a packet came back for each attempt"
+      ],
+      "explicacion": "That a packet came back per attempt. A single 40-byte packet suggests rejections, and it’s a good hypothesis, but to confirm it you have to see the flags in the capture. The first option takes any reply for an acceptance. The second calls “down” something that may never have existed: a port with no service is normal."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. There’s a router that does NAT: on the way out, it replaces the address of every host inside with its own. A sensor, placed on the outside, shows 40 connections with no reply from a single address to the same service. The report says: “One host insists on a service.” What do you correct?",
+      "opciones": [
+        "The number of hosts: from there you can’t tell how many there are",
+        "The shape: 40 connections mean that 40 services are being looked for",
+        "Nothing: a single source in the flows is a single host"
+      ],
+      "explicacion": "The number of hosts. As in class 14 of Data networks, behind that address there may be one or twenty, and from the outside they look the same. The second option confuses connections with services: the destination and its port are always the same. The third forgets where the sensor is. The same lines, taken on the inside, could show 20 sources, and the shape would change."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. `10.9.1.50` is the computer that does a shipyard’s inventory. Today’s request, authorized, names 10 ports on the plans server. The flows show attempts from that host towards 40 ports, at the planned time. What do you do?",
+      "opciones": [
+        "Close the case: the host, the time and the task match the request",
+        "Find out where the 30 ports that the request doesn’t name come from",
+        "Consider the host compromised: it did more than it was allowed to"
+      ],
+      "explicacion": "Find out about the 30 extra ones. The request explains 10 ports and not the rest. Closing the case takes an explanation that’s good for one part and stretches it to the rest. Considering it compromised jumps from “it doesn’t match” to a cause: it may be an old list, a mistake by whoever configured the task or something worse. You look at which program opened those connections and with which list."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An orchid nursery is three hours behind UTC. At 9 in the morning, local time, fifteen hosts stop reaching the irrigation server. An agent summarizes the flows and writes: “At 12:00 UTC the server went down. It was caused by 10.9.1.77, which at 11:58 UTC tried 200 ports. In the hour there were 900 flows, three times yesterday’s, when they were summarized with another silence.” Say which parts are supported by flows, what comparison mistake there is, what data you’d ask for to find the cause and how you’d write the summary.",
+      "respuesta_modelo": "The time matches: 9 local is 12:00 UTC. What’s supported is that fifteen hosts tried to connect with no reply in the sensor’s sight, if there are no lines coming back, and that 10.9.1.77 tried 200 ports two minutes earlier. What isn’t supported is that the server went down, because a filter would give the same, or that that host caused it: it happened before, and nothing more. The 900 flows can’t be compared with yesterday’s because the silence is different; I’d compare packets and bytes, or summarize both days again with the same one. For the cause I’d ask for the server’s log from 11:55 to 12:05, and whose 10.9.1.77 is and which program opened those connections. Summary: “Since 12:00 UTC, fifteen hosts have been getting no reply from the irrigation server. At 11:58, 10.9.1.77 tried 200 ports. We don’t know whether they’re related.”",
+      "explicacion": "The case brings together three mistakes that sound good: giving a missing reply a cause, reading “before” as “because of that” and comparing lines built with different rules. The agent having got the time right doesn’t make the other sentences true: each one is checked separately. Your summary may be different. Check that each sentence says what was seen or admits it isn’t known, and that the data you ask for could change your conclusion."
+    }
+  }
+}
