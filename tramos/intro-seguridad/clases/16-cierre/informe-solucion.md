@@ -36,6 +36,6 @@
 
 ## Una observación que sirve aunque sea tuya
 
-*M4.* Avisa por mail que se retiró el paquete. Si alguien ya lee el mail de esa persona (1.1.2), el aviso puede no llegar a verse. *Hay que corregir:* dejar escrito ese límite al lado de M4, para no contarlo como una segunda defensa de esa hoja.
+*M4.* Avisa por correo que se retiró el paquete. Si alguien ya lee el correo de esa persona (1.1.2), el aviso puede no llegar a verse. *Hay que corregir:* dejar escrito ese límite al lado de M4, para no contarlo como una segunda defensa de esa hoja.
 
 Dice dónde, qué, por qué y qué pide. «Mejorar los controles» no dice nada de eso.

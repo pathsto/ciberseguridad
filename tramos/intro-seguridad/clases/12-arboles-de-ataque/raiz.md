@@ -11,7 +11,7 @@ Estos son los flujos que importan acá, con los códigos de siempre:
 | Flujo | De → a | Datos |
 |---|---|---|
 | F1 | E1 Clienta → P1 Toma de pedidos | Productos, nombre, teléfono, dirección |
-| F2 | P1 → E1 | Menú, link de pago, número y estado del pedido |
+| F2 | P1 → E1 | Menú, enlace de pago, número y estado del pedido |
 | F6 | P1 → D1 Pedidos | Pedido completo y resultado del pago |
 | F7 | D1 → P1 | Número y estado del pedido |
 | F8 | D1 → P2 Cocina y reparto | Pedidos pagados: número, productos, nombre, dirección |

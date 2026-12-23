@@ -5,7 +5,7 @@ original: 2e048679053a
 
 **Help allowed: documentation** in parts 1 to 3: the book’s table of contents, the Microsoft documentation and the Linux man pages. In part 4, **no help**: what you gathered in the earlier parts and what you saw in the class. Everything is free and needs no account: the book’s table of contents and the documentation are open on the web, and you don’t need Windows, because part 3 includes a listing for anyone who doesn’t have it.
 
-**Before checking**, write down what you expect: what a command shows, what number a column will have, what will happen to a process. **Afterwards**, compare and explain the difference. Close each part with something your evidence shows and something it doesn’t. What you do in part 2 goes into the server log for this track: keep it.
+**Before checking**, write down what you expect: what a command shows, what number a column will have, what will happen to a process. **Afterwards**, compare and explain the difference. Close each part with something your evidence shows and something it doesn’t. What you do in part 2 goes into the server log for this stage: keep it.
 
 Throughout the practice you’ll fill in this table. Copy it into your notebook or a file:
 

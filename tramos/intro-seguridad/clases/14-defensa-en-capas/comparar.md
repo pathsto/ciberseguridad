@@ -45,9 +45,9 @@ Para comprobar qué dato pasa por cada lugar, estos son los flujos de siempre:
 | Flujo | De → a | Datos |
 |---|---|---|
 | F1 | E1 → P1 | Productos, nombre, teléfono, dirección |
-| F2 | P1 → E1 | Menú con precios; link de pago; número y estado del pedido |
+| F2 | P1 → E1 | Menú con precios; enlace de pago; número y estado del pedido |
 | F3 | P1 → E2 | Número de pedido, importe |
-| F4 | E2 → P1 | Link de pago; número de pedido y pago aprobado o rechazado |
+| F4 | E2 → P1 | Enlace de pago; número de pedido y pago aprobado o rechazado |
 | F5 | D2 → P1 | Productos y precios |
 | F6 | P1 → D1 | Número de pedido, productos, importe, nombre, teléfono, dirección; resultado del pago |
 | F7 | D1 → P1 | Número de pedido y estado |

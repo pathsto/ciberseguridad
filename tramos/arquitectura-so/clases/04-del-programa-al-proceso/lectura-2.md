@@ -42,11 +42,11 @@ El capítulo 4 de *Operating Systems: Three Easy Pieces* trae un simulador, `pro
 - El tiempo avanza en pasos, que llama *ticks*. En cada tick la CPU ejecuta una instrucción de un proceso, o ninguna.
 - Una instrucción `cpu` usa la CPU un tick.
 - Una entrada y salida usa la CPU un tick para empezar (`io`). Después el proceso queda **bloqueado** tantos ticks como dure la entrada y salida, que se elige con `-L`. Cuando termina, pasa a **listo**, y necesita un tick más de CPU para atender el final (`io_done`).
-- Por omisión, el simulador cambia de proceso cuando el que corre termina o inicia una entrada y salida, y un proceso al que se le terminó la entrada y salida espera su turno. Con `-S SWITCH_ON_END` no cambia hasta que el que corre termina; con `-I IO_RUN_IMMEDIATE`, el que terminó su entrada y salida pasa a correr enseguida.
+- Por defecto, el simulador cambia de proceso cuando el que corre termina o inicia una entrada y salida, y un proceso al que se le terminó la entrada y salida espera su turno. Con `-S SWITCH_ON_END` no cambia hasta que el que corre termina; con `-I IO_RUN_IMMEDIATE`, el que terminó su entrada y salida pasa a correr enseguida.
 
 ## Un caso resuelto
 
-Dos procesos, con las reglas por omisión y entradas y salidas de 3 ticks (`-L 3`). El proceso 0 hace `cpu`, `cpu`, `io`, `io_done`, `cpu`. El proceso 1 hace cuatro `cpu`. Corre primero el 0. Las columnas usan las palabras del simulador: RUN es en ejecución; READY, listo; BLOCKED, bloqueado; DONE, terminado.
+Dos procesos, con las reglas por defecto y entradas y salidas de 3 ticks (`-L 3`). El proceso 0 hace `cpu`, `cpu`, `io`, `io_done`, `cpu`. El proceso 1 hace cuatro `cpu`. Corre primero el 0. Las columnas usan las palabras del simulador: RUN es en ejecución; READY, listo; BLOCKED, bloqueado; DONE, terminado.
 
 | Tick | Proceso 0 | Proceso 1 | ¿CPU ocupada? | Qué pasa |
 | --- | --- | --- | --- | --- |

@@ -12,7 +12,7 @@
 | **f** | No. Se cambió un dato guardado, sin permiso: es Tampering. Sería Repudiation si alguien negara haberlo cambiado y nada mostrara quién fue | Elegir la categoría porque hay una discusión |
 | **g** | Consta que el horario cambió y que cinco cuentas podían hacerlo. La queja es un motivo posible y la cuenta, una oportunidad. Falta saber qué cuenta escribió y cuándo, y aun así no diría quién la usaba. Se afectó la integridad | Sumar motivo y oportunidad como si fueran una prueba |
 | **h** | El cuaderno. Pasa menos seguido, pero el daño es la siembra. Una copia en otro lugar, al día, lo achica. Queda que la copia se desactualice, o que alguien lea quién tiene las llaves: la copia también se cuida | Elegir lo que pasa todas las semanas |
-| **i** | Todavía no. Que la dirección sea la correcta no muestra quién escribe: alguien pudo entrar a esa cuenta. Llamo al número que ya tenía, no al del mail, y pregunto quién autoriza el cambio en la tapicería | Confiar porque el importe coincide |
+| **i** | Todavía no. Que la dirección sea la correcta no muestra quién escribe: alguien pudo entrar a esa cuenta. Llamo al número que ya tenía, no al del correo, y pregunto quién autoriza el cambio en la tapicería | Confiar porque el importe coincide |
 | **j** | Cerrarla. La constancia dice que la tarea terminó: no necesita ningún permiso. No se vota. Se comprueba de los dos lados: esa cuenta ya no entra, y quienes siguen pueden trabajar | Achicar un permiso que no tiene tarea |
 
 ## A qué grupo pertenece cada uno

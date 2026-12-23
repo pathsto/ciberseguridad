@@ -38,10 +38,10 @@ Hablá del texto, no de quien lo escribió. No lo reescribas vos: señalá y dej
 - Leer un modelo no da permiso para probar nada (clase 4).
 - El proyecto se publica. Si el sistema existe, sacá lo que permita ubicarlo, o usá uno inventado.
 
-**Caso ficticio.** Un taller de cerámica anota las clases en una planilla. Consta: **a.** la profesora y una ayudante la abren con su cuenta; **b.** tiene nombre, mail y horario; **c.** no consta quién puede borrar filas; **d.** se copia los viernes y nadie recuperó nada desde ese backup. El modelo de amenazas recibió estas observaciones:
+**Caso ficticio.** Un taller de cerámica anota las clases en una planilla. Consta: **a.** la profesora y una ayudante la abren con su cuenta; **b.** tiene nombre, correo y horario; **c.** no consta quién puede borrar filas; **d.** se copia los viernes y nadie recuperó nada desde ese backup. El modelo de amenazas recibió estas observaciones:
 
 1. «El diagrama no se entiende bien.»
-2. «Fila 3: dice que alguien puede leer el teléfono de un alumno. La planilla no tiene teléfonos (b). Hay que corregir: cambiarla por el mail o sacarla.»
+2. «Fila 3: dice que alguien puede leer el teléfono de un alumno. La planilla no tiene teléfonos (b). Hay que corregir: cambiarla por el correo o sacarla.»
 3. «Hay que corregir: yo usaría otro programa para la planilla.»
 4. «¿Me pasás una captura de la planilla llena, así veo qué muestra?»
 5. Una revisión pide sacar la fila «la planilla se pierde», porque hay backup. La otra pide dejarla.

@@ -9,7 +9,7 @@
     "Diagnose why removing a file didn’t free space, with the evidence from `df`, `du` and `/proc/<PID>/fd`, and say what that evidence doesn’t prove."
   ],
   "saber_antes": [
-    "Read a `strace` line, recognize a file descriptor and tell `ENOENT` apart from other errors, as in class 7 of this track.",
+    "Read a `strace` line, recognize a file descriptor and tell `ENOENT` apart from other errors, as in class 7 of this stage.",
     "Look at a process’s open files in `/proc/<PID>/fd`, as in class 6, and work in the terminal of the Debian virtual machine from class 3."
   ],
   "entender": [

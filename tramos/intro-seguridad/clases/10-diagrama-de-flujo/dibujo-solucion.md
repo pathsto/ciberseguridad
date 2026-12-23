@@ -25,9 +25,9 @@
 | Flujo | De → a | Datos | Por dónde viaja | Constancia |
 |---|---|---|---|---|
 | F1 | E1 → P1 | Productos elegidos, nombre, teléfono, dirección | Internet, TLS | C1, C10 |
-| F2 | P1 → E1 | Menú con precios; link de pago; número y estado del pedido | Internet, TLS | C1, C3, C4, C10 |
+| F2 | P1 → E1 | Menú con precios; enlace de pago; número y estado del pedido | Internet, TLS | C1, C3, C4, C10 |
 | F3 | P1 → E2 | Número de pedido, importe | Internet, TLS | C3, C10 |
-| F4 | E2 → P1 | Link de pago; número de pedido y pago aprobado o rechazado | Internet, TLS | C3, C10 |
+| F4 | E2 → P1 | Enlace de pago; número de pedido y pago aprobado o rechazado | Internet, TLS | C3, C10 |
 | F5 | D2 → P1 | Productos y precios | Dentro del servidor | C2, C9 |
 | F6 | P1 → D1 | Pedido completo: número, productos, importe, nombre, teléfono, dirección; resultado del pago | Dentro del servidor | C2, C3, C9 |
 | F7 | D1 → P1 | Número y estado del pedido | Dentro del servidor | C4, C9 |
