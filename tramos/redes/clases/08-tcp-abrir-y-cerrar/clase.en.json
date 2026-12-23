@@ -1,5 +1,5 @@
 {
-  "original": "fd7f4b3b904f",
+  "original": "4429a0949afa",
   "titulo": "TCP: opening and closing a connection",
   "objetivos": [
     "Follow a connection’s sequence numbers by hand, from the opening to the close, counting the SYN and the FIN.",
@@ -53,6 +53,9 @@
     "kernel-tcp-constantes": {
       "para_que": "In English. C code: the value of `TCP_TIMEWAIT_LEN`, the 60 seconds in part 4."
     },
+    "kernel-tcp-bind": {
+      "para_que": "In English. C code: when a `TIME-WAIT` prevents a port from being used again, the test in step 5 of part 4."
+    },
     "sockets-es": {
       "para_que": "In Spanish. “Usando un socket”, for what receiving zero bytes means. The English edition is the next entry."
     },
@@ -99,7 +102,7 @@
       "titulo": "Who’s waiting for whom (6 min)"
     },
     "practica": {
-      "titulo": "Opening, closing and being left waiting (190 min)"
+      "titulo": "Opening, closing and being left waiting (195 min)"
     },
     "error": {
       "titulo": "The guide for the next shift (18 min)",

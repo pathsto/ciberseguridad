@@ -1,5 +1,5 @@
 ---
-original: d3cee348f2a5
+original: 66d2cb8c1c0a
 ---
 # Solution: opening, closing and being left waiting
 
@@ -107,6 +107,8 @@ The studio closed:
 
 The studio is waiting for the library’s FIN. The library is waiting for its program. The studio’s line no longer has a program: it closed it, and the kernel is the one dealing with it.
 
+**The 1 in `Recv-Q`** isn’t a byte of data: it’s the FIN’s number. It arrived and it’s been acknowledged, but the program doesn’t know yet. The `recv` that returns zero bytes takes it off.
+
 `recv` returned zero bytes: the studio isn’t going to send any more.
 
 @@fonoteca 3@@
@@ -131,15 +133,25 @@ Now the `TIME-WAIT` has **20008** as its local port. That’s why the same `fono
 
 @@fonoteca 4, otra vez@@
 
-What changed isn’t the program or how long you waited: it’s **who closed first**. With `SO_REUSEADDR`, `bind` shows no error.
+What changed isn’t the program or how long you waited: it’s **who closed first**.
 
-**The seconds.** In this test, without `SO_REUSEADDR`, `bind` worked again after @@SEG@@ seconds. Linux uses 60, a fixed value in its code. The RFC asks for twice the time a segment can survive in the network, and takes that as two minutes: it would be four. The book talks about 120 seconds. None of them is “wrong”: they’re different choices of how long to wait, and the one that counts for your machine is the one you saw.
+**Adding `SO_REUSEADDR` at that point isn’t enough.** `fonoteca 6` gives the same error, because the `TIME-WAIT` was left by a socket that hadn’t asked for it:
+
+@@fonoteca 6, enseguida@@
+
+When that `TIME-WAIT` goes away, `fonoteca 6` works. With a server that already has the option the test is repeated, and the library ends up in `TIME-WAIT` again:
+
+@@mirar: otra vez primero la fonoteca, con la opción@@
+
+Now `fonoteca 6` shows no error, with the `TIME-WAIT` still there. The same side closed first, on the same port: the only difference is that **the earlier socket had asked for the option too**. That’s why a server should always ask for it, and not only once it fails.
+
+**The seconds.** In this test, `fonoteca 6` started working @@SEG@@ seconds after the close. Linux uses 60, a fixed value in its code. The RFC asks for twice the time a segment can survive in the network, and takes that as two minutes: it would be four. The book talks about 120 seconds. None of them is “wrong”: they’re different choices of how long to wait, and the one that counts for your machine is the one you saw.
 
 ## 5. A `CLOSE-WAIT` that won’t go away
 
 @@mirar: servidor_1, tres clientes@@
 
-Three pairs. The clients closed: their ends are in `FIN-WAIT-2`. The server’s, in `CLOSE-WAIT`, with the name and PID of `servidor_1.py`. It’s the one that has to close.
+Three pairs. The clients closed: their ends are in `FIN-WAIT-2`. The server’s, in `CLOSE-WAIT`, with the PID of `servidor_1.py`; the 1 in `Recv-Q` is the FIN again. It’s the one that has to close.
 
 After a minute:
 
@@ -188,7 +200,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as escucha:
 
 `with conexion:` closes it on leaving the block, whether or not it ended well. `conexion.close()` in a `finally` is also valid, and so is waiting for an empty `recv` and closing afterwards.
 
-With the same three clients, `mirar` shows the `LISTEN` and no `CLOSE-WAIT`. There are also connections in `TIME-WAIT`, on the side of whoever closed first. With this fix there’s a race: the server closes as soon as it answers and the client, as soon as it reads. They may end up on one side, on the other or spread out, and all of those are correct. The checker says (`bien` is “fine”):
+With the same three clients, `mirar 20010` shows the `LISTEN` and no `CLOSE-WAIT`. There are also connections in `TIME-WAIT`, on the side of whoever closed first. With this fix there’s a race: the server closes as soon as it answers and the client, as soon as it reads. They may end up on one side, on the other or spread out, and all of those are correct. The checker says (`bien` is “fine”):
 
 @@check.sh servidor@@
 

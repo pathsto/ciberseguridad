@@ -1,5 +1,5 @@
 ---
-original: b6a4f49965a9
+original: 624a2a0a5d1a
 ---
 # The guide for the next shift on call
 
@@ -16,7 +16,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 5. When `recv` returns zero bytes, the other side has finished sending. The connection goes on taking up a slot until this program closes too.
 > 6. If connections in `CLOSE-WAIT` pile up at the library, the studio is leaving without closing them.
 > 7. `CLOSE-WAIT` connections clear by themselves after a minute, just like `TIME-WAIT` ones.
-> 8. If the library closed first and is restarted right away, `bind` can fail. With `SO_REUSEADDR` before `bind`, that `TIME-WAIT` no longer prevents it.
+> 8. If the library closed first and is restarted right away, `bind` can fail. If its program always asks for `SO_REUSEADDR` before `bind`, that `TIME-WAIT` doesn’t prevent it.
 > 9. If `ss` at the library shows only `LISTEN` while the studio waits, the SYN may still be arriving: a capture tells.
 
 Whoever reads the guide will use it to decide which host to check: whatever you don’t correct, they’ll believe.

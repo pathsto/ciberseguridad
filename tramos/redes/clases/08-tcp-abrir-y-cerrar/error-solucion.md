@@ -18,5 +18,5 @@ La 6 y la 7 hablan del mismo estado y están mal las dos. Que una afirmación co
 - **3** se parece a la 2 y tiene lo que a la otra le falta: algo volvió. Sin filtros, el RST salió de la fonoteca e hizo todo el camino.
 - **4** es correcta: 2000 + 1 del SYN + 40 = 2041, el próximo byte que se espera.
 - **5** es correcta: es lo que le toca hacer a quien está en `CLOSE-WAIT`. Es lo que la 6 le pide, mal, al estudio.
-- **8** es correcta, y el `TIME-WAIT` queda del lado de la fonoteca porque cerró primero.
+- **8** es correcta, y el `TIME-WAIT` queda del lado de la fonoteca porque cerró primero. El «siempre» importa: en Linux la opción la tienen que haber pedido el programa de antes y el de ahora.
 - **9** es correcta y contradice a la 2: si la fonoteca no tiene ruta para contestar, Linux descarta el intento y `ss` no lo muestra.

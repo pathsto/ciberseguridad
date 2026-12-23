@@ -309,6 +309,17 @@
       "revisado": null
     },
     {
+      "id": "kernel-tcp-bind",
+      "titulo": "Linux 6.12: net/ipv4/inet_connection_sock.c",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/inet_connection_sock.c",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: inet_bind_conflict. Es código en C: muestra que SO_REUSEADDR deja volver a usar un puerto en TIME-WAIT solo si también la había pedido el socket que dejó esa conexión. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "reuseaddr-python-es",
       "titulo": "socket: ejemplos, y SO_REUSEADDR",
       "autor": "Documentación de Python",

@@ -148,9 +148,10 @@ def bloques(archivo):
 
 def normal(salida):
     """Sin puertos ni PID elegidos por el sistema, sin alineación y sin orden de renglones."""
+    salida = salida.replace("PortProcess", "Port Process")
     salida = re.sub(r"pid=(\d+|PID)", "pid=PID", salida)
     salida = re.sub(r"timewait,\d+sec", "timewait,SEGUNDOSsec", salida)
-    salida = re.sub(r"\b(?!2000[89]\b)[1-6]\d{4}\b", "PUERTO", salida)
+    salida = re.sub(r"\b(?!200(?:08|09|10)\b)[1-6]\d{4}\b", "PUERTO", salida)
     return sorted(" ".join(linea.split()) for linea in salida.splitlines() if linea.strip())
 
 
@@ -211,47 +212,57 @@ def observar():
     subprocess.run(["uname", "-srm"])
     subprocess.run(["ss", "-V"])
 
-    fonoteca, estudio = Consola(), Consola()
-    assert fonoteca.escribir(es["fonoteca 1"]).strip() == ""
-    mirar("la fonoteca escucha")
-    mostrar("estudio 1", estudio.escribir(es["estudio 1"]))
-    mirar("nadie llamó a accept")
-    mostrar("fonoteca 2", fonoteca.escribir(es["fonoteca 2"]))
-    mostrar("s.recv(100)", estudio.escribir("s.recv(100)\n"))
-    mirar("atendida")
-    vacio = mirar("20009, antes", "20009")
-    empezo = time.monotonic()
-    mostrar("estudio 2", estudio.escribir(es["estudio 2"]))
-    print(f"(tardó {time.monotonic() - empezo - 0.2:.3f} s)")
-    assert mirar("20009, después", "20009") == vacio
+    def consolas():
+        fonoteca, estudio = Consola(), Consola()
+        assert fonoteca.escribir(es["fonoteca 1"]).strip() == ""
+        mirar("la fonoteca escucha")
+        mostrar("estudio 1", estudio.escribir(es["estudio 1"]))
+        mirar("nadie llamó a accept")
+        mostrar("fonoteca 2", fonoteca.escribir(es["fonoteca 2"]))
+        mostrar("s.recv(100)", estudio.escribir("s.recv(100)\n"))
+        mirar("atendida")
+        vacio = mirar("20009, antes", "20009")
+        empezo = time.monotonic()
+        mostrar("estudio 2", estudio.escribir(es["estudio 2"]))
+        print(f"(tardó {time.monotonic() - empezo - 0.2:.3f} s)")
+        assert mirar("20009, después", "20009") == vacio
 
-    estudio.escribir("s.close()\n")
-    mirar("cerró el estudio")
-    mostrar("fonoteca 3", fonoteca.escribir(es["fonoteca 3"]))
-    mirar("cerraron los dos, primero el estudio")
-    mostrar("reloj", bash(f"ss -tano 'sport = :{PUERTO} or dport = :{PUERTO}'"))
-    assert fonoteca.escribir(es["fonoteca 4"]).strip() == "", "el TIME-WAIT del estudio no tenía que molestar"
-    assert estudio.escribir(es["estudio 3"]).strip() == ""
-    mostrar("fonoteca 5", fonoteca.escribir(es["fonoteca 5"]))
-    mostrar("estudio 4", estudio.escribir(es["estudio 4"]))
-    cierre = time.monotonic()
-    mirar("cerraron los dos, primero la fonoteca")
-    mostrar("fonoteca 4, otra vez", fonoteca.escribir(es["fonoteca 4"].split("escucha.listen")[0]))
-    assert fonoteca.escribir(es["fonoteca 6"]).strip() == "", "con SO_REUSEADDR tenía que andar"
-    # SO_REUSEADDR no deja que dos sockets escuchen a la vez en el mismo puerto.
-    dos = fonoteca.escribir("".join(
-        f"{x} = socket.socket()\n{x}.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\n"
-        f"{x}.bind(('127.0.0.1', {PUERTO}))\n{x}.listen()\n" for x in "ab") + "a.close(); b.close()\n")
-    assert "Address already in use" in dos, dos
-    # Sin SO_REUSEADDR hay que esperar: se mide cuánto.
-    while "Error" in fonoteca.escribir(f"c = socket.socket()\nc.bind(('127.0.0.1', {PUERTO}))\n"):
-        assert time.monotonic() - cierre < 120
-        time.sleep(1)
-    print(f"\nTIME-WAIT dejó de molestar a los {time.monotonic() - cierre:.0f} s")
-    assert 55 < time.monotonic() - cierre < 70
-    fonoteca.escribir("c.close()\n")
-    fonoteca.cerrar()
-    estudio.cerrar()
+        estudio.escribir("s.close()\n")
+        mirar("cerró el estudio")
+        mostrar("fonoteca 3", fonoteca.escribir(es["fonoteca 3"]))
+        mirar("cerraron los dos, primero el estudio")
+        mostrar("reloj", bash(f"ss -tano 'sport = :{PUERTO} or dport = :{PUERTO}'"))
+        assert fonoteca.escribir(es["fonoteca 4"]).strip() == "", "el TIME-WAIT del estudio no tenía que molestar"
+        assert estudio.escribir(es["estudio 3"]).strip() == ""
+        mostrar("fonoteca 5", fonoteca.escribir(es["fonoteca 5"]))
+        mostrar("estudio 4", estudio.escribir(es["estudio 4"]))
+        cierre = time.monotonic()
+        mirar("cerraron los dos, primero la fonoteca")
+        mostrar("fonoteca 4, otra vez", fonoteca.escribir(es["fonoteca 4"].split("escucha.listen")[0]))
+        # Linux pide SO_REUSEADDR en los dos sockets: el que dejó el TIME-WAIT y el nuevo.
+        con_opcion = es["fonoteca 6"].split("escucha.listen")[0]
+        error = mostrar("fonoteca 6, enseguida", fonoteca.escribir(con_opcion))
+        while "Error" in error:
+            assert time.monotonic() - cierre < 120
+            time.sleep(1)
+            error = fonoteca.escribir(con_opcion)
+        segundos = time.monotonic() - cierre
+        print(f"\nEl bind volvió a andar a los {segundos:.0f} s")
+        assert 55 < segundos < 70
+        assert fonoteca.escribir(es["fonoteca 6"]).strip() == ""
+        assert estudio.escribir(es["estudio 3"]).strip() == ""
+        fonoteca.escribir(es["fonoteca 5"])
+        estudio.escribir(es["estudio 4"])
+        mirar("otra vez primero la fonoteca, con la opción")
+        assert fonoteca.escribir(es["fonoteca 6"]).strip() == "", "con la opción en los dos tenía que andar"
+        fonoteca.escribir("escucha.close()\n")
+        # SO_REUSEADDR no deja que dos sockets escuchen a la vez en el mismo puerto.
+        dos = fonoteca.escribir("".join(
+            f"{x} = socket.socket()\n{x}.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)\n"
+            f"{x}.bind(('127.0.0.1', {PUERTO}))\n{x}.listen()\n" for x in "ab") + "a.close(); b.close()\n")
+        assert "Address already in use" in dos, dos
+        fonoteca.cerrar()
+        estudio.cerrar()
 
     with tempfile.TemporaryDirectory() as tmp:
         dir_ = Path(tmp)
@@ -260,33 +271,29 @@ def observar():
         for nombre, cuerpo in programas.items():
             (dir_ / nombre).write_text(cuerpo, "utf-8")
 
-        def atender(servidor, titulo, esperar):
-            p = subprocess.Popen([sys.executable, "-u", servidor, PUERTO], cwd=dir_, text=True,
+        def atender(servidor, titulo, esperar, puerto):
+            p = subprocess.Popen([sys.executable, "-u", servidor, puerto], cwd=dir_, text=True,
                                  stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
             escrito = p.stdout.readline()
             for _ in range(3):
-                r = subprocess.run([sys.executable, "cliente_1.py", PUERTO], cwd=dir_, text=True, capture_output=True, timeout=20)
+                r = subprocess.run([sys.executable, "cliente_1.py", puerto], cwd=dir_, text=True, capture_output=True, timeout=20)
                 assert r.stdout == "disponible\n", r
             time.sleep(0.3)
             if esperar:
-                mirar(f"{titulo}, tres clientes")
+                mirar(f"{titulo}, tres clientes", puerto)
                 time.sleep(65)
-                mirar(f"{titulo}, después de un minuto")
+                mirar(f"{titulo}, después de un minuto", puerto)
             else:  # quién cierra primero es una carrera: no se publica la salida
-                ahora = bash("mirar")
+                ahora = bash(f"mirar {puerto}")
                 print(f"\n--- {titulo}, tres clientes\n{ahora}", end="")
                 assert "CLOSE-WAIT" not in ahora and "TIME-WAIT" in ahora and "LISTEN" in ahora, ahora
             p.send_signal(signal.SIGINT)
             escrito += p.communicate(timeout=10)[0]
             time.sleep(0.3)
             if esperar:
-                assert "CLOSE-WAIT" not in bash("mirar"), bash("mirar")
-                print("\ndespués de Ctrl+C:\n" + bash("mirar"), end="")
+                assert "CLOSE-WAIT" not in bash(f"mirar {puerto}"), bash(f"mirar {puerto}")
+                print("\ndespués de Ctrl+C:\n" + bash(f"mirar {puerto}"), end="")
             return escrito
-
-        mostrar("servidor_1.py", atender("servidor_1.py", "servidor_1", True))
-        time.sleep(62)  # que no queden restos del anterior
-        atender("servidor_2.py", "servidor_2", False)
 
         def check(cuerpo):
             with tempfile.TemporaryDirectory() as otra:
@@ -321,8 +328,15 @@ def observar():
             "espera a que el cliente cierre": cambiar(malo, (enviar, enviar + "                    conexion.recv(100)\n"),
                                                       (aviso, aviso + "            conexion.close()\n")),
         }
+        # Las esperas largas van a la vez, cada una en su puerto.
         with ThreadPoolExecutor(12) as a_la_vez:
+            a_mano = a_la_vez.submit(consolas)
+            primero = a_la_vez.submit(atender, "servidor_1.py", "servidor_1", True, "20010")
+            segundo = a_la_vez.submit(atender, "servidor_2.py", "servidor_2", False, "20011")
             corridas = {n: a_la_vez.submit(check, c) for n, c in (rechazadas | aceptadas).items()}
+        mostrar("servidor_1.py", primero.result())
+        segundo.result()
+        a_mano.result()
         for nombre, corrida in corridas.items():
             codigo, salida = corrida.result()
             print(f"check.sh servidor, {nombre}: sale con {codigo}", flush=True)

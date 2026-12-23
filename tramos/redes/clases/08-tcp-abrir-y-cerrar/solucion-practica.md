@@ -102,6 +102,8 @@ Cerró el estudio:
 
 El estudio espera el FIN de la fonoteca. La fonoteca espera a su programa. El renglón del estudio ya no tiene programa: lo cerró, y el que se ocupa es el kernel.
 
+**El 1 de `Recv-Q`** no es un byte de datos: es el número del FIN. Llegó y está confirmado, pero el programa todavía no se enteró. El `recv` que devuelve cero bytes lo descuenta.
+
 `recv` devolvió cero bytes: el estudio no va a mandar más.
 
 @@fonoteca 3@@
@@ -126,15 +128,25 @@ Ahora el `TIME-WAIT` tiene el **20008** como puerto local. Por eso el mismo `fon
 
 @@fonoteca 4, otra vez@@
 
-Lo que cambió no es el programa ni el tiempo que esperaste: es **quién cerró primero**. Con `SO_REUSEADDR`, el `bind` no muestra ningún error.
+Lo que cambió no es el programa ni el tiempo que esperaste: es **quién cerró primero**.
 
-**Los segundos.** En esta prueba, sin `SO_REUSEADDR`, el `bind` volvió a andar a los @@SEG@@ segundos. Linux usa 60, un valor fijo de su código. El RFC pide el doble del tiempo que un segmento puede sobrevivir en la red, y lo toma como dos minutos: serían cuatro. El libro habla de 120 segundos. Ninguno está «mal»: son elecciones distintas de cuánto esperar, y la que cuenta para tu máquina es la que viste.
+**Agregar `SO_REUSEADDR` ahí no alcanza.** `fonoteca 6` da el mismo error, porque el `TIME-WAIT` lo dejó un socket que no la había pedido:
+
+@@fonoteca 6, enseguida@@
+
+Cuando ese `TIME-WAIT` se va, `fonoteca 6` anda. Con el servidor que ya tiene la opción se repite la prueba, y la fonoteca vuelve a quedar en `TIME-WAIT`:
+
+@@mirar: otra vez primero la fonoteca, con la opción@@
+
+Ahora `fonoteca 6` no muestra ningún error, con el `TIME-WAIT` todavía ahí. Cerró primero la misma, en el mismo puerto: lo único distinto es que **el socket de antes también había pedido la opción**. Por eso conviene que un servidor la pida siempre, y no recién cuando falla.
+
+**Los segundos.** En esta prueba, `fonoteca 6` empezó a andar a los @@SEG@@ segundos del cierre. Linux usa 60, un valor fijo de su código. El RFC pide el doble del tiempo que un segmento puede sobrevivir en la red, y lo toma como dos minutos: serían cuatro. El libro habla de 120 segundos. Ninguno está «mal»: son elecciones distintas de cuánto esperar, y la que cuenta para tu máquina es la que viste.
 
 ## 5. Un `CLOSE-WAIT` que no se va
 
 @@mirar: servidor_1, tres clientes@@
 
-Tres pares. Los clientes cerraron: sus extremos están en `FIN-WAIT-2`. Los del servidor, en `CLOSE-WAIT`, con el nombre y el PID de `servidor_1.py`. Es él quien tiene que cerrar.
+Tres pares. Los clientes cerraron: sus extremos están en `FIN-WAIT-2`. Los del servidor, en `CLOSE-WAIT`, con el PID de `servidor_1.py`; el 1 de `Recv-Q` es otra vez el FIN. Es él quien tiene que cerrar.
 
 Después de un minuto:
 
@@ -183,7 +195,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as escucha:
 
 `with conexion:` la cierra al salir del bloque, haya salido bien o no. También vale `conexion.close()` en un `finally`, o esperar un `recv` vacío y cerrar después.
 
-Con los mismos tres clientes, `mirar` muestra el `LISTEN` y ningún `CLOSE-WAIT`. También hay conexiones en `TIME-WAIT`, del lado de quien cerró primero. Con este arreglo hay una carrera: el servidor cierra apenas contesta y el cliente, apenas lee. Pueden quedar de un lado, del otro o repartidas, y todas son correctas. El verificador dice:
+Con los mismos tres clientes, `mirar 20010` muestra el `LISTEN` y ningún `CLOSE-WAIT`. También hay conexiones en `TIME-WAIT`, del lado de quien cerró primero. Con este arreglo hay una carrera: el servidor cierra apenas contesta y el cliente, apenas lee. Pueden quedar de un lado, del otro o repartidas, y todas son correctas. El verificador dice:
 
 @@check.sh servidor@@
 

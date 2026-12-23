@@ -22,7 +22,7 @@
         "Los clientes no cerraron, y el kernel les guarda el puerto hasta que lo hagan"
       ],
       "correcta": 0,
-      "explicacion": "Es el `TIME-WAIT` del propio servidor. Cerró primero, así que la espera quedó de su lado y con su puerto. `ss -tlnp` no lo muestra porque `-l` elige solo los que escuchan: con `ss -tan` se ve. Se pasa en un minuto, y se evita con `SO_REUSEADDR` antes de `bind`. Si otro programa escuchara ahí, `-l` lo mostraría. La tercera opción invierte los papeles: un `TIME-WAIT` no espera a los clientes, espera que pase el tiempo."
+      "explicacion": "Es el `TIME-WAIT` del propio servidor. Cerró primero, así que la espera quedó de su lado y con su puerto. `ss -tlnp` no lo muestra porque `-l` elige solo los que escuchan: con `ss -tan` se ve. Se pasa en un minuto, y se evita si el servidor pide siempre `SO_REUSEADDR` antes de `bind`. Si otro programa escuchara ahí, `-l` lo mostraría. La tercera opción invierte los papeles: un `TIME-WAIT` no espera a los clientes, espera que pase el tiempo."
     },
     {
       "id": "c3-3",

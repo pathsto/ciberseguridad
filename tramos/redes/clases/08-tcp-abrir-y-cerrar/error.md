@@ -13,7 +13,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 5. Cuando `recv` devuelve cero bytes, el otro lado terminó de mandar. La conexión sigue ocupando un lugar hasta que este programa también cierre.
 > 6. Si en la fonoteca se juntan conexiones en `CLOSE-WAIT`, el estudio se está yendo sin cerrarlas.
 > 7. Las `CLOSE-WAIT` se borran solas al minuto, igual que las `TIME-WAIT`.
-> 8. Si la fonoteca cerró primero y se la reinicia enseguida, `bind` puede fallar. Con `SO_REUSEADDR` antes de `bind`, ese `TIME-WAIT` ya no lo impide.
+> 8. Si la fonoteca cerró primero y se la reinicia enseguida, `bind` puede fallar. Si su programa pide siempre `SO_REUSEADDR` antes de `bind`, ese `TIME-WAIT` no lo impide.
 > 9. Si en la fonoteca `ss` muestra solo `LISTEN` mientras el estudio espera, el SYN todavía puede estar llegando: lo dice una captura.
 
 Quien lea la guía va a decidir con ella qué equipo revisar: lo que no corrijas, lo va a creer.

@@ -28,7 +28,7 @@
     "redes/04",
     "redes/07"
   ],
-  "minutos": 315,
+  "minutos": 320,
   "bibliografia": [
     {
       "ref": "sa-tcp",
@@ -79,6 +79,11 @@
       "ref": "kernel-tcp-constantes",
       "grupo": "base",
       "para_que": "En inglés. Código en C: el valor de `TCP_TIMEWAIT_LEN`, los 60 segundos de la parte 4."
+    },
+    {
+      "ref": "kernel-tcp-bind",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C: cuándo un `TIME-WAIT` impide volver a usar el puerto, la prueba del paso 5 de la parte 4."
     },
     {
       "ref": "sockets-es",
@@ -177,7 +182,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/08-tcp-abrir-y-cerrar",
       "verifica": "labs/08-tcp-abrir-y-cerrar/check.sh",
-      "titulo": "Abrir, cerrar y quedarse esperando (190 min)"
+      "titulo": "Abrir, cerrar y quedarse esperando (195 min)"
     },
     {
       "id": "error",

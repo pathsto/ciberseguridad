@@ -1,5 +1,5 @@
 ---
-original: fb5c76d67aa8
+original: 3d978a876bf8
 ---
 # Solution: the guide for the next shift on call
 
@@ -21,5 +21,5 @@ The wrong ones are **2**, **6** and **7**.
 - **3** looks like 2 and has what the other lacks: something came back. With no filters, the RST left the library and made the whole journey.
 - **4** is correct: 2000 + 1 for the SYN + 40 = 2041, the next byte expected.
 - **5** is correct: it’s what whoever is in `CLOSE-WAIT` has to do. It’s what 6 wrongly asks of the studio.
-- **8** is correct, and the `TIME-WAIT` stays on the library’s side because it closed first.
+- **8** is correct, and the `TIME-WAIT` stays on the library’s side because it closed first. The “always” matters: on Linux, both the earlier program and the one starting now have to have asked for the option.
 - **9** is correct and contradicts 2: if the library has no route to answer, Linux discards the attempt and `ss` doesn’t show it.

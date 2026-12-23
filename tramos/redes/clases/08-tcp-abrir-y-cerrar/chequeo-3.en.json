@@ -1,5 +1,5 @@
 {
-  "original": "14ec7efda1e8",
+  "original": "8371f9314c31",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A pharmacy’s server has 500 connections in `CLOSE-WAIT` and every hour there are more. Where’s the fault?",
@@ -17,7 +17,7 @@
         "Another program took the port in that second and `ss` hasn’t got round to showing it yet",
         "The clients didn’t close, and the kernel keeps the port for them until they do"
       ],
-      "explicacion": "It’s the server’s own `TIME-WAIT`. It closed first, so the wait stayed on its side and with its port. `ss -tlnp` doesn’t show it because `-l` picks only those listening: with `ss -tan` you see it. It goes away in a minute, and it’s avoided with `SO_REUSEADDR` before `bind`. If another program were listening there, `-l` would show it. The third option swaps the roles: a `TIME-WAIT` doesn’t wait for the clients, it waits for time to pass."
+      "explicacion": "It’s the server’s own `TIME-WAIT`. It closed first, so the wait stayed on its side and with its port. `ss -tlnp` doesn’t show it because `-l` picks only those listening: with `ss -tan` you see it. It goes away in a minute, and it’s avoided if the server always asks for `SO_REUSEADDR` before `bind`. If another program were listening there, `-l` would show it. The third option swaps the roles: a `TIME-WAIT` doesn’t wait for the clients, it waits for time to pass."
     },
     "c3-3": {
       "enunciado": "Fictional case. A program calls `recv` and receives zero bytes. What should it do?",

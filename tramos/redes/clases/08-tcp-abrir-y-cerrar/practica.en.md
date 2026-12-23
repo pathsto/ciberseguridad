@@ -1,5 +1,5 @@
 ---
-original: bff67815f5cc
+original: 07b20d52c0bb
 ---
 # Opening, closing and being left waiting
 
@@ -7,7 +7,7 @@ original: bff67815f5cc
 
 **Before checking,** write down what you expect to see. **Afterwards,** compare and explain the difference. Close each part with something your evidence shows and something it doesn’t.
 
-It’s 190 minutes in seven parts. You can stop at the end of any of them and go on another day with what you kept under “To pick up again”.
+It’s 195 minutes in seven parts. You can stop at the end of any of them and go on another day with what you kept under “To pick up again”.
 
 **What you need.** A Linux terminal, like the one in your virtual machine from the Architecture stage, Python 3.10 or later, `ss` and the lab folder. Everything goes through `127.0.0.1`, without `sudo`. Make a folder for your programs, for example `~/redes08`, and clone the path if you don’t have it:
 
@@ -119,9 +119,9 @@ mirar
 
 **To pick up again:** keep the outputs of `mirar`. Part 4 goes on with these same consoles: if you stop here, close them with `exit()` and, when you come back, repeat `fonoteca 1`, `estudio 1`, `fonoteca 2` and `s.recv(100)`.
 
-## 4. Closing, first one and then the other (30 min)
+## 4. Closing, first one and then the other (35 min)
 
-1. **Prediction.** The studio closes and the library hasn’t yet. Which state is each end in? Write it down, and only then type `s.close()` at the studio and run `mirar`.
+1. **Prediction.** The studio closes and the library hasn’t yet. Which state is each end in? Write it down, and only then type `s.close()` at the studio and run `mirar`. Look at the library’s `Recv-Q` too: the studio sent no new byte of data. What does that number count?
 2. At the library, within the minute:
 
    ```python
@@ -172,7 +172,7 @@ mirar
    ```
 
    **Predict** whose the `TIME-WAIT` will be and run `mirar`.
-5. Repeat `fonoteca 4`. It says something different from before: explain why, with both outputs of `mirar` in view. Then do the `bind` like this:
+5. **Restarting again.** Repeat `fonoteca 4`; if `bind` fails, don’t type the two lines that follow. It says something different from before: explain why, with both outputs of `mirar` in view. **Predict** whether adding `SO_REUSEADDR` now is enough, and try it straight away:
 
    ```python
    # fonoteca 6
@@ -180,12 +180,16 @@ mirar
    escucha = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
    escucha.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
    escucha.bind(("127.0.0.1", 20008))
-   escucha.close()
+   escucha.listen()
+   escucha.settimeout(60)
    ```
 
-6. Compare the seconds you saw with the book’s 120. Is either of them wrong?
+   That doesn’t work either. On Linux, both the socket that left the `TIME-WAIT` and the new one have to have asked for the option. Repeat `mirar` until that `TIME-WAIT` goes away, less than a minute, and type `fonoteca 6` again: this time there’s no error.
+6. **The same test, with the option from the start.** Repeat `estudio 3`, `fonoteca 5` and `estudio 4`, and run `mirar`: the `TIME-WAIT` is the library’s again. Predict, and repeat `fonoteca 6` straight away. What was the only thing that changed between this test and the one in step 5?
 
-**To pick up again:** keep the outputs and your explanation from step 5. Close both consoles with `exit()`.
+7. Compare the seconds you saw with the book’s 120. Is either of them wrong?
+
+**To pick up again:** keep the outputs and your explanations from steps 5 and 6. Close both consoles with `exit()`.
 
 ## 5. A `CLOSE-WAIT` that won’t go away (25 min)
 
@@ -237,7 +241,7 @@ with socket.create_connection(("127.0.0.1", puerto), timeout=5) as s:
     print(s.recv(100).decode())
 ```
 
-1. Open the server in terminal 1, `python3 servidor_1.py 20008`, and run the client **three times** in terminal 2. All three get their answer. **Predict** how many rows `mirar` will show, and in which states, and check it.
+1. Open the server in terminal 1, `python3 servidor_1.py 20010`, and run the client **three times** in terminal 2. The client takes the same port: `python3 cliente_1.py 20010`. All three get their answer. **Predict** how many rows `mirar 20010` will show, and in which states, and check it.
 2. Which end closed? Which program has to do something?
 3. Wait a little over a minute and look again. What went away and what stayed? What would happen after a year?
 4. Close the server with Ctrl+C and look once more. Someone suggests restarting it every night. What does that fix and what doesn’t it?

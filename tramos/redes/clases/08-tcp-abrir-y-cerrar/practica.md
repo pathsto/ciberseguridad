@@ -4,7 +4,7 @@
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
-Son 190 minutos en siete partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Son 195 minutos en siete partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
 
 **Qué necesitás.** Una terminal de Linux, como la de tu máquina virtual de Arquitectura, Python 3.10 o posterior, `ss` y la carpeta del laboratorio. Todo pasa por `127.0.0.1`, sin `sudo`. Hacé una carpeta para tus programas, por ejemplo `~/redes08`, y cloná el camino si no lo tenés:
 
@@ -114,9 +114,9 @@ mirar
 
 **Para retomar:** guardá las salidas de `mirar`. La parte 4 sigue con estas mismas consolas: si cortás acá, cerralas con `exit()` y, al volver, repetí `fonoteca 1`, `estudio 1`, `fonoteca 2` y `s.recv(100)`.
 
-## 4. Cerrar, primero uno y después el otro (30 min)
+## 4. Cerrar, primero uno y después el otro (35 min)
 
-1. **Predicción.** El estudio cierra y la fonoteca todavía no. ¿En qué estado queda cada extremo? Anotalo, y recién entonces escribí en el estudio `s.close()` y corré `mirar`.
+1. **Predicción.** El estudio cierra y la fonoteca todavía no. ¿En qué estado queda cada extremo? Anotalo, y recién entonces escribí en el estudio `s.close()` y corré `mirar`. Fijate también en el `Recv-Q` de la fonoteca: el estudio no mandó ningún byte de datos nuevo. ¿Qué cuenta ese número?
 2. En la fonoteca, dentro del minuto:
 
    ```python
@@ -167,7 +167,7 @@ mirar
    ```
 
    **Predecí** de quién va a ser el `TIME-WAIT` y corré `mirar`.
-5. Repetí `fonoteca 4`. Dice algo distinto que antes: explicá por qué, con los dos `mirar` a la vista. Después hacé el `bind` así:
+5. **Reiniciar otra vez.** Repetí `fonoteca 4`; si `bind` falla, no escribas las dos líneas que siguen. Dice algo distinto que antes: explicá por qué, con los dos `mirar` a la vista. **Predecí** si alcanza con agregar `SO_REUSEADDR` ahora, y probalo enseguida:
 
    ```python
    # fonoteca 6
@@ -175,12 +175,16 @@ mirar
    escucha = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
    escucha.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
    escucha.bind(("127.0.0.1", 20008))
-   escucha.close()
+   escucha.listen()
+   escucha.settimeout(60)
    ```
 
-6. Compará los segundos que viste con los 120 del libro. ¿Alguno está mal?
+   Tampoco anda. En Linux, la opción la tienen que haber pedido el socket que dejó el `TIME-WAIT` y el que llega. Repetí `mirar` hasta que ese `TIME-WAIT` se vaya, menos de un minuto, y escribí `fonoteca 6` de nuevo: esta vez no hay error.
+6. **La misma prueba, con la opción desde el principio.** Repetí `estudio 3`, `fonoteca 5` y `estudio 4`, y corré `mirar`: el `TIME-WAIT` es otra vez de la fonoteca. Predecí, y repetí `fonoteca 6` enseguida. ¿Qué fue lo único que cambió entre esta prueba y la del paso 5?
 
-**Para retomar:** guardá las salidas y tu explicación del paso 5. Cerrá las dos consolas con `exit()`.
+7. Compará los segundos que viste con los 120 del libro. ¿Alguno está mal?
+
+**Para retomar:** guardá las salidas y tus explicaciones de los pasos 5 y 6. Cerrá las dos consolas con `exit()`.
 
 ## 5. Un `CLOSE-WAIT` que no se va (25 min)
 
@@ -232,7 +236,7 @@ with socket.create_connection(("127.0.0.1", puerto), timeout=5) as s:
     print(s.recv(100).decode())
 ```
 
-1. Abrí el servidor en la terminal 1, `python3 servidor_1.py 20008`, y corré el cliente **tres veces** en la 2. Los tres reciben su respuesta. **Predecí** cuántos renglones y en qué estados va a mostrar `mirar`, y comprobalo.
+1. Abrí el servidor en la terminal 1, `python3 servidor_1.py 20010`, y corré el cliente **tres veces** en la 2. El cliente lleva el mismo puerto: `python3 cliente_1.py 20010`. Los tres reciben su respuesta. **Predecí** cuántos renglones y en qué estados va a mostrar `mirar 20010`, y comprobalo.
 2. ¿Qué extremo cerró? ¿Qué programa tiene que hacer algo?
 3. Esperá un poco más de un minuto y volvé a mirar. ¿Qué se fue y qué quedó? ¿Qué pasaría después de un año?
 4. Cerrá el servidor con Ctrl+C y mirá otra vez. Alguien propone reiniciarlo todas las noches. ¿Qué arregla y qué no?
@@ -254,7 +258,7 @@ estudio ------------ r1 ------------ fonoteca
 ```
 
 1. Leé `redes/completa.txt` y `redes/sin-vuelta.txt`. ¿Qué línea falta en la segunda?
-2. **Predecí** los ocho casos antes de correr nada. Para cada una: qué segmentos llegan, qué ve el programa del estudio y qué mostraría `ss` en cada extremo mientras espera. En `dos-routers.txt` la fonoteca está en otro edificio, detrás de `r2`.
+2. **Predecí** los ocho casos antes de correr nada. Para cada uno: qué segmentos llegan, qué ve el programa del estudio y qué mostraría `ss` en cada extremo mientras espera. En `dos-routers.txt` la fonoteca está en otro edificio, detrás de `r2`.
 
    | Red | Puerto 20008, abierto | Puerto 20009, cerrado |
    | --- | --- | --- |
