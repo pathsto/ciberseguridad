@@ -78,7 +78,18 @@ mostrar con_clave
 r=0; como timeout 3 ssh -F trabajo/ssh_config -N con-clave || r=$?
 echo "ssh -N, cortado a los 3 segundos: salida $r"
 exigir 'ssh -N con nologin' 124 "$r"
-usermod -s /bin/bash -e 1 prueba
+usermod -s /bin/bash prueba
+
+echo '== pkill corta una sesión abierta, con la cuenta ya vencida'
+con_clave 'echo adentro; sleep 6; echo sigue' > /tmp/cortada.txt & cortada=$!
+sleep 2
+usermod -e 1 prueba
+pkill -KILL -u prueba
+wait $cortada
+cat /tmp/cortada.txt
+exigir 'había entrado' adentro "$(head -n1 /tmp/cortada.txt)"
+exigir 'sesión cortada' 0 "$(grep -c sigue /tmp/cortada.txt || true)"
+rm /tmp/cortada.txt
 
 echo '== el día que figura ya está cerrado'
 usermod -e "$(date -u +%F)" prueba; chage -l prueba | grep 'Account expires'
