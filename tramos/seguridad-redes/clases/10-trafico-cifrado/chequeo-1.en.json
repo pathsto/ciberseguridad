@@ -1,0 +1,28 @@
+{
+  "original": "e5330a305b5f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A computer sent something over an encrypted connection, and nobody can read what it was. A colleague says: “It surely sent the customer list.” You search all the records and none mentions that list. What do you write in the report?",
+      "opciones": [
+        "It probably sent it: no record contradicts it",
+        "It didn’t send it: if it had, some record would name it",
+        "It isn’t known whether it sent it: no record speaks of that list"
+      ],
+      "explicacion": "It isn’t known. The idea came from the colleague, not from a line. The first option is the most common mistake: it takes the lack of a contradiction for a clue. By that rule, anything would be likely. The second does the same in reverse: since the content was encrypted, it was to be expected that nobody would log the list, even if it had travelled. What is useful is writing down which record would say so."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The DNS log shows that `10.20.1.8` asked for `turnos.example` and received `192.0.2.15`. That day’s flows were lost. Where does “`10.20.1.8` connected to `192.0.2.15`” go?",
+      "opciones": [
+        "Compatible: the question points to it and the flow is missing",
+        "Proven: the computer received the address it was going to",
+        "Without evidence: no flow shows that connection"
+      ],
+      "explicacion": "Compatible. Asking for a name is a good clue that someone was going to use it, and it allows another explanation: you can ask and not connect. The second option skips that step. The third forgets that there is a line that makes you think exactly that. That the best record was lost doesn’t erase the clue that remained."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A sensor that saw all the traffic of `horno` during Monday logged a single outgoing flow, of 40 KB. Someone writes: “On Monday, `horno` uploaded the 200 MB video of the opening to the internet.” Which of the three categories does it go into?",
+      "respuesta_modelo": "None: it is refuted. If the sensor saw everything, 40 KB left `horno` that day, and a 200 MB video doesn’t fit in there. I would cite that flow and drop the sentence.",
+      "explicacion": "The three categories are for what may be true. Here a line says the opposite. Putting it under “without evidence” would be soft: there is evidence, and it is against. The detail that supports the answer is that the sensor saw everything. If `horno` also had another way out, such as a phone’s wifi, the sentence would be open again."
+    }
+  }
+}

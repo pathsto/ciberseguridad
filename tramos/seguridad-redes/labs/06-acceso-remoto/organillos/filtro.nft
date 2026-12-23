@@ -1,0 +1,20 @@
+# El filtro del router del taller de organillos, a medio hacer. Caso ficticio.
+flush ruleset
+table inet filtro {
+    # Lo dirigido al propio router. Está terminada: no hay que tocarla.
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related counter accept                                                            # 1
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } counter accept                                 # 2
+        iifname "afuera" udp dport 51820 counter accept comment "T6 túnel"                                     # 3
+    }
+    # Lo que cruza el router. Esta es la que hay que completar.
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related counter accept                                                            # 1
+        iifname "afuera" ip daddr 10.61.30.20 tcp dport 22 counter accept comment "T5 proveedores"             # 2
+        iifname "servicios" ip saddr 10.61.30.13 ip daddr 10.61.40.5 tcp dport 9100 counter accept comment "T4 etiquetas"    # 3
+        iifname "wg0" oifname "servicios" counter accept comment "provisional, hasta terminar"                 # 4
+        iifname "wg0" ip saddr 10.61.99.11 ip daddr 10.61.30.11 tcp dport 8443 counter accept comment "T1 irma"             # 5
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "5d67a150eb16",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the morning at the sled workshop: 3 useful alerts, 5 useless ones and one missed case, X3. Alerts 1, 4 and 6 are from `monitor`, and none is about a problem. Which numbers go in the row for the exception?",
+      "opciones": [
+        "3 useful, 2 useless, 1 missed",
+        "3 useful, 2 useless, 0 missed",
+        "0 useful, 5 useless, 3 missed"
+      ],
+      "explicacion": "3, 2 and 1. Three useless ones are silenced and 2 and 5 remain, the ones about the menu. The useful ones don’t change, because none was from `monitor`. The most likely mistake is putting 0 missed: X3 went through a port the rule doesn’t look at, and removing alerts doesn’t bring it back. The last option silences the useful ones instead of `monitor`’s."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A rule alerts at most once an hour per host. At 11:05 it alerts that `deposito` did something allowed. At 11:40, `deposito` does something nobody allowed that matches the same rule. What happens?",
+      "opciones": [
+        "It alerts: what happened at 11:40 is different from what happened at 11:05",
+        "It doesn’t alert: `deposito` already had an alert less than an hour ago",
+        "It alerts, but joins the two events in a single alert"
+      ],
+      "explicacion": "It doesn’t alert. The limit looks at which host it comes from and how long it’s been since the last alert, not at what it’s about. The first option is what you’d want, and it’s the most common mistake: assuming the limit recognizes repetitions. The third describes something other programs may do, but it isn’t what this limit does: the second event doesn’t appear anywhere."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A rule gives 80 alerts a week. All 80 are from `inventario`, which goes through the hosts every two hours and is allowed to. Which change removes that noise and leaves the rule watching the others?",
+      "opciones": [
+        "One alert per host per hour",
+        "Turning it off: in a week it gave nothing useful",
+        "An exception for `inventario` for that task"
+      ],
+      "explicacion": "An exception for `inventario` for that task. It’s allowed noise, from one host, with a known reason. The limit removes nothing, because the alerts are already two hours apart. Turning it off removes the 80 and also whatever any other host does: that nothing happened in a week doesn’t say nothing will."
+    }
+  }
+}

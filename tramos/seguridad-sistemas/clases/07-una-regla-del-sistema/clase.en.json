@@ -1,0 +1,93 @@
+{
+  "original": "b43ed6d56890",
+  "titulo": "A rule the owner does not decide: AppArmor",
+  "objetivos": [
+    "Tell the permission a file’s owner gives from the one the system imposes on a program, and say which one stopped a request.",
+    "Write an AppArmor profile by hand and justify each rule with the program’s task.",
+    "Read in the kernel log what a profile would have stopped, and decide what to add and what not to.",
+    "Check as root, in enforce, what the program can and cannot do.",
+    "Predict whether a profile applies depending on how the program is started."
+  ],
+  "saber_antes": [
+    "Predict what an account can read or write in a file, and why root almost always can, as in class 9 of Computer architecture and operating systems.",
+    "Administer a Debian 13 virtual machine of your own and use `sudo`, as in classes 3 and 13 of that stage. Without a virtual machine, the class can be done with saved outputs.",
+    "Read a short Python program. What systemd limits in a service is recalled here: you don’t need to have done another class in this stage."
+  ],
+  "entender": [
+    "Why a program running as root can get “Permission denied” on a file that root reads without trouble.",
+    "Why a profile that is loaded and in enforce may not be limiting anything."
+  ],
+  "construir": {
+    "que": "An AppArmor profile written by hand for a program that runs as root, with the reason for each rule and the tests in complain and in enforce.",
+    "comprobar": "Run the program as root: the report has to come out and the nests must not be read. Then read that same file with `sudo cat`: it has to work. If both fail, the file’s permission stopped them and not your profile. If the program reads the nests, the profile is in complain or did not apply."
+  },
+  "bibliografia": {
+    "debian-apparmor-es": {
+      "para_que": "In Spanish, with a part in English. §14.4 is the reading of the practice: what a profile is, the two modes and how one is built."
+    },
+    "debian-apparmor-en": {
+      "para_que": "The same section, all in English."
+    },
+    "apparmor-man": {
+      "para_que": "In English. How each rule is written: the letters, the asterisks, the slash of directories, `deny` and the modes. To look things up, not to read in full."
+    },
+    "apparmor-general-man": {
+      "para_que": "In English. Which processes a profile reaches, what `deny` does in complain, what a log line looks like and why messages can be lost."
+    },
+    "apparmor-parser-man": {
+      "para_que": "In English. The options that load, replace and remove a profile."
+    },
+    "linux-apparmor": {
+      "para_que": "In English, one page. What AppArmor adds to ordinary Linux permissions."
+    },
+    "anssi-linux": {
+      "para_que": "In English, §6.3.2, two pages. What a control decided by an authority and not by the program is, and why it asks for profiles in enforce (R45)."
+    },
+    "capabilities-man": {
+      "para_que": "In English. `CAP_DAC_OVERRIDE` and `CAP_DAC_READ_SEARCH`: the powers root uses to skip the owner’s permissions."
+    },
+    "systemd-exec-man": {
+      "para_que": "In English. `AppArmorProfile=`, so that a unit names its profile, and the other restrictions of a service, to compare."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A file that must not leave its folder (8 min)",
+      "texto": "Fictional case. A bird ringing station has a Linux machine. Every night, a program reads the day’s field sheets and writes a report. It was installed to run as root, because that way it never lacks permission. The same machine holds the file with the nest locations of a threatened species, which only root can read. The program does not need it. Answer without looking anything up: are that file’s permissions enough to keep the program from reading it? If they are not, what else could stop it, without keeping whoever administers the machine from reading it? Who should decide it, and what test would tell you that it works? Also write down which fact would change your mind. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Two permissions for the same file"
+    },
+    "chequeo-1": {
+      "titulo": "Who has to say yes? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Watch first, then stop"
+    },
+    "chequeo-2": {
+      "titulo": "What it did and what it needs (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the profile does not follow"
+    },
+    "chequeo-3": {
+      "titulo": "Who stopped it? (5 min)"
+    },
+    "practica": {
+      "titulo": "A profile for the report program"
+    },
+    "error": {
+      "titulo": "The handover note (16 min)",
+      "pista": "For each statement ask yourself three things: who decides, which path is executed and what would not show in the log."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

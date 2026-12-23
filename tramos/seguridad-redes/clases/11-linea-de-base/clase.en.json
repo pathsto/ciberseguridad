@@ -1,0 +1,78 @@
+{
+  "original": "0c4665e6fc0a",
+  "titulo": "Baseline: describing what is usual to notice a change",
+  "objetivos": [
+    "Work out by hand and with Python the median and the range of a host’s bytes and destinations, and write down its usual hours.",
+    "Compare a new day with the baseline and say which measure was outside and in which direction.",
+    "Write, for each deviation, what changed, which everyday explanation has to be ruled out and which record would do it.",
+    "Find what the baseline doesn’t show: a task outside the window, an unwanted connection that was already there and a host with no history.",
+    "Decide when to recalculate the baseline, with which days, and who leaves it in writing that something is all right."
+  ],
+  "saber_antes": [
+    "Read a flow line: source, destination, port, start time in UTC and bytes, as in class 8 of this stage. The reading recalls it in three sentences.",
+    "Run a Python program from the terminal and write in a text file.",
+    "Sort numbers and work out a mean. The median and the range are explained from scratch, and you don’t need to know statistics."
+  ],
+  "entender": [
+    "Why being outside the usual is a question and not proof of an attack.",
+    "Why being within the usual doesn’t mean something is allowed."
+  ],
+  "construir": {
+    "que": "The baseline of four made-up hosts, two by hand and all of them with Python, and a report on the following day that says what was explained, what was unwanted and what’s still open.",
+    "comprobar": "Your median, your minimum and your maximum have to match those of the `statistics` module. Then compare each host’s destinations with the list of the ones it needs: if you only looked at the ones that were outside, there’s an unwanted connection you didn’t see."
+  },
+  "bibliografia": {
+    "nist-ids": {
+      "para_que": "In English. §2.3.2, pages 2-4 and 2-5, is the reading for part 1: what a profile is, what it’s for and what can go wrong while building it. §6.2.3.3 adds that new hosts and services have to be reflected."
+    },
+    "python-statistics-es": {
+      "para_que": "Partly translated into Spanish; the page has a language selector for the English original. `median()`, the function you redo your calculation with, and why outliers move it less than the mean."
+    },
+    "sommer-paxson": {
+      "para_que": "In English, §III.C. The distance between finding something different and being able to say it’s an attack."
+    },
+    "nist-atipicos": {
+      "para_que": "In English. Another way of deciding which value is far away, with quartiles instead of the range, and an example with all the calculations."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "One machine to cut off and another not to worry about (8 min)",
+      "texto": "Fictional case. In a workshop that makes music boxes, someone noted down for two weeks how much each computer sends over the network, to how many addresses and at what times. Today they compared. The machine that engraves the tunes sent, at two in the morning, around thirty times what it sends on an ordinary day. The one at the counter did the usual. A third was installed today, and they don’t know what to put. They conclude: “Cut off the first one, don’t worry about the second and we’ll look at the third in two weeks.” What do you accept and what don’t you in each part? What would you look for before cutting anything off? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "Two numbers to say “the usual”"
+    },
+    "chequeo-1": {
+      "titulo": "The median, the range and an hour (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A deviation is a question"
+    },
+    "chequeo-2": {
+      "titulo": "What it explains and what it doesn’t (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What happened isn’t what was supposed to happen"
+    },
+    "chequeo-3": {
+      "titulo": "The usual, the new and the allowed (5 min)"
+    },
+    "practica": {
+      "titulo": "Fourteen days, a day fifteen and three traps"
+    },
+    "error": {
+      "titulo": "The music box workshop’s report (18 min)",
+      "pista": "For each sentence ask yourself what it compares with: with what was already happening, with what’s needed or with a record."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your baseline, corrected (20 min)"
+    }
+  }
+}

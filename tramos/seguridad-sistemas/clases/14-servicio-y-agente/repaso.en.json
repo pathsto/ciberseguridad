@@ -1,0 +1,32 @@
+{
+  "original": "2e1aaa251589",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A fossil laboratory and a museum’s shop accept messages signed by the same service. The laboratory receives one that’s authentic and still valid, and says it was made for the shop. What does it do?",
+      "opciones": [
+        "It accepts it: the signature belongs to the service it knows",
+        "It rejects it: it was made for someone else",
+        "It accepts it, because it hasn’t expired yet"
+      ],
+      "explicacion": "It rejects it. A signed message of this kind, a token, says who it was made for. If the laboratory accepted the shop’s, whoever runs the shop could present there everything it receives. The most likely mistake is the first: being authentic doesn’t mean it’s for you. Today that audience will decide where a permission works."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Every night a program sends a sales summary. It uses an account that can read, change and delete sales. Which change most reduces what can be broken if the program fails?",
+      "opciones": [
+        "Giving the account a longer password",
+        "Sending the summary once a week",
+        "Letting the account only read sales"
+      ],
+      "explicacion": "Letting it only read. It’s the least privilege of class 14 of Introduction to security: a program that fails can do everything its account allows, not what its task needed. The longer password stops someone else, not this program. Running it less often doesn’t change the permission. Today the program will choose its own steps, and that matters more."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Rita signs in to a newspaper archive’s system with her password and a code. Then she tries to delete a digitised newspaper, and the system doesn’t let her. What happened?",
+      "opciones": [
+        "The system knows who she is, and she has no permission for that",
+        "The system failed: if it recognised her, it had to let her",
+        "The second factor wasn’t enough to know it was Rita"
+      ],
+      "explicacion": "It knows who she is, and she has no permission to delete. They’re two questions: who you are and what you can do. You saw it in class 5 of Introduction to security. The most likely mistake is the second, which merges them into one. Today they’re pulled even further apart: an agent will have its own identity always, and a permission only while a task lasts."
+    }
+  }
+}

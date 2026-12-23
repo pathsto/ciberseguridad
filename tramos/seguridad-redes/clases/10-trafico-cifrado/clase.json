@@ -1,0 +1,158 @@
+{
+  "id": "seguridad-redes/10",
+  "titulo": "Qué se puede afirmar si el tráfico va cifrado",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Explicar qué queda a la vista de una conexión con TLS y para qué sirve el certificado, como en la clase 13 de Redes de datos.",
+    "Explicar qué contesta una consulta de DNS, como en la clase 11 de Redes de datos.",
+    "Reconocer una dirección, un puerto y los dos sentidos de una conexión, como en las clases 7 y 8 de Redes de datos.",
+    "No hace falta haber hecho otra clase de este tramo. Lo que se necesita sobre flujos, consultas de nombres y sensores está explicado acá."
+  ],
+  "entender": [
+    "Por qué una idea que nada contradice puede no tener ninguna evidencia.",
+    "Por qué el nombre que se ve en TLS puede no ser el del sitio, y el origen que se ve, no ser el del equipo que lo pidió.",
+    "Por qué juntar más datos no siempre contesta la pregunta, y qué cuesta descifrar en el medio."
+  ],
+  "construir": {
+    "que": "Un informe sobre cuatro conexiones cifradas, con doce afirmaciones clasificadas y su línea o su dato faltante, y la elección razonada de un solo registro para sumar.",
+    "comprobar": "`check.sh` revisa las categorías y que cada línea alcance. Después buscá, en la línea que citaste, cada persona, sitio y archivo que nombran tus frases probadas. Si alguno no figura ahí, la frase no estaba probada."
+  },
+  "objetivos": [
+    "Clasificar una afirmación sobre una conexión cifrada en probada, compatible o sin evidencia, y descartarla si un registro la refuta.",
+    "Citar la línea que sostiene cada afirmación probada y nombrar el dato que decidiría las demás.",
+    "Explicar qué muestran el nombre de TLS, el certificado y la dirección de origen con TLS 1.2, con TLS 1.3, con ECH y con un proxy.",
+    "Elegir, entre los registros que contestan una pregunta, el que junta menos datos de personas.",
+    "Comparar esa elección con descifrar el tráfico en el medio: qué contesta, qué junta, qué cambia en los equipos y qué deja sin contestar."
+  ],
+  "requiere": [
+    "redes/11",
+    "redes/13"
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "ech-9849",
+      "grupo": "base",
+      "para_que": "En inglés, §§1, 6.1 y 6.2. Qué oculta ECH, qué nombre queda afuera y qué es GREASE. El §1 es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "tls-9846",
+      "grupo": "base",
+      "para_que": "En inglés, §§1, 1.3 y F.3. Qué parte del comienzo de TLS 1.3 va cifrada y por qué el tamaño sigue diciendo algo."
+    },
+    {
+      "ref": "zeek-ssl",
+      "grupo": "base",
+      "para_que": "En inglés. Una conexión con TLS 1.2 y otra con TLS 1.3 en el registro de un sensor. De ahí salen los nombres `server_name`, `established` y `subject` del laboratorio."
+    },
+    {
+      "ref": "connect-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §9.3.6. Qué le dice un equipo a un proxy cuando pide un túnel y qué hace el proxy después."
+    },
+    {
+      "ref": "cifrado-efectos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §§4.1.1 y 6.2 a 6.4. Qué se puede mirar en el propio equipo, antes de cifrar, y qué no dice el nombre de un sitio."
+    },
+    {
+      "ref": "cisa-intercepcion",
+      "grupo": "base",
+      "para_que": "En inglés, de 2017. Qué hay que instalar para descifrar en el medio y qué deja de poder comprobar cada equipo."
+    },
+    {
+      "ref": "privacidad-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §6.1. Por qué conviene juntar solo los datos que una tarea necesita."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Un informe sobre algo que nadie pudo leer (8 min)",
+      "texto": "Caso ficticio. Un taller repara acordeones. Un sensor anota qué equipo se conecta con qué dirección, a qué hora y cuántos bytes pasan, pero el contenido va cifrado. Quien coordina el taller mira los registros de una tarde y dice tres cosas: «`planos` mandó 4 MB a `moldes.example`: subió los moldes de los clientes». «En la conexión de `mostrador` el nombre del sitio va tapado: seguro que entró a apuestas». «Para no tener más dudas, descifremos todo lo que sale». ¿Qué parte de cada frase muestran los registros y qué parte no? ¿Qué le propondrías en lugar de la tercera? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que se ve, lo que se supone y lo que no se sabe",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Una pista o una idea (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "El nombre que se ve no siempre es el del sitio",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué nombre y de quién (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Elegir el registro que falta, no todos",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué registro contesta (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cuatro conexiones y doce afirmaciones",
+      "archivo": "practica.md",
+      "lab": "labs/10-trafico-cifrado",
+      "verifica": "labs/10-trafico-cifrado/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del taller de acordeones (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación buscá la palabra que no está en ningún campo de los registros."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu informe, corregido (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

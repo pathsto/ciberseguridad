@@ -1,0 +1,54 @@
+{
+  "original": "23ec5f62262a",
+  "titulo": "Writing and testing an intrusion detection (IDS) rule",
+  "objetivos": [
+    "Turn a question into a rule with its action, its addresses, its direction, the state of the connection and the content to look for.",
+    "Design a test table with what has to raise an alert and with similar cases that must not, changing one thing at a time.",
+    "Predict on which captures a rule raises an alert and explain each difference by one of its parts.",
+    "Tell apart a rule that raised no alert because nothing happened from one that couldn’t see the request.",
+    "Explain what changes, and what is at risk, when a rule blocks instead of raising an alert."
+  ],
+  "saber_antes": [
+    "Recognize the opening of a TCP connection (`SYN`, `SYN+ACK`, `ACK`), as in class 8 of Data networks.",
+    "Read an HTTP request and response, and know what stays in plain sight with TLS, as in classes 12 and 13 of Data networks.",
+    "Use the terminal and edit a text file. You don’t need to have done another class in this stage: what you need about sensors and flows is explained here."
+  ],
+  "entender": [
+    "Why a rule that raises an alert for everything you were looking for can still be wrong, and which cases show it.",
+    "Why a rule’s silence may mean that it didn’t happen, that it was encrypted or that the sensor didn’t see the whole connection."
+  ],
+  "construir": {
+    "que": "A Suricata rule for a specific question, with its test table, the fix for someone else’s rule and a note on what changes if it blocks.",
+    "comprobar": "Your rule has to raise alerts on captures 2 and 5 and stay silent on 1, 3, 4 and 6. Then remove one part, for example `startswith`: if it still gets the six right, a capture that tests that part is missing."
+  },
+  "bibliografia": {
+    "suricata-regla": { "para_que": "In English, §8.1. The parts of a rule: action, protocol, addresses, direction and options. It’s the reading for part 1 of the practice." },
+    "suricata-flow": { "para_que": "In English, §8.10.2. What `established`, `to_server` and `to_client` mean." },
+    "suricata-http": { "para_que": "In English, §8.12.3. What `http.uri` looks at and how it differs from `http.uri.raw`." },
+    "suricata-contenido": { "para_que": "In English, §§8.7.1, 8.7.4 and 8.7.5. How a `content` is written and what `startswith` and `endswith` do." },
+    "suricata-opciones": { "para_que": "In English. The options `-T`, `-S`, `-l`, `-r` and `--simulate-ips` that the practice uses." },
+    "suricata-eve": { "para_que": "In English, §17.1.2.2.1. What `allowed` and `blocked` mean in an alert." },
+    "suricata-config": { "para_que": "In English, §12.1.13.3. What happens with connections that were already open when Suricata starts." },
+    "nist-ids": { "para_que": "In English, §§2.2, 4.3.3.4 and 4.3.4. False positives and negatives, encrypted traffic and the simulation mode. It’s from 2007: the concepts are useful, the products aren’t." }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A page nobody should request (8 min)",
+      "texto": "Fictional case. At an accordion factory, the order server keeps an old page, `/interno/respaldo`, that shows a copy of all the orders. The copies moved to another server and nobody should use that page. A program can watch a copy of the traffic and raise an alert when it finds what you ask for. Someone proposes: “Have it raise an alert every time the text /interno/respaldo appears. And while we’re at it, have it cut the connection.” What exactly would you tell the program to look for? Which cases would you test it with before using it, and what do you expect it to do in each one? Would you cut the connection? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "Before starting (5 min)" },
+    "lectura": { "titulo": "From a question to a rule" },
+    "chequeo-1": { "titulo": "What the rule asks (5 min)" },
+    "lectura-2": { "titulo": "Testing also what must not raise an alert" },
+    "chequeo-2": { "titulo": "What to test it with (5 min)" },
+    "lectura-3": { "titulo": "Alert or block, and what no rule sees" },
+    "chequeo-3": { "titulo": "Where the sensor is (5 min)" },
+    "practica": { "titulo": "One rule, eight captures and three candidates" },
+    "error": {
+      "titulo": "The handover note (18 min)",
+      "pista": "For each statement ask yourself what Suricata saw, where it was and whether the request could be read."
+    },
+    "final": { "titulo": "New cases (24 min)" },
+    "entrega": { "titulo": "Your rule, with its limits (20 min)" }
+  }
+}

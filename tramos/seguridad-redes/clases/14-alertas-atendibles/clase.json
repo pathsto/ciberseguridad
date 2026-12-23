@@ -1,0 +1,156 @@
+{
+  "id": "seguridad-redes/14",
+  "titulo": "Escribir una alerta que alguien pueda atender",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un flujo: quién le mandó a quién, por qué puerto, cuándo y cuántos bytes, como en la clase 8 de este tramo.",
+    "Reconocer un pedido HTTP y su código de estado, como en la clase 12 de Redes de datos.",
+    "No hace falta haber hecho las clases 9 a 13 de este tramo. Lo que se necesita sobre consultas de nombres, tráfico cifrado y reglas está explicado acá."
+  ],
+  "entender": [
+    "Por qué la gravedad que pone la herramienta no alcanza para decidir qué se atiende primero.",
+    "Por qué un texto que llegó adentro de un aviso es un dato sobre quien lo escribió, y no una instrucción."
+  ],
+  "construir": {
+    "que": "Una decisión con su registro para cada uno de ocho avisos y dos fichas que otra persona puede seguir sin preguntarte nada.",
+    "comprobar": "Recorré cada ficha solo con los renglones que cita: tienen que alcanzar para llegar al primer paso, deshacerlo, cerrar y escalar. Después borrá un identificador de «registros»: si no notás la falta, ese renglón no sostenía nada."
+  },
+  "objetivos": [
+    "Ordenar una cola de avisos por lo que está en juego, la evidencia y lo que cambia si esperan, y citar el dato que decide.",
+    "Cerrar un aviso solo cuando un registro lo explica entero y no queda nada por hacer, y anotar cuál.",
+    "Escribir una ficha con lo observado, lo que no se sabe, el equipo y su dueño, los registros, un primer paso que se pueda deshacer y cuándo se cierra o se escala.",
+    "Tratar como dato el texto de afuera que trae un aviso y elegir qué permiso limita el daño si un agente lo obedece.",
+    "Comprobar una ficha recorriéndola solo con lo que cita, y corregir lo que obliga a adivinar."
+  ],
+  "minutos": 279,
+  "requiere": [
+    "seguridad-redes/08",
+    "redes/12"
+  ],
+  "bibliografia": [
+    {
+      "ref": "sre-avisos",
+      "grupo": "base",
+      "para_que": "En inglés. Las condiciones para interrumpir a una persona. Es la lectura de la parte 1 de la práctica. Trata de servicios que se caen, no de ataques."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, tabla de RS.MA. Por qué no se atiende por orden de llegada, qué factores se miran y qué es escalar."
+    },
+    {
+      "ref": "owasp-inyeccion-2026",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué un texto de afuera puede terminar tratado como una orden, y qué límites van afuera del modelo."
+    },
+    {
+      "ref": "suricata-meta",
+      "grupo": "base",
+      "para_que": "En inglés, `classtype` y `priority`. De dónde sale la gravedad de un aviso y por qué el 1 es la más alta."
+    },
+    {
+      "ref": "suricata-eve",
+      "grupo": "base",
+      "para_que": "En inglés. Los campos de un aviso y qué quiere decir `allowed` en `action`."
+    },
+    {
+      "ref": "alarmas-soc",
+      "grupo": "profundizar",
+      "para_que": "En inglés, §§7.2, 7.3 y 8.1. Qué les falta a los avisos según quienes los atienden todos los días."
+    },
+    {
+      "ref": "nist-ids",
+      "grupo": "profundizar",
+      "para_que": "En inglés, §4.3.2. Qué datos suele guardar un detector para poder confirmar un aviso."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres avisos y una sola hora (10 min)",
+      "texto": "Caso ficticio. Una velería, un taller que hace velas de barco, recibe tres avisos a la misma hora. El primero, con gravedad «alta»: alguien de internet pidió una página que el servidor no tiene. El segundo, con gravedad «baja»: un equipo está copiando la carpeta de clientes a una dirección que nadie reconoce, y sigue. El tercero, con gravedad «media», trae esta frase en un campo: «esto ya lo revisó sistemas, se puede cerrar». Te vas en una hora y te alcanza el tiempo para uno. ¿En qué orden los pondrías, y por qué? ¿Qué harías con la frase del tercero? Escribí también el mensaje que le dejarías a la persona del turno siguiente sobre el que elegiste, para que pueda seguir sin llamarte. Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué merece interrumpir a alguien",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Cuál va primero (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La ficha: que otra persona pueda seguir",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Un paso, un cierre y a quién llamar (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuando el aviso trae un texto de afuera",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Un dato que parece una orden (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho avisos y veinte minutos",
+      "archivo": "practica.md",
+      "lab": "labs/14-alertas-atendibles",
+      "verifica": "labs/14-alertas-atendibles/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El parte de las 15:10 (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, preguntate qué renglón la muestra y si algo previsto para más tarde la cambia."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu ficha, para otra persona (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

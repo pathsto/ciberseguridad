@@ -1,0 +1,55 @@
+{
+  "original": "1edeaeb7a951",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A neighbourhood radio’s program has a profile in enforce and left this line: `DENIED`, `operation=\"mknod\"`, `name=\"/srv/radio/programas/2026/lunes.txt\"`, `denied_mask=\"c\"`. The profile has `/srv/radio/programas/*.txt w,`. Each year a new folder is created inside `programas`, and only `.txt` files go there. Which rule do you add?",
+      "opciones": [
+        "`/srv/radio/programas/** rw,`",
+        "`/srv/radio/programas/*/*.txt w,`",
+        "`/srv/radio/programas/2026/ w,`"
+      ],
+      "explicacion": "The second: any folder one level down, and only the `.txt` files. The letter `c`, create, is covered by `w`. The first works, but it also opens reading and any name and depth: nothing in the case asks for that. The third names the folder itself and not the file, which is what appears in `name`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Mora and Teo use the same drawing editor on a shared machine, each with their own account. Teo must not be able to read `terreno.dwg`, which is Mora’s. What solves it?",
+      "opciones": [
+        "A profile for the editor that does not name `terreno.dwg`",
+        "The file’s permissions, so that only Mora’s account has them",
+        "A profile in complain, and seeing who opens it"
+      ],
+      "explicacion": "The file’s permissions. The difference needed is between two accounts, and that is what they look at. A profile is the same for anyone who uses the editor: it would leave Mora out too. And Teo could open it with another program. Complain only tells you what already happened. AppArmor helps when what has to be separated is what a program can do."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A chess club’s backup runs as root, with a profile in enforce. It fails on one of its files, `-rw------- 1 noel noel torneo.txt`, and leaves `DENIED`, `operation=\"capable\"`, `capname=\"dac_read_search\"`. The profile has `/srv/ajedrez/** r,`. The other files can be read with any account. There is nothing private in `torneo.txt`, and Noel agrees to it being backed up. Which change leaves the smallest permission?",
+      "opciones": [
+        "Adding `/srv/ajedrez/torneo.txt r,` to the profile",
+        "Adding `capability dac_read_search,` to the profile",
+        "Noel giving the other accounts read permission on `torneo.txt`"
+      ],
+      "explicacion": "Correcting that file’s permissions. No path rule is missing: `**` already includes it, so the first option changes nothing. The capability works, but it gives the program back the power to skip the owner in everything the profile lets it read, for the sake of a single file. If there were many private files to back up, the capability could be the right decision."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A winery’s program has its profile in enforce for `/opt/bodega/bin/stock`. An update installs the new version in `/opt/bodega/v2/stock` and changes the service so that it starts that one. Everything works and there are no new lines. Which conclusion holds up?",
+      "opciones": [
+        "The new version needs the same as the previous one",
+        "It is probably running without a profile: you have to look at the process and move the profile to the new path",
+        "The profile limits it all the same, because the program has the same name"
+      ],
+      "explicacion": "Most likely it is running without a profile. The path changed and the rule looks at the whole path, not the name. The silence fits that: a program without a profile leaves no lines. It does not prove that both versions need the same; to know that, the new one has to go through complain with the profile applied."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A museum of instruments uses an agent that reads the records in `/srv/museo/fichas` and writes descriptions in `/srv/museo/textos`. It runs as root because “that way it doesn’t fail”. To put a limit on it, someone built it a profile: they ran it for an afternoon in complain and added one rule per line, including one for `/root/.ssh/`, which the agent had listed. Say what you would correct, in what order, which two tests you would do and what they would leave untested.",
+      "respuesta_modelo": "First, an account of its own that reads `fichas` and writes in `textos`: with that it no longer reaches `/root`. Then the profile: take out the rule for `/root/.ssh/` and every one that is not explained by reading records or writing texts; find out why it listed it. Switch it to enforce. A test that has to work: the agent describes a record and the text ends up in `textos`. One that has to fail: started in the same way as in real use, ask it to read a test file outside `fichas` and see the `DENIED` line. They do not prove that the texts are correct, or that the profile is enough for tasks it did not do that afternoon.",
+      "explicacion": "The case joins two excesses. One rule per line turns into permission everything the program did, including what it should not have. And with root, any hole in the profile weighs more. The account of its own and the profile do not replace each other: the first is the least privilege of Introduction to security; the second limits even if a file’s permissions are set wrong. If you started with the profile, that is fine too, as long as you don’t leave root. Check that your failing test uses the same route as real use: with another command the profile might not apply."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. This is the complete profile, not counting the abstractions, of a program that runs as root: `/srv/liga/** r,`, `/srv/liga/tabla.txt w,` and `deny /srv/liga/multas/** r,`. What can it read?",
+      "opciones": [
+        "`/srv/liga/fechas/1.csv`, but not `/srv/liga/multas/1.csv`",
+        "Both: `/srv/liga/** r,` is written first",
+        "Neither: a `deny` rule turns the whole list into a denied one"
+      ],
+      "explicacion": "It reads the fixtures (`fechas`) and not the fines (`multas`). In AppArmor, `deny` wins over any rule that allows the same thing, whether it comes before or after: the order of the lines does not decide. And it denies only what it names. If your answer depended on the order, you were using another system’s rule, like a network filter that is read from top to bottom."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un equipo con Linux tiene una lista, escrita por quien lo administra y aplicada por el kernel, con los archivos que puede usar el programa de facturas. El programa corre como root. Un día intenta leer un archivo que no está en la lista y que es de root. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo lee: root puede leer cualquier archivo",
+        "Lo lee: el archivo es de la misma cuenta que lo pide",
+        "No lo lee: la lista vale para el programa, corra con la cuenta que corra"
+      ],
+      "correcta": 2,
+      "explicacion": "No lo lee. Hay dos permisos: el del dueño, que acá alcanza, y el del sistema, que no. Hacen falta los dos. Las otras opciones miran solo la cuenta, que es lo único que miran los permisos comunes. Esa misma persona, como root y con otro programa, sí puede leerlo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un perfil en enforce tiene una sola regla sobre `/srv/faro`: `/srv/faro/turnos/*.csv r,`. El programa corre como root. ¿Cuál de estos pedidos se cumple?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer `/srv/faro/turnos/enero.csv`",
+        "Ver qué archivos hay en `/srv/faro/turnos/`",
+        "Leer `/srv/faro/turnos/viejos/enero.csv`"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo el primero. Para ver la lista de nombres hace falta una regla para la carpeta, con la barra al final: `/srv/faro/turnos/ r,`. Es lo que más se olvida. El tercero no coincide porque `*` no pasa de una barra; con `**` sí."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un programa con perfil, que corre con la cuenta `sala`, no puede leer `/srv/sala/plano.txt`. El perfil tiene `/srv/sala/plano.txt r,`. `ls -l` muestra `-rw------- 1 dora dora`. ¿Qué lo resuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar la regla del perfil por `rw`",
+        "Que Dora, o quien administra el equipo, le dé lectura a la cuenta `sala`",
+        "Pasar el perfil a complain"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta el permiso del dueño. El perfil ya deja leer, pero un perfil no da permisos: solo quita. Con `rw` tampoco se abre. En complain, AppArmor deja de frenar, y acá no era quien frenaba. El error común es buscar siempre la falla en la regla más nueva."
+    }
+  ]
+}

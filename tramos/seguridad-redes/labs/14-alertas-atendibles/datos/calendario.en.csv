@@ -1,0 +1,6 @@
+id,when,what,requested_by
+T01,"Second Wednesday of the month, 13:00 to 14:00 UTC","Full backup: copias reads all of planos through port 22, about 6.5 GB",Iván
+T02,"Wednesdays, 14:00 to 14:30 UTC","Inventory: revision tries ports 22, 443 and 445 on planos, copias and web",Iván
+T03,"Every day at 16:00 UTC","Daily backup: copias reads planos and overwrites the previous backup",Iván
+T04,"18 November","Move the job form to HTTPS. The password has travelled unencrypted since 2 October, raises one alert a day and opens only that form",Iván
+T05,"11 November, until 18:00 UTC","Milling of a one-off part. If the machine is turned off, the part is lost",Nélida

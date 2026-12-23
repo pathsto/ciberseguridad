@@ -1,0 +1,15 @@
+# El taller de organillos. Caso ficticio: nombres, direcciones y claves inventados.
+# interfaz: las del router, con su dirección en cada una. equipo: dónde está. peer: su clave y su dirección en el túnel.
+interfaz servicios 10.61.30.1/24 2001:db8:61:30::1/64
+interfaz wg0       10.61.99.1/24 2001:db8:61:99::1/64
+interfaz afuera    203.0.113.2/24 2001:db8:61:f::2/64      # internet: por acá puede llegar cualquier dirección
+
+equipo dibujos   servicios 10.61.30.11 2001:db8:61:30::11  # planos de los mecanismos
+equipo cuentas   servicios 10.61.30.12 2001:db8:61:30::12  # facturas y pagos
+equipo piezas    servicios 10.61.30.13 2001:db8:61:30::13  # qué repuestos hay
+equipo puente    servicios 10.61.30.20                     # el servidor de SSH
+equipo impresora wg0       10.61.40.5                      # viaja en la camioneta, detrás de su tableta
+
+peer irma      IRMA/clave/inventada/para/la/clase////////0= 10.61.99.11 2001:db8:61:99::11
+peer bruno     BRUNO/clave/inventada/para/la/clase///////0= 10.61.99.12 2001:db8:61:99::12
+peer camioneta CAMIONETA/clave/inventada/para/la/clase///0= 10.61.99.13 2001:db8:61:99::13

@@ -1,0 +1,32 @@
+{
+  "original": "4f5e198bb3f6",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An architecture studio sets up an encrypted tunnel for working from outside. Each computer comes in with its own key, and the tunnel program checks it. Nobody configured anything else. What can a computer that has already come in reach through the tunnel?",
+      "opciones": [
+        "Whatever its key allows: each key is created for one service",
+        "Any machine it has a path to, until something else limits it",
+        "Nothing, until someone gives it permission for each service"
+      ],
+      "explicacion": "Any machine it has a path to. The key answers who it is, not what it can reach. Something else has to decide that, such as a filter on the router or each service’s login. The first option is the most common mistake: imagining that the key carries a list of permissions inside. The third describes how it should end up, and someone has to configure that: it doesn’t come with the tunnel."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On the router, the peer `taller` (workshop) has `AllowedIPs = 10.9.0.5/32` and the peer `deposito` (warehouse), `10.9.0.6/32, 10.20.0.0/24`. A packet arrives encrypted with `taller`’s key that, inside, says it comes from `10.20.0.9`. What does WireGuard do?",
+      "opciones": [
+        "It accepts it: the key is valid and that network is in the configuration",
+        "It accepts it, and then the filter sees that the address is `deposito`’s",
+        "It drops it: that address is on another key’s list"
+      ],
+      "explicacion": "It drops it. It looks up whose `10.20.0.9` is, finds `deposito`, and the packet arrived with `taller`’s key. It isn’t enough for the key to be valid, or for the address to be somewhere in the configuration: they have to go together. Nothing reaches the filter, because the packet is dropped earlier."
+    },
+    "c1-3": {
+      "enunciado": "With the same configuration, the router wants to send a packet through `wg0` to `10.9.0.7`. What happens?",
+      "opciones": [
+        "It sends it to both peers, and the one with that address opens it",
+        "It drops it: no peer has that address on its list",
+        "It sends it to `deposito`, which is the one with the largest network"
+      ],
+      "explicacion": "It drops it. On the way out, the list works like a routing table: it looks up the destination and, if it isn’t on anyone’s list, there’s no key to encrypt it with. WireGuard doesn’t hand out copies. `deposito`’s largest network is `10.20.0.0/24`, and `10.9.0.7` isn’t in it."
+    }
+  }
+}

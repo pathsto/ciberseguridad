@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la configuración de la notebook del distribuidor dice `AllowedIPs = 10.34.30.13/32`. ¿Sirve como límite para esa notebook?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: quien use la notebook puede cambiar esa línea, y el router no la conoce",
+        "Sí: el router lee esa línea al conectarse y descarta lo demás",
+        "Sí, mientras la clave privada de la notebook no se copie a otro equipo"
+      ],
+      "correcta": 0,
+      "explicacion": "No. Esa línea decide qué manda la notebook por el túnel, y está en la máquina que se quiere limitar. Con `0.0.0.0/0` mandaría todo, y el router lo aceptaría si el origen es el suyo. Las configuraciones no se intercambian: cada lado usa la propia. Y no hace falta copiar la clave: alcanza con estar sentado frente a la notebook. El límite va en el router."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una regla para el túnel de una radio falta la interfaz: `ip saddr 10.44.0.8 ip daddr 10.44.30.2 tcp dport 443 accept`. `10.44.0.8` es la notebook de Tadeo, que entra por `wg0`. ¿Qué deja pasar de más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los paquetes de otros peers que escriban la dirección de Tadeo",
+        "Un paquete que llegue por otra interfaz con esa dirección escrita",
+        "Las conexiones de Tadeo a otros puertos del mismo servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que llegue por otra interfaz. WireGuard comprobó la dirección solo en lo que salió de `wg0`; por la interfaz de internet la puede escribir cualquiera. Los otros peers no pueden: sus paquetes con la dirección de Tadeo se descartan en el túnel. Y el puerto sí está en la regla. Que la respuesta vuelva a quien mintió es otro tema: el paquete ya pasó."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. A una traductora le roban la notebook con la que entra por WireGuard. Alguien borra su bloque `[Peer]` de `/etc/wireguard/wg0.conf` en el router, y no hace nada más. ¿La notebook robada puede entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: sin su bloque en el archivo, el router ya no conoce esa clave",
+        "No, salvo que tenga una conexión abierta desde antes",
+        "Sí: la interfaz en uso conserva la clave hasta que alguien la saque"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. El archivo se lee al levantar la interfaz o cuando alguien lo aplica. Hasta entonces, vale lo que está en uso, y ahí la clave sigue: puede abrir conexiones nuevas. Se saca con `wg set wg0 peer CLAVE remove` y se mira con `wg show wg0 allowed-ips`. Hacen falta las dos cosas: si se cambia solo la interfaz, el archivo la trae de vuelta al reiniciar."
+    }
+  ]
+}
