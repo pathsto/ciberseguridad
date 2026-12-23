@@ -1,5 +1,5 @@
 ---
-original: d80077d7fcac
+original: c4b9d117b4dc
 ---
 # A service of your own and its table of cases
 
@@ -221,3 +221,164 @@ The last one shouldn’t show anything. Do this too if you stop the practice and
 - what the change of order let through;
 - your table from part 6, the verdict on the three sentences and your corrected file;
 - for one of your answers, something your evidence doesn’t prove.
+
+## Saved listings
+
+They come from the practice run on Debian 13 while building the lab’s container, on 23 December 2026, with Linux-PAM 1.7.0. The account and its password are invented. The password came from a file: that’s why the message sits right after `Password:`. In your terminal it goes on the next line.
+
+**Listing A.** The line for `ensayo`, and again after setting the same password:
+
+```text
+ensayo:$y$j9T$NlXh0wRg3.lCQ9yPqcFxO/$qa33hVNyns4ELVnrH9hEt5V1BmcJIdiNW879/Waf3OB:20810:0:99999:7:::
+ensayo:$y$j9T$KBulgK9XuTwRa5JUqFSzi/$eGJXpG6jG4kiYBe5nXpYjtOo9p1mla81iSLHeNpQwE/:20810:0:99999:7:::
+```
+
+**Listing B.** The four cases use the same command. Right and wrong:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Authentication failure
+```
+
+After expiring the account, cut short:
+
+```text
+$ sudo chage -l ensayo
+Account expires                                         : Jan 02, 1970
+```
+
+With the account expired: the right one, a wrong one, and the right one without the second question:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+Your account has expired; please contact your system administrator.
+pamtester: User account has expired
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Authentication failure
+
+$ sudo pamtester practica-pam ensayo authenticate
+Password: pamtester: successfully authenticated
+```
+
+**Listing C.** Two wrong ones, the failures and the right one. At the end of this round there were no failures noted:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+2026-12-23 19:53:32 SVC   practica-pam                                         V
+2026-12-23 19:53:34 SVC   practica-pam                                         V
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+```
+
+The third wrong one in a row, the failures, the right one and another wrong one:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+2026-12-23 19:53:37 SVC   practica-pam                                         V
+2026-12-23 19:53:39 SVC   practica-pam                                         V
+2026-12-23 19:53:41 SVC   practica-pam                                         V
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+Password: pamtester: Authentication failure
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+Password: pamtester: Authentication failure
+```
+
+After that last one the same three were still noted. With `requisite` on line 1, the right one; and after releasing, once more with the original file:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+pamtester: Authentication failure
+
+$ sudo faillock --user ensayo --reset
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+```
+
+**Listing D.** With the first two the other way round, a wrong one. After two more, the failures and one more wrong one:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+2026-12-23 19:54:06 SVC   practica-pam                                         V
+2026-12-23 19:54:08 SVC   practica-pam                                         V
+2026-12-23 19:54:10 SVC   practica-pam                                         V
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+Password: pamtester: Authentication failure
+```
+
+The right one, and the failures:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+```
+
+`check.sh` with that file, only the flagged lines (`REVISAR` means “check this”, and “tenía que quedar afuera”, “should have stayed out”):
+
+```text
+$ bash check.sh
+REVISAR  tres fallos y la correcta al minuto: tenía que quedar afuera
+REVISAR  tres fallos y la correcta a los 9 minutos: tenía que quedar afuera
+REVISAR  tres fallos repartidos en 12 minutos y la correcta: tenía que quedar afuera
+
+3 para revisar.
+```
+
+**Listing E.** The draft, with a **wrong** password, and the failures noted afterwards:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+```
+
+`check.sh` with the draft, only the flagged lines:
+
+```text
+$ bash check.sh
+REVISAR  una contraseña incorrecta: tenía que quedar afuera
+REVISAR  tres fallos y la correcta al minuto: tenía que quedar afuera
+REVISAR  tres fallos y la correcta a los 9 minutos: tenía que quedar afuera
+REVISAR  tres fallos repartidos en 12 minutos y la correcta: tenía que quedar afuera
+
+4 para revisar.
+```

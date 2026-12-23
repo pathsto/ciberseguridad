@@ -113,12 +113,9 @@ class PamDeVerdad:
         reglas = texto.replace("/lib/security/pam_unix", "pam_unix").replace(
             "pam_unix.so", f"pam_debug.so auth={'success' if bien else 'auth_err'} "
                            f"acct={'acct_expired' if vencida else 'success'}")
-        # Con dir propio se respeta que sean dos carpetas distintas, pero las dos adentro de la temporal.
+        # La carpeta temporal va primero. Si la línea trae su propio dir, vale el último: también queda adentro.
         reglas = reglas.replace("dir=/run/otra", f"dir={carpeta}/otra")
-        reglas = "\n".join(r + (f" dir={carpeta}/fallos" if "pam_faillock" in r and "dir=" not in r and r[-1] != "\\" else "")
-                           + (" nodelay" if "pam_faillock" in r and r[-1] != "\\" else "") for r in reglas.split("\n"))
-        # La línea partida: las opciones van en el renglón que sigue.
-        reglas = reglas.replace("\\\n deny=3 unlock_time=600", f"\\\n deny=3 unlock_time=600 dir={carpeta}/fallos nodelay")
+        reglas = reglas.replace("pam_faillock.so", f"pam_faillock.so nodelay dir={carpeta}/fallos")
         servicio = os.path.join(carpeta, "practica-pam")
         with open(servicio, "w", encoding="utf-8") as archivo:
             archivo.write(reglas)

@@ -11,12 +11,13 @@ buena='tres campanas al alba'
 mala='otra cosa'
 servicio=/etc/pam.d/practica-pam
 
+# stdbuf hace que los mensajes salgan en el orden en que se ven en una terminal.
 # probar CLAVE ESPERADO [servicio] [operaciones]: ESPERADO es un texto que tiene que aparecer.
 probar() {
     local clave=$1 esperado=$2 cual=${3:-practica-pam} que=${4:-authenticate acct_mgmt} dio=0 salida
     echo "\$ sudo pamtester $cual ensayo $que      # escribo: $([[ $clave == "$buena" ]] && echo la correcta || echo una incorrecta)"
     # shellcheck disable=SC2086  # son varias operaciones
-    salida=$(sudo pamtester "$cual" ensayo $que <<< "$clave" 2>&1) || dio=$?
+    salida=$(sudo stdbuf -oL pamtester "$cual" ensayo $que <<< "$clave" 2>&1) || dio=$?
     printf '%s\n[código de salida %s]\n' "$salida" "$dio"
     [[ $salida == *"$esperado"* ]] || falla "se esperaba «$esperado»"
     [[ $salida == *'account management done.'* || $que != *acct_mgmt* || $dio != 0 ]] || falla 'salió con 0 y no terminó'

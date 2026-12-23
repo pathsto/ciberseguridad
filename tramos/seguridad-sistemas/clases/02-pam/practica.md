@@ -218,3 +218,164 @@ El último no tiene que mostrar nada. Hacelo también si cortás la práctica y 
 - qué dejó pasar el cambio de orden;
 - tu tabla de la parte 6, el dictamen de las tres frases y tu archivo corregido;
 - para una de tus respuestas, algo que tu evidencia no demuestra.
+
+## Listados guardados
+
+Salen de la práctica corrida en Debian 13 al armar el contenedor del laboratorio, el 23 de diciembre de 2026, con Linux-PAM 1.7.0. La cuenta y su contraseña son inventadas. La contraseña llegó por un archivo: por eso el mensaje queda pegado a `Password:`. En tu terminal baja un renglón.
+
+**Listado A.** El renglón de `ensayo`, y otra vez después de ponerle la misma contraseña:
+
+```text
+ensayo:$y$j9T$NlXh0wRg3.lCQ9yPqcFxO/$qa33hVNyns4ELVnrH9hEt5V1BmcJIdiNW879/Waf3OB:20810:0:99999:7:::
+ensayo:$y$j9T$KBulgK9XuTwRa5JUqFSzi/$eGJXpG6jG4kiYBe5nXpYjtOo9p1mla81iSLHeNpQwE/:20810:0:99999:7:::
+```
+
+**Listado B.** Los cuatro casos usan el mismo comando. Correcta e incorrecta:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Authentication failure
+```
+
+Después de vencer la cuenta, recortado:
+
+```text
+$ sudo chage -l ensayo
+Account expires                                         : Jan 02, 1970
+```
+
+Con la cuenta vencida, la correcta, una incorrecta y la correcta sin la segunda pregunta:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+Your account has expired; please contact your system administrator.
+pamtester: User account has expired
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Authentication failure
+
+$ sudo pamtester practica-pam ensayo authenticate
+Password: pamtester: successfully authenticated
+```
+
+**Listado C.** Dos incorrectas, los fallos y la correcta. Al final de esta tanda no quedaba ningún fallo anotado:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+2026-12-23 19:53:32 SVC   practica-pam                                         V
+2026-12-23 19:53:34 SVC   practica-pam                                         V
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+```
+
+La tercera incorrecta seguida, los fallos, la correcta y otra incorrecta:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+2026-12-23 19:53:37 SVC   practica-pam                                         V
+2026-12-23 19:53:39 SVC   practica-pam                                         V
+2026-12-23 19:53:41 SVC   practica-pam                                         V
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+Password: pamtester: Authentication failure
+
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+Password: pamtester: Authentication failure
+```
+
+Después de esa última seguían anotados los mismos tres. Con `requisite` en la línea 1, la correcta; y después de liberar, otra vez con el archivo original:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+pamtester: Authentication failure
+
+$ sudo faillock --user ensayo --reset
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+```
+
+**Listado D.** Con las dos primeras al revés, una incorrecta. Después de otras dos, los fallos y una incorrecta más:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: Permission denied
+
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+2026-12-23 19:54:06 SVC   practica-pam                                         V
+2026-12-23 19:54:08 SVC   practica-pam                                         V
+2026-12-23 19:54:10 SVC   practica-pam                                         V
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+The account is locked due to 3 failed logins.
+(10 minutes left to unlock)
+Password: pamtester: Authentication failure
+```
+
+La correcta, y los fallos:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+```
+
+`check.sh` con ese archivo, solo los renglones marcados:
+
+```text
+$ bash check.sh
+REVISAR  tres fallos y la correcta al minuto: tenía que quedar afuera
+REVISAR  tres fallos y la correcta a los 9 minutos: tenía que quedar afuera
+REVISAR  tres fallos repartidos en 12 minutos y la correcta: tenía que quedar afuera
+
+3 para revisar.
+```
+
+**Listado E.** El borrador, con una contraseña **incorrecta**, y los fallos anotados después:
+
+```text
+$ sudo pamtester practica-pam ensayo authenticate acct_mgmt
+Password: pamtester: successfully authenticated
+pamtester: account management done.
+$ sudo faillock --user ensayo
+ensayo:
+When                Type  Source                                           Valid
+```
+
+`check.sh` con el borrador, solo los renglones marcados:
+
+```text
+$ bash check.sh
+REVISAR  una contraseña incorrecta: tenía que quedar afuera
+REVISAR  tres fallos y la correcta al minuto: tenía que quedar afuera
+REVISAR  tres fallos y la correcta a los 9 minutos: tenía que quedar afuera
+REVISAR  tres fallos repartidos en 12 minutos y la correcta: tenía que quedar afuera
+
+4 para revisar.
+```
