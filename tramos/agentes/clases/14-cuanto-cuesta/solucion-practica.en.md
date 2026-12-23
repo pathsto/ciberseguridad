@@ -1,5 +1,5 @@
 ---
-original: 02979f91f95f
+original: d4335ad7f028
 ---
 # A reference solution
 

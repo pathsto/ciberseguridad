@@ -1,5 +1,5 @@
 ---
-original: 0b4e43904f1a
+original: 34f4ee87b088
 ---
 # Three designs and one calculation
 
