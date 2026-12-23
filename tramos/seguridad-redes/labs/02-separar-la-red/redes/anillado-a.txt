@@ -1,0 +1,15 @@
+# Plan A para la estación de anillado. Caso ficticio.
+zona agente: agente
+zona campo: tableta, camara
+zona datos: base
+zona web: mapas
+zona copias: copias
+zona guarda: guarda
+
+permite agente -> base 443
+permite tableta -> base 443
+permite mapas -> base 5432
+permite camara -> mapas 443
+permite guarda -> base 22
+permite guarda -> copias 22
+permite base -> copias 22

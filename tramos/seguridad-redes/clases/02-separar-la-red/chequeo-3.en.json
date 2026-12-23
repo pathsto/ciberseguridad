@@ -1,0 +1,32 @@
+{
+  "original": "d250bd740a7c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A hostel uses a single switch, with one VLAN for guests and another for administration. Between the two there’s a router that drops everything. Do they need to buy another switch to be in different networks?",
+      "opciones": [
+        "Yes: two hosts on the same switch are always in the same network",
+        "No: a frame from one VLAN doesn’t go out through the other’s ports",
+        "No: the switch reads the router’s rules before passing each frame"
+      ],
+      "explicacion": "They don’t. The VLAN divides the switch: what comes in through a guest port only goes out through guest ports. The first option confuses the device with the network. The third gets the answer right and the reason wrong: the switch doesn’t know the router’s rules. It separates by VLAN number, and the router decides what crosses from one to the other."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A publisher’s payroll server receives a request from the office subnet. Someone proposes accepting it without asking for a user “because it comes from inside.” What does the place it comes from say about that request?",
+      "opciones": [
+        "That it was made by someone in the office allowed to see payroll",
+        "That it’s trustworthy, if the router separates the office from the internet well",
+        "That it came from an address in that subnet, and not who made it"
+      ],
+      "explicacion": "Only that. §2.1 of NIST’s guide says it outright: network location alone doesn’t imply trust. In that subnet there may be a host that’s been taken over, or someone from the office who has no reason to see payroll. The second option is the most tempting: separating well from the internet lowers the likelihood that an outsider is in there, and doesn’t say who made this request. The server has to ask who it is and what they can do."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A sports center has two touch screens in the same subnet, and they can’t be moved. Both use the router to get to the bookings. They share no task with each other. Which measure stops the traffic from one to the other?",
+      "opciones": [
+        "Isolating the two screens’ ports on the switch",
+        "Forbidding connections between the two on the router",
+        "Allowing only connections to the bookings on the router"
+      ],
+      "explicacion": "Isolating their ports. An isolated port communicates only with ones that aren’t, so each screen still gets to the router and no longer sees the other. The other two are router rules. The last one is good for what leaves the subnet, and doesn’t touch what goes from screen to screen, which never goes through it. Each screen’s firewall would also work, if it has one."
+    }
+  }
+}
