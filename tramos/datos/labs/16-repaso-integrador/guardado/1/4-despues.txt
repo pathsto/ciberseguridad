@@ -1,0 +1,175 @@
+$ psql -X -v ON_ERROR_STOP=1 -U duenio -f trabajo/reparar.sql
+BEGIN
+ id | talon |    dia     | cliente | fieltro | piezas |  estado   
+----+-------+------------+---------+---------+--------+-----------
+  5 |   206 | 2026-11-09 |       3 | F4      |      1 | pendiente
+(1 row)
+
+DELETE 1
+ encargo | piezas 
+---------+--------
+       9 |      4
+(1 row)
+
+INSERT 0 1
+CREATE INDEX
+COMMIT
+
+$ psql -X -v ON_ERROR_STOP=1 -U duenio -f trabajo/permisos.sql
+REVOKE
+
+$ python3 sombreros.py usar postgres
+00000  mostrador: ve los clientes con su teléfono
+00000  mostrador: agrega un cliente
+00000  mostrador: corrige un teléfono
+00000  mostrador: anota un encargo
+00000  mostrador: marca un encargo armado
+00000  mostrador: anota una salida
+00000  mostrador: descuenta piezas
+00000  mostrador: ve las salidas
+00000  informe: ve los fieltros
+00000  informe: ve los encargos
+00000  informe: ve las salidas
+00000  informe: ve los nombres de los clientes
+00000  agente: ve los fieltros
+00000  agente: ve los encargos
+00000  agente: ve los nombres de los clientes
+00000  agente: anota un encargo
+
+$ bash intentar.sh agente "SELECT * FROM clientes_sin_telefono"
+rol: agente
+ id | nombre 
+----+--------
+  1 | Odila
+  2 | Fermín
+  3 | Ivonne
+  4 | Tadeo
+  5 | Selva
+(5 rows)
+
+código: 00000
+
+$ bash intentar.sh agente "SELECT telefono FROM clientes"
+rol: agente
+ERROR:  permission denied for table clientes
+código: 42501
+
+$ bash intentar.sh agente "SELECT codigo, quedan FROM fieltros"
+rol: agente
+ codigo | quedan 
+--------+--------
+ F1     |      5
+ F2     |      8
+ F3     |      9
+ F4     |      9
+ F5     |      6
+ F6     |      7
+(6 rows)
+
+código: 00000
+
+$ bash intentar.sh agente "UPDATE fieltros SET quedan = 0"
+rol: agente
+ERROR:  permission denied for table fieltros
+código: 42501
+
+$ bash intentar.sh agente "INSERT INTO encargos (cliente, fieltro, piezas) VALUES (2, 'F1', 1)"
+rol: agente
+INSERT 0 1
+código: 00000
+
+$ bash intentar.sh agente "INSERT INTO encargos (cliente, fieltro, piezas, estado) VALUES (2, 'F1', 1, 'armado')"
+rol: agente
+ERROR:  permission denied for table encargos
+código: 42501
+
+$ bash intentar.sh agente "UPDATE encargos SET estado = 'armado' WHERE id = 4"
+rol: agente
+ERROR:  permission denied for table encargos
+código: 42501
+
+$ bash intentar.sh informe "SELECT telefono FROM clientes"
+rol: informe
+ERROR:  permission denied for table clientes
+código: 42501
+
+$ bash intentar.sh informe "DELETE FROM salidas"
+rol: informe
+ERROR:  permission denied for table salidas
+código: 42501
+
+$ bash intentar.sh mostrador "UPDATE fieltros SET quedan = quedan - 1 WHERE codigo = 'F6'"
+rol: mostrador
+UPDATE 1
+código: 00000
+
+$ bash intentar.sh mostrador "DELETE FROM encargos WHERE id = 4"
+rol: mostrador
+ERROR:  permission denied for table encargos
+código: 42501
+
+$ pg_dump -d sombrereria > trabajo/copia-nueva.sql
+
+$ createdb -T template0 ensayo2
+
+$ psql -X -q -v ON_ERROR_STOP=1 -1 -d ensayo2 < trabajo/copia-nueva.sql > /dev/null; echo "código: $?"
+código: 0
+
+$ psql -X -d ensayo2 -c "\dtv"
+                List of relations
+ Schema |         Name          | Type  | Owner  
+--------+-----------------------+-------+--------
+ public | clientes              | table | duenio
+ public | clientes_sin_telefono | view  | duenio
+ public | encargos              | table | duenio
+ public | fieltros              | table | duenio
+ public | salidas               | table | duenio
+(5 rows)
+
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM fieltros ORDER BY 1') <(psql -X -At -d ensayo2 -c 'SELECT * FROM fieltros ORDER BY 1') && echo iguales
+iguales
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM clientes ORDER BY 1') <(psql -X -At -d ensayo2 -c 'SELECT * FROM clientes ORDER BY 1') && echo iguales
+iguales
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM encargos ORDER BY 1') <(psql -X -At -d ensayo2 -c 'SELECT * FROM encargos ORDER BY 1') && echo iguales
+iguales
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM salidas ORDER BY 1') <(psql -X -At -d ensayo2 -c 'SELECT * FROM salidas ORDER BY 1') && echo iguales
+iguales
+
+$ bash check.sh postgres
+bien  PostgreSQL: fieltros
+bien  PostgreSQL: clientes
+bien  PostgreSQL: encargos
+bien  PostgreSQL: salidas
+bien  no entra: un talón ya usado
+bien  entran: dos encargos sin talón
+bien  mostrador ve los clientes con su teléfono
+bien  mostrador agrega un cliente
+bien  mostrador corrige un teléfono
+bien  mostrador anota un encargo
+bien  mostrador marca un encargo armado
+bien  mostrador anota una salida
+bien  mostrador descuenta piezas
+bien  mostrador ve las salidas
+bien  informe ve los fieltros
+bien  informe ve los encargos
+bien  informe ve las salidas
+bien  informe ve los nombres de los clientes
+bien  agente ve los fieltros
+bien  agente ve los encargos
+bien  agente ve los nombres de los clientes
+bien  agente anota un encargo
+bien  ningún rol puede hacer algo que nadie pidió
+bien  ensayo2, tablas y vistas, con su dueño
+bien  ensayo2, columnas
+bien  ensayo2, restricciones
+bien  ensayo2, índices
+bien  ensayo2, permisos
+bien  ensayo2, filas de fieltros
+bien  ensayo2, filas de clientes
+bien  ensayo2, filas de encargos
+bien  ensayo2, filas de salidas
+Está todo.

@@ -1,0 +1,32 @@
+{
+  "original": "692c0d8605ad",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the wicker basket workshop. The proxy allows `planillas.example`, where anyone can open an account and share spreadsheets, and the workshop keeps its orders there. What’s worth looking at first so that an order doesn’t end up in someone else’s hands?",
+      "opciones": [
+        "Whether the name is written exactly in the list, without wildcards",
+        "Whether the service changed address in the last few days",
+        "What the agent’s account can do there, and which spreadsheets it sees"
+      ],
+      "explicacion": "What the account can do. The name is the same whether the agent writes down an order, shares the spreadsheet with a stranger or logs in with another account: to the proxy they’re the same. An account that only adds rows, without reading the others or sharing, cuts off the first two paths. Logging in with another account is still possible, and it shrinks if there’s little to read on that host. An exact name is worth having, and it changes none of this."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. The router lets the `agente` host ask only the workshop’s DNS server. That server looks outside for the names it doesn’t know. Everything else goes out through a proxy with a list. What does it add if that server answers `agente` only for internal names?",
+      "opciones": [
+        "That data can no longer leave written in the name being asked for",
+        "That the proxy no longer needs a list of names",
+        "That programs can no longer find the proxy"
+      ],
+      "explicacion": "It closes that path: if the server doesn’t ask outside on `agente`’s behalf, the name reaches nobody. The work goes on, because the one that looks up the destinations’ addresses is the proxy. The most likely mistake is to think that choosing the server was already enough: that limits who is asked, not what. The proxy’s name is internal, so it’s still found, and the proxy’s list is needed just the same."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A workshop has finished loading its egress list. Which test best shows that it came out right?",
+      "opciones": [
+        "Ten odd destinations, and all ten fail",
+        "Each task, and it works; and outside destinations and ports, and they fail",
+        "A week of work without anyone complaining"
+      ],
+      "explicacion": "The one with both parts. An empty list, which cuts off all the work, also passes the test of ten odd destinations failing. A list that lets everything out also passes a week without complaints, and a monthly task may be missing besides. The most likely mistake is the first option, because it looks like the most demanding test. The good one doesn’t prove everything either: it’s a sample."
+    }
+  }
+}

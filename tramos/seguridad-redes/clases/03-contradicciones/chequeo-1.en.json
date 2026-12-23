@@ -1,0 +1,32 @@
+{
+  "original": "26ba71443a27",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A host that has just been turned on asks its local network who has the server’s IP address. Another host, which isn’t the server, answers. No one else answers. What does the one that asked do?",
+      "opciones": [
+        "It discards the reply, because the MAC isn’t the server’s",
+        "It asks the switch whether that host is really the server",
+        "It accepts it, and sends that host what was meant for the server"
+      ],
+      "explicacion": "It accepts it. ARP ties an IP to a MAC from what the one answering says, and it carries nothing to check it with. The first option assumes that the one asking already knows who the server is, and that’s exactly what it’s finding out. The switch delivers frames: it has no opinion on what they say. If you chose one of those two before reading, it’s a reasonable mistake, and it’s the reason for this class."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An optician’s list says that the server `turnos` (appointments) has `.8` and the MAC `:08`. In the capture from `mostrador` (counter) there’s a single packet about that address: an announcement that `.8` is at `:3f`. What is proven?",
+      "opciones": [
+        "A message arrived that ties `.8` to a MAC not on the list",
+        "An outside host is reading what is addressed to `turnos`",
+        "`turnos` had its card replaced and no one corrected the list"
+      ],
+      "explicacion": "Only that that message arrived. The other two are possible explanations, and with one packet you can’t choose. The second adds something more: that someone read traffic, and in the capture there isn’t even a frame addressed to `:3f`. Looking at `ip link` on `turnos` separates one from the other."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At that same optician’s it turns out that `:3f` is another host. Someone proposes writing a rule on the router that drops everything coming from `:3f`. `mostrador`, `turnos` and `:3f` are on the same network. What changes for `mostrador`?",
+      "opciones": [
+        "It stops receiving the announcements from `:3f`, and still reaches `turnos`",
+        "Nothing: those announcements reach it through the switch, not the router",
+        "It stops receiving them only if the rule comes before the others"
+      ],
+      "explicacion": "Nothing. Between hosts on the same network, frames go through the switch and the router doesn’t decide on them. That’s what makes the first option misleading: the rule names the right host and is in the wrong place. The order of the rules matters for what crosses the router, and this doesn’t cross it. The third reading shows what can be done at the switch."
+    }
+  }
+}

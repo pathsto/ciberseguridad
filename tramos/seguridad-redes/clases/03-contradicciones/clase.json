@@ -1,0 +1,178 @@
+{
+  "id": "seguridad-redes/03",
+  "titulo": "Reconocer contradicciones sobre quién es quién en la red local",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una tabla de vecinos y seguir una pregunta de ARP, y decir por qué una captura hecha en un tercer equipo no muestra la respuesta, como en la clase 3 de Redes de datos.",
+    "Reconocer los cuatro mensajes de DHCP y qué entrega cada uno, como en la clase 10 de Redes de datos.",
+    "Decir qué trae un anuncio de router de IPv6 y qué hace con él un equipo, como en la clase 6 de Redes de datos.",
+    "Explicar por qué un agente puede obedecer un texto ajeno y qué es el privilegio mínimo, como en las clases 13 y 14 de Introducción a la seguridad.",
+    "Correr un programa de Python desde la terminal. No hace falta escribir código ni tener una lista de equipos: el laboratorio trae una."
+  ],
+  "entender": [
+    "Por qué ARP, DHCP y los anuncios de router de IPv6 aceptan una respuesta sin comprobar quién la manda.",
+    "Por qué una contradicción con la lista de equipos puede ser un error o un ataque, y por qué el dato que lo separa casi nunca está en otro paquete."
+  ],
+  "construir": {
+    "que": "Un informe de tres contradicciones en una red inventada, con el número de paquete que sostiene cada una, dos explicaciones, el dato que las separa y una medida elegida.",
+    "comprobar": "Buscá cada contradicción a mano, comparando la captura con la lista de equipos. Después corré `check.sh casos`: rechaza un paquete que coincide con la lista, como el del equipo que cambió de placa con aviso previo. Si tu informe dice «ataque», marcá qué paquete lo muestra; si no hay ninguno, sobra."
+  },
+  "objetivos": [
+    "Encontrar en una captura una dirección que cambia de MAC, una oferta de DHCP y un anuncio de router que no corresponden, y citar el número de paquete.",
+    "Separar lo que un paquete prueba de las explicaciones que quedan abiertas.",
+    "Elegir el dato que separa dos explicaciones, y reconocer los que no las separan.",
+    "Elegir entre aislar puertos, aceptar mensajes solo del puerto previsto y vigilar, y decir qué no cubre cada medida."
+  ],
+  "requiere": [
+    "redes/03",
+    "redes/06",
+    "redes/10",
+    "intro-seguridad/13",
+    "intro-seguridad/14"
+  ],
+  "minutos": 275,
+  "bibliografia": [
+    {
+      "ref": "ra-ajenos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2 y 3, que se leen en la parte 1 de la práctica: de dónde sale un anuncio que no corresponde y qué se puede hacer. El §5 lo compara con DHCP."
+    },
+    {
+      "ref": "arp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. «Packet Reception»: los pasos de quien recibe un ARP, donde se ve que nada comprueba quién lo manda."
+    },
+    {
+      "ref": "arp-conflicto-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.3, el aviso al tomar una dirección, y el §2.4, qué hace un equipo cuando otro usa la suya."
+    },
+    {
+      "ref": "dhcp-seguridad-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.1, cómo elige el cliente entre varias ofertas, y el §7, qué puede entregar un servidor que no corresponde."
+    },
+    {
+      "ref": "vecinos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §11.1: cualquier equipo de la red local puede anunciarse como router."
+    },
+    {
+      "ref": "ra-guard-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2 y 3: el filtro de anuncios en el switch, en su forma más simple, y cuándo no sirve."
+    },
+    {
+      "ref": "ra-guard-limites-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §1: por qué tener el filtro no prueba que reconozca todos los anuncios."
+    },
+    {
+      "ref": "bridge-aislado",
+      "grupo": "base",
+      "para_que": "En inglés. La opción `isolated`: aislar puertos de un switch hecho con Linux."
+    },
+    {
+      "ref": "arpwatch-avisos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué escribe un programa que vigila las parejas de IP y MAC cuando una cambia."
+    },
+    {
+      "ref": "tcpdump-perdidos",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Las opciones `-r`, `-e`, `-n` y `-#`, para leer las mismas capturas con otra herramienta y comparar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El servidor cambió de placa (8 min)",
+      "texto": "Caso ficticio. En un taller de barriletes, un programa manda este aviso: «la dirección de `planos` cambió: ahora está en otra placa de red». `planos` es el servidor donde se guardan los diseños. Una persona dice: «es un ataque, alguien se hace pasar por el servidor: hay que desconectarlo ya». Otra dice: «no es nada, le habrán cambiado la placa». ¿Qué prueba ese aviso? ¿Qué harías primero? ¿Qué dato te diría cuál de las dos tiene razón, y dónde lo buscarías? Contestá sin buscar y explicá por qué. Anotá también qué te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Nadie comprueba quién contesta (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿A quién le cree? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dos explicaciones y el dato que las separa (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué dato sirve (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Aislar, aceptar solo de un puerto o vigilar (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué cubre cada medida (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/03-contradicciones",
+      "verifica": "labs/03-contradicciones/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tres capturas del taller de barriletes (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá el paquete o el renglón de la lista que la sostiene. Fijate a quién va dirigida cada trama, y si la frase dice qué pasó o por qué pasó.",
+      "titulo": "El informe de la semana siguiente (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

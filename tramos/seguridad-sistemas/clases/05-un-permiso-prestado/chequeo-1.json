@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En el equipo de una lavandería hay esta regla: `noa ALL=(root) /usr/sbin/service`. Quien la escribió dice: «Solo puede correr `service` pelado, que no hace nada». ¿Es así?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: sin argumentos en la regla, no puede agregar ninguno",
+        "No: puede correrlo con los argumentos que quiera",
+        "No: la regla está mal escrita y sudo la ignora"
+      ],
+      "correcta": 1,
+      "explicacion": "Con los que quiera. Si la regla nombra solo el programa, cualquier argumento pasa: Noa puede parar cualquier servicio. Es el error más común al leer estas reglas, porque uno espera que lo que no se nombra quede prohibido. Para permitir el programa sin argumentos, la regla tiene que terminar en `\"\"`. Y la regla está bien escrita: `visudo` contesta `parsed OK`."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El archivo `/srv/menu/semana.txt` de un comedor es de la cuenta `menu`, que lo puede escribir. Ivo tiene que corregirlo. ¿Qué cuenta de destino pondrías en su regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "`(root)`, porque sudo sirve para actuar como root",
+        "`(ALL)`, para que no falle si el archivo cambia de dueño",
+        "`(menu)`, porque con esa cuenta alcanza"
+      ],
+      "correcta": 2,
+      "explicacion": "`(menu)`. La cuenta de destino es la que presta el permiso, y `menu` ya puede escribir ese archivo. Si algo sale mal, sale mal con lo que puede `menu`, no con lo que puede root. La primera opción funciona y entrega más de lo que hace falta: sudo puede actuar como cualquier cuenta. La segunda deja elegir entre todas, root incluida, para prevenir un cambio que nadie pidió."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. `visudo -cf` contesta `parsed OK` sobre la regla de una ayudante. ¿Qué quedó comprobado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien escrita",
+        "Que está bien escrita y no deja hacer nada peligroso",
+        "Que la ayudante ya puede usarla"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que está bien escrita. Una regla que permite todo da la misma respuesta. La segunda opción le pide a `visudo` una opinión que no da: no sabe cuál era la tarea. La tercera se adelanta: `-f` revisó un archivo cualquiera, que todavía no está donde sudo lo lee. Para saber qué deja pasar hay que hacer los pedidos, los que tienen que salir y los que no."
+    }
+  ]
+}

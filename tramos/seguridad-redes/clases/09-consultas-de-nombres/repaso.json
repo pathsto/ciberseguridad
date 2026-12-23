@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. A las 9:00, una notebook recibe `10.2.0.40` por DHCP, con una duración de 8 horas. A las 11:00 se la llevan del local, y no renueva ni avisa. A las 18:30, otra computadora recibe `10.2.0.40`. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor falló: le dio a la segunda una dirección ocupada",
+        "Es lo previsto: el plazo de la primera venció a las 17:00",
+        "La notebook le pasó su dirección a la segunda al irse"
+      ],
+      "correcta": 1,
+      "explicacion": "Es lo previsto. Como en la clase 10 de Redes de datos, DHCP presta por un plazo, y si nadie lo renueva la dirección vuelve a quedar libre: 9:00 más 8 horas son las 17:00. Los equipos no se pasan direcciones entre ellos; reparte el servidor. Ocupada habría estado si la prestaba a las 16:00. Hoy esto importa mucho: el mismo número, el mismo día, puede ser de dos equipos."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. A las 10:00:00, el resolver de una oficina averigua la dirección de `mapas.example`, con TTL 600, y la guarda. A las 10:04:00, otra computadora de la oficina le pregunta por el mismo nombre. ¿Quién se entera de esa segunda pregunta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El resolver y el servidor con autoridad de `mapas.example`",
+        "Solo el servidor con autoridad de `mapas.example`",
+        "Solo el resolver de la oficina"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo el resolver. La copia vale hasta las 10:10:00, así que contesta con ella y no le pregunta a nadie más, como viste en la clase 11 de Redes de datos. El error más común es pensar que cada pregunta recorre todo el camino. Para hoy: según dónde se anoten las consultas, esta queda registrada o no."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa pregunta por `balanza.taller.test` y recibe `NXDOMAIN`. ¿Qué sabés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que quien contestó dice que ese nombre no existe",
+        "Que la balanza está apagada o desconectada",
+        "Que el servidor de nombres no está contestando"
+      ],
+      "correcta": 0,
+      "explicacion": "Que le contestaron que ese nombre no existe. `NXDOMAIN` es una respuesta completa, así que el servidor funciona. Del equipo no dice nada: puede estar prendido y tener otro nombre, o no estar anotado. Confundir «el nombre no existe» con «el equipo no anda» lleva a revisar cables cuando había que revisar una lista. Hoy vas a ver muchos `NXDOMAIN` juntos y vas a tener que decidir cuánto dicen."
+    }
+  ]
+}

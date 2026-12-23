@@ -1,0 +1,162 @@
+{
+  "id": "seguridad-redes/07",
+  "titulo": "Elegir dónde poner un sensor y qué registros guardar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir qué cambia NAT en un paquete de ida y en uno de vuelta, como en la clase 14 de Redes de datos.",
+    "Explicar por qué el tráfico entre dos equipos de la misma subred no pasa por el router, como en las clases 3 y 4 de Redes de datos.",
+    "Reconocer `SYN`, `ACK`, `FIN` y `RST` en una captura, como en la clase 8 de Redes de datos.",
+    "Correr un programa de Python desde la terminal. No hace falta haber hecho otra clase de este tramo: lo que se necesita sobre túneles y sobre UTC está explicado acá."
+  ],
+  "entender": [
+    "Por qué un sensor que no muestra algo puede estar mal ubicado, perder paquetes o tener mal la hora, y cómo se separa cada caso.",
+    "Por qué el segundo sensor se elige por lo que suma, y por qué guardar más no reemplaza mirar en otro lugar."
+  ],
+  "construir": {
+    "que": "Una tabla que cruza cuatro lugares con seis preguntas, el par de sensores que más contesta, una línea de tiempo corregida y un plan de qué se guarda, cuánto tiempo, para qué y quién lo lee.",
+    "comprobar": "Apoyá cada «sí» de la tabla en un número de paquete y corré `check.sh`. Después buscá el error más fácil de no ver: para cada «no aparece», decí si no pasa por ahí, si no se puede leer, si se perdió o si está a otra hora. Si no sabés cuál, todavía no podés escribir «no pasó»."
+  },
+  "objetivos": [
+    "Seguir una misma conexión en cuatro capturas y decir qué cambia en cada lugar.",
+    "Decidir qué preguntas contesta cada lugar y elegir los dos sensores que más contestan juntos.",
+    "Nombrar el tráfico que no ve ninguno de los sensores elegidos.",
+    "Corregir un reloj con un paquete visto en dos lugares, ordenar eventos en UTC y encontrar paquetes perdidos.",
+    "Escribir qué se guarda, cuánto tiempo, para qué y quién lo lee, sin contenido que ninguna pregunta necesite."
+  ],
+  "requiere": [
+    "redes/04",
+    "redes/08",
+    "redes/14",
+    "intro-seguridad/14"
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "nist-ids",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.2.2, páginas 4-4 a 4-7: dónde se pone un sensor y de qué maneras recibe el tráfico. Es la lectura de la parte 1. El §4.3.3.4 dice qué pasa con el tráfico cifrado y con mucha carga."
+    },
+    {
+      "ref": "ncsc-registros",
+      "grupo": "base",
+      "para_que": "En inglés. Los pasos A, B y C: partir de las preguntas, decidir cuánto tiempo se guarda y quién lee, y anotar en UTC."
+    },
+    {
+      "ref": "tiempo-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §§4.2 a 4.4. Cómo se escribe una hora con su diferencia con UTC, y qué problema trae una sin zona."
+    },
+    {
+      "ref": "tcpdump-perdidos",
+      "grupo": "base",
+      "para_que": "En inglés. Buscá «dropped by kernel»: qué cuenta cada uno de los tres números que muestra `tcpdump` al terminar."
+    },
+    {
+      "ref": "privacidad-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §§5.2.3 y 6.1. Qué es usar un dato para otro fin y por qué conviene guardar lo mínimo."
+    },
+    {
+      "ref": "wireguard-claves",
+      "grupo": "base",
+      "para_que": "En inglés. «Simple Network Interface»: qué hace WireGuard con un paquete antes de mandarlo. Acá alcanza con esa sección."
+    },
+    {
+      "ref": "zeek-perdidas",
+      "grupo": "profundizar",
+      "para_que": "En inglés, una página. Cómo un sensor estima, a partir de los paquetes que sí tiene, cuántos le faltan."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Por ahí pasa todo» (8 min)",
+      "texto": "Caso ficticio. Una salina embolsa sal y la despacha en camiones. En la oficina hay tres computadoras: la que arma las cargas, la que pesa las bolsas y una donde trabaja un agente de IA que lee los pedidos. Un router las une con internet y con la casa central, a la que se llega por un túnel cifrado. Alguien propone: «Pongamos un sensor en el cable que sale a internet: por ahí pasa todo. Guardamos los paquetes completos durante un año, por las dudas. Si algo no aparece ahí, no pasó». ¿Qué parte le creés y qué parte no? ¿Qué no se vería desde ese lugar? ¿Qué guardarías vos, y para qué? Contestá sin buscar y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que pasa por cada lugar (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Se ve desde ahí? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Primero las preguntas (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué suma y qué sobra (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuánto creerle a un registro (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "No está. ¿Por qué? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/07-donde-poner-un-sensor",
+      "verifica": "labs/07-donde-poner-un-sensor/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Cuatro capturas y seis preguntas (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué registro la sostiene: si ese paquete pasa por ahí, si ahí se puede leer el dato y con qué reloj se anotó la hora.",
+      "titulo": "Las notas para quien siga (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

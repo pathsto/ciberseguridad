@@ -1,0 +1,4 @@
+# fila | desde | hacia | protocolo | puerto | familias | dueño | para qué y cuándo
+C1 | sonda    | registro | tcp | 8080 | ipv4 ipv6 | producción     | anotar el oxígeno, cada cinco minutos
+C2 | oficina  | registro | tcp | 8080 | ipv4 ipv6 | administración | mirar las mediciones, todos los días
+C3 | comedero | alarmas  | tcp | 9000 | ipv4      | producción     | avisar que se trabó, solo cuando se traba

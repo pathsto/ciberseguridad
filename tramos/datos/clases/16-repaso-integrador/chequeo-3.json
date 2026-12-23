@@ -1,0 +1,47 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un museo del paraguas falta un pago que figura en papel. El rol `boleteria` puede borrar pagos y nadie se lo había pedido. No hay registro de cambios. ¿Qué escribís en el informe?",
+      "opciones": [
+        "Que el pago lo borró `boleteria`, el único rol con un permiso de más",
+        "Que `boleteria` pudo borrarlo, y que con esto no se sabe si pasó",
+        "Que el permiso no tiene importancia hasta que se sepa quién fue"
+      ],
+      "correcta": 1,
+      "explicacion": "Que pudo, y que no se sabe. También pudo pasar que nadie cargara el pago, o que lo borrara el dueño de la tabla. El permiso sobra igual y se saca hoy: no hace falta un culpable para eso. Por eso la tercera opción tampoco va."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Se restauró la copia de un criadero de caracoles y `psql` salió con código 0. Alguien tomó las cinco tablas de la base restaurada y comparó cada una con la original: son iguales. ¿Alcanza para decir que la copia está completa?",
+      "opciones": [
+        "Sí: no hubo errores y todas las tablas comparadas son iguales",
+        "No: una restauración sin ningún aviso siempre está incompleta",
+        "No: falta ver si la original tiene algo más que esas cinco"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta mirar desde la original. Si tiene seis tablas, la sexta no apareció en ninguna comparación. El código 0 dice que lo que había en la copia entró, no que estuviera todo. La segunda opción inventa una regla: una copia completa también puede restaurarse en silencio."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un taller de vitrales, alguien anota: «`informe` no puede borrar vidrios. Probé `DELETE FROM vidrio` y dio `42P01`». La tabla se llama `vidrios`. En `\\dp`, el único permiso de `informe` sobre ella es `informe=r/duenio`, y en la lista solo están el dueño y ese renglón. ¿Qué decís de la conclusión?",
+      "opciones": [
+        "Se sostiene por `\\dp`; el intento hay que repetirlo con el nombre bien escrito",
+        "Es falsa: el error fue por el nombre, así que `informe` puede borrar",
+        "Está probada por el intento, porque la base no borró nada"
+      ],
+      "correcta": 0,
+      "explicacion": "El intento no llegó a poner a prueba el permiso: `42P01` dice que esa tabla no existe. Pero hay otra evidencia, la `r` sola, que es leer. Una prueba que no sirve no vuelve falsa la conclusión. Repetido con `vidrios`, se espera `42501`."
+    },
+    {
+      "id": "c3-4",
+      "tipo": "abierta",
+      "enunciado": "La tienda de imanes de la lectura: el rol `web` borraba pedidos sin que nadie lo pidiera. Le sacaron todo con `REVOKE ALL ON pedidos FROM web`, probaron borrar como `web` y dio `42501`. Anotaron «Reparado y comprobado». ¿Qué está probado, qué falta y qué puede haberse roto?",
+      "respuesta_modelo": "Está probado que `web` ya no puede borrar pedidos. Falta probar que siga haciendo lo que necesita. `REVOKE ALL` también le sacó ver y anotar pedidos, si esos permisos los tenía dados sobre esa tabla: la tienda puede haber dejado de vender. Había que sacar solo `DELETE` y correr las tareas de `web` antes y después.",
+      "explicacion": "Una reparación tiene dos pruebas: la falla ya no está y lo demás sigue igual. Acá hicieron la primera. Si tu respuesta dice que el `42501` no prueba nada, revisala: la tabla existe y el rol es el correcto, así que es una negativa de permisos."
+    }
+  ]
+}

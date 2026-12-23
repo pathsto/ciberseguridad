@@ -1,0 +1,32 @@
+{
+  "original": "cf37002ac284",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A router joins `biblioteca` (`10.81.1.0/24`) and `deposito` (`10.81.2.0/24`). Someone adds at the start of `forward`: `iifname \"biblioteca\" ip saddr != 10.81.1.0/24 drop`. Among the packets that come in through `biblioteca`, which one is still not dropped by this rule even though its source is false?",
+      "opciones": [
+        "One that claims to come from `10.81.2.7`, which belongs to `deposito`",
+        "One that claims to come from `198.51.100.4`, which belongs to neither",
+        "One sent by `10.81.1.30` that claims to come from `10.81.1.9`"
+      ],
+      "explicacion": "The third. `10.81.1.9` belongs to the `biblioteca` network, so the rule doesn’t match: the router has no way of knowing that another machine on the same network sent it. The other two carry a source that can’t come in through that interface, and the rule drops them. It sees nothing of IPv6 either: that needs another one with `ip6 saddr`."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. You loaded a new filter into the router and the orders page still works on Olga’s computer, where it had been open since the morning. Is that enough to say the new filter allows it?",
+      "opciones": [
+        "Yes: if the filter didn’t allow it, it would have been cut off on loading",
+        "No: it may be a connection that was already open. You have to test with a new one",
+        "No: you have to wait a whole day and see whether anyone complains they can’t get in"
+      ],
+      "explicacion": "It isn’t enough. The rule that accepts `established` lets what was already open continue, even if no rule allows starting it now. You have to open a new connection and see which rule decides it. The first option assumes that loading rules cuts off what is already working. The third leaves the test in the hands of whoever ends up unable to work."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. You’re going to narrow the filter of a router you reach over SSH, through one of the networks it filters. You’ve already saved the current rules and `nft -c` found no errors in the new file. What do you do before loading it?",
+      "opciones": [
+        "I schedule the current rules to come back in a few minutes, and cancel that if everything works",
+        "I load it: if `nft -c` found no errors, I can’t get locked out",
+        "I copy the current rules to my computer, so I can load them again from there if something fails"
+      ],
+      "explicacion": "Schedule the way back. If the change cuts off your own connection, the router goes back on its own. `nft -c` checks that the commands are valid, and a valid rule can lock you out. Having the copy on your computer is useful, but if you’re locked out you have no way to load it: the way back can’t depend on the same path you might cut off."
+    }
+  }
+}

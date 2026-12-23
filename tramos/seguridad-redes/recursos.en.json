@@ -1,5 +1,5 @@
 {
-  "original": "656690d0e341",
+  "original": "e48a321d4b0b",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -51,15 +51,31 @@
     },
     "ra-ajenos-rfc": {
       "titulo": "RFC 6104: Rogue IPv6 Router Advertisement Problem Statement",
-      "por_que": "Class 3. Read: §§2, 3 and 5.3 to 5.6. Tells router advertisements caused by a mistake from those sent by an attacker and compares ways to stop them. Link only."
+      "por_que": "Class 3. Read: §§2, 3 and 5.1 to 5.6. Tells router advertisements caused by a mistake from those sent by an attacker and compares ways to stop them. Link only."
     },
     "arp-conflicto-rfc": {
       "titulo": "RFC 5227: IPv4 Address Conflict Detection",
-      "por_que": "Class 3. Read: §2.4. Describes what a host does when another one announces its same IP address; it helps to recognize a conflict that is not an attack. Link only."
+      "por_que": "Class 3. Read: §§2.3 and 2.4. Describes what a host does when another one announces its same IP address; it helps to recognize a conflict that is not an attack. Link only."
     },
     "dhcp-seguridad-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
-      "por_que": "Class 3. Read: §7. Acknowledges that DHCP does not authenticate and that an unauthorized server can hand out a false configuration. Link only."
+      "por_que": "Classes 3 and 9. Read: §§3.1 and 7. Acknowledges that DHCP does not authenticate, that an unauthorized server can hand out a false configuration and that a client can pass itself off as another. Class 9 uses §7. Link only."
+    },
+    "arp-rfc": {
+      "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
+      "por_que": "Class 3. Read: “Packet Reception”. Shows that whoever receives an ARP message updates the pair it already had without checking who sends it. Link only."
+    },
+    "vecinos-rfc": {
+      "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
+      "por_que": "Class 3. Read: §11.1. Acknowledges that any host on the local network can announce itself as a router. Link only."
+    },
+    "ra-guard-rfc": {
+      "titulo": "RFC 6105: IPv6 Router Advertisement Guard",
+      "por_que": "Class 3. Read: §§2 and 3. Describes how a switch accepts router advertisements only from the expected ports, and on which networks it does not apply. Link only."
+    },
+    "ra-guard-limites-rfc": {
+      "titulo": "RFC 7113: Implementation Advice for IPv6 Router Advertisement Guard (RA-Guard)",
+      "por_que": "Class 3. Read: §§1 and 3. Warns that some versions of RA-Guard did not recognize every advertisement and tells manufacturers how to fix it. Link only."
     },
     "arpwatch-avisos": {
       "titulo": "arpwatch(8)",
@@ -71,15 +87,31 @@
     },
     "nist-firewall-politica": {
       "titulo": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
-      "por_que": "Classes 4 and 5. Read: §§2.1.4 and 2.1.5, on proxies, and §§5.2.2, 5.2.3 and 5.5, on rules, logs and review. Gives criteria for each rule to be specific, carry a comment and be reviewed."
+      "por_que": "Classes 4 and 5. Read: §§2.1.4 and 2.1.5, on proxies, §4.1.1, on invalid sources, and §§5.2.2, 5.2.3 and 5.5, on rules, logs and review. Gives criteria for each rule to be specific, carry a comment and be reviewed."
     },
     "nft-contadores": {
       "titulo": "nft(8)",
-      "por_que": "Class 4. Read: the --check option, “LOG STATEMENT” and “COUNTER STATEMENT”. Says how to check a rule set without applying it, count packets and log the ones a rule decides."
+      "por_que": "Class 4. Read: the --check and --stateless options, “RULESET”, “RULES”, “FIB EXPRESSIONS”, “LOG STATEMENT”, “COUNTER STATEMENT” and “XT STATEMENT”. Says how to check a rule set without applying it, save it and load it again, comment each rule, count packets and log the ones a rule decides."
     },
     "origen-falso-rfc": {
       "titulo": "RFC 2827: Network Ingress Filtering",
       "por_que": "Class 4. Read: §3. Explains why it is worth rejecting, and logging, a packet whose source address cannot come from that interface. Link only."
+    },
+    "nft-comentario": {
+      "titulo": "libnftnl 1.2.9: include/libnftnl/udata.h",
+      "por_que": "Class 4. Read: the definition NFTNL_UDATA_COMMENT_MAXLEN. Says how many bytes fit in a rule’s comment on Debian 13. Link only."
+    },
+    "systemd-run-vuelta": {
+      "titulo": "systemd-run(1)",
+      "por_que": "Class 4. Read: the description, --on-active and the example with a timer. Says how to ask for a command to run in a few minutes, so as to roll back even if you get locked out. Link only."
+    },
+    "man-netns-filtro": {
+      "titulo": "ip-netns(8): network namespace management",
+      "por_que": "Class 4. Read: the description and the add, delete, exec and pids commands. It’s the basis of the optional part, which builds the simulated network. Link only."
+    },
+    "man-veth-filtro": {
+      "titulo": "veth(4): Virtual Ethernet Device",
+      "por_que": "Class 4. Read: the whole description. Explains the virtual cable that joins the simulated machines. Link only."
     },
     "mud-rfc": {
       "titulo": "RFC 8520: Manufacturer Usage Description Specification",
@@ -87,7 +119,7 @@
     },
     "connect-rfc": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Class 5. Read: §9.3.6. Defines CONNECT and asks for it to be limited to known ports or a list of destinations. Link only."
+      "por_que": "Classes 5 and 9. Read: for class 5, §9.3.6, which defines CONNECT and asks for it to be limited to known ports or a list of destinations; for class 9, §7.2, which explains how a server tells apart several names that share its address. Link only."
     },
     "tinyproxy-filtro": {
       "titulo": "tinyproxy.conf(5)",
@@ -151,7 +183,7 @@
     },
     "tcpdump-perdidos": {
       "titulo": "tcpdump(1)",
-      "por_que": "Class 7. Read: the counters shown when it ends. Says what “dropped by kernel” means, a sign that the capture is incomplete. Link only."
+      "por_que": "Classes 3 and 7. Read: the options `-r`, `-e`, `-n` and `-#`, and the counters shown when it ends. Says what “dropped by kernel” means, a sign that the capture is incomplete. Link only."
     },
     "flujo-rfc": {
       "titulo": "RFC 7011: Specification of the IP Flow Information Export (IPFIX) Protocol",
@@ -180,6 +212,22 @@
     "dns-privacidad-rfc": {
       "titulo": "RFC 9076: DNS Privacy Considerations",
       "por_que": "Class 9. Read: §§4.2 and 6.1.4. Explains what a query reveals about who makes it and what the DNS server still sees even if it travels encrypted. Link only."
+    },
+    "mdn-dns-prefetch": {
+      "titulo": "Using dns-prefetch",
+      "por_que": "Class 9. Read: the introduction. Shows that a browser can ask for a name before anyone clicks the link. There is no Spanish version. Link only."
+    },
+    "chromium-nombres-al-azar": {
+      "titulo": "Chromium: intranet_redirect_detector.cc",
+      "por_que": "Class 9. Read: the description of the request and the loop that builds the names. Shows that the browser asks for three random names, 7 to 15 letters long, to find out whether the network redirects the ones that do not exist. It’s off by default: `GetInterceptionChecksBehavior`, in `intranet_redirector_state.cc`, decides it. Link only."
+    },
+    "cymru-huellas-dns": {
+      "titulo": "Malware Hash Registry: DNS API",
+      "por_que": "Class 9. Read in full. Shows a service that receives a file’s hash inside the queried name and answers 127.0.0.2 or NXDOMAIN. Link only: no practice queries it."
+    },
+    "mitre-dga": {
+      "titulo": "MITRE ATT&CK T1568.002: Domain Generation Algorithms",
+      "por_que": "Class 9. Read: the description and the detection. Explains why a malicious program asks for many generated names and that it pays to match the NXDOMAINs with the program asking. Link only."
     },
     "cifrado-efectos-rfc": {
       "titulo": "RFC 8404: Effects of Pervasive Encryption on Operators",

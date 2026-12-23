@@ -1,0 +1,32 @@
+{
+  "original": "b17c1eb6d52c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a club, `ls -ld /srv/fixture` shows `drwxrwxr-x root canchas` and `ls -l` shows inside `-rw-r--r-- root root domingo.txt`. Lucas is in the `canchas` group. Can he make `domingo.txt` say something else?",
+      "opciones": [
+        "No: on the file he only has `r--`, and that doesn't change it",
+        "No, unless he uses sudo, because the file is root's",
+        "Yes: he can remove that file and leave another with the same name"
+      ],
+      "explicacion": "Yes. As you saw in File permissions, deleting or renaming depends on the folder, and there the `canchas` group has `w` and `x`. Lucas can't write inside root's file, but he can remove it and put one of his own under that name. The first option reads the file's permissions correctly and doesn't look at the folder's. It comes back today: it matters who can change what someone else is going to run."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A web server reads its configuration when it starts. Someone corrects the file, saves it, looks at the page and it's the same. The file is well written. What's missing?",
+      "opciones": [
+        "Asking the service to read it again, or restarting it",
+        "Changing the file's permissions so the service can write to it",
+        "Waiting: the system tells the service when a file changes"
+      ],
+      "explicacion": "The service has to read it again. As you saw in The baseline Linux server, what's written on disk and what the program has loaded are two states. The second option confuses reading with writing: to pick up a change, the service only needs to read. The third assumes a notice that this service doesn't get. In this class, the same person needs both things: correcting the file and restarting the service."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An intern is given permission to upload photos to a club's site. The test they did was uploading three photos, and it went fine. Someone writes down: “least privilege, checked”. What do you answer?",
+      "opciones": [
+        "That it's fine: the task they had to do was tested three times",
+        "That something they shouldn't be able to do is still untested, such as deleting a page",
+        "That it still needs testing with more photos and from another computer"
+      ],
+      "explicacion": "The other side is missing. As you saw in Defense in depth, least privilege has two halves: they can do their task and can't do the rest. The three photos test the first half, three times. With an administrator's permission they'd have gone fine too. More photos or another computer repeat the same thing. In this class you'll test both sides of each rule."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "original": "4aca7a4b3b16",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Ema’s phone clock is 50 seconds slow. Her cooperative’s site accepts the code for the current step and the one for the previous step, with 30-second steps. Ema opens the app at any moment and types the code on the screen right away, even if it has only a few seconds left. What’s going to happen?",
+      "opciones": [
+        "She’ll never be able to get in",
+        "Sometimes she’ll get in and sometimes not",
+        "She’ll always be able to get in"
+      ],
+      "explicacion": "Sometimes yes and sometimes no. If 25 seconds of the current step have passed on the site, the phone is 50 seconds behind: in the previous step, which is accepted. If 5 have passed, it’s two steps behind, and it’s rejected. The most likely mistake is to compare 50 with 60 and say she always gets in. What counts is which step each clock falls in. You fix it by setting the phone’s time, not by widening the window for everyone."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A sail loft checks that the origin of each passkey response starts with `https://velas.example`. Which change fixes that check?",
+      "opciones": [
+        "Also requiring the origin to end in `.example`",
+        "Looking at the origin before the signature, not after",
+        "Comparing the full origin with a list of allowed origins"
+      ],
+      "explicacion": "Comparing the full origin. `https://velas.example.ofertas.example` starts the same and belongs to someone else. It also ends in `.example`, so the first option doesn’t stop it. The order doesn’t change what gets accepted: every step has to pass. The RP ID helping from another side doesn’t fix a check that accepts too much."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a toy shop, the manager left her USB key plugged into the computer at the counter. The ordering site signs in with just a passkey and requires presence, not verification. An employee touches the key and gets in. The signature passes and every check succeeds. What does the site know?",
+      "opciones": [
+        "That someone touched a key that holds that private key",
+        "That the manager touched her key at that moment",
+        "That someone entered the manager’s PIN on the key"
+      ],
+      "explicacion": "That someone touched the key. Presence doesn’t say who. The most likely mistake is the second option: the key is registered under the manager’s name, and that says whose account it is. With verification, the employee would have needed the PIN or the fingerprint. And if the key is lent out, not even the best-built site finds out."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a bakery chain, Lidia signs in with her passkey and every check succeeds. Her job is to enter recipes for her own shop. A minute later, from her session, the recipe book of every shop is deleted. The program allowed it “because she signed in with a passkey”. What has to be fixed first?",
+      "opciones": [
+        "Also asking her for a temporary code when she signs in",
+        "Giving her account permission only over her own shop’s recipes",
+        "Making each challenge expire in fewer seconds"
+      ],
+      "explicacion": "Narrowing the permission. The passkey gave a good answer to one question: which account got in. What that account can do is another, and it’s the least privilege of class 14 of Introduction to security. One more code, or a shorter challenge, strengthens the entrance, which didn’t fail. With the right permission, the damage doesn’t depend either on whether it was Lidia, a mistake or someone who used her open session."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a hot-air balloon workshop, the flight site is `https://vuelos.globos.example` and its RP ID, `vuelos.globos.example`. It requires a passkey with verification from whoever has one, and asks everyone else for a code. It accepts the code for the current step and the one for the previous step, once only. All the clocks agree. It’s 15:00:10 and these arrive, in this order: **(a)** the code Iris’s phone showed from 14:59:30 to 14:59:59, unused; **(b)** two seconds later, the same code of Iris’s from another computer; **(c)** a response from Omar’s passkey, with the right challenge and the signature in order, and with the origin `https://globos.example`, the association’s public page; **(d)** another response of Omar’s, with the right origin and challenge, the signature in order and flags 29. Say what the site does with each one and why, which of the results worries you, what you’d change and what observation would make you change your mind.",
+      "respuesta_modelo": "(a) Accepted: it’s from the previous step and nobody had used it. (b) Rejected: that code has already been accepted. (c) Rejected because of the origin: the signature is well made, for another page. (d) Accepted: 29 is 1 + 4 + 8 + 16, so there’s presence and verification. (a) worries me. The same code arriving afterwards from another computer shows that two machines had it, and the accepted one may not be Iris’s. I’d let her know, and close that session if she doesn’t recognise it. In the long run, I’d give her a passkey and stop accepting codes from her. What would change my mind is Iris saying she opened the page on two computers of her own. About (c), the workshop having decided to allow that origin too: today it isn’t on the list.",
+      "explicacion": "The key is to look, in each one, at the piece of data that decides. In (a) and (b) it’s the time and whether it was already used. In (c), the origin, even though the signature passes. In (d), each flag separately. The most likely mistake is to reject (a) because the code is no longer on the screen, or (d) because 29 isn’t 5. The second is to feel reassured by (b): rejecting the repeat is right, and it’s also the sign that the first one may have been someone else’s. More than one change is valid, if it tackles the fact that a code can be passed on."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A rowing club stopped accepting ES256 passkeys. The next day, thirty members can’t get in: their signature passes and the site rejects them because of the algorithm. What’s the right thing to do?",
+      "opciones": [
+        "Go back to accepting any passkey whose signature passes",
+        "Change the stored algorithm of those thirty in the database",
+        "Have them get in by another planned route and register a new passkey"
+      ],
+      "explicacion": "Have them register another. The algorithm is fixed when the passkey is created, so changing the stored value doesn’t change the key: the site would verify with the wrong method and the signature would stop passing. Accepting anything whose signature passes undoes the decision that was just made. A short exception with an end date can also help in the meantime; accepting any of them can’t. What was missing was giving notice and replacing before retiring."
+    }
+  }
+}

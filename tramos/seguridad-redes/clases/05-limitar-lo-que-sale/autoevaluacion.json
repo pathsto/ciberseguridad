@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una sastrería deja que el equipo de su agente salga a cualquier dirección, pero solo por TCP 443. «Así cerramos el DNS de afuera y todo lo raro», dicen. ¿Qué sigue pudiendo hacer ese equipo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada fuera de lo previsto: el DNS usa el puerto 53",
+        "Usar un DNS de afuera por HTTPS, y subir archivos a cualquier sitio",
+        "Usar un DNS de afuera por el 53, si la respuesta vuelve por el 443"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos cosas. El 443 es el puerto de casi toda la web, y también hay DNS adentro de HTTPS. Cerrar el 53 y el 853 frena los otros DNS. El error más probable es la primera opción: un número de puerto no dice qué se habla ahí ni con quién. Faltan los destinos: una lista de nombres en un proxy y un router que obligue a usarlo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una imprenta de afiches arma su lista de salida copiando los 23 destinos que aparecieron en un mes de registros. «No se cortó nada», dicen. ¿Cuál es el problema principal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un mes es poco: con un año, copiar el registro sería correcto",
+        "La lista es larga, y el proxy va a tardar más en decidir",
+        "Aprobó lo que había, sin saber qué tarea necesita cada uno"
+      ],
+      "correcta": 2,
+      "explicacion": "Aprobó lo que había. Si alguno de los 23 era un programa que nadie pidió o un dato saliendo, ahora está permitido. El error más probable es la primera opción: más tiempo ayuda a no olvidar una tarea, y también junta más cosas ajenas. Hay que cruzar cada destino con una tarea y preguntar por los que quedan sueltos. Que no se corte nada es lo esperable si se aprueba todo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un astillero de botes de madera tiene un proxy con lista. Su router usa una tabla `ip` de nftables, con política `drop`, que deja al equipo del agente llegar solo al proxy y al DNS. El astillero también tiene IPv6, y ninguna otra regla. ¿Qué puede salir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquier pedido directo por IPv6: esa tabla no lo ve",
+        "Nada más: la política `drop` vale para todo lo que cruza el router",
+        "Los pedidos por IPv6 a los nombres que están en la lista del proxy"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que vaya directo por IPv6. Como en la clase 14 de Redes de datos, una tabla `ip` ve solo IPv4, y su política también. Sin otra regla, el router reenvía lo de IPv6, a cualquier destino. El error más probable es la segunda opción. La última mezcla los dos controles: la lista decide sobre lo que se le pide al proxy, y esto no pasa por él. Se arregla con una tabla `inet` o con reglas para `ip6`, y se comprueba con un intento por cada familia."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Es lunes y mirás el registro de salida del equipo de un agente, en un taller de violines. El sábado hubo 400 rechazos hacia un mismo nombre desconocido. El domingo a las 04:00, un pedido aceptado subió 200 MB a un servicio de archivos que está en la lista. El agente no trabaja los domingos. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los 400 rechazos: son muchos más, y a un nombre desconocido",
+        "La subida del domingo: ahí sí salió algo",
+        "Ninguno: uno se frenó y el otro estaba permitido"
+      ],
+      "correcta": 1,
+      "explicacion": "La subida. Los rechazos muestran intentos que no pasaron por ahí; los 200 MB salieron. El error más probable es la primera opción, porque 400 llama más la atención que uno. La última confunde permitido con esperado: la lista dice a dónde, y no si esa subida tenía sentido un domingo. Los rechazos se miran después, y pueden contar la misma historia. Ninguno de los dos prueba un ataque."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un club de radioaficionados tiene un agente que lee mensajes de cualquiera. Con eso arma una agenda en `agenda.club.example`, puerto 443, y baja mapas de `mapas.example`, puerto 8443. Los mapas a veces vienen de `cache7.mapas.example`, y el número cambia. El equipo guarda además la planilla con los domicilios de los socios, que ninguna de esas tareas usa. El router deja llegar solo al proxy y al DNS del club, que busca afuera lo que no sabe. Escribí la lista del proxy y decidí qué hacer con los nombres que cambian. Después decí por dónde podría salir la planilla aun con tu lista, dos cambios que no sean la lista, y con qué dos pruebas comprobarías que quedó bien.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Lista: `agenda.club.example` 443, para la agenda, y `mapas.example` 8443, para los mapas. Para los nombres que cambian, primero le preguntaría al proveedor si hay un nombre fijo. Si no lo hay, `*.mapas.example` 8443, con el motivo anotado, después de averiguar si debajo de ese dominio puede publicar cualquiera. Es más amplio y lo acepto sabiendo eso. La planilla podría salir por la agenda, si la cuenta escribe donde lee un desconocido, o en nombres que se le preguntan al DNS del club. Primer cambio: sacar la planilla de ese equipo, porque ninguna tarea la usa. Segundo: que el DNS le conteste solo nombres internos, o que la cuenta de la agenda solo agregue turnos. Pruebas: `agenda.club.example:443` por el proxy tiene que pasar, y `otro.example:443` por el proxy y un pedido directo al 443 tienen que fallar. Me haría cambiar de idea que una tarea necesite de verdad los domicilios.",
+      "explicacion": "La clave es que ningún destino es el problema principal: sobra un dato en el equipo. El error más probable es dedicar toda la respuesta a la lista. El segundo es tratar el comodín como si solo pudiera estar bien o mal: acá los nombres cambian de verdad, y lo que cuenta es quién puede publicar o recibir algo debajo de ese dominio, y que esté escrito por qué se aceptó. El tercero es olvidar el DNS. Revisá tu respuesta con cuatro preguntas: ¿cada línea tiene su tarea?, ¿dijiste qué abre el comodín?, ¿un cambio saca la planilla o limita la cuenta?, ¿una prueba tiene que pasar y otra fallar?"
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una relojería, el agente contesta mensajes con una cuenta de correo que puede enviar. La red ya limita los destinos. Hay que elegir un solo cambio para esta semana, y lo que más preocupa es que la lista de clientes le llegue a un desconocido por correo. ¿Cuál corta ese camino?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la cuenta guarde borradores y los envíe una persona que los lea",
+        "Escribir en las instrucciones del agente que esa lista es confidencial",
+        "Cambiar la dirección del servicio de correo por su nombre en la lista del proxy"
+      ],
+      "correcta": 0,
+      "explicacion": "La cuenta que no puede enviar. Aunque un mensaje convenza al agente, el envío espera a alguien que mira a quién va y qué lleva. Depende de que mire de verdad: si aprueba cien por día sin leer, el camino vuelve. El error más probable es la segunda opción, que le pide al agente que se porte bien justo cuando otro texto le pide lo contrario. La tercera ajusta a dónde se llega, y el correo tiene que seguir andando."
+    }
+  ]
+}

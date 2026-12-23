@@ -1,0 +1,7 @@
+# Tu lista de salida para el equipo «agente».
+# Dos clases de línea. Lo que sigue a un numeral es un comentario: anotá ahí qué tarea la necesita.
+#   permite NOMBRE PUERTO     el proxy acepta pedidos para ese nombre y ese puerto
+#   dns DIRECCIÓN             el router deja llegar a ese servidor de DNS, puerto 53, UDP y TCP
+# Que el agente llegue al proxy ya está permitido. Todo lo demás se descarta.
+# Esta línea ya está hecha:
+permite correo.tranvias.example 443     # tarea 1

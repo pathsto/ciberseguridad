@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un equipo recién encendido pregunta en su red local quién tiene la dirección IP del servidor. Le contesta otro equipo, que no es el servidor. Nadie más contesta. ¿Qué hace el que preguntó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Descarta la respuesta, porque la MAC no es la del servidor",
+        "Le consulta al switch si ese equipo es de verdad el servidor",
+        "La acepta, y le manda a ese equipo lo que era para el servidor"
+      ],
+      "correcta": 2,
+      "explicacion": "La acepta. ARP une una IP con una MAC a partir de lo que dice quien contesta, y no trae nada con qué comprobarlo. La primera opción supone que el que pregunta ya sabe quién es el servidor, y eso es justo lo que está averiguando. El switch entrega tramas: no opina sobre lo que dicen. Si elegiste una de esas dos antes de leer, es un error razonable, y es la razón de esta clase."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La lista de una óptica dice que el servidor `turnos` tiene la `.8` y la MAC `:08`. En la captura de `mostrador` hay un solo paquete que habla de esa dirección: un aviso de que la `.8` está en `:3f`. ¿Qué está probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llegó un mensaje que une la `.8` con una MAC fuera de la lista",
+        "Un equipo ajeno está leyendo lo que va dirigido a `turnos`",
+        "A `turnos` le cambiaron la placa y nadie corrigió la lista"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que llegó ese mensaje. Las otras dos son explicaciones posibles, y con un paquete no se puede elegir. La segunda agrega algo más: que alguien leyó tráfico, y en la captura no hay ni siquiera una trama dirigida a `:3f`. Mirar `ip link` en `turnos` separa una de otra."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En esa misma óptica resulta que `:3f` es otro equipo. Alguien propone escribir en el router una regla que descarte todo lo que venga de `:3f`. `mostrador`, `turnos` y `:3f` están en la misma red. ¿Qué cambia para `mostrador`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deja de recibir los avisos de `:3f`, y sigue llegando a `turnos`",
+        "Nada: esos avisos le llegan por el switch, sin pasar por el router",
+        "Deja de recibirlos solo si la regla está antes que las demás"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Entre equipos de la misma red, las tramas van por el switch y el router no decide sobre ellas. Es lo que hace engañosa a la primera opción: la regla nombra al equipo correcto y está en el lugar equivocado. El orden de las reglas importa para lo que cruza el router, y esto no lo cruza. La tercera lectura muestra qué se puede hacer en el switch."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio, en Linux. `ls -l` muestra `-rw-r--r-- 1 elvira taller 612 Dec 10 09:15 llave.txt`. El archivo guarda un dato que solo Elvira tendría que ver, y su carpeta se puede recorrer. ¿Quién puede leerlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Elvira y las cuentas del grupo `taller`",
+        "Cualquier cuenta de esa computadora",
+        "Solo Elvira, porque es la dueña"
+      ],
+      "correcta": 1,
+      "explicacion": "Cualquier cuenta de esa computadora. Como en la clase 9 de Arquitectura, los permisos van en tres grupos de tres letras: dueña, grupo y resto. El último es `r--`: los demás también leen. El error más probable es quedarse en el grupo. Para que la lea solo ella hace falta `chmod 600`. Hoy vas a crear un archivo que tiene que quedar así."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Para entrar al sistema de una cantera hay que escribir una contraseña y después una palabra secreta. La dirección dice que son dos factores. ¿Tiene razón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: son dos datos distintos y hacen falta los dos",
+        "Sí, si la palabra secreta es más larga que la contraseña",
+        "No: las dos son algo que se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Como en la clase 5 de Introducción a la seguridad, un factor es una clase de prueba: algo que sabés, algo que tenés o algo que sos. Dos secretos son dos pasos del mismo factor, y quien engaña a una persona para sacarle uno le puede sacar el otro. Hoy vas a usar un archivo que se tiene, protegido con una frase que se sabe."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa solo tiene que leer los precios de una librería. Le dieron la cuenta de la dueña, que puede cambiar todo, «porque ya estaba creada». Hace dos años que anda bien. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Darle un acceso propio que solo lea los precios",
+        "Dejarlo: en dos años no tocó nada que no debía",
+        "Anotar cada cosa que hace con la cuenta de la dueña"
+      ],
+      "correcta": 0,
+      "explicacion": "Un acceso propio que solo lea los precios: es el privilegio mínimo de la clase 14 de Introducción a la seguridad. Que no haya pasado nada no dice qué podría pasar si alguien se apodera del programa. Anotar ayuda a enterarse después, y no achica lo que se puede hacer. Hoy vas a darle a un aparato una clave que sirve para una sola cosa."
+    }
+  ]
+}
