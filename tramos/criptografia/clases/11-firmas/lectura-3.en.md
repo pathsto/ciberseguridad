@@ -1,7 +1,9 @@
 ---
-original: 61eee2164fd6
+original: 7c2a53b206ae
 ---
 # Valid doesn’t mean still in force
+
+To compare with your table from reading 2: none of the three pass. Bruno’s was a drill. The one that says `irene` was signed by Bruno, and it doesn’t pass with Irene’s key. `carla` isn’t on the list.
 
 ## The same order, again
 

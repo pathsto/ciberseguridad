@@ -1,6 +1,6 @@
 # Seis mensajes para un agente
 
-La práctica suma 175 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 185 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -13,7 +13,7 @@ La práctica suma 175 minutos en seis partes. Podés cortar al terminar cualquie
 
 No abras las salidas guardadas antes de escribir tu predicción. Las claves son de prueba y las órdenes, inventadas: nada de esto se conecta con una compuerta.
 
-## 1. Instalar y hacer una firma (30 min)
+## 1. Instalar y hacer una firma (40 min)
 
 La **terminal** es una ventana donde escribís un comando, apretás Enter y leés la respuesta. En macOS y en Linux se llama Terminal; en Windows, PowerShell.
 
@@ -64,7 +64,7 @@ Sin instalar: **salidas A**.
 
 ## 2. Dos lecturas en inglés (25 min)
 
-1. Abrí la [SP 800-175B del NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) y leé el §4.2.3, páginas 36 a 38. Contestá:
+1. Abrí la [SP 800-175B del NIST](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) y leé el §4.2.3, páginas 36 a 38 (44 a 46 en el visor de PDF). Contestá:
    - ¿Qué tiene que seguir secreto para que todo lo demás valga?
    - La figura 4 muestra que se comprueba la firma con los datos **recibidos**, a los que llama M2, y no M1. ¿Por qué usa dos nombres?
    - El último párrafo dice que muchas veces importa saber cuándo se firmó. ¿La firma sola lo dice?
@@ -126,7 +126,7 @@ Sin instalar: **salidas C**.
 
 `agente.py` está empezado. La función `decidir` ya comprueba la firma y después acepta todo. Faltan tres pasos.
 
-1. Corré `python check.py`, que le manda once órdenes a tu agente. Marca con `REVISAR` las que contesta mal. Con tu tabla de la parte 3, explicá por qué falla en cada una.
+1. Corré `python check.py`, que le manda once órdenes a tu agente. Marca con `REVISAR` las que contesta mal. Con la lectura 3, explicá por qué falla en cada una.
 2. Escribí los pasos 2, 3 y 4, **de a uno**. Después de cada uno predecí cuántas marcas quedan y corré `python check.py`. Lo que necesitás:
    - `orden` es un diccionario: `orden["para"]` da el destinatario.
    - Las horas están escritas como `2026-12-10 09:30`, siempre con el mismo largo. Por eso se pueden comparar como texto con `<` y `>`: el orden alfabético es también el orden en el tiempo. La orden vale hasta el minuto de `vence` inclusive.
@@ -158,7 +158,7 @@ Una orquesta de aficionados tiene un agente que imprime las partituras y las rep
 
 Este es el informe que circula:
 
-1. «Alguien tiene la clave privada de Renata. Hay que cambiarla antes de hacer otra cosa.»
+1. «Alguien más tiene la clave privada de Renata.»
 2. «La comprobación de la firma anduvo mal: tendría que haber notado el cambio.»
 3. «Lo que se imprimió no es lo que Renata revisó.»
 4. «Renata aprobó los doce compases, porque la aprobación seguía vigente el jueves.»
@@ -166,7 +166,7 @@ Este es el informe que circula:
 
 Entregá:
 
-- un dictamen de cada punto: correcto, equivocado o sin sustento, y con qué constancia;
+- un dictamen de cada punto y con qué constancia: **correcto** si las constancias lo muestran, **equivocado** si alguna lo contradice, **sin sustento** si ninguna lo muestra ni lo contradice;
 - la causa, en una frase;
 - un cambio en lo que firma Renata y otro en lo que hace el agente, para que esto se note;
 - qué comprobarías para saber que el arreglo funciona, con un caso que tiene que pasar y otro que no;

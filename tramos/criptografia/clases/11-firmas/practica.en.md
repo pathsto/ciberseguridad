@@ -1,9 +1,9 @@
 ---
-original: 969a772e3673
+original: 3dd096076ae4
 ---
 # Six messages for an agent
 
-The practice adds up to 175 minutes in six parts. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best place to stop is the end of part 3.
+The practice adds up to 185 minutes in six parts. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best place to stop is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class’s texts, the lab’s README and the linked pages. It’s for looking up how something is used, not for being given the result. In part 6, **no help**. Everything is free and needs no account.
 
@@ -18,7 +18,7 @@ Don’t open the saved output before writing your prediction. The keys are for t
 
 The programs’ names, texts and output are in Spanish. `PASA` is “passes”, `NO PASA` is “doesn’t pass”, `firma` is “signature” and `clave` is “key”.
 
-## 1. Install it and make a signature (30 min)
+## 1. Install it and make a signature (40 min)
 
 The **terminal** is a window where you type a command, press Enter and read the answer. On macOS and Linux it’s called Terminal; on Windows, PowerShell.
 
@@ -69,7 +69,7 @@ Without installing: **output A**.
 
 ## 2. Two readings (25 min)
 
-1. Open NIST’s [SP 800-175B](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) and read §4.2.3, pages 36 to 38. Answer:
+1. Open NIST’s [SP 800-175B](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-175Br1.pdf) and read §4.2.3, pages 36 to 38 (44 to 46 in the PDF viewer). Answer:
    - What has to stay secret for all the rest to hold?
    - Figure 4 shows that the signature is verified with the **received** data, which it calls M2, and not M1. Why does it use two names?
    - The last paragraph says that it’s often important to know when something was signed. Does the signature alone say so?
@@ -131,7 +131,7 @@ Without installing: **output C**.
 
 `agente.py` is started. The `decidir` function already verifies the signature and then accepts everything. Three steps are missing.
 
-1. Run `python check.py`, which sends eleven orders to your agent. It marks with `REVISAR` (review) the ones it answers wrongly. Using your table from part 3, explain why it fails on each one.
+1. Run `python check.py`, which sends eleven orders to your agent. It marks with `REVISAR` (review) the ones it answers wrongly. Using reading 3, explain why it fails on each one.
 2. Write steps 2, 3 and 4, **one at a time**. After each one, predict how many marks are left and run `python check.py`. What you need:
    - `orden` is a dictionary: `orden["para"]` gives the addressee.
    - Times are written like `2026-12-10 09:30`, always with the same length. That’s why they can be compared as text with `<` and `>`: alphabetical order is also order in time. The order is good up to and including the minute in `vence` (expires).
@@ -163,7 +163,7 @@ An amateur orchestra has an agent that prints the sheet music and hands it out. 
 
 This is the report going around:
 
-1. “Someone has Renata’s private key. It has to be changed before doing anything else.”
+1. “Someone else has Renata’s private key.”
 2. “The signature verification went wrong: it should have noticed the change.”
 3. “What was printed isn’t what Renata reviewed.”
 4. “Renata approved the twelve bars, because the approval was still in force on Thursday.”
@@ -171,7 +171,7 @@ This is the report going around:
 
 Hand in:
 
-- a verdict on each point: correct, wrong or unsupported, and with which record;
+- a verdict on each point and with which record: **correct** if the records show it, **wrong** if any of them contradicts it, **unsupported** if none shows it or contradicts it;
 - the cause, in one sentence;
 - one change in what Renata signs and another in what the agent does, so that this gets noticed;
 - what you’d check to know that the fix works, with one case that has to pass and one that doesn’t;

@@ -1,5 +1,7 @@
 # Válida no quiere decir vigente
 
+Para comparar con tu tabla de la lectura 2: ninguna de las tres pasa. La de Bruno era un simulacro. La que dice `irene` la firmó Bruno, y no pasa con la clave de Irene. `carla` no está en la lista.
+
 ## La misma orden, otra vez
 
 El lunes Irene firma «Abrir la compuerta 3 durante 40 minutos» y el agente la cumple. El martes, alguien que había copiado el mensaje lo manda de nuevo. No cambió nada: mismo texto, misma firma, misma clave. **Pasa.** Si el agente mira solo la firma, inunda un campo.

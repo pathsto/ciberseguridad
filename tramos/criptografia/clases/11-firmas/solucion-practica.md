@@ -81,6 +81,8 @@ Con el paso 2 quedan tres marcas; con el 3, una; con el 4, ninguna. Los pasos 2,
 
 - «la misma orden, que Irene firmó otra vez»: falta `append`, o guardaste la firma en lugar del número.
 - «vencida ayer, a la tarde» o «vence mañana a la mañana»: comparaste la hora sin el día.
+- «una orden de Bruno»: la rechazaste en el minuto exacto de `vence`, que todavía vale. Va `>`, no `>=`.
+- «una orden para otro agente»: comparaste con un nombre ajeno, o con una parte del tuyo. Se compara con `YO` completo.
 
 **Un caso que pasa y sería un problema.** Hay varios: una orden de 4000 minutos, una compuerta que no existe, una orden firmada con la clave robada de Irene. Los dos primeros se frenan con un control del programa: un máximo de minutos, una lista de compuertas. El último, sacando la clave de la lista cuando se sabe.
 
@@ -90,7 +92,7 @@ Con el paso 2 quedan tres marcas; con el 3, una; con el 4, ninguna. Los pasos 2,
 
 **Dictamen:**
 
-1. **Sin sustento.** La firma pasa, y la hizo la propia Renata, el martes (B y C). Nada muestra que otra persona haya usado su clave. Lo que se cambió fue el archivo (D). Cambiar la clave no evita que pase de nuevo.
+1. **Sin sustento.** Ninguna constancia muestra que otra persona tenga su clave, y ninguna lo descarta. Tampoco hace falta para explicar lo que pasó: esta aprobación la firmó la propia Renata, el martes (B y C), y lo que se cambió fue el archivo (D). Cambiar la clave no evitaría que pase de nuevo.
 2. **Equivocado.** La aprobación no cambió ni un byte, y la firma pasó bien (B). Lo que cambió estaba afuera de lo firmado: la aprobación dice `"archivo": "obertura.pdf"`, un nombre (A).
 3. **Correcto.** El archivo se reemplazó después de la revisión y antes de imprimir (C, D, E), y las copias tienen compases que no están en lo que ella revisó (F).
 4. **Equivocado.** Que siguiera vigente dice que el permiso de imprimir «obertura.pdf» no había vencido. Renata firmó el martes, y los compases aparecieron el miércoles.

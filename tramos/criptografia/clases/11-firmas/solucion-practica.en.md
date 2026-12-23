@@ -1,5 +1,5 @@
 ---
-original: 24fd8031a3df
+original: f74fd0bcaadc
 ---
 # A reference solution
 
@@ -84,6 +84,8 @@ With step 2 three marks are left; with 3, one; with 4, none. Steps 2, 3 and 4 ca
 
 - “la misma orden, que Irene firmó otra vez” (the same order, signed again): `append` is missing, or you saved the signature instead of the number.
 - “vencida ayer, a la tarde” (expired yesterday afternoon) or “vence mañana a la mañana” (expires tomorrow morning): you compared the time without the day.
+- “una orden de Bruno” (an order from Bruno): you rejected it in the exact minute of `vence`, which still counts. Use `>`, not `>=`.
+- “una orden para otro agente” (an order for another agent): you compared with someone else’s name, or with part of your own. Compare with the whole of `YO`.
 
 **A case that passes and would be a problem.** There are several: an order for 4000 minutes, a gate that doesn’t exist, an order signed with Irene’s stolen key. The first two are stopped by a check in the program: a maximum number of minutes, a list of gates. The last one, by taking the key off the list once it’s known.
 
@@ -93,7 +95,7 @@ With step 2 three marks are left; with 3, one; with 4, none. Steps 2, 3 and 4 ca
 
 **Verdict:**
 
-1. **Unsupported.** The signature passes, and Renata herself made it, on Tuesday (B and C). Nothing shows that anyone else used her key. What was changed was the file (D). Changing the key doesn’t stop it happening again.
+1. **Unsupported.** No record shows that someone else has her key, and none rules it out. Nor is it needed to explain what happened: Renata herself signed this approval, on Tuesday (B and C), and what was changed was the file (D). Changing the key wouldn’t stop it happening again.
 2. **Wrong.** The approval didn’t change by a single byte, and the signature rightly passed (B). What changed was outside what was signed: the approval says `"archivo": "obertura.pdf"`, a name (A).
 3. **Correct.** The file was replaced after the review and before printing (C, D, E), and the copies have bars that aren’t in what she reviewed (F).
 4. **Wrong.** Its still being in force says that the permission to print “obertura.pdf” hadn’t expired. Renata signed on Tuesday, and the bars appeared on Wednesday.

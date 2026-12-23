@@ -117,6 +117,12 @@ PY
     revisar 2 'compara la hora sin el día'
     sed 's/if orden\["para"\] != YO/if False/' resuelto.py > agente.py
     revisar 1 'no mira para quién es'
+    sed 's/orden\["para"\] != YO/orden["para"] == "riego-sur"/' resuelto.py > agente.py
+    revisar 1 'rechaza un solo nombre ajeno'
+    sed 's/orden\["para"\] != YO/YO not in orden["para"]/' resuelto.py > agente.py
+    revisar 1 'busca su nombre adentro de otro'
+    sed 's/ahora > orden/ahora >= orden/' resuelto.py > agente.py
+    revisar 1 'rechaza en el minuto de vence'
     sed 's/if not pasa_con_la_lista(mensaje, permitidas)/usadas.append(json.loads(mensaje["texto"])["orden"])\n    if not pasa_con_la_lista(mensaje, permitidas)/' resuelto.py > agente.py
     PYTHON=$python bash check.sh > /dev/null 2>&1 && falla 'pasó un agente que anota antes de comprobar la firma'
     printf 'def decidir(:\n' > agente.py
