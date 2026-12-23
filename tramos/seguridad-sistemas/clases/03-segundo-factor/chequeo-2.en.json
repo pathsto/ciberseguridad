@@ -1,0 +1,32 @@
+{
+  "original": "3a92201a06aa",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Someone takes a copy of the database of two sites. The first checks TOTP codes, and the secrets are there unencrypted. The second checks passkeys. What can they do with what they copied?",
+      "opciones": [
+        "Compute codes for the first; for the second they can’t sign",
+        "Nothing: both sites store something that’s only good for comparing",
+        "Pass the second factor on both: what’s stored is enough to check with"
+      ],
+      "explicacion": "Compute the first one’s codes. The server does the same calculation as the phone, so it stores the same secret. The second stores public keys, which verify and don’t sign. The most likely mistake is to think that what’s enough to check with is enough to get in with: that’s true of a shared secret and false of a signature."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A site receives a passkey response with everything in order: type, origin, RP ID, flags and signature. The challenge isn’t the one for this sign-in but one from last week. What does it have to do?",
+      "opciones": [
+        "Accept it: the signature shows the right key made it",
+        "Accept it and note in the log that the challenge was old",
+        "Reject it: it may be a response that was saved and sent again"
+      ],
+      "explicacion": "Reject it. Last week’s signature still passes, because a signature doesn’t expire. The only thing that shows the response is from now is the challenge, which the site has just made up. The most likely mistake is to trust that “the signature passes”: it says who signed and what, not when. Noting it down is useful, and doesn’t replace the rejection."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A chess club uses the RP ID `club.example`. Members sign in at `https://socios.club.example`. The photos are at `https://fotos.club.example`, run by another company. The members’ page receives a response with the origin `https://fotos.club.example`. The RP ID, the challenge and the signature are fine. What’s the right thing to do?",
+      "opciones": [
+        "Accept it: both names end the same way as the RP ID",
+        "Reject it: that origin isn’t the one the members’ page expects",
+        "Reject it: an RP ID can’t be used for two pages"
+      ],
+      "explicacion": "Reject it because of the origin. The members’ page expects its own, in full. If it accepted any name ending in `club.example`, a flaw in the photo page would be enough to get in as a member. The third option gets to the same place for a false reason: an RP ID can cover several pages, and that’s why it’s best to choose a narrow one."
+    }
+  }
+}

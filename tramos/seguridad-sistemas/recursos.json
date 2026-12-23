@@ -150,7 +150,62 @@
       "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
       "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §3.2.5. Dice por qué un código que la persona escribe a mano no resiste a un sitio falso y qué ata una respuesta al sitio verdadero.",
+      "por_que": "Clase 3. Leído: §§3.1.4.2, 3.2.2 y 3.2.5. Dice cómo cuidar los secretos y limitar los intentos, por qué un código que la persona escribe a mano no resiste a un sitio falso y qué ata una respuesta al sitio verdadero.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "webauthn-w3c",
+      "titulo": "Web Authentication: An API for accessing Public Key Credentials, Level 3",
+      "autor": "W3C",
+      "url": "https://www.w3.org/TR/webauthn-3/",
+      "licencia": "W3C Software and Document License (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído en parte: §§5.1.4, 5.11, 6.1, 7.2 y 13.4.9. Es la norma de las passkeys, en su versión candidata de mayo de 2026: qué se firma, cuánto vale cada bandera, cuándo se niega el navegador y qué pasos sigue el servidor. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "hotp-rfc",
+      "titulo": "RFC 4226: HOTP: An HMAC-Based One-Time Password Algorithm",
+      "autor": "D. M’Raihi, M. Bellare, F. Hoornaert, D. Naccache y O. Ranen",
+      "url": "https://www.rfc-editor.org/rfc/rfc4226.html",
+      "licencia": "IETF Trust (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído en parte: §5.3. Define cómo se pasa del HMAC a las cifras del código; el RFC 6238 lo usa tal cual. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-hmac-es",
+      "titulo": "hmac: Hash con clave para autenticación de mensajes",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/hmac.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 3. Leído en parte: `hmac.digest`. La edición en español tiene partes en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-hmac-en",
+      "titulo": "hmac: Keyed-Hashing for Message Authentication",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/hmac.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. La misma página en inglés. Leído en parte: `hmac.digest`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cryptography-ec",
+      "titulo": "cryptography: Elliptic curve cryptography",
+      "autor": "Python Cryptographic Authority",
+      "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/ec/",
+      "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído en parte: «Elliptic Curve Signature Algorithms». Muestra cómo se firma y se comprueba con ECDSA; el laboratorio lo usa con P-384. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

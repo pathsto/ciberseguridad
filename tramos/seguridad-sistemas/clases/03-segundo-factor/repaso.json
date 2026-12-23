@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un taller de cerámica pide, para entrar a su cuenta de correo, una contraseña y después el nombre de la primera mascota. ¿Qué cambio agrega un segundo factor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedir también el nombre de la segunda mascota",
+        "Pedir una contraseña dos veces más larga que la de ahora",
+        "Pedir algo que muestre que la persona tiene cierto dispositivo"
+      ],
+      "correcta": 2,
+      "explicacion": "Pedir algo que muestre que tiene un dispositivo. Es lo que viste en la clase 5 de Introducción a la seguridad: la contraseña y la mascota son dos datos que se saben, o sea un solo tipo de prueba. Otro dato, o uno más largo, sigue siendo del mismo tipo. El error más probable es contar pantallas en lugar de tipos de prueba. Hoy vas a mirar qué demuestra exactamente ese segundo factor."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En el servidor Linux de una radio, el archivo con los secretos del segundo factor tiene los permisos `-rw-r--r--`. Las carpetas donde está dejan pasar a todos. ¿Quién puede leerlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquier cuenta de ese servidor",
+        "Solo la cuenta dueña del archivo",
+        "La cuenta dueña y las de su grupo, y nadie más"
+      ],
+      "correcta": 0,
+      "explicacion": "Cualquier cuenta del servidor. La última `r` es la de los demás, como en la clase 9 de Arquitectura de computadoras. El error más probable es ver que solo el dueño tiene `w` y pensar que también es el único que lee. Hoy importa por un motivo concreto: quien lea ese archivo puede calcular los códigos de todos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa espera un nombre y guarda solo su hash SHA-256. Le llega un hash distinto. ¿Qué sabe el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el nombre que llegó se parece poco al que esperaba",
+        "Que el nombre que llegó no es el que esperaba",
+        "Que alguien cambió el nombre a propósito en el camino"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no es el nombre esperado, y nada más. Como en la clase 2 de Introducción a la seguridad, el hash compara contenidos: dos textos que difieren en una letra dan hashes que no se parecen, así que no dice cuánto cambió. Tampoco dice quién ni por qué. Hoy el nombre de un sitio va a llegar así, como hash."
+    }
+  ]
+}

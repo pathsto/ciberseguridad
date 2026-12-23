@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El sistema de reservas de un taller de imprenta acepta el código del paso actual y el del anterior. Un teléfono mostró un código desde las 18:20:00 hasta las 18:20:29 y nadie lo usó. Llega a las 18:20:55. Los relojes coinciden. ¿Qué hace el sistema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo acepta: es el del paso anterior",
+        "Lo rechaza: el teléfono ya muestra otro",
+        "Lo rechaza: pasaron más de 30 segundos desde las 18:20:00"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo acepta. A las 18:20:55 el paso actual empezó a las 18:20:30, y el código es del paso anterior. El error más probable es pensar que un código deja de valer cuando desaparece de la pantalla. Lo que decide es la ventana del servidor, no lo que muestra el teléfono. A las 18:21:00 ya lo habría rechazado."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una persona entra con un código. Enseguida se le cierra la página, vuelve a abrirla y escribe el mismo código, que sigue en la pantalla del teléfono. ¿Qué tiene que hacer el servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aceptarlo, porque todavía está dentro de la ventana",
+        "Rechazarlo, y la persona espera el código siguiente",
+        "Aceptarlo si llega desde la misma computadora"
+      ],
+      "correcta": 1,
+      "explicacion": "Rechazarlo. Cada código sirve una sola vez, aunque quien lo repita sea la misma persona. El servidor no puede distinguirla de alguien que lo copió. Que venga de la misma computadora no cambia la regla: la norma prohíbe el segundo uso sin excepciones. Esperar unos segundos es el costo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El servidor de una tienda de acuarios acepta un código correcto de la cuenta de Greta. Dejá de lado que alguien lo haya acertado de casualidad. ¿Qué quedó demostrado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que Greta tenía su teléfono en la mano en ese momento",
+        "Que el código se escribió en la página de la tienda",
+        "Que quien lo mandó tenía el secreto o consiguió el código hace poco"
+      ],
+      "correcta": 2,
+      "explicacion": "Que alguien tenía el secreto o consiguió un código reciente. Pudo ser Greta. También pudo ser alguien a quien ella se lo dictó, o que lo vio en su pantalla. El error más probable es la primera opción: el código se calculó con el secreto del teléfono, y de ahí no sale quién lo mandó. Tampoco dice dónde se escribió: son solo seis cifras."
+    }
+  ]
+}
