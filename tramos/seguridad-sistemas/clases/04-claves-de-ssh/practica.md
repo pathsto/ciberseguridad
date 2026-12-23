@@ -323,20 +323,20 @@ La huella del servidor, los permisos y lo que preguntó `ssh` la primera vez:
 
 ```text
 $ ssh-keygen -lf trabajo/servidor/clave_host.pub
-384 SHA256:q97n6OeUB7HSoX/DzUUhsuODZtYi9AcGTvFcH6+v72g esclusa (ECDSA)
+384 SHA256:3Wjr5ponrnQyY7+ghfl2G4AKbki0tsP3L/PSIyzS8FM esclusa (ECDSA)
 $ ls -l trabajo
--rw------- 1 mantenimiento mantenimiento  266 Dec 23 20:43 cliente.conf
--rw------- 1 mantenimiento mantenimiento  196 Dec 23 20:43 perdida.txt
--rw------- 1 mantenimiento mantenimiento  643 Dec 23 20:43 renata
--rw------- 1 mantenimiento mantenimiento  212 Dec 23 20:43 renata.pub
-drwx------ 3 mantenimiento mantenimiento 4096 Dec 23 20:43 servidor
--rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:43 tablet-a
--rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:43 tablet-a.pub
--rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:43 tablet-b
--rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:43 tablet-b.pub
+-rw------- 1 mantenimiento mantenimiento  266 Dec 23 20:46 cliente.conf
+-rw------- 1 mantenimiento mantenimiento  196 Dec 23 20:46 perdida.txt
+-rw------- 1 mantenimiento mantenimiento  643 Dec 23 20:46 renata
+-rw------- 1 mantenimiento mantenimiento  212 Dec 23 20:46 renata.pub
+drwx------ 3 mantenimiento mantenimiento 4096 Dec 23 20:46 servidor
+-rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:46 tablet-a
+-rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:46 tablet-a.pub
+-rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:46 tablet-b
+-rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:46 tablet-b.pub
 $ ssh -F trabajo/cliente.conf -i trabajo/renata esclusa
 The authenticity of host '[127.0.0.1]:2222 ([127.0.0.1]:2222)' can't be established.
-ECDSA key fingerprint is SHA256:q97n6OeUB7HSoX/DzUUhsuODZtYi9AcGTvFcH6+v72g.
+ECDSA key fingerprint is SHA256:3Wjr5ponrnQyY7+ghfl2G4AKbki0tsP3L/PSIyzS8FM.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? 
 Enter passphrase for key 'trabajo/renata': 
@@ -345,7 +345,7 @@ Enter passphrase for key 'trabajo/renata':
 Adentro de la sesión, `echo $SSH_CONNECTION` muestra esto, y afuera, un renglón vacío:
 
 ```text
-127.0.0.1 36132 127.0.0.1 2222
+127.0.0.1 52614 127.0.0.1 2222
 ```
 
 La segunda vez solo preguntó `Enter passphrase for key`. Los métodos y las firmas que conoce este `ssh`:
@@ -507,36 +507,36 @@ El aviso y las claves autorizadas:
 $ cat trabajo/perdida.txt
 Aviso de pérdida (ficticio). Se perdió una tablet de mantenimiento.
 La otra se sigue usando todos los días. La huella de la clave perdida es:
-SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g
+SHA256:YwqehOppRlFvFFn/DkXDOc4vZH3bHacdpBQA8WzYh8E
 $ ssh-keygen -lf trabajo/servidor/authorized_keys
-384 SHA256:ACFBQ3EerbU6p09ptzTbJQQW0Wwno4hu/IsVneaVq+g tablet-mantenimiento (ECDSA)
-384 SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g tablet-mantenimiento (ECDSA)
-384 SHA256:uKYtldCF6rSDDKRjGCgMhbBUUzJ7CyziIx7k8Js8D1g renata (ECDSA)
-384 SHA256:o62dYkgo90Xe68mwzm8i4+lIeY0TwX8jt66WBFd7zHQ cartel (ECDSA)
+384 SHA256:YwqehOppRlFvFFn/DkXDOc4vZH3bHacdpBQA8WzYh8E tablet-mantenimiento (ECDSA)
+384 SHA256:rlvFLKc8RYlJrBJGWTbQxNvo5d8Ehc/efRmhwCirbwg tablet-mantenimiento (ECDSA)
+384 SHA256:U5C135seiXpRHjQpXOIPbM/Vod4s/19zOf151IsM4k4 renata (ECDSA)
+384 SHA256:0ckOwgucD2+fSjykEeJBAA+qzMsAj1CKA/CKvlVXFmA cartel (ECDSA)
 ```
 
-La perdida es `tablet-a`. `tty`, en su sesión, dice `/dev/pts/0`. Después de borrar su renglón:
+La perdida es `tablet-b`. `tty`, en su sesión, dice `/dev/pts/0`. Después de borrar su renglón:
 
 ```text
-$ ssh -F trabajo/cliente.conf -i trabajo/tablet-a esclusa 'echo adentro'
-mantenimiento@127.0.0.1: Permission denied (publickey).
 $ ssh -F trabajo/cliente.conf -i trabajo/tablet-b esclusa 'echo adentro'
+mantenimiento@127.0.0.1: Permission denied (publickey).
+$ ssh -F trabajo/cliente.conf -i trabajo/tablet-a esclusa 'echo adentro'
 adentro
 ```
 
 La sesión que estaba abierta siguió contestando. Los procesos, con su número adelante:
 
 ```text
-45 sshd: /usr/sbin/sshd -f /esclusa/trabajo/servidor/sshd_config -E /esclusa/trabajo/servidor/registro.txt [listener] 0 of 10-100 startups
-4477 sshd-session: mantenimiento [priv]
-4479 sshd-session: mantenimiento@pts/0
+46 sshd: /usr/sbin/sshd -f /esclusa/trabajo/servidor/sshd_config -E /esclusa/trabajo/servidor/registro.txt [listener] 0 of 10-100 startups
+5732 sshd-session: mantenimiento [priv]
+5734 sshd-session: mantenimiento@pts/0
 ```
 
-Se cerró con `kill` y el número de la última fila. Lo que dice el registro de la huella perdida, en sus dos últimos renglones:
+Se cerró con `kill` y el número de la última fila. Lo que dice el registro de la huella perdida, la sesión que quedó abierta y el rechazo:
 
 ```text
-debug1: userauth_pubkey: publickey test pkalg ecdsa-sha2-nistp384 pkblob ECDSA SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g [preauth]
-Failed publickey for mantenimiento from 127.0.0.1 port 60736 ssh2: ECDSA SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g
+Accepted publickey for mantenimiento from 127.0.0.1 port 58766 ssh2: ECDSA SHA256:YwqehOppRlFvFFn/DkXDOc4vZH3bHacdpBQA8WzYh8E
+Failed publickey for mantenimiento from 127.0.0.1 port 56614 ssh2: ECDSA SHA256:YwqehOppRlFvFFn/DkXDOc4vZH3bHacdpBQA8WzYh8E
 ```
 
 Y el verificador, al final:
