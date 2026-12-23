@@ -1,5 +1,5 @@
 ---
-original: 72a79f041a9d
+original: 9ef561da9fee
 ---
 # A reference solution
 
@@ -18,7 +18,7 @@ The scripts leave the keys in a new folder under `/tmp`, outside the repository.
 | Certificate, from server to client | Can’t be read | Can be read, in the third record |
 | Response | Can’t be read | Can’t be read |
 
-In 1.3, what’s in view ends at the `ServerHello`. After that there are four encrypted records. There being four, and one of them 495 bytes long, suggests the certificate, but `mirar.py` can’t confirm it.
+In 1.3, what’s in view ends at the `ServerHello`. After that there are four encrypted records. There being four, and one of them 554 bytes long, suggests the certificate, but `mirar.py` can’t confirm it.
 
 **What this doesn’t prove:** that nobody can know anything. The addresses, the sizes and the requested name were left in view. Nor does it show what a client with ECH does: the lab’s doesn’t use it.
 

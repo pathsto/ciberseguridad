@@ -23,7 +23,7 @@ def contexts():
         cert = str(Path(tmp) / "cert")
         result = subprocess.run(
             ["openssl", "req", "-x509", "-newkey", "ec",
-             "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes",
+             "-pkeyopt", "ec_paramgen_curve:P-384", "-nodes",
              "-keyout", key, "-out", cert, "-days", "1",
              "-subj", "/CN=mesa.invalid", "-addext",
              "subjectAltName=DNS:mesa.invalid"], stderr=subprocess.PIPE)
