@@ -183,7 +183,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-81r3.pdf",
       "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5 y 10. Leído: §§2.1.3, 4.2.1, 4.2.2 y 4.2.4. Explica qué aportan los registros de DNS a una investigación, por qué hay que cruzarlos con DHCP y cómo limitar el DNS que sale a servidores ajenos. Solo enlace.",
+      "por_que": "Clases 5 y 9. Leído: §§2.1.3, 4.2.1, 4.2.2 y 4.2.4. Explica qué aportan los registros de DNS a una investigación, por qué hay que cruzarlos con DHCP y cómo limitar el DNS que sale a servidores ajenos. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -227,7 +227,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-46r2.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 6 y 8. Leído: §§2.2.1, 3.2 y 3.3.3. Dice hasta dónde protege un túnel, dónde conviene que termine y por qué ahí importa poder examinar el tráfico.",
+      "por_que": "Clases 6 y 7. Leído: §§2.2.1, 3.2 y 3.3.3. Dice hasta dónde protege un túnel, dónde conviene que termine y por qué ahí importa poder examinar el tráfico.",
       "tipo": "documento",
       "revisado": null
     },
@@ -249,7 +249,7 @@
       "url": "https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html",
       "licencia": "BSD (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: «AUTHORIZED_KEYS FILE FORMAT». Define restrict, from, expiry-time, command, permitopen y permitlisten, que limitan lo que permite una clave. Solo enlace.",
+      "por_que": "Clase 6. Leído: «AUTHORIZED_KEYS FILE FORMAT». Define permitopen, que limita a qué destinos puede redirigir puertos una clave. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -260,18 +260,7 @@
       "url": "https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html",
       "licencia": "BSD (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: AllowTcpForwarding, DisableForwarding y PermitOpen. Avisa que prohibir la redirección no alcanza si la persona conserva una shell. Solo enlace.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "ssh-config-salto",
-      "titulo": "ssh_config(5)",
-      "autor": "Proyecto OpenBSD",
-      "url": "https://manpages.debian.org/trixie/openssh-client/ssh_config.5.en.html",
-      "licencia": "BSD (solo enlace)",
-      "idioma": "en",
-      "por_que": "Clase 7. Leído: ProxyJump, StrictHostKeyChecking y ForwardAgent. Dice cómo pasar por un equipo de salto y qué riesgo tiene reenviar el agente de claves. Solo enlace.",
+      "por_que": "Clase 6. Leído: AllowTcpForwarding, DisableForwarding y PermitOpen. Avisa que prohibir la redirección no alcanza si la persona conserva una shell. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -282,7 +271,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4251.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: §§4.1 y 9.5.2. Explica qué se pierde si no se comprueba la clave del servidor y por qué la redirección puede saltear un firewall. Solo enlace.",
+      "por_que": "Clase 6. Leído: §9.5.2. Explica por qué la redirección de puertos puede saltear un firewall. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -293,7 +282,7 @@
       "url": "https://debian-handbook.info/browse/es-ES/stable/sect.remote-login.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "es",
-      "por_que": "Clase 7. Leído: §9.2.1. Muestra en español el uso de claves y la redirección de puertos. Corresponde a Debian 11: hay que contrastar las opciones con los manuales actuales.",
+      "por_que": "Clase 6. Leído: §9.2.1. Muestra en español, con un dibujo, la redirección de puertos. Corresponde a Debian 11: hay que contrastar las opciones con los manuales actuales.",
       "tipo": "documento",
       "revisado": null
     },
@@ -304,7 +293,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 8, 9 y 11 a 15. Leído: final del §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3 y 6.1.3 a 6.2.3.2. Es la fuente principal del monitoreo: ubicación de sensores, firmas, línea de base, ajuste y límites. Es de 2007: los conceptos sirven, los ejemplos de productos no.",
+      "por_que": "Clases 7, 8 y 10 a 14. Leído: final del §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3 y 6.1.3 a 6.2.3.2. Es la fuente principal del monitoreo: ubicación de sensores, firmas, línea de base, ajuste y límites. Es de 2007: los conceptos sirven, los ejemplos de productos no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -315,7 +304,7 @@
       "url": "https://www.ncsc.gov.uk/guidance/introduction-logging-security-purposes",
       "licencia": "OGL-UK-3.0",
       "idioma": "en",
-      "por_que": "Clases 8 y 10. Leído: las preguntas que debe contestar un registro, la conservación, la hora y la protección. Parte de las preguntas antes de elegir qué guardar. La licencia es la que dan los términos del sitio, salvo material de terceros.",
+      "por_que": "Clases 7 y 9. Leído: las preguntas que debe contestar un registro, la conservación, la hora y la protección. Parte de las preguntas antes de elegir qué guardar. La licencia es la que dan los términos del sitio, salvo material de terceros.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -326,7 +315,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc3339.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: §4. Explica UTC, la diferencia con la hora local y por qué una hora sin esa diferencia es ambigua. Solo enlace.",
+      "por_que": "Clase 7. Leído: §4. Explica UTC, la diferencia con la hora local y por qué una hora sin esa diferencia es ambigua. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -337,7 +326,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc6973.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: §§5.2.3 y 6.1. Da razones para guardar lo mínimo y no usar los datos para otro fin. Solo enlace.",
+      "por_que": "Clase 7. Leído: §§5.2.3 y 6.1. Da razones para guardar lo mínimo y no usar los datos para otro fin. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -348,7 +337,7 @@
       "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
       "licencia": "BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: los contadores que se muestran al terminar. Dice qué significa «dropped by kernel», un aviso de que la captura está incompleta. Solo enlace.",
+      "por_que": "Clase 7. Leído: los contadores que se muestran al terminar. Dice qué significa «dropped by kernel», un aviso de que la captura está incompleta. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -359,7 +348,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc7011.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: las definiciones de «Flow» y «Observation Point» en el §2. Da la definición de flujo que usa la clase. Solo enlace.",
+      "por_que": "Clase 8. Leído: las definiciones de «Flow» y «Observation Point» en el §2. Da la definición de flujo que usa la clase. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -370,7 +359,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5470.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: §§3, 5.1.1 y 5.2. Explica cuándo se da por terminado un flujo y cómo influye el lugar donde se observa. Solo enlace.",
+      "por_que": "Clase 8. Leído: §§3, 5.1.1 y 5.2. Explica cuándo se da por terminado un flujo y cómo influye el lugar donde se observa. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -381,7 +370,7 @@
       "url": "https://docs.zeek.org/en/master/reference/logs/conn.html",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: uid, conn_state e history. Explica cómo leer un registro de conexiones; la clase lo entrega guardado y no pide instalar Zeek.",
+      "por_que": "Clase 8. Leído: uid, conn_state, history y los campos de bytes. Explica cómo leer un registro de conexiones, que junta la ida y la vuelta; la clase lo entrega guardado y no pide instalar Zeek.",
       "tipo": "documento",
       "revisado": null
     },
@@ -392,7 +381,7 @@
       "url": "https://docs.zeek.org/en/master/reference/logs/dns.html",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 10. Leído completo. Muestra qué guarda un registro de consulta y respuesta, y cómo unirlo con su conexión.",
+      "por_que": "Clase 9. Leído completo. Muestra qué guarda un registro de consulta y respuesta, y cómo unirlo con su conexión.",
       "tipo": "documento",
       "revisado": null
     },
@@ -403,7 +392,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9076.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: §§4.2 y 6.1.4. Explica qué revela una consulta sobre quien la hace y qué sigue viendo el servidor de DNS aunque viaje cifrada. Solo enlace.",
+      "por_que": "Clase 9. Leído: §§4.2 y 6.1.4. Explica qué revela una consulta sobre quien la hace y qué sigue viendo el servidor de DNS aunque viaje cifrada. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -414,7 +403,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc8404.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: §§4.1.1 y 6.2 a 6.4. Enumera qué dejan de ver quienes operan una red cuando el tráfico va cifrado y qué datos quedan. Solo enlace.",
+      "por_que": "Clase 10. Leído: §§4.1.1 y 6.2 a 6.4. Enumera qué dejan de ver quienes operan una red cuando el tráfico va cifrado y qué datos quedan. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -425,7 +414,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9849.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: §§1, 8.2 y 10.7. Explica qué oculta ECH y por qué un sensor no puede contar siempre con el nombre del sitio. Solo enlace.",
+      "por_que": "Clase 10. Leído: §§1, 8.2 y 10.7. Explica qué oculta ECH y por qué un sensor no puede contar siempre con el nombre del sitio. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -436,7 +425,7 @@
       "url": "https://docs.zeek.org/en/master/reference/logs/ssl.html",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 11. Leído completo. Muestra qué queda registrado de una conexión TLS y por qué en TLS 1.3 falta el certificado.",
+      "por_que": "Clase 10. Leído completo. Muestra qué queda registrado de una conexión TLS y por qué en TLS 1.3 falta el certificado.",
       "tipo": "documento",
       "revisado": null
     },
@@ -447,7 +436,7 @@
       "url": "https://www.icir.org/robin/papers/oakland10-ml.pdf",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §§III.C y III.D. Explica la distancia entre encontrar algo distinto y poder decir que es un ataque. Solo enlace.",
+      "por_que": "Clase 11. Leído: §§III.C y III.D. Explica la distancia entre encontrar algo distinto y poder decir que es un ataque. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -458,7 +447,7 @@
       "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc16.htm",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 12. Leído completo. Muestra con un ejemplo cómo la mediana y los cuartiles ayudan a encontrar valores alejados, y pide investigarlos antes de descartarlos.",
+      "por_que": "Clase 11. Leído completo. Muestra con un ejemplo cómo la mediana y los cuartiles ayudan a encontrar valores alejados, y pide investigarlos antes de descartarlos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -469,7 +458,7 @@
       "url": "https://docs.python.org/es/3/library/statistics.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 12. Leído: median() y quantiles(). La página está traducida solo en parte. Son las funciones para rehacer las cuentas de la línea de base. Solo enlace.",
+      "por_que": "Clase 11. Leído: median() y quantiles(). La página está traducida solo en parte. Son las funciones para rehacer las cuentas de la línea de base. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -480,7 +469,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/rules/intro.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §8.1. Describe la acción, las direcciones, el sentido y las opciones de una regla. Es la versión que trae Debian 13. Solo enlace: la licencia no permite usos comerciales.",
+      "por_que": "Clase 12. Leído: §8.1. Describe la acción, las direcciones, el sentido y las opciones de una regla. Es la versión que trae Debian 13. Solo enlace: la licencia no permite usos comerciales.",
       "tipo": "documento",
       "revisado": null
     },
@@ -491,7 +480,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/rules/flow-keywords.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §8.10.2. Explica cómo limitar una regla a conexiones establecidas y a un sentido. Solo enlace.",
+      "por_que": "Clase 12. Leído: §8.10.2. Explica cómo limitar una regla a conexiones establecidas y a un sentido. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -502,7 +491,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/command-line-options.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: -r, -S, -l, -k y -T. Permite probar una regla sobre un archivo, sin escuchar una red. Solo enlace.",
+      "por_que": "Clase 12. Leído: -r, -S, -l, -k y -T. Permite probar una regla sobre un archivo, sin escuchar una red. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -513,7 +502,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/output/eve/eve-json-format.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 13 y 15. Leído: los campos comunes, flow_id y el evento de alerta. Permite pasar de una alerta a los otros registros de la misma conexión. Solo enlace.",
+      "por_que": "Clases 12 y 14. Leído: los campos comunes, flow_id y el evento de alerta. Permite pasar de una alerta a los otros registros de la misma conexión. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -524,7 +513,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9424.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 13 y 14. Leído: §§3.1 y 5.2.1 a 5.2.3. Compara indicadores que cambian fácil con otros más estables y habla de precisión y de usos legítimos. Solo enlace.",
+      "por_que": "Clases 12 y 13. Leído: §§3.1 y 5.2.1 a 5.2.3. Compara indicadores que cambian fácil con otros más estables y habla de precisión y de usos legítimos. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -535,7 +524,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/rules/thresholding.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: §8.37. Distingue threshold, limit, both y detection_filter, que reducen avisos de maneras distintas. Solo enlace.",
+      "por_que": "Clase 13. Leído: §8.37. Distingue threshold, limit, both y detection_filter, que reducen avisos de maneras distintas. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -546,7 +535,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/configuration/global-thresholds.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: §12.2.1.3. Muestra cómo callar una regla para un solo equipo en vez de apagarla para todos. Solo enlace.",
+      "por_que": "Clase 13. Leído: §12.2.1.3. Muestra cómo callar una regla para un solo equipo en vez de apagarla para todos. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -557,7 +546,7 @@
       "url": "https://www.usenix.org/system/files/sec22-alahmadi.pdf",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído: final del §6 y §§7.1 a 7.3 y 8.1. Con entrevistas a analistas, separa una alerta equivocada de una acertada sobre algo permitido y dice qué necesita una alerta para servir. Solo enlace.",
+      "por_que": "Clases 13 y 14. Leído: final del §6 y §§7.1 a 7.3 y 8.1. Con entrevistas a analistas, separa una alerta equivocada de una acertada sobre algo permitido y dice qué necesita una alerta para servir. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -568,7 +557,7 @@
       "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
       "licencia": "CC-BY-NC-ND-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 15. Leído completo. Pide que cada aviso que interrumpe a una persona tenga una acción posible. Trata de servicios caídos, no de ataques: la clase toma solo ese criterio. Solo enlace.",
+      "por_que": "Clase 14. Leído completo. Pide que cada aviso que interrumpe a una persona tenga una acción posible. Trata de servicios caídos, no de ataques: la clase toma solo ese criterio. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -579,7 +568,7 @@
       "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 5 y 15. Leído: la descripción y las medidas. Explica por qué un texto de afuera puede terminar tratado como una orden, también si llega en el campo de una alerta.",
+      "por_que": "Clases 5 y 14. Leído: la descripción y las medidas. Explica por qué un texto de afuera puede terminar tratado como una orden, también si llega en el campo de una alerta.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -590,7 +579,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/performance/analysis.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 16. Leído: §11.11.2. Dice qué contador muestra los paquetes perdidos y por qué una pérdida alta reduce las alertas. Solo enlace.",
+      "por_que": "Clase 15. Leído: §11.11.2. Dice qué contador muestra los paquetes perdidos y por qué una pérdida alta reduce las alertas. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -601,7 +590,7 @@
       "url": "https://docs.zeek.org/en/master/reference/logs/capture-loss-and-reporter.html",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clases 8 y 16. Leído completo. Muestra que el propio sensor puede registrar que le falta una parte del tráfico.",
+      "por_que": "Clases 7 y 15. Leído completo. Muestra que el propio sensor puede registrar que le falta una parte del tráfico.",
       "tipo": "documento",
       "revisado": null
     }
