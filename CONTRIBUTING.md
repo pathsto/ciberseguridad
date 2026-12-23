@@ -10,7 +10,7 @@ Este repo sigue la [guía general de Paths To](https://github.com/pathsto/.githu
 - [DESAFIOS.md](DESAFIOS.md): qué es un desafío, cómo se arma, cómo se corrige y el kit de evaluación de cada tramo.
 - [Idiomas](https://github.com/pathsto/app/blob/main/docs/idiomas.md) y [formato](https://github.com/pathsto/app/blob/main/docs/formato.md), en el repo de la app.
 
-Los tramos con `"desde": "pathsto/base"` en `camino.json` (Pensamiento crítico, Programación, Lógica y Escritura) no están acá: sus clases se proponen en [pathsto/base](https://github.com/pathsto/base).
+Los tramos con `"desde": "pathsto/base"` en `camino.json` (Pensamiento crítico, Programación, Lógica, Escritura, Probabilidad y Modelos de IA) no están acá: sus clases se proponen en [pathsto/base](https://github.com/pathsto/base).
 
 ## Antes de abrir el pull request
 
