@@ -234,11 +234,13 @@ if [[ -z "$con_sshd" ]]; then
 else
     wait "$ensayo" || falla "ensayo.sh: $(cat ensayo; cat comparar || true)"
     cat comparar ensayo
-    # Cambian los puertos que elige el sistema, las claves y la versión; lo demás tiene que ser lo guardado.
-    limpio() { sed -E '/^OpenSSH_/d; s/SHA256:[^ ]*/SHA256/; s/(nistp384 ).*/\1/; s/((port|a|de|originator) (127\.[0-9.]+ port |127\.[0-9.]+:)?)[0-9]{5}/\1N/g; s/:[34569][0-9]{4}/:N/g' "$1"; }
+    # Cambian los puertos que elige el sistema, las claves y la versión; lo demás tiene que ser lo guardado, sin su encabezado.
+    limpio() { sed -E '/^#/d; /^OpenSSH_/d; s/SHA256:[^ ]*/SHA256/; s/(nistp384 ).*/\1/; s/((port|a|de|originator) (127\.[0-9.]+ port |127\.[0-9.]+:)?)[0-9]{5}/\1N/g; s/:[34569][0-9]{4}/:N/g' "$1"; }
     if [[ -s ssh/salidas.txt ]]; then
         diff <(limpio ssh/salidas.txt) <(limpio ensayo) || falla 'salidas.txt no es lo que da ensayo.sh'
         echo 'salidas.txt coincide con esta corrida.'
+    else
+        falla 'falta ssh/salidas.txt: se arma con la salida de arriba'
     fi
 fi
 echo 'Todo bien.'

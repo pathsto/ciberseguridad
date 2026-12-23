@@ -89,7 +89,7 @@ La columna de la conexión abierta sale de leer la regla 1 y de lo que hace `rem
 
 **Punto 2.** La de `fuelles`. Con ella, el pedido hacia `127.0.30.12`, que es `cuentas`, contesta `hola, soy cuentas`. Con la de `rodillos`, el mismo pedido da `administratively prohibited`, y `puente` anotó que lo rechazó.
 
-**Punto 3.** El router ve solo la que va de `127.0.50.7` a `puente`, puerto 2222, que en el taller es el 22. La otra salió de **`puente`**, donde corre el servidor de SSH, hacia `cuentas`. Los dos están en `servicios`: ese tráfico no cruza el router y su filtro no lo ve. Cifrar bien la primera es justo lo que impide mirar adentro.
+**Punto 3.** El router ve solo la que va de `127.0.50.7` a `puente`, puerto 2222, que en el taller es el 22. La otra la abrió el servidor de SSH, que corre en **`puente`**, hacia `cuentas`. En el ensayo dice `127.0.0.1` porque todo es una sola máquina; en el taller diría `10.61.30.20`. Los dos están en `servicios`: ese tráfico no cruza el router y su filtro no lo ve. Cifrar bien la primera es justo lo que impide mirar adentro.
 
 **Punto 4.** Una línea que sirve, sin la clave:
 

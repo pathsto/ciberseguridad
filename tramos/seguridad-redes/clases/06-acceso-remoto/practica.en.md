@@ -1,5 +1,5 @@
 ---
-original: 19d1448903a7
+original: 41215977d422
 ---
 # The street organ workshop
 
@@ -133,7 +133,7 @@ Two suppliers don’t use the tunnel. They come in over SSH to the `visitas` acc
 
 1. Read only `ssh/authorized_keys`. Which of the two looks more limited? Write what each one can reach.
 2. Open `ssh/salidas.txt`. In the trial everything ran on a single machine, and each machine in the case is an address `127.0.30.x`: `piezas`, which is `10.61.30.13`, is `127.0.30.13` there. Which one allows forwarding to any service? Quote the line that shows it and the one that shows the other doesn’t.
-3. Look at the trial’s `ss` list, which shows the open connections as `de` (from) … `a` (to). `127.0.50.7` plays the supplier. Which of those connections does the workshop’s router see, standing between the internet and `puente`? Which machine did the other one leave from, and why can’t the filter from part 3 stop it?
+3. Look at the trial’s `ss` list, which shows the open connections as `de` (from) … `a` (to). `127.0.50.7` plays the supplier. The other one was opened by `sshd`, on `puente`. The note below the list explains why it leaves from `127.0.0.1` there: on a single machine the system gives it that address, and at the workshop it would leave from `puente`’s, `10.61.30.20`. Which of the two does the workshop’s router see, standing between the internet and `puente`? Why can’t the filter from part 3 stop the other one?
 4. Correct the `fuelles` line in `trabajo/authorized_keys`: only `piezas`, TCP 8080, and nothing else. Don’t change the key or the other line. Predict, and check with `bash check.sh ssh`. To ask about one destination:
 
    ```sh

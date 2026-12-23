@@ -99,6 +99,8 @@ pedir() {
         echo
         echo '$ ss -Htn state established     # mientras sigue abierta; una punta de cada conexión'
         ss -Htn state established | awk '$4 ~ /^127\.0\.30\./ { print "de " $3 " a " $4 }'
+        echo '(La que sale de 127.0.0.1 la abrió sshd, en puente. Como acá todo es una sola máquina, el sistema le pone esa dirección;'
+        echo 'en el taller saldría de la de puente, 10.61.30.20.)'
     fi
     exec 9>&-
     wait "$cliente" || true
@@ -119,7 +121,7 @@ pedir rodillos 127.0.30.11 8443
 pedir rodillos 127.0.30.12 8443
 echo
 echo '== lo que anotó puente'
-sed -n '/Accepted publickey/p; /refused/p; /port forward/p' "$tmp/registro" | sed "s/for $(id -un) /for visitas /; s/SHA256:\(.\{6\}\)[^ ]*/SHA256:\1…/" | awk '!v[$0]++'
+sed -n '/Accepted publickey/p; /refused/p; /request was denied/p; /port forward/p' "$tmp/registro" | sed "s/for $(id -un) /for visitas /; s/SHA256:\(.\{6\}\)[^ ]*/SHA256:\1…/" | awk '!v[$0]++'
 echo
 echo '== lo que permitopen no mira: pedirle a puente que escuche (-R), con la clave de rodillos'
 escucha() {

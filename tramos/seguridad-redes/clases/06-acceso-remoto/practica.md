@@ -126,7 +126,7 @@ Dos proveedores no usan el túnel. Entran por SSH a la cuenta `visitas` del serv
 
 1. Leé solo `ssh/authorized_keys`. ¿Cuál de las dos parece más limitada? Escribí a qué puede llegar cada una.
 2. Abrí `ssh/salidas.txt`. En el ensayo todo corrió en una sola máquina, y cada equipo es una dirección `127.0.30.x`: `piezas`, que es `10.61.30.13`, ahí es `127.0.30.13`. ¿Cuál deja redirigir a cualquier servicio? Citá el renglón que lo muestra y el que muestra que la otra no.
-3. Mirá la lista de `ss` del ensayo, que muestra las conexiones abiertas. `127.0.50.7` hace de proveedor. ¿Cuáles de esas conexiones ve el router del taller, que está entre internet y `puente`? ¿Desde qué equipo salió la otra, y por qué el filtro de la parte 3 no puede frenarla?
+3. Mirá la lista de `ss` del ensayo, que muestra las conexiones abiertas. `127.0.50.7` hace de proveedor. La otra la abrió `sshd`, en `puente`; la nota de abajo de la lista explica por qué ahí sale de `127.0.0.1`. ¿Cuál de las dos ve el router del taller, que está entre internet y `puente`? ¿Por qué el filtro de la parte 3 no puede frenar la otra?
 4. Corregí la línea de `fuelles` en `trabajo/authorized_keys`: solo `piezas`, TCP 8080, y nada más. No cambies la clave ni la otra línea. Predecí, y comprobá con `bash check.sh ssh`. Para preguntar por un destino:
 
    ```sh

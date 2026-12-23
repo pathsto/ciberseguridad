@@ -1,5 +1,5 @@
 ---
-original: 9eab60d55eaa
+original: 3a56f0d787e5
 ---
 # Solution: the street organ workshop
 
@@ -92,7 +92,7 @@ The column on the open connection comes from reading rule 1 and what `remove` do
 
 **Point 2.** `fuelles`’s. With it, the request to `127.0.30.12`, which is `cuentas`, answers `hola, soy cuentas` (hello, I’m cuentas). With `rodillos`’s, the same request gives `administratively prohibited`, and `puente` logged that it refused it.
 
-**Point 3.** The router sees only the one from `127.0.50.7` to `puente`, port 2222, which at the workshop is 22. The other one left from **`puente`**, where the SSH server runs, towards `cuentas`. Both are in `servicios`: that traffic doesn’t cross the router, and its filter doesn’t see it. Encrypting the first one well is exactly what prevents looking inside.
+**Point 3.** The router sees only the one from `127.0.50.7` to `puente`, port 2222, which at the workshop is 22. The other one was opened by the SSH server, which runs on **`puente`**, towards `cuentas`. In the trial it says `127.0.0.1` because everything is a single machine; at the workshop it would say `10.61.30.20`. Both are in `servicios`: that traffic doesn’t cross the router, and its filter doesn’t see it. Encrypting the first one well is exactly what prevents looking inside.
 
 **Point 4.** A line that works, without the key:
 
