@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un registro hay dos líneas iguales de las 11:20:05, con distinta hora de llegada. La señal de las 11 está una sola vez, y las otras líneas de esa hora también. ¿Qué hacés para contar los eventos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contar dos y seguir: cada línea es un evento",
+        "Contar una y anotar la otra como dudosa",
+        "Borrar la segunda: seguro es un reenvío"
+      ],
+      "correcta": 1,
+      "explicacion": "Contar una y anotar la otra como dudosa. Si se hubiera reenviado el lote entero, también se repetirían la señal y las demás líneas. Con una sola repetida no se sabe: pueden ser dos hechos en el mismo segundo. Contar dos afirma eso sin prueba, y borrarla afirma lo contrario y además pierde la línea."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El sábado a las 20:00 buscás qué cuentas entraron a una notebook desde las 15:00. No hay eventos ni señales. ¿Cuál es la mejor respuesta para ese momento?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Sin ingresos desde las 15:00. Buscado el sábado a las 20:00»",
+        "«Sin datos desde las 15:00. Buscado el sábado a las 20:00»",
+        "«Sin datos desde las 15:00. La notebook está rota»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: dice que no hay datos y cuándo se buscó. Si el domingo llega el lote atrasado, nadie tiene que discutir quién se equivocó. La primera convierte la falta de datos en una falta de ingresos. La tercera agrega una causa que la búsqueda no muestra: puede ser la conexión."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé al caso de la veterinaria: cuatro señales, a las 00, 01, 02 y 03, ninguna apertura y ocho segundos de demora en la última línea. ¿Qué respuesta escribiste, con qué motivo y qué no demuestra?",
+      "respuesta_modelo": "Se puede: no hubo aperturas registradas del armario entre las 00:00 y las 04:00. La cerradura anota cada apertura, están las cuatro señales y no hay atraso. No demuestra que el armario no se haya abierto de otra manera, por ejemplo con una llave mecánica, si la tiene.",
+      "explicacion": "La pregunta se puede contestar aunque la cuenta dé cero: cero, con todas las señales, es la respuesta. Si pusiste otra cosa que no demuestra, fijate que sea algo que el registro no anota o que pudo pasar entre dos señales. «Faltan datos» no va: están las cuatro horas."
+    }
+  ]
+}
