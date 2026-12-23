@@ -1,0 +1,28 @@
+{
+  "original": "05cb9ec7fe64",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program compares today with the two previous weeks, on 40 hosts. It marks five as outside the usual. What do you know from that?",
+      "opciones": [
+        "That there are five hosts with something to find out",
+        "That there are five hosts attacked or about to be",
+        "That the two weeks were measured badly"
+      ],
+      "explicacion": "There are five questions. Even if nothing had changed, some would fall outside: with 14 similar days, it happens to each measure around 2 times out of 15. The second option jumps from “different” to “attack”. The third discards the alerts without looking at them. That some alerts are to be expected doesn’t say which: you have to look at all five."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A computer sent three times its maximum and talked to two new addresses. The task record shows a planned upload to one of the two, of the size that was left over. Where does the case stand?",
+      "opciones": [
+        "Explained: the task was planned",
+        "Open: the other address is missing",
+        "Unwanted: three times is too much"
+      ],
+      "explicacion": "The upload explains the bytes and one address. The other still has no explanation, even though the size now adds up. The first option is the most comfortable one: it uses a good explanation for one part and stretches it to the rest. The third decides by the amount, which has already been explained. What’s left is to know which program talked to the second address."
+    },
+    "c2-3": {
+      "enunciado": "Go back to the theatre’s box office: it sends 2 GB a night to the backup server, at 03:00 UTC, and last night there was no flow at all. Which everyday explanation has to be ruled out and which record would do it?",
+      "respuesta_modelo": "That the computer was switched off or had no network at that time. Its own record of when it was switched on and off says so: if it was on, that explanation falls. I’d also look at the backup server’s record. If it did receive the backup at 03, what failed was the sensor or the path, not the backup.",
+      "explicacion": "There are several good answers: switched off, no network, the task moved to another time or the sensor down. What’s asked is that the record can contradict the explanation. “Looking at the flows again” is no use, because they’ve already said everything they had. And don’t let it go for being a “less”: a backup that wasn’t made gets noticed late, on the day it’s needed."
+    }
+  }
+}
