@@ -1,0 +1,169 @@
+{
+  "id": "riesgo-derecho/02",
+  "titulo": "Un escenario de riesgo que se pueda discutir",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "objetivos": [
+    "Convertir un temor en un escenario con causa, hecho y consecuencia, de modo que se pueda decir si pasó",
+    "Estimar cuántas veces por año pasa y cuántas horas cuesta, con mínimo, máximo y fuente, y decir qué dato falta",
+    "Mostrar con cuentas qué diferencias esconde un color de la matriz",
+    "Ordenar riesgos por horas por año y por peor caso, y reconocer cuándo los datos no alcanzan para ordenarlos"
+  ],
+  "saber_antes": [
+    "Separar probabilidad e impacto y armar una tabla de riesgos con palabras, como en la clase 3 de Introducción a la seguridad.",
+    "Distinguir lo que consta de lo que no consta, como en la clase 12 de ese tramo.",
+    "Multiplicar, dividir y completar una tabla a mano o en una planilla."
+  ],
+  "entender": [
+    "Por qué un temor vago no se puede discutir y un escenario sí.",
+    "Por qué cero casos anotados no quiere decir cero riesgo.",
+    "Por qué dos riesgos del mismo color pueden pedir decisiones distintas."
+  ],
+  "construir": {
+    "que": "Cinco escenarios de riesgo de una academia ficticia, con rango y fuente, y un orden de atención con el criterio de cada renglón.",
+    "comprobar": "Compará cada cuenta con las cifras de la ficha y probá cada frase: con los registros delante, se tiene que poder decir si pasó. Después buscá dos rangos que se pisen. Si tu orden dice cuál de los dos cuesta más por año, afirma algo que los datos no muestran."
+  },
+  "requiere": [
+    "intro-seguridad/03",
+    "intro-seguridad/12"
+  ],
+  "minutos": 260,
+  "bibliografia": [
+    {
+      "ref": "incibe-riesgos",
+      "grupo": "base",
+      "para_que": "Solo en español, §§2.1 y 2.2. De ahí salen amenaza, vulnerabilidad e impacto, y la cuenta de impacto por probabilidad."
+    },
+    {
+      "ref": "nist-ir8286a",
+      "grupo": "base",
+      "para_que": "En inglés, §2.2.5: un riesgo escrito como causa y efecto. En la página 50 explica por qué anotar un rango."
+    },
+    {
+      "ref": "nist-80030",
+      "grupo": "base",
+      "para_que": "En inglés, tablas G-2 y G-3 del apéndice G. Compará cuál ata las palabras a veces por año y cuál no."
+    },
+    {
+      "ref": "ncsc-riesgo-basico",
+      "grupo": "base",
+      "para_que": "En inglés, pasos 6 y 7. De ahí sale la matriz de tres por tres y el consejo de mostrar lo que no se sabe."
+    },
+    {
+      "ref": "ncsc-riesgo-info",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Una tabla para ubicar tus fuentes: lo medido, lo opinado, lo que son números y lo que son palabras."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Que no nos hackeen» · 6 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. La directora de una academia de idiomas te dice: «Me da miedo que nos hackeen y que se caiga todo. Ponelos en orden». Sin buscar nada, escribí: 1) qué le preguntarías para que, dentro de un año, se pueda decir si cada cosa pasó o no; 2) qué usarías para decidir cuál va primero; 3) qué harías si de una de las dos no hay ningún dato. Guardá tu respuesta: al final vas a volver a ella."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de ponerle números · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Del temor al escenario · 7 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Pasó o no pasó? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un rango que dice de dónde sale · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿De dónde sale ese número? · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "guia-incibe",
+      "tipo": "recurso",
+      "titulo": "Una multiplicación con trampa · 7 min",
+      "ref": "incibe-riesgos",
+      "para_que": "Leé los apartados 2.1 y 2.2, páginas 4 a 6. La guía calcula el riesgo como impacto por probabilidad. Mientras leés, inventá dos situaciones muy distintas que den el mismo resultado y anotá qué se pierde al mirar solo ese número. Lo vas a usar en la lectura que sigue. La guía está solo en español. En inglés, los pasos 6 y 7 del método del NCSC, que está en la bibliografía, sirven para la misma tarea."
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que esconde un color · 8 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cuál va primero? · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "temores",
+      "tipo": "practica",
+      "titulo": "Cinco temores de la academia · 65 min",
+      "archivo": "temores.md",
+      "entrega": true,
+      "solucion": "temores-solucion.md"
+    },
+    {
+      "id": "medidos",
+      "tipo": "practica",
+      "titulo": "Tres hechos ya medidos · 40 min",
+      "archivo": "medidos.md",
+      "entrega": true,
+      "solucion": "medidos-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "El único amarillo · 30 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la cooperativa · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada · 20 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

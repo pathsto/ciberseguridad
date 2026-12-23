@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club de ajedrez va a usar un programa 18 meses. El primero no cobra los primeros 6 meses y después cobra 80 pesos por mes. El segundo cobra 50 pesos por mes desde el comienzo. Todo lo demás cuesta igual. ¿Cuál cuesta menos?",
+      "opciones": [
+        "El primero",
+        "El segundo",
+        "Los dos cuestan lo mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "El segundo: 50 por 18 son 900. El primero cobra 12 meses de 80, 960. A 12 meses era al revés, 480 contra 600. Un comienzo gratis pesa mucho en un plazo corto y se diluye en uno largo. Por eso hay que mirar qué se paga después y durante cuántos meses."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Para un invernadero, el sistema A cuesta 900 pesos entre instalarlo y sacarlo, más 20 por mes. El B cuesta 300 entre instalarlo y sacarlo, más 50 por mes. ¿Con cuántos meses de uso cuestan lo mismo? Escribí la frase con «mientras» y decí cómo la comprobás.",
+      "respuesta_modelo": "Con 20 meses: A cuesta 600 más una vez y ahorra 30 por mes, y 600 entre 30 son 20. Conviene B mientras se use menos de 20 meses; si se usa más, conviene A. Lo compruebo con 20 meses: 900 más 400 son 1300, y 300 más 1000 también.",
+      "explicacion": "El dato que da vuelta la decisión puede ser cualquiera, también el plazo. Vale escribir la frase al revés: conviene A mientras se use más de 20 meses. La comprobación es siempre la misma: con el valor límite, los dos totales son iguales."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un contrato cobra 100 pesos por mes durante 12 meses, sin ajustes. Se espera que los precios en general suban todos los meses. Alguien multiplica y dice: «En pesos de hoy, son 1200». ¿Qué le pasa a esa cuenta?",
+      "opciones": [
+        "Da de más: las últimas cuotas equivalen a menos pesos de hoy",
+        "Da de menos: las últimas cuotas equivalen a más pesos de hoy",
+        "Está bien: si la cuota no cambia, en pesos de hoy tampoco"
+      ],
+      "correcta": 0,
+      "explicacion": "Da de más. Van a salir 1200 pesos de la caja, pero los del último mes compran menos que los de hoy. Llevados a pesos de hoy, suman menos de 1200. La tercera opción confunde el precio nominal, que no cambia, con el real, que baja. Sería al revés si la cuota subiera más rápido que los precios en general."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una agencia de viajes alguien dice: «En la cuenta del servicio nuevo no pongo la salida, porque no pensamos irnos». ¿Qué le contestás? ¿Qué dos cosas le preguntarías al proveedor para estimarla?",
+      "respuesta_modelo": "Que la herramienta se va a dejar algún día: puede cerrar el proveedor, subir el precio o cambiar lo que necesitamos. Si no se pone, la comparación favorece a la que es fácil de contratar y difícil de dejar. Preguntaría en qué formato devuelven los datos y si cobran por entregarlos.",
+      "explicacion": "Sirven otras preguntas, como con cuánto aviso hay que irse o cuánto tiempo guardan los datos después. Lo importante es que ayuden a poner horas o plata en ese renglón. Si la salida cuesta casi igual en todas las opciones, no cambia la elección, pero hay que haberlo averiguado."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Hace un año, una editorial pagó 900 pesos para instalar una herramienta. Ahora le suben la cuota y compara seguir un año más con pasarse a otra. ¿Qué número no tiene que entrar en la cuenta?",
+      "opciones": [
+        "Las horas para instalar la otra herramienta",
+        "Las cuotas nuevas de los próximos doce meses",
+        "Los 900 pesos que costó instalar la primera"
+      ],
+      "correcta": 2,
+      "explicacion": "Los 900. Se gastaron y no vuelven, siga o se cambie. Las horas para instalar la otra y las cuotas nuevas todavía dependen de lo que decida. Hace un año, antes de contratar, los 900 sí entraban: lo que cambió es el momento de la decisión."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para un plazo de 24 meses, el programa libre conviene mientras pida, en total, menos de 216 horas de mantenimiento. Lo probaron cinco meses, que se parecen a los que vienen, y llevó 5, 6, 6, 7 y 26 horas. ¿Qué conviene?",
+      "opciones": [
+        "La otra opción, porque el total estimado pasa de 216 horas",
+        "El programa libre, porque un mes común pide 6 horas",
+        "El programa libre, porque cuatro de los cinco meses pidieron menos de 9"
+      ],
+      "correcta": 0,
+      "explicacion": "La otra opción. El límite está dicho como total, y para estimar un total sirve la media: 50 horas entre 5 meses son 10, y en 24 meses son 240. La mediana, 6, daría 144 y dejaría afuera los meses pesados. Que cuatro de cinco meses pidan menos de 9 es cierto, pero el quinto pide 26 y también se trabaja. Con cinco meses la estimación es floja: si la elección importa mucho, conviene medir más."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un taller de relojes compara dos programas para 12 meses. Uno cuesta 6000 pesos en total. El otro cuesta 240 dólares en total, y cada dólar vale hoy 22 pesos: es un cambio inventado. Los dos se pagan hoy y ya incluyen todo. ¿Cuál conviene? ¿Con qué valor del dólar empatan? Escribí la frase y qué anotarías al lado de cada precio.",
+      "respuesta_modelo": "Hoy conviene el segundo: 240 por 22 son 5280 pesos. Empatan con el dólar a 25, porque 6000 entre 240 da 25. Conviene el segundo mientras el dólar esté a menos de 25 pesos. Al lado de cada precio anoto la moneda, la fecha y, en el segundo, el cambio que usé.",
+      "explicacion": "Es la misma cuenta del valor límite con un dato que no aparecía en la clase. Con 25, los dos cuestan 6000. Como se paga todo hoy, no hace falta adivinar cuánto va a valer el dólar. Si se pagara en cuotas, ese sería el dato más dudoso, y la frase con «mientras» lo dejaría a la vista."
+    }
+  ]
+}

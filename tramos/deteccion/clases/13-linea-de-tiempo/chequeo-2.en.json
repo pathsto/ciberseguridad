@@ -1,0 +1,32 @@
+{
+  "original": "e61123e13c4f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A machine’s clock may be off by up to five seconds either way. Nobody touched it all day. The machine recorded A at 10:00:01 and B at 10:00:03. Can you say which came first?",
+      "opciones": [
+        "No, because they are two seconds apart and the clock can be off by five",
+        "Yes, A: both times carry the same error",
+        "Only once you find out how far off the clock is"
+      ],
+      "explicacion": "Yes, A. If the clock is four seconds fast, it is four seconds fast in both times, and they shift together. What isn’t known is what time each one happened. The first option would be right if A and B came from two different machines. The third asks for something useful for comparing with another machine, which this order doesn’t need."
+    },
+    "c2-2": {
+      "enunciado": "Two different clocks. With the times already corrected, a door opened at 15:00:10 ±4 and an alarm went off at 15:00:18 ±4. What should you write down about the order?",
+      "opciones": [
+        "The door first, because eight seconds is more than four",
+        "The door first, because the margins don’t get to cross",
+        "In doubt, because the margins touch at 15:00:14"
+      ],
+      "explicacion": "In doubt. The door goes up to 15:00:14 and the alarm starts there: the distance, 8, is equal to the sum, 4 + 4. They may have happened at once. The first option compares with a single margin, and both clocks can be off. The second sees correctly that they don’t cross and forgets that they touch. With one more second of distance, the order would be known."
+    },
+    "c2-3": {
+      "enunciado": "Three different clocks, all with ±5 and with the times already corrected: A at 08:00:00, B at 08:00:08 and C at 08:00:16. Which orders are known?",
+      "opciones": [
+        "Only A and C",
+        "None, because B is in doubt with the other two",
+        "All three, because the list is already in order"
+      ],
+      "explicacion": "Only A and C: they are 16 seconds apart and the margins add up to 10. A with B and B with C are 8 apart, so they are in doubt. The second option drags the doubt from one pair to another, and each pair is looked at on its own. The third confuses sorting a list with knowing the order: a spreadsheet sorts whatever you give it."
+    }
+  }
+}

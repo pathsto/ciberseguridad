@@ -1,0 +1,153 @@
+{
+  "id": "deteccion/03",
+  "titulo": "Quién está detrás de cada nombre: unir por identidad",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Unir dos tablas con `LEFT JOIN` y decir cuántas filas se esperan, como en la clase 4 de Datos y bases de datos.",
+    "Prever qué hace una condición de SQL con un `NULL`, como en la clase 3 de Datos y bases de datos.",
+    "Usar los préstamos de direcciones (DHCP) para decir qué equipo tenía una dirección a cierta hora, como en la clase 9 de Seguridad de redes y monitoreo.",
+    "Abrir una terminal, moverte entre carpetas y editar un archivo de texto. No hace falta haber hecho otra clase de este tramo: la tabla de eventos ya viene cargada."
+  ],
+  "entender": [
+    "Por qué el mismo nombre puede llevar a dos personas según la fuente y la hora.",
+    "Por qué dejar un evento sin identidad, o como dudoso, es una respuesta y no un trabajo a medio hacer.",
+    "Qué encuentra la cuenta de control de una unión y qué error se le escapa."
+  ],
+  "construir": {
+    "que": "Una tabla de identidades con fechas, hecha a mano a partir de tres papeles, y una consulta de SQL que une cada evento con quien actuó y con quien lo pidió, con su cuenta de control.",
+    "comprobar": "`check.sh` revisa la tabla y prueba tu consulta con los eventos de la clase y con otras 40 bases inventadas. Después cambiá la hora en que una cuenta pasó de una persona a otra: la cuenta de control tiene que seguir cerrando, aunque un evento quede a nombre de la persona equivocada."
+  },
+  "objetivos": [
+    "Completar una tabla de identidades con fuente, nombre, desde y hasta a partir de altas y bajas, préstamos de direcciones y permisos.",
+    "Decidir si un evento tiene una identidad, ninguna o queda dudoso, y nombrar el dato que lo decide.",
+    "Separar en un evento de un agente de IA quién actuó y a pedido de quién.",
+    "Escribir en SQL la unión por fuente, nombre y período, sin perder ni repetir eventos.",
+    "Comprobar la unión con una cuenta de control y decir qué error no muestra."
+  ],
+  "requiere": [
+    "datos/03",
+    "datos/04"
+  ],
+  "minutos": 297,
+  "bibliografia": [
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés. «DHCP Servers», en el §6.4.2.1, es la lectura de la parte 1 de la práctica. El §3.3 admite que a veces todavía no se puede llegar a una conclusión."
+    },
+    {
+      "ref": "nist-controles",
+      "grupo": "base",
+      "para_que": "En inglés. El control IA-4 pide no reutilizar un nombre durante un plazo; el AC-2(9) y el IA-2(5) tratan las cuentas compartidas."
+    },
+    {
+      "ref": "ecs-usuarios",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo guarda un esquema de uso real a quien pide un cambio de permisos y a la cuenta con la que se hace."
+    },
+    {
+      "ref": "delegacion-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §4.1. Los campos que separan a quien actúa de la persona a cuyo nombre actúa."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés, §2.1. Qué fila agrega un `LEFT JOIN` cuando no encuentra pareja."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "base",
+      "para_que": "En inglés, §6. Por qué `BETWEEN` incluye las dos puntas."
+    }
+  ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "¿Quién borró la reserva 52? (10 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay presta libros desde un ómnibus y tiene una sede. Trabajan Irene Paz, Tomás Luna y Rocío Vera. El jueves falta la reserva 52. Tomás junta cuatro renglones de registros distintos: `rocio` borró la reserva en la base de datos; `fichas` entró en la computadora del ómnibus; `mostrador` entró en la de la sede; y la dirección `10.6.1.20` se conectó con un sitio de internet. Tomás escribe: «`rocio` es Rocío. `fichas` también, porque esa cuenta es la suya. `mostrador` lo atiende ella. Y esa dirección es de la computadora del ómnibus, donde estaba. Son cuatro pruebas: fue Rocío». ¿Qué parte está probada y qué parte supone? ¿Qué papeles le pedirías antes de hablar con ella, y qué tendría que decir cada uno para que cambies de idea? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un nombre vale en una fuente y entre dos fechas",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿De quién era ese nombre? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cuándo no alcanza para unir",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Unir, dejar vacío o dudar (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Escribir la unión y contar",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que dice la cuenta (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La tabla de identidades de Amancay",
+      "archivo": "practica.md",
+      "lab": "labs/03-identidades",
+      "verifica": "labs/03-identidades/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los tres días (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación separá qué dice la tabla de qué se agregó, y preguntate si la salida citada habría sido distinta de ser falsa."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu tabla y tu respuesta, revisadas (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

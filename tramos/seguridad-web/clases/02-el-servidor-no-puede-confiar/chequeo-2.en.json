@@ -1,0 +1,32 @@
+{
+  "original": "3e7ec02f02fa",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "You write a test for a rule that does not exist yet: “an empty postcode is not saved”. You run it and it passes. What do you do?",
+      "opciones": [
+        "You write the rule, because the test is ready to look after it",
+        "You find out why it passes before touching the application",
+        "You delete the test, because the application already complies without the rule"
+      ],
+      "explicacion": "You find out why. Without the rule, something should have been saved, and the test says it was not. It may be that the request does not arrive, for example because you still have to sign in with an account, or that another part stops it. If you write the rule now, the test will go on passing and you will not know whether it looks at it. Deleting it takes for granted something you have not reviewed yet. A valid submission, one that does have to be saved, helps to find the cause."
+    },
+    "c2-2": {
+      "enunciado": "Before the fix, a test shows this: `ERROR: test_edad ... NameError: name 'VALIDOS' is not defined`. In the file, the dictionary is called `VALIDO`. Someone notes: “I have seen it fail, on to the fix”. What do you tell them?",
+      "opciones": [
+        "That it is fine: before the fix, any failure will do",
+        "That they should make the fix first, and correct the name afterwards",
+        "That the test stopped before comparing, and it still has to be seen failing because of the rule"
+      ],
+      "explicacion": "That it still has to be seen failing because of the rule. `NameError` is a misspelled name: the request was never sent. That does not show that the test notices the flaw. The name has to be corrected and the test run again, still without the fix, until it says `FAIL` and shows data that was saved and should not have been. If the fix is made first, that check can no longer be seen without undoing it."
+    },
+    "c2-3": {
+      "enunciado": "A test sends a submission with the email missing its `@` **and** the age at `-5`. The server answers 400 and does not save. Someone concludes: “both rules work”. What is missing?",
+      "opciones": [
+        "Sending each change separately, on a submission that is otherwise valid",
+        "Repeating the same test several times, in case the result changes",
+        "Nothing: if two pieces of data are wrong and it is rejected, both rules did their work"
+      ],
+      "explicacion": "Sending them separately. With only one of the two rules the response would be the same, so the result does not tell them apart. Repeating the test gives the same result again, with the same doubt. With one change at a time, if it is rejected, you know which data caused it. And it is best to start from a submission that gets in: if the base were already wrong, everything would be rejected."
+    }
+  }
+}

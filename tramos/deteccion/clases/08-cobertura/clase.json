@@ -1,0 +1,157 @@
+{
+  "id": "deteccion/08",
+  "titulo": "Cobertura: qué pasaría sin que te enteres",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una consulta de SQL que une dos tablas, agrupa y cuenta, y saber qué hace con un dato que falta (NULL), como en las clases 3 a 5 de Datos y bases de datos.",
+    "Usar la terminal para entrar a una carpeta y correr un programa, y editar un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es una hipótesis, una regla, una prueba y la señal por hora está explicado acá."
+  ],
+  "entender": [
+    "Por qué seis reglas para diez hipótesis no dicen casi nada sobre lo que verías.",
+    "Por qué una tabla de cobertura que no cambia cuando un equipo deja de mandar registros está contando otra cosa."
+  ],
+  "construir": {
+    "que": "Una consulta de SQL que arma una tabla de cobertura, con una fila por hipótesis y equipo, y una decisión escrita sobre qué dos huecos cerrar en diez horas y cuáles se aceptan.",
+    "comprobar": "Tu tabla tiene que coincidir con otra hecha sin SQL. Después quitá los registros de un equipo: sus filas tienen que pasar solas a «sin dato». Si no cambian, la consulta cuenta reglas y no cobertura."
+  },
+  "objetivos": [
+    "Decidir, para una hipótesis en un equipo, cuál de cuatro estados corresponde y con qué dato.",
+    "Escribir una consulta que arma esa tabla desde los registros, las reglas y las pruebas, sin cargar estados a mano.",
+    "Decir en cuántos equipos y con cuántas formas de hacer lo mismo avisó una regla.",
+    "Explicar qué trabajo cierra un hueco según su causa.",
+    "Elegir qué huecos cerrar con pocas horas y dejar escrito cuáles se aceptan, por qué y cuándo se revisan."
+  ],
+  "minutos": 301,
+  "bibliografia": [
+    {
+      "ref": "stp-cobertura",
+      "grupo": "base",
+      "para_que": "En inglés. Es la lectura de la parte 1 de la práctica: por qué una regla asociada a una técnica no alcanza."
+    },
+    {
+      "ref": "stp-formas",
+      "grupo": "base",
+      "para_que": "En inglés, hasta «Understanding Coverage Gaps». De ahí salen las formas, la cuenta de 2 de 8 y parte de las causas de un hueco."
+    },
+    {
+      "ref": "ncsc-practicas",
+      "grupo": "base",
+      "para_que": "En inglés, «Use-case lifecycle» y «Testing use-cases». Por qué se prueba una regla, qué no dice que nunca haya avisado y por qué se protege la lista."
+    },
+    {
+      "ref": "ncsc-registros",
+      "grupo": "base",
+      "para_que": "En inglés, el paso D. Pide avisar cuando un registro deja de llegar o, si no se puede, comprobar que llegue un evento de prueba."
+    },
+    {
+      "ref": "attack-cuentas",
+      "grupo": "base",
+      "para_que": "En inglés, la descripción. Es la técnica que se parece a la hipótesis H01 de la práctica."
+    },
+    {
+      "ref": "attack-terminos",
+      "grupo": "base",
+      "para_que": "En inglés, «Disclaimers». La propia MITRE dice que cubrir categorías enteras de técnicas no garantiza una defensa completa."
+    },
+    {
+      "ref": "stp-telemetria",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Coverage». Otra manera de medir: cuánto ve una fuente, antes de escribir ninguna regla."
+    },
+    {
+      "ref": "attack-deteccion",
+      "grupo": "profundizar",
+      "para_que": "En inglés, AN1543 y AN1544. Qué registros distintos pide una misma técnica en Windows y en Linux."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Sesenta por ciento (10 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay presta libros en una sede y en tres bibliobuses. Anotó diez cosas que podrían pasar en sus nueve equipos y que querría detectar; por ejemplo, que alguien use una cuenta que no es suya. Una regla es una consulta que avisa cuando encuentra algo así en los registros. El informe del trimestre dice: «Tenemos 6 reglas para 10 cosas: 60 % de cobertura. Lo que más nos preocupa, las cuentas ajenas, está cubierto». ¿Qué te dice y qué no te dice ese 60 %? Si mañana alguien usa una cuenta ajena en la computadora de un bibliobús, ¿qué necesitarías saber para poder afirmar que te enterarías? Nombrá por lo menos tres cosas. Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres cosas para enterarte",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué estado va (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué forma se escapa y qué hueco cerrar",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Formas, causas y una nota (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una tabla que se arma sola",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Filas de más y preguntas en orden (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "De seis reglas a cincuenta y cinco filas",
+      "archivo": "practica.md",
+      "lab": "labs/08-cobertura",
+      "verifica": "labs/08-cobertura/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del trimestre (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate qué cuenta: filas, horas, equipos, formas o reglas."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu tabla, y lo que aceptás no ver (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

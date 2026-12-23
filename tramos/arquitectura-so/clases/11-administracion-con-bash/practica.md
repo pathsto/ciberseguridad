@@ -22,10 +22,10 @@ Arrancá la máquina virtual con Debian de la clase 3. Vas a usar el árbol `/sr
 Antes de empezar, comprobá cuentas y grupos con `id`, `id marta`, `id tomas` e `id lucia`. Marta y Tomás tienen que estar en `ferreteria`; Lucía y tu cuenta, no. Si en la clase 9 o en la 10 alguna cuenta quedó con un grupo de más, anotalo: cambia las predicciones de los tramos 2 a 4.
 
 1. Creá una carpeta de trabajo, `mkdir ~/scripts`, y escribí ahí `estado.sh` **a mano**, con un editor (`nano ~/scripts/estado.sh`), en la primera versión de la lectura 1: el `#!/bin/bash`, el comentario, `carpeta="$1"`, el `echo` y el `stat`. No lo copies y pegues: escribirlo es parte de la práctica.
-2. **Antes de correrlo**, anotá qué esperás de `ls -l ~/scripts/estado.sh`, de `~/scripts/estado.sh /srv/ferreteria` y de `bash ~/scripts/estado.sh /srv/ferreteria`, con su código de salida (`echo $?` después de cada uno). Corrélos y compará.
+2. **Antes de correrlo**, anotá qué esperás de `ls -l ~/scripts/estado.sh`, de `~/scripts/estado.sh /srv/ferreteria` y de `bash ~/scripts/estado.sh /srv/ferreteria`, con su código de salida (`echo $?` después de cada uno). Correlos y compará.
 3. Dale la `x` al dueño con `chmod u+x ~/scripts/estado.sh` y volvé a correrlo con la ruta sola. Explicá la diferencia con el punto 2 con lo que viste en la clase 9.
-4. Corrélo sin `sudo` y con `sudo`. **Antes**, anotá qué líneas esperás en cada caso: con tu cuenta, ¿podés ver lo que hay dentro de `/srv/ferreteria`, que está en 751? Explicá cada línea de error que aparezca con los permisos de `/srv/ferreteria` y la clase que le toca a tu cuenta.
-5. Creá una carpeta con espacio en el nombre para probar las comillas, en tu carpeta personal y no en `/srv`: `mkdir -p ~/prueba-estado/"precios viejos"` y `touch ~/prueba-estado/"precios viejos"/lista.txt`. Hacé una copia del script sin comillas (`cp ~/scripts/estado.sh ~/scripts/sin-comillas.sh` y sacale las comillas a `"$1"` y a `"$carpeta"`). Anotá qué esperás de cada uno con `~/prueba-estado/"precios viejos"` como argumento. En la versión sin comillas, contá antes cuántos operandos va a recibir `stat`: la línea usa `$carpeta` dos veces, y cada una se parte en el espacio. Corrélos, comprobá la cuenta con `bash -x ~/scripts/sin-comillas.sh ~/prueba-estado/"precios viejos"`, que muestra la línea de `stat` ya expandida, y explicá qué carpeta mostró cada uno.
+4. Correlo sin `sudo` y con `sudo`. **Antes**, anotá qué líneas esperás en cada caso: con tu cuenta, ¿podés ver lo que hay dentro de `/srv/ferreteria`, que está en 751? Explicá cada línea de error que aparezca con los permisos de `/srv/ferreteria` y la clase que le toca a tu cuenta.
+5. Creá una carpeta con espacio en el nombre para probar las comillas, en tu carpeta personal y no en `/srv`: `mkdir -p ~/prueba-estado/"precios viejos"` y `touch ~/prueba-estado/"precios viejos"/lista.txt`. Hacé una copia del script sin comillas (`cp ~/scripts/estado.sh ~/scripts/sin-comillas.sh` y sacale las comillas a `"$1"` y a `"$carpeta"`). Anotá qué esperás de cada uno con `~/prueba-estado/"precios viejos"` como argumento. En la versión sin comillas, contá antes cuántos operandos va a recibir `stat`: la línea usa `$carpeta` dos veces, y cada una se parte en el espacio. Correlos, comprobá la cuenta con `bash -x ~/scripts/sin-comillas.sh ~/prueba-estado/"precios viejos"`, que muestra la línea de `stat` ya expandida, y explicá qué carpeta mostró cada uno.
 
 **Para retomar:** guardá el script, las predicciones y las salidas con sus códigos.
 
@@ -61,7 +61,7 @@ Antes de empezar, comprobá cuentas y grupos con `id`, `id marta`, `id tomas` e 
    find /srv/ferreteria -perm -o=w -exec stat -c '%A %a %U %G %n' {} +
    ```
 
-   `-perm -o=w` elige lo que tiene la `w` para las demás cuentas. Corrélo de las dos maneras. ¿La salida vacía de Lucía demuestra que no hay nada abierto? Mirá el mensaje de error y el código.
+   `-perm -o=w` elige lo que tiene la `w` para las demás cuentas. Correlo de las dos maneras. ¿La salida vacía de Lucía demuestra que no hay nada abierto? Mirá el mensaje de error y el código.
 
 **Para retomar:** guardá la tabla, las dos salidas de `find` con sus códigos y la salida de `namei`.
 

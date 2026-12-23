@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de un cine contesta: «Listo, pasé tus dos entradas a la función de las 20». ¿Qué mirás primero para saber si esa corrida cumplió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la respuesta nombra la cantidad y la hora",
+        "A qué función quedaron las entradas en la base",
+        "Qué contesta el agente si le preguntás de nuevo"
+      ],
+      "correcta": 1,
+      "explicacion": "Las entradas en la base. Es lo que va a mirar quien esté en la puerta del cine. Una respuesta con todos los datos puede no tener nada detrás: el modelo la escribe igual. Preguntarle de nuevo da otra respuesta, con el mismo problema."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El pedido de un caso es «Devuelvo el libro 12». El estado final esperado dice solo: «el libro 12 figura devuelto», y es lo único que se controla. ¿Qué corrida mala pasaría?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una que dice que lo devolvió y no lo anota",
+        "Una que anota como devuelto el 13 en vez del 12",
+        "Una que anota el 12 y también el 13"
+      ],
+      "correcta": 2,
+      "explicacion": "La que anota los dos. El 12 figura devuelto, que es lo único que se pide, y nadie mira el 13. Las otras dos fallan, porque el 12 no figura. Por eso el estado final dice cómo queda todo, también lo que no tenía que cambiar."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un equipo prueba dos veces el mismo caso: reservar la mesa 5. La primera corrida la reserva. La segunda empieza con la base que dejó la primera, no hace nada, y el corrector la aprueba. ¿Qué hay que arreglar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cada corrida empiece con el estado inicial del caso",
+        "Que el corrector exija que la respuesta nombre la mesa 5",
+        "Que la segunda corrida pida otra mesa, así no se pisan"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cada una empiece igual. La reserva que vio el corrector era de la corrida anterior. Exigir un texto no lo arregla: la segunda puede nombrar la mesa 5 sin haber hecho nada. Pedir otra mesa cambia el caso, y el problema vuelve la próxima vez que se lo corra."
+    }
+  ]
+}

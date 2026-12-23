@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un instituto paga una beca solo en los meses en que la persona gana menos de 500. Olga la cobró en tres meses. Un programa toma lo que ganó Olga en el año, lo divide por doce y le da 550. ¿Qué demuestra esa cuenta?",
+      "opciones": [
+        "Que cobró la beca en meses que no le tocaban",
+        "Cuánto ganó en el año, no en qué meses",
+        "Que informó mal sus ingresos en esos tres meses"
+      ],
+      "correcta": 1,
+      "explicacion": "Demuestra el total del año, y nada de cada mes. Olga pudo ganar mucho en nueve meses y nada en los tres de la beca. También pudo ganar 550 siempre, y entonces no le tocaba: la cuenta no distingue un caso del otro. Las otras dos opciones pueden terminar siendo ciertas, pero hace falta mirar esos tres meses. Es el error más común, porque la división está bien hecha."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "El instituto le escribe a Olga y pasan treinta días sin respuesta. No sabe si la carta llegó. En el expediente anotan una de estas frases. ¿Cuál se puede sostener?",
+      "opciones": [
+        "«Aceptó la cifra: tuvo un mes para discutirla»",
+        "«No tiene cómo demostrar lo que ganó»",
+        "«No hay respuesta registrada»"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no hay respuesta registrada. Las otras dos inventan el motivo del silencio: pudo no recibir la carta, no entenderla o no encontrar los papeles. Es la tercera pregunta de la lectura: si el silencio cuenta como un sí, se cobra algo que nadie comprobó."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a Vera: la ayuda es de 200 en cada quincena con menos de 350, y ella cobró dos. Inventá lo que ganó en cada una de las cuatro quincenas para que el total siga siendo 1600 y ahora sí deba las dos ayudas. ¿Qué dato permite distinguir los dos casos?",
+      "respuesta_modelo": "400, 400, 400 y 400. Ninguna queda por debajo de 350, así que debe 400. Los distingue lo que ganó en cada quincena; el total es el mismo.",
+      "explicacion": "Sirve cualquier reparto que sume 1600 con las cuatro quincenas en 350 o más, por ejemplo 350, 450, 350 y 450. Si una sola queda por debajo, ahí le tocaba una ayuda y ya no debe las dos. Con el total a la vista, la persona que debe y la que no debe son iguales."
+    }
+  ]
+}

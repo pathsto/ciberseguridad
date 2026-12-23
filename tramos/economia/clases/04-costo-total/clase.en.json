@@ -1,0 +1,78 @@
+{
+  "original": "2c6983a61e40",
+  "titulo": "What a tool costs until it is retired",
+  "saber_antes": [
+    "Write formulas in a spreadsheet that use the value of other cells, as in class 9 of Probability and statistics.",
+    "Work out an expected value and choose between the mean and the median depending on what has to be decided, as in classes 7 and 9 of that stage. It comes up in the review and in one question at the end."
+  ],
+  "entender": [
+    "Why the price of a tool can be the smallest part of what it costs.",
+    "Why the better option can change with the period, and why dividing the total isn’t enough.",
+    "Why adding up payments from different dates is misleading when there’s inflation."
+  ],
+  "construir": {
+    "que": "A spreadsheet with the total cost of two tools over 36 and 12 months, one row per item, and a sentence “this one is better as long as…” with the value that would flip the decision.",
+    "comprobar": "Put the unrounded switching value into the sheet: the two totals have to be equal. To know whether your sheet catches a mistake, put 0 in the amount for leaving in one of the two, without deleting the row: the tie has to break by exactly that amount. Then put the formula back. If nothing moves, the total isn’t adding that row."
+  },
+  "objetivos": [
+    "List what a tool costs from the day it’s installed until it’s retired, including the hours.",
+    "Work out the total cost of two options for the same work and the same period.",
+    "Explain why the result changes when the period changes.",
+    "Find the value of one figure that would make the two options tie, and check it.",
+    "Write down the currency and date of each price, and move them to the same date before adding up."
+  ],
+  "bibliografia": {
+    "tco-es": {
+      "para_que": "In Spanish. “Análisis” is a similar list. The page warns that it lacks references."
+    },
+    "tco-en": {
+      "para_que": "In English, the opening and “Computer and software industries”. It’s the list for part 1 of the practice, so you don’t forget items, with decommissioning at the end. The page asks for more citations."
+    },
+    "green-book-2026": {
+      "para_que": "Only in English, chapter 6. The three definitions of costs in part 1, the period up to winding down, what has already been spent, nominal and real prices and the switching value."
+    },
+    "ivalua-costes": {
+      "para_que": "Only in Spanish, section 3.4. Why the costs that differ are enough for a comparison, and when you need them all."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A hundred per month or nothing (8 min)",
+      "texto": "Fictional case. A button factory needs a tool to log its employees’ help requests. There are two: a program with no licence fee and a service that charges 100 pesos per month. The factory will use it for three years. Someone says: “The service costs us 3,600 and the program, nothing”. What other costs would you write down for each one? What would you find out before choosing? Which answer would make you choose the service? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "What the price doesn’t say"
+    },
+    "chequeo-1": {
+      "titulo": "Every row (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The same period for both"
+    },
+    "chequeo-2": {
+      "titulo": "A fair comparison (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "This one is better as long as…"
+    },
+    "chequeo-3": {
+      "titulo": "The switching value and the date (7 min)"
+    },
+    "practica": {
+      "titulo": "Thirty-six months"
+    },
+    "error": {
+      "titulo": "The summary for the meeting (20 min)",
+      "pista": "For each option, separate what’s paid once from what’s repeated. Then look at which of the two parts each statement used."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "This one is better as long as… (18 min)"
+    }
+  }
+}

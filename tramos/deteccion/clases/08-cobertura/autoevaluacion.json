@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un hotel de montaña muestra un mapa con 20 técnicas de ATT&CK, todas en verde. Verde quiere decir «tiene al menos una regla asociada». Vas a decidir en qué gastar el mes que viene. ¿Qué pedís primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las técnicas del catálogo que el mapa todavía no tiene",
+        "Para cada técnica verde, en qué equipos y con qué formas avisó en una prueba",
+        "Cuántas reglas tiene cada técnica, para reforzar las que tienen una sola"
+      ],
+      "correcta": 1,
+      "explicacion": "Dónde y con qué formas avisó. El verde solo dice que hay una regla con esa etiqueta; puede no recibir datos o no haberse probado nunca. Sumar técnicas agranda un mapa que todavía no se sabe qué muestra. Contar reglas repite el problema: diez reglas que leen un registro vacío ven lo mismo que una. Primero se averigua cuánto vale lo que ya está pintado."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un acuario corrigió ayer una regla que no avisaba cuando alguien cambiaba la temperatura desde `bombas`. Hoy se vuelve a probar en `bombas` y avisa. La regla corre también en `filtros`, que manda sus registros completos y donde se probó, con buen resultado, el mes pasado. ¿Cómo queda `filtros` en la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "`probada`, porque el arreglo se comprobó hoy en `bombas`",
+        "`probada`, porque en `filtros` la regla ya había dado aviso",
+        "`con regla sin probar`, hasta repetir la prueba ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "`con regla sin probar`. La prueba de `filtros` es de la regla anterior, y la de hoy es de otro equipo. Corregir una regla puede romper algo que andaba, y los registros de dos equipos pueden no tener la misma forma. Las otras dos opciones toman prestada media prueba de cada lado. Una consecuencia práctica: cuando se cambia una regla, hay que contar también el tiempo de volver a probarla."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un registro de pruebas tiene la columna `salio`, con «avisa», «no avisa» o NULL si nadie anotó el resultado. Hay 30 pruebas: 18 «avisa», 7 «no avisa» y 5 NULL. ¿Cuántas filas devuelve `WHERE salio <> 'avisa'`?",
+      "tipo": "opcion",
+      "opciones": [
+        "7",
+        "12",
+        "5"
+      ],
+      "correcta": 0,
+      "explicacion": "7. Como en la clase 3 de Datos y bases de datos, comparar NULL con algo no da verdadero ni falso, y `WHERE` se queda solo con lo verdadero. Las 5 sin anotar desaparecen de la lista y nadie las vuelve a mirar. Para traer las 12 hace falta agregar `OR salio IS NULL`. En una tabla de cobertura, lo que no se sabe tiene que verse como un hueco."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. A un museo le quedan seis horas y elige entre dos trabajos. A: probar en seis computadoras una regla sobre pantallas desbloqueadas; si algo pasa ahí, el personal lo ve en el momento. B: escribir una regla para `donantes`, el único equipo con los datos bancarios de quienes donan; hoy, si alguien los copia, nadie se entera. A suma seis filas `probada` y B, una. ¿Qué razón pesa más?",
+      "tipo": "opcion",
+      "opciones": [
+        "A: con las mismas horas se achican seis huecos en lugar de uno",
+        "B: el daño es mayor y no hay otra forma de enterarse a tiempo",
+        "A: probar lo que ya existe siempre conviene antes que escribir algo nuevo"
+      ],
+      "correcta": 1,
+      "explicacion": "La de B. El caso da los dos datos que deciden: qué se pierde y si se notaría de otra manera. Contar filas trata igual a una pantalla desbloqueada y a los datos bancarios. «Siempre conviene» es una regla cómoda: muchas veces probar lo que hay es lo mejor, pero depende de qué cuida. A no se olvida: se acepta por escrito, con fecha."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una tabla de cobertura sale de una consulta que empieza por los equipos que mandaron alguna señal ayer. Se compra `invernadero-4` y nadie configura el envío de sus registros. ¿Cómo aparece en la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con todas sus filas en `sin dato`",
+        "Con todas sus filas en `con regla sin probar`",
+        "No aparece"
+      ],
+      "correcta": 2,
+      "explicacion": "No aparece. Si la consulta parte de lo que llegó, lo que nunca llegó no tiene fila, y la tabla parece completa. `sin dato` es lo que saldría si partiera de una lista de los equipos que hay, y si alguien sumó el nuevo a esa lista. Es el hueco más difícil de ver, porque no hay nada en rojo. Conviene comparar cada tanto la lista con las compras o con lo que se ve en la red."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria usa un agente que ordena sus archivos de audio. Tiene una regla, W1, que avisa si el agente borra algo. Un informe dice: «W1 se probó en `estudio` y avisó. En `archivo` no hizo ningún aviso en tres meses, así que ahí el agente no borra nada. Cobertura: 100 %». Sabés que el agente trabaja en `estudio`, `archivo` y `edicion`; que W1 no cambió desde la prueba; que ayer llegaron completos los registros de `estudio` y `archivo`, y ninguno de `edicion`; y que el agente también puede perder un audio si lo reemplaza por otro, algo que nadie probó. Reescribí el informe y elegí qué harías primero.",
+      "respuesta_modelo": "Si el agente borra un archivo, sabemos que nos enteraríamos en uno de los tres equipos donde trabaja: estudio, donde W1 avisó en una prueba y ayer hubo datos completos. En archivo hay datos y regla, pero no hay prueba: tres meses sin avisos pueden querer decir que no borró nada o que W1 no lo ve. De edicion ayer no llegó nada, así que W1 no puede avisar ahí. Además, W1 se probó con una de las dos formas que conocemos de perder un audio; de reemplazarlo no sabemos. Primero haría que edicion mande sus registros, porque sin eso no se puede ni avisar ni investigar, y probaría W1 en archivo, que lleva poco. Lo del reemplazo lo dejo escrito, con fecha para probarlo.",
+      "explicacion": "Hay tres errores juntos: contar la regla como cobertura, leer el silencio como prueba de que no pasó nada y olvidarse de una forma. Fijate que tu versión nombre los tres equipos, uno por estado, y que no diga que el agente borró algo: tampoco se sabe. Podés haber elegido empezar por otra cosa, por ejemplo probar el reemplazo, si dijiste qué daño evita y qué queda aceptado."
+    }
+  ]
+}

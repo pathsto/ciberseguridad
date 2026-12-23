@@ -1,0 +1,148 @@
+{
+  "id": "etica/09",
+  "titulo": "Una persona que aprueba no siempre decide",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar lo que un argumento da por supuesto y buscar un caso que lo rompa, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "Sumar, multiplicar y dividir, y pasar horas a minutos. No hace falta saber derecho ni programar."
+  ],
+  "entender": [
+    "Por qué una firma puede no mostrar que alguien haya revisado.",
+    "Por qué pedir permiso para todo puede proteger menos que elegir qué se revisa.",
+    "Qué permite afirmar una norma que pide supervisión humana, y qué no."
+  ],
+  "construir": {
+    "que": "El rediseño de un control ficticio: qué acciones de un agente esperan un permiso, cuáles se hacen y se revisan por muestra y cuáles no se le dan, con los minutos de cada una.",
+    "comprobar": "Pasá el mismo registro por tu rediseño: los minutos tienen que sumar 360 o menos, y los tres errores graves tienen que pasar, antes de hacerse, por alguien que ve el dato, tiene cuatro minutos y puede decir que no. Después poné 20 accesos nuevos en lugar de 12 y mirá si sigue entrando."
+  },
+  "objetivos": [
+    "Decidir si una revisión humana puede frenar un error o es solo una firma, con tres condiciones: información, tiempo y poder.",
+    "Calcular cuántas revisiones completas entran en un turno y compararlas con las que se aprobaron.",
+    "Rediseñar un control para que entre en el tiempo que hay: qué espera un permiso, qué se revisa por muestra y qué no se le da al agente.",
+    "Sostener una postura sobre si conviene exigir revisión humana, frente a la mejor razón en contra."
+  ],
+  "requiere": [],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "reglamento-ia-es",
+      "grupo": "base",
+      "para_que": "En español. El artículo 14, apartado 4: qué tiene que poder hacer quien supervisa. Es la primera lectura de la práctica. El 26, apartado 2, pide competencia, formación y autoridad."
+    },
+    {
+      "ref": "reglamento-ia-en",
+      "grupo": "base",
+      "para_que": "En inglés. Los mismos artículos, en su edición oficial."
+    },
+    {
+      "ref": "reglamento-ia-cambios-es",
+      "grupo": "base",
+      "para_que": "En español. El cambio de julio de 2026: de su artículo 1, punto 40, salen las fechas en que esa parte empieza a aplicarse."
+    },
+    {
+      "ref": "reglamento-ia-cambios-en",
+      "grupo": "base",
+      "para_que": "En inglés. El mismo punto, en su edición oficial."
+    },
+    {
+      "ref": "green-supervision",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.1: por qué muchas supervisiones humanas no frenan los errores que prometen frenar."
+    },
+    {
+      "ref": "elish",
+      "grupo": "base",
+      "para_que": "En inglés. «Discussion», páginas 50 a 52: cómo la culpa puede caer sobre quien casi no controlaba el sistema."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Las 240 firmas (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En una usina láctea, un agente propone cambios en las cuentas y los accesos del personal. Ninguno se hace sin que Rocío toque «Aprobar». Ayer, en un turno de seis horas, aprobó 240. Tres salieron muy mal. La gerencia escribe: «Las 240 las aprobó una persona, así que el control existía. Falló Rocío». Sin buscar nada, contestá: ¿le das la razón?, ¿qué tres cosas averiguarías?, ¿qué cambiarías para mañana? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (5 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué le hace falta a quien revisa (10 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Con qué contaba (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Tres destinos para cada acción (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué espera y qué no (8 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "¿Garantía o tranquilizante? (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que se pide y lo que funciona (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "El turno de las 240 aprobaciones (150 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los pasajes (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá si habla de una propuesta o de todas, y qué más tendría que ser cierto."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

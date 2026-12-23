@@ -1,0 +1,56 @@
+{
+  "original": "84948a3ba259",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A garage charges extra to anyone who leaves their car more than 200 hours in the month, adding up all the days. The barrier recorded 230 hours for Ulises. He says: “They show me the total and not which days I came. You can't prove anything with a total.” What do you answer?",
+      "opciones": [
+        "That he is right: without the detail by day you can't know if he went over",
+        "That for this rule the total is enough, and he can still dispute the record",
+        "That the total is enough, and since a barrier measured it there is nothing to dispute"
+      ],
+      "explicacion": "The rule looks at the month's total, so the total answers it. In Robodebt it failed because the rule looked at each fortnight and the data was for the whole period. The question is always the same: does the data measure what the rule asks for? The third option is right about that, but a barrier makes mistakes too: Ulises may need the detail by day to find an error."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In Argentina, a private store closes a customer's account with a program that builds her profile. A friend tells her: “Article 20 of Law 25,326 forbids that.” The article says that “court decisions or administrative acts” that assess behavior can't have that profile as their only basis. What can be said from that text alone?",
+      "opciones": [
+        "That the ban covers every decision based on an automatic profile",
+        "That the closure is valid, because the law doesn't forbid it anywhere",
+        "That the article doesn't name the decisions of a private store"
+      ],
+      "explicacion": "The text names two kinds of decision, and a private store closing an account is neither. The first option stretches it. The second makes the opposite leap: that this article doesn't name it doesn't prove that nothing else covers it. To know what applies in a real case you need someone who knows the law."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. “Hello, Tobías. A program paused your swimming enrollment on May 3, because your certificate of April 2 shows as expired. If you have a newer one, show it at the desk or send a photo to 555-0128. Greta looks at it, and she can reactivate it. In the meantime we are keeping your place.” Which of Tobías's questions is left unanswered?",
+      "opciones": [
+        "Who can change it?",
+        "Which fact did you use?",
+        "When will I get an answer?"
+      ],
+      "explicacion": "The time is missing. The notice says what was decided, with which fact, how to correct it, who reviews it and what happens in the meantime. Without a date, Tobías doesn't know whether to wait or ask again. One sentence fixes it, for example “she answers the same day”, if Greta can keep to it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A plant nursery suspends Joel's account. The file says: “Nora, another customer, saw another person buying with his card on Saturday afternoon.” There were a lot of people that afternoon. Joel needs to know what happened in order to answer. What do you tell him?",
+      "opciones": [
+        "“On Saturday afternoon, another person may have bought with your card”",
+        "“Nora, another customer, reported that another person used your card”",
+        "“We received information about your account that we can't tell you”"
+      ],
+      "explicacion": "The first gives Joel the fact, with day and time, and he can answer: he lent the card, it was stolen or it is a mistake. He doesn't need Nora's name for that, and it exposes her. The third protects Nora, but leaves Joel with nothing to correct. The “may have” counts too: it hasn't been checked yet."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A publisher doesn't pay Mirta for a translation. It writes to her: “Our system doesn't show your submission. Prove that you sent it.” Files are uploaded to the publisher's website, which keeps a record of each upload. Mirta didn't get any receipt. Who makes the claim, who can get the fact and what should each side do?",
+      "respuesta_modelo": "The publisher claims that there was no submission, and the upload record is its own: it has to look at it before refusing to pay. Mirta can help with the approximate day and the name of the file. If the record shows nothing either, the publisher tells her and explains what else it checked.",
+      "explicacion": "Asking Mirta for a receipt nobody gave her repeats what happened with the Robodebt letters: the burden of proof falls on whoever is least able to get the proof. That doesn't mean she contributes nothing. If you answered that Mirta has to prove it because she is the one who wants to be paid, look at who has the record."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. “Last month there were 500 suspensions. 40 people complained, online, which is the only channel, and in 38 cases the suspension was right. Therefore, 95% of the 500 are right.” Which premise does it use without saying it? Make up a case that breaks it.",
+      "respuesta_modelo": "That the 460 nobody complained about are like the 40 that were. It breaks if many wrongly suspended people have no internet: they couldn't complain, and their errors don't show up in the count.",
+      "explicacion": "38 out of 40 is 95% of the complaints, not of the suspensions. It is the test from class 2 of Critical thinking: imagine that the premise is false and see whether the conclusion falls. Here there is also a reason to doubt: if there is only one door for complaints, the errors affecting those who can't use it aren't seen."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A pet daycare uses a program that refuses bookings if the owner canceled more than three times in the year. Someone suggests publishing the rule with the number. There is no news of anyone having tried to get around it. Would you publish it? Answer with a fact from the case, the best reason against and what would make you change.",
+      "respuesta_modelo": "I publish it: there are no signs of anyone getting around it, and knowing it helps people give notice before canceling. Against: someone can cancel exactly three times and book under another name. I would change if bookings with false names started to appear. You can also defend not publishing it: it is enough to tell each person how many cancellations show and who reviews it. There I would change if people said they don't understand why they are refused.",
+      "explicacion": "Both answers are valid if they use a fact from the case and not just “for security” or “for transparency”. At the cooperative there was evidence that the published limit was used for stealing; here there isn't, and that changes how much each reason weighs. Check that your change of mind depends on something that can be found out."
+    }
+  }
+}

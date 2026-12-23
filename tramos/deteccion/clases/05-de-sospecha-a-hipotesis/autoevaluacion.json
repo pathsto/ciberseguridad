@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un teatro, la cuenta `luces` entró a la consola el sábado a las 2:10. El horario del equipo de luces termina a la 1:00. La explicación habitual es que el ensayo se haya alargado. ¿Qué dato sirve para descartarla o quedarse con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuántas veces entró `luces` a la consola en todo el mes",
+        "Qué personas del equipo conocen la clave de `luces`",
+        "A qué hora terminó el ensayo del viernes a la noche"
+      ],
+      "correcta": 2,
+      "explicacion": "La hora en que terminó el ensayo: si fue a las 2:30, el ingreso tiene una explicación; si fue a las 0:40, no la tiene. Cuántas veces entró en el mes describe la costumbre y no dice nada de esa noche. Quién conoce la clave sirve después, para saber a quién preguntarle, y no separa un ensayo largo de otra cosa. Un dato descarta una explicación solo si tendría que ser distinto cuando esa explicación es falsa."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente con la cuenta `agente-turnos` tuvo la tarea «mover turnos del martes, de 9:00 a 10:00». En este registro, «desde» entra y «hasta» no. Hay cuatro filas suyas: 9:12, movió un turno del martes; 9:40, movió uno del jueves; 9:58, movió uno del martes; 10:00:00, movió uno del martes. ¿Cuáles apoyan que se usó fuera de la tarea?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de las 9:40",
+        "Las de 9:40 y 10:00:00",
+        "Las de 9:58 y 10:00:00"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos, por razones distintas. La de las 9:40 está en hora y toca el jueves, que la tarea no nombra. La de las 10:00:00 toca el martes y ya no hay tarea: «hasta» no entra. La de las 9:58 cumple las dos condiciones. Quien mira solo qué tocó encuentra una, y quien mira solo la hora encuentra la otra. Que la segunda sea por un segundo se dice al lado: apoya la hipótesis, y pesa menos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Buscás si la cuenta `caja2` anuló ventas del 1 al 10 de octubre. La fuente anota las anulaciones. Faltan todas las señales del día 4 y están las demás. La consulta, que pasó la prueba de control, da cero filas. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "No aparece del 1 al 3 ni del 5 al 10; del día 4 no se puede saber",
+        "No aparece del 1 al 10; un día sin registro no cambia el resultado",
+        "No se puede ver ningún día, porque la fuente quedó incompleta"
+      ],
+      "correcta": 0,
+      "explicacion": "La respuesta se parte donde se parte el registro. Nueve días contestan y uno no, y las dos cosas van con sus fechas. La segunda opción convierte un día sin datos en un día sin anulaciones. La tercera descarta nueve días buenos por uno malo. Si alguien necesita una respuesta para los diez, la que hay es esta: falta un día, y conviene averiguar por qué justo ese."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un estudio de arquitectura sospecha que alguien **miró en pantalla** los planos de un cliente. El servidor anota cada descarga y cada cambio. En el mes no hay descargas de esos planos, y no falta ninguna señal. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Responder que nadie los miró, porque el mes está completo",
+        "Responder que esa fuente no lo anota y proponer cuál lo haría",
+        "Buscar en otro mes, para confirmar que tampoco hay descargas"
+      ],
+      "correcta": 1,
+      "explicacion": "El registro contesta sobre descargas y la pregunta es por aperturas. Hay que decir que no se puede ver y qué haría falta: anotar cada apertura, con cuenta, plano y hora. Eso sirve de acá en adelante; el mes pasado no se recupera. La primera opción mira si la fuente estuvo completa y se saltea si guarda esa acción. La tercera repite la misma búsqueda ciega en otro lugar."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Buscás ingresos de `feria` desde una dirección que no sea la de la oficina, `10.4.1.21`. En los ingresos hechos sentándose frente al equipo, la columna `origen` queda en `NULL`. La consulta lleva `WHERE actor = 'feria' AND origen <> '10.4.1.21'` y da cero filas. ¿Qué pasa con los ingresos hechos frente al equipo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quedan afuera sin aviso: la comparación con `NULL` no da verdadero",
+        "Habrían salido: un `origen` en `NULL` es distinto de `10.4.1.21`",
+        "Hacen fallar la consulta: no se puede comparar un texto con `NULL`"
+      ],
+      "correcta": 0,
+      "explicacion": "Quedan afuera. Como en la clase 3 de Datos y bases de datos, `NULL <> '10.4.1.21'` no da verdadero ni falso: da `NULL`, y `WHERE` deja pasar solo lo verdadero. No hay error, y por eso es peligroso: el «no aparece» saldría de la consulta y no de los datos. Hay que decidir si esos ingresos entran en la sospecha y, si entran, sumar `OR origen IS NULL` entre paréntesis. Una prueba de control con un ingreso así lo habría mostrado."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un criadero de peces está tres horas detrás de UTC. Lidia trabaja de 12:00 a 20:00, hora local. Un agente revisó los registros del 7 de octubre, que están en UTC, y escribió: «Hipótesis: alguien usa la cuenta `lidia` fuera de su horario. **Confirmada**: entró a `estanques` a las 22:40, mucho después de las 20:00, así que le robaron la clave. En `oficina` no pasó nada: cero filas». De `oficina` hay 18 señales de 24. Corregí el texto: qué está equivocado, qué no se sabe y cómo lo escribirías.",
+      "respuesta_modelo": "Está equivocada la hora: 22:40 UTC son las 19:40 locales, adentro de su horario. Esa fila no apoya la hipótesis. «Le robaron la clave» no sale de ningún registro: aunque la hora fuera rara, la fila dice qué cuenta entró y no quién. De `oficina` faltan 6 señales, así que en esas horas no se puede saber. Texto: «El 7 de octubre, la cuenta `lidia` entró a `estanques` a las 19:40, hora local, en su horario. En `oficina` no aparece ningún ingreso suyo en las 18 horas con registro; de las otras 6 no se puede saber. Falta decir cuáles son y si alguna cae fuera de su horario».",
+      "explicacion": "Hay tres fallas de clases distintas. La hora se comparó sin pasarla a la misma zona, como en la clase 9 de Seguridad de redes y monitoreo. La conclusión saltó de una cuenta a una causa. Y cero filas se leyó como «no pasó nada» con el registro incompleto. Fijate que tu versión diga la hora local, no acuse a nadie y separe las 18 horas de las 6. «Confirmada» tampoco iba: lo más que da una fila es «aparece»."
+    }
+  ]
+}

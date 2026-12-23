@@ -1,0 +1,24 @@
+{
+  "original": "46b30187bae3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A team has 26 hours and three jobs that are done in full or not at all: the first takes 15 and saves 180 per year; the second, 14 and 160; the third, 12 and 140. Whatever isn’t done now won’t be done. What’s the best thing to do? How much did the best alternative given up offer?",
+      "respuesta_modelo": "The second and the third: 26 hours and 300 per year. The best alternative given up is the first, which offered 180.",
+      "explicacion": "The second and the third together save 300. The first saves more than either of the others and also yields more per hour, but it takes 15 hours and leaves 11 in which nothing fits. The hours a job asks for cost whatever could have been done with them."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A team paid 2,400 for a project that’s half done. Nobody will give that back. Finishing it costs 900 more. Another one that does the same costs 700, plus 150 to cancel the first. If they switch, they sell a device for 100. Which is better, and by how much?",
+      "respuesta_modelo": "Switching, by 150. Finishing costs 900. Switching costs 700 plus 150 minus 100, 750. The 2,400 don’t go in: they’ve already been spent in both cases.",
+      "explicacion": "It’s 900 against 750. If you got that finishing was better, check whether you charged the 2,400 to switching. If you forgot the sale, you got 850, and switching is still better. To decide, only what changes with the choice counts."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Of 250 requests per month, 8% come back with a mistake. Correcting each one takes 30 minutes. How many hours per month go into correcting?",
+      "opciones": [
+        "125 hours",
+        "20 hours",
+        "10 hours"
+      ],
+      "explicacion": "10 hours: 8% of 250 is 20 requests, and 20 times 30 minutes is 600 minutes. 20 is the number of requests, not the hours. 125 comes from correcting all 250."
+    }
+  }
+}

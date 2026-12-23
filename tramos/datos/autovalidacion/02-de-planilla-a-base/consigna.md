@@ -106,7 +106,7 @@ Un solo texto con `base.sql`, la consulta de la parte 2, tus pruebas con lo que 
 
 **El agente puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, leer mal una restricción o aprobar de más. No le creas sin mirar:
 
-- **Si dice que una fila mala entra,** pedile el `INSERT` escrito para tus tablas y corrélo en una copia, con las claves foráneas activadas.
+- **Si dice que una fila mala entra,** pedile el `INSERT` escrito para tus tablas y correlo en una copia, con las claves foráneas activadas.
 - **Si dice que una fila buena no entra,** lo mismo. Buscá la regla que la permite.
 - **Si dice que algo queda a medias,** pedile el pedido exacto. Corré `anotar.py` en una copia y contá antes y después.
 - **Si propone otras tablas,** preguntale qué regla rompen las tuyas. Que haya otro diseño posible no es una falla.

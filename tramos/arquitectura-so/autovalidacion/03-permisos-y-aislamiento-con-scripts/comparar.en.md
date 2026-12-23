@@ -1,5 +1,5 @@
 ---
-original: 664dcde8f779
+original: 9bca482cb4fa
 ---
 
 # For comparison · Control file permissions and isolation with Bash and PowerShell scripts

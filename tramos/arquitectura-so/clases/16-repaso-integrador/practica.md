@@ -34,7 +34,7 @@
    ls -l
    ```
 
-3. Caso ficticio. En una veterinaria quieren pasar la ficha de Luna a la carpeta `archivo`. **Antes de correr**, escribí si va a andar cada comando y por qué. Corrélos en orden:
+3. Caso ficticio. En una veterinaria quieren pasar la ficha de Luna a la carpeta `archivo`. **Antes de correr**, escribí si va a andar cada comando y por qué. Correlos en orden:
 
    | Caso | Comando |
    | --- | --- |

@@ -122,7 +122,7 @@ exit 0
 
 La fila de `cuotas.txt` es un `Deny`: niega, no abre. La de `MURGA\fede` es de una cuenta, no de un grupo amplio.
 
-**No lo ejecutamos.** Este script se siguió a mano con la documentación. Si lo corriste con `-File` y ves el warning y el código pero ningún objeto, no es una falla de tu script: el `exit` puede cortar la tabla antes de que aparezca. Corrélo desde PowerShell abierto, como dice la consigna. Si aun así da otra cosa, creele a la corrida y fijate en qué línea se separan.
+**No lo ejecutamos.** Este script se siguió a mano con la documentación. Si lo corriste con `-File` y ves el warning y el código pero ningún objeto, no es una falla de tu script: el `exit` puede cortar la tabla antes de que aparezca. Correlo desde PowerShell abierto, como dice la consigna. Si aun así da otra cosa, creele a la corrida y fijate en qué línea se separan.
 
 **El objetivo 3 queda en «logrado»** si tu script da lo de la tabla, devuelve objetos y explicaste por qué no sale ninguna fila y por qué el código es 0.
 

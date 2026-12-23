@@ -1,0 +1,772 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-cla-01",
+      "tipo": "opcion",
+      "enunciado": "Una tabla de canoas tiene la clave `numero`. Que la base haya aceptado una fila con el número 14 muestra que esa canoa existe.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La clave solo asegura que ninguna otra fila tiene el 14. Si la canoa existe, lo dice quien fue a mirarla. Clase 1."
+    },
+    {
+      "id": "vf-cla-02",
+      "tipo": "opcion",
+      "enunciado": "Con `WHERE zona = 'este' OR zona = 'oeste' AND rota = 'si'` sale una canoa del este que no está rota.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `AND` se resuelve antes que `OR`. Para las del este alcanza con la primera parte, y `rota` se le pide solo a las del oeste. Clase 2."
+    },
+    {
+      "id": "vf-cla-03",
+      "tipo": "opcion",
+      "enunciado": "En una bolera, la pista 3 se reservó dos veces el mismo sábado, a horas distintas. Alcanza con eso para descartar la clave (pista, día).",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Son dos reservas verdaderas que coinciden en las dos columnas: con esa clave, la segunda no entraría. Clase 1."
+    },
+    {
+      "id": "vf-cla-04",
+      "tipo": "opcion",
+      "enunciado": "Una consulta con `LIMIT 3` y sin `ORDER BY` trajo diez veces las mismas filas. Mientras la tabla no cambie, va a traer esas tres.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Sin `ORDER BY`, la base puede elegir otras tres aunque los datos sean los mismos. Diez veces iguales no son una promesa. Clase 2."
+    },
+    {
+      "id": "vf-cla-05",
+      "tipo": "opcion",
+      "enunciado": "En una zapatería cargaron dos veces el mismo par. La clave es el número de fila, que pone la base, y por eso la segunda carga se rechaza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cada carga recibe un número distinto, y es lo único que compara esa clave. Quedan las dos filas. Clase 1."
+    },
+    {
+      "id": "vf-cla-06",
+      "tipo": "opcion",
+      "enunciado": "`SELECT talle FROM medias WHERE color = 'rojo'` muestra tres veces `38`. Hay tres filas de medias rojas en ese talle.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Sale un renglón por cada fila que cumple, aunque lo que muestra sea igual. Repetido no quiere decir mal hecho. Clase 2."
+    },
+    {
+      "id": "vf-cla-07",
+      "tipo": "opcion",
+      "enunciado": "En una tabla no se repite ningún par (calle, altura). En esas mismas filas tampoco puede repetirse (calle, altura, piso).",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Dos filas iguales en las tres columnas también serían iguales en las dos primeras, y de esas no hay. Clase 1."
+    },
+    {
+      "id": "vf-cla-08",
+      "tipo": "opcion",
+      "enunciado": "En una tabla de medias, `WHERE NOT (color = 'rojo' OR talle = 38)` deja pasar una roja de talle 40, porque no es de talle 38.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Es roja: la primera parte del `OR` ya da verdadero, y `NOT` lo da vuelta. Para pasar no tiene que ser roja ni de talle 38. Clase 2."
+    },
+    {
+      "id": "vf-uni-01",
+      "tipo": "opcion",
+      "enunciado": "Nueve pedidos se unen con `INNER JOIN` a una tabla de clientes que no repite números. El resultado tiene 9 filas como máximo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cada pedido encuentra un cliente o ninguno. Puede faltar alguno, y ninguno puede salir dos veces. Clase 4."
+    },
+    {
+      "id": "vf-uni-02",
+      "tipo": "opcion",
+      "enunciado": "En una óptica, `WHERE retirado <> 'si'` trae los lentes que dicen `no` y también los que tienen `NULL` en `retirado`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Comparar con `NULL` da desconocido, y `WHERE` deja pasar solo lo verdadero. Para traerlos hay que agregar `OR retirado IS NULL`. Clase 3."
+    },
+    {
+      "id": "vf-uni-03",
+      "tipo": "opcion",
+      "enunciado": "Un `LEFT JOIN` que empieza por una tabla de 12 talleres da 12 filas, sea cual sea la tabla con la que se une.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Da 12 como mínimo. Un taller que encuentra dos parejas sale en dos filas. Clase 4."
+    },
+    {
+      "id": "vf-uni-04",
+      "tipo": "opcion",
+      "enunciado": "`WHERE codigo NOT IN (3, 5, NULL)` no trae ninguna fila, tampoco la que tiene el código 8.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. 8 no es 3 ni 5, y con `NULL` no se sabe. Entonces la condición no llega a verdadero para nadie. Clase 3."
+    },
+    {
+      "id": "vf-uni-05",
+      "tipo": "opcion",
+      "enunciado": "Una tabla tiene 25 pedidos, y al unirla con la de clientes salen 25 filas. Eso muestra que cada pedido aparece una vez.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Uno puede faltar y otro salir dos veces: el total queda igual. Hay que buscar aparte los que faltan y los que se repiten. Clase 4."
+    },
+    {
+      "id": "vf-uni-06",
+      "tipo": "opcion",
+      "enunciado": "A una fila le falta el precio y en `oferta` dice `si`. La condición `precio > 10 OR oferta = 'si'` la deja pasar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La primera parte da desconocido y la segunda, verdadero. A un `OR` le alcanza con una parte verdadera. Clase 3."
+    },
+    {
+      "id": "vf-uni-07",
+      "tipo": "opcion",
+      "enunciado": "`FROM canillas AS c LEFT JOIN arreglos AS a ON a.canilla = c.id WHERE a.canilla IS NULL` trae las canillas sin ningún arreglo anotado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El `LEFT JOIN` conserva todas las canillas, y las que no encontraron pareja quedan con `NULL` en las columnas de `arreglos`. Clase 4."
+    },
+    {
+      "id": "vf-uni-08",
+      "tipo": "opcion",
+      "enunciado": "De 20 llaveros, 12 cumplen `peso < 50`. Los otros 8, entonces, cumplen `peso >= 50`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Alguno puede tener el peso en `NULL`, y ese no cumple ninguna de las dos. Hay que contarlos aparte. Clase 3."
+    },
+    {
+      "id": "vf-cam-01",
+      "tipo": "opcion",
+      "enunciado": "Había que cambiar 4 filas y el `UPDATE` respondió que cambió 4. Ese número muestra que cambió las que correspondía.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pudieron ser otras 4. Para saberlo hay que mirar cuáles son, por ejemplo con `RETURNING`. Clase 6."
+    },
+    {
+      "id": "vf-cam-02",
+      "tipo": "opcion",
+      "enunciado": "Sobre la misma tabla, `COUNT(*)` da 18 y `COUNT(patente)` da 15. Con eso se sabe que hay 3 filas sin patente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `COUNT(*)` cuenta filas y `COUNT(patente)`, solo las que tienen un valor ahí. La diferencia son las que tienen `NULL`. Clase 5."
+    },
+    {
+      "id": "vf-cam-03",
+      "tipo": "opcion",
+      "enunciado": "Un `SELECT` con la misma condición que el `DELETE` muestra antes qué filas se van a borrar, si nadie cambia los datos en el medio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Las dos instrucciones eligen filas con la misma condición. Por eso conviene leer esa lista antes de borrar. Clase 6."
+    },
+    {
+      "id": "vf-cam-04",
+      "tipo": "opcion",
+      "enunciado": "Para ver solo las heladerías con más de 5 quejas, `COUNT(*) > 5` va en `WHERE`, así se descartan antes de agrupar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `WHERE` mira fila por fila, cuando todavía no hay ninguna cuenta. La condición sobre un grupo va en `HAVING`. Clase 5."
+    },
+    {
+      "id": "vf-cam-05",
+      "tipo": "opcion",
+      "enunciado": "Una factura se une con sus tres renglones y se suma `total`, una columna de la factura. Ese total entra tres veces.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Después de unir, una fila es un renglón, y el total de la factura está copiado en cada uno. Clase 5."
+    },
+    {
+      "id": "vf-cam-06",
+      "tipo": "opcion",
+      "enunciado": "Un `UPDATE` sin `WHERE` da un error, porque a la base le falta saber qué filas tiene que cambiar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Es una instrucción válida y cambia todas las filas. La base no puede saber que faltaba la condición. Clase 6."
+    },
+    {
+      "id": "vf-cam-07",
+      "tipo": "opcion",
+      "enunciado": "En una columna hay `rojo`, `rojo` y `azul`. `COUNT(DISTINCT color)` da 1, porque un solo color no se repite.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Da 2: cuenta cuántos valores distintos hay, `rojo` y `azul`, estén repetidos o no. Clase 5."
+    },
+    {
+      "id": "vf-cam-08",
+      "tipo": "opcion",
+      "enunciado": "En una tabla sin triggers, un `UPDATE` con `WHERE id = 12` contesta que cambió 0 filas. Eso muestra que no encontró ninguna con ese `id`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La instrucción era válida y no hubo nada que cambiar. Por eso no aparece un error: hay que mirar la cantidad. Clase 6."
+    },
+    {
+      "id": "vf-dis-01",
+      "tipo": "opcion",
+      "enunciado": "Una fila con `edad` en `NULL` entra en una tabla que tiene `CHECK (edad >= 18)` y ninguna otra regla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La comparación da desconocido, y `CHECK` rechaza solo lo que da falso. Si la edad es obligatoria, hace falta `NOT NULL`. Clase 8."
+    },
+    {
+      "id": "vf-dis-02",
+      "tipo": "opcion",
+      "enunciado": "Una planilla repite el teléfono del proveedor en cada compra. Corregirlo en una sola fila la deja con dos teléfonos para el mismo proveedor.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El mismo dato está escrito en varios lugares. En una tabla de proveedores estaría una sola vez. Clase 7."
+    },
+    {
+      "id": "vf-dis-03",
+      "tipo": "opcion",
+      "enunciado": "En 50 filas, cada empleado aparece con un solo turno. Alcanza para guardar el turno una sola vez por empleado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Las filas no lo desmienten, y eso no lo convierte en regla. Hay que preguntar si alguien puede tener dos turnos. Clase 7."
+    },
+    {
+      "id": "vf-dis-04",
+      "tipo": "opcion",
+      "enunciado": "En SQLite, con las opciones por defecto, una columna con `REFERENCES` rechaza los números que no están en la otra tabla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En cada conexión hay que activar las claves foráneas con `PRAGMA foreign_keys = ON`. Si no, el número entra. Clase 8."
+    },
+    {
+      "id": "vf-dis-05",
+      "tipo": "opcion",
+      "enunciado": "«Ningún curso tiene más de 12 anotados» necesita contar otras filas, y un `CHECK` de la tabla de anotados no está hecho para eso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `CHECK` mira la fila que entra. Esa regla la cuida el programa, dentro de una transacción, y se revisa con una consulta. Clase 8."
+    },
+    {
+      "id": "vf-dis-06",
+      "tipo": "opcion",
+      "enunciado": "Una tabla tiene la clave (barco, día) y la columna `eslora`, el largo del barco. Cumple la segunda forma normal, porque hay un valor por celda.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La eslora depende solo del barco, una parte de la clave. Va en una tabla de barcos. Clase 7."
+    },
+    {
+      "id": "vf-dis-07",
+      "tipo": "opcion",
+      "enunciado": "El precio cobrado conviene guardarlo en la venta, aunque el precio de lista esté en otra tabla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Son dos hechos distintos: el de lista puede cambiar mañana, y lo que se cobró ese día no. Clase 7."
+    },
+    {
+      "id": "vf-dis-08",
+      "tipo": "opcion",
+      "enunciado": "Una tabla de socios tiene `UNIQUE` en la columna `correo`. Si ya hay una persona con `NULL` ahí, la base rechaza a la segunda.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Por defecto, dos `NULL` no cuentan como iguales, ni en SQLite ni en PostgreSQL. Entran las dos. Clase 8."
+    },
+    {
+      "id": "vf-tra-01",
+      "tipo": "opcion",
+      "enunciado": "En PostgreSQL, un `SELECT` común sobre una fila que otra sesión cambió y todavía no confirmó espera hasta que esa sesión termine.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. No espera: muestra el último valor confirmado. El que espera es otro `UPDATE` sobre esa misma fila. Clase 10."
+    },
+    {
+      "id": "vf-tra-02",
+      "tipo": "opcion",
+      "enunciado": "En SQLite, el segundo cambio de una transacción viola un `CHECK`. Si el programa sigue y hace `COMMIT`, queda guardado el primero.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El error deshace solo esa instrucción y la transacción sigue abierta. Para no guardar nada hace falta `ROLLBACK`. Clase 9."
+    },
+    {
+      "id": "vf-tra-03",
+      "tipo": "opcion",
+      "enunciado": "Un programa se cierra de golpe después de dos `UPDATE` y antes del `COMMIT`. Al volver a abrir la base está el primer cambio y falta el segundo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Sin `COMMIT` no queda ninguno de los dos. Para eso sirve ponerlos en una misma transacción. Clase 9."
+    },
+    {
+      "id": "vf-tra-04",
+      "tipo": "opcion",
+      "enunciado": "Queda una rifa. Dos cajas corren a la vez el mismo `UPDATE … WHERE id = 4 AND quedan > 0`. Una cambia una fila y la otra, ninguna.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La primera resta y confirma. La segunda espera y vuelve a mirar la condición con el valor nuevo, 0. El programa tiene que leer esa cantidad. Clase 10."
+    },
+    {
+      "id": "vf-tra-05",
+      "tipo": "opcion",
+      "enunciado": "Un programa pasa 20 puntos de una tarjeta a otra entre `BEGIN` y `COMMIT`. Si la segunda tarjeta no existe, la base da un error y deshace la resta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un `UPDATE` que no encuentra filas no es un error. La resta se guarda y los puntos se pierden, si el programa no mira la cantidad. Clase 9."
+    },
+    {
+      "id": "vf-tra-06",
+      "tipo": "opcion",
+      "enunciado": "Una sesión reserva una fila con `SELECT … FOR UPDATE`. Otra puede leerla igual con un `SELECT` común, y decidir con un dato que está por cambiar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `FOR UPDATE` hace esperar a quien quiera cambiar o reservar esa fila. No frena a quien solo la lee. Clase 10."
+    },
+    {
+      "id": "vf-tra-07",
+      "tipo": "opcion",
+      "enunciado": "En SQLite, un solo `UPDATE` alcanza 40 filas y una viola una restricción. Sin `BEGIN`, no queda cambiada ninguna de las 40.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Una instrucción se cumple entera o no se cumple. `BEGIN` hace falta para unir varias. Clase 9."
+    },
+    {
+      "id": "vf-tra-08",
+      "tipo": "opcion",
+      "enunciado": "Con el modo por defecto de PostgreSQL, leer una fila después de `BEGIN` impide que otra sesión la cambie hasta el `COMMIT`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Leerla con un `SELECT` común no la reserva. Otra sesión puede cambiarla y confirmar en el medio. Clase 10."
+    },
+    {
+      "id": "vf-pro-01",
+      "tipo": "opcion",
+      "enunciado": "Un índice sobre `(marca, anio)` permite ir directo a las motos de una marca, aunque la consulta no nombre el año.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El índice está ordenado primero por marca, así que las de una misma marca están juntas. Clase 11."
+    },
+    {
+      "id": "vf-pro-02",
+      "tipo": "opcion",
+      "enunciado": "Un programa corre `SELECT titulo FROM discos ORDER BY ?` y pasa `anio` como parámetro. La lista sale ordenada por el año.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El parámetro es un valor, el texto `anio`, igual para todas las filas. La columna se elige de una lista propia. Clase 12."
+    },
+    {
+      "id": "vf-pro-03",
+      "tipo": "opcion",
+      "enunciado": "Se crea un índice, y una consulta sin `ORDER BY` devuelve las mismas filas en otro orden. Eso muestra que el índice alteró los datos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Los datos son los mismos, y ese orden nunca se había pedido. Si importa, hay que escribir `ORDER BY`. Clase 11."
+    },
+    {
+      "id": "vf-pro-04",
+      "tipo": "opcion",
+      "enunciado": "Con el apellido pasado como parámetro, buscar `O'Connor` no rompe la instrucción: la base lo compara como un texto más.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La instrucción y el dato viajan por separado, así que el apóstrofo no puede cerrar nada. Clase 12."
+    },
+    {
+      "id": "vf-pro-05",
+      "tipo": "opcion",
+      "enunciado": "En Python, un bloque `with con:` anota un pago y después lo corta una división por cero que nadie atrapa. El pago no queda.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El bloque terminó con una excepción, y el módulo `sqlite3` hace `ROLLBACK`. No importa que el error no sea de la base. Clase 12."
+    },
+    {
+      "id": "vf-pro-06",
+      "tipo": "opcion",
+      "enunciado": "Con un índice por cada columna, las búsquedas ganan y agregar filas cuesta lo mismo que antes, porque la tabla no cambia.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cada fila nueva se anota en la tabla y en cada índice. Son más escrituras y más espacio. Clase 11."
+    },
+    {
+      "id": "vf-pro-07",
+      "tipo": "opcion",
+      "enunciado": "Un agente abre la base de SQLite con `mode=ro`. Eso muestra que la cuenta con la que corre no puede cambiar el archivo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `mode=ro` limita esa conexión. Otro programa de la misma cuenta puede abrir el archivo para escribir, si los permisos lo dejan. Clase 12."
+    },
+    {
+      "id": "vf-pro-08",
+      "tipo": "opcion",
+      "enunciado": "En SQLite, un plan que dice `SEARCH` puede terminar leyendo casi toda la tabla, si casi todas las filas cumplen la condición.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `SEARCH` dice que va a una parte, y no qué tan grande es esa parte. Conviene medir. Clase 11."
+    },
+    {
+      "id": "vf-per-01",
+      "tipo": "opcion",
+      "enunciado": "Una copia restaurada tiene en cada tabla las mismas filas que la original. Cada rol puede hacer, entonces, lo mismo que antes.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Los permisos no están en las filas y pueden no haber viajado. Hay que entrar con cada rol y probar. Clase 14."
+    },
+    {
+      "id": "vf-per-02",
+      "tipo": "opcion",
+      "enunciado": "Un rol tiene `INSERT` sobre una tabla y nada más. Puede agregar una fila y no puede leer la que acaba de agregar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Agregar y leer son permisos distintos, y cada uno se da por separado. Clase 13."
+    },
+    {
+      "id": "vf-per-03",
+      "tipo": "opcion",
+      "enunciado": "Para saber qué puede hacer el rol `caja`, alcanza con correr los intentos como `postgres`, que llega a todas las tablas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `postgres` es superusuario y se saltea los permisos. Los intentos se hacen entrando como `caja`. Clase 13."
+    },
+    {
+      "id": "vf-per-04",
+      "tipo": "opcion",
+      "enunciado": "Para que una copia de `pg_dump` devuelva dueños y permisos en un servidor nuevo, los roles tienen que existir antes de restaurar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La copia nombra los roles y no los crea. Si faltan, esas órdenes fallan y las filas entran igual. Clase 14."
+    },
+    {
+      "id": "vf-per-05",
+      "tipo": "opcion",
+      "enunciado": "Un intento de leer como `visor` da `42P01`: esa tabla no existe. Falta probar con el nombre bien escrito para saber si tiene permiso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El intento falló por el nombre, antes de llegar al permiso. No dice nada de lo que `visor` puede leer. Clase 13."
+    },
+    {
+      "id": "vf-per-06",
+      "tipo": "opcion",
+      "enunciado": "Una base de SQLite en uso se copió con `cp`, y la copia se abre sin avisos. Alcanza para saber que tiene todo lo confirmado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pueden faltar cambios que estaban en el archivo `-wal`, y la copia se abre igual. `VACUUM INTO` evita ese riesgo. Clase 14."
+    },
+    {
+      "id": "vf-per-07",
+      "tipo": "opcion",
+      "enunciado": "Un error puso en cero los precios el martes a las 15. Para ver los de antes sirve la copia del martes a las 3, aunque haya una del miércoles.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La del miércoles se hizo después del error. Sirve la última de antes del error. Clase 14."
+    },
+    {
+      "id": "vf-per-08",
+      "tipo": "opcion",
+      "enunciado": "El rol `visor` puede leer y cambiar la tabla `hojas`. Para que solo la lea hay que correr `GRANT SELECT ON hojas TO visor`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `GRANT` agrega y no quita. Para sacarle el de cambiar hace falta `REVOKE UPDATE`. Clase 13."
+    },
+    {
+      "id": "vf-reg-01",
+      "tipo": "opcion",
+      "enunciado": "Una anotación dice que un precio pasó de 30 a 45, y la siguiente de ese mismo precio, de 38 a 50. Con eso se sabe que falta un cambio o que alguien tocó el registro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Entre las dos, el precio tuvo que pasar de 45 a 38, y eso no está. No dice cuál de las dos cosas pasó. Clase 15."
+    },
+    {
+      "id": "vf-reg-02",
+      "tipo": "opcion",
+      "enunciado": "Una consulta que busca pagos repetidos no devuelve nada. Eso muestra que, si hubiera uno, lo encontraría.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Puede estar mal escrita y dar vacío con cualquier tabla. Se prueba con una copia que tenga un pago repetido a propósito. Clase 16."
+    },
+    {
+      "id": "vf-reg-03",
+      "tipo": "opcion",
+      "enunciado": "Un trigger anota los cambios de una tabla, y no hay nada sobre la ficha 22. Con eso se sabe que nadie la leyó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Leer no cambia ninguna fila, así que no deja anotación. De las lecturas, ese registro no dice nada. Clase 15."
+    },
+    {
+      "id": "vf-reg-04",
+      "tipo": "opcion",
+      "enunciado": "El rol `caja` puede borrar recibos, y falta uno. Eso muestra una posibilidad: para decir que lo borró hace falta otra evidencia.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un permiso dice qué era posible. Qué pasó puede decirlo un registro de cambios, si lo hay. Clase 16."
+    },
+    {
+      "id": "vf-reg-05",
+      "tipo": "opcion",
+      "enunciado": "Tres personas usan el rol `ventas`. Si el registro guarda solo el rol, con ese registro no se puede saber cuál de las tres hizo un cambio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El registro guarda la cuenta de la base. Para distinguir personas, cada una necesita la suya. Clase 15."
+    },
+    {
+      "id": "vf-reg-06",
+      "tipo": "opcion",
+      "enunciado": "Se le sacó a un rol el permiso de borrar, y ahora el borrado da `42501`. Con esa prueba se sabe que lo demás le sigue andando.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Prueba lo que se quitó. Falta correr también lo que ese rol necesita para trabajar, que pudo romperse. Clase 16."
+    },
+    {
+      "id": "vf-reg-07",
+      "tipo": "opcion",
+      "enunciado": "Con un trigger que anota cada cambio, tampoco el dueño de la tabla puede cambiar una fila sin que quede anotado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El dueño puede apagar el trigger, cambiar la fila y volver a prenderlo. El registro sirve contra quien no es dueño. Clase 15."
+    },
+    {
+      "id": "vf-reg-08",
+      "tipo": "opcion",
+      "enunciado": "Dos filas tienen el mismo número de recibo. La tabla sola no dice si el pago fue uno o dos: hace falta mirar afuera, como el papel.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Las dos posibilidades dejan las mismas filas. Borrar una sin averiguarlo puede sacar un pago verdadero. Clase 16."
+    }
+  ]
+}

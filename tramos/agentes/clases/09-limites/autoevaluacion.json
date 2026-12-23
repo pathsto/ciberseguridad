@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de un gimnasio consulta turnos y manda mensajes a los socios. Tiene un solo tope de llamadas iguales, 5, para todas las herramientas. Un socio recibió cinco veces el mismo mensaje. Consultar el mismo turno cinco veces, en cambio, es normal. ¿Qué cambio ataca el problema sin romper lo que anda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bajar el tope a 1 para todas las herramientas",
+        "Un tope por herramienta: 1 para mandar mensajes y 5 para consultar",
+        "Bajar el tope de vueltas a 5, para que la corrida no llegue a repetir un mensaje"
+      ],
+      "correcta": 1,
+      "explicacion": "Un tope por herramienta. Leer cinco veces no molesta a nadie; mandar cinco mensajes, sí, y no se deshace. Con 1 para todas, las consultas normales se cortan. Bajar las vueltas frena también los trabajos largos y no impide dos mensajes seguidos en una corrida corta."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente tiene un tope de 120 segundos, y el programa lo mira antes de cada llamada y de cada acción. Una corrida duró 40 minutos: una sola herramienta se quedó esperando a otro sistema. ¿Qué faltaba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un timeout propio en esa llamada",
+        "Un tope de tiempo más bajo",
+        "Mirar también el tope de vueltas"
+      ],
+      "correcta": 0,
+      "explicacion": "Un timeout en esa llamada. El tope se mira entre un paso y otro, y mientras la herramienta espera el programa no llega a mirar nada. Con 60 segundos en vez de 120 pasaba lo mismo. El de vueltas tampoco ayuda: la corrida estaba en una sola vuelta. Después de ese timeout queda otra pregunta: si la acción se hizo o no."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Cada corrida de un agente tiene un tope de 50 unidades de costo, y funciona. Otro programa vuelve a lanzar el pedido cada vez que termina cortado. A la mañana hay 300 corridas cortadas del mismo pedido y 15.000 unidades gastadas. ¿Qué protección faltaba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un tope de costo más bajo en cada corrida, por ejemplo de 25",
+        "Un estado distinto para las corridas que gastan mucho",
+        "Un tope que sume todas las corridas de un mismo pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Un tope que sume entre corridas. Cada una respetó el suyo; nadie contaba el total. Con 25 unidades por corrida, el otro programa gasta la mitad y sigue sin parar, y quizás corte trabajos buenos. Cambiarle el nombre al estado no frena nada si quien relanza no lo mira."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un tablero dice que el 98 % de las corridas de un agente terminó «cumplida». El programa pone ese estado cuando el modelo da una respuesta final. ¿Qué dice ese 98 %?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en el 98 % de las corridas el modelo cerró",
+        "Que en el 98 % de las corridas se hizo lo pedido",
+        "Que en el 2 % restante no se hizo nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el modelo cerró. El estado no mira la base, así que un «listo» sin nada hecho también suma. Puede que muchas hayan cumplido, pero este número no lo muestra. Del 2 % tampoco se sabe: una corrida cortada pudo haber hecho casi todo. Es lo de la clase 2, ahora en un tablero: decir no es hacer."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. El agente de un cine carga las 8 funciones del sábado, todas en la misma sala. Por cada función pide `sala_libre(\"Sala 1\")` hasta que contesta que sí, y después `cargar_funcion(hora)`. La sala contesta que sí, como mucho, en la tercera consulta. Al final, el modelo cierra. Los topes se miran como en la clase. Hoy tiene 40 vueltas y 3 llamadas iguales. En un día en el que la sala contesta siempre que sí a la primera, ¿cómo termina la corrida, y qué quedó hecho? Calculá el menor tope de vueltas y el menor de llamadas iguales que dejan terminar el peor día legítimo. Escribí el mensaje para quien pidió la carga de hoy. Proponé una prueba que muestre que tu cambio no dejó pasar a una corrida trabada, y una manera de contar que permita un número más chico.",
+      "respuesta_modelo": "Hoy termina cortada, por llamadas iguales: `sala_libre` lleva siempre los mismos argumentos. Se ejecuta en las tres primeras funciones, y el cuarto pedido no se ejecuta. Quedaron cargadas 3 funciones y faltan 5. En el peor día son 3 consultas por función: 24 consultas, 8 cargas y el cierre. El menor tope de vueltas es 33, así que 40 alcanza. El menor de iguales es 24. Mensaje: «Cargué las funciones de las (tres primeras horas). Faltan estas cinco: (las horas). Paré porque consulté la sala 3 veces, que es mi tope de consultas iguales. Pedime solo las que faltan». Prueba: un fake model que pide `sala_libre` sin parar tiene que terminar cortada, después de 24 consultas; otro que hace el peor día completo tiene que terminar cumplida, con las 8 funciones en la base. Para usar un número más chico: volver la cuenta a cero cada vez que se carga una función. Así alcanza con 3, y una corrida trabada se corta en la cuarta consulta.",
+      "explicacion": "El error más común es elegir 3, porque «la sala contesta como mucho en la tercera». Eso es por función, y el tope cuenta toda la corrida. El otro es probar solo que ahora termina: hay que mostrar también que la trabada se sigue cortando. Volver a cero tiene su propio riesgo: una corrida que carga siempre la misma función pondría la cuenta en cero cada vez. A esa la frena el tope de llamadas iguales de `cargar_funcion`, si esa cuenta no se borra, o el de vueltas."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un equipo le puso a su agente un tope de 15 vueltas. En diez corridas de un pedido nuevo, las diez terminaron cortadas por vueltas. Alguien concluye: «Con ese pedido, el modelo no termina nunca». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: diez de diez es una prueba clara",
+        "Que no terminó en 15, y hay que ver qué hizo y qué faltaba",
+        "Que el tope está mal puesto y hay que sacarlo para ese pedido"
+      ],
+      "correcta": 1,
+      "explicacion": "Que solo se sabe que no terminó en 15. Puede necesitar 18 o estar trabado, y el tope no distingue. Para eso se mira lo que quedó hecho y los pedidos: si cada corrida avanza y falta poco, el tope es corto; si repite lo mismo, no. Diez corridas repiten el mismo dato, no lo amplían. Sacar el tope responde la pregunta de la peor manera: si estaba trabado, sigue gastando."
+    }
+  ]
+}

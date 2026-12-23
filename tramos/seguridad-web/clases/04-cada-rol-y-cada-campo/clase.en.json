@@ -1,5 +1,5 @@
 {
-  "original": "b8cb021ef9c9",
+  "original": "d376d65cfbfd",
   "titulo": "What each role can do, and in which fields",
   "objetivos": [
     "Write a matrix of roles and routes from a workshop’s rules, without looking at the code.",
@@ -42,7 +42,7 @@
     "flask-pruebas": {
       "para_que": "“Accessing and Modifying the Session”: how a test leaves a session open without going through sign-in. It uses pytest; here we use unittest."
     },
-    "flask-api": {
+    "flask-before-request": {
       "para_que": "`before_request` and `request.endpoint`, the two pieces of the common check."
     },
     "subtest-python": {

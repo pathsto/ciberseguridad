@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una regla que avisa de accesos indebidos se ensayó con 200 accesos: 100 indebidos y 100 normales. De cada 100 avisos que dio, 97 eran ciertos. Ahora va a mirar un lugar donde es indebido 1 acceso de cada 5.000. ¿Qué es lo más razonable esperar de sus avisos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sigan siendo ciertos cerca de 97 de cada 100: la regla es la misma",
+        "Que sean ciertos muchos menos de cada 100, aunque la regla sea la misma",
+        "Que sean ciertos los mismos, pero que se le escapen más accesos indebidos"
+      ],
+      "correcta": 1,
+      "explicacion": "Muchos menos. El 97 salió de un ensayo donde la mitad era indebida. Donde casi todo es normal, los pocos errores de la regla se multiplican por miles de accesos normales, y los aciertos, por unos pocos indebidos. La primera opción es el error más común: tomar el resultado del ensayo como una propiedad de la regla. La tercera mezcla las dos medidas: qué parte se le escapa no depende de cuántos accesos normales haya."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un camping registra 8.000 aperturas de la barrera por mes, y 5 son sin pase. Una regla avisa en 4 de esas 5 y, por error, en 1 de cada 100 de las otras. ¿Qué parte de los avisos del mes es cierta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Unos 80 de cada 100",
+        "Unos 99 de cada 100",
+        "Unos 5 de cada 100"
+      ],
+      "correcta": 2,
+      "explicacion": "Unos 5 de cada 100. Avisos ciertos: 4. Por error: 1 de cada 100 de 7.995, unos 80. Son 84 avisos y 4 de 84 es cerca del 5 %. El 80 es la sensibilidad: 4 de 5 aperturas sin pase. El 99 es la parte de las aperturas normales en que la regla se queda callada. Los tres números son ciertos y contestan preguntas distintas. Para saber cuál es cuál, mirá por qué se divide."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una escuela hubo 30 préstamos de equipos sin anotar. Una regla dio 96 avisos y 24 eran por esos préstamos, uno por cada uno. ¿Cuál es la sensibilidad?",
+      "tipo": "opcion",
+      "opciones": [
+        "24 de 96, el 25 %",
+        "24 de 30, el 80 %",
+        "30 de 96, el 31 %"
+      ],
+      "correcta": 1,
+      "explicacion": "24 de 30: de los problemas que hubo, en cuántos avisó. El 24 de 96 es la precisión: de los avisos, cuántos eran ciertos. El 30 de 96 no contesta nada, porque compara problemas con avisos sin mirar cuáles coinciden. Fijate que acá se pudo calcular porque el caso dice cuántos préstamos sin anotar hubo. En la vida real, ese es el dato que suele faltar."
+    }
+  ]
+}

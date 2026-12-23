@@ -1,0 +1,32 @@
+{
+  "original": "e471730e5560",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club has 12 members and a table of bookings. You want the list of all 12, with how many bookings each made, including those who made none. How do you build it?",
+      "opciones": [
+        "A `JOIN` of members with bookings, grouped by member",
+        "A `LEFT JOIN` of members with bookings, grouped by member",
+        "The bookings table on its own, grouped by member"
+      ],
+      "explicacion": "The `LEFT JOIN` keeps all 12 even if they have no match in bookings. The plain `JOIN` and the bookings table on its own lose those who made no booking, and the result doesn’t warn you that they’re missing. You saw it in class 4 of Data and databases. Today you’ll use it with hours and machines instead of members."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A trigger records each change to the `precios` (prices) table: when, which role and the previous value. Someone asks who looked at the prices yesterday. What does that log answer?",
+      "opciones": [
+        "The roles that changed prices yesterday, who also looked at them",
+        "That nobody looked at them, if there’s no line from yesterday",
+        "Nothing about who looked at them: it doesn’t record reads"
+      ],
+      "explicacion": "A log of changes doesn’t keep reads, as in class 15 of Data and databases. The first option answers another question: whoever changed a price may have looked at it, and all those who looked without changing are missing. The second uses the silence of a log that was never going to talk about that."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A line says `2026-11-10T01:30:00Z`. The office is three hours behind UTC. What day and time was it for someone working there?",
+      "opciones": [
+        "Monday 9 at 22:30",
+        "Tuesday 10 at 01:30",
+        "Tuesday 10 at 04:30"
+      ],
+      "explicacion": "The `Z` means UTC: you subtract three hours and cross midnight, so it was Monday 9 at 22:30. The second option reads the time as if it were local. The third adds instead of subtracting. When a question says “Tuesday”, you need to know whose Tuesday: today all times are in UTC."
+    }
+  }
+}

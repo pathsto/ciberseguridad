@@ -7,9 +7,9 @@ Escribís una prueba y pasa. Puede ser porque el programa está bien, o porque l
 Para distinguirlas hay un orden:
 
 1. **Escribí la prueba** antes de corregir.
-2. **Corréla y mirá que falle.** Si pasa, no muestra la falla que buscabas.
+2. **Correla y mirá que falle.** Si pasa, no muestra la falla que buscabas.
 3. **Corregí** una sola cosa.
-4. **Corréla otra vez.** Ahora tiene que pasar, y las demás no tienen que empeorar.
+4. **Correla otra vez.** Ahora tiene que pasar, y las demás no tienen que empeorar.
 
 El paso 2 es la prueba de tu prueba.
 

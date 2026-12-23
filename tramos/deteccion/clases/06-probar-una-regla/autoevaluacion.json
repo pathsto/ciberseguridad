@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una cadena de lavaderos busca devoluciones de dinero hechas en un lugar que no conste que sea la casa central. La regla dice `WHERE accion = 'devolver' AND sede <> 'central'`. Hoy hubo 10 devoluciones: 6 con `central`, 3 con `norte` y 1 sin sede (`NULL`). ¿Por cuántas avisa, y por cuántas tendría que avisar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisa por 3 y tendría que avisar por 4",
+        "Avisa por 4, que es lo que tiene que hacer",
+        "Avisa por 3, que es lo que tiene que hacer"
+      ],
+      "correcta": 0,
+      "explicacion": "Avisa por las 3 de `norte`. La que no tiene sede da desconocido y queda afuera, y tenía que entrar: no consta que sea la central. Quien elige la segunda sabe qué se quería y supone que la consulta lo hace. Quien elige la tercera acepta lo que la consulta hace y se olvida del pedido. Se corrige con `sede IS NOT 'central'` en SQLite, o con `(sede <> 'central' OR sede IS NULL)`."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una regla avisa si una cuenta cambia su correo y, hasta 10 minutos después, **la misma cuenta** pide una clave nueva. Tiene tres pruebas. 1: `eva` cambia el correo y pide la clave a los 3 minutos; avisa. 2: `eva` la pide a los 20 minutos; no avisa. 3: `eva` pide la clave sin haber cambiado el correo nadie; no avisa. ¿Qué versión rota pasa las tres?",
+      "tipo": "opcion",
+      "opciones": [
+        "La que no mira el plazo",
+        "La que no mira que la cuenta sea la misma",
+        "La que no pide un cambio de correo"
+      ],
+      "correcta": 1,
+      "explicacion": "La que no mira la cuenta. En las tres pruebas aparece solo `eva`, así que da lo mismo mirarla o no. Falta una cuarta: `eva` cambia el correo y `hugo` pide una clave a los 3 minutos; no avisa. La que no mira el plazo falla en la 2 y la que no pide el cambio, en la 3. Para encontrar la que falta, buscá el dato que nunca cambió entre tus casos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una regla que pasó todas sus pruebas no avisó de lunes a miércoles. La fuente de donde lee manda una señal por hora: llegaron todas las del lunes y las del miércoles, y ninguna del martes. ¿Qué escribís en el parte?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los tres días, la regla no encontró nada de lo que busca",
+        "No se puede decir nada de ninguno de los tres días",
+        "Lunes y miércoles no encontró nada; del martes no hay datos"
+      ],
+      "correcta": 2,
+      "explicacion": "Hay que separar los días. El lunes y el miércoles la fuente mandaba, y la regla no encontró nada de lo que busca. Del martes no se sabe: calló porque no tenía qué mirar. La primera junta dos silencios distintos. La segunda descarta dos días que sí sirven. Que la regla haya pasado sus pruebas dice cómo trata un evento que le llega, no si le llega."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una pieza de Sigma tiene `seleccion`, con `accion: exportar`, y `excepcion`, con `actor: robot`. La condición es `seleccion and not excepcion`. Llega una exportación sin actor. Con la pieza sola, sin saber en qué sistema va a correr, ¿qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que avisa: sin actor, no es `robot`",
+        "Que calla: sin actor, la excepción no se puede comparar",
+        "Que depende de cómo trate ese sistema el dato vacío"
+      ],
+      "correcta": 2,
+      "explicacion": "Depende del sistema. La especificación lo advierte para los valores vacíos y para `null`. La primera es lo que se entiende al leerla; la segunda, lo que pasa en SQL si el conversor escribe `NOT actor = 'robot'`. Para no dejarlo librado a eso se agrega un grupo con `actor: null` y se lo nombra en la condición: `seleccion and (sin_actor or not excepcion)`."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una regla une un ingreso con una bajada de archivos hasta 10 minutos después. Pasa sus pruebas. Con registros reales no avisa nunca, ni siquiera por una bajada que alguien hizo a propósito, cuatro minutos después de entrar. En la tabla, ese ingreso figura a las 09:00 y la bajada, a las 12:04. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La zona horaria con que se guardó cada fuente",
+        "El plazo, que habría que llevar de 10 a 200 minutos",
+        "La excepción, que descarta a quien hizo la prueba"
+      ],
+      "correcta": 0,
+      "explicacion": "La zona horaria. Entre las dos horas hay tres horas y cuatro minutos, y se sabe que pasaron cuatro minutos. Una diferencia de tres horas justas es la que hay entre UTC y la hora local en `-03:00`: una fuente se guardó de una manera y la otra, de la otra. Es el cuidado de la clase 9 de Seguridad de redes. Agrandar el plazo haría avisar por casi cualquier cosa. La excepción puede tener otro problema, pero no explica esas dos horas. Las pruebas pasan porque cargan las dos horas en la misma zona."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria quiere saber si alguien cambia la contraseña de la transmisión y apaga la grabación en los 15 minutos siguientes, desde el mismo equipo. Los apagados que se sabe que hizo `tecnica` no cuentan. Un agente entrega una regla y dice: «Probada: cargué un cambio de contraseña y un apagado de `lola` a los 5 minutos, y avisó. Probé un apagado de `tecnica` a las tres horas, en otro equipo, y no avisó. Usé `NOT actor = 'tecnica'`. Con esto la regla queda cubierta». Escribí qué muestran esas dos pruebas, qué no muestran, qué falla ya se puede señalar y qué pruebas agregarías.",
+      "respuesta_modelo": "La primera muestra que avisa en un caso común. La segunda muestra que calló, y no por qué: cambian el actor, el plazo y el equipo a la vez. Ya se puede señalar una falla: con `NOT actor = 'tecnica'`, un apagado sin actor da desconocido y la regla calla, aunque no se sepa que fue `tecnica`. Agregaría, cada una cambiando una sola cosa de la primera: `tecnica` a los 5 minutos (no avisa); otro equipo (no avisa); 15 minutos justos, después de decidir si entra, y un segundo más (no avisa); un apagado anterior al cambio (no avisa); y sin actor (avisa). Después rompería la regla de a una condición, para ver que alguna falle.",
+      "explicacion": "«Cubierta» promete más de lo que hay. Fijate que tu respuesta separe la segunda prueba en sus tres cambios, que encuentre la falla del dato vacío leyendo la regla, sin esperar a correrla, y que tus pruebas toquen el borde y el orden. Si notaste que «los 15 minutos siguientes» no aclara si entran los 15 justos, mejor: eso se le pregunta a quien hizo el pedido."
+    }
+  ]
+}
