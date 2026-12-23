@@ -1,0 +1,28 @@
+{
+  "original": "cca11f5e30f5",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A library did a tabletop exercise. The plan says the catalogue is restored in 1 hour, and all four people agreed. What is needed to know whether it is true?",
+      "opciones": [
+        "Restoring it in a separate place and measuring how long it takes",
+        "Repeating the exercise with a harder failure",
+        "Asking the person who wrote the plan"
+      ],
+      "explicacion": "Restoring it and measuring. A tabletop exercise shows whether the plan says what to do; it does not touch the systems, so it measures nothing. Another invented failure may find other gaps, but it does not measure either. Whoever wrote the plan can say where the hour came from, and until it is tested it is still their estimate."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A cooperative prints its plan. One sheet stays at the office and two people keep another at home. The data backup is opened with a key. What is worth putting on the sheet?",
+      "opciones": [
+        "The key, so as not to depend on anyone",
+        "That the key is requested by email from the office",
+        "Where it is kept and who can open it"
+      ],
+      "explicacion": "Where it is kept and who can open it. With the key written down, anyone who finds one of the three sheets is halfway there. Requesting it by email makes the plan depend on email, which may be what went down. With the third option, you also have to check that the place can be opened during the failure."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The plan of an educational farm says: “Call Pedro, who knows how to get into the visits system”. In the rehearsal this card comes up: “Pedro is in hospital”. What gap did the card find and what should the corrected line say? Name also something that has to be checked.",
+      "respuesta_modelo": "The plan depends on a single person. The corrected line says who is called after Pedro and on what number. It has to be checked that this person has access and has already done it at some point.",
+      "explicacion": "Adding a name is half the fix. If the replacement cannot get in, the plan gets stuck ten minutes later in the same place. If you do not know who it could be, writing “proposed” and who decides it works."
+    }
+  }
+}
