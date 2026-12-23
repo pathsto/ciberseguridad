@@ -1,5 +1,5 @@
 ---
-original: fd25003cf27a
+original: b4c60ac93ced
 ---
 # One solution to compare with
 
@@ -67,6 +67,8 @@ Also valid are `printer@` (A7), requested by someone who is no longer there, and
 | Printer at the premises | Emailing what is scanned | Does not say | Mail | The three services continue | Darío | A7 |
 | Darío, support | Creating and closing accounts, changing the platform | He can reach all of it | His being available | Nobody else is listed with A5 or A6 | Elvira, proposed: decide who else can do it | A5, A6 |
 | Teachers | Teaching | Does not say | Their being available | That group has no class | Bruno | 1, 4 |
+
+P11 and P12 have no row in this version: the reasons are in part 3.
 
 **What has to match:** the twenty numbers with a destination; the whiteboard, the agent and the domain with their row; and the people responsible that the organization chart already settles. **Where more than one answer is valid:** Darío can answer for the platform if you write that he is in charge of keeping it running, and Elvira can be proposed for the domain. **It is not valid** to put Lucía for the whiteboard just because she pays for it: Bruno decides what is used to teach.
 
