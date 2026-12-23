@@ -25,7 +25,7 @@ En el tramo 4 vas a romper el archivo a propósito: ahí el `-t` y el `reload` t
 
 ## 1. Un lugar para cada cosa (20 min)
 
-1. **Antes de abrir nada**, escribí en qué carpeta pondrías cada una de estas seis cosas y por qué: la configuración de nginx, la lista de precios que se publica, un script tuyo para revisar el servidor, el log (archivo de registro) de los pedidos, el programa nginx y una nota tuya sobre los cambios.
+1. **Antes de abrir nada**, escribí en qué carpeta pondrías cada una de estas seis cosas y por qué: la configuración de nginx, la lista de precios que se publica, un script tuyo para revisar el servidor, el log de los pedidos, el programa nginx y una nota tuya sobre los cambios.
 2. En el capítulo 39 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), leé §39.1, «Files And Directories», y §39.17, «Making And Mounting A File System». Anotá con tus palabras qué es la jerarquía de directorios y qué le hace `mount` al árbol. ¿Cuáles de tus seis respuestas confirma el libro?
 3. En el [manual de Debian, §B.2.1](https://debian-handbook.info/browse/es-ES/stable/sect.filesystem-hierarchy.html), buscá las carpetas que elegiste y corregí tu lista. Marcá qué frase te hizo cambiar cada una.
 4. Anotá qué esperás que diga `findmnt -T /srv`, que muestra en qué sistema de archivos está una carpeta. Comprobalo. Sin máquina virtual: en la salida de `mount` que muestra §39.17, decí en qué sistema de archivos estaría `/srv` y por qué.

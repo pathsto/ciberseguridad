@@ -5,7 +5,7 @@
       "enunciado": "Un programa que trabaja con tres hilos corre en Windows y en Linux. ¿Cuántos procesos es en cada sistema?",
       "tipo": "opcion",
       "opciones": [
-        "Uno en Windows; en Linux, tres, porque el kernel (el núcleo del sistema operativo) trata a cada hilo como una tarea con su propio identificador",
+        "Uno en Windows; en Linux, tres, porque el kernel trata a cada hilo como una tarea con su propio identificador",
         "Tres en cada sistema: cada hilo es un proceso liviano, con su propio identificador y su propia pila",
         "Uno en cada sistema, con tres hilos que comparten el mismo espacio de direcciones"
       ],
