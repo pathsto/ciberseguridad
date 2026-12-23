@@ -40,7 +40,7 @@ bash base.sh de-nuevo
 echo '== Lo que afirma la clase y no está en las transcripciones'
 python3 - <<'P'
 import subprocess
-from sesiones import DESCONTAR, ESCRIBIR_CERO, LEER, RESERVAR, Ventana, base, consultar
+from sesiones import CIRO, CONDICION, DESCONTAR, ESCRIBIR_CERO, LEER, RESERVAR, Ventana, base, consultar
 
 def igual(obtenido, esperado, que):
     if obtenido != esperado:
@@ -90,6 +90,15 @@ for instruccion, frena in ((DESCONTAR, True), (ESCRIBIR_CERO, False)):
     print(salida)
     igual("violates check constraint" in salida, frena, "la restricción")
     b.correr("ROLLBACK;")
+# Cero filas cambiadas no es un error: si el programa sigue, el préstamo se guarda igual.
+base("de-nuevo")
+consultar("UPDATE equipos SET disponibles = 0 WHERE id = 1")
+a.correr("BEGIN;")
+igual(a.correr(CONDICION), "UPDATE 0", "sin equipos")
+igual(a.estado, "*", "la transacción sigue abierta")
+igual(a.correr(CIRO), "INSERT 0 1", "INSERT después de UPDATE 0")
+a.correr("COMMIT;")
+igual(consultar("SELECT count(*) FROM prestamos"), ["1"], "se guardó igual")
 # FOR UPDATE no se puede usar con count.
 salida = a.correr("SELECT count(*) FROM anotados WHERE salida = 1 FOR UPDATE;")
 print(salida)

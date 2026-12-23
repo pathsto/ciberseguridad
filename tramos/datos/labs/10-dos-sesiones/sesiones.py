@@ -124,7 +124,24 @@ ANOTAR = "INSERT INTO anotados SELECT 1, '{}' WHERE (SELECT count(*) FROM anotad
 EMA_VA = "INSERT INTO anotados VALUES (1, 'Ema');"
 CIRO_VA = "INSERT INTO anotados VALUES (1, 'Ciro');"
 
+CUERDAS = "SELECT disponibles FROM equipos WHERE id = 3"
+MENOS_UNA = "UPDATE equipos SET disponibles = disponibles - 1 WHERE id = 3;"
+CASCOS = "UPDATE equipos SET disponibles = disponibles - 4 WHERE id = 2 AND disponibles >= 4;"
+
 GUIONES = {
+    "lectura-1": [
+        ("A", "BEGIN;"), ("A", CUERDAS + ";"), ("A", MENOS_UNA), ("A", CUERDAS + ";"),
+        ("B", "BEGIN;"), ("B", CUERDAS + ";"), ("A", "COMMIT;"),
+        ("B", CUERDAS + ";"), ("B", "COMMIT;"),
+    ],
+    "lectura-2": [
+        ("A", "BEGIN;"), ("A", CASCOS), ("B", "BEGIN;"), ("B", CASCOS), ("A", "COMMIT;"),
+        ("B", "SELECT disponibles FROM equipos WHERE id = 2;"), ("B", "ROLLBACK;"),
+    ],
+    "lectura-3": [
+        ("A", "BEGIN;"), ("A", CUERDAS + " FOR UPDATE;"), ("B", "BEGIN;"),
+        ("B", CUERDAS + " FOR UPDATE;"), ("A", MENOS_UNA), ("A", "COMMIT;"), ("B", "ROLLBACK;"),
+    ],
     "1-falla": [
         ("A", "BEGIN;"), ("A", LEER), ("B", "BEGIN;"), ("B", LEER),
         ("A", DESCONTAR), ("A", LEER), ("B", LEER), ("A", EMA),
