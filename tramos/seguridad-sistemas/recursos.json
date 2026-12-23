@@ -606,6 +606,83 @@
       "revisado": null
     },
     {
+      "id": "debian-rastreador-guia",
+      "titulo": "Security Tracker (documentación del equipo de seguridad)",
+      "autor": "Equipo de seguridad de Debian",
+      "url": "https://security-team.debian.org/security_tracker.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: qué quieren decir unfixed, not-affected y unimportant, y cómo se arma el sitio con esos datos. Es una guía para quienes los cargan. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "apt-secure-man",
+      "titulo": "apt-secure(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/apt/apt-secure.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído completo. Dice qué protege la firma del índice, qué no, y dónde van las claves en Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqv-man",
+      "titulo": "sqv(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/sqv/sqv.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la descripción y las opciones. Es el programa con el que apt comprueba firmas en Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "openpgp-rfc",
+      "titulo": "OpenPGP, RFC 9580",
+      "autor": "Paul Wouters, Daniel Huigens, Justus Winter y Yutaka Niibe",
+      "url": "https://www.rfc-editor.org/rfc/rfc9580.html",
+      "licencia": "IETF Trust (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: el §7. Define qué parte de un texto firmado queda cubierta y que los espacios al final de una línea no cuentan. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dsa-xz",
+      "titulo": "DSA-5649-1: xz-utils security update",
+      "autor": "Salvatore Bonaccorso, equipo de seguridad de Debian",
+      "url": "https://lists.debian.org/debian-security-announce/2024/msg00057.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído completo. El código malicioso venía en los archivos del proyecto original y llegó a las ramas de prueba de Debian. Muestra qué no comprueba una firma. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "deb-version-man",
+      "titulo": "deb-version(7)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/dpkg-dev/deb-version.7.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído completo. Explica las tres partes de un número de versión y cómo se ordenan, con la virgulilla y la época. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "proc-exe-man",
+      "titulo": "proc_pid_exe(5)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/manpages/proc_pid_exe.5.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído completo, junto con la parte de proc_pid_maps(5) sobre archivos borrados. Explica cuándo aparece «(deleted)» y qué permiso hace falta para mirarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "nist-discos",
       "titulo": "Guide to Storage Encryption Technologies for End User Devices, SP 800-111",
       "autor": "Karen Scarfone, Murugiah Souppaya y Matt Sexton, NIST",

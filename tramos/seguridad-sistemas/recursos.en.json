@@ -221,6 +221,34 @@
       "titulo": "needrestart(1)",
       "por_que": "Class 9. Read in full. Looks for programs still using old files after an update. Link only."
     },
+    "debian-rastreador-guia": {
+      "titulo": "Security Tracker (security team documentation)",
+      "por_que": "Class 9. Read: what unfixed, not-affected and unimportant mean, and how the site is built from that data. It is a guide for the people who enter it. Link only."
+    },
+    "apt-secure-man": {
+      "titulo": "apt-secure(8)",
+      "por_que": "Class 9. Read in full. Says what the index signature protects, what it does not, and where keys go in Debian 13. Link only."
+    },
+    "sqv-man": {
+      "titulo": "sqv(1)",
+      "por_que": "Class 9. Read: the description and the options. It is the program apt uses to verify signatures in Debian 13. Link only."
+    },
+    "openpgp-rfc": {
+      "titulo": "OpenPGP, RFC 9580",
+      "por_que": "Class 9. Read: §7. Defines which part of a signed text is covered, and that spaces at the end of a line do not count. Link only."
+    },
+    "dsa-xz": {
+      "titulo": "DSA-5649-1: xz-utils security update",
+      "por_que": "Class 9. Read in full. The malicious code came in the original project's own files and reached Debian's testing branches. Shows what a signature does not check. Link only."
+    },
+    "deb-version-man": {
+      "titulo": "deb-version(7)",
+      "por_que": "Class 9. Read in full. Explains the three parts of a version number and how they sort, including the tilde and the epoch. Link only."
+    },
+    "proc-exe-man": {
+      "titulo": "proc_pid_exe(5)",
+      "por_que": "Class 9. Read in full, together with the part of proc_pid_maps(5) on deleted files. Explains when “(deleted)” appears and which permission you need to look. Link only."
+    },
     "nist-discos": {
       "titulo": "Guide to Storage Encryption Technologies for End User Devices, SP 800-111",
       "por_que": "Class 10. Read: §3.2. Explains what encrypting the whole disk protects against and why it stops protecting once the machine has booted. It supports a single sentence in the class: encrypting the disk does not protect the secret while the service is running. It is from 2007: useful for the idea, not for the products."
