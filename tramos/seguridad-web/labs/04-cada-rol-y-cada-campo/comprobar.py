@@ -318,8 +318,8 @@ def revisar_pruebas():
     if not normal.wasSuccessful():
         for prueba, _ in (normal.failures + normal.errors)[:6]:
             print(f"REVISAR  con tu taller.py no pasa {prueba}")
+            fallas.append(str(prueba))
         print("         Cuando pasen todas, reviso qué detectan.")
-        fallas.append("pruebas")
         return
     avisan("si una ruta contesta al revés", [
         (f"{nombre} con «{quien}»", celda_de_ruta(nombre, quien)) for nombre in RUTAS for quien in QUIENES])

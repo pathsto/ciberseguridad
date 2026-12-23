@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un centro de salud, la función de permisos busca la regla por dirección. La regla de `/turnos` dice: recepción y pacientes. Con `GET`, esa dirección muestra los turnos de quien pregunta. Con `POST`, bloquea un día entero de la agenda, algo que solo hace recepción. ¿Qué pasa si una paciente manda el `POST`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza, porque la regla se pensó para ver los turnos",
+        "Pasa, porque la regla vale para la dirección y no mira el método",
+        "Pasa solo si la página le muestra el botón para bloquear"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasa. La regla contesta lo que se le pregunta, y nadie le pregunta por el método. Lo que alguien pensó al escribirla no está en la tabla. El botón no interviene: el pedido llega igual. Son dos funciones distintas con la misma dirección, y necesitan dos reglas, por ejemplo una por método y dirección o una por función. Al armar la matriz, `GET` y `POST` van en filas separadas."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un equipo prueba solo las celdas «no» de su matriz. Un lunes todas salen bien, y nadie puede usar la aplicación: un cambio rompió la lectura de la sesión y todos los pedidos contestan `401`. ¿Qué prueba habría avisado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las celdas «sí»: cada rol haciendo lo que tiene que poder",
+        "Más celdas «no», con cuentas y direcciones que faltaban",
+        "Las mismas celdas «no», pero aceptando `403` y no `401`"
+      ],
+      "correcta": 0,
+      "explicacion": "Las celdas «sí». Una aplicación que rechaza todo cumple todas las negativas, por más que se agreguen. La tercera opción habría fallado ese lunes, y también falla los demás días con quien no entró, que tiene que recibir `401`. Además no dice qué se rompió. Las celdas «sí» son las que muestran que la aplicación sirve para trabajar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un estudio contable suma un agente que contesta preguntas de sus clientes. El agente consulta la aplicación con una cuenta propia, de rol `contador`, que ve todo. Un cliente le pregunta cuánto facturó otro, y el agente lo cuenta. ¿Qué cambio va a la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribirle en las instrucciones que no hable de otros clientes",
+        "Pasarlo a un rol `agente` que pueda leer facturas y no pueda cambiarlas",
+        "Que cada consulta se decida con el permiso del cliente que pregunta"
+      ],
+      "correcta": 2,
+      "explicacion": "Decidir con el permiso de quien pregunta. La aplicación hizo su trabajo: un contador puede ver esa factura. El problema es que la pregunta la hizo un cliente y se contestó con el permiso de otra cuenta. Las instrucciones son un pedido al agente, no una comprobación, y puede no cumplirlas. Un rol que solo lee evita cambios, que está bien, y sigue leyendo las facturas de todos. La pregunta sobre el dato es la misma que con una página: de quién es, y quién la pide."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En PostgreSQL, un vivero creó los roles `ventas` y `deposito`, y solo `ventas` tiene permiso para cambiar precios. La aplicación web se conecta siempre con el rol `web`, que puede cambiar todas las tablas. Alguien de depósito entra a la aplicación y encuentra una ruta sin protección que cambia precios. ¿Lo frena la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el rol `deposito` no tiene permiso para cambiar precios",
+        "No: a la base le llega un cambio pedido por `web`, que puede",
+        "Sí, salvo que esa persona conozca la contraseña de `ventas`"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo frena. La base decide con el rol de la conexión, y la conexión es de `web`. No sabe qué persona hizo clic. Los roles `ventas` y `deposito` valen para quien se conecta con ellos, y acá nadie lo hace. Por eso la aplicación tiene que decidir por persona. Darle a `web` solo lo que necesita sigue siendo útil, porque limita el daño, pero no distingue a una persona de otra."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela tiene tres roles: familia, docente y dirección. La ruta `/alumnos/7` contesta todos los datos de un alumno: `nombre`, `telefono`, `nota_interna` y `beca`. Las reglas dicen: la familia ve nombre y teléfono de sus hijos, y cambia el teléfono; cada docente ve a sus alumnos, menos la beca, y escribe la nota interna; dirección ve todo de todos y decide la beca. El nombre no se cambia desde la aplicación. La página de la familia muestra solo nombre y teléfono, y quien la hizo dice que con eso alcanza. Contestale. Después escribí la matriz por campo, separando ver de cambiar, y describí cuatro pruebas: una que tenga que pasar, una sobre un campo, una sobre un dato ajeno y una sobre algo que todavía no existe. ¿Qué no probarían esas cuatro?",
+      "respuesta_modelo": "No alcanza: la respuesta trae los cuatro campos, y la página elige cuáles dibujar. Quien mira la respuesta ve la nota interna y la beca. El servidor tiene que armar la respuesta con los campos que ese rol puede ver. Ver: `nombre` y `telefono`, los tres roles; `nota_interna`, docente y dirección, porque dirección ve todo; `beca`, solo dirección. Cambiar: `nombre`, nadie; `telefono`, familia; `nota_interna`, docente; `beca`, dirección. Lo que ninguna regla da, como que dirección cambie el teléfono, queda en «no» y se pregunta. Tiene que pasar: una familia cambia el teléfono de su hijo y la base muestra el nuevo. Campo: esa familia pide `/alumnos/7`, y en la respuesta no aparecen ni la nota ni la beca. Dato ajeno: la misma familia pide otro alumno que existe, y no recibe nada de él. Lo que no existe: se agrega una columna, por ejemplo `informe_medico`, y ningún rol la ve ni la cambia hasta que alguien la anote. No prueban las demás celdas, ni que un docente deje de ver a un alumno que cambió de curso, ni otras rutas que muestren los mismos datos, como una lista o una exportación.",
+      "explicacion": "Lo nuevo es que el permiso por campo también vale para leer. Es fácil pasarlo por alto, porque la página de la familia se ve bien: hay que mirar la respuesta y no la pantalla. Las celdas que más se discuten son las que ninguna frase nombra. Que dirección vea todo no dice que pueda cambiarlo; escribir «no» y preguntar es distinto de suponer. En la prueba del dato ajeno, el otro alumno tiene que existir: si no, el rechazo no dice nada del permiso. Para lo que no existe también sirve una ruta sin regla."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una aplicación niega toda ruta sin regla. El registro del jueves muestra que `/cierre`, una ruta agregada ese día, contestó `403` a las cuentas de los tres roles, también a las de gerencia. ¿Qué se puede afirmar con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien quiso entrar sin permiso a una función delicada",
+        "Que la ruta tiene un error en su función y hay que corregirla",
+        "Que se negó a esas cuentas; falta ver si tiene regla y qué dice"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que se negó. Lo más probable es que se hayan olvidado de escribir la regla, y mirar la tabla lo contesta en un minuto. Pero también puede haber una regla, por ejemplo para un rol que todavía no tiene cuentas. La primera opción toma un `403` como prueba de mala intención: también lo recibe quien prueba una función nueva que le dijeron que ya estaba. La segunda culpa a una función que, si la comprobación corta antes, ni siquiera se ejecutó."
+    }
+  ]
+}

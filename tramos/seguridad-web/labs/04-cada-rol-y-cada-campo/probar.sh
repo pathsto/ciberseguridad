@@ -134,8 +134,10 @@ REGLAS = {
         return
     rol = cuenta_actual()["rol"]
     if regla is None or rol not in regla:
-        abort(403)' \
-'def exigir_rol(rol):
+        abort(403)'
+pruebas 14
+echo '-- sin exigir_rol, no cambia nada'
+cambiar taller.py 'def exigir_rol(rol):
     if cuenta_actual()["rol"] != rol:
         abort(403)
 
@@ -170,6 +172,31 @@ def cambios_permitidos(tabla):
 'guardar("cuentas", cuenta_actual()["numero"], request.form.to_dict())' 'guardar("cuentas", cuenta_actual()["numero"], cambios_permitidos("cuentas"))'
 pruebas 0
 "$PYTHON" explorar.py
+
+cp taller.py arreglado.py
+echo '-- con el costo entre los campos del cliente'
+cambiar taller.py '"cliente": {"titulo", "detalle"},' '"cliente": {"titulo", "detalle", "costo"},'
+pruebas 1
+cp arreglado.py taller.py
+
+echo '== Error plantado: las tres notas equivocadas'
+cambiar taller.py '"cliente": {"titulo", "detalle"},' '"cliente": {"titulo", "detalle", "tecnico_id"},'
+pruebas 1
+grep -qF "(campo='tecnico_id', rol='cliente')" "$tmp/pruebas" || falla 'nota 3'
+cp arreglado.py taller.py
+cambiar taller.py '    "costos": {"coordinacion"},' '    "costos": {"coordinacion", "tecnico"},'
+pruebas 1
+grep -qF "(ruta='costos', quien='tecnico')" "$tmp/pruebas" || falla 'nota 5, con la matriz aparte'
+cp matriz.py aparte.py
+cat >> matriz.py <<'PY'
+
+from taller import PUBLICA, REGLAS
+RUTAS = {ruta: (regla == PUBLICA, *(regla == PUBLICA or rol in regla for rol in ("cliente", "tecnico", "coordinacion")))
+         for ruta, regla in REGLAS.items()}
+PY
+pruebas 0
+cp aparte.py matriz.py
+cp arreglado.py taller.py
 
 echo '== Parte 5: la ruta sin regla y el rol retirado'
 cambiar pruebas.py '    # Parte 5: test_una_ruta_sin_regla_queda_cerrada y test_un_rol_retirado_ya_no_pasa.

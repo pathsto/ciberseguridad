@@ -54,6 +54,7 @@
     {
       "numero": 4,
       "titulo": "Qué puede hacer cada rol, y en qué campos",
+      "carpeta": "04-cada-rol-y-cada-campo",
       "practica": "Qué se aprende: negar por defecto y decir en un solo lugar qué puede hacer cada rol, también campo por campo. Leer «Deny by Default» y «Validate the Permissions on Every Request» en la guía de autorización de OWASP, y «Solutions» en la de asignación masiva, en inglés. Escribir la matriz de roles y rutas como datos, antes de mirar el código, y recorrerla con subTest: una fila por combinación, con las que tienen que pasar y las que tienen que fallar. La copia de la clase esconde el botón de asignar pero no protege su ruta, y guarda cualquier campo que llegue, así que un cliente puede cambiarse el rol o el costo. Arreglar las dos causas: una comprobación común que rechaza toda ruta sin regla y una lista de campos editables por rol. Agregar una ruta nueva sin regla y comprobar que queda cerrada. Quitarle el rol a una cuenta con la sesión abierta y ver que el pedido siguiente ya no pasa. Resultado: la matriz completa probada, con la prueba de la ruta sin regla. Se apoya en la clase 3; si se hace sola, recuerda la diferencia entre permiso sobre una función y sobre un dato. Si en Desarrollo de software y web ya escribiste y probaste una tabla de permisos, usala de modelo y empezá por los campos."
     },
     {
