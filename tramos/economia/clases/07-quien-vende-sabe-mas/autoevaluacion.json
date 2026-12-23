@@ -1,0 +1,61 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una sala de ensayo no distingue entre dos servicios de copias y ofrece 800 por cualquiera. Uno gasta 900 y para la sala vale 1200. El otro gasta 500 y vale 650. Aparece un examen que cuesta 150, lo paga el servicio y muestra cuánto vale su trabajo. A quien lo muestra, la sala le paga hasta ese valor; a quien no, le sigue ofreciendo 800. Si cobra ese máximo, ¿a cuál le conviene pagarlo?",
+      "opciones": [
+        "A los dos",
+        "Solo al que gasta 900",
+        "Solo al que gasta 500"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo al que gasta 900. Sin examen se retira y le quedan 0. Con examen cobra hasta 1200, menos 150 y menos 900: le quedan hasta 150. Al que gasta 500, sin examen le quedan 300; con examen, 650 menos 150 menos 500 da 0. El examen cuesta lo mismo para los dos y aun así los separa, porque a uno le conviene que se vea lo que vale y al otro no."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un archivo fotográfico evalúa un programa de copias. Tiene una cuenta de prueba por diez días, con todas las funciones. También leyó la página de un laboratorio que no depende del proveedor: recuperó 500 copias guardadas dos años antes con este programa, y las 500 estaban enteras. No tiene nada más. El proveedor dice: (a) «El programa avisa cuando una copia falla»; (b) «Copias guardadas dos años con nuestro programa se recuperaron enteras»; (c) «En cinco años nunca perdimos el archivo de un cliente». ¿Dónde va cada una y por qué?",
+      "respuesta_modelo": "(a) La compruebo yo: hago fallar una copia de una carpeta inventada y miro si avisa. (b) La muestra un tercero: lo publicó el laboratorio que las recuperó. (c) Solo es su palabra: ni la cuenta de prueba ni el laboratorio hablan de los otros clientes.",
+      "explicacion": "Se elige el primer lugar que corresponda. En (b), la cuenta de prueba te deja recuperar una copia de hoy, no una de hace dos años: por eso no va en el primero. (c) puede ser cierta. Que hoy no haya cómo comprobarla no la vuelve falsa."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cooperativa vende soporte técnico sin límite, al mismo precio para todos los comercios. Cada comercio sabe si sus equipos fallan mucho; la cooperativa no lo puede averiguar. Como atiende más fallas de las que esperaba, sube el precio para todos. ¿Qué comercios es más probable que se vayan primero?",
+      "opciones": [
+        "Los que tienen equipos que casi no fallan",
+        "Los que tienen equipos que fallan seguido",
+        "Los dos grupos por igual, porque pagan lo mismo"
+      ],
+      "correcta": 0,
+      "explicacion": "Los que casi no la usan: para ellos el soporte vale poco, y el precio nuevo puede superar eso. Quedan los que llaman seguido, y el gasto promedio de la cooperativa sube otra vez. Es el mismo problema con los lugares cambiados: acá quien sabe más es quien compra. Todos pagan lo mismo, pero no reciben lo mismo."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un refugio de animales está por firmar por un año. Comprobar la frase más importante del proveedor lleva 12 horas del equipo. Esas horas solo sirven esta semana, y si no, se usarían en un arreglo que ahorra 40 horas en el año. Por compras anteriores, el refugio estima que una frase así resulta falsa 1 de cada 4 veces. Si es falsa y firman, deshacer todo lleva 300 horas. La comprobación siempre la descubre: en ese caso el refugio no firma y sigue como hasta ahora, sin perder las 300 horas. Entre firmar sin comprobar y comprobar antes, ¿qué conviene? Mostrá la cuenta y decí qué dato la daría vuelta.",
+      "respuesta_modelo": "Comprobar antes. Sin comprobar se pierden, en promedio, 300 dividido 4: 75 horas. Comprobar cuesta lo que se deja, 40 horas. Se ganan 35 en promedio. No convendría si la frase resultara falsa menos de 40 de cada 300 veces, un 13 %, o si el arreglo ahorrara más de 75 horas.",
+      "explicacion": "Hay dos cuentas mezcladas. El costo de comprobar no son las 12 horas: es lo que habrían dado, 40. Lo que se evita es un promedio, 75, porque 3 de cada 4 veces no pasa nada. Si usaste 300 en lugar de 75, contaste como segura una pérdida que ocurre 1 de cada 4. También vale nombrar otro dato, como que deshacer llevara menos de 160 horas."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En marzo, un equipo con experiencia probó la seguridad de la red de una editorial y no encontró problemas graves. En septiembre, alguien pregunta: «¿Cómo estamos?». ¿Qué se puede contestar con ese informe?",
+      "opciones": [
+        "Que la red no tiene problemas graves, porque la probó gente capaz",
+        "Que el informe no sirve, porque una prueba no puede verlo todo",
+        "Que en marzo no se vieron problemas graves en lo que se probó"
+      ],
+      "correcta": 2,
+      "explicacion": "Que en lo probado, en marzo, no se encontraron. La capacidad del equipo hace más creíble el resultado, pero no estira la fecha: en seis meses se conocen fallas nuevas y la red cambia. Tampoco hay que tirarlo: dice algo concreto sobre un día y un alcance."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un proveedor le dice a un coro: «Cuando dejes el servicio, vamos a borrar todos tus datos». El borrador del contrato no habla de eso. ¿Es algo que oculta hoy o algo que podría no hacer después? Escribí qué pedirías y qué resultado te haría descartarlo.",
+      "respuesta_modelo": "Es algo que podría no hacer después. Pediría que el contrato diga que borra todo en 30 días, también las copias, que me mande una constancia con la fecha y que pague una suma fija si no la manda. Además, antes de firmar, que me muestre la constancia de un cliente que se fue, sin su nombre. Lo descarto si no acepta escribir el plazo.",
+      "explicacion": "Habla de una conducta futura, así que hacen falta un compromiso, una forma de verlo y una consecuencia. Acá la consecuencia no puede ser «me voy», porque ya te fuiste. La constancia la escribe el proveedor: es su palabra con fecha y firma. Le cuesta más mentir, pero no podés ver el borrado, y vale decirlo. También ayuda no cargar datos que no hacen falta."
+    }
+  ]
+}

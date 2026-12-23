@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa abre una conexión con un servidor y pide dos páginas seguidas. La primera respuesta es un 200 y trae `Content-Language: es`. La segunda es un 404 y no trae esa cabecera. ¿Qué sabe el programa sobre el idioma de la segunda página?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está en español: las dos vinieron por la misma conexión",
+        "Que está en español: es el mismo servidor, y ya lo dijo",
+        "Nada: cada respuesta trae sus propias cabeceras"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Una cabecera describe la respuesta que la trae. La conexión lleva una respuesta detrás de otra, y ninguna hereda lo que decía la anterior. Que sea el mismo servidor tampoco alcanza: puede armar las páginas de error en otro lado. Hoy importa porque los límites que vas a ponerle al navegador también viajan en cabeceras: si una respuesta no las trae, no los tiene."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un sitio arma cada código de invitación con la fecha y la hora de creación, hasta el segundo, y el número de orden: `20270310-184502-000000417`. Quien lo escribió dice que con 25 caracteres nadie lo adivina. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se puede acertar: quien sabe cómo se arma prueba pocas combinaciones",
+        "Que tiene razón: con 25 caracteres hay demasiadas combinaciones para probar",
+        "Que alcanza con pasarlo por SHA-256, así deja de parecerse a una fecha"
+      ],
+      "correcta": 0,
+      "explicacion": "Se puede acertar. Lo que importa no es el largo, sino cuántos valores son posibles para quien conoce la receta: unos segundos de margen y un número que va subiendo. SHA-256 lo disfraza y no agrega nada: quien prueba calcula el mismo hash. Un valor que no se tiene que adivinar sale de un generador al azar para usos de seguridad, como el módulo `secrets` de Python. Hoy vas a necesitar uno por cada página."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Por un error, un sistema de recetas deja bajar las de cualquier paciente. Mientras buscan el error, el equipo limita las descargas a cinco por hora y pone un aviso cuando alguien llega al tope. ¿Qué describe mejor lo que hicieron?",
+      "tipo": "opcion",
+      "opciones": [
+        "Arreglaron la falla: nadie puede bajar la lista completa",
+        "Achicaron el daño y pueden enterarse; la falla sigue",
+        "No sirve de nada hasta que encuentren el error"
+      ],
+      "correcta": 1,
+      "explicacion": "Achicaron el daño. Cada persona todavía puede bajar cinco recetas ajenas por hora, así que la causa está intacta. Tampoco es inútil: cinco son menos que todas, y el aviso puede mostrar que alguien lo está usando. Las dos capas contestan preguntas distintas, qué tan grave puede ser y por qué pasa. Las cabeceras de hoy son de las que achican el daño: conviene decirlo así y no llamarlas arreglo."
+    }
+  ]
+}

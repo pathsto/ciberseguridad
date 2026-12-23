@@ -1,5 +1,5 @@
 ---
-original: a6a6b876e2a2
+original: a777d49472ad
 ---
 # The cookie that can be read and cannot be cut off
 
