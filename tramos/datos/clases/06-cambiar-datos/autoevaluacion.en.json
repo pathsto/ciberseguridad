@@ -1,0 +1,55 @@
+{
+  "original": "215c8375cabe",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In the `cuentas` (accounts) table there are 7 contractor accounts. `SELECT * FROM cuentas WHERE tipo = 'contratista' AND responsable = 'Ana';` shows 2. With `responsable <> 'Ana'` instead of `responsable = 'Ana'` it shows 4. You’re going to delete with the second condition. What do you have to sort out first?",
+      "opciones": [
+        "Nothing: 4 are the ones that aren’t Ana’s, and that’s what will be deleted",
+        "One is missing: it may have no owner recorded, and it won’t be deleted",
+        "One is missing: the `DELETE` will delete it anyway, even though it wasn’t shown"
+      ],
+      "explicacion": "One is missing: 2 plus 4 is 6, and there are 7. An account with `responsable` (owner) set to NULL meets neither of the two conditions, because it isn’t known whether it’s Ana’s. `DELETE` deletes only where the condition is true, so it would stay. It may be precisely the one that matters most: an account nobody answers for. The first option doesn’t add up. The third assumes that `DELETE` uses a different rule from `SELECT`; with the same condition, they are the same rows."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A workshop saves every `RETURNING *` output and nothing else: there are no copies. Today it ran two wrong statements, a `DELETE` of three customers and an `UPDATE` that changed the phone number of another three. What can it rebuild from those outputs?",
+      "opciones": [
+        "The three deleted customers, but not the earlier phone numbers",
+        "The three earlier phone numbers, but not the deleted customers",
+        "Both things: the complete rows are in both outputs"
+      ],
+      "explicacion": "The deleted customers. In a `DELETE`, `RETURNING` gives the values from before, and with `*` all the columns are there: they can be entered again. In an `UPDATE` it gives the ones from after, and those are the wrong phone numbers. The third option is right that the rows are complete, but complete doesn’t mean they are the ones from before. For the `UPDATE` a copy was needed, or saving the output of the earlier `SELECT`."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At 10:00, your `SELECT` on a clinic’s appointments database shows 6 rows. At 10:20 you run an `UPDATE` with that same `WHERE`, copied, and `RETURNING` gives back 7. Other people use that database. What do you do?",
+      "opciones": [
+        "I take it as right: `RETURNING` is the newest data, and it counts for more than the `SELECT`",
+        "I run the `UPDATE` again until the two numbers match",
+        "I look for the seventh one and check whether the request includes it too"
+      ],
+      "explicacion": "You look for the seventh. With the same condition, what changed is the table: in twenty minutes someone entered an appointment or modified one. It may be fine that it was touched or it may not, and the request is what tells you. The first option is right that `RETURNING` tells what really happened, but it doesn’t say whether it had to happen. The second finds out nothing and writes again. Next time, the `SELECT` goes right before the change. That reduces the risk and doesn’t remove it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. The connection dropped while you were running a change and you don’t know whether it went through. Nobody else uses the database. Which of these can be run again without looking first, leaving the table as if it had run only once?",
+      "opciones": [
+        "`INSERT INTO pagos (socio, monto) VALUES (14, 500);`",
+        "`UPDATE reclamos SET estado = 'cerrado' WHERE id = 14;`",
+        "`UPDATE socios SET deuda = deuda - 500 WHERE id = 14;`"
+      ],
+      "explicacion": "The one for the complaint (`reclamos`): it writes a fixed value, so once or twice comes to the same thing. It’s the question from class 14 of Computer architecture and operating systems: does the second run reach the same state? The `INSERT` may leave two payments. The one for the debt (`deuda`) starts from the value it finds and may subtract twice. In all three, `RETURNING` would show a single row: that number doesn’t warn that it had already run. For the other two, you look at the table first."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A print shop’s `pedidos` (orders) table has six rows: 1 and 2 are `pendiente` (pending); 3, 4 and 5 are `revisado` (reviewed); 6 is `cerrado` (closed). The request: “Whatever is reviewed becomes closed, and whatever is pending becomes reviewed”. Someone suggests running, in this order: **A)** `UPDATE pedidos SET estado = 'revisado' WHERE estado = 'pendiente' RETURNING *;` and **B)** `UPDATE pedidos SET estado = 'cerrado' WHERE estado = 'revisado' RETURNING *;`. Say how many rows each one gives back and how the table ends up. Then: what you would change, how many rows each one would give back in that case, how many would end up different from the copy and which observation would make you doubt your answer.",
+      "respuesta_modelo": "In that order, A gives back 2 rows, 1 and 2. B gives back 5: 1, 2, 3, 4 and 5, because the first two had already become `revisado`. All six end up as `cerrado`, and the request wanted 1 and 2 as `revisado`. I correct it by running B first and then A. B gives back 3: rows 3, 4 and 5; A gives back 2: rows 1 and 2. The result: 1 and 2 as `revisado`, and 3 to 6 as `cerrado`. 5 end up different from the copy; 6 didn’t change. Before each one I run its `SELECT`, right before and not both at the start. I would doubt it if B, run first, gave back something other than 3, or if 6 appeared in the comparison or any of the other five were missing.",
+      "explicacion": "The most likely mistake is to answer that B gives back 3 in any order, because at the start there were three reviewed. The first change modifies the rows the second one finds. A `SELECT` for B run at the start gives 3, and one run right before gives 5: the second is the one that warns you. Notice that with the wrong order the comparison with the copy also shows five different rows. The quantity doesn’t tell them apart; the values of 1 and 2 do."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An AI agent with permission to write to a database is told: “deactivate the expired credentials”. It answers: “Done. There were 12 expired ones and I deactivated 12”. What do you ask it for so that you can review that work?",
+      "opciones": [
+        "To confirm it: to say whether it’s sure that the 12 were the expired ones",
+        "To run the same change again and show whether it gives 12 once more",
+        "The statements it ran, the `id`s it touched and the copy from before"
+      ],
+      "explicacion": "The statements, the `id`s and the copy. With that, you do the reviewing: whether the condition said “expired”, which rows it touched and what they were like before. The confirmation is one more sentence from whoever already said it was right. Running it again doesn’t show what happened the first time: if the condition looks only at the date, it will give 12 again, whether they were chosen well or badly, and if it also looks at the active ones, it will give 0. The same goes for a person: 12 and 12 are quantities, and the rows are still to be seen."
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "original": "e065cb383c96",
+  "titulo": "Changing data and knowing what changed",
+  "objetivos": [
+    "Write a SELECT that shows the rows an UPDATE or a DELETE is going to touch, and build the change with the same condition.",
+    "Compare the rows you foresaw, the ones RETURNING gave back and the ones that ended up different from a copy, and explain each difference.",
+    "Predict what an UPDATE or a DELETE without WHERE does, and say which check stops it before and which ones warn afterwards.",
+    "Detect a wrong change even when the quantities match, and correct it from the copy."
+  ],
+  "saber_antes": [
+    "Decide whether a condition with “and”, “or” and “not” is met, and what parentheses change, as in class 1 of Logic and discrete mathematics.",
+    "Open a terminal, move to a folder and run a command, as in the Computer architecture and operating systems stage.",
+    "You don’t need to have changed data in a database before: what a row, `SELECT`, `WHERE` and NULL are is recalled in the first reading."
+  ],
+  "entender": [
+    "Why the rows that were touched and the ones that ended up different may not be the same, and which check answers each question.",
+    "Why two numbers that match don’t prove that what was changed is what was asked for."
+  ],
+  "construir": {
+    "que": "A copy of a fictional puppet company’s database with five requests carried out, the counts for each one, and a verdict, with its correction, on three changes someone else made.",
+    "comprobar": "Before each change, note down which rows you expect to touch, with their `id`. Compare that list with what RETURNING gives back and with the original database. If the numbers match and the `id`s don’t, there’s a mistake that the count alone doesn’t show. A touched row that doesn’t appear in the comparison isn’t always a fault: check whether it already had that value."
+  },
+  "bibliografia": {
+    "sqlite-update": {
+      "para_que": "In English. The first paragraph of §2: which rows an UPDATE touches with WHERE and without it. You read it in part 1 of the practice."
+    },
+    "sqlite-delete": {
+      "para_que": "In English. The text of §1: which rows it deletes, and what happens when the condition gives NULL. You read it in part 1."
+    },
+    "sqlite-returning": {
+      "para_que": "In English. §§2 and 3: whether it shows the values from before or after, in what order and which changes it doesn’t report. You read it in part 1."
+    },
+    "sqlite-insert": {
+      "para_que": "In English. The first form, with VALUES: what it stores in the columns that aren’t named."
+    },
+    "sqlite-attach": {
+      "para_que": "In English. How to open two databases at once and name the table in each, to compare with the copy."
+    },
+    "sqlite-select": {
+      "para_que": "In English. “Compound Select Statements”: what EXCEPT gives back and how it treats NULLs."
+    },
+    "sqlite-expresiones": {
+      "para_que": "In English. The operator table in §2: AND is resolved before OR. It’s useful for request 4."
+    },
+    "swc-cambios": {
+      "para_que": "In English. INSERT, UPDATE and DELETE with another example, and what happens if you delete a row that another table names."
+    },
+    "sqlite-transacciones": {
+      "para_que": "In English. For after the class, §2: how a transaction is opened and how a change is undone before confirming it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It gave no error” (8 min)",
+      "texto": "Fictional case. A neighborhood library keeps its 900 books in a table. The request: “The poetry ones on shelf 4 go to shelf 9”. The person who enters the data writes the statement, runs it and reports: “Done, it gave no error”. What do you know from that and what don’t you? What could have ended up wrong? What would you have looked at or saved before changing anything, and what would you look at afterwards? Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Look first, change later (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which rows they are (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three questions and three answers (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "They match, so what? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What’s missing when WHERE is missing (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Before or after (6 min)"
+    },
+    "practica": {
+      "titulo": "Five requests on a copy (120 min)"
+    },
+    "error": {
+      "titulo": "The notes on the props (20 min)",
+      "pista": "For each note, ask yourself what moment the data it uses is from: before the change, after it, or a query made later. And if there’s a condition, what it answers for a row where the value isn’t known."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}
