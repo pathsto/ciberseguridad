@@ -1,0 +1,55 @@
+{
+  "original": "fa41b1d3aec4",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A lighthouse museum has `planillas.txt` with this list: 1) `Guias:(R)`; 2) `(I)(DENY)(RD)` for `Pasantes`. Vera is in both groups and asks to read. What happens?",
+      "opciones": [
+        "Denied by 2: a denial always wins",
+        "Allowed by 1: the walk ends there",
+        "Denied by none: the two entries cancel out"
+      ],
+      "explicacion": "Allowed by 1. After that entry nothing is missing and entry 2 isn’t looked at. The first option would be true if the denial were set on the file, because the tools would put it first. This one comes from the folder and ended up after the permission set on the file. If they didn’t want interns to read, entry 1 has to be reviewed."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Raúl can read `mareas.txt` with a viewer, and an editor answers “Access is denied” on the same file, a second later. The list only gives Raúl `R`. Which explanation best fits what is seen?",
+      "opciones": [
+        "The editor also asks to change the file when opening it",
+        "Raúl’s token lost the group between one test and the other",
+        "The list has a denial for the editor"
+      ],
+      "explicacion": "The editor asks for more. The file, the list and the account are the same: what changed is the request, and `R` doesn’t complete one that includes writing. Programs that are already open don’t lose groups for no reason, and besides, both were opened with the same token. Entries name accounts and groups, not programs. It still has to be checked: see whether the editor has a read-only mode and try that."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In Linux, `ruta.txt` is `-r--rw----`, owned by `marta` and of the `equipo` group, where Marta is too. They want to move it to Windows keeping the result: Marta reads it and doesn’t change it; the rest of the team does. Which list works?",
+      "opciones": [
+        "1) allows `R` to `marta`; 2) allows `M` to `Equipo`",
+        "1) allows `M` to `Equipo`; 2) denies `WD,AD` to `marta`",
+        "1) denies `WD,AD` to `marta`; 2) allows `M` to `Equipo`"
+      ],
+      "explicacion": "The third: the denial goes first and cuts the request to change. Reading carries on, because entry 1 doesn’t deny `RD` and entry 2 gives it. The first copies the Linux lines, but not its rule: in Linux only the owner’s class applies to Marta, and in Windows the permission of `Equipo` is added to Marta’s own. The second has the right entries in the wrong order: entry 1 already grants everything. (As owner, Marta can change the permissions in both systems.)"
+    },
+    "final-4": {
+      "enunciado": "Fictional case. The list of `tarifario.txt` has a single entry: `BUILTIN\\Administrators:(F)`. So that Iris can edit it, their account is added to `Administrators`. The machine uses UAC in its classic mode. Iris signs in again and opens the editor with a double click. What happens, and what do you think of the fix?",
+      "opciones": [
+        "Iris edits it, and the fix is reasonable: it’s the group that appears in the list",
+        "Iris can’t edit it until the editor is elevated, and also got power over the whole machine",
+        "Iris can’t edit it even by elevating the editor, because an entry with their name is missing"
+      ],
+      "explicacion": "Not like that. With a double click, the editor runs with the standard token, where `Administrators` only serves for denying. Elevated, yes. But the fix is bad even if it works: for one file, Iris can change the whole machine. An entry for Iris, or for a group, on `tarifario.txt` is enough. The first option reads the list and forgets the token. The third forgets that a group also counts."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A photography lab uses an agent that classifies negatives: it reads the folder `entrada`, and adds lines to `indice.txt`. It runs with the account of Irene, who is in `Administrators`, and because it sometimes failed it was left always elevated. Say which account and which entries you’d give it, which two tests you’d do and what they’d leave untested.",
+      "respuesta_modelo": "An account of its own, `agente`, outside `Administrators`. On `entrada`, a read permission for that account that the files inherit. On `indice.txt`, read and write. Nothing anywhere else. A test that has to work: the agent classifies a negative and adds the line. One that has to fail: with its account, change a file in `entrada`. They don’t prove that it classifies well, or that it can’t touch other folders that already give permission to `Users` or `Everyone`.",
+      "explicacion": "The case combines two excesses: it uses a person’s account and also the elevated token. Taking away the elevation and leaving it Irene’s account improves something, but the agent could change everything Irene can. With `WD` and `AD` on `indice.txt` it can also erase old lines. If that’s a worry, you can try with just `AD`, as long as the program knows how to append without asking for more. It’s the least privilege of Introduction to security, written as a list. Check that your answer has a test that fails: it’s the one that shows you shrank something."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. The computer of a neighbourhood radio station breaks and the disk is moved to another one, where the account `eva` and the group `Radio` are created again. The list of `grilla.txt` has three entries that allow reading: to `eva`, to `Radio` and to `BUILTIN\\Administrators`. On the new machine, which one still reaches someone?",
+      "opciones": [
+        "The one for `eva`, because the name is the same",
+        "The one for `Radio`, if the same people are added again",
+        "The one for `BUILTIN\\Administrators`"
+      ],
+      "explicacion": "The one for `BUILTIN\\Administrators`: its SID, `S-1-5-32-544`, is the same on every Windows machine. `eva` and `Radio` had SIDs from the old machine; the new ones are different, even if the names match. In `icacls` those two entries will appear with the SID instead of the name. Whoever is in `Administrators` will read the file with the elevated token, and from there the new entries can be written."
+    }
+  }
+}

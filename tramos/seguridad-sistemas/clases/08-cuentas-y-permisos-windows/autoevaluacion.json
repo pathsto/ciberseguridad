@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo de faros tiene `planillas.txt` con esta lista: 1) `Guias:(R)`; 2) `(I)(DENY)(RD)` a `Pasantes`. Vera está en los dos grupos y pide leer. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Negado por la 2: una negación gana siempre",
+        "Permitido por la 1: el recorrido termina ahí",
+        "Negado por ninguna: las dos entradas se anulan"
+      ],
+      "correcta": 1,
+      "explicacion": "Permitido por la 1. Después de esa entrada no falta nada y la 2 no se mira. La primera opción sería cierta si la negación estuviera puesta en el archivo, porque las herramientas la dejarían antes. Esta viene de la carpeta y quedó después del permiso puesto en el archivo. Si no querían que quienes hacen pasantías leyeran, hay que revisar la entrada 1."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Raúl puede leer `mareas.txt` con un visor, y un editor le contesta «Acceso denegado» en el mismo archivo, un segundo después. La lista le da solo `R`. ¿Qué explicación encaja mejor con lo que se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "El editor pide también cambiar el archivo al abrirlo",
+        "El token de Raúl perdió el grupo entre una prueba y la otra",
+        "La lista tiene una negación para el editor"
+      ],
+      "correcta": 0,
+      "explicacion": "El editor pide más. El archivo, la lista y la cuenta son los mismos: lo que cambió es el pedido, y `R` no completa uno que incluye escribir. Los programas ya abiertos no pierden grupos porque sí, y además los dos se abrieron con el mismo token. Las entradas nombran cuentas y grupos, no programas. Falta comprobarlo: mirar si el editor tiene un modo de solo lectura y probar con ese."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En Linux, `ruta.txt` es `-r--rw----`, de `marta` y del grupo `equipo`, donde también está Marta. Quieren pasarlo a Windows conservando el resultado: Marta lo lee y no lo cambia; el resto del equipo, sí. ¿Qué lista sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "1) permite `R` a `marta`; 2) permite `M` a `Equipo`",
+        "1) permite `M` a `Equipo`; 2) niega `WD,AD` a `marta`",
+        "1) niega `WD,AD` a `marta`; 2) permite `M` a `Equipo`"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: la negación va antes y corta el pedido de cambiar. Leer sigue, porque la 1 no niega `RD` y la 2 lo da. La primera copia los renglones de Linux, pero no su regla: en Linux a Marta le toca solo la clase de la dueña, y en Windows el permiso de `Equipo` se junta con el suyo. La segunda tiene las entradas correctas en mal orden: la 1 ya concede todo. (Como dueña, Marta puede cambiar los permisos en los dos sistemas.)"
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. La lista de `tarifario.txt` tiene una sola entrada: `BUILTIN\\Administrators:(F)`. Para que Iris lo edite, suman su cuenta a `Administrators`. La máquina usa UAC en su modo clásico. Iris vuelve a entrar y abre el editor con doble clic. ¿Qué pasa, y qué opinás del arreglo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo edita, y el arreglo es razonable: es el grupo que figura en la lista",
+        "No lo edita hasta elevar el editor, y además recibió poder sobre toda la máquina",
+        "No lo edita ni elevando el editor, porque falta una entrada con su nombre"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo edita así. Con doble clic, el editor corre con el token común, donde `Administrators` sirve solo para negar. Elevado, sí. Pero el arreglo es malo aunque funcione: por un archivo, Iris puede cambiar toda la máquina. Alcanza con una entrada para ella, o para un grupo, en `tarifario.txt`. La primera opción lee la lista y se olvida del token. La tercera se olvida de que un grupo también cuenta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un laboratorio de fotografía usa un agente que clasifica negativos: lee la carpeta `entrada`, y agrega renglones en `indice.txt`. Corre con la cuenta de Irene, que está en `Administrators`, y como a veces fallaba lo dejaron siempre elevado. Decí qué cuenta y qué entradas le darías, qué dos pruebas harías y qué dejarían sin probar.",
+      "respuesta_modelo": "Una cuenta propia, `agente`, fuera de `Administrators`. En `entrada`, un permiso de lectura para esa cuenta que hereden los archivos. En `indice.txt`, leer y escribir. Nada en el resto. Una prueba que tiene que funcionar: el agente clasifica un negativo y agrega el renglón. Una que tiene que fallar: con su cuenta, cambiar un archivo de `entrada`. No prueban que clasifique bien, ni que no pueda tocar otras carpetas que ya le dan permiso a `Users` o a `Everyone`.",
+      "explicacion": "El caso junta dos excesos: usa la cuenta de una persona y además el token elevado. Sacarle la elevación y dejarle la cuenta de Irene mejora algo, pero el agente podría cambiar todo lo que ella puede. Con `WD` y `AD` en `indice.txt` también puede borrar renglones viejos. Si eso preocupa, se puede probar solo con `AD`, siempre que el programa sepa agregar sin pedir más. Es el privilegio mínimo de Introducción a la seguridad, escrito como una lista. Fijate que tu respuesta tenga una prueba que falle: es la que muestra que achicaste algo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Se rompe la computadora de una radio barrial y pasan el disco a otra, donde crean de nuevo la cuenta `eva` y el grupo `Radio`. La lista de `grilla.txt` tiene tres entradas que permiten leer: a `eva`, a `Radio` y a `BUILTIN\\Administrators`. En la máquina nueva, ¿cuál sigue alcanzando a alguien?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de `eva`, porque el nombre es el mismo",
+        "La de `Radio`, si se vuelve a sumar a las mismas personas",
+        "La de `BUILTIN\\Administrators`"
+      ],
+      "correcta": 2,
+      "explicacion": "La de `BUILTIN\\Administrators`: su SID, `S-1-5-32-544`, es igual en todas las máquinas con Windows. `eva` y `Radio` tenían SID de la máquina vieja; los nuevos son otros, aunque los nombres coincidan. En `icacls` esas dos entradas van a aparecer con el SID en lugar del nombre. Quien esté en `Administrators` va a leer el archivo con el token elevado, y desde ahí se pueden escribir las entradas nuevas."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "cf4e5d6c9229",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Rocío uses different, long passwords for her bank, her email and a shop. On all three sites, “Forgot your password” sends a link to that same email. Which account is most worth protecting?",
+      "opciones": [
+        "The bank’s: it’s the one with the money",
+        "The email: with it, the other passwords can be changed",
+        "All three equally: each has its own password"
+      ],
+      "explicacion": "The email. It’s the dependency they share, as in class 5 of Introduction to security: whoever gets in there can request new links for the others. The most likely mistake is the first, because it looks at which account hurts most and not at how it’s reached. Today that dependency is built on purpose: a single account opens several applications, and that’s why it matters what each one checks."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. The browser shows that the connection with `turnos.example` uses TLS and gives no warning. What does the site know about the person on the other side?",
+      "opciones": [
+        "Who they are, because the connection is encrypted",
+        "That they’re authorised: if not, there’d be a warning",
+        "Nothing yet: TLS didn’t tell it who they are"
+      ],
+      "explicacion": "Nothing yet. On the everyday web, TLS protects what travels and lets the browser check which site it’s talking to, as you saw in class 6 of Introduction to security. Not the other way round: the site doesn’t know who the person is. The most likely mistake is the first, which confuses a private channel with an identity. Knowing who signed in takes something else, and that’s what today is about."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Every Monday a program draws a chart of the bookings for a sports court. For that it uses a permission that allows reading, creating and deleting bookings. Someone copies that permission. What would have reduced most what they can do with it?",
+      "opciones": [
+        "The permission only allowing bookings to be read",
+        "The chart being drawn once a month",
+        "The program giving notice when it finishes"
+      ],
+      "explicacion": "It only allowing reading. It’s the least privilege of class 14 of Introduction to security: whoever copies the permission gets what the permission carries, not what the program did with it. Drawing the chart less often doesn’t change the permission, and a notice at the end limits no one. Today the permission will take the form of a token."
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "original": "bcbadcd1cd35",
+  "titulo": "Separating the network to limit how far a compromised host can reach",
+  "saber_antes": [
+    "Say which way traffic goes between two hosts in the same subnet and when it goes through the router, as in classes 3 and 4 of Data networks.",
+    "Read the rules of a stateful filter, where replies come back on their own, as in class 14 of Data networks.",
+    "Explain why an agent can obey someone else’s text and what least privilege is, as in classes 13 and 14 of Introduction to security.",
+    "Run a Python program from the terminal. You don’t need to write code or have an inventory ready: the lab comes with one."
+  ],
+  "entender": [
+    "Why segmentation is measured by what a compromised host reaches and not by the number of subnets.",
+    "Why the router’s rules don’t decide between two hosts in the same subnet, and why it matters who opens the connection."
+  ],
+  "construir": {
+    "que": "A plan of zones and rules for an invented network, where an agent’s host doesn’t reach the backups and the work goes on.",
+    "comprobar": "Count by hand, before and after, what can be reached from the agent’s host. Then run `check.sh plan`: the backups must not be reachable even through other hosts, and all the tasks have to keep working. A plan that cuts everything off also leaves the backups out of reach: that’s why both things are checked."
+  },
+  "objetivos": [
+    "Count what a compromised host reaches, directly and through others, from the zones and the rules.",
+    "Say which connections a router rule can stop and which ones don’t go through it.",
+    "Share out hosts into zones and allow only the necessary tasks, without cutting any off.",
+    "Choose who opens the connection in a backup and say what that costs.",
+    "Write what a count of reach shows and what remains unknown."
+  ],
+  "bibliografia": {
+    "nist-zero-trust": {
+      "para_que": "In English. §2.1, pages 6 and 7: network location alone doesn’t imply trust. It’s the reading for part 1."
+    },
+    "ncsc-movimiento-lateral": {
+      "para_que": "In English. “What is lateral movement?”, point 4, on each host’s firewall, and point 6, on splitting the network."
+    },
+    "sa-vlan": {
+      "para_que": "In English. §3.2.5: how a VLAN divides a switch into several networks."
+    },
+    "bridge-aislado": {
+      "para_que": "In English. The `isolated` option: isolating ports on a switch built with Linux."
+    },
+    "cisa-segmentacion": {
+      "para_que": "In English, one page. Compares an unseparated network with a separated one, in an industrial plant. Notice what it says about the hosts that matter most."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The three-network proposal (8 min)",
+      "texto": "Fictional case. A sound archive, a library of recordings, digitizes old tapes. On one of its computers works an AI agent that reads listeners’ messages and proposes changes to the catalog. Someone fears that a message will fool it and asks to protect the recordings and their backups. The proposal is to divide the network into three: one for the work computers, another for the servers and the backups, and another for the room where the tapes are played. Between them goes a router that lets only a few connections through; one is the agent’s with the catalog. “With three networks, the agent gets to the catalog and nothing else,” they say. Do you believe it? What else do you need to know to decide? How would you measure whether the network ended up well separated? Answer without looking anything up and explain why. Also note down what information would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Counting what can be reached (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "How far does it get? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Separating without cutting off the work (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which change works (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "The edge, and what the table doesn’t see (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What stops it (5 min)"
+    },
+    "practica": {
+      "titulo": "How far the agent’s host gets (155 min)"
+    },
+    "error": {
+      "titulo": "The note for whoever comes next (18 min)",
+      "pista": "For each statement, ask yourself two things: whether the hosts share a subnet and who opens the connection. Then do the count again with the change it proposes."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

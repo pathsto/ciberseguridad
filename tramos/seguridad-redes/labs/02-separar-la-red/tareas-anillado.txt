@@ -1,0 +1,12 @@
+# Lo que necesita la estación de anillado de aves. Caso ficticio.
+equipos agente, tableta, camara, base, mapas, copias, guarda
+desde agente
+proteger copias
+
+agente -> base 443     | leer los registros y proponer correcciones
+tableta -> base 443    | cargar cada ave anillada
+mapas -> base 5432     | dibujar los recorridos
+camara -> mapas 443    | subir una foto por hora
+guarda -> base 22      | administrar el servidor
+guarda -> copias 22    | administrar el equipo de copias
+copia base 22          | copia de seguridad de cada noche
