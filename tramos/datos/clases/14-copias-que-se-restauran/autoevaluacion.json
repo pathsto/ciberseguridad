@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una veterinaria copia cada noche `turnos.db` con `cp`. El programa queda abierto y usa SQLite en modo WAL. Restauraron una copia: abre, `integrity_check` da `ok`, pero faltan los últimos treinta turnos del día, que estaban confirmados. ¿Cuál es la explicación más probable y qué cambiarías?",
+      "opciones": [
+        "El programa no llegó a hacer `COMMIT`; hay que revisar cómo guarda los turnos",
+        "Estaban en `turnos.db-wal` y no se copiaron; hay que copiar con `VACUUM INTO`",
+        "Se perdieron al restaurar; hay que restaurar de nuevo la misma copia"
+      ],
+      "correcta": 1,
+      "explicacion": "Estaban en el archivo `-wal`. En ese modo, un cambio confirmado puede tardar en pasar al archivo principal, y `cp` copió solo ese. `VACUUM INTO` lee la base entera, con lo confirmado. El enunciado descarta la primera: los turnos tenían su `COMMIT`. La tercera repite el mismo archivo, que nunca los tuvo. Que falten filas confirmadas y todo se vea sano es la señal: no hay nada roto, hay algo que quedó afuera."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cooperativa de agua decidió que puede perder, como mucho, cuatro horas de lecturas, y estar parada, como mucho, dos. Copia a las 0 y a las 12. En el último ensayo, con datos del tamaño real, tardó 40 minutos en total. ¿Qué cambiarías primero?",
+      "opciones": [
+        "La frecuencia de las copias: en el peor caso perdería casi doce horas",
+        "La restauración: 40 minutos es mucho si las lecturas entran todo el día",
+        "Nada: en promedio se perderían seis horas y se vuelve en menos de una"
+      ],
+      "correcta": 0,
+      "explicacion": "La frecuencia. Si la base se rompe a las 11:59, la última copia es de las 0: casi doce horas, contra las cuatro que toleran. El tiempo de vuelta, 40 minutos, entra en las dos horas: apurarlo no recupera ninguna lectura. El promedio no sirve para un máximo, y además seis ya se pasa de cuatro. Son dos números distintos y se arreglan con cosas distintas."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cada noche, un script restaura la copia de PostgreSQL en un servidor de prueba recién creado, con `createdb -T template0 prueba && psql -X prueba < copia.sql && echo \"restauración correcta\"`. Todas las mañanas aparece «restauración correcta». ¿Qué muestra ese mensaje?",
+      "opciones": [
+        "Que las filas y las restricciones están, aunque puedan faltar los roles",
+        "Que `psql` llegó al final del archivo; pudo haber errores en el camino",
+        "Que no hubo errores, porque `&&` corta la línea en cuanto algo falla"
+      ],
+      "correcta": 1,
+      "explicacion": "Que llegó al final. `&&` mira el código de salida, y `psql` termina con 0 aunque hayan fallado órdenes, si no se le pide `ON_ERROR_STOP`. La primera opción describe algo que puede pasar, pero el mensaje no lo muestra: si falla un `CREATE TABLE`, también sale 0. Falta pedirle que pare y, después, comparar filas, restricciones y permisos."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Después de restaurar en una máquina nueva, la aplicación de un teatro recibe `permission denied for table funciones`. Con el rol administrador se ven todas las filas. En el registro de la restauración hay varios `role \"teatro_app\" does not exist`, y alguien creó ese rol después. ¿Qué hacés?",
+      "opciones": [
+        "Conecto la aplicación con el rol administrador, que ve todas las filas",
+        "Repito `pg_dump` en el servidor viejo: la copia salió sin los permisos",
+        "Restauro en otra base nueva, ahora que el rol existe, y pruebo con él"
+      ],
+      "correcta": 2,
+      "explicacion": "Restaurar otra vez, con el rol ya creado. Las órdenes que daban los permisos están en la copia: fallaron porque el rol no existía, y crearlo después no las repite. Por eso la segunda opción sobra. La primera hace andar la aplicación dándole poder sobre todo, y deja sin resolver los demás permisos. La prueba final se hace entrando con `teatro_app`, no con el administrador."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de circo guarda alumnos y pagos en SQLite, con el programa abierto todo el día. Cada hora, un script corre `cp circo.db /copias/circo.db`, siempre sobre el mismo archivo. `/copias` está en el mismo disco y la copia tiene permisos `-rw-r--r--`. Nunca se restauró. Quien lo armó dice: «Como mucho perdemos una hora». Sin correr nada, decí si tiene razón, qué situaciones lo desmienten, qué cambiarías y en qué orden, y cómo lo comprobarías. Cerrá con algo que tu comprobación tampoco demostraría.",
+      "respuesta_modelo": "No se puede afirmar. Una hora es lo que se perdería si la última copia existe, es coherente y es de antes del problema, y nada de eso está probado. Lo desmienten: 1) que `cp` haya copiado en medio de una transacción: un alumno sin su pago, y se abre sin quejas; 2) que se rompa el disco: se van la base y la copia juntas, y se pierde todo; 3) que alguien borre pagos a las 10:50 y se note a las 11:10: la copia de las 11 ya pisó a la buena. Aparte, cualquier cuenta de la máquina que llegue a `/copias` lee los datos de los alumnos. Cambiaría primero cómo se copia: `VACUUM INTO` a un archivo con la fecha y la hora en el nombre, que falle y avise si no puede. Después, dónde y cuántas: varias guardadas, y al menos una en otro lugar. Y los permisos, `umask 077` en el script, con cifrado si sale del equipo. Para comprobarlo restauraría una copia en una base nueva, compararía el contenido de las dos tablas, buscaría pagos sin alumno, probaría una fila mala y mediría el tiempo. Eso no demostraría que las copias de mañana sirvan ni que la de otro lugar se pueda leer el día que haga falta: hay que repetir el ensayo.",
+      "explicacion": "La frase mezcla cada cuánto se copia con cuánto se pierde. Coinciden solo si la última copia sirve. El error más común es corregir una falla sola, casi siempre el `cp`, y dejar las otras: una copia perfecta en el mismo disco, o pisada cada hora, tampoco ayuda. Otro orden de cambios también vale si dice qué riesgo ataca primero. Lo que no puede faltar es la restauración en una base nueva: sin ella, todo lo demás sigue siendo una promesa."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para revisar una copia restaurada de un archivo de fotos que siguió en uso, alguien une las dos tablas por `id`. El LEFT JOIN que empieza por la original encuentra 3 fotos sin pareja en la copia. El que empieza por la copia no encuentra ninguna sin pareja. ¿Qué podés afirmar?",
+      "opciones": [
+        "Que a la copia le faltan 3 fotos, y que falta comparar el resto columna por columna",
+        "Que las 3 son posteriores a la copia, y que las demás son iguales en las dos",
+        "Que la restauración falló, porque una copia buena no dejaría fotos sin pareja"
+      ],
+      "correcta": 0,
+      "explicacion": "Faltan 3 y no sobra ninguna: eso es todo lo que mira una unión por `id`, como en la clase 4 de este tramo. No dice si las que encontraron pareja tienen el mismo título o la misma fecha. La segunda opción agrega dos cosas que nadie comprobó: por qué faltan y que el resto coincide. La tercera olvida que la original siguió en uso: que tenga fotos nuevas es lo esperable. Para separar los casos hay que mirar cuándo se cargaron esas tres."
+    }
+  ]
+}

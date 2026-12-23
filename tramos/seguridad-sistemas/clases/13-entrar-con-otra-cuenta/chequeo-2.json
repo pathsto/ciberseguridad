@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Dos aplicaciones dejan entrar con la cuenta de un mismo servicio. Cuando alguien entra en una, el servicio le entrega a esa aplicación un mensaje firmado que dice quién es. La encargada de la primera toma el mensaje que recibió sobre Laura y se lo muestra a la segunda. La firma del servicio es auténtica. ¿Qué tiene que hacer la segunda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aceptarlo: el servicio dice que es Laura, y la firma lo prueba",
+        "Rechazarlo: se hizo para la otra aplicación",
+        "Aceptarlo si todavía no venció"
+      ],
+      "correcta": 1,
+      "explicacion": "Rechazarlo. La firma muestra que el servicio lo escribió, y nada más. Se lo escribió a la primera aplicación, cuando Laura entró ahí. Si la segunda lo aceptara, cualquier aplicación que reciba a Laura podría hacerse pasar por ella en las demás. Por eso el token lleva un destinatario, `aud`. El error más probable es el primero: confunde «es auténtico» con «es para mí». El vencimiento tampoco lo arregla: un mensaje recién hecho sigue siendo para otra."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Alguien de soporte pega un token en un programa que lo muestra por dentro. Dice el emisor correcto, el destinatario correcto y una fecha vigente. ¿Qué puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo emitió el proveedor, porque los campos coinciden",
+        "Que nadie lo cambió, porque se pudo leer sin errores",
+        "Qué dice el token, y nada sobre quién lo escribió"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué dice, y nada más. Los campos los escribe quien arma el token: cualquiera puede poner el emisor que quiera. El error más probable es el primero, porque los campos se ven perfectos. Que se lea sin errores tampoco prueba nada: el base64url no usa ninguna clave. Falta comprobar la firma con la clave pública que la aplicación ya tiene del proveedor."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un proveedor atiende a dos hospitales veterinarios y firma para los dos con la misma clave. A la aplicación del hospital Norte le llega un token con la firma en orden, `aud` con su nombre y vigente. El emisor es el del hospital Sur. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazarlo por el emisor, aunque la firma pase",
+        "Aceptarlo: la firma pasa y el destinatario es el correcto",
+        "Rechazarlo por la firma: tiene que haber salido de otra clave"
+      ],
+      "correcta": 0,
+      "explicacion": "Rechazarlo por el emisor. La firma dice qué clave se usó, y acá la clave es de los dos hospitales. Quién lo emitió lo dice `iss`, y la aplicación del Norte espera otro. El error más probable es el segundo, porque la firma parece resolver todo. La tercera opción llega al resultado correcto por un motivo falso: el enunciado dice que la firma está en orden."
+    }
+  ]
+}

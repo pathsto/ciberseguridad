@@ -1,0 +1,32 @@
+{
+  "original": "e82775faee90",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An application checks signature, issuer, audience and expiry, but not the nonce. Someone managed to copy an ID token that was used two minutes ago and expires in three. If they manage to present it again, what happens?",
+      "opciones": [
+        "The application rejects it: the signature was used up the first time",
+        "The application rejects it: it’s from another session, and the issuer changes",
+        "The application accepts it: nothing tells it that it’s from another attempt"
+      ],
+      "explicacion": "It accepts it. The token hasn’t changed: the signature passes, the issuer and the audience are the same and it’s still valid. A signature isn’t used up. With the nonce, the application would notice that the token answers a different attempt from the one this browser started. It’s also what happens at `campanario`, the case in the reading. There, an access token is already stopped by the audience, which is `planos`. That’s why it’s worth starting with the nonce: a short expiry shortens the time, it doesn’t close it. The type adds a second barrier."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program rejects access tokens with this rule: “if the type is exactly `at+jwt`, reject”. One arrives with the type `application/at+jwt`. Which change fixes it best?",
+      "opciones": [
+        "Accept only the expected types and reject any other",
+        "Add `application/at+jwt` to the types that are rejected",
+        "Reject tokens that have no type at all"
+      ],
+      "explicacion": "Accept only the expected ones. With the second option, the next one written differently gets through, such as `at+JWT`: those names aren’t case sensitive. The third would reject good ID tokens, because the type is optional, and would let this one through. The most likely mistake is the second: it fixes the case that was seen and not the rule."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Someone asks PyJWT to check signature, algorithm, issuer and audience, and asks for nothing else. A token arrives that meets all of that and has no expiry. What does the library answer?",
+      "opciones": [
+        "An error: without an expiry nothing can be checked",
+        "It accepts it: it looks at the expiry only when there is one",
+        "It accepts it for one day, the default period"
+      ],
+      "explicacion": "It accepts it. PyJWT compares the date if the field is there, and doesn’t warn that it’s missing. There’s no default period. The most likely mistake is the first, because with an expired token it does give an error, and it looks as if the matter is covered. It’s fixed by setting the field as required."
+    }
+  }
+}

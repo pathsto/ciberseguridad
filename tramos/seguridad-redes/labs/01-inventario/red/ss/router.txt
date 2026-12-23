@@ -1,0 +1,9 @@
+# En router, 3 de diciembre de 2026, 09:05: sudo ss -ltunp
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+udp   UNCONN 0      0       192.168.60.1:53        0.0.0.0:*    users:(("dnsmasq",pid=702,fd=6))
+udp   UNCONN 0      0       192.168.61.1:53        0.0.0.0:*    users:(("dnsmasq",pid=702,fd=8))
+udp   UNCONN 0      0            0.0.0.0:67        0.0.0.0:*    users:(("dnsmasq",pid=702,fd=4))
+tcp   LISTEN 0      32      192.168.60.1:53        0.0.0.0:*    users:(("dnsmasq",pid=702,fd=7))
+tcp   LISTEN 0      32      192.168.61.1:53        0.0.0.0:*    users:(("dnsmasq",pid=702,fd=9))
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=688,fd=6))
+tcp   LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=688,fd=7))

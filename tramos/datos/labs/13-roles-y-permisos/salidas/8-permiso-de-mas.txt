@@ -1,0 +1,20 @@
+bien  propietario, mapas
+bien  propietario, socios
+bien  propietario, socios_sin_telefono
+bien  propietario, pedidos
+bien  aplicacion, mapas
+bien  aplicacion, socios
+bien  aplicacion, socios_sin_telefono
+bien  aplicacion, pedidos
+bien  aplicacion, tablas nuevas
+bien  lectura, mapas
+bien  lectura, socios
+bien  lectura, socios_sin_telefono
+bien  lectura, pedidos
+bien  lectura, tablas nuevas
+MAL   agente, pedidos: tendría que faltarle permiso y no le falta (00000): INSERT INTO pedidos (mapa, socio, estado) VALUES (1, 11, 'aprobado')
+bien  agente, mapas
+bien  agente, socios
+bien  agente, socios_sin_telefono
+bien  agente, tablas nuevas
+Hay 1 para revisar.

@@ -1,5 +1,5 @@
 ---
-original: c4b9d117b4dc
+original: 4b1f39cf5932
 ---
 # A service of your own and its table of cases
 
@@ -22,7 +22,7 @@ Don’t open the listings before writing your prediction. The other two routes d
 ## 1. A service nobody uses (25 min)
 
 1. With the virtual machine off, take a snapshot. In the container there’s no need.
-2. Get the lab. For the container, follow the README. In the virtual machine:
+2. Get the lab. For the container, or to use `check.py` without installing anything, download and unzip [this file](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip), go into `tramos/seguridad-sistemas/labs/02-reglas-de-ingreso` and follow the README. In the virtual machine:
 
    ```sh
    sudo apt install pamtester wget unzip
@@ -140,7 +140,7 @@ Without installing: **listing B**.
    | 7. After that, another wrong one | | | | |
 
    Compare the messages for 5 and 6. How many failures are noted after case 7? Was the manual’s sentence right?
-6. **`requisite`.** With the account still locked, open the file with `sudo nano /etc/pam.d/practica-pam` and change `required` to `requisite` on line 1. Predict what will be different on the screen and test it. Then copy `servicios/2-con-bloqueo` again.
+6. **`requisite`.** With the account still locked, open the file with `sudo nano /etc/pam.d/practica-pam` and change `required` to `requisite` on line 1. Predict what will be different on the screen and test it. If the lock notice doesn’t appear, the ten minutes are already up: fail three more times and repeat the test. Then copy `servicios/2-con-bloqueo` again.
 7. **Releasing.** It’s released on its own ten minutes after the last failure. By hand:
 
    ```sh
@@ -190,7 +190,7 @@ Whoever wrote it left three sentences:
 
 - **a.** “I tried my password and got in: the sign-in rules work.”
 - **b.** “The only thing missing is for the failures to be noted.”
-- **c.** “An expired account doesn’t get in, whatever they type.”
+- **c.** “If the program asks both questions, an expired account doesn’t get in, whatever they type.”
 
 1. Make your own table of cases. Decide which ones are needed: I’m not giving them to you.
 2. Write your verdict on each sentence: correct, wrong or unsupported, and which line shows it.
@@ -333,9 +333,9 @@ When                Type  Source                                           Valid
 2026-12-23 19:54:08 SVC   practica-pam                                         V
 2026-12-23 19:54:10 SVC   practica-pam                                         V
 $ sudo pamtester practica-pam ensayo authenticate acct_mgmt
-The account is locked due to 3 failed logins.
+Password: The account is locked due to 3 failed logins.
 (10 minutes left to unlock)
-Password: pamtester: Authentication failure
+pamtester: Authentication failure
 ```
 
 The right one, and the failures:

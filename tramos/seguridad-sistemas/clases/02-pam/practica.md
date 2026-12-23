@@ -19,7 +19,7 @@ No abras los listados antes de escribir tu predicción. Las otras dos vías no l
 ## 1. Un servicio que no usa nadie (25 min)
 
 1. Con la máquina virtual apagada, sacá una snapshot. En el contenedor no hace falta.
-2. Conseguí el laboratorio. Para el contenedor, seguí el README. En la máquina virtual:
+2. Conseguí el laboratorio. Para el contenedor, o para usar `check.py` sin instalar nada, bajá y descomprimí [este archivo](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip), entrá en `tramos/seguridad-sistemas/labs/02-reglas-de-ingreso` y seguí el README. En la máquina virtual:
 
    ```sh
    sudo apt install pamtester wget unzip
@@ -137,7 +137,7 @@ Sin instalar: **listado B**.
    | 7. Después, otra incorrecta | | | | |
 
    Compará los mensajes del 5 y del 6. ¿Cuántos fallos quedan anotados después del 7? ¿Tenía razón la frase del manual?
-6. **`requisite`.** Con la cuenta todavía bloqueada, abrí el archivo con `sudo nano /etc/pam.d/practica-pam` y cambiá `required` por `requisite` en la línea 1. Predecí qué va a ser distinto en la pantalla y probá. Después volvé a copiar `servicios/2-con-bloqueo`.
+6. **`requisite`.** Con la cuenta todavía bloqueada, abrí el archivo con `sudo nano /etc/pam.d/practica-pam` y cambiá `required` por `requisite` en la línea 1. Predecí qué va a ser distinto en la pantalla y probá. Si no aparece el aviso de bloqueo, ya pasaron los diez minutos: fallá tres veces más y repetí la prueba. Después volvé a copiar `servicios/2-con-bloqueo`.
 7. **Liberar.** Se libera sola a los diez minutos del último fallo. A mano:
 
    ```sh
@@ -146,7 +146,7 @@ Sin instalar: **listado B**.
 
    Comprobá que entra. ¿Hizo falta cambiar la contraseña?
 
-No corras `acct_mgmt` solo en esta parte. La línea 5 borra los fallos sin mirar si antes hubo una contraseña correcta, y te va a cambiar la cuenta.
+No corras `acct_mgmt` solo en esta parte. La línea 5 borra los fallos sin mirar si antes hubo una contraseña correcta, y te va a cambiar la cantidad de fallos anotados.
 
 Sin instalar: **listado C**.
 
@@ -187,7 +187,7 @@ Quien lo escribió dejó tres frases:
 
 - **a.** «Probé con mi contraseña y entré: las reglas de ingreso andan.»
 - **b.** «Lo único que falta es que se anoten los fallos.»
-- **c.** «Una cuenta vencida no entra, escriba lo que escriba.»
+- **c.** «Si el programa hace las dos preguntas, una cuenta vencida no entra, escriba lo que escriba.»
 
 1. Hacé tu propia tabla de casos. Decidí cuáles hacen falta: no te los doy.
 2. Escribí tu dictamen de cada frase: correcta, equivocada o sin sustento, y qué línea lo muestra.
@@ -330,9 +330,9 @@ When                Type  Source                                           Valid
 2026-12-23 19:54:08 SVC   practica-pam                                         V
 2026-12-23 19:54:10 SVC   practica-pam                                         V
 $ sudo pamtester practica-pam ensayo authenticate acct_mgmt
-The account is locked due to 3 failed logins.
+Password: The account is locked due to 3 failed logins.
 (10 minutes left to unlock)
-Password: pamtester: Authentication failure
+pamtester: Authentication failure
 ```
 
 La correcta, y los fallos:

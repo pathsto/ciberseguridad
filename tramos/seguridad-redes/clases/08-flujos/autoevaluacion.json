@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Dos programas leyeron la misma captura de una pileta climatizada. Uno escribió un renglón: 5.400 bytes de ida y 800 de vuelta. El otro escribió tres: 5.000, 800 y 400 bytes. ¿Qué es lo más razonable?",
+      "tipo": "opcion",
+      "opciones": [
+        "El primero perdió paquetes: tiene dos renglones menos",
+        "Pueden ser los mismos paquetes, repartidos de otra forma",
+        "El segundo contó de más: tiene dos renglones de sobra"
+      ],
+      "correcta": 1,
+      "explicacion": "Los dos suman 6.200. Una explicación que cierra: el segundo separa los sentidos y, además, cortó la ida en 5.000 y 400 por un silencio más corto. Las otras dos opciones comparan renglones, que dependen de cómo se arman, y no los totales, que no dependen de eso. Para confirmarlo faltaría comparar también los paquetes y las horas."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una colmena con sensores manda un paquete cada 5 minutos, siempre con los mismos cinco datos. Querés que un corte de 20 minutos o más se vea como un flujo nuevo, y que el envío normal quede en uno solo. ¿Qué silencio elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "60 segundos",
+        "10 minutos",
+        "30 minutos"
+      ],
+      "correcta": 1,
+      "explicacion": "10 minutos: es más que la pausa normal, de 5, y menos que el corte que buscás, de 20. Con 60 segundos cada paquete sería un flujo y el corte no se distinguiría de lo normal. Con 30 minutos, un corte de 20 quedaría escondido adentro de un renglón. El silencio se elige mirando qué pausas son normales y cuáles tienen que notarse, no copiando el valor de otra red."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un registro de flujos hay 30 renglones de `10.9.1.8` hacia 30 puertos distintos de `10.9.2.4`, y 30 de vuelta, cada uno con un paquete de 40 bytes. El formato no guarda los flags de TCP. ¿Qué podés afirmar solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `10.9.2.4` tiene abiertos esos 30 puertos",
+        "Que los 30 servicios de `10.9.2.4` están caídos",
+        "Que por cada intento volvió un paquete"
+      ],
+      "correcta": 2,
+      "explicacion": "Que volvió un paquete por intento. Un paquete solo de 40 bytes hace pensar en rechazos, y es una buena hipótesis, pero para confirmarla hay que ver los flags en la captura. La primera opción toma cualquier respuesta por una aceptación. La segunda llama «caído» a lo que quizá nunca existió: que no haya un servicio en un puerto es lo normal."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Hay un router que hace NAT: a la salida, cambia la dirección de todos los equipos de adentro por la suya. Un sensor, puesto del lado de afuera, muestra 40 conexiones sin respuesta desde una sola dirección hacia un mismo servicio. El informe dice: «Un equipo insiste con un servicio». ¿Qué le corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cantidad de equipos: desde ahí no se sabe cuántos son",
+        "La forma: 40 conexiones indican que se buscan 40 servicios",
+        "Nada: un solo origen en los flujos es un solo equipo"
+      ],
+      "correcta": 0,
+      "explicacion": "La cantidad de equipos. Como en la clase 14 de Redes de datos, detrás de esa dirección puede haber uno o veinte, y del lado de afuera se ven iguales. La segunda opción confunde conexiones con servicios: el destino y su puerto son siempre los mismos. La tercera se olvida de dónde está el sensor. Los mismos renglones, tomados del lado de adentro, podrían mostrar 20 orígenes, y cambiaría la forma."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. `10.9.1.50` es la computadora que hace el inventario de un astillero. El pedido de hoy, autorizado, nombra 10 puertos del servidor de planos. En los flujos aparecen intentos de ese equipo hacia 40 puertos, a la hora prevista. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrar el caso: el equipo, la hora y la tarea coinciden con el pedido",
+        "Averiguar de dónde salen los 30 puertos que el pedido no nombra",
+        "Dar por comprometido el equipo: hizo más de lo que tenía permitido"
+      ],
+      "correcta": 1,
+      "explicacion": "Averiguar los 30 que sobran. El pedido explica 10 puertos y no los demás. Cerrar el caso usa una explicación buena para una parte y la estira al resto. Darlo por comprometido salta de «no coincide» a una causa: puede ser una lista vieja, un error de quien configuró la tarea o algo peor. Se mira qué programa abrió esas conexiones y con qué lista."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un vivero de orquídeas está tres horas detrás de UTC. A las 9 de la mañana, hora local, quince equipos dejan de llegar al servidor de riego. Un agente resume los flujos y escribe: «A las 12:00 UTC cayó el servidor. Lo causó 10.9.1.77, que a las 11:58 UTC intentó 200 puertos. En la hora hubo 900 flujos, el triple que ayer, cuando se resumió con otro silencio». Decí qué partes se sostienen con flujos, qué error de comparación hay, qué dato pedirías para la causa y cómo escribirías el resumen.",
+      "respuesta_modelo": "La hora coincide: las 9 locales son las 12:00 UTC. Se sostiene que quince equipos intentaron llegar sin respuesta a la vista del sensor, si no hay renglones de vuelta, y que 10.9.1.77 intentó 200 puertos dos minutos antes. No se sostiene que el servidor haya caído, porque un filtro daría lo mismo, ni que ese equipo lo haya causado: pasó antes, y nada más. Los 900 flujos no se comparan con los de ayer porque el silencio es otro; compararía paquetes y bytes, o volvería a resumir los dos días con el mismo. Para la causa pediría el registro del servidor de las 11:55 a las 12:05, y de quién es 10.9.1.77 y qué programa abrió esas conexiones. Resumen: «Desde las 12:00 UTC, quince equipos no obtienen respuesta del servidor de riego. A las 11:58, 10.9.1.77 intentó 200 puertos. No sabemos si hay relación».",
+      "explicacion": "El caso junta tres errores que suenan bien: ponerle causa a una falta de respuesta, leer «antes» como «por eso» y comparar renglones armados con reglas distintas. Que el agente haya acertado la hora no vuelve ciertas las otras frases: cada una se comprueba aparte. Tu resumen puede ser otro. Fijate que cada frase diga qué se vio o admita que no se sabe, y que el dato que pedís pueda cambiar tu conclusión."
+    }
+  ]
+}

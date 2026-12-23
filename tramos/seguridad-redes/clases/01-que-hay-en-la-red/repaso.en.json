@@ -1,0 +1,32 @@
+{
+  "original": "c3efd629535f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. From a computer, someone tries to open a TCP connection to a server. Nothing comes back and, after a few seconds, the program says it timed out. What can you state?",
+      "opciones": [
+        "That no program is listening on that port of the server",
+        "That the server received the request and decided not to accept it",
+        "That no answer arrived, and there can be several causes"
+      ],
+      "explicacion": "That no answer arrived. A filter may have dropped it, the request or the reply may have been lost, or the server may be off. The first option is what a refusal suggests: as in class 8 of Computer networks, if the host receives the request and nobody is listening, it normally answers with an RST. The second takes for granted that the request arrived, and nothing shows it. Today you’ll read a list of attempts with all three endings: open, refused and silent."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A router joins two networks, `10.5.1.0/24` and `10.5.2.0/24`. The computer `10.5.1.20` sends a file to the printer `10.5.1.30`. What does the router do with those packets?",
+      "opciones": [
+        "It forwards them: everything that goes from one host to another passes through it",
+        "Nothing: they’re on the same network and delivery doesn’t go through it",
+        "It checks them against its rules and then delivers them"
+      ],
+      "explicacion": "Nothing. As in class 3 of Computer networks, the computer sees that the printer is on its own network, asks for its physical address with ARP and sends it the frame directly. The switch delivers it. The first and third options put the router on a path where it isn’t, and that’s the most common mistake when thinking about rules: the router can’t stop what doesn’t go through it. Today that idea decides what to do with a service that isn’t needed."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An AI agent puts together a summary every morning from the spreadsheets in a folder. Today it logs in with an account that can read, change and delete the whole server. Which change applies least privilege?",
+      "opciones": [
+        "An account that can read that folder and nothing else",
+        "The same account, with a log of everything it does",
+        "The same account, with a written order not to delete anything"
+      ],
+      "explicacion": "An account that only reads that folder. As in class 14 of Introduction to security, the permission is fitted to the task: the summary needs to read. The log helps to know what happened, but doesn’t prevent anything. The written order depends on the agent following it, and a text slipped into a spreadsheet can ask it for something else. To fit a permission you have to know who uses what: that list is what you’ll build today."
+    }
+  }
+}
