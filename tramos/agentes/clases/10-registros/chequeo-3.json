@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El registro de un agente termina en una `decision` permitida de `anotar_socio`, para Yago. No hay resultado ni cierre. En la base hay un socio Yago que no estaba antes de la corrida. En esos minutos también anotaban socios desde el mostrador. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no lo anotó esta corrida, porque falta el resultado",
+        "Que lo anotó esta corrida, porque coinciden el nombre y el momento",
+        "Que Yago quedó anotado, y no se sabe si fue por esta corrida"
+      ],
+      "correcta": 2,
+      "explicacion": "Que quedó anotado, y no por quién. La base muestra que está. El registro muestra que la corrida lo iba a hacer y se queda ahí. El mostrador también podía anotarlo. Las otras dos opciones llenan el hueco, cada una para un lado. Se resolvería con un dato que la base guarde sobre quién agregó cada fila."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un registro, los pasos de una corrida van del 1 al 9 sin saltos y el último es un cierre. El archivo lo puede editar cualquiera del equipo, y no hay copia. Alguien pregunta si está completo. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con esto no se sabe: quien borre una línea puede numerar de nuevo",
+        "Que sí: si faltara una línea, se vería el salto en los pasos",
+        "Que no: si lo puede editar cualquiera, seguro falta algo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no se sabe. Los números están en el mismo archivo que se puede editar. Un salto avisa que falta algo; que no haya saltos no asegura nada. El tercero se va al otro extremo: que se pueda editar no quiere decir que alguien lo haya hecho. En el caso de la cancha 3 pasa lo mismo: habría que saber si ese archivo pudo cambiarse y quién más reserva, y mirar las reservas."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Falta plata en la caja de un quiosco. El agente del quiosco puede devolver compras, y su programa anota cada devolución antes de hacerla. El registro de ese día está completo: hay una copia que nadie puede cambiar, y son iguales. No tiene ninguna devolución. La caja también se usa a mano. ¿Qué sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar qué otros movimientos tuvo la caja ese día",
+        "Pedirle al agente que explique qué hizo con la plata",
+        "Revisar los permisos del agente, porque podía devolver compras"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar los otros movimientos. El registro cubre lo que pasa por el programa del agente, y ahí no hubo ninguna devolución. Lo que falta pudo salir por otro lado, y la caja se usa a mano. Preguntarle al agente da una frase. Revisar los permisos dice qué podría haber hecho, y el caso ya muestra que el programa no hizo ninguna."
+    }
+  ]
+}

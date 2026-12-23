@@ -1,0 +1,147 @@
+{
+  "id": "agentes/08",
+  "titulo": "Errores y reintentos sin hacer dos veces lo mismo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una función corta de Python con `for`, `if` y diccionarios, como en Resolución de problemas y programación, y atrapar una excepción con `try` y `except`, como en la clase 12 de Datos y bases de datos.",
+    "Leer y guardar una fila en SQLite desde un programa, y saber qué hace `UNIQUE`, como en las clases 8 y 12 de Datos y bases de datos. El repaso lo recuerda.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. El ciclo de un agente se recuerda acá en una frase."
+  ],
+  "entender": [
+    "Por qué un timeout no dice si la acción se hizo, y qué fallas sí lo dicen.",
+    "Cuándo conviene esperar y repetir, corregir, preguntar por el estado o derivar a una persona.",
+    "Por qué hacen falta dos lados para que repetir no duplique: un programa que guarda la clave antes de mandar y una herramienta que la reconoce."
+  ],
+  "construir": {
+    "que": "Un programa en Python que pide una tarea a una herramienta que falla de varias maneras, decide qué hacer en cada una y no la crea dos veces. Corre en tu computadora con un fake model y una mesa de ayuda simulada, sin clave de API ni internet.",
+    "comprobar": "Contá las tareas en la base, no lo que dice el modelo. Con la mesa que crea la tarea y no contesta tiene que quedar una; a ciegas quedan dos. Después probá dos pedidos iguales y legítimos: tienen que quedar dos. Si solo mirás el primer caso, una clave armada con el contenido parece correcta."
+  },
+  "objetivos": [
+    "Distinguir, por lo que recibe el programa, si una acción no se hizo o si no se sabe.",
+    "Elegir entre esperar y repetir, corregir, preguntar por el estado y derivar, y nombrar el dato que lo decide.",
+    "Predecir y contar cuántas tareas deja un reintento a ciegas.",
+    "Escribir un reintento con una clave por paso, guardada antes del primer intento y reconocida por la herramienta.",
+    "Decirle a una persona qué se sabe y qué no cuando el programa no pudo resolver la duda."
+  ],
+  "requiere": [],
+  "minutos": 296,
+  "bibliografia": [
+    {
+      "ref": "rfc-9110-idempotencia",
+      "grupo": "base",
+      "para_que": "En inglés. El §9.2.2 es la primera lectura de la práctica: qué es idempotente y cuándo un programa puede repetir solo."
+    },
+    {
+      "ref": "doce-factores-9",
+      "grupo": "base",
+      "para_que": "En inglés. Es la segunda lectura de la práctica: devolverle el error al modelo, contar los seguidos y derivar al llegar a un tope."
+    },
+    {
+      "ref": "aws-reintentos",
+      "grupo": "base",
+      "para_que": "En inglés. De ahí salen que un timeout no prueba que no se hizo, las esperas que crecen y por qué conviene repetir en un solo lugar. Las secciones sobre timeouts y jitter sirven para seguir."
+    },
+    {
+      "ref": "sqlite-unique",
+      "grupo": "base",
+      "para_que": "En inglés. El comienzo del §3.6: qué rechaza `UNIQUE` y por qué deja pasar las claves que faltan."
+    },
+    {
+      "ref": "mdn-idempotency-key",
+      "grupo": "base",
+      "para_que": "En inglés. La misma clave en un pedido de HTTP: qué le toca al cliente y qué al servidor. La página avisa que la cabecera todavía no es estándar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Ramiro le escribe a un asistente: «Encargá 30 empanadas para hoy a las 20». El asistente le manda el pedido al sistema de una rotisería. Pasan cinco segundos y no llega ninguna respuesta. ¿Qué pudo haber pasado con las empanadas? Escribí todas las posibilidades que se te ocurran. ¿Qué tendría que hacer el asistente ahora, y qué tendría que decirle a Ramiro? Después cambiá el final: ¿qué harías si la rotisería hubiera contestado «Estamos a full, probá en diez minutos»? ¿Y si hubiera contestado «No hacemos empanadas»? Por último, si el asistente manda el pedido otra vez, ¿cómo podría saber la rotisería que es el mismo y no otras 30? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Las empanadas del cumpleaños (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "¿Se hizo o no se hizo? (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué dice el silencio (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Esperar, corregir, preguntar o derivar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué hacer ahora (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una clave por paso (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué clave y hasta cuándo (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-errores-y-reintentos",
+      "verifica": "labs/08-errores-y-reintentos/check.sh",
+      "titulo": "La tarea que apareció dos veces (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá el caso del laboratorio que la pondría a prueba y preguntate qué quedaría en la base.",
+      "titulo": "Las notas para quien siga con el programa (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}
