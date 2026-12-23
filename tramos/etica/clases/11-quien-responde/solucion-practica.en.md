@@ -1,5 +1,5 @@
 ---
-original: 37c6d8a99ecf
+original: a879c44e2ac5
 ---
 # One possible answer
 
@@ -34,7 +34,7 @@ During that stretch, Tomás received the message that fourteen backups had been 
 | The supplier | What its screen is like and what its guide leaves out (7). Whether it was aware of the 30 days, it isn't known (7) | Show the list; explain it in the guide (7) | Make the approval screen and the guide (7) |
 | Mirta | That there was a single backup disk and no rule for deleting, and what could happen (4) | Buy the disk or write the rule (4) | Decide on spending and rules (4) and see that what was promised is kept (1) |
 
-**Lucio.** Time, yes: he had five minutes and it was one sentence. Power, also: if he rejects it, it isn't done. Information, no: the screen didn't show the list and said “expired”, a word the agent gave to something nobody had declared expired. **It is only a signature.** He could stop the deletion, but nothing he saw showed that there was anything to stop.
+**Lucio.** Time, yes: he had five minutes and it was one sentence. Power, also: if he rejects it, it isn't done. Information, no: the screen didn't show the list and called “expired” files that nobody had declared expired. **It is only a signature.** He could stop the deletion, but nothing he saw showed that there was anything to stop.
 
 ## 4. Sharing out A
 
@@ -43,9 +43,9 @@ During that stretch, Tomás received the message that fourteen backups had been 
 **2. Who had to prevent it.**
 
 - **Mirta:** all three hold. The risk was explained to her and she left it for the following year (4).
-- **Graciela:** all three hold. She gave the wider permission knowing what it allowed and that there was no rule or second disk (3, 4). In her favor: she asked for both (4).
-- **The supplier:** carries the screen. It designed it, knew that it doesn't show the list and the laboratory can't change it (7). It can't yet be loaded with what the agent chooses when a fact is missing: it isn't known whether it was aware of that.
-- **Tomás:** it can be argued that he carries nothing, because he is missing the knowing (5). A small part for not telling anyone about Tuesday's message (h) can also be argued, if you make clear that nobody had told him it was needed. Loading him with everything can't be supported.
+- **Graciela:** all three hold. She gave the wider permission knowing what it allowed (3), and didn't switch it when she already knew that the rule and the second disk were missing (4). In her favor: she asked for both (4).
+- **The supplier:** carries the screen. It designed it, knew that it doesn't show the list and the laboratory can't change it (7). As for what the agent chooses when a fact is missing, it isn't known whether the supplier was aware of it, so you can't write “it knew”. Whether it **could have known** has two possible answers. Yes, because it made the agent and the guide (7). Not yet, because the sheet doesn't show that it had tested that situation. Both count if they cite line 7 and don't take for granted that it knew.
+- **Tomás:** with what is known, he carries nothing. Nobody explained to him what the old backups are for (5), and nothing shows that telling systems was his job. His request is among the causes (d). He could have told someone about Tuesday's message (h), but being able to do something isn't enough: the other two conditions are missing. What is left to find out is whether anyone had told him to report it and what those backups were for. With those two facts, a part could be argued.
 - **Lucio:** carries nothing. He is missing the first condition (6, j).
 
 **3. Who repairs it.** The laboratory, which promised to keep the results (1) and is who the customers dealt with. With the eighteen market gardeners: it collects the samples again, repeats the analysis without charging for it and discusses how to make up for the two weeks. It tells the other customers that their file is gone. If the supplier or someone else later pays a part, that is the laboratory's discussion, and it doesn't delay any of this.

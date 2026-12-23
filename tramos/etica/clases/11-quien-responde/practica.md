@@ -16,13 +16,13 @@ El caso del laboratorio y el del vivero son ficticios. Nada de esto es asesorami
 4. Párrafo 31: ¿por qué no le sirvió a la empresa nombrar las condiciones de su contrato?
 5. Párrafo 14: ¿qué no contó la empresa sobre el chatbot? ¿Se sabe quién lo hizo?
 
-**El artículo.** Abrí el PDF de [Accountability in an Algorithmic Society](https://arxiv.org/pdf/2202.05338) (en inglés). Leé en el **§3.1**, páginas 4 a 6: el primer párrafo, la última oración de «Multi-purpose toolkits» y el apartado que empieza con «Who is accountable». Después, en el **§3.3**, páginas 7 y 8: el primer párrafo y «Moral agency». Palabras que ayudan: *mishap*, percance; *blame*, culpa; *scapegoat*, chivo expiatorio; *moral agency*, capacidad de actuar con intención y responder por eso.
+**El artículo.** Abrí el PDF de [Accountability in an Algorithmic Society](https://arxiv.org/pdf/2202.05338) (en inglés). Leé en el **§3.1**, páginas 4 a 6: el primer párrafo, la última oración de «Multi-purpose toolkits» y el apartado que empieza con «Who is accountable». Después, en el **§3.3**, página 7: el primer párrafo y «Moral agency». Palabras que ayudan: *mishap*, percance; *blame*, culpa; *scapegoat*, chivo expiatorio; *moral agency*, capacidad de actuar con intención y responder por eso.
 
 6. El §3.1 cuenta cuatro niveles en los que intervienen muchas manos. Nombrá dos con tus palabras.
 7. Según la última oración de «Multi-purpose toolkits», ¿rastrear de dónde salió el daño es imposible?
 8. En «Moral agency», ¿con qué objeto se compara culpar a una computadora, y qué le falta a ese objeto?
 
-**Si un enlace no abre**, buscá la decisión por su número, «2024 BCCRT 149», y el artículo por su título. Si tampoco aparecen, contestá la 1 y la 2 con la lectura 1, y la 7 y la 8 con la lectura 3. Dejá el resto sin contestar y anotá que no lo cotejaste. La práctica sigue igual.
+**Si un enlace no abre**, buscá la decisión por su número, «2024 BCCRT 149», y el artículo por su título. Si tampoco aparecen, contestá la 1 y la 2 con la lectura 1, y la 7 y la 8 con la lectura 3. De la 2, solo qué sostiene la empresa y qué le contestan; de la 8, solo qué le falta a una máquina. Dejá el resto sin contestar y anotá que no lo cotejaste. La práctica sigue igual.
 
 **Para retomar:** guardá las ocho respuestas.
 

@@ -1,5 +1,5 @@
 ---
-original: 73fa8bd31dae
+original: 50038b829bd6
 ---
 # The backups that got deleted
 
@@ -19,13 +19,13 @@ The laboratory case and the plant nursery case are fictional. None of this is le
 4. Paragraph 31: why didn't it help the company to mention the conditions of its contract?
 5. Paragraph 14: what did the company not say about the chatbot? Is it known who made it?
 
-**The article.** Open the PDF of [Accountability in an Algorithmic Society](https://arxiv.org/pdf/2202.05338). In **§3.1**, pages 4 to 6, read: the first paragraph, the last sentence of “Multi-purpose toolkits” and the section that starts with “Who is accountable”. Then, in **§3.3**, pages 7 and 8: the first paragraph and “Moral agency”. Words that help: *mishap*, an accident or something that goes wrong; *blame*, holding someone at fault; *scapegoat*, whoever gets blamed in place of others; *moral agency*, the capacity to act with intention and answer for it.
+**The article.** Open the PDF of [Accountability in an Algorithmic Society](https://arxiv.org/pdf/2202.05338). In **§3.1**, pages 4 to 6, read: the first paragraph, the last sentence of “Multi-purpose toolkits” and the section that starts with “Who is accountable”. Then, in **§3.3**, page 7: the first paragraph and “Moral agency”. Words that help: *mishap*, an accident or something that goes wrong; *blame*, holding someone at fault; *scapegoat*, whoever gets blamed in place of others; *moral agency*, the capacity to act with intention and answer for it.
 
 6. §3.1 describes four levels at which many hands are involved. Name two in your own words.
 7. According to the last sentence of “Multi-purpose toolkits”, is it impossible to trace where the harm came from?
 8. In “Moral agency”, which object is blaming a computer compared to, and what does that object lack?
 
-**If a link doesn't open**, look for the decision by its number, “2024 BCCRT 149”, and for the article by its title. If they don't turn up either, answer 1 and 2 with reading 1, and 7 and 8 with reading 3. Leave the rest unanswered and note that you didn't check it against the source. The practice goes on just the same.
+**If a link doesn't open**, look for the decision by its number, “2024 BCCRT 149”, and for the article by its title. If they don't turn up either, answer 1 and 2 with reading 1, and 7 and 8 with reading 3. For 2, only what the company argues and what it is answered; for 8, only what a machine lacks. Leave the rest unanswered and note that you didn't check it against the source. The practice goes on just the same.
 
 **To pick it up again:** save the eight answers.
 

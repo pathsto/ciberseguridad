@@ -31,7 +31,7 @@ En ese tramo, Tomás recibió el mensaje de que se habían borrado catorce copia
 | El proveedor | Cómo es su pantalla y qué falta en su guía (7). Si conocía lo de los 30 días, no se sabe (7) | Mostrar la lista; explicarlo en la guía (7) | Hacer la pantalla con la que se aprueba y la guía (7) |
 | Mirta | Que había un solo disco de copias y ninguna regla para borrar, y qué podía pasar (4) | Comprar el disco o escribir la regla (4) | Decidir gastos y reglas (4) y que se cumpla lo prometido (1) |
 
-**Lucio.** Tiempo, sí: tuvo cinco minutos y era una frase. Poder, también: si rechaza, no se hace. Información, no: la pantalla no mostraba la lista y decía «vencidos», que es una palabra que el agente le puso a algo que nadie había declarado vencido. **Es solo una firma.** Podía frenar el borrado, pero nada de lo que veía mostraba que hubiera algo que frenar.
+**Lucio.** Tiempo, sí: tuvo cinco minutos y era una frase. Poder, también: si rechaza, no se hace. Información, no: la pantalla no mostraba la lista y llamaba «vencidos» a archivos que nadie había declarado vencidos. **Es solo una firma.** Podía frenar el borrado, pero nada de lo que veía mostraba que hubiera algo que frenar.
 
 ## 4. Reparto A
 
@@ -40,9 +40,9 @@ En ese tramo, Tomás recibió el mensaje de que se habían borrado catorce copia
 **2. Quién tenía que prevenirlo.**
 
 - **Mirta:** cumple las tres. Le explicaron el riesgo y lo dejó para el año siguiente (4).
-- **Graciela:** cumple las tres. Dio el permiso más amplio sabiendo lo que permitía y que no había regla ni segundo disco (3, 4). A su favor: pidió las dos cosas (4).
-- **El proveedor:** carga con la pantalla. La diseñó, sabía que no muestra la lista y el laboratorio no puede cambiarla (7). Con lo que elige el agente cuando falta un dato, todavía no se lo puede cargar: no se sabe si lo conocía.
-- **Tomás:** se sostiene que no carga con nada, porque le falta saber (5). También se sostiene una parte chica por no contarle a nadie el mensaje del martes (h), si aclarás que nadie le había dicho que hacía falta. Cargarlo con todo no se sostiene.
+- **Graciela:** cumple las tres. Dio el permiso más amplio sabiendo lo que permitía (3), y no lo cambió cuando ya sabía que faltaban la regla y el segundo disco (4). A su favor: pidió las dos cosas (4).
+- **El proveedor:** carga con la pantalla. La diseñó, sabía que no muestra la lista y el laboratorio no puede cambiarla (7). Sobre lo que elige el agente cuando falta un dato, no se sabe si lo conocía, así que no se puede escribir «lo sabía». Si **podía** saberlo admite dos respuestas. Sí, porque hizo el agente y la guía (7). Todavía no, porque la ficha no muestra que hubiera probado ese caso. Las dos valen si citan la línea 7 y no dan por hecho que lo sabía.
+- **Tomás:** con lo que se sabe, no carga. No le explicaron para qué sirven las copias viejas (5), y nada muestra que le tocara avisar a sistemas. Su pedido está entre las causas (d). Podía contar el mensaje del martes (h), pero con poder hacer algo no alcanza: faltan las otras dos condiciones. Queda por averiguar si alguien le había dicho que avisara y para qué servían esas copias. Con esos dos datos, una parte se sostendría.
 - **Lucio:** no carga. Le falta la primera condición (6, j).
 
 **3. Quién repara.** El laboratorio, que les prometió guardar los resultados (1) y es con quien trataron. Con los dieciocho quinteros: junta las muestras de nuevo, rehace el análisis sin cobrarlo y conversa cómo compensar las dos semanas. A los demás clientes les avisa que su archivo ya no está. Si después el proveedor o alguien más paga una parte, es una discusión del laboratorio, y no retrasa lo anterior.
