@@ -1,0 +1,32 @@
+{
+  "original": "c0a5f6aec6a9",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program looks in SQLite for the members of a chess club with `filas = con.execute(\"SELECT id, nombre FROM socios WHERE apellido = ?\", (apellido,)).fetchall()`. Nobody has that surname. What is in `filas`?",
+      "opciones": [
+        "`None`, because nothing was found",
+        "An empty list, `[]`",
+        "Nothing: the program stops with an error"
+      ],
+      "explicacion": "An empty list. As in class 12 of Data and databases, zero rows is a correct answer, not an error. `None` is what `fetchone()` returns, which asks for a single row. The difference matters when you go on: a `for` over `[]` does nothing, and `filas[0]` stops. Today an empty list is going to reach a page, and someone has to decide what is read there."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a plant nursery’s database, `riegos.planta_id` says `REFERENCES plantas (id)`. A program that turns on foreign keys rejects a watering for plant 99, which doesn’t exist. Later, someone opens the same file from another program, which doesn’t turn them on, and loads that watering. On that computer, SQLite comes with them turned off. What happens?",
+      "opciones": [
+        "It rejects it: the other program had already turned them on in that file",
+        "It rejects it: the rule is written in the table",
+        "It goes in"
+      ],
+      "explicacion": "It goes in. As in class 8 of Data and databases, if SQLite comes with foreign keys turned off, each connection has to ask for them with `PRAGMA foreign_keys = ON`. The rule is in the table, but that connection doesn’t check it. And turning them on in one program leaves nothing noted in the file for the others. Today your application is going to open a new connection in each request."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. You ask a film library’s application for record 40 and a 500 arrives. You ask for 41 and a 404 arrives with the text “That film isn’t here”. Which of the two says that the program failed?",
+      "opciones": [
+        "The 500",
+        "The 404",
+        "Both: no record arrived in either"
+      ],
+      "explicacion": "The 500. The codes that begin with 5 say the server failed; those that begin with 4 are about the request, as in class 12 of Computer networks. In the 404 the program worked well: it searched, didn’t find it and said so. That the record is missing both times doesn’t make them equal: the first is fixed in the program or in the database; in the second there may be nothing to fix."
+    }
+  }
+}
