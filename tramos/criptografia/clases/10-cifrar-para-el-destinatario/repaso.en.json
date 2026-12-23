@@ -1,0 +1,32 @@
+{
+  "original": "6aebb1feb8b4",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A theatre stores its bookings with AES-GCM. On opening one, the program gives `InvalidTag`. What can whoever reads it state?",
+      "opciones": [
+        "That something used to open it doesn’t match what was used to encrypt it",
+        "That someone changed the booking on purpose and we have to find out who",
+        "That the program used a wrong key, because the booking is intact"
+      ],
+      "explicacion": "That something doesn’t match, and nothing more. It may be the key, the nonce, the ciphertext or the associated data, as in class 5. The other two options name possible causes and take them as proven. The most likely mistake is to read the rejection as an attack. Today the same message comes back, with two keys instead of one."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A chess club encrypts each result with AES-GCM and puts the table number as associated data. Someone who can write to the folder puts yesterday’s result for table 3 in the place of today’s for table 3. What happens when it’s opened?",
+      "opciones": [
+        "It’s rejected: that result had already been opened once",
+        "It opens: it was encrypted with that key and it’s from table 3",
+        "It’s rejected: yesterday’s associated data doesn’t match today’s"
+      ],
+      "explicacion": "It opens. The associated data is the table number, and it’s the same on both days. Nobody changed a byte. To notice, you’d need a piece of data that changes every day and that whoever opens it knows on their own. The most likely mistake is the third: associated data protects what it says, and this doesn’t say the date."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library receives a file by email and, in the same message, that file’s SHA-256. It calculates it and it matches. What’s proven?",
+      "opciones": [
+        "That the file was sent by whoever appears as the sender",
+        "That nobody changed the file since it was sent",
+        "That the file and the hash in the message correspond"
+      ],
+      "explicacion": "That they correspond. A hash carries no key: whoever could change the message could change the file and calculate the hash again, as in class 3. For it to help, the reference has to arrive by another path. The most likely mistake is the second. Today you’ll compare fingerprints you noted down on paper, and that’s why they’ll help."
+    }
+  }
+}

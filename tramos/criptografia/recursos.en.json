@@ -1,5 +1,5 @@
 {
-  "original": "e76a1170db83",
+  "original": "46ee42f81cb9",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -183,11 +183,15 @@
     },
     "hpke-rfc": {
       "titulo": "RFC 9180: Hybrid Public Key Encryption",
-      "por_que": "Class 10. Read: §§8.1, 9.1 and 9.7.3. It says which modes prove who sent the message, what happens if the recipient's key is exposed, and that it does not protect against replays. Link only."
+      "por_que": "Class 10. Read: §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 and 9.8. It says which modes prove who sent the message, what happens if the recipient's key is exposed, that it does not protect against replays and that it does not hide the length. Link only."
     },
     "cryptography-hpke": {
       "titulo": "cryptography: HPKE (Hybrid Public Key Encryption)",
       "por_que": "Class 10. Partly read: the example and the lists of supported keys. It shows encryption with a hybrid ML-KEM-768 and X25519 key and the info field. The hybrid key has no method for exporting it: its two parts are stored with private_bytes_raw() and it is put back together. Link only."
+    },
+    "cryptography-x25519": {
+      "titulo": "cryptography: X25519 key exchange",
+      "por_que": "Class 10. Read in part: how the 32 bytes of each key are stored and loaded. It is needed to put the hybrid key back together. Link only."
     },
     "cryptography-mldsa": {
       "titulo": "cryptography: ML-DSA signing",

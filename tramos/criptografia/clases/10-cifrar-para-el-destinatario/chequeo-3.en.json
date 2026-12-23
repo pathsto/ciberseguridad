@@ -1,0 +1,32 @@
+{
+  "original": "25539702992c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Go back to the oral storytelling archive. The backups are intact on the server. Both copies of the private key burned with the office. The recorders were away on a trip and keep the originals for 30 days. What can be recovered?",
+      "opciones": [
+        "Everything: the server wasn’t in the office and has every night",
+        "The last 30 days, from the recorders",
+        "Everything, after creating a new key pair for the server"
+      ],
+      "explicacion": "What’s still unencrypted on the recorders. The server’s backups are intact and there’s nothing to open them with. The most likely mistake is the first: having the backup isn’t being able to read it. A new pair doesn’t open what was encrypted for the old one. The single change that would have prevented it is keeping the second copy of the key in another building: copies weren’t lacking, distance was."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A village pharmacy backs up with HPKE. On Monday someone copies its private key and can download the backups. On Tuesday the pharmacy finds out, creates a new pair and changes the public key on the machine that backs up. Which backups can that person no longer open?",
+      "opciones": [
+        "The ones made from Tuesday on, with the new key",
+        "All of them, because the key they copied was replaced",
+        "The ones before Monday, because they were made before the theft"
+      ],
+      "explicacion": "Only the ones made with the new key. The earlier ones were encrypted for the key that person has, and it doesn’t matter that they’re from before the theft: a key knows nothing about dates. The most likely mistake is the second. Replacing a key changes what’s to come; the old backups have to be treated as read."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A sailing club backs up every night with HPKE. Which test best shows that it could recover its data if the office computer breaks?",
+      "opciones": [
+        "The backup program finished without errors for the last 90 days",
+        "The file with the second copy of the key exists and is 96 bytes long",
+        "On another computer, the second copy of the key opened a backup equal to the original"
+      ],
+      "explicacion": "The third, because it’s doing the recovery. The backup finishing without errors says that it encrypted, and that works just the same even if nobody has the private key. The file being 96 bytes long, the 64 and the 32 of the two parts, doesn’t say that they’re the right ones. The most likely mistake is the first: it’s what people look at every day."
+    }
+  }
+}

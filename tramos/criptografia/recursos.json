@@ -502,7 +502,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9180.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: los §§8.1, 9.1 y 9.7.3. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe y que no protege de repeticiones. Solo enlace.",
+      "por_que": "Clase 10. Leído: los §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 y 9.8. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe, que no protege de repeticiones y que no oculta el largo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -514,6 +514,17 @@
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 10. Leído en parte: el ejemplo y las listas de claves admitidas. Muestra el cifrado con una clave híbrida ML-KEM-768 y X25519 y el campo info. La clave híbrida no tiene un método para exportarla: se guardan sus dos partes con private_bytes_raw() y se vuelve a armar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cryptography-x25519",
+      "titulo": "cryptography: X25519 key exchange",
+      "autor": "Python Cryptographic Authority",
+      "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/x25519/",
+      "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído en parte: cómo se guardan y se cargan los 32 bytes de cada clave. Hace falta para volver a armar la clave híbrida. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

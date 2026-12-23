@@ -1,0 +1,99 @@
+{
+  "original": "2e9f70d6ce75",
+  "titulo": "Encrypting for whoever holds the private key",
+  "saber_antes": [
+    "Read a short Python function and complete it, as in Problem solving and programming. The terminal, `import`, bytes, files and exceptions are explained here.",
+    "Say what it shows when authenticated encryption opens or is rejected, and what associated data does, as in class 5.",
+    "Know that a hash is only good for comparing if the reference is out of reach of whoever could have changed the file, as in class 3. What a public key and a signature are is explained in the readings."
+  ],
+  "entender": [
+    "Why a machine can encrypt backups that it can’t open afterwards, and what’s left unprotected.",
+    "Why a backup opening doesn’t say who sent it or that it’s the latest.",
+    "How losing a private key differs from someone copying it."
+  ],
+  "construir": {
+    "que": "Three separate programs: one encrypts backups holding only the public key, another opens them with the private one, and you write the two functions that put the key back together from its stored parts.",
+    "comprobar": "Run `python check.py`, which tests your functions with new keys. Then complete the table of seven tests before running them, and explain each result with the key and the info that were used. If you only test that what’s encrypted can be decrypted, a file made up by someone else passes too."
+  },
+  "objetivos": [
+    "Say what a backup encrypted with the public key of whoever will open it protects and what it doesn’t.",
+    "Predict and check what happens when opening with the public key, with another private key, with another info, with a made-up file and with an old backup.",
+    "Store the two parts of a hybrid key and put it back together.",
+    "Run a recovery test and say what’s left if the private key is lost or copied."
+  ],
+  "bibliografia": {
+    "hpke-rfc": {
+      "para_que": "In English. §9.1, up to where 9.1.1 starts, and §9.7.3 are the reading in part 2: which modes prove who sent it and which replays go unnoticed."
+    },
+    "cryptography-hpke": {
+      "para_que": "In English. The example at the start and the classes for the hybrid key. It’s the lab’s library."
+    },
+    "cryptography-mlkem": {
+      "para_que": "In English. `private_bytes_raw`, `from_seed_bytes` and `from_public_bytes`: how the ML-KEM part is saved and loaded."
+    },
+    "cryptography-x25519": {
+      "para_que": "In English. `from_private_bytes` and `from_public_bytes`: the same for the X25519 part."
+    },
+    "transicion-nist": {
+      "para_que": "In English. §3.2: why a post-quantum algorithm and an earlier one are combined, and what it costs."
+    },
+    "claves-nist": {
+      "para_que": "In English. Appendix B.3.8.1: for how long it’s worth having a backup of a private key that protects something stored."
+    },
+    "claves-owasp": {
+      "para_que": "In English. “Escrow and Backup”: what happens to encrypted data when the key is lost."
+    },
+    "poscuantica-owasp": {
+      "para_que": "In English. The introduction: why someone saves something encrypted today to open it later."
+    },
+    "entorno-virtual-python-es": {
+      "para_que": "In Spanish, with parts in English. What a virtual environment is and how it’s activated on each system."
+    },
+    "entorno-virtual-python-en": {
+      "para_que": "The same page, complete and in English."
+    },
+    "mlkem-nist": {
+      "para_que": "In English. §3.1, on what a key-encapsulation mechanism is, to look inside the first of the three pieces."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Odilia’s laptop (8 min)",
+      "texto": "Fictional case. A workshop that restores church organs has a travel laptop. Every night, a program encrypts the day’s files and leaves the backup in a shared folder that more people have access to. The laptop uses a key that encrypts and doesn’t open. The key that opens is in the workshop. One day the laptop is stolen: what can whoever has it read and what can’t they? Another day an encrypted file appears in the folder, the workshop opens it without any error and it says “leave the door open for the delivery”: did the laptop write it? And if the only computer with the key that opens breaks, what can be recovered? Answer without looking anything up and explain why. Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Encrypting without being able to open (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What ended up protected? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "It opens, but who sent it? (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What a backup that opens says (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Two parts to store and one test to run (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Can it be recovered? (5 min)"
+    },
+    "practica": {
+      "titulo": "Backups the laptop can’t open (185 min)"
+    },
+    "error": {
+      "titulo": "The guide for the second laptop (18 min)",
+      "pista": "For each statement, ask yourself which key that person uses, what exactly the info says and whether the sentence is about the backups that already exist or the ones to come."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

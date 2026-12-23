@@ -1,0 +1,179 @@
+{
+  "id": "criptografia/10",
+  "titulo": "Cifrar para quien tiene la clave privada",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una función corta de Python y completarla, como en Resolución de problemas y programación. La terminal, `import`, los bytes, los archivos y las excepciones se explican acá.",
+    "Decir qué muestra que un cifrado autenticado abra o se rechace, y qué hacen los datos asociados, como en la clase 5.",
+    "Saber que un hash sirve para comparar solo si la referencia está fuera del alcance de quien pudo cambiar el archivo, como en la clase 3. Qué son una clave pública y una firma se explica en las lecturas."
+  ],
+  "entender": [
+    "Por qué un equipo puede cifrar copias que después no puede abrir, y qué queda sin proteger.",
+    "Por qué que una copia abra no dice quién la mandó ni que sea la última.",
+    "En qué se diferencian perder una clave privada y que alguien la copie."
+  ],
+  "construir": {
+    "que": "Tres programas separados: uno cifra copias teniendo solo la clave pública, otro las abre con la privada, y las dos funciones que vuelven a armar la clave a partir de sus partes guardadas las escribís vos.",
+    "comprobar": "Corré `python check.py`, que prueba tus funciones con claves nuevas. Después completá la tabla de siete pruebas antes de correrlas, y explicá cada resultado con la clave y el info que se usaron. Si solo probás que lo cifrado se descifra, un archivo inventado por otra persona también pasa."
+  },
+  "objetivos": [
+    "Decir qué protege y qué no protege una copia cifrada con la clave pública de quien la va a abrir.",
+    "Predecir y comprobar qué pasa al abrir con la clave pública, con otra privada, con otro info, con un archivo inventado y con una copia vieja.",
+    "Guardar las dos partes de una clave híbrida y volver a armarla.",
+    "Hacer una prueba de recuperación y decir qué queda si la clave privada se pierde o la copian."
+  ],
+  "requiere": [
+    "criptografia/03",
+    "criptografia/05"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "hpke-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §9.1, hasta donde empieza el 9.1.1, y el §9.7.3 son la lectura de la parte 2: qué modos prueban quién mandó y qué repeticiones no se notan."
+    },
+    {
+      "ref": "cryptography-hpke",
+      "grupo": "base",
+      "para_que": "En inglés. El ejemplo del comienzo y las clases de la clave híbrida. Es la biblioteca del laboratorio."
+    },
+    {
+      "ref": "cryptography-mlkem",
+      "grupo": "base",
+      "para_que": "En inglés. `private_bytes_raw`, `from_seed_bytes` y `from_public_bytes`: cómo se guarda y se carga la parte ML-KEM."
+    },
+    {
+      "ref": "cryptography-x25519",
+      "grupo": "base",
+      "para_que": "En inglés. `from_private_bytes` y `from_public_bytes`: lo mismo para la parte X25519."
+    },
+    {
+      "ref": "transicion-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2: para qué se combinan un algoritmo poscuántico y uno anterior, y qué cuesta."
+    },
+    {
+      "ref": "claves-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El apéndice B.3.8.1: por cuánto tiempo conviene tener respaldo de una clave privada que protege algo guardado."
+    },
+    {
+      "ref": "claves-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Escrow and Backup»: qué pasa con lo cifrado cuando la clave se pierde."
+    },
+    {
+      "ref": "poscuantica-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción: por qué alguien guarda hoy algo cifrado para abrirlo después."
+    },
+    {
+      "ref": "entorno-virtual-python-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. Qué es un entorno virtual y cómo se activa en cada sistema."
+    },
+    {
+      "ref": "entorno-virtual-python-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y completa."
+    },
+    {
+      "ref": "mlkem-nist",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §3.1, sobre qué es un mecanismo de encapsulado de claves, para mirar por dentro la primera de las tres piezas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La notebook de Odilia (8 min)",
+      "texto": "Caso ficticio. Un taller que restaura órganos de iglesias tiene una notebook de viaje. Cada noche, un programa cifra los archivos del día y deja la copia en una carpeta compartida donde entra más gente. La notebook usa una clave que sirve para cifrar y no para abrir. La clave que abre está en el taller. Un día roban la notebook: ¿qué puede leer quien la tiene y qué no? Otro día aparece en la carpeta un archivo cifrado, el taller lo abre sin ningún error y dice «dejar la puerta abierta para el flete»: ¿lo escribió la notebook? Y si se rompe la única computadora que tiene la clave que abre, ¿qué se puede recuperar? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cifrar sin poder abrir (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué quedó protegido? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Abre, ¿y quién la mandó? (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que dice una copia que abre (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Dos partes para guardar y una prueba para hacer (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Se recupera? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/10-copias-para-el-taller",
+      "verifica": "labs/10-copias-para-el-taller/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Copias que la notebook no puede abrir (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué clave usa esa persona, qué dice exactamente el info y si la frase habla de las copias que ya existen o de las que vienen.",
+      "titulo": "La guía para la segunda notebook (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

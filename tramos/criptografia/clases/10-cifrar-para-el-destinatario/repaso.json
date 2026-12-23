@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un teatro guarda sus reservas con AES-GCM. Al abrir una, el programa da `InvalidTag`. ¿Qué puede afirmar quien lo lee?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que algo de lo que se usó para abrir no coincide con lo que se usó para cifrar",
+        "Que alguien cambió la reserva a propósito y hay que buscar quién fue",
+        "Que el programa usó una clave equivocada, porque la reserva está entera"
+      ],
+      "correcta": 0,
+      "explicacion": "Que algo no coincide, y nada más. Puede ser la clave, el nonce, el texto cifrado o los datos asociados, como en la clase 5. Las otras dos opciones nombran causas posibles y las dan por probadas. El error más probable es leer el rechazo como un ataque. Hoy vuelve el mismo aviso, con dos claves en lugar de una."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un club de ajedrez cifra cada resultado con AES-GCM y pone el número de mesa como dato asociado. Alguien que puede escribir en la carpeta pone el resultado de ayer de la mesa 3 en el lugar del de hoy de la mesa 3. ¿Qué pasa al abrirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza: ese resultado ya se había abierto una vez",
+        "Abre: se cifró con esa clave y es de la mesa 3",
+        "Se rechaza: el dato asociado de ayer no coincide con el de hoy"
+      ],
+      "correcta": 1,
+      "explicacion": "Abre. El dato asociado es el número de mesa, y es el mismo los dos días. Nadie cambió un byte. Para notarlo haría falta un dato que cambie cada día y que quien abre conozca por su cuenta. El error más probable es el tercero: los datos asociados protegen lo que dicen, y estos no dicen la fecha."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A una biblioteca le llega por correo un archivo y, en el mismo mensaje, el SHA-256 de ese archivo. Lo calcula y coincide. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el archivo lo mandó quien figura como remitente",
+        "Que nadie cambió el archivo desde que salió",
+        "Que el archivo y el hash del mensaje se corresponden"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se corresponden. Un hash no lleva clave: quien pudo cambiar el mensaje pudo cambiar el archivo y calcular el hash de nuevo, como en la clase 3. Para que sirva, la referencia tiene que llegar por otro camino. El error más probable es el segundo. Hoy vas a comparar huellas que anotaste en papel, y por eso van a servir."
+    }
+  ]
+}
