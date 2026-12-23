@@ -1,5 +1,5 @@
 {
-  "original": "2b225bc647bc",
+  "original": "9fcd74eca58d",
   "titulo": "Certificates: who may sign, and how trust is withdrawn",
   "saber_antes": [
     "Say what a passing signature states and where the key that checks it has to come from, as in class 11 of this stage.",
@@ -30,6 +30,9 @@
     },
     "man-verificacion": {
       "para_que": "In English. How the chain is built and what changes between `-crl_check` and `-crl_check_all`."
+    },
+    "transicion-nist": {
+      "para_que": "In English. §4.1.1, with table 2: until when NIST allows signatures like P-384."
     },
     "comunicado-nist": {
       "para_que": "In English. Half a page: why P-384 is for now and what NIST announced about the deadlines."

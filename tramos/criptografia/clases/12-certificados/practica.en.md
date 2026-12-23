@@ -1,5 +1,5 @@
 ---
-original: 94f76eacb62d
+original: bde00b4bdf5f
 ---
 # A chain of your own, and how it's cut
 
@@ -57,7 +57,7 @@ The **terminal** is a window where you type a command, press Enter and read the 
    openssl x509 -in trabajo/reloj-07.crt -noout -subject -issuer -serial -ext basicConstraints,keyUsage
    ```
 
-   `x509` is the name of the certificate format. `-noout` asks it not to repeat the whole file.
+   `x509` is the name of the certificate format. `CN` (common name) is the field that holds the name. `-noout` asks it not to repeat the whole file.
 7. Verify the chain, as the desk would. It's a single command, and the backslash `\` says it continues on the line below:
 
    ```sh
@@ -78,7 +78,7 @@ Open [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), the document that 
 1. **§4.2.1.9, Basic Constraints**, the first three paragraphs. *Certification path* is the chain; *end entity*, the final certificate; *self-issued*, one where the signer and the holder are the same. Answer:
    - If a certificate says nothing about whether it's an authority, can its key be used to check others?
    - Does the last certificate in the chain count towards `pathLenConstraint`? Find the sentence that says so: you'll need it in part 3.
-2. **§3.3, Revocation**, the first four paragraphs and the one after, up to “frequency that CRLs are issued”. Answer:
+2. **§3.3, Revocation**, the first four paragraphs, up to “frequency that CRLs are issued”. A page break splits the fourth. Answer:
    - Besides an exposed key, which other two reasons for revoking does it name?
    - Which piece of data from the certificate is looked up in the list?
    - Why can the list be handed out by servers nobody trusts?

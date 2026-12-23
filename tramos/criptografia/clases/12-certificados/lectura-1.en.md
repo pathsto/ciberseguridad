@@ -1,5 +1,5 @@
 ---
-original: 6034b28f45ac
+original: 87a5ef0bbe6b
 ---
 # Who may sign
 
@@ -55,8 +55,8 @@ These limits don't hold anyone's hand back. The clock signs anyway. The one who 
 
 For signing, in this stage we use **ML-DSA**, designed to also resist a large quantum computer. In this class we work with files from OpenSSL, a program widely used to make certificates. OpenSSL has had ML-DSA since version 3.5, and many machines have an earlier one: Ubuntu 24.04 comes with 3.0. That's why we use **P-384**, an elliptic curve, **for now**.
 
-P-384 **is not post-quantum**: it will have to be replaced. On December 3, 2026, NIST, the United States standards agency, asked for that change to be sped up and announced more aggressive deadlines. When writing this class, on December 23, we didn't find that it had published them. The rules you're about to see, who may sign and how it's cancelled, are the same with either algorithm.
+P-384 **is not post-quantum**: it will have to be replaced. In October 2026, NIST, the United States standards agency, published a timeline: it deprecates signatures of this kind after 2030 and stops allowing them in its standards after 2035. On December 3 it asked for the change to be sped up and announced more aggressive deadlines. When writing this class, on December 23, we didn't find that it had published them. The rules you're about to see, who may sign and how it's cancelled, are the same with either algorithm.
 
 Before the check, cover the tables and say from memory who writes the limits and who enforces them.
 
-> **Source:** what `CA`, `pathlen` and the key's use say, and that with `CA:FALSE` that key must not be used to check certificates, from §§4.2.1.3 and 4.2.1.9 of [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html). How the chain is built and what an anchor is, from [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/). Since when OpenSSL has had ML-DSA, from its [change log](https://github.com/openssl/openssl/blob/master/CHANGES.md). All three are only linked. The request to speed up, from [NIST's statement](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security), public domain in the United States. The case and the tables are our own.
+> **Source:** what `CA`, `pathlen` and the key's use say, and that with `CA:FALSE` that key must not be used to check certificates, from §§4.2.1.3 and 4.2.1.9 of [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html). How the chain is built and what an anchor is, from [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/). Since when OpenSSL has had ML-DSA, from its [change log](https://github.com/openssl/openssl/blob/master/CHANGES.md). All three are only linked. The timeline, from §4.1.1 and table 2 of NIST's [IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf), and the request to speed up, from its [statement](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security): both are public domain in the United States. The case and the tables are our own.

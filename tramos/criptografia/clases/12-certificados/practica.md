@@ -40,7 +40,7 @@ La **terminal** es una ventana donde escribís un comando, apretás Enter y leé
    openssl x509 -in trabajo/reloj-07.crt -noout -subject -issuer -serial -ext basicConstraints,keyUsage
    ```
 
-   `x509` es el nombre del formato de los certificados. `-noout` pide que no repita el archivo entero.
+   `x509` es el nombre del formato de los certificados. `CN` (*common name*) es el campo donde va el nombre. `-noout` pide que no repita el archivo entero.
 7. Verificá la cadena, como lo haría la mesa. Es un solo comando, y la barra `\` dice que sigue en el renglón de abajo:
 
    ```sh
@@ -61,7 +61,7 @@ Abrí el [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), el documento q
 1. **§4.2.1.9, Basic Constraints**, los tres primeros párrafos. *Certification path* es la cadena; *end entity*, el certificado final; *self-issued*, uno en el que coinciden quien firma y para quién es. Contestá:
    - Si un certificado no dice nada sobre si es una autoridad, ¿se puede usar su clave para comprobar otros?
    - ¿El último certificado de la cadena entra en la cuenta de `pathLenConstraint`? Buscá la frase que lo dice: la vas a necesitar en la parte 3.
-2. **§3.3, Revocation**, los cuatro primeros párrafos y el que sigue, hasta «frequency that CRLs are issued». Contestá:
+2. **§3.3, Revocation**, los cuatro primeros párrafos, hasta «frequency that CRLs are issued». Un cambio de página corta el cuarto. Contestá:
    - Además de una clave expuesta, ¿qué otros dos motivos nombra para revocar?
    - ¿Qué dato del certificado se busca en la lista?
    - ¿Por qué la lista se puede repartir por servidores que no son de confianza?
