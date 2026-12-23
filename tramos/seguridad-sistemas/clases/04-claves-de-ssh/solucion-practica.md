@@ -117,7 +117,7 @@ La tercera fila muestra algo para mejorar: la tablet puede mucho más de lo que 
 
 El 2 vuelve solo si la boletería lo necesita, con límites. Puse una clave nueva, `k5`, porque no se sabe por qué Orlando retiró la otra. Al 3 le faltaba `restrict`. El 4 se borra: el trabajo terminó, y un renglón vencido que nadie usa confunde. Sumar `expiry-time` a los otros es razonable si alguien se ocupa de renovarla.
 
-**Cerrar la contraseña:** comprobar que Orlando entra con su clave en una conexión nueva; dejarla abierta; preparar la vuelta atrás; poner `KbdInteractiveAuthentication no` en el archivo que gana; mirar `sshd -T`; recargar. **Las dos pruebas:** con la clave se entra, y a un cliente que solo ofrece contraseña, por los dos métodos, no se la piden. Además hay que cambiar la contraseña de `cupula`, porque quizá la tiene alguien más.
+**Cerrar la contraseña:** comprobar que Orlando entra con su clave en una conexión nueva; dejarla abierta; preparar la vuelta atrás; poner `KbdInteractiveAuthentication no` en el archivo que gana; mirar `sshd -T`; recargar. **Las dos pruebas:** con la clave se entra, y a un cliente que solo ofrece contraseña, por los dos métodos, no se la piden. Recién ahí, cancelar la vuelta atrás. Además hay que cambiar la contraseña de `cupula`, porque quizá la tiene alguien más.
 
 **La sesión de las 12:05:** cerrarla, después de anotar desde dónde venía y a qué hora empezó. Que la dirección sea del planetario no dice quién estaba sentado ahí.
 

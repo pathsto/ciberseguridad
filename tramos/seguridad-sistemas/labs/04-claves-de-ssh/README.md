@@ -25,7 +25,7 @@ En `trabajo/servidor` está lo que en la vida real estaría en la cabina: `sshd_
 
 Son ECDSA P-384. Las usamos por ahora, porque el OpenSSH de Debian 13 no trae firmas con ML-DSA. P-384 no es poscuántica: habrá que reemplazarla.
 
-`trabajo` tiene claves privadas de prueba, y algunas no tienen frase. Solo tu usuario puede leerlas. No las uses para nada más ni las subas a ningún lado. **No uses en tu servidor de verdad la línea `PerSourcePenalties no`** que puede aparecer en `sshd_config`: apaga una protección, y acá está porque vas a fallar a propósito.
+`trabajo` tiene claves privadas de prueba, y algunas no tienen frase. Solo tu usuario puede leerlas. No las uses para nada más ni las subas a ningún lado. **No uses en tu servidor de verdad la línea `PerSourcePenalties no`** que puede aparecer en `sshd_config`: apaga una protección, y acá está porque vas a fallar a propósito. Tampoco `LogLevel DEBUG`: anota de más sobre quienes entran, y el manual no lo recomienda.
 
 ## Si algo falla
 

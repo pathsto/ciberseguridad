@@ -1,5 +1,5 @@
 ---
-original: c0790687ecdd
+original: 7ad03910d1d4
 ---
 # A reference solution
 
@@ -120,7 +120,7 @@ The third row shows something to improve: the tablet can do much more than it ne
 
 Line 2 comes back only if the box office needs it, with limits. I put in a new key, `k5`, because it isn't known why Orlando withdrew the other one. Line 3 was missing `restrict`. Line 4 is deleted: the work is finished, and an expired line nobody uses is confusing. Adding `expiry-time` to the others is reasonable if someone takes care of renewing it.
 
-**Closing the password:** check that Orlando gets in with the key on a new connection; leave it open; prepare the way back; put `KbdInteractiveAuthentication no` in the file that wins; look at `sshd -T`; reload. **The two tests:** with the key you get in, and a client that only offers a password, by both methods, isn't asked for it. The `cupula` password also has to be changed, because perhaps someone else has it.
+**Closing the password:** check that Orlando gets in with the key on a new connection; leave it open; prepare the way back; put `KbdInteractiveAuthentication no` in the file that wins; look at `sshd -T`; reload. **The two tests:** with the key you get in, and a client that only offers a password, by both methods, isn't asked for it. Only then, cancel the way back. The `cupula` password also has to be changed, because perhaps someone else has it.
 
 **The 12:05 session:** close it, after writing down where it came from and what time it started. The address belonging to the planetarium doesn't say who was sitting there.
 

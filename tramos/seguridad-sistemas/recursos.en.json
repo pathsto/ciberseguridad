@@ -1,5 +1,5 @@
 {
-  "original": "2830dbbec582",
+  "original": "325ae50a20cb",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -61,7 +61,7 @@
       "titulo": "faillock.conf(5)",
       "por_que": "Class 2. Read: the options. Gives the default values of `deny`, `fail_interval` and `unlock_time`, and warns about the cost of locking for good. Link only."
     },
-    "pam-unix-man": {
+    "pam-unix-man7": {
       "titulo": "pam_unix(8)",
       "por_que": "Class 2. Read: the description and the options. Says what the module checks in `auth` and which dates it looks at in `account`. Link only."
     },
@@ -131,7 +131,7 @@
     },
     "sshd-config-man": {
       "titulo": "sshd_config(5)",
-      "por_que": "Class 4. Read: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods and ForceCommand. Shows why turning off a single option can leave passwords open. Link only."
+      "por_que": "Classes 1 and 4. Read: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods and ForceCommand. Shows why turning off a single option can leave passwords open. Link only."
     },
     "openssh-poscuantica": {
       "titulo": "OpenSSH: Post-Quantum Cryptography",
@@ -195,7 +195,7 @@
     },
     "capabilities-man": {
       "titulo": "capabilities(7)",
-      "por_que": "Class 6. Read: the description and CAP_NET_BIND_SERVICE. Shows the parts root’s power is divided into. Link only."
+      "por_que": "Classes 5 and 6. Read: the description and CAP_NET_BIND_SERVICE. Shows the parts root’s power is divided into. Class 5 only uses the beginning: a program can be lent one of those parts, without setuid. Link only."
     },
     "debian-apparmor-es": {
       "titulo": "The Debian Administrator’s Handbook, §14.4, “Introduction to AppArmor” (Debian 11 edition, in Spanish)",

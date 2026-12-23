@@ -1,5 +1,5 @@
 ---
-original: 67e10d7b5324
+original: f9fe32361bb4
 ---
 # The lock's control cabin
 
@@ -28,7 +28,7 @@ The scripts run as your user, without `sudo`. The server listens only on `127.0.
 
 They're ECDSA P-384. We use them for now, because Debian 13's OpenSSH doesn't come with ML-DSA signatures. P-384 isn't post-quantum: it will have to be replaced.
 
-`trabajo` has private test keys, and some have no passphrase. Only your user can read them. Don't use them for anything else or upload them anywhere. **Don't use on your real server the line `PerSourcePenalties no`** that may appear in `sshd_config`: it turns off a protection, and it's here because you're going to fail on purpose.
+`trabajo` has private test keys, and some have no passphrase. Only your user can read them. Don't use them for anything else or upload them anywhere. **Don't use on your real server the line `PerSourcePenalties no`** that may appear in `sshd_config`: it turns off a protection, and it's here because you're going to fail on purpose. Don't use `LogLevel DEBUG` either: it records too much about the people who log in, and the manual doesn't recommend it.
 
 ## If something fails
 
