@@ -1,5 +1,5 @@
 ---
-original: ca7b401a8562
+original: 204336c47c84
 ---
 # The report on the three days
 
@@ -15,7 +15,7 @@ For each statement, decide whether it holds up. For each one you mark as wrong, 
 > 4. `flujos.csv:24` isn’t joined with any machine: at that time, according to the leases, nobody had the address `10.6.1.20`.
 > 5. `ingresos.log:168` and `ingresos.log:169` are joined with the backup service, and they aren’t enough to say it signed in twice.
 > 6. The 15 identities are correct, because the control count adds up: 15 plus 3 plus 2 are the 20 events.
-> 7. `agente.jsonl:66` was done by the agent, and you can’t put at whose request because `P-22` had already ended.
+> 7. `agente.jsonl:66` is an action by the agent, and you can’t put at whose request because `P-22` had already ended.
 > 8. `base.csv:64` is joined with Rocío Vera: the database account `rocio` never belonged to anyone else.
 > 9. The join neither lost nor repeated events: it gave 20 rows, with 20 distinct ids, and there are 20 in `eventos` not counting the signals.
 

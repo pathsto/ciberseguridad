@@ -1,5 +1,5 @@
 ---
-original: 67608f3c5e13
+original: bacad5bec812
 ---
 # Your table and your answer, revised
 
@@ -13,7 +13,7 @@ Copy your answer to the opening question without changing it. In the practice, t
 - One decision I changed, and the evidence that changed it, was… If none changed, the evidence that supported it was…
 - I would change it again if…
 
-Write Tomás two or three sentences: what is known about who deleted reservation 52, what isn’t, and what has to be found out first.
+Write Tomás two or three sentences: what is known about who deleted reservation 52, what isn’t, and what has to be found out first. Then compare with the end of the practice’s solution.
 
 ## Present your work (7 min)
 

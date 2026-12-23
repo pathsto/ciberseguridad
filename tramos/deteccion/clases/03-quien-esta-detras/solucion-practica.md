@@ -2,6 +2,8 @@
 
 Tus frases pueden ser otras. Lo que tiene que coincidir son las filas, los números y qué dato decide cada caso. Las salidas son reales, de macOS con Python 3.14.3, el 23 de diciembre de 2026.
 
+**El club de remo, de la lectura 3.** Se sostiene que los 340 eventos salieron una vez cada uno y que los grupos suman. No se sostiene que las 310 atribuciones sean correctas: la cuenta no lo mira. Primero, averiguar en qué zona está la baja de las 18:00 y revisar los eventos de esa cuenta cercanos a esa hora.
+
 ## 1. La lectura y los papeles
 
 - **Qué se anota de cada préstamo:** la dirección IP, la dirección MAC, que identifica a la placa de red, y la hora.
@@ -264,3 +266,9 @@ fuente  nombre  una  otra
 **5. El evento 7.** «A las 16:05, la cuenta `delia` cambió el conteo 9». La licencia no cambia la tabla: la cuenta seguía siendo suya. Tampoco prueba que no haya sido ella, porque pudo entrar igual. Es un motivo para preguntar.
 
 **6. El comentario.** Es al revés. A la tarjeta 30 la usan varias personas, de a una y con firma, así que casi siempre se sabe quién la tenía. `bruno` lleva el nombre de una persona, y la usan tres sin anotar. No decide lo que dice la etiqueta, sino si se puede separar cuándo la tuvo cada uno.
+
+## La reserva 52
+
+Leé esto después de volver a tu respuesta, en la entrega.
+
+No se sabe quién la borró: la cuenta `rocio` estaba dada de baja desde el día anterior. `fichas` entró en el ómnibus cuando ya era de Tomás. `mostrador` la usan tres personas. `10.6.1.20` fue de `puesto-1` y después de `bibliobus`: sin la hora no se sabe de cuál. Lo primero es averiguar si la baja de `rocio` se hizo de verdad.

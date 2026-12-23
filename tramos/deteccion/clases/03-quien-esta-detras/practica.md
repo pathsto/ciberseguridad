@@ -55,7 +55,7 @@ Todos los datos son inventados. Los programas leen archivos de su carpeta: ningu
    python3 amancay.py consultar "SELECT accion = 'señal' AS es_señal, COUNT(*) AS filas FROM eventos GROUP BY es_señal"
    ```
 
-   `origen` es la dirección desde la que se actuó, si la línea la dice. Los flujos no saben de cuentas: ahí `actor` está vacío y el único nombre es esa dirección. En la segunda salida, 1 quiere decir que sí y 0, que no. Las 432 señales son de seis pares de fuente y equipo durante 72 horas: 6 × 72.
+   `origen` es la dirección desde la que se actuó, si la línea la dice. Los flujos no saben de cuentas: ahí `actor` está vacío y el único nombre es esa dirección. En el registro del agente, `en_nombre_de` trae el número de un permiso; en otros registros puede traer directamente a la persona. En la segunda salida, 1 quiere decir que sí y 0, que no. Las 432 señales son de seis pares de fuente y equipo durante 72 horas: 6 × 72.
 5. El `id` es el archivo y la línea de donde salió el evento, y `original` guarda esa línea. Pedí una:
 
    ```sh
@@ -95,7 +95,7 @@ Todos los datos son inventados. Los programas leen archivos de su carpeta: ningu
    `cargar` reemplaza lo que había en la tabla `identidades`. Un «hasta» vacío se guarda como `NULL`.
 5. Contestá: ¿por qué `fichas` tiene dos filas en los ingresos y no va marcada como compartida, si la usaron dos personas?
 
-Sin Linux ni macOS: escribí la tabla en papel con las **salidas A**.
+Sin Linux ni macOS: escribí la tabla en papel con las **salidas A**. Las identidades son `irene-paz`, `tomas-luna`, `rocio-vera`, `copias`, `asistente-catalogo`, `puesto-1`, `bibliobus` y `mostrador (compartida)`.
 
 **Para retomar:** guardá `identidades.csv`.
 
@@ -115,6 +115,8 @@ bash check.sh prediccion
 ```
 
 Si alguno no coincide, no cambies la respuesta enseguida. Buscá qué regla de las lecturas no aplicaste, y anotala.
+
+Sin Linux ni macOS: hacé la misma tabla en papel, con las columnas `id`, `quien` y `a_pedido_de`, para estos doce eventos de las **salidas A**: `ingresos.log:41`, `base.csv:15`, `ingresos.log:48`, `agente.jsonl:16`, `base.csv:17`, `flujos.csv:22`, `flujos.csv:24`, `ingresos.log:115`, `ingresos.log:119`, `flujos.csv:42`, `agente.jsonl:44` y `base.csv:64`. Compará con la parte 3 de la solución recién al terminar los doce.
 
 **Para retomar:** guardá `prediccion.csv` y las reglas que anotaste. Este es un buen lugar para cortar.
 

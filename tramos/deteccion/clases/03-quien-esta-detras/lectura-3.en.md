@@ -1,5 +1,5 @@
 ---
-original: cccdb369d8b5
+original: 70e8d5266ae2
 ---
 # Writing the join and counting (9 min)
 
@@ -61,7 +61,7 @@ The last row says less than it seems. The count looks at **how many**, not **who
 
 Fictional case. A rowing club joins 340 events. It reports: “310 with one identity, 22 with no identity and 8 doubtful. That’s 340, and none comes out twice. The 310 attributions are correct.” In the table, the closing of one account says `2026-05-04T18:00:00`, with no time zone.
 
-Write which part of the report holds up, which part doesn’t and what you would look at first.
+Write which part of the report holds up, which part doesn’t and what you would look at first. The answer is at the start of the practice’s solution: compare it when you open that.
 
 ## To take away
 

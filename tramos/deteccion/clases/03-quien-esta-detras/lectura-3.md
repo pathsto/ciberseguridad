@@ -58,7 +58,7 @@ La última fila dice menos de lo que parece. La cuenta mira **cuántos**, no **q
 
 Caso ficticio. Un club de remo une 340 eventos. Informa: «310 con una identidad, 22 sin identidad y 8 dudosos. Son 340 y ninguno sale dos veces. Las 310 atribuciones son correctas». En la tabla, la baja de una cuenta dice `2026-05-04T18:00:00`, sin zona horaria.
 
-Escribí qué parte del informe se sostiene, qué parte no y qué mirarías primero.
+Escribí qué parte del informe se sostiene, qué parte no y qué mirarías primero. La respuesta está al principio de la solución de la práctica: comparala cuando la abras.
 
 ## Para llevarte
 

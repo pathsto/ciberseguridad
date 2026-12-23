@@ -12,7 +12,7 @@ Para cada afirmación, decidí si se sostiene. Para cada una que marques como eq
 > 4. `flujos.csv:24` no se une con ningún equipo: a esa hora, según los préstamos, nadie tenía la dirección `10.6.1.20`.
 > 5. `ingresos.log:168` e `ingresos.log:169` se unen con el servicio de copias, y no alcanzan para decir que entró dos veces.
 > 6. Las 15 identidades son correctas, porque la cuenta de control cierra: 15 más 3 más 2 son los 20 eventos.
-> 7. `agente.jsonl:66` lo hizo el agente, y no se le puede poner a pedido de quién porque `P-22` ya había terminado.
+> 7. `agente.jsonl:66` es una acción del agente, y no se le puede poner a pedido de quién porque `P-22` ya había terminado.
 > 8. `base.csv:64` se une con Rocío Vera: la cuenta `rocio` de la base nunca fue de otra persona.
 > 9. La unión no perdió ni repitió eventos: dio 20 filas, con 20 id distintos, y en `eventos` hay 20 sin contar las señales.
 

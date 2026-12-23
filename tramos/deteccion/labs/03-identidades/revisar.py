@@ -189,6 +189,7 @@ def ronda(numero):
         ("puesto (compartida)", "ingresos", "puesto", hora(0), None),
         ("ayudante", "agente", "ayudante", hora(0), None), (gente[3], "agente", "P-1", hora(a), hora(b)),
         ("puesto (compartida)", "agente", "P-2", hora(0), None),
+        (gente[2], "base", "P-1", hora(0), None),
     ]
     azar.shuffle(tabla)
     casos = [
@@ -204,6 +205,7 @@ def ronda(numero):
         ("ingresos", "puesto", None, 70, "una cuenta compartida"),
         ("agente", "ayudante", "P-1", a, "un permiso que empieza justo a esa hora"),
         ("agente", "ayudante", "P-1", b, "un permiso que termina justo a esa hora"),
+        ("agente", "ayudante", "P-1", a - 1, "un permiso que todavía no había empezado"),
         ("agente", "ayudante", "P-2", 80, "un permiso pedido desde una cuenta compartida"),
         ("agente", "P-1", "ayudante", a, "quién actuó y quién lo pidió no son lo mismo"),
         ("ingresos", None, None, 90, "una señal, que no es un acto de nadie"),

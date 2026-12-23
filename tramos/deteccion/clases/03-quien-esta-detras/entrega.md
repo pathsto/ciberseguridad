@@ -10,7 +10,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. En la práctica, esa res
 - Una decisión que cambié, y la prueba que la cambió, fue… Si no cambió ninguna, la prueba que la sostuvo fue…
 - Cambiaría otra vez si…
 
-Escribile a Tomás dos o tres frases: qué se sabe de quién borró la reserva 52, qué no, y qué hay que averiguar primero.
+Escribile a Tomás dos o tres frases: qué se sabe de quién borró la reserva 52, qué no, y qué hay que averiguar primero. Después compará con el final de la solución de la práctica.
 
 ## Presentá tu trabajo (7 min)
 

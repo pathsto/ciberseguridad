@@ -1,9 +1,11 @@
 ---
-original: 6fa92a065d70
+original: f1100a8ebed3
 ---
 # Reference solution
 
 Your sentences may be different. What has to match are the rows, the numbers and which piece of data decides each case. The outputs are real, from macOS with Python 3.14.3, on 23 December 2026.
+
+**The rowing club, from reading 3.** It holds up that the 340 events came out once each and that the groups add up. It doesn’t hold up that the 310 attributions are correct: the count doesn’t look at that. First, find out which time zone the 18:00 closing is in, and review that account’s events around that time.
 
 ## 1. The reading and the papers
 
@@ -269,3 +271,9 @@ fuente  nombre  una  otra
 **5. Event 7.** “At 16:05, the account `delia` changed count 9.” The leave doesn’t change the table: the account was still hers. It doesn’t prove it wasn’t her either, because she could have signed in anyway. It’s a reason to ask.
 
 **6. The comment.** It’s the other way round. Several people use card 30, one at a time and signing for it, so you almost always know who had it. `bruno` carries one person’s name, and three use it without writing it down. What the label says doesn’t decide; what does is whether you can separate when each one had it.
+
+## Reservation 52
+
+Read this after going back to your answer, in the final submission step.
+
+It isn’t known who deleted it: the account `rocio` had been closed since the day before. `fichas` signed in on the bus when it was already Tomás’s. Three people use `mostrador`. `10.6.1.20` belonged to `puesto-1` and later to `bibliobus`: without the time you can’t tell which. The first thing is to find out whether `rocio` was really closed.

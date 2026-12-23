@@ -168,6 +168,8 @@ consulta "SELECT id, COUNT(*) AS veces FROM unidos GROUP BY id HAVING COUNT(*) >
 nou 's/a.desde <= e.hora/a.desde < e.hora/' 'con «desde» afuera' 'ingresos.log:119: revisá quien'
 nou 's/LEFT JOIN identidades AS a/JOIN identidades AS a/' 'con INNER JOIN' 'base.csv:61: se perdió'
 nou 's/e.hora < p.hasta/e.hora <= p.hasta/' 'un permiso que ya terminó' 'agente.jsonl:66: revisá a_pedido_de'
+nou 's/p.desde <= e.hora/1 = 1/' 'un permiso que no había empezado' 'revisá a_pedido_de'
+nou 's/p.fuente = e.fuente/1 = 1/' 'el permiso sin la fuente' 'sale 2 veces'
 nou "s/WHERE e.accion <> 'señal'//" 'con las señales' 'no tendría que salir'
 nou "s/WHERE e.accion <> 'señal'/WHERE e.actor IS NOT NULL/" 'sin los que no tienen actor' 'base.csv:61: se perdió'
 nou 's/COALESCE(e.actor, e.origen)/e.actor/' 'sin usar la dirección' 'flujos.csv:22: revisá quien'

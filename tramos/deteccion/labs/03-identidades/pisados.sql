@@ -1,4 +1,5 @@
 -- Pares de períodos del mismo nombre que se pisan. Si la tabla está bien, no da ninguna fila.
+-- rowid es el número interno de cada fila: evita comparar una fila con ella misma y repetir el par.
 SELECT x.fuente, x.nombre, x.identidad AS una, y.identidad AS otra
 FROM identidades AS x
 JOIN identidades AS y

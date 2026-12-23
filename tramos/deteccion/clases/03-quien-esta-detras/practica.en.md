@@ -1,5 +1,5 @@
 ---
-original: 093c6f054d00
+original: e3d40c91e585
 ---
 # Amancay’s identity table
 
@@ -58,7 +58,7 @@ All the data is made up. The programs read files from their own folder: none of 
    python3 amancay.py consultar "SELECT accion = 'señal' AS es_señal, COUNT(*) AS filas FROM eventos GROUP BY es_señal"
    ```
 
-   The actions are signing in (`ingreso`), changing (`cambiar`), connecting (`conexión`), reading (`leer`) and deleting (`borrar`). `origen` (origin) is the address the action came from, if the line says so. The flows know nothing about accounts: there `actor` is empty and the only name is that address. In the second output, `es_señal` asks whether the row is a signal: 1 means yes and 0 means no. The 432 signals come from six pairs of source and machine over 72 hours: 6 × 72.
+   The actions are signing in (`ingreso`), changing (`cambiar`), connecting (`conexión`), reading (`leer`) and deleting (`borrar`). `origen` (origin) is the address the action came from, if the line says so. The flows know nothing about accounts: there `actor` is empty and the only name is that address. In the agent’s log, `en_nombre_de` holds the number of a permission; in other logs it may hold the person directly. In the second output, `es_señal` asks whether the row is a signal: 1 means yes and 0 means no. The 432 signals come from six pairs of source and machine over 72 hours: 6 × 72.
 5. The `id` is the file and the line the event came from, and `original` keeps that line. Ask for one:
 
    ```sh
@@ -98,7 +98,7 @@ All the data is made up. The programs read files from their own folder: none of 
    `cargar` (load) replaces what was in the table `identidades`. An empty `hasta` is saved as `NULL`.
 5. Answer: why does `fichas` have two rows in the sign-ins and isn’t marked as shared, if two people used it?
 
-Without Linux or macOS: write the table on paper with **outputs A**.
+Without Linux or macOS: write the table on paper with **outputs A**. The identities are `irene-paz`, `tomas-luna`, `rocio-vera`, `copias`, `asistente-catalogo`, `puesto-1`, `bibliobus` and `mostrador (compartida)`.
 
 **To pick up later:** keep `identidades.csv`.
 
@@ -118,6 +118,8 @@ bash check.sh prediccion
 ```
 
 If one doesn’t match, don’t change the answer right away. Look for which rule from the readings you didn’t apply, and write it down.
+
+Without Linux or macOS: make the same table on paper, with the columns `id`, `quien` and `a_pedido_de`, for these twelve events from **outputs A**: `ingresos.log:41`, `base.csv:15`, `ingresos.log:48`, `agente.jsonl:16`, `base.csv:17`, `flujos.csv:22`, `flujos.csv:24`, `ingresos.log:115`, `ingresos.log:119`, `flujos.csv:42`, `agente.jsonl:44` and `base.csv:64`. Compare with part 3 of the solution only when you’ve finished all twelve.
 
 **To pick up later:** keep `prediccion.csv` and the rules you wrote down. This is a good place to stop.
 
