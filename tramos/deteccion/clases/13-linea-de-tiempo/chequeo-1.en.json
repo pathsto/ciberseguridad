@@ -1,0 +1,32 @@
+{
+  "original": "b6f6e698f755",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A cash register’s clock is 40 seconds slow. It shows that a drawer was opened at 09:10:00. What time was it opened?",
+      "opciones": [
+        "09:09:20",
+        "09:10:40",
+        "09:10:00, with ±40 seconds"
+      ],
+      "explicacion": "At 09:10:40. It is slow, so it is −40 seconds ahead, and subtracting −40 is adding 40. In words: if the clock is slow, the thing happened after the time it shows. The first option is the sign mistake, which leaves the time 80 seconds before the true one. The third confuses the error with the margin: the error is known and corrected; the margin is what is still not known after correcting."
+    },
+    "c1-2": {
+      "enunciado": "NIST’s guide gives this example: by the recorded times, A happened 45 seconds before B; in reality, A happened two minutes after B. How far apart are the two clocks?",
+      "opciones": [
+        "75 seconds",
+        "120 seconds",
+        "165 seconds"
+      ],
+      "explicacion": "165 seconds. A has to be moved from 45 seconds before B to 120 after: 45 + 120. The 75 comes from subtracting, as if both distances went the same way. The 120 forgets the 45 that were already there. Notice what is enough to turn an order around: less than three minutes between two clocks, which at a glance show almost the same."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A weighing scale records a weighing at 11:20:00. The line reached the machine that gathers the logs, whose clock is right, at 11:16:30. What can you say?",
+      "opciones": [
+        "That the scale’s clock is at least three and a half minutes fast",
+        "That the scale’s clock is exactly three and a half minutes fast",
+        "That someone changed the line after it arrived"
+      ],
+      "explicacion": "At least that. Nothing arrives before it happens, so the weighing was at 11:16:30 or a little earlier, and the scale showed 11:20:00. How much faster it is isn’t known, because the time it took to arrive is missing. The second option forgets that delay. The third looks for a culprit where a wrong clock is enough. Don’t use this number to correct the time: compare the clock with the reference one."
+    }
+  }
+}

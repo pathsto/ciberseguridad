@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para entrar al sistema de un vivero se pide una contraseña y después un código que llega al correo. A ese correo se entra solo con la misma contraseña. Alguien la descubre. ¿Qué pasa?",
+      "opciones": [
+        "No entra: todavía le falta el código, que es un segundo paso",
+        "Entra: con esa contraseña abre el correo y lee el código",
+        "Entra sin necesitar el código, porque ya tiene la contraseña"
+      ],
+      "correcta": 1,
+      "explicacion": "Entra, porque con la misma contraseña abre el correo y lee el código. Son dos pasos, pero dependen del mismo secreto. En la clase 5 de Introducción a la seguridad viste que un segundo factor sirve cuando es independiente del primero. La primera opción cuenta pasos. La tercera se saltea el código, que el sistema sigue pidiendo."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente lee los pedidos de una ferretería y prepara un resumen. Su cuenta puede leer pedidos, cambiarlos y borrarlos. ¿Qué permisos le dejás?",
+      "opciones": [
+        "Leer y cambiar, por si un pedido viene mal escrito",
+        "Los tres, porque hasta hoy nunca borró nada",
+        "Leer, que es lo que usa para resumir"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo leer. Es el privilegio mínimo de la clase 14 de Introducción a la seguridad: lo que la tarea necesita y nada más. Que nunca haya borrado nada cuenta lo que pasó, no lo que puede pasar. Y corregir pedidos es otra tarea, que nadie le pidió."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un estudio de fotos guarda una copia de su agenda todos los viernes. Hoy es miércoles y la agenda se arruinó. Ayer se cargaron seis turnos. Restauran la copia del viernes y abre bien. ¿Está todo resuelto?",
+      "respuesta_modelo": "No. La copia trae la agenda como estaba el viernes. Faltan los cambios de después, entre ellos los seis turnos de ayer. Hay que buscarlos en otro lado, por ejemplo en los mensajes de los clientes, y volver a cargarlos.",
+      "explicacion": "Que la copia abra muestra que se puede restaurar. No trae lo que se cargó después. En la clase 3 de Introducción a la seguridad restauraste un archivo cuidando de no perder las actualizaciones. Si contestaste que sí, faltó mirar la fecha de la copia."
+    }
+  ]
+}

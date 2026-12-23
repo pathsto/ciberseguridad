@@ -1,0 +1,32 @@
+{
+  "original": "4cf089d79b88",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A gym’s page keeps the day’s bookings in a Python list, inside the server’s program. At 11 there are twelve. The power goes out, comes back, and the server starts by itself. What should the program have done for the twelve to still be there?",
+      "opciones": [
+        "Store each booking outside its memory, for example in a file, at the moment it arrived",
+        "Read the whole list on starting, before handling the first request",
+        "Leave the list in a global variable, so that it isn’t lost between one request and another"
+      ],
+      "explicacion": "Store them outside, and at that moment. A program’s memory ends with it, and a power cut gives no warning: storing on closing would have been too late. Reading on starting only helps if someone wrote something to read beforehand. The global variable is the tempting answer, because it does make the list last between requests, but it’s still memory of the same program. What you had to look at: where the data are when the program isn’t running."
+    },
+    "c1-2": {
+      "enunciado": "In an application built like the choir’s, handling `GET /inicio` makes three functions call `conexion()`. Two requests arrive at that address, one after the other. How many connections are opened in total?",
+      "opciones": [
+        "One",
+        "Two",
+        "Six"
+      ],
+      "explicacion": "Two: one per request. Within the same request, the first function opens it and leaves it in `g`; the other two find it there. At the end, Flask calls `cerrar` and throws that `g` away. The second request begins with another one, empty. It would be six if `conexion()` didn’t look at `g` before opening. Only one, if it were kept forever, which is exactly what `g` doesn’t do."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An application like the choir’s turns on foreign keys in its `crear-base` command, just before creating the tables. `conexion()` doesn’t mention them, and on that computer SQLite comes with them turned off. Later, a page stores a loan of a score that doesn’t exist. What happens?",
+      "opciones": [
+        "The database rejects it, because they were turned on when creating the tables",
+        "The database rejects it, if the server was restarted after creating them",
+        "It goes in"
+      ],
+      "explicacion": "It goes in. The connection the command used has already been closed, and the setting went with it. The page works with another one, opened for that request, which nobody set up. Restarting changes nothing, because the file doesn’t store that setting. The most common mistake is to think that the database is what gets turned on; it’s the connection. That’s why the line goes in the function that opens them all."
+    }
+  }
+}
