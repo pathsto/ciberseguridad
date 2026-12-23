@@ -31,7 +31,7 @@ Tus números van a ser otros. Lo que se espera:
 En nuestra prueba, en una computadora con Linux de 16 CPU, `./hilos 1000000` dio 1 068 036, 1 065 981 y 1 128 278, con 2 000 000 esperado. Limitado a una sola CPU con `taskset -c 0`, dio 2 000 000 tres veces con un millón de vueltas, y 157 298 522, 167 991 510 y 162 598 093 con cien millones (esperado: 200 000 000). Las direcciones de `propias` en A y B quedaron separadas por unos 8 MiB; `&total` fue la misma.
 
 - **Contra la clase 4:** las dos copias de `espera.sh` tenían PID distintos, su propia memoria de datos y, en nuestra prueba, direcciones virtuales distintas para `/usr/bin/bash`. Acá los hilos tienen el mismo PID, el mismo `maps` y la misma `&total`.
-- **El `kill`:** desaparecen las tres filas. La señal va al proceso, y la acción por omisión de la que manda `kill`, terminar, termina el proceso entero, con todos sus hilos.
+- **El `kill`:** desaparecen las tres filas. La señal va al proceso, y la acción por defecto de la que manda `kill`, terminar, termina el proceso entero, con todos sus hilos.
 - **Lo que no se puede saber con esta salida:** en qué frames físicos está cada página, ni en qué orden se intercalaron los hilos en cada corrida. Que se perdieron sumas sí se sabe; cuáles y cuándo, no.
 
 ## 3. Trazas con el simulador

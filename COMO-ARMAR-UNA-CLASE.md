@@ -194,7 +194,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 | Dominio público, CC BY, o CC BY-SA compatible con la de este repo (2.0 en adelante) | Copiarlo, traducirlo o adaptarlo dentro de la clase, con atribución |
 | CC con NC (no comercial) o ND (sin derivadas), o sin licencia abierta | Solo enlazarlo, con una línea propia que diga qué mirar y para qué |
 
-- **La atribución va por sección**, al final de cada parte que usa material de otros, y dice cuatro cosas: autor, link, licencia y qué se cambió. Por ejemplo:
+- **La atribución va por sección**, al final de cada parte que usa material de otros, y dice cuatro cosas: autor, enlace, licencia y qué se cambió. Por ejemplo:
 
   ```md
   > **Fuente:** adaptado de [Título del original](https://...), de Autor, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción, recorte y ejemplos propios.
@@ -237,7 +237,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 **Cómo se traduce.**
 - **Fiel al original.** Se traduce lo que dice la versión en español: no se agregan datos, ejemplos ni explicaciones, y no se saca nada. Si al traducir aparece un error o algo poco claro, se corrige primero en español y después se traduce.
-- **Las mismas fuentes.** Las atribuciones, los links y las citas son los mismos. Si una fuente tiene edición oficial en el otro idioma, la versión traducida puede enlazar esa edición, siempre que diga lo mismo; si no, enlaza la original.
+- **Las mismas fuentes.** Las atribuciones, los enlaces y las citas son los mismos. Si una fuente tiene edición oficial en el otro idioma, la versión traducida puede enlazar esa edición, siempre que diga lo mismo; si no, enlaza la original.
 - **Los casos ficticios siguen marcados como ficticios**, y los nombres de personas y comercios ficticios no se cambian.
 - **Términos técnicos.** Se usa el término del oficio en cada idioma. La primera vez que aparece un término en la versión en español va con su equivalente en inglés entre paréntesis, por ejemplo integridad (*integrity*), y en la versión en inglés no hace falta el español.
 - **Lo que tiene que funcionar igual:** las preguntas tienen las mismas opciones, en el mismo orden y con la misma correcta; los comandos, nombres de archivo y salidas de un laboratorio no se traducen.
@@ -330,7 +330,7 @@ Lo que se enlaza como paso de una clase, y cada obra de la bibliografía, tiene 
 
 No pegues reproductores (`<iframe>`) ni HTML dentro de los archivos Markdown: un video va siempre como paso `recurso`, así lleva su ficha, su licencia y el modo privacidad. El validador avisa si un Markdown trae un `<iframe>`.
 
-Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). Un video dice además qué subtítulos comprobados tiene (`subtitulos`, por ejemplo `["en", "es"]`). El link tiene que ser `https`.
+Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el enlace y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). Un video dice además qué subtítulos comprobados tiene (`subtitulos`, por ejemplo `["en", "es"]`). El enlace tiene que ser `https`.
 
 ## 7. Antes de proponer la clase
 
@@ -394,7 +394,7 @@ Quien mantiene el camino revisa con esta lista:
 - [ ] Cada video dura hasta 6 minutos o se marca el tramo, dice qué observar, muestra algo que el texto no puede y el chequeo siguiente pregunta por él.
 - [ ] Los tiempos suman los `minutos` de la clase: si se agregó algo, se dice qué se recortó.
 - [ ] Cada dato verificable tiene fuente y los casos ficticios están marcados.
-- [ ] Lo adaptado tiene una licencia que lo permite y su atribución por sección: autor, link, licencia y cambios.
+- [ ] Lo adaptado tiene una licencia que lo permite y su atribución por sección: autor, enlace, licencia y cambios.
 - [ ] La práctica se puede hacer a mano y produce evidencia.
 - [ ] El laboratorio, si hay, corre local y su `probar.sh` pasa.
 - [ ] El error plantado no es obvio y su solución enseña.
@@ -421,7 +421,7 @@ Las fallas que más se repitieron en las revisiones. Repasalas antes de proponer
 
 ## 9. Versiones
 
-Cada clase tiene su `version` (`1.0.0`). Si cambiás algo menor, como una errata o un link, subí el último número. Si cambia lo que se pide hacer, subí el del medio. Si la clase es otra, el primero. El progreso de cada persona guarda con qué versión hizo la clase.
+Cada clase tiene su `version` (`1.0.0`). Si cambiás algo menor, como una errata o un enlace, subí el último número. Si cambia lo que se pide hacer, subí el del medio. Si la clase es otra, el primero. El progreso de cada persona guarda con qué versión hizo la clase.
 
 ## Licencia
 

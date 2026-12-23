@@ -4,7 +4,7 @@
 
 **Caso ficticio.** La Resma es un local de fotocopias. Alguien revisó su sistema con STRIDE. Estas son las constancias:
 
-- **A.** El estudiante sube un archivo por la página y deja su nombre y su mail. No tiene cuenta. La página le da un número de trabajo.
+- **A.** El estudiante sube un archivo por la página y deja su nombre y su correo. No tiene cuenta. La página le da un número de trabajo.
 - **B.** El programa de pedidos guarda los archivos en la carpeta de trabajos. No consta quién puede abrir esa carpeta.
 - **C.** La página funciona con TLS.
 - **D.** Cada empleado entra al programa de impresión con su propia cuenta. El programa anota en una lista quién imprimió cada trabajo y a qué hora. Los empleados pueden editar esa lista.
@@ -23,7 +23,7 @@ El informe de revisión tiene **cuatro errores**:
 6. Que un extraño lea un archivo de la carpeta tiene control, porque la página funciona con TLS.
 7. La misma carpeta puede tener dos filas: una de Information disclosure y otra de Denial of service.
 8. El borrado a las 48 horas es un control parcial: acorta el tiempo para leer un archivo y no dice nada de las copias.
-9. Que un estudiante niegue haber encargado un trabajo sigue abierto, porque el nombre y el mail los escribe quien quiera.
+9. Que un estudiante niegue haber encargado un trabajo sigue abierto, porque el nombre y el correo los escribe quien quiera.
 10. La fila sobre la lectura de archivos se puede sacar: nunca hubo un aviso de que pasara.
 
 Antes de ver la referencia, elegí los cuatro números. Para cada uno escribí la constancia o la regla que lo refuta, la frase corregida y qué pregunta se dejaría de hacer por creerlo. Después defendé dos afirmaciones que dejarías como están, con su constancia.

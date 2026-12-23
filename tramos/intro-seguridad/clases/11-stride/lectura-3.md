@@ -24,7 +24,7 @@ Una fila con «Sí» tampoco se borra. Si mañana cambia el sistema, alguien tie
 
 **Caso ficticio.** La Cuerda es una escuela de guitarra. Esto es lo que consta:
 
-- **A.** El alumno pide su clase por la página, con nombre y mail. No tiene cuenta.
+- **A.** El alumno pide su clase por la página, con nombre y correo. No tiene cuenta.
 - **B.** El programa guarda los pedidos en la agenda.
 - **C.** Cada profesor entra con su cuenta y ve solo a sus alumnos. La secretaria lo probó ayer con dos cuentas.
 - **D.** Cada noche se copia la agenda en un disco. Nadie probó recuperarla desde ahí.
@@ -36,7 +36,7 @@ Y estas son las filas que escribió un voluntario:
 | 1 | Agenda | Information disclosure | Un profesor ve los alumnos de otro | No consta |
 | 2 | Agenda | Denial of service | La agenda se pierde y no se puede usar | Sí: hay una copia (D) |
 | 3 | Página | Tampering | Hackearon la página | No consta |
-| 4 | Alumno | Spoofing | Alguien pide una clase con el nombre y el mail de otro | No consta |
+| 4 | Alumno | Spoofing | Alguien pide una clase con el nombre y el correo de otro | No consta |
 
 Revisalas sin ayuda. Hay filas para corregir y también para dejar. Para cada una, escribí tu decisión y en qué constancia te apoyás. Guardá tu hoja: el chequeo vuelve sobre este caso.
 

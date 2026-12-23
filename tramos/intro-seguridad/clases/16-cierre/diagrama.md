@@ -31,8 +31,8 @@ Si cambiás de vía a mitad de camino, no perdés nada: las cuatro partes usan l
 
 | Código | Constancia |
 |---|---|
-| R1 | La empresa de envíos carga cada paquete en el programa Carga: número, y nombre y mail de quien lo espera. Entra con la cuenta «envíos», que comparten todos sus choferes. |
-| R2 | Carga guarda el paquete en la lista y le agrega un código de retiro de seis cifras. Le manda por mail a quien lo espera el número y el código. |
+| R1 | La empresa de envíos carga cada paquete en el programa Carga: número, y nombre y correo electrónico de quien lo espera. Entra con la cuenta «envíos», que comparten todos sus choferes. |
+| R2 | Carga guarda el paquete en la lista y le agrega un código de retiro de seis cifras. Le manda por correo electrónico a quien lo espera el número y el código. |
 | R3 | No consta si la contraseña de «envíos» se cambia cuando un chofer deja la empresa. |
 | R4 | En la página Consulta, sin cuenta, cualquiera escribe un número de paquete y ve si llegó y a nombre de quién está. Los números van seguidos. |
 | R5 | Para retirar, el vecino dice el código. La empleada lo escribe en el programa Retiros, que le muestra el número y el nombre. Ella entrega el paquete y marca «retirado». No se pide nada más. |
