@@ -1,5 +1,5 @@
 {
-  "original": "d601e883ed49",
+  "original": "32f632b0dced",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -252,6 +252,10 @@
     "man-connect": {
       "titulo": "connect(2)",
       "por_que": "Class 7. Read: the description. Says what connect does on a datagram socket: it sets the destination and the only source it receives from. Link only."
+    },
+    "man-iptables": {
+      "titulo": "iptables-extensions(8)",
+      "por_que": "Class 7. Read: REJECT for IPv4. Says that a filter can answer with an ICMP notice, and that by default it’s the port unreachable one. The class writes no rules."
     },
     "kernel-udp": {
       "titulo": "Linux 6.12, net/ipv4/udp.c",

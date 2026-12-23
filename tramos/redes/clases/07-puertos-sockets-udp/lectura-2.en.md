@@ -1,5 +1,5 @@
 ---
-original: 7f1b758ebf0d
+original: 2a5d1e12e562
 ---
 # Silence or refusal
 
@@ -13,7 +13,7 @@ Suppose the datagram reaches the host, but no UDP socket has that port. The prog
 
 That protocol is ICMP: hosts use it to give notice that a packet couldn’t be delivered. The notice is called *Port Unreachable*, and it carries the start of the datagram that caused it. With that, the client’s kernel finds which socket it had come from.
 
-The standard says the host **should** send it, not that it always does. Also, a filtering device can discard those notices along the way. That’s why the advice is not to depend on them. If the notice doesn’t arrive, the client sees the same as with any other failure: silence.
+The standard says the host **should** send it, not that it always does. Also, a filtering device can discard those notices along the way. It can also send one itself, to stop a message, even if the program is open. That’s why the advice is not to depend on them. If the notice doesn’t arrive, the client sees the same as with any other failure: silence.
 
 ## The kernel got the notice: does the program find out?
 
@@ -27,7 +27,7 @@ A UDP socket can be **connected**. The word is confusing: `connect` on a UDP soc
 
 And if the socket isn’t connected, like the one in `cliente_1.py`? On Linux, the kernel gets the notice and doesn’t pass it to the program. Other systems may do something else. The Windows documentation says that `recvfrom` can fail with an error, `WSAECONNRESET`, if an earlier send produced a *Port Unreachable*, and it doesn’t limit that to connected sockets.
 
-The error doesn’t arrive at the moment of sending, either. It shows up in a **later** operation on the same socket: in the `recv` that follows or in the next `send`. It’s about something you had already sent.
+The error doesn’t arrive at the moment of sending, either. It shows up in a **later** operation on the same socket: in the `recv` that follows or in the next `send`. It’s about something you had already sent, and it doesn’t say which of your sends it was.
 
 Watch out for the Linux manual page udp(7): it says errors are passed on even when the socket isn’t connected. The kernel’s code does what we described above, unless the program asks for those notices with an option, `IP_RECVERR`. Which one do you believe? In the practice you’ll check it.
 
@@ -64,9 +64,9 @@ The send is now inside the `try`. Why is that needed here, when in `cliente_1.py
 | The client sees | What it supports | What it doesn’t support |
 | --- | --- | --- |
 | An answer | That something answered from that address and port | Which program it was |
-| A refusal | That a notice arrived: for an earlier send, that port wasn’t receiving | That it’s still so now, or that none of the sends arrived |
+| A refusal | That a notice arrived: an earlier send wasn’t delivered | That the program is closed, that it’s still so now, or that none of the sends arrived |
 | A timeout | That nothing arrived within that time | What the cause was |
 
 The last row is the one most often misread. Behind the same silence there may be a lost request, a lost reply, a slow or stuck program, a filtered notice or, on Linux, an unconnected socket that didn’t hear about the refusal.
 
-> **Source:** the notice, from “Destination Unreachable” in [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html); that the host should send it and that UDP has to pass errors to the application, from §§4.1.3.1 and 4.1.3.3 of [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html); that it gets filtered and shouldn’t be relied on, from §5.2 of [RFC 8085](https://www.rfc-editor.org/rfc/rfc8085.html). What `connect` does, from [connect(2)](https://man7.org/linux/man-pages/man2/connect.2.html). What the manual says, from [udp(7)](https://man7.org/linux/man-pages/man7/udp.7.html), and what the kernel does, from the function `__udp4_lib_err` in [net/ipv4/udp.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/udp.c), version 6.12. The Windows case, from [recvfrom](https://learn.microsoft.com/en-us/windows/win32/api/winsock/nf-winsock-recvfrom). They are only linked. The program and the table are our own.
+> **Source:** the notice, from “Destination Unreachable” in [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html); that the host should send it and that UDP has to pass errors to the application, from §§4.1.3.1 and 4.1.3.3 of [RFC 1122](https://www.rfc-editor.org/rfc/rfc1122.html); that it gets filtered and shouldn’t be relied on, from §5.2 of [RFC 8085](https://www.rfc-editor.org/rfc/rfc8085.html); that a filter can send the same notice, from the `REJECT` target in [iptables-extensions(8)](https://manpages.debian.org/trixie/iptables/iptables-extensions.8.en.html). What `connect` does, from [connect(2)](https://man7.org/linux/man-pages/man2/connect.2.html). What the manual says, from [udp(7)](https://man7.org/linux/man-pages/man7/udp.7.html), and what the kernel does, from the function `__udp4_lib_err` in [net/ipv4/udp.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/udp.c), version 6.12. The Windows case, from [recvfrom](https://learn.microsoft.com/en-us/windows/win32/api/winsock/nf-winsock-recvfrom). They are only linked. The program and the table are our own.

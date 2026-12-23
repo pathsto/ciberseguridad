@@ -1,5 +1,5 @@
 {
-  "original": "bcdd380a916c",
+  "original": "3b7f78a8ff96",
   "titulo": "Ports, sockets and UDP",
   "objetivos": [
     "Explain what a UDP port identifies and where each side gets the other’s from.",
@@ -53,6 +53,9 @@
     "winsock-recvfrom": {
       "para_que": "In English. The `WSAECONNRESET` error, for what can happen on Windows."
     },
+    "man-iptables": {
+      "para_que": "In English. The `REJECT` target: by default it answers with a port unreachable notice. Only to know that a filter can also refuse."
+    },
     "man-ss": {
       "para_que": "In English. The options `-u`, `-l`, `-n` and `-p`, to see who’s listening."
     },
@@ -96,7 +99,7 @@
       "titulo": "Sending again (6 min)"
     },
     "practica": {
-      "titulo": "Two programs, one port and messages that get lost (180 min)"
+      "titulo": "Two programs, one port and messages that get lost (200 min)"
     },
     "error": {
       "titulo": "The guide for the next shift (17 min)",

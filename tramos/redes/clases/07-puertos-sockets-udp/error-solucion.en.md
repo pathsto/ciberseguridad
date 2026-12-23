@@ -1,5 +1,5 @@
 ---
-original: 2d07a23ef62a
+original: 2fe5c49b8cbc
 ---
 # Solution: the guide for the next shift
 
@@ -9,7 +9,7 @@ The wrong ones are **3**, **6** and **8**.
 
 **3. Silence doesn’t say the kitchen is open.** On Linux, an unconnected socket doesn’t get the notice that nobody’s listening, so a closed kitchen also gives a timeout. **Evidence:** the first row of the table in part 3. **Minimal test:** close the kitchen and run `cliente_1.py`; a timeout is expected. **What it took to notice:** asking whether that client could see a refusal. The absence of a notice only says something if the notice would have reached you.
 
-**6. The checksum doesn’t recognize copies.** It detects damaged data. An exact copy carries the same sum, just as correct, and passes. **Evidence:** the UDP header has no field that numbers the messages. **Minimal test:** open `servidor_2.py` and send `a1 2 pizzas` twice; two noted orders are expected, even though the data are identical. **What it took:** separating “it arrived undamaged” from “it arrived only once”.
+**6. The checksum doesn’t recognize copies.** It detects damaged data. An exact copy carries the same sum, just as correct, and passes. **Evidence:** the UDP header has no field that numbers the messages. **Minimal test:** open `servidor_2.py` with `pierde-respuesta` and run `cliente_3.py`. Both sends leave from the same port with the same data, so they carry the same checksum, and two noted orders are expected. **What it took:** separating “it arrived undamaged” from “it arrived only once”.
 
 **8. It’s at most once, not exactly once.** The identifier prevents the copy. It doesn’t prevent all three attempts from being lost, and then the order is noted zero times. Also, memory is wiped by a restart, and then it can be two. **Evidence:** the last output of part 4: three attempts without an answer and status 1. **Minimal test:** run `cliente_3.py` with the kitchen closed and then open it; nothing noted is expected. **What it took:** looking for a case where the fix isn’t enough before writing “exactly”.
 

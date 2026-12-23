@@ -5,7 +5,6 @@ salvo los puertos que elige el sistema.
 """
 import re
 import signal
-import socket
 import subprocess
 import sys
 import tempfile
@@ -28,6 +27,7 @@ def programas(sufijo):
 
 
 def normal(texto):
+    texto = re.sub(r"pid=\d+", "pid=PID", texto)
     return re.sub(r"\b(?!20007\b)[1-6]\d{4}\b", "PUERTO", texto)
 
 
@@ -69,12 +69,18 @@ with tempfile.TemporaryDirectory() as tmp:
     for i in range(3):
         mostrar(f"cliente_1, vez {i + 1}", correr("cliente_1.py", PUERTO, "a1 2 pizzas"), i == 0)
     mostrar("segundo servidor", correr("servidor_1.py", PUERTO).splitlines()[-1] + "\n")
-    mostrar("ss", subprocess.run(["ss", "-Hlun", f"sport = :{PUERTO}"], text=True, capture_output=True).stdout)
-    with socket.socket() as tcp:
-        tcp.bind(("127.0.0.1", int(PUERTO)))
-        tcp.listen()
-        print("TCP y UDP en el mismo número: bien")
-    mostrar("servidor_1", cerrar(p, primera))
+    mostrar("ss", subprocess.run(["ss", "-Hlunp", f"sport = :{PUERTO}"], text=True, capture_output=True).stdout)
+    web = subprocess.Popen([sys.executable, "-m", "http.server", PUERTO, "--bind", "127.0.0.1"], cwd=dir_,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    curl = subprocess.run(["curl", "-sI", "--retry", "10", "--retry-connrefused", "--retry-delay", "1",
+                           f"http://127.0.0.1:{PUERTO}/"], text=True, capture_output=True, timeout=30)
+    assert " 200 " in curl.stdout.splitlines()[0], curl
+    assert "van 4" in correr("cliente_1.py", PUERTO, "a1 2 pizzas")
+    web.terminate()
+    web.wait()
+    print("http.server y la cocina contestan a la vez en el mismo número: bien")
+    salida = cerrar(p, primera)
+    mostrar("servidor_1", "".join(x for x in salida.splitlines(True) if "anotados: 4" not in x))
 
     # Nadie escucha, y alguien escucha y no contesta.
     for cliente in ("cliente_1.py", "cliente_2.py"):
@@ -95,6 +101,22 @@ with tempfile.TemporaryDirectory() as tmp:
             mostrar(f"{servidor} {regla}", cerrar(p, primera), publicada and regla != "normal")
     mostrar("cliente_3, nadie escucha", correr("cliente_3.py", PUERTO, "a1 2 pizzas", codigo=True))
 
+    # Paso 6 de la parte 4: con 3 segundos de espera, dos pérdidas distintas y la misma pantalla.
+    (dir_ / "cliente_3s.py").write_text(es["cliente_3.py"].replace("s.settimeout(1)", "s.settimeout(3)"), "utf-8")
+    p, primera = arrancar("servidor_2.py", PUERTO, "pierde-respuesta")
+    una = correr("cliente_3s.py", PUERTO, "a1 2 pizzas", codigo=True)
+    mostrar("espera de 3 s, pierde-respuesta", una)
+    mostrar("servidor_2.py, espera de 3 s", cerrar(p, primera))
+    p, primera = arrancar("servidor_2.py", PUERTO, "pierde-pedido")
+    c = subprocess.Popen([sys.executable, "cliente_3s.py", PUERTO, "a1 2 pizzas"], cwd=dir_, text=True,
+                         stdout=subprocess.PIPE)
+    primera += p.stdout.readline()  # ya descartó el primer envío de a1
+    correr("cliente_1.py", PUERTO, "b7 1 empanada")
+    otra = c.communicate(timeout=30)[0] + f"código de salida: {c.returncode}\n"
+    mostrar("espera de 3 s, pierde-pedido y otro mostrador", otra)
+    mostrar("servidor_2.py con otro mostrador", cerrar(p, primera))
+    assert una == otra, "las dos pantallas tenían que ser iguales"
+
     for archivo in ("solucion-practica.md", "solucion-practica.en.md"):
         texto = normal((clase / archivo).read_text("utf-8"))
         for titulo, salida in salidas:
@@ -114,6 +136,11 @@ with tempfile.TemporaryDirectory() as tmp:
         "cliente sin reintentos": {"cliente_3.py": es["cliente_2.py"]},
         "cliente que cambia el mensaje": {"cliente_3.py": es["cliente_3.py"].replace(
             "s.send(pedido.encode())", "s.send(f'{intento}{pedido}'.encode())")},
+        "servidor que recuerda solo el último": {"servidor_3.py": es["servidor_3.py"].replace(
+            "        while True:\n", "        total = 0\n        while True:\n").replace(
+            "                respuestas[ident] = f\"anotado {ident}, van {len(respuestas) + 1}\"\n",
+            "                total += 1\n                respuestas.clear()\n"
+            "                respuestas[ident] = f\"anotado {ident}, van {total}\"\n")},
         "servidor que mira el texto": {"servidor_3.py": es["servidor_3.py"].replace(
             'ident, _, pedido = datos.decode(errors="replace").partition(" ")',
             '_, _, ident = datos.decode(errors="replace").partition(" "); pedido = ident')},

@@ -1,6 +1,6 @@
 # Solución: dos programas, un puerto y mensajes que se pierden
 
-Las salidas de esta página son reales. Se obtuvieron el 23 de diciembre de 2026 en una máquina de pruebas de GitHub con Ubuntu 24.04, Linux 7.0 y Python 3.12, corriendo estos mismos programas. Donde dice PUERTO va el número que eligió el sistema: cambia en cada corrida. No se probaron en macOS ni en Windows.
+Las salidas de esta página son reales. Salvo la de macOS, se obtuvieron el 23 de diciembre de 2026 en una máquina de pruebas de GitHub con Ubuntu 24.04, Linux 7.0 y Python 3.12, corriendo estos mismos programas. Donde dice PUERTO o PID va un número que eligió el sistema: cambia en cada corrida. En macOS se probó solo la cocina cerrada, y en Windows, nada.
 
 Tus programas no tienen que ser iguales a estos. Importa qué anotan, qué contestan y cuándo.
 
@@ -36,11 +36,13 @@ cierro
 
 Los tres puertos de origen fueron distintos: cada corrida es otro socket, y el kernel le da uno libre. Podrían coincidir: nada promete que cambien. La última respuesta dice 3, porque la cuenta vive en la cocina.
 
-`ss` mostró esto, sin la columna del programa, que se agrega con `-p`:
+`ss` mostró esto (con `-H`, que saca los títulos):
 
 ```text
-UNCONN 0      0      127.0.0.1:20007 0.0.0.0:*
+UNCONN 0      0      127.0.0.1:20007 0.0.0.0:* users:(("python3",pid=PID,fd=3))
 ```
+
+El puerto está después de los dos puntos de `127.0.0.1:20007`. El programa está al final, en la columna que agrega `-p`: su nombre, el número de proceso (`pid`) y el del descriptor del socket (`fd`). El nombre es `python3`, no «cocina».
 
 `UNCONN` es «sin conectar»: la cocina recibe de cualquiera. El puerto del mostrador no está: cuando escribís el comando, ese socket ya se cerró.
 
@@ -100,7 +102,7 @@ rechazado: [Errno 111] Connection refused
 
 Solo cambia la primera fila. Con `cliente_1.py` no se separa «no hay nadie» de «hay alguien que no contestó». En la máquina de la cocina lo separa `ss -lun`: si el puerto no figura, nadie escucha.
 
-La primera casilla le da la razón al código del kernel: el socket sin conectar no recibió el error. Vale para ese Linux y para `127.0.0.1`. **Si en tu sistema `cliente_1.py` dijo «rechazado», también es un resultado válido:** quiere decir que ese sistema pasa el aviso aunque el socket no esté conectado. Lo que estaría mal es anotar el resultado sin decir en qué sistema fue.
+La primera casilla le da la razón al código del kernel: el socket sin conectar no recibió el error. Vale para ese Linux y para `127.0.0.1`. En una prueba en macOS (Darwin 25.4.0, Python 3.14.3), con la cocina cerrada, dio lo mismo: tiempo agotado sin conectar y rechazado conectado, con otro número, `[Errno 61]`. **Si en tu sistema `cliente_1.py` dijo «rechazado», también es un resultado válido:** quiere decir que ese sistema pasa el aviso aunque el socket no esté conectado. Lo que estaría mal es anotar el resultado sin decir en qué sistema fue.
 
 ## 4. Pedido perdido, respuesta perdida
 
@@ -207,9 +209,29 @@ cierro
 
 El renglón «código de salida» lo agregó la prueba; vos lo ves con `echo $?`.
 
-El mostrador ve lo mismo: silencio y después «anotado». El 2 delata la copia solo porque la cocina arrancó de cero y hay un único cliente. Con varios mostradores, ese 2 puede ser el pedido de otro.
+En esta prueba, el número sí delata la copia: dice 2, la cocina arrancó de cero y hay un único cliente. El paso 6 muestra que esa pista no alcanza.
 
-Con 3 segundos de espera da igual: la respuesta no llega nunca y el pedido se anota dos veces. Una espera más larga ayuda si la respuesta está **demorada**, no si está perdida.
+Con 3 segundos de espera, `pierde-respuesta` da lo mismo que con 1: la respuesta no llega nunca y el pedido se anota dos veces. Una espera más larga ayuda si la respuesta está **demorada**, no si está perdida.
+
+Con `pierde-pedido` y otro mostrador que manda `b7` durante la espera, `cliente_3.py` escribió:
+
+```text
+intento 1: tiempo agotado
+intento 2: anotado, van 2
+código de salida: 0
+```
+
+Y la cocina:
+
+```text
+escucho en el puerto 20007 | regla: pierde-pedido
+hago de cuenta que este pedido no llegó
+del puerto PUERTO: b7 1 empanada | anotados: 1
+del puerto PUERTO: a1 2 pizzas | anotados: 2
+cierro
+```
+
+Las dos corridas muestran lo mismo en el mostrador, renglón por renglón. En una, `a1` se anotó dos veces; en la otra, una, y el otro pedido era `b7`. **El número no dice qué se perdió.**
 
 Con la cocina cerrada:
 
@@ -223,9 +245,7 @@ código de salida: 1
 
 Acá sabés más de lo que el programa dice: hubo un rechazo por cada envío, así que ninguno encontró a la cocina. Con «tiempo agotado» en uno solo de los tres, ya no podrías decirlo: ese pudo haberse anotado.
 
-## 5. Sin ayuda
-
-### A. El servidor que recuerda
+## 5. Sin ayuda: el servidor que recuerda
 
 ```python
 # servidor_3.py
@@ -282,20 +302,22 @@ del puerto PUERTO: a1 repetido, no lo anoto de nuevo
 cierro
 ```
 
-Hay un solo pedido anotado y el cliente igual recibe su respuesta. Si guardaste solo los identificadores y contestás el total del momento, también evitás la copia. Pero si entre los dos intentos entró otro pedido, la segunda respuesta dice un número distinto del que le tocó. El verificador acepta las dos formas. Este diccionario crece sin límite. Un servidor de verdad tiene que decidir cuánto recuerda.
+Hay un solo pedido anotado y el cliente igual recibe su respuesta. Si guardaste solo los identificadores y contestás el total del momento, también evitás la copia. Pero si entre los dos intentos entró otro pedido, la segunda respuesta dice un número distinto del que le tocó. El verificador acepta las dos formas. Lo que no alcanza es recordar solo el último identificador: si entra otro pedido en el medio, el reintento parece nuevo. Este diccionario crece sin límite. Un servidor de verdad tiene que decidir cuánto recuerda.
 
-### B. El riego del vivero
+## 6. Sin ayuda: el riego del vivero
 
-| Decisión de la encargada | Quería | Se regó | Por qué |
+| Decisión de la encargada | Quería | Se ordenó | Por qué |
 | --- | --- | --- | --- |
 | Primera (`r1`) | 5 | 5 | Se perdió o se demoró la respuesta; el identificador evitó la copia |
 | Segunda (`r2`) | 5 | 5 | Sin fallas |
 | Tercera (`r3` y `r4`) | 5 | 10 | Al reabrir la aplicación se creó otro identificador |
-| Cuarta (`r5`) | 5 | 5, y 10 después de las 08:32 | Se regó a las 08:30:00; el reinicio borró la memoria |
+| Cuarta (`r5`) | 5 | 5, y 10 después de las 08:32 | El controlador aceptó la orden a las 08:30:00; el reinicio borró la memoria |
 
-Hasta las 08:31 se regaron **25 minutos**. Si el tercer intento llega a las 08:32 y el controlador ya está en marcha, `r5` le parece nuevo: **30 minutos**, contra 20 que se querían.
+Hasta las 08:31 el controlador ordenó **25 minutos**. Si atiende el intento de las 08:32, `r5` le parece nuevo: **30 minutos** ordenados, contra 20 que se querían.
 
-**La nota de las 08:30:02 está equivocada.** El rechazo dice que en ese momento no había quien recibiera en el puerto. No dice nada del primer intento, que terminó en silencio y sí había regado. «Rechazado» invita a leer «no se hizo», y eso valdría si todos los intentos, desde el primero, hubieran sido rechazados.
+No son minutos de agua. A las 08:31 la orden de `r5` llevaba un minuto, y el programa se había caído un segundo después de aceptarla: los registros no dicen si la válvula siguió abierta. Si contaste el tiempo transcurrido, hasta 21 minutos, también está bien, siempre que lo hayas aclarado.
+
+**La nota de las 08:30:02 está equivocada.** El rechazo dice que un envío no se entregó. No alcanza al primer intento, que terminó en silencio y ya había sido aceptado: está en el registro del controlador, a las 08:30:00. «Rechazado» invita a leer «no se hizo», y eso valdría si cada intento, desde el primero, hubiera tenido su rechazo. Tampoco se puede afirmar lo contrario, que el agua salió: consta la orden.
 
 **Qué cambiar:**
 

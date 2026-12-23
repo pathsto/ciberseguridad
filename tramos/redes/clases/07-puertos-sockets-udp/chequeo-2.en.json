@@ -1,5 +1,5 @@
 {
-  "original": "d75abfbab3b3",
+  "original": "96e1cdb0e4c9",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A Linux program uses an **unconnected** UDP socket. It sends a message to `127.0.0.1`, to a port where nobody’s listening, and waits three seconds. What does the program see?",
@@ -13,11 +13,11 @@
     "c2-2": {
       "enunciado": "Fictional case. A connected UDP client sent an order at 10:00:00 and got no answer. At 10:00:05 it sent the same again and saw “refused”. The attendant says: “then the order wasn’t done.” What do you answer?",
       "opciones": [
-        "That the second wasn’t delivered, but the first may have been done before the server closed",
+        "That the refusal is about one send: the first may have been done before the server closed",
         "That they’re right: the refusal covers every message that socket sent to that port",
         "That it was surely done: had the first not been delivered, a refusal would have shown at once"
       ],
-      "explicacion": "That the first is still in doubt. The refusal says that, for one message, there was nobody to receive it. With the first there was silence, and that silence allows for it having been done and the reply lost. The second option stretches the notice to messages it isn’t about. The third also promises too much: the notice for the first may have been lost or filtered, so its absence doesn’t prove delivery. To settle the doubt you have to look at the server’s record."
+      "explicacion": "That it’s still in doubt. The refusal says that one send wasn’t delivered, most likely the second. With the first there was silence, and that silence allows for it having been done and the reply lost. The second option stretches the notice to messages it isn’t about. The third also promises too much: the notice for the first may have been lost or filtered, so its absence doesn’t prove delivery. To settle the doubt you have to look at the server’s record."
     },
     "c2-3": {
       "enunciado": "Fictional case. What does `s.connect((\"192.0.2.20\", 9000))` do on a newly created UDP socket, before any other operation?",

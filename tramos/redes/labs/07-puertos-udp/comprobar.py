@@ -76,6 +76,10 @@ def probar_servidor(programa):
                  "servidor: también si el reintento llega desde otro puerto")
         informar(van(pedir(uno, srv.puerto, f"{b} 2 pizzas", 5)) == 2,
                  "servidor: el mismo texto con otro identificador es otro pedido")
+        # Vale repetir la primera respuesta o contestar el total del momento.
+        informar(van(pedir(otro, srv.puerto, f"{a} 2 pizzas", 5)) in (1, 2)
+                 and van(pedir(uno, srv.puerto, f"{c} 1 tarta", 5)) == 3,
+                 "servidor: recuerda un identificador anterior al último")
         if primera is None and srv.lineas:
             print("      el servidor escribió:", srv.lineas[-1])
     for regla in ("pierde-pedido", "pierde-respuesta"):

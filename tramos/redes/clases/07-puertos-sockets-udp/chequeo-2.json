@@ -17,12 +17,12 @@
       "enunciado": "Caso ficticio. Un cliente UDP conectado mandó un pedido a las 10:00:00 y no tuvo respuesta. A las 10:00:05 mandó otro igual y vio «rechazado». Quien atiende dice: «entonces el pedido no se hizo». ¿Qué le contestás?",
       "tipo": "opcion",
       "opciones": [
-        "Que el segundo no se entregó, pero el primero pudo haberse hecho antes de que se cerrara el servidor",
+        "Que el rechazo habla de un envío: el primero pudo haberse hecho antes de que se cerrara el servidor",
         "Que tiene razón: el rechazo alcanza a todos los mensajes que ese socket mandó a ese puerto",
         "Que se hizo seguro: si el primero no se hubiera entregado, habría visto un rechazo enseguida"
       ],
       "correcta": 0,
-      "explicacion": "Que el primero sigue en duda. El rechazo dice que, para un mensaje, no había quien recibiera. Con el primero hubo silencio, y ese silencio admite que se haya hecho y se perdiera la respuesta. La segunda opción estira el aviso a mensajes de los que no habla. La tercera también promete de más: el aviso del primero pudo perderse o filtrarse, así que su falta no prueba la entrega. Para salir de la duda hay que mirar el registro del servidor."
+      "explicacion": "Que sigue en duda. El rechazo dice que un envío no se entregó, y lo más probable es que sea el segundo. Con el primero hubo silencio, y ese silencio admite que se haya hecho y se perdiera la respuesta. La segunda opción estira el aviso a mensajes de los que no habla. La tercera también promete de más: el aviso del primero pudo perderse o filtrarse, así que su falta no prueba la entrega. Para salir de la duda hay que mirar el registro del servidor."
     },
     {
       "id": "c2-3",

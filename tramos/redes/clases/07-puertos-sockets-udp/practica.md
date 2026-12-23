@@ -1,8 +1,10 @@
 # Dos programas, un puerto y mensajes que se pierden
 
-**Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, la [documentación de socket](https://docs.python.org/es/3/library/socket.html) y las páginas de manual. Sirve para buscar cómo se escribe algo, no para que te den el programa hecho. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
+**Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, la [documentación de socket](https://docs.python.org/es/3/library/socket.html) y las páginas de manual. Sirve para buscar cómo se escribe algo, no para que te den el programa hecho. En las partes 5 y 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
+
+La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
 
 **Qué necesitás.** Una terminal de Linux, como la de tu máquina virtual de Arquitectura, y Python 3.10 o posterior (`python3 --version`). Hacé una carpeta, por ejemplo `~/redes07`, y trabajá ahí con dos terminales: una para la cocina y otra para el mostrador. Todo pasa por `127.0.0.1`: no sale nada de la máquina y no hace falta `sudo`.
 
@@ -22,6 +24,8 @@
    - ¿Por qué alcanza con 16 bits, si en Internet hay muchos más procesos?
    - ¿Cómo sabe el servidor el puerto del cliente? ¿Y el cliente el del servidor?
    - ¿Qué pasa con un mensaje que llega cuando la cola está llena?
+
+   Si la página del libro no abre, seguí con los puntos 2 y 3, contestá estas preguntas con la lectura 1 y anotá que no las cotejaste con el libro.
 2. Esta cabecera UDP se armó a mano para la clase, en hexadecimal, con el checksum sin completar:
 
    ```text
@@ -87,7 +91,7 @@
 
 **Para retomar:** guardá la tabla con las casillas en las que fallaste. Cerrá la cocina.
 
-## 4. Pedido perdido, respuesta perdida (40 min)
+## 4. Pedido perdido, respuesta perdida (45 min)
 
 1. Copiá `cliente_2.py` como `cliente_3.py` y hacelo insistir:
    - hasta **tres** envíos del mismo mensaje, con un segundo de espera cada uno;
@@ -104,15 +108,19 @@
    | `pierde-respuesta` | … | … |
 
 4. Comprobalo, con una cocina recién abierta para cada fila, y mandando siempre `"a1 2 pizzas"`.
-5. Tapá la terminal de la cocina. Compará lo que escribió el mostrador en las dos últimas filas. ¿Hay algo ahí que te diga qué se perdió? Una pista falsa: el número de la respuesta. ¿Por qué en un negocio con varios mostradores no serviría?
-6. Cambiá la espera del cliente de 1 a 3 segundos y repetí `pierde-respuesta`. Anotá antes qué esperás. ¿Qué mejoró y qué no? Volvé a dejarla en 1.
+5. Tapá la terminal de la cocina. Compará lo que escribió el mostrador en las dos últimas filas. ¿Hay algo ahí que te diga qué se perdió? Mirá el número de la respuesta: ¿serviría si hubiera otro mostrador?
+6. Cambiá la espera de `cliente_3.py` de 1 a 3 segundos y repetí `pierde-respuesta`. Anotá antes qué esperás: ¿cambia algo?
+
+   Después probá con otro mostrador. Abrí de nuevo la cocina, con `pierde-pedido`. En una tercera terminal dejá escrito `python3 cliente_1.py 20007 "b7 1 empanada"`, sin correrlo. Corré `cliente_3.py` con `a1 2 pizzas` y, mientras espera, corré el otro. Si no llegás a tiempo, volvé a abrir la cocina y repetí con una espera más larga.
+
+   Compará lo que escribió `cliente_3.py` en las dos corridas y cuántas veces quedó anotado `a1` en cada una. Volvé a dejar la espera en 1.
 7. Con la cocina cerrada, corré `cliente_3.py` y después `echo $?`. ¿Qué sabés en este caso sobre el pedido que no sabías con tres «tiempo agotado»?
 
-**Para retomar:** guardá los dos programas y la tabla. Cerrá la cocina.
+**Para retomar:** guardá los dos programas, la tabla y las dos salidas del paso 6. Cerrá la cocina.
 
-## 5. Sin ayuda (40 min)
+## 5. Sin ayuda: que no salgan cuatro pizzas (25 min)
 
-**A. Que no salgan cuatro pizzas.** Copiá `servidor_2.py` como `servidor_3.py` y cambialo para que un reintento no se anote dos veces.
+Copiá `servidor_2.py` como `servidor_3.py` y cambialo para que un reintento no se anote dos veces.
 
 - El mensaje es `ID PEDIDO`: hasta el primer espacio, el identificador. En `a1 2 pizzas`, el identificador es `a1`.
 - La respuesta tiene que terminar con el número de pedidos anotados.
@@ -125,9 +133,13 @@ git clone https://github.com/pathsto/ciberseguridad
 sh ciberseguridad/tramos/redes/labs/07-puertos-udp/check.sh ~/redes07
 ```
 
-El verificador abre tus programas en puertos libres de `127.0.0.1`, tarda menos de un minuto y dice qué falta. Si no podés bajarlo, probá a mano cinco cosas: un pedido nuevo, el mismo identificador otra vez, el mismo texto con otro identificador y las dos reglas de pérdida. Un «Todo bien» no dice que tus predicciones y tu explicación estén bien.
+El verificador abre tus programas en puertos libres de `127.0.0.1`, tarda menos de un minuto y dice qué falta. Si no podés bajarlo, probá a mano seis cosas: un pedido nuevo, el mismo identificador otra vez, el mismo texto con otro identificador, un identificador anterior después de otro pedido y las dos reglas de pérdida. Un «Todo bien» no dice que tus predicciones y tu explicación estén bien.
 
-**B. El riego del vivero.** En papel. Caso ficticio, con registros armados a mano para la clase.
+**Para retomar:** guardá tu programa y la salida del verificador. Cerrá la cocina.
+
+## 6. Sin ayuda: el riego del vivero (30 min)
+
+En papel. Caso ficticio, con registros armados a mano para la clase.
 
 Un teléfono le manda a un controlador `ID regar 5`, que riega cinco minutos más. El controlador hace lo mismo que tu `servidor_3.py`: recuerda los identificadores en la memoria del proceso. El teléfono hace hasta tres intentos, y espera más antes del último. Esa mañana, la encargada quiso regar **cuatro veces: 20 minutos**.
 
@@ -144,21 +156,21 @@ TELÉFONO
 08:30:02  la encargada anota: «lo rechazó, así que no regó»
 
 CONTROLADOR
-08:00:00  de 41001  r1  riega 5
+08:00:00  de 41001  r1  ordena regar 5
 08:00:01  de 41001  r1  repetido
-08:10:00  de 41001  r2  riega 5
-08:20:00  de 41001  r3  riega 5
-08:20:30  de 52310  r4  riega 5
-08:30:00  de 52310  r5  riega 5
+08:10:00  de 41001  r2  ordena regar 5
+08:20:00  de 41001  r3  ordena regar 5
+08:20:30  de 52310  r4  ordena regar 5
+08:30:00  de 52310  r5  ordena regar 5
 08:30:01  el programa se cierra por una falla
 08:31:00  el programa arranca de nuevo
 ```
 
 A las 08:32 el teléfono hace el tercer intento de `r5`. Entregá:
 
-- cuántos minutos se habían pedido con cada decisión de la encargada, cuántos se regaron hasta las 08:31 y cuántos después de las 08:32;
+- cuántos minutos quiso la encargada con cada decisión, cuántos llevaba **ordenados** el controlador a las 08:31 y cuántos después de atender el intento de las 08:32. Contá órdenes, no agua;
 - un dictamen de la nota de las 08:30:02;
 - qué propondrías cambiar, con qué falla se arregla con cada cambio y qué falla queda;
 - qué no podés saber con estos registros.
 
-**Para retomar:** guardá tu programa, la salida del verificador y tu dictamen antes de abrir la solución.
+**Para retomar:** guardá la cuenta y tu dictamen antes de abrir la solución.

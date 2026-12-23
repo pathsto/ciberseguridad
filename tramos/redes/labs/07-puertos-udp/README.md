@@ -15,7 +15,7 @@ Qué espera de tus programas:
 
 Un «Todo bien» no comprueba tus predicciones ni tu explicación.
 
-Mantenimiento: `sh probar.sh` toma los programas publicados en la clase, los corre, compara sus salidas con las de la solución y comprueba que `check.sh` acepte esa solución y rechace cuatro versiones que no cumplen. Necesita Linux y `ss`, y tiene las respuestas: no lo uses como referencia del ejercicio.
+Mantenimiento: `sh probar.sh` toma los programas publicados en la clase, los corre, compara sus salidas con las de la solución y comprueba que `check.sh` acepte esa solución y rechace cinco versiones que no cumplen. Necesita Linux y `ss`, y tiene las respuestas: no lo uses como referencia del ejercicio.
 
 ---
 
@@ -34,4 +34,4 @@ What it expects from your programs:
 
 “Todo bien” (all fine) doesn’t check your predictions or your explanation.
 
-Maintenance: `sh probar.sh` takes the programs published in the class, runs them, compares their output with the solution’s and checks that `check.sh` accepts that solution and rejects four versions that don’t meet the requirements. It needs Linux and `ss`, and it holds the answers: don’t use it as a reference for the exercise.
+Maintenance: `sh probar.sh` takes the programs published in the class, runs them, compares their output with the solution’s and checks that `check.sh` accepts that solution and rejects five versions that don’t meet the requirements. It needs Linux and `ss`, and it holds the answers: don’t use it as a reference for the exercise.

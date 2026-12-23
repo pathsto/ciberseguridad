@@ -1,11 +1,13 @@
 ---
-original: 5da9408fa19c
+original: 21f6527c3e07
 ---
 # Two programs, one port and messages that get lost
 
-**Help allowed: documentation** in parts 1 to 4: the class texts, the [socket documentation](https://docs.python.org/3/library/socket.html) and the manual pages. It’s for looking up how something is written, not for being given the finished program. In part 5, **no help**. Everything is free and needs no account.
+**Help allowed: documentation** in parts 1 to 4: the class texts, the [socket documentation](https://docs.python.org/3/library/socket.html) and the manual pages. It’s for looking up how something is written, not for being given the finished program. In parts 5 and 6, **no help**. Everything is free and needs no account.
 
 **Before checking,** write down what you expect to see. **Afterwards,** compare and explain the difference. Close each part with something your evidence shows and something it doesn’t.
+
+The practice adds up to 200 minutes in six parts. You can stop at the end of any of them and go on another day with what you kept under “To pick up again”.
 
 **What you need.** A Linux terminal, like the one in your virtual machine from the Architecture stage, and Python 3.10 or later (`python3 --version`). Make a folder, for example `~/redes07`, and work there with two terminals: one for the kitchen and one for the counter. Everything goes through `127.0.0.1`: nothing leaves the machine and no `sudo` is needed.
 
@@ -25,6 +27,8 @@ original: 5da9408fa19c
    - Why are 16 bits enough, if the Internet has many more processes?
    - How does the server know the client’s port? And the client the server’s?
    - What happens to a message that arrives when the queue is full?
+
+   If the book’s page doesn’t open, go on with points 2 and 3, answer these questions with reading 1 and write down that you didn’t check them against the book.
 2. This UDP header was put together by hand for the class, in hexadecimal, with the checksum left blank:
 
    ```text
@@ -59,7 +63,7 @@ original: 5da9408fa19c
 ## 3. Nobody’s listening (35 min)
 
 1. Complete `cliente_2.py`, from reading 2, and write down why the send goes inside the `try`.
-2. Copy `servidor_1.py` as `servidor_2.py`. You’re going to give it a **rule** to simulate a loss. That way the loss always hits the same message and you can repeat the test. Add the rule and a counter at the top:
+2. Copy `servidor_1.py` as `servidor_2.py`. You’re going to give it a **rule** to simulate a loss. That way the loss always hits the same message and you can repeat the test. Add the rule and a variable that counts messages at the top:
 
    ```python
    regla = sys.argv[2] if len(sys.argv) > 2 else "normal"
@@ -90,7 +94,7 @@ original: 5da9408fa19c
 
 **To pick up again:** keep the table with the boxes you got wrong. Close the kitchen.
 
-## 4. Lost request, lost reply (40 min)
+## 4. Lost request, lost reply (45 min)
 
 1. Copy `cliente_2.py` as `cliente_3.py` and make it insist:
    - up to **three** sends of the same message, waiting one second for each;
@@ -107,15 +111,19 @@ original: 5da9408fa19c
    | `pierde-respuesta` | … | … |
 
 4. Check it, with a freshly opened kitchen for each row, and always sending `"a1 2 pizzas"`.
-5. Cover the kitchen’s terminal. Compare what the counter wrote in the last two rows. Is there anything there that tells you what got lost? A false clue: the number in the answer. Why wouldn’t it work in a shop with several counters?
-6. Change the client’s wait from 1 to 3 seconds and repeat `pierde-respuesta`. Write down beforehand what you expect. What got better and what didn’t? Set it back to 1.
+5. Cover the kitchen’s terminal. Compare what the counter wrote in the last two rows. Is there anything there that tells you what got lost? Look at the number in the answer: would it work if there were another counter?
+6. Change the wait in `cliente_3.py` from 1 to 3 seconds and repeat `pierde-respuesta`. Write down beforehand what you expect: does anything change?
+
+   Then try it with another counter. Reopen the kitchen, with `pierde-pedido`. In a third terminal, have `python3 cliente_1.py 20007 "b7 1 empanada"` typed in, without running it. Run `cliente_3.py` with `a1 2 pizzas` and, while it waits, run the other one. If you don’t make it in time, reopen the kitchen and repeat with a longer wait.
+
+   Compare what `cliente_3.py` wrote in the two runs and how many times `a1` was noted in each. Set the wait back to 1.
 7. With the kitchen closed, run `cliente_3.py` and then `echo $?`. What do you know about the order in this case that you didn’t know with three timeouts?
 
-**To pick up again:** keep the two programs and the table. Close the kitchen.
+**To pick up again:** keep the two programs, the table and the two outputs from step 6. Close the kitchen.
 
-## 5. No help (40 min)
+## 5. No help: no four pizzas (25 min)
 
-**A. No four pizzas.** Copy `servidor_2.py` as `servidor_3.py` and change it so a retry isn’t noted twice.
+Copy `servidor_2.py` as `servidor_3.py` and change it so a retry isn’t noted twice.
 
 - The message is `ID ORDER`: up to the first space, the identifier. In `a1 2 pizzas`, the identifier is `a1`.
 - The reply has to end with the number of orders noted.
@@ -128,9 +136,13 @@ git clone https://github.com/pathsto/ciberseguridad
 sh ciberseguridad/tramos/redes/labs/07-puertos-udp/check.sh ~/redes07
 ```
 
-The checker opens your programs on free ports of `127.0.0.1`, takes less than a minute and says what’s missing; `bien` is “fine” and `FALLA`, “fails”. If you can’t download it, test five things by hand: a new order, the same identifier again, the same text with another identifier and the two loss rules. A “Todo bien” (all fine) doesn’t say your predictions and your explanation are right.
+The checker opens your programs on free ports of `127.0.0.1`, takes less than a minute and says what’s missing; `bien` is “fine” and `FALLA`, “fails”. If you can’t download it, test six things by hand: a new order, the same identifier again, the same text with another identifier, an earlier identifier after another order and the two loss rules. A “Todo bien” (all fine) doesn’t say your predictions and your explanation are right.
 
-**B. The nursery’s watering.** On paper. Fictional case, with records put together by hand for the class.
+**To pick up again:** keep your program and the checker’s output. Close the kitchen.
+
+## 6. No help: the nursery’s watering (30 min)
+
+On paper. Fictional case, with records put together by hand for the class.
 
 A phone sends a controller `ID regar 5`, which waters five more minutes. The controller does the same as your `servidor_3.py`: it remembers the identifiers in the process’s memory. The phone makes up to three attempts, and waits longer before the last one. That morning, the manager wanted to water **four times: 20 minutes**.
 
@@ -147,21 +159,21 @@ PHONE
 08:30:02  the manager writes: “it refused it, so it didn’t water”
 
 CONTROLLER
-08:00:00  from 41001  r1  waters 5
+08:00:00  from 41001  r1  orders 5 minutes
 08:00:01  from 41001  r1  repeated
-08:10:00  from 41001  r2  waters 5
-08:20:00  from 41001  r3  waters 5
-08:20:30  from 52310  r4  waters 5
-08:30:00  from 52310  r5  waters 5
+08:10:00  from 41001  r2  orders 5 minutes
+08:20:00  from 41001  r3  orders 5 minutes
+08:20:30  from 52310  r4  orders 5 minutes
+08:30:00  from 52310  r5  orders 5 minutes
 08:30:01  the program closes because of a fault
 08:31:00  the program starts again
 ```
 
 At 08:32 the phone makes the third attempt of `r5`. Hand in:
 
-- how many minutes each of the manager’s decisions had asked for, how many were watered up to 08:31 and how many after 08:32;
+- how many minutes the manager wanted with each decision, how many the controller had **ordered** by 08:31, and how many after handling the 08:32 attempt. Count orders, not water;
 - a verdict on the 08:30:02 note;
 - what you’d propose changing, which failure each change fixes and which failure remains;
 - what you can’t know from these records.
 
-**To pick up again:** keep your program, the checker’s output and your verdict before opening the solution.
+**To pick up again:** keep the count and your verdict before opening the solution.

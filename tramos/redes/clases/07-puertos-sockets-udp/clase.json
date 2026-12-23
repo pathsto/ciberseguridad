@@ -1,7 +1,7 @@
 {
   "id": "redes/07",
   "titulo": "Puertos, sockets y UDP",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "estado": "borrador",
   "saber_antes": [
     "Leer y escribir un programa corto en Python, con un ciclo, un `try` y argumentos de la línea de comandos.",
@@ -27,7 +27,7 @@
   "requiere": [
     "arquitectura-so/13"
   ],
-  "minutos": 300,
+  "minutos": 320,
   "bibliografia": [
     {
       "ref": "sa-udp",
@@ -78,6 +78,11 @@
       "ref": "winsock-recvfrom",
       "grupo": "base",
       "para_que": "En inglés. El error `WSAECONNRESET`, para lo que puede pasar en Windows."
+    },
+    {
+      "ref": "man-iptables",
+      "grupo": "base",
+      "para_que": "En inglés. La acción `REJECT`: por omisión contesta con un aviso de puerto inalcanzable. Solo para saber que un filtrado también puede rechazar."
     },
     {
       "ref": "man-ss",
@@ -171,7 +176,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/07-puertos-udp",
       "verifica": "labs/07-puertos-udp/check.sh",
-      "titulo": "Dos programas, un puerto y mensajes que se pierden (180 min)"
+      "titulo": "Dos programas, un puerto y mensajes que se pierden (200 min)"
     },
     {
       "id": "error",
