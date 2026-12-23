@@ -47,7 +47,7 @@ def pedir(metodo, ruta, datos="", cookie=""):
 
 
 def main(argumentos):
-    if len(argumentos) < 3 or not argumentos[2].startswith("/"):
+    if len(argumentos) < 3 or not argumentos[2].startswith("/") or not all("=" in c for c in argumentos[3:]):
         print(__doc__)
         return 2
     quien, metodo, ruta, *campos = argumentos
@@ -59,7 +59,7 @@ def main(argumentos):
                 print(f"{quien}: no pudo entrar / couldn't sign in ({entrada.status})")
                 return 1
             cookie = entrada.getheader("Set-Cookie").split(";")[0]
-        respuesta, html = pedir(metodo.upper(), ruta, urlencode([c.split("=", 1) for c in campos]), cookie)
+        respuesta, html = pedir(metodo.upper(), ruta, urlencode([tuple(c.split("=", 1)) for c in campos]), cookie)
         if cookie:
             pedir("POST", "/salir", cookie=cookie)
     except OSError as error:

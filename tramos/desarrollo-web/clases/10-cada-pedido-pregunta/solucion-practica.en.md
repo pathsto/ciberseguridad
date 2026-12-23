@@ -1,12 +1,15 @@
-# Una resolución de referencia
+---
+original: 14f75f246f5e
+---
+# A reference solution
 
-Hay muchas soluciones correctas. Compará qué contesta cada pedido, no los renglones. Las salidas son de la prueba del laboratorio, corrida en el CI el 23 de diciembre de 2026 con Python 3.12.3 y Flask 3.1.3.
+There are many right solutions. Compare what each request answers, not the lines. The output is from the lab’s test, run in CI on 23 December 2026 with Python 3.12.3 and Flask 3.1.3.
 
-## 1. La tabla
+## 1. The table
 
-- **«Deny by Default»:** si ninguna regla coincide, la aplicación igual tiene que decidir, y conviene que la respuesta sea no.
-- **«Validate the Permissions on Every Request»:** alcanza con que falte una sola comprobación. Por eso recomienda una configuración para toda la aplicación, y no una por función.
-- **§15.5.4:** el servidor entendió el pedido y se niega a cumplirlo. Si quiere ocultar que eso existe, puede contestar 404.
+- **“Deny by Default”:** if no rule matches, the application still has to decide, and the answer had better be no.
+- **“Validate the Permissions on Every Request”:** a single missing check is enough. That’s why it recommends a configuration for the whole application, and not one per function.
+- **§15.5.4:** the server understood the request and refuses to fulfil it. If it wants to hide that the thing exists, it may answer 404.
 
 ```python
 TABLA = [
@@ -40,18 +43,18 @@ TABLA = [
 ]
 ```
 
-Son 9 sí y 15 no. Las que más se discuten:
+That’s 9 yeses and 15 noes. The most debatable ones:
 
-- **`vive`, `cambiar_estado`, `propio`: 403.** Ya ve ese arreglo, así que un 404 no ocultaría nada y confundiría.
-- **`vive`, `cambiar_estado`, `ajeno`: 404.** Un 403 le diría que el arreglo existe.
-- **`mantenimiento`, `cargar`: 403.** Ninguna regla se lo da. Si la cooperativa quiere otra cosa, cambia la regla y después la tabla.
-- **`agente`, `ver`, `propio`: 404.** Que figure a su nombre no alcanza: la regla del «suyo» es para quien vive ahí.
+- **`vive`, `cambiar_estado`, `propio`: 403.** They already see that repair, so a 404 would hide nothing and would confuse them.
+- **`vive`, `cambiar_estado`, `ajeno`: 404.** A 403 would tell them that the repair exists.
+- **`mantenimiento`, `cargar`: 403.** No rule grants it. If the cooperative wants something else, it changes the rule and then the table.
+- **`agente`, `ver`, `propio`: 404.** Being under its name isn’t enough: the rule about “their own” is for people who live there.
 
-**Lo que esto no demuestra:** que las reglas sean las que la cooperativa necesita. La tabla dice lo que se decidió, no si está bien decidido.
+**What this doesn’t show:** that the rules are the ones the cooperative needs. The table says what was decided, not whether it was decided well.
 
-## 2. Un botón menos
+## 2. One button fewer
 
-En `detalle.html`, el formulario queda adentro de una condición:
+In `detalle.html`, the form goes inside a condition:
 
 ```html
       {% if persona.rol == "mantenimiento" %}
@@ -61,11 +64,11 @@ En `detalle.html`, el formulario queda adentro de una condición:
       {% endif %}
 ```
 
-El formulario desaparece de la página de Renata. El pedido con `pedir.py` contesta 303 y el estado cambia igual: `cambiar_estado` no sabe si había un botón. Ocultarlo sirve, porque no se ofrece algo que va a fallar, pero no decide nada.
+The form disappears from Renata’s page. The request with `pedir.py` answers 303 and the status changes all the same: `cambiar_estado` doesn’t know whether there was a button. Hiding it is useful, because it avoids offering something that’s going to fail, but it decides nothing.
 
-## 3. La función
+## 3. The function
 
-La prueba, primero:
+The test, first:
 
 ```python
     def test_funcion(self):
@@ -74,7 +77,7 @@ La prueba, primero:
                 self.assertEqual(puede(la_persona(quien), accion, el_arreglo(quien, cual)), esperado)
 ```
 
-Con la función que deja pasar todo, fallan **15**: las filas que dicen que no. Después:
+With the function that lets everything through, **15** fail: the rows that say no. Then:
 
 ```python
 def puede(persona, accion, arreglo=None):
@@ -92,11 +95,11 @@ def puede(persona, accion, arreglo=None):
     return False
 ```
 
-El último renglón es la regla de la clase. El rol `agente` no aparece en ningún lado: no hizo falta prohibirle nada.
+The last line is the class’s rule. The `agente` role doesn’t appear anywhere: there was no need to forbid it anything.
 
-**Lo que esto no demuestra:** que la aplicación use la función. A esta altura no la llama nadie.
+**What this doesn’t show:** that the application uses the function. At this point nobody calls it.
 
-## 4. En cada pedido
+## 4. On every request
 
 ```python
     def test_pedidos(self):
@@ -110,7 +113,7 @@ El último renglón es la regla de la clase. El rol `agente` no aparece en ning�
         self.assertEqual(lista("mantenimiento"), {7, 9, 12, 13, 16})
 ```
 
-Antes de tocar `app.py`, `test_pedidos` falla en **10** filas: tres de quien vive ahí, una de mantenimiento y seis del agente. Las de `nadie` pasan, porque cada ruta ya llama a `con_sesion`. `test_lista` también falla: Renata ve los cinco.
+Before touching `app.py`, `test_pedidos` fails on **10** rows: three for people who live there, one for maintenance and six for the agent. The `nadie` ones pass, because each route already calls `con_sesion`. `test_lista` fails too: Renata sees all five.
 
 ```python
 def pedir_arreglo(persona, accion, numero):
@@ -122,7 +125,7 @@ def pedir_arreglo(persona, accion, numero):
     return encontrados[0]
 ```
 
-El 404 sale de un solo lugar, así que el arreglo que no existe y el ajeno contestan lo mismo, letra por letra. En `ver_lista` cambia un renglón:
+The 404 comes from a single place, so the repair that doesn’t exist and someone else’s answer the same, letter for letter. In `ver_lista` one line changes:
 
 ```python
 def ver_lista():
@@ -132,7 +135,7 @@ def ver_lista():
     return render_template("lista.html", persona=persona, arreglos=arreglos)
 ```
 
-Y la condición de la plantilla puede preguntarle a la misma función. En `ver_arreglo`:
+And the template’s condition can ask the same function. In `ver_arreglo`:
 
 ```python
 def ver_arreglo(numero):
@@ -142,15 +145,15 @@ def ver_arreglo(numero):
                            puede_cambiar=puede(persona, "cambiar_estado", arreglo))
 ```
 
-Con eso, la plantilla dice `{% if puede_cambiar %}` y la regla queda escrita una sola vez.
+With that, the template says `{% if puede_cambiar %}` and the rule is written only once.
 
-Quedan **3** filas en rojo: `mantenimiento` carga, y `agente` lista y carga. No son sobre un arreglo, así que ninguna ruta preguntó.
+**3** rows are still failing: `mantenimiento` adds, and `agente` lists and adds. They aren’t about one repair, so no route asked.
 
-También vale filtrar la lista en la consulta, con `WHERE creado_por = ?` para quien vive ahí. Con miles de arreglos conviene, y la regla queda en dos lugares: `test_lista` es lo que avisa si uno cambia y el otro no.
+Filtering the list in the query is also valid, with `WHERE creado_por = ?` for people who live there. With thousands of repairs it’s the better choice, and the rule ends up in two places: `test_lista` is what warns you if one changes and the other doesn’t.
 
-## 5. La ruta olvidada
+## 5. The forgotten route
 
-Sin el control, `/contactos` contesta 200 a cualquiera, también a quien no entró. La función `puede` está bien escrita y no sirvió de nada: nadie la llamó.
+Without the check, `/contactos` answers 200 to anyone, including someone who hasn’t signed in. The `puede` function is well written and was no use: nobody called it.
 
 ```python
 RUTAS = {
@@ -189,38 +192,38 @@ def controlar():
                 self.assertEqual(pedir(app, quien, "GET", "/olvidada").status_code, 403)
 ```
 
-Con el control, `/contactos` da **403** a todos, también a mantenimiento. Está bien: nadie decidió todavía quién puede verla. Para abrirla hay que agregar una acción a la tabla y la ruta a `RUTAS`.
+With the check, `/contactos` gives everyone a **403**, maintenance included. That’s right: nobody has decided yet who may see it. To open it you have to add an action to the table and the route to `RUTAS`.
 
-- `/no-existe` sigue en 404: no hay una función que proteger.
-- Si te olvidaste de `static`, las páginas salen sin estilos: la hoja da 403.
-- Que quien no entró reciba 303 en vez de 403 en una ruta que no figura también vale. Lo que importa es que la función no corra.
+- `/no-existe` stays at 404: there’s no function to protect.
+- If you forgot `static`, the pages come out without styles: the style sheet gives 403.
+- It’s also valid for someone who hasn’t signed in to get a 303 instead of a 403 on a route that isn’t listed. What matters is that the function doesn’t run.
 
-**Lo que esto no demuestra:** que una ruta que sí figura pregunte por el arreglo. Si en `RUTAS` hay una ruta nueva con la acción `ver` y su función busca el arreglo sin pasar por `pedir_arreglo`, el control la deja pasar y muestra cualquiera.
+**What this doesn’t show:** that a route that is listed asks about the repair. If `RUTAS` has a new route with the action `ver` and its function looks up the repair without going through `pedir_arreglo`, the check lets it through and it shows any of them.
 
-## 6. Los informes de la academia
+## 6. The academy’s reports
 
-Hay ocho pedidos, tres defectos y una ruta que parece un defecto y no lo es.
+There are eight requests, three defects and one route that looks like a defect and isn’t.
 
-| Pedido | Ahora | Con los cambios | Quién lo decide |
+| Request | Now | With the changes | Who decides it |
 | --- | --- | --- | --- |
-| Tomás, `GET /informes/31` | 200 | 200 | La ruta, con `puede` |
-| Tomás, `GET /informes/32` | 404 | 404 | La ruta, con `puede` |
-| Tomás, `GET /informes/32/imprimir` | **200** | 404 | Hoy, nadie: la ruta no pregunta |
-| Tomás, `POST /informes/32` | **403** | 404 | La ruta, con `puede` |
-| Tomás, `POST /informes/31` | 403 | 403 | La ruta, con `puede` |
-| Berta, `POST /informes/31` | **303** | 403 | `puede`, que hoy le dice que sí a todo |
-| Berta, `GET /planilla` | 403 | 403 | El control: no está en `RUTAS` |
-| Sin entrar, `GET /informes/31` | 303 | 303 | El control |
+| Tomás, `GET /informes/31` | 200 | 200 | The route, with `puede` |
+| Tomás, `GET /informes/32` | 404 | 404 | The route, with `puede` |
+| Tomás, `GET /informes/32/imprimir` | **200** | 404 | Today, nobody: the route doesn’t ask |
+| Tomás, `POST /informes/32` | **403** | 404 | The route, with `puede` |
+| Tomás, `POST /informes/31` | 403 | 403 | The route, with `puede` |
+| Berta, `POST /informes/31` | **303** | 403 | `puede`, which today says yes to everything |
+| Berta, `GET /planilla` | 403 | 403 | The check: it isn’t in `RUTAS` |
+| Not signed in, `GET /informes/31` | 303 | 303 | The check |
 
-**Los tres defectos:**
+**The three defects:**
 
-1. **`puede` le da a dirección cualquier acción.** La regla dice que ve todos y no corrige ninguno. `return True` contesta por acciones que nadie pensó.
-2. **`imprimir_informe` no pregunta.** Está en `RUTAS` con la acción `ver`, y el control solo mira que la ruta figure y que la persona haya entrado. Tomás imprime el informe de Lara.
-3. **`corregir_informe` contesta 403 por un informe que Tomás no puede ver.** Con eso se entera de que el 32 existe. El 403 de su propio informe, en cambio, está bien.
+1. **`puede` grants management any action.** The rule says that it sees all of them and corrects none. `return True` answers for actions nobody thought of.
+2. **`imprimir_informe` doesn’t ask.** It’s in `RUTAS` with the action `ver`, and the check only looks at whether the route is listed and the person has signed in. Tomás prints Lara’s report.
+3. **`corregir_informe` answers 403 for a report Tomás can’t view.** That way Tomás finds out that 32 exists. The 403 for their own report, on the other hand, is right.
 
-`/planilla` no es un defecto: ninguna regla la nombra y está cerrada. Que dirección la quiera es motivo para decidirlo, no para que ya esté abierta.
+`/planilla` isn’t a defect: no rule names it and it’s closed. Management wanting it is a reason to decide it, not for it to be open already.
 
-**Los cambios:**
+**The changes:**
 
 ```python
 def puede(persona, accion, informe):
@@ -258,10 +261,10 @@ def corregir_informe(numero):
     return redirect(f"/informes/{numero}", 303)
 ```
 
-También vale escribir las preguntas en cada ruta, si están las dos y en ese orden.
+Writing the questions in each route is also valid, if both are there and in that order.
 
-**La frase de Olga** se cae con la impresión: la ruta figura, el control corre y el informe ajeno sale igual. El control sabe qué ruta es; no sabe de quién es el dato.
+**Olga’s sentence** falls with the printing: the route is listed, the check runs and someone else’s report comes out all the same. The check knows which route it is; it doesn’t know whose the data is.
 
-**Las pruebas:** la tabla de rol, acción y relación encuentra el primer defecto si tiene la fila «dirección, corregir». El segundo aparece solo si se prueba **cada ruta**, porque la acción `ver` ya estaba probada con la otra. El tercero, si la prueba compara el código y no solo que haya sido un rechazo.
+**The tests:** the table of role, action and relationship finds the first defect if it has the row “management, correct”. The second only shows up if **every route** is tested, because the action `ver` had already been tested with the other one. The third, if the test compares the code and not only that it was a refusal.
 
-> **Fuente:** «Deny by Default» y «Validate the Permissions on Every Request», parafraseados de la [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El 403 y el 404, de [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), que solo se enlaza. `before_request`, de la [API de Flask](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request), de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). El código y los casos son propios.
+> **Source:** “Deny by Default” and “Validate the Permissions on Every Request”, paraphrased from OWASP’s [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The 403 and the 404, from [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), which is only linked. `before_request`, from Flask’s [API](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). The code and the cases are our own.

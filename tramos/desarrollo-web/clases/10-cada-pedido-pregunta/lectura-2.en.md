@@ -1,30 +1,33 @@
-# En el servidor, y en cada pedido
+---
+original: e31f543f00d7
+---
+# On the server, and on every request
 
-## Un botón que no está no cierra nada
+## A button that isn’t there closes nothing
 
-En la página de una reserva hay un botón «Confirmar». Las bandas no pueden confirmar, así que alguien lo saca de su página. ¿Alcanza?
+On a booking’s page there’s a “Confirm” button. Bands can’t confirm, so someone removes it from their page. Is that enough?
 
-Un botón es una manera cómoda de mandar un pedido, por ejemplo `POST /reservas/40/confirmar`. No es la única. Cualquier programa puede mandar el mismo pedido, con la misma sesión y sin abrir la página. Si el servidor lo recibe y no pregunta, confirma.
+A button is a convenient way to send a request, for example `POST /reservas/40/confirmar`. It isn’t the only one. Any program can send the same request, with the same session and without opening the page. If the server receives it and doesn’t ask, it confirms.
 
-Lo que se decide en el navegador ordena la página: no ofrece lo que va a fallar. Lo que se decide **en el servidor** es lo que vale. Y se decide **en cada pedido**, no una vez al entrar: la sesión dice quién es, no qué puede hacer con la reserva 40.
+What’s decided in the browser tidies the page: it doesn’t offer what’s going to fail. What’s decided **on the server** is what counts. And it’s decided **on every request**, not once at sign-in: the session says who they are, not what they may do with booking 40.
 
-## Qué contestar cuando no
+## What to answer when it’s a no
 
-HTTP tiene un código para «entendí el pedido y no lo voy a cumplir»: **403** (*Forbidden*). Repetirlo igual no cambia nada.
+HTTP has a code for “I understood the request and I’m not going to fulfil it”: **403** (*Forbidden*). Repeating it as is changes nothing.
 
-Pero un 403 también cuenta algo. Si una banda pide la reserva 41, que es de otra, y recibe un 403, se entera de que la 41 existe. La norma prevé ese caso: un servidor que quiere ocultar que algo existe puede contestar **404**.
+But a 403 tells something too. If a band asks for booking 41, which belongs to another one, and gets a 403, it finds out that 41 exists. The standard provides for that case: a server that wants to hide that something exists may answer **404**.
 
-Acá la elección depende de qué puede **ver** quien pide:
+Here the choice depends on what the person asking can **view**:
 
-| La persona | Código | Por qué |
+| The person | Code | Why |
 | --- | --- | --- |
-| No puede ver esa reserva | 404 | Que exista ya es un dato |
-| La ve y no puede confirmarla | 403 | Ya sabe que existe; el 404 confundiría |
-| No entró | 303 a `/entrar` | Primero hay que saber quién es |
+| Can’t view that booking | 404 | That it exists is already information |
+| Views it and can’t confirm it | 403 | They already know it exists; a 404 would confuse them |
+| Hasn’t signed in | 303 to `/entrar` | First we have to know who they are |
 
-El 303 es la elección de esta aplicación para sus páginas: manda al navegador a la entrada.
+The 303 is this application’s choice for its pages: it sends the browser to the sign-in page (`entrar` means sign in).
 
-El orden sale de la tabla: primero «¿puede verla?», después «¿puede hacer esto?».
+The order comes from the table: first “may they view it?”, then “may they do this?”. In the code, `pedir_reserva` fetches a booking, `buscar` looks it up and `numero` is its number.
 
 ```python
 def pedir_reserva(persona, accion, numero):
@@ -36,17 +39,17 @@ def pedir_reserva(persona, accion, numero):
     return reserva
 ```
 
-Fijate en el primer `if`. La reserva que no existe y la ajena salen **por la misma línea**. Si salieran por dos, con textos distintos como «No existe» y «No es tuya», el código sería el mismo y el texto contaría el secreto.
+Look at the first `if`. The booking that doesn’t exist and someone else’s leave **through the same line**. If they left through two, with different texts such as “It doesn’t exist” and “It isn’t yours”, the code would be the same and the text would give the secret away.
 
-El 404 no esconde todo. Si los números van seguidos y una banda recibe el 40 y el 42, puede suponer que hubo un 41. No sabe de quién es ni qué dice.
+The 404 doesn’t hide everything. If the numbers are consecutive and a band gets 40 and 42, it can suppose there was a 41. It doesn’t know whose it is or what it says.
 
-## Una lista también es ver
+## A list is viewing too
 
-La página que muestra todas las reservas tiene que preguntar por cada una. Es fácil cuidar `/reservas/41` y olvidarse de que el título de la 41 está en `/reservas`.
+The page that shows all the bookings has to ask about each one. It’s easy to protect `/reservas/41` and forget that the title of 41 is in `/reservas`.
 
-## Para completar
+## To complete
 
-Caso ficticio: un taller de cerámica. Cada alumna o alumno ve sus piezas; quien hornea ve todas y anota cuándo salen. Pensá qué va en cada `…` y por qué. La primera razón está escrita.
+Fictional case: a pottery workshop. Each student sees their own pieces; whoever fires the kiln sees all of them and writes down when they come out. In the code, `pieza` is piece and `anotar_salida` is to write down when it came out. Think about what goes in each `…` and why. The first reason is written.
 
 ```python
 @app.post("/piezas/<int:numero>/salida")
@@ -59,8 +62,8 @@ def anotar_salida(numero):
     …
 ```
 
-1. En el primer hueco va `"ver"`, aunque el pedido sea para anotar: el 404 depende de si puede verla.
-2. En el segundo va … porque, si llegó hasta ahí, esa persona …
-3. En el tercero va lo que cambia la base. No puede ir más arriba, porque …
+1. In the first gap goes `"ver"`, even though the request is to write something down: the 404 depends on whether they may view it.
+2. In the second goes … because, if they got that far, that person …
+3. In the third goes whatever changes the database. It can’t go higher up, because …
 
-> **Fuente:** la comprobación en el navegador ayuda pero no decide, adaptado de «Verify that Authorization Checks are Performed in the Right Location», y la comprobación en cada pedido, de «Validate the Permissions on Every Request», en la [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El 403 y la opción del 404, de [RFC 9110, §15.5.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), que solo se enlaza. Cambios: traducción, resumen y ejemplos propios.
+> **Source:** checks in the browser help but don’t decide, adapted from “Verify that Authorization Checks are Performed in the Right Location”, and checking on every request, from “Validate the Permissions on Every Request”, in OWASP’s [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The 403 and the option of the 404, from [RFC 9110, §15.5.4](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), which is only linked. Changes: translation, summary and our own examples.

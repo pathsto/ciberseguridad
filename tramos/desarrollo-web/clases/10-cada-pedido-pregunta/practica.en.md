@@ -1,124 +1,129 @@
-# Quién puede, en cada pedido
+---
+original: 26386ee7e591
+---
+# Who is allowed, on every request
 
-La práctica suma 185 minutos en seis partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar.
+The practice adds up to 185 minutes in six parts. You can stop at the end of any of them: the “To pick up again” note says what to save.
 
-**Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den la tabla ni el código. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
+**Help allowed: documentation** in parts 1 to 5: the class texts, the lab’s README and the linked pages. It’s for looking up how something is used, not for being given the table or the code. In part 6, **no help**. Everything is free and needs no account.
 
-**Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
+**Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence shows and something it doesn’t.
 
-El caso es ficticio: una cooperativa de vivienda anota los **arreglos**, las reparaciones que piden quienes viven ahí. **Un pedido** es siempre un pedido de HTTP. Las cuentas, los nombres y la contraseña son inventados.
+The case is fictional: a housing cooperative writes down the **repairs** asked for by the people who live there. **A request** is always an HTTP request. The accounts, the names and the password are made up.
 
-Hacen falta Python 3.10 o posterior, un navegador e Internet para instalar Flask una vez. Después, todo corre en tu máquina. Los comandos dicen `python3` hasta que actives el entorno; en Windows, escribí `py`. Si no podés instalarlo, hacé igual la tabla, la función y las predicciones, compará con las **salidas guardadas** del final y anotá «leído», no «ejecutado».
+You need Python 3.10 or later, a browser and the Internet to install Flask once. After that, everything runs on your machine. The commands say `python3` until you activate the environment; on Windows, type `py`. If you can’t install it, do the table, the function and the predictions all the same, compare with the **saved output** at the end and write “read”, not “run”.
 
-**Si algo falla,** no sigas con el paso siguiente. Anotá el comando y el mensaje, y mirá «Si algo falla» en el README. Una prueba en rojo, en las partes 3 a 5, no es una falla del laboratorio: es lo que vas a corregir.
+**If something fails,** don’t go on to the next step. Write down the command and the message, and look at “If something fails” in the README. A failing test, in parts 3 to 5, isn’t a fault in the lab: it’s what you’re about to fix.
 
-## 1. La tabla, antes del código (30 min)
+The programs keep their names in Spanish. These are the ones you’ll see most: `arreglo` is repair, `persona` person, `accion` action, `puede` may, `tabla` table, `permisos` permissions, `pruebas` tests, `pedir` to make a request, `estado` status, `nadie` nobody, `vive` lives there, `propio` their own and `ajeno` someone else’s. The actions are `listar` (list), `cargar` (add), `ver` (view), `cambiar_estado` (change the status) and `salir` (sign out). The statuses are `nuevo` (new), `en_curso` (in progress) and `cerrado` (closed).
 
-1. Leé, en inglés, «Deny by Default» y «Validate the Permissions on Every Request» en la [guía de autorización de OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). ¿Qué tiene que hacer la aplicación si ninguna regla coincide? ¿Por qué la segunda prefiere una configuración para toda la aplicación?
-2. Leé [§15.5.4 del RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), también en inglés, sobre el 403. ¿Qué puede contestar un servidor que no quiere mostrar que algo existe?
-3. Conseguí el laboratorio. `git clone --depth 1 https://github.com/pathsto/ciberseguridad` trae el repositorio; si no tenés Git, bajá [el .zip](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip). Entrá en `tramos/desarrollo-web/labs/10-cada-pedido-pregunta`, armá tu copia y entrá en ella:
+## 1. The table, before the code (30 min)
+
+1. Read “Deny by Default” and “Validate the Permissions on Every Request” in OWASP’s [authorization guide](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). What does the application have to do if no rule matches? Why does the second one prefer a configuration for the whole application?
+2. Read [§15.5.4 of RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), on the 403. What can a server answer if it doesn’t want to show that something exists?
+3. Get the lab. `git clone --depth 1 https://github.com/pathsto/ciberseguridad` brings the repository; if you don’t have Git, download [the .zip](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip). Go into `tramos/desarrollo-web/labs/10-cada-pedido-pregunta`, set up your copy and go into it:
 
    ```sh
-   python3 laboratorio.py preparar
+   python3 laboratorio.py preparar en
    cd trabajo
    ```
 
-   **Desde acá, todo se corre en `trabajo`.**
-4. Estas son las reglas de la cooperativa:
+   `en` makes the checker answer in English. **From here on, everything is run in `trabajo`.**
+4. These are the cooperative’s rules:
 
-   > - Hay cuentas de tres roles: `vive`, `mantenimiento` y `agente`.
-   > - Quien vive ahí ve la lista, pide arreglos nuevos y ve los suyos. No cambia el estado de ninguno.
-   > - Mantenimiento ve la lista y todos los arreglos, y cambia el estado de cualquiera.
-   > - Cualquiera que haya entrado puede salir.
-   > - Nadie más puede nada. La cuenta `agente` es para un programa que todavía no se hizo. Hay un arreglo a su nombre, que quedó de una prueba.
+   > - There are accounts with three roles: `vive`, `mantenimiento` (maintenance) and `agente` (agent).
+   > - Someone who lives there sees the list, asks for new repairs and sees their own. They don’t change the status of any.
+   > - Maintenance sees the list and every repair, and changes the status of any of them.
+   > - Anyone who has signed in can sign out.
+   > - Nobody else can do anything. The `agente` account is for a program that hasn’t been made yet. There’s a repair under its name, left over from a test.
 
-   Y estos son los códigos:
+   And these are the codes:
 
-   > - Sin haber entrado: 303, que manda a `/entrar`.
-   > - Un arreglo que la cuenta no puede ver: 404, para cualquier acción sobre él.
-   > - Un arreglo que ve y no puede cambiar: 403.
-   > - Una acción que no es sobre un arreglo, como listar o pedir uno nuevo, y que la cuenta no puede hacer: 403. Que esas páginas existan no es un secreto.
-   > - Si puede: 200 al mirar, y 303 después de guardar o de salir.
+   > - Not signed in: 303, which sends them to `/entrar`.
+   > - A repair the account can’t view: 404, for any action on it.
+   > - A repair it views and can’t change: 403.
+   > - An action that isn’t about one repair, such as listing or asking for a new one, and that the account can’t do: 403. It’s no secret that those pages exist.
+   > - If it’s allowed: 200 when viewing, and 303 after saving or signing out.
 
-5. Abrí `tabla.py` y completá las 23 filas que faltan con `True` o `False` y el código. **Todavía no abras `permisos.py` ni `app.py`.**
-6. Contá los sí y los no. ¿Qué dos filas te hicieron dudar, y qué regla las decide?
+5. Open `tabla.py` and complete the 23 rows that are missing with `True` or `False` and the code. **Don’t open `permisos.py` or `app.py` yet.**
+6. Count the yeses and the noes. Which two rows made you hesitate, and which rule decides them?
 
-**Para retomar:** guardá `tabla.py`.
+**To pick up again:** save `tabla.py`.
 
-## 2. Un botón menos (30 min)
+## 2. One button fewer (30 min)
 
-1. Creá un **entorno virtual**, una carpeta con su propio Python y sus paquetes, y activalo. En Linux y macOS:
+1. Create a **virtual environment**, a folder with its own Python and its packages, and activate it. On Linux and macOS:
 
    ```sh
    python3 -m venv .venv
    source .venv/bin/activate
    ```
 
-   En Windows, `py -m venv .venv` y `.venv\Scripts\activate`. Activarlo vale para esa terminal: si abrís otra, repetí la línea que activa.
-2. Instalá Flask y creá la base con las cuentas y los arreglos inventados:
+   On Windows, `py -m venv .venv` and `.venv\Scripts\activate`. Activating it only counts for that terminal: if you open another one, repeat the line that activates.
+2. Install Flask and create the database with the made-up accounts and repairs:
 
    ```sh
    python -m pip install -r requirements.txt
    python crear_base.py
    ```
 
-   `requirements.txt` dice qué versión instalar y trae el **hash** de cada archivo: si lo que llega no coincide, `pip` no lo instala.
-3. Levantá el servidor y dejá esa terminal a la vista:
+   `requirements.txt` says which version to install and brings each file’s **hash**: if what arrives doesn’t match, `pip` doesn’t install it.
+3. Start the server and leave that terminal in view:
 
    ```sh
    python -m flask --app app run --host 127.0.0.1 --port 8101
    ```
 
-   `--app app` dice que la aplicación está en `app.py`; `--host 127.0.0.1`, que solo tu máquina puede conectarse; `--port 8101`, en qué puerto. Tiene que decir `Debug mode: off`.
-4. Abrí `http://127.0.0.1:8101/entrar`. Entrá con el usuario `rsolis` y la contraseña `solo-para-practicar`. Es la cuenta de Renata, que vive ahí. Abrí «Luz quemada en el pasillo», que es suyo. ¿Qué ve en esa página que, según tu tabla, no puede usar?
-5. En `templates/detalle.html`, hacé que el formulario del estado aparezca solo para mantenimiento. `{% if … %}` y `{% endif %}` muestran lo que encierran solo si se cumple la condición; el rol está en `persona.rol`. Cerrá el servidor con Ctrl-C, volvé a levantarlo y recargá. Sin el modo debug, Flask no se entera de los cambios.
-6. **Predecí** qué va a pasar si un programa, con la cuenta de Renata, manda lo mismo que mandaba el botón. ¿Qué código llega? ¿Cambia el estado?
-7. Abrí **otra terminal** en `trabajo`, activá el entorno y probalo. `pedir.py` entra con esa cuenta, hace un pedido y muestra lo que llegó:
+   `--app app` says that the application is in `app.py`; `--host 127.0.0.1`, that only your machine can connect; `--port 8101`, on which port. It has to say `Debug mode: off`.
+4. Open `http://127.0.0.1:8101/entrar`. Sign in with the username `rsolis` and the password `solo-para-practicar`. It’s the account of Renata, who lives there. Open “Luz quemada en el pasillo” (a burnt-out light in the corridor), which is one of Renata’s. What does Renata see on that page that, according to your table, this account can’t use?
+5. In `templates/detalle.html`, make the status form appear only for maintenance. `{% if … %}` and `{% endif %}` show what they enclose only if the condition holds; the role is in `persona.rol`. Close the server with Ctrl-C, start it again and reload. Without debug mode, Flask doesn’t notice the changes.
+6. **Predict** what’s going to happen if a program, with Renata’s account, sends the same thing the button sent. Which code arrives? Does the status change?
+7. Open **another terminal** in `trabajo`, activate the environment and try it. `pedir.py` signs in with that account, makes one request and shows what arrived:
 
    ```sh
    python pedir.py rsolis POST /arreglos/7/estado estado=en_curso
    python pedir.py rsolis GET /arreglos/7
    ```
 
-   Es tu aplicación, en tu máquina y con una cuenta inventada. ¿Para qué sirvió ocultar el formulario, y para qué no?
+   It’s your application, on your machine and with a made-up account. What was hiding the form good for, and what wasn’t it?
 
-**Para retomar:** guardá las dos salidas y cerrá el servidor. `python crear_base.py --de-nuevo` deja la base como al principio.
+**To pick up again:** save the two outputs and close the server. `python crear_base.py --de-nuevo` puts the database back as it was at the start.
 
-## 3. Una sola función (25 min)
+## 3. A single function (25 min)
 
-1. Abrí `permisos.py`. `puede` recibe una persona, una acción y un arreglo, y contesta `True` o `False`. Hoy deja pasar todo.
-2. Primero, la prueba. Una **prueba** es una función que llama a tu código y avisa si el resultado no es el esperado. En `pruebas.py` hay una hecha, con `unittest`, que viene con Python. Escribí `test_funcion`: recorre `TABLA` y compara lo que contesta `puede` con la cuarta columna. Las ayudas de `apoyo.py` traen lo que necesita la función:
+1. Open `permisos.py`. `puede` receives a person, an action and a repair, and answers `True` or `False`. Today it lets everything through.
+2. First, the test. A **test** is a function that calls your code and warns you if the result isn’t the expected one. In `pruebas.py` there’s one already made, with `unittest`, which comes with Python. Write `test_funcion`: it goes through `TABLA` and compares what `puede` answers with the fourth column. The helpers in `apoyo.py` bring what the function needs:
 
    ```python
-   la_persona("vive")               # su diccionario: id, usuario, nombre, rol…
-   el_arreglo("vive", "ajeno")      # un arreglo de otra persona
+   la_persona("vive")               # their dictionary: id, usuario, nombre, rol…
+   el_arreglo("vive", "ajeno")      # someone else's repair
    ```
 
-   Encerrá cada vuelta en `with self.subTest(quien=quien, accion=accion, cual=cual):`. Así, si una fila falla, las demás se prueban igual y el aviso dice cuál fue.
-3. **Predecí** cuántas filas van a fallar con la función de hoy. Corré:
+   Enclose each round in `with self.subTest(quien=quien, accion=accion, cual=cual):`. That way, if one row fails, the rest are tested all the same and the message says which one it was.
+3. **Predict** how many rows are going to fail with today’s function. Run:
 
    ```sh
    python pruebas.py
    ```
 
-   El último renglón dice cuántas, en `failures`. ¿Son las que dijiste?
-4. Escribí `puede`. Dos cuidados: `persona` puede ser `None`, y el último renglón tiene que ser la respuesta para todo lo que no escribiste.
-5. Corré las pruebas hasta que pasen. Después buscá en tu función la palabra `agente`. ¿Está? ¿Hace falta?
+   The last line says how many, in `failures`. Are they the ones you said?
+4. Write `puede`. Two things to take care of: `persona` may be `None`, and the last line has to be the answer for everything you didn’t write.
+5. Run the tests until they pass. Then look for the word `agente` in your function. Is it there? Does it need to be?
 
-Las columnas de la tabla las escribiste a mano. ¿Qué probaría una prueba que las calculara llamando a `puede`?
+You wrote the table’s columns by hand. What would a test prove if it worked them out by calling `puede`?
 
-**Para retomar:** guardá `permisos.py` y `pruebas.py`.
+**To pick up again:** save `permisos.py` and `pruebas.py`.
 
-## 4. En cada pedido por un arreglo (40 min)
+## 4. On every request for a repair (40 min)
 
-1. ¿Quién llama a `puede` en `app.py`? Buscalo antes de seguir.
-2. Escribí `test_pedidos`. `hacer(quien, accion, cual)` arma una aplicación con su propia base, hace el pedido de esa fila y devuelve un `codigo` y `hecho`: si se hizo lo que se pedía, mirando la página o lo guardado. Compará los dos con tu tabla. ¿Por qué no alcanza con el código? Mirá la fila `nadie`, `cargar` y la fila `vive`, `cargar`.
-3. Escribí `test_lista`: `lista("vive")` devuelve el conjunto de números que le muestra la lista a Renata. En `datos.py` está de quién es cada arreglo: `creado_por` es el `id` de la cuenta. Escribí a mano los números que esperás para `vive` y para `mantenimiento`.
-4. **Predecí** qué filas fallan hoy, con la función bien escrita. Corré las pruebas y compará.
-5. En `app.py`, cambiá `pedir_arreglo`, por donde pasan las dos rutas que trabajan con un arreglo. Tiene que preguntar **dos cosas, en orden**: si la persona puede ver ese arreglo y, después, si puede hacer lo que pidió. Un arreglo ajeno tiene que contestar **lo mismo, letra por letra,** que uno que no existe.
-6. En `ver_lista`, dejá solo los arreglos que la persona puede ver, con la misma función.
-7. Corré las pruebas. **Tienen que quedar tres filas en rojo.** ¿Cuáles, y qué tienen en común?
-8. Levantá el servidor y repetí el pedido de la parte 2. Después compará estos dos:
+1. Who calls `puede` in `app.py`? Look for it before going on.
+2. Write `test_pedidos`. `hacer(quien, accion, cual)` builds an application with its own database, makes that row’s request and returns a `codigo` (code) and `hecho` (done): whether what was asked for got done, looking at the page or at what’s stored. Compare both with your table. Why isn’t the code enough? Look at the row `nadie`, `cargar` and the row `vive`, `cargar`.
+3. Write `test_lista`: `lista("vive")` returns the set of numbers that the list shows to Renata. `datos.py` says whose each repair is: `creado_por` (created by) is the account’s `id`. Write by hand the numbers you expect for `vive` and for `mantenimiento`.
+4. **Predict** which rows fail today, with the function well written. Run the tests and compare.
+5. In `app.py`, change `pedir_arreglo`, which the two routes that work with a repair go through. It has to ask **two things, in order**: whether the person may view that repair and, then, whether they may do what they asked. Someone else’s repair has to answer **the same, letter for letter,** as one that doesn’t exist.
+6. In `ver_lista`, leave only the repairs the person may view, with the same function.
+7. Run the tests. **Three rows have to remain failing.** Which ones, and what do they have in common?
+8. Start the server and repeat the request from part 2. Then compare these two:
 
    ```sh
    python pedir.py rsolis POST /arreglos/7/estado estado=en_curso
@@ -126,13 +131,13 @@ Las columnas de la tabla las escribiste a mano. ¿Qué probaría una prueba que 
    python pedir.py rsolis GET /arreglos/99
    ```
 
-   Los arreglos llegan hasta el 16 y Renata ve los suyos con su número. ¿Qué puede suponer sobre el 13, aunque reciba un 404?
+   The repairs go up to 16 and Renata sees their own with their number. What can Renata suppose about 13, even though a 404 arrives?
 
-**Para retomar:** guardá los archivos y la lista de las tres filas.
+**To pick up again:** save the files and the list of the three rows.
 
-## 5. La ruta que se olvidó de preguntar (35 min)
+## 5. The route that forgot to ask (35 min)
 
-1. Sumá esta ruta en `app.py`, adentro de `create_app`. Es a propósito: ni pide sesión ni llama a `puede`.
+1. Add this route in `app.py`, inside `create_app`. It’s on purpose: it neither asks for a session nor calls `puede`. It shows everyone’s name and contact.
 
    ```python
        @app.get("/contactos")
@@ -140,43 +145,45 @@ Las columnas de la tabla las escribiste a mano. ¿Qué probaría una prueba que 
            return "\n".join(f"{p['nombre']}: {p['contacto']}" for p in base.filas("SELECT * FROM personas"))
    ```
 
-2. **Predecí** qué contesta a `nadie`, a `rsolis` y a `taller`, que es mantenimiento. Corré las pruebas: ¿avisa alguna? Volvé a levantar el servidor y pedila:
+2. **Predict** what it answers to `nadie`, to `rsolis` and to `taller`, which is maintenance. Run the tests: does any of them warn you? Start the server again and request it:
 
    ```sh
    python pedir.py nadie GET /contactos
    ```
 
-3. Leé [`before_request`](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request) en la documentación de Flask, en inglés. ¿Qué pasa si esa función devuelve algo? ¿Y si devuelve `None`?
-4. Completá `RUTAS` en `permisos.py`. La clave es el **endpoint**, el nombre con el que Flask conoce a cada ruta: si no se dice otro, es el de su función. Cada una va con su acción, la misma palabra que en tu tabla, o con `PUBLICA`. Son públicas la entrada, `estado` y `static`, la ruta que Flask agrega sola para la carpeta de estilos. **`ver_contactos` no la agregues.**
-5. Completá `controlar`, en `app.py`, que ya está registrada con `before_request`. En este orden:
-   - si `request.endpoint` es `None`, ninguna ruta coincide: que siga, y Flask contesta 404 o 405;
-   - si la ruta no figura en `RUTAS`, 403;
-   - si es pública, que siga;
-   - si la persona no entró, `sesiones.con_sesion()` corta y la manda a `/entrar`;
-   - si la acción no está en `SOBRE_UN_ARREGLO`, preguntale a `puede`. Las de esa lista las pregunta la ruta, que sabe de qué arreglo se trata.
-6. Escribí `test_ruta_que_no_figura`. `with aplicacion() as app:` te da una aplicación nueva; `app.add_url_rule("/olvidada", "olvidada", lambda: "hola")` le suma una ruta, y `pedir(app, "vive", "GET", "/olvidada")` la pide con esa cuenta. El código está en `.status_code`.
-7. **Predecí** qué contestan ahora `/contactos`, `/no-existe` y `/static/estilos.css` a quien no entró. Corré las pruebas, levantá el servidor y comprobalo con `pedir.py`.
-8. `/contactos` quedó cerrada también para mantenimiento. ¿Es un error? ¿Qué habría que decidir antes de abrirla? Después, borrá la ruta.
-9. **Antes de revisar**, anotá qué parte te da más dudas. Después corré, sin salir de `trabajo`:
+3. Read [`before_request`](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request) in Flask’s documentation. What happens if that function returns something? And if it returns `None`?
+4. Complete `RUTAS` (routes) in `permisos.py`. The key is the **endpoint**, the name Flask knows each route by: unless another is given, it’s its function’s name. Each one goes with its action, the same word as in your table, or with `PUBLICA` (public). The sign-in page, `estado` and `static`, the route Flask adds on its own for the styles folder, are public. **Don’t add `ver_contactos`.**
+5. Complete `controlar` (to check), in `app.py`, which is already registered with `before_request`. In this order:
+   - if `request.endpoint` is `None`, no route matches: let it carry on, and Flask answers 404 or 405;
+   - if the route isn’t in `RUTAS`, 403;
+   - if it’s public, let it carry on;
+   - if the person hasn’t signed in, `sesiones.con_sesion()` stops and sends them to `/entrar`;
+   - if the action isn’t in `SOBRE_UN_ARREGLO` (about one repair), ask `puede`. The ones on that list are asked by the route, which knows which repair it’s about.
+6. Write `test_ruta_que_no_figura` (a route that isn’t listed). `with aplicacion() as app:` gives you a new application; `app.add_url_rule("/olvidada", "olvidada", lambda: "hola")` adds a route to it, and `pedir(app, "vive", "GET", "/olvidada")` requests it with that account. The code is in `.status_code`.
+7. **Predict** what `/contactos`, `/no-existe` and `/static/estilos.css` now answer to someone who hasn’t signed in. Run the tests, start the server and check it with `pedir.py`.
+8. `/contactos` ended up closed for maintenance too. Is that an error? What would have to be decided before opening it? Afterwards, delete the route.
+9. **Before checking**, write down which part gives you the most doubts. Then run, without leaving `trabajo`:
 
    ```sh
    python ../laboratorio.py revisar
    ```
 
-   Revisa tu tabla, tu función, los pedidos y el control. Después corre tus pruebas sobre siete copias, cada una con una falla distinta, para ver si avisan. No cambia tus archivos.
+   It checks your table, your function, the requests and the check. Then it runs your tests on eight copies, each with a different fault, to see whether they warn you. It doesn’t change your files.
 
-**Para retomar:** guardá la salida y cerrá el servidor.
+**To pick up again:** save the output and close the server.
 
-## 6. Los informes de la academia (25 min)
+## 6. The academy’s reports (25 min)
 
-En papel, sin ayuda. Caso ficticio: el código se escribió para la clase.
+On paper, no help. Fictional case: the code was written for the class.
 
-Una academia de idiomas publica un informe por estudiante. Sus reglas:
+A language academy publishes one report per student. Its rules:
 
-> - Cada estudiante ve su informe y no lo corrige.
-> - Quien enseña ve y corrige los informes de sus estudiantes.
-> - Dirección ve todos y no corrige ninguno.
-> - Nadie más puede nada, ni se entera de que existe un informe que no puede ver.
+> - Each student sees their report and doesn’t correct it.
+> - Whoever teaches sees and corrects their students’ reports.
+> - Management sees all of them and corrects none.
+> - Nobody else can do anything, or even find out that a report they can’t view exists.
+
+In the code, `informe` is report, `imprimir` print, `corregir` correct, `planilla` spreadsheet, `docente` teacher, `estudiante` student and `direccion` management.
 
 ```python
 RUTAS = {
@@ -240,22 +247,80 @@ def ver_planilla():
     return render_template("planilla.html", informes=todos())
 ```
 
-`buscar` devuelve el informe, o `None` si no está. `persona_actual` devuelve quién entró, o `None`. No hay más rutas de la academia ni otro control, y las páginas no usan archivos de `static`. El informe 31 es de Tomás y el 32, de Lara; los dos son estudiantes de Ciro, que enseña. Berta es de dirección.
+`buscar` returns the report, or `None` if it isn’t there. `guardar` saves the corrections. `persona_actual` returns who has signed in, or `None`. The academy has no more routes and no other check, and the pages use no files from `static`. Report 31 is Tomás’s and 32 is Lara’s; both are students of Ciro, who teaches. Berta is in management.
 
-Olga mantiene la aplicación y dice: «Todas las rutas pasan por el control, así que nadie puede llegar al informe de otra persona».
+Olga maintains the application and says: “Every route goes through the check, so nobody can get to another person’s report”.
 
-Entregá:
+Hand in:
 
-- qué código da hoy cada uno de estos pedidos, y quién lo decide: Tomás, `GET /informes/31`, `GET /informes/32`, `GET /informes/32/imprimir`, `POST /informes/32` y `POST /informes/31`; Berta, `POST /informes/31` y `GET /planilla`; y sin haber entrado, `GET /informes/31`;
-- qué no cumple las reglas, con el renglón que lo causa, y qué parece raro pero las cumple;
-- los cambios, escritos, y qué daría cada pedido después;
-- un dictamen de la frase de Olga;
-- para cada cambio, la prueba que habría avisado.
+- which code each of these requests gives today, and who decides it: Tomás, `GET /informes/31`, `GET /informes/32`, `GET /informes/32/imprimir`, `POST /informes/32` and `POST /informes/31`; Berta, `POST /informes/31` and `GET /planilla`; and without having signed in, `GET /informes/31`;
+- what doesn’t follow the rules, with the line that causes it, and what looks odd but does follow them;
+- the changes, written out, and what each request would give afterwards;
+- a verdict on Olga’s sentence;
+- for each change, the test that would have warned.
 
-**Para retomar:** guardá tu dictamen antes de abrir la solución.
+**To pick up again:** save your verdict before opening the solution.
 
-## Salidas guardadas
+## Saved output
 
-@@SALIDAS@@
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3 and Flask 3.1.3. Look at it only after predicting. How many rows fail in each part is in the solution. In the messages, “Podés ver este arreglo, pero no cambiarlo” means “you can view this repair, but not change it”; “No hay un arreglo con ese número”, “there’s no repair with that number”, and “Esta ruta no tiene un permiso asignado”, “this route has no permission assigned”.
 
-> **Fuente:** la [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es); el [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), que solo se enlaza, y la [API](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request) de Flask, de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt), de donde sale qué hace `before_request`. El laboratorio y los casos son propios.
+**A. The request without the form in view**, in part 2:
+
+```text
+rsolis: POST /arreglos/7/estado -> 303 SEE OTHER
+Location: /arreglos/7
+
+rsolis: GET /arreglos/7 -> 200 OK
+Luz quemada en el pasillo
+La segunda desde el ascensor, en el primer piso.
+Sector
+Pasillo
+Estado
+en_curso
+Volver a la lista
+```
+
+**B. The three requests in part 4**, with `pedir_arreglo` corrected:
+
+```text
+rsolis: POST /arreglos/7/estado -> 403 FORBIDDEN
+Forbidden
+Podés ver este arreglo, pero no cambiarlo.
+
+rsolis: GET /arreglos/13 -> 404 NOT FOUND
+Not Found
+No hay un arreglo con ese número.
+
+rsolis: GET /arreglos/99 -> 404 NOT FOUND
+Not Found
+No hay un arreglo con ese número.
+```
+
+**C. `/contactos` without the check:**
+
+```text
+nadie: GET /contactos -> 200 OK
+Renata Solís: rsolis@example.org
+Mantenimiento: taller@example.org
+Ismael Luna: iluna@example.org
+Agente: agente@example.org
+```
+
+**D. With the check**, for someone who hasn’t signed in and for maintenance, and an address that doesn’t exist:
+
+```text
+nadie: GET /contactos -> 403 FORBIDDEN
+Forbidden
+Esta ruta no tiene un permiso asignado.
+
+taller: GET /contactos -> 403 FORBIDDEN
+Forbidden
+Esta ruta no tiene un permiso asignado.
+
+nadie: GET /no-existe -> 404 NOT FOUND
+Not Found
+The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+```
+
+> **Source:** OWASP’s [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), which is only linked, and Flask’s [API](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt), which is where what `before_request` does comes from. The lab and the cases are our own.

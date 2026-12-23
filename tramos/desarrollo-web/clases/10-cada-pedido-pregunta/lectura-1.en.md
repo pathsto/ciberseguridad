@@ -1,32 +1,37 @@
-# Quién, qué y sobre cuál
+---
+original: 9e5dc8595644
+---
+# Who, what and on which one
 
-## Una pregunta con tres partes
+## A question with three parts
 
-Caso ficticio. Una sala de ensayo tiene una aplicación para sus reservas. Cada banda pide horarios y ve los suyos. Quien atiende la sala ve todas las reservas y las confirma. Hay una cuenta más, de alguien que arregla equipos, que todavía no usa nada.
+Fictional case. A rehearsal room has an application for its bookings. Each band asks for time slots and sees its own. Whoever runs the room sees all the bookings and confirms them. There’s one more account, for someone who repairs equipment, that doesn’t use anything yet.
 
-Dos cosas distintas pasan cuando llega un pedido. Primero, el servidor reconoce **quién** lo manda. En una aplicación con sesiones, el navegador guarda un dato en una **cookie** al entrar y lo manda en cada pedido; el servidor lo busca y encuentra la cuenta. Eso ya está resuelto acá.
+Two different things happen when a request arrives. First, the server recognises **who** is sending it. In an application with sessions, the browser stores a piece of data in a **cookie** when the person signs in and sends it with every request; the server looks it up and finds the account. That’s already solved here.
 
-Después hay que decidir **si puede**. Esa pregunta tiene tres partes:
+Then it has to decide **whether they may**. That question has three parts:
 
-- **quién** es: una cuenta, con su rol;
-- **qué** quiere hacer: ver, confirmar, pedir;
-- **sobre cuál** dato: la reserva 40, que es de una banda y no de otra.
+- **who** it is: an account, with its role;
+- **what** they want to do: view, confirm, ask for;
+- **on which** piece of data: booking 40, which belongs to one band and not to another.
 
-Si falta la tercera, la respuesta sale mal. «Las bandas pueden ver reservas» es cierto y no alcanza: con esa regla, cada banda ve las de todas.
+Without the third part, the answer comes out wrong. “Bands can view bookings” is true and isn’t enough: under that rule, each band sees everyone’s.
 
-## La tabla, antes que el código
+## The table, before the code
 
-La tabla dice lo mismo que las reglas, sin dejar huecos:
+The table says the same as the rules, without leaving gaps. The programs in this class keep their names in Spanish: `banda` is band, `sala` is the room, `equipos` is equipment, `reserva` is booking.
 
-| Rol | Pedir | Ver una propia | Ver una ajena | Confirmar |
+| Role | Ask for | View their own | View someone else’s | Confirm |
 | --- | --- | --- | --- | --- |
-| `banda` | sí | sí | no | no |
-| `sala` | no | sí | sí | sí |
+| `banda` | yes | yes | no | no |
+| `sala` | no | yes | yes | yes |
 | `equipos` | no | no | no | no |
 
-Escribirla obliga a contestar lo que nadie dijo. ¿Quien atiende puede pedir una reserva? Las reglas no lo dicen, así que va un **no**. Si hace falta, alguien lo decide y se cambia. Al revés es peor: un permiso que nadie decidió no avisa.
+Writing it forces you to answer what nobody said. Can whoever runs the room ask for a booking? The rules don’t say, so it’s a **no**. If it’s needed, someone decides it and it gets changed. The other way round is worse: a permission nobody decided gives no warning.
 
-## La función
+## The function
+
+`puede` means “may” (is this allowed?), `persona` is person and `accion` action. Among the actions, `ver` is view, `confirmar` confirm and `pedir` ask for.
 
 ```python
 def puede(persona, accion, reserva=None):
@@ -42,13 +47,13 @@ def puede(persona, accion, reserva=None):
     return False
 ```
 
-- **Recibe las tres partes.** `reserva=None` quiere decir que se puede llamar sin una reserva, porque pedir un horario nuevo no es sobre ninguna.
-- **`persona is None`** es alguien que no entró.
-- **`reserva["pedida_por"] == persona["id"]`** compara de quién es la reserva con quién pide. Los dos datos salen de la base y de la sesión, no de algo que mandó el navegador.
-- **El último `return False`** contesta por todo lo que no está escrito: el rol `equipos`, una acción nueva, un rol que se invente mañana.
+- **It receives all three parts.** `reserva=None` means it can be called without a booking, because asking for a new time slot isn’t about any of them.
+- **`persona is None`** is someone who hasn’t signed in.
+- **`reserva["pedida_por"] == persona["id"]`** compares whose booking it is (`pedida_por`, asked for by) with who is asking. Both values come from the database and the session, not from something the browser sent.
+- **The last `return False`** answers for everything that isn’t written: the `equipos` role, a new action, a role someone invents tomorrow.
 
-Ese último renglón es la idea central. Se llama **negar por defecto** (*deny by default*): lo que no está previsto, no se puede. La versión contraria prohíbe casos y termina en `return True`. Las dos pueden contestar igual hoy. La diferencia aparece con el primer caso que nadie pensó.
+That last line is the central idea. It’s called **deny by default**: whatever isn’t provided for isn’t allowed. The opposite version forbids cases and ends in `return True`. Both may give the same answers today. The difference shows up with the first case nobody thought of.
 
-Tener una sola función también importa. Si cada página repite su propia condición, un cambio de regla hay que hacerlo en todas, y alguna queda vieja.
+Having a single function matters too. If each page repeats its own condition, a change of rule has to be made in all of them, and one gets left behind.
 
-> **Fuente:** negar lo no previsto y poder justificar cada permiso, adaptado de «Deny by Default»; preguntar por el dato concreto y no solo por el tipo de dato, de «Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With», en la [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: traducción, resumen y ejemplo propio. El caso y el código son propios, y la función se corrió en la prueba del laboratorio.
+> **Source:** denying what isn’t provided for and being able to justify each permission, adapted from “Deny by Default”; asking about the specific piece of data and not only about its type, from “Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With”, in OWASP’s [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: translation, summary and our own example. The case and the code are our own, and the function was run in the lab’s test.

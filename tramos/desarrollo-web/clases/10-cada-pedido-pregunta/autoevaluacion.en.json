@@ -1,59 +1,46 @@
 {
-  "preguntas": [
-    {
-      "id": "final-1",
-      "enunciado": "Caso ficticio. Una app de un gimnasio, hecha con Flask, revisa los permisos al entrar: arma la lista de lo que esa cuenta puede hacer y la guarda en la sesión, que dura 30 días. A Pía le sacan el rol de instructora un lunes. El martes, con la misma sesión, cancela una clase y el servidor la cancela. ¿Qué lo explica mejor?",
-      "tipo": "opcion",
+  "original": "982d77ff5eaf",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gym’s app, made with Flask, checks permissions at sign-in: it builds the list of what that account can do and stores it in the session, which lasts 30 days. Pía loses the instructor role on a Monday. On Tuesday, with the same session, Pía cancels a class and the server cancels it. What explains it best?",
       "opciones": [
-        "El botón de cancelar seguía en su página",
-        "Se decidió una vez, al entrar, y no en cada pedido",
-        "El servidor no reconoció que era Pía"
+        "The cancel button was still on their page",
+        "It was decided once, at sign-in, and not on every request",
+        "The server didn’t recognise that it was Pía"
       ],
-      "correcta": 1,
-      "explicacion": "Se decidió al entrar. La lista guardada decía que podía, y nadie volvió a preguntar con su rol de hoy. El botón pudo estar o no: el servidor aceptó igual, y eso es lo que hay que explicar. Y la reconoció muy bien; saber quién es no dice qué puede hacer ahora. Lo que lo arregla es mirar el rol en la base en cada pedido, o cortar la sesión cuando cambia."
+      "explicacion": "It was decided at sign-in. The stored list said Pía could, and nobody asked again with today’s role. The button may or may not have been there: the server accepted anyway, and that’s what has to be explained. And it recognised Pía perfectly well; knowing who they are doesn’t say what they can do now. What fixes it is looking at the role in the database on every request, or ending the session when it changes."
     },
-    {
-      "id": "final-2",
-      "enunciado": "Caso ficticio. En una red de bibliotecas, quien lee ve solo sus propias multas y no puede perdonar ninguna. Quien atiende ve todas y puede perdonarlas. Se decidió no revelar qué multas existen. Lena, que lee, manda dos pedidos para perdonar: el de su multa 12 y el de la 90, que es de otra persona. ¿Qué contesta un servidor bien hecho?",
-      "tipo": "opcion",
+    "final-2": {
+      "enunciado": "Fictional case. In a library network, a reader sees only their own fines and can’t waive any. Whoever works at the desk sees all of them and can waive them. It was decided not to reveal which fines exist. Lena, a reader, sends two requests to waive: one for their own fine, 12, and one for 90, which is another person’s. What does a well-made server answer?",
       "opciones": [
-        "403 a la 12 y 404 a la 90",
-        "404 a las dos, para no revelar nada",
-        "403 a las dos, porque no puede perdonar"
+        "403 to 12 and 404 to 90",
+        "404 to both, so as not to reveal anything",
+        "403 to both, because Lena can’t waive"
       ],
-      "correcta": 0,
-      "explicacion": "403 a la 12 y 404 a la 90. La 12 la ve, así que decirle que existe no revela nada, y el 403 explica qué pasó. La 90 no la puede ver: tiene que recibir lo mismo que si no existiera. Contestar 404 a las dos no filtra nada, pero le dice que no está una multa que ella tiene en pantalla. Con 403 a las dos, la 90 queda confirmada."
+      "explicacion": "403 to 12 and 404 to 90. Lena sees 12, so saying that it exists reveals nothing, and the 403 explains what happened. Lena can’t view 90: the answer has to be the same as if it didn’t exist. Answering 404 to both leaks nothing, but it says that a fine Lena has on screen isn’t there. With 403 to both, 90 is confirmed."
     },
-    {
-      "id": "final-3",
-      "enunciado": "Caso ficticio. Un equipo tiene una tabla de permisos con 30 filas: 11 dicen que sí y 19 que no. Las pruebas hacen los 11 pedidos permitidos y todos salen bien. Alguien cambia el último renglón de la función de `return False` a `return True`. ¿Qué dicen las pruebas?",
-      "tipo": "opcion",
+    "final-3": {
+      "enunciado": "Fictional case. A team has a permissions table with 30 rows: 11 say yes and 19 say no. The tests make the 11 allowed requests and they all go well. Someone changes the function’s last line from `return False` to `return True`. What do the tests say?",
       "opciones": [
-        "Fallan las 19 filas que dicen que no",
-        "Falla al menos una, porque cambió la función",
-        "Pasan todas"
+        "The 19 rows that say no fail",
+        "At least one fails, because the function changed",
+        "They all pass"
       ],
-      "correcta": 2,
-      "explicacion": "Pasan todas. Los 11 permitidos siguen permitidos, y nadie pidió nada de lo prohibido. Las 19 filas existen en la tabla, pero no en las pruebas: ese es el error de la primera opción. Que el código cambie no hace fallar una prueba; la hace fallar que cambie algo que ella mira. Con las 19 agregadas, avisarían."
+      "explicacion": "They all pass. The 11 allowed ones are still allowed, and nobody asked for anything forbidden. The 19 rows exist in the table, but not in the tests: that’s the mistake in the first option. A change in the code doesn’t make a test fail; what makes it fail is a change in something it looks at. With the 19 added, they would warn."
     },
-    {
-      "id": "final-4",
-      "enunciado": "Caso ficticio. Una página de recetas usa Flask con un control por lista. Desde ayer, las páginas salen bien de texto y sin colores ni márgenes. En el registro, `GET /static/recetas.css` da 403. Ayer se activó el control. ¿Qué conviene hacer?",
-      "tipo": "opcion",
+    "final-4": {
+      "enunciado": "Fictional case. A recipe site uses Flask with a list-based check. Since yesterday, the pages come out with the right text and without colours or margins. In the log, `GET /static/recetas.css` gives 403. Yesterday the check was switched on. What’s the best thing to do?",
       "opciones": [
-        "Hacer que el control deje pasar lo que no figura",
-        "Agregar `static` a la lista, marcada como pública",
-        "Sacar el control hasta terminar la lista"
+        "Make the check let through what isn’t listed",
+        "Add `static` to the list, marked as public",
+        "Remove the check until the list is finished"
       ],
-      "correcta": 1,
-      "explicacion": "Agregar `static`. Es la ruta que Flask suma sola para esa carpeta, y ahí hay estilos que también necesita la página de entrada. El control hizo lo que tenía que hacer: cerró algo que nadie había declarado. Dejar pasar lo que no figura lo da vuelta y vuelve a abrir cada ruta olvidada. Sacarlo resuelve los colores y deja todo como antes. Antes de marcarla como pública, una mirada: que en la carpeta no haya archivos que no sean para todos."
+      "explicacion": "Add `static`. It’s the route Flask adds on its own for that folder, and it holds styles that the sign-in page needs too. The check did what it had to do: it closed something nobody had declared. Letting through what isn’t listed turns it upside down and reopens every forgotten route. Removing it solves the colours and leaves everything as before. Before marking it as public, one look: that the folder has no files that aren’t meant for everyone."
     },
-    {
-      "id": "final-5",
-      "tipo": "abierta",
-      "enunciado": "Caso ficticio. Un club de lectura guarda notas. Las reglas: cada persona ve y borra las suyas; quien coordina ve todas y no borra ninguna; nadie más puede nada, ni se entera de qué notas existen. Hay tres roles: `lee`, `coordina` y `visita`. El control es el de la clase: niega las rutas que no figuran y manda a la entrada a quien no entró. `buscar` corta con 404 si la nota no está.\n\n```python\nRUTAS = {\"entrar\": PUBLICA, \"ver_notas\": \"ver\", \"borrar_nota\": \"borrar\"}\n\ndef puede(persona, accion, nota):\n    if persona[\"rol\"] == \"coordina\":\n        return True\n    return nota[\"autor_id\"] == persona[\"id\"]\n\n@app.post(\"/notas/<int:numero>/borrar\")\ndef borrar_nota(numero):\n    nota = buscar(numero)\n    borrar(nota)\n    if not puede(persona_actual(), \"borrar\", nota):\n        abort(403)\n    return redirect(\"/notas\", 303)\n```\n\nDecí qué código da y qué queda guardado cuando piden borrar la nota 5, que es de Abril: Abril, que lee; Bruno, que también lee, y Inés, que coordina. Nombrá qué no cumple las reglas, escribí los cambios y decí qué pruebas lo habrían mostrado, y qué evidencia te haría cambiar de idea.",
-      "respuesta_modelo": "Hoy la nota se borra en los tres casos, porque `borrar` está antes de la pregunta. Abril recibe 303, y está bien. Bruno recibe 403 y la nota ya no está. Inés recibe 303, y tampoco debería poder. No cumple las reglas: el orden de los renglones; que quien coordina pueda todo, con `return True`; que Bruno reciba 403 y no 404, porque así sabe que la nota existe; y que `puede` acepte a cualquier rol que figure como autor, también `visita`. Cambios: en `puede`, para `coordina`, `return accion == \"ver\"`; para `lee`, `return accion in (\"ver\", \"borrar\") and nota[\"autor_id\"] == persona[\"id\"]`; y al final, `return False`. En la ruta: buscar; si no puede `ver`, 404; si no puede `borrar`, 403; recién después, borrar. Quedan Abril 303 y borrada; Bruno 404 y sigue; Inés 403 y sigue. Las pruebas: una fila por cada caso, mirando el código y si la nota sigue en la base, más una de `visita` con una nota a su nombre. Cambiaría de idea si `borrar` solo la marcara y el cambio se deshiciera al cortar con `abort`: en ese caso, Bruno no la borraría.",
-      "explicacion": "Lo que más se escapa es Bruno: el código dice que no y la nota se borró igual. Una prueba que mira solo el 403 pasa. Por eso conviene mirar también lo guardado. Con Inés pasa lo contrario: todo parece andar, porque el 303 es la respuesta de siempre. Si te faltó el rol `visita`, buscá el renglón que contesta por lo que nadie nombró: acá no es un `return True`, pero tampoco mira el rol. Y si agregaste la ruta a la lista, revisalo: ya estaba, y el control no podía ver nada de esto."
+    "final-5": {
+      "enunciado": "Fictional case. A reading club keeps notes (`notas`). The rules: each person sees and deletes (`borrar`) their own; whoever coordinates sees all of them and deletes none; nobody else can do anything, or even find out which notes exist. There are three roles: `lee` (reads), `coordina` (coordinates) and `visita` (visitor). The check is the one from the class: it denies the routes that aren’t listed and sends anyone who hasn’t signed in to the sign-in page. `buscar` stops with 404 if the note isn’t there; `autor_id` is the author’s number.\n\n```python\nRUTAS = {\"entrar\": PUBLICA, \"ver_notas\": \"ver\", \"borrar_nota\": \"borrar\"}\n\ndef puede(persona, accion, nota):\n    if persona[\"rol\"] == \"coordina\":\n        return True\n    return nota[\"autor_id\"] == persona[\"id\"]\n\n@app.post(\"/notas/<int:numero>/borrar\")\ndef borrar_nota(numero):\n    nota = buscar(numero)\n    borrar(nota)\n    if not puede(persona_actual(), \"borrar\", nota):\n        abort(403)\n    return redirect(\"/notas\", 303)\n```\n\nSay which code it gives and what ends up stored when these people ask to delete note 5, which is Abril’s: Abril, who reads; Bruno, who reads too, and Inés, who coordinates. Name what doesn’t follow the rules, write the changes and say which tests would have shown it, and which evidence would change your mind.",
+      "explicacion": "What gets missed most is Bruno: the code says no and the note was deleted all the same. A test that looks only at the 403 passes. That’s why it’s worth looking at what’s stored too. With Inés it’s the opposite: everything seems to work, because the 303 is the usual answer. If you missed the `visita` role, look for the line that answers for what nobody named: here it isn’t a `return True`, but it doesn’t look at the role either. And if you added the route to the list, look again: it was already there, and the check couldn’t see any of this.",
+      "respuesta_modelo": "Today the note is deleted in all three cases, because `borrar` comes before the question. Abril gets 303, and that’s right. Bruno gets 403 and the note is already gone. Inés gets 303, and shouldn’t be able to either. What doesn’t follow the rules: the order of the lines; that whoever coordinates can do everything, with `return True`; that Bruno gets 403 and not 404, because that reveals that the note exists; and that `puede` accepts any role listed as the author, `visita` included. Changes: in `puede`, for `coordina`, `return accion == \"ver\"`; for `lee`, `return accion in (\"ver\", \"borrar\") and nota[\"autor_id\"] == persona[\"id\"]`; and at the end, `return False`. In the route: look it up; if they can’t `ver`, 404; if they can’t `borrar`, 403; only then, delete. That leaves Abril 303 and deleted; Bruno 404 and still there; Inés 403 and still there. The tests: one row for each case, looking at the code and at whether the note is still in the database, plus one for `visita` with a note under their name. I’d change my mind if `borrar` only marked it and the change were undone when `abort` stops the request: in that case, Bruno wouldn’t delete it."
     }
-  ]
+  }
 }

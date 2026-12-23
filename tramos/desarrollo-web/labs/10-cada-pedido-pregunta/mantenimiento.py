@@ -177,6 +177,10 @@ VALIDAS = {
                           "        if request.endpoint not in RUTAS:\n"),
                          (app, "        if accion == PUBLICA:\n", "        accion = RUTAS[request.endpoint]\n        if accion == PUBLICA:\n")],
     "el 404 nombra el número": [(app, "abort(404, description=NO_ESTA)", 'abort(404, description=f"No hay un arreglo {numero}.")')],
+    "mira el estado antes que el permiso, igual para todos": [
+        (app, '        pedir_arreglo(persona, "cambiar_estado", numero)\n        nuevo = request.form.get("estado")\n',
+         '        nuevo = request.form.get("estado")\n'),
+        (app, '        base.guardar("UPDATE', '        pedir_arreglo(persona, "cambiar_estado", numero)\n        base.guardar("UPDATE')],
     "filas de la tabla en otro orden": [(tabla, '    ("nadie", "listar", None, False, 303),\n', ""),
                                         (tabla, '    ("vive", "listar"', '    ("nadie", "listar", None, False, 303),\n    ("vive", "listar"')],
 }
@@ -195,10 +199,6 @@ INVALIDAS = {
     "la lista muestra todos": [(app, FILTRO, "                ]\n")],
     "guarda antes de preguntar": [(app, '        pedir_arreglo(persona, "cambiar_estado", numero)\n', ""),
                                   (app, "        return redirect(f\"/arreglos/{numero}\", 303)\n\n    return", '        pedir_arreglo(persona, "cambiar_estado", numero)\n        return redirect(f"/arreglos/{numero}", 303)\n\n    return')],
-    "mira el estado antes que el permiso": [
-        (app, '        pedir_arreglo(persona, "cambiar_estado", numero)\n        nuevo = request.form.get("estado")\n',
-         '        nuevo = request.form.get("estado")\n'),
-        (app, '        base.guardar("UPDATE', '        pedir_arreglo(persona, "cambiar_estado", numero)\n        base.guardar("UPDATE')],
     "el formulario quedó a la vista": [(detalle, "{% if puede_cambiar %}", "{% if persona %}")],
     "sin control": [(app, "        if request.endpoint is None:\n            return None\n", "        return None\n")],
     "el control deja pasar lo que no figura": [(app, '            abort(403, description="Esta ruta no tiene un permiso asignado.")\n', "            return None\n")],

@@ -92,9 +92,31 @@ def create_app(config=None):
                 "lista.html", persona=sesiones.con_sesion(), arreglos=base.filas("SELECT * FROM arreglos"))
     return app
 """),
-    ("la aplicación no le pregunta nada a la función", "the application never asks the function",
+    ("la página de un arreglo no pregunta de quién es", "a repair's page doesn't ask whose it is",
      "app.py", """
-puede = lambda *_, **__: True
+_create_app = create_app
+def create_app(config=None):
+    app = _create_app(config)
+    for regla in app.url_map.iter_rules():
+        if regla.rule.startswith("/arreglos/<") and regla.rule.count("/") == 2 and "GET" in regla.methods:
+            app.view_functions[regla.endpoint] = lambda **partes: render_template(
+                "detalle.html", persona=sesiones.con_sesion(),
+                arreglo=base.filas("SELECT * FROM arreglos WHERE id = ?", tuple(partes.values()))[0])
+    return app
+"""),
+    ("cambiar el estado no pregunta quién puede", "changing the status doesn't ask who may",
+     "app.py", """
+_create_app = create_app
+def create_app(config=None):
+    app = _create_app(config)
+    def cambiar(**partes):
+        sesiones.con_sesion()
+        base.guardar("UPDATE arreglos SET estado = ? WHERE id = ?", (request.form["estado"], *partes.values()))
+        return redirect("/arreglos", 303)
+    for regla in app.url_map.iter_rules():
+        if regla.rule.startswith("/arreglos/<") and regla.rule.endswith("/estado"):
+            app.view_functions[regla.endpoint] = cambiar
+    return app
 """),
     ("el control deja pasar una ruta que no está en la lista", "the check lets through a route that isn't listed",
      "permisos.py", """

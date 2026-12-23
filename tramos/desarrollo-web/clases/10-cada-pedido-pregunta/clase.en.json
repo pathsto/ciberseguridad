@@ -1,0 +1,88 @@
+{
+  "original": "1bab4aab6db4",
+  "titulo": "Every request asks who is allowed",
+  "objetivos": [
+    "Write a permissions table that says who can do what and on which piece of data, and which code answers each case.",
+    "Turn the table into a single function that denies whatever isn’t provided for, and call it on every request.",
+    "Decide between 403 and 404 according to what the person can already see.",
+    "Close the routes nobody declared with a check that runs before every request, and say what it doesn’t cover.",
+    "Generate the tests from the table, including the ones for what has to fail, and check that they warn you."
+  ],
+  "saber_antes": [
+    "Follow a request in Flask from the address to the function that handles it, and recognise a 404 and a 405, as in class 5 of this stage.",
+    "Read an SQL query with parameters, as in Data and databases.",
+    "Write a function in Python with conditions and go through a list, as in Programming.",
+    "You don’t need to have made accounts, sessions or automated tests: the lab brings the accounts and the sessions, and the class explains what it uses from testing."
+  ],
+  "entender": [
+    "Why knowing who has signed in isn’t enough to decide what they can do, and why hiding a button decides nothing.",
+    "What a check that runs before every request looks after, and what each route still has to ask."
+  ],
+  "construir": {
+    "que": "The permissions of a small Flask application, running on your computer: the table of who can do what, the function that decides, a check that closes forgotten routes and the tests of what’s allowed and what isn’t.",
+    "comprobar": "Write the table before the code and predict how many rows are going to fail at each step. `python ../laboratorio.py revisar` compares your table with the rules, makes the requests with each account and runs your tests on copies with a fault in them, to see whether they warn you. To test whether you’ve understood it, explain which route could show someone else’s repair even though the check is right: if you say “none”, you still need to see what the check knows."
+  },
+  "bibliografia": {
+    "owasp-autorizacion": {
+      "para_que": "“Deny by Default” and “Validate the Permissions on Every Request” are the practice’s reading."
+    },
+    "rfc9110": {
+      "para_que": "§15.5.4: what a 403 says and when a 404 can be answered in its place."
+    },
+    "flask-api": {
+      "para_que": "`before_request`: what happens if the function that runs first returns something."
+    },
+    "flask-pruebas": {
+      "para_que": "“Sending Requests with the Test Client”: how the helpers in `apoyo.py` make the requests, without starting a server."
+    },
+    "python-unittest-es": {
+      "para_que": "The Spanish edition, with parts untranslated. `subTest`: testing many rows and seeing which ones fail."
+    },
+    "python-unittest-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-403-en": {
+      "para_que": "An example of a 403 and how it differs from the 401. The Spanish edition is shorter and doesn’t mention the 404."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The link that’s no longer there (8 min)",
+      "texto": "Fictional case. A plant nursery takes orders through a website. Each customer signs in with their account and sees their own, at addresses such as `/pedidos/204`; a `pedido` is an order. Whoever works at the counter sees all of them and marks them as delivered. Gael, who maintains the application, found that customers could also see the “Mark as delivered” link and took it off their page. Gael says that solved it. Besides, a customer typed `/pedidos/205`, which is another person’s, and read: “That order isn’t yours”. And on Friday Gael added a new page, with every customer’s phone number, for whoever does the deliveries. Is it enough to remove the link? What should the server answer for order 205? What would it take for Friday’s page not to open for just anyone, even if Gael forgets to think about it? Answer without looking anything up and explain why. Also write down which test would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who, what and on which one (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What does the function answer? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "On the server, and on every request (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "403 or 404? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "The route that forgot to ask (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who looks after what? (5 min)"
+    },
+    "practica": {
+      "titulo": "Who is allowed, on every request (185 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever comes next (17 min)",
+      "pista": "For each statement, ask yourself which code runs and what it knows at that moment: the check, the function, the route or the test. Then look for the row of the table that talks about that case."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

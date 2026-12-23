@@ -1,8 +1,11 @@
-# La ruta que se olvidó de preguntar
+---
+original: a2ff3cdfafa2
+---
+# The route that forgot to ask
 
-## Una función que nadie llamó
+## A function nobody called
 
-La función de la sala de ensayo está bien. Un viernes, alguien suma una ruta para ver los teléfonos de las bandas:
+The rehearsal room’s function is fine. One Friday, someone adds a route to see the bands’ phone numbers (`telefonos`):
 
 ```python
 @app.get("/telefonos")
@@ -10,11 +13,11 @@ def ver_telefonos():
     return render_template("telefonos.html", bandas=todas_las_bandas())
 ```
 
-Anda. También anda para quien no entró. `puede` niega lo que no está previsto, pero **solo si alguien la llama**, y esta ruta no la llama. Escribir «acordarse de preguntar» en una guía no lo arregla: lo que se olvida es eso.
+It works. It also works for someone who hasn’t signed in. `puede` denies what isn’t provided for, but **only if someone calls it**, and this route doesn’t. Writing “remember to ask” in a guide doesn’t fix it: that’s exactly what gets forgotten.
 
-## Un control que corre antes
+## A check that runs first
 
-Flask permite registrar una función que corre **antes de cada pedido**, sea cual sea la ruta:
+Flask lets you register a function that runs **before every request**, whatever the route. `RUTAS` means routes, `PUBLICA` public and `controlar` to check:
 
 ```python
 RUTAS = {
@@ -35,41 +38,41 @@ def controlar():
     return None
 ```
 
-- **`before_request`**: si la función devuelve algo, esa es la respuesta y la ruta no corre. Si devuelve `None`, el pedido sigue.
-- **`request.endpoint`** es el nombre con el que Flask conoce a la ruta. Si no se dice otro, es el de su función. Vale `None` cuando ninguna ruta coincide: ahí no hay nada que proteger, y Flask contesta su 404 o su 405.
-- **`RUTAS`** es una lista escrita a mano. `PUBLICA` marca lo que se puede pedir sin entrar.
+- **`before_request`**: if the function returns something, that’s the response and the route doesn’t run. If it returns `None`, the request carries on.
+- **`request.endpoint`** is the name Flask knows the route by. Unless another is given, it’s its function’s name. It’s `None` when no route matches: there’s nothing to protect there, and Flask answers its 404 or its 405.
+- **`RUTAS`** is a list written by hand. `PUBLICA` marks what can be asked for without signing in.
 
-`ver_telefonos` no figura, así que da 403 a todos. Olvidarse sigue siendo posible, pero ahora el olvido **cierra**. Quien la escribió lo nota enseguida, porque su página no anda, y tiene que decidir quién la ve.
+`ver_telefonos` isn’t listed, so it gives everyone a 403. Forgetting is still possible, but now forgetting **closes**. Whoever wrote it notices right away, because their page doesn’t work, and has to decide who sees it.
 
-La carpeta de estilos también es una ruta, `static`, que Flask agrega sola. Si no está en la lista, las páginas salen sin estilos.
+The styles folder is a route too, `static`, which Flask adds on its own. If it isn’t on the list, the pages come out without styles.
 
-## Lo que el control no sabe
+## What the check doesn’t know
 
-El control sabe qué ruta es y quién pide. **No sabe de quién es la reserva 41.** Si mañana `imprimir_reserva` figura en `RUTAS` con la acción `ver`, y su función busca la reserva sin preguntar, el control la deja pasar.
+The check knows which route it is and who is asking. **It doesn’t know whose booking 41 is.** If tomorrow `imprimir_reserva` (print a booking) is in `RUTAS` with the action `ver`, and its function looks up the booking without asking, the check lets it through.
 
-Por eso hacen falta las dos cosas. La lista cuida que ninguna ruta quede sin decidir. La función, llamada desde la ruta, cuida cada dato.
+That’s why both things are needed. The list makes sure no route is left undecided. The function, called from the route, looks after each piece of data.
 
-## Pruebas que salen de la tabla
+## Tests that come from the table
 
-La tabla ya dice qué tiene que pasar en cada caso, así que cada fila es una prueba. Tres cuidados:
+The table already says what has to happen in each case, so each row is a test. Three things to take care of:
 
-- **Las filas que dicen que no también se prueban.** Probar solo que la sala confirma no dice nada de los demás.
-- **Lo esperado se escribe a mano.** Una prueba que calcula lo esperado llamando a `puede` compara la función con ella misma. Pasa siempre, también con la función mal.
-- **Se prueba el pedido, no solo la función.** Una función perfecta que la ruta no llama pasa todas las pruebas de la función.
+- **The rows that say no get tested too.** Testing only that the room confirms says nothing about the rest.
+- **What’s expected is written by hand.** A test that works out what’s expected by calling `puede` compares the function with itself. It always passes, even when the function is wrong.
+- **You test the request, not only the function.** A perfect function that the route doesn’t call passes all the function’s tests.
 
-## Para decidir sin ayuda
+## To decide without help
 
-Caso ficticio: una biblioteca popular usa el mismo control. Para cada cambio, decidí si algo queda abierto y qué prueba lo mostraría. La lectura no lo resuelve.
+Fictional case: a community library uses the same check. For each change, decide whether something is left open and which test would show it. The reading doesn’t solve it.
 
-- Suman `/socios/exportar` y se olvidan de ponerla en la lista.
-- Suman `/prestamos/<int:numero>/recibo`, la ponen con la acción `ver`, y la función trae el préstamo y lo muestra.
-- Cambian el nombre de la función `ver_prestamo` a `mostrar_prestamo` y no tocan la lista.
+- They add `/socios/exportar` (export the members) and forget to put it on the list.
+- They add `/prestamos/<int:numero>/recibo` (a loan’s receipt), list it with the action `ver`, and the function fetches the loan and shows it.
+- They rename the function `ver_prestamo` to `mostrar_prestamo` and don’t touch the list.
 
-## Para llevarte
+## To take with you
 
-- Un permiso tiene tres partes: quién, qué y sobre cuál dato. Se decide en el servidor y en cada pedido.
-- Lo que no está previsto se niega. En la función, con el último renglón; en las rutas, con la lista.
-- Si no puede verlo, 404, igual que si no existiera. Si lo ve y no puede cambiarlo, 403.
-- El control cuida las rutas; la función, cada dato. Una ruta que figura todavía tiene que preguntar.
+- A permission has three parts: who, what and on which piece of data. It’s decided on the server and on every request.
+- What isn’t provided for is denied. In the function, with the last line; in the routes, with the list.
+- If they can’t view it, 404, the same as if it didn’t exist. If they view it and can’t change it, 403.
+- The check looks after the routes; the function, each piece of data. A route that’s listed still has to ask.
 
-> **Fuente:** que falte una sola comprobación alcanza, y que conviene una configuración para toda la aplicación, adaptado de «Validate the Permissions on Every Request»; probar los permisos en forma automática, de «Create Unit and Integration Test Cases for Authorization Logic», en la [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). `before_request`, de la [API de Flask](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request), de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). Cambios: traducción, resumen y ejemplos propios. Lo que contesta el control se comprobó en la prueba del laboratorio.
+> **Source:** that a single missed check is enough, and that one configuration for the whole application is better, adapted from “Validate the Permissions on Every Request”; testing permissions automatically, from “Create Unit and Integration Test Cases for Authorization Logic”, in OWASP’s [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). `before_request`, from Flask’s [API](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request), by Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt). Changes: translation, summary and our own examples. What the check answers was verified in the lab’s test.

@@ -1,0 +1,32 @@
+{
+  "original": "a3692b186d9f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An application has a check before every request, with a list of routes, and denies the ones that aren’t listed. `/socios/<int:numero>/carnet`, a member’s card, is added; it’s put on the list with the action `ver` (view), and its function fetches the member and shows the card. Each member should see only their own. What happens if one asks for another’s?",
+      "opciones": [
+        "They see it: the check doesn’t know whose data it is",
+        "It gives 403: the check runs before every request",
+        "It gives 403: `ver` doesn’t include other people’s data"
+      ],
+      "explicacion": "They see it. The route is listed and the person has signed in, so the check lets them through. After that, the function had to ask about that member and didn’t. It’s true that the check always runs, but it only looks at the route and the account. And `ver` is a word: what knows what it includes is the permission function, and nobody called it with that member."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A test goes through the permissions table and says, for each row: `assertEqual(puede(persona, accion, dato), puede(persona, accion, dato))`, where `puede` is the permission function. It passes. What does it show?",
+      "opciones": [
+        "That the function follows the table",
+        "That the function gives the same answer twice",
+        "That the application uses the function"
+      ],
+      "explicacion": "That it gives the same answer twice. The table takes no part: what’s expected comes from the same function that’s being tested. If `puede` let anyone in, both sides would say yes and the test would pass. What’s expected has to come from somewhere else, from the column written by hand. It says nothing about the application either, because it made no request."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. With the same list-based check, someone renames a route’s function and doesn’t touch the list. The list uses those names. What’s going to be noticed?",
+      "opciones": [
+        "That the route was left open to anyone",
+        "Nothing, because the address didn’t change",
+        "That the route gives 403 to people who used to get in"
+      ],
+      "explicacion": "That it gives 403. The new name isn’t listed, and what isn’t listed is denied. It’s a fault, because people who could get in no longer can, but it’s the kind that gets noticed. A test of the cases that say yes finds it right away. Thinking that it was left open would be reasonable if the check worked the other way round, with a list of forbidden routes."
+    }
+  }
+}

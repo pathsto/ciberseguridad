@@ -163,7 +163,7 @@ Las columnas de la tabla las escribiste a mano. ¿Qué probaría una prueba que 
    python ../laboratorio.py revisar
    ```
 
-   Revisa tu tabla, tu función, los pedidos y el control. Después corre tus pruebas sobre siete copias, cada una con una falla distinta, para ver si avisan. No cambia tus archivos.
+   Revisa tu tabla, tu función, los pedidos y el control. Después corre tus pruebas sobre ocho copias, cada una con una falla distinta, para ver si avisan. No cambia tus archivos.
 
 **Para retomar:** guardá la salida y cerrá el servidor.
 
@@ -240,7 +240,7 @@ def ver_planilla():
     return render_template("planilla.html", informes=todos())
 ```
 
-`buscar` devuelve el informe, o `None` si no está. `persona_actual` devuelve quién entró, o `None`. No hay más rutas de la academia ni otro control, y las páginas no usan archivos de `static`. El informe 31 es de Tomás y el 32, de Lara; los dos son estudiantes de Ciro, que enseña. Berta es de dirección.
+`buscar` devuelve el informe, o `None` si no está. `guardar` guarda las correcciones. `persona_actual` devuelve quién entró, o `None`. No hay más rutas de la academia ni otro control, y las páginas no usan archivos de `static`. El informe 31 es de Tomás y el 32, de Lara; los dos son estudiantes de Ciro, que enseña. Berta es de dirección.
 
 Olga mantiene la aplicación y dice: «Todas las rutas pasan por el control, así que nadie puede llegar al informe de otra persona».
 
@@ -256,6 +256,64 @@ Entregá:
 
 ## Salidas guardadas
 
-@@SALIDAS@@
+Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3 y Flask 3.1.3. Miralas recién después de predecir. Cuántas filas fallan en cada parte está en la solución.
+
+**A. El pedido sin el formulario a la vista**, en la parte 2:
+
+```text
+rsolis: POST /arreglos/7/estado -> 303 SEE OTHER
+Location: /arreglos/7
+
+rsolis: GET /arreglos/7 -> 200 OK
+Luz quemada en el pasillo
+La segunda desde el ascensor, en el primer piso.
+Sector
+Pasillo
+Estado
+en_curso
+Volver a la lista
+```
+
+**B. Los tres pedidos de la parte 4**, con `pedir_arreglo` corregido:
+
+```text
+rsolis: POST /arreglos/7/estado -> 403 FORBIDDEN
+Forbidden
+Podés ver este arreglo, pero no cambiarlo.
+
+rsolis: GET /arreglos/13 -> 404 NOT FOUND
+Not Found
+No hay un arreglo con ese número.
+
+rsolis: GET /arreglos/99 -> 404 NOT FOUND
+Not Found
+No hay un arreglo con ese número.
+```
+
+**C. `/contactos` sin el control:**
+
+```text
+nadie: GET /contactos -> 200 OK
+Renata Solís: rsolis@example.org
+Mantenimiento: taller@example.org
+Ismael Luna: iluna@example.org
+Agente: agente@example.org
+```
+
+**D. Con el control**, a quien no entró y a mantenimiento, y una dirección que no existe:
+
+```text
+nadie: GET /contactos -> 403 FORBIDDEN
+Forbidden
+Esta ruta no tiene un permiso asignado.
+
+taller: GET /contactos -> 403 FORBIDDEN
+Forbidden
+Esta ruta no tiene un permiso asignado.
+
+nadie: GET /no-existe -> 404 NOT FOUND
+Not Found
+The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.
+```
 
 > **Fuente:** la [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es); el [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.4), que solo se enlaza, y la [API](https://flask.palletsprojects.com/en/stable/api/#flask.Flask.before_request) de Flask, de Pallets, [BSD-3-Clause](https://github.com/pallets/flask/blob/main/LICENSE.txt), de donde sale qué hace `before_request`. El laboratorio y los casos son propios.
