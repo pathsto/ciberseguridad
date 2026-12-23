@@ -1,5 +1,5 @@
 ---
-original: 2d0f5fc277f5
+original: 90cbd24c73a1
 ---
 # Your project and what is left
 
@@ -13,7 +13,7 @@ original: 2d0f5fc277f5
 
 Hand in the version that can be shown. If it is in another file, say where you saved it and what it has.
 
-- The route I used: my own system (fictional, disposable or real and transformed) or the prepared one. The prepared one is for practice; it has not yet been decided whether it counts as an approved project.
+- The route I used: my own system (fictional, disposable or real and transformed) or the prepared one. The prepared one is for practice and does not count as an approved project, because its reference is published: if I used it, I note that I still have to do the project with another system.
 - The list of records with their codes, the diagram with its table, the list of threats, the tree with its states and the controls with their tests.
 - What I would address first, with the four parts of the defense.
 - One difference I had with the reference: what I had put, what corrects it and what decision it would have led me to.
@@ -28,7 +28,7 @@ Paste the report you already wrote, corrected. Do not write it again. Check that
 
 **What is left to pass the stage.** Answer yes or no, with the date:
 
-- Did I pass the stage challenges that are published? When this class was written there was one: “Audit a workshop's server”.
+- Did I pass the stage challenges that are published? When this class was written there was only one, “Audit a workshop's server”. While those for the other units are missing, nobody can pass the stage yet.
 - Did two peers review the project?
 - Did whoever maintains the path approve the project, after the two peers?
 - Did I do the rehearsal with someone else, or on my own?

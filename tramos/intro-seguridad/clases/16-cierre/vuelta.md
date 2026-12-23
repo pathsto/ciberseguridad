@@ -16,6 +16,6 @@ Resolvé solo los dos casos de los grupos que elegiste. El orden no importa. Si 
 
 Para cada caso escribí tu decisión, el dato que la sostiene y **en qué se parece al que fallaste**. Guardá todo en el campo de resultado antes de abrir la referencia.
 
-Si volvés a fallar en el mismo grupo, anotá una de sus clases y un día para rehacer su autoevaluación. No frena el proyecto. Para las clases 1 a 7 tenés además la evaluación del tramo, con su verdadero o falso y sus casos.
+Si volvés a fallar en el mismo grupo, anotá una de sus clases y un día para rehacer su autoevaluación. No frena el proyecto. Tenés además la evaluación del tramo, con su verdadero o falso y sus casos.
 
 **Para retomar:** podés cortar acá. La próxima sesión empieza con tu proyecto.
