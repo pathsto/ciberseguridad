@@ -93,6 +93,7 @@
     {
       "numero": 10,
       "titulo": "Registros: lo que el agente dijo y lo que pasó",
+      "carpeta": "10-registros",
       "practica": "Qué se aprende: guardar un registro que permita reconstruir una corrida sin creerle al relato del modelo. Leer en inglés «Event attributes» y «Data to exclude» en la guía de registros de OWASP, y las preguntas 1 y 4 de su guía para verificar evidencia de ejecución de agentes. Hacer que el programa escriba una línea JSON por hecho: corrida, paso, versión del modelo y del prompt, herramienta, decisión de permiso, resultado y duración, con los datos reservados tapados. Después, reconstruir tres corridas guardadas comparando el mensaje final, el registro y la base. Una dice que envió un aviso que el programa rechazó; otra hizo un cambio que no cuenta; la tercera coincide. Por último, borrar una línea y decidir cómo se notaría. Resultado: el registro, la línea de tiempo de cada corrida y qué no se puede afirmar. El registro del programa solo cubre lo que pasa por él, y quien pueda editarlo también puede cambiarlo. Recuerda en dos frases el ciclo de la clase 2 y la decisión de permisos de la 6."
     },
     {
