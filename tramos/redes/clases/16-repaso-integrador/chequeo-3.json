@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé al club de kayak: `reservas` no abría, Lena sacó todas las reglas del router y abrió. Anotó «Era el firewall. Lo dejé sin reglas y quedó solucionado». ¿Cuál es la mejor corrección?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Con las reglas no abre y sin ellas sí. Las vuelvo a cargar y busco cuál lo corta o cuál falta»",
+        "«No está probado que fuera el filtro: pudo ser otra cosa que se arregló sola en ese momento»",
+        "«Era el firewall, y dejarlo sin reglas está bien mientras los socios tengan que reservar»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Comparar con reglas y sin ellas sí separa el filtro de otras causas. Lo que falta es decir qué regla, y volver a cerrar: sin reglas, la red de socios llega a todo. La segunda es prudente de más. Para descartar una casualidad alcanza con cargarlas de nuevo y ver si vuelve a fallar, que es justo lo que hace la primera. La tercera confunde haber encontrado la causa con haberla reparado. Volvé a las clases 14 y 15."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Un router tiene en `forward` política `drop` y cinco reglas, todas terminadas en `accept`. La primera es la de `established,related`. Alguien la pasa al último lugar. Antes de probar, predecí: ¿qué cambia en lo que pasa y lo que no?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las respuestas dejan de volver: esa regla tiene que estar antes que las demás",
+        "Lo que ya estaba abierto sigue, y las conexiones nuevas no se pueden abrir",
+        "Nada: ninguna regla descarta, así que esa se mira igual antes que la política"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Decide la primera regla que coincide, y si ninguna coincide, la política. Como las cinco aceptan, el orden cambia **cuál** acepta un paquete, y no **si** pasa. Sería distinto si alguna terminara en `drop`. Se la suele poner primera porque es la que más se usa. Las otras dos opciones recuerdan una costumbre sin mirar por qué existe. Volvé a la clase 14."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En la computadora de una portería, una captura muestra salir tres veces el mismo SYN hacia un servidor de otra red, y nada de vuelta. No hay ninguna otra prueba. ¿Qué frase del informe se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "«De la portería sale el pedido y no vuelve ninguna respuesta»",
+        "«El pedido de la portería se pierde antes de llegar al servidor»",
+        "«El servidor recibe el pedido de la portería y no lo contesta»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Cuenta lo que se ve en ese punto y nada más. La segunda y la tercera son las dos explicaciones posibles, y con esta captura no se puede elegir entre ellas. Para eso hace falta otra, en el servidor o en el router que está a su lado: si el SYN entra ahí, la segunda queda descartada. Volvé a la clase 8."
+    }
+  ]
+}

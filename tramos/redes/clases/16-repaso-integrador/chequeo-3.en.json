@@ -1,0 +1,32 @@
+{
+  "original": "e75481f60db1",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the kayak club: `reservas` wouldn’t open, Lena removed all the router’s rules and it opened. The note says “It was the firewall. I left it with no rules and that solved it.” Which is the best correction?",
+      "opciones": [
+        "“With the rules it doesn’t open and without them it does. I’ll load them again and find which one blocks it or is missing”",
+        "“It isn’t proven that it was the filter: it could have been something else that fixed itself at that moment”",
+        "“It was the firewall, and leaving it without rules is fine for as long as the members have to book boats”"
+      ],
+      "explicacion": "The first. Comparing with rules and without them does separate the filter from other causes. What’s missing is saying which rule, and closing up again: without rules, the members’ network reaches everything. The second is too cautious. To rule out a coincidence it’s enough to load them again and see whether it fails again, which is just what the first one does. The third confuses having found the cause with having repaired it. Go back to classes 14 and 15."
+    },
+    "c3-2": {
+      "enunciado": "A router has policy `drop` in `forward` and five rules, all ending in `accept`. The first is the `established,related` one. Someone moves it to last place. Before testing, predict: what changes in what gets through and what doesn’t?",
+      "opciones": [
+        "Replies stop coming back: that rule has to be before the others",
+        "What was already open carries on, and new connections can’t be opened",
+        "Nothing: no rule drops, so that one still gets looked at before the policy"
+      ],
+      "explicacion": "The third. The first rule that matches decides, and if none matches, the policy. Since all five accept, the order changes **which one** accepts a packet, not **whether** it gets through. It would be different if any of them ended in `drop`. It’s usually put first because it’s the one used most. The other two options recall a habit without looking at why it exists. Go back to class 14."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. On the computer at a building’s front desk, a capture shows the same SYN going out three times to a server on another network, and nothing coming back. There’s no other test. Which sentence in the report holds up?",
+      "opciones": [
+        "“The request goes out from the front desk and no reply comes back”",
+        "“The front desk’s request is lost before it reaches the server”",
+        "“The server receives the front desk’s request and doesn’t answer it”"
+      ],
+      "explicacion": "The first. It tells what is seen at that point and nothing more. The second and the third are the two possible explanations, and this capture doesn’t let you choose between them. For that you need another one, on the server or on the router next to it: if the SYN comes in there, the second is ruled out. Go back to class 8."
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "id": "redes/16",
+  "titulo": "Repaso integrador",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Haber hecho las clases 1 a 15 de este tramo. Si alguna no te quedó firme, cada solución te dice a cuál volver.",
+    "Correr un programa de Python desde la terminal y editar un archivo de texto. No hace falta haber guardado archivos de otras clases."
+  ],
+  "entender": [
+    "Qué deja probado un mensaje de error y qué deja en duda.",
+    "Por qué reparar una falla puede dejar el mensaje igual, y cómo se sabe si el pedido llega más lejos.",
+    "Qué falta para aprobar el tramo y qué parte se puede ensayar hoy."
+  ],
+  "construir": {
+    "que": "La explicación de cuatro intentos de conexión en una captura nueva, y la bitácora de una red reparada de a una falla por vez, con lo que esperabas antes de cada cambio y lo que descartó cada prueba.",
+    "comprobar": "Corré el comprobador: hace los pedidos de la tabla por IPv4 y por IPv6, y busca lo que pasa de más. Después volvé a poner una de las fallas y predecí el mensaje. Si no lo acertás, todavía no sabés qué la hacía visible."
+  },
+  "objetivos": [
+    "Decir qué etapas de un pedido ya pasaron a partir del mensaje que se ve.",
+    "Explicar un RST con el §3.5.2 del RFC 9293, y decir qué hace falta para saber quién lo mandó.",
+    "Diagnosticar y reparar una red con más de una falla, con un cambio por vez y una predicción antes de cada uno.",
+    "Contar un diagnóstico sin ayuda, separando lo que se vio de lo que se deduce.",
+    "Nombrar qué clase repasar a partir de lo que falló."
+  ],
+  "requiere": [
+    "arquitectura-so/13"
+  ],
+  "minutos": 321,
+  "bibliografia": [
+    {
+      "ref": "tcp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.5.2, «Reset Generation», el primero de los tres grupos. Es lo que hace falta para explicar los números de los tres RST de la práctica."
+    },
+    {
+      "ref": "linux-rst-filtro",
+      "grupo": "profundizar",
+      "para_que": "En inglés, código en C. En `nf_reject_ip_tcphdr_put`, buscá qué número pone si el segmento traía un ACK y cuál si no traía. Comparalo con el §3.5.2."
+    },
+    {
+      "ref": "man-nft",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Reject statement»: qué contesta el router si la regla dice `reject`, y qué cambia con `with tcp reset`."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La agenda que no abre (6 min)",
+      "texto": "Caso ficticio. En una escuela de buceo, la computadora del mostrador no abre la agenda, que está en otra red: queda esperando hasta que se corta. Noa agrega en el router una regla que faltaba. El mensaje sigue igual, así que la saca. Después corrige la ruta del servidor. El mensaje sigue igual, así que también la vuelve atrás. Anota: «No era ninguna de las dos». ¿Puede estar equivocada esa nota? ¿Qué habrías mirado vos después del primer cambio? ¿Qué observación te haría darle la razón? Contestá sin buscar y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Un hotel y dos caminos (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "¿Hasta dónde llegó? (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que dice un mensaje (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una prueba por vez (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "El mensaje sigue igual (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Decirlo sin ayuda y cerrar el tramo (7 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Corregir una nota y predecir (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Una captura, una red rota y seis casos (165 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/16-repaso-integrador",
+      "verifica": "labs/16-repaso-integrador/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los videos (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación preguntá dos cosas: qué equipo contestó de verdad, y si ese paquete cruza el router."
+    },
+    {
+      "id": "ensayo",
+      "tipo": "practica",
+      "titulo": "El ensayo del oral (40 min)",
+      "archivo": "ensayo.md",
+      "entrega": true,
+      "solucion": "ensayo-solucion.md"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Siete casos mezclados (26 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu diagnóstico y lo que falta (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una tintorería, un pedido a otra red queda sin respuesta. La tabla de permisos dice que ese pedido tiene que pasar, y en el router falta la regla. La agregás, repetís el pedido y sigue sin respuesta. ¿Qué hacés ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacás la regla, porque no era la causa, y volvés a empezar con la red como estaba",
+        "Ampliás la regla a toda la red de destino, para confirmar que el filtro ya no molesta",
+        "Dejás la regla, porque la tabla la pide, y mirás si el pedido llega ahora más lejos"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Que el mensaje no cambie no prueba que la regla sobrara: puede haber otra falla después, con el mismo mensaje. Una captura a la salida del router lo muestra. La primera opción vuelve a poner una falla que ya conocías, y cuando repares la otra vas a creer que tampoco era esa. La segunda permite tráfico que nadie pidió y no separa nada. Si en la captura el pedido sigue sin salir, revisá si la regla está cargada y si coincide. El criterio está en la lectura 2 de esta clase; para la captura a los dos lados del router, volvé a la clase 15."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un circo, la página de la boletería da «conexión rechazada» desde toda la red. Hay dos causas posibles: el programa está apagado, o está encendido y escucha solo en `127.0.0.1`. No hay filtros y la dirección es la correcta. ¿Qué prueba da un resultado distinto con cada una?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hacer `ping` al servidor desde otra computadora de la misma red",
+        "Pedir la página desde el propio servidor, a `127.0.0.1` y el mismo puerto",
+        "Pedir la página desde una computadora de otra red, a la dirección del servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Con el programa apagado, también se rechaza ahí; si escucha solo en `127.0.0.1`, abre. El `ping` lo contesta el sistema en los dos casos, con programa o sin él. Desde otra red, las dos causas dan el mismo rechazo. Antes de hacer una prueba, escribí qué esperás con cada causa: si escribís lo mismo dos veces, buscá otra. Volvé a la clase 8."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Cambiás la ruta de un servidor y una regla del router, las dos juntas, y después probás. Ahora anda. ¿Qué sabés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con las dos anda. Si hacía falta una sola, y cuál, sigue sin saberse",
+        "Que hacían falta las dos, porque antes de tocarlas el pedido no andaba",
+        "Que la falla era la regla, porque fue el último de los dos cambios"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. La prueba compara «ninguna» con «las dos», y no dice nada de cada una. La segunda opción es posible, pero no está probada. La tercera usa el orden en que las escribiste, y ninguna se probó sola. Si no podés deshacer, revisá cada una contra el plano y la tabla: la que no tenga motivo, sobra. El método está en la lectura 2 de esta clase."
+    }
+  ]
+}

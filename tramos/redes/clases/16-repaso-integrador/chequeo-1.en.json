@@ -1,0 +1,32 @@
+{
+  "original": "f6103f2188a8",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. `curl https://socios.kayak.test/lista` answers `403 Forbidden`. There’s no intermediary and `curl` checks the certificate. What is ruled out as a cause?",
+      "opciones": [
+        "That the list is only for some people, and whoever asked isn’t one of them",
+        "That the server’s certificate has expired, because `curl` would have stopped before asking",
+        "That a permission on the server is set wrong and it can’t read the list’s file"
+      ],
+      "explicacion": "The second. A `403` is written by a program that read the request. To get that far there was an address, a route, a connection and a certificate `curl` accepted. The other two still stand: both happen inside the server, and that code appears in both. Go back to classes 12 and 13."
+    },
+    "c1-2": {
+      "enunciado": "A program tries a name’s IPv6 address. If it doesn’t open, it tries the IPv4 one. If that doesn’t open either, it shows a single error, the one from the last attempt. It shows “connection refused.” What do you know about the IPv6 attempt?",
+      "opciones": [
+        "That it was refused too: it’s the same server, the same port and the same program",
+        "That there wasn’t one: if an IPv6 address had existed, that’s the error it would show",
+        "That, if the name had an IPv6 address, it didn’t open. The message doesn’t say how"
+      ],
+      "explicacion": "The third. The error is from the last attempt, the IPv4 one. Over IPv6 there may have been silence, a notice from a router or a refusal. The first option carries the result over from one family to the other, and each has its own route and its own rules. The second assumes the first error is shown, and the question says the opposite. To find out, test each one separately. Go back to class 6."
+    },
+    "c1-3": {
+      "enunciado": "In which of these cases do you already know that a DNS query went out and came back?",
+      "opciones": [
+        "`dig` ends with the status `NXDOMAIN`",
+        "`dig` reports that no server responded",
+        "`curl` reports it couldn’t resolve the name"
+      ],
+      "explicacion": "The first. `NXDOMAIN` is a reply: a server received the query and said that name doesn’t exist. In the second nothing came back. The third isn’t enough: `curl` says almost the same in both cases, which is why it’s worth repeating the query with `dig`. Go back to class 11."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "original": "950460d2ee00",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A hotel’s router has two interfaces: `huespedes` (guests), with `10.131.30.1`, and `gestion` (management), with `10.131.5.1`. Its SSH program listens on all its addresses. In `input`, the policy is `accept` and there are no rules. In `forward`, the policy is `drop` and the only rule accepts `established,related`. From the `huespedes` network, someone opens SSH to `10.131.5.1`. What happens?",
+      "opciones": [
+        "It doesn’t connect: that address is on `gestion`, and what goes from one network to another is decided by `forward`",
+        "It connects: the request is for the router itself, and that’s decided by `input`",
+        "It doesn’t connect: the router only answers at the address of the network it’s being spoken to from"
+      ],
+      "explicacion": "The second. `10.131.5.1` is one of the router’s addresses. The packet doesn’t cross it: it’s for the router, and it’s decided by `input`, which accepts everything. The first option looks at the address’s network, but what counts is who it belongs to. The third describes a separation Linux doesn’t make on its own. It’s a common oversight: the way between networks is closed and the router’s own door is left open. Go back to class 14."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A client that checks the certificate opens `https://panel.hotel.test/` without trouble. The name leads to `10.131.5.40`. The same client, with `https://10.131.5.40/`, says the certificate isn’t valid. The server has a single certificate, and it’s for `panel.hotel.test`. What explains it?",
+      "opciones": [
+        "That the client compares what it was asked for with what the certificate covers, and an address isn’t that name",
+        "That writing the address skips the DNS lookup, and without DNS you can’t know which authority signed",
+        "That writing the address leads to another machine, and that other machine presents a different certificate"
+      ],
+      "explicacion": "The first. The server is the same and so is the certificate. What changed is what was asked for, and the certificate doesn’t name that address. The second mixes two things up: DNS doesn’t say who signed, that’s in the certificate. The third doesn’t fit the data: the name leads to that same address and there’s only one certificate. Go back to class 13."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A router has two rows: `10.118.32.0/20` via A and `10.118.40.0/21` via B. Which way does a packet for `10.118.39.200` go out? And one for `10.118.47.9`? Write the calculation, not just the letter.",
+      "respuesta_modelo": "The first, via A; the second, via B. The /20 goes from `10.118.32.0` to `10.118.47.255` and the /21, from `10.118.40.0` to `10.118.47.255`. `.39.200` is only in the /20. `.47.9` is in both, and the longest prefix, the /21, wins.",
+      "explicacion": "The first, via A; the second, via B. The /20 goes from `10.118.32.0` to `10.118.47.255` and the /21, from `10.118.40.0` to `10.118.47.255`. The most likely mistake is to send both via A, because both fall inside the large block. Falling inside one isn’t enough: you have to see whether it also falls inside a more specific one. If you got stuck on the limits, go back to class 2; if it was on which one wins, to class 4."
+    }
+  }
+}

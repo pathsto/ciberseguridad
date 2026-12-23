@@ -1,0 +1,32 @@
+{
+  "original": "73873786bc5b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a dry cleaner’s, a request to another network gets no reply. The permission table says that request has to get through, and the rule is missing on the router. You add it, repeat the request and there’s still no reply. What do you do now?",
+      "opciones": [
+        "You remove the rule, because it wasn’t the cause, and start again with the network as it was",
+        "You widen the rule to the whole destination network, to confirm the filter isn’t in the way",
+        "You leave the rule, because the table asks for it, and see if the request now gets further"
+      ],
+      "explicacion": "The third. That the message doesn’t change doesn’t prove the rule was unnecessary: there may be another fault later on, with the same message. A capture where the router sends it out shows it. The first option puts back a fault you already knew about, and when you repair the other one you’ll believe it wasn’t that either. The second allows traffic nobody asked for and separates nothing. If the capture shows the request still isn’t going out, check whether the rule is loaded and whether it matches. The criterion is in reading 2 of this class; for the capture on both sides of the router, go back to class 15."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a circus, the box office page gives “connection refused” from the whole network. There are two possible causes: the program is off, or it’s on and listening only on `127.0.0.1`. There are no filters and the address is the right one. Which test gives a different result with each?",
+      "opciones": [
+        "Doing a `ping` to the server from another computer on the same network",
+        "Requesting the page from the server itself, at `127.0.0.1` and the same port",
+        "Requesting the page from a computer on another network, at the server’s address"
+      ],
+      "explicacion": "The second. With the program off, it’s refused there too; if it’s listening only on `127.0.0.1`, it opens. `ping` is answered by the system in both cases, with a program or without one. From another network, both causes give the same refusal. Before you do a test, write what you expect with each cause: if you write the same thing twice, look for another. Go back to class 8."
+    },
+    "c2-3": {
+      "enunciado": "You change a server’s route and a rule on the router, both together, and then you test. Now it works. What do you know?",
+      "opciones": [
+        "That with both it works. Whether only one was needed, and which, is still unknown",
+        "That both were needed, because before you touched them the request didn’t work",
+        "That the fault was the rule, because it was the last of the two changes"
+      ],
+      "explicacion": "The first. The test compares “neither” with “both,” and says nothing about each one. The second option is possible, but it isn’t proven. The third uses the order you wrote them in, and neither was tested alone. If you can’t undo them, check each one against the plan and the table: the one with no reason is superfluous. The method is in reading 2 of this class."
+    }
+  }
+}

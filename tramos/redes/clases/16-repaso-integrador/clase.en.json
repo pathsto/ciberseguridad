@@ -1,0 +1,78 @@
+{
+  "original": "3a3832205019",
+  "titulo": "Integrative review",
+  "saber_antes": [
+    "Having done classes 1 to 15 of this stage. If one of them is still shaky, each solution tells you which one to go back to.",
+    "Running a Python program from the terminal and editing a text file. You don’t need to have saved files from other classes."
+  ],
+  "entender": [
+    "What an error message proves and what it leaves in doubt.",
+    "Why repairing one fault can leave the message unchanged, and how you know whether the request gets further.",
+    "What is missing to pass the stage and which part can be rehearsed today."
+  ],
+  "construir": {
+    "que": "The explanation of four connection attempts in a new capture, and the log of a network repaired one fault at a time, with what you expected before each change and what each test ruled out.",
+    "comprobar": "Run the checker: it makes the table’s requests over IPv4 and over IPv6, and looks for anything extra that gets through. Then put one of the faults back and predict the message. If you don’t get it right, you don’t yet know what made it visible."
+  },
+  "objetivos": [
+    "Say which stages of a request have already happened from the message you see.",
+    "Explain a RST with §3.5.2 of RFC 9293, and say what it takes to know who sent it.",
+    "Diagnose and repair a network with more than one fault, with one change at a time and a prediction before each.",
+    "Describe a diagnosis without help, separating what was seen from what is inferred.",
+    "Name which class to review based on what failed."
+  ],
+  "bibliografia": {
+    "tcp-rfc": {
+      "para_que": "§3.5.2, “Reset Generation,” the first of the three groups. It’s what you need to explain the numbers of the three RSTs in the practice."
+    },
+    "linux-rst-filtro": {
+      "para_que": "C code. In `nf_reject_ip_tcphdr_put`, look for which number it writes if the segment carried an ACK and which if it didn’t. Compare it with §3.5.2."
+    },
+    "man-nft": {
+      "para_que": "“Reject statement”: what the router answers if the rule says `reject`, and what changes with `with tcp reset`."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The schedule that won’t open (6 min)",
+      "texto": "Fictional case. In a diving school, the front desk computer doesn’t open the schedule, which is on another network: it waits until it gives up. Noa adds a missing rule on the router. The message stays the same, so Noa removes it. Then Noa corrects the server’s route. The message stays the same, so that goes back too. The note says: “It was neither of the two.” Could that note be wrong? What would you have looked at after the first change? What observation would make you agree with Noa? Answer without looking anything up and save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "A hotel and two paths (7 min)"
+    },
+    "lectura": {
+      "titulo": "How far did it get? (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What a message says (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "One test at a time (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The message stays the same (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Saying it without help and closing the stage (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Correcting a note and predicting (6 min)"
+    },
+    "practica": {
+      "titulo": "One capture, one broken network and six cases (165 min)"
+    },
+    "error": {
+      "titulo": "The report on the videos (20 min)",
+      "pista": "For each statement ask two things: which machine really answered, and whether that packet crosses the router."
+    },
+    "ensayo": {
+      "titulo": "The oral rehearsal (40 min)"
+    },
+    "final": {
+      "titulo": "Seven mixed cases (26 min)"
+    },
+    "entrega": {
+      "titulo": "Your diagnosis and what is missing (15 min)"
+    }
+  }
+}

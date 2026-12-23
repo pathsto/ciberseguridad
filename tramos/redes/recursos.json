@@ -265,6 +265,17 @@
       "revisado": null
     },
     {
+      "id": "linux-rst-filtro",
+      "titulo": "Linux 6.12: net/ipv4/netfilter/nf_reject_ipv4.c",
+      "autor": "Proyecto netfilter y colaboradores de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/netfilter/nf_reject_ipv4.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: nf_reject_ip_tcphdr_put y nf_send_reset. Muestra que un filtro que rechaza con RST arma los mismos números que pide el RFC 9293, y que ese paquete sale con un TTL nuevo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "rto-rfc",
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
       "autor": "V. Paxson y otros",

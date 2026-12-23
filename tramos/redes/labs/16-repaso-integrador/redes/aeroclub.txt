@@ -1,0 +1,78 @@
+# La red de un aeroclub. Es un caso ficticio.
+# Una cosa por línea. Lo que va debajo de un equipo es la configuración de ese equipo.
+hoy 2026-04-20
+
+# Lo que tiene que cumplirse: fila | desde qué redes | qué se pide | quién contesta | por dónde
+fila 1 | oficina, hangar | https://planes.aero.test:9443/ | planes | ipv4 ipv6
+fila 2 | oficina | http://archivo.aero.test:8200/ | archivo | ipv4 ipv6
+fila 3 | oficina, hangar, visitas | dns | nombres | ipv4 ipv6
+
+equipo despacho
+    interfaz oficina 10.112.4.30/23
+    interfaz oficina 2001:db8:a1:4::30/64
+    ruta default via 10.112.4.1
+    ruta default via 2001:db8:a1:4::1
+    dns 10.112.40.53
+    confia Autoridad del aeroclub
+
+equipo tablero
+    interfaz hangar 10.112.72.15/24
+    interfaz hangar 2001:db8:a1:72::15/64
+    ruta default via 10.112.72.1
+    ruta default via 2001:db8:a1:72::1
+    dns 10.112.40.53
+    confia Autoridad del aeroclub
+
+equipo pasante
+    interfaz visitas 10.112.80.61/24
+    interfaz visitas 2001:db8:a1:80::61/64
+    ruta default via 10.112.80.1
+    ruta default via 2001:db8:a1:80::1
+    dns 10.112.40.53
+    confia Autoridad del aeroclub
+
+equipo planes
+    interfaz equipos 10.112.40.26/18
+    interfaz equipos 2001:db8:a1:40::26/64
+    ruta default via 10.112.40.1
+    ruta default via 2001:db8:a1:40::1
+    escucha *:9443 https
+    certificado planes-nuevo.aero.test | Instalador | 2027-03-31
+
+equipo archivo
+    interfaz equipos 10.112.40.20/24
+    interfaz equipos 2001:db8:a1:40::20/64
+    ruta default via 10.112.40.1
+    ruta default via 2001:db8:a1:40::1
+    escucha *:8200 http
+
+equipo nombres
+    interfaz equipos 10.112.40.53/24
+    interfaz equipos 2001:db8:a1:40::53/64
+    ruta default via 10.112.40.1
+    ruta default via 2001:db8:a1:40::1
+    escucha *:53 dns
+    registro planes.aero.test A 10.112.40.20
+    registro planes.aero.test AAAA 2001:db8:a1:40::26
+    registro archivo.aero.test A 10.112.40.20
+    registro archivo.aero.test AAAA 2001:db8:a1:40::20
+
+router r1
+    interfaz oficina 10.112.4.1/23
+    interfaz oficina 2001:db8:a1:4::1/64
+    interfaz hangar 10.112.72.1/24
+    interfaz hangar 2001:db8:a1:72::1/64
+    interfaz visitas 10.112.80.1/24
+    interfaz visitas 2001:db8:a1:80::1/64
+    interfaz equipos 10.112.40.1/24
+    interfaz equipos 2001:db8:a1:40::1/64
+    # Lo que cruza el router. Decide la primera regla que coincide; si no coincide ninguna, la política.
+    politica drop
+    regla ct state established,related accept
+    regla iifname { "oficina", "hangar" } ip daddr 10.112.40.20 tcp dport 9443 accept
+    regla iifname "oficina" ip daddr 10.112.40.20 tcp dport 8200 accept
+    regla iifname "oficina" ip6 daddr 2001:db8:a1:40::20 tcp dport 8200 accept
+    regla iifname { "oficina", "hangar", "visitas" } ip daddr 10.112.40.53 udp dport 53 accept
+    regla iifname { "oficina", "hangar", "visitas" } ip daddr 10.112.40.53 tcp dport 53 accept
+    regla iifname { "oficina", "hangar", "visitas" } ip6 daddr 2001:db8:a1:40::53 udp dport 53 accept
+    regla iifname { "oficina", "hangar", "visitas" } ip6 daddr 2001:db8:a1:40::53 tcp dport 53 accept

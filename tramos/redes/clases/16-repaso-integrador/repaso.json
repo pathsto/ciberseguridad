@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El router de un hotel tiene dos interfaces: `huespedes`, con `10.131.30.1`, y `gestion`, con `10.131.5.1`. Su programa de SSH escucha en todas sus direcciones. En `input`, la política es `accept` y no hay reglas. En `forward`, la política es `drop` y la única regla acepta `established,related`. Desde la red `huespedes`, alguien abre SSH a `10.131.5.1`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No conecta: esa dirección es de `gestion`, y lo que va de una red a otra lo decide `forward`",
+        "Conecta: el pedido es para el propio router, y eso lo decide `input`",
+        "No conecta: el router solo contesta en la dirección de la red por la que le hablan"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. `10.131.5.1` es una dirección del router. El paquete no lo cruza: es para él, y lo decide `input`, que acepta todo. La primera opción mira la red de la dirección, pero lo que cuenta es a quién le pertenece. La tercera describe una separación que Linux no hace por su cuenta. Es un descuido común: se cierra el paso entre redes y se deja abierta la puerta del router. Volvé a la clase 14."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un cliente que comprueba el certificado abre `https://panel.hotel.test/` sin problemas. El nombre lleva a `10.131.5.40`. El mismo cliente, con `https://10.131.5.40/`, dice que el certificado no vale. El servidor tiene un solo certificado, y es para `panel.hotel.test`. ¿Qué lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el cliente compara lo que se le pidió con lo que cubre el certificado, y una dirección no es ese nombre",
+        "Que al escribir la dirección no se consulta el DNS, y sin DNS no se puede saber qué autoridad firmó",
+        "Que al escribir la dirección se llega a otro equipo, y ese otro equipo presenta un certificado distinto"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El servidor es el mismo y el certificado también. Cambió lo que se pidió, y el certificado no nombra esa dirección. La segunda mezcla dos cosas: el DNS no dice quién firmó, eso está en el certificado. La tercera no cierra con los datos: el nombre lleva a esa misma dirección y hay un solo certificado. Volvé a la clase 13."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un router tiene dos filas: `10.118.32.0/20` por A y `10.118.40.0/21` por B. ¿Por dónde sale un paquete para `10.118.39.200`? ¿Y uno para `10.118.47.9`? Escribí la cuenta, no solo la letra.",
+      "tipo": "abierta",
+      "respuesta_modelo": "El primero, por A; el segundo, por B. El /20 va de `10.118.32.0` a `10.118.47.255` y el /21, de `10.118.40.0` a `10.118.47.255`. `.39.200` está solo en el /20. `.47.9` está en los dos, y gana el prefijo más largo, el /21.",
+      "explicacion": "El primero, por A; el segundo, por B. El /20 va de `10.118.32.0` a `10.118.47.255` y el /21, de `10.118.40.0` a `10.118.47.255`. El error más probable es mandar los dos por A, porque los dos entran en el bloque grande. Que entre en uno no alcanza: hay que ver si entra también en otro más específico. Si te trabaste con los límites, volvé a la clase 2; si fue con cuál gana, a la 4."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+# La red de un refugio de montaña, para el ensayo del oral. Es un caso ficticio.
+hoy 2026-07-06
+
+fila 1 | puerta | http://10.160.20.14:7700/ | camas | ipv4
+
+equipo guardia
+    interfaz puerta 10.160.10.21/24
+    ruta default via 10.160.10.1
+    dns 10.160.10.1
+
+equipo camas
+    interfaz sala 10.160.20.14/24
+    ruta default via 10.160.20.1
+    escucha 127.0.0.1:7700 http
+
+router r1
+    interfaz puerta 10.160.10.1/24
+    interfaz sala 10.160.20.1/24
+    # Lo que cruza el router. Decide la primera regla que coincide.
+    politica drop
+    regla ct state established,related accept
+    regla iifname "puerta" ip daddr 10.160.20.0/24 drop
+    regla iifname "puerta" ip daddr 10.160.20.14 tcp dport 7700 accept
