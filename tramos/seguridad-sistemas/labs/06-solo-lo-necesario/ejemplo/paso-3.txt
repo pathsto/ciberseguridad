@@ -1,0 +1,18 @@
+cuenta            turnos
+en uso            solo CAP_NET_BIND_SERVICE
+techo             41 capabilities
+-- lo que necesita
+leer-planillas    sí
+escribir-estado   sí
+puerto-bajo       sí
+-- lo que no necesita
+leer-shadow       no   Permission denied
+escribir-etc      no   Permission denied
+subir-a-root      sí
+escribir-comun    sí
+ver-tmp-ajeno     sí
+leer-pagos        sí
+-- para mirar aparte
+ver-home          sí
+leer-passwd       sí
+escribir-shm      sí

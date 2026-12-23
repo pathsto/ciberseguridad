@@ -68,6 +68,7 @@
     {
       "numero": 6,
       "titulo": "Un servicio que puede solo lo que necesita",
+      "carpeta": "06-solo-lo-necesario",
       "practica": "Qué se aprende: preguntar primero si un servicio hace falta y, si hace falta, darle una cuenta propia y achicar lo que alcanza. Leer DynamicUser, CapabilityBoundingSet, NoNewPrivileges, ProtectSystem e InaccessiblePaths en systemd.exec(5), en inglés. Recorrer los servicios activos y desactivar uno de prueba que nadie usa. Tomar un servicio chico en Python que corre como root, lee una carpeta y escribe en otra. Anotar qué necesita y pasarlo a una cuenta propia, con el sistema de archivos en solo lectura, /tmp aparte y una sola capability si usa un puerto menor que 1024. Agregar una restricción por vez y probar los dos lados: el servicio sigue contestando, ya no escribe fuera de su carpeta y ya no lee una carpeta ajena elegida para la prueba, que se tapa con InaccessiblePaths. El solo lectura frena escribir, no leer: anotar qué archivos comunes todavía puede leer. Usar systemd-analyze security para encontrar qué falta, no como prueba. Resultado: el archivo de la unidad y la tabla de pruebas. No necesita otra clase del tramo."
     },
     {

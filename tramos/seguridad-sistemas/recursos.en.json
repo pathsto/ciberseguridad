@@ -189,6 +189,22 @@
       "titulo": "systemd.exec(5)",
       "por_que": "Classes 6 and 10. Read: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
     },
+    "debian-systemd-es": {
+      "titulo": "The Debian Administrator's Handbook, §9.1.1, “El sistema de inicio systemd” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 6. Read: §9.1.1. Explains what a unit file is and how a service is started, stopped, disabled and queried. Part of it is still in English."
+    },
+    "debian-systemd-en": {
+      "titulo": "The Debian Administrator's Handbook, §9.1.1, “The systemd init system” (Debian 11 edition)",
+      "por_que": "Class 6. Read: §9.1.1. It's the English edition of the same section."
+    },
+    "systemctl-man": {
+      "titulo": "systemctl(1)",
+      "por_que": "Class 6. Read: stop, enable, disable, mask, cat and list-dependencies. Separates stopping a service from taking it out of startup. Link only."
+    },
+    "systemd-service-man": {
+      "titulo": "systemd.service(5)",
+      "por_que": "Class 6. Read: Type=. Says at what moment systemd considers a service started. Link only."
+    },
     "systemd-analyze-man": {
       "titulo": "systemd-analyze(1)",
       "por_que": "Class 6. Read: the security part. Makes clear that the score looks at the unit’s settings and does not say whether the program is secure. Link only."
