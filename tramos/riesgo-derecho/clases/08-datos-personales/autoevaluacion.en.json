@@ -1,0 +1,56 @@
+{
+  "original": "c908ba5f3bf2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An optician’s record has this row: “What for: in case they are needed. Data: name and phone number of anyone who asks for a price. Deleted: after a year.” What has to be fixed first?",
+      "opciones": [
+        "The date: a year is too long",
+        "The purpose: “in case they are needed” does not state a use",
+        "The data: the phone number alone is enough"
+      ],
+      "explicacion": "Without a use you cannot know whether a year is too long or whether the name is unnecessary: the other two answers depend on this one. The most likely mistake is to argue about the date, because it is the only number. With a use written down, such as “tell people when a price drops”, the date and the data choose themselves. If nobody can name one, you stop asking for the data."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A campsite makes a backup every night at 2:00 and keeps each one for 14 days. On 3 March at noon it deletes a person’s file. If nobody restores anything, on what day is the last backup that includes it deleted?",
+      "opciones": [
+        "On 3 March",
+        "On 16 March",
+        "On 17 March"
+      ],
+      "explicacion": "The backup of 3 March was made at 2:00, before the deletion: it still includes the file. 3 plus 14 is 17. If you chose the 16th, you took the backup of the 2nd. The most likely mistake is the first one: thinking that the file disappears from everywhere when it is deleted from the database. That 17 is the date that goes in the answer to the person."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A plant nursery in Argentina adds an agent that answers the phone, records the call, turns it into text and leaves a summary in the customer’s file. The record did not change: “Answer enquiries · name and phone number · nobody else receives it · Argentina · deleted after 6 months”. What do you check, and what do you ask the supplier?",
+      "respuesta_modelo": "I check the data: now there is voice, text and a summary. I check who receives it, the country and the period for each copy. I ask the supplier where it stores the recording and the text, for how long, whether the agent has a memory and how a person is deleted.",
+      "explicacion": "The use is the same and almost everything else may have changed. Your answer works if it names at least three new copies (recording, text and summary) and asks about the country and the period. The most likely mistake is to add “the supplier receives it” and leave 6 months for everything: each copy can last for a different time. Until the supplier answers, you write “no data”, not “Argentina”."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Suppose the new text of Article 30(5) is already in force: it exempts organizations with fewer than 1000 people, except for an activity that is likely to bring a high risk. A gym chain with 600 employees does two things: it sends a newsletter and it processes its members’ health data on a large scale, one of the examples of high risk. What does it have to keep the record for?",
+      "opciones": [
+        "For nothing: they are fewer than 1000",
+        "For the health data",
+        "For both: one is high risk and that covers the whole chain"
+      ],
+      "explicacion": "The new text decides activity by activity: the exemption falls for the health data and, in principle, still holds for the newsletter. The most likely mistake is the first one: reading the number and stopping there. The third applies to the whole organization what the text requires for one activity. That it is not compulsory to record the newsletter does not mean it is not worth doing: if someone asks to leave, you have to know where they are."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A person has a rehearsal room rented until December and writes: “Take me off the offer emails.” Someone on the team starts deleting their file, their bookings and their phone number. What do you tell them?",
+      "respuesta_modelo": "To stop. The person asked to leave the offers, a single use. They have to be taken off that list. The file and the bookings stay, because they have the room until December.",
+      "explicacion": "The record has one row per use, and the request touches one. The most likely mistake is to believe that deleting too much is always more respectful: here it would leave the person without their booking. It is wise to tell them what was done: “you won’t get offers any more; your bookings stay the same”. If the list is copied in a mailing service, they have to be taken off there too."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A publisher asked a supplier to delete an author’s data. The supplier answered: “Received, we’ll look at it this week.” Today the author has to be answered. What can be written?",
+      "opciones": [
+        "“The supplier has already deleted your data”",
+        "“The supplier refused to delete your data”",
+        "“We asked the supplier and they have not confirmed it yet”"
+      ],
+      "explicacion": "It is on record that it was requested and that they received it. It is not on record that it was deleted or that they refused. The most likely mistake is the first one: it is reassuring and it has not happened yet. It is the same honesty you use with an attack tree or a log: what is not known is said. Afterwards someone has to ask again and tell the author."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A cookery school’s database breaks. It restores the backup from ten days ago and everything works again. In those ten days it had deleted three people at their request, and five had enrolled. What two things have to be done, and with what data?",
+      "respuesta_modelo": "Load the five again, from their forms or emails, and delete the three again, from the list of completed requests.",
+      "explicacion": "The backup brings the state of ten days ago: five are missing and three should not be there. The most likely mistake is to remember only what is missing, because someone will claim their place on the course. The three who came back go unnoticed until they get an email. That is why it is worth keeping a minimal note of each deletion while earlier backups exist."
+    }
+  }
+}
