@@ -17,6 +17,7 @@ titulo() { echo "### $1"; echo; }
 titulo 'A. Copiar y restaurar sin mirar nada más'
 ver 'pg_dump -h "$ORIGEN" -d orquideario > trabajo/copia.sql'
 ver 'grep -A 3 "^COPY public.plantas" trabajo/copia.sql'
+ver 'grep -E "OWNER TO|^GRANT" trabajo/copia.sql'
 ver 'createdb -h "$NUEVO" -T template0 ensayo'
 ver 'psql -X -q -h "$NUEVO" -d ensayo < trabajo/copia.sql; echo "código: $?"'
 
@@ -48,13 +49,7 @@ ver 'psql -X -h "$NUEVO" -d ensayo2 -c "\dt" -c "\dp"'
 ver 'psql -X -h "$NUEVO" -U orq_lectura -d ensayo2 -c "SELECT COUNT(*) FROM plantas"'
 ver 'psql -X -h "$NUEVO" -U orq_lectura -d ensayo2 -c "SELECT COUNT(*) FROM floraciones"'
 
-titulo 'E. Lo que todavía es distinto'
-ver 'psql -X -h "$ORIGEN" -U orq_visita -d orquideario -c "SELECT 1" 2>&1 | sed "s/on socket .* failed/on socket «...» failed/"'
-ver 'psql -X -h "$NUEVO" -U orq_visita -d ensayo2 -c "SELECT 1"'
-ver 'psql -X -q -h "$NUEVO" -d ensayo2 -c "REVOKE CONNECT ON DATABASE ensayo2 FROM PUBLIC" -c "GRANT CONNECT ON DATABASE ensayo2 TO orq_app, orq_lectura"'
-ver 'psql -X -h "$NUEVO" -U orq_visita -d ensayo2 -c "SELECT 1" 2>&1 | sed "s/on socket .* failed/on socket «...» failed/"'
-
-titulo 'F. Lo que se perdería'
+titulo 'E. Lo que se perdería'
 ver 'psql -X -q -h "$ORIGEN" -d orquideario < postgres/despues.sql'
 for tabla in plantas floraciones; do
     ver "psql -X -At -h \"\$ORIGEN\" -d orquideario -c 'SELECT * FROM $tabla ORDER BY id' > trabajo/$tabla-ahora.txt"

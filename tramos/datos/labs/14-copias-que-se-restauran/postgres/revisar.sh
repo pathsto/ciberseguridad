@@ -50,6 +50,4 @@ comparar 'permisos sobre las tablas' "SELECT relname, grantee::regrole::text, pr
     WHERE relnamespace = 'public'::regnamespace AND relkind = 'r' ORDER BY 1, 2, 3"
 comparar 'quién puede ser cada rol' "SELECT rolname, rolsuper, rolcreaterole, rolcreatedb, rolcanlogin FROM pg_roles
     WHERE rolname LIKE 'orq%' ORDER BY 1"
-comparar 'quién puede entrar a la base' "SELECT rolname, has_database_privilege(oid, current_database(), 'CONNECT') FROM pg_roles
-    WHERE rolname LIKE 'orq%' ORDER BY 1"
 exit "$mal"

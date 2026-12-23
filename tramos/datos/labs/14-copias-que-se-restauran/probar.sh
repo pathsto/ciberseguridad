@@ -157,7 +157,7 @@ cat salida.txt
 psql -X -q -h "$NUEVO" -d postgres -c 'ALTER DATABASE ensayo2 RENAME TO aparte' -c 'ALTER DATABASE ensayo RENAME TO ensayo2'
 if bash check.sh postgres > salida.txt; then fallar 'aceptó la restauración sin roles'; fi
 cat salida.txt
-igual 'avisos sin roles' 3 "$(grep -c MAL salida.txt)"
+igual 'avisos sin roles' 2 "$(grep -c MAL salida.txt)"
 psql -X -q -h "$NUEVO" -d postgres -c 'ALTER DATABASE ensayo2 RENAME TO ensayo' -c 'ALTER DATABASE aparte RENAME TO ensayo2'
 # Parar y volver a iniciar conserva los datos.
 bash postgres/servidor.sh parar; bash postgres/servidor.sh iniciar

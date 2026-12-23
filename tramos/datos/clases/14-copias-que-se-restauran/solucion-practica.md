@@ -81,7 +81,7 @@ El total sale de sumar los litros de `tanques` y los de `barricas`.
 
 **Si reemplazara entera a `hoy.db`** se perderían las doce mediciones de la 41 a la 52 y el pasaje de los 800 litros: la base diría que siguen en el tanque 1.
 
-**Una reparación que pierde menos:** el error tocó solo la columna `manzana` de `barricas`. Hacer una copia de `hoy.db` con `VACUUM INTO` y, en esa copia, volver a poner la variedad de cada barrica según `lunes.db`, por su `id`. Después comprobar que hay tres variedades, 6000 litros y 52 mediciones, y recién ahí ponerla en uso. Restaurar y volver a cargar a mano lo que falta también es válido si se dice cuánto hay que cargar.
+**Una reparación que pierde menos:** el error tocó solo la columna `manzana` de `barricas`. Con el programa cerrado, para que no entre nada en el medio, hacer una copia de `hoy.db` con `VACUUM INTO` y, en esa copia, volver a poner la variedad de cada barrica según `lunes.db`, por su `id`. Después comprobar que hay tres variedades, 6000 litros y 52 mediciones, y recién ahí ponerla en uso. Restaurar y volver a cargar a mano lo que falta también es válido si se dice cuánto hay que cargar.
 
 **Qué queda sin probar:** si alguien cambió bien la variedad de otra barrica entre el lunes a la noche y el miércoles a las 10, y cuál era la corrección de la barrica 14. Eso no está en ninguna copia: hay que preguntarlo.
 
@@ -97,7 +97,6 @@ El total sale de sumar los litros de `tanques` y los de `barricas`.
 | `orq_duenio` | Todos, por ser el dueño | Todos, por ser el dueño |
 | `orq_app` | leer, agregar, modificar | leer, agregar, borrar |
 | `orq_lectura` | leer | nada |
-| `orq_visita` | nada | nada |
 
 ## 6. Restaurar en una máquina sin historia
 
@@ -121,17 +120,9 @@ El total sale de sumar los litros de `tanques` y los de `barricas`.
 
 1. La línea de `orq_app` tiene su contraseña como hash, `SCRAM-SHA-256$…`. No es la contraseña, pero quien tiene el hash puede probar contraseñas en su máquina, sin límite de intentos.
 2. No puede: `permission denied for table plantas`. El mensaje cambió porque ahora el rol existe. Las `GRANT` que habían fallado no se repiten solas.
-3. Código 0 y ningún `ERROR`. Dueños y permisos son los de la original, y `orq_lectura` cuenta 6 plantas. Si pide `floraciones`, recibe `permission denied`, igual que en la original.
-4. `orq_visita` no entra a `orquideario` (`permission denied for database`) y **sí** entra a `ensayo2`. Quién puede conectarse es un permiso de la base, y `pg_dump` lo copia solo si se le pide que también cree la base, con `--create`. Se corrige así:
-
-   ```sql
-   REVOKE CONNECT ON DATABASE ensayo2 FROM PUBLIC;
-   GRANT CONNECT ON DATABASE ensayo2 TO orq_app, orq_lectura;
-   ```
-
-   `PUBLIC` quiere decir «todos los roles», y en una base nueva todos pueden conectarse. `orq_visita` no llegaba a leer las tablas, pero entraba a un lugar que no le tocaba.
-5. Ocho líneas que empiezan con `bien`.
-6. Las diferencias:
+3. Código 0 y ningún `ERROR`. Dueños y permisos son los de la original, y `orq_lectura` cuenta 6 plantas. Si pide `floraciones`, recibe `permission denied`, igual que en la original. Quién puede conectarse a la base es otro permiso: `pg_dump` lo copia solo con `--create`.
+4. Siete líneas que empiezan con `bien`.
+5. Las diferencias:
 
    ```text
    2c2
@@ -150,7 +141,7 @@ El total sale de sumar los litros de `tanques` y los de `barricas`.
    ```
 
    Se perderían la mudanza de la planta 2, la planta 7 y su floración 6. Volvería la floración 4, que se había borrado. Las floraciones son 5 en las dos bases.
-7. Los tiempos dependen de tu máquina. No sirven para prometer nada, por lo menos por dos razones: la base real tiene otro tamaño, y el reloj no contó instalar el servidor, crear los roles, comprobar ni volver a conectar los programas.
+6. Los tiempos dependen de tu máquina. No sirven para prometer nada, por lo menos por dos razones: la base real tiene otro tamaño, y el reloj no contó instalar el servidor, crear los roles, comprobar ni volver a conectar los programas.
 
 **Lo que esto no demuestra:** que la copia de mañana vaya a servir. Se probó una copia, una vez. Tampoco dice si el archivo sobreviviría a la rotura del disco: está en el mismo.
 

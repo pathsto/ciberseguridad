@@ -65,7 +65,7 @@ Tres detalles:
 
 - Si `copia.db` ya existe y no está vacío, `VACUUM INTO` da error y no lo toca.
 - Si se corta la luz mientras copia, el archivo nuevo puede quedar incompleto. No lo uses sin probarlo.
-- `cp` también es seguro si **nadie** está escribiendo mientras copia y la última escritura terminó bien. Lo difícil es estar seguro de eso con un programa abierto.
+- `cp` también es seguro si el programa **se cerró bien** y nadie más abre la base mientras copia. Con el programa abierto no alcanza con que nadie esté escribiendo: puede haber cambios confirmados en otro archivo, como vas a ver abajo.
 
 ## Cuando los cambios viven en otro archivo
 

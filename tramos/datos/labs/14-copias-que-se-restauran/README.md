@@ -54,7 +54,7 @@ bash check.sh postgres
 bash postgres/servidor.sh parar
 ```
 
-El primero compara la base `ensayo2` del servidor nuevo con lo que tenía `orquideario` al copiarla: filas, restricciones, dueños, permisos, roles y quién puede entrar. El segundo apaga los dos servidores y conserva los datos. Después de reiniciar la máquina, `iniciar` los vuelve a encender y hay que cargar `entorno` otra vez.
+El primero compara la base `ensayo2` del servidor nuevo con lo que tenía `orquideario` al copiarla: filas, restricciones, dueños, permisos y roles. El segundo apaga los dos servidores y conserva los datos. Después de reiniciar la máquina, `iniciar` los vuelve a encender y hay que cargar `entorno` otra vez.
 
 `postgres/salidas.txt` tiene las salidas de toda la parte, corridas con PostgreSQL 16, para quien no tenga la máquina virtual. Con PostgreSQL 17, el de Debian 13, la lista de permisos del dueño muestra una letra más, `m`.
 

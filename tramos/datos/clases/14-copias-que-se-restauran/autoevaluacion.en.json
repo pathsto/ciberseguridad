@@ -1,5 +1,5 @@
 {
-  "original": "2f3155c32663",
+  "original": "13aa5e2af3cc",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A veterinary clinic copies `turnos.db` (appointments) every night with `cp`. The program stays open and uses SQLite in WAL mode. They restored a copy: it opens, `integrity_check` gives `ok`, but the last thirty appointments of the day, which were confirmed, are missing. What is the most likely explanation and what would you change?",
@@ -43,7 +43,7 @@
       "explicacion": "The sentence mixes how often it's copied with how much is lost. They match only if the last copy works. The most common mistake is to fix just one fault, almost always the `cp`, and leave the others: a perfect copy on the same disk, or overwritten every hour, doesn't help either. Another order of changes is also valid if it says which risk it tackles first. What can't be missing is the restore into a new database: without it, everything else is still a promise."
     },
     "final-6": {
-      "enunciado": "Fictional case. To check a restored copy of a photo archive, someone joins the two tables by `id`. The LEFT JOIN that starts from the original finds 3 photos with no match in the copy. The one that starts from the copy finds none without a match. What can you claim?",
+      "enunciado": "Fictional case. To check a restored copy of a photo archive that stayed in use, someone joins the two tables by `id`. The LEFT JOIN that starts from the original finds 3 photos with no match in the copy. The one that starts from the copy finds none without a match. What can you claim?",
       "opciones": [
         "That the copy is missing 3 photos, and that the rest still has to be compared column by column",
         "That the 3 are later than the copy, and that the others are the same in both",

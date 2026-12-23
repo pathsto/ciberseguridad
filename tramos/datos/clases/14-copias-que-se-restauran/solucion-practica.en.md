@@ -1,5 +1,5 @@
 ---
-original: 4da599fed5a8
+original: e85fdf98f6b1
 ---
 # A reference solution
 
@@ -84,7 +84,7 @@ The total comes from adding the litres in `tanques` and those in `barricas`.
 
 **If it replaced `hoy.db` entirely**, the twelve measurements from 41 to 52 and the move of the 800 litres would be lost: the database would say they're still in tank 1.
 
-**A repair that loses less:** the mistake touched only the `manzana` column of `barricas`. Make a copy of `hoy.db` with `VACUUM INTO` and, in that copy, put back the variety of each barrel according to `lunes.db`, by its `id`. Then check that there are three varieties, 6000 litres and 52 measurements, and only then put it into use. Restoring and entering what's missing again by hand is also valid if you say how much there is to enter.
+**A repair that loses less:** the mistake touched only the `manzana` column of `barricas`. With the program closed, so that nothing comes in meanwhile, make a copy of `hoy.db` with `VACUUM INTO` and, in that copy, put back the variety of each barrel according to `lunes.db`, by its `id`. Then check that there are three varieties, 6000 litres and 52 measurements, and only then put it into use. Restoring and entering what's missing again by hand is also valid if you say how much there is to enter.
 
 **What remains unproven:** whether someone correctly changed the variety of another barrel between Monday night and Wednesday at 10:00, and what the correction for barrel 14 was. That isn't in any copy: you have to ask.
 
@@ -100,7 +100,6 @@ The total comes from adding the litres in `tanques` and those in `barricas`.
 | `orq_duenio` | All, as the owner | All, as the owner |
 | `orq_app` | read, add, modify | read, add, delete |
 | `orq_lectura` | read | nothing |
-| `orq_visita` | nothing | nothing |
 
 ## 6. Restoring on a machine with no history
 
@@ -124,17 +123,9 @@ The total comes from adding the litres in `tanques` and those in `barricas`.
 
 1. The `orq_app` line has its password as a hash, `SCRAM-SHA-256$…`. It isn't the password, but whoever has the hash can try passwords on their own machine, with no limit on attempts.
 2. It can't: `permission denied for table plantas`. The message changed because the role now exists. The `GRANT` commands that had failed don't repeat themselves.
-3. Code 0 and no `ERROR`. Owners and permissions are those of the original, and `orq_lectura` counts 6 plants. If it asks for `floraciones`, it gets `permission denied`, just as in the original.
-4. `orq_visita` can't get into `orquideario` (`permission denied for database`) and **can** get into `ensayo2`. Who can connect is a permission of the database, and `pg_dump` copies it only if you ask it to create the database too, with `--create`. It's fixed like this:
-
-   ```sql
-   REVOKE CONNECT ON DATABASE ensayo2 FROM PUBLIC;
-   GRANT CONNECT ON DATABASE ensayo2 TO orq_app, orq_lectura;
-   ```
-
-   `PUBLIC` means “every role”, and in a new database everyone can connect. `orq_visita` couldn't read the tables, but it was getting into a place it had no business in.
-5. Eight lines starting with `bien`.
-6. The differences:
+3. Code 0 and no `ERROR`. Owners and permissions are those of the original, and `orq_lectura` counts 6 plants. If it asks for `floraciones`, it gets `permission denied`, just as in the original. Who can connect to the database is another permission: `pg_dump` copies it only with `--create`.
+4. Seven lines starting with `bien`.
+5. The differences:
 
    ```text
    2c2
@@ -153,7 +144,7 @@ The total comes from adding the litres in `tanques` and those in `barricas`.
    ```
 
    Plant 2's move, plant 7 and its flowering 6 would be lost. Flowering 4, which had been deleted, would come back. There are 5 flowerings in both databases.
-7. The times depend on your machine. They can't be used to promise anything, for at least two reasons: the real database is a different size, and the clock didn't count installing the server, creating the roles, checking or reconnecting the programs.
+6. The times depend on your machine. They can't be used to promise anything, for at least two reasons: the real database is a different size, and the clock didn't count installing the server, creating the roles, checking or reconnecting the programs.
 
 **What this doesn't prove:** that tomorrow's backup will work. One copy was tested, once. Nor does it say whether the file would survive the disk breaking: it's on the same one.
 

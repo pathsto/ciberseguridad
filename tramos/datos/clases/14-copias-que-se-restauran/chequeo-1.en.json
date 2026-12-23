@@ -1,5 +1,5 @@
 {
-  "original": "ce3a7ca0919b",
+  "original": "1317e443d4e2",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. A mill moves 100 kilos of flour from the silo to the storeroom. The program subtracts in one table and adds in the other, in a single transaction. At that moment someone copies the file with `cp`. The copy has 100 kilos less in total, and `integrity_check` gives `ok`. What is most likely?",
@@ -26,7 +26,7 @@
         "The program closes properly before the copy and nobody else opens the database",
         "The next morning the copy opens and `integrity_check` answers `ok`"
       ],
-      "explicacion": "That nobody writes while it's being copied and that the last write ended well. It's the condition the SQLite documentation gives. One second is enough for a transaction to be split: with a small file the risk goes down, but it doesn't disappear. And you've already seen what the morning's `ok` leaves out."
+      "explicacion": "That the program closes properly and nobody else opens the database: that way there's no write in progress and no changes waiting in another file. One second is enough for a transaction to be split: with a small file the risk goes down, but it doesn't disappear. And you've already seen what the morning's `ok` leaves out."
     }
   }
 }

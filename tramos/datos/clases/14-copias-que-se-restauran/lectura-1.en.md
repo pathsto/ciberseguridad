@@ -1,5 +1,5 @@
 ---
-original: 9dc1e5e26872
+original: c8d6f304450d
 ---
 # Copying a database that is in use
 
@@ -68,7 +68,7 @@ Three details:
 
 - If `copia.db` already exists and isn't empty, `VACUUM INTO` gives an error and doesn't touch it.
 - If the power goes out while it copies, the new file may be left incomplete. Don't use it without testing it.
-- `cp` is also safe if **nobody** is writing while it copies and the last write ended well. The hard part is being sure of that with a program open.
+- `cp` is also safe if the program **closed properly** and nobody else opens the database while it copies. With the program open, it isn't enough that nobody is writing: there may be confirmed changes in another file, as you'll see below.
 
 ## When the changes live in another file
 

@@ -1,7 +1,3 @@
--- Quién puede entrar a esta base: la aplicación y quien consulta. orq_visita, no.
-REVOKE CONNECT ON DATABASE orquideario FROM PUBLIC;
-GRANT CONNECT ON DATABASE orquideario TO orq_app, orq_lectura;
-
 CREATE TABLE plantas (
     id integer PRIMARY KEY,
     genero text NOT NULL,

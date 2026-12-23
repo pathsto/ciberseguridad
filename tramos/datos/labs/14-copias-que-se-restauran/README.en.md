@@ -1,5 +1,5 @@
 ---
-original: 5ea551c3b4f8
+original: ad606b80bec2
 ---
 # Backups that restore
 
@@ -57,7 +57,7 @@ bash check.sh postgres
 bash postgres/servidor.sh parar
 ```
 
-The first compares the `ensayo2` database on the new server with what `orquideario` had when it was copied: rows, constraints, owners, permissions, roles and who can get in. The second shuts both servers down and keeps the data. After restarting the machine, `iniciar` turns them back on and `entorno` has to be loaded again.
+The first compares the `ensayo2` database on the new server with what `orquideario` had when it was copied: rows, constraints, owners, permissions and roles. The second shuts both servers down and keeps the data. After restarting the machine, `iniciar` turns them back on and `entorno` has to be loaded again.
 
 `postgres/salidas.txt` has the outputs of the whole part, run with PostgreSQL 16, for anyone without the virtual machine. With PostgreSQL 17, the one in Debian 13, the owner's list of permissions shows one more letter, `m`.
 

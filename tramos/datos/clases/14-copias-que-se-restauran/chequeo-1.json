@@ -34,7 +34,7 @@
         "A la mañana siguiente la copia se abre y `integrity_check` contesta `ok`"
       ],
       "correcta": 1,
-      "explicacion": "Que nadie escriba mientras se copia y que la última escritura haya terminado bien. Es la condición que da la documentación de SQLite. Un segundo alcanza para que una transacción quede partida: con un archivo chico el riesgo baja, pero no desaparece. Y el `ok` de la mañana ya viste qué deja afuera."
+      "explicacion": "Que el programa se cierre bien y nadie más abra la base: así no hay una escritura en curso ni cambios esperando en otro archivo. Un segundo alcanza para que una transacción quede partida: con un archivo chico el riesgo baja, pero no desaparece. Y el `ok` de la mañana ya viste qué deja afuera."
     }
   ]
 }

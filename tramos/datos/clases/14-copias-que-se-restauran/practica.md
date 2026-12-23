@@ -68,7 +68,7 @@ python3 orquideas.py correr trabajo/copia-1.db mirar.sql
 | Momento 3, con `cp` | | | |
 
 2. **Momento 1.** Hacé las dos copias: `cp trabajo/orquideario.db trabajo/cp-1.db` y `VACUUM INTO 'trabajo/copia-1.db'`. Recién entonces, Enter en la primera terminal.
-3. **Momento 2.** Corré `ls -l trabajo` y buscá el archivo que no estaba en la lista de `preparar.sh`. Copiá con `cp` a `trabajo/cp-2.db` y probá `VACUUM INTO 'trabajo/copia-2.db'`. Anotá qué contestó y si quedó un archivo. Enter.
+3. **Momento 2.** Corré `ls -l trabajo` y buscá el archivo que no hiciste vos ni `preparar.sh`. Copiá con `cp` a `trabajo/cp-2.db` y probá `VACUUM INTO 'trabajo/copia-2.db'`. Anotá qué contestó y si quedó un archivo. Enter.
 4. **Momento 3.** Copiá con `cp` a `trabajo/cp-3.db`. Enter, y dejá que el programa termine: después de la ronda hace otros cambios.
 5. Corré `mirar.sql` sobre cada copia y completá la tabla.
 6. Contestá:
@@ -144,7 +144,7 @@ Para sumar una columna se usa `SELECT SUM(litros) FROM tanques;`, y para ver los
 
 **Para retomar:** acá termina el tramo 1. Guardá el dictamen, la lista de la parte 3 y la tabla de la parte 2. El tramo 2 no usa estos archivos: podés empezarlo otro día.
 
-## 5. Dos servidores de práctica (25 min)
+## 5. Dos servidores de práctica (30 min)
 
 Abrí el [§25.1, SQL Dump](https://www.postgresql.org/docs/17/backup-dump.html), en inglés. Leé la introducción, el §25.1.1 y el §25.1.2. *Dump* es la copia que escribe `pg_dump`.
 
@@ -152,7 +152,7 @@ Abrí el [§25.1, SQL Dump](https://www.postgresql.org/docs/17/backup-dump.html)
 2. ¿Qué hace `psql` después de un error? Anotá las dos formas de cambiarlo y en qué estado deja la base cada una.
 3. ¿Qué guarda `pg_dumpall` que `pg_dump` no?
 
-Ahora, en tu máquina virtual y con tu cuenta común:
+Ahora, en tu máquina virtual y con tu cuenta común. El segundo comando entra a la carpeta de la clase. Si esa carpeta no está, corré `git pull` dentro de `ciberseguridad`, o cloná el repositorio como en la parte 2.
 
 ```sh
 sudo apt install postgresql
@@ -214,7 +214,7 @@ El script arma dos servidores tuyos: `origen`, con el orquideario ya cargado en 
 
 **Para retomar:** guardá los tres renglones, el tiempo y `trabajo/copia.sql`.
 
-## 7. Restaurar bien y decir qué se perdió (30 min)
+## 7. Restaurar bien y decir qué se perdió (25 min)
 
 1. Copiá los roles y quedate con los tuyos. El archivo completo incluye a `postgres`, que en el servidor nuevo ya existe:
 
@@ -239,20 +239,19 @@ El script arma dos servidores tuyos: `origen`, con el orquideario ya cargado en 
    echo $?
    ```
 
-4. **Queda una diferencia** que `\dp` no muestra. Probá `SELECT 1` con `orq_app`, `orq_lectura` y `orq_visita` en `orquideario` y en `ensayo2`. Cuando la encuentres, buscá en `postgres/orquideario.sql` las dos órdenes que la explican y corrélas en `nuevo` con el nombre `ensayo2`.
-5. Escribí qué esperás de `bash check.sh postgres` y correlo. Compara `ensayo2` con lo que tenía la original al copiarla.
-6. **Lo que se perdería.** Pasa la tarde en el orquideario:
+4. Escribí qué esperás de `bash check.sh postgres` y correlo. Compara `ensayo2` con lo que tenía la original al copiarla.
+5. **Lo que se perdería.** Pasa la tarde en el orquideario:
 
    ```sh
    psql -X -q -h "$ORIGEN" -d orquideario < postgres/despues.sql
    ```
 
    Sin abrir ese archivo, compará las dos tablas de `orquideario` con las de `ensayo2` y escribí qué se perdería y qué volvería.
-7. Anotá cuánto tardó cada restauración y dos razones por las que ese número no sirve para prometer cuánto tardaría una base real.
-8. Apagá los servidores: `bash postgres/servidor.sh parar`.
+6. Anotá cuánto tardó cada restauración y dos razones por las que ese número no sirve para prometer cuánto tardaría una base real.
+7. Apagá los servidores: `bash postgres/servidor.sh parar`.
 
-**Para retomar:** guardá la salida de `check.sh postgres`, la lista del punto 6 y los tiempos.
+**Para retomar:** guardá la salida de `check.sh postgres`, la lista del punto 5 y los tiempos.
 
-**Si no tenés la máquina virtual:** abrí `postgres/salidas.txt`. Son las salidas de estas mismas órdenes, en las secciones A a F, corridas con PostgreSQL 16. Tapá cada salida, predecila y contestá con ella las preguntas de las partes 6 y 7. Los tiempos quedan sin medir: anotalo así.
+**Si no tenés la máquina virtual:** abrí `postgres/salidas.txt`. Son las salidas de estas mismas órdenes, en las secciones A a E, corridas con PostgreSQL 16. Tapá cada salida, predecila y contestá con ella las preguntas de las partes 6 y 7. Los tiempos quedan sin medir: anotalo así.
 
 > **Fuente:** la parte 1 sigue [How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), documentación de SQLite, dominio público. Las partes 5 a 7 siguen el [§25.1](https://www.postgresql.org/docs/17/backup-dump.html) de la documentación de PostgreSQL 17, y las letras de los permisos, el [§5.8](https://www.postgresql.org/docs/17/ddl-priv.html), © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/). Cambios: preguntas, casos y programas propios.

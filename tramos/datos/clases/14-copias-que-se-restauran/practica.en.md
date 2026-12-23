@@ -1,5 +1,5 @@
 ---
-original: 489e4116a877
+original: 7a4bc493693c
 ---
 # Copy, break and restore
 
@@ -71,7 +71,7 @@ python3 orquideas.py correr trabajo/copia-1.db mirar.sql
 | Moment 3, with `cp` | | | |
 
 2. **Moment 1.** Make both copies: `cp trabajo/orquideario.db trabajo/cp-1.db` and `VACUUM INTO 'trabajo/copia-1.db'`. Only then, Enter in the first terminal.
-3. **Moment 2.** Run `ls -l trabajo` and look for the file that wasn't in the `preparar.sh` list. Copy with `cp` to `trabajo/cp-2.db` and try `VACUUM INTO 'trabajo/copia-2.db'`. Note what it answered and whether a file was left. Enter.
+3. **Moment 2.** Run `ls -l trabajo` and look for the file that neither you nor `preparar.sh` made. Copy with `cp` to `trabajo/cp-2.db` and try `VACUUM INTO 'trabajo/copia-2.db'`. Note what it answered and whether a file was left. Enter.
 4. **Moment 3.** Copy with `cp` to `trabajo/cp-3.db`. Enter, and let the program finish: after the round it makes other changes.
 5. Run `mirar.sql` on each copy and complete the table.
 6. Answer:
@@ -147,7 +147,7 @@ To add up a column you use `SELECT SUM(litros) FROM tanques;`, and to see the di
 
 **To pick it up later:** section 1 ends here. Save the verdict, the list from part 3 and the table from part 2. Section 2 doesn't use these files: you can start it another day.
 
-## 5. Two practice servers (25 min)
+## 5. Two practice servers (30 min)
 
 Open [§25.1, SQL Dump](https://www.postgresql.org/docs/17/backup-dump.html). Read the introduction, §25.1.1 and §25.1.2. A *dump* is the backup that `pg_dump` writes.
 
@@ -155,7 +155,7 @@ Open [§25.1, SQL Dump](https://www.postgresql.org/docs/17/backup-dump.html). Re
 2. What does `psql` do after an error? Note the two ways of changing that and the state each leaves the database in.
 3. What does `pg_dumpall` save that `pg_dump` doesn't?
 
-Now, on your virtual machine and with your regular account:
+Now, on your virtual machine and with your regular account. The second command goes into the class folder. If that folder isn't there, run `git pull` inside `ciberseguridad`, or clone the repository as in part 2.
 
 ```sh
 sudo apt install postgresql
@@ -217,7 +217,7 @@ The script sets up two servers of your own: `origen` (origin), with the orchid h
 
 **To pick it up later:** save the three lines, the time and `trabajo/copia.sql`.
 
-## 7. Restoring properly and saying what was lost (30 min)
+## 7. Restoring properly and saying what was lost (25 min)
 
 1. Copy the roles and keep yours. The full file includes `postgres`, which already exists on the new server:
 
@@ -242,20 +242,19 @@ The script sets up two servers of your own: `origen` (origin), with the orchid h
    echo $?
    ```
 
-4. **One difference is left** that `\dp` doesn't show. Try `SELECT 1` with `orq_app`, `orq_lectura` and `orq_visita` in `orquideario` and in `ensayo2`. When you find it, look in `postgres/orquideario.sql` for the two commands that explain it and run them on `nuevo` with the name `ensayo2`.
-5. Write what you expect from `bash check.sh postgres` and run it. It compares `ensayo2` with what the original had when it was copied.
-6. **What would be lost.** The afternoon goes by in the orchid house:
+4. Write what you expect from `bash check.sh postgres` and run it. It compares `ensayo2` with what the original had when it was copied.
+5. **What would be lost.** The afternoon goes by in the orchid house:
 
    ```sh
    psql -X -q -h "$ORIGEN" -d orquideario < postgres/despues.sql
    ```
 
    Without opening that file, compare the two tables of `orquideario` with those of `ensayo2` and write what would be lost and what would come back.
-7. Note how long each restore took and two reasons why that number can't be used to promise how long a real database would take.
-8. Shut the servers down: `bash postgres/servidor.sh parar`.
+6. Note how long each restore took and two reasons why that number can't be used to promise how long a real database would take.
+7. Shut the servers down: `bash postgres/servidor.sh parar`.
 
-**To pick it up later:** save the output of `check.sh postgres`, the list from point 6 and the times.
+**To pick it up later:** save the output of `check.sh postgres`, the list from point 5 and the times.
 
-**If you don't have the virtual machine:** open `postgres/salidas.txt`. It has the outputs of these same commands, in sections A to F, run with PostgreSQL 16. Cover each output, predict it and use it to answer the questions in parts 6 and 7. The times remain unmeasured: write that down.
+**If you don't have the virtual machine:** open `postgres/salidas.txt`. It has the outputs of these same commands, in sections A to E, run with PostgreSQL 16. Cover each output, predict it and use it to answer the questions in parts 6 and 7. The times remain unmeasured: write that down.
 
 > **Source:** part 1 follows [How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), SQLite documentation, public domain. Parts 5 to 7 follow [§25.1](https://www.postgresql.org/docs/17/backup-dump.html) of the PostgreSQL 17 documentation, and the permission letters, [§5.8](https://www.postgresql.org/docs/17/ddl-priv.html), © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/). Changes: our own questions, cases and programs.
