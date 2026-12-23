@@ -1,5 +1,5 @@
 ---
-original: 3fd59153bd49
+original: 396010e9ca40
 ---
 Help allowed: No help. First by hand, from memory and in your own words. After that, use only the class materials.
 

@@ -12,7 +12,7 @@
   ],
   "construir": {
     "que": "Un inventario de al menos doce activos con sus vías de recuperación y un informe de tres hallazgos del taller ficticio.",
-    "comprobar": "Contrastá los CSV con SHA256SUMS y corré bash check.sh para revisar tus respuestas del taller. Si el hash (la huella del contenido) de un CSV difiere del que tenía al cierre y no lo nombrás en integridad=, el control rechaza el conjunto de respuestas."
+    "comprobar": "Contrastá los CSV con SHA256SUMS y corré bash check.sh para revisar tus respuestas del taller. Si el hash (la huella del contenido) de un CSV difiere del que tenía al cierre y no nombrás ese CSV en integridad=, el control rechaza el conjunto de respuestas."
   },
   "objetivos": [
     "Clasificar consecuencias por propiedad de seguridad",

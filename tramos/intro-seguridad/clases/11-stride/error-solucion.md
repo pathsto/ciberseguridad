@@ -18,4 +18,4 @@
 - **8.** G dice las dos cosas. Es un control parcial y la frase no promete más.
 - **9.** A dice que no hay cuenta, y ninguna constancia dice que se compruebe el mail. Esos datos no alcanzan para mostrar quién encargó.
 
-**Si marcaste otra.** Si elegiste 9, seguramente tomaste un dato escrito como una identidad comprobada. Si dejaste pasar 3, miraste que existiera el registro y no quién puede cambiarlo. Si dejaste pasar 6, llevaste un control de una flecha a un data store.
+**Si marcaste otra.** Si elegiste 9, seguramente tomaste un dato escrito como una identidad comprobada. Si dejaste pasar 3, miraste que existiera el log y no quién puede cambiarlo. Si dejaste pasar 6, llevaste un control de una flecha a un data store.

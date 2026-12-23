@@ -15,7 +15,7 @@ Cuidado con las letras. En las columnas, E es Elevation of privilege y D es Deni
 
 **Por qué tiene esa forma.** Un archivo no se hace pasar por nadie ni tiene permisos para ampliar: guarda. Una persona sí puede ser imitada, o negar lo que hizo. Un programa recibe, decide y actúa: le caben las seis.
 
-La tabla es una guía, no una ley. Otra página de Microsoft suma Repudiation a los data stores. Tiene sentido cuando guardan el registro de quién hizo qué: si alguien puede editarlo, ya no sirve para mostrarlo. En esta clase usá la tabla y agregá esa pregunta solo ante un registro así. La pregunta se hace en el data store; la fila se anota en quien podría negar. Por ejemplo: si la mecánica puede editar el historial de precios, la fila va en E2. Que alguien sin permiso cambie ese historial es otra fila, de Tampering en el data store.
+La tabla es una guía, no una ley. Otra página de Microsoft suma Repudiation a los data stores. Tiene sentido cuando guardan el log de quién hizo qué: si alguien puede editarlo, ya no sirve para mostrarlo. En esta clase usá la tabla y agregá esa pregunta solo ante un log así. La pregunta se hace en el data store; la fila se anota en quien podría negar. Por ejemplo: si la mecánica puede editar el historial de precios, la fila va en E2. Que alguien sin permiso cambie ese historial es otra fila, de Tampering en el data store.
 
 **Caso ficticio: la bicicletería Rayo.** Su diagrama tiene cuatro piezas y seis flujos:
 

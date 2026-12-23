@@ -33,7 +33,7 @@ docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/
 
 Si usás [Docker rootless](https://docs.docker.com/engine/security/rootless/uid-gid-mapping/) o [Podman sin root](https://docs.podman.io/en/latest/markdown/podman-run.1.html) con el mapeo predeterminado en Linux, omití `--user "$(id -u):$(id -g)"` al ejecutar la imagen. En ese caso, el usuario 0 del contenedor corresponde a tu usuario en la máquina. Pasar los identificadores de la máquina puede provocar `Permission denied` al escribir en `trabajo/`.
 
-Seguí en la terminal del contenedor. Para consultar los manuales enlazados, usá el navegador de tu computadora. [Docker, driver none](https://docs.docker.com/engine/network/drivers/none/): verificá qué conexión interna queda.
+Seguí en la terminal del contenedor. Para consultar los manuales enlazados, usá el navegador de tu computadora. [Docker, driver none](https://docs.docker.com/engine/network/drivers/none/) (controlador de red): verificá qué conexión interna queda.
 
 ### Sin Docker
 

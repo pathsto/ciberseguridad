@@ -16,7 +16,7 @@
       "id": "final-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un observatorio recibe dos avisos de igual longitud. Un resumen registra la hora y el tamaño de cada uno, sin el contenido. Una operadora sostiene que son el mismo aviso duplicado. ¿Qué aceptarías y qué comparación podría refutarla?",
-      "respuesta_modelo": "Constan los horarios y la igualdad de tamaño, no de contenido. Un byte distinto en la misma posición de los dos payloads refutaría que sean idénticas.",
+      "respuesta_modelo": "Constan los horarios y la igualdad de tamaño, no de contenido. Un byte distinto en la misma posición de los dos payloads refutaría que sean idénticos.",
       "explicacion": "Aceptá la coincidencia de tamaño, no la de contenido. Con igual cantidad de bytes pueden cambiar tanto los valores como su orden. Repaso previsto: clase 11."
     },
     {
