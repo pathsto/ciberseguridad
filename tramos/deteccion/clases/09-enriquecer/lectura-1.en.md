@@ -1,5 +1,5 @@
 ---
-original: 474e2eb5d5b1
+original: 89c87a3a7463
 ---
 # Context has a source and a date too (9 min)
 
@@ -59,7 +59,7 @@ LEFT JOIN inventario AS i
 
 Without the last two conditions, B7 would find N1 and N2, and would come out twice. That’s why you count after each join: **if twelve alerts went in, twelve rows come out, one per alert.** If two rows in a paper hold at the same time, first you sort that out in the paper, or merge them into one before joining.
 
-The count finds repeated and lost alerts. It doesn’t say whether the value is the right one: with today’s inventory, twelve come out as well.
+Count the rows and the different ids too: if one alert is lost and another comes out twice, there are still twelve rows, but eleven ids. The two counts together find repeated and lost alerts. They don’t say whether the value is the right one: with today’s inventory, twelve come out as well.
 
 Before the check, cover the text and say from memory which three things you write down for each value, and what you write when there isn’t one.
 

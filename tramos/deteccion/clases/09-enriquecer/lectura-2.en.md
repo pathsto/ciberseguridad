@@ -1,5 +1,5 @@
 ---
-original: f3e294d59dc5
+original: 8020712df9a2
 ---
 # A match is not an explanation yet (9 min)
 
@@ -19,7 +19,7 @@ At the bicycle workshop, which is a fictional case, the list says:
 | L2 | 192.0.2.60 | shared | 2026-05-20 | 2026-07-20 | 2026-05-21 |
 | L3 | 198.51.100.4 | exclusive | 2026-06-01 | 2026-07-01 | 2026-06-04 |
 
-Dates start at 00:00 UTC. Three alerts from 3 June:
+Dates start at 00:00 UTC. “Exclusive” means that only the attacker uses it, and “shared”, that many sites do. Three alerts from 3 June:
 
 1. **`caja` connected to `203.0.113.8`.** L1 expired a month earlier. You write “nothing in force”. It doesn’t mean the address is good: it means the list no longer supports the suspicion. If there is another reason to look at it, you look at it for that reason.
 2. **`caja` connected to `192.0.2.60`.** L2 is in force, and its use is “shared”: there are many sites at that address, and one of them did something bad. You write “flagged, but shared”. A visit to any of the other sites looks the same. Telling them apart takes another piece of data, such as the name that was looked up.
@@ -54,4 +54,4 @@ Another four alerts from the workshop, using this reading’s tables. The first 
 
 You’ll be able to compare at the start of the next reading.
 
-> **Source:** why an indicator’s useful life ends, that some carry an expiry set from the start and that they are taken out of detection at the end, from §3.2.7 of [RFC 9424](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7); that an address shared with legitimate uses is a less precise sign and that context decides, from [§§5.2.2 and 5.2.3](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2.2). The RFC is only linked: what’s here is our own summary. The workshop, its list and the way of reading planned changes are this class’s own.
+> **Source:** why an indicator’s useful life ends, that some carry an expiry set from the start and that they are taken out of detection at the end, from §3.2.7 of [RFC 9424](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7); that an address shared with legitimate uses is a less precise sign and that context decides, from [§§5.2.2 and 5.2.3](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2.2); that a newly received indicator is compared with old logs, from [§4.1.6](https://www.rfc-editor.org/rfc/rfc9424.html#section-4.1.6). The RFC is only linked: what’s here is our own summary. The workshop, its list and the way of reading planned changes are this class’s own.

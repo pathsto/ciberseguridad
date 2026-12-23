@@ -16,7 +16,7 @@ En el taller de bicicletas, que es un caso ficticio, la lista dice:
 | L2 | 192.0.2.60 | compartida | 2026-05-20 | 2026-07-20 | 2026-05-21 |
 | L3 | 198.51.100.4 | propia | 2026-06-01 | 2026-07-01 | 2026-06-04 |
 
-Las fechas empiezan a las 00:00 UTC. Tres alertas del 3 de junio:
+Las fechas empiezan a las 00:00 UTC. «Propia» quiere decir que la usa solo quien ataca, y «compartida», que la usan muchos sitios. Tres alertas del 3 de junio:
 
 1. **`caja` se conectó con `203.0.113.8`.** L1 venció un mes antes. Se escribe «nada vigente». No quiere decir que la dirección sea buena: quiere decir que la lista ya no sostiene la sospecha. Si hay otro motivo para mirarla, se mira por ese motivo.
 2. **`caja` se conectó con `192.0.2.60`.** L2 está vigente, y su uso es «compartida»: en esa dirección hay muchos sitios, y uno hizo algo malo. Se escribe «señalada, pero compartida». Una visita a cualquiera de los otros sitios se ve igual. Para separar hace falta otro dato, como el nombre que se consultó.
@@ -51,4 +51,4 @@ Otras cuatro alertas del taller, con las tablas de esta lectura. La primera est�
 
 Vas a poder comparar al empezar la próxima lectura.
 
-> **Fuente:** por qué termina la vida útil de un indicador, que algunos llevan un vencimiento fijado desde el comienzo y que al final se los saca de la detección, del §3.2.7 del [RFC 9424](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7); que una dirección compartida con usos legítimos señala con menos precisión y que el contexto decide, de los [§§5.2.2 y 5.2.3](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2.2). El RFC solo se enlaza: lo de acá es un resumen propio. El taller, su lista y el modo de leer los cambios previstos son de esta clase.
+> **Fuente:** por qué termina la vida útil de un indicador, que algunos llevan un vencimiento fijado desde el comienzo y que al final se los saca de la detección, del §3.2.7 del [RFC 9424](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7); que una dirección compartida con usos legítimos señala con menos precisión y que el contexto decide, de los [§§5.2.2 y 5.2.3](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2.2); que un indicador recién recibido se compara con registros viejos, del [§4.1.6](https://www.rfc-editor.org/rfc/rfc9424.html#section-4.1.6). El RFC solo se enlaza: lo de acá es un resumen propio. El taller, su lista y el modo de leer los cambios previstos son de esta clase.

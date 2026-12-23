@@ -27,7 +27,7 @@ Todos los datos son inventados, también la lista de direcciones. Los programas 
    ```
 
    `python3 --version` tiene que mostrar 3.9 o un número mayor. `preparar.sh` crea `trabajo/`, con la base ya cargada y tres archivos para completar.
-2. Leé en inglés el [§3.2.7](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7) y el [§5.2](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2) del RFC 9424, con sus tres partes. *IoC* es un indicador de compromiso; *false positive*, un aviso sobre algo que no era un problema; *staging server*, un servidor desde el que un ataque baja lo que le falta. Contestá con tus palabras:
+2. Leé en inglés el [§3.2.7](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7) y el [§5.2](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2) del RFC 9424, con sus tres partes. *IoC* es un indicador de compromiso; *false positive*, un aviso sobre algo que no era un problema; *staging server*, un servidor desde el que un ataque baja lo que le falta; *TTPs*, los métodos de quien ataca; *PoP*, una pirámide que ordena los indicadores según cuánto le cuesta cambiarlos a quien ataca. Contestá con tus palabras:
    - Nombrá tres motivos por los que un indicador llega al final de su vida útil. ¿Alguno no depende de quien ataca ni de quien defiende?
    - ¿Qué recomienda hacer con el indicador entonces, y para qué?
    - Ordená estas tres direcciones, de la que señala con más precisión a la que señala con menos: la de un sitio legítimo que fue atacado, la de un servidor propio de quien ataca, la de un servicio en la nube que reasigna direcciones.
@@ -147,6 +147,8 @@ Sin Linux ni macOS: en las **salidas B** está lo que da la consulta heredada, y
    - **AL-02 y AL-03.** Las dos encuentran C1. ¿Las explica igual?
    - **AL-04.** Mirala con `python3 amancay.py ver AL-04`. ¿Qué cuenta la fecha de la dirección?
    - **AL-10.** ¿Qué sabés y qué no de `tablet-1`? ¿La mandarías al final de la cola?
+
+Sin Linux ni macOS: hacé las predicciones y la tabla con las **salidas A**. La fecha de cada dato es la columna `anotado`. Después compará con la solución.
 
 **Para retomar:** guardá la tabla y tus frases.
 

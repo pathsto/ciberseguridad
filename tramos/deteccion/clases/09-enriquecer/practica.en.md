@@ -1,5 +1,5 @@
 ---
-original: ae8fb8a20889
+original: 7249c4834574
 ---
 # Twelve alerts from Amancay
 
@@ -30,7 +30,7 @@ All the data is made up, the list of addresses too. The programs read files from
    ```
 
    `python3 --version` has to show 3.9 or a higher number. `preparar.sh` creates `trabajo/` (work), with the database already loaded and three files to complete.
-2. Read [§3.2.7](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7) and [§5.2](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2) of RFC 9424, with its three parts. An *IoC* is an indicator of compromise; a *false positive*, an alert about something that wasn’t a problem; a *staging server*, a server from which an attack downloads what it still needs. Answer in your own words:
+2. Read [§3.2.7](https://www.rfc-editor.org/rfc/rfc9424.html#section-3.2.7) and [§5.2](https://www.rfc-editor.org/rfc/rfc9424.html#section-5.2) of RFC 9424, with its three parts. An *IoC* is an indicator of compromise; a *false positive*, an alert about something that wasn’t a problem; a *staging server*, a server from which an attack downloads what it still needs; *TTPs*, the attacker’s methods; *PoP*, a pyramid that ranks indicators by how hard they are for the attacker to change. Answer in your own words:
    - Name three reasons why an indicator reaches the end of its useful life. Is there one that depends neither on the attacker nor on the defender?
    - What does it recommend doing with the indicator then, and what for?
    - Put these three addresses in order, from the most precise sign to the least: that of a legitimate site that was attacked, that of a server the attacker owns, that of a cloud service that reassigns addresses.
@@ -158,6 +158,8 @@ Without Linux or macOS: **outputs B** have what the inherited query gives, and i
    - **AL-02 and AL-03.** Both find C1. Does it explain them equally?
    - **AL-04.** Look at it with `python3 amancay.py ver AL-04`. What does the date of the address tell you?
    - **AL-10.** What do you know and not know about `tablet-1`? Would you send it to the end of the queue?
+
+Without Linux or macOS: make the predictions and the table with **outputs A**. The date of each value is the `anotado` column. Then compare with the solution.
 
 **To pick up later:** keep the table and your sentences.
 

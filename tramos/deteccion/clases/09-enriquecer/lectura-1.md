@@ -56,7 +56,7 @@ LEFT JOIN inventario AS i
 
 Sin las dos últimas condiciones, B7 encontraría N1 y N2, y saldría dos veces. Por eso, después de cada unión se cuenta: **si entraron doce alertas, salen doce filas, una por alerta.** Si dos filas de un papel valen a la vez, primero se resuelve eso en el papel, o se juntan en una sola antes de unir.
 
-La cuenta encuentra alertas repetidas y perdidas. No dice si el dato es el correcto: con el inventario de hoy también salen doce.
+Contá las filas y también los id distintos: si una alerta se pierde y otra sale dos veces, las filas siguen siendo doce y los id, once. Las dos cuentas juntas encuentran alertas repetidas y perdidas. No dicen si el dato es el correcto: con el inventario de hoy también salen doce.
 
 Antes del chequeo, tapá el texto y decí de memoria qué tres cosas se anotan de cada dato, y qué se escribe cuando no hay ninguno.
 
