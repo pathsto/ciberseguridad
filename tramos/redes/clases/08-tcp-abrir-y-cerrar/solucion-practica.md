@@ -1,6 +1,6 @@
 # Solución: abrir, cerrar y quedarse esperando
 
-Las salidas de `ss`, de las consolas y de los programas son reales: @@CORRIDA@@ Donde dice PUERTO, PID o SEGUNDOS va un número que cambia en cada corrida. Los espacios y el orden de los renglones de `ss` también pueden variar. Las tablas de las partes 2 y 6 las calculó `tcp.py`: no son capturas. El laboratorio con namespaces no se corrió.
+Las salidas de `ss`, de las consolas y de los programas son reales: las sacó el CI del repo el 23 de diciembre de 2026, en Ubuntu 24.04 con Linux 7.0.0-1018-aws y Python 3.12.3, y `probar.sh` las compara en cada corrida. Donde dice PUERTO, PID o SEGUNDOS va un número que cambia en cada corrida. Los espacios y el orden de los renglones de `ss` también pueden variar. Las tablas de las partes 2 y 6 las calculó `tcp.py`: no son capturas. El laboratorio con namespaces no se corrió.
 
 ## 1. El cierre en la fuente
 
@@ -58,13 +58,23 @@ Con `tcpdump`: `[S]`, `[S.]`, `[.]` y, para el 8, `[F.]`. El FIN lleva punto por
 
 La fonoteca escucha y nadie se conectó:
 
-@@mirar: la fonoteca escucha@@
+```text
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN 0      128        127.0.0.1:20008      0.0.0.0:*    users:(("python3",pid=PID,fd=3))
+```
 
 El estudio se conecta y manda su pedido. **`connect` y `sendall` terminan bien**, aunque la fonoteca no llamó a `accept`. Lo único que aparece en la consola es la dirección y el puerto que le tocaron:
 
-@@estudio 1@@
+```text
+('127.0.0.1', PUERTO)
+```
 
-@@mirar: nadie llamó a accept@@
+```text
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN 1      128        127.0.0.1:20008      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+ESTAB  9      0          127.0.0.1:20008    127.0.0.1:PUERTO
+ESTAB  0      0          127.0.0.1:PUERTO    127.0.0.1:20008 users:(("python3",pid=PID,fd=3))
+```
 
 - El renglón con el puerto local 20008 y estado `ESTAB` es el extremo de la fonoteca. El otro `ESTAB`, el del estudio.
 - **El 1 de `Recv-Q` en `LISTEN`** es la cantidad de conexiones abiertas que esperan un `accept`. **El 9** son los bytes de `disco 312`, que llegaron y nadie leyó. La misma columna cuenta dos cosas distintas según el estado.
@@ -72,23 +82,37 @@ El estudio se conecta y manda su pedido. **`connect` y `sendall` terminan bien**
 
 La fonoteca atiende. La primera línea es `origen`: la misma dirección y el mismo puerto que dio `s.getsockname()`. La segunda, lo que trajo `recv`:
 
-@@fonoteca 2@@
+```text
+('127.0.0.1', PUERTO)
+b'disco 312'
+```
 
 El estudio lee la respuesta:
 
-@@s.recv(100)@@
+```text
+b'disponible'
+```
 
-@@mirar: atendida@@
+```text
+State  Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN 0      128        127.0.0.1:20008      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+ESTAB  0      0          127.0.0.1:20008    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=4))
+ESTAB  0      0          127.0.0.1:PUERTO    127.0.0.1:20008 users:(("python3",pid=PID,fd=3))
+```
 
 Las dos colas quedaron en cero y ahora las dos puntas tienen dueño.
 
 **Rechazada**, sin demora:
 
-@@estudio 2@@
+```text
+ConnectionRefusedError: [Errno 111] Connection refused
+```
 
 `mirar 20009` muestra lo mismo antes y después:
 
-@@mirar: 20009, antes@@
+```text
+State Recv-Q Send-Q Local Address:Port Peer Address:Port Process
+```
 
 Solo los títulos. Un intento rechazado no deja ninguna conexión.
 
@@ -98,7 +122,12 @@ La frase: que `connect` termine bien prueba que el kernel del otro lado complet�
 
 Cerró el estudio:
 
-@@mirar: cerró el estudio@@
+```text
+State      Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN     0      128        127.0.0.1:20008      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+CLOSE-WAIT 1      0          127.0.0.1:20008    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=4))
+FIN-WAIT-2 0      0          127.0.0.1:PUERTO    127.0.0.1:20008
+```
 
 El estudio espera el FIN de la fonoteca. La fonoteca espera a su programa. El renglón del estudio ya no tiene programa: lo cerró, y el que se ocupa es el kernel.
 
@@ -106,57 +135,106 @@ El estudio espera el FIN de la fonoteca. La fonoteca espera a su programa. El re
 
 `recv` devolvió cero bytes: el estudio no va a mandar más.
 
-@@fonoteca 3@@
+```text
+b''
+```
 
-@@mirar: cerraron los dos, primero el estudio@@
+```text
+State     Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN    0      128        127.0.0.1:20008      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+TIME-WAIT 0      0          127.0.0.1:PUERTO    127.0.0.1:20008
+```
 
 Queda un `TIME-WAIT`, y es **del estudio**: el puerto local es el que le dio el sistema. El de la fonoteca desapareció. El reloj arranca en unos 60 segundos:
 
-@@reloj@@
+```text
+State     Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN    0      128        127.0.0.1:20008      0.0.0.0:*
+TIME-WAIT 0      0          127.0.0.1:PUERTO    127.0.0.1:20008 timer:(timewait,SEGUNDOSsec,0)
+```
 
 **El primer reinicio anda.** `fonoteca 4` no muestra ningún error: el `TIME-WAIT` tiene el puerto del estudio, no el 20008.
 
 Con la segunda conexión, la fonoteca lee el pedido, contesta y cierra. En el estudio, el primer `recv` trae la respuesta y el segundo, el cierre:
 
-@@fonoteca 5@@
+```text
+b'disco 7'
+```
 
-@@estudio 4@@
+```text
+b'prestado'
+b''
+```
 
-@@mirar: cerraron los dos, primero la fonoteca@@
+```text
+State     Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN    0      128        127.0.0.1:20008      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+TIME-WAIT 0      0          127.0.0.1:PUERTO    127.0.0.1:20008
+TIME-WAIT 0      0          127.0.0.1:20008    127.0.0.1:PUERTO
+```
 
-Ahora el `TIME-WAIT` tiene el **20008** como puerto local. Por eso el mismo `fonoteca 4` falla en el `bind`:
+Hay dos `TIME-WAIT`: el de la primera conexión, que todavía espera, y el nuevo, que tiene el **20008** como puerto local. Por eso el mismo `fonoteca 4` falla en el `bind`:
 
-@@fonoteca 4, otra vez@@
+```text
+OSError: [Errno 98] Address already in use
+```
 
 Lo que cambió no es el programa ni el tiempo que esperaste: es **quién cerró primero**.
 
 **Agregar `SO_REUSEADDR` ahí no alcanza.** `fonoteca 6` da el mismo error, porque el `TIME-WAIT` lo dejó un socket que no la había pedido:
 
-@@fonoteca 6, enseguida@@
+```text
+OSError: [Errno 98] Address already in use
+```
 
 Cuando ese `TIME-WAIT` se va, `fonoteca 6` anda. Con el servidor que ya tiene la opción se repite la prueba, y la fonoteca vuelve a quedar en `TIME-WAIT`:
 
-@@mirar: otra vez primero la fonoteca, con la opción@@
+```text
+State     Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN    0      128        127.0.0.1:20008      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+TIME-WAIT 0      0          127.0.0.1:20008    127.0.0.1:PUERTO
+```
 
 Ahora `fonoteca 6` no muestra ningún error, con el `TIME-WAIT` todavía ahí. Cerró primero la misma, en el mismo puerto: lo único distinto es que **el socket de antes también había pedido la opción**. Por eso conviene que un servidor la pida siempre, y no recién cuando falla.
 
-**Los segundos.** En esta prueba, `fonoteca 6` empezó a andar a los @@SEG@@ segundos del cierre. Linux usa 60, un valor fijo de su código. El RFC pide el doble del tiempo que un segmento puede sobrevivir en la red, y lo toma como dos minutos: serían cuatro. El libro habla de 120 segundos. Ninguno está «mal»: son elecciones distintas de cuánto esperar, y la que cuenta para tu máquina es la que viste.
+**Los segundos.** En esta prueba, `fonoteca 6` empezó a andar a los 63 segundos del cierre, probando cada poco más de un segundo. Linux usa 60, un valor fijo de su código. El RFC pide el doble del tiempo que un segmento puede sobrevivir en la red, y lo toma como dos minutos: serían cuatro. El libro habla de 120 segundos. Ninguno está «mal»: son elecciones distintas de cuánto esperar, y la que cuenta para tu máquina es la que viste.
 
 ## 5. Un `CLOSE-WAIT` que no se va
 
-@@mirar: servidor_1, tres clientes@@
+```text
+State      Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN     0      128        127.0.0.1:20010      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+CLOSE-WAIT 1      0          127.0.0.1:20010    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=5))
+CLOSE-WAIT 1      0          127.0.0.1:20010    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=6))
+FIN-WAIT-2 0      0          127.0.0.1:PUERTO    127.0.0.1:20010
+FIN-WAIT-2 0      0          127.0.0.1:PUERTO    127.0.0.1:20010
+FIN-WAIT-2 0      0          127.0.0.1:PUERTO    127.0.0.1:20010
+CLOSE-WAIT 1      0          127.0.0.1:20010    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=4))
+```
 
 Tres pares. Los clientes cerraron: sus extremos están en `FIN-WAIT-2`. Los del servidor, en `CLOSE-WAIT`, con el PID de `servidor_1.py`; el 1 de `Recv-Q` es otra vez el FIN. Es él quien tiene que cerrar.
 
 Después de un minuto:
 
-@@mirar: servidor_1, después de un minuto@@
+```text
+State      Recv-Q Send-Q Local Address:Port  Peer Address:Port Process
+LISTEN     0      128        127.0.0.1:20010      0.0.0.0:*     users:(("python3",pid=PID,fd=3))
+CLOSE-WAIT 1      0          127.0.0.1:20010    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=5))
+CLOSE-WAIT 1      0          127.0.0.1:20010    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=6))
+CLOSE-WAIT 1      0          127.0.0.1:20010    127.0.0.1:PUERTO users:(("python3",pid=PID,fd=4))
+```
 
 Los `FIN-WAIT-2` se fueron: Linux no espera para siempre un FIN en una conexión que ya no es de ningún programa. Los `CLOSE-WAIT` siguen. Después de un año habría uno por cada cliente, salvo que antes el proceso llegue a su máximo de descriptores, y ahí deja de atender. La causa está en la lista `conexiones`: el programa guarda cada una y no la cierra nunca.
 
 El servidor escribió esto, y nada delata la falla:
 
-@@servidor_1.py@@
+```text
+escucho en el puerto 20010
+pedido: disco 312
+pedido: disco 312
+pedido: disco 312
+cierro
+```
 
 Al cerrar el programa, el kernel cierra sus sockets y los `CLOSE-WAIT` desaparecen. **Reiniciar cada noche** borra las conexiones acumuladas. No arregla la falla: a la mañana vuelven a juntarse, y un día con más clientes puede llegar al máximo antes de la noche.
 
@@ -197,7 +275,17 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as escucha:
 
 Con los mismos tres clientes, `mirar 20010` muestra el `LISTEN` y ningún `CLOSE-WAIT`. También hay conexiones en `TIME-WAIT`, del lado de quien cerró primero. Con este arreglo hay una carrera: el servidor cierra apenas contesta y el cliente, apenas lee. Pueden quedar de un lado, del otro o repartidas, y todas son correctas. El verificador dice:
 
-@@check.sh servidor@@
+```text
+bien  pedido 1: contesta «disponible»
+bien  pedido 1: cierra su lado después de que el cliente cerró
+bien  pedido 2: contesta «disponible»
+bien  pedido 2: cierra su lado después de que el cliente cerró
+bien  pedido 3: contesta «disponible»
+bien  pedido 3: cierra su lado después de que el cliente cerró
+bien  un cliente que se conecta y no pide nada: también cierra, cuando se cansa de esperar
+bien  después de esos dos, sigue atendiendo
+Todo bien. Esto no comprueba tu explicación.
+```
 
 **Dos arreglos que no alcanzan:**
 

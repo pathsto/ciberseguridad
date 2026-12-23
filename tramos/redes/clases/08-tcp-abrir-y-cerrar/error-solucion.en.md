@@ -1,5 +1,5 @@
 ---
-original: 3d978a876bf8
+original: 471f6754cd53
 ---
 # Solution: the guide for the next shift on call
 
@@ -9,7 +9,7 @@ The wrong ones are **2**, **6** and **7**.
 
 **2. A timeout doesn’t say that the SYN got lost.** It says that nothing came back. **Evidence:** in `sin-vuelta.txt`, the SYN reaches the library and the studio sees silence. **Minimal test:** repeat the attempt with a capture on the library’s interface; if the studio’s SYN shows up, the way there works. Without a lab, `python3 tcp.py conectar redes/sin-vuelta.txt estudio fonoteca 20008`: expect `llega` (“arrives”) for the SYN and silence at the studio. **What it took to notice:** asking what else would give the same silence.
 
-**6. In `CLOSE-WAIT` it’s the library that still has to close, not the studio.** That state shows up precisely because the studio’s FIN arrived. **Evidence:** in part 5, the three clients closed, and the `CLOSE-WAIT` rows had the server program’s name next to them. **Minimal test:** `servidor_1.py`, one client that closes properly and `mirar`: expect a `CLOSE-WAIT` on the 20008 side. With `servidor_2.py` and the same client, none. **What it took:** reading the state from the host that shows it. It says what *that* kernel is waiting for.
+**6. In `CLOSE-WAIT` it’s the library that still has to close, not the studio.** That state shows up precisely because the studio’s FIN arrived. **Evidence:** in part 5, the three clients closed, and the `CLOSE-WAIT` rows had the server’s PID next to them. **Minimal test:** `servidor_1.py`, one client that closes properly and `mirar`: expect a `CLOSE-WAIT` on the side with the server’s port. With `servidor_2.py` and the same client, none. **What it took:** reading the state from the host that shows it. It says what *that* kernel is waiting for.
 
 **7. `CLOSE-WAIT` has no time limit.** `TIME-WAIT` waits for time to pass; `CLOSE-WAIT`, for a program. **Evidence:** the output in part 5 after a minute: the studio’s `FIN-WAIT-2` were gone and the three `CLOSE-WAIT` were still there. **Minimal test:** wait more than a minute with `servidor_1.py` open and look again. **What it took:** asking what has to happen to leave each state.
 

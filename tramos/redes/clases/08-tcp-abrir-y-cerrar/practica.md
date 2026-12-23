@@ -179,7 +179,7 @@ mirar
    escucha.settimeout(60)
    ```
 
-   Tampoco anda. En Linux, la opción la tienen que haber pedido el socket que dejó el `TIME-WAIT` y el que llega. Repetí `mirar` hasta que ese `TIME-WAIT` se vaya, menos de un minuto, y escribí `fonoteca 6` de nuevo: esta vez no hay error.
+   Tampoco anda. En Linux, la opción la tienen que haber pedido el socket que dejó el `TIME-WAIT` y el que llega. Repetí `mirar` hasta que ese `TIME-WAIT` se vaya, alrededor de un minuto, y escribí `fonoteca 6` de nuevo: esta vez no hay error.
 6. **La misma prueba, con la opción desde el principio.** Repetí `estudio 3`, `fonoteca 5` y `estudio 4`, y corré `mirar`: el `TIME-WAIT` es otra vez de la fonoteca. Predecí, y repetí `fonoteca 6` enseguida. ¿Qué fue lo único que cambió entre esta prueba y la del paso 5?
 
 7. Compará los segundos que viste con los 120 del libro. ¿Alguno está mal?

@@ -1,5 +1,5 @@
 ---
-original: 07b20d52c0bb
+original: 60d2f77b8d67
 ---
 # Opening, closing and being left waiting
 
@@ -184,7 +184,7 @@ mirar
    escucha.settimeout(60)
    ```
 
-   That doesn’t work either. On Linux, both the socket that left the `TIME-WAIT` and the new one have to have asked for the option. Repeat `mirar` until that `TIME-WAIT` goes away, less than a minute, and type `fonoteca 6` again: this time there’s no error.
+   That doesn’t work either. On Linux, both the socket that left the `TIME-WAIT` and the new one have to have asked for the option. Repeat `mirar` until that `TIME-WAIT` goes away, about a minute, and type `fonoteca 6` again: this time there’s no error.
 6. **The same test, with the option from the start.** Repeat `estudio 3`, `fonoteca 5` and `estudio 4`, and run `mirar`: the `TIME-WAIT` is the library’s again. Predict, and repeat `fonoteca 6` straight away. What was the only thing that changed between this test and the one in step 5?
 
 7. Compare the seconds you saw with the book’s 120. Is either of them wrong?
