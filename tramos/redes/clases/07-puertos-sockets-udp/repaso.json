@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una máquina virtual, `ss -Hltn` muestra una sola línea, con `127.0.0.1:8080`. Desde otra computadora de la misma red, un pedido al puerto 8080 de la máquina virtual falla. ¿Qué lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor acepta solo pedidos hechos desde la propia máquina: escucha en `127.0.0.1`",
+        "El servidor está parado: si anduviera, contestaría a cualquiera que llegue al puerto",
+        "El puerto 8080 es demasiado alto: solo los menores de 1024 se ven desde otra máquina"
+      ],
+      "correcta": 0,
+      "explicacion": "Escucha en `127.0.0.1`, que solo se alcanza desde la misma máquina. Es lo que viste en la clase 13 de Arquitectura con el sitio de la ferretería. La segunda opción contradice la salida: `ss` muestra que algo está escuchando. La tercera inventa una regla: el número no decide desde dónde se llega. Había que mirar la dirección que acompaña al puerto. Hoy los dos programas usan `127.0.0.1` por lo mismo: nada sale de tu máquina."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `avisar.py` atrapa todas sus excepciones, escribe «no se pudo avisar» y termina normalmente. Un script de Bash hace `if python3 avisar.py; then echo \"aviso enviado\"; fi`. El aviso falla. ¿Qué se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo «no se pudo avisar»: Bash lee el texto que escribió el programa y toma la rama del error",
+        "«no se pudo avisar» y «aviso enviado»: el programa falló en lo suyo, pero salió con código 0",
+        "Nada: una excepción atrapada corta los dos programas antes de que lleguen a escribir algo"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos frases. `if` mira el código de salida, no el texto, y un programa de Python que llega al final sale con 0. Para que Bash se entere, el programa tiene que salir con otro código, por ejemplo con `sys.exit(1)`. La primera opción supone que Bash interpreta el mensaje. La tercera confunde atrapar una excepción con dejarla escapar. Hoy tu cliente tiene que distinguir «recibí respuesta» de «no sé qué pasó», y lo va a decir con ese código."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa abre un archivo, escribe la mitad de los datos y el proceso se corta. Se lo arranca de nuevo. ¿Qué queda de las variables que tenía en memoria?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las que ya había usado: el kernel se las devuelve al proceso nuevo si es el mismo programa",
+        "Todas: el programa es el mismo archivo, y sus variables se guardan junto con él en el disco",
+        "Ninguna: es otro proceso, con su propia memoria; solo queda lo que se escribió afuera"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguna. Un programa es un archivo; un proceso es una ejecución, con memoria propia, y al terminar esa memoria se pierde. Queda lo que haya llegado a un archivo. Las otras dos opciones confunden el programa con el proceso: arrancar otra vez el mismo archivo no recupera nada. Hoy vas a escribir un servidor que recuerda pedidos en una variable, y conviene saber de entrada cuándo los olvida."
+    }
+  ]
+}

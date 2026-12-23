@@ -1,0 +1,32 @@
+{
+  "original": "6caac0ee5e59",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. From a computer you send a test to a printer in another network, which should answer it. Between the two networks there are two devices that pass the messages along. No reply arrives, and no error notice either. What can you state?",
+      "opciones": [
+        "That the test didn’t reach the printer: if it had arrived, the reply would have come back by the same path",
+        "That the printer is off or disconnected: a problem on the path would have given an error notice",
+        "That you didn’t receive a reply: the test may have been lost, the reply may have been lost, or there was none"
+      ],
+      "explicacion": "Only that you didn’t receive it. The reply is a new message, and each machine on the path decides which way to send it according to where it’s going. That one of them knows how to reach the printer doesn’t guarantee that it knows how to reach your computer. If you chose the first, it’s the most common mistake: picturing the reply retracing the path. The second trusts that every fault gives notice. That doesn’t always happen, and if what gets lost is the reply, the notice goes to the printer, which was the one that sent it. To tell the cases apart you have to look on the printer’s side."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. The till runs `ping` to the plotter and gets nothing. A capture at the plotter’s interface shows that the requests come in and that no reply goes out. What is the next step?",
+      "opciones": [
+        "Look on the plotter at which row it would use for `192.168.10.20`, and whether it answers a neighbor’s `ping`",
+        "Add a row on `r1` towards the workshop network, because the requests are getting lost on the way there",
+        "Look on `r2` for a row towards the counter, because the reply is getting lost there"
+      ],
+      "explicacion": "Look at the plotter. The requests come in, so the way there works up to that point and the second option fixes something that isn’t broken. The reply doesn’t go out, so it hasn’t reached `r2` yet: the third looks at a machine that wasn’t involved. That leaves the plotter, with two possible causes: its table is no use for reaching `192.168.10.20`, or it doesn’t answer those requests for another reason. The `ping` from a neighbor in its network tells them apart, because the connected row is enough to reply to it."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the case at the end: from `r2`, with address `192.168.20.1` in the workshop network, the `ping` to the plotter works. From the till, `192.168.10.20`, it doesn’t. What does the `ping` from `r2` prove?",
+      "opciones": [
+        "That the plotter is set up correctly, so the fault has to be between the till and `r2`",
+        "That the plotter replies to its own network; it doesn’t prove it has a row for `192.168.10.20`",
+        "That the way back to the till works, because `r2` is the first hop of any reply"
+      ],
+      "explicacion": "It proves that the plotter is on and replies to an address in its own network. It replies to `192.168.20.1` with the connected row, `192.168.20.0/24`. To reply to the till it needs another row, almost always the default route, and that `ping` didn’t use it. The first option is the one in the story, and it takes the only machine left to check out of the picture. The third takes for granted what has to be proven: `r2` is the first hop only if the plotter’s table says so. The missing test is a capture on the plotter while the till runs `ping`."
+    }
+  }
+}

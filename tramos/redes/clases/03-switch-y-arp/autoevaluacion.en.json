@@ -1,0 +1,55 @@
+{
+  "original": "5397f36c9426",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a plant nursery, someone empties the switch’s address table from its control panel, without turning it off or cutting any link. `mostrador` had `riego` in its neighbor table, and still does. It sends it a packet right away. Which ports does that frame reach?",
+      "opciones": [
+        "Only the one for `riego`: `mostrador` already knows its Ethernet address and writes it in the frame",
+        "None: the switch lost its table and waits for `riego` to introduce itself again",
+        "All except the one for `mostrador`: the switch doesn’t know which port that address is on"
+      ],
+      "explicacion": "All except the one for `mostrador`. The frame has the address of `riego` written correctly, but the switch has just lost the table that joins that address with a port. The first option takes information from one table as if it were in the other: `mostrador` knows **who** `riego` is, not which port it’s on. The second imagines that the switch holds back what it doesn’t know. There is no ARP question: the neighbor table on `mostrador` is unchanged."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a radio station the mixing desk’s network card was replaced, and the desk keeps its IP address. `estudio`, which uses it every day, can’t reach it. `archivo`, which had never sent it anything, reaches it fine. The systems at that station keep each neighbor for an hour, without confirming it before then. What explains both things?",
+      "opciones": [
+        "The switch still has the old card’s entry, and with it wrongly sends whatever goes to the desk",
+        "`estudio` keeps building its frames with the Ethernet address of the old card, which is no longer there",
+        "The desk ended up in another network when its card was changed, and `archivo` gets there because it goes through the router"
+      ],
+      "explicacion": "`estudio` has the old pair in its neighbor table. Its frames are addressed to a card that no longer exists, and no one takes them. `archivo` had nothing stored: it asked, and the new card replied. The first option doesn’t fit with `archivo`: to reach the new card, the old one’s entry doesn’t get in the way, because they are two different addresses. The third doesn’t fit with the desk keeping its IP address. It gets fixed by deleting that entry on `estudio`, or when the hour is up."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a library, a program watches which Ethernet address each IP address uses. In the morning it gives a notice: the router’s IP address now has a different Ethernet address. No one said there had been changes. What should be done first?",
+      "opciones": [
+        "Compare the address in the notice with the real router’s, looked up on the device itself",
+        "Dismiss the notice if the internet still works: with a wrong address there would be no way out",
+        "Assume it’s an attack and turn off the switch: the router doesn’t change its address on its own"
+      ],
+      "explicacion": "Compare it with the real router. The notice says that the pair changed, not why: a replaced router and a false reply look the same. If the two addresses match, there was a change no one wrote down. If they don’t, another machine is replying for the router, and then you do have to find which port it’s on. The second option reassures for no reason: whoever is posing as the router can forward the traffic, and everything keeps working. The third cuts off the service before looking at a piece of information that is close at hand."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In an office switch’s table there is one Ethernet address on each port, except on 8, which has five. Someone says the table is wrong. What is most likely?",
+      "opciones": [
+        "That a machine on port 8 has five IP addresses, and the switch writes one line for each",
+        "That those five entries have expired, and the switch keeps them until it restarts",
+        "That there is another switch on port 8, with five machines that sent some frame"
+      ],
+      "explicacion": "Another switch. The main one writes down the source of each frame and the port it came in on: if five machines talk through the same cable, all five end up on that port. The first option mixes up the tables: the switch doesn’t look at IP addresses. The second contradicts what a time limit is for: expired entries are deleted. One line per port is common when there is a single machine on each one; it isn’t a rule."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. From `pc`, `curl http://192.168.5.9:8080/` fails at once: connection refused. On `pc`, `ip neigh` shows `192.168.5.9` as `REACHABLE`. On that server, `ss -ltn` shows that the program is listening on `127.0.0.1:8080`. Where is the fault?",
+      "opciones": [
+        "In the local network: the switch doesn’t know the server, and so the request is refused",
+        "On the server: the program accepts only what is addressed to `127.0.0.1`",
+        "In the neighbor table on `pc`: the entry has to be deleted so that it asks again"
+      ],
+      "explicacion": "On the server. `REACHABLE` says that `pc` confirmed that neighbor recently, and an immediate refusal means that someone replied. The local network did its part. What’s missing is on the program’s side: as in class 13 of Architecture, if it listens on `127.0.0.1` it accepts only connections from the same machine. The first option is wrong twice over: a switch doesn’t refuse requests, and if it doesn’t know a destination it sends the frame anyway. The third fixes an entry that is fine."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a museum, a four-port switch joins `boleteria` (port 1, `10.7.0.10/24`), `pantalla` (port 2, `10.7.0.11/24`), `camara` (port 3, `10.7.0.12/24`) and `router` (port 4, `10.7.0.1/24`). `boleteria` has `router` as its default gateway. All the tables are empty. `boleteria` sends a packet to `203.0.113.9`. One second later someone empties the switch table, without turning it off or cutting any link, and `boleteria` immediately sends another packet to the same destination. Leaving out whatever `203.0.113.9` replies, write down all the frames in order: who sends it, which Ethernet address it goes to, what it carries and which ports it goes out on. Which ones does someone capturing on `camara` see? What observation would change your mind?",
+      "respuesta_modelo": "There are four frames. 1: `boleteria`, to broadcast, ARP question about `10.7.0.1`; goes out on 2, 3 and 4. 2: `router`, to `boleteria`, the ARP reply; goes out on 1. 3: `boleteria`, to `router`, the first packet, with destination IP address `203.0.113.9`; goes out on 4. The switch table is emptied. 4: `boleteria`, to `router`, the second packet, with the same destination IP address; goes out on 2, 3 and 4, because the switch no longer knows where `router` is. There is no other ARP question: the neighbor table on `boleteria` is unchanged. On `camara` you see 1 and 4. What would change my mind is seeing on `camara` a second ARP question before the second packet: it would mean that `boleteria` had lost its entry too.",
+      "explicacion": "There are three places where it’s easy to go wrong. One: asking about `203.0.113.9`. It’s in another network, so the question is about the router, and that IP address appears only inside the packet. Two: repeating the ARP question after the switch is emptied. Its table was emptied, not the one on `boleteria`: they are two different tables. A restart would be another case: it cuts the links, and Linux, by default, deletes its neighbors when that happens. Three: saying that the fourth frame is a broadcast because it goes out on every port. It’s addressed to the router; what happens is that the switch doesn’t know where it is. That’s why `camara` receives it and doesn’t use it."
+    }
+  }
+}

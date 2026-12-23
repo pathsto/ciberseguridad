@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una biblioteca hay dos equipos, `mostrador` y `deposito`. No te dan las direcciones. Sabés que `mostrador` tiene prefijo /22 y que, según su cuenta, `deposito` **no** está en su red. `deposito` tiene prefijo /25. ¿Qué concluye `deposito` sobre `mostrador`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se puede saber: cada equipo decide con su prefijo, así que hacen falta las dos direcciones",
+        "Que tampoco está en su red: si difieren en los primeros 22 bits, difieren también en los primeros 25",
+        "Que sí está en su red: con un prefijo más largo compara más bits y encuentra más coincidencias"
+      ],
+      "correcta": 1,
+      "explicacion": "Que tampoco está. Si la cuenta de `mostrador` dio que no, hay una diferencia en los primeros 22 bits. `deposito` compara esos mismos 22 y tres más: la diferencia sigue ahí. La primera opción aplica bien una regla cierta, pero deja afuera lo que el caso ya dice. En el otro sentido sí haría falta: si `mostrador` dijera que sí, `deposito` podría decir cualquiera de las dos cosas, según los tres bits de más. La tercera lo da vuelta: comparar más bits es exigir más, no menos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. La red de una fábrica de pastas es `10.9.6.0/23`. Hay que darle una dirección a una balanza y todas las de esta lista están libres. ¿Cuál **no** se le puede dar?",
+      "tipo": "opcion",
+      "opciones": [
+        "`10.9.6.255`",
+        "`10.9.7.0`",
+        "`10.9.7.255`"
+      ],
+      "correcta": 2,
+      "explicacion": "`10.9.7.255`. Con /23 la red tiene 512 direcciones: va de `10.9.6.0` a `10.9.7.255`. La primera es la dirección de red y la última, la de broadcast. `10.9.6.255` y `10.9.7.0` parecen especiales porque terminan en 255 y en 0, pero están en el medio: en binario, la parte del equipo no es toda de unos ni toda de ceros. El error más probable es reconocerlas por cómo terminan, que solo sirve con /24. Aunque se puedan usar, conviene anotarlo en el plano: a otra persona le van a parecer un error."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una radio comunitaria, `archivo` tiene `192.168.5.40/24` y `estudio`, `192.168.5.71/24`. En `archivo` hay un servidor web y `ss` lo muestra escuchando en `127.0.0.1:8080`. Desde `estudio`, `curl http://192.168.5.40:8080/` falla. Alguien propone cambiar los dos prefijos a /25. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los prefijos están bien: el servidor solo acepta conexiones hechas desde la propia `archivo`",
+        "Que conviene: con /25 la red es más chica, y dos equipos cercanos se encuentran más rápido",
+        "Que hay que cambiar solo el de `estudio`, que es el equipo desde el que falla el pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "Los prefijos están bien: con /24, los dos se ven en `192.168.5.0/24`. Lo que explica la falla es la salida de `ss`. Como en la clase 13 de Arquitectura, `127.0.0.1:8080` acepta solo conexiones hechas desde la misma máquina. La segunda opción es un cambio que no arregla nada: con /25 los dos seguirían en la misma red, de `.0` a `.127`, y el servidor seguiría igual. La tercera agrega un problema posible, dos equipos con prefijos distintos, sin tocar el que hay. El tema de la clase no es siempre la causa: antes de cambiar un prefijo, hacé la cuenta de los dos lados."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un hostel tiene el bloque `192.168.90.0/24` repartido así: `huespedes` en `.0/26`, `personal` en `.64/26` y `camaras` en `.128/27`. El resto está libre. `huespedes` pasa a necesitar 100 direcciones, contando el router. ¿Qué cambio lo resuelve moviendo la menor cantidad de redes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasar `huespedes` a `.0/25`. Las otras dos quedan donde están",
+        "Pasar `huespedes` a `.0/25` y `personal` a `.192/26`. `camaras` queda donde está",
+        "Pasar `huespedes` a `.160/25`, que es donde empieza el lugar libre. Las otras dos quedan donde están"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Para 100 direcciones hace falta /25, y las /25 empiezan en `.0` o en `.128`. En `.0/25` se pisa con `personal`, que está en `.64`: hay que moverla, y `.192/26` está libre y alineada. `camaras`, de `.128` a `.159`, no molesta. La primera opción es la más tentadora porque la red parece crecer en su lugar, pero se pisa con `personal`. La tercera encuentra lugar libre y se olvida de la alineación: 160 no es múltiplo de 128, y además desde ahí no entran 128 direcciones en el bloque."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un estudio de arquitectura, el plano dice que todos los equipos están en `172.18.4.0/22`. `archivo` tiene `172.18.4.20/22`. `escaner` tiene `172.18.6.77/24` y ningún router configurado. Desde `archivo`, un pedido al escáner nunca recibe respuesta. En el registro del escáner figura el pedido, con la dirección de `archivo`, y alguien concluye: «Los prefijos no tienen nada que ver: si llega, están en la misma red». Contestá: qué concluye cada equipo sobre el otro, dónde se corta, qué cambio más chico lo corrige y cómo lo comprobarías. Decí también qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "`archivo`, con /22, ve una red que va de `172.18.4.0` a `172.18.7.255`: el escáner está adentro y le entrega directo. `escaner`, con /24, ve de `172.18.6.0` a `172.18.6.255`: `archivo` está afuera. Tendría que darle la respuesta a un router y no tiene ninguno. Se corta la vuelta. El registro prueba que el pedido llegó, y nada más: no dice qué concluye el escáner sobre `archivo`. El cambio más chico es pasar el prefijo del escáner a /22, que es lo que dice el plano, sin tocar su dirección. Para comprobarlo leería dirección y prefijo en los dos equipos y repetiría el mismo pedido. Me haría cambiar de idea que, con /22 en los dos, el pedido siguiera sin respuesta: entonces hay otra falla, además de esa. También que el prefijo leído en el propio escáner no fuera /24, sino que alguien lo hubiera copiado mal.",
+      "explicacion": "Hay que hacer dos cuentas, no una. Ida: 4 y 6 están entre 4 y 7, así que con /22 es directo. Vuelta: con /24 el tercer número tiene que ser igual, y 6 no es 4. El error más común es el de la frase del caso: usar que el pedido llega como prueba de que los dos equipos están de acuerdo. Otro es cambiar `archivo` a /24 para que «sean iguales»: contradice el plano, y ahí ninguno vería al otro en su red. Ponerle un router al escáner podría hacer que ande, pero dejaría el prefijo mal y el problema escondido."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un vivero cambia sus direcciones. Un programa como el de la práctica lee el plano nuevo y contesta que cumple las cuatro condiciones. La persona a cargo anota: «Red comprobada: todos los equipos de cada sector se ven entre sí». ¿Qué está probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo que anotó: si las redes alcanzan, están alineadas y no se pisan, los equipos de cada una tienen que verse",
+        "Nada: un programa puede tener errores, así que un plano solo se puede comprobar con la red armada",
+        "Que el plano es válido. Falta leer qué dirección y qué prefijo le quedaron configurados a cada equipo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el plano es válido, y es algo útil: evita armar una red imposible. Pero el programa leyó un archivo, no los equipos. Alguno puede haber quedado con el prefijo viejo, y ese decide con lo que tiene, no con lo que dice el plano. La primera opción pasa del plano a la red sin mirar en el medio. La segunda se va al otro extremo: es cierto que un programa puede fallar, pero estas cuentas se pueden rehacer a mano sin tener la red. Son dos comprobaciones: el plano contra las condiciones, y cada equipo contra el plano."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "¿Cuál es la forma fija de `2001:0DB8:0000:0000:0300:0000:0000:0004`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`2001:db8:0:0:300::4`",
+        "`2001:db8::3:0:0:4`",
+        "`2001:db8::300:0:0:4`"
+      ],
+      "correcta": 2,
+      "explicacion": "`2001:db8::300:0:0:4`. Hay dos series de dos grupos en cero: empatan, y se reemplaza la primera. La primera opción reemplazó la segunda serie. Es la misma dirección y un programa la acepta, pero no es la forma fija. La segunda opción es peor: convirtió `0300` en `3`, y esa ya es otra dirección. Los ceros que se sacan son los de adelante de cada grupo; los de atrás son parte del número."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "¿Cuántos grupos en cero esconde el `::` de `2001:db8:5::9:1`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tres: se ven cinco grupos y la dirección completa tiene ocho",
+        "Dos: es lo mínimo que se reemplaza, y acá no hay otro dato",
+        "Cuatro: hay que completar la mitad de la red, que va hasta el cuarto grupo"
+      ],
+      "correcta": 0,
+      "explicacion": "Tres: `2001:0db8:0005:0000:0000:0000:0009:0001`. Se cuentan los grupos que se ven, `2001`, `db8`, `5`, `9` y `1`, y se restan de ocho. La segunda opción recuerda bien que un cero solo no se reemplaza, pero el dato sí está: la cantidad de grupos es siempre ocho. La tercera mezcla dos cosas: dónde termina el prefijo no cambia cuántos ceros faltan."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un club tiene una lista de direcciones a las que les cierra el acceso. Un programa compara el **texto** de cada pedido con el de la lista. En la lista dice `2001:DB8:7:0:0:0:0:9`. Llega un pedido que el servidor anota como `2001:db8:7::9`. ¿Qué pasa y qué corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se frena: es la misma dirección, y no hay nada que corregir",
+        "Pasa: los textos son distintos; hay que comparar direcciones, no textos",
+        "Pasa: los textos son distintos; hay que agregar a la lista la forma en que llegó"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasa, porque para ese programa son dos textos distintos. La corrección es leer los dos lados como direcciones, o llevarlos a la forma fija, y recién ahí comparar. La primera opción tiene razón en que es la misma dirección y se olvida de que el programa no lo sabe. La tercera tapa este caso y deja abiertos los demás: la dirección tiene muchas otras formas válidas, y mañana puede llegar escrita de otra."
+    }
+  ]
+}

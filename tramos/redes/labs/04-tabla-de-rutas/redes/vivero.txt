@@ -1,0 +1,23 @@
+# Caso ficticio: el vivero, parte 5.
+equipo mostrador
+  interfaz 172.20.1.15/24
+  ruta 0.0.0.0/0 via 172.20.1.1
+
+router r1
+  interfaz 172.20.1.1/24
+  interfaz 10.30.0.1/30
+  ruta 172.20.2.0/24 via 10.30.0.2
+  ruta 172.20.2.128/25 via 172.20.1.9
+
+router r2
+  interfaz 10.30.0.2/30
+  interfaz 172.20.2.1/24
+  ruta 0.0.0.0/0 via 10.30.0.1
+
+equipo riego
+  interfaz 172.20.2.40/24
+  ruta 0.0.0.0/0 via 172.20.2.1
+
+equipo camara
+  interfaz 172.20.2.200/24
+  ruta 0.0.0.0/0 via 172.20.2.9

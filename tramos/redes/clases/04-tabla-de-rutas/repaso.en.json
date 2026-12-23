@@ -1,0 +1,32 @@
+{
+  "original": "84f79d43021f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a virtual machine with Linux, someone creates a new network namespace and runs `curl http://127.0.0.1:8080/` inside it. On the machine, outside the namespace, there is a server that answers on `127.0.0.1:8080`. What happens to that request?",
+      "opciones": [
+        "The server answers: `127.0.0.1` always names the whole machine, and there is a single kernel for everyone",
+        "It doesn’t reach the server: the namespace has its own network, and its `127.0.0.1` isn’t the one outside",
+        "The server answers if it’s run with `sudo`: a namespace limits permissions, and root has them all"
+      ],
+      "explicacion": "It doesn’t reach it. As in class 10 of Architecture, a network namespace is a separate copy of the network: it has its own interfaces, ports and routes. Its `127.0.0.1` is a different one, and there is no server there. The first option starts from something true, the shared kernel, but the network is exactly what the namespace separates. The third confuses permissions with view: root inside the namespace sees the same empty network. Today that’s used to simulate several machines on a single one: each with its own routing table."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A script creates a folder with `mkdir datos` and copies a file into it. It has `set -e`, which stops it at the first command that fails. The first time it worked. The second time it ends at once, without copying anything. Which change makes it possible to run it as many times as needed and still have it report if the copy fails?",
+      "opciones": [
+        "Remove the `set -e`, so that the script carries on when some command fails",
+        "Put `|| true` at the end of each line, so that no command stops the script",
+        "Use `mkdir -p datos`, which leaves the folder created and doesn’t fail if it already existed"
+      ],
+      "explicacion": "`mkdir -p datos`. The second time the folder was already there, `mkdir` exited with an error and `set -e` stopped the script. With `-p`, the result is the same whether or not there is a folder. The other two also avoid the stop, but they hide all errors, including the copy’s, which the question asks not to lose. What you had to look at is which of the commands can’t be repeated. Today’s lab achieves the same in another way: before setting up the network, it deletes the one left over from last time."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A web server listens on `127.0.0.1:8080` and answers fine when asked from the same machine. From another computer on the same network, the request to the machine’s address, port 8080, is refused at once. There is no filter. What explains the refusal?",
+      "opciones": [
+        "The program accepts only connections addressed to `127.0.0.1`, and the request came to another address",
+        "The other computer doesn’t know how to reach the machine, so the request got lost on the way",
+        "Port 8080 is reserved for local use, and from outside you have to ask through port 80"
+      ],
+      "explicacion": "The program listens only on `127.0.0.1`. As in class 13 of Architecture, a port goes together with an address: to accept requests from other computers it would have to listen on the network address or on all of them. The second option doesn’t fit the fact given in the question: if the request had been lost, there wouldn’t be an immediate refusal, there would be a wait. The third makes up a rule: 8080 is a number like any other. Today you’re going to separate exactly that: when the packet didn’t arrive, and when it did and the answer is something else."
+    }
+  }
+}

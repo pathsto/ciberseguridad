@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una oficina, una computadora y una impresora están enchufadas al mismo aparato de red. Según la configuración de la computadora, la impresora está en su misma red. ¿Puede ser que, según la configuración de la impresora, la computadora esté en otra?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: estar en la misma red es un hecho del cableado, así que vale lo mismo mirado desde cualquiera de las dos",
+        "Sí: cada una lo decide con su propia configuración, y nada les avisa que no coinciden",
+        "Sí, pero dura poco: con el primer mensaje comparan sus configuraciones y una de las dos se corrige"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí, y puede quedar así por años. Cada equipo compara las dos direcciones con **su** prefijo. Un paquete lleva las direcciones, pero no el prefijo, así que ninguno se entera de lo que concluyó el otro. Si elegiste la primera antes de leer, es lo más razonable: en la vida diaria, «estar en el mismo lugar que» vale en los dos sentidos. Acá no es un hecho del cable sino una cuenta que hace cada uno. La tercera inventa una comprobación que IP no hace: por eso hay que mirar la configuración de los dos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una panadería, la computadora del taller tiene `10.20.4.10/22` y el control del horno, `10.20.6.10/23`. Los dos tienen configurado un router. ¿A quién le entrega cada uno un paquete para el otro?",
+      "tipo": "opcion",
+      "opciones": [
+        "El taller, directo al horno; el horno, a su router",
+        "El taller, a su router; el horno, directo al taller",
+        "Los dos, a su router: el tercer número es distinto"
+      ],
+      "correcta": 0,
+      "explicacion": "Con /22, el taller ve una red que va de `10.20.4.0` a `10.20.7.255`: el horno está adentro y le entrega directo. Con /23, el horno ve una red más chica, de `10.20.6.0` a `10.20.7.255`: el taller queda afuera y el paquete va al router. La segunda opción invierte los papeles: el prefijo más **largo** es el que ve la red más chica, y es el que puede dejar afuera al otro. La tercera compara el tercer número entero, como si los dos tuvieran /24."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En la cámara del depósito de la lectura cambian una cosa: le configuran un router que llega a las dos redes. Ahora recepción ve la imagen sin problemas. Alguien anota: «Los prefijos coinciden, porque anda». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: si los prefijos no coincidieran, alguno de los dos no podría mandarle nada al otro",
+        "Que se equivoca: para que la imagen llegue, recepción tuvo que enterarse de que la cámara tiene otro prefijo",
+        "Que no se sigue: la cámara puede estar contestando por el router. Hay que leer el prefijo de los dos"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sigue. Con /24, la cámara tiene la red `10.20.8.0/24` y `10.20.9.30` queda afuera: le entrega la respuesta al router, y el router la hace llegar. Anda y los prefijos no coinciden. La primera opción confunde «no están en la misma red» con «no se pueden comunicar»: para eso existen los routers. La segunda acierta en que hay un error, pero inventa un aviso que IP no hace: ninguno necesita saber el prefijo del otro. Lo que decide es una lectura de la configuración, no una prueba de que anda."
+    }
+  ]
+}

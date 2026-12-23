@@ -1,0 +1,32 @@
+{
+  "original": "617fab63afd2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A program sends another one an instruction, gets no answer and sends it again. Nobody else is sending instructions. With which of these is the result the same whether it’s executed once or twice?",
+      "opciones": [
+        "“Raise the thermostat’s temperature by two degrees”",
+        "“Set the thermostat to twenty-one degrees”",
+        "“Add twenty-one points to Ana’s card”"
+      ],
+      "explicacion": "“Set the thermostat to twenty-one degrees.” After one or two executions it’s at 21. The other two start from what was there: “raise by two” twice is four degrees, and the points are added twice. An instruction that can be repeated without changing the result is called idempotent. The question makes clear that there are no other instructions for a reason: if someone had set it to 18 in between, an old copy would raise it again."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An appointment server recognizes retries by their identifier. When a repeated one arrives, it discards it and doesn’t answer, “because it already answered”. The first reply had been lost. What happens to the client?",
+      "opciones": [
+        "It gets the first reply later: the server’s system keeps it until someone receives it",
+        "It needs no other reply: if no refusal arrives, it knows the appointment was noted",
+        "It still doesn’t know if the appointment was noted, even if it retries: the server had to answer again"
+      ],
+      "explicacion": "It’s still in doubt. The server avoided noting it twice, which is half the job; the other half is repeating the reply. That’s why it’s worth keeping what was answered and not only the identifier. The first option asks UDP for something it doesn’t do: it keeps no copies to resend. The second reads silence as a confirmation, and silence confirms nothing."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A sensor sends its reading over UDP every second, numbered. The receiver sees 41, 42, 44, 43, 43, 45 arrive. What happened, going by what can be seen?",
+      "opciones": [
+        "44 got ahead of 43 and 43 arrived twice: there’s disorder and a copy, and none is missing",
+        "43 was lost and the sensor sent it twice more: UDP gives notice when one is missing",
+        "43’s checksum failed: UDP asked for another copy, and that’s why it came late and repeated"
+      ],
+      "explicacion": "Disorder and a copy. All of them from 41 to 45 are there, so none is missing. The second and third give UDP jobs it doesn’t have: it doesn’t report gaps, it doesn’t ask for copies, and a damaged datagram is discarded silently. All this could be seen because the **program** numbers its messages: without the number, the receiver would have six readings and no clue."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una máquina virtual con Linux corre un contenedor que tiene su propia red y no publica ningún puerto. Adentro, un servidor web escucha en `0.0.0.0:7000`. En la máquina virtual, afuera del contenedor, alguien corre `curl http://127.0.0.1:7000/`. Nadie más escucha en el 7000. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contesta el servidor: `0.0.0.0` quiere decir todas las direcciones, y `127.0.0.1` es una de ellas",
+        "Se rechaza: `0.0.0.0` son todas las direcciones de la red del contenedor, y ese `127.0.0.1` es otro",
+        "Queda esperando: el pedido entra al contenedor, y la respuesta no encuentra por dónde salir"
+      ],
+      "correcta": 1,
+      "explicacion": "Se rechaza. Como viste en las clases 10 y 13 de Arquitectura, un contenedor con su propia red tiene sus interfaces, sus puertos y su `127.0.0.1`. `0.0.0.0` abarca todas las direcciones de esa red y ninguna de la de afuera. El `curl` pregunta en la red de la máquina, donde nadie escucha en el 7000, y el rechazo es inmediato. La primera opción lee bien `0.0.0.0` y se olvida de preguntar «¿todas las de quién?». La tercera supone que el pedido entró: sin un puerto publicado, `127.0.0.1` no lleva al contenedor."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Para contar los pedidos de la computadora `10.0.0.5`, alguien corre `grep -c '10.0.0.5' registro.txt` y anota el número. En la red también hay una `10.0.0.51` y una `10.0.0.58`. ¿Qué cuenta ese comando?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los pedidos de `10.0.0.5` y, además, los de las otras dos: sus direcciones contienen ese mismo texto",
+        "Los de `10.0.0.5`: el texto buscado va entre comillas, así que tiene que coincidir entero",
+        "Ninguno: `grep` compara la línea completa, y cada línea del registro trae también la hora y el pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "Cuenta las líneas que **contienen** ese texto, y `10.0.0.51` y `10.0.0.58` lo contienen. Las comillas le dicen a Bash que no toque el texto; no le piden a `grep` una coincidencia entera, como cree la segunda opción. La tercera describe `grep -x`, que sí compara la línea completa. Lo que hay que tener presente es que una herramienta de texto no sabe qué es una dirección. Hoy pasa lo mismo al revés: una dirección que está en el registro y no aparece, porque está escrita de otra manera."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Desde `oficina`, los pedidos chicos a `archivo`, que está en otra red, andan. Al bajar un archivo grande por IPv4, un router del medio descarta un paquete por tamaño y avisa. ¿A quién le llega el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "A `oficina`, porque fue quien empezó el pedido",
+        "A los dos: el router avisa en los dos sentidos del camino",
+        "A `archivo`, porque fue quien mandó el paquete descartado"
+      ],
+      "correcta": 2,
+      "explicacion": "A `archivo`. Como en la clase 5, un aviso de ICMP va al origen del paquete descartado, y en una bajada los paquetes grandes los manda el servidor. La primera opción confunde quién empezó con quién mandó ese paquete. La segunda inventa un aviso de más: el otro extremo no se entera. En IPv6 el aviso viaja por ICMPv6, y es otra razón para no cortarlo entero."
+    }
+  ]
+}

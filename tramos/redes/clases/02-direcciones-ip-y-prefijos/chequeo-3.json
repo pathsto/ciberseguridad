@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé a la propuesta del taller, con el bloque `192.168.70.0/25`: máquinas en `.0/26`, oficina en `.64/27` y cámaras en `.80/28`. ¿La aceptás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: 45, 20 y 8 equipos entran con el router, y las tres redes empiezan en un múltiplo de su tamaño",
+        "No: la oficina va de `.64` a `.95` y las cámaras, de `.80` a `.95`: comparten direcciones",
+        "No: 80 no es múltiplo de 32, así que las cámaras no están alineadas"
+      ],
+      "correcta": 1,
+      "explicacion": "No. La oficina tiene 32 direcciones, de `.64` a `.95`, y las cámaras caen adentro. Lo que dice la propuesta es cierto, pero son dos condiciones de cuatro: falta mirar que no se pisen. La primera opción se queda con esas dos. La tercera llega al «no» por un motivo falso: la red de las cámaras es /28, de 16 direcciones, y 80 es múltiplo de 16. Se arregla llevando las cámaras a `.96/28` o a `.112/28`. Para no pasarlo por alto, escribí siempre la última dirección de cada red."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una red va a tener 62 equipos, además del router que la une con las otras. ¿Cuál es el prefijo más largo que alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "/26: tiene 64 direcciones y 62 se pueden asignar, justo las que hacen falta para los equipos",
+        "/26: tiene 64 direcciones, así que entran los 62 equipos y el router, y todavía sobra una",
+        "/25: hacen falta 63 direcciones para asignar, y en /26 se pueden asignar 62"
+      ],
+      "correcta": 2,
+      "explicacion": "/25. Los 62 equipos y el router necesitan 63 direcciones, y una /26 deja asignar 62: sus otras dos son la de red y la de broadcast. La primera opción se olvida del router, que también tiene una dirección en esa red. La segunda se acuerda del router y se olvida de la de red y la de broadcast. El caso está elegido justo en el límite, donde cada olvido cambia la respuesta. En la práctica también conviene preguntar si la red va a crecer."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. De un bloque quedan libres solo las direcciones de `192.168.70.160` a `192.168.70.223`: son 64 seguidas. Hace falta una red para 40 equipos y el router. ¿Qué se puede hacer ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Poner una red /26 que empiece en `.160`: tiene 64 direcciones, justo el tamaño del lugar libre",
+        "Nada con una sola red: una /26 empieza en `.128` o en `.192`, y ninguna de las dos está libre entera",
+        "Poner una red /27 que empiece en `.160`: tiene 32 direcciones y ahí sí está alineada"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada con una sola red. Hacen falta 41 direcciones, o sea /26, y las /26 empiezan en múltiplos de 64. La que empieza en `.128` choca con lo que está antes de `.160`, y la de `.192` llega hasta `.255`, que tampoco está libre. La primera opción cuenta direcciones y se olvida de la alineación. La tercera propone una red que se puede armar, pero no alcanza: una /27 deja asignar 30. Hay que mover alguna de las redes vecinas."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Alguien corre `curl http://127.0.0.1:8080/lista.txt > lista.txt`. No hubo conexión: el error aparece en la pantalla, y `lista.txt` queda vacío. ¿Por qué el error no está en el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque `>` guarda la salida normal, y `curl` escribe sus errores en la salida de errores",
+        "Porque `>` guarda solo lo que sale bien: si el comando falla, Bash borra lo que escribió",
+        "Porque `curl` avisa el error cuando termina, y para entonces el archivo ya está cerrado"
+      ],
+      "correcta": 0,
+      "explicacion": "Porque son dos salidas distintas. `>` redirige solo la salida normal, y ahí `curl` escribe el contenido de la página. Los errores los manda a la salida de errores, que sigue llegando a la pantalla. El archivo queda vacío porque Bash lo crea antes de que `curl` empiece, y después no llegó ningún contenido. Bash no borra nada cuando un comando falla, y el archivo sigue abierto hasta que el comando termina. Hoy importa si guardás lo que dio un pedido: un archivo vacío no es una respuesta vacía, y para conservar también el error hay que redirigirlo aparte, con `2>`."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script corre `curl http://127.0.0.1:8080/lista.txt`, después `echo \"listo\"` y después `echo $?`. `curl` no se pudo conectar. ¿Qué número muestra la última línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "El código con el que falló `curl`, porque `$?` guarda el último error del script",
+        "Un 0: `$?` tiene el código del comando anterior, que es el `echo \"listo\"`",
+        "Ninguno: cuando un comando falla, `$?` queda vacío hasta que otro sale bien"
+      ],
+      "correcta": 1,
+      "explicacion": "Un 0. `$?` guarda el código del último comando que terminó, haya fallado o no, y ese fue el `echo`. Para conservar el de `curl` hay que leerlo enseguida, por ejemplo con `resultado=$?`. La primera opción supone que Bash recuerda errores viejos, y no lo hace. Todo comando que termina deja un código, así que nunca queda vacío. Hoy vas a leer el código de `curl` inmediatamente después de cada pedido, porque cada número cuenta una falla distinta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una máquina virtual corre un contenedor con su propia red y sin puertos publicados. Adentro, un servidor web acepta conexiones en `127.0.0.1:8080`. Desde la máquina virtual, afuera del contenedor, alguien corre `curl http://127.0.0.1:8080/` y no se puede conectar. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el contenedor tiene otro kernel, y dos kernels distintos no comparten conexiones",
+        "Porque el servidor del contenedor está caído: si anduviera, se vería desde la máquina",
+        "Porque cada red tiene su propio `127.0.0.1`: afuera, en ese puerto no hay nadie"
+      ],
+      "correcta": 2,
+      "explicacion": "Porque hay dos `127.0.0.1`. Un contenedor con su propia red tiene sus propias direcciones y sus propios puertos, y `127.0.0.1` nombra siempre a la red en la que se corre el comando. La primera opción falla en el dato: un contenedor usa el mismo kernel que la máquina, y lo que lo separa son los namespaces. La segunda saca una conclusión que la prueba no permite: desde afuera se miró otro lugar. Antes de decir que un servidor no anda, conviene preguntar desde dónde se lo está probando. Hoy vas a hacer esa pregunta varias veces."
+    }
+  ]
+}

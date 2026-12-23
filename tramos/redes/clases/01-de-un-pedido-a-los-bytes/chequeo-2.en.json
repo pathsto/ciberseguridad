@@ -1,0 +1,32 @@
+{
+  "original": "e848d71fe754",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to frame 2. The first byte of its IPv4 header is `46`. At which position does UDP start?",
+      "opciones": [
+        "At 34: the IPv4 header is 20 long, and 14 + 20 = 34",
+        "At 40: it’s 20 and another 6, and 14 + 26 = 40",
+        "At 38: it’s 6 groups of 4, and 14 + 24 = 38"
+      ],
+      "explicacion": "At 38. The 4 is the version and the 6 is the IHL, which counts groups of 4 bytes: 24 bytes. At 38 you find the ports, `c4f4` and `c6d4`, and the data starts at 38 + 8 = 46. The first option assumes IPv4 is always 20 long: it’s the shortcut that works until there are options. The second sees that the 6 matters, but takes it as extra bytes."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. About that same frame, someone reports: “the source port is 37892,” which in hexadecimal is `9404`. The row that starts at position 32 says `0250 9404 0000 c4f4 c6d4`. What happened?",
+      "opciones": [
+        "They read at 34, inside the IPv4 options: the source port is at 38",
+        "They read the two bytes backwards: the source port is `0494`, which in decimal is 1172",
+        "Nothing wrong: it’s a possible port, and the ports come right after IP’s 20 bytes"
+      ],
+      "explicacion": "They read inside the options. `9404` is at positions 34 and 35, which still belong to IPv4 because its header is 24 long. The source port is `c4f4`, 50420. The third option shows why the mistake goes unnoticed: 37892 is a possible port and nothing warns you. That a value is reasonable doesn’t prove it was read from the right place. The second invents an order: the first byte is the one that counts 256s."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In another frame, the IHL is 5 and the protocol is TCP. At position 46 there’s a byte `a0`. Where does the data start, if there is any?",
+      "opciones": [
+        "At 54: the TCP header is 20 long, and 34 + 20 = 54",
+        "At 74: `a` is 10, and 34 + 10 × 4 = 74",
+        "At 44: `a` is 10, and 34 + 10 = 44"
+      ],
+      "explicacion": "At 74. TCP starts at 14 + 20 = 34, and its byte 12 is at 46. The first digit, `a`, is 10 and counts groups of 4 bytes: 40. The first option is TCP’s minimum, not what this header says: it would read 20 bytes of options as data. The third reads the field correctly and forgets the unit. That one is visibly wrong: with a 10-byte header, the field that measures it, in byte 12, would be outside it."
+    }
+  }
+}

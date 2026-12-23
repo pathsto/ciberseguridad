@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un servidor, `ultimo` es un enlace simbólico a `/srv/fotos/marzo`. Alguien renombra esa carpeta: ahora es `/srv/fotos/marzo-2026`. Nadie toca el enlace. ¿Qué pasa con `ls ultimo/`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Muestra las fotos: el enlace apunta a la carpeta, y sigue siendo la misma aunque cambie de nombre",
+        "Muestra una lista vacía: el enlace encuentra el lugar, pero las fotos se fueron con el nombre nuevo",
+        "Falla: el enlace guarda una ruta escrita, y en esa ruta ya no hay ninguna carpeta"
+      ],
+      "correcta": 2,
+      "explicacion": "Falla, porque no encuentra la carpeta. Como en la clase 8 de Arquitectura, un enlace simbólico guarda texto: la ruta `/srv/fotos/marzo`. Nadie le avisa cuando lo que había ahí se muda. La primera opción describe un enlace duro, que apunta al archivo y no a su nombre. La segunda imagina que quedó algo en la ruta vieja. Hoy vas a ver dos tablas con el mismo problema: guardan dónde estaba algo, y ese algo puede moverse."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Antes y después de un cambio, alguien guarda un hash del contenido de cada archivo de `/etc`. Compara las dos listas con `diff` y no hay diferencias. Concluye: «en `/etc` no cambió nada». ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el hash cambia con una sola letra, así que dos listas iguales prueban que todo quedó igual",
+        "Mirar lo que esa lista no guarda, como los permisos: el contenido es igual, y lo demás no se sabe",
+        "Repetir la comparación con otro hash, porque dos archivos distintos podrían dar el mismo valor"
+      ],
+      "correcta": 1,
+      "explicacion": "Mirar lo que la lista no guarda. Como en la clase 13 de Arquitectura, cada listado ve una parte: el hash habla del contenido, y un `chmod` no lo cambia. La primera opción tiene razón sobre el contenido y se pasa al decir «todo». La tercera se preocupa por algo muy improbable y deja sin revisar lo que nadie miró. Hoy vas a leer capturas con la misma pregunta: qué no se puede ver desde ese lugar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "El número después de la barra dice cuántos bits del comienzo de una dirección IP indican la red: con `/24` son los tres primeros números y con `/16`, los dos primeros. Una computadora tiene `10.4.8.20/16`. ¿Cuáles de estas direcciones están en su red, según ella: `10.4.9.7` y `10.5.8.20`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo `10.4.9.7`: los dos primeros números son iguales, y el tercero no se mira",
+        "Ninguna: las dos tienen algún número distinto entre los tres primeros",
+        "Solo `10.5.8.20`: coincide en más números que la otra dirección"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo `10.4.9.7`. Con `/16` se comparan los dos primeros números: 10 y 4. El tercero, 9 contra 8, no cuenta. En `10.5.8.20` el segundo es 5, así que está afuera, aunque los otros tres números coincidan. La segunda opción contesta como si el prefijo fuera `/24`. La tercera cuenta coincidencias en cualquier lugar, y lo que vale es que sean las primeras. Es la idea de la clase 2 de este tramo. Hoy la usás para saber a quién le entrega un equipo cada paquete."
+    }
+  ]
+}

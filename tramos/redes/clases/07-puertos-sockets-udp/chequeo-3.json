@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Un programa le manda una orden a otro, no recibe respuesta y la manda de nuevo. No hay nadie más mandando órdenes. ¿Con cuál de estas órdenes el resultado es el mismo si se ejecuta una vez o dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Subí la temperatura del termostato dos grados»",
+        "«Poné el termostato en veintiún grados»",
+        "«Sumá veintiún puntos a la tarjeta de Ana»"
+      ],
+      "correcta": 1,
+      "explicacion": "«Poné el termostato en veintiún grados». Después de una o de dos ejecuciones queda en 21. Las otras dos parten de lo que había: dos veces «subí dos» son cuatro grados, y los puntos se suman dos veces. Una orden que se puede repetir sin cambiar el resultado se llama idempotente. El enunciado aclara que no hay otras órdenes por una razón: si en el medio alguien lo hubiera puesto en 18, una copia vieja lo volvería a subir."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un servidor de turnos reconoce los reintentos por su identificador. Cuando llega uno repetido, lo descarta y no contesta, «porque ya lo contestó». La primera respuesta se había perdido. ¿Qué pasa con el cliente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Recibe la primera respuesta más tarde: el sistema del servidor la guarda hasta que alguien la reciba",
+        "No le hace falta otra respuesta: si no llega un rechazo, sabe que el turno quedó anotado",
+        "Sigue sin saber si el turno quedó anotado, aunque reintente: el servidor tenía que volver a contestar"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue en la duda. El servidor evitó anotar dos veces, que es la mitad del trabajo; la otra mitad es repetir la respuesta. Por eso conviene guardar qué se contestó y no solo el identificador. La primera opción le pide a UDP algo que no hace: no guarda copias para reenviar. La segunda lee el silencio como una confirmación, y el silencio no confirma nada."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un sensor manda por UDP su medición cada segundo, numerada. El receptor ve llegar 41, 42, 44, 43, 43, 45. ¿Qué pasó, con lo que se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 44 se adelantó al 43 y el 43 llegó dos veces: hay desorden y una copia, y no falta ninguno",
+        "Se perdió el 43 y el sensor lo mandó de nuevo dos veces: UDP avisa cuando falta uno",
+        "El checksum del 43 falló: UDP pidió otra copia, y por eso llegó tarde y repetido"
+      ],
+      "correcta": 0,
+      "explicacion": "Desorden y una copia. Están todos del 41 al 45, así que no falta ninguno. La segunda y la tercera le dan a UDP tareas que no tiene: no avisa faltantes, no pide copias, y un datagrama dañado se descarta en silencio. Todo esto se pudo ver porque el **programa** numera sus mensajes: sin el número, el receptor tendría seis mediciones y ninguna pista."
+    }
+  ]
+}

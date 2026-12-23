@@ -1,0 +1,32 @@
+{
+  "original": "7089d6d5de1a",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Someone runs `curl http://127.0.0.1:8080/lista.txt > lista.txt`. There was no connection: the error shows on the screen, and `lista.txt` is left empty. Why isn’t the error in the file?",
+      "opciones": [
+        "Because `>` stores the normal output, and `curl` writes its errors to standard error",
+        "Because `>` stores only what goes well: if the command fails, Bash deletes what it wrote",
+        "Because `curl` reports the error when it finishes, and by then the file is already closed"
+      ],
+      "explicacion": "Because they’re two different outputs. `>` redirects only the normal output, and `curl` writes the content of the page there. It sends its errors to standard error, which keeps reaching the screen. The file is left empty because Bash creates it before `curl` starts, and no content arrived afterwards. Bash doesn’t delete anything when a command fails, and the file stays open until the command finishes. Today it matters when you save what a request gave: an empty file isn’t an empty response, and to keep the error too you have to redirect it as well, with `2>`."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A script runs `curl http://127.0.0.1:8080/lista.txt`, then `echo \"listo\"` and then `echo $?`. `curl` couldn’t connect. Which number does the last line show?",
+      "opciones": [
+        "The code `curl` failed with, because `$?` keeps the script’s last error",
+        "A 0: `$?` holds the code of the previous command, which is `echo \"listo\"`",
+        "None: when a command fails, `$?` stays empty until another one goes well"
+      ],
+      "explicacion": "A 0. `$?` keeps the code of the last command that finished, whether it failed or not, and that was the `echo`. To keep `curl`’s, you have to read it right away, for example with `resultado=$?`. The first option assumes that Bash remembers old errors, and it doesn’t. Every command that finishes leaves a code, so it’s never empty. Today you’re going to read `curl`’s code immediately after each request, because each number tells of a different failure."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a virtual machine there’s a container running with its own network and no published ports. Inside, a web server accepts connections on `127.0.0.1:8080`. From the virtual machine, outside the container, someone runs `curl http://127.0.0.1:8080/` and can’t connect. Why?",
+      "opciones": [
+        "Because the container has another kernel, and two different kernels don’t share connections",
+        "Because the server in the container is down: if it worked, it’d be visible from the machine",
+        "Because each network has its own `127.0.0.1`: outside, there’s nobody on that port"
+      ],
+      "explicacion": "Because there are two `127.0.0.1`. A container with its own network has its own addresses and its own ports, and `127.0.0.1` always names the network the command runs in. The first option gets its fact wrong: a container uses the same kernel as the machine, and what separates it is namespaces. The second draws a conclusion the test doesn’t allow: from outside, another place was looked at. Before saying that a server doesn’t work, it’s worth asking where it’s being tested from. Today you’ll ask that question several times."
+    }
+  }
+}

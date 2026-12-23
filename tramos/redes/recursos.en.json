@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "78f065ec1b53",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -11,7 +11,7 @@
     },
     "sa-switch": {
       "titulo": "Computer Networks: A Systems Approach, §3.2 Switched Ethernet",
-      "por_que": "Class 3. Read: §§3.2.1 and 3.2.4, and §3.2.5 up to the header format. Explains how a switch learns where each host is, what it does with an unknown one, and how a VLAN separates networks over the same equipment: that last part is only a mention, the stage does not practise VLANs."
+      "por_que": "Class 3. Read: §§3.2.1, 3.2.2 and 3.2.4, and §3.2.5 up to the header format. Explains how a switch learns where each host is, what it does with an unknown one, and how a VLAN separates networks over the same equipment: that last part is only a mention, the stage does not practise VLANs."
     },
     "sa-ip": {
       "titulo": "Computer Networks: A Systems Approach, §3.3 Internet (IP)",
@@ -47,11 +47,11 @@
     },
     "ipaddress-es": {
       "titulo": "Introduction to the ipaddress module (in Spanish)",
-      "por_que": "Class 2. Read: from “Host Interfaces” to the end, in the Spanish edition. Use it to check a prefix calculation done by hand: network, mask, number of addresses and membership."
+      "por_que": "Class 2. Read: from “Defining Networks” to the end, in the Spanish edition. Use it to check a prefix calculation done by hand: network, mask, number of addresses and membership."
     },
     "ipaddress-en": {
       "titulo": "An introduction to the ipaddress module",
-      "por_que": "Class 2. Read: “Defining Networks”. It is the English edition of the same guide and explains why the module rejects a network with host bits set."
+      "por_que": "Class 2. Read: from “Defining Networks” to “Inspecting Address/Network/Interface Objects”. It is the English edition of the same guide and explains why the module rejects a network with host bits set."
     },
     "direcciones-especiales": {
       "titulo": "IANA IPv4 Special-Purpose Address Space",
@@ -71,19 +71,19 @@
     },
     "icmp-rfc": {
       "titulo": "RFC 792: Internet Control Message Protocol",
-      "por_que": "Class 5. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
+      "por_que": "Classes 4, 5 and 7. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
     },
     "ipv6-direcciones-rfc": {
       "titulo": "RFC 4291: IP Version 6 Addressing Architecture",
-      "por_que": "Class 6. Read: §§2.2 to 2.4. Gives the rules for shortening an address and the prefixes that show its type. Link only."
+      "por_que": "Class 6. Read: §§2.1 to 2.4, 2.5.6, 2.7.1 and appendix A. Gives the rules for shortening an address, the prefixes that show its type, the link-local address of each interface and the calculation with the MAC. Link only."
     },
     "ipv6-vecinos-rfc": {
       "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
-      "por_que": "Class 6. Read: §3, the messages and how they work. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
+      "por_que": "Class 6. Read: §§3, 4.2, 6.3.4 and 11.1: the messages, what a router’s advertisement carries and what can’t be checked about whoever sends it. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
     },
     "ipv6-autoconfig-rfc": {
       "titulo": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
-      "por_que": "Class 6. Read: all of §4 except §4.1. Orders the steps a host follows to build its address and check that nobody else is using it. Link only."
+      "por_que": "Class 6. Read: all of §4 except §4.1, and §5.5.3. Orders the steps a host follows to build its address and check that nobody else is using it. Link only."
     },
     "sockets-es": {
       "titulo": "Socket Programming HOWTO (in Spanish)",
@@ -95,7 +95,7 @@
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 8 and 16. Read: §3.5.2. States when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+      "por_que": "Classes 8, 12 and 16. Read: §3.5.2. States when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
     },
     "rto-rfc": {
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
@@ -115,7 +115,7 @@
     },
     "nombres-de-prueba-rfc": {
       "titulo": "RFC 6761: Special-Use Domain Names",
-      "por_que": "Classes 11 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
+      "por_que": "Classes 11, 12 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
     },
     "debian-red-es": {
       "titulo": "Debian Reference, chapter 5: Network setup (in Spanish)",
@@ -139,11 +139,11 @@
     },
     "http-rfc": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Class 12. Read: §§9.2.1 and 9.2.2 and the start of §15. States what the first digit of the status code tells you and when an interrupted request may be repeated. Link only."
+      "por_que": "Class 12. Read: §§3.7, 6.6.1, 7.2, 7.6.3, 8.6, 9.2.1 and 9.2.2, the start of §15 and the codes 400, 404, 408, 500, 502, 503 and 504. States what the first digit of the status code tells you, what an intermediary is and when an interrupted request may be repeated. Link only."
     },
     "http11-rfc": {
       "titulo": "RFC 9112: HTTP/1.1",
-      "por_que": "Class 12. Read: §2.1 and the rules in §6.3 for knowing where a message ends. Needed to separate two responses that travel over the same connection. Link only."
+      "por_que": "Class 12. Read: §§2.1, 2.2, 3.2, 6, 7.1, 8 and 9.1 to 9.6. Gives the ordered rules for knowing where a message ends, the chunks and when it is incomplete. Needed to separate two responses that travel over the same connection. Link only."
     },
     "tls-rfc": {
       "titulo": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3",
@@ -171,7 +171,7 @@
     },
     "man-tcpdump": {
       "titulo": "tcpdump(1)",
-      "por_que": "Classes 1, 3 and 8. Read: the -r, -w, -n, -e, -x and -xx options and the start of “TCP Packets”. Use it to read a saved capture, see its bytes (-xx includes the Ethernet header) and understand each field in a TCP line."
+      "por_que": "Classes 1, 3 and 8. Read: the -r, -w, -n, -e, -p, -x and -xx options and the start of “TCP Packets”. Use it to read a saved capture, see its bytes (-xx includes the Ethernet header) and understand each field in a TCP line."
     },
     "man-vecinos": {
       "titulo": "ip-neighbour(8)",
@@ -243,11 +243,11 @@
     },
     "kernel-tcp": {
       "titulo": "The Linux Kernel documentation: IP Sysctl",
-      "por_que": "Classes 4, 8 and 9. Read: ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+      "por_que": "Classes 3, 4, 6, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
     },
     "man-bridge": {
       "titulo": "bridge(8)",
-      "por_que": "Class 3. Read: “bridge fdb” and “bridge fdb show”. Shows the switch table: on which port it learned each address. It is not the neighbour table, which belongs to each host."
+      "por_que": "Class 3. Read: “bridge fdb”, “bridge fdb show” and “bridge fdb flush”. Shows the switch table: on which port it learned each address. It is not the neighbour table, which belongs to each host."
     },
     "man-dhcpcd": {
       "titulo": "dhcpcd(8): a DHCP client",
@@ -292,6 +292,198 @@
     "debian-filtrado-en": {
       "titulo": "The Debian Administrator’s Handbook, §14.2, “Firewall or Packet Filtering” (Debian 11 edition)",
       "por_que": "Class 14. Read: the start and §§14.2.1, 14.2.3 and 14.2.4. It is the English edition of the same section."
+    },
+    "udp-cabecera-rfc": {
+      "titulo": "RFC 768: User Datagram Protocol",
+      "por_que": "Class 1. Read in full: it is three pages long. Gives the four fields of the UDP header, 8 bytes in all, and states that the length counts the header and the data. Link only."
+    },
+    "ip-sobre-ethernet-rfc": {
+      "titulo": "RFC 894: A Standard for the Transmission of IP Datagrams over Ethernet Networks",
+      "por_que": "Class 1. Read: “Frame Format”. States that a short packet is padded with zeros and that the padding is not included in the IP total length. Link only."
+    },
+    "mac-ejemplos-rfc": {
+      "titulo": "RFC 9542: IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "por_que": "Class 1. Read: §2.1.4. Reserves the Ethernet addresses for documentation, which the lab frames use. Link only."
+    },
+    "tipos-ethernet": {
+      "titulo": "IANA IEEE 802 Numbers",
+      "por_que": "Class 1. Read: rows 0800, 0806, 8100 and 86DD of the EtherType table. States which protocol each value of the Ethernet type field announces."
+    },
+    "wireshark-ethernet": {
+      "titulo": "Ethernet (IEEE 802.3)",
+      "por_que": "Class 1. Read: “Allowed Packet Lengths” and the frame fields. Explains why the shortest frame in a capture is usually 60 bytes and not 64, and warns that uninitialised padding is a security problem. Link only: the page shows no licence."
+    },
+    "wireshark-trama-corta": {
+      "titulo": "TCP ACK shows only 54 bytes in Wireshark",
+      "por_que": "Class 1. Read in full. A question and its answer: a frame sent by your own machine is copied before the network card adds the padding. It is a community explanation, not official documentation."
+    },
+    "etherleak-nvd": {
+      "titulo": "CVE-2003-0001",
+      "por_que": "Class 1. Read: the description. Several Ethernet card drivers did not pad with zeros, and frames carried data from previous packets or from kernel memory."
+    },
+    "equipos-rfc": {
+      "titulo": "RFC 1122: Requirements for Internet Hosts - Communication Layers",
+      "por_que": "Classes 2 and 7. Read: §§3.2.1.3 and 3.3.1.1, for class 2: states how a machine decides, with its own mask, whether to deliver a packet directly or to a router, and which addresses aren’t given to any machine. Read: §§4.1.3.1, 4.1.3.3 and 4.1.3.4, for class 7: sets what a host should do if nobody is listening on a UDP port and what it does with a wrong checksum. Link only."
+    },
+    "filtro-origen-kernel": {
+      "titulo": "The Linux Kernel documentation: IP Sysctl, rp_filter",
+      "por_que": "Class 2. Read: the rp_filter entry. States when Linux discards a packet because it has no route to its source. It’s off by default in the kernel, and some distributions turn it on."
+    },
+    "enlace-31-rfc": {
+      "titulo": "RFC 3021: Using 31-Bit Prefixes on IPv4 Point-to-Point Links",
+      "por_que": "Class 2. Read: §§2.1 and 2.2. Explains the /31 exception: on a link between two machines, both addresses belong to them. Link only."
+    },
+    "suplantacion-rfc": {
+      "titulo": "RFC 6959: Source Address Validation Improvement (SAVI) Threat Scope",
+      "por_que": "Class 3. Read: §§3.2.1 and 4. States what a switch can compare (the IP address, the Ethernet address and the port) to discard an address that doesn’t belong, in ARP messages too. Link only."
+    },
+    "man-arp": {
+      "titulo": "arp(7)",
+      "por_que": "Class 3. Read: the description and the /proc interfaces. States how long an entry in the neighbour table lasts on Linux, that a doubtful entry is confirmed first with that host and then by broadcast, and how many times it asks."
+    },
+    "man-ip-link": {
+      "titulo": "ip-link(8)",
+      "por_que": "Classes 3 and 6. Read: address, netns, the bridge (stp_state, mcast_snooping) and veth types, master, fdb_flush and addrgenmode. These are the commands the labs use to build switches and cables."
+    },
+    "man-arpwatch": {
+      "titulo": "arpwatch(8)",
+      "por_que": "Class 3. Read: the description and the report messages. It watches which Ethernet address each IP address uses and reports when it changes, without saying why."
+    },
+    "routers-ipv4-rfc": {
+      "titulo": "RFC 1812: Requirements for IP Version 4 Routers",
+      "por_que": "Class 5. Read: §§4.3.2.7, 4.3.2.8, 5.2.7.1, 5.2.7.3 and 5.3.1. States when a router reports that the network is missing and when the host is, how it decreases the TTL and in which cases it sends no notices. Link only."
+    },
+    "mtu-problemas-rfc": {
+      "titulo": "RFC 2923: TCP Problems with Path MTU Discovery",
+      "por_que": "Class 5. Read: §§2.1 and 3. Describes the black hole: the connection opens, small things get through and large ones don’t, almost always because a filter discards all ICMP. Link only."
+    },
+    "mtu-ipv6-rfc": {
+      "titulo": "RFC 8201: Path MTU Discovery for IP version 6",
+      "por_que": "Class 5. Read: §1. Explains how the MTU is discovered in IPv6 and what happens if the notices are blocked. Link only."
+    },
+    "ipv6-rfc": {
+      "titulo": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+      "por_que": "Class 5. Read: §3, the start of §4.5 and §5. Shows the 40-byte header and the Hop Limit, and states that only the machine that creates the packet can fragment it. Link only."
+    },
+    "man-ping": {
+      "titulo": "ping(8)",
+      "por_que": "Class 5. Read: the options -s, -M, -t, -W and “ICMP PACKET DETAILS”. States that -s counts only the data and what each value of -M does with DF. Link only."
+    },
+    "ping-codigo": {
+      "titulo": "iputils: ping/ping.c, version 20250605",
+      "por_que": "Class 5. Read: the texts it uses to show each ICMP notice and the local error for size. It helps you recognize on screen who is speaking."
+    },
+    "man-traceroute": {
+      "titulo": "traceroute(8)",
+      "por_que": "Class 5. Read: the description and the options -I, -T, -q, -w and --mtu. Explains how it uses the TTL, what an asterisk means and the marks !H, !N and !F."
+    },
+    "ipv6-texto-rfc": {
+      "titulo": "RFC 5952: A Recommendation for IPv6 Address Text Representation",
+      "por_que": "Class 6. Read: §4. Sets a single form for writing an address and asks programs to accept the others too. Link only."
+    },
+    "ipv6-documentacion-rfc": {
+      "titulo": "RFC 3849: IPv6 Address Prefix Reserved for Documentation",
+      "por_que": "Class 6. Read: all of it. Reserves 2001:db8::/32 for examples. Link only."
+    },
+    "ipv6-alcance-rfc": {
+      "titulo": "RFC 4007: IPv6 Scoped Address Architecture",
+      "por_que": "Class 6. Read: §6. Explains why a link-local address isn’t enough to say which machine is meant and the interface is needed. Link only."
+    },
+    "ipv6-zona-rfc": {
+      "titulo": "RFC 9844: Entering IPv6 Zone Identifiers in User Interfaces",
+      "por_que": "Class 6. Read: §§1 to 3. Gives examples of the % on Linux and Windows and says that value is only good on the machine that uses it. Link only."
+    },
+    "ipv6-final-estable-rfc": {
+      "titulo": "RFC 8064: Recommendation on Stable IPv6 Interface Identifiers",
+      "por_que": "Class 6. Read: §§1 to 3. It is the current recommendation: by default, don’t put a stable physical address in the IPv6 address. Link only."
+    },
+    "ipv6-final-opaca-rfc": {
+      "titulo": "RFC 7217: A Method for Generating Semantically Opaque Interface Identifiers with IPv6 Stateless Address Autoconfiguration (SLAAC)",
+      "por_que": "Class 6. Read: the abstract and §5. Defines the final part that comes from a hash: stable in each network and different between networks. Link only."
+    },
+    "ipv6-temporales-rfc": {
+      "titulo": "RFC 8981: Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6",
+      "por_que": "Class 6. Read: §§1 and 2. Says why a temporary address is added to the stable one and what it doesn’t prevent. Replaces RFC 4941. Link only."
+    },
+    "ipv6-anuncio-dns-rfc": {
+      "titulo": "RFC 8106: IPv6 Router Advertisement Options for DNS Configuration",
+      "por_que": "Class 6. Read: §1. An advertisement can also say which server to ask for names. Link only."
+    },
+    "ipv6-sin-nat-rfc": {
+      "titulo": "RFC 4864: Local Network Protection for IPv6",
+      "por_que": "Class 6. Read: §§2.2 and 4.2. Separates translating addresses from filtering connections and shows that a filter gives the same protection without translating. It is from 2007 and informational: it doesn’t set a standard. Link only."
+    },
+    "dns-aaaa-rfc": {
+      "titulo": "RFC 3596: DNS Extensions to Support IP Version 6",
+      "por_que": "Class 6. Read: §§1 and 2. Defines the AAAA record and makes clear that it can be queried over IPv4 or IPv6. Link only."
+    },
+    "ipv6-kernel": {
+      "titulo": "The Linux Kernel documentation: IP Sysctl (IPv6 variables)",
+      "por_que": "Class 6. Read: accept_ra, addr_gen_mode, use_tempaddr and conf/all/forwarding. Says what Linux builds the final part from if nobody changes the setting, and that a machine that forwards ignores advertisements. It is the same page as kernel-tcp, for a different part."
+    },
+    "kernel-red": {
+      "titulo": "The Linux Kernel documentation: /proc/sys/net",
+      "por_que": "Class 6. Read: devconf_inherit_init_net. Explains why a new network namespace may build its IPv6 addresses differently from the machine."
+    },
+    "man-nm": {
+      "titulo": "nm-settings-nmcli(5)",
+      "por_que": "Class 6. Read: addr-gen-mode and ip6-privacy, in the ipv6 settings. Says what it builds the final part from if nobody chooses otherwise."
+    },
+    "man-radvd": {
+      "titulo": "radvd.conf(5)",
+      "por_que": "Class 6. Read: the interface and prefix options, with AdvSourceLLAddress, and the examples. It is the configuration of the program that sends the advertisements in the lab. Link only."
+    },
+    "man-resolv": {
+      "titulo": "resolv.conf(5)",
+      "por_que": "Class 6. Read: nameserver. The list of name servers holds addresses, and they can be IPv4 or IPv6. Link only."
+    },
+    "sa-rpc": {
+      "titulo": "Computer Networks: A Systems Approach, §5.3 Remote Procedure Call",
+      "por_que": "Class 7. Read: §5.3.1. Explains how to match a reply with its request, what “at most once” means and why an operation that can be repeated doesn’t need that guarantee."
+    },
+    "udp-rfc": {
+      "titulo": "RFC 768: User Datagram Protocol",
+      "por_que": "Class 7. Read: all of it. Defines the header fields in three pages and says that neither delivery nor protection against duplicates is guaranteed. Link only."
+    },
+    "udp-uso-rfc": {
+      "titulo": "RFC 8085: UDP Usage Guidelines",
+      "por_que": "Class 7. Read: §§3.3 and 5.2. Says what a program that uses UDP has to solve and why it shouldn’t rely on ICMP notices. Link only."
+    },
+    "man-udp": {
+      "titulo": "udp(7)",
+      "por_que": "Class 7. Read: error handling and ECONNREFUSED. It says errors are passed even when the socket isn’t connected. The kernel 6.12 code and the class test show they aren’t, unless IP_RECVERR is enabled. Link only."
+    },
+    "man-connect": {
+      "titulo": "connect(2)",
+      "por_que": "Class 7. Read: the description. Says what connect does on a datagram socket: it sets the destination and the only source it receives from. Link only."
+    },
+    "man-iptables": {
+      "titulo": "iptables-extensions(8)",
+      "por_que": "Class 7. Read: REJECT for IPv4. Says that a filter can answer with an ICMP notice, and that by default it’s the port unreachable one. The class writes no rules."
+    },
+    "kernel-udp": {
+      "titulo": "Linux 6.12, net/ipv4/udp.c",
+      "por_que": "Class 7. Read: the function __udp4_lib_err. Shows when an ICMP notice becomes an error for the program: if the socket is connected or if it enabled IP_RECVERR."
+    },
+    "winsock-recvfrom": {
+      "titulo": "recvfrom function (winsock.h)",
+      "por_que": "Class 7. Read: the WSAECONNRESET error. Says that on a UDP socket it indicates that a previous send produced a port unreachable notice. Link only."
+    },
+    "socket-python-es": {
+      "titulo": "socket: low-level networking interface (in Spanish)",
+      "por_que": "Class 7. Read: bind, connect, sendto, recvfrom, settimeout and the socket.timeout exception, in the Spanish edition. It is the reference for what the class programs use. Part of it is still in English."
+    },
+    "socket-python-en": {
+      "titulo": "socket — Low-level networking interface",
+      "por_que": "Class 7. Read: the same parts. It is the English edition of the same reference."
+    },
+    "curl-manual": {
+      "titulo": "curl man page",
+      "por_que": "Class 12. Read: the list of exit codes and the options --resolve, --max-time, --noproxy, --show-error, --show-headers and --write-out (time_connect, num_connects). 28 covers any timeout: you have to check whether there was a connection and what the text of the error says. It describes the newest version. Link only."
+    },
+    "nginx-upstream": {
+      "titulo": "nginx 1.26.3 source code: ngx_http_upstream.c",
+      "por_que": "Class 12. Read: the places where the connection to the other server fails and the function ngx_http_upstream_next. It shows that a real intermediary answers 502 when it can’t connect and 504 when time runs out. Link only."
     }
   }
 }
