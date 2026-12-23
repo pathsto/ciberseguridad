@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una editorial de mapas ofrece un programa para bajar. En la misma página pone el SHA-256 del instalador. Lo bajás, calculás la huella y coincide. ¿Qué queda descartado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien haya cambiado los dos",
+        "Que el instalador traiga un programa dañino",
+        "Que el instalador se haya dañado mientras bajaba"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se haya dañado en el camino. Un daño cambiaría el archivo y no el texto de la página. Quien pudo reemplazar el instalador probablemente también pudo editar la huella que está al lado: hace falta conocerla por otro medio, fuera del alcance de quien maneja la página. Y la huella no analiza qué hace el programa. Uno dañino publicado por la propia editorial coincidiría igual."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un sistema recorta las huellas a 40 bits. Dos usos: en el **uno**, cualquiera puede registrar los archivos que quiera, y se rompe algo si dos coinciden. En el **dos**, alguien tiene que igualar un archivo que ya está registrado y que no preparó. ¿Cuántos intentos pide, más o menos, cada uno?",
+      "tipo": "opcion",
+      "opciones": [
+        "El uno, alrededor de un millón; el dos, alrededor de un billón",
+        "El uno, alrededor de medio billón; el dos, alrededor de un billón",
+        "Los dos, alrededor de un billón, porque la huella es la misma"
+      ],
+      "correcta": 0,
+      "explicacion": "2^40 es alrededor de un billón, un millón de millones. Igualar una dada pide eso. Encontrar una pareja pide 1,25 por la raíz cuadrada: 2^20, alrededor de un millón. La segunda opción divide por dos en lugar de tomar la raíz. La tercera mira el largo de la huella y no la tarea. Es lo que conviene preguntarse ante cualquier huella corta: ¿quién elige los archivos?"
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un vivero anota en un cuaderno las huellas de sus planillas de riego el día 1. El día 9 un programa da FAILED en una. Nadie más escribe en el cuaderno. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La planilla de hoy no tiene el mismo contenido que la del día 1",
+        "Alguien cambió la planilla sin permiso",
+        "La planilla de hoy tiene algún dato de riego equivocado"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que no es la misma, suponiendo que se anotó bien. El FAILED no separa un cambio sin permiso de una corrección que nadie pasó al cuaderno. Tampoco opina sobre los datos: la planilla nueva puede ser la correcta y la vieja, la equivocada. La segunda opción es la más tentadora porque el cuaderno está bien guardado. Eso hace confiable la comparación, no la explicación."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un astillero usa huellas en tres lugares y puede cambiar uno solo esta semana. ¿Cuál cambiás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "MD5 para notar errores al copiar fotos entre dos discos propios",
+        "MD5 para registrar qué versión de los planos de un proveedor se aprobó",
+        "SHA-256 para comparar la copia semanal con la anterior"
+      ],
+      "correcta": 1,
+      "explicacion": "El registro de planos. El proveedor prepara los archivos, así que puede fabricar dos con el mismo MD5, hacer aprobar uno y entregar el otro. Es el uso donde importan las colisiones. En la copia de fotos nadie elige los archivos para que coincidan, y lo que se busca es un error: conviene pasarlo a SHA-256 cuando se pueda, pero no es lo primero. El tercero ya usa SHA-256. El mismo algoritmo puede ser urgente en un uso y no en otro."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una biblioteca de instrumentos musicales deja que un agente actualice las fichas de préstamo en una carpeta. El mismo agente, con la misma cuenta, rehace cada hora la lista de huellas. Todos los préstamos del mes dependen de esas fichas. Los controles dan siempre OK, y la dirección concluye que el riesgo está cubierto. Decí qué cambio no detectaría ese control, dónde pondrías la referencia y quién la actualizaría, qué permiso le sacarías al agente y qué quedaría sin cubrir. Sumá una prueba que muestre que tu arreglo funciona.",
+      "respuesta_modelo": "No detectaría un cambio hecho por el agente, por error o por una instrucción ajena, ni el de alguien que consiga su cuenta: en una hora la lista describe las fichas ya cambiadas. Pondría la referencia donde el agente no pueda escribir, por ejemplo en otra cuenta. La actualizaría una persona al aprobar los cambios del día, mirando qué fichas cambiaron. Al agente le sacaría el permiso de escribir la lista, y le dejaría el de las fichas, que es su tarea. Quedaría sin cubrir que la persona apruebe sin mirar, y que un dato aprobado sea incorrecto. Prueba: en una copia, cambiar una ficha con la cuenta del agente y tratar de rehacer la lista. Lo segundo tiene que fallar y el control tiene que dar FAILED.",
+      "explicacion": "El caso junta dos defectos: la misma cuenta escribe todo, y la lista se rehace después de cada cambio. Arreglar uno solo no alcanza. Si otra cuenta rehace la lista cada hora sin mirar, el control sigue dando OK. El argumento de la dirección, que nunca falló, no es evidencia: este control daría OK con y sin problema. Sacar permisos de más es lo que viste en la clase 2 de Introducción a la seguridad: se quita el que sobra para la tarea, no todos. Tu respuesta puede elegir otro lugar o a otra persona. Fijate que la prueba incluya un cambio que tenga que dar FAILED."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un hotel compara su carta con el cierre de ayer y da FAILED. Aparte hay un registro completo de cambios aprobados, que lleva la jefa de cocina con su propia cuenta. Ahí figura un cambio en la carta, con una huella nueva que tampoco coincide con la de hoy. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usar la carta de hoy: el registro muestra que se aprobó un cambio",
+        "No usar la carta de hoy, y consultar a la jefa de cocina",
+        "Anotar la huella de hoy en el registro, porque quedó desactualizado"
+      ],
+      "correcta": 1,
+      "explicacion": "No usarla y consultar. El registro aprueba una versión precisa, y la de hoy no es esa ni la de ayer. La primera opción confunde «se aprobó un cambio» con «se aprobó este». La tercera calcula la referencia sobre algo que nadie revisó. Quizá la jefa hizo una corrección más y no la anotó, pero eso lo dice ella, no la huella. Mientras tanto, se puede usar la versión aprobada si hay una copia que coincida."
+    }
+  ]
+}

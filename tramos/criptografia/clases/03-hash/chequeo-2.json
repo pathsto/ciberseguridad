@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un concurso recibe dibujos por correo y anota una huella corta de cada uno. Ana quiere fabricar un dibujo que dé la misma huella que el de Beto, que ya está anotado. Carla quiere preparar dos dibujos propios que den la misma huella entre sí. ¿A quién le hacen falta menos intentos?",
+      "tipo": "opcion",
+      "opciones": [
+        "A Ana: ya conoce la huella que tiene que lograr",
+        "A las dos por igual: cada una busca una sola coincidencia",
+        "A Carla: le sirve cualquier pareja que coincida"
+      ],
+      "correcta": 2,
+      "explicacion": "A Carla. Cada dibujo nuevo que prueba se compara con todos los que ya probó, y cualquier coincidencia le sirve. Ana compara cada intento con una sola huella. La primera opción atrae porque tener un objetivo conocido parece una ventaja, y acá es una restricción. La segunda cuenta lo que se busca y no cuántas comparaciones hace cada intento."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Con una huella recortada a 4 dígitos hexadecimales, 16 bits, ¿cuántos intentos piden en promedio encontrar una pareja cualquiera e igualar una huella dada?",
+      "tipo": "opcion",
+      "opciones": [
+        "Unos 320 la pareja y unos 65.536 la dada",
+        "Unos 32.768 la pareja y unos 65.536 la dada",
+        "Unos 5.100 la pareja y unos 65.536 la dada"
+      ],
+      "correcta": 0,
+      "explicacion": "La pareja: 1,25 x 256, unos 320. La dada: 65.536, una por cada huella posible. 32.768 es la mitad de las huellas posibles, y sale de pensar que la primera tarea cuesta la mitad: no se divide por dos, se toma la raíz cuadrada. 5.100 es el resultado para 24 bits. En la lectura, al agregar un dígito la primera tarea se multiplica por 16 y la segunda por 4, porque 4 es la raíz cuadrada de 16."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un proveedor manda un diseño, el taller lo aprueba y anota su MD5 en un cuaderno que nadie más toca. Un mes después el proveedor entrega un archivo distinto, y el MD5 coincide con el del cuaderno. ¿Cuál es la explicación más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preparó desde el principio dos archivos con el mismo MD5",
+        "Buscó después otro archivo que diera el MD5 ya aprobado",
+        "Es una casualidad: con el uso, dos archivos terminan coincidiendo"
+      ],
+      "correcta": 0,
+      "explicacion": "Preparó la pareja antes de mandar el primero. Eso es buscar una colisión, y con MD5 se hace en segundos. Igualar una huella ya anotada es la otra tarea: según el RFC 6151, en 2011 seguía pidiendo una cantidad de intentos enorme. No prueba que sea imposible, pero hace mucho más probable la primera explicación. La casualidad, con 128 bits, es despreciable. Acá la lista estaba bien guardada: lo que falló fue el algoritmo."
+    }
+  ]
+}

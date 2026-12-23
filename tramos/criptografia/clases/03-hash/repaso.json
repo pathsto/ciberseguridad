@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club controla su carpeta con `sha256sum -c lista.txt`. La lista tiene dos renglones, `socios.csv` y `cuotas.csv`, y los dos dan OK. En la carpeta hay además un archivo `becas.csv`. ¿Qué sabés de `becas.csv`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está igual que cuando se hizo la lista: no apareció ningún FAILED",
+        "Que alguien lo agregó después: si no, estaría en la lista",
+        "Nada por este control: no figura en la lista y no se comparó"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Como en la clase 2 de Introducción a la seguridad, el control recorre los nombres de la lista, no los archivos de la carpeta. Que no aparezca un FAILED no cuenta como coincidencia. La segunda opción es una hipótesis posible, pero también pudo estar desde antes y quedar afuera por olvido. Hoy la pregunta va a ser otra: qué pasa si la lista misma no es confiable."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Seguí este programa sin correrlo:\n\n```python\nvistas = {}\nintentos = 0\nfor letra in [\"p\", \"c\", \"m\", \"c\", \"p\"]:\n    intentos = intentos + 1\n    if letra in vistas:\n        print(intentos, vistas[letra])\n        break\n    vistas[letra] = intentos\n```\n\n¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`4 2`",
+        "`5 1`",
+        "`4 3`"
+      ],
+      "correcta": 0,
+      "explicacion": "`4 2`. El diccionario guarda en qué intento apareció cada letra: `p` en el 1, `c` en el 2 y `m` en el 3. En el cuarto intento `c` ya está, así que muestra 4 y el número guardado, 2. `break` corta ahí y nunca llega a la segunda `p`, que daría `5 1`. `4 3` sale de mirar el intento anterior y no lo que guardó el diccionario. En la práctica, un programa usa este mismo recurso para saber si una huella ya había aparecido."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Un código de guardarropa tiene 3 símbolos. Cada uno puede ser un dígito del 0 al 9 o una letra de la `a` a la `f`. ¿Cuántos códigos distintos hay?",
+      "tipo": "opcion",
+      "opciones": [
+        "48",
+        "4.096",
+        "1.000"
+      ],
+      "correcta": 1,
+      "explicacion": "4.096. Cada símbolo tiene 16 valores, y cada elección se combina con todas las demás: 16 x 16 x 16. 48 sale de sumar en lugar de multiplicar. 1.000 cuenta solo los dígitos y se olvida de las seis letras. Es la misma cuenta que hoy vas a hacer con 6 símbolos."
+    }
+  ]
+}
