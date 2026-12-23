@@ -1,5 +1,5 @@
 ---
-original: c8bc6a2a9b29
+original: 92422cd7d94a
 ---
 # A reference solution
 
@@ -91,7 +91,7 @@ With 24 bits, 1.25 x 4,096 = 5,120 is expected. Ten runs gave an average of 5,55
 
 **C, with the station number:** the first column changes to “doesn't repeat”, and so does the restart one. The copy one is still “repeats”: each station goes back over its own numbers.
 
-**After restoring:** in B and in C, put a new key in the station and in the office before sending. In C both stations need it, if they share the key. In A it isn't needed because of the nonces. In B and in C it also works to move the counter forward to a number greater than all those used, if there's a way to know it. The last one the office received may not be the last one that went out, so it's best to leave a wide margin.
+**After restoring:** in B and in C, put a new key in the station and in the office before sending. In C both stations change it, and the station number from step 4 is needed too: without it, the new key repeats from the first message. In A it isn't needed because of the nonces. In B, and in C if it already had the station number, it also works to move the counter forward to a number greater than all those used, on two conditions: that there's a way to know it and that no nonce has repeated yet with that key. The last one the office received may not be the last one that went out, so it's best to leave a wide margin. In C as it stands, moving it forward doesn't work: both stations go on repeating, and that key is already damaged.
 
 **What this doesn't prove:** that A is always better. It needs a good random generator and keeping an eye on the limit across all the machines. A copy of the memory of a running machine, which wasn't included here, could repeat random numbers too.
 
@@ -116,4 +116,4 @@ They go together. If the key is changed and the clock stays, it happens again. I
 
 If you chose random, all four stations add up towards the limit of 2^32. If you chose a counter, a restored copy calls for another key.
 
-**What can be stated about row E:** that those two messages went out with the same key and the same nonce, and with different contents. Whoever recorded them and knows one can read the other. It can't be stated that someone recorded them, or that there was a false message. Nor that it's the only repeat: it's the one that was found.
+**What can be stated about row E:** that those two messages open with the same key and the same nonce, and that their contents are different. Whoever recorded them and knows one can read the other. It can't be stated that someone recorded them, or that there was a false message. Nor that it's the only repeat: it's the one that was found. Nor that both are genuine: if there was an earlier repeat, someone could have made one of them, and the fact that it opens no longer rules that out.

@@ -1,5 +1,5 @@
 ---
-original: c4afb8e1cf49
+original: fb52d0686e98
 ---
 # A number that can't go back
 
@@ -38,6 +38,8 @@ Suppose the battery cuts out between steps 2 and 3.
 
 The rule is that **the pair** of key and nonce doesn't repeat. With a new key, the counter can go back to 1 without danger.
 
+If you know the last number used and none has repeated, moving the counter forward past that number also works. With an old copy you hardly ever know: if in doubt, new key.
+
 Both parts fit in the 12 bytes of AES-GCM. NIST suggests 4 bytes for the machine and 8 for the counter:
 
 ```text
@@ -52,7 +54,7 @@ The machine number is also something that can be copied by accident.
 | --- | --- | --- |
 | Has to remember something | No | Yes, the last number |
 | A restart makes it repeat | No | Only if it saves after using |
-| Restoring the files makes it repeat | No | Yes, if it goes on with the same key |
+| Restoring the files makes it repeat | No | Yes, if it goes on with the same key and the copy's number |
 | Limit | 2^32 uses per key, adding up machines | Until the numbers run out |
 
 ## If it has already repeated

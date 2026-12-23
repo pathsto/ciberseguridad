@@ -6,7 +6,7 @@ Caso ficticio. Un grupo cuida nidos de halcón en una sierra. En cada nido hay u
 
 **Cifrar** es transformar un texto con una **clave** para que solo se lea con ella. El resultado es el **texto cifrado** (*ciphertext*). El puesto y la oficina tienen la misma clave.
 
-La manera de cifrar de esta lectura es **AES-CTR**. Con la clave arma una **secuencia** de bytes que parece al azar y la combina con el texto, lugar por lugar. Con una sola clave saldría siempre la misma secuencia. Para que cambie se agrega un **nonce**: un número que acompaña a cada aviso. Otro nonce, otra secuencia.
+La manera de cifrar de esta lectura es **AES-CTR**: AES es el algoritmo y CTR, el modo de usarlo. Con la clave arma una **secuencia** de bytes que parece al azar y la combina con el texto, lugar por lugar. Un **byte** son ocho ceros o unos, y alcanza para una letra sin acento. Con una sola clave saldría siempre la misma secuencia. Para que cambie se agrega un **nonce**: un número que acompaña a cada aviso. Otro nonce, otra secuencia.
 
 El nonce viaja a la vista, porque la oficina lo necesita para armar la misma secuencia. Que alguien lo vea no es un problema: sin la clave, no puede armarla. El problema aparece si **se repite con la misma clave**.
 

@@ -88,7 +88,7 @@ Con 24 bits se espera 1,25 x 4.096 = 5.120. Diez corridas dieron 5.559 de promed
 
 **C, con el número de puesto:** la primera columna pasa a «no repite», y la del reinicio también. La de la copia sigue en «repite»: cada puesto vuelve sobre sus propios números.
 
-**Después de restaurar:** en B y en C, poner una clave nueva en el puesto y en la oficina antes de mandar. En C hace falta para los dos puestos, si comparten la clave. En A no hace falta por los nonces. También sirve, en B y en C, adelantar el contador a un número mayor que todos los usados, si hay cómo saberlo. El último que recibió la oficina puede no ser el último que salió, así que conviene dejar un margen amplio.
+**Después de restaurar:** en B y en C, poner una clave nueva en el puesto y en la oficina antes de mandar. En C la cambian los dos puestos, y hace falta también el número de puesto del punto 4: sin él, la clave nueva se repite desde el primer aviso. En A no hace falta por los nonces. En B, y en C si ya tenía el número de puesto, también sirve adelantar el contador a un número mayor que todos los usados, con dos condiciones: que haya cómo saberlo y que con esa clave todavía no se haya repetido ningún nonce. El último que recibió la oficina puede no ser el último que salió, así que conviene dejar un margen amplio. En C tal como está, adelantarlo no sirve: los dos puestos siguen repitiendo, y esa clave ya está dañada.
 
 **Lo que esto no demuestra:** que A sea siempre mejor. Pide un buen generador al azar y vigilar el límite de todos los equipos. Una copia de la memoria de una máquina en marcha, que acá no entraba, podría repetir también números al azar.
 
@@ -113,4 +113,4 @@ Van juntos. Si se cambia la clave y se deja el reloj, vuelve a pasar. Si se arre
 
 Si elegiste al azar, las cuatro estaciones suman para el límite de 2^32. Si elegiste contador, una copia restaurada pide otra clave.
 
-**Qué se puede afirmar de la fila E:** que esos dos mensajes salieron con la misma clave y el mismo nonce, y con contenidos distintos. Quien los haya grabado y conozca uno puede leer el otro. No se puede afirmar que alguien los haya grabado, ni que haya habido un mensaje falso. Tampoco que sea la única repetición: es la que se encontró.
+**Qué se puede afirmar de la fila E:** que esos dos mensajes abren con la misma clave y el mismo nonce, y que sus contenidos son distintos. Quien los haya grabado y conozca uno puede leer el otro. No se puede afirmar que alguien los haya grabado, ni que haya habido un mensaje falso. Tampoco que sea la única repetición: es la que se encontró. Tampoco que los dos sean auténticos: si antes hubo otra repetición, alguien pudo fabricar uno, y que abra ya no lo descarta.

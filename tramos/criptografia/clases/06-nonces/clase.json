@@ -50,7 +50,7 @@
     {
       "ref": "cryptography-aead",
       "grupo": "profundizar",
-      "para_que": "En inglés. La parte de `AESGCM`: cómo se le pasa el nonce y qué advierte la biblioteca sobre repetirlo."
+      "para_que": "En inglés. La parte de `AESGCM`: cómo se le pasa el nonce y qué advierte la biblioteca sobre repetirlo. Esa advertencia nombra solo los mensajes con el nonce repetido; en GCM el daño a la autenticidad alcanza a toda la clave, como dice el §5.1.1 del RFC."
     }
   ],
   "decision": {

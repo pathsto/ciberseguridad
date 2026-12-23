@@ -35,6 +35,8 @@ Suponé que la batería se corta entre los pasos 2 y 3.
 
 La regla es que no se repita **la pareja** de clave y nonce. Con una clave nueva, el contador puede volver a 1 sin peligro.
 
+Si sabés cuál fue el último número usado y ninguno se repitió, también sirve adelantar el contador más allá de ese número. Con una copia vieja casi nunca se sabe: ante la duda, clave nueva.
+
 En los 12 bytes de AES-GCM entran las dos partes. El NIST sugiere 4 bytes para el equipo y 8 para el contador:
 
 ```text
@@ -49,7 +51,7 @@ El número de equipo también es algo que se puede copiar sin querer.
 | --- | --- | --- |
 | Tiene que recordar algo | No | Sí, el último número |
 | Un reinicio lo hace repetir | No | Solo si guarda después de usar |
-| Restaurar los archivos lo hace repetir | No | Sí, si sigue con la misma clave |
+| Restaurar los archivos lo hace repetir | No | Sí, si sigue con la misma clave y el número de la copia |
 | Límite | 2^32 usos por clave, sumando equipos | Hasta que se acaben los números |
 
 ## Si ya se repitió

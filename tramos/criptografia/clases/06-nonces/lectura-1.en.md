@@ -1,5 +1,5 @@
 ---
-original: 3a32d76cb7c7
+original: 8629b1a67b60
 ---
 # The same number, twice
 
@@ -9,7 +9,7 @@ Fictional case. A group looks after falcon nests in a mountain range. Each nest 
 
 **Encrypting** means transforming a text with a **key** so that it can only be read with that key. The result is the **ciphertext**. The station and the office have the same key.
 
-The way of encrypting in this reading is **AES-CTR**. With the key it builds a **sequence** of bytes that looks random and combines it with the text, position by position. With a single key, the same sequence would always come out. To make it change, a **nonce** is added: a number that goes with each message. Another nonce, another sequence.
+The way of encrypting in this reading is **AES-CTR**: AES is the algorithm and CTR is the mode of using it. With the key it builds a **sequence** of bytes that looks random and combines it with the text, position by position. A **byte** is eight zeros or ones, enough for one unaccented letter. With a single key, the same sequence would always come out. To make it change, a **nonce** is added: a number that goes with each message. Another nonce, another sequence.
 
 The nonce travels in plain view, because the office needs it to build the same sequence. Someone seeing it isn't a problem: without the key, they can't build it. The problem appears if it **repeats with the same key**.
 

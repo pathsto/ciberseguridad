@@ -1,5 +1,5 @@
 {
-  "original": "f34770d40393",
+  "original": "3b5ba7d89be7",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. An illuminated sign sends its status encrypted with AES-GCM, always with the same key. It has nowhere to save anything: when it switches off it loses everything except the program and the key. It switches off every night. How should it choose the nonce?",
@@ -22,7 +22,7 @@
     "final-3": {
       "enunciado": "Fictional case. Two messages encrypted with AES-CTR used the same key and the same nonce. Whoever recorded them knows neither of the two texts. They combine the ciphertexts and see that the first eight bytes give zero. What can they state?",
       "opciones": [
-        "That both texts start with the same eight letters or signs",
+        "That both texts are the same in their first eight bytes",
         "That both texts start with eight blank spaces",
         "Nothing yet: without knowing one of the texts there's no information"
       ],

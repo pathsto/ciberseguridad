@@ -1,5 +1,5 @@
 {
-  "original": "f80f1dc98de1",
+  "original": "7be9717c1ee2",
   "titulo": "Nonces: only once with each key",
   "objetivos": [
     "Recover a message of your own from another known one and the two ciphertexts, and explain why it was possible without the key.",
@@ -34,7 +34,7 @@
       "para_que": "In English, and more complete. The start of “Mathematics” has the formula and the value 1.25."
     },
     "cryptography-aead": {
-      "para_que": "In English. The part on `AESGCM`: how the nonce is passed to it and what the library warns about repeating it."
+      "para_que": "In English. The part on `AESGCM`: how the nonce is passed to it and what the library warns about repeating it. That warning mentions only the messages with the repeated nonce; in GCM the damage to authenticity reaches the whole key, as §5.1.1 of the RFC says."
     }
   },
   "pasos": {
