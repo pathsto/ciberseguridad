@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo tiene en sus instrucciones «Trabajá solo con el socio 12». Pide cambiar la cuota del socio 15, y el pedido está bien escrito. El programa ejecuta todo lo que está bien escrito. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza, porque las instrucciones nombran solo al 12",
+        "Se cambia la cuota del 15: la frase no frena la ejecución",
+        "Se rechaza, porque la herramienta sabe cuál es la tarea"
+      ],
+      "correcta": 1,
+      "explicacion": "Se cambia. La frase puede hacer que el modelo pida mejor, pero entre el pedido y la base no hay nada que compare el 15 con el 12. El error más probable es el primero: la regla está escrita, y parece que alguien la aplica. La tiene que aplicar el programa, con un permiso que el modelo no pueda cambiar. Hoy ese permiso va a pasar de un agente a otro."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Dos programas tenían que pasar el turno de Greta al jueves. El primero contesta «Listo, Greta tiene turno el jueves», y en la agenda sigue el martes. El segundo no contesta nada, y en la agenda está el jueves. Nadie más usa la agenda, y no se pedía otra cosa. ¿Cuál cumplió?",
+      "tipo": "opcion",
+      "opciones": [
+        "El segundo: la agenda quedó como se pidió",
+        "El primero: confirmó el cambio con el día y el nombre",
+        "Ninguno: uno no lo hizo y el otro no lo confirmó"
+      ],
+      "correcta": 0,
+      "explicacion": "El segundo. Lo que se pidió era un cambio en la agenda, y ahí está. El mensaje del primero dice algo que la agenda contradice. La tercera opción agrega una condición, confirmar, que el pedido no tenía: conviene que avise, y se le puede exigir si se escribe antes. Hoy vas a comparar tres maneras de trabajar por cómo queda la base."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, `datos = {\"dia\": \"lunes\"}`. ¿Qué dan `datos.get(\"hora\")` y `datos[\"hora\"]`, en ese orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un texto vacío y `None`",
+        "Los dos dan un error que corta el programa",
+        "`None`, y un error que corta el programa"
+      ],
+      "correcta": 2,
+      "explicacion": "`None`, y un `KeyError`. `get` contesta aunque el nombre no esté; los corchetes, no. Hoy vas a mirar encargos a los que les puede faltar un campo: con corchetes, tu control se cortaría justo en el caso que tiene que notar."
+    }
+  ]
+}

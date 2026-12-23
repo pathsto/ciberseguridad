@@ -1,0 +1,32 @@
+{
+  "original": "f06e38087008",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An automatic assistant answers 17 out of every 20 queries at an estate agency correctly. Someone suggests replacing it with four assistants that share the work. What do you do to decide?",
+      "opciones": [
+        "Move to the four: with a smaller task, each one makes fewer mistakes",
+        "Run the same queries with both versions and compare successes and cost",
+        "Stay with one: splitting costs more and can't improve the result"
+      ],
+      "explicacion": "Run the same queries with both. The other two options may turn out to be true or not, and both decide before looking. The most likely mistake is the first: a smaller task may come out better, but handoffs between one and another appear, which didn't exist before. The third is right that it costs more and goes too far: sometimes splitting does improve things."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In which of these jobs are there more reasons to try several agents at once?",
+      "opciones": [
+        "Finding, in forty long and unrelated files, which ones mention a brand",
+        "Reading a complaint, looking up that purchase and writing the answer with what was found",
+        "Recording a payment, using it to work out the new balance and sending the person that balance"
+      ],
+      "explicacion": "The forty files. None needs what was found in another, and together they may not fit in a single context. In the other two, each step uses the result of the one before: splitting them forces facts to be passed between agents. Having reasons to try doesn't mean it wins: you still compare."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. One agent takes orders at a bakery and another records them. Each one is tested separately: the first understands every order properly and the second properly records everything it receives. Together, two out of every ten orders end up wrongly recorded. Where do you look first?",
+      "opciones": [
+        "At the first one's instructions for understanding orders",
+        "At the tool the second one uses for recording",
+        "At what the first one wrote to the second in those two"
+      ],
+      "explicacion": "At what passed from one to the other. The separate tests don't cover that text: the first understood and may not have written it, and the second properly recorded something that was missing a fact. The other two aren't impossible, and there's already a test against them; the handoff has none. That's why a set-up is also tested with all of them together."
+    }
+  }
+}

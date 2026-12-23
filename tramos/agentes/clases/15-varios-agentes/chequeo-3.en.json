@@ -1,0 +1,32 @@
+{
+  "original": "c919a20c60ce",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. One agent records orders at a takeaway and another reviews them. Today the reviewer receives the person's message and the sentence “I've recorded 3 empanadas for 1 pm”. What do you add so that it can notice a wrongly recorded order?",
+      "opciones": [
+        "Reading the sentence twice and explaining why it approves it",
+        "Permission to record orders, so it corrects whatever it finds wrong",
+        "A tool for seeing the recorded orders, without changing them"
+      ],
+      "explicacion": "Seeing the recorded orders. The sentence tells what the first one thinks it did; the recorded order shows what was left. Reading it twice gives more text about the same information. The second option sounds practical, but it turns the reviewer into another one doing the work, and nobody reviews it; besides, without seeing what was recorded it wouldn't know what to correct."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On the same cases, a set-up with review meets 8 out of 10, the same as before. The 2 that failed silently are now reported. What changed?",
+      "opciones": [
+        "Someone finds out about the 2 that ended up wrong, and can correct them",
+        "Nothing, because the set-up still meets the same 8 cases",
+        "The 2 were corrected, because the reviewer didn't approve them"
+      ],
+      "explicacion": "Someone finds out. The cases met are the same and the 2 are still wrong, so the third option gets ahead of itself: not approving isn't correcting. The second looks at only one column. Whether the change is worth its cost depends on what happens when an error stays silent, and the table doesn't tell you that."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The one doing the work takes “next Friday” to be the 6th. The person meant the 13th. The reviewer can see the calendar, and also takes it to be the 6th. What's going to happen?",
+      "opciones": [
+        "It doesn't approve, because the calendar shows that the 13th is empty",
+        "It approves: the calendar has the 6th, which is what it expects to see",
+        "It doesn't approve, because it sees the calendar and not the other's sentence"
+      ],
+      "explicacion": "It approves. It looks in the right place and compares with the same wrong reading. The most likely mistake is the third: seeing the calendar lets it notice what was recorded differently from what was understood, not what both misunderstood. A fact that needn't be interpreted would help, for example the person choosing the date on a calendar."
+    }
+  }
+}

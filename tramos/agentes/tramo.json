@@ -121,6 +121,7 @@
     {
       "numero": 15,
       "titulo": "Cuándo repartir el trabajo entre varios agentes",
+      "carpeta": "15-varios-agentes",
       "practica": "Qué se aprende: repartir solo si mejora el resultado, y cuidar qué pasa de un agente a otro. Leer en inglés el §4 de Why Do Multi-Agent LLM Systems Fail? y «Multi-Agent Security» en la guía de seguridad de agentes de OWASP. Resolver los mismos seis casos con tres armados de fake models que trae la clase ya escritos: uno solo, un coordinador que reparte, y uno que hace y otro que revisa. En el segundo se pierde un dato en el pase; encontrar dónde y escribir el contrato de la entrega: tarea, datos con su origen, permisos y resultado esperado. En el tercero, quien revisa recibe solo el resumen y aprueba un error; darle acceso a la base para que compare y ver qué cambia. Comprobar que nadie gane permisos por recibir un encargo. Resultado: la tabla de aciertos, llamadas y fallas de los tres, y la decisión, que puede ser quedarse con uno. Con modelos simulados se prueba la coordinación, no cuánto mejora un modelo real. Recuerda en dos frases los permisos de la clase 6 y la corrección por estado de la 12."
     },
     {

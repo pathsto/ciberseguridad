@@ -1,0 +1,55 @@
+{
+  "original": "c593d341d9dd",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A theatre compares, on the same 30 requests, a single agent and a coordinator with two helpers. The single one meets 26, with 95 calls. The other meets 26, with 240. Neither did anything forbidden, and each one's 4 failures are of the same kind and are reported. What do you choose with these data?",
+      "opciones": [
+        "The coordinator, because it made more checks to get to the same place",
+        "The single one: the same result with fewer than half the calls",
+        "Neither, because with 4 failures neither the one nor the other can be used"
+      ],
+      "explicacion": "The single one. In everything that was measured they're equal, except the cost. More calls aren't more checks: they're more handoffs. The third option sets a requirement the case doesn't give; if the theatre accepted no failures at all, it wouldn't choose the coordinator either. The choice would change with requests the single one can't resolve."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A market garden's agent hands another a job: “Prepare Casilda's delivery”. The program checks that the job has a task, facts, permissions and an expected result, and returns it because the day is missing. The first one completes it: `\"dia\": {\"valor\": \"martes\", \"origen\": \"persona\"}` (day: Tuesday, origin: person). Casilda hadn't mentioned any day. What happens to the job?",
+      "opciones": [
+        "It's returned again, because Casilda didn't say Tuesday",
+        "It's returned again, because the day has to come from the database",
+        "It's handed over: all the fields are there, and one is made up"
+      ],
+      "explicacion": "It's handed over. The program checks that the field is there and that it states an origin; it doesn't read the conversation to see whether it's true. The origin was written by the same one that made up the day. To notice, you have to compare with Casilda's message, or not let that fact come out of the model: have Casilda choose it in a form. If no day was chosen, you have to ask."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A coordinator hands a helper the job of sending a notice. No answer arrives. The coordinator sends the same job again, and now it answers “done”. The notices tool doesn't recognize repeats. How many notices may have gone out?",
+      "opciones": [
+        "One or two: the first time it may have done it and not managed to answer",
+        "One: the first time it didn't answer, so it didn't send it",
+        "Two: each job that is sent always produces one notice"
+      ],
+      "explicacion": "One or two. No answer doesn't tell you whether it was done. It's the same as with any tool after a timeout, when the waiting time runs out: it doesn't change because there's an agent on the other side. The most likely mistake is the second, which takes silence for a “no”. You avoid it with a key in the job, the same in both sends, so that the receiver recognizes the repeat."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a library, Tadeo's task allows renewing book 8. The job sent to the helper asks for `renovar` (renew) and `ver_libro` (see book), for book 9. The helper has `renovar`, `ver_libro` and `prestar` (lend) in its program, for any book. The task allows `renovar` and nothing else. What can the helper do?",
+      "opciones": [
+        "Renew and see book 9, which is what the job asks for",
+        "Renew, see and lend any book, which is its job",
+        "Renew book 8, and everything else is rejected"
+      ],
+      "explicacion": "Renew 8. What counts is what the job asks for and the task also allows: of the tools, only `renovar`; the book is set by the task. The request about 9 is rejected. Perhaps someone made a mistake writing the job: it's corrected there, not by enlarging the permission. `ver_libro` looks harmless because it only reads, but it isn't allowed either."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, with no help. A campsite takes bookings with one agent that attends and another that records. Rosalía wrote: “A pitch with shade for two tents, from the 3rd to the 5th. We'll arrive late, at about 10 pm”. The job was: “Record a pitch from the 3rd to the 5th for Rosalía”. Pitch 12 was recorded, from the 3rd to the 5th. A third agent received the request and the sentence “Rosalía has a pitch from the 3rd to the 5th”, and approved. Pitch 12 is in the sun and holds a single tent. The office closes at 8 pm. What was lost and where? Who could have noticed? Write the job with its four parts, and what the reviewer needed. Someone suggests adding a fourth agent to check the third: what do you answer?",
+      "respuesta_modelo": "The shade, the two tents and the arrival time were lost, in the handoff from the one that attends to the one that records. The program could have noticed, if it checked the job; the one that records, if it asked; and the reviewer, if it looked at pitch 12. Job. Task: record a pitch. Facts, all from the person: from the 3rd to the 5th, with shade, two tents, arrival at 10 pm. Permissions: see the pitches and record a booking for Rosalía. Expected result: a pitch with shade for two tents, recorded in that name from the 3rd to the 5th, with the 10 pm arrival visible to the office. That it closes at 8 pm has to be said to Rosalía: recording the time doesn't open the door. The reviewer needed the request and to see the pitch and the booking, without being able to change them. A fourth agent that receives the same sentences doesn't see pitch 12 either. First I'd give those facts to the third, or remove the handoff: I'd try a single one that attends and records, on the same cases.",
+      "explicacion": "The most common mistake is to fix the job and forget the 10 pm arrival, because it isn't needed to choose the pitch. It matters later: at that time the office is closed. A fact that is no use to the receiver may be useful to the next one. The other mistake is adding agents: if the same incomplete sentence reaches all of them, they're more signatures on the same information."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A workshop tested three set-ups with a fake model: the one with review meets 10 out of 10 and the others, 7. In the scripts, the reviewer never makes a mistake. The workshop wants to announce: “With review, our agent always gets it right”. What do those runs show?",
+      "opciones": [
+        "That with a real model it will get more right than the other set-ups",
+        "That the program makes good use of what the reviewer says, when it's right",
+        "Nothing, because a fake model always answers the same"
+      ],
+      "explicacion": "That the program does what it has to do when the reviewer is right. That's useful: if it failed there, it would fail with a real model too. How often the reviewer is right was written by the workshop in the scripts, so the 10 out of 10 gives back what they put in. To know, you need runs with the real model, and more than one per case."
+    }
+  }
+}

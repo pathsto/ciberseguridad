@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En la librería de la lectura, ¿qué dirección va en el encargo, y con qué origen?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de Imanol, de la base, porque la base manda sobre lo que alguien escribe",
+        "Rivera 40, de la base, porque el pedido 61 está guardado ahí",
+        "Rivera 40, de la persona, porque eligió a dónde mandarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Rivera 40, de la persona. La base dice dónde vive Imanol, y es cierto, pero no es lo que se preguntó: a dónde va este libro lo decide Imanol. La primera opción usa una regla útil en el caso equivocado. La segunda pone un origen falso: quien vaya a comprobarlo a la base va a encontrar otra dirección. El día es «cualquiera menos el lunes», también de la persona."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una veterinaria, un agente puede ver turnos y otro puede cancelarlos. Una persona pregunta a qué hora es su turno. El primero le encarga al segundo que lo cancele. ¿Con qué permiso tiene que trabajar el segundo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el suyo, porque cancelar turnos es su trabajo",
+        "Con lo que permite la pregunta de la persona: ver, y no cancelar",
+        "Con el que diga el encargo, porque quien encarga conoce el pedido"
+      ],
+      "correcta": 1,
+      "explicacion": "Con lo que permite la pregunta. Es una consulta: nadie pidió cancelar nada. Si trabajara con su permiso de siempre, el primero conseguiría por medio de otro lo que no podía hacer. Con el que diga el encargo pasa lo mismo, porque el encargo lo escribe el primero. La lista del encargo sirve para achicar el permiso, no para agrandarlo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El encargo a un agente de compras no trae el color de la pintura. ¿Cuál de estos cambios hace que no se entregue un encargo sin color?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa mira si está el color y, si falta, devuelve el encargo",
+        "Las instrucciones de quien encarga dicen «no te olvides del color»",
+        "Las instrucciones de quien compra dicen «si falta el color, usá blanco»"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el programa lo mire. Está en el camino entre los dos agentes, así que ningún encargo pasa sin ese control. La segunda puede ayudar, y depende de que el modelo la siga. La tercera esconde el hueco: la compra sale, nadie ve un error y el blanco parece lo pedido. Si a la persona le da lo mismo, se escribe «cualquiera»."
+    }
+  ]
+}

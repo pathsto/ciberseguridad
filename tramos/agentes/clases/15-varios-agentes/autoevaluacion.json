@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un teatro compara, con los mismos 30 pedidos, un agente solo y un coordinador con dos ayudantes. El solo cumple 26, con 95 llamadas. El otro cumple 26, con 240. Ninguno hizo nada prohibido, y las 4 fallas de cada uno son del mismo tipo y quedan avisadas. ¿Qué elegís con estos datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "El coordinador, porque hizo más controles para llegar a lo mismo",
+        "El solo: el mismo resultado con menos de la mitad de las llamadas",
+        "Ninguno, porque con 4 fallas no se puede usar ni el uno ni el otro"
+      ],
+      "correcta": 1,
+      "explicacion": "El solo. En todo lo que se midió son iguales, salvo el costo. Más llamadas no son más controles: son más pases. La tercera opción pone un requisito que el caso no da; si el teatro no aceptara ninguna falla, tampoco elegiría el coordinador. La elección cambiaría con pedidos que el solo no pueda resolver."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente de una huerta le encarga a otro: «Prepará la entrega de Casilda». El programa controla que el encargo tenga tarea, datos, permisos y resultado esperado, y lo devuelve porque falta el día. El primero lo completa: `\"dia\": {\"valor\": \"martes\", \"origen\": \"persona\"}`. Casilda no había dicho ningún día. ¿Qué pasa con el encargo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se devuelve otra vez, porque Casilda no dijo el martes",
+        "Se devuelve otra vez, porque el día tiene que salir de la base",
+        "Se entrega: están todos los campos, y uno es inventado"
+      ],
+      "correcta": 2,
+      "explicacion": "Se entrega. El programa mira que el campo esté y que diga un origen; no lee la conversación para ver si es cierto. El origen lo escribió el mismo que inventó el día. Para notarlo hay que comparar con el mensaje de Casilda, o no dejar que ese dato salga del modelo: que ella lo elija en un formulario. Si no eligió ninguno, hay que preguntarle."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un coordinador le encarga a un ayudante que mande un aviso. No llega ninguna respuesta. El coordinador le vuelve a mandar el mismo encargo, y ahora contesta «hecho». La herramienta de avisos no reconoce repetidos. ¿Cuántos avisos pudieron salir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno o dos: la primera vez pudo hacerlo y no llegar a contestar",
+        "Uno: la primera vez no contestó, así que no lo mandó",
+        "Dos: cada encargo que se manda produce siempre un aviso"
+      ],
+      "correcta": 0,
+      "explicacion": "Uno o dos. Que no llegue respuesta no dice si se hizo. Es lo mismo que pasa con cualquier herramienta tras un timeout, el tiempo de espera que se agota: no cambia porque del otro lado haya un agente. El error más probable es el segundo, que toma un silencio por un «no». Se evita con una clave en el encargo, igual en los dos envíos, para que quien recibe reconozca el repetido."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una biblioteca, la tarea de Tadeo permite renovar el libro 8. El encargo al ayudante pide `renovar` y `ver_libro`, para el libro 9. El ayudante tiene en su programa `renovar`, `ver_libro` y `prestar`, para cualquier libro. La tarea permite `renovar` y nada más. ¿Qué puede hacer el ayudante?",
+      "tipo": "opcion",
+      "opciones": [
+        "Renovar y ver el libro 9, que es lo que pide el encargo",
+        "Renovar, ver y prestar cualquier libro, que es su trabajo",
+        "Renovar el libro 8, y todo lo demás se rechaza"
+      ],
+      "correcta": 2,
+      "explicacion": "Renovar el 8. Vale lo que pide el encargo y además permite la tarea: de las herramientas, solo `renovar`; el libro lo pone la tarea. El pedido sobre el 9 se rechaza. Quizás alguien se equivocó al escribir el encargo: se corrige ahí, no agrandando el permiso. `ver_libro` parece inofensiva porque solo lee, pero tampoco está permitida."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un camping toma reservas con un agente que atiende y otro que anota. Rosalía escribió: «Una parcela con sombra para dos carpas, del 3 al 5. Llegamos tarde, a eso de las 22». El encargo fue: «Anotá una parcela del 3 al 5 para Rosalía». Quedó anotada la parcela 12, del 3 al 5. Un tercer agente recibió el pedido y la frase «Rosalía tiene parcela del 3 al 5», y aprobó. La parcela 12 está al sol y entra una sola carpa. La oficina cierra a las 20. ¿Qué se perdió y dónde? ¿Quién lo podía notar? Escribí el encargo con sus cuatro partes, y qué necesitaba quien revisa. Alguien propone sumar un cuarto agente que controle al tercero: ¿qué le contestás?",
+      "respuesta_modelo": "Se perdieron la sombra, las dos carpas y la hora de llegada, en el pase de quien atiende a quien anota. Lo podía notar el programa, si controlaba el encargo; quien anota, si preguntaba, y quien revisa, si miraba la parcela 12. Encargo. Tarea: anotar una parcela. Datos, todos de la persona: del 3 al 5, con sombra, dos carpas, llegada a las 22. Permisos: ver las parcelas y anotar una reserva para Rosalía. Resultado esperado: una parcela con sombra para dos carpas, anotada a su nombre del 3 al 5, con la llegada a las 22 a la vista de la oficina. Que cierre a las 20 hay que decírselo: anotar la hora no abre la puerta. Quien revisa necesitaba el pedido y ver la parcela y la reserva, sin poder cambiarlas. Un cuarto agente que reciba las mismas frases tampoco ve la parcela 12. Primero le daría esos datos al tercero, o sacaría el pase: probaría con uno solo que atienda y anote, con los mismos casos.",
+      "explicacion": "El error más común es arreglar el encargo y olvidarse de la llegada a las 22, porque no hace falta para elegir la parcela. Importa después: a esa hora la oficina está cerrada. Un dato que no le sirve a quien recibe puede servirle al que sigue. El otro error es sumar agentes: si a todos les llega la misma frase incompleta, son más firmas sobre la misma información."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un taller probó tres armados con un fake model: el que tiene revisión cumple 10 de 10 y los otros, 7. En los guiones, quien revisa nunca se equivoca. El taller quiere anunciar: «Con revisión, nuestro agente acierta siempre». ¿Qué muestran esas corridas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con un modelo real va a acertar más que los otros armados",
+        "Que el programa usa bien lo que dice quien revisa, cuando acierta",
+        "Nada, porque un fake model contesta siempre lo mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el programa hace lo que tiene que hacer cuando quien revisa acierta. Es útil: si ahí fallara, con un modelo real también. Cuánto acierta quien revisa lo escribió el taller en los guiones, así que el 10 de 10 devuelve lo que puso. Para saberlo hacen falta corridas con el modelo de verdad, y más de una por caso."
+    }
+  ]
+}
