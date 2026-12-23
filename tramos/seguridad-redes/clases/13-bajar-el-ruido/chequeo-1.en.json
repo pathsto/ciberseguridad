@@ -1,11 +1,11 @@
 {
-  "original": "2e3ace2ddf9c",
+  "original": "45d65cccd720",
   "preguntas": {
     "c1-1": {
       "enunciado": "A rule detects 95 out of every 100 problems. It also alerts, for no reason, on 2 out of every 100 connections that have none. Today there were 20,000 connections and 20 were a problem. Any one of that rule’s alerts arrives. What’s more likely?",
       "opciones": [
         "That it’s a problem: the rule detects almost all of them",
-        "That it isn’t: almost all the alerts come from connections without a problem",
+        "That it isn’t: almost all the alerts are noise",
         "Both equally: it can be right or wrong"
       ],
       "explicacion": "That it isn’t. The problems give 19 alerts (95% of 20). The other 19,980 connections give about 400 (2%). Of about 419, only 19 are useful: close to one in 22. The most common mistake is the first option, which answers another question: if there’s a problem, does it alert? Here it’s asked the other way round: if it alerts, is there a problem? For that you also have to look at how many connections without a problem there are. The third confuses “there are two possibilities” with “they’re equally likely”."

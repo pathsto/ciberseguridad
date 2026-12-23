@@ -6,11 +6,11 @@ Para cada afirmación, decidí si se sostiene. Para cada una que marques como eq
 
 > **Qué hacer con la regla 1000013**
 >
-> 1. En la semana 1 hubo 44 avisos. Siete hablaban de un problema, y otro problema no tuvo ninguno.
+> 1. En la semana 1 hubo 44 avisos. Siete hablaban de un problema, y otro problema, que se supo por el registro del servidor, no tuvo ninguno.
 > 2. De los 37 inútiles, 12 son errores de la regla y 25 son pedidos permitidos.
-> 3. El límite de un aviso por equipo y por hora calló cuatro avisos útiles: en la semana 1 costó cuatro casos.
+> 3. El límite por equipo y por hora calló cuatro avisos útiles: en la semana 1 costó cuatro casos.
 > 4. `a-precisa` calló un solo aviso útil, el 44, y eso alcanzó para perder un caso, porque P4 no tenía otro.
-> 5. Exceptuar a `respaldos` no perdió casos en la semana 1, así que ese equipo puede quedar afuera de la regla.
+> 5. Exceptuar a `respaldos` no perdió casos en la semana 1, así que puede quedar afuera de la regla.
 > 6. En la semana 2, el límite no sirvió contra el ruido: quedaron los mismos 32 avisos inútiles.
 > 7. Con `a-precisa` quedan 25 inútiles en la semana 1: la regla se sigue equivocando 25 veces.
 > 8. Apagar la regla deja la cola sin ruido y, en la semana 1, cinco problemas sin aviso.
