@@ -1,5 +1,5 @@
 {
-  "original": "810aeccd4946",
+  "original": "d8c7b7408aa6",
   "recursos": {
     "medios-extraibles-dhs": {
       "titulo": "Hardware Asset Management (HWAM) Capability Description",
@@ -288,6 +288,34 @@
     "patrones-agentes": {
       "titulo": "Design Patterns for Securing LLM Agents against Prompt Injections",
       "por_que": "Describes six designs that limit what an outside text can cause, with their costs."
+    },
+    "csf-nist": {
+      "titulo": "El Marco de Seguridad Cibernética (CSF) 2.0 del NIST (The NIST Cybersecurity Framework (CSF) 2.0)",
+      "por_que": "It arranges in six functions what an organization does before, during and after an incident."
+    },
+    "pymes-nist": {
+      "titulo": "Marco de Seguridad Cibernética 2.0 del NIST: Guía de inicio rápido para pequeñas empresas (NIST Cybersecurity Framework 2.0: Small Business Quick-Start Guide), SP 1300",
+      "por_que": "It turns the six functions into questions and actions for a business with few resources."
+    },
+    "incidentes-nist": {
+      "titulo": "Incident Response Recommendations and Considerations for Cybersecurity Risk Management, SP 800-61 Rev. 3",
+      "por_que": "It explains the place of incident response in everyday work. It is the current revision, from April 2025."
+    },
+    "confiables-nist": {
+      "titulo": "Engineering Trustworthy Secure Systems, SP 800-160 Vol. 1 Rev. 1",
+      "por_que": "It defines defense in depth, least privilege and failures from a common cause, with their costs."
+    },
+    "principios-owasp": {
+      "titulo": "Principios de seguridad, Guía del Desarrollador (Security principles, Developer Guide)",
+      "por_que": "It sums up defense in depth and least privilege in a few paragraphs."
+    },
+    "autorizacion-owasp": {
+      "titulo": "Authorization Cheat Sheet",
+      "por_que": "It shows how to plan, grant and test permissions in an application."
+    },
+    "genia-nist": {
+      "titulo": "Artificial Intelligence Risk Management Framework: Generative AI Profile, NIST AI 600-1",
+      "por_que": "It describes the risks specific to models that generate text, including presenting something false with confidence."
     },
     "cifrado-eff": {
       "titulo": "¿Qué debo saber sobre el cifrado? (What Should I Know About Encryption?)",

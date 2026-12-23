@@ -1,0 +1,28 @@
+{
+  "original": "588020c6d970",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A hardware store wants to find out if someone changes a price without permission. Which of these records shows a control that is useful for that today?",
+      "opciones": [
+        "The program writes each price change in a list nobody has ever opened.",
+        "The owner compares the prices with his sheet each morning, and signs.",
+        "Only the owner's account can change a price; it was tested with another."
+      ],
+      "explicacion": "The owner compares the prices with his sheet each morning, and signs. There someone looks and leaves a record. The single account is a good control too, but it prevents: if the change is made with that account, it gives no warning. The list has the information and nobody reads it: it may be useful later, for finding out what happened."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A veterinary clinic wants people who no longer work there to be unable to get into the appointment book. What counts today as a control?",
+      "opciones": [
+        "They were asked by email not to log in again, and they all replied.",
+        "A program that closes accounts was bought, and goes in next Monday.",
+        "Someone tried the account of a person who left in May: it did not open."
+      ],
+      "explicacion": "Someone tried the account of a person who left in May: it did not open. It is on record that that account does not get in, and it can be tried again. The email is a request, even if they all replied. The purchase is a decision: it will count when it is in place and tested. The test is about one account. It is worth repeating it with the others."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A sewing workshop keeps its customers' measurements in a notebook. The threat is losing the notebook. Propose one thing for each moment (prevent, detect and respond) and say how each would be checked.",
+      "respuesta_modelo": "Prevent: always keep it in a drawer and not take it out of the workshop; someone looks at closing time for a few weeks. Detect: check every night that it is there and sign a sheet; the signatures are looked at. Respond: have photos of the pages in another place; it is tested by making a garment with the measurements in the photo.",
+      "explicacion": "Prevent: always keep it in a drawer and not take it out of the workshop; someone looks at closing time for a few weeks. Detect: check every night that it is there and sign a sheet; the signatures are looked at. Respond: have photos of the pages in another place; it is tested by making a garment with the measurements in the photo. Others are valid. What cannot be missing is one for each moment and something that can be looked at afterwards. The most likely mistake is to put three ways of preventing: a drawer, a key and a sign. If the notebook goes missing anyway, nobody finds out and nobody can keep working."
+    }
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "id": "intro-seguridad/14",
+  "titulo": "Defensa en capas: prevenir, detectar, responder y privilegio mínimo",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Comparar un modelo de amenazas propio con uno ajeno y sacar una amenaza solo cuando una constancia muestra que no corresponde",
+    "Decidir, para cada amenaza, qué la previene, qué la detecta y con qué se responde, contando solo los controles que constan y se pueden comprobar",
+    "Encontrar dónde una sola falla deja caer varias defensas y elegir qué arreglar primero",
+    "Achicar el permiso de una persona o de un programa a lo que su tarea necesita, y describir las dos pruebas que lo comprueban"
+  ],
+  "saber_antes": [
+    "Leer un diagrama de flujo de datos con sus constancias (clase 10), escribir una amenaza con su lugar y su control (clase 11), decir qué camino corta una medida (clase 12) y distinguir un pedido de un control (clase 13)."
+  ],
+  "entender": [
+    "Por qué dos defensas que fallan por la misma causa cuentan como una, aunque las dos funcionen cuando se prueban.",
+    "Por qué una amenaza bien escrita puede no corresponder a tu sistema, y por qué «no consta» no alcanza para sacarla."
+  ],
+  "construir": {
+    "que": "El plan de defensa de La Hornalla: la lista de amenazas unida, la grilla de prevenir, detectar y responder, y la tabla de permisos con sus pruebas.",
+    "comprobar": "Compará la grilla con la referencia: la fila de la lista de pedidos perdida tiene que quedar vacía, aunque haya una copia cada noche. Si la llenaste, buscá en K4 si alguien recuperó un pedido y dónde está guardada la copia."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07",
+    "intro-seguridad/08",
+    "intro-seguridad/09",
+    "intro-seguridad/10",
+    "intro-seguridad/11",
+    "intro-seguridad/12",
+    "intro-seguridad/13"
+  ],
+  "minutos": 310,
+  "bibliografia": [
+    {
+      "ref": "csf-nist",
+      "grupo": "base",
+      "para_que": "En español; también existe en inglés. Buscá las funciones Proteger, Detectar, Responder y Recuperar en el apéndice A, y mirá qué piden PR.AA-05 y PR.DS-11."
+    },
+    {
+      "ref": "incidentes-nist",
+      "grupo": "base",
+      "para_que": "En inglés, sección 2.1. Compará las figuras 1 y 2: la respuesta deja de ser un trabajo aparte y se une con lo que se hace todos los días."
+    },
+    {
+      "ref": "confiables-nist",
+      "grupo": "base",
+      "para_que": "En inglés, apéndice E: «Defense In Depth», «Diversity», «Least Privilege» y «Redundancy». Buscá qué dice sobre lo que falla por una misma causa."
+    },
+    {
+      "ref": "principios-owasp",
+      "grupo": "base",
+      "para_que": "En español; también existe en inglés. Leé «Defensa en Profundidad» y «Mínimo Privilegio», y fijate que el permiso también tiene un límite de tiempo."
+    },
+    {
+      "ref": "autorizacion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés, sección «Enforce Least Privileges». De ahí sale probar que los permisos pensados se cumplen y revisar los que sobran."
+    },
+    {
+      "ref": "genia-nist",
+      "grupo": "base",
+      "para_que": "En inglés, sección 2.2, «Confabulation». Explica por qué el tono seguro de un modelo no dice si lo que escribió es cierto."
+    },
+    {
+      "ref": "pymes-nist",
+      "grupo": "profundizar",
+      "para_que": "En español; también existe en inglés. Pocas páginas con preguntas para un comercio chico. Después de la clase, contestá las de Proteger, Detectar y Responder para La Hornalla."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Cuatro protecciones · 6 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. La dueña de la rotisería La Hornalla te dice: «Estamos cubiertos. Hay una copia de los pedidos cada noche en el servidor, un programa del servidor que avisa si algo anda mal, una lista en el servidor de quién entra y una contraseña buena». Sin buscar nada, escribí contra qué protege cada una, qué podría pasar igual y qué agregarías. Conservá esta primera versión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres respuestas pendientes · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres momentos · 10 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Eso cuenta? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué cae junto · 10 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "La misma causa · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una lista que hizo otro · 10 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué fila se saca · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "comparar",
+      "tipo": "practica",
+      "titulo": "Tu modelo y el de un agente · 40 min",
+      "archivo": "comparar.md",
+      "entrega": true,
+      "solucion": "comparar-solucion.md"
+    },
+    {
+      "id": "controles",
+      "tipo": "practica",
+      "titulo": "Qué cuenta hoy · 30 min",
+      "archivo": "controles.md",
+      "entrega": true,
+      "solucion": "controles-solucion.md"
+    },
+    {
+      "id": "capas",
+      "tipo": "practica",
+      "titulo": "Dónde una falla deja caer todo · 45 min",
+      "archivo": "capas.md",
+      "entrega": true,
+      "solucion": "capas-solucion.md"
+    },
+    {
+      "id": "privilegio",
+      "tipo": "practica",
+      "titulo": "El permiso justo · 30 min",
+      "archivo": "privilegio.md",
+      "entrega": true,
+      "solucion": "privilegio-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "La cooperadora de la escuela · 35 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la biblioteca · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu plan revisado · 25 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

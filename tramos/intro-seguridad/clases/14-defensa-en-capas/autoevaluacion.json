@@ -1,0 +1,61 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El sistema de una inmobiliaria pide contraseña y un código que llega por mail. Ese mail se abre con la misma contraseña, sin nada más. Alguien consigue la contraseña. ¿Cuántas capas quedan para frenarlo?",
+      "opciones": [
+        "Ninguna: con la contraseña también lee el código.",
+        "Una: todavía le falta el código que llega por mail.",
+        "Dos: la contraseña y el código son pasos distintos."
+      ],
+      "correcta": 0,
+      "explicacion": "Ninguna: con la contraseña también lee el código. Son dos pasos y una sola causa. Para contar capas hay que decir frente a qué. Si alguien adivinara el código sin tener la contraseña, la contraseña todavía lo frenaría. Se arregla con un código que llegue a otro lado, o con otra contraseña para el mail."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una lavandería tiene casilleros. La clienta recibe por mensaje un código de un solo uso y retira su ropa. La lavandería guarda teléfono y número de casillero. No guarda nombres ni direcciones: consta en el formulario y se miró la lista. El miércoles se intentó usar un código ya usado y no abrió. No consta quién puede ver la lista. Un agente propuso: (1) alguien abre un casillero con un código ya usado; (2) alguien se lleva de la lista las direcciones de las clientas; (3) alguien mira la lista y junta los teléfonos. ¿Qué hacés con cada una?",
+      "respuesta_modelo": "La 1 queda, con control: el código usado no abrió el miércoles. La 2 no corresponde: la lista no tiene direcciones. La 3 queda abierta: los teléfonos sí están y no consta quién los ve.",
+      "explicacion": "La 1 queda, con control: el código usado no abrió el miércoles. La 2 no corresponde: la lista no tiene direcciones. La 3 queda abierta: los teléfonos sí están y no consta quién los ve. El error más probable es sacar también la 1, porque el control funcionó. Queda en la lista para saber qué volver a probar si cambia el sistema. La 2 y la 3 se parecen: las separa qué dato guarda la lista."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A la noche, la alarma de un vivero suena cuando la temperatura baja demasiado. Se probó y suena. A esa hora no hay nadie y no avisa a ningún otro lado. En julio se perdieron plantas. Hay plata para una sola mejora. ¿Cuál elegís?",
+      "opciones": [
+        "Una segunda alarma, igual a la primera, en la otra punta del vivero.",
+        "Que el aviso le llegue a alguien que viva cerca y sepa qué hacer.",
+        "Un registro que guarde la temperatura de cada noche, para revisarlo."
+      ],
+      "correcta": 1,
+      "explicacion": "Que el aviso le llegue a alguien que viva cerca y sepa qué hacer. La alarma detecta, pero nadie recibe el aviso ni actúa. Dos alarmas que nadie oye fallan por lo mismo. El registro ayuda a entender lo que pasó y llega tarde para las plantas. Después hay que probarlo: una noche, con la persona en su casa."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un teatro, el programa que vende entradas usa la misma cuenta que administra todo: precios, sueldos y ventas. Para vender necesita leer los precios y las butacas libres, y anotar cada venta. Alguien propone darle una cuenta que solo lea. ¿Qué le contestás, qué permiso le darías y con qué dos pruebas lo comprobarías?",
+      "respuesta_modelo": "Que leer solo no alcanza: no podría anotar la venta. Le daría una cuenta que lea precios y butacas, y anote ventas. No puede ver sueldos ni cambiar precios. Primera prueba: con esa cuenta, intentar leer un sueldo; tiene que fallar. Segunda: vender una entrada de prueba; tiene que quedar anotada.",
+      "explicacion": "Que leer solo no alcanza: no podría anotar la venta. Le daría una cuenta que lea precios y butacas, y anote ventas. No puede ver sueldos ni cambiar precios. Primera prueba: con esa cuenta, intentar leer un sueldo; tiene que fallar. Segunda: vender una entrada de prueba; tiene que quedar anotada. El error más probable es probar solo que lo prohibido falla. Si vender tampoco anda, alguien va a volver a la cuenta que puede todo. La cuenta nueva no evita una venta falsa: achica lo que se pierde si el programa falla."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Trabajás en una librería. Los pagos los maneja una empresa de afuera, que dice que sus controles funcionan. Una compañera quiere intentar entrar a esa empresa para comprobarlo. ¿Qué hacés?",
+      "opciones": [
+        "La ayudo, porque un control que no se probó no cuenta.",
+        "Le digo que pruebe una sola vez y que no copie nada.",
+        "Le pido a la empresa sus pruebas, y no intento nada."
+      ],
+      "correcta": 2,
+      "explicacion": "Le pido a la empresa sus pruebas, y no intento nada. Que un control se tenga que comprobar no da permiso para probarlo en un sistema ajeno. Hace falta autorización escrita de quien puede darla. Mientras tanto, anotás ese control como dicho y sin comprobar. Una sola vez también es un acceso sin permiso."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La encargada de un depósito recibe unos 200 avisos por día en el celular, casi todos por puertas que quedan abiertas un minuto. La semana pasada, uno avisó de una puerta forzada y lo vio tres días después. El jefe propone sumar una cámara que mande más avisos a ese mismo celular. ¿Qué capas hay hoy, qué falla y qué harías?",
+      "respuesta_modelo": "Hay una detección que avisa y que en los hechos no se mira a tiempo. No consta nada para responder. Más avisos al mismo celular caen por la misma causa: una persona que no da abasto. Dejaría de avisar por las puertas de un minuto, mandaría las puertas forzadas por separado y escribiría quién va y qué hace. Lo probaría con una puerta forzada de mentira, y mediría cuánto tarda alguien en contestar.",
+      "explicacion": "Hay una detección que avisa y que en los hechos no se mira a tiempo. No consta nada para responder. Más avisos al mismo celular caen por la misma causa: una persona que no da abasto. Dejaría de avisar por las puertas de un minuto, mandaría las puertas forzadas por separado y escribiría quién va y qué hace. Lo probaría con una puerta forzada de mentira, y mediría cuánto tarda alguien en contestar. El error más probable es decir que la detección falta. El aviso llegó; lo que falló fue que alguien lo leyera y supiera qué hacer. La culpa tampoco es de la encargada: nadie puede leer bien 200 avisos por día. La cámara puede servir después, para ver qué pasó."
+    }
+  ]
+}

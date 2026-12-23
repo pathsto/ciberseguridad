@@ -1,0 +1,95 @@
+{
+  "original": "deffa37a31e5",
+  "titulo": "Defense in depth: prevent, detect, respond and least privilege",
+  "objetivos": [
+    "Compare your own threat model with someone else's and remove a threat only when a record shows that it does not apply",
+    "Decide, for each threat, what prevents it, what detects it and how to respond, counting only the controls that are on record and can be checked",
+    "Find where a single failure brings down several defenses and choose what to fix first",
+    "Narrow a person's or a program's permission to what their task needs, and describe the two tests that check it"
+  ],
+  "saber_antes": [
+    "Read a data flow diagram with its records (class 10), write a threat with its place and its control (class 11), say which path a measure cuts (class 12) and tell a request from a control (class 13)."
+  ],
+  "entender": [
+    "Why two defenses that fail from the same cause count as one, even if both work when they are tested.",
+    "Why a well-written threat may not apply to your system, and why “not on record” is not enough to remove it."
+  ],
+  "construir": {
+    "que": "La Hornalla's defense plan: the joined list of threats, the prevent, detect and respond grid, and the table of permissions with its tests.",
+    "comprobar": "Compare the grid with the reference: the row for the lost order list has to end up empty, even though there is a copy every night. If you filled it in, look in K4 for whether anyone recovered an order and where the copy is kept."
+  },
+  "bibliografia": {
+    "csf-nist": {
+      "para_que": "The link opens the official Spanish edition; the English original is linked in the first reading. Find the Protect, Detect, Respond and Recover functions in appendix A, and see what PR.AA-05 and PR.DS-11 ask for."
+    },
+    "incidentes-nist": {
+      "para_que": "Section 2.1. Compare figures 1 and 2: response stops being separate work and joins what is done every day."
+    },
+    "confiables-nist": {
+      "para_que": "Appendix E: “Defense In Depth”, “Diversity”, “Least Privilege” and “Redundancy”. Look for what it says about things that fail from the same cause."
+    },
+    "principios-owasp": {
+      "para_que": "The link opens the Spanish edition; the English one is linked in the second reading. Read “Defense in Depth” and “Least Privilege”, and notice that permission also has a time limit."
+    },
+    "autorizacion-owasp": {
+      "para_que": "Section “Enforce Least Privileges”. Testing that the planned permissions are enforced and reviewing the ones that are too much come from there."
+    },
+    "genia-nist": {
+      "para_que": "Section 2.2, “Confabulation”. It explains why a model's confident tone does not say whether what it wrote is true."
+    },
+    "pymes-nist": {
+      "para_que": "The link opens the Spanish edition; it also exists in English, as NIST SP 1300. A few pages of questions for a small business. After the class, answer the ones under Protect, Detect and Respond for La Hornalla."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Four protections · 6 min",
+      "texto": "Fictional case. The owner of the takeaway La Hornalla tells you: “We're covered. There's a copy of the orders every night on the server, a program on the server that warns us if something goes wrong, a list on the server of who logs in and a good password”. Without looking anything up, write what each one protects against, what could happen anyway and what you would add. Keep this first version."
+    },
+    "repaso": {
+      "titulo": "Three pending answers · 6 min"
+    },
+    "lectura": {
+      "titulo": "Three moments · 10 min"
+    },
+    "chequeo-1": {
+      "titulo": "Does that count? · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "What falls together · 10 min"
+    },
+    "chequeo-2": {
+      "titulo": "The same cause · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "A list someone else made · 10 min"
+    },
+    "chequeo-3": {
+      "titulo": "Which row is removed · 6 min"
+    },
+    "comparar": {
+      "titulo": "Your model and an agent's · 40 min"
+    },
+    "controles": {
+      "titulo": "What counts today · 30 min"
+    },
+    "capas": {
+      "titulo": "Where one failure brings everything down · 45 min"
+    },
+    "privilegio": {
+      "titulo": "Just the right permission · 30 min"
+    },
+    "caso-nuevo": {
+      "titulo": "The school's parents' association · 35 min"
+    },
+    "error": {
+      "titulo": "The library's report · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your revised plan · 25 min"
+    }
+  }
+}

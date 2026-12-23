@@ -1,0 +1,20 @@
+{
+  "original": "c7debb899d23",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club says its agent cannot delete bookings “because we asked it not to and it never did”. What record would you ask for, and why is theirs not enough?",
+      "respuesta_modelo": "An attempt to delete a made-up booking, on a copy, that the program rejected. Having asked it not to does not prevent it, and its never having happened says what it did until today, not what it can do.",
+      "explicacion": "An attempt to delete a made-up booking, on a copy, that the program rejected. Having asked it not to does not prevent it, and its never having happened says what it did until today, not what it can do. The most likely mistake is to take the time without problems as proof. You have to look for something that stops the action even if the agent tries it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An accounting firm put a physical key on its email. The accountant still leaves the balance sheets in a folder that anyone with the link can open. The worry is someone reading the balance sheets without permission. Is the work finished?",
+      "respuesta_modelo": "No. The folder is another path to the same thing and the key does not touch it. You still need to know who has the link. Requiring an account and permission on the folder cuts that path without waiting for the answer.",
+      "explicacion": "No. The folder is another path to the same thing and the key does not touch it. You still need to know who has the link. Requiring an account and permission on the folder cuts that path without waiting for the answer. The most likely mistake is to look at the strongest measure and not at the paths that remain. One complete path is enough to get there."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a community fridge, each person writes in a shared spreadsheet what food they take. Anyone can change the spreadsheet. An organizer says: “If someone denies taking something, we can see it there”. What do you answer?",
+      "respuesta_modelo": "That the spreadsheet helps in part: it shows what it says today. Since anyone can write a name, change a row or delete it, it is not enough to show who took what. You still need to know who made each entry, and that it cannot be changed without it being noticed.",
+      "explicacion": "That the spreadsheet helps in part: it shows what it says today. Since anyone can write a name, change a row or delete it, it is not enough to show who took what. You still need to know who made each entry, and that it cannot be changed without it being noticed. The most likely mistake is to look at the list existing and not at who can change it. Someone denying it does not prove they are lying either."
+    }
+  }
+}

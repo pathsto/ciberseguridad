@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una ferretería quiere enterarse si alguien cambia un precio sin permiso. ¿Cuál de estas constancias muestra un control que hoy sirve para eso?",
+      "opciones": [
+        "El programa anota cada cambio de precio en una lista que nadie abrió nunca.",
+        "El dueño compara cada mañana los precios con su hoja, y firma el control.",
+        "Solo la cuenta del dueño puede cambiar un precio, y se probó ayer con otra."
+      ],
+      "correcta": 1,
+      "explicacion": "El dueño compara cada mañana los precios con su hoja, y firma el control. Ahí alguien mira y deja constancia. La cuenta única también es un buen control, pero previene: si el cambio se hace con esa cuenta, no avisa. La lista tiene el dato y nadie lo lee: puede servir después, para averiguar."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una veterinaria quiere que quienes ya no trabajan ahí no puedan entrar a la agenda. ¿Qué cuenta hoy como control?",
+      "opciones": [
+        "Se les pidió por mail que no vuelvan a entrar, y todos contestaron.",
+        "Se compró un programa que cierra cuentas, y se instala el lunes que viene.",
+        "Se intentó entrar con la cuenta de quien se fue en mayo, y no abrió."
+      ],
+      "correcta": 2,
+      "explicacion": "Se intentó entrar con la cuenta de quien se fue en mayo, y no abrió. Consta que esa cuenta no entra, y se puede volver a intentar. El mail es un pedido, aunque todos hayan contestado. La compra es una decisión: va a contar cuando esté puesta y probada. La prueba habla de una cuenta. Conviene repetirla con las demás."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un taller de costura guarda las medidas de sus clientas en un cuaderno. La amenaza es que el cuaderno se pierda. Proponé una cosa para cada momento (prevenir, detectar y responder) y decí cómo se comprobaría cada una.",
+      "respuesta_modelo": "Prevenir: guardarlo siempre en un cajón y no sacarlo del taller; se mira al cierre durante unas semanas. Detectar: revisar cada noche que esté y firmar una hoja; se miran las firmas. Responder: tener fotos de las páginas en otro lugar; se prueba haciendo una prenda con las medidas de la foto.",
+      "explicacion": "Prevenir: guardarlo siempre en un cajón y no sacarlo del taller; se mira al cierre durante unas semanas. Detectar: revisar cada noche que esté y firmar una hoja; se miran las firmas. Responder: tener fotos de las páginas en otro lugar; se prueba haciendo una prenda con las medidas de la foto. Valen otras. Lo que no puede faltar es una para cada momento y algo que se pueda mirar después. El error más probable es poner tres maneras de prevenir: un cajón, una llave y un cartel. Si el cuaderno falta igual, nadie se entera ni puede seguir trabajando."
+    }
+  ]
+}
