@@ -149,7 +149,56 @@ cp /tmp/referencia.service trabajo/turnos.service; aplicar; systemctl start etiq
 systemctl stop etiquetas; systemctl enable --quiet etiquetas; rechazar 'etiquetas habilitada' 'volver a arrancar' 1
 systemctl disable --quiet etiquetas; bash check.sh > /dev/null || falla 'check rechazó la referencia al final'
 
-titulo '9. Borrar'
+titulo '9. El caso de las mareas'
+useradd -m estacion; chmod 755 /home/estacion
+useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin mareas
+install -d -m 755 /srv/mareas/contratos /home/estacion/lecturas; install -d -o mareas /srv/mareas/informes
+echo 1 | tee /home/estacion/lecturas/hoy.csv /tmp/viento.csv /srv/mareas/contratos/a.txt > /dev/null
+cat > /opt/mareas.py <<'PY'
+import socket
+def ver(que, f):
+    try: f(); print(que, "sí")
+    except OSError as e: print(que, "no", e.strerror)
+def puerto():
+    with socket.socket() as s: s.bind(("127.0.0.1", 8080))
+ver("puerto 8080", puerto)
+ver("leer lecturas", lambda: open("/home/estacion/lecturas/hoy.csv").read())
+ver("leer viento", lambda: open("/tmp/viento.csv").read())
+ver("escribir informes", lambda: open("/srv/mareas/informes/hoy.txt", "w").write("1"))
+ver("leer contratos", lambda: open("/srv/mareas/contratos/a.txt").read())
+print([l for l in open("/proc/self/status") if l.startswith("CapBnd")][0].strip())
+PY
+mareas() {
+    { echo '[Service]'; cat; printf 'Type=oneshot\nStandardOutput=truncate:/run/mareas.txt\nExecStart=/usr/bin/python3 /opt/mareas.py\n'; } > /run/systemd/system/mareas.service
+    systemctl daemon-reload; systemctl start mareas || falla 'mareas no corrió'; cat /run/mareas.txt
+}
+echo '-- copiada'
+mareas <<'FIN'
+User=mareas
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+InaccessiblePaths=-/srv/mareas/contrato
+FIN
+exigir 'mareas copiada' 'sí no no no sí' "$(awk '/^(puerto|leer|escribir)/ {print $3}' /run/mareas.txt | paste -sd' ')"
+echo '-- corregida'
+mareas <<'FIN'
+User=mareas
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/mareas/informes
+ProtectHome=tmpfs
+BindReadOnlyPaths=/home/estacion/lecturas
+InaccessiblePaths=/srv/mareas/contratos
+FIN
+exigir 'mareas corregida' 'sí sí sí sí no' "$(awk '/^(puerto|leer|escribir)/ {print $3}' /run/mareas.txt | paste -sd' ')"
+rm /run/systemd/system/mareas.service
+
+titulo '10. Borrar'
 mostrar bash vivero.sh borrar
 for ruta in /opt/vivero-quintral /srv/vivero-quintral /var/lib/turnos /var/lib/vivero-06 "$unidad" /run/systemd/system/turnos-sonda.service /tmp/aviso-de-otro-programa.txt; do
     [[ ! -e $ruta && ! -L $ruta ]] || falla "quedó $ruta"
