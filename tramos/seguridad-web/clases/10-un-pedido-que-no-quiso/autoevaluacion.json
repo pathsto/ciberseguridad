@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un gimnasio tiene su aplicación en `https://socios.example.org` y le da a cada profesor una página propia en `https://profes.example.org/<nombre>`, con el HTML que quiera. La aplicación acepta un `POST` solo si `Sec-Fetch-Site` es `same-origin` o `same-site`, y no usa token. La cookie lleva `SameSite=Strict`. ¿Puede la página de un profesor anotar a una socia en una clase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: la cookie viaja y la regla acepta el pedido",
+        "No: `Strict` deja la cookie afuera",
+        "No: la regla solo acepta páginas de la aplicación"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede. Las dos direcciones son del mismo sitio, así que `Strict` no limita nada entre ellas, y el navegador dice `same-site`, que la regla acepta. Se arregla aceptando solo `same-origin`. Aceptar `same-site` tendría sentido si nadie más escribiera páginas en ese sitio. La pregunta es siempre la misma: quién puede publicar ahí."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una biblioteca, cada formulario lleva un token, y el servidor lo compara con el de la sesión. Los préstamos se renuevan con un enlace a `/renovar?libro=9`, que es un `GET` y no lleva token. La cookie es `Lax`. Alguien dice: «está cubierto, porque `Lax` frena lo que viene de otro sitio». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: es lo que hace `Lax`",
+        "Que `Lax` deja pasar justo ese caso: seguir un enlace",
+        "Que hace falta `Strict`, y con eso el enlace queda bien"
+      ],
+      "correcta": 1,
+      "explicacion": "Que `Lax` deja pasar ese caso. Limita los formularios con `POST` de otro sitio, y permite la cookie al seguir un enlace. `Strict` frenaría el enlace desde otro sitio, pero no el de una página del mismo sitio, y la ruta seguiría cambiando datos con un `GET`. El arreglo es que renovar sea un `POST` con su token, como los demás formularios."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un comedor escolar compara el token así: busca en la tabla de sesiones **cualquier** fila de esa cuenta que lo tenga. No mira el origen. Hugo salió ayer de una computadora compartida, y la salida borra la fila. Hoy tiene una sesión en su teléfono y otra en su notebook. ¿Qué token aceptaría en un pedido de la notebook, además del de la notebook?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de la computadora compartida",
+        "El de cualquier otra cuenta",
+        "El del teléfono"
+      ],
+      "correcta": 2,
+      "explicacion": "El del teléfono: es de la misma cuenta y su fila existe. El de la computadora compartida ya no figura, porque la salida borró la fila. El de otra cuenta no pasa, porque la búsqueda mira la cuenta. Es mejor que mirar solo si el token existe, y sigue siendo más de lo que hace falta: la regla pide el de esa sesión."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una prueba manda `POST /domicilio` desde la propia página, con el token de otra persona, y recibe 403. La tabla de la prueba dice: «origen: probado; token: probado». ¿Qué parte se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo la del token",
+        "Solo la del origen",
+        "Las dos, porque el pedido pasó por ambas"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo la del token. El pedido salía de la propia página, así que la comprobación del origen tenía que dejarlo pasar, y lo rechazó la otra. Pasar por una comprobación no es probarla: para eso hay que darle algo que tenga que rechazar. Falta un pedido ajeno con el token correcto. Y para el token, además, uno sin campo y uno viejo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria tiene su aplicación en `https://aire.example.org`. Quien conduce un programa puede publicar una nota, con un formulario, y bajarla, con un enlace que hace `GET /notas/<n>/bajar`. La cookie es `Lax`. No hay token ni se mira el origen. Las notas muestran comentarios de oyentes, que salen con escape. En `https://archivo.example.org`, una empresa contratada publica páginas propias. Decí qué pedidos ajenos cambian algo hoy, y desde dónde. Proponé los cambios en orden, y para cada uno una prueba que falle antes. ¿Qué dos pruebas hacen falta para que ninguna defensa tape a la otra? ¿Qué quedaría sin cubrir?",
+      "respuesta_modelo": "Hoy, un enlace desde cualquier sitio baja una nota, porque `Lax` manda la cookie al seguir un enlace. El formulario de publicar, desde otro sitio, llega sin la cookie en un navegador que respeta el atributo; desde `archivo.example.org`, que es del mismo sitio, llega con ella y publica. Primer cambio: bajar pasa a ser un `POST`; la prueba manda el `GET` y mira en la base que la nota siga publicada. Segundo: los pedidos que cambian datos aceptan solo `same-origin`, y si falta esa cabecera, el `Origin` propio; la prueba los manda desde el mismo sitio y desde otro. Tercero: un token por sesión en los dos formularios; la prueba manda uno ausente, uno viejo y el de otra persona. Para que no se tapen: el pedido ajeno lleva el token correcto, y los del token salen de la propia página. En todos se mira la base y se comprueba que el uso normal siga andando. Queda sin cubrir una falla de XSS: hoy los comentarios salen con escape, y si alguien lo saca, un script en la página pasa las dos defensas.",
+      "explicacion": "Lo que más se olvida es separar los dos orígenes ajenos. Desde otro sitio, hoy el problema es el enlace; desde `archivo.example.org`, también el formulario. Si propusiste solo el token, los formularios quedan cuidados, y el `GET` sigue abierto hasta que cambie de método. Si propusiste `Strict`, frena el enlace desde otro sitio y no hace nada con el del mismo. El orden puede ser otro: lo que no puede faltar es que cada prueba deje una sola razón para el rechazo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una ruta muestra un turno si se la pide con su número: `GET /turnos/31`. Comprueba que haya una sesión abierta, y nada más. Los formularios tienen token y se mira el origen. Marta entra con su cuenta, escribe esa dirección y ve el turno de otra persona. ¿Qué falla es?",
+      "tipo": "opcion",
+      "opciones": [
+        "CSRF: el pedido no llevaba token ni salió de una página propia",
+        "Falta comprobar de quién es el turno",
+        "Falta `SameSite` en la cookie de la sesión"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta comprobar de quién es. Marta quiso hacer ese pedido, desde su navegador y con su sesión: no hay ninguna página ajena. Lo que falta es el permiso sobre ese dato. CSRF es al revés: el permiso está bien, y la persona no quiso. Ningún token arregla esto, porque Marta tiene el suyo. Cuando algo no debería haber pasado, conviene preguntar primero quién hizo el pedido y si quería hacerlo."
+    }
+  ]
+}

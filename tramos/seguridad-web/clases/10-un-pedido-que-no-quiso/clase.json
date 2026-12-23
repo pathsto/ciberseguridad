@@ -1,0 +1,172 @@
+{
+  "id": "seguridad-web/10",
+  "titulo": "Un pedido que la persona no quiso hacer: cross-site request forgery (CSRF)",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un pedido y una respuesta HTTP: método, ruta, cabeceras y código de estado, como en la clase 12 de Redes de datos.",
+    "Decir qué aporta un texto al azar frente a uno que se puede calcular, como en la clase 2 de Criptografía aplicada. El repaso lo recuerda.",
+    "Leer y completar funciones cortas en Python, y reconocer un formulario en HTML. Qué manda el navegador con cada pedido, y qué es una sesión, se recuerda en la lectura.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Flask y las pruebas con unittest se explican acá."
+  ],
+  "entender": [
+    "Por qué una cookie correcta no dice de qué página salió un pedido.",
+    "Qué separa mismo sitio de mismo origen, y qué defensa mira cada cosa.",
+    "Por qué dos defensas juntas pueden esconder que una está rota."
+  ],
+  "construir": {
+    "que": "Una tabla de lo que mandó tu navegador desde dos páginas ajenas, y dos defensas en una aplicación en Flask, cada una con pruebas que la revisan sola.",
+    "comprobar": "Corré las pruebas antes de cada arreglo: tienen que fallar. Después pasan todas. El caso que descubre un trabajo mal hecho es el pedido de 127.0.0.1:8019 con el token correcto: si cambia el correo, la comprobación del origen acepta de más, y sin ese caso no se nota. Comprobá también que los formularios del taller sigan andando."
+  },
+  "objetivos": [
+    "Predecir y observar si el navegador manda la cookie según la página, el método y SameSite, y anotar con qué navegador.",
+    "Explicar por qué dos direcciones son el mismo sitio y dos orígenes.",
+    "Escribir una comprobación del origen y un token atado a la sesión, y sacar los cambios de datos de los GET.",
+    "Probar cada defensa con la otra dejando pasar, con token ausente, viejo y de otra sesión.",
+    "Explicar por qué CORS no evita el cambio y por qué una falla de XSS saltea las dos defensas."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "csrf-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. «Fetch metadata» y «Defense in depth: SameSite cookies» son la lectura de la parte 1."
+    },
+    {
+      "ref": "csrf-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Synchronizer Token Pattern» es la lectura de la parte 5."
+    },
+    {
+      "ref": "cookies-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Los tres valores de `SameSite`, y los dos minutos cuando falta el atributo."
+    },
+    {
+      "ref": "fetch-site-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué quiere decir cada valor de `Sec-Fetch-Site`."
+    },
+    {
+      "ref": "origen-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Cuándo manda el navegador la cabecera `Origin`, y cuándo dice `null`."
+    },
+    {
+      "ref": "sitio-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué cuenta para decir que dos direcciones son el mismo sitio."
+    },
+    {
+      "ref": "cors-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué decide CORS, y qué pedidos se mandan sin preguntar antes."
+    },
+    {
+      "ref": "cookies-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. La sección 8.5: las cookies no se separan por puerto."
+    },
+    {
+      "ref": "sitio-whatwg",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La definición exacta de sitio, con el caso de una dirección IP. Lectura optativa."
+    },
+    {
+      "ref": "flask-seguridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué deja Flask a cargo de quien programa, con un apartado sobre CSRF."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La baja que nadie pidió (8 min)",
+      "texto": "Caso ficticio. Una cooperativa de alimentos tiene una página donde cada socio arma su bolsón semanal. El jueves, Elsa entra con su contraseña, arma el suyo y deja la pestaña abierta. Después abre otra página, que promete recetas, y aprieta «Ver más». El viernes le avisan que su bolsón se dio de baja. El registro de la cooperativa dice que el pedido llegó desde el navegador de Elsa, con su sesión abierta y sin ningún error. Elsa no apretó «Dar de baja», y nadie más usó su computadora ni supo su contraseña. ¿Cómo pudo pasar? ¿Qué tendría que mirar el servidor, además de la sesión, para no aceptar ese pedido? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá la respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "La cookie llega sola (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién armó el pedido (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "De dónde salió el pedido (11 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Mismo sitio, otro origen (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un dato que la otra página no tiene (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién contestó el 403 (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/10-un-pedido-que-no-quiso",
+      "verifica": "labs/10-un-pedido-que-no-quiso/check.sh",
+      "titulo": "Dos defensas contra un pedido ajeno (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué compara la regla que nombra: un sitio, un origen o un token. Si habla de una prueba, contá cuántas razones había para rechazar ese pedido.",
+      "titulo": "Las notas para quien siga (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

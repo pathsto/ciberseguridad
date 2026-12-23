@@ -43,7 +43,7 @@ La primera fila parece rara, porque la página ajena no tiene el token correcto.
 
 Leer es la palabra que importa. Para cambiar el correo de Ana no hace falta leer nada. Un formulario común se manda sin pedir permiso, y un `fetch` que manda lo mismo que un formulario, también. El pedido llega, el servidor lo cumple y recién entonces el navegador se niega a mostrarle la respuesta al script. El daño ya está hecho.
 
-Hay pedidos que sí preguntan antes, por ejemplo los que llevan JSON o una cabecera propia. MDN los describe como otra defensa, para aplicaciones que no usan formularios. El taller los usa.
+Hay pedidos que sí preguntan antes, por ejemplo los que llevan JSON o una cabecera propia. MDN los describe como otra defensa, para aplicaciones que mandan todo con scripts. El taller usa formularios comunes, así que no le sirve.
 
 Lo que CORS protege es otra cosa, y también hace falta acá: gracias a que la respuesta no se puede leer, la página ajena no puede pedir «Mi cuenta» y copiar el token.
 

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un vivero manda un formulario con el campo oculto `descuento=0`. Una persona recibe esa página en su navegador. ¿Qué puede hacer con ese campo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Verlo y cambiarlo antes de mandar el formulario",
+        "Verlo, pero no cambiarlo: el navegador lo protege",
+        "Ni verlo ni cambiarlo: por eso se llama oculto"
+      ],
+      "correcta": 0,
+      "explicacion": "Verlo y cambiarlo. «Oculto» quiere decir que no se dibuja en la página. El valor está en el HTML, y quien la recibe puede leerlo y mandar otro. Por eso un campo oculto no sirve para decidir un precio. Hoy vas a usar uno para otra cosa: un valor que no importa que la persona vea, y que el servidor compara con el que guardó."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Un programa pide `GET /turnos/12` y la conexión se corta antes de la respuesta. Lo pide de nuevo. ¿Por qué se puede repetir sin miedo, si el servidor respeta el sentido del método?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el servidor descarta los pedidos repetidos",
+        "Porque un `GET` pide algo y no debería cambiar datos",
+        "Porque un `GET` viaja sin cookies ni datos de la persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Porque `GET` es para pedir. Repetirlo no debería dejar nada distinto. El servidor no descarta los repetidos por su cuenta. Y un `GET` sí puede llevar cookies: el error de la tercera opción es creer que, como no lleva formulario, no dice nada de quien pide. Lo que hace seguro repetirlo es una promesa del programa, y un programa mal hecho la rompe."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un club necesita un código por socio que nadie de afuera pueda anticipar. Tiene el correo de cada uno, y los correos se conocen. ¿Cuál sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "El SHA-256 del correo",
+        "El número de socio, con ceros adelante",
+        "32 bytes al azar, guardados junto al socio"
+      ],
+      "correcta": 2,
+      "explicacion": "Los 32 bytes al azar. El SHA-256 parece un texto al azar y no lo es: quien conoce el correo hace la misma cuenta y llega al mismo valor. El número de socio se prueba en orden. Un valor al azar no se puede calcular desde nada, y por eso hay que guardarlo. El error más común es confundir algo que se ve raro con algo que no se puede predecir."
+    }
+  ]
+}

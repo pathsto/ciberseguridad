@@ -1,66 +1,69 @@
-# Un dato que la otra página no tiene
+---
+original: 000000000000
+---
+# Something the other page doesn’t have
 
-## El token
+## The token
 
-La otra defensa rompe la tercera condición: que todo lo que lleva el pedido se pueda adivinar.
+The other defence breaks the third condition: that everything the request carries can be guessed.
 
-Cuando empieza una sesión, el servidor inventa un texto al azar, el **token**, y lo guarda junto a ella. Lo escribe en un campo oculto de cada formulario que muestra:
+When a session begins, the server makes up a random text, the **token**, and stores it with the session. It writes it in a hidden field of every form it shows:
 
 ```html
-<input type="hidden" name="token" value="<texto al azar>">
+<input type="hidden" name="token" value="<random text>">
 ```
 
-Al llegar el pedido, compara el token del formulario con el de **esa** sesión. Si falta o es otro, lo rechaza. OWASP llama a esto **synchronizer token pattern**.
+When the request arrives, it compares the form’s token with the one of **that** session. If it’s missing or it’s another one, it rejects the request. OWASP calls this the **synchronizer token pattern**.
 
-La página ajena puede escribir el mismo campo, pero no sabe qué poner. La diferencia con la cookie es quién lo agrega: la cookie la suma el navegador, y el token tiene que ponerlo la página que armó el formulario.
+The other page can write the same field, but it doesn’t know what to put in it. The difference from the cookie is who adds it: the browser adds the cookie, and the token has to be put there by the page that built the form.
 
-## Las tres maneras de comprobarlo mal
+## Three ways to check it wrongly
 
-- **Que exista.** Si solo mirás que el campo no esté vacío, sirve cualquier texto.
-- **Que esté en la tabla.** Parece mejor y no alcanza. Quien arma la página ajena puede tener su propia cuenta, y por lo tanto un token correcto: el suyo.
-- **Que sea de la misma cuenta.** Deja pasar el de una sesión que ya terminó o el de otro aparato.
+- **That it exists.** If you only check that the field isn’t empty, any text will do.
+- **That it’s in the table.** It looks better and it isn’t enough. Whoever builds the other page can have an account of their own, and so a correct token: theirs.
+- **That it’s from the same account.** It lets through the one from a session that has ended or from another device.
 
-La comparación buena es una sola: el token que llegó contra el de la sesión que trae la cookie de ese pedido.
+There’s only one good comparison: the token that arrived against that of the session the request’s cookie brings.
 
-## Dos defensas, y cómo probarlas
+## Two defences, and how to test them
 
-El taller va a usar las dos: de dónde salió el pedido y si trae el token. Si una se rompe, queda la otra. Eso ayuda a la aplicación y **confunde a las pruebas**.
+The shop will use both: where the request came from and whether it brings the token. If one breaks, the other remains. That helps the application and **confuses the tests**.
 
-Supongamos que alguien prueba así: manda el formulario desde otra página, sin token, y recibe un 403. ¿Qué defensa contestó? No se sabe. La del origen podría estar rota, y el token la estaría tapando.
+Suppose someone tests like this: they send the form from another page, without a token, and get a 403. Which defence answered? Nobody knows. The origin one could be broken, with the token covering it up.
 
-Para probar una, la otra tiene que **dejar pasar**:
+To test one, the other has to **let the request through**:
 
-| Qué se prueba | De dónde sale el pedido | Qué token lleva |
+| What is tested | Where the request comes from | Which token it carries |
 | --- | --- | --- |
-| El origen | De una página ajena | El correcto |
-| El token | De la página propia | Ninguno, uno viejo o el de otra sesión |
+| The origin | Another page | The correct one |
+| The token | The application’s own page | None, an old one or one from another session |
 
-La primera fila parece rara, porque la página ajena no tiene el token correcto. No es una historia de lo que haría alguien: es la manera de dejar una sola regla en pie.
+The first row looks odd, because the other page doesn’t have the correct token. It isn’t a story about what somebody would do: it’s the way to leave a single rule standing.
 
-## Por qué CORS no arregla esto
+## Why CORS doesn’t fix this
 
-**CORS** es la manera en que un servidor le dice al navegador qué otros orígenes pueden **leer** sus respuestas desde un script. Si tu aplicación no dice nada, el script de otra página no puede leer lo que contestás.
+**CORS** is how a server tells the browser which other origins may **read** its responses from a script. If your application says nothing, another page’s script can’t read what you answer.
 
-Leer es la palabra que importa. Para cambiar el correo de Ana no hace falta leer nada. Un formulario común se manda sin pedir permiso, y un `fetch` que manda lo mismo que un formulario, también. El pedido llega, el servidor lo cumple y recién entonces el navegador se niega a mostrarle la respuesta al script. El daño ya está hecho.
+Read is the word that matters. To change Ana’s email there’s no need to read anything. An ordinary form is sent without asking permission, and so is a `fetch` that sends the same as a form. The request arrives, the server carries it out, and only then does the browser refuse to show the response to the script. The harm is already done.
 
-Hay pedidos que sí preguntan antes, por ejemplo los que llevan JSON o una cabecera propia. MDN los describe como otra defensa, para aplicaciones que no usan formularios. El taller los usa.
+Some requests do ask first, for example those that carry JSON or a custom header. MDN describes them as another defence, for applications that send everything with scripts. The shop uses ordinary forms, so it’s no use there.
 
-Lo que CORS protege es otra cosa, y también hace falta acá: gracias a que la respuesta no se puede leer, la página ajena no puede pedir «Mi cuenta» y copiar el token.
+What CORS protects is something else, and it’s needed here too: because the response can’t be read, the other page can’t ask for “Mi cuenta” (My account) and copy the token.
 
-## Por qué una falla de XSS lo saltea todo
+## Why an XSS flaw gets round everything
 
-**Cross-site scripting**, o XSS, es una falla que deja correr un script ajeno **en tu propia página**. Las dos defensas de hoy distinguen de qué página salió el pedido. Si el script está adentro de la tuya, sale de la tuya: el navegador dice `same-origin`, y el token está ahí para leerlo. OWASP lo advierte al principio de su guía. No es un motivo para sacar estas defensas. Es un motivo para arreglar las dos fallas, cada una en su lugar.
+**Cross-site scripting**, or XSS, is a flaw that lets somebody else’s script run **in your own page**. Today’s two defences tell apart which page the request came from. If the script is inside yours, it comes from yours: the browser says `same-origin`, and the token is there to be read. OWASP warns about it at the start of its guide. It’s no reason to remove these defences. It’s a reason to fix both flaws, each in its own place.
 
-## Decidí vos
+## You decide
 
-El taller quiere un botón nuevo, «Marcar como retirada», para el personal. Alguien propone un `GET`, «porque la ruta ya comprueba el rol, y además la cookie es `Lax`». Antes del chequeo, pensá qué frena cada una de esas dos cosas, y qué dos pedidos mandarías para probar el botón.
+The shop wants a new button, “Mark as collected”, for the staff. Someone proposes a `GET`, “because the route already checks the role, and besides, the cookie is `Lax`”. Before the check, think about what each of those two things stops, and which two requests you would send to test the button.
 
-## Para llevarte
+## To take away
 
-- La cookie dice de qué sesión es un pedido. No dice de qué página salió ni si la persona quiso.
-- Mismo sitio no es mismo origen. `SameSite` separa sitios; `Sec-Fetch-Site: same-origin` separa orígenes.
-- El token se compara con el de esa sesión. Que exista no alcanza.
-- Una defensa se prueba con la otra dejando pasar. Si no, un 403 no dice quién contestó.
-- CORS decide quién lee la respuesta. El pedido puede haber cambiado algo igual.
+- The cookie says which session a request belongs to. It doesn’t say which page it came from or whether the person meant it.
+- Same site is not same origin. `SameSite` separates sites; `Sec-Fetch-Site: same-origin` separates origins.
+- The token is compared with that session’s. Its existing isn’t enough.
+- One defence is tested with the other letting the request through. If not, a 403 doesn’t say who answered.
+- CORS decides who reads the response. The request may have changed something all the same.
 
-> **Fuente:** el token por sesión, compararlo con el de la sesión y que XSS saltea las defensas, adaptados de «Synchronizer Token Pattern» y de la introducción de [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Los pedidos que preguntan antes, de «Avoiding simple requests» en [Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF), y qué decide CORS, de [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), de colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). Cambios: resumen, traducción y ejemplos propios.
+> **Source:** the per-session token, comparing it with the session’s and that XSS gets round the defences, adapted from “Synchronizer Token Pattern” and from the introduction of [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The requests that ask first, from “Avoiding simple requests” in [Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF), and what CORS decides, from [Cross-Origin Resource Sharing (CORS)](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS), by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). Changes: summary, translation and our own examples.

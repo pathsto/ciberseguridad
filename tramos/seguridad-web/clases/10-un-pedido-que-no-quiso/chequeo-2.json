@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. La cookie de `https://agenda.example.org` lleva `SameSite=Strict`. Una página en `https://blog.example.org` manda un formulario con `POST` a la agenda. ¿Qué hace un navegador que respeta el atributo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Manda la cookie, porque son el mismo sitio",
+        "No la manda, porque son dos orígenes",
+        "No la manda, porque el método es `POST`"
+      ],
+      "correcta": 0,
+      "explicacion": "La manda. `SameSite` mira el sitio, y las dos direcciones comparten esquema y dominio registrable. La segunda opción es el error que más se repite: son dos orígenes, sí, pero este atributo no compara orígenes. El método cuenta en `Lax` y solo para pedidos de otro sitio. Para separar estas dos páginas hay que mirar otra cosa, como `Sec-Fetch-Site`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un servidor acepta un `POST` si `Sec-Fetch-Site` es distinto de `cross-site`. ¿Qué pedido ajeno deja pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de una página de otro dominio registrable, en un navegador actual",
+        "El de una página de otro subdominio del mismo sitio",
+        "El de un `GET` que llega desde un enlace en otro sitio"
+      ],
+      "correcta": 1,
+      "explicacion": "El de otro subdominio: dice `same-site`, que es distinto de `cross-site`. La primera opción es justo lo que esa regla frena. La tercera habla de un `GET`, y la pregunta es por la regla del `POST`. Conviene escribir qué se acepta y no qué se rechaza: con «solo `same-origin`», todo valor en el que no pensaste queda afuera."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una cookie sale sin `SameSite`. Quien la programó mandó un formulario desde otro sitio con un navegador, vio que la cookie no viajó y anotó: «no hace falta el atributo». ¿Qué le falta a esa conclusión?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, si la prueba se repitió varias veces en ese navegador",
+        "Que el servidor no lee el atributo, así que no puede fallar",
+        "Que otro navegador, o la misma cookie recién creada, puede dar otro resultado"
+      ],
+      "correcta": 2,
+      "explicacion": "Le falta que el resultado cambia. Sin el atributo, cada navegador usa su propia regla, y en algunos una cookie de menos de dos minutos viaja igual. Repetir la misma prueba en el mismo navegador no lo muestra. Que el servidor no lea el atributo es cierto y no ayuda: quien lo cumple es el navegador. Escribirlo saca esa duda."
+    }
+  ]
+}

@@ -5,7 +5,7 @@
 Los navegadores comparan direcciones de dos maneras, y casi toda esta clase depende de no mezclarlas.
 
 - El **origen** (*origin*) es el esquema, el nombre y el puerto, los tres juntos: `https://foro.example.org` y `https://tienda.example.org` son dos orígenes.
-- El **sitio** (*site*) es más amplio. Toma el esquema y el **dominio registrable**, que es la parte que alguien compró: `example.org`. No mira el puerto ni lo que va adelante. Las dos direcciones de arriba son **el mismo sitio**.
+- El **sitio** (*site*) es más amplio. Toma el esquema y el **dominio registrable**, que es la parte que alguien registró a su nombre: `example.org`. No mira el puerto ni lo que va adelante. Las dos direcciones de arriba son **el mismo sitio**.
 
 Cuando no hay un dominio sino un nombre suelto o una dirección IP, se compara entero:
 
@@ -15,7 +15,7 @@ Cuando no hay un dominio sino un nombre suelto o una dirección IP, se compara e
 | `http://127.0.0.1:8019` | `http://127.0.0.1:8018` | No: cambia el puerto | Sí: el puerto no cuenta |
 | `http://localhost:8019` | `http://127.0.0.1:8018` | No | No: es otro nombre, aunque sea la misma máquina |
 
-Ser del mismo sitio no quiere decir ser de la misma persona. En muchas empresas, y en cualquier servicio que le da un subdominio a cada cliente, hay páginas del mismo sitio que no controlás.
+Ser del mismo sitio no quiere decir ser de la misma persona. En muchas organizaciones, los subdominios los llevan equipos o empresas distintas: hay páginas del mismo sitio que no controlás.
 
 ## Qué le pide `SameSite` al navegador
 
@@ -67,4 +67,4 @@ def salio_de_aca(cabeceras):
 
 Pensá qué va en el hueco. Después, qué pasaría con la página de una banda si copiaras ahí el ejemplo de MDN.
 
-> **Fuente:** los tres valores de `SameSite`, sus límites y la comprobación con `Sec-Fetch-Site`, adaptados de [Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF); los dos minutos y lo que pasa sin el atributo, de [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie); los valores de la cabecera, de [Sec-Fetch-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site); cuándo va `Origin`, de [Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin), y la definición de sitio, de [Site](https://developer.mozilla.org/en-US/docs/Glossary/Site). Todas de colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). Cómo se comparan una IP y un nombre suelto, de «Sites» en el [HTML Standard](https://html.spec.whatwg.org/multipage/browsers.html#sites), de WHATWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Usar `Origin` cuando falta la otra, de [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Que las cookies no se separan por puerto, de la sección 8.5 de [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265#section-8.5), de Adam Barth, IETF; solo se enlaza. Cambios: resumen, traducción y ejemplos propios.
+> **Fuente:** los tres valores de `SameSite`, sus límites y la comprobación con `Sec-Fetch-Site`, adaptados de [Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF); los dos minutos y lo que pasa sin el atributo, de [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie); los valores de la cabecera, de [Sec-Fetch-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site); cuándo va `Origin`, de [Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin), y la definición de sitio, de [Site](https://developer.mozilla.org/en-US/docs/Glossary/Site). Todas de colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). Cómo se comparan una IP y un nombre suelto, de «Sites» en el [HTML Standard](https://html.spec.whatwg.org/multipage/browsers.html#sites), de WHATWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Usar `Origin` cuando falta la otra, de [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Que las cookies no se separan por puerto, de la sección 8.5 de [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5), de Adam Barth, IETF; solo se enlaza. Cambios: resumen, traducción y ejemplos propios.

@@ -1,58 +1,61 @@
-# De dónde salió el pedido
+---
+original: 000000000000
+---
+# Where the request came from
 
-## Dos palabras que se confunden: origen y sitio
+## Two words that get mixed up: origin and site
 
-Los navegadores comparan direcciones de dos maneras, y casi toda esta clase depende de no mezclarlas.
+Browsers compare addresses in two ways, and almost all of this class depends on not mixing them.
 
-- El **origen** (*origin*) es el esquema, el nombre y el puerto, los tres juntos: `https://foro.example.org` y `https://tienda.example.org` son dos orígenes.
-- El **sitio** (*site*) es más amplio. Toma el esquema y el **dominio registrable**, que es la parte que alguien compró: `example.org`. No mira el puerto ni lo que va adelante. Las dos direcciones de arriba son **el mismo sitio**.
+- The **origin** is the scheme, the name and the port, all three together: `https://foro.example.org` and `https://tienda.example.org` are two origins.
+- The **site** is broader. It takes the scheme and the **registrable domain**, the part that someone registered in their name: `example.org`. It doesn’t look at the port or at what comes before. The two addresses above are **the same site**.
 
-Cuando no hay un dominio sino un nombre suelto o una dirección IP, se compara entero:
+When there’s no domain but a bare name or an IP address, it’s compared whole:
 
-| Página | Destino | ¿Mismo origen? | ¿Mismo sitio? |
+| Page | Destination | Same origin? | Same site? |
 | --- | --- | --- | --- |
-| `http://127.0.0.1:8018` | `http://127.0.0.1:8018` | Sí | Sí |
-| `http://127.0.0.1:8019` | `http://127.0.0.1:8018` | No: cambia el puerto | Sí: el puerto no cuenta |
-| `http://localhost:8019` | `http://127.0.0.1:8018` | No | No: es otro nombre, aunque sea la misma máquina |
+| `http://127.0.0.1:8018` | `http://127.0.0.1:8018` | Yes | Yes |
+| `http://127.0.0.1:8019` | `http://127.0.0.1:8018` | No: the port changes | Yes: the port doesn’t count |
+| `http://localhost:8019` | `http://127.0.0.1:8018` | No | No: it’s another name, even though it’s the same machine |
 
-Ser del mismo sitio no quiere decir ser de la misma persona. En muchas empresas, y en cualquier servicio que le da un subdominio a cada cliente, hay páginas del mismo sitio que no controlás.
+Being the same site doesn’t mean belonging to the same person. In many organizations, the subdomains are run by different teams or companies: there are pages on the same site that you don’t control.
 
-## Qué le pide `SameSite` al navegador
+## What `SameSite` asks of the browser
 
-`SameSite` es un atributo de la cookie. Le dice al navegador cuándo mandarla en un pedido que sale de **otro sitio**:
+`SameSite` is an attribute of the cookie. It tells the browser when to send it in a request that comes from **another site**:
 
-- `Strict`: nunca. Tampoco al seguir un enlace, así que la persona llega como si no hubiera entrado.
-- `Lax`: solo si el pedido cambia la página que se ve en la pestaña **y** usa un método que no debería cambiar nada, como `GET`. Seguir un enlace, sí. Mandar un formulario con `POST`, no.
-- `None`: siempre. Exige también `Secure`.
+- `Strict`: never. Not when following a link either, so the person arrives as if they hadn’t signed in.
+- `Lax`: only if the request changes the page shown in the tab **and** uses a method that shouldn’t change anything, such as `GET`. Following a link, yes. Sending a form with `POST`, no.
+- `None`: always. It also requires `Secure`.
 
-¿Y si la cookie no lleva el atributo? Depende. Algunos navegadores la tratan como `Lax`, y otros la mandan. Entre los que la tratan como `Lax` hay una excepción: durante los **dos minutos** siguientes a que se creó, también viaja en un `POST` de otro sitio. La misma aplicación, con la misma cookie, puede dar dos resultados con cinco minutos de diferencia. Por eso conviene escribir el atributo y no dejar que cada navegador elija.
+And if the cookie doesn’t carry the attribute? It depends. Some browsers treat it as `Lax`, and others send it. Among those that treat it as `Lax` there’s an exception: during the **two minutes** after it was set, it also travels in a `POST` from another site. The same application, with the same cookie, can give two results five minutes apart. That’s why it’s better to write the attribute than to let each browser choose.
 
-MDN dice que `SameSite` suma protección y **no es una defensa completa**. Hay dos razones a la vista: con `Lax`, un enlace viaja con la cookie; y con los tres valores, **una página del mismo sitio no es de otro sitio**. La cookie va.
+MDN says that `SameSite` adds protection and **is not a complete defence**. Two reasons are in plain sight: with `Lax`, a link travels with the cookie; and with all three values, **a page on the same site is not from another site**. The cookie goes.
 
-## Preguntarle al navegador
+## Asking the browser
 
-Hay una defensa que mira justo lo que falta. Con cada pedido, los navegadores actuales mandan una cabecera que dice qué relación hay entre la página y el destino:
+There’s a defence that looks at exactly what is missing. With each request, current browsers send a header that says how the page relates to the destination:
 
-| `Sec-Fetch-Site` | Qué quiere decir |
+| `Sec-Fetch-Site` | What it means |
 | --- | --- |
-| `same-origin` | Salió de una página de este mismo origen |
-| `same-site` | Del mismo sitio y otro origen |
-| `cross-site` | De otro sitio |
-| `none` | Lo pidió la persona, por ejemplo al escribir la dirección |
+| `same-origin` | It came from a page of this same origin |
+| `same-site` | From the same site and another origin |
+| `cross-site` | From another site |
+| `none` | The person asked for it, for example by typing the address |
 
-Una página no puede escribirla ni cambiarla: la pone el navegador. Un programa que no es un navegador puede mandar lo que quiera, pero no tiene la cookie de Ana. Acá el navegador de Ana no es el problema: es quien dice la verdad.
+A page can’t write it or change it: the browser sets it. A program that isn’t a browser can send whatever it likes, but it doesn’t have Ana’s cookie. Here Ana’s browser isn’t the problem: it’s the one telling the truth.
 
-Un navegador viejo puede no mandarla. Para esos queda `Origin`, otra cabecera que lleva el origen entero y que va en los `POST`. Si falta `Sec-Fetch-Site`, se compara `Origin` con el propio. ¿Y si faltan las dos? Hay que decidir. El taller rechaza.
+An old browser may not send it. For those there’s `Origin`, another header, which carries the whole origin and goes in `POST` requests. If `Sec-Fetch-Site` is missing, `Origin` is compared with your own. And if both are missing? You have to decide. The shop rejects.
 
-Fijate qué valores aceptás. El ejemplo de MDN deja pasar `same-origin` y `same-site`, y sirve donde se confía en todo el sitio.
+Watch which values you accept. MDN’s example lets through `same-origin` and `same-site`, and that works where the whole site is trusted.
 
-## Una aclaración sobre los puertos
+## A note about ports
 
-Las cookies tampoco distinguen puertos. Cuando abrís `http://127.0.0.1:8019`, ese servidor **recibe** la cookie del taller. En la práctica no importa, porque el programa es tuyo y no la mira. Es una razón más para no correr dos servicios que no confían entre sí en la misma máquina. Con subdominios es distinto: una cookie sin `Domain` vuelve solo al nombre que la puso, y la página del subdominio vecino no la ve. Lo que sí puede es mandar pedidos que la lleven.
+Cookies don’t tell ports apart either. When you open `http://127.0.0.1:8019`, that server **receives** the shop’s cookie. In the practice it doesn’t matter, because the program is yours and doesn’t look at it. It’s one more reason not to run two services that don’t trust each other on the same machine. With subdomains it’s different: a cookie without `Domain` goes back only to the name that set it, and the page on the neighbouring subdomain doesn’t see it. What that page can do is send requests that carry it.
 
-## Para completar: la sala de ensayo
+## To complete: the rehearsal room
 
-Una sala de ensayo tiene su aplicación en `https://turnos.example.org`. En `https://bandas.example.org`, cada banda sube su propia página. Falta una parte:
+A rehearsal room has its application at `https://turnos.example.org`. At `https://bandas.example.org`, each band uploads its own page. One part is missing:
 
 ```python
 PROPIO = "https://turnos.example.org"
@@ -65,6 +68,6 @@ def salio_de_aca(cabeceras):
     return cabeceras.get("Origin") == PROPIO
 ```
 
-Pensá qué va en el hueco. Después, qué pasaría con la página de una banda si copiaras ahí el ejemplo de MDN.
+Think about what goes in the gap. Then, about what would happen with a band’s page if you copied MDN’s example there.
 
-> **Fuente:** los tres valores de `SameSite`, sus límites y la comprobación con `Sec-Fetch-Site`, adaptados de [Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF); los dos minutos y lo que pasa sin el atributo, de [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie); los valores de la cabecera, de [Sec-Fetch-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site); cuándo va `Origin`, de [Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin), y la definición de sitio, de [Site](https://developer.mozilla.org/en-US/docs/Glossary/Site). Todas de colaboradores de MDN, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.es). Cómo se comparan una IP y un nombre suelto, de «Sites» en el [HTML Standard](https://html.spec.whatwg.org/multipage/browsers.html#sites), de WHATWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Usar `Origin` cuando falta la otra, de [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), de OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Que las cookies no se separan por puerto, de la sección 8.5 de [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265#section-8.5), de Adam Barth, IETF; solo se enlaza. Cambios: resumen, traducción y ejemplos propios.
+> **Source:** the three values of `SameSite`, their limits and the check with `Sec-Fetch-Site`, adapted from [Cross-site request forgery (CSRF)](https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/CSRF); the two minutes and what happens without the attribute, from [Set-Cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie); the header’s values, from [Sec-Fetch-Site](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Sec-Fetch-Site); when `Origin` is sent, from [Origin](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Origin), and the definition of site, from [Site](https://developer.mozilla.org/en-US/docs/Glossary/Site). All by MDN contributors, [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/). How an IP address and a bare name are compared, from “Sites” in the [HTML Standard](https://html.spec.whatwg.org/multipage/browsers.html#sites), by WHATWG, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Using `Origin` when the other is missing, from [Cross-Site Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). That cookies aren’t separated by port, from section 8.5 of [RFC 6265](https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5), by Adam Barth, IETF; link only. Changes: summary, translation and our own examples.

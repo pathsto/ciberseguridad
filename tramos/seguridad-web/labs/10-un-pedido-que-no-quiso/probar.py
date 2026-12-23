@@ -186,8 +186,13 @@ class Servidor:
         esperar("http://127.0.0.1:8018/ingresar")
 
     def nuevos(self):
-        time.sleep(0.4)
+        """Espera un renglón hasta 10 segundos, y un poco más por si viene otro."""
         salida = []
+        try:
+            salida.append(self.cola.get(timeout=10).rstrip("\n"))
+        except queue.Empty:
+            return salida
+        time.sleep(0.4)
         while not self.cola.empty():
             salida.append(self.cola.get().rstrip("\n"))
         return salida
@@ -315,25 +320,6 @@ def mirar(ventana):
             s.cerrar()
 
 
-otra = subprocess.Popen([sys.executable, "otra_pagina.py"], cwd=como_viene, stdout=subprocess.DEVNULL,
-                        stderr=subprocess.DEVNULL)
-try:
-    esperar("http://127.0.0.1:8019/")
-    for cual in navegador.CUALES:
-        if not navegador.programa(cual):
-            print(f"\naviso no encuentro el programa que maneja {cual}: no lo miro")
-            continue
-        ventana = navegador.Navegador(cual)
-        print(f"\n--- En {ventana.version}")
-        try:
-            mirar(ventana)
-        finally:
-            ventana.cerrar()
-finally:
-    otra.terminate()
-    otra.wait(timeout=10)
-
-
 # --- El verificador ---
 def verificar(carpeta):
     r = subprocess.run(["sh", str(lab / "check.sh"), str(carpeta)], text=True, encoding="utf-8",
@@ -341,17 +327,11 @@ def verificar(carpeta):
     return r.returncode, r.stdout
 
 
-def verificar_varias(carpetas):
-    """Cada verificación usa su carpeta y no abre puertos: se pueden correr a la vez."""
-    with ThreadPoolExecutor(4) as grupo:
-        return list(grupo.map(verificar, carpetas))
+# Cada verificación usa su carpeta y no abre puertos: corren mientras los navegadores esperan.
+grupo = ThreadPoolExecutor(2)
 
 
-codigo, texto = verificar(buena)
-print("\n--- check.sh con la solución\n" + texto)
-mostrar("verificador", texto[texto.index("== Tus pruebas"):])
-pedir(codigo == 0 and texto.endswith("Todo bien.\n"), "acepta la solución")
-
+vista_buena = grupo.submit(verificar, buena)
 NUEVO, CORRECTO = TOKENS
 HMAC = '''def token_correcto():
     trajo = request.form.get("csrf", "")
@@ -385,10 +365,7 @@ ACEPTA = {
         [ORIGEN, *TOKENS], TRES, {**TODO, "taller/cuenta.py": cuenta_post
                                   + '\n\n@rutas.get("/avisos")\ndef ver_avisos():\n    return ver()\n'}),
 }
-vistas = verificar_varias([armar(f"acepta{i}", *c) for i, c in enumerate(ACEPTA.values())])
-for nombre, (codigo, texto) in zip(ACEPTA, vistas):
-    pedir(codigo == 0, f"acepta: {nombre}" + ("" if codigo == 0 else "\n" + texto))
-
+vistas_acepta = grupo.map(verificar, [armar(f"acepta{i}", *c) for i, c in enumerate(ACEPTA.values())])
 BUENA = [ORIGEN, *TOKENS]
 get_y_post = cambiar(cambiar(cuenta_post, '@rutas.post("/avisos")', '@rutas.route("/avisos", methods=["GET", "POST"])'),
                      'request.form.get("recibir")', 'request.values.get("recibir")')
@@ -424,14 +401,7 @@ MAL_APP = {
                                               'return {"token": request.cookies.get("__Host-sesion", "")}')}),
     "rechaza todo": ([ORIGEN.replace('sitio == "same-origin"', "False"), *TOKENS], TODO),
 }
-vistas = verificar_varias([armar(f"app{i}", p, TRES, a) for i, (p, a) in enumerate(MAL_APP.values())])
-for nombre, (codigo, texto) in zip(MAL_APP, vistas):
-    parte = texto.split("== Tus pruebas")[0]
-    falla = "FALLA" in parte and "se cortó" not in parte and "no se pudo usar" not in parte
-    print(f"      {nombre}:", "; ".join(r[6:] for r in parte.splitlines() if r.startswith("FALLA")))
-    pedir(codigo == 1 and falla, f"rechaza la aplicación: {nombre}" + ("" if codigo == 1 and falla else "\n" + texto))
-
-
+vistas_app = grupo.map(verificar, [armar(f"app{i}", p, TRES, a) for i, (p, a) in enumerate(MAL_APP.values())])
 def sin(texto, nombre):
     return re.sub(rf"    def {nombre}\(self\):\n(?:        .*\n|\n)+?(?=    def |\Z)", "", texto)
 
@@ -450,8 +420,45 @@ MAL_PRUEBAS = {
     "sin el token viejo": ((T_GET, T_ORIGEN, cambiar(T_TOKEN, '"viejo": viejos[accion], ', "")), 1),
     "que falla con el arreglo": ((cambiar(T_GET, '"avisos"), "si")', '"avisos"), "no")'), T_ORIGEN, T_TOKEN), 1),
 }
-vistas = verificar_varias([armar(f"pruebas{i}", BUENA, p, TODO) for i, (p, _) in enumerate(MAL_PRUEBAS.values())])
-for (nombre, (_, cuantas)), (codigo, texto) in zip(MAL_PRUEBAS.items(), vistas):
+vistas_pruebas = grupo.map(verificar, [armar(f"pruebas{i}", BUENA, p, TODO) for i, (p, _) in enumerate(MAL_PRUEBAS.values())])
+
+
+# --- En cada navegador ---
+otra = subprocess.Popen([sys.executable, "otra_pagina.py"], cwd=como_viene, stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL)
+try:
+    esperar("http://127.0.0.1:8019/")
+    for cual in navegador.CUALES:
+        if not navegador.programa(cual):
+            print(f"\naviso no encuentro el programa que maneja {cual}: no lo miro")
+            continue
+        ventana = navegador.Navegador(cual)
+        print(f"\n--- En {ventana.version}")
+        try:
+            mirar(ventana)
+        finally:
+            ventana.cerrar()
+finally:
+    otra.terminate()
+    otra.wait(timeout=10)
+
+
+# --- Qué dijo el verificador ---
+codigo, texto = vista_buena.result()
+print("\n--- check.sh con la solución\n" + texto)
+mostrar("verificador", texto[texto.index("== Tus pruebas"):])
+pedir(codigo == 0 and texto.endswith("Todo bien.\n"), "acepta la solución")
+
+for nombre, (codigo, texto) in zip(ACEPTA, vistas_acepta):
+    pedir(codigo == 0, f"acepta: {nombre}" + ("" if codigo == 0 else "\n" + texto))
+
+for nombre, (codigo, texto) in zip(MAL_APP, vistas_app):
+    parte = texto.split("== Tus pruebas")[0]
+    falla = "FALLA" in parte and "se cortó" not in parte and "no se pudo usar" not in parte
+    print(f"      {nombre}:", "; ".join(r[6:] for r in parte.splitlines() if r.startswith("FALLA")))
+    pedir(codigo == 1 and falla, f"rechaza la aplicación: {nombre}" + ("" if codigo == 1 and falla else "\n" + texto))
+
+for (nombre, (_, cuantas)), (codigo, texto) in zip(MAL_PRUEBAS.items(), vistas_pruebas):
     bien = codigo == 1 and texto.endswith(f"Para revisar: {cuantas}.\n") and "FALLA" not in texto.split("== Tus pruebas")[0]
     pedir(bien, f"rechaza las pruebas: {nombre}" + ("" if bien else "\n" + texto))
 
