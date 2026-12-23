@@ -1,0 +1,101 @@
+{
+  "original": "a5c835b61a2f",
+  "titulo": "Backups that restore",
+  "objetivos": [
+    "Copy a SQLite database in use with VACUUM INTO and explain the risk of copying only the file in the middle of a write.",
+    "Restore a copy into a new database and compare rows, constraints and permissions with the original.",
+    "Identify what doesn't travel in a backup made with pg_dump and restore it with the roles it's missing.",
+    "Choose the one that works from several copies and list which changes would be lost and which would come back."
+  ],
+  "saber_antes": [
+    "Work in a terminal: move between folders, save an output to a file with `>` and compare two files with `diff`, as in class 13 of Computer architecture and operating systems.",
+    "Read the permissions that `ls -l` shows and say who can open a file, as in class 9 of Architecture.",
+    "For the second section of the practice, a Linux virtual machine of your own, like the one in class 3 of Architecture. Without it, the SQLite part can be done in full. What you need about tables, transactions, constraints and roles is recalled in the readings."
+  ],
+  "entender": [
+    "Why a copy can open without complaint and have a state the database never had.",
+    "What doesn't travel when you restore a database on another server, and why an ending without errors doesn't show it."
+  ],
+  "construir": {
+    "que": "A copy of a database in use, restored into a new database and compared with the original, with the list of what would be lost if it replaced it. With the virtual machine, also a PostgreSQL restore with its roles, its permissions and its time measured.",
+    "comprobar": "Compare the contents and not just the number of rows, try a row the database has to reject and go in with each role, not with the administrator. Then run `check.sh`. As a case that has to fail, use the copy made with `cp` in the middle of the write: it opens and passes `integrity_check`, but it mixes two states."
+  },
+  "bibliografia": {
+    "sqlite-corrupcion": {
+      "para_que": "In English. §1.2 and the list in §1.4 are the reading for part 1: what a copy made during a write can have inside and which ways are safe."
+    },
+    "sqlite-vacuum": {
+      "para_que": "In English. §2.1: what `VACUUM INTO` guarantees, what it does if the file already exists and what happens if the power goes out."
+    },
+    "sqlite-wal": {
+      "para_que": "In English. Why the `-wal` file is part of the database and what can be lost if you copy without it."
+    },
+    "sqlite-consola": {
+      "para_que": "In English. The `-readonly` and `-list` options with which the practice looks at each copy without changing it."
+    },
+    "pg-dump": {
+      "para_que": "In English. The reading for part 5: how to copy, how to restore and what to do about the roles beforehand."
+    },
+    "pg-dump-roles": {
+      "para_que": "In English. The options of `pg_dumpall`: `--roles-only` and what happens with the passwords."
+    },
+    "pg-dump-opciones": {
+      "para_que": "In English. What `--create` adds and what is left out with `--no-owner` and `--no-privileges`."
+    },
+    "pg-psql": {
+      "para_que": "In English. “Exit Status”: what codes 0 and 3 mean when restoring."
+    },
+    "pg-permisos": {
+      "para_que": "In English. What each letter means in the permissions column that `\\dp` shows."
+    },
+    "nist-contingencia": {
+      "para_que": "In English. §3.2.1: what the RPO and the RTO are and how they relate to what the organisation tolerates."
+    },
+    "copias-sib-es": {
+      "para_que": "In Spanish, with an English edition on the same site. What else is needed to get back to work, besides the files, and why recovery has to be practised."
+    },
+    "copias-321": {
+      "para_que": "In English. The first page explains the 3-2-1 rule. It dates from 2012: what it says about products and prices is out of date."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The midnight copy (8 min)",
+      "texto": "Fictional case. A dental clinic keeps its appointments in a database. Every night at midnight, while the program is still open, another program copies the database file to an external disk and writes “copy finished”. One Tuesday at 15:00 the computer breaks. There's a new one, and the external disk has that midnight's copy. Is it enough to get back to working as before? Write at least three things that could go wrong or be missing even though the file is there, and how you'd notice each one. Answer without looking anything up and explain your reasoning. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Copying a database that is in use (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What's inside the copy (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Restoring is the test (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What each test shows (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "How much is lost and how long it takes (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Choosing a copy (6 min)"
+    },
+    "practica": {
+      "titulo": "Copy, break and restore (172 min)"
+    },
+    "error": {
+      "titulo": "The orchid house notes (20 min)",
+      "pista": "For each statement, separate what was seen from what is concluded. Then ask yourself exactly what the test it names checks and what it leaves unlooked at."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

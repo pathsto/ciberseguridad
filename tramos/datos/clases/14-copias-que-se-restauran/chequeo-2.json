@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca copia su base todas las noches. Desde hace un año, el programa de copias termina con el mensaje «terminado, sin errores». ¿Qué muestra eso?",
+      "opciones": [
+        "Que podrían volver a cualquiera de esas noches si se rompe el servidor",
+        "Que la base estuvo sana todo el año: una dañada no se habría podido copiar",
+        "Que el programa llegó al final; si las copias sirven, todavía no se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "Que llegó al final. Para saber si una copia sirve hay que restaurarla y mirar qué quedó. La primera opción es lo que se espera de esas copias, pero nadie lo probó: pueden estar mezcladas, vacías o necesitar algo que solo tiene el servidor viejo. La segunda le hace decir al programa algo que no revisó: copiar un archivo dañado también puede terminar bien."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Volvé a la tabla del club. Una consulta con el rol administrador, en la base restaurada, devolvió filas. ¿Qué dice eso de los permisos del club?",
+      "opciones": [
+        "Casi nada: el administrador se saltea esa lista; hay que probar con cada rol",
+        "Que viajaron, porque sin permisos la consulta habría dado un error",
+        "Que se perdieron, porque ahora el administrador puede leer la tabla"
+      ],
+      "correcta": 0,
+      "explicacion": "Casi nada. El administrador de PostgreSQL, el superusuario, no pasa por los controles de permisos: lee la tabla con la lista completa, vacía o equivocada. En la original también podía. Para saber qué viajó hay que conectarse con cada rol y probar lo que tiene que poder y lo que no."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Restauraste la base de un vivero. La tabla `clientes` tiene 500 filas en la original y 500 en la restaurada, y nadie la usó en el medio. ¿Qué comparás ahora para saber si las filas viajaron bien?",
+      "opciones": [
+        "El tamaño de los dos archivos: si las filas son iguales, ocupan lo mismo",
+        "El contenido de las dos tablas, ordenado por la clave, fila contra fila",
+        "La cantidad otra vez, pero contada con el rol que usa la aplicación"
+      ],
+      "correcta": 1,
+      "explicacion": "El contenido, en el mismo orden. 500 y 500 dice que coincide el total, no que sean las mismas filas ni que tengan los mismos valores. El tamaño engaña en los dos sentidos: una base recién restaurada suele ocupar menos, porque no tiene los huecos que dejan los borrados. Contar con otro rol prueba un permiso, que es otra de las tres comparaciones."
+    }
+  ]
+}

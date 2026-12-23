@@ -1,0 +1,32 @@
+{
+  "original": "c490f3d28d52",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case, in Windows. A file has a list of two permissions, in this order: 1) the Costura group is denied changing the file; 2) the Vestuario group is allowed to read it and change it. Omar is in both groups. What can Omar do with the file?",
+      "opciones": [
+        "Nothing: a denial to one of their groups closes the file",
+        "Read it, but not change it",
+        "Read it and change it: the other group allows it"
+      ],
+      "explicacion": "Read it, but not change it. If the request is to read, line 1 doesn’t deny that and line 2 gives it. If it’s to change, line 1 cuts it before reaching line 2. The first option is the most common: it takes a denial as if it closed everything, and it only closes what it names. The third forgets that the list is walked in order."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On a Windows machine, the account `ana` is renamed to `ana.ruiz`. The list of `giras.txt` has an entry that allows that account to read. What happens to its access?",
+      "opciones": [
+        "It’s lost until someone writes the new name in the list",
+        "It’s lost only if the file is in another folder",
+        "It’s kept, because the entry stores the SID"
+      ],
+      "explicacion": "It’s kept. The name is for people: the list and the token store the SID, which didn’t change. The first option would be true if Windows compared names. The case that does cut the access is deleting the account and creating another, even with the same name, because the new one gets another SID."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Leo signed in at 9 and left a console open. At 10 they’re added to the `Archivo` group, which can read `actas.txt`. At 10:05, from that console, Leo gets “Access is denied”. What’s worth doing first?",
+      "opciones": [
+        "Have Leo sign out, sign in again and try once more",
+        "Give Leo’s account a direct permission on `actas.txt`",
+        "Move the `Archivo` entry to the first place in the list"
+      ],
+      "explicacion": "Have Leo sign in again. The token is built at sign-in, and the 9 o’clock console has a copy without the new group. `whoami /groups` in that console would show it. A direct permission would cover the symptom and be left over. The order isn’t the problem: even if the entry is first, it’s skipped if its SID isn’t in the token."
+    }
+  }
+}

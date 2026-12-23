@@ -1,0 +1,93 @@
+{
+  "original": "8ecc02aafa1d",
+  "titulo": "What is on the network and what is needed",
+  "objetivos": [
+    "Say, from `ss`, which of a host’s services can be reached from outside and which only from the host itself.",
+    "Find a host missing from the plan by crossing two sources, and tell it apart from one that changed address.",
+    "Build an inventory with host, service, who uses it and owner, and check it against the files.",
+    "Decide what to do with a service nobody uses: what to ask, how to turn it off, how to check it and how to go back."
+  ],
+  "saber_antes": [
+    "Say what a port identifies and how TCP and UDP differ, as in class 7 of the Computer networks stage.",
+    "Read an IPv4 address with its prefix and say whether two hosts are on the same subnet, as in class 2 of Computer networks.",
+    "Move between folders and run a command in a terminal, as in the Computer architecture and operating systems stage.",
+    "The second reading recalls what a DHCP lease and the neighbour table are. You don’t need any other class in this stage."
+  ],
+  "entender": [
+    "Why each source shows one part of the network, and why something missing from one doesn’t prove it doesn’t exist.",
+    "Why a service that isn’t needed gets turned off before thinking about a rule, and what you have to find out before turning it off."
+  ],
+  "construir": {
+    "que": "The inventory of a made-up network: fourteen services with their reach, the tasks that use them and their owner, plus the host nobody wrote down and the exposed service nobody uses, with the two files that show each one.",
+    "comprobar": "Before looking at the connection attempts, note what you expect from each service. Then run the checker, which compares your inventory with the files, and do it again with a new network. If you only compare IP addresses with the plan, you’ll count as unknown a host that is written down."
+  },
+  "bibliografia": {
+    "ss-inventario": {
+      "para_que": "In English. The options `-l`, `-t`, `-u`, `-n` and `-p`, which you read in part 1. It doesn’t explain the asterisk or when the program column is empty."
+    },
+    "ip-manual": {
+      "para_que": "In English. What `0.0.0.0` and `127.0.0.1` mean when a program chooses where to listen."
+    },
+    "vecinos-manual": {
+      "para_que": "In English. A neighbour’s states, for reading `vecinos.txt`: `REACHABLE`, `STALE` and `FAILED`."
+    },
+    "dnsmasq-manual": {
+      "para_que": "In English. The options `--dhcp-leasefile`, `--dhcp-ignore-names` and `--dhcp-host`: where the leases are kept, and where each host’s name comes from."
+    },
+    "nist-servidor": {
+      "para_que": "In English. §4.2.1: why you remove or disable what isn’t needed, and which of the two is better."
+    },
+    "ncsc-movimiento-lateral": {
+      "para_que": "In English. Point 7: keeping an up-to-date list of the devices that can connect to the network."
+    },
+    "systemctl-manual": {
+      "para_que": "In English. `disable` and `--now`, and the warning that another unit can activate a service again."
+    },
+    "nc-manual": {
+      "para_que": "In English. The options `-n`, `-v`, `-z` and `-w`, used for the attempts."
+    },
+    "csf-inventario": {
+      "para_que": "In Spanish, with an English original. The category ID.AM: which inventories NIST expects from an organisation, besides hosts and services."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The print shop’s list (8 min)",
+      "texto": "Fictional case. A sheet music print shop has a list with its six hosts and their addresses. Someone tested them one by one from the office, which is on another network, and noted: “All six answer what they should answer. The network is under control”. A week later, on the server where the scores are kept, a program turns up that waits for connections and that nobody remembers asking for. The first idea is to block it at the router. What does the test of the six hosts tell you, and what doesn’t it? Where would you look for a seventh? With the program, what would you do first, and what would you find out before that? Which hosts could still get to it after you block it at the router? Answer without looking anything up and explain why. Save your answer: you’ll revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who can reach each service (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Local or network (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The host nobody wrote down (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What each source proves (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What isn’t needed gets turned off (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Turn off, limit or ask (5 min)"
+    },
+    "practica": {
+      "titulo": "The trout farm inventory (150 min)"
+    },
+    "error": {
+      "titulo": "The gliding club’s notes (18 min)",
+      "pista": "For each note, find the line it comes from and ask yourself what that source saw and from where. A silence, a name or an empty cell can have more than one cause."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

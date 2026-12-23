@@ -1,0 +1,32 @@
+{
+  "original": "1317e443d4e2",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A mill moves 100 kilos of flour from the silo to the storeroom. The program subtracts in one table and adds in the other, in a single transaction. At that moment someone copies the file with `cp`. The copy has 100 kilos less in total, and `integrity_check` gives `ok`. What is most likely?",
+      "opciones": [
+        "The copy caught one change and not the other; the original database may be fine",
+        "The original database lost 100 kilos, and the copy shows what really happened",
+        "The copy is complete, because a mixture wouldn't pass `integrity_check`"
+      ],
+      "explicacion": "The copy caught the subtraction and not the addition. `cp` read the file while SQLite was writing. The original has a way to finish or go back, so you have to look at it separately before saying it lost anything. The most common mistake is to trust the `ok`: that check looks at how the file is built, not at whether the kilos add up."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A backup script runs `VACUUM INTO` and gets `database is locked`. What should it do?",
+      "opciones": [
+        "Delete the `-journal` file left next to it, to unlock the database",
+        "Copy the file with `cp`, which doesn't lock, and make a note of the change",
+        "Wait, try again and warn someone if it couldn't after several attempts"
+      ],
+      "explicacion": "Wait and try again. The message says someone is writing: that's exactly when `cp` can give a mixture. Noting that `cp` was used doesn't fix it. Deleting the `-journal` is the worst: if the program is cut off, SQLite needs it to go back, and without it the original database can end up damaged. And if there was no backup, someone has to find out."
+    },
+    "c1-3": {
+      "enunciado": "A nightly backup uses `cp` on the SQLite file. Which of these reasons is enough to say it's safe?",
+      "opciones": [
+        "The file is small and `cp` takes less than a second to copy it",
+        "The program closes properly before the copy and nobody else opens the database",
+        "The next morning the copy opens and `integrity_check` answers `ok`"
+      ],
+      "explicacion": "That the program closes properly and nobody else opens the database: that way there's no write in progress and no changes waiting in another file. One second is enough for a transaction to be split: with a small file the risk goes down, but it doesn't disappear. And you've already seen what the morning's `ok` leaves out."
+    }
+  }
+}

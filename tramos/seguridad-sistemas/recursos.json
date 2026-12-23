@@ -452,6 +452,94 @@
       "revisado": null
     },
     {
+      "id": "windows-tokens",
+      "titulo": "Access tokens",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: qué contiene un token y cuándo se arma.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-sid-atributos",
+      "titulo": "SID Attributes in an Access Token",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/sid-attributes-in-an-access-token",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído completo. Define qué SID cuentan para permitir y cuáles solo para negar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-dacl-vacia",
+      "titulo": "Null DACLs and Empty DACLs",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/null-dacls-and-empty-dacls",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído completo. Separa el archivo sin lista, que se abre a cualquiera, del que tiene una lista vacía, que no se abre a nadie.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-permisos-archivo",
+      "titulo": "File security and access rights",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: los permisos genéricos, la advertencia sobre las negaciones y los privilegios de respaldo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-integridad",
+      "titulo": "Mandatory Integrity Control mechanism",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído completo. Explica el control que se hace antes de mirar la lista de permisos.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-algoritmo",
+      "titulo": "[MS-DTYP] §2.5.3.2, Access Check Algorithm Pseudocode",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/4f1bbcbb-814a-4c70-a11e-2a5b8779a6f9",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: la descripción general y los casos de permitir y negar. Muestra que una negación se compara con los permisos que todavía faltan. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-uac-tokens",
+      "titulo": "Getting to Know User Account Control",
+      "autor": "Mark Minasi, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc512679(v=technet.10)",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: «Creating the Standard User Token». Cuenta por qué los grupos de administración quedan en el token común solo para negar. Es de la época de Windows Vista. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-proteccion-admin",
+      "titulo": "Administrator protection",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: los requisitos y cómo funciona. Es el modo de Windows 11 que eleva con una cuenta oculta. No se pudo comprobar la licencia. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "debian-autenticidad-es",
       "titulo": "El manual del Administrador de Debian, §6.6, «Comprobación de la autenticidad de un paquete» (edición para Debian 11)",
       "autor": "Raphaël Hertzog y Roland Mas",
@@ -700,7 +788,7 @@
       "url": "https://openid.net/specs/openid-connect-core-1_0.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §3.1.3.7. Es la lista de lo que comprueba una aplicación antes de aceptar un token de identidad. Solo enlace.",
+      "por_que": "Clase 13. Leído: §§2, 3.1.1, 3.1.3.7 y 5.7. El §3.1.3.7 es la lista de lo que comprueba una aplicación antes de aceptar un token de identidad. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -722,7 +810,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc7519.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §§4.1.3 y 4.1.4. Dice qué hacer cuando el destinatario no coincide y cómo se lee el vencimiento. Solo enlace.",
+      "por_que": "Clase 13. Leído: §§4.1.3, 4.1.4 y 5.1. Dice qué hacer cuando el destinatario no coincide y cómo se lee el vencimiento. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -744,7 +832,51 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9068.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §2.1. Define el tipo at+jwt, que va en la cabecera y permite distinguir un token de acceso de uno de identidad. Solo enlace.",
+      "por_que": "Clase 13. Leído: §§2.1 y 4. Define el tipo at+jwt, que va en la cabecera y permite distinguir un token de acceso de uno de identidad. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "oauth-marco-rfc",
+      "titulo": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "autor": "D. Hardt",
+      "url": "https://www.rfc-editor.org/rfc/rfc6749.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: §§1.4 y 4.1.2. Dice qué representa un token de acceso y que el código se usa una sola vez. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-redirecciones",
+      "titulo": "Redirections in HTTP",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: «Principle». Explica qué hace el navegador cuando la respuesta lo manda a otra dirección. No tiene edición en español.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-cookies-es",
+      "titulo": "Cookies HTTP",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Cookies",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 13. Leído: la introducción. Explica que HTTP no guarda estado y que la cookie permite reconocer una sesión.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-cookies-en",
+      "titulo": "Using HTTP cookies",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: la introducción. Es la edición en inglés de la misma página.",
       "tipo": "documento",
       "revisado": null
     },
@@ -755,7 +887,7 @@
       "url": "https://pyjwt.readthedocs.io/en/stable/usage.html",
       "licencia": "MIT (programa; solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 13 y 14. Leído en parte: decode con la lista de algoritmos y el vencimiento con leeway. Hay que comparar con la versión que trae Debian 13.",
+      "por_que": "Clases 13 y 14. Leído: decode con la lista de algoritmos, el emisor, el destinatario, el vencimiento y los campos obligatorios. El laboratorio de la clase 13 corre también con la 2.10.1, la que trae Debian 13.",
       "tipo": "documento",
       "revisado": null
     },

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Desde `taller` intentás abrir una conexión TCP con `archivo`, en el puerto 8443. Pasan los segundos y no llega nada: ni aceptación ni rechazo. ¿Qué explicación queda descartada?",
+      "tipo": "opcion",
+      "opciones": [
+        "`archivo` está apagado o desconectado",
+        "Un filtro del camino descarta el pedido",
+        "`archivo` rechazó el pedido y lo recibiste"
+      ],
+      "correcta": 2,
+      "explicacion": "La única que choca con lo que viste es el rechazo recibido. Como en la clase 8 de Redes de datos, si el equipo está prendido y nadie atiende ese puerto, lo habitual es que vuelva un RST y `connect` falle enseguida. Que no llegue nada, en cambio, es compatible con un equipo apagado y con un filtro que descarta sin avisar. Hoy vas a ver cómo se nota esa diferencia en un registro."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un paquete IPv4 lleva 200 bytes de datos en un segmento TCP. La cabecera de TCP ocupa 32 bytes y la de IP, 20. Viaja en una trama Ethernet, que agrega 14 bytes. ¿Cuánto mide el paquete IP?",
+      "tipo": "opcion",
+      "opciones": [
+        "266 bytes",
+        "252 bytes",
+        "232 bytes"
+      ],
+      "correcta": 1,
+      "explicacion": "252: 200 + 32 + 20. El paquete IP incluye su cabecera y todo lo que lleva adentro. 266 suma también los 14 de Ethernet, que son del sobre de afuera y cambian en cada salto. 232 es el segmento TCP, sin la cabecera de IP. Hoy vas a sumar tamaños de paquetes IP, así que conviene tener claro dónde empiezan y dónde terminan."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. La misma computadora abre a la vez dos conexiones con el mismo servidor web, en el puerto 443. Llega una respuesta. ¿Qué dato le dice al sistema a cuál de las dos corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "El puerto al que va la respuesta, distinto en cada una",
+        "La dirección de la que viene, distinta en cada una",
+        "El puerto del que viene, distinto en cada una"
+      ],
+      "correcta": 0,
+      "explicacion": "El puerto de destino de la respuesta, que es el de origen que eligió la computadora. Como en las clases 7 y 8 de Redes de datos, el sistema usa uno distinto para cada conexión con el mismo servicio. La dirección del servidor y el puerto 443 son iguales en las dos. Ese puerto que cambia solo hoy te va a servir para separar paquetes, y te puede engañar al contar."
+    }
+  ]
+}

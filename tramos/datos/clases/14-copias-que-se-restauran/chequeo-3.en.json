@@ -1,0 +1,32 @@
+{
+  "original": "495c2b66c910",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the rowing club. The mistake was on Thursday at 16:00, and each registration is saved together with its payment. Which copy would you restore to recover the categories?",
+      "opciones": [
+        "Thursday's: it's the newest and the amounts add up",
+        "Wednesday's: it's the last one from before the mistake and `integrity_check` gives `ok`",
+        "Tuesday's: it's from before the mistake and the amounts add up"
+      ],
+      "explicacion": "Tuesday's. Thursday's is consistent, but it was made six hours after the mistake and has it inside. Wednesday's is earlier, but there are 91 registrations and 88 payments: since they're saved together, that state was never confirmed. The `ok` doesn't contradict that. First, that it's from before; then, that it's consistent; only then, the newest."
+    },
+    "c3-2": {
+      "enunciado": "Same case. You've chosen the copy. What do you do with the database in use, which has the categories wrong and the registrations for the whole week?",
+      "opciones": [
+        "I leave it as it is, restore the copy into another database and take the categories from there",
+        "I replace it with the copy: that way everything goes back to a state known to be good",
+        "I delete it after restoring, so that nobody uses the bad data by mistake"
+      ],
+      "explicacion": "I leave it and restore separately. The mistake touched one column. The database in use also has the registrations and payments that came in after the copy, and they aren't anywhere else. Replacing it fixes the categories and loses those days. Deleting it also takes away the only way of reviewing what happened. The one with a mistake may be the only one that has the rest."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. To find out how long it would take to come back, a cooperative restored a test database of 100 rows: 2 seconds. The real one has 3 million. What can it claim?",
+      "opciones": [
+        "That it would take about 17 hours: 30,000 times more rows, 30,000 times more time",
+        "That it would take hardly any longer, because almost all of it was starting the program",
+        "That the procedure works with that test; it doesn't know the real time yet"
+      ],
+      "explicacion": "That the procedure works. The other two make up a calculation: it isn't known how much of those 2 seconds was starting up and how much was loading rows, or how it grows. You have to measure with a similar size and add what surrounds the command: getting the machine, creating the roles, checking. If nobody measured, the honest thing is to say it isn't known."
+    }
+  }
+}

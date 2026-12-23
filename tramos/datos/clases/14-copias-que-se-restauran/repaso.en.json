@@ -1,0 +1,32 @@
+{
+  "original": "acd2ad6ccc3c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club moved its member list to a new table. The old one has 50 rows and so does the new one. Member numbers aren't repeated in the old one, but nobody checked the new one. Which check best shows whether someone is missing?",
+      "opciones": [
+        "Count the rows of both again and see whether the total still gives 50",
+        "Look for the members of the old one who find no match in the new one",
+        "Check that the new one has no empty name"
+      ],
+      "explicacion": "Look for the ones that find no match, as in class 4 of this stage: a LEFT JOIN that starts from the old list, or a check by hand by number. Counting gives 50 and 50 even if Ana is missing and someone else is there twice: one fewer and one extra cancel out. An empty name is another problem. Today you'll compare a database with its copy, and the number of rows is going to tempt you to stop too soon."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case, on Linux. `socios.txt` belongs to `ana` and has permissions `-rw-------`. Ana runs `cat socios.txt > lista.txt` and `ls -l` shows `lista.txt` with `-rw-r--r--`. What changed?",
+      "opciones": [
+        "Nothing: the contents are the same, so the permission on `socios.txt` protects them",
+        "That `socios.txt` can now be read too, because its contents were copied",
+        "That other accounts that can get to the folder can read that data in `lista.txt`"
+      ],
+      "explicacion": "Other accounts can read it in `lista.txt`. As in class 9 of Computer architecture and operating systems, the permission belongs to each file, not to the data inside it. The new file is born with whatever permissions it gets, and the old one doesn't change. The most common mistake is to think the protection travels with the contents. A copy of a database is a new file."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A radio station has a script that installs its server. They test it every month on the same machine where it already works, and it always ends well. Which fault can stay hidden?",
+      "opciones": [
+        "That it needs something that machine already has and the script doesn't install",
+        "That it has a typing mistake that Bash finds when it starts reading it",
+        "That it takes longer than it took the month before on that same machine"
+      ],
+      "explicacion": "That it depends on something that was already there. As in class 15 of Architecture, only a machine with no history shows what's missing from the instructions. A typing mistake would show up on the old machine too, and the delay can be measured there. Today you'll restore a database on a freshly set up server, and something will be missing that nobody noticed in the original."
+    }
+  }
+}
