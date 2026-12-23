@@ -23,8 +23,10 @@ class Sesiones(unittest.TestCase):
         self.ruta = Path(carpeta.name) / "prueba.db"
         app = create_app({"DATABASE": str(self.ruta), "TESTING": True})
         comandos = app.test_cli_runner()
-        comandos.invoke(args=["crear-base"])
-        comandos.invoke(args=["crear-cuenta", "prueba", "Cuenta de Prueba"], input=f"{CLAVE}\n{CLAVE}\n")
+        # The commands use this application's database, and not yours.
+        with app.app_context():
+            comandos.invoke(args=["crear-base"])
+            comandos.invoke(args=["crear-cuenta", "prueba", "Cuenta de Prueba"], input=f"{CLAVE}\n{CLAVE}\n")
         # This client keeps no cookies: each request carries the token you give it, and no other.
         self.cliente = app.test_client(use_cookies=False)
 

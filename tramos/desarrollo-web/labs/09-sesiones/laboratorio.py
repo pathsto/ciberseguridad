@@ -201,7 +201,8 @@ class Aplicacion:
                            f"crear-base doesn't leave the tables in esquema.sql: {error}")) from error
 
     def correr(self, *argumentos, entrada=None):
-        resultado = self.app.test_cli_runner().invoke(args=list(argumentos), input=entrada)
+        with self.app.app_context():
+            resultado = self.app.test_cli_runner().invoke(args=list(argumentos), input=entrada)
         if resultado.exception is not None and not isinstance(resultado.exception, (SystemExit, sqlite3.IntegrityError)):
             raise Falla(f"{argumentos[0]}: " + explicar(resultado.exception)) from resultado.exception
         return resultado
