@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una veterinaria guarda en una tabla el SHA-256 de cada contraseña, sin salt. Alguien propone usar el mismo SHA-256 para guardar unos códigos de 32 bytes al azar que genera la aplicación. ¿En cuál de los dos usos alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "En los dos: del hash no se puede volver al texto original",
+        "En los códigos: nadie puede ir probando valores hasta dar con uno",
+        "En las contraseñas: son más cortas y el cálculo termina antes"
+      ],
+      "correcta": 1,
+      "explicacion": "En los códigos. El hash no se deshace, pero se puede probar: se calcula el de cada contraseña posible y se compara. Las que elige una persona son pocas y se prueban rápido; por eso llevan salt y una función lenta. Un código de 32 bytes al azar tiene demasiados valores para probarlos. La primera opción es el error más común: no poder volver atrás no impide adivinar hacia adelante."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un servidor recibe `turno=41` con un HMAC correcto, un código que se calcula con el texto y una clave que tiene solo ese servidor. ¿Qué sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese texto lo escribió él alguna vez y no cambió",
+        "Que quien lo manda ahora es la persona a la que se lo dio",
+        "Que ese turno sigue reservado y se puede usar"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo escribió él y que está igual. El código se calcula con los datos y la clave. Quién lo trae no entra en la cuenta: cualquiera que tenga una copia presenta el mismo código. Tampoco entra lo que pasó después, así que un turno cancelado conserva su HMAC correcto. Para saber si sigue en pie hay que mirar algo que el servidor guarde."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En HTTP, un servidor contesta con la cabecera `Set-Cookie: color=azul`. En el pedido siguiente al mismo servidor, el navegador manda `Cookie: color=azul`. ¿Dónde quedó guardado ese dato entre los dos pedidos?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el navegador, que lo guarda y lo vuelve a mandar",
+        "En la conexión, que se mantiene abierta entre los dos",
+        "En el servidor, que reconoce la dirección IP de quien pide"
+      ],
+      "correcta": 0,
+      "explicacion": "En el navegador. HTTP no une un pedido con el anterior, así que el dato va y vuelve. Que la conexión siga abierta puede pasar o no, y no cambia nada: la cookie llega igual por una conexión nueva. La dirección IP la comparten a veces muchas personas, y cambia. Como el dato lo guarda la otra parte, también puede cambiarlo o copiarlo."
+    }
+  ]
+}

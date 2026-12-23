@@ -1,0 +1,13 @@
+{% extends "marco.html" %}
+{% block titulo %}Reparaciones{% endblock %}
+{% block cuerpo %}
+<h1>Reparaciones</h1>
+<ul>
+{% for r in reparaciones %}
+  <li><a href="{{ url_for('reparaciones.ver', numero=r.id) }}">{{ r.titulo }}</a>, {{ r.estado }}</li>
+{% else %}
+  <li>No hay ninguna.</li>
+{% endfor %}
+</ul>
+<p><a href="{{ url_for('ingreso.clave') }}">Cambiar la contraseña</a></p>
+{% endblock %}

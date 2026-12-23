@@ -1,0 +1,95 @@
+{
+  "original": "500127119d1b",
+  "titulo": "The session: from sign-in to sign-out",
+  "objetivos": [
+    "Read the content of a signed cookie without its key and say what the signature prevents and what it does not.",
+    "Predict and check at which moments a copy of the cookie still gets in.",
+    "Write the rules that change, expire and delete a session on the server, each with a test that fails first.",
+    "Decide which sessions are cut off at sign-out and when the password changes, and which have to go on.",
+    "Explain what each cookie attribute limits and what it leaves uncovered, and keep the production configuration apart from the local one."
+  ],
+  "saber_antes": [
+    "Read an HTTP request and response: method, path, headers and status code, as in class 12 of Data networks. The reading recalls what a cookie is for.",
+    "Say what a random text provides and why a password takes a slow hash, as in classes 2 and 7 of Applied cryptography. The review recalls it.",
+    "Read and complete a short Python program, with functions and dictionaries, and an SQL query with parameters, as in class 12 of Data and databases.",
+    "Open a terminal, move between folders and run a program. Flask and tests with unittest are explained here."
+  ],
+  "entender": [
+    "Why a signed and correct cookie can belong to a session that has already ended.",
+    "What the server has to remember to be able to cut off a session, and at which moments to do it.",
+    "What each cookie attribute limits, and what can and cannot be seen with a test client."
+  ],
+  "construir": {
+    "que": "The rules of a session table for a Flask application, with one test per rule and a table of eight moments where an old copy of the cookie is tried.",
+    "comprobar": "Run the tests before each fix: they have to fail on the copy’s line. Afterwards they all pass. The case that exposes badly done work is the copy of the cookie from the same browser that changed the password: if it gets in, a new identifier is missing. Check too what has to stay open: the other browser after sign-out, and another person’s account always."
+  },
+  "bibliografia": {
+    "sesiones-owasp": {
+      "para_que": "In English. “Session Expiration” and “Renew the Session ID After Any Privilege Level Change” are the readings for parts 1 and 3."
+    },
+    "flask-sesiones": {
+      "para_que": "In English. What the person who has Flask’s cookie can do with it."
+    },
+    "flask-config": {
+      "para_que": "In English. `PERMANENT_SESSION_LIFETIME`: how long Flask accepts a signature."
+    },
+    "cookies-mdn": {
+      "para_que": "In English. The cookie’s attributes and the name prefixes, for part 6."
+    },
+    "guia-cookies-mdn-es": {
+      "para_que": "In Spanish. What a cookie is for, and `Secure`, `HttpOnly` and `SameSite`. It does not cover the prefixes."
+    },
+    "guia-cookies-mdn-en": {
+      "para_que": "In English. The same guide, more complete: prefixes and the `localhost` exception."
+    },
+    "ingreso-owasp-es": {
+      "para_que": "In Spanish. A short list for going over your session rules."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. How requests are sent to the application without opening a port. It uses pytest; here we use unittest."
+    },
+    "asvs-owasp": {
+      "para_que": "In English. Chapter V7 is a numbered list of session requirements to compare with yours."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The library computer (8 min)",
+      "texto": "Fictional case. On Monday, Nora signs in to her rowing club’s page from a library computer, books a boat and presses “Sign out”. The page asks for the password again. On Tuesday she sees a booking she did not make and changes the password from home. On Wednesday another one appears. On the library computer, someone had copied that browser’s cookie on Monday, while Nora was signed in. How could they still be getting in on Tuesday and Wednesday? Note at which moments that copy should have stopped working, and what the server would have to do at each one. Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The cookie that can be read and cannot be cut off (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What the server knows (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "When it starts, when it changes and how long it lasts (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The identifier and the two clocks (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "When it ends, and what the browser is asked to do (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What stays open (6 min)"
+    },
+    "practica": {
+      "titulo": "Letting the server cut off the session (180 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever carries on (17 min)",
+      "pista": "For each note, ask yourself who receives what it describes: the browser that made the request, the copy or the table. If it is about a test, ask yourself which other rule could give the same result."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

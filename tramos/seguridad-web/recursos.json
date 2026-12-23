@@ -540,6 +540,39 @@
       "revisado": null
     },
     {
+      "id": "flask-config",
+      "titulo": "Configuration Handling (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/config/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: SECRET_KEY, las opciones que empiezan con SESSION_COOKIE y PERMANENT_SESSION_LIFETIME. Dice qué atributos trae la cookie de sesión si no se cambia nada y que una firma se acepta hasta 31 días. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "guia-cookies-mdn-es",
+      "titulo": "HTTP cookies",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Cookies",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 9. Leído: para qué se usan, cookies de sesión, Secure y HttpOnly, y SameSite. No trata los prefijos del nombre y algunas partes son más viejas que las de la página en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "guia-cookies-mdn-en",
+      "titulo": "Using HTTP cookies",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: para qué se usan, su duración, la sección de seguridad y los prefijos. Recomienda renovar la cookie de sesión cuando la persona ingresa.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "cookies-mdn",
       "titulo": "Set-Cookie header",
       "autor": "Colaboradores de MDN",
