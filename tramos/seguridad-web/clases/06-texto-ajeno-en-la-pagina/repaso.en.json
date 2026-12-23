@@ -1,0 +1,32 @@
+{
+  "original": "pendiente",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An estate agency builds its search like this: `\"SELECT * FROM avisos WHERE barrio = '\" + barrio + \"'\"`. With `Centro` it works. With `Villa D'Este` it gives an error. What do you change?",
+      "opciones": [
+        "You remove the apostrophes from the neighbourhoods when they are loaded",
+        "You pass the neighbourhood separately, with a `?` in the query",
+        "You handle the error and show an empty list"
+      ],
+      "explicacion": "You pass it separately. The neighbourhood is pasted into the middle of the query, and its apostrophe closes the text. With `?`, the database receives the query on one side and the value on the other, and does not confuse them. Removing apostrophes changes the name of the neighbourhood and leaves the cause. Handling the error hides the problem, and that neighbourhood never appears. Today you will see the same cause somewhere else: data that is read as part of something else."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A server answers with `Content-Type: application/json` and this body: `{\"nota\": \"<b>hola</b>\"}`. What does that header say?",
+      "opciones": [
+        "That the body is data in JSON, and that is how to read it",
+        "That the server checked the note and there is nothing dangerous in it",
+        "That the note will look bold when it is shown"
+      ],
+      "explicacion": "It says which format the body is in. Whoever receives it knows that it is data and not a page. It does not say whether anyone checked it: the server sends the same header with any note. Nor does it say how it will look. That depends on the program that takes the note and shows it, which is a separate decision."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a forum that uses HTTPS with a valid certificate, a comment changes the colour of the whole page. In the database, the comment is saved exactly as it reached the browser. What can be said about HTTPS?",
+      "opciones": [
+        "That it failed: somebody changed the comment while it travelled",
+        "That the certificate has to be renewed, because it let the comment through",
+        "That it did its job: the comment arrived as the server sent it"
+      ],
+      "explicacion": "It did its job. HTTPS protects the trip: nobody reads or changes the data on the way. Here what arrived is what was saved, so nothing changed in between. The problem was already in what the server sent. The certificate says which site you are talking to, not what is on its pages."
+    }
+  }
+}

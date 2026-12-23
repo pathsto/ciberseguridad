@@ -232,6 +232,94 @@
       "revisado": null
     },
     {
+      "id": "xss-mdn",
+      "titulo": "Cross-site scripting (XSS)",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Overview», «Anatomy of an XSS attack» y «Output encoding», con sus contextos. Explica qué puede hacer el código que corre en una página y por qué cada lugar necesita otra codificación.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "innerhtml-mdn-es",
+      "titulo": "Element: innerHTML",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/API/Element/innerHTML",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 6. Leído: las consideraciones de seguridad. Dice que un <script> agregado así no se ejecuta y que hay otras formas de ejecutar código.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "innerhtml-mdn-en",
+      "titulo": "Element: innerHTML property",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Security considerations», en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "textcontent-mdn-es",
+      "titulo": "Node: textContent",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/API/Node/textContent",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 6. Leído: «Diferencias con innerHTML». Dice que el texto no se procesa como HTML.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "textcontent-mdn-en",
+      "titulo": "Node: textContent property",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Differences from innerHTML», en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "esquema-javascript-mdn",
+      "titulo": "javascript: URLs",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/javascript",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la descripción y los ejemplos con href. Explica cuándo se ejecuta una dirección con ese esquema y para qué sirve void.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-plantillas",
+      "titulo": "Templates (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/templating/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Jinja Setup» y «Controlling Autoescaping». Dice en qué plantillas escapa Flask por su cuenta y qué hace el filtro safe. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "script-whatwg",
+      "titulo": "HTML Standard, «Restrictions for contents of script elements»",
+      "autor": "WHATWG",
+      "url": "https://html.spec.whatwg.org/multipage/scripting.html#restrictions-for-contents-of-script-elements",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: el primer párrafo de esa sección. Recomienda escapar «</script» dentro de los textos de un script.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "csp-owasp",
       "titulo": "Content Security Policy Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",

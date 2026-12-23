@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una inmobiliaria arma su búsqueda así: `\"SELECT * FROM avisos WHERE barrio = '\" + barrio + \"'\"`. Con `Centro` anda. Con `Villa D'Este` da un error. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacás los apóstrofos de los barrios cuando se cargan",
+        "Pasás el barrio aparte, con un `?` en la consulta",
+        "Atendés el error y mostrás una lista vacía"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo pasás aparte. El barrio está pegado en el medio de la consulta, y su apóstrofo cierra el texto. Con `?`, la base recibe la consulta por un lado y el valor por otro, y no los confunde. Sacar apóstrofos cambia el nombre del barrio y deja la causa. Atender el error esconde el problema, y ese barrio nunca aparece. Hoy vas a ver la misma causa en otro lugar: un dato que se lee como parte de otra cosa."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un servidor contesta con `Content-Type: application/json` y este cuerpo: `{\"nota\": \"<b>hola</b>\"}`. ¿Qué dice esa cabecera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el cuerpo son datos en JSON, y así hay que leerlo",
+        "Que el servidor revisó la nota y no tiene nada peligroso",
+        "Que la nota se va a ver en negrita al mostrarla"
+      ],
+      "correcta": 0,
+      "explicacion": "Dice en qué formato está el cuerpo. Quien lo recibe sabe que son datos y no una página. No dice si alguien los revisó: el servidor pone la misma cabecera con cualquier nota. Tampoco dice cómo se va a ver. Eso depende del programa que tome la nota y la muestre, que es una decisión aparte."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un foro que usa HTTPS con un certificado válido, un comentario cambia el color de toda la página. En la base, el comentario está guardado igual que como llegó al navegador. ¿Qué se puede decir de HTTPS?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falló: alguien cambió el comentario mientras viajaba",
+        "Que hay que renovar el certificado, porque dejó pasar el comentario",
+        "Que hizo lo suyo: el comentario llegó como el servidor lo mandó"
+      ],
+      "correcta": 2,
+      "explicacion": "Hizo lo suyo. HTTPS protege el viaje: que nadie lea ni cambie los datos en el camino. Acá lo que llegó es lo que estaba guardado, así que no hubo un cambio en el medio. El problema ya estaba en lo que el servidor mandó. El certificado dice con qué sitio hablás, no qué hay en sus páginas."
+    }
+  ]
+}

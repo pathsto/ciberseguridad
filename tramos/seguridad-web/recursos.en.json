@@ -85,6 +85,38 @@
       "titulo": "LLM10:2026 Improper Output Handling",
       "por_que": "Classes 5 and 6. Read in full. It treats what a model writes as someone else’s text before passing it to a page, a query or a program."
     },
+    "xss-mdn": {
+      "titulo": "Cross-site scripting (XSS)",
+      "por_que": "Class 6. Read: “Overview”, “Anatomy of an XSS attack” and “Output encoding”, with its contexts. It explains what code running in a page can do and why each place needs a different encoding."
+    },
+    "innerhtml-mdn-es": {
+      "titulo": "Element: innerHTML",
+      "por_que": "Class 6. Read: the security considerations. It says that a <script> added this way does not run and that there are other ways of running code. In Spanish."
+    },
+    "innerhtml-mdn-en": {
+      "titulo": "Element: innerHTML property",
+      "por_que": "Class 6. Read: “Security considerations”, in English."
+    },
+    "textcontent-mdn-es": {
+      "titulo": "Node: textContent",
+      "por_que": "Class 6. Read: the differences from innerHTML. It says that the text is not processed as HTML. In Spanish."
+    },
+    "textcontent-mdn-en": {
+      "titulo": "Node: textContent property",
+      "por_que": "Class 6. Read: “Differences from innerHTML”, in English."
+    },
+    "esquema-javascript-mdn": {
+      "titulo": "javascript: URLs",
+      "por_que": "Class 6. Read: the description and the examples with href. It explains when an address with that scheme runs and what void is for."
+    },
+    "flask-plantillas": {
+      "titulo": "Templates (Flask)",
+      "por_que": "Class 6. Read: “Jinja Setup” and “Controlling Autoescaping”. It says in which templates Flask escapes on its own and what the safe filter does. Link only."
+    },
+    "script-whatwg": {
+      "titulo": "HTML Standard, “Restrictions for contents of script elements”",
+      "por_que": "Class 6. Read: the first paragraph of that section. It recommends escaping “</script” inside the strings of a script."
+    },
     "csp-owasp": {
       "titulo": "Content Security Policy Cheat Sheet",
       "por_que": "Class 7. Read: “Defense in Depth”, “Policy Delivery” and “Strict CSP”. It shows a policy with a nonce and the report-only mode."

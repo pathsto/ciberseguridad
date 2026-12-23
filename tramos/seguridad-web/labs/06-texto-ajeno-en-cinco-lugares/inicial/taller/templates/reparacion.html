@@ -1,0 +1,36 @@
+{% extends "marco.html" %}
+{% block titulo %}Reparación {{ reparacion.id }}{% endblock %}
+{% block cuerpo %}
+<h1>{{ reparacion.titulo | safe }}</h1>
+<p>Tipo: {{ reparacion.tipo }}. Costo: {{ reparacion.costo }}. Estado: {{ reparacion.estado }}.</p>
+<p><label>A nombre de <input name="apellido" readonly value={{ reparacion.apellido }}></label></p>
+{% if reparacion.foto %}
+<p><a href="{{ reparacion.foto }}">Ver la foto</a></p>
+{% endif %}
+<p>Etiqueta para el equipo: <strong id="etiqueta"></strong></p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<h2>Comentarios</h2>
+<ul id="comentarios" data-ruta="{{ url_for('reparaciones.comentarios', numero=reparacion.id) }}"></ul>
+<form method="post" action="{{ url_for('reparaciones.comentar', numero=reparacion.id) }}">
+  <p><label>Comentario <textarea name="texto" required maxlength="500"></textarea></label></p>
+  <button>Comentar</button>
+</form>
+{% if g.cuenta.rol == "tecnico" %}
+<form method="post" action="{{ url_for('reparaciones.cambiar_estado', numero=reparacion.id) }}">
+  <p><label>Estado <select name="estado">
+  {% for estado in estados %}<option{% if estado == reparacion.estado %} selected{% endif %}>{{ estado }}</option>
+  {% endfor %}
+  </select></label></p>
+  <button>Cambiar</button>
+</form>
+{% elif g.cuenta.rol == "coordinacion" %}
+<form method="post" action="{{ url_for('reparaciones.asignar', numero=reparacion.id) }}">
+  <p><label>Quién la repara <input name="persona" required></label></p>
+  <button>Asignar</button>
+</form>
+{% endif %}
+<script>
+const REPARACION = {{ datos | safe }};
+</script>
+<script src="{{ url_for('static', filename='pagina.js') }}"></script>
+{% endblock %}

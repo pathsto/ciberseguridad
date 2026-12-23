@@ -64,6 +64,7 @@
     {
       "numero": 6,
       "titulo": "Texto ajeno en la página: cross-site scripting (XSS)",
+      "carpeta": "06-texto-ajeno-en-la-pagina",
       "practica": "Qué se aprende: elegir la salida segura según el lugar de la página donde cae un texto ajeno. Leer «Output Encoding» y «Safe Sinks» en la guía de XSS de OWASP, y «Cross-Site Scripting (XSS)» en la documentación de Flask, en inglés. Un texto de prueba inofensivo, con una variante para cada lugar, intenta cambiar el título de la página por «cambiado». Seguirlo en cinco lugares: entre etiquetas, en un atributo sin comillas, en la dirección de un enlace, dentro de un dato para JavaScript y en un comentario que el navegador agrega con innerHTML. Predecir en cuáles funciona y comprobarlo en la página local. Arreglar cada lugar: escape de Jinja, comillas, lista de esquemas permitidos, tojson y textContent. Tratar igual el resumen que escribe el agente, porque puede repetir texto ajeno. Mostrar con dos ejemplos por qué borrar «<script» del texto no arregla la causa. El cliente de prueba comprueba el HTML que sale del servidor; lo que hace el navegador se mira en el navegador. Resultado: la tabla de los cinco lugares con el arreglo, la prueba y lo observado. No necesita otra clase del tramo."
     },
     {

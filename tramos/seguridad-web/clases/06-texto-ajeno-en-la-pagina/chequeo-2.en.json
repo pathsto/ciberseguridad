@@ -1,0 +1,32 @@
+{
+  "original": "pendiente",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A Flask template has `<input value={{ ciudad }}>`; `ciudad` is a city. With `Mar del Plata`, the field shows `Mar`. What do you change?",
+      "opciones": [
+        "You add quotes: `value=\"{{ ciudad }}\"`",
+        "You replace the spaces with hyphens before showing it",
+        "You add `| safe`, so that the whole city arrives"
+      ],
+      "explicacion": "The quotes. Without them, the value ends at the first space, and `del` and `Plata` become other attributes. Today you see a name cut short; with another text, that extra attribute could run something. Hyphens change the city and leave other separators, such as a line break. `safe` does not add quotes and also turns off the escaping, which is needed so that a quote in the city does not close the value."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In `<a href=\"{{ sitio }}\">Mi página</a>`, the value goes in quotes and Jinja escapes it. With which text does something run when the link is touched?",
+      "opciones": [
+        "`\" onfocus=\"document.title='x'`",
+        "`javascript:void(document.title='x')`",
+        "`<script>document.title='x'</script>`"
+      ],
+      "explicacion": "With the second. It has no sign that breaks the attribute: it is a complete address, and its scheme asks the browser to run what follows. Escaping does not change that. The first needs to close the quote, and its own comes out as `&#34;`. The third is left as an odd address that leads nowhere useful: no tag is opened in there. In a link you also have to look at the scheme."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A site decides like this which links it shows: `if not direccion.lower().startswith(\"javascript:\")`; `direccion` is the address. What problem do you see in it?",
+      "opciones": [
+        "It lets `JavaScript:` through, written with capitals",
+        "It rejects good sites, such as `https://javascript.example`",
+        "It lets through everything that does not start exactly like that"
+      ],
+      "explicacion": "It lets through everything else. A space in front is enough for it not to start like that, and browsers skip over it. Other schemes that nobody thought of get in too. The capitals are covered by `lower()`, and the example site starts with `https:`, so it gets in. A list of what is allowed turns the question around: `https` and `http` get in, and whatever is not recognized stays out."
+    }
+  }
+}
