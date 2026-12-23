@@ -18,7 +18,7 @@ El servidor va a escuchar solo en `127.0.0.1`: no se expone nada a la red. Entre
 - Si falla `apt`, no saques la foto como si hubiera terminado: leé el error y corré `sudo apt install` de nuevo cuando lo resuelvas.
 - Si nginx no arranca, mirá `systemctl status nginx` y `sudo journalctl -u nginx`.
 - Si `nginx -t` falla, no hagas `reload` ni reinicies: corregí la línea que indica. Para volver al sitio de ejemplo, borrá el enlace `ferreteria`, creá otra vez el de `default` con `sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default` y repetí el `-t`.
-- Si cortás en el tramo 4, antes de irte devolvé el archivo desde `ferreteria.bien`, si ya lo habías roto, comprobá el `-t` y corré `sudo systemctl enable --now nginx`.
+- Si cortás en el tramo 4 y ya habías roto el archivo, devolvelo desde `ferreteria.bien`. En todos los casos, antes de irte comprobá el `-t` y corré `sudo systemctl enable --now nginx`.
 - Si no podés volver, restaurá la snapshot, con tu registro ya guardado afuera.
 
 En el tramo 4 vas a romper el archivo a propósito: ahí el `-t` y el `reload` tienen que fallar.

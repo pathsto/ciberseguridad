@@ -1,5 +1,5 @@
 ---
-original: c763ec16c555
+original: f45de1acebaf
 ---
 # From the change log entry to the script
 
@@ -22,11 +22,11 @@ Anything in the first row that doesn’t become a parameter forces you to edit t
 
 A script that writes in `/etc` isn’t tried for the first time in `/etc`. The nephew adds a second parameter, the **root**: the folder everything hangs from. On the server it will be `/`. For testing it’s `/tmp/ensayo`, a folder that has its own `etc/nginx` and its own `srv` inside. The script is the same; what changes is where it writes.
 
-The rehearsal doesn’t need Debian, or nginx, or `sudo`: it’s folders, files and links.
+The rehearsal doesn’t need Debian, or nginx, or `sudo`: it’s folders, files and links. While you rehearse, the root is never `/` and the script is never run with `sudo`.
 
 ## A worked example: entry 3
 
-This is the direct translation:
+This is the direct translation. The comment at the top says “entry 3 of the change log, in the same order,” and `raiz`, `puerto` and `sitio` are the root, the port and the site:
 
 ```bash
 #!/bin/bash

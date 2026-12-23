@@ -1,5 +1,5 @@
 ---
-original: 76b73b4fdd51
+original: 42b15a640386
 ---
 # Set up the server and record each change
 
@@ -21,7 +21,7 @@ The server will listen only on `127.0.0.1`: nothing is exposed to the network. B
 - If `apt` fails, don’t take the picture as if it had finished: read the error and run `sudo apt install` again once you’ve solved it.
 - If nginx doesn’t start, look at `systemctl status nginx` and `sudo journalctl -u nginx`.
 - If `nginx -t` fails, don’t `reload` or reboot: correct the line it points to. To go back to the sample site, delete the `ferreteria` link, create the `default` one again with `sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default` and repeat the `-t`.
-- If you stop during part 4, before leaving put the file back from `ferreteria.bien`, if you had already broken it, check the `-t` and run `sudo systemctl enable --now nginx`.
+- If you stop during part 4 and had already broken the file, put it back from `ferreteria.bien`. In every case, before leaving check the `-t` and run `sudo systemctl enable --now nginx`.
 - If you can’t get back, restore the snapshot, with your change log already saved outside.
 
 In part 4 you’ll break the file on purpose: there, the `-t` and the `reload` have to fail.

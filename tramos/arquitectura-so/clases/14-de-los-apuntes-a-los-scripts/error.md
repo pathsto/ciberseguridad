@@ -4,6 +4,8 @@ Caso ficticio. El sobrino le dejó a Marta esta guía para usar los tres scripts
 
 Para cada afirmación, decidí si es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: qué correrías, qué esperás que dé y, si pudiste probarlo, qué dio. Para las correctas, escribí qué la sostiene.
 
+Podés probar en `/tmp/ensayo`, sin `sudo`. Lo que necesita `/` o un nginx de verdad se prueba solo en la máquina virtual de la clase 13; si no la tenés, escribí la prueba y no la corras.
+
 > **Guía para usar los scripts**
 >
 > 1. Si falta la carpeta `sites-available`, `2-sitio.sh` sale con 1 y no escribe nada: comprueba lo que necesita antes de hacer el primer cambio.

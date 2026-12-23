@@ -14,11 +14,11 @@
   ],
   "construir": {
     "que": "Tres scripts de Bash, `1-paquetes.sh`, `2-sitio.sh` y `3-servicio.sh`, que repiten la entrada del registro que publica la lista de precios, con la raíz y el puerto como parámetros, y una hoja, `ORDEN.md`, con el orden, los requisitos y el resultado esperado. El segundo se prueba entero en una carpeta de ensayo, y el tercero, con dobles, sin máquina virtual.",
-    "comprobar": "Antes de cada corrida, anotá qué va a decir el script, con qué código sale y qué cambia. Sacá una foto después de la primera corrida y otra después de la segunda: si `diff` muestra algo, o si con otro puerto quedan los dos en el archivo, hay un error. Que las dos corridas salgan con 0 no lo descarta."
+    "comprobar": "Antes de cada corrida, anotá qué va a decir el script, con qué código sale y qué cambia. Sacá una foto después de la primera corrida y otra después de la segunda: si `diff` muestra una diferencia que no sea solo la hora, o si con otro puerto quedan los dos en el archivo, hay un error. Que las dos corridas salgan con 0 no lo descarta."
   },
   "objetivos": [
     "Clasificar los datos de una entrada de registro en parámetros, valores fijos, requisitos y decisiones.",
-    "Escribir un script de Bash que mire el estado antes de cambiarlo, y comprobar con dos fotos que se puede repetir.",
+    "Escribir un script de Bash que mire el estado antes de cambiarlo, y comparar una foto de después de cada corrida para ver si el estado que se pidió es el mismo.",
     "Ordenar las comprobaciones y los cambios para que una falla no deje la máquina a medias sin avisar.",
     "Documentar el orden de ejecución y el resultado esperado de modo que otra persona pueda compararlo con el suyo."
   ],
@@ -60,7 +60,7 @@
     {
       "ref": "missing-semester-2026",
       "grupo": "profundizar",
-      "para_que": "En inglés. Para después de la clase: un script con `set -euo pipefail`, otra manera de cortar cuando un comando falla. Compará qué hace cada opción con los `|| exit 1` de la práctica."
+      "para_que": "En inglés. Para después de la clase: un script con `set -euo pipefail`, otra manera de cortar cuando un comando falla. Compará qué hace cada opción con los `|| exit 1` de la práctica. Ojo: `-e` no corta si el comando que falla está en la condición de un `if`, antes de un `&&` o un `||`, o en un pipeline sin ser el último; esto último lo cambia `pipefail`."
     },
     {
       "ref": "shellcheck",

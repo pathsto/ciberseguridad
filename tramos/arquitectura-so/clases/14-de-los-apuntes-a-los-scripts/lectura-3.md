@@ -27,7 +27,7 @@ if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
 fi
 ```
 
-`[[ "$1" != /* ]]` compara con un patrón: se cumple si `$1` **no** empieza con `/`. Frena dos accidentes. Uno es una ruta relativa, que dejaría un enlace roto. El otro es peor: si alguien escribe `./2-sitio.sh "$ensayo" 8080` y la variable está vacía, el script recibe dos argumentos, y el primero es un texto vacío. Con la raíz vacía, `"$raiz/etc"` es el `/etc` de verdad.
+`[[ "$1" != /* ]]` compara con un patrón: se cumple si `$1` **no** empieza con `/`. Frena dos accidentes. Uno es una ruta relativa, que dejaría un enlace roto. El otro es peor: si alguien escribe `./2-sitio.sh "$ensayo" 8080` y la variable está vacía, el script recibe dos argumentos, y el primero es un texto vacío. Con la raíz vacía, `"$raiz/etc"` es el `/etc` de verdad. El puerto se comprueba igual, antes de usarlo, en el 2 y en el 3.
 
 ## Tres scripts y un orden
 
@@ -39,7 +39,7 @@ La instalación se parte en tres, según qué toca cada uno:
 | 2 | `2-sitio.sh RAIZ PUERTO` | Lo **escrito**: el archivo y los enlaces | El 1, y `/srv/ferreteria/precios` |
 | 3 | `3-servicio.sh PUERTO` | Lo **cargado** y lo que pasa **al arrancar** | El 2, con el mismo puerto |
 
-El número en el nombre dice el orden, y cada script comprueba lo que puede de lo que necesita. Solo el 2 se puede ensayar entero en una carpeta. El 3 habla con un servicio que está corriendo:
+El número en el nombre dice el orden, y cada script comprueba lo que puede de lo que necesita. Solo el 2 se puede ensayar entero en una carpeta, sin `sudo`; el 1 no se ensaya. Para esta clase, ninguno de los tres se corrió en un servidor con Debian 13. El 3 habla con un servicio que está corriendo:
 
 ```bash
 nginx -t || exit 1
@@ -74,7 +74,7 @@ El servidor contesta en el 8080. El sobrino lo corre con 9090 y `nginx -t` falla
 Un script se entrega con una hoja, `ORDEN.md`, que contesta seis preguntas:
 
 1. **Qué tiene que existir antes**, y que los scripts no crean.
-2. **En qué orden** se corren, con qué argumentos y con qué cuenta.
+2. **En qué orden** se corren, con qué argumentos y con qué cuenta. Aparte, cómo se ensayan, sin `sudo` y con una carpeta en lugar de `/`.
 3. **Qué se espera ver** la primera vez, y con qué código.
 4. **Qué se espera ver** la segunda vez.
 5. **Qué hacer si uno falla**: qué mirar y desde cuál seguir.

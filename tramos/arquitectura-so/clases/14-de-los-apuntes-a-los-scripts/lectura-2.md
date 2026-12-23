@@ -69,7 +69,7 @@ fi
 
 Con un `>` solo también sería idempotente. La comparación agrega otra cosa: la salida dice qué cambió. Si corrés el script en un servidor que creías al día y dice «cambiado», te enteraste de algo.
 
-Ese archivo pasa a ser del script. Si alguien lo edita a mano, la corrida siguiente vuelve a escribir su versión. Los cambios se hacen en el script o en sus parámetros.
+Ese archivo pasa a ser del script. Si alguien lo edita a mano, la corrida siguiente vuelve a escribir su versión. Los cambios se hacen en el script o en sus parámetros. Antes de este paso, el script completo comprueba que en ese lugar no haya un enlace: `>` lo seguiría y escribiría en el archivo al que lleva.
 
 ## Para completar: el enlace
 

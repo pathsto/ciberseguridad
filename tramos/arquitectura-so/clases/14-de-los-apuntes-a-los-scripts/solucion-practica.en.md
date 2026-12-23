@@ -1,9 +1,9 @@
 ---
-original: 2f1bc50d7c06
+original: b7c02274ad5a
 ---
 # A reference solution
 
-**What was run and what wasn’t.** `2-sitio.sh`, the doubles and `turnos.sh` were run in `/tmp/ensayo`, with Bash 5.2.37 and GNU coreutils 9.5, and again with macOS’s Bash 3.2.57 and tools: they give the same codes and some messages change. `3-servicio.sh` was run with doubles, and also with the real `curl` against a closed port. **Nothing was run with apt, nginx or systemd, or on a virtual machine**: what’s said about the server is a deduction. If your output says something else, yours counts: write it down and look for the cause.
+**What was run and what wasn’t.** `2-sitio.sh`, the doubles and `turnos.sh` were run in a rehearsal folder, without `sudo`, with Bash 5.2.37 and GNU coreutils 9.5, and again with macOS’s Bash 3.2.57 and tools: they give the same codes and some messages change. In the outputs, that folder’s path appears as `/tmp/ensayo`. `3-servicio.sh` was run with doubles, and also with the real `curl` against a closed port. **Nothing was run with apt, nginx or systemd, or on a virtual machine with Debian 13**: what’s said about the server is a deduction. If your output says something else, yours counts: write it down and look for the cause.
 
 ## 1. What changes and what doesn’t
 
@@ -25,6 +25,19 @@ You can also defend making the published folder a parameter, if the script were 
 
 ## 2. The site’s script
 
+The script’s messages are in Spanish. This is what they say:
+
+- `Uso: … RAIZ PUERTO (RAIZ empieza con /)`: usage, with the root and the port; the root starts with `/`.
+- `el puerto va de 1 a 65535`: the port goes from 1 to 65535.
+- `falta …, o no la puedo ver`: … is missing, or I can’t see it.
+- `… ya existe y no lleva a …`: … already exists and doesn’t lead to ….
+- `… no es un archivo común`: … isn’t an ordinary file.
+- `… no es un enlace`: … isn’t a link.
+- `No cambié nada`: I changed nothing.
+- `igual`, `cambiado`, `quitado`: same, changed, removed.
+- `antes decía`: it used to say.
+- `no hay un enlace …`: there’s no link ….
+
 ```bash
 #!/bin/bash
 # 2-sitio.sh: deja escrito y activado el sitio de la ferretería.
@@ -40,7 +53,8 @@ if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
 fi
 raiz="${1%/}"
 puerto="$2"
-if ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
+if [ -z "$puerto" ] || [[ "$puerto" == *[!0-9]* ]] ||
+  ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
   echo "$0: el puerto va de 1 a 65535" >&2
   exit 2
 fi
@@ -62,6 +76,14 @@ if [ -e "$enlace" ] || [ -L "$enlace" ]; then
     echo "$0: $enlace ya existe y no lleva a $sitio. No cambié nada." >&2
     exit 1
   fi
+fi
+if [ -L "$sitio" ] || { [ -e "$sitio" ] && [ ! -f "$sitio" ]; }; then
+  echo "$0: $sitio no es un archivo común. No cambié nada." >&2
+  exit 1
+fi
+if [ -e "$ejemplo" ] && [ ! -L "$ejemplo" ]; then
+  echo "$0: $ejemplo no es un enlace. No cambié nada." >&2
+  exit 1
 fi
 
 # El archivo del sitio
@@ -103,13 +125,15 @@ The slash at the end of a line makes it continue on the one below. The comments 
 | Case | What it says | Code | What changes |
 | --- | --- | --- | --- |
 | a | `cambiado`, `cambiado`, `quitado` | 0 | The file, the link and `default` |
-| b | `igual` three times | 0 | Nothing: `diff` of the pictures exits with 0 |
+| b | `igual` three times | 0 | Nothing, according to the script; the pictures match in contents, permissions and links |
 | c | `antes decía` with 8080, `cambiado`, `igual`, `igual` | 0 | Only the file: it has 9090 and nothing of 8080 |
 | d, e, f | The usage | 2 | Nothing |
-| g | A warning from `[` and “el puerto va de 1 a 65535” | 2 | Nothing |
+| g | Both times, “el puerto va de 1 a 65535”; depending on how you check it, a warning from `[` may appear first | 2 | Nothing |
 | h | `falta /tmp/nada/srv/ferreteria/precios…` | 1 | Nothing |
 | i | `igual` three times | 0 | The permissions: from 666 to 644 |
 | j | `ya existe y no lleva a…` | 1 | Nothing: the file is still on 9090 |
+| k | `…sites-available/ferreteria no es un archivo común. No cambié nada.` | 1 | Nothing: the price list still says the same |
+| l | `…sites-enabled/default no es un enlace. No cambié nada.` | 1 | Nothing |
 
 The outputs of `a`, `b` and `c`:
 
@@ -134,7 +158,10 @@ igual:    no hay un enlace /tmp/ensayo/etc/nginx/sites-enabled/default
 ```
 
 - **Case `e`** is the dangerous one. Without the check for `/`, the root becomes empty and the script points to the real `/etc`. In the rehearsal, without `sudo`, the requirements or the permissions would stop it; on the server, with `sudo`, nothing would.
+- **Case `g`** with the space gets through if you only compare with `-ge` and `-le`: the file is left with `listen 127.0.0.1: 8080;`. The same lines stop `"+8080"`, `"8080 "`, an empty text and 70000.
 - **Case `j`** shows what checking first is for. If the link were checked after writing the file, the script would exit with 1 and the port would already be a different one.
+- **Case `k`** overwrites the price list if it isn’t checked: `>` follows the link and writes the configuration inside `lista.txt`, with code 0. What it said is left only on the screen.
+- **Case `l`** loses nothing, but it misleads: without the check, the script says `no hay un enlace` and exits with 0, and the `default` file is still activated.
 - **Case `i`** leaves the state right and the report incomplete: `igual` is about the contents, and nobody finds out that the permissions were open. An improvement: before the `chmod`, `[ -n "$(find "$sitio" -perm 644)" ] || echo "permisos: los dejo en 644"`. `-n` asks whether the text isn’t empty. Leaving it as it is can also be defended, if the sheet makes it clear.
 
 ## 3. The service’s script
@@ -150,6 +177,11 @@ if [ "$#" -ne 1 ]; then
   exit 2
 fi
 puerto="$1"
+if [ -z "$puerto" ] || [[ "$puerto" == *[!0-9]* ]] ||
+  ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
+  echo "$0: el puerto va de 1 a 65535" >&2
+  exit 2
+fi
 
 nginx -t || exit 1
 systemctl is-enabled --quiet nginx || systemctl enable nginx || exit 1
@@ -162,6 +194,10 @@ if ! curl -fsS --retry 5 --retry-delay 1 --retry-connrefused -o /dev/null \
 fi
 echo "listo: 127.0.0.1:$puerto entrega lista.txt"
 ```
+
+The port is checked here too. With an empty text, `curl` would request `http://127.0.0.1:/lista.txt`, which is port 80: not the one you wanted to check.
+
+`no entrega lista.txt` means “doesn’t deliver lista.txt”; `listo: … entrega lista.txt`, “done: … delivers lista.txt”; and `salida`, “exit code.”
 
 With the doubles:
 
@@ -189,9 +225,11 @@ With `FALLA=curl` the same four lines appear as with no failures, then `./3-serv
 - **With `FALLA=systemctl`**, the double fails on every call: `is-enabled` is false, so it tries `enable`, which fails too. Both appearing is correct.
 - **What it doesn’t show:** that nginx understands the file, that `www-data` can read the list or that the port is free. The `listo` in this test comes from the double of `curl`, which never requested anything.
 
-With the real `curl` and a closed port, it kept trying for five seconds and the script exited with 1. No 200 answer was observed.
+With the real `curl` and a closed port, it kept trying for five seconds and the script exited with 1. No 200 answer was observed, and the script wasn’t run with nginx and systemd on Debian 13.
 
 ## 4. The order and the expected result
+
+This one wasn’t run on Debian 13: only its syntax was checked, with `bash -n`.
 
 ```bash
 #!/bin/bash
@@ -204,6 +242,8 @@ echo "listo: nginx y curl instalados"
 
 `-y` answers yes to the questions, because a script can’t answer. Without `--no-upgrade`, `apt-get install` upgrades nginx if there’s a new version: the second run would change something nobody asked for. Updates are needed, but they’re another task, with its own change log entry. Even so, this script depends on what the repositories offer that day: on a new machine it may install another version.
 
+`apt-get update` can exit with 0 even if a download failed because of a passing problem; with `--error-on=any` it stops there too.
+
 **`ORDEN.md`:**
 
 ```text
@@ -215,14 +255,20 @@ Before starting
   (751 on ferreteria, 755 on precios, 644 on the list). The scripts don't create this.
 - A free port on 127.0.0.1. Here it's 8080.
 
-Order, from the scripts' folder
+To rehearse, without sudo and without touching the server
+1. Create /tmp/ensayo with preparar.txt, and the doubles in /tmp/dobles.
+2. ./2-sitio.sh /tmp/ensayo 8080
+3. FALLA= PATH="/tmp/dobles:$PATH" ./3-servicio.sh 8080
+1 isn't rehearsed.
+
+Order on the server, from the scripts' folder
 1. sudo ./1-paquetes.sh
 2. sudo ./2-sitio.sh / 8080
 3. sudo ./3-servicio.sh 8080       with the same port as 2
-Between 1 and 3, nginx may answer on port 80 with its sample site.
+Don't stop between 1 and 3: see port 80 under "What they don't do".
 
 What you expect the first time
-- All three exit with 0.
+- All three exit with 0.                                     [still to be checked]
 - 2 says cambiado, cambiado, quitado.                        [seen in the rehearsal]
 - 3 ends in "listo: 127.0.0.1:8080 entrega lista.txt".       [seen with doubles]
 - curl -i http://127.0.0.1:8080/lista.txt gives 200.         [still to be checked]
@@ -232,11 +278,17 @@ What you expect the second time
 
 If one fails
 - Read the message, fix the cause and run again from that script.
+- If 2 says "antes decía" (it used to say), copy that text into the change log:
+  it isn't kept anywhere else.
 - If 3 fails at nginx -t: don't reboot the machine until it exits with 0.
 - If 3 fails at curl: nginx's error.log, and ss -ltnp to see who has the port.
 
 What they don't do
-- They don't create the list, or accounts, or permissions in /srv. They open nothing to the network.
+- They don't create the list, or accounts, or permissions in /srv.
+- They don't close port 80 until the end. Once all three finish, this site answers
+  only on 127.0.0.1. Between 1 and 3, or if you go back to the sample site, nginx
+  listens on port 80 on every address: don't set up port forwarding, and don't
+  leave it like that.
 - They don't undo. To go back: delete the ferreteria link, create the default one,
   nginx -t, reload and delete the site's file.
 ```
@@ -249,7 +301,7 @@ After doing it over, 2 says `cambiado`, `cambiado`, `quitado`, and `7-rehecho` s
 
 ## 5. Iván’s script
 
-**What his test proves.** That running it twice **with the same port** leaves the same thing. It’s true and it counts. It says nothing about running it with another port, which is what he’s planning to do.
+**What his test proves.** That, with the same port and in that folder, two pictures match in what they look at. Reading the script explains why: the second time it finds the line and adds nothing. It doesn’t show what the pictures look at or when they were taken, whether the result is the one requested, or what happens with another port, which is what he’s planning to use.
 
 **With 8082.** The script doesn’t ask “is the file as it has to be?” but “does this line appear?” It doesn’t, and it adds another block:
 
@@ -285,7 +337,9 @@ After reloading, nginx would answer on both ports (deduction). The plan was to r
 - **It doesn’t check the arguments.** With none, the root becomes empty and points to the real `/etc` and `/srv`. With `sudo`, it would create folders and leave a site with `listen 127.0.0.1:;`. That’s why you don’t test it: you read it.
 - **`listo` promises too much.** It only wrote files: nothing was loaded. It doesn’t warn that `horarios.txt` is missing either.
 
-**What’s done well.** `mkdir -p` can be repeated. So can `ln -sf`, because the link leads to a file and always to the same one; its cost is overwriting whatever was there with that name. The variables are in quotes.
+These count too: `ln -sf` overwrites whatever had that name, it doesn’t set the permissions and it doesn’t say what changed.
+
+**What’s done well.** `mkdir -p` can be repeated. So can `ln -sf`, because the link leads to a file and always to the same one. The variables are in quotes.
 
 **The shortest tests.** For the first one, run it with 8081, with 8082 and look at the file: you expect a single block. For the second, delete `etc/nginx` from the rehearsal and run it: you expect a code other than 0 and no `listo`.
 
@@ -295,12 +349,17 @@ After reloading, nginx would answer on both ports (deduction). The plan was to r
 #!/bin/bash
 # turnos.sh: escribe y activa el sitio de turnos. No carga nada en nginx.
 # Uso: turnos.sh RAIZ PUERTO
-if [ "$#" -ne 2 ] || [[ "$1" != /* ]] || ! [ "$2" -ge 1 ]; then
+if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
   echo "Uso: $0 RAIZ PUERTO (RAIZ empieza con /)" >&2
   exit 2
 fi
 raiz="${1%/}"
 puerto="$2"
+if [ -z "$puerto" ] || [[ "$puerto" == *[!0-9]* ]] ||
+  ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
+  echo "$0: el puerto va de 1 a 65535" >&2
+  exit 2
+fi
 sitio="$raiz/etc/nginx/sites-available/turnos"
 mkdir -p "$raiz/srv/turnos/publico" || exit 1
 echo "server {
@@ -311,6 +370,6 @@ ln -sf "$sitio" "$raiz/etc/nginx/sites-enabled/turnos" || exit 1
 echo "escrito: turnos en 127.0.0.1:$puerto; falta recargar nginx"
 ```
 
-Run with 8081 and then with 8082, it leaves a single block, the one for 8082; without `etc/nginx`, it exits with 1 and doesn’t say `escrito` (“written”).
+Run with 8081 and then with 8082, it leaves a single block, the one for 8082; without `etc/nginx`, it exits with 1 and doesn’t say `escrito` (“written”; `falta recargar nginx` means “nginx still has to be reloaded”). With an empty port, `" 8080"`, `"+8080"` or 70000, it exits with 2 and touches nothing. This fix is the minimum: it doesn’t check everything before the first change, as `2-sitio.sh` does.
 
-> **Source:** `-y` and `--no-upgrade`, from [apt-get(8)](https://manpages.debian.org/trixie/apt/apt-get.8.en.html); that `apt-get` suits a script better than `apt`, from “Script usage and differences from other APT tools” in [apt(8)](https://manpages.debian.org/trixie/apt/apt.8.en.html); `reload-or-restart`, from [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); `mcd`, from “Shell Scripting” in [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. All of that is only linked. The scripts, the outputs and the reasoning are our own.
+> **Source:** `-y`, `--no-upgrade` and `--error-on`, from [apt-get(8)](https://manpages.debian.org/trixie/apt/apt-get.8.en.html); that `apt-get` suits a script better than `apt`, from “Script usage and differences from other APT tools” in [apt(8)](https://manpages.debian.org/trixie/apt/apt.8.en.html); `reload-or-restart`, from [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); `mcd`, from “Shell Scripting” in [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. All of that is only linked. The scripts, the outputs and the reasoning are our own.

@@ -1,5 +1,5 @@
 ---
-original: ed4b75f54351
+original: e44f5c8eca99
 ---
 # Run it twice and end up in the same place
 
@@ -72,7 +72,7 @@ fi
 
 With just a `>` it would be idempotent too. The comparison adds something else: the output says what changed. If you run the script on a server you thought was up to date and it says `cambiado`, you’ve learned something.
 
-That file now belongs to the script. If someone edits it by hand, the next run writes its own version again. Changes are made in the script or in its parameters.
+That file now belongs to the script. If someone edits it by hand, the next run writes its own version again. Changes are made in the script or in its parameters. Before this step, the complete script checks that there isn’t a link in that place: `>` would follow it and write in the file it leads to.
 
 ## To complete: the link
 
@@ -92,6 +92,6 @@ fi
 
 `readlink` writes the path a link holds. `-e` asks whether there’s anything with that name and `-L`, whether it’s a symbolic link. Both are needed: with a broken link, `-e` is false.
 
-The middle case stops. The nephew proposes deleting it: “`ln -sf` overwrites it and that’s that, so it never fails.” Complete: it’s better to stop because whatever is there with that name… The check asks about it.
+The middle case stops; its message says that the link “already exists and doesn’t lead to” the site’s file. The nephew proposes deleting it: “`ln -sf` overwrites it and that’s that, so it never fails.” Complete: it’s better to stop because whatever is there with that name… The check asks about it.
 
 > **Source:** the definition of idempotence for a program that changes a system’s state, adapted from “Computer science meaning” in [Idempotence](https://en.wikipedia.org/wiki/Idempotence), by the authors of Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); changes: translation, summary and application to a script. `mkdir -p`, `ln -f` and `readlink`, from the GNU coreutils pages in Debian 13: [mkdir(1)](https://manpages.debian.org/trixie/coreutils/mkdir.1.en.html), [ln(1)](https://manpages.debian.org/trixie/coreutils/ln.1.en.html) and [readlink(1)](https://manpages.debian.org/trixie/coreutils/readlink.1.en.html); `-e`, `-f` and `-L`, from “CONDITIONAL EXPRESSIONS” in [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html). The man pages are only linked. The case, the fragments and the outputs (from our own tests, with the versions in reading 1) are our own.

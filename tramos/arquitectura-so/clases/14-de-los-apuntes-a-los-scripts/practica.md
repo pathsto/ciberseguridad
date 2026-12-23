@@ -6,11 +6,13 @@
 
 **Dónde trabajar.** Anotá cuál elegiste:
 
-- **Ensayo:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). No hace falta máquina virtual, ni nginx, ni `sudo`. Con esto se hacen los cinco tramos, salvo la parte «En el servidor» del 4.
-- **Ensayo y servidor:** lo mismo, adentro de la máquina virtual de la clase 13. Al final del tramo 4 corrés los tres scripts de verdad.
+- **Ensayo:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Instalar WSL pide permisos de administrador; si no los tenés, usá la vía en papel. No hace falta máquina virtual, ni nginx, ni `sudo`. Con esto se hacen los cinco tramos, salvo la parte «En el servidor» del 4.
+- **Ensayo y servidor:** lo mismo, adentro de la máquina virtual de la clase 13. En la parte «En el servidor» del tramo 4 corrés los tres scripts de verdad; suma unos 25 minutos.
 - **En papel:** si no tenés terminal, escribís a mano los scripts, las predicciones y la hoja de orden. Donde dice «corré», dejá la predicción y comparala con las salidas de la solución. Anotá «predicho», no «ejecutado».
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje. En el ensayo siempre podés empezar de nuevo: borrás la carpeta y la volvés a crear.
+
+**La regla del ensayo.** Todo lo que está fuera de la parte «En el servidor» se corre **sin `sudo` y con `/tmp/ensayo`, nunca con `/`**, y `3-servicio.sh`, siempre con los dobles del tramo 3. También si trabajás adentro de la máquina virtual.
 
 ## 1. Qué cambia y qué no (20 min)
 
@@ -20,7 +22,7 @@
 
 **Para retomar:** guardá la clasificación.
 
-## 2. El script del sitio, ensayado (60 min)
+## 2. El script del sitio, ensayado (65 min)
 
 **La carpeta de ensayo.** Escribí estos comandos en un archivo aparte, `preparar.txt`, porque los vas a repetir:
 
@@ -37,8 +39,8 @@ Para empezar de cero: `rm -r /tmp/ensayo`, con la ruta escrita entera, y otra ve
 
 1. **Escribí `~/montaje/2-sitio.sh`.** Podés partir de los fragmentos de las lecturas; el resto lo completás vos. Tiene que cumplir esto:
    - recibe `RAIZ` y `PUERTO`; si faltan, si sobran o si `RAIZ` no empieza con `/`, muestra el uso en la salida de errores y sale con 2;
-   - si el puerto no es un número de 1 a 65535, también sale con 2. Pista: `[ "$puerto" -ge 1 ]` da falso, con un mensaje, si `puerto` no es un número;
-   - **antes de cambiar nada**, comprueba que existan `srv/ferreteria/precios`, `etc/nginx/sites-available` y `etc/nginx/sites-enabled` bajo la raíz, y que en el lugar del enlace no haya otra cosa. Si algo no está bien, dice qué es y sale con 1;
+   - si el puerto no es un número de 1 a 65535, también sale con 2. Pista: `[ "$puerto" -ge 1 ]` da falso, con un mensaje, si `puerto` es una palabra, pero acepta `" 8080"` y `"+8080"`. `[[ "$puerto" == *[!0-9]* ]]` se cumple si hay algo que no sea una cifra;
+   - **antes de cambiar nada**, comprueba que existan `srv/ferreteria/precios`, `etc/nginx/sites-available` y `etc/nginx/sites-enabled` bajo la raíz y que en el lugar del enlace no haya otra cosa. También, que el archivo del sitio, si ya está, sea un archivo común y no un enlace, porque escribir en un enlace cambia el archivo al que lleva; y que `default`, si está en `sites-enabled`, sea un enlace, porque un archivo común puede tener algo que no está en otro lado. Si algo no está bien, dice qué es y sale con 1;
    - deja el archivo del sitio con sus cuatro líneas y permisos 644, el enlace que lo activa y el enlace `default` borrado;
    - en cada paso dice si cambió algo o si estaba igual, y corta con 1 si un cambio falla;
    - no llama a `nginx` ni a `systemctl`.
@@ -54,27 +56,29 @@ Para empezar de cero: `rm -r /tmp/ensayo`, con la ruta escrita entera, y otra ve
    | d | `./2-sitio.sh /tmp/ensayo` |
    | e | `./2-sitio.sh "$noexiste" 8080`, con una variable que no definiste |
    | f | `./2-sitio.sh ensayo 8080`, parado en `/tmp` y llamando al script con su ruta completa |
-   | g | `./2-sitio.sh /tmp/ensayo ocho` |
+   | g | `./2-sitio.sh /tmp/ensayo ocho`, y después `./2-sitio.sh /tmp/ensayo " 8080"`, con un espacio |
    | h | `./2-sitio.sh /tmp/nada 8080` |
    | i | Antes, `chmod 666` al archivo del sitio. Después, `./2-sitio.sh /tmp/ensayo 9090` |
    | j | Antes, borrá el enlace `ferreteria` y poné en su lugar un archivo común con ese nombre. Después, `./2-sitio.sh /tmp/ensayo 8080` |
+   | k | Antes, borrá el archivo que pusiste en `j` y el archivo del sitio. En el lugar del segundo, creá un enlace a la lista: `ln -s /tmp/ensayo/srv/ferreteria/precios/lista.txt /tmp/ensayo/etc/nginx/sites-available/ferreteria`. Después, `./2-sitio.sh /tmp/ensayo 8080` |
+   | l | Antes, borrá ese enlace y creá un archivo común, `/tmp/ensayo/etc/nginx/sites-enabled/default`. Después, `./2-sitio.sh /tmp/ensayo 8080` |
 
-   Si tu versión no pasa el caso `e` leyéndola, **no lo corras** hasta corregirla. No uses `sudo` en ningún caso.
-3. **Comprobá cada fila**, con `echo $?` después de cada una. Entre `a` y `b` sacá dos fotos y comparalas, para no depender de lo que dice el script:
+   Si tu versión no pasa el caso `e` leyéndola, **no lo corras** hasta corregirla.
+3. **Comprobá cada fila**, con `echo $?` después de cada una. Sacá una foto **después de `a`** y otra **después de `b`**, y comparalas, para no depender de lo que dice el script. La primera:
 
    ```sh
    cd /tmp/ensayo
    { find etc srv -type f -exec cksum {} + ; ls -lR etc srv ; } > /tmp/foto-a.txt
    ```
 
-   La segunda, igual, a `/tmp/foto-b.txt`, y `diff /tmp/foto-a.txt /tmp/foto-b.txt`. `cksum` da un número calculado con el contenido, como el hash SHA-256 de la clase 13, y `ls -lR` muestra permisos y enlaces.
+   La segunda, igual, a `/tmp/foto-b.txt`. Después, `diff /tmp/foto-a.txt /tmp/foto-b.txt`. `cksum` da un número calculado con el contenido, como el hash SHA-256 de la clase 13, y `ls -lR` muestra permisos, enlaces y la hora de cada cambio, hasta el minuto. Si lo único distinto es una hora, el script volvió a escribir lo mismo: el estado que se pidió es igual. Si dan iguales, coincide lo que la foto mira; no prueba que no se haya reescrito nada.
 4. En el caso `i`, compará lo que dice el script con lo que hizo. ¿Le avisa a quien lo corre? Decidí si lo cambiarías y cómo.
 
-**Para retomar:** guardá el script, la tabla con predicciones y resultados y las dos fotos. Sacá el archivo que pusiste en el caso `j`.
+**Para retomar:** guardá el script, la tabla con predicciones y resultados y las dos fotos. Después del caso `l`, borrá `/tmp/ensayo` y volvé a crearlo.
 
 ## 3. El script del servicio, con dobles (35 min)
 
-`3-servicio.sh` llama a `nginx`, `systemctl` y `curl`. Para probar **su lógica** sin un servidor se usan **dobles**: programas con el mismo nombre que no hacen nada, salvo escribir cómo los llamaron y salir con el código que elijas. Este sirve para los tres:
+`3-servicio.sh` llama a `nginx`, `systemctl` y `curl`. Para probar **su lógica** sin un servidor se usan **dobles**: programas con el mismo nombre que no hacen nada, salvo escribir cómo los llamaron y salir con el código que elijas. Con dobles no hace falta `sudo` y no se toca ningún servicio. Este sirve para los tres:
 
 ```bash
 #!/bin/bash
@@ -85,7 +89,7 @@ echo "[$(basename "$0") $*]"
 ```
 
 1. Creá la carpeta `/tmp/dobles` y guardá ahí tres copias, llamadas `nginx`, `systemctl` y `curl`, con `chmod u+x`. Bash busca un programa en las carpetas de la variable `PATH`, en orden: si la tuya va primera, encuentra los dobles.
-2. Escribí `~/montaje/3-servicio.sh`. Recibe solo `PUERTO` y corre, cortando si algo falla: `nginx -t`; `enable`, solo si no estaba habilitado; `reload-or-restart`, y este pedido:
+2. Escribí `~/montaje/3-servicio.sh`. Recibe solo `PUERTO`, lo comprueba igual que el 2 y corre, cortando si algo falla: `nginx -t`; `enable`, solo si no estaba habilitado; `reload-or-restart`, y este pedido:
 
    ```sh
    curl -fsS --retry 5 --retry-delay 1 --retry-connrefused -o /dev/null "http://127.0.0.1:$puerto/lista.txt"
@@ -100,22 +104,29 @@ echo "[$(basename "$0") $*]"
    ```
 
    Las dos asignaciones de adelante valen solo para ese comando.
-4. Con `FALLA=nginx`, ¿llegó a llamar a `systemctl`? ¿Por qué importa? Escribí dos cosas que esta prueba **no** muestra sobre un nginx de verdad.
+4. Con `FALLA=nginx`, ¿llegó a llamar a `systemctl`? ¿Por qué importa? Escribí dos cosas que esta prueba **no** muestra sobre un nginx de verdad. En esta clase, `3-servicio.sh` tampoco se corrió con nginx y systemd en Debian 13.
 
 **Para retomar:** guardá el script y las cuatro salidas.
 
-## 4. El orden y el resultado esperado (40 min)
+## 4. El orden y el resultado esperado (35 min)
 
-1. Escribí `~/montaje/1-paquetes.sh`: `apt-get update` y después `apt-get install -y --no-upgrade nginx curl`, cada uno con su corte. En [apt-get(8)](https://manpages.debian.org/trixie/apt/apt-get.8.en.html) buscá qué hacen `-y` y `--no-upgrade`. ¿Qué podría cambiar en la segunda corrida, un mes después, sin `--no-upgrade`? Controlalo con `bash -n`; no lo corras fuera de la máquina virtual.
+1. Escribí `~/montaje/1-paquetes.sh`: `apt-get update` y después `apt-get install -y --no-upgrade nginx curl`, cada uno con su corte. En [apt-get(8)](https://manpages.debian.org/trixie/apt/apt-get.8.en.html) buscá qué hacen `-y` y `--no-upgrade`. ¿Qué podría cambiar en la segunda corrida, un mes después, sin `--no-upgrade`? Controlalo con `bash -n`: este script no se ensaya, porque instala de verdad. Solo se corre en la parte «En el servidor». En esta clase no se corrió en Debian 13.
 2. Escribí `~/montaje/ORDEN.md` con las seis respuestas de la lectura 3. En «Qué tiene que existir antes», revisá qué usan los scripts que ninguno crea. En «Qué se espera ver», copiá salidas que hayas observado y marcá las que todavía no.
-3. **Probá la hoja, no tu memoria.** Borrá `/tmp/ensayo`, volvé a crearlo con `preparar.txt` y hacé los pasos 2 y 3, con los dobles, siguiendo solo `ORDEN.md`. Cada vez que necesites algo que no está escrito, agregalo.
+3. **Probá la hoja, no tu memoria.** En `ORDEN.md`, escribí aparte cómo se ensaya y cómo se corre en el servidor. Borrá `/tmp/ensayo` y seguí solo la parte del ensayo: **sin `sudo` y con `/tmp/ensayo`, nunca con `/`**. Cada vez que necesites algo que no está escrito, agregalo. En papel: tapá los scripts y seguí la hoja línea por línea; anotá cada dato que tuviste que recordar.
 
-**En el servidor**, si tenés la máquina virtual de la clase 13. Tiene que estar como la dejaste: nginx andando, habilitado y con el sitio en el 8080, o en el puerto que hayas usado. Opcional: con la máquina apagada, sacá antes una snapshot. Hace falta `sudo`; si tu cuenta no puede usarlo, abrí aparte una terminal de root con `su -`, entrá con `cd /home/<tu-cuenta>/montaje` y sacá el `sudo` de adelante. Ahí `~` es `/root`: escribí las rutas completas.
+**En el servidor**, si tenés la máquina virtual de la clase 13 (sumá unos 25 minutos aparte; podés dejarlo para una sesión siguiente). Acá, y solo acá, van `sudo` y `/`. **Esta parte no se corrió en Debian 13 con apt, nginx y systemd**: si tu salida es otra, anotala.
+
+La máquina tiene que estar como la dejaste: nginx andando, habilitado y con el sitio en el 8080, o en el puerto que hayas usado. Opcional: con la máquina apagada, sacá antes una snapshot. Hace falta `sudo`; si tu cuenta no puede usarlo, abrí aparte una terminal de root con `su -`, entrá con `cd /home/<tu-cuenta>/montaje` y sacá el `sudo` de adelante. Ahí `~` es `/root`: escribí las rutas completas.
 
 4. **Sobre lo que ya está hecho.** Sacá una foto con los cinco comandos de la clase 13, en `~/registro/5-antes`. Anotá qué esperás que diga cada script. Después, desde `~/montaje`: `sudo ./1-paquetes.sh`, `sudo ./2-sitio.sh / 8080` y `sudo ./3-servicio.sh 8080`. Sacá la foto `6-despues` y compará con `diff -r`. ¿Qué probaría cada diferencia?
-5. **Rehacerlo.** Deshacé la entrada 3 a mano, como dice tu registro: borrá el enlace `ferreteria`, volvé a crear el de `default` con `sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default`, corré `sudo nginx -t` y `sudo systemctl reload nginx`, y borrá `/etc/nginx/sites-available/ferreteria`. Comprobá que el 8080 ya no conteste. Corré el 2 y el 3, sacá la foto `7-rehecho` y comparala con `5-antes`.
+5. **Rehacerlo.** Deshacé la entrada 3 a mano, como dice tu registro: borrá el enlace `ferreteria`, volvé a crear el de `default` con `sudo ln -s /etc/nginx/sites-available/default /etc/nginx/sites-enabled/default`, corré `sudo nginx -t` y `sudo systemctl reload nginx`, y borrá `/etc/nginx/sites-available/ferreteria`. Hasta que corras el 2 y el 3, el puerto 80 vuelve a quedar abierto en la máquina virtual, como en la clase 13: no configures un reenvío de puertos y no cortes acá. Comprobá que el 8080 ya no conteste. Corré el 2 y el 3, sacá la foto `7-rehecho` y comparala con `5-antes`.
 
-**Si algo falla en el servidor:** si `nginx -t` da error, no reinicies la máquina: nginx sigue con lo que tenía cargado. Corregí lo que indica y volvé a correr desde el script que falló. Si `curl` no recibe la lista, mirá `sudo tail /var/log/nginx/error.log` y `sudo ss -ltnp`, que muestra qué programa tiene cada puerto. Si el servicio no arranca, `sudo journalctl -u nginx`.
+**Si algo falla en el servidor:**
+
+- **El 1:** resolvé el error de apt antes de seguir.
+- **El 2:** leé qué paso nombra. Si dice «No cambié nada», corregí eso; si no, corregí la causa y corrélo de nuevo.
+- **El 3:** si `nginx -t` da error, no reinicies la máquina: nginx sigue con lo que tenía cargado. Corregí lo que indica y volvé a correr desde el script que falló. Si `curl` no recibe la lista, mirá `sudo tail /var/log/nginx/error.log` y `sudo ss -ltnp`, que muestra qué programa tiene cada puerto. Si el servicio no arranca, `sudo journalctl -u nginx`.
+- **Para volver atrás:** deshacé la entrada 3 como en el punto 5 y rehacela a mano con tu registro. Si no podés, restaurá la snapshot, con los scripts y el registro ya copiados afuera.
 
 **Para retomar:** guardá los tres scripts y `ORDEN.md`, con una copia fuera de la máquina virtual.
 
@@ -162,7 +173,7 @@ Entregá, primero en papel:
 - la prueba más corta que habría mostrado cada problema, y qué esperás de cada una;
 - el script corregido.
 
-Si tenés terminal, corré tus pruebas en `/tmp/ensayo`. Nunca lo llames sin argumentos: leyéndolo, explicá por qué.
+Si tenés terminal, corré tus pruebas en `/tmp/ensayo`, sin `sudo`. Nunca lo llames sin argumentos: leyéndolo, explicá por qué.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-**Qué se ejecutó y qué no.** `2-sitio.sh`, los dobles y `turnos.sh` se corrieron en `/tmp/ensayo`, con Bash 5.2.37 y GNU coreutils 9.5, y de nuevo con el Bash 3.2.57 y las herramientas de macOS: dan los mismos códigos y cambian algunos mensajes. `3-servicio.sh` se corrió con dobles, y también con el `curl` real contra un puerto cerrado. **No se corrió nada con apt, nginx ni systemd, ni en una máquina virtual**: lo que se dice del servidor es una deducción. Si tu salida dice otra cosa, vale la tuya: anotala y buscá la causa.
+**Qué se ejecutó y qué no.** `2-sitio.sh`, los dobles y `turnos.sh` se corrieron en una carpeta de ensayo, sin `sudo`, con Bash 5.2.37 y GNU coreutils 9.5, y de nuevo con el Bash 3.2.57 y las herramientas de macOS: dan los mismos códigos y cambian algunos mensajes. En las salidas, la ruta de esa carpeta figura como `/tmp/ensayo`. `3-servicio.sh` se corrió con dobles, y también con el `curl` real contra un puerto cerrado. **No se corrió nada con apt, nginx ni systemd, ni en una máquina virtual con Debian 13**: lo que se dice del servidor es una deducción. Si tu salida dice otra cosa, vale la tuya: anotala y buscá la causa.
 
 ## 1. Qué cambia y qué no
 
@@ -37,7 +37,8 @@ if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
 fi
 raiz="${1%/}"
 puerto="$2"
-if ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
+if [ -z "$puerto" ] || [[ "$puerto" == *[!0-9]* ]] ||
+  ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
   echo "$0: el puerto va de 1 a 65535" >&2
   exit 2
 fi
@@ -59,6 +60,14 @@ if [ -e "$enlace" ] || [ -L "$enlace" ]; then
     echo "$0: $enlace ya existe y no lleva a $sitio. No cambié nada." >&2
     exit 1
   fi
+fi
+if [ -L "$sitio" ] || { [ -e "$sitio" ] && [ ! -f "$sitio" ]; }; then
+  echo "$0: $sitio no es un archivo común. No cambié nada." >&2
+  exit 1
+fi
+if [ -e "$ejemplo" ] && [ ! -L "$ejemplo" ]; then
+  echo "$0: $ejemplo no es un enlace. No cambié nada." >&2
+  exit 1
 fi
 
 # El archivo del sitio
@@ -100,13 +109,15 @@ La barra al final de una línea hace que siga en la de abajo. Hay otras formas v
 | Caso | Qué dice | Código | Qué cambia |
 | --- | --- | --- | --- |
 | a | `cambiado`, `cambiado`, `quitado` | 0 | El archivo, el enlace y `default` |
-| b | `igual` tres veces | 0 | Nada: `diff` de las fotos sale con 0 |
+| b | `igual` tres veces | 0 | Nada, según el script; las fotos coinciden en contenido, permisos y enlaces |
 | c | `antes decía` con el 8080, `cambiado`, `igual`, `igual` | 0 | Solo el archivo: tiene 9090 y nada del 8080 |
 | d, e, f | El uso | 2 | Nada |
-| g | Un aviso de `[` y «el puerto va de 1 a 65535» | 2 | Nada |
+| g | Las dos veces, «el puerto va de 1 a 65535»; según cómo lo compruebes, antes puede aparecer un aviso de `[` | 2 | Nada |
 | h | `falta /tmp/nada/srv/ferreteria/precios…` | 1 | Nada |
 | i | `igual` tres veces | 0 | Los permisos: de 666 a 644 |
 | j | `ya existe y no lleva a…` | 1 | Nada: el archivo sigue en 9090 |
+| k | `…sites-available/ferreteria no es un archivo común. No cambié nada.` | 1 | Nada: la lista de precios sigue diciendo lo mismo |
+| l | `…sites-enabled/default no es un enlace. No cambié nada.` | 1 | Nada |
 
 Las salidas de `a`, `b` y `c`:
 
@@ -131,7 +142,10 @@ igual:    no hay un enlace /tmp/ensayo/etc/nginx/sites-enabled/default
 ```
 
 - **El caso `e`** es el peligroso. Sin la comprobación de `/`, la raíz queda vacía y el script apunta al `/etc` real. En el ensayo, sin `sudo`, lo frenarían los requisitos o los permisos; en el servidor, con `sudo`, no lo frenaría nada.
+- **El caso `g`** con el espacio pasa si solo se compara con `-ge` y `-le`: el archivo queda con `listen 127.0.0.1: 8080;`. Con las mismas líneas se frenan `"+8080"`, `"8080 "`, un texto vacío y 70000.
 - **El caso `j`** muestra para qué sirve comprobar primero. Si la revisión del enlace estuviera después de escribir el archivo, el script saldría con 1 y el puerto ya sería otro.
+- **El caso `k`** pisa la lista de precios si no se comprueba: `>` sigue el enlace y escribe la configuración adentro de `lista.txt`, con código 0. Lo que decía queda solo en la pantalla.
+- **El caso `l`** no pierde nada, pero engaña: sin la comprobación, el script dice «no hay un enlace» y sale con 0, y el archivo `default` sigue activado.
 - **El caso `i`** deja el estado bien y el informe incompleto: «igual» habla del contenido, y nadie se entera de que los permisos estaban abiertos. Una mejora: antes del `chmod`, `[ -n "$(find "$sitio" -perm 644)" ] || echo "permisos: los dejo en 644"`. `-n` pregunta si el texto no está vacío. También es defendible dejarlo como está, si la hoja lo aclara.
 
 ## 3. El script del servicio
@@ -147,6 +161,11 @@ if [ "$#" -ne 1 ]; then
   exit 2
 fi
 puerto="$1"
+if [ -z "$puerto" ] || [[ "$puerto" == *[!0-9]* ]] ||
+  ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
+  echo "$0: el puerto va de 1 a 65535" >&2
+  exit 2
+fi
 
 nginx -t || exit 1
 systemctl is-enabled --quiet nginx || systemctl enable nginx || exit 1
@@ -159,6 +178,8 @@ if ! curl -fsS --retry 5 --retry-delay 1 --retry-connrefused -o /dev/null \
 fi
 echo "listo: 127.0.0.1:$puerto entrega lista.txt"
 ```
+
+El puerto se comprueba también acá. Con un texto vacío, `curl` pediría a `http://127.0.0.1:/lista.txt`, que es el puerto 80: no el que se quería comprobar.
 
 Con los dobles:
 
@@ -186,9 +207,11 @@ Con `FALLA=curl` aparecen las mismas cuatro líneas que sin fallas, después `./
 - **Con `FALLA=systemctl`**, el doble falla en todas sus llamadas: `is-enabled` da falso, entonces prueba `enable`, que también falla. Que aparezcan las dos es lo correcto.
 - **Lo que no muestra:** que nginx entienda el archivo, que `www-data` pueda leer la lista o que el puerto esté libre. El «listo» de esta prueba es del doble de `curl`, que nunca pidió nada.
 
-Con el `curl` real y un puerto cerrado, insistió durante cinco segundos y el script salió con 1. No se observó una respuesta 200.
+Con el `curl` real y un puerto cerrado, insistió durante cinco segundos y el script salió con 1. No se observó una respuesta 200, y el script no se corrió con nginx y systemd en Debian 13.
 
 ## 4. El orden y el resultado esperado
+
+Este no se corrió en Debian 13: solo se controló su sintaxis, con `bash -n`.
 
 ```bash
 #!/bin/bash
@@ -201,6 +224,8 @@ echo "listo: nginx y curl instalados"
 
 `-y` contesta que sí a las preguntas, porque un script no puede contestar. Sin `--no-upgrade`, `apt-get install` actualiza nginx si hay una versión nueva: la segunda corrida cambiaría algo que nadie pidió. Las actualizaciones hacen falta, pero son otra tarea, con su propia entrada en el registro. Aun así, este script depende de lo que ofrezcan los repositorios ese día: en una máquina nueva puede instalar otra versión.
 
+`apt-get update` puede salir con 0 aunque una descarga haya fallado por un problema pasajero; con `--error-on=any` también corta ahí.
+
 **`ORDEN.md`:**
 
 ```text
@@ -212,14 +237,20 @@ Antes de empezar
   (751 en ferreteria, 755 en precios, 644 en la lista). Los scripts no crean esto.
 - Un puerto libre en 127.0.0.1. Acá se usa 8080.
 
-Orden, desde la carpeta de los scripts
+Para ensayar, sin sudo y sin tocar el servidor
+1. Crear /tmp/ensayo con preparar.txt, y los dobles en /tmp/dobles.
+2. ./2-sitio.sh /tmp/ensayo 8080
+3. FALLA= PATH="/tmp/dobles:$PATH" ./3-servicio.sh 8080
+El 1 no se ensaya.
+
+Orden en el servidor, desde la carpeta de los scripts
 1. sudo ./1-paquetes.sh
 2. sudo ./2-sitio.sh / 8080
 3. sudo ./3-servicio.sh 8080       con el mismo puerto que el 2
-Entre el 1 y el 3, nginx puede contestar en el puerto 80 con su sitio de ejemplo.
+Entre el 1 y el 3 no cortar: ver el puerto 80 en «Qué no hacen».
 
 Qué se espera la primera vez
-- Los tres salen con 0.
+- Los tres salen con 0.                                     [falta comprobar]
 - El 2 dice cambiado, cambiado, quitado.                     [visto en el ensayo]
 - El 3 termina en «listo: 127.0.0.1:8080 entrega lista.txt».   [visto con dobles]
 - curl -i http://127.0.0.1:8080/lista.txt da 200.            [falta comprobar]
@@ -229,11 +260,16 @@ Qué se espera la segunda vez
 
 Si uno falla
 - Leer el mensaje, corregir la causa y volver a correr desde ese script.
+- Si el 2 dice «antes decía», copiar ese texto al registro: no queda en otro lado.
 - Si falla el 3 en nginx -t: no reiniciar la máquina hasta que salga con 0.
 - Si falla el 3 en curl: error.log de nginx, y ss -ltnp para ver quién tiene el puerto.
 
 Qué no hacen
-- No crean la lista, ni cuentas, ni permisos en /srv. No abren nada a la red.
+- No crean la lista, ni cuentas, ni permisos en /srv.
+- No cierran el puerto 80 hasta el final. Al terminar los tres, este sitio contesta
+  solo en 127.0.0.1. Entre el 1 y el 3, o si se vuelve al sitio de ejemplo, nginx
+  escucha en el puerto 80 de todas las direcciones: no configurar un reenvío de
+  puertos, y no irse dejándolo así.
 - No deshacen. Para volver atrás: borrar el enlace ferreteria, crear el de default,
   nginx -t, reload y borrar el archivo del sitio.
 ```
@@ -246,7 +282,7 @@ Después de rehacerlo, el 2 dice `cambiado`, `cambiado`, `quitado`, y `7-rehecho
 
 ## 5. El script de Iván
 
-**Qué demuestra su prueba.** Que correrlo dos veces **con el mismo puerto** deja lo mismo. Es cierto y vale. No dice nada de correrlo con otro puerto, que es lo que piensa hacer.
+**Qué demuestra su prueba.** Que, con el mismo puerto y en esa carpeta, dos fotos coinciden en lo que miran. Leyendo el script se entiende por qué: la segunda vez encuentra la línea y no agrega. No muestra qué miran las fotos ni cuándo se sacaron, si el resultado es el pedido, ni qué pasa con otro puerto, que es lo que piensa hacer.
 
 **Con 8082.** El script no pregunta «¿el archivo es como tiene que ser?», sino «¿aparece esta línea?». No aparece, y agrega otro bloque:
 
@@ -282,7 +318,9 @@ Después de recargar, nginx atendería en los dos puertos (deducción). El plan 
 - **No comprueba los argumentos.** Sin ninguno, la raíz queda vacía y apunta al `/etc` y al `/srv` reales. Con `sudo`, crearía carpetas y dejaría un sitio con `listen 127.0.0.1:;`. Por eso no se prueba: se lee.
 - **«Listo» promete de más.** Solo escribió archivos: nada se cargó. Tampoco avisa que falta `horarios.txt`.
 
-**Qué está bien.** `mkdir -p` se puede repetir. `ln -sf` también, porque el enlace lleva a un archivo y siempre al mismo; tiene el costo de pisar lo que hubiera con ese nombre. Las variables van entre comillas.
+También valen: `ln -sf` pisa lo que hubiera con ese nombre, no fija los permisos y no dice qué cambió.
+
+**Qué está bien.** `mkdir -p` se puede repetir. `ln -sf` también, porque el enlace lleva a un archivo y siempre al mismo. Las variables van entre comillas.
 
 **Las pruebas más cortas.** Para el primero, correrlo con 8081, con 8082 y mirar el archivo: se espera un solo bloque. Para el segundo, borrar `etc/nginx` del ensayo y correrlo: se espera un código distinto de 0 y ningún «listo».
 
@@ -292,12 +330,17 @@ Después de recargar, nginx atendería en los dos puertos (deducción). El plan 
 #!/bin/bash
 # turnos.sh: escribe y activa el sitio de turnos. No carga nada en nginx.
 # Uso: turnos.sh RAIZ PUERTO
-if [ "$#" -ne 2 ] || [[ "$1" != /* ]] || ! [ "$2" -ge 1 ]; then
+if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
   echo "Uso: $0 RAIZ PUERTO (RAIZ empieza con /)" >&2
   exit 2
 fi
 raiz="${1%/}"
 puerto="$2"
+if [ -z "$puerto" ] || [[ "$puerto" == *[!0-9]* ]] ||
+  ! [ "$puerto" -ge 1 ] || ! [ "$puerto" -le 65535 ]; then
+  echo "$0: el puerto va de 1 a 65535" >&2
+  exit 2
+fi
 sitio="$raiz/etc/nginx/sites-available/turnos"
 mkdir -p "$raiz/srv/turnos/publico" || exit 1
 echo "server {
@@ -308,6 +351,6 @@ ln -sf "$sitio" "$raiz/etc/nginx/sites-enabled/turnos" || exit 1
 echo "escrito: turnos en 127.0.0.1:$puerto; falta recargar nginx"
 ```
 
-Corrido con 8081 y después con 8082, deja un solo bloque, el del 8082; sin `etc/nginx`, sale con 1 y no dice «escrito».
+Corrido con 8081 y después con 8082, deja un solo bloque, el del 8082; sin `etc/nginx`, sale con 1 y no dice «escrito». Con el puerto vacío, `" 8080"`, `"+8080"` o 70000, sale con 2 y no toca nada. Este arreglo es el mínimo: no comprueba todo antes del primer cambio, como sí hace `2-sitio.sh`.
 
-> **Fuente:** `-y` y `--no-upgrade`, de [apt-get(8)](https://manpages.debian.org/trixie/apt/apt-get.8.en.html); que en un script conviene `apt-get` y no `apt`, de «Script usage and differences from other APT tools» en [apt(8)](https://manpages.debian.org/trixie/apt/apt.8.en.html); `reload-or-restart`, de [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); `mcd`, de «Shell Scripting» en [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. Todo eso solo se enlaza. Los scripts, las salidas y el razonamiento son propios.
+> **Fuente:** `-y`, `--no-upgrade` y `--error-on`, de [apt-get(8)](https://manpages.debian.org/trixie/apt/apt-get.8.en.html); que en un script conviene `apt-get` y no `apt`, de «Script usage and differences from other APT tools» en [apt(8)](https://manpages.debian.org/trixie/apt/apt.8.en.html); `reload-or-restart`, de [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html); `mcd`, de «Shell Scripting» en [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. Todo eso solo se enlaza. Los scripts, las salidas y el razonamiento son propios.

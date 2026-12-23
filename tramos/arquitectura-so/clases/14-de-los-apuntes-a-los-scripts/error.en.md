@@ -1,11 +1,13 @@
 ---
-original: 7d292aee20ba
+original: 94f885d33e3c
 ---
 # The scripts guide
 
 Fictional case. The nephew left Marta this guide for using the class’s three scripts on the hardware store’s server, which is already running. It’s tidy and sounds confident. **Three of the nine statements are wrong.**
 
 For each statement, decide whether it’s correct. For each one you mark as wrong, write **the evidence that refutes it** and **the minimal test** that shows it: what you’d run, what you expect it to give and, if you were able to try it, what it gave. For the correct ones, write what supports them.
+
+You can test in `/tmp/ensayo`, without `sudo`. Anything that needs `/` or a real nginx is tested only on the virtual machine from class 13; if you don’t have it, write the test and don’t run it.
 
 > **Guide to using the scripts**
 >

@@ -19,7 +19,7 @@ Todo lo que está en la primera fila y no se vuelve parámetro obliga a editar e
 
 Un script que escribe en `/etc` no se prueba por primera vez en `/etc`. El sobrino suma un segundo parámetro, la **raíz**: la carpeta de la que cuelga todo. En el servidor va a ser `/`. Para probar es `/tmp/ensayo`, una carpeta que tiene adentro su propio `etc/nginx` y su propio `srv`. El script es el mismo; cambia dónde escribe.
 
-El ensayo no necesita Debian, ni nginx, ni `sudo`: son carpetas, archivos y enlaces.
+El ensayo no necesita Debian, ni nginx, ni `sudo`: son carpetas, archivos y enlaces. Mientras se ensaya, la raíz nunca es `/` y el script nunca se corre con `sudo`.
 
 ## Un caso resuelto: la entrada 3
 

@@ -1,5 +1,5 @@
 ---
-original: 83aa73b52d69
+original: bb4a95eeb090
 ---
 # Stop in time, in order and with an expected result
 
@@ -30,7 +30,7 @@ if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
 fi
 ```
 
-`[[ "$1" != /* ]]` compares with a pattern: it’s true if `$1` does **not** start with `/`. It prevents two accidents. One is a relative path, which would leave a broken link. The other is worse: if someone types `./2-sitio.sh "$ensayo" 8080` and the variable is empty, the script receives two arguments, and the first is an empty text. With the root empty, `"$raiz/etc"` is the real `/etc`.
+The message shows the usage: the root and the port, and that the root starts with `/`. `[[ "$1" != /* ]]` compares with a pattern: it’s true if `$1` does **not** start with `/`. It prevents two accidents. One is a relative path, which would leave a broken link. The other is worse: if someone types `./2-sitio.sh "$ensayo" 8080` and the variable is empty, the script receives two arguments, and the first is an empty text. With the root empty, `"$raiz/etc"` is the real `/etc`. The port is checked too, before it’s used, in 2 and in 3.
 
 ## Three scripts and an order
 
@@ -42,7 +42,7 @@ The installation is split into three, according to what each one touches:
 | 2 | `2-sitio.sh RAIZ PUERTO` | What’s **written**: the file and the links | 1, and `/srv/ferreteria/precios` |
 | 3 | `3-servicio.sh PUERTO` | What’s **loaded** and what happens **at boot** | 2, with the same port |
 
-The number in the name says the order, and each script checks what it can of what it needs. Only 2 can be rehearsed in full in a folder. 3 talks to a service that’s running:
+The number in the name says the order, and each script checks what it can of what it needs. Only 2 can be rehearsed in full in a folder, without `sudo`; 1 isn’t rehearsed. For this class, none of the three was run on a server with Debian 13. 3 talks to a service that’s running:
 
 ```bash
 nginx -t || exit 1
@@ -77,7 +77,7 @@ The server answers on 8080. The nephew runs it with 9090 and `nginx -t` fails, b
 A script is handed over with a sheet, `ORDEN.md`, that answers six questions:
 
 1. **What has to exist beforehand**, and that the scripts don’t create.
-2. **In what order** they’re run, with which arguments and with which account.
+2. **In what order** they’re run, with which arguments and with which account. Separately, how to rehearse them, without `sudo` and with a folder instead of `/`.
 3. **What you expect to see** the first time, and with what code.
 4. **What you expect to see** the second time.
 5. **What to do if one fails**: what to look at and which one to carry on from.

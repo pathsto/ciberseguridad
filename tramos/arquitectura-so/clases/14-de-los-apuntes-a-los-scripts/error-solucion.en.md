@@ -1,17 +1,17 @@
 ---
-original: e67b06c7359c
+original: fdfff4df1129
 ---
 # Solution: the scripts guide
 
-The wrong ones are **2**, **5** and **9**. What’s said about nginx is a deduction: it wasn’t run on a virtual machine.
+The wrong ones are **2**, **5** and **9**. What’s said about nginx is a deduction: it wasn’t run on a virtual machine with Debian 13. The tests for 5 and 9 are only for the virtual machine from class 13, never for the rehearsal; when you finish, run 2 and 3 with your usual port.
 
 ## The three wrong ones
 
-**2. Exiting with 0 and no errors doesn’t prove it’s idempotent.** Idempotent is about the state the machine is left in, and the exit code is about the commands. **Evidence:** `sitio-agrega.sh`, in reading 2, ran twice with code 0 and left the file with the block repeated. **Minimal test:** a picture after each run and `diff` between the two; with `sitio-agrega.sh` it shows a difference. **What it took to notice:** asking what the test looks at. This one looks at whether there were complaints.
+**2. Exiting with 0 and no errors doesn’t prove it’s idempotent.** Idempotent is about the state the machine is left in, and the exit code is about the commands. **Evidence:** `sitio-agrega.sh`, in reading 2, ran twice with code 0 and left the file with the block repeated. **Minimal test:** in `/tmp/ensayo`, a picture after each run and `diff` between the two; with `sitio-agrega.sh` it shows a difference in the contents, not just in the time. **What it took to notice:** asking what the test looks at. This one looks at whether there were complaints.
 
-**5. `igual` is about the file, not about nginx.** `2-sitio.sh` compares what’s written and doesn’t touch the service. If an earlier run wrote 9090 and nobody reloaded, the script says `igual` three times and nginx is still on 8080. **Evidence:** the script doesn’t call `nginx`, `systemctl` or `curl`. **Minimal test:** on the server, run 2 with 9090 twice, without 3, and request `curl -i http://127.0.0.1:9090/lista.txt`: you expect it not to connect. **What it took:** separating written from loaded, as in class 13.
+**5. `igual` is about the file, not about nginx.** `2-sitio.sh` compares what’s written and doesn’t touch the service. If an earlier run wrote 9090 and nobody reloaded, the script says `igual` three times and nginx is still on 8080. **Evidence:** the script doesn’t call `nginx`, `systemctl` or `curl`. **Minimal test:** on the virtual machine, run 2 with 9090 twice, without 3, and request `curl -i http://127.0.0.1:9090/lista.txt`: you expect it not to connect. **What it took:** separating written from loaded, as in class 13.
 
-**9. The order matters even though each one can be repeated.** 3 loads what’s written **at that moment**. If it runs before 2, it loads the old port; then 2 writes the new one and nobody loads it. Besides, 3 would request the list on 9090 and exit with 1. **Evidence:** the table in reading 3, where 3 needs 2 with the same port. **Minimal test:** on the server, run `3-servicio.sh 9090` and then `2-sitio.sh / 9090`: you expect a 1 from the first, and 9090 not to answer at the end. **What it took:** seeing that repeating a step and moving it are different things.
+**9. The order matters even though each one can be repeated.** 3 loads what’s written **at that moment**. If it runs before 2, it loads the old port; then 2 writes the new one and nobody loads it. Besides, 3 would request the list on 9090 and exit with 1. **Evidence:** the table in reading 3, where 3 needs 2 with the same port. **Minimal test:** on the virtual machine, run `3-servicio.sh 9090` and then `2-sitio.sh / 9090`: you expect a 1 from the first, and 9090 not to answer at the end. **What it took:** seeing that repeating a step and moving it are different things.
 
 ## The correct ones that look like them
 

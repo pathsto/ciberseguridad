@@ -1,9 +1,9 @@
 {
-  "original": "312d00e0a6d3",
+  "original": "ed8476d7b39a",
   "titulo": "From notes to scripts: run them twice and end up in the same place",
   "objetivos": [
     "Classify the data in a change log entry into parameters, fixed values, requirements and decisions.",
-    "Write a Bash script that looks at the state before changing it, and check with two pictures that it can be repeated.",
+    "Write a Bash script that looks at the state before changing it, and compare a picture taken after each run to see whether the state you asked for is the same.",
     "Order the checks and the changes so that a failure doesn’t leave the machine halfway without warning.",
     "Document the order of execution and the expected result so that someone else can compare it with theirs."
   ],
@@ -18,7 +18,7 @@
   ],
   "construir": {
     "que": "Three Bash scripts, `1-paquetes.sh`, `2-sitio.sh` and `3-servicio.sh`, that repeat the change log entry that publishes the price list, with the root and the port as parameters, and a sheet, `ORDEN.md`, with the order, the requirements and the expected result. The second is tested in full in a rehearsal folder, and the third, with doubles, without a virtual machine.",
-    "comprobar": "Before each run, write down what the script will say, what code it exits with and what changes. Take a picture after the first run and another after the second: if `diff` shows anything, or if with another port both are left in the file, there’s a mistake. Both runs exiting with 0 doesn’t rule it out."
+    "comprobar": "Before each run, write down what the script will say, what code it exits with and what changes. Take a picture after the first run and another after the second: if `diff` shows a difference other than just the time, or if with another port both are left in the file, there’s a mistake. Both runs exiting with 0 doesn’t rule it out."
   },
   "bibliografia": {
     "bash": {
@@ -40,7 +40,7 @@
       "para_que": "In English. “Changing Configuration”: what nginx does when it’s asked to reload and can’t apply the new configuration."
     },
     "missing-semester-2026": {
-      "para_que": "In English. For after the class: a script with `set -euo pipefail`, another way of stopping when a command fails. Compare what each option does with the `|| exit 1` in the practice."
+      "para_que": "In English. For after the class: a script with `set -euo pipefail`, another way of stopping when a command fails. Compare what each option does with the `|| exit 1` in the practice. Careful: `-e` doesn’t stop if the failing command is in an `if` condition, before an `&&` or `||`, or in a pipeline without being the last; `pipefail` changes that last one."
     },
     "shellcheck": {
       "para_que": "In English. A free program that reads a script and warns about common mistakes. Run the practice’s three through it and decide, warning by warning, whether it’s right."
