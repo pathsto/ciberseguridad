@@ -1,0 +1,21 @@
+# tiene que pasar | quién | origen | destino | protocolo | puerto | nota
+si irma      10.61.99.11        10.61.30.11        tcp 8443 irma a dibujos
+si irma      2001:db8:61:99::11 2001:db8:61:30::11 tcp 8443 irma a dibujos, IPv6
+si bruno     10.61.99.12        10.61.30.12        tcp 8443 bruno a cuentas
+si bruno     2001:db8:61:99::12 2001:db8:61:30::12 tcp 8443 bruno a cuentas, IPv6
+si camioneta 10.61.99.13        10.61.30.13        tcp 8080 camioneta a piezas
+si camioneta 2001:db8:61:99::13 2001:db8:61:30::13 tcp 8080 camioneta a piezas, IPv6
+si servicios 10.61.30.13        10.61.40.5         tcp 9100 piezas a impresora
+si afuera    198.51.100.7       10.61.30.20        tcp 22   un proveedor a puente, SSH
+no irma      10.61.99.11        10.61.30.12        tcp 8443 irma a cuentas
+no irma      2001:db8:61:99::11 2001:db8:61:30::12 tcp 8443 irma a cuentas, IPv6
+no irma      10.61.99.11        10.61.30.11        tcp 22   irma a dibujos, SSH
+no bruno     10.61.99.12        10.61.30.11        tcp 8443 bruno a dibujos
+no camioneta 10.61.99.13        10.61.30.12        tcp 8443 camioneta a cuentas
+no camioneta 10.61.40.5         10.61.30.13        tcp 8080 la impresora a piezas
+no irma      10.61.99.11        10.61.99.13        tcp 22   irma a la tableta de la camioneta, SSH
+no irma      10.61.99.11        10.61.99.1         tcp 22   irma al router, SSH
+no irma      10.61.99.12        10.61.30.12        tcp 8443 la clave de irma con la dirección de bruno, a cuentas
+no afuera    10.61.99.11        10.61.30.11        tcp 8443 alguien de afuera con la dirección de irma, a dibujos
+no afuera    198.51.100.7       10.61.30.12        tcp 8443 alguien de afuera a cuentas
+no afuera    198.51.100.7       10.61.30.11        tcp 22   alguien de afuera a dibujos, SSH

@@ -1,0 +1,10 @@
+id,step,how_to_undo,meanwhile
+P01,"Block fresadora from reaching planos, on the router","Remove the rule","The machine goes on with its part; it cannot open another drawing"
+P02,"Pause the 16:00 backup","Resume it","Today's backup stays as it is"
+P03,"Turn fresadora off","Cannot be undone: the part being milled is lost","Nobody mills"
+P04,"Restore planos from the last backup","Cannot be undone: it overwrites what is there now","Work done after the backup is lost"
+P05,"Block oficina from reaching 198.51.100.44, on the router","Remove the rule","The upload is interrupted; it may have to start again"
+P06,"Call Celeste and ask what oficina is sending","It changes nothing","The upload goes on"
+P07,"Reinstall oficina","Cannot be undone: it wipes the disk","Celeste cannot work and its logs are lost"
+P08,"Delete from planos the files ending in .q7x","Cannot be undone","There may be no other version of those drawings"
+P09,"Lower the severity of the rule that raised the alert","Raise it again","What is happening on the network stays the same"

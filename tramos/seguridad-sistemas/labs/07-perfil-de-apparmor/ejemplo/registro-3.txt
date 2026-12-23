@@ -1,0 +1,9 @@
+-- el programa
+cuenta: root
+nidos: 3 ubicaciones leídas
+informe: 5 aves, 3 especies
+-- el registro del kernel
+apparmor="ALLOWED" operation="open" class="file" profile="anillado-resumen" name="/srv/anillado/nidos/ubicaciones.csv" comm="resumen.py" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+apparmor="ALLOWED" operation="file_perm" class="file" profile="anillado-resumen" name="/srv/anillado/nidos/ubicaciones.csv" comm="resumen.py" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+apparmor="ALLOWED" operation="file_perm" class="file" profile="anillado-resumen" name="/srv/anillado/nidos/ubicaciones.csv" comm="resumen.py" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+renglones: 3

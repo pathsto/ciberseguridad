@@ -1,9 +1,9 @@
 {
-  "original": "325ae50a20cb",
+  "original": "37f7ead6bb55",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
-      "por_que": "Classes 1, 2, 5, 6, 7, 9, 11 and 15. Read: §§3.1 to 3.3, 6.2, 6.3.1 (R38 to R44), 6.3.2, 6.4.3, 6.5, 6.6, 7.2.1 and 7.2.3. It is the guide that covers almost the whole stage: it gives each recommendation with its reason and how demanding it is. Some auditd details are from versions older than the one in Debian 13."
+      "por_que": "Classes 1, 2, 5, 6, 7, 9, 11 and 15. Read: §§3.1 to 3.3, 6.2, 6.3.1 (R38 to R44), 6.3.2, 6.4.3, 6.5, 6.6, the beginning of 7, 7.2.1 and 7.2.3. It is the guide that covers almost the whole stage: it gives each recommendation with its reason and how demanding it is. Some auditd details are from versions older than the one in Debian 13."
     },
     "debian-cuentas-es": {
       "titulo": "The Debian Administrator’s Handbook, §8.4, “User and Group Databases” (Debian 11 edition, in Spanish)",
@@ -15,7 +15,7 @@
     },
     "usermod-man": {
       "titulo": "usermod(8)",
-      "por_que": "Class 1. Read: the -L and -e options. Says what has to be added to -L to close the whole account and not only the password. Link only."
+      "por_que": "Classes 1 and 2. Read: the -L and -e options. Says what has to be added to -L to close the whole account and not only the password. Link only."
     },
     "shadow-man": {
       "titulo": "shadow(5)",
@@ -187,7 +187,23 @@
     },
     "systemd-exec-man": {
       "titulo": "systemd.exec(5)",
-      "por_que": "Classes 6 and 10. Read: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
+      "por_que": "Classes 6, 7 and 10. Read: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
+    },
+    "debian-systemd-es": {
+      "titulo": "The Debian Administrator's Handbook, §9.1.1, “El sistema de inicio systemd” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 6. Read: §9.1.1. Explains what a unit file is and how a service is started, stopped, disabled and queried. Part of it is still in English."
+    },
+    "debian-systemd-en": {
+      "titulo": "The Debian Administrator's Handbook, §9.1.1, “The systemd init system” (Debian 11 edition)",
+      "por_que": "Class 6. Read: §9.1.1. It's the English edition of the same section."
+    },
+    "systemctl-man": {
+      "titulo": "systemctl(1)",
+      "por_que": "Class 6. Read: stop, enable, disable, mask, cat and list-dependencies. Separates stopping a service from taking it out of startup. Link only."
+    },
+    "systemd-service-man": {
+      "titulo": "systemd.service(5)",
+      "por_que": "Class 6. Read: Type=. Says at what moment systemd considers a service started. Link only."
     },
     "systemd-analyze-man": {
       "titulo": "systemd-analyze(1)",
@@ -195,7 +211,7 @@
     },
     "capabilities-man": {
       "titulo": "capabilities(7)",
-      "por_que": "Classes 5 and 6. Read: the description and CAP_NET_BIND_SERVICE. Shows the parts root’s power is divided into. Class 5 only uses the beginning: a program can be lent one of those parts, without setuid. Link only."
+      "por_que": "Classes 5, 6 and 7. Read: the description, CAP_NET_BIND_SERVICE, CAP_DAC_OVERRIDE and CAP_DAC_READ_SEARCH. Shows the parts root’s power is divided into. Class 5 only uses the beginning: a program can be lent one of those parts, without setuid. Link only."
     },
     "debian-apparmor-es": {
       "titulo": "The Debian Administrator’s Handbook, §14.4, “Introduction to AppArmor” (Debian 11 edition, in Spanish)",
@@ -208,6 +224,18 @@
     "apparmor-man": {
       "titulo": "apparmor.d(5)",
       "por_que": "Class 7. Partly read: the profile format and the file rules. Useful for writing the profile by hand. Link only."
+    },
+    "apparmor-general-man": {
+      "titulo": "apparmor(7)",
+      "por_que": "Class 7. Read in full. It explains the two modes, how to read a log line, what deny does and which processes a profile reaches. Link only."
+    },
+    "apparmor-parser-man": {
+      "titulo": "apparmor_parser(8)",
+      "por_que": "Class 7. Read: loading, replacing and removing a profile. Link only."
+    },
+    "linux-apparmor": {
+      "titulo": "AppArmor, in the Linux administration guide",
+      "por_que": "Class 7. Read in full: it is a short page. It says that a profile restricts beyond ordinary Linux permissions, called DAC. Link only."
     },
     "windows-accesscheck": {
       "titulo": "How AccessCheck Works",
@@ -387,7 +415,7 @@
     },
     "jwt-rfc": {
       "titulo": "RFC 7519: JSON Web Token (JWT)",
-      "por_que": "Class 13. Read: §§4.1.3, 4.1.4 and 5.1. Says what to do when the audience does not match and how the expiry is read. Link only."
+      "por_que": "Classes 13 and 14. Read: §§4.1.3, 4.1.4 and 5.1. Says what to do when the audience does not match and how the expiry is read. Link only."
     },
     "jwt-practicas-rfc": {
       "titulo": "RFC 8725: JSON Web Token Best Current Practices",
@@ -395,7 +423,7 @@
     },
     "token-acceso-rfc": {
       "titulo": "RFC 9068: JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens",
-      "por_que": "Class 13. Read: §§2.1 and 4. Defines the at+jwt type, which goes in the header and lets you tell an access token from an identity token. Link only."
+      "por_que": "Classes 13 and 14. Read: §§2.1, 2.2 and 4. Defines the at+jwt type, which goes in the header and lets you tell an access token from an identity token. Link only."
     },
     "oauth-marco-rfc": {
       "titulo": "RFC 6749: The OAuth 2.0 Authorization Framework",
@@ -419,11 +447,15 @@
     },
     "delegacion-rfc": {
       "titulo": "RFC 8693: OAuth 2.0 Token Exchange",
-      "por_que": "Class 14. Read: §§1.1 and 4.1. Separates acting on someone’s behalf from passing as that person, and defines act. Link only."
+      "por_que": "Class 14. Read: §§1.1, 4.1 and 4.2. Separates acting on someone’s behalf from passing as that person, and defines act. Link only."
+    },
+    "retiro-rfc": {
+      "titulo": "RFC 7009: OAuth 2.0 Token Revocation",
+      "por_que": "Class 14. Read: §§1, 2 and 3. Explains why withdrawing a token that can be checked on its own needs one more lookup, and what a short one gains. Link only."
     },
     "nist-agentes": {
       "titulo": "Design Tenets for Agent Identity Management Systems",
-      "por_que": "Class 14. Read: tenets 01 to 08. The first four ask for a distinct identity, delegation that only narrows, least privilege and short-lived authorization that can be revoked. It is an initial proposal, not a standard."
+      "por_que": "Class 14. Read: all ten tenets. The first four ask for a distinct identity, delegation that only narrows, least privilege and short-lived authorization that can be revoked. It is an initial proposal, not a standard."
     },
     "openid-agentes": {
       "titulo": "Identity Management for Agentic AI",

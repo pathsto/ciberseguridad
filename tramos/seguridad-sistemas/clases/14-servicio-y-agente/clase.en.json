@@ -1,0 +1,99 @@
+{
+  "original": "f10d7b9b2032",
+  "titulo": "The identity of a service and of an agent",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, dictionaries and `return`, as in Problem solving and programming. Tokens and agents are explained.",
+    "Cut a permission down to what a task needs, as in class 14 of Introduction to security.",
+    "Tell showing who you are from having permission for something, as in class 5 of Introduction to security."
+  ],
+  "entender": [
+    "What is lost when an agent works with a person’s account.",
+    "What a permission’s expiry cuts off and what requires a list of withdrawn permissions."
+  ],
+  "construir": {
+    "que": "A gate in Python between an agent and some files: it accepts or rejects each action according to a permission that is borrowed, short and made for one audience, and leaves a log with who asked and who acted.",
+    "comprobar": "First write down what will happen with each of the ten actions. Then run `python agente.py prestado` and `python check.py`: the actions the task doesn’t need aren’t carried out, the last one arrives expired and a permission presented by another program is rejected. If you only test that the agent finishes its task, a gate that accepts everything passes too."
+  },
+  "objetivos": [
+    "Tell apart a service acting on its own behalf, an agent with a borrowed permission and an agent using a person’s account.",
+    "Decide whether each action is carried out from the audience, the actor, the permissions and the expiry.",
+    "Write the gate in Python and test each reason for rejection.",
+    "Compare two logs and say what each one proves about who acted.",
+    "Choose between a short expiry and a list of withdrawn permissions according to how long you can wait."
+  ],
+  "bibliografia": {
+    "delegacion-rfc": {
+      "para_que": "In English. §§1.1 and 4.1 are the first reading in the practice: acting on someone’s behalf, passing as that person, and the `act` field."
+    },
+    "nist-agentes": {
+      "para_que": "In English. Tenets 01 to 04 are the second reading in the practice. 07 and 08 explain why the gate decides and not the model."
+    },
+    "token-acceso-rfc": {
+      "para_que": "In English. §§2.2 and 4: which fields an access token carries and what whoever receives it checks."
+    },
+    "jwt-rfc": {
+      "para_que": "In English. §4.1.4: from the time in `exp`, the token is no longer accepted."
+    },
+    "retiro-rfc": {
+      "para_que": "In English. §3: why withdrawing a token that can be checked on its own needs something more, and what a short one gains."
+    },
+    "owasp-agencia": {
+      "para_que": "In English. Measures 4, 5 and 7: minimum permissions, the person’s context and a decision outside the model."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. “Coding Agents: Pre-Execution Hooks”: rejecting if the check fails and keeping the log where the agent can’t write."
+    },
+    "pyjwt-uso": {
+      "para_que": "In English. How to ask for the algorithm, the issuer, the audience and the required fields."
+    },
+    "nist-poscuantica": {
+      "para_que": "In English. The statement that asks for the move to post-quantum cryptography to be sped up: why P-384 is a choice for now."
+    },
+    "spiffe-conceptos": {
+      "para_que": "In English. How a service receives its identity without storing a secret first."
+    },
+    "openid-agentes": {
+      "para_que": "In English. §§2.11 and 3.2: the log that names both, and what happens when one agent passes the task to another."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The helper that uses your account (8 min)",
+      "texto": "Fictional case. At Vivero Quintral, a plant nursery, Irupé keeps the watering shifts in some schedules. She wants an agent, a program that receives a request in words and chooses the steps by itself, to put together next week’s draft. The quickest way is to give it her username and password: with that it can open everything. What would you change in that plan? Write down what the agent should be able to do and what it shouldn’t, until when, and what the log would have to say so that a month from now it’s clear who touched each file. And another thing: if Irupé changes her mind halfway through the task, how does she stop it? Answer without looking anything up. Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who asked and who acted (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Whose name is that? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A borrowed permission, inside (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What the gate decides (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Short, and possible to withdraw (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "When it stops being valid (5 min)"
+    },
+    "practica": {
+      "titulo": "The gate between the agent and the files (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for adding another agent (16 min)",
+      "pista": "For each statement, ask yourself what the gate really looks at and when it looks."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

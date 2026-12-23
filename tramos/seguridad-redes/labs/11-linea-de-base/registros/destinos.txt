@@ -1,0 +1,21 @@
+# Qué necesita alcanzar cada equipo para trabajar. Lo mantiene quien responde por el equipo. Datos inventados.
+equipo    | destino            | para qué                                  | responde
+mostrador | 10.9.2.53:53       | consultar nombres                         | Nadia
+mostrador | 10.9.2.10:443      | cargar pedidos                            | Nadia
+mostrador | 203.0.113.20:443   | cobrar con tarjeta                        | Nadia
+mostrador | 10.9.2.20:445      | mirar fotos de cajas terminadas           | Nadia
+oficina   | 10.9.2.53:53       | consultar nombres                         | Nadia
+oficina   | 10.9.2.10:443      | ver pedidos                               | Nadia
+oficina   | 10.9.2.20:445      | guardar documentos                        | Nadia
+oficina   | 203.0.113.25:443   | correo                                    | Nadia
+oficina   | 203.0.113.60:443   | actualizar programas                      | Nadia
+grabadora | 10.9.2.53:53       | consultar nombres                         | Irma
+grabadora | 10.9.2.20:445      | guardar las tandas                        | Irma
+grabadora | 10.9.2.30:445      | copia completa de cada mes                | Irma
+secado    | 10.9.2.20:9125     | mandar temperatura y humedad              | Tadeo
+agente    | 10.9.2.53:53       | consultar nombres (alta: 1 de diciembre)  | Irma
+agente    | 10.9.2.10:443      | leer pedidos (alta: 1 de diciembre)       | Irma
+agente    | 203.0.113.80:443   | usar el modelo (alta: 1 de diciembre)     | Irma
+
+# Dados de baja: ya no tienen que verse
+mostrador | 198.51.100.77:443  | ayuda remota del proveedor anterior; el contrato terminó el 31 de agosto y falta quitar el programa | Nadia

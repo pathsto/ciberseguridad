@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una computadora mandó algo por una conexión cifrada, y nadie puede leer qué fue. Una compañera dice: «Seguro que mandó la lista de clientes». Buscás en todos los registros y ninguno menciona esa lista. ¿Qué escribís en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es probable que la haya mandado: ningún registro lo contradice",
+        "No la mandó: si la hubiera mandado, algún registro la nombraría",
+        "No se sabe si la mandó: ningún registro habla de esa lista"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. La idea vino de la compañera, no de una línea. La primera opción es el error más común: toma la falta de una contradicción por un indicio. Con esa regla, cualquier cosa sería probable. La segunda hace lo mismo al revés: como el contenido iba cifrado, era esperable que nadie anotara la lista, aunque hubiera viajado. Lo útil es escribir qué registro lo diría."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El registro de DNS muestra que `10.20.1.8` preguntó por `turnos.example` y recibió `192.0.2.15`. Los flujos de ese día se perdieron. ¿Dónde va «`10.20.1.8` se conectó a `192.0.2.15`»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Compatible: la pregunta apunta a eso y falta el flujo",
+        "Probada: el equipo recibió la dirección a la que iba",
+        "Sin evidencia: ningún flujo muestra esa conexión"
+      ],
+      "correcta": 0,
+      "explicacion": "Compatible. Preguntar por un nombre es una buena pista de que alguien iba a usarlo, y admite otra explicación: se puede preguntar y no conectarse. La segunda opción salta ese paso. La tercera se olvida de que hay una línea que hace pensar justo en eso. Que el mejor registro se haya perdido no borra la pista que quedó."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un sensor que vio todo el tráfico de `horno` durante el lunes anotó un solo flujo de salida, de 40 KB. Alguien escribe: «El lunes, `horno` subió a internet el video de la inauguración, de 200 MB». ¿En cuál de las tres categorías va?",
+      "respuesta_modelo": "En ninguna: está refutada. Si el sensor vio todo, de `horno` salieron 40 KB en el día, y un video de 200 MB no entra ahí. Citaría ese flujo y descartaría la frase.",
+      "explicacion": "Las tres categorías son para lo que puede ser cierto. Acá una línea dice lo contrario. Ponerla en «sin evidencia» sería blando: hay evidencia, y es en contra. El detalle que sostiene la respuesta es que el sensor vio todo. Si `horno` también tuviera otra salida, como el wifi de un teléfono, la frase volvería a quedar abierta."
+    }
+  ]
+}

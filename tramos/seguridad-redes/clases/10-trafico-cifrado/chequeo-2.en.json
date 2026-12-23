@@ -1,0 +1,28 @@
+{
+  "original": "2457da1187ad",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A TLS line says: source `piano`, name in view `entrada.example`, ECH: yes. What do you write?",
+      "opciones": [
+        "`piano` visited `entrada.example`: that is the name it asked for",
+        "`entrada.example` was seen; which site `piano` asked for isn’t known",
+        "`piano` hides which site it goes to, so it should be inspected"
+      ],
+      "explicacion": "With ECH, the name in view is usually that of the provider receiving the connection, and the site’s name is encrypted. The first option reads the line as if it didn’t say “ECH: yes”. The third turns a program feature into a suspicion: the person may not even know it is on. If the name is needed, look for it in another record, for example a proxy’s or the program’s own."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. All the computers in a print shop go out through a proxy. The sensor shows a connection from `proxy` to `192.0.2.9` at 11:20. Which line says which computer asked for it?",
+      "opciones": [
+        "The `CONNECT` in the proxy log, at that time and to that site",
+        "That connection’s TLS line, which has the name of the site",
+        "The return flow, from `192.0.2.9` to whoever made the request"
+      ],
+      "explicacion": "The proxy log is the only one that joins both ends: who asked and where to. On the TLS line the source is the proxy, and the name is the site’s, not the computer’s. The return flow also ends at the proxy. If two computers had asked for the same site in that minute, not even the `CONNECT` alone would be enough: you would also have to look at the sizes and the exact times."
+    },
+    "c2-3": {
+      "enunciado": "In the second reading, a claim was left to complete: “`10.11.1.9` opened the price list on `gases.example`”. Which category does it go into, why, and which data is missing?",
+      "respuesta_modelo": "Without evidence. The proxy receives the name and the port, `gases.example:443`. Which page was requested travels encrypted, and no line speaks about prices. The path is missing: that computer’s history or the site’s log would have it.",
+      "explicacion": "If you put compatible, look at where “price list” came from. The site’s name points to the site being opened, not to one particular page. With the same line you could write “it opened the contact page”, and it would have the same support. When a line works equally well for twenty different sentences, it doesn’t speak about any of them."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio, en Linux. `ls -l` muestra `-rw------- 1 ofelia ofelia 310 May 9 08:20 recetas.txt`. Un programa que corre como root abre ese archivo para leerlo. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo abre: root puede leerlo aunque los permisos no lo nombren",
+        "No lo abre: solo Ofelia tiene `r`",
+        "Lo abre solo si Ofelia tiene una sesión iniciada"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo abre. Los permisos de lectura y escritura casi no frenan a root, como en la clase 9 de Arquitectura. La segunda opción sería cierta para cualquier otra cuenta. La sesión de Ofelia no cambia nada: el kernel mira la cuenta del proceso que pide y los permisos del archivo. Hoy vas a ver una regla que sí frena a un programa de root."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "`/opt/coro/avisos.sh` empieza con `#!/bin/bash` y tiene permiso de ejecución. Una persona lo corre con `bash /opt/coro/avisos.sh`. ¿Qué archivo se ejecuta como programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "`/opt/coro/avisos.sh`, que después abre `bash`",
+        "`bash`, que abre `avisos.sh` para leerlo",
+        "Los dos a la vez, cada uno en su proceso"
+      ],
+      "correcta": 1,
+      "explicacion": "Se ejecuta `bash`, y el script es un archivo que `bash` lee. Por eso en la clase 9 de Arquitectura un script sin `x` andaba con `bash script.sh` y fallaba con `./script.sh`. La primera opción describe `./avisos.sh`: ahí sí se pide ejecutar el script. En la última sección de lectura esta diferencia decide si una regla se aplica o no."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa arma el menú de un comedor: lee las recetas y escribe `menu.txt`. Corre con una cuenta que también puede leer las fichas médicas. Nunca las abrió. ¿Qué decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Está bien: lo que importa es lo que el programa hace",
+        "Está bien mientras alguien revise cada mes el registro de accesos",
+        "Le sobra permiso: si el programa falla o alguien lo controla, las fichas quedan a su alcance"
+      ],
+      "correcta": 2,
+      "explicacion": "Le sobra permiso. El privilegio mínimo, de la clase 14 de Introducción a la seguridad, mira lo que se podría hacer y no solo lo que se hizo. La primera opción confía en que el programa siempre se comporte. Revisar cada mes puede servir para enterarse, pero no achica el daño."
+    }
+  ]
+}

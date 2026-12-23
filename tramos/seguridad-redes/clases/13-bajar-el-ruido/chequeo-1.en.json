@@ -1,0 +1,32 @@
+{
+  "original": "45d65cccd720",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A rule detects 95 out of every 100 problems. It also alerts, for no reason, on 2 out of every 100 connections that have none. Today there were 20,000 connections and 20 were a problem. Any one of that rule’s alerts arrives. What’s more likely?",
+      "opciones": [
+        "That it’s a problem: the rule detects almost all of them",
+        "That it isn’t: almost all the alerts are noise",
+        "Both equally: it can be right or wrong"
+      ],
+      "explicacion": "That it isn’t. The problems give 19 alerts (95% of 20). The other 19,980 connections give about 400 (2%). Of about 419, only 19 are useful: close to one in 22. The most common mistake is the first option, which answers another question: if there’s a problem, does it alert? Here it’s asked the other way round: if it alerts, is there a problem? For that you also have to look at how many connections without a problem there are. The third confuses “there are two possibilities” with “they’re equally likely”."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A rule is called “Someone changed the administration password”. It alerts on Tuesday at 15:00. It turns out the person in charge of systems changed it at that time, as planned. What happened with the rule?",
+      "opciones": [
+        "It was wrong, because there was no problem",
+        "It was wrong, and what it looks for has to be corrected",
+        "It was right: what it says happened, and it was allowed"
+      ],
+      "explicacion": "It was right about something allowed. First you ask whether what the alert says happened: yes, someone changed the password. Then, whether it was allowed: that too. The alert is useless for the count, but the rule works well. The most likely mistake is the first option, which treats “useless” and “wrong” as the same. The second has a cost: if you change what it looks for, it may stop alerting when someone else changes it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A change takes a rule from 30 useful alerts to 12. The 30 were about four problems, and the 12 that remain are about the same four. How many cases did the change miss?",
+      "opciones": [
+        "None",
+        "One, because 30 divided by 12 doesn’t come out even",
+        "Eighteen"
+      ],
+      "explicacion": "None. A case is missed when a problem is left without any alert, and all four keep at least one. Eighteen is the number of useful alerts silenced, which is another count. Both matter: with fewer alerts about a case it may be harder to see how long it lasted. The middle option does a division that answers nothing."
+    }
+  }
+}

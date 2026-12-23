@@ -1,0 +1,32 @@
+{
+  "original": "2da63263cdfe",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. From the internet, a museum’s router lets traffic reach only the server `entrada` (entrance), port 22. Someone with a key there forwards a port to the database, which is on the same network as `entrada`. What does the router see?",
+      "opciones": [
+        "Two connections: the SSH one and the one going to the database",
+        "One connection to `entrada`, port 22",
+        "One connection from that person to the database, encrypted"
+      ],
+      "explicacion": "Only the connection to port 22. The request to the database travels encrypted inside it. The second connection exists, but `entrada` opens it and it goes over the internal network: it doesn’t cross the router. That’s why no rule on that router stops it. It has to be limited on `entrada` or on the database."
+    },
+    "c3-2": {
+      "enunciado": "A line in `authorized_keys` starts with `command=\"/usr/local/bin/estado\"` and has no other options. The server uses the default configuration. What can whoever has that key do?",
+      "opciones": [
+        "Run only that program, and nothing else",
+        "Run any program, because `command` is only the default one",
+        "Run only that program, and also forward ports to wherever `sshd` can reach"
+      ],
+      "explicacion": "Both things. `command` replaces whatever the person asks to run, and port forwarding runs nothing: it’s requested separately. The manual warns that it stays allowed unless it’s forbidden. The first option is the trap: the line looks very limited. The second is wrong: the program the client asks for is ignored."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A company needs to see a dashboard over SSH, `10.8.3.4`, TCP 3000, and nothing else. Which options leave it that way?",
+      "opciones": [
+        "`restrict,command=\"/usr/bin/false\",permitopen=\"10.8.3.4:3000\"`",
+        "`restrict,port-forwarding,command=\"/usr/bin/false\",permitopen=\"10.8.3.4:*\"`",
+        "`restrict,port-forwarding,command=\"/usr/bin/false\",permitopen=\"10.8.3.4:3000\"`"
+      ],
+      "explicacion": "The third. `restrict` closes everything, `port-forwarding` reopens port forwarding, `permitopen` leaves it with a single destination and `command` prevents running another program. The first lacks `port-forwarding`: it doesn’t even reach the dashboard, because `permitopen` chooses destinations and doesn’t reopen what `restrict` closed. In the second, `*` means any port: it reaches everything that machine listens on, including its SSH."
+    }
+  }
+}
