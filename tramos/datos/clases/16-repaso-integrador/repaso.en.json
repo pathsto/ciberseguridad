@@ -1,0 +1,28 @@
+{
+  "original": "7ed870c80207",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A tide gauge measures the height of the water in a harbour, and a program records it with the role `muelle` (dock). That role can add rows to `mareas` (tides), and can’t correct or delete them. There is an entry for 10 o’clock that nobody remembers seeing. What can you say about it?",
+      "opciones": [
+        "That it’s true: `muelle` can’t change what it recorded",
+        "That `muelle` didn’t correct it later, but could have added it false",
+        "That `muelle` didn’t write it: adding rows also takes permission to see them"
+      ],
+      "explicacion": "That it wasn’t corrected by that role, and nothing else. Not being able to change what is recorded protects the old; it doesn’t prevent making up something new. The first option mixes up those two things. The third adds a permission that isn’t needed: `INSERT` and `SELECT` are given separately. It’s from classes 13 and 15."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. The disk of an umbrella factory failed. There are two copies: Sunday’s, which was restored and compared, and Tuesday’s, which finished without errors and nobody tested. What do you do first?",
+      "opciones": [
+        "Restore Tuesday’s into a new database and check it, with Sunday’s at hand",
+        "Restore Tuesday’s over the damaged database, because it’s the newest",
+        "Restore Sunday’s and delete Tuesday’s, because it hasn’t been tested"
+      ],
+      "explicacion": "Test Tuesday’s separately. If it’s good, fewer days are lost; if not, there is Sunday’s, and you say what is missing. Writing over the damaged database destroys something that may still be useful. And “not tested” doesn’t mean “bad”: deleting it throws away two days that may have been there. It’s from class 14."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. There is a single ticket left for a masked ball. Two ticket windows read `quedan = 1` (left) at almost the same time. Each one runs `UPDATE bailes SET quedan = quedan - 1 WHERE id = 7 AND quedan > 0`. How many rows does each one report, and what does the program have to do with that number?",
+      "respuesta_modelo": "The first reports 1 row and the second, 0: when its turn comes, the database looks at the condition again and there are no tickets left. The program has to treat the 0 as “not sold”: it doesn’t record the sale and tells the person. If it doesn’t look at the number, it hands over a ticket that doesn’t exist.",
+      "explicacion": "The earlier read was already stale when the second one wrote. What protects you is having the condition in the same statement that changes the row, and then reading how many it changed. A 0 isn’t a database error: a program that only looks for errors doesn’t find out. It’s from class 10."
+    }
+  }
+}

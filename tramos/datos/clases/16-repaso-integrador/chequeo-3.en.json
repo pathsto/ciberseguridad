@@ -1,0 +1,37 @@
+{
+  "original": "dd436a026af8",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In an umbrella museum, a payment that appears on paper is missing. The role `boleteria` (ticket office) can delete payments and nobody had asked for that. There is no change log. What do you write in the report?",
+      "opciones": [
+        "That `boleteria` deleted the payment, being the only role with an extra permission",
+        "That `boleteria` could have deleted it, and that this doesn’t tell you whether it happened",
+        "That the permission doesn’t matter until you know who did it"
+      ],
+      "explicacion": "That it could have, and that you don’t know. It may also be that nobody entered the payment, or that the owner of the table deleted it. The permission is extra anyway and comes off today: you don’t need a culprit for that. That’s why the third option won’t do either."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A snail farm’s copy was restored and `psql` exited with code 0. Somebody took the five tables in the restored database and compared each one with the original: they’re the same. Is that enough to say the copy is complete?",
+      "opciones": [
+        "Yes: there were no errors and all the tables compared are the same",
+        "No: a restore without any warning is always incomplete",
+        "No: you still have to see whether the original has more than those five"
+      ],
+      "explicacion": "You still have to look from the original. If it has six tables, the sixth never appeared in any comparison. Code 0 says that what was in the copy went in, not that everything was there. The second option makes up a rule: a complete copy can also restore in silence."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a stained-glass workshop, somebody writes: “`informe` can’t delete glass. I tried `DELETE FROM vidrio` and got `42P01`.” The table is called `vidrios`. In `\\dp`, the only permission `informe` has on it is `informe=r/duenio`, and the list has only the owner and that line. What do you say about the conclusion?",
+      "opciones": [
+        "`\\dp` supports it; the attempt has to be repeated with the name spelled right",
+        "It’s false: the error was about the name, so `informe` can delete",
+        "The attempt proves it, because the database deleted nothing"
+      ],
+      "explicacion": "The attempt never got to test the permission: `42P01` says that table doesn’t exist. But there is other evidence, the `r` on its own, which is reading. A test that is no use doesn’t make the conclusion false. Repeated with `vidrios`, you expect `42501`."
+    },
+    "c3-4": {
+      "enunciado": "The magnet shop from the reading: the role `web` could delete orders without anybody having asked for it. They took everything away with `REVOKE ALL ON pedidos FROM web`, tried deleting as `web` and got `42501`. They wrote “Repaired and checked”. What is proven, what is missing and what may have been broken?",
+      "respuesta_modelo": "It’s proven that `web` can no longer delete orders. What is missing is testing that it still does what it needs. `REVOKE ALL` also took away seeing and entering orders, if it had been given those permissions on that table: the shop may have stopped selling. They had to remove only `DELETE` and run `web`’s tasks before and after.",
+      "explicacion": "A repair has two tests: the fault is gone and the rest is the same. Here they did the first. If your answer says the `42501` proves nothing, look at it again: the table exists and the role is the right one, so it’s a refusal over permissions."
+    }
+  }
+}

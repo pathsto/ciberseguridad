@@ -1,0 +1,73 @@
+{
+  "original": "15029bd45aeb",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An observatory wants to delete the 2025 bookings (`reservas`), only if they are expired (`vencida`) or cancelled (`anulada`). Somebody writes `DELETE FROM reservas WHERE estado = 'vencida' OR estado = 'anulada' AND dia < '2026-01-01'`. What does it delete that it shouldn’t?",
+      "opciones": [
+        "The cancelled ones from 2026",
+        "The expired ones from 2026",
+        "The confirmed ones from 2025"
+      ],
+      "explicacion": "The expired ones from any day. `AND` groups before `OR`, so the date only limits the cancelled ones. The two statuses need parentheses around them. And before deleting, the same `WHERE` in a `SELECT` would have shown it. Classes 2 and 6."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A bell tower records each ring in `toques`, which has an index on (`campana`, `momento`): bell and moment. For which search can it go straight to a single stretch of the index?",
+      "opciones": [
+        "The great bell’s rings in the last month",
+        "The rings in the last month, from all the bells",
+        "Both alike, because they use a column in the index"
+      ],
+      "explicacion": "The one that fixes the bell. The index is sorted first by bell and, within each one, by moment: the great bell’s rings from the last month are together. The last month’s rings from all of them are spread out, a piece in each bell. Class 11."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A mask workshop has 30 moulds. `moldes LEFT JOIN usos` (moulds and uses) gives 33 rows, and in two of them the columns from `usos` are empty. Every use is of a mould on the list. What do you know?",
+      "opciones": [
+        "There are 33 moulds: the LEFT JOIN found three that were missing",
+        "There are 28 uses, one for each mould that has a match",
+        "There are 31 uses, spread over 28 moulds"
+      ],
+      "explicacion": "Two moulds were never used and come out once each. That leaves 31 rows, which are 31 uses, for the other 28: at least one was used more than once. A LEFT JOIN doesn’t make up moulds, it repeats them. Whoever counts moulds with `COUNT(*)` will say 33. Classes 4 and 5."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a puppet workshop, an agent queries the database only through a function that uses parameters. The function connects as the owner of the tables. Somebody proposes giving it its own role that only reads. What do you gain?",
+      "opciones": [
+        "Nothing: with parameters, the agent can’t change data any more",
+        "The database refuses a change even if the function has a bug",
+        "The agent stops seeing the rows that aren’t its business"
+      ],
+      "explicacion": "A second barrier, which doesn’t depend on the program. Parameters keep a value from being read as SQL; they don’t keep somebody from adding a function that deletes tomorrow. The third promises too much: reading the table means reading all its rows, unless some other rule limits them. Classes 12 and 13."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An accordion factory has a rule: every accordion delivered has its invoice. You find one delivered without an invoice. Also, the role `taller` (workshop) can delete invoices without anybody having asked for it, and last night’s copy finished without errors. Write what you look at before repairing, two possible repairs, what you check afterwards and one thing you can’t state.",
+      "respuesta_modelo": "**Before:** I look outside those two tables for what happened: the invoice book, the signature of whoever picked it up. **Two repairs:** enter the missing invoice or set the accordion back to “not delivered”. Both leave the query empty; I choose the one that matches the paper. **After:** the query returns nothing, the rest of the rows are the same, `taller` can no longer delete invoices and still does its own work, and the copy, restored separately, has everything the original has. **I can’t state** that `taller` deleted the invoice: it could have, or it was never entered.",
+      "explicacion": "There are other good answers. See whether yours has these four things: evidence from outside for choosing, a test that the rest is the same, the copy compared starting from the original, and the permission told as a possibility and not as guilt. If you put “restore last night’s copy” as the first repair, think about what happens to what was entered today."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A log records each fare change on a heritage tram, with the earlier value and the new one. The last entry says “from 500 to 650”. The fares table says 700. What do you conclude?",
+      "opciones": [
+        "That there was a change the log doesn’t have",
+        "That the right fare is 650, the recorded one",
+        "That somebody entered 650 by mistake and meant 700"
+      ],
+      "explicacion": "That something is missing between that entry and today. It could be a change made with the log switched off, or a deleted entry. It doesn’t say which of the two numbers is the one the company decided on: you ask about that. That’s why it’s worth comparing the last recorded value with the current one. Class 15."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A spreadsheet of balloon flights repeats the balloon (`globo`) and its capacity (`capacidad`) on each row. Today balloon 3 shows capacity 4 on one row and 6 on another. Which change keeps it from contradicting itself again?",
+      "opciones": [
+        "`UNIQUE (globo)` on the flights table",
+        "`CHECK (capacidad IN (4, 6))` on the flights table",
+        "A balloons table, with the capacity only once"
+      ],
+      "explicacion": "Keeping the value in a single place: one row per balloon, and the flights name it. `UNIQUE (globo)` would let each balloon fly only once. The `CHECK` accepts both values, so it accepts the contradiction. Before splitting the spreadsheet you have to find out which of the two capacities is the true one. Classes 1 and 7."
+    },
+    "final-8": {
+      "enunciado": "This script runs in full, without stopping at the first error: `BEGIN`; an `UPDATE` that works; another `UPDATE` that a `CHECK` refuses; `COMMIT`. What ends up saved in SQLite and what in PostgreSQL?",
+      "opciones": [
+        "In both, nothing: they’re between `BEGIN` and `COMMIT`",
+        "In SQLite, the first change; in PostgreSQL, nothing",
+        "In both, the first change, because the second failed on its own"
+      ],
+      "explicacion": "In SQLite the error undoes that statement, the transaction goes on and `COMMIT` saves the first half. In PostgreSQL the transaction is left aborted, and that `COMMIT` ends in a `ROLLBACK`. `BEGIN` and `COMMIT` mark the start and the end; when there is an error, the program has to stop and undo. Class 9."
+    }
+  }
+}
