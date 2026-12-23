@@ -10,7 +10,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 
 ## Presentá tu trabajo (6 min)
 
-Dejá en limpio:
+Juntá, sin volver a copiarlo:
 
 - la tabla de los ocho hechos, con el dato que decide cada uno y quién queda expuesto;
 - las fechas del plazo fijo, con sus cuentas, y dónde difiere de tu tabla;

@@ -1,5 +1,5 @@
 ---
-original: 9646304ef583
+original: 8485382bac92
 ---
 # Your timeline, revised
 
@@ -13,7 +13,7 @@ Copy your answer to the opening question without changing it. Then answer:
 
 ## Present your work (6 min)
 
-Write out a clean copy of:
+Gather, without copying it out again:
 
 - the table of the eight events, with the fact that decides each one and who is left exposed;
 - the fixed-deadline dates, with their calculations, and where they differ from your table;

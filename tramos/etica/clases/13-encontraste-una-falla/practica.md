@@ -1,6 +1,6 @@
 # La falla de los comprobantes
 
-La práctica suma 150 minutos en seis partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 3.
+La práctica suma 160 minutos: 150 en seis partes y 10 para comparar con la solución. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 3.
 
 **Ayuda permitida: documentación** en la parte 1: los textos y un diccionario o un traductor. En las demás, **sin ayuda**: papel, tus notas y las lecturas. Todo es gratis y sin cuenta.
 
@@ -16,13 +16,14 @@ Leé solo estas partes:
 - **[Troubleshooting](https://certcc.github.io/CERT-Guide-to-CVD/howto/coordination/cvd_recipes/)** de CERT/CC, en inglés: las tarjetas «Vendor stops responding» y «Evidence of exploitation for an embargoed report».
 - **[Vulnerability Disclosure Policy](https://projectzero.google/vulnerability-disclosure-policy.html)** de Project Zero, en inglés: completa, es una página.
 
-| En las guías | Qué quiere decir |
+| En los textos | Qué quiere decir |
 |---|---|
 | *vendor* | El fabricante |
 | *patch* | El arreglo |
 | *embargo* | El acuerdo de no publicar hasta una fecha |
 | *in the wild* | Usada contra personas reales, fuera de una prueba |
 | *provisional* | Que puede cambiar |
+| *CVE*, *CNA*, *0day* | El número público de una falla, quien puede darlo y una falla que el fabricante todavía no conoce. No los necesitás para contestar |
 
 Contestá con tus palabras y anotá de dónde sale cada respuesta:
 

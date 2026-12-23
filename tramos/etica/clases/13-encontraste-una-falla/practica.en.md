@@ -1,9 +1,9 @@
 ---
-original: 2a30b9079450
+original: c9a32cbe9a26
 ---
 # The flaw in the receipts
 
-The practice adds up to 150 minutes in six parts. You can stop at the end of any of them: “To pick up again” says what to keep. If you do it in two sessions, the best break is after part 3.
+The practice adds up to 160 minutes: 150 in six parts and 10 for comparing with the solution. You can stop at the end of any of them: “To pick up again” says what to keep. If you do it in two sessions, the best break is after part 3.
 
 **Help allowed: documentation** in part 1: the texts and a dictionary or a translator. In the others, **no help**: paper, your notes and the readings. Everything is free and needs no account.
 
@@ -19,13 +19,14 @@ Read only these parts:
 - CERT/CC’s **[Troubleshooting](https://certcc.github.io/CERT-Guide-to-CVD/howto/coordination/cvd_recipes/)**: the cards “Vendor stops responding” and “Evidence of exploitation for an embargoed report”.
 - Project Zero’s **[Vulnerability Disclosure Policy](https://projectzero.google/vulnerability-disclosure-policy.html)**: all of it, it’s one page.
 
-| In the guides | What it means |
+| In the texts | What it means |
 |---|---|
 | *vendor* | Whoever makes the program |
 | *patch* | The fix |
 | *embargo* | The agreement not to publish until a date |
 | *in the wild* | Used against real people, outside a test |
 | *provisional* | That it may change |
+| *CVE*, *CNA*, *0day* | A flaw’s public number, who can assign it, and a flaw the vendor doesn’t know about yet. You don’t need them to answer |
 
 Answer in your own words and note where each answer comes from:
 
