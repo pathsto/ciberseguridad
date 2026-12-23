@@ -1,5 +1,5 @@
 ---
-original: f18bb73fa7b7
+original: 734093018bbd
 ---
 # Thirty packets, a few lines and two series
 
@@ -109,7 +109,7 @@ Without Linux or macOS: **output B**, after finishing part 2. If you chose anoth
 2. Look at it. Each line is a JSON object, a text format with pairs of name and value. This command puts each field on its own line:
 
    ```sh
-   python3 -m json.tool --json-lines datos/conn.log
+   python3 -m json.tool --json-lines < datos/conn.log
    ```
 
 3. Make a table with one row for each of Zeek’s lines and, next to it, which of your flows it joins. Compare `orig_pkts` and `orig_ip_bytes` with the outbound flow, and `resp_pkts` and `resp_ip_bytes` with the one coming back. Are they in the same order as yours?

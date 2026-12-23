@@ -1,0 +1,32 @@
+{
+  "original": "ce7ec12a2f85",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. You look for the first time at what each computer in an office sends. One sends a little data to the same internet address, every night, for at least two weeks now. What do you do?",
+      "opciones": [
+        "You write it down as normal: it always does the same",
+        "You find out which program it is and who needs it",
+        "You cut off its way out: nobody works at night"
+      ],
+      "explicacion": "That it repeats proves it’s usual, not that anyone wants it. If it was there before you started looking, it will look normal forever. The time isn’t enough to cut it off either: many useful tasks, such as backups or updates, run at night, and cutting without knowing may break one. You look for which program does it and which task calls for it. With that, it’s accepted in writing or removed."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On Monday a service moved, as planned. Since then, six hosts are outside for having a new destination, the new server. What do you do with the baseline?",
+      "opciones": [
+        "Recalculate it with days after the move",
+        "Recalculate it with days before and after",
+        "Leave it as it is and discard destination alerts"
+      ],
+      "explicacion": "The change is known and it’s going to last: the old baseline describes a network that no longer exists. With a mix of days, the range joins two situations and ends up wider than either of them. Discarding every destination alert would also hide one that has nothing to do with it. While you gather new days, you can compare each destination with the list of what each host needs."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Today a computer was installed in the storeroom. What do you compare what it sent on its first day with?",
+      "opciones": [
+        "With the median of the other computers",
+        "With nothing, until it has fourteen days",
+        "With what its registration says it needs"
+      ],
+      "explicacion": "With the registration: what it has to reach and what for. That lets you notice, this very day, a destination nobody asked for. The other computers do a different job, and their median says nothing about this one. Waiting fourteen days leaves it unwatched just when more things may be badly configured and, if something was already wrong, turns it into its baseline."
+    }
+  }
+}

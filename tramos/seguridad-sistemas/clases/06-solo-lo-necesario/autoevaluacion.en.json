@@ -1,0 +1,55 @@
+{
+  "original": "d9f2351685af",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At an observatory they disable the service `imagenes-viejas` with `disable --now`. They check that it isn't running and that it's disabled. The next morning, the log shows that it ran at 3 a.m. and finished. The machine wasn't restarted. What explains all of that together?",
+      "opciones": [
+        "A timer starts it at that time",
+        "`disable` had no effect, and that's why it came back",
+        "systemd re-enables every night what's disabled by hand"
+      ],
+      "explicacion": "A timer. `disable` takes the service out of the machine's startup, and doesn't stop another unit from asking for it. `systemctl list-timers` shows which ones there are and at what time: that's the one to disable. The second option contradicts what they checked, because `is-enabled` said `disabled`. The third doesn't happen. Checking that it isn't running right now isn't enough to know who can start it later."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A photo lab's service leaves a file in `/tmp` every afternoon, and another program picks it up. They add `PrivateTmp=yes`. The service still answers and shows no errors, but the other program no longer finds anything. Which change fixes the handover without the service seeing everyone's `/tmp` again?",
+      "opciones": [
+        "Removing `PrivateTmp=yes`, because the service uses `/tmp`",
+        "Adding `ReadWritePaths=/tmp`, so it can write",
+        "Handing it over in a folder just for that, which both can open"
+      ],
+      "explicacion": "A folder for the handover. The service writes fine, but in its own `/tmp`, which the other program can't see. Removing the directive fixes the handover and leaves everything as it was, which is what they wanted to avoid. The second option solves something that isn't failing: it can already write. This mistake doesn't show up in the service you changed, but in the one that depends on it. That's why the list of what it needs includes who picks up what it leaves."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a music school, someone adds `User=partituras` to the unit file and saves it. `systemctl cat` shows the new line. `ps` shows the process still running as root. What happened?",
+      "opciones": [
+        "`User=` doesn't work if the service was already installed as root",
+        "The line is written and the process is the earlier one",
+        "`ps` shows who started the service, not which account it runs as"
+      ],
+      "explicacion": "It's written and not loaded, like the nginx files in The baseline Linux server. `systemctl cat` reads the disk. What's missing is `sudo systemctl daemon-reload`, so systemd reads the unit file, and `sudo systemctl restart`, so there's a new process. The first option makes up a rule. The third is wrong about `ps`: its column is the process's account, and it's exactly the test that had to be looked at."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Two of a club's services run as the account `nobody`. One keeps the locker codes in a file with permissions `-rw-------`, owned by `nobody`. The other publishes the snack bar menu. Who can read the codes, apart from root?",
+      "opciones": [
+        "Only the first: the permissions let nobody through but the owner",
+        "Nobody: `nobody` is an account without permissions",
+        "Both services"
+      ],
+      "explicacion": "Both. The permission is only for the owner, and the owner is the account they share. The first option reads the permissions correctly and takes “the owner” to mean “the program that wrote it”. The second is misled by the name: `nobody` is an account like any other, and it has whatever it's given. With one account per service, the same permissions do separate them. It's what R35 asks for."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a volunteer fire station, an in-house service reads `/srv/cuartel/guardias`, writes a daily report in `/srv/cuartel/partes` and listens on port 8090. Today it runs as root. In `/srv/cuartel/medico` there are health records that, by mistake, any account can read. Write down what the service needs, which lines you'd put in `[Service]` and what each one is for, and which tests you'd use to show both sides. Which part of the problem does the unit file not solve?",
+      "respuesta_modelo": "It needs to read `guardias`, write in `partes` and port 8090. Lines: `User=cuartel`, an account created just for it; `CapabilityBoundingSet=` empty, because 8090 doesn't take any capability; `NoNewPrivileges=yes`; `ProtectSystem=strict` with `ReadWritePaths=/srv/cuartel/partes`, and that folder has to let the account `cuartel` write; `PrivateTmp=yes`; `InaccessiblePaths=/srv/cuartel/medico`, without a hyphen. One side: it answers on 8090 and the day's report appears. The other, with a probe in the same unit file: it doesn't write in `guardias` or in another folder, doesn't read `medico` and doesn't get to root with a setuid program. I also look at the account with `ps`. What the unit file doesn't solve: the records are still open to every other account on the machine, and those permissions have to be corrected. Nor does it stop the service from showing what it can read.",
+      "explicacion": "Three decisions change compared with `turnos`. The port is high, so copying `AmbientCapabilities=` gives a permission nobody needs. The folder it writes in isn't in `/var/lib`, so `StateDirectory=` is no use and `ReadWritePaths=` goes in, which lifts the read-only part and doesn't change who owns anything. And the health records are hidden by naming them: read-only leaves them in view. The most common oversight is the last question: hiding the folder from one service doesn't close it to the rest. Another list of lines is valid if each one has its reason and its test."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A unit file has `User=mapas`, `ProtectSystem=strict` and no other protection line. In `/srv/mapas/borradores`, which belongs to the account `mapas`, the probe answers “no: Read-only file system”. The service has to save there. Which is the smallest change that solves it?",
+      "opciones": [
+        "`sudo chmod 777 /srv/mapas/borradores`",
+        "`ReadWritePaths=/srv/mapas/borradores`",
+        "`ProtectSystem=no`"
+      ],
+      "explicacion": "Making an exception for that folder. The message says who stopped it: the read-only part, not the permissions. `chmod 777` opens the folder to every account and fixes nothing, because what stops it is something else. `ProtectSystem=no` solves it and also gives back writing everywhere else. Reading the whole message saves both mistakes: with `Permission denied` you'd have to look at the owner and the permissions."
+    }
+  }
+}

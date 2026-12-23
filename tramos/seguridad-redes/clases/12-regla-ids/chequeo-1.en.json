@@ -1,0 +1,28 @@
+{
+  "original": "01774d3b03b0",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In the rule `alert http 10.13.1.0/24 any -> 10.13.2.8 any (…)`, the first `any` and the second one say different things. What does the second one allow?",
+      "opciones": [
+        "For the request to come from any port at the front desk",
+        "For the server to serve HTTP on any port",
+        "For the request to go to any server on that network"
+      ],
+      "explicacion": "Each side of the arrow has an address and a port, in that order. The second `any` comes after `10.13.2.8`: it’s the destination port. The first option describes the other `any`. The third one mixes up the port and the address, which is fixed to a single server. Always read in pairs: address and port, arrow, address and port."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Someone wants to know whether a front desk computer replaces a booking with the `PUT` method. They write this part: `content:\"PUT\"; http.method;`. What do you tell them?",
+      "opciones": [
+        "That `http.method` goes before the `content` it applies to",
+        "That it’s fine: both options are there and order doesn’t matter",
+        "That `http.method` isn’t needed, because the rule already says `http`"
+      ],
+      "explicacion": "`http.method` chooses the place for the `content` options that come **after** it. Written like this, the text is searched without that place chosen, and the rule asks something else. The second one is the most common mistake, because in other languages the order of the options makes no difference. The third one mixes up the protocol and the part of the request: without `http.method`, “PUT” could be in the path or in the body."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An alert arrives with the text “Someone deletes a booking”, from `10.13.1.5` to `10.13.2.8`. The manager says: “Now we know who it was and what they deleted.” What is known and what’s missing?",
+      "respuesta_modelo": "It’s known that a request with the DELETE method went from the address 10.13.1.5 to turnos, in an established connection. It isn’t known who was using that computer, whether it was a person or a program, or whether the booking was deleted: the server may have refused. For the last one I’d look at the response or the server’s log.",
+      "explicacion": "The rule looks at the request, so the alert talks about the request. “They deleted it” needs the response or the state of the server, and “it was that person” needs to know who was at that computer. Any answer that separates those three things is fine: it was requested, it was done and who did it."
+    }
+  }
+}

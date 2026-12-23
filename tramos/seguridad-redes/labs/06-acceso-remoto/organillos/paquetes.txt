@@ -1,0 +1,12 @@
+# sale: el router lo quiere mandar por wg0 a esa dirección.
+# entra: llegó cifrado con la clave de ese peer y, al descifrarlo, trae ese origen.
+a sale  10.61.99.12
+b sale  10.61.40.5
+c sale  10.61.99.14
+d sale  2001:db8:61:99::11
+e sale  10.61.40.20
+f entra irma      10.61.99.11
+g entra irma      10.61.99.12
+h entra camioneta 10.61.40.9
+i entra bruno     192.168.1.30
+j entra camioneta 2001:db8:61:99::12

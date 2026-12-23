@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una planilla de flujos, `10.4.1.9` tiene 60 renglones hacia `10.4.2.3`, todos al puerto 5432, sin vuelta y con 60 puertos de origen distintos. ¿Cuántos destinos tiene ese equipo en la planilla?",
+      "tipo": "opcion",
+      "opciones": [
+        "60, uno por renglón",
+        "1, siempre el mismo",
+        "61, contando los puertos"
+      ],
+      "correcta": 1,
+      "explicacion": "Uno: `10.4.2.3`. Como en la clase de flujos, los 60 puertos que cambian son los de origen, que el sistema elige para cada conexión nueva. El equipo insiste con un solo servicio. Hoy vas a contar destinos por día, y contar renglones en lugar de direcciones daría un número enorme que no dice con quién habló."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un comercio está tres horas detrás de UTC. Un flujo empieza a las `2026-11-05T01:30:00Z`. ¿Qué día y qué hora eran en el comercio?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 4 de noviembre, 22:30",
+        "El 5 de noviembre, 04:30",
+        "El 5 de noviembre, 01:30"
+      ],
+      "correcta": 0,
+      "explicacion": "El 4 de noviembre a las 22:30: se restan tres horas y se cruza la medianoche. La segunda opción suma en lugar de restar. La tercera olvida que la `Z` indica UTC. Hoy los días se cortan a la medianoche UTC: lo que pasa a última hora de un comercio puede caer en el día siguiente, y conviene saberlo antes de comparar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El único sensor está en el router. En los flujos de dos semanas no hay ningún renglón entre `10.4.1.9` y `10.4.1.12`, que están en la misma subred. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esos dos equipos nunca se hablaron",
+        "Que una regla del router los separa",
+        "Que desde ahí no se puede saber"
+      ],
+      "correcta": 2,
+      "explicacion": "Desde ahí no se puede saber. Dos equipos de la misma subred se hablan sin pasar por el router, así que ese sensor no los ve. La primera opción toma la falta de un renglón por una prueba. La segunda le da al router una decisión que no le toca. Una línea de base hereda ese límite: describe lo habitual de lo que pasó por el sensor, nada más."
+    }
+  ]
+}

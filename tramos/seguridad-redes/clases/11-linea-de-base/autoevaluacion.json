@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una red de 100 equipos se comparan tres medidas por equipo con el rango de 14 días: 300 comparaciones. Suponé que los días son parecidos entre sí y que no hay empates. Hoy 41 comparaciones quedaron fuera. ¿Qué dice ese total?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es parecido al que habría sin ningún cambio",
+        "Es muy alto: algo afecta a toda la red",
+        "Es muy bajo: el rango está mal calculado"
+      ],
+      "correcta": 0,
+      "explicacion": "Con días parecidos, cada comparación queda fuera 2 de cada 15 veces: 300 × 2 / 15 = 40. El total, por sí solo, no señala un cambio. Eso no cierra los 41 casos: alguno puede ser importante, y se ordenan por lo que cambió y por el equipo que es. También es un aviso sobre el método: con tantas medidas, el rango de 14 días da demasiado trabajo y conviene elegir cuáles mirar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un museo de máquinas de escribir manda su inventario a la casa central cada 28 días. La ventana es de 14 días, así que cada envío aparece como desvío. ¿Qué arreglo evita la sorpresa y deja ver otros problemas de ese equipo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar de comparar a ese equipo, que ya se sabe qué hace",
+        "Anotar día, hora, destino y tamaño, y comparar con eso",
+        "Subir el máximo de ese equipo al tamaño del inventario"
+      ],
+      "correcta": 1,
+      "explicacion": "Con la tarea descrita, el envío previsto se reconoce, y uno a otra hora, a otro destino o de otro tamaño se sigue notando. Dejar de comparar tapa todo lo que haga ese equipo. Subir el máximo deja pasar, cualquier día y hacia cualquier lado, un envío tan grande como el inventario."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una pista de patinaje, ayer los nueve equipos quedaron por debajo de su mínimo diario de bytes, y en ninguno hay flujos después de las 15:00 UTC. Los flujos los arma un solo sensor. Se trabajó normalmente hasta la noche. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los nueve equipos, empezando por el que más bajó",
+        "Nada: mandar menos de lo habitual no trae riesgo",
+        "El sensor: si dejó de ver o de anotar desde las 15:00"
+      ],
+      "correcta": 2,
+      "explicacion": "Que nueve equipos bajen a la misma hora, sin que nadie lo note al trabajar, apunta a lo que tienen en común: quien los mira. Se comprueba con un registro que no dependa del sensor, como el de un servidor que haya atendido a alguno después de las 15:00. Revisar uno por uno puede llegar a lo mismo, más tarde. Y mandar menos sí importa: puede ser una copia que no se hizo o un sensor ciego."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa recalcula la línea todas las noches con los últimos 14 días, y avisa si un equipo manda más del doble de la mediana. Uno viene mandando un 5 % más cada día: en dos meses pasó de 10 a unos 187 MB. No hubo avisos. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque la mediana ignora los valores más altos",
+        "Porque crecer un 5 % por día es algo habitual",
+        "Porque la línea fue subiendo junto con el equipo"
+      ],
+      "correcta": 2,
+      "explicacion": "Cada día se comparó con una mediana que también había subido. Entre un día y el centro de los 14 anteriores hay poco más de una semana, y en ese tiempo el envío crece alrededor de un 44 %: nunca llega al doble. La mediana resiste un día raro, pero acá subieron todos. Una línea guardada de hace dos meses lo muestra enseguida. Que haya sido gradual no dice si está bien: hay que averiguar qué manda."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un acuario cuenta también los flujos por equipo. Hoy uno tiene el triple de flujos que su máximo, con los mismos bytes, paquetes y destinos de siempre. Ayer cambiaron el silencio que cierra un flujo: de 60 a 10 segundos. ¿Qué explicación hay que descartar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cambió la forma de contar, no el tráfico",
+        "Que el equipo repite sus conexiones sin parar",
+        "Que el sensor anota dos veces cada paquete"
+      ],
+      "correcta": 0,
+      "explicacion": "Un silencio más corto parte la misma comunicación en más renglones, y no cambia paquetes ni bytes. Es lo que se ve. Se comprueba al resumir un día de la historia con 10 segundos: también tendría que dar más flujos. Si el sensor anotara doble, subirían los paquetes y los bytes. Si se repitieran conexiones, también habría más paquetes. Una línea solo sirve si los días se midieron igual."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un vivero de cactus, un agente de IA compara los flujos de hoy con 14 días y escribe: «`riego` quedó fuera: mandó 900 MB, con un máximo de 60. Es un ataque; conviene desconectarlo. `caja` quedó dentro en todo: es segura. `invernadero-3`, instalado ayer, quedó dentro: mandó menos que la mediana de los demás. Sumé el día de hoy a la historia». El registro de tareas dice: «hoy, `riego` manda las fotos del mes al archivo, unos 850 MB». Decí qué corregirías de cada frase, qué falta comprobar y cómo escribirías el parte.",
+      "respuesta_modelo": "`riego`: el número se sostiene; «ataque», no. Hay una tarea que puede explicarlo. Falta comprobar en el registro del archivo que las fotos llegaron, a qué hora y con qué tamaño, y que no haya otro destino nuevo. `caja`: dentro quiere decir igual que antes, no segura; falta comparar sus destinos con los que necesita. `invernadero-3`: no tiene historia, y la mediana de otros equipos no sirve; se compara con su alta. El día de hoy no se suma mientras haya desvíos abiertos, y si se suma, el máximo de `riego` pasa a 900. Parte: «`riego` mandó 900 MB, con un máximo de 60. Había una tarea prevista de unos 850; falta confirmarla en el archivo. `caja` no cambió; falta revisar sus destinos. `invernadero-3` no tiene línea todavía: lo comparo con su alta. La línea no se modificó».",
+      "explicacion": "El caso junta cuatro errores: ponerle nombre de ataque a un desvío, tomar lo habitual por seguro, inventarle una línea a un equipo nuevo y estirar el rango con el día en duda. Los 900 MB contra unos 850 anotados pueden ser las cabeceras de los paquetes o algo más: por eso se compara con el registro del archivo y no se cierra con la tarea sola. Tu parte puede ser otro. Fijate que cada frase diga qué se midió y qué falta, y que nada pida cortar un equipo sin saber."
+    }
+  ]
+}

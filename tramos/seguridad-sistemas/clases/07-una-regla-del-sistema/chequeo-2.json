@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un perfil en complain para el programa que arma el catálogo de un invernadero. En el registro aparece `ALLOWED`, `operation=\"open\"`, `name=\"/home/ema/contactos.csv\"`. El catálogo sale completo. ¿Qué hacés con ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agrego la regla: si el programa lo abrió, lo necesita",
+        "Busco para qué lo abre y, si el catálogo no lo usa, no agrego la regla y pruebo en enforce que siga saliendo",
+        "Nada: `ALLOWED` quiere decir que el perfil ya lo permite"
+      ],
+      "correcta": 1,
+      "explicacion": "Hay que averiguar si la tarea lo usa. El registro dice qué hizo el programa, no qué necesita. La tercera opción confunde la palabra: en complain, `ALLOWED` marca justo lo que el perfil no permite y pasó igual. Y la prueba en enforce hace falta, porque un programa puede cortarse cuando algo le falla."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Corriste una vez un programa en complain. El registro muestra diez renglones, todos de lecturas. El programa además escribe un archivo que tu perfil no nombra. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir no necesita regla: si no, habría un renglón",
+        "El programa no llegó a escribir",
+        "Pudo faltar el aviso: agrego lo que corresponda y corro otra vuelta"
+      ],
+      "correcta": 2,
+      "explicacion": "Pudo faltar. El kernel escribe hasta diez avisos seguidos y descarta los demás, así que diez justos es una señal para desconfiar. Escribir siempre necesita su regla. Para saber si llegó a escribir se mira el archivo, no el registro. Con menos lecturas sin permitir, en la vuelta siguiente hay lugar para el aviso que faltaba."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un perfil en complain tiene la regla `deny /srv/club/cuotas/** r,`. El programa intenta leer un archivo de esa carpeta. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No lo lee, y no queda ningún renglón",
+        "Lo lee, y queda un renglón `ALLOWED`",
+        "No lo lee, y queda un renglón `DENIED`"
+      ],
+      "correcta": 0,
+      "explicacion": "No lo lee y no queda renglón. `deny` frena en los dos modos y, sin `audit` adelante, no avisa. La segunda opción es lo que pasa con lo que nadie nombró. Conviene recordarlo cuando algo falla en complain y el registro está vacío."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "7aab9f6c6db8",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A Linux machine has a list, written by whoever administers it and applied by the kernel, of the files the invoicing program may use. The program runs as root. One day it tries to read a file that is not on the list and that belongs to root. What happens?",
+      "opciones": [
+        "It reads it: root can read any file",
+        "It reads it: the file belongs to the same account that asks",
+        "It does not read it: the list holds for the program, whichever account it runs as"
+      ],
+      "explicacion": "It does not read it. There are two permissions: the owner’s, which is enough here, and the system’s, which is not there. Both are needed. The other options look only at the account, which is the only thing ordinary permissions look at. That same person, as root and with another program, can read it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A profile in enforce has a single rule about `/srv/faro`: `/srv/faro/turnos/*.csv r,`. The program runs as root. Which of these requests succeeds?",
+      "opciones": [
+        "Reading `/srv/faro/turnos/enero.csv`",
+        "Seeing which files are in `/srv/faro/turnos/`",
+        "Reading `/srv/faro/turnos/viejos/enero.csv`"
+      ],
+      "explicacion": "Only the first. To see the list of names you need a rule for the folder, with the slash at the end: `/srv/faro/turnos/ r,`. It is what gets forgotten most. The third does not match because `*` does not cross a slash; with `**` it would."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A program with a profile, which runs with the account `sala`, cannot read `/srv/sala/plano.txt`. The profile has `/srv/sala/plano.txt r,`. `ls -l` shows `-rw------- 1 dora dora`. What solves it?",
+      "opciones": [
+        "Changing the profile’s rule to `rw`",
+        "Dora, or whoever administers the machine, giving the `sala` account read permission",
+        "Switching the profile to complain"
+      ],
+      "explicacion": "The owner’s permission is missing. The profile already allows the read, but a profile does not give permissions: it only takes away. With `rw` it does not open either. In complain, AppArmor stops stopping, and here it was not the one stopping. The common mistake is to always look for the fault in the newest rule."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa compara el día de hoy con las dos semanas anteriores, en 40 equipos. Marca cinco como fuera de lo habitual. ¿Qué sabés con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hay cinco equipos con algo para averiguar",
+        "Que hay cinco equipos atacados o por serlo",
+        "Que las dos semanas estuvieron mal medidas"
+      ],
+      "correcta": 0,
+      "explicacion": "Hay cinco preguntas. Aun si nada hubiera cambiado, alguno quedaría fuera: con 14 días parecidos, a cada medida le pasa alrededor de 2 veces de cada 15. La segunda opción salta de «distinto» a «ataque». La tercera descarta los avisos sin mirarlos. Que algunos avisos sean esperables no dice cuáles: hay que mirar los cinco."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una computadora mandó el triple que su máximo y habló con dos direcciones nuevas. El registro de tareas muestra una subida prevista a una de las dos, del tamaño que sobraba. ¿Cómo queda el caso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Explicado: la tarea estaba prevista",
+        "Abierto: falta la otra dirección",
+        "No deseado: triplicar es demasiado"
+      ],
+      "correcta": 1,
+      "explicacion": "La subida explica los bytes y una dirección. La otra sigue sin explicación, por más que el tamaño ya cierre. La primera opción es la más cómoda: usa una explicación buena para una parte y la estira al resto. La tercera decide por la cantidad, que ya quedó explicada. Lo que falta es saber qué programa habló con la segunda dirección."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la boletería del teatro: manda 2 GB por noche al servidor de copias, a las 03:00 UTC, y anoche no hubo ningún flujo. ¿Qué explicación habitual hay que descartar y qué registro lo haría?",
+      "respuesta_modelo": "Que la computadora estuviera apagada o sin red a esa hora. Lo dice su propio registro de encendido y apagado: si estuvo prendida, esa explicación cae. También miraría el registro del servidor de copias. Si a las 03 recibió la copia igual, el que falló fue el sensor o el camino, y no la copia.",
+      "explicacion": "Hay varias respuestas buenas: apagada, sin red, la tarea cambiada de horario o el sensor caído. Lo que se pide es que el registro pueda contradecir la explicación. «Mirar otra vez los flujos» no sirve, porque ya dijeron todo lo que tenían. Y no lo dejes pasar por ser un «menos»: una copia que no se hizo se nota tarde, el día que hace falta."
+    }
+  ]
+}

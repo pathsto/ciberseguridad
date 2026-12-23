@@ -1,0 +1,9 @@
+[Unit]
+Description=Etiquetas de Vivero Quintral
+
+[Service]
+User=nobody
+ExecStart=/usr/bin/python3 /opt/vivero-quintral/etiquetas.py
+
+[Install]
+WantedBy=multi-user.target

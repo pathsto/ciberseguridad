@@ -1,0 +1,165 @@
+{
+  "id": "seguridad-redes/12",
+  "titulo": "Escribir y probar una regla de detección de intrusiones (IDS)",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "requiere": [
+    "redes/08",
+    "redes/12",
+    "redes/13"
+  ],
+  "saber_antes": [
+    "Reconocer la apertura de una conexión TCP (`SYN`, `SYN+ACK`, `ACK`), como en la clase 8 de Redes de datos.",
+    "Leer un pedido y una respuesta de HTTP, y saber qué queda a la vista con TLS, como en las clases 12 y 13 de Redes de datos.",
+    "Usar la terminal y editar un archivo de texto. No hace falta haber hecho otra clase de este tramo: lo que se necesita sobre sensores y flujos se explica acá."
+  ],
+  "entender": [
+    "Por qué una regla que avisa con todo lo que buscabas puede estar mal igual, y qué casos lo muestran.",
+    "Por qué el silencio de una regla puede querer decir que no pasó, que iba cifrado o que el sensor no vio la conexión entera."
+  ],
+  "construir": {
+    "que": "Una regla de Suricata para una pregunta concreta, con su tabla de pruebas, el arreglo de una regla ajena y una nota sobre qué cambia si bloquea.",
+    "comprobar": "Tu regla tiene que avisar en las capturas 2 y 5 y callar en la 1, la 3, la 4 y la 6. Después sacale una parte, por ejemplo `startswith`: si sigue acertando en las seis, falta una captura que pruebe esa parte."
+  },
+  "objetivos": [
+    "Convertir una pregunta en una regla con su acción, sus direcciones, su sentido, el estado de la conexión y el contenido buscado.",
+    "Diseñar una tabla de pruebas con lo que tiene que avisar y con casos parecidos que no, cambiando una cosa por vez.",
+    "Predecir en qué capturas avisa una regla y explicar cada diferencia por una de sus partes.",
+    "Distinguir una regla que no avisó porque no pasó nada de una que no podía ver el pedido.",
+    "Explicar qué cambia, y qué se arriesga, cuando una regla bloquea en vez de avisar."
+  ],
+  "minutos": 294,
+  "bibliografia": [
+    {
+      "ref": "suricata-regla",
+      "grupo": "base",
+      "para_que": "En inglés, §8.1. Las partes de una regla: acción, protocolo, direcciones, sentido y opciones. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "suricata-flow",
+      "grupo": "base",
+      "para_que": "En inglés, §8.10.2. Qué quieren decir `established`, `to_server` y `to_client`."
+    },
+    {
+      "ref": "suricata-http",
+      "grupo": "base",
+      "para_que": "En inglés, §8.12.3. Qué mira `http.uri` y en qué se diferencia de `http.uri.raw`."
+    },
+    {
+      "ref": "suricata-contenido",
+      "grupo": "base",
+      "para_que": "En inglés, §§8.7.1, 8.7.4 y 8.7.5. Cómo se escribe un `content` y qué hacen `startswith` y `endswith`."
+    },
+    {
+      "ref": "suricata-opciones",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-T`, `-S`, `-l`, `-r` y `--simulate-ips` que usa la práctica."
+    },
+    {
+      "ref": "suricata-eve",
+      "grupo": "base",
+      "para_que": "En inglés, §17.1.2.2.1. Qué quieren decir `allowed` y `blocked` en un aviso."
+    },
+    {
+      "ref": "suricata-config",
+      "grupo": "base",
+      "para_que": "En inglés, §12.1.13.3. Qué pasa con las conexiones que ya estaban abiertas cuando arranca Suricata."
+    },
+    {
+      "ref": "nist-ids",
+      "grupo": "base",
+      "para_que": "En inglés, §§2.2, 4.3.3.4 y 4.3.4. Falsos positivos y negativos, tráfico cifrado y el modo de simulación. Es de 2007: los conceptos sirven, los productos no."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Una página que nadie debería pedir (8 min)",
+      "texto": "Caso ficticio. En una fábrica de acordeones, el servidor de pedidos conserva una página vieja, `/interno/respaldo`, que muestra una copia de todos los encargos. Las copias se mudaron a otro servidor y nadie debería usar esa página. Un programa puede mirar una copia del tráfico y avisar cuando encuentra lo que le pidas. Alguien propone: «Que avise cada vez que aparezca el texto /interno/respaldo. Y ya que estamos, que corte la conexión». ¿Qué le dirías exactamente al programa que busque? ¿Con qué casos lo probarías antes de usarlo, y qué esperás que haga en cada uno? ¿Cortarías la conexión? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "De una pregunta a una regla",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué pregunta la regla (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Probar también lo que no tiene que avisar",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Con qué se prueba (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Avisar o bloquear, y lo que ninguna regla ve",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Dónde está el sensor (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Una regla, ocho capturas y tres candidatas",
+      "archivo": "practica.md",
+      "lab": "labs/12-regla-ids",
+      "verifica": "labs/12-regla-ids/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota de traspaso (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate qué vio Suricata, dónde estaba y si el pedido se podía leer."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu regla, con sus límites (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

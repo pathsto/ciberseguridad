@@ -1,0 +1,138 @@
+Aeroclub ficticio. Salidas de PostgreSQL 17.12 con la base de postgres.sql.
+Los comandos están resumidos, sin el usuario administrador. Las salidas son las que dio el servidor.
+Los intentos entran con el rol que dice cada uno, se deshacen al final y muestran su código SQLSTATE.
+
+=== A. Los permisos de hoy
+
+$ psql -X -d aeroclub -c '\dp'
+                                           Access privileges
+ Schema |       Name       |   Type   |     Access privileges      |   Column privileges    | Policies 
+--------+------------------+----------+----------------------------+------------------------+----------
+ public | cambios          | table    | jefatura=arwdDxtm/jefatura+|                        | 
+        |                  |          | torre=ar/jefatura          |                        | 
+ public | cambios_id_seq   | sequence |                            |                        | 
+ public | pilotos          | table    | jefatura=arwdDxtm/jefatura+|                        | 
+        |                  |          | torre=arw/jefatura         |                        | 
+ public | pilotos_publicos | view     | jefatura=arwdDxtm/jefatura+|                        | 
+        |                  |          | torre=r/jefatura          +|                        | 
+        |                  |          | pizarra=rw/jefatura       +|                        | 
+        |                  |          | asistente=r/jefatura       |                        | 
+ public | planeadores      | table    | jefatura=arwdDxtm/jefatura+| revision:             +| 
+        |                  |          | torre=arw/jefatura        +|   asistente=w/jefatura | 
+        |                  |          | pizarra=r/jefatura        +|                        | 
+        |                  |          | asistente=r/jefatura       |                        | 
+ public | reservas         | table    | jefatura=arwdDxtm/jefatura+| dia:                  +| 
+        |                  |          | torre=ar/jefatura         +|   asistente=a/jefatura+| 
+        |                  |          | pizarra=r/jefatura        +| planeador:            +| 
+        |                  |          | asistente=r/jefatura       |   asistente=a/jefatura+| 
+        |                  |          |                            | piloto:               +| 
+        |                  |          |                            |   asistente=a/jefatura+| 
+        |                  |          |                            | estado:               +| 
+        |                  |          |                            |   asistente=a/jefatura | 
+ public | reservas_id_seq  | sequence |                            |                        | 
+(7 rows)
+
+=== B. Cinco intentos
+
+$ rol torre: UPDATE reservas SET estado = 'confirmada' WHERE id = 2
+ERROR:  permission denied for table reservas
+código: 42501
+
+$ rol asistente: INSERT INTO reservas (dia, planeador, piloto) VALUES ('2027-10-18', 'PL-3', 99)
+ERROR:  insert or update on table "reservas" violates foreign key constraint "reservas_piloto_fkey"
+DETAIL:  Key (piloto)=(99) is not present in table "pilotos".
+código: 23503
+
+$ rol asistente: UPDATE pilotos SET nombre = 'Otra' WHERE numero = 3
+ERROR:  permission denied for table pilotos
+código: 42501
+
+$ rol pizarra: SELECT celular FROM pilotos
+ERROR:  permission denied for table pilotos
+código: 42501
+
+$ rol pizarra: SELECT nombre FROM piloto
+ERROR:  relation "piloto" does not exist
+LINE 1: SELECT nombre FROM piloto;
+                           ^
+código: 42P01
+
+=== C. La copia del jueves, restaurada en otra base del mismo servidor
+
+$ pg_dump -d aeroclub -t planeadores -t pilotos -t reservas > jueves.sql
+$ createdb -T template0 prueba
+$ psql -X -q -d prueba < jueves.sql; echo "código: $?"
+(recorte: antes del error salen dos resultados internos de la copia, set_config y setval)
+ERROR:  function public.anotar_revision() does not exist
+código: 0
+
+Las filas de cada tabla, comparadas con diff entre aeroclub y prueba:
+planeadores: iguales
+pilotos: iguales
+reservas: iguales
+
+$ psql -X -d aeroclub -c '\dt' -c '\dv'
+            List of relations
+ Schema |    Name     | Type  |  Owner   
+--------+-------------+-------+----------
+ public | cambios     | table | jefatura
+ public | pilotos     | table | jefatura
+ public | planeadores | table | jefatura
+ public | reservas    | table | jefatura
+(4 rows)
+
+              List of relations
+ Schema |       Name       | Type |  Owner   
+--------+------------------+------+----------
+ public | pilotos_publicos | view | jefatura
+(1 row)
+
+$ psql -X -d prueba -c '\dt' -c '\dv'
+            List of relations
+ Schema |    Name     | Type  |  Owner   
+--------+-------------+-------+----------
+ public | pilotos     | table | jefatura
+ public | planeadores | table | jefatura
+ public | reservas    | table | jefatura
+(3 rows)
+
+Did not find any relations.
+
+$ psql -X -d prueba -c '\d planeadores'
+            Table "public.planeadores"
+  Column   | Type | Collation | Nullable | Default 
+-----------+------+-----------+----------+---------
+ matricula | text |           | not null | 
+ tipo      | text |           | not null | 
+ revision  | date |           |          | 
+Indexes:
+    "planeadores_pkey" PRIMARY KEY, btree (matricula)
+Referenced by:
+    TABLE "reservas" CONSTRAINT "reservas_planeador_fkey" FOREIGN KEY (planeador) REFERENCES planeadores(matricula)
+
+$ psql -X -d prueba -c '\dp'
+                                          Access privileges
+ Schema |      Name       |   Type   |     Access privileges      |   Column privileges    | Policies 
+--------+-----------------+----------+----------------------------+------------------------+----------
+ public | pilotos         | table    | jefatura=arwdDxtm/jefatura+|                        | 
+        |                 |          | torre=arw/jefatura         |                        | 
+ public | planeadores     | table    | jefatura=arwdDxtm/jefatura+| revision:             +| 
+        |                 |          | torre=arw/jefatura        +|   asistente=w/jefatura | 
+        |                 |          | pizarra=r/jefatura        +|                        | 
+        |                 |          | asistente=r/jefatura       |                        | 
+ public | reservas        | table    | jefatura=arwdDxtm/jefatura+| dia:                  +| 
+        |                 |          | torre=ar/jefatura         +|   asistente=a/jefatura+| 
+        |                 |          | pizarra=r/jefatura        +| planeador:            +| 
+        |                 |          | asistente=r/jefatura       |   asistente=a/jefatura+| 
+        |                 |          |                            | piloto:               +| 
+        |                 |          |                            |   asistente=a/jefatura+| 
+        |                 |          |                            | estado:               +| 
+        |                 |          |                            |   asistente=a/jefatura | 
+ public | reservas_id_seq | sequence |                            |                        | 
+(4 rows)
+
+Un intento más, ahora en prueba:
+
+$ rol torre: UPDATE planeadores SET revision = '2028-05-05' WHERE matricula = 'PL-3'
+UPDATE 1
+código: 00000

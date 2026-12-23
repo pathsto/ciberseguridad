@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Tenés tiempo para un solo aviso; el otro queda para la tarde. En esta herramienta, 1 es la gravedad más alta.\n\n- **Gravedad 1.** Alguien de internet probó una falla de un programa que tu servidor no tiene, y recibió un error.\n- **Gravedad 3.** Desde hace diez minutos, un equipo borra fotos del único archivo de un museo, y sigue.\n\n¿Por cuál empezás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por el de gravedad 1: la herramienta lo puso primero por algo",
+        "Por el que llegó primero: así ninguno queda olvidado",
+        "Por el de gravedad 3: sigue pasando y no hay otra copia"
+      ],
+      "correcta": 2,
+      "explicacion": "Por el de gravedad 3. Cada minuto se pierden fotos que no están en otro lado. El de gravedad 1 ya terminó, y el programa atacado no existe en ese servidor. El error más probable es seguir el número: lo puso quien escribió la regla, sin saber qué guarda tu equipo. El orden de llegada tampoco mira qué se pierde."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un aviso dice que `copias` leyó 80 GB de `fotos` a las 02:10. El calendario dice: «copia semanal, domingos a las 02:00, `copias` lee `fotos`, unos 80 GB». Hoy es jueves. ¿Qué hacés con el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo cerrás: el equipo, la hora y el tamaño coinciden",
+        "No lo cerrás: el renglón del calendario no explica un jueves",
+        "Lo ponés primero: alguien usa la copia para sacar datos"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo cerrás con ese renglón. Coinciden tres datos y falla el día: el registro no lo explica entero. Puede ser una copia repetida a mano, un reloj mal puesto o algo peor, y eso se pregunta. La tercera opción salta a una de esas causas sin evidencia. Para cerrar, compará equipo, destino, hora, día y cantidad, uno por uno."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Todos los días, un aviso dice que `balanza` usa un programa viejo, sin arreglos de seguridad. El calendario dice: «cambiar el programa de `balanza` el 3 de diciembre». Faltan nueve días, y ningún registro muestra otra cosa rara. Con los criterios de la lectura, ¿dónde va?",
+      "tipo": "opcion",
+      "opciones": [
+        "Espera: el problema sigue y tiene fecha de arreglo",
+        "Cierra: el calendario ya explica por qué aparece",
+        "Ahora: lleva varios días sin que nadie lo resuelva"
+      ],
+      "correcta": 0,
+      "explicacion": "Espera. El calendario dice que el problema se conoce, no que esté resuelto: queda algo por hacer. Si se cierra, nadie nota si el 3 de diciembre no pasó nada. Tampoco va ahora, porque no hay señales de que esperar unas horas lo empeore. El error más probable es confundir «ya sé qué es» con «ya terminó»."
+    }
+  ]
+}
