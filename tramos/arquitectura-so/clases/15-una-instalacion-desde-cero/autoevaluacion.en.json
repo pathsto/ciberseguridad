@@ -1,0 +1,55 @@
+{
+  "original": "02938ba0de40",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On a school’s new machine, `boletines.sh` exits with 1 and this message: `./boletines.sh: line 14: pdftotext: command not found`. On the old one it’s been working for a year. Which correction leaves the setup ready for the next one?",
+      "opciones": [
+        "Installing on the new one the package that brings `pdftotext` and running `boletines.sh` again until it exits with 0",
+        "Adding that package to the script that installs, and running everything again from a freshly installed machine",
+        "Removing the stop on line 14, so the script goes on with the steps that don’t need `pdftotext`"
+      ],
+      "explicacion": "Adding it to the script that installs, and starting from scratch. `pdftotext` was on the old one because someone installed it and didn’t write it down: it’s a requirement nobody noted. The first option makes the right diagnosis and fixes only that machine. The third turns a failure you can see into one you can’t: the script would exit with 0 and the school reports would come out wrong. Notice too that the code is 1 and not 127: Bash’s number was lost in the script’s stop, and what names the cause is the message."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. After setting up a radio station’s server on another machine with the same script and the same arguments, you compare the two. Which of these differences would you investigate first?",
+      "opciones": [
+        "`/etc/hostname`: one says `radio` and the other, `radio-b`",
+        "`/etc/machine-id`: neither of the two lines looks like the other",
+        "`/etc/radio/emision.conf`, the file the script writes: it has a different hash"
+      ],
+      "explicacion": "The file the script writes. With the same arguments it should say the same on both; if it doesn’t, the contents depend on something else, or someone touched it. The other two differences are the ones you expect from two machines: each has its own name and its own identifier. If `machine-id` came out the same, that would indeed stand out: it would suggest a clone. It isn’t about how many differences there are, but about which ones shouldn’t be there."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A script writes `listen 192.168.0.20:7000;` in a service’s configuration, so that the club’s other computers can use it. 192.168.0.20 is the first machine’s address. On the second, which has another one, the service doesn’t start: it can’t use an address that isn’t its own. The first one is still on. Each machine is also on another network, the visitors’ one, and the club decided the service can’t be reached from there. What do you do?",
+      "opciones": [
+        "Have the script receive the address as a parameter, and run it on each machine with its own",
+        "Give the second the address 192.168.0.20, so the script works without touching a line of it",
+        "Change the address to `0.0.0.0` in the script, so it’s valid for any machine where it’s run"
+      ],
+      "explicacion": "The parameter. The address is data about the machine, and it was written as if it were always the same. The second option fits the machine to the script and puts two machines with the same address on the same network: requests may reach either of them. The third works everywhere and changes something else: it accepts connections on every address the machine has, not just on the chosen one. Here it would open the service to the visitors’ network, which the club decided to keep out. Without that decision it could be a valid option."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At the end of a new installation, the sheet asks for `find /srv/coro -name '*.pdf' 2>/dev/null | wc -l` to count the scores. On the first machine it gives 42. On the second, with your account, it gives 0. What can you state?",
+      "opciones": [
+        "That the copy failed: there are no scores on the second machine, and they have to be copied again",
+        "That your account counted none: they may be missing or out of its reach, and `2>/dev/null` hid that warning",
+        "That the count is right, because the command showed no errors: the wrong one is the first machine’s 42"
+      ],
+      "explicacion": "That you didn’t see them, which is less. As in classes 11 and 12, an empty result may mean “there aren’t any” or “I’m not allowed to see them.” If `/srv/coro` was left at 700, `find` can’t go in, it writes an error that the sheet sends to `/dev/null`, and the count gives 0. Copying them again without looking may change nothing. The third confuses “it showed no errors” with “there weren’t any”: the command asks for them not to be seen. You repeat it with an account that can go in, or without covering up the errors, and you also compare which permissions the folder was left with."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A museum sets up its photo server with `montar.sh`, which has two lines: `./datos.sh; ./sitio.sh 7000 && ./servicio.sh 7000` and then `echo \"montado\"` (“set up”). `datos.sh` copies the photos from `/media/usb/fotos` to `/srv/museo` and exits with 1 if it doesn’t find the source, without changing anything. `sitio.sh` writes the configuration and doesn’t look at the photos. `servicio.sh` starts the server, requests `/` and exits with 0 if something answers, whatever it is. On the first machine the USB drive is always plugged in. On the second, freshly installed, there’s no USB drive, and no other step fails. Predict which messages appear, what code `montar.sh` exits with and what someone who opens a photo sees. Say at which step the cause is and at which step it would show. Then answer what changes if the second machine isn’t new but a clone of the first without the USB drive. Write how you’d correct it and what evidence would make you change your mind.",
+      "respuesta_modelo": "The error from `datos.sh` appears, which doesn’t find the source, then whatever the other two say and at the end “montado.” `montar.sh` exits with 0: the `;` lets it go on after the failure and the last command is an `echo`. `sitio.sh` and `servicio.sh` exit with 0, because neither looks at the photos. Someone who opens a photo gets a 404 or something like it: `/srv/museo` is empty or doesn’t exist. The cause is in the first step; it doesn’t show in any code, only in a message that was left further up and when a photo is opened. On the clone, `datos.sh` fails just the same, the code and the messages are the same, but the photos can be seen: they were already on the copied disk, just as they were on the day of the clone. It looks as if it worked, and what you see wasn’t put there by this run. I’d correct it by chaining the three with `&&` and stopping if any fails, passing the source as a parameter so as not to depend on `/media/usb`, and comparing at the end a photo requested from the server with the original. Then I’d run it all on a freshly installed machine. I’d change my mind if I saw the photos on a new installation without having copied them: it would mean they arrive by some other route I don’t know about.",
+      "explicacion": "The criterion is to follow each code back to whoever set it and ask what it checked. The most common mistake is to say that `montar.sh` exits with 1 because its first step failed: a script’s code is its last command’s, unless it uses `exit`. The second is to read the line’s `&&` as if it covered `datos.sh` too; it joins only the other two. The comparison with the clone shows why it’s no use for testing: with the same messages and the same code, one machine was left without photos and the other shows them. Stopping with `|| exit 1` on each line instead of `&&` is also correct. The exact number of the error that whoever requests the photo gets doesn’t matter, only that they don’t see it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. You followed your sheet on a freshly installed machine and everything exited with 0, without touching anything by hand. The contents are the right ones. You reboot it and the service doesn’t answer: `is-active` says `inactive` and `is-enabled`, `disabled`. On the first machine it comes back by itself after each power cut. What’s most likely?",
+      "opciones": [
+        "That the scripts enabled it properly and that on the second one the reboot erased that change",
+        "That the configuration was written and not loaded: on rebooting, the previous one applied again",
+        "That on the first one someone enabled it by hand, a step the scripts and the sheet don’t have"
+      ],
+      "explicacion": "That the step is missing. `disabled` says that nobody asked for it to start with the machine, and the first one does: someone did it there and didn’t note it down. The first option clashes with how enabling works: it’s a change saved on disk, and rebooting doesn’t undo it. The second confuses two things from class 13: on starting, a service reads what’s written, and here the problem is that it didn’t even start. No run would have shown it without a reboot: that’s why that test goes in the sheet. You add the step to the script and start from scratch."
+    }
+  }
+}

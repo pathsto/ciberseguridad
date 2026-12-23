@@ -1,0 +1,175 @@
+{
+  "id": "arquitectura-so/15",
+  "titulo": "Una instalación desde cero: qué dependía de la primera máquina",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Usar los tres scripts de la clase 14 de este tramo y su hoja `ORDEN.md`: qué comprueba cada uno, qué cambia y qué mensajes da.",
+    "Predecir si la cuenta de un servicio puede llegar a un archivo según los permisos de cada carpeta del camino, como en la clase 9.",
+    "Sacar una foto del estado de un servidor, compararla con otra y distinguir lo escrito de lo cargado, como en la clase 13."
+  ],
+  "entender": [
+    "Por qué un montaje que se puede repetir en una máquina puede fallar en otra, y qué segunda máquina sirve para averiguarlo.",
+    "Por qué un código de salida dice si algo falló y no alcanza para saber dónde, ni para saber si el resultado es el que se quería."
+  ],
+  "construir": {
+    "que": "Un script de Bash, `0-requisitos.sh`, que revisa lo que los tres de la clase 14 necesitan y ninguno crea, y una versión de `ORDEN.md` que alcanza para montar el servidor en una máquina que no tiene nada de la primera. Se prueban en una carpeta que imita una máquina recién instalada, sin máquina virtual; con una segunda máquina virtual, también de verdad.",
+    "comprobar": "Borrá la carpeta, volvé a crearla como una máquina recién instalada y seguí solo la hoja. Vale si todos los scripts salen con 0, si el pedido muestra la lista de Marta y si no hiciste nada que no estuviera escrito. Después agregá otro sitio en el mismo puerto: el 3 va a salir con 0 igual, y `0-requisitos.sh` tiene que encontrarlo."
+  },
+  "objetivos": [
+    "Decidir qué segunda máquina muestra si un montaje depende de la primera, y explicar qué prueba y qué no cada opción.",
+    "Usar el código de salida, el mensaje y quién los escribió para encontrar en qué paso falló una instalación y cuál es la causa.",
+    "Corregir en un script o en la hoja lo que dependía de la primera máquina, y comprobarlo empezando de cero.",
+    "Clasificar las diferencias entre dos máquinas en propias de cada una, sobrantes de la primera o problemas del montaje."
+  ],
+  "requiere": [
+    "arquitectura-so/14"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "bash",
+      "grupo": "base",
+      "para_que": "En inglés. En «Shell Scripting», el párrafo sobre el código de salida y los seis ejemplos con `true` y `false`. Es la lectura del tramo 1 de la práctica."
+    },
+    {
+      "ref": "wikibooks-bash",
+      "grupo": "base",
+      "para_que": "En inglés. «Exit Status», del que se adapta la explicación del código de salida, de `&&` y de `||` en la lectura 2."
+    },
+    {
+      "ref": "bash-manual",
+      "grupo": "base",
+      "para_que": "En inglés. «EXIT STATUS»: cuándo pone Bash un 126 y un 127."
+    },
+    {
+      "ref": "paginas-man-segunda-maquina",
+      "grupo": "base",
+      "para_que": "En inglés. Qué código devuelve sudo(8) cuando no puede correr un comando, y qué guardan hostname(5) y machine-id(5), dos archivos que cambian de una máquina a otra."
+    },
+    {
+      "ref": "paginas-man-servidor",
+      "grupo": "base",
+      "para_que": "En inglés. De esa lista, apt-get(8), por el código 100 y `--error-on=any`, para que `update` falle también con un problema pasajero de red; y find(1), por `-prune` y `-perm`, que usa `0-requisitos.sh`."
+    },
+    {
+      "ref": "apt-codigo",
+      "grupo": "base",
+      "para_que": "En inglés. De dónde salen los dos mensajes del listado sin red de la lectura 2."
+    },
+    {
+      "ref": "nginx-pedidos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué sitio contesta cuando varios comparten el puerto. Es el caso de `agenda`, en la lectura 3."
+    },
+    {
+      "ref": "nginx-debian",
+      "grupo": "base",
+      "para_que": "En inglés. El paquete del que sale el aviso del tramo 4: con el puerto 80 ocupado, se instala, no arranca nginx y termina bien."
+    },
+    {
+      "ref": "debian-instalacion",
+      "grupo": "base",
+      "para_que": "En español y en inglés. §3.4, cuánta memoria y disco pide la segunda máquina; §6.3, qué instala «servidor web» y cuándo tu cuenta puede usar `sudo`."
+    },
+    {
+      "ref": "virtualbox-manual",
+      "grupo": "base",
+      "para_que": "En inglés. «Cloning a Virtual Machine» y «Snapshots»: qué copia un clon y qué se pierde al volver a una snapshot."
+    },
+    {
+      "ref": "shellcheck",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Un programa libre que lee un script y avisa de errores comunes. Pasale `0-requisitos.sh` y `publicar.sh`, y fijate cuáles de los problemas de hoy no puede ver: los que dependen de la máquina."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«En la mía anda» (10 min)",
+      "texto": "Caso ficticio. El sobrino de Marta tiene tres scripts que dejan andando el servidor de precios de la ferretería. Los corrió muchas veces en su máquina virtual y siempre salen bien. Marta quiere otro servidor igual en la computadora del depósito. «Copio los scripts, los corro y listo», dice el sobrino. ¿Qué podría faltar en la máquina nueva que en la suya ya estaba, sin que nadie lo haya anotado? Si uno de los scripts falla, ¿cómo averiguarías en qué paso, y qué harías después de arreglarlo? Si ninguno falla, ¿cómo sabrías que quedó bien? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Otra máquina es otra pregunta (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué traía la primera (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "El código dice que falló; el mensaje, dónde (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "De quién es ese número (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Corregir el paso, no la máquina (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Cuándo se puede decir que alcanza (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El mismo montaje, en otra máquina (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué miró la prueba que cuenta: un comando, un archivo, una sola máquina. Después fijate si la conclusión habla de eso o de algo más grande.",
+      "titulo": "El informe de la segunda máquina (15 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

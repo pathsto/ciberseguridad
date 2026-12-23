@@ -1,5 +1,5 @@
 {
-  "original": "76782c174c24",
+  "original": "434464c48bcc",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -300,6 +300,18 @@
     "nginx-control": {
       "titulo": "Controlling nginx",
       "por_que": "In “Changing Configuration,” what the main process does when it’s asked to reload: it checks the syntax, tries to apply the new configuration and, if it can’t, rolls back and carries on with the previous one. The documentation’s repository (https://github.com/nginx/nginx.org) has a two-clause BSD license; here we only link to it."
+    },
+    "paginas-man-segunda-maquina": {
+      "titulo": "Debian 13 man pages: sudo(8), hostname(5) and machine-id(5)",
+      "por_que": "In sudo(8)’s “EXIT VALUE,” that it returns the code of the program it ran, and a 1 if it couldn’t execute it or the password was wrong. In hostname(5) and machine-id(5), each machine’s name and identifier: two files that have to come out different when two installations are compared. The licenses are those of each project: they’re only linked."
+    },
+    "apt-codigo": {
+      "titulo": "APT 3.0.4 source code (Debian 13): update.cc and private-install.cc",
+      "por_que": "It shows that a passing network problem in `apt-get update` leaves a warning and not an error, except with `--error-on=any`, and where `apt-get install`’s error comes from when it can’t download the packages (https://sources.debian.org/src/apt/3.0.4/apt-private/private-install.cc/). It’s only linked."
+    },
+    "nginx-pedidos": {
+      "titulo": "How nginx processes a request",
+      "por_que": "Which site answers when several listen on the same port: if none matches the requested name, the first one. The “conflicting server name” warning, with which `nginx -t` still finishes well, is in its source code (https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http.c). It’s only linked."
     },
     "paginas-man-scripts": {
       "titulo": "Man pages: execve(2), access(2), path_resolution(7), find(1), adduser.conf(5) and mount(8)",

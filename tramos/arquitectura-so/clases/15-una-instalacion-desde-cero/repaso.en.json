@@ -1,0 +1,32 @@
+{
+  "original": "d0e30f0aa6d8",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `inscriptos.sh` puts together a club’s list: it adds each name with `>> lista.txt`. Someone runs it twice, both runs exit with 0 and no error appears. What would you do to know whether it can be run as many times as needed?",
+      "opciones": [
+        "Look at the second run’s code: if it’s 0 too, the script found everything done and didn’t repeat it",
+        "Compare how `lista.txt` was left after each run: the codes don’t say whether the names were repeated",
+        "Run it a third time: a script that adds too much ends up failing when it finds a repeated name"
+      ],
+      "explicacion": "Compare the file. As in class 14, idempotent is about how the machine is left, and the code, about whether the commands failed. Adding a repeated name isn’t a failure: `>>` adds and exits with 0, the second time and the third. The first option makes the 0 say something it doesn’t say. Today that same 0 will mislead in another way: on a different machine."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A radio station’s script creates `/srv/radio/audios` with `sudo mkdir` and nginx publishes it. On one computer it works. On another, with the same script, the folder ends up as `drwx------ root root` and the requests give 403. What’s the smallest fix that works on both?",
+      "opciones": [
+        "Run nginx with the root account on the second one, so it can pass through any folder the script creates",
+        "Create the folder again on the second one with the same account that created it on the first computer",
+        "Set the folder’s permissions in the script, with `chmod 755`, after creating it"
+      ],
+      "explicacion": "Set them in the script. As in class 9, `www-data` falls into the class of the other accounts, and with `drwx------` it can’t pass. The permissions a folder is born with depend on the settings of whoever creates it: that’s why they change from one machine to another. Running nginx as root fixes the 403 and gives a server permission to read everything. The second option leaves the result tied to the machine: it may come out the same again. Something nobody decided is something that can change."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a school’s server, `systemctl is-active nginx` says `active` and the page can be seen. You want to know whether it will keep working after a power cut. What do you still need to know?",
+      "opciones": [
+        "Whether it’s enabled: its working now doesn’t say whether it will start by itself, and the full test is to reboot",
+        "Nothing: if it’s active it’s because systemd started it, and systemd will start it again when it’s turned on",
+        "Whether `nginx -t` passes: a file that can be understood is what makes the service start with the machine"
+      ],
+      "explicacion": "Whether it’s enabled. As in class 13, `active` is about now and `enabled`, about the next boot: a service someone started by hand is active and doesn’t come back. The second option confuses who started it with when. The third looks at something necessary but not sufficient: with the file right and the service disabled, it doesn’t start. On a new machine it’s worth doing the full test, because nobody knows yet what got done there."
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "original": "4f0c4d4c49b1",
+  "titulo": "An installation from scratch: what depended on the first machine",
+  "objetivos": [
+    "Decide which second machine shows whether a setup depends on the first, and explain what each option proves and what it doesn’t.",
+    "Use the exit code, the message and who wrote them to find at which step an installation failed and what the cause is.",
+    "Correct in a script or in the sheet what depended on the first machine, and check it by starting from scratch.",
+    "Classify the differences between two machines as belonging to each one, extras from the first or problems with the setup."
+  ],
+  "saber_antes": [
+    "Use the three scripts from class 14 of this stage and their sheet, `ORDEN.md`: what each one checks, what it changes and which messages it gives.",
+    "Predict whether a service’s account can get to a file from the permissions of each folder along the path, as in class 9.",
+    "Take a picture of a server’s state, compare it with another one and tell what’s written from what’s loaded, as in class 13."
+  ],
+  "entender": [
+    "Why a setup that can be repeated on one machine may fail on another, and which second machine is any use for finding out.",
+    "Why an exit code says whether something failed and isn’t enough to know where, or to know whether the result is the one you wanted."
+  ],
+  "construir": {
+    "que": "A Bash script, `0-requisitos.sh`, that goes over what class 14’s three need and none of them creates, and a version of `ORDEN.md` that’s enough to set up the server on a machine that has nothing from the first. They’re tested in a folder that imitates a freshly installed machine, without a virtual machine; with a second virtual machine, for real too.",
+    "comprobar": "Delete the folder, create it again as a freshly installed machine and follow only the sheet. It counts if all the scripts exit with 0, if the request shows Marta’s list and if you did nothing that wasn’t written. Then add another site on the same port: 3 will exit with 0 all the same, and `0-requisitos.sh` has to find it."
+  },
+  "bibliografia": {
+    "bash": {
+      "para_que": "In English. In “Shell Scripting,” the paragraph about the exit code and the six examples with `true` and `false`. It’s the reading for part 1 of the practice."
+    },
+    "wikibooks-bash": {
+      "para_que": "In English. “Exit Status,” from which reading 2’s explanation of the exit code, `&&` and `||` is adapted."
+    },
+    "bash-manual": {
+      "para_que": "In English. “EXIT STATUS”: when Bash sets a 126 and a 127."
+    },
+    "paginas-man-segunda-maquina": {
+      "para_que": "In English. Which code sudo(8) returns when it can’t run a command, and what hostname(5) and machine-id(5) hold, two files that change from one machine to another."
+    },
+    "paginas-man-servidor": {
+      "para_que": "In English. From that list, apt-get(8), for the code 100 and `--error-on=any`, which makes `update` fail on a passing network problem too; and find(1), for `-prune` and `-perm`, which `0-requisitos.sh` uses."
+    },
+    "apt-codigo": {
+      "para_que": "In English. Where the two messages in reading 2’s listing without a network come from."
+    },
+    "nginx-pedidos": {
+      "para_que": "In English. Which site answers when several share the port. It’s the `agenda` case, in reading 3."
+    },
+    "nginx-debian": {
+      "para_que": "In English. The package that part 4’s warning comes from: with port 80 taken, it gets installed, doesn’t start nginx and finishes well."
+    },
+    "debian-instalacion": {
+      "para_que": "In Spanish and in English. §3.4, how much memory and disk the second machine needs; §6.3, what “web server” installs and when your account can use `sudo`."
+    },
+    "virtualbox-manual": {
+      "para_que": "In English. “Cloning a Virtual Machine” and “Snapshots”: what a clone copies and what’s lost when you go back to a snapshot."
+    },
+    "shellcheck": {
+      "para_que": "In English. A free program that reads a script and warns about common mistakes. Run `0-requisitos.sh` and `publicar.sh` through it, and look at which of today’s problems it can’t see: the ones that depend on the machine."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It works on mine” (10 min)",
+      "texto": "Fictional case. Marta’s nephew has three scripts that get the hardware store’s price server working. He’s run them many times on his virtual machine and they always go well. Marta wants another server like it on the warehouse computer. “I copy the scripts, run them and that’s it,” says the nephew. What could be missing on the new machine that was already there on his, without anyone having written it down? If one of the scripts fails, how would you find out at which step, and what would you do after fixing it? If none fails, how would you know it was set up properly? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (5 min)"
+    },
+    "lectura": {
+      "titulo": "Another machine is another question (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What the first one came with (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The code says it failed; the message, where (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Whose number that is (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Correct the step, not the machine (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "When you can say it’s enough (5 min)"
+    },
+    "practica": {
+      "titulo": "The same setup, on another machine (180 min)"
+    },
+    "error": {
+      "titulo": "The second machine’s report (15 min)",
+      "pista": "For each statement, ask yourself what the proof it tells of looked at: a command, a file, a single machine. Then look at whether the conclusion is about that or about something bigger."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
