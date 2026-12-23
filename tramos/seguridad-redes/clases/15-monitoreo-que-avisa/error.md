@@ -1,4 +1,4 @@
-# La nota de cierre de la hojalata
+# La nota de cierre del taller de hojalata
 
 Caso ficticio. Alguien aplicó los arreglos de la parte 4: sacó la regla de más, sumó un sensor en `agente0` y corrigió la lista de avisos. Al otro día corrió la ronda 8, con cinco pedidos: la prueba de cada zona, `asistente` a `cobros` y `cuentas` a `cobros`. También se cambió un precio y se borró un plano. Esto quedó:
 
