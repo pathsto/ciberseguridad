@@ -1,5 +1,5 @@
 {
-  "original": "60fd8a3f258b",
+  "original": "d830354551bf",
   "preguntas": {
     "vf-cla-01": {
       "enunciado": "A table of canoes has the key `numero`. The fact that the database accepted a row with number 14 shows that the canoe exists.",
@@ -506,7 +506,7 @@
       "explicacion": "False. `GRANT` adds and does not remove. To take away the one for changing you need `REVOKE UPDATE`. Class 13."
     },
     "vf-reg-01": {
-      "enunciado": "One entry says a price went from 30 to 45, and the next one, from 38 to 50. That tells you that a change is missing or that someone touched the log.",
+      "enunciado": "One entry says a price went from 30 to 45, and the next one for that same price, from 38 to 50. That tells you that a change is missing or that someone touched the log.",
       "opciones": [
         "True",
         "False",
@@ -542,7 +542,7 @@
       "explicacion": "True. A permission says what was possible. A change log may tell what happened, if there is one. Class 16."
     },
     "vf-reg-05": {
-      "enunciado": "Three people use the role `ventas`. If the log stores only the role, there is no way to know which of the three made a change.",
+      "enunciado": "Three people use the role `ventas`. If the log stores only the role, that log cannot tell which of the three made a change.",
       "opciones": [
         "True",
         "False",

@@ -1,5 +1,5 @@
 ---
-original: d5f85a32071f
+original: 51d93301675c
 ---
 
 # Cases to validate yourself in Data and databases
@@ -55,7 +55,7 @@ id | productor | tanda | cajones | estado         id | turno | monto | cuando
 **Confirming a turn is three changes that go together:** setting it to `confirmado`, taking its crates off `libres` and recording the first payment. The front desk program does this, and nothing else:
 
 ```sql
-UPDATE turnos SET estado = 'confirmado' WHERE id = 67;
+UPDATE turnos SET estado = 'confirmado', cajones = 6 WHERE id = 67;
 UPDATE tandas SET libres = libres - 6 WHERE id = 22;
 INSERT INTO pagos (turno, monto) VALUES (67, 600);
 ```
@@ -131,7 +131,7 @@ Were you right? Explain the match or the difference, and what these facts do not
   It gives 7 rows: `LEFT JOIN` keeps every turn, the `id` of `productores` is not repeated, and `GROUP BY` gathers the payments of each turn again. 63, 66 and 67 are left with `NULL` in `pagado` (paid). Summing the payments separately, or making two queries, also counts. Classes 3, 4 and 5.
 - **Add a rule.** Fabián's lets Abel into batch 21 twice, if the crates are different: adding columns makes it more tolerant. The right one: `UNIQUE (productor, tanda)`. It accepts (4, 21, 3), because Darío has no turn in that batch. It rejects (1, 21, 3). It can be added now, because no pair is repeated. It still lets through several turns with no producer in the same batch, because two `NULL`s do not count as equal: here that is needed, and someone has to check those turns once it is known whose they are. Classes 1 and 8.
 - **All or nothing.** Only the first change was made. The turn says `confirmado`; batch 22 has 28 left, which is 40 − 12, without the 6 taken off; and there is no payment for 67. It is what a cut after the first `UPDATE` would leave. That it was a cut is a deduction: someone may have changed the status by hand. The corrected program starts with `BEGIN`, ends with `COMMIT` only if all three went well and otherwise with `ROLLBACK`; it also checks that each `UPDATE` changed one row. Cut off after the second change, what was there before is left: `pedido`, 28 left and no payment. To show it you look at **all three** places from another connection. To repair it you need to know whether Corina paid: completing it or going back to `pedido` both leave the tables in agreement, and only one tells what happened. Classes 9 and 16.
-- **Reconstruct.** On Wednesday at 19:00 it had 8, the new value in 91. On Thursday morning, 8 or 5: the log does not say. 91 left it at 8 and 95 found it at 5. That proves that at least one change is missing, or that someone touched the log. It does not prove who or when, within that stretch. That leaves `duenia` and whoever administers the server: the others cannot turn the trigger off or write in `cambios`. The missing `id` numbers prove nothing: they may belong to other turns or to a `ROLLBACK`. Thursday's backup narrows the doubt. The new fact says 5: the unrecorded change happened between Wednesday at 18:30 and Thursday at 13:00. Corina may have been right that morning. Class 15.
+- **Reconstruct.** On Wednesday at 19:00 it had 8, the new value in 91. On Thursday morning the log does not say: 8, 5 or another number, if more than one change is missing. 91 left it at 8 and 95 found it at 5. That proves that at least one change is missing, or that someone touched the log. It does not prove who or when, within that stretch. That leaves `duenia` and whoever administers the server: the others cannot turn the trigger off or write in `cambios`. The missing `id` numbers prove nothing: they may belong to other turns or to a `ROLLBACK`. Thursday's backup narrows the doubt. The new fact says 5: whatever was not recorded happened between Wednesday at 18:30 and Thursday at 13:00. Corina may have been right that morning. Class 15.
 - **Grant and revoke.** It can no longer change turns that are already there. It still reads, and it still adds turns with any value: it can enter one that is **already confirmed**. What was intended:
 
   ```sql
@@ -206,7 +206,7 @@ At the laundry they say:
 - Juana: “Let's take `SELECT` on `clientes` away from `etiquetas`, and `SELECT` on `lavados` away from `web`: `web` only writes there”.
 
 1. **Query.** The list of washes that shows metres and name joins `lavados`, `alfombras` and `clientes`. How many rows does it give and why? What happens with Hugo's idea, if the columns are only `nombre` and `metros`? Then write a new query: per **customer**, how many finished washes they have, including whoever has none. How many rows must it give?
-2. **Add a rule.** The laundry's rule: a `terminado` wash has its end time, later than the start time, and one that is `en curso` has none. `estado` admits only those two values and, like `inicio`, cannot be missing. What does Iris's idea let through? Write the rule, a row it accepts and another it rejects. Can it be added today?
+2. **Add a rule.** The laundry's rule: a `terminado` wash has its end time, later than the start time, and one that is `en curso` has none. `estado` admits only those two values. `estado` and `inicio` already have `NOT NULL`. What does Iris's idea let through? Write the rule, a row it accepts and another it rejects. Can it be added today?
 3. **All or nothing.** How much water did `M1` have after the script, if it had 210 before? Which part of the output says so? And if the file had had no `BEGIN` or `COMMIT`? What would you look at to show it was not left halfway?
 4. **Reconstruct.** What did 34 say on Monday at 12:00 and at 20:00? What do you answer about number 13? Can you know who put 3, and how big the rug is?
 5. **Grant and revoke.** Say what stops working and what does not with each of Juana's two changes. Which would you make? Write one attempt that must fail and one that must work, with the role and the code you expect.
