@@ -57,6 +57,7 @@ def probar_codigos():
     probar("el mismo código, 4 segundos después", llega(una, paso, 9), False)
     probar("el mismo código, cuando ya es el del paso anterior", llega(una, paso, 34), False)
     probar("el código del paso siguiente, cuando llega su momento", llega(una, paso + 1, 40), True)
+    probar("el primer código otra vez, después de aceptar el siguiente", llega(una, paso, 45), False)
     otra = cuenta_nueva(paso)
     probar("el código del paso anterior, sin usar", llega(otra, paso - 1, 2), True)
     probar("ese mismo código, 10 segundos después", llega(otra, paso - 1, 12), False)

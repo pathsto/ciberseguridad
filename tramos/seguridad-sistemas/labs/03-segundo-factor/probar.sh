@@ -69,8 +69,23 @@ PY
     return False
 PY
     echo '-- fallas que el verificador tiene que ver'
-    codigos 3 'acepta los dos pasos y no recuerda' <<'PY'
+    codigos 4 'acepta los dos pasos y no recuerda' <<'PY'
     return recibido in (codigo(cuenta["secreto"], paso), codigo(cuenta["secreto"], paso - 1))
+PY
+    codigos 1 'recuerda solo el último código' <<'PY'
+    if recibido in cuenta["usados"]:
+        return False
+    if recibido in (codigo(cuenta["secreto"], paso), codigo(cuenta["secreto"], paso - 1)):
+        cuenta["usados"] = [recibido]
+        return True
+    return False
+PY
+    codigos 1 'recuerda el último paso y solo mira si es distinto' <<'PY'
+    for candidato in (paso, paso - 1):
+        if candidato != cuenta.get("ultimo") and codigo(cuenta["secreto"], candidato) == recibido:
+            cuenta["ultimo"] = candidato
+            return True
+    return False
 PY
     codigos 2 'recuerda el paso del reloj y no el del código' <<'PY'
     for candidato in (paso, paso - 1):

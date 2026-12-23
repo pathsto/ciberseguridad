@@ -1,9 +1,9 @@
 ---
-original: bc8963ef1864
+original: f0f3fb4d3204
 ---
 # A reference solution
 
-The output is from the lab, run by its `probar.sh` on Ubuntu 24.04 with Python 3.12.3 and cryptography 51.0.1. If yours says something else, yours is the one that counts: note it down and look for the cause.
+The output is from the lab, run by its `probar.sh` on macOS with Python 3.12.8 and cryptography 51.0.1. If yours says something else, yours is the one that counts: note it down and look for the cause.
 
 ## 1. A code
 
@@ -43,7 +43,7 @@ At least those three checks are missing: the expiry, the identifier and the exte
 
 As it comes, it fails in two cases: it accepts the same code again, because it doesn’t remember, and it rejects the previous step’s, because it doesn’t look at it.
 
-When you add only the previous step, the marks **go up to three**. One gets fixed and two appear: now a used code goes on working in the next step as well. Widening the window without remembering makes the problem bigger.
+When you add only the previous step, the marks **go up to four**. One gets fixed and three appear: now a used code goes on working in the next step as well. Widening the window without remembering makes the problem bigger.
 
 ```python
     for candidato in (paso, paso - 1):
@@ -64,6 +64,7 @@ The program compares with `==` because it’s easier to read. A real site uses `
 
 - «cuando ya es el del paso anterior» (when it’s already the previous step’s): you recorded the clock’s step, not the code’s.
 - «después de equivocarse» (after a mistake): you record before comparing.
+- «el primer código otra vez, después de aceptar el siguiente» (the first code again, after accepting the next one): you remember only the last one and check whether it’s different. Keep both, or require a later step.
 - «un paso que todavía no empezó» (a step that hasn’t started yet): you accept `paso + 1`. It helps with phones that run fast, and here the task doesn’t ask for it.
 - «empieza con cero» (starts with zero): you turned the code into a number and lost the zero.
 

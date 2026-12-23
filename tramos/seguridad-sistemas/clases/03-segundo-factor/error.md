@@ -13,7 +13,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 5. Un código escrito en una página falsa no le sirve a nadie, porque cambia cada 30 segundos.
 > 6. Una respuesta de passkey guardada ayer no sirve hoy, aunque su firma siga pasando.
 > 7. Para exigir presencia y verificación, aceptá solo las respuestas con banderas iguales a 5.
-> 8. Si sacás ES256 de la lista, habrá personas que tendrán que registrar otra passkey, aunque la suya firme bien.
+> 8. Si sacás ES256 de la lista, quien tenga una passkey ES256 va a tener que registrar otra, aunque la suya firme bien.
 > 9. Si el panel ofrece un código a quien no puede usar su passkey, la página falsa puede pedir ese código.
 
 Quien arme el panel va a seguir la guía al pie de la letra: lo que no corrijas, lo va a hacer.

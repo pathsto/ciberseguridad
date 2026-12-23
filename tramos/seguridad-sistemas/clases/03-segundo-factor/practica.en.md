@@ -1,5 +1,5 @@
 ---
-original: c035be4dae73
+original: 743390f8e3bc
 ---
 # Two checks for a panel
 
@@ -24,7 +24,7 @@ The **terminal** is a window where you type a command, press Enter and read the 
 
 1. Get the lab: download [the repository as a .zip](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip) and unzip it.
 2. Open the terminal and go into the folder. `cd` changes folder. Type `cd`, a space and the path to `tramos/seguridad-sistemas/labs/03-segundo-factor`, or drag the folder onto the window so it types the path for you. If the path has spaces, put it in quotes. To confirm, `ls` shows the files: `totp.py` has to be there.
-3. Read [§4.2 of RFC 6238](https://www.rfc-editor.org/rfc/rfc6238.html#section-4.2), which takes up less than a page. `X` is how long a step lasts and `T0`, the moment counting starts from: here, 30 seconds and zero. Which step does second 59 fall in? And 60?
+3. Read [§4.2 of RFC 6238](https://www.rfc-editor.org/rfc/rfc6238.html#section-4.2), which takes up less than a page. An RFC is a public document that describes how an Internet method or protocol works. `X` is how long a step lasts and `T0`, the moment counting starts from: here, 30 seconds and zero. Which step does second 59 fall in? And 60?
 4. Open `totp.py` with a text editor. The `codigo` function (code) is complete. This is what may be new:
 
    | In the program | What it does |
@@ -148,7 +148,7 @@ A caving group keeps the map of its caves on a site. It isn’t public, so that 
 | | Record |
 | --- | --- |
 | A | Site log, Saturday: `21:03:11 bruno code accepted machine-1` and `21:03:24 bruno code rejected, already used machine-2`. Machine 2 is Bruno’s computer. Machine 1 is unknown |
-| B | Bruno says: “I opened a link that came by email. The page said my passkey wasn’t available and to use a code. I typed it and got an error. I went to the usual site and typed the same code, which was still on the phone’s screen” |
+| B | Bruno says: “I opened a link that came by email. The page said my passkey wasn’t available and to use a code. I typed it and got an error. I went to the usual site and sent the same code: it was still on the phone’s screen when I pressed Enter” |
 | C | In Bruno’s history, at 21:02:50: `https://mapa-cuevas.example/ingreso` |
 | D | The site lets you choose between a passkey and a code. It accepts the code for the current step and the one for the previous step. Its clock and the one on Bruno’s phone agree |
 | E | On Friday they tested the passkey check with twelve cases, one of them with another origin. All twelve gave what was expected, and nothing has changed since |
@@ -174,7 +174,7 @@ Hand in:
 
 ## Saved output for the route without installing
 
-This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3 and cryptography 51.0.1.
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on macOS, with Python 3.12.8 and cryptography 51.0.1.
 
 **Output A.** First `apendice_b.py --detalle`:
 
@@ -226,52 +226,53 @@ bien     el código del paso actual, después de equivocarse
 REVISAR  el mismo código, 4 segundos después. Se esperaba: False · Tu programa devolvió: True
 bien     el mismo código, cuando ya es el del paso anterior
 bien     el código del paso siguiente, cuando llega su momento
+bien     el primer código otra vez, después de aceptar el siguiente
 REVISAR  el código del paso anterior, sin usar. Se esperaba: True · Tu programa devolvió: False
 bien     ese mismo código, 10 segundos después
 bien     el código de dos pasos atrás
 bien     el código de un paso que todavía no empezó
 bien     un código que empieza con cero
-Casos para revisar: 2 de 12
+Casos para revisar: 2 de 13
 ```
 
-In order, the cases are: second 59 is in step 1; second 60 is in step 2; a wrong code; the current step’s code, after a mistake; the same code, 4 seconds later; the same code, when it’s already the previous step’s; the next step’s code, when its time comes; the previous step’s code, unused; that same code, 10 seconds later; the code from two steps back; the code for a step that hasn’t started yet; and a code that starts with zero.
+In order, the cases are: second 59 is in step 1; second 60 is in step 2; a wrong code; the current step’s code, after a mistake; the same code, 4 seconds later; the same code, when it’s already the previous step’s; the next step’s code, when its time comes; the first code again, after accepting the next one; the previous step’s code, unused; that same code, 10 seconds later; the code from two steps back; the code for a step that hasn’t started yet; and a code that starts with zero.
 
-With the previous step added and nothing else, three marks appear: «el mismo código, 4 segundos después», «el mismo código, cuando ya es el del paso anterior» and «ese mismo código, 10 segundos después».
+With the previous step added and nothing else, four marks appear: «el mismo código, 4 segundos después», «el mismo código, cuando ya es el del paso anterior», «el primer código otra vez, después de aceptar el siguiente» and «ese mismo código, 10 segundos después».
 
 **Output C.** `diez_respuestas.py`:
 
 ```text
-El panel espera: desafío 2f9D6b… · origen https://panel.anillado.example · RP ID panel.anillado.example
+El panel espera: desafío WWjvzu… · origen https://panel.anillado.example · RP ID panel.anillado.example
                  algoritmo -35 · presencia (1) y verificación de la persona (4)
 
-A  tipo webauthn.get · desafío 2f9D6b… · banderas 5
+A  tipo webauthn.get · desafío WWjvzu… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-B  tipo webauthn.get · desafío 2f9D6b… · banderas 5
+B  tipo webauthn.get · desafío WWjvzu… · banderas 5
    origen https://pruebas.panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-C  tipo webauthn.get · desafío 2f9D6b… · banderas 1
+C  tipo webauthn.get · desafío WWjvzu… · banderas 1
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-D  tipo webauthn.get · desafío fu9WF_… · banderas 5
+D  tipo webauthn.get · desafío PU7TyR… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-E  tipo webauthn.get · desafío 2f9D6b… · banderas 29
+E  tipo webauthn.get · desafío WWjvzu… · banderas 29
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-F  tipo webauthn.get · desafío 2f9D6b… · banderas 5
+F  tipo webauthn.get · desafío WWjvzu… · banderas 5
    origen https://panel.anillado.example · RP ID anillado.example
    algoritmo -35 · la firma pasa
-G  tipo webauthn.get · desafío 2f9D6b… · banderas 5
+G  tipo webauthn.get · desafío WWjvzu… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma NO pasa
-H  tipo webauthn.create · desafío 2f9D6b… · banderas 5
+H  tipo webauthn.create · desafío WWjvzu… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-I  tipo webauthn.get · desafío 2f9D6b… · banderas 5
+I  tipo webauthn.get · desafío WWjvzu… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -7 · la firma pasa
-J  tipo webauthn.get · desafío 2f9D6b… · banderas 4
+J  tipo webauthn.get · desafío WWjvzu… · banderas 4
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
 ```
@@ -300,7 +301,7 @@ In order, after the letters, the cases are: a correct response; made on another 
 
 ```text
 Con un código
-  Nadia escribe 131782 en https://panel-anillado.example
+  Nadia escribe 085819 en https://panel-anillado.example
   8 segundos después, ese código llega al panel desde otra computadora: acepta
   2 segundos después, Nadia lo escribe en el panel verdadero: rechaza
 Con una passkey

@@ -1,5 +1,5 @@
 ---
-original: 04d0c5109958
+original: 2cec8d274969
 ---
 # The guide for the panel’s second factor
 
@@ -16,7 +16,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 5. A code typed on a fake page is no use to anyone, because it changes every 30 seconds.
 > 6. A passkey response saved yesterday doesn’t work today, even though its signature still passes.
 > 7. To require presence and verification, accept only responses with flags equal to 5.
-> 8. If you take ES256 off the list, there will be people who have to register another passkey, even though theirs signs correctly.
+> 8. If you take ES256 off the list, anyone with an ES256 passkey will have to register another, even though theirs signs correctly.
 > 9. If the panel offers a code to anyone who can’t use their passkey, the fake page can ask for that code.
 
 Whoever builds the panel will follow the guide to the letter: whatever you don’t correct, they’ll do.

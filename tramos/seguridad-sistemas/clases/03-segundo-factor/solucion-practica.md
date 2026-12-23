@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Las salidas son del laboratorio, corrido por su `probar.sh` en Ubuntu 24.04 con Python 3.12.3 y cryptography 51.0.1. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
+Las salidas son del laboratorio, corrido por su `probar.sh` en macOS con Python 3.12.8 y cryptography 51.0.1. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
 
 ## 1. Un código
 
@@ -40,7 +40,7 @@ Le faltan al menos esos tres controles: el vencimiento, el identificador y las e
 
 Como se entrega, falla en dos casos: acepta otra vez el mismo código, porque no recuerda, y rechaza el del paso anterior, porque no lo mira.
 
-Al agregar solo el paso anterior, las marcas **suben a tres**. Se arregla una y aparecen dos: ahora un código usado sigue sirviendo también en el paso siguiente. Agrandar la ventana sin recordar agranda el problema.
+Al agregar solo el paso anterior, las marcas **suben a cuatro**. Se arregla una y aparecen tres: ahora un código usado sigue sirviendo también en el paso siguiente. Agrandar la ventana sin recordar agranda el problema.
 
 ```python
     for candidato in (paso, paso - 1):
@@ -61,6 +61,7 @@ El programa compara con `==` porque es más fácil de leer. En un sitio de verda
 
 - «cuando ya es el del paso anterior»: anotaste el paso del reloj, no el del código.
 - «después de equivocarse»: anotás antes de comparar.
+- «el primer código otra vez, después de aceptar el siguiente»: recordás solo el último y comparás si es distinto. Guardá los dos, o exigí un paso mayor.
 - «un paso que todavía no empezó»: aceptás `paso + 1`. Sirve para teléfonos adelantados, y acá la consigna no lo pide.
 - «empieza con cero»: convertiste el código en número y perdiste el cero.
 
