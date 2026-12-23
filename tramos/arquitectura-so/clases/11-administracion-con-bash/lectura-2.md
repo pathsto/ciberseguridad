@@ -83,7 +83,7 @@ Cada caso deja un código distinto, y quien lance el script desde otro script pu
 
 ## Para completar: «o no la puedo ver»
 
-El mensaje dice «no es una carpeta **o no la puedo ver**». ¿Por qué no alcanza con «no existe»? Pensá en la clase 9. Para que `-d` diga que `/srv/ferreteria/pedidos/viejos` es una carpeta, el núcleo tiene que encontrarla, y para eso la cuenta que corre el script necesita la `x` en cada carpeta del camino. En la prueba, con `pedidos` sin `x` para la cuenta:
+El mensaje dice «no es una carpeta **o no la puedo ver**». ¿Por qué no alcanza con «no existe»? Pensá en la clase 9. Para que `-d` diga que `/srv/ferreteria/pedidos/viejos` es una carpeta, el kernel tiene que encontrarla, y para eso la cuenta que corre el script necesita la `x` en cada carpeta del camino. En la prueba, con `pedidos` sin `x` para la cuenta:
 
 ```text
 $ [ -d /srv/ferreteria/pedidos/viejos ]; echo $?
@@ -92,6 +92,6 @@ $ stat /srv/ferreteria/pedidos/viejos
 stat: cannot statx '/srv/ferreteria/pedidos/viejos': Permission denied
 ```
 
-La carpeta existe. ¿Qué error devolvió el núcleo, y qué dice eso sobre lo que prueba un `-d` falso? El chequeo lo pregunta.
+La carpeta existe. ¿Qué error devolvió el kernel, y qué dice eso sobre lo que prueba un `-d` falso? El chequeo lo pregunta.
 
 > **Fuente:** el código de salida, `exit` con y sin número, `&&`, `||` y los códigos de `grep`, adaptado de [Bash Shell Scripting/Exit Status](https://en.wikibooks.org/wiki/Bash_Shell_Scripting/Exit_Status), de los autores de Wikilibros, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es); cambios: traducción, resumen y ejemplo propio. `$?`, la salida de errores y las comparaciones de `test`, de «Shell Scripting» en [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), de The Missing Semester (MIT), que solo se enlaza (CC BY-NC-SA 4.0). Los códigos 126 y 127, `-d` y `-ne`, de las secciones «EXIT STATUS» y «CONDITIONAL EXPRESSIONS» de [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html), que solo se enlaza. El caso, el script y las salidas (de pruebas propias, con la ruta y la cuenta cambiadas por las de la clase 9) son propios.

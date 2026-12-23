@@ -59,9 +59,9 @@ Decidilo solo, sin ayuda: el chequeo pregunta por estos puntos.
 
 ## Para llevarte
 
-- Un hilo es una línea de ejecución dentro de un proceso: tiene su contador de programa, sus registros y su pila, y comparte con los otros hilos las instrucciones, los datos globales, el montón y los archivos abiertos.
+- Un hilo es una línea de ejecución dentro de un proceso: tiene su contador de programa, sus registros y su pila, y comparte con los otros hilos las instrucciones, los datos globales, el heap y los archivos abiertos.
 - Los hilos de un proceso traducen con la misma tabla de páginas: una variable global es la misma para todos, y entre ellos no hay permisos que los separen.
-- Una suma en una variable compartida son varias instrucciones. Si el sistema cambia de hilo en el medio, una suma se puede perder, y el resultado cambia de una corrida a otra: es una condición de carrera.
+- Una suma en una variable compartida son varias instrucciones. Si el sistema cambia de hilo en el medio, una suma se puede perder, y el resultado cambia de una corrida a otra: es una race condition.
 - En Linux, `ps -L` y `/proc/<PID>/task` muestran los hilos de cada proceso, con el mismo PID y un identificador de hilo para cada uno.
 
 > **Fuente:** el TID, su relación con el PID y el del primer hilo salen de la página de manual [gettid(2)](https://man7.org/linux/man-pages/man2/gettid.2.html), secciones «Description» y «Notes»; `pthread_create`, `pthread_join`, que no se sabe qué hilo sigue y que `exit` o la vuelta de `main` terminan todos los hilos, de [pthread_create(3)](https://man7.org/linux/man-pages/man3/pthread_create.3.html), secciones «Description» y «Notes». Las opciones y columnas de `ps` salen de [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html), secciones «Thread display», «Process state codes» y «Standard format specifiers»; `Threads` y `Tgid`, de [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html), y la carpeta `task`, de [proc_pid_task(5)](https://man7.org/linux/man-pages/man5/proc_pid_task.5.html). Todas solo se enlazan y se resumen con palabras propias. El caso de Ana, su programa y sus salidas son propios.

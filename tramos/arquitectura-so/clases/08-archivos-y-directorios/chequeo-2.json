@@ -10,7 +10,7 @@
         "`ferreteria` 3, `pedidos` 5 y `lista.txt` 1: cada subdirectorio suma uno solo, al directorio que lo contiene"
       ],
       "correcta": 2,
-      "explicacion": "3, 5 y 1. Con la fórmula $\\text{enlaces} = 2 + s$: `ferreteria` se quedó con un solo subdirectorio, `pedidos`, así que tiene $2 + 1 = 3$; `pedidos` tiene tres, `enero`, `febrero` y `marzo`, así que tiene $2 + 3 = 5$. La prueba propia dio exactamente esos números. Un subdirectorio suma uno solo al directorio que lo contiene, con su `..`: no le suma nada al de más arriba. Y `lista.txt` sigue con 1, el nombre que tiene en `pedidos`: el enlace simbólico `atajo` apuntaba al nombre `../pedidos/lista.txt`, no al inodo, así que nunca entró en la cuenta y borrarlo no la cambia."
+      "explicacion": "3, 5 y 1. Con la fórmula $\\text{enlaces} = 2 + s$: `ferreteria` se quedó con un solo subdirectorio, `pedidos`, así que tiene $2 + 1 = 3$; `pedidos` tiene tres, `enero`, `febrero` y `marzo`, así que tiene $2 + 3 = 5$. La prueba propia dio exactamente esos números. Un subdirectorio suma uno solo al directorio que lo contiene, con su `..`: no le suma nada al de más arriba. Y `lista.txt` sigue con 1, el nombre que tiene en `pedidos`: el enlace simbólico `atajo` apuntaba al nombre `../pedidos/lista.txt`, no al inode, así que nunca entró en la cuenta y borrarlo no la cambia."
     },
     {
       "id": "c2-2",
@@ -22,7 +22,7 @@
         "Los dos abren el informe: `mv` actualiza todos los enlaces que apuntan al archivo"
       ],
       "correcta": 0,
-      "explicacion": "`duro` es otra entrada que apunta al inodo, y `mv` dentro de la misma carpeta solo cambia una entrada del directorio: el inodo es el mismo, así que `duro` sigue abriendo el informe. `blando` es un archivo cuyo contenido es la ruta `informe.txt`; al abrirlo, el núcleo busca ese nombre, no lo encuentra y devuelve `ENOENT`: quedó colgado. Quien dice que los dos fallan piensa que un enlace duro guarda un nombre. Y `mv` no sabe qué enlaces simbólicos apuntan a un archivo: no hay ninguna lista de ellos."
+      "explicacion": "`duro` es otra entrada que apunta al inode, y `mv` dentro de la misma carpeta solo cambia una entrada del directorio: el inode es el mismo, así que `duro` sigue abriendo el informe. `blando` es un archivo cuyo contenido es la ruta `informe.txt`; al abrirlo, el kernel busca ese nombre, no lo encuentra y devuelve `ENOENT`: quedó colgado. Quien dice que los dos fallan piensa que un enlace duro guarda un nombre. Y `mv` no sabe qué enlaces simbólicos apuntan a un archivo: no hay ninguna lista de ellos."
     },
     {
       "id": "c2-3",
@@ -30,11 +30,11 @@
       "tipo": "opcion",
       "opciones": [
         "Porque `ln` sin opciones solo funciona dentro de una misma carpeta; con `ln` y una ruta relativa funcionaría",
-        "Porque un enlace duro es un número de inodo, y los números solo valen dentro de un sistema de archivos; puede usar `ln -s`",
-        "Porque el pendrive no tiene inodos; tiene que copiar el archivo con `cp`, no hay otra forma de nombrarlo"
+        "Porque un enlace duro es un número de inode, y los números solo valen dentro de un sistema de archivos; puede usar `ln -s`",
+        "Porque el pendrive no tiene inodes; tiene que copiar el archivo con `cp`, no hay otra forma de nombrarlo"
       ],
       "correcta": 1,
-      "explicacion": "Un enlace duro es una entrada de directorio que guarda un número de inodo, y el mismo número puede existir en otro sistema de archivos para otro archivo: por eso `link` falla con `EXDEV` si el nombre viejo y el nuevo están en sistemas de archivos distintos. Un enlace simbólico guarda una ruta, así que puede cruzar de un sistema de archivos a otro: `ln -s ~/ferreteria/stock.txt /media/usb/stock.txt`. Pero ojo: si el pendrive se lleva a otra máquina, esa ruta no lleva a nada. Un enlace duro sí puede estar en otra carpeta, siempre que sea del mismo sistema de archivos. Y que el pendrive no se pueda enlazar no dice nada de si tiene inodos: dice que son de otro sistema de archivos."
+      "explicacion": "Un enlace duro es una entrada de directorio que guarda un número de inode, y el mismo número puede existir en otro sistema de archivos para otro archivo: por eso `link` falla con `EXDEV` si el nombre viejo y el nuevo están en sistemas de archivos distintos. Un enlace simbólico guarda una ruta, así que puede cruzar de un sistema de archivos a otro: `ln -s ~/ferreteria/stock.txt /media/usb/stock.txt`. Pero ojo: si el pendrive se lleva a otra máquina, esa ruta no lleva a nada. Un enlace duro sí puede estar en otra carpeta, siempre que sea del mismo sistema de archivos. Y que el pendrive no se pueda enlazar no dice nada de si tiene inodes: dice que son de otro sistema de archivos."
     }
   ]
 }

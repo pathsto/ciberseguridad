@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio, con el modelo decimal de la clase anterior: páginas de 10, la primera cifra de la dirección virtual es la página. La tabla de páginas de un programa pone su página 6 en el marco 14. ¿A qué dirección física va su dirección virtual 63?",
+      "enunciado": "Caso ficticio, con el modelo decimal de la clase anterior: páginas de 10, la primera cifra de la dirección virtual es la página. La tabla de páginas de un programa pone su página 6 en el frame (marco) 14. ¿A qué dirección física va su dirección virtual 63?",
       "tipo": "opcion",
       "opciones": [
         "203",
@@ -10,7 +10,7 @@
         "063"
       ],
       "correcta": 1,
-      "explicacion": "Va a la 143: página 6, desplazamiento 3, marco 14, y $14 \\times 10 + 3 = 143$. Quien elige 203 sumó la dirección virtual entera al comienzo del marco ($140 + 63$): solo el desplazamiento pasa a la física. Quien elige 063 no tradujo. En esta clase vas a hacer esta cuenta dos veces seguidas para cada acceso."
+      "explicacion": "Va a la 143: página 6, offset (desplazamiento) 3, frame 14, y $14 \\times 10 + 3 = 143$. Quien elige 203 sumó la dirección virtual entera al comienzo del frame ($140 + 63$): solo el offset pasa a la física. Quien elige 063 no tradujo. En esta clase vas a hacer esta cuenta dos veces seguidas para cada acceso."
     },
     {
       "id": "rep-2",
@@ -19,10 +19,10 @@
       "opciones": [
         "Los programas leen sus datos del disco, sin pasar por la memoria, y por eso van más lentos",
         "El disco funciona como más memoria principal y los programas andan casi tan rápido como antes",
-        "El sistema operativo saca páginas que se vuelven a pedir enseguida: hay fallos de página sin parar"
+        "El sistema operativo saca páginas que se vuelven a pedir enseguida, y las trae del disco sin parar"
       ],
       "correcta": 2,
-      "explicacion": "Es hiperpaginación. Lo que los programas usan a la vez no entra en la memoria: el sistema operativo saca una página, al rato se necesita, hay un fallo de página, la trae del disco y saca otra, y pasa más tiempo moviendo páginas que ejecutando. La CPU no lee datos del disco en medio de una instrucción: la página se copia entera a un marco. Y el disco no es «más memoria» gratis: cada página que se necesita de ahí hay que esperarla. En esta clase vas a ver cómo una máquina virtual con demasiada memoria puede llevar al anfitrión a esto."
+      "explicacion": "Es thrashing (hiperpaginación). Lo que los programas usan a la vez no entra en la memoria: el sistema operativo saca una página, al rato se necesita, hay un page fault (fallo de página), la trae del disco y saca otra, y pasa más tiempo moviendo páginas que ejecutando. La CPU no lee datos del disco en medio de una instrucción: la página se copia entera a un frame. Y el disco no es «más memoria» gratis: cada página que se necesita de ahí hay que esperarla. En esta clase vas a ver cómo una máquina virtual con demasiada memoria puede llevar al host (la computadora real) a esto."
     },
     {
       "id": "rep-3",

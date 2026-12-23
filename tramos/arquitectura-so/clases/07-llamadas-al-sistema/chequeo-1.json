@@ -6,11 +6,11 @@
       "tipo": "opcion",
       "opciones": [
         "Ejecuta él mismo las órdenes al disco, porque sus instrucciones corren directamente en la CPU, sin intermediarios",
-        "Se lo pide al núcleo con una instrucción especial que pasa la CPU a modo núcleo y salta a un punto que fijó el núcleo",
-        "La biblioteca de C lee el disco en modo usuario, y el núcleo interviene solo cuando aparece un error de lectura"
+        "Se lo pide al kernel con una instrucción especial que pasa la CPU a modo kernel y salta a un punto que fijó el kernel",
+        "La biblioteca de C lee el disco en modo usuario, y el kernel interviene solo cuando aparece un error de lectura"
       ],
       "correcta": 1,
-      "explicacion": "Se lo pide al núcleo. En modo usuario, una instrucción que le da órdenes a un dispositivo genera una excepción: si cualquier programa pudiera hacerlo, podría leer el disco entero y los permisos no servirían. La llamada al sistema usa la instrucción de trampa (`syscall` en x86-64), que sube la CPU a modo núcleo y salta a la dirección que el núcleo dejó configurada al arrancar. El error más probable es pensar que, como el programa corre directamente en la CPU, puede hacer cualquier cosa: corre directo, pero en un modo limitado. La biblioteca de C no lee el disco: envuelve la llamada, copia los argumentos en registros y ejecuta la trampa, y el núcleo hace el trabajo siempre, no solo cuando algo falla."
+      "explicacion": "Se lo pide al kernel. En modo usuario, una instrucción que le da órdenes a un dispositivo genera una excepción: si cualquier programa pudiera hacerlo, podría leer el disco entero y los permisos no servirían. La llamada al sistema usa la instrucción trap (`syscall` en x86-64), que sube la CPU a modo kernel y salta a la dirección que el kernel dejó configurada al arrancar. El error más probable es pensar que, como el programa corre directamente en la CPU, puede hacer cualquier cosa: corre directo, pero en un modo limitado. La biblioteca de C no lee el disco: envuelve la llamada, copia los argumentos en registros y ejecuta el trap, y el kernel hace el trabajo siempre, no solo cuando algo falla."
     },
     {
       "id": "c1-2",
@@ -22,19 +22,19 @@
         "Que `strace` muestra llamadas al sistema, y `printf` es una función de la biblioteca que termina en `write`"
       ],
       "correcta": 2,
-      "explicacion": "`strace` muestra las llamadas al sistema, el borde entre el programa y el núcleo. `printf` es una función de la biblioteca de C: arma el texto con sus formatos y, para mandarlo a la pantalla, termina haciendo la llamada al sistema `write` sobre la salida estándar, el descriptor 1. Por eso en la traza aparece `write` y no `printf`. No son la misma función con dos nombres: `printf` hace trabajo propio antes de llamar al núcleo. Y no hace falta suponer que el compilador cambió algo: en el video se sigue el código de la biblioteca hasta llegar a la instrucción `syscall`. Lo mismo pasa con `open`, que en Linux termina en la llamada `openat`."
+      "explicacion": "`strace` muestra las llamadas al sistema, el borde entre el programa y el kernel. `printf` es una función de la biblioteca de C: arma el texto con sus formatos y, para mandarlo a la pantalla, termina haciendo la llamada al sistema `write` sobre la salida estándar, el descriptor 1. Por eso en la traza aparece `write` y no `printf`. No son la misma función con dos nombres: `printf` hace trabajo propio antes de llamar al kernel. Y no hace falta suponer que el compilador cambió algo: en el video se sigue el código de la biblioteca hasta llegar a la instrucción `syscall`. Lo mismo pasa con `open`, que en Linux termina en la llamada `openat`."
     },
     {
       "id": "c1-3",
       "enunciado": "Caso ficticio. Un programa en modo usuario intenta ejecutar la instrucción que configura adónde salta la CPU con `syscall`, para que cada llamada al sistema salte a su propio código. ¿Qué pasa?",
       "tipo": "opcion",
       "opciones": [
-        "La CPU no la ejecuta en modo usuario: genera una excepción y el núcleo probablemente termina el proceso",
+        "La CPU no la ejecuta en modo usuario: genera una excepción y el kernel probablemente termina el proceso",
         "La ejecuta, y desde ese momento cada llamada al sistema de cualquier proceso salta al código del programa",
         "La ejecuta solo si el programa corre como root, porque esa cuenta tiene todos los permisos del sistema"
       ],
       "correcta": 0,
-      "explicacion": "La CPU no la ejecuta. Configurar la tabla de trampas, o el registro que dice adónde salta `syscall` como en el video, es una instrucción privilegiada: solo se puede en modo núcleo, y el núcleo lo hace al arrancar, antes de pasar a modo usuario. Si un programa la intenta, la CPU genera una excepción y el sistema operativo probablemente lo termina. Si pudiera ejecutarla, tomaría el control de todas las llamadas al sistema de la máquina: por eso está restringida. El error más probable es confundir el modo de la CPU con la cuenta de usuario: un proceso de root también corre en modo usuario. Root tiene más permisos para lo que el núcleo decide, como abrir archivos ajenos, pero no ejecuta instrucciones privilegiadas."
+      "explicacion": "La CPU no la ejecuta. Configurar la tabla de traps, o el registro que dice adónde salta `syscall` como en el video, es una instrucción privilegiada: solo se puede en modo kernel, y el kernel lo hace al arrancar, antes de pasar a modo usuario. Si un programa la intenta, la CPU genera una excepción y el sistema operativo probablemente lo termina. Si pudiera ejecutarla, tomaría el control de todas las llamadas al sistema de la máquina: por eso está restringida. El error más probable es confundir el modo de la CPU con la cuenta de usuario: un proceso de root también corre en modo usuario. Root tiene más permisos para lo que el kernel decide, como abrir archivos ajenos, pero no ejecuta instrucciones privilegiadas."
     }
   ]
 }

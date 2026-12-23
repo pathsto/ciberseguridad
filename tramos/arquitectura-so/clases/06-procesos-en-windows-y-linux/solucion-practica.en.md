@@ -1,5 +1,5 @@
 ---
-original: 209b266f4686
+original: 0b02d9933bf4
 ---
 # Reference solution: two systems, one table
 

@@ -9,7 +9,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 - Lo que firmaría en lugar del `777`, con los permisos de cada archivo y de cada carpeta, es…
 - La revisaría si…
 
-Escribí, con tus palabras y sin copiar la lectura, qué hace el núcleo desde que un proceso de Lucía pide abrir `/srv/ferreteria/precios/lista.txt` hasta que recibe un descriptor o un error: qué clase de permisos le toca en cada componente, qué letra mira y en qué casos se corta con `EACCES`.
+Escribí, con tus palabras y sin copiar la lectura, qué hace el kernel desde que un proceso de Lucía pide abrir `/srv/ferreteria/precios/lista.txt` hasta que recibe un descriptor o un error: qué clase de permisos le toca en cada componente, qué letra mira y en qué casos se corta con `EACCES`.
 
 ## Presentá tu registro (12 min)
 

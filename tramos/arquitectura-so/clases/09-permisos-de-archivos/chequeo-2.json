@@ -22,7 +22,7 @@
         "Las tres funcionan: `lista.txt` tiene `r` para las demás cuentas, y eso alcanza aunque la carpeta no tenga `x`"
       ],
       "correcta": 0,
-      "explicacion": "Con `r`, Lucía puede leer la lista de pares de `precios`, así que `ls` le muestra `lista.txt`. Pero para conocer los datos de ese nombre (tipo, permisos, tamaño) o abrirlo, hay que buscarlo y pasar al inodo, y eso pide `x`. En la prueba propia, `ls precios` mostró `lista.txt`; `ls -l` dio `ls: cannot access 'precios/lista.txt': Permission denied` y una línea con signos de pregunta, `-????????? ? ? ? ?            ? lista.txt`, y `cat` dio «Permission denied». Es lo contrario de `ferreteria`, que con solo `x` deja pasar pero no listar. Quien elige que las tres funcionan mira solo los permisos del archivo, y los de las carpetas del camino cuentan antes."
+      "explicacion": "Con `r`, Lucía puede leer la lista de pares de `precios`, así que `ls` le muestra `lista.txt`. Pero para conocer los datos de ese nombre (tipo, permisos, tamaño) o abrirlo, hay que buscarlo y pasar al inode, y eso pide `x`. En la prueba propia, `ls precios` mostró `lista.txt`; `ls -l` dio `ls: cannot access 'precios/lista.txt': Permission denied` y una línea con signos de pregunta, `-????????? ? ? ? ?            ? lista.txt`, y `cat` dio «Permission denied». Es lo contrario de `ferreteria`, que con solo `x` deja pasar pero no listar. Quien elige que las tres funcionan mira solo los permisos del archivo, y los de las carpetas del camino cuentan antes."
     },
     {
       "id": "c2-3",
@@ -34,7 +34,7 @@
         "Ni leerlo ni borrarlo: con la `t` del final, cada archivo de la carpeta queda solo para la cuenta que lo creó"
       ],
       "correcta": 1,
-      "explicacion": "Para leer cuentan las carpetas del camino, que le dan `x`, y el archivo, que le da `r--` como a las demás: puede leerlo. Para borrar, sin la `t`, alcanzaría con la `w` y la `x` de la carpeta, como pasó con `proveedor.txt` en `pedidos`. La `t`, el bit pegajoso, agrega una condición: hay que ser el dueño del archivo, el de la carpeta o root. Lucía no es ninguno. En la prueba propia, en `/tmp`, que tiene la misma `t`, Lucía intentó borrar un archivo de Tomás y la traza mostró `unlinkat(AT_FDCWD, \"/tmp/notas-tomas.txt\", 0) = -1 EPERM (Operation not permitted)`. La `t` no cambia quién puede leer: eso lo siguen decidiendo los permisos del archivo."
+      "explicacion": "Para leer cuentan las carpetas del camino, que le dan `x`, y el archivo, que le da `r--` como a las demás: puede leerlo. Para borrar, sin la `t`, alcanzaría con la `w` y la `x` de la carpeta, como pasó con `proveedor.txt` en `pedidos`. La `t`, el sticky bit, agrega una condición: hay que ser el dueño del archivo, el de la carpeta o root. Lucía no es ninguno. En la prueba propia, en `/tmp`, que tiene la misma `t`, Lucía intentó borrar un archivo de Tomás y la traza mostró `unlinkat(AT_FDCWD, \"/tmp/notas-tomas.txt\", 0) = -1 EPERM (Operation not permitted)`. La `t` no cambia quién puede leer: eso lo siguen decidiendo los permisos del archivo."
     }
   ]
 }

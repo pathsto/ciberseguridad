@@ -1,5 +1,5 @@
 ---
-original: 7af5a9bc3a79
+original: bb0fe15e954d
 ---
 # The report on the Delta machine
 

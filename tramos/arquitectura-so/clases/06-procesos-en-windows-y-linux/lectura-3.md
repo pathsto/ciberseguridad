@@ -2,15 +2,15 @@
 
 En la práctica vas a armar una tabla que compara un proceso en Linux y en Windows. Falta una fila: cuánta memoria física usa cada uno. Este bloque te da las dos definiciones y un caso para decidir vos.
 
-## El conjunto de trabajo de Windows
+## El working set de Windows
 
-Windows llama **conjunto de trabajo** (*working set*) de un proceso a las páginas de su espacio de direcciones que se usaron hace poco. La documentación aclara que incluye **datos compartidos y privados**, y que entre los compartidos están las páginas con las instrucciones que ejecuta el programa, también las de sus bibliotecas (las DLL) y las del sistema. Cada proceso tiene un tamaño mínimo y uno máximo para su conjunto de trabajo, y el sistema trata de mantener en memoria por lo menos el mínimo mientras el proceso está activo.
+Windows llama **working set** (conjunto de trabajo) de un proceso a las páginas de su espacio de direcciones que se usaron hace poco. La documentación aclara que incluye **datos compartidos y privados**, y que entre los compartidos están las páginas con las instrucciones que ejecuta el programa, también las de sus bibliotecas (las DLL) y las del sistema. Cada proceso tiene un tamaño mínimo y uno máximo para su working set, y el sistema trata de mantener en memoria por lo menos el mínimo mientras el proceso está activo.
 
 `Get-Process` lo muestra en la columna `WS` y lo guarda, en bytes, en la propiedad `WorkingSet64`.
 
-## El conjunto residente de Linux
+## El resident set de Linux
 
-En Linux, la columna `RSS` de `ps` es el **conjunto residente** (*resident set size*): la memoria física, sin contar lo que está en el área de intercambio, que usa una tarea, en KiB. En `/proc/<PID>/status`, la línea `VmRSS` da el mismo dato y la página de manual dice que es la suma de tres partes: `RssAnon`, la memoria anónima, que no viene de un archivo; `RssFile`, los archivos mapeados en memoria, como el programa y sus bibliotecas; y `RssShmem`, la memoria compartida.
+En Linux, la columna `RSS` de `ps` es el **resident set size** (tamaño del conjunto residente): la memoria física, sin contar lo que está en el swap (el área de intercambio en el disco), que usa una tarea, en KiB. En `/proc/<PID>/status`, la línea `VmRSS` da el mismo dato y la página de manual dice que es la suma de tres partes: `RssAnon`, la memoria anónima, que no viene de un archivo; `RssFile`, los archivos mapeados en memoria, como el programa y sus bibliotecas; y `RssShmem`, la memoria compartida.
 
 ## Un caso para decidir
 
@@ -49,6 +49,6 @@ Decidilo solo, sin ayuda: el chequeo pregunta por estos puntos.
 - En los dos sistemas, un proceso reúne los recursos, como el espacio de direcciones y lo abierto, y sus hilos son lo que se ejecuta. Windows lo dice con esas palabras; Linux lo arma con un grupo de hilos que comparten un PID.
 - Para reconocerlos en un listado: en Linux, el TID del hilo principal es igual al PID; en Windows, cada hilo tiene su identificador, sin relación documentada con el del proceso.
 - Ningún sistema termina a los hijos cuando termina el padre. En Linux, el hijo pasa a tener como padre a `init` o a un *subreaper*; en Windows, `ParentProcessId` sigue guardando el número del que lo creó, aunque ya no exista o lo tenga otro proceso.
-- El conjunto de trabajo de Windows y el RSS de Linux dicen cuánta memoria física usa un proceso entero, con todos sus hilos, y las dos definiciones incluyen páginas que el proceso puede compartir con otros.
+- El working set de Windows y el RSS de Linux dicen cuánta memoria física usa un proceso entero, con todos sus hilos, y las dos definiciones incluyen páginas que el proceso puede compartir con otros.
 
-> **Fuente:** el conjunto de trabajo, lo que incluye y sus tamaños mínimo y máximo se adaptaron de [Process Working Set](https://learn.microsoft.com/en-us/windows/win32/procthread/process-working-set), de Microsoft, y la columna `WS` de la sección «Notes» de [Get-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.5), de Microsoft, los dos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción y recorte. La columna `RSS` sale de la página de manual [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html), sección «Standard format specifiers», y `VmRSS` con sus tres partes, de [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html); las dos solo se enlazan y se resumen con palabras propias. El caso de las dos copias y sus listados son propios.
+> **Fuente:** el working set, lo que incluye y sus tamaños mínimo y máximo se adaptaron de [Process Working Set](https://learn.microsoft.com/en-us/windows/win32/procthread/process-working-set), de Microsoft, y la columna `WS` de la sección «Notes» de [Get-Process](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.5), de Microsoft, los dos [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción y recorte. La columna `RSS` sale de la página de manual [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html), sección «Standard format specifiers», y `VmRSS` con sus tres partes, de [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html); las dos solo se enlazan y se resumen con palabras propias. El caso de las dos copias y sus listados son propios.

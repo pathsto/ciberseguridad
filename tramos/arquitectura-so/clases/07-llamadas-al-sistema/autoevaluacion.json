@@ -5,31 +5,31 @@
       "enunciado": "Caso ficticio. En Linux, un proceso abre `registro.txt`, que está vacío, y recibe el descriptor 3. Después hace `fork`. El hijo escribe 10 bytes con `write(3, ...)` y termina; recién entonces el padre escribe otros 10 bytes con `write(3, ...)`. ¿Dónde quedan los bytes del padre?",
       "tipo": "opcion",
       "opciones": [
-        "Al principio del archivo, encima de los del hijo: cada proceso tiene su propio desplazamiento, que en el padre sigue en 0",
-        "Después de los del hijo, en los bytes 10 a 19: padre e hijo comparten un solo desplazamiento para ese archivo",
-        "En ningún lado: cuando el hijo terminó, el núcleo cerró el archivo, y el `write` del padre falla por un descriptor inválido"
+        "Al principio del archivo, encima de los del hijo: cada proceso tiene su propio offset, que en el padre sigue en 0",
+        "Después de los del hijo, en los bytes 10 a 19: padre e hijo comparten un solo offset para ese archivo",
+        "En ningún lado: cuando el hijo terminó, el kernel cerró el archivo, y el `write` del padre falla por un descriptor inválido"
       ],
       "correcta": 1,
-      "explicacion": "Después de los del hijo. El descriptor 3 del hijo es una copia del del padre, y los dos apuntan a la misma entrada de la tabla de archivos abiertos, donde está el desplazamiento: cuando el hijo escribe 10 bytes, el desplazamiento compartido pasa a 10, y el padre escribe desde ahí. Es el ejemplo de §39.6 del libro, con `lseek` en lugar de `write`. Quien elige «encima» piensa en dos aperturas separadas del mismo archivo, que sí tienen cada una su desplazamiento (§39.5). Y que el hijo termine cierra **su** descriptor, no el del padre: la entrada se borra recién cuando la cierran los dos. En la clase 6 viste que `fork` copia el espacio de direcciones; acá ves que lo abierto no se copia igual: se comparte."
+      "explicacion": "Después de los del hijo. El descriptor 3 del hijo es una copia del del padre, y los dos apuntan a la misma entrada de la tabla de archivos abiertos, donde está el offset: cuando el hijo escribe 10 bytes, el offset compartido pasa a 10, y el padre escribe desde ahí. Es el ejemplo de §39.6 del libro, con `lseek` en lugar de `write`. Quien elige «encima» piensa en dos aperturas separadas del mismo archivo, que sí tienen cada una su offset (§39.5). Y que el hijo termine cierra **su** descriptor, no el del padre: la entrada se borra recién cuando la cierran los dos. En la clase 6 viste que `fork` copia el espacio de direcciones; acá ves que lo abierto no se copia igual: se comparte."
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. En Windows, un error de programación hace que un código escriba en una dirección virtual equivocada. ¿Qué cambia si ese código es parte de una aplicación común o de un controlador (*driver*) que corre en modo núcleo?",
+      "enunciado": "Caso ficticio. En Windows, un error de programación hace que un código escriba en una dirección virtual equivocada. ¿Qué cambia si ese código es parte de una aplicación común o de un driver (controlador) que corre en modo kernel?",
       "tipo": "opcion",
       "opciones": [
         "Nada: el sistema protege igual a todo el código, y en los dos casos termina solo el proceso que tuvo el error",
-        "En el controlador es menos grave, porque el modo núcleo revisa cada escritura y descarta las equivocadas",
-        "En la aplicación, el daño queda en su espacio de direcciones; en el controlador puede hacer caer todo Windows"
+        "En el driver es menos grave, porque el modo kernel revisa cada escritura y descarta las equivocadas",
+        "En la aplicación, el daño queda en su espacio de direcciones; en el driver puede hacer caer todo Windows"
       ],
       "correcta": 2,
-      "explicacion": "La aplicación corre en modo usuario, con su espacio de direcciones privado: no puede modificar los datos de otra aplicación ni usar las direcciones reservadas para el sistema, y si falla, no afecta a las demás ni al sistema operativo. Todo el código en modo núcleo, en cambio, comparte un solo espacio de direcciones: un controlador que escribe en la dirección equivocada puede dañar datos del sistema o de otro controlador, y si falla, cae el sistema entero. Así lo dice la documentación de Windows sobre los dos modos. Quien cree que el modo núcleo revisa más lo tiene al revés: en modo núcleo se puede todo, y por eso un error cuesta más. Es la misma razón por la que, en Linux, el núcleo desconfía de los argumentos que le pasa un programa."
+      "explicacion": "La aplicación corre en modo usuario, con su espacio de direcciones privado: no puede modificar los datos de otra aplicación ni usar las direcciones reservadas para el sistema, y si falla, no afecta a las demás ni al sistema operativo. Todo el código en modo kernel, en cambio, comparte un solo espacio de direcciones: un driver que escribe en la dirección equivocada puede dañar datos del sistema o de otro driver, y si falla, cae el sistema entero. Así lo dice la documentación de Windows sobre los dos modos. Quien cree que el modo kernel revisa más lo tiene al revés: en modo kernel se puede todo, y por eso un error cuesta más. Es la misma razón por la que, en Linux, el kernel desconfía de los argumentos que le pasa un programa."
     },
     {
       "id": "final-3",
       "enunciado": "Caso ficticio. Un programa de copias tarda mucho con un archivo de 2 000 000 bytes. `strace` muestra, una detrás de otra, líneas como `read(3, \"a\", 1) = 1` y `write(4, \"a\", 1) = 1`. ¿Cuántas llamadas a `read` y a `write` hace? ¿Qué cambiarías, cuántas haría con tu cambio y cómo comprobarías que mejoró? Decí también qué resultado te haría pensar que el problema era otro.",
       "tipo": "abierta",
-      "respuesta_modelo": "Lee de a 1 byte: hace $2\\,000\\,000 + 1 = 2\\,000\\,001$ llamadas a `read` (una por byte y la del 0) y 2 000 000 a `write`, unas cuatro millones de llamadas al sistema. Cada una es una trampa de ida y vuelta: la CPU guarda registros, pasa a modo núcleo, el núcleo atiende el pedido y vuelve. Cambiaría el tamaño de cada lectura, por ejemplo a 4096 bytes: $\\lceil 2\\,000\\,000 / 4096 \\rceil + 1 = 489 + 1 = 490$ lecturas y 489 escrituras. Lo comprobaría corriendo las dos versiones con `strace -o` y contando las líneas `read` y `write`, y midiendo cuánto tarda cada una sin `strace`, por ejemplo con `time`, porque `strace` también agrega demora. Si con 490 lecturas tardara casi lo mismo, el problema sería otro: por ejemplo, que el disco o el pendrive de destino es lento, lo que `strace -T` mostraría como mucho tiempo dentro de cada `write`.",
-      "explicacion": "Lo que decide es contar llamadas con la regla de esta clase: un archivo de $n$ bytes leído de a $b$ necesita $\\lceil n/b \\rceil + 1$ lecturas, y cada lectura con datos va seguida de una escritura. Con $b = 1$, la cuenta es enorme; con $b = 4096$, cae a menos de mil. Una respuesta que propone «más CPU» no ataca la cantidad de trampas. Una que solo cambia el número sin medir antes y después no comprueba nada: hay que contar las llamadas y medir el tiempo con las dos versiones."
+      "respuesta_modelo": "Lee de a 1 byte: hace $2\\,000\\,000 + 1 = 2\\,000\\,001$ llamadas a `read` (una por byte y la del 0) y 2 000 000 a `write`, unas cuatro millones de llamadas al sistema. Cada una es un trap de ida y vuelta: la CPU guarda registros, pasa a modo kernel, el kernel atiende el pedido y vuelve. Cambiaría el tamaño de cada lectura, por ejemplo a 4096 bytes: $\\lceil 2\\,000\\,000 / 4096 \\rceil + 1 = 489 + 1 = 490$ lecturas y 489 escrituras. Lo comprobaría corriendo las dos versiones con `strace -o` y contando las líneas `read` y `write`, y midiendo cuánto tarda cada una sin `strace`, por ejemplo con `time`, porque `strace` también agrega demora. Si con 490 lecturas tardara casi lo mismo, el problema sería otro: por ejemplo, que el disco o el pendrive de destino es lento, lo que `strace -T` mostraría como mucho tiempo dentro de cada `write`.",
+      "explicacion": "Lo que decide es contar llamadas con la regla de esta clase: un archivo de $n$ bytes leído de a $b$ necesita $\\lceil n/b \\rceil + 1$ lecturas, y cada lectura con datos va seguida de una escritura. Con $b = 1$, la cuenta es enorme; con $b = 4096$, cae a menos de mil. Una respuesta que propone «más CPU» no ataca la cantidad de traps. Una que solo cambia el número sin medir antes y después no comprueba nada: hay que contar las llamadas y medir el tiempo con las dos versiones."
     },
     {
       "id": "final-4",
@@ -41,19 +41,19 @@
         "Se detiene, pero por otra razón: comparte con A los descriptores, y el 0 queda ocupado hasta que vuelva el `read`"
       ],
       "correcta": 0,
-      "explicacion": "Sigue calculando. Lo que se bloquea es el hilo que hizo la llamada, no el proceso entero: el libro lo da como una de las dos razones para usar hilos (§26.1), porque mientras un hilo espera una entrada y salida, el planificador puede pasar a otro hilo listo. Es lo que viste en la clase 5 y en la 6: el que se ejecuta es el hilo, y cada hilo tiene sus registros y su pila. Quien elige «el proceso entero» piensa en un proceso de un solo hilo, como los de `process-run.py` en la clase 4. Y compartir los descriptores no traba a B: B no está usando el 0, y aunque los descriptores sean del proceso, cada llamada la hace un hilo."
+      "explicacion": "Sigue calculando. Lo que se bloquea es el hilo que hizo la llamada, no el proceso entero: el libro lo da como una de las dos razones para usar hilos (§26.1), porque mientras un hilo espera una entrada y salida, el scheduler (planificador) puede pasar a otro hilo listo. Es lo que viste en la clase 5 y en la 6: el que se ejecuta es el hilo, y cada hilo tiene sus registros y su pila. Quien elige «el proceso entero» piensa en un proceso de un solo hilo, como los de `process-run.py` en la clase 4. Y compartir los descriptores no traba a B: B no está usando el 0, y aunque los descriptores sean del proceso, cada llamada la hace un hilo."
     },
     {
       "id": "final-5",
-      "enunciado": "Caso ficticio. Un script de respaldo termina con error. `strace -f` muestra, en el hijo que crea la shell, la línea `[pid 5012] execve(\"/usr/local/bin/comprimir\", [\"comprimir\", \"ventas.txt\"], ...) = -1 EACCES (Permission denied)`. ¿Qué pasó?",
+      "enunciado": "Caso ficticio. Un script de backup (copia de respaldo) termina con error. `strace -f` muestra, en el hijo que crea la shell, la línea `[pid 5012] execve(\"/usr/local/bin/comprimir\", [\"comprimir\", \"ventas.txt\"], ...) = -1 EACCES (Permission denied)`. ¿Qué pasó?",
       "tipo": "opcion",
       "opciones": [
-        "`comprimir` no existe en esa ruta: la shell lo buscó, no lo encontró y el núcleo avisó con un error de permisos",
-        "El núcleo se negó a cambiar el programa del hijo por un problema de permisos, por ejemplo que `comprimir` no se puede ejecutar",
+        "`comprimir` no existe en esa ruta: la shell lo buscó, no lo encontró y el kernel avisó con un error de permisos",
+        "El kernel se negó a cambiar el programa del hijo por un problema de permisos, por ejemplo que `comprimir` no se puede ejecutar",
         "`comprimir` empezó a correr y falló adentro, cuando intentó abrir `ventas.txt` sin permiso de lectura"
       ],
       "correcta": 1,
-      "explicacion": "Falló el `execve`: el núcleo no reemplazó el programa del hijo, así que `comprimir` nunca empezó. `EACCES` en `execve` es un problema de permisos; la página de manual da varias causas, la más común es que el archivo no tenga permiso de ejecución, y otras son una carpeta de la ruta sin permiso de búsqueda o un sistema de archivos montado sin ejecución. Si el archivo no existiera, el error sería `ENOENT`, no `EACCES`. Y si `comprimir` hubiera arrancado, el `execve` habría devuelto 0 y el error de `ventas.txt` aparecería después, en una línea `openat` de ese mismo `[pid 5012]`. Como en la clase 6, `execve` cambia el programa sin cambiar el PID: acá no llegó a cambiarlo. Qué permisos hacen falta para ejecutar un archivo lo vas a ver en la clase 9."
+      "explicacion": "Falló el `execve`: el kernel no reemplazó el programa del hijo, así que `comprimir` nunca empezó. `EACCES` en `execve` es un problema de permisos; la página de manual da varias causas, la más común es que el archivo no tenga permiso de ejecución, y otras son una carpeta de la ruta sin permiso de búsqueda o un sistema de archivos montado sin ejecución. Si el archivo no existiera, el error sería `ENOENT`, no `EACCES`. Y si `comprimir` hubiera arrancado, el `execve` habría devuelto 0 y el error de `ventas.txt` aparecería después, en una línea `openat` de ese mismo `[pid 5012]`. Como en la clase 6, `execve` cambia el programa sin cambiar el PID: acá no llegó a cambiarlo. Qué permisos hacen falta para ejecutar un archivo lo vas a ver en la clase 9."
     }
   ]
 }

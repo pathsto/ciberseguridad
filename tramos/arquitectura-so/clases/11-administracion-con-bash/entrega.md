@@ -11,7 +11,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 - La manera de correr el informe diario que firmaría es…, con la cuenta…, y el script queda guardado en… porque…
 - Lo revisaría si…
 
-Escribí, con tus palabras y sin copiar la lectura, qué pasa desde que escribís `sudo -u tomas /usr/local/bin/legibles.sh /srv/ferreteria` hasta que aparece la primera línea: qué proceso se crea y con qué cuenta, qué controla el núcleo para dejar ejecutar el archivo, quién reemplaza el `*` y quién contesta cada `-r`.
+Escribí, con tus palabras y sin copiar la lectura, qué pasa desde que escribís `sudo -u tomas /usr/local/bin/legibles.sh /srv/ferreteria` hasta que aparece la primera línea: qué proceso se crea y con qué cuenta, qué controla el kernel para dejar ejecutar el archivo, quién reemplaza el `*` y quién contesta cada `-r`.
 
 ## Presentá tu registro (12 min)
 

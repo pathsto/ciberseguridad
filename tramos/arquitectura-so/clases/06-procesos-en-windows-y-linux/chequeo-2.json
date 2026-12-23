@@ -29,7 +29,7 @@
         "Con un PID nuevo, hijo de `init`, porque el script termina al hacer `exec`"
       ],
       "correcta": 0,
-      "explicacion": "Con el 2210. `exec` llama a `execve`, que reemplaza el programa del proceso que la llama, con pila, montón y datos nuevos, pero conserva el proceso y sus atributos, salvo las excepciones de su página de manual, entre las que no está el PID. No se crea ningún proceso: eso lo hace `fork`. Quien espera un hijo del 2210 piensa en un comando común de la shell, que primero hace `fork` y después `exec` en el hijo. Y el script no termina como un padre que deja un huérfano: deja de ser `bash` y pasa a ser `copias`. En Windows, `CreateProcess` crea siempre un proceso nuevo, con su propio identificador."
+      "explicacion": "Con el 2210. `exec` llama a `execve`, que reemplaza el programa del proceso que la llama, con pila, heap y datos nuevos, pero conserva el proceso y sus atributos, salvo las excepciones de su página de manual, entre las que no está el PID. No se crea ningún proceso: eso lo hace `fork`. Quien espera un hijo del 2210 piensa en un comando común de la shell, que primero hace `fork` y después `exec` en el hijo. Y el script no termina como un padre que deja un huérfano: deja de ser `bash` y pasa a ser `copias`. En Windows, `CreateProcess` crea siempre un proceso nuevo, con su propio identificador."
     }
   ]
 }

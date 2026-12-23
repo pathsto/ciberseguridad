@@ -1,5 +1,5 @@
 {
-  "original": "cd239690bb87",
+  "original": "b37ce451999c",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a library, the function `Get-BibProceso` ends with `ForEach-Object { \"$($_.Id) $($_.ProcessName)\" }`, which builds a string with the PID and the name. The screen reads `4410 catalogo`. Someone adds `| Where-Object ProcessName -eq 'catalogo'` and nothing comes out. What would you change?",

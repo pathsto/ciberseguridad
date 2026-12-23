@@ -1,6 +1,6 @@
 {
   "id": "arquitectura-so/08",
-  "titulo": "Archivos y directorios en Linux: nombres, inodos y enlaces",
+  "titulo": "Archivos y directorios en Linux: nombres, inodes y enlaces",
   "version": "0.1.0",
   "estado": "borrador",
   "saber_antes": [
@@ -8,16 +8,16 @@
     "Mirar los archivos abiertos de un proceso en `/proc/<PID>/fd`, como en la clase 6, y trabajar en la terminal de la máquina virtual con Debian de la clase 3."
   ],
   "entender": [
-    "Qué es un nombre de archivo para Linux: una entrada de un directorio que apunta a un número de inodo, y cómo el núcleo resuelve una ruta componente por componente.",
+    "Qué es un nombre de archivo para Linux: una entrada de un directorio que apunta a un número de inode (inodo, la estructura que describe al archivo), y cómo el kernel (el núcleo del sistema operativo) resuelve una ruta componente por componente.",
     "Por qué borrar un nombre no siempre borra el archivo ni libera su espacio, y qué evidencia permite saberlo."
   ],
   "construir": {
-    "que": "Un registro, en la máquina virtual propia, de un árbol de carpetas con el número de inodo y la cantidad de enlaces de cada nombre, predichos y medidos, y de un archivo borrado que sigue ocupando espacio hasta que el proceso que lo tiene abierto lo cierra.",
-    "comprobar": "Antes de cada comando, anotá qué número de inodo y cuántos enlaces esperás. Si tu predicción dice que el `..` de una carpeta tiene un inodo distinto del de la carpeta de arriba, o que `rm` libera enseguida el espacio de un archivo que otro proceso tiene abierto, hay un error: buscá qué salida de `ls -ai`, `stat` o `df` lo contradice antes de seguir."
+    "que": "Un registro, en la máquina virtual propia, de un árbol de carpetas con el número de inode y la cantidad de enlaces de cada nombre, predichos y medidos, y de un archivo borrado que sigue ocupando espacio hasta que el proceso que lo tiene abierto lo cierra.",
+    "comprobar": "Antes de cada comando, anotá qué número de inode y cuántos enlaces esperás. Si tu predicción dice que el `..` de una carpeta tiene un inode distinto del de la carpeta de arriba, o que `rm` libera enseguida el espacio de un archivo que otro proceso tiene abierto, hay un error: buscá qué salida de `ls -ai`, `stat` o `df` lo contradice antes de seguir."
   },
   "objetivos": [
-    "Explicar qué guarda un directorio y qué guarda un inodo, y por qué un mismo archivo puede tener varios nombres.",
-    "Resolver a mano una ruta absoluta o relativa, componente por componente, y predecir qué error devuelve el núcleo si falla.",
+    "Explicar qué guarda un directorio y qué guarda un inode, y por qué un mismo archivo puede tener varios nombres.",
+    "Resolver a mano una ruta absoluta o relativa, componente por componente, y predecir qué error devuelve el kernel si falla.",
     "Predecir cuántos enlaces tiene un archivo o un directorio después de crear o borrar nombres, y comprobarlo con `stat`.",
     "Distinguir un enlace duro de uno simbólico por lo que pasa cuando el original se mueve o se borra.",
     "Diagnosticar por qué borrar un archivo no liberó espacio, con la evidencia de `df`, `du` y `/proc/<PID>/fd`, y decir qué no prueba esa evidencia."
@@ -30,12 +30,12 @@
     {
       "ref": "ostep",
       "grupo": "base",
-      "para_que": "En inglés. Capítulo 39, «Interlude: Files and Directories»: §39.1, qué es un archivo, qué es un directorio y cómo se escribe una ruta absoluta; §39.8 a §39.15, `rename`, `stat`, `unlink`, `mkdir`, la lectura de un directorio, `rmdir` y los enlaces duros y simbólicos. Capítulo 40, «File System Implementation», §40.6, «Reading A File From Disk»: cómo se recorre una ruta desde el inodo de la raíz."
+      "para_que": "En inglés. Capítulo 39, «Interlude: Files and Directories»: §39.1, qué es un archivo, qué es un directorio y cómo se escribe una ruta absoluta; §39.8 a §39.15, `rename`, `stat`, `unlink`, `mkdir`, la lectura de un directorio, `rmdir` y los enlaces duros y simbólicos. Capítulo 40, «File System Implementation», §40.6, «Reading A File From Disk»: cómo se recorre una ruta desde el inode de la raíz."
     },
     {
       "ref": "paginas-man-archivos",
       "grupo": "base",
-      "para_que": "En inglés. Cómo resuelve el núcleo una ruta y qué errores da (path_resolution(7)); qué hace `unlink` con un archivo abierto (unlink(2)); qué es un enlace duro y uno simbólico (link(2), symlink(7)); qué cuenta el número de enlaces (inode(7)); qué pasa con un descriptor abierto cuando se renombra el archivo (rename(2)); cómo se lee un directorio (getdents(2))."
+      "para_que": "En inglés. Cómo resuelve el kernel una ruta y qué errores da (path_resolution(7)); qué hace `unlink` con un archivo abierto (unlink(2)); qué es un enlace duro y uno simbólico (link(2), symlink(7)); qué cuenta el número de enlaces (inode(7)); qué pasa con un descriptor abierto cuando se renombra el archivo (rename(2)); cómo se lee un directorio (getdents(2))."
     },
     {
       "ref": "paginas-man-coreutils",
@@ -50,7 +50,7 @@
     {
       "ref": "logrotate",
       "grupo": "base",
-      "para_que": "En inglés. La opción `copytruncate`, que existe porque un programa que no cierra su registro sigue escribiendo en el archivo viejo después de un `mv`: el caso del tramo 4 de la práctica."
+      "para_que": "En inglés. La opción `copytruncate`, que existe porque un programa que no cierra su log (archivo de registro) sigue escribiendo en el archivo viejo después de un `mv`: el caso del tramo 4 de la práctica."
     },
     {
       "ref": "apertura-redhat",
@@ -65,7 +65,7 @@
     {
       "ref": "crashcourse-archivos",
       "grupo": "profundizar",
-      "para_que": "En inglés, con subtítulos en inglés. Doce minutos sobre cómo un sistema de archivos guarda nombres, metadatos y bloques en un disco, sin entrar en Linux. En el modelo simple del video, el directorio guarda también los metadatos de cada archivo: compará con Linux, donde los guarda el inodo y el directorio solo une nombres con números."
+      "para_que": "En inglés, con subtítulos en inglés. Doce minutos sobre cómo un sistema de archivos guarda nombres, metadatos y bloques en un disco, sin entrar en Linux. En el modelo simple del video, el directorio guarda también los metadatos de cada archivo: compará con Linux, donde los guarda el inode y el directorio solo une nombres con números."
     }
   ],
   "decision": {
@@ -133,7 +133,7 @@
       "tipo": "autoevaluacion",
       "archivo": "chequeo-3.json",
       "sin_ia": true,
-      "titulo": "El registro de la ferretería (6 min)"
+      "titulo": "El log de la ferretería (6 min)"
     },
     {
       "id": "practica",
@@ -148,7 +148,7 @@
       "tipo": "error_plantado",
       "archivo": "error.md",
       "solucion": "error-solucion.md",
-      "pista": "Para cada afirmación, buscá qué número de la salida la decide: el inodo de cada nombre, la cantidad de enlaces o lo que devolvió cada llamada. Acordate de qué entradas tiene todo directorio y de qué guarda un enlace simbólico.",
+      "pista": "Para cada afirmación, buscá qué número de la salida la decide: el inode de cada nombre, la cantidad de enlaces o lo que devolvió cada llamada. Acordate de qué entradas tiene todo directorio y de qué guarda un enlace simbólico.",
       "titulo": "La explicación del árbol de la ferretería (20 min)"
     },
     {

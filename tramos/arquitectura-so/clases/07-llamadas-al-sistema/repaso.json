@@ -5,7 +5,7 @@
       "enunciado": "Caso ficticio. En Linux, un script con PID 4120 lanza `./indexador` en segundo plano y termina enseguida. `indexador` tiene el PID 4127 y trabaja con dos hilos. ¿Qué muestra después `ps -o pid,ppid,nlwp -p 4127`?",
       "tipo": "opcion",
       "opciones": [
-        "Nada: cuando termina el script, el núcleo termina también a los procesos que creó",
+        "Nada: cuando termina el script, el kernel termina también a los procesos que creó",
         "`4127 4120 2`: el `PPID` sigue guardando el número del que lo creó, aunque ya no exista",
         "`4127 1 2`, o en lugar del 1 el PID de un *subreaper*: otro padre, el mismo proceso y sus dos hilos"
       ],

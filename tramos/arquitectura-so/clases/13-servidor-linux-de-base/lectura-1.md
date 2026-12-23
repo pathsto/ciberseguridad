@@ -31,7 +31,7 @@ Cuatro palabras de la tabla:
 
 - Un **servicio** es un programa que corre de fondo, sin terminal. En Debian los arranca y los para **systemd**, el proceso 1, y se manejan con el comando `systemctl`.
 - Una **unidad** es cada cosa que maneja systemd: un servicio es un tipo de unidad.
-- Un **puerto** es un número con el que el kernel (el núcleo del sistema) decide a qué programa le entrega una conexión. Va junto a una dirección: `127.0.0.1:8080` acepta solo conexiones hechas desde la misma máquina; `0.0.0.0:80`, las que lleguen por cualquier dirección IPv4 que tenga la máquina, y `[::]:80`, lo mismo con IPv6.
+- Un **puerto** es un número con el que el kernel (el núcleo del sistema operativo) decide a qué programa le entrega una conexión. Va junto a una dirección: `127.0.0.1:8080` acepta solo conexiones hechas desde la misma máquina; `0.0.0.0:80`, las que lleguen por cualquier dirección IPv4 que tenga la máquina, y `[::]:80`, lo mismo con IPv6.
 - Un **hash** (huella) es un número calculado con el contenido de un archivo. Si cambia una letra, cambia el hash.
 
 Después de cada cambio se saca otra foto y se comparan con `diff`. Las líneas con `<` están solo en la primera y las que tienen `>`, solo en la segunda. Si las dos son iguales, `diff` no escribe nada y sale con 0; si hay diferencias, sale con 1.

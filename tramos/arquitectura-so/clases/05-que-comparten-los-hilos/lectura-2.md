@@ -18,8 +18,8 @@ El libro sigue este caso. `total` vale 50. El hilo 1 carga 50 en su registro y l
 
 El libro nombra el problema con cuatro términos, que vienen de Edsger Dijkstra:
 
-- **Condición de carrera** (*race condition*): el resultado depende del momento en que corre cada hilo. Con mala suerte, sale mal.
-- **Indeterminado** (*indeterminate*): un programa con condiciones de carrera puede dar un resultado distinto en cada corrida, como el programa de la suma de la primera lectura.
+- **Race condition** (condición de carrera): el resultado depende del momento en que corre cada hilo. Con mala suerte, sale mal.
+- **Indeterminado** (*indeterminate*): un programa con race conditions puede dar un resultado distinto en cada corrida, como el programa de la suma de la primera lectura.
 - **Sección crítica** (*critical section*): el pedazo de código que usa un dato compartido y que no tendrían que ejecutar dos hilos a la vez. Acá, las tres instrucciones.
 - **Exclusión mutua** (*mutual exclusion*): la garantía de que, si un hilo está en la sección crítica, ningún otro entra. Es lo que falta.
 
