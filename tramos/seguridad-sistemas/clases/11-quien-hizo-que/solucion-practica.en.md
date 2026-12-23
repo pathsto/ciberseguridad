@@ -1,5 +1,5 @@
 ---
-original: 4cfc5abfc50f
+original: f789a60a7e63
 ---
 # Solution: reconstructing a change
 
@@ -88,7 +88,7 @@ If something is missing from the copy, the gap is a fact too, but you only notic
 
 ## Part 6
 
-1. **False.** The message says `sudo` and names Noemí, but it was sent by `logger` from session 14, of Ulises’s account (fact D). It doesn’t show any `sudo` by Noemí, and the times being close doesn’t fix that.
+1. **False.** The message says `sudo` and names Noemí, but it was sent by `logger` from session 14, of Ulises’s account (fact D). It doesn’t show any `sudo` by Noemí, and the times being close doesn’t fix that. If you wrote “it isn’t enough” because Noemí could have had something to do with `sync.py`, that counts too: the question is still open, but the reason the report gives is false.
 2. **False.** `ppid=1` and fact G explain it: it was done by a service that systemd started. There was no session to take the auid from.
 3. **Not enough.** Event 812 shows it was opened for writing from Ulises’s session. It may have changed or not: `stat` keeps only the last modification, which is at 08:20:03.
 4. **It holds.** `_UID=1002` and `_AUDIT_SESSION=14` show it, and `LOGIN` 801 opened that session. It speaks about the account, not the person.
@@ -103,7 +103,7 @@ If something is missing from the copy, the gap is a fact too, but you only notic
 | 08:19:40 | That session sends a message in Noemí’s name | D |
 | 08:20:03 | The service opens the file; last modification | E, F and G |
 
-**The last modification** was made by `vuelos-sync`. Before accusing anyone, it’s worth asking who changed `sync.py` yesterday and what it’s for. That file belongs to Noemí’s account, and that says who can change it, not who did. With root, Ulises could too. Whoever uses Ulises’s account has to be asked about the message.
+**The last modification** was made by `vuelos-sync`: its event is from that second, and the 07:58 `tee` had already ended. Before accusing anyone, it’s worth asking who changed `sync.py` yesterday and what it’s for. That file belongs to Noemí’s account, and that says who can change it, not who did. With root, Ulises could too. Whoever uses Ulises’s account has to be asked about the message.
 
 **What is missing:** what each one wrote, because there’s no copy of the earlier file; who modified `sync.py`; whether event 812 changed anything; who was using each account; whether someone with root touched the logs, since both accounts have `sudo` for everything.
 

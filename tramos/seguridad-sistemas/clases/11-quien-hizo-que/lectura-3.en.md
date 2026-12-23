@@ -1,5 +1,5 @@
 ---
-original: 6c1026f4e1f5
+original: 90e25318bf63
 ---
 # What a log doesn’t prove (9 min)
 
@@ -17,6 +17,8 @@ In the test run, maia ran `sudo tee -a` on the sheet twice. The first time, a li
 ```
 
 Both events say the same, and only one changed the content. To tell them apart you need another source. `stat` shows the file’s last modification: it matched event 47 and was earlier than event 60. It isn’t perfect proof either: it keeps only the last one, and root can set a different date.
+
+The event’s time is when the file was opened. A program can keep the file open and write later: here `tee` ended right away.
 
 The event doesn’t say **what** was written either. For that you need the file from before and the one from after.
 

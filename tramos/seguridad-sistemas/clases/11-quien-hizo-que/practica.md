@@ -49,7 +49,7 @@ No abras las salidas guardadas antes de escribir tu predicción.
 
 ## 2. Poner la regla y generar los hechos (30 min)
 
-1. **Tu propio auid.** El kernel muestra el de cada proceso en `/proc/self/loginuid`. Predecí los tres números y después corré:
+1. **Tu propio auid.** El kernel muestra el de cada proceso en `/proc/self/loginuid`. Predecí los cuatro números y después corré:
 
    ```sh
    id -u
@@ -233,7 +233,7 @@ Un club de globos aerostáticos guarda en `/srv/vuelos/autorizados.txt` quién p
 | C | Audit: `SYSCALL 07:58:12…:812 syscall=openat success=yes auid=ulises uid=root ses=14 comm=tee key=autorizados`. |
 | D | `journalctl -t sudo`: `08:19:40 sudo[2210]: noemi : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/tee -a /srv/vuelos/autorizados.txt`. Su ficha: `_COMM=logger _UID=1002 _AUDIT_LOGINUID=1002 _AUDIT_SESSION=14`. |
 | E | Audit: `SYSCALL 08:20:03…:845 syscall=openat success=yes auid=unset uid=root ses=unset ppid=1 comm=python3 key=autorizados`. |
-| F | `stat` del archivo: última modificación, 08:20:03. |
+| F | `stat` del archivo: última modificación, 08:20:03. El `tee` del dato C y el `python3` del E terminaron en el mismo segundo en que abrieron el archivo. |
 | G | Journal: `08:20:03 systemd[1]: Starting vuelos-sync.service`. El servicio corre `/usr/local/lib/vuelos/sync.py`, que es de la cuenta `noemi`, se modificó ayer a las 18:10 y no está vigilado. |
 
 Alguien escribió este informe:

@@ -85,7 +85,7 @@ Si falta algo en la copia, el hueco también es un dato, pero solo se nota si se
 
 ## Parte 6
 
-1. **Falso.** El mensaje dice `sudo` y nombra a Noemí, pero lo mandó `logger` desde la sesión 14, de la cuenta de Ulises (dato D). No muestra ningún `sudo` de Noemí, y la cercanía de las horas no lo arregla.
+1. **Falso.** El mensaje dice `sudo` y nombra a Noemí, pero lo mandó `logger` desde la sesión 14, de la cuenta de Ulises (dato D). No muestra ningún `sudo` de Noemí, y la cercanía de las horas no lo arregla. Si escribiste «no alcanza» porque Noemí pudo tener que ver con `sync.py`, también vale: esa pregunta sigue abierta, pero la razón que da el informe es falsa.
 2. **Falso.** `ppid=1` y el dato G lo explican: lo hizo un servicio que arrancó systemd. No había una sesión de la que tomar el auid.
 3. **No alcanza.** El evento 812 muestra que se abrió para escribir desde la sesión de Ulises. Pudo cambiar o no: `stat` guarda solo la última modificación, que es de las 08:20:03.
 4. **Se sostiene.** `_UID=1002` y `_AUDIT_SESSION=14` lo muestran, y el `LOGIN` 801 abrió esa sesión. Habla de la cuenta, no de la persona.
@@ -100,7 +100,7 @@ Si falta algo en la copia, el hueco también es un dato, pero solo se nota si se
 | 08:19:40 | Esa sesión manda un mensaje a nombre de Noemí | D |
 | 08:20:03 | El servicio abre el archivo; última modificación | E, F y G |
 
-**La última modificación** la hizo `vuelos-sync`. Antes de acusar a nadie conviene preguntar quién cambió `sync.py` ayer y para qué está. Ese archivo es de la cuenta de Noemí, y eso dice quién puede cambiarlo, no quién lo hizo. Con root, Ulises también podía. A quien usa la cuenta de Ulises hay que preguntarle por el mensaje.
+**La última modificación** la hizo `vuelos-sync`: su evento es de ese segundo, y el `tee` de las 07:58 ya había terminado. Antes de acusar a nadie conviene preguntar quién cambió `sync.py` ayer y para qué está. Ese archivo es de la cuenta de Noemí, y eso dice quién puede cambiarlo, no quién lo hizo. Con root, Ulises también podía. A quien usa la cuenta de Ulises hay que preguntarle por el mensaje.
 
 **Qué falta:** qué escribió cada uno, porque no hay copia del archivo anterior; quién modificó `sync.py`; si el evento 812 cambió algo; quién usaba cada cuenta; si alguien con root tocó los registros, ya que las dos cuentas tienen `sudo` para todo.
 

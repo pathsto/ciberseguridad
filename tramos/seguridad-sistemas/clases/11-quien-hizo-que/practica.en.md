@@ -1,5 +1,5 @@
 ---
-original: 5d22b6568abb
+original: 2d6a9e8f4d59
 ---
 # Reconstructing a change
 
@@ -52,7 +52,7 @@ Don’t open the saved output before writing your prediction.
 
 ## 2. Set the rule and produce the facts (30 min)
 
-1. **Your own auid.** The kernel shows each process’s auid in `/proc/self/loginuid`. Predict the numbers and then run:
+1. **Your own auid.** The kernel shows each process’s auid in `/proc/self/loginuid`. Predict the four numbers and then run:
 
    ```sh
    id -u
@@ -236,7 +236,7 @@ A hot-air balloon club keeps in `/srv/vuelos/autorizados.txt` who is allowed to 
 | C | Audit: `SYSCALL 07:58:12…:812 syscall=openat success=yes auid=ulises uid=root ses=14 comm=tee key=autorizados`. |
 | D | `journalctl -t sudo`: `08:19:40 sudo[2210]: noemi : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/tee -a /srv/vuelos/autorizados.txt`. Its card: `_COMM=logger _UID=1002 _AUDIT_LOGINUID=1002 _AUDIT_SESSION=14`. |
 | E | Audit: `SYSCALL 08:20:03…:845 syscall=openat success=yes auid=unset uid=root ses=unset ppid=1 comm=python3 key=autorizados`. |
-| F | `stat` on the file: last modification, 08:20:03. |
+| F | `stat` on the file: last modification, 08:20:03. The `tee` in fact C and the `python3` in E ended in the same second they opened the file. |
 | G | Journal: `08:20:03 systemd[1]: Starting vuelos-sync.service`. The service runs `/usr/local/lib/vuelos/sync.py`, which belongs to the account `noemi`, was modified yesterday at 18:10 and isn’t watched. |
 
 Someone wrote this report:

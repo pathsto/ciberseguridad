@@ -1,5 +1,5 @@
 {
-  "original": "e8aab463fc81",
+  "original": "20d7e37f0d70",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. In a puppet theatre, a rule watches `funciones.txt` with `perm=wa`. This event appears: `syscall=fchmodat success=yes auid=iris uid=root ses=8 comm=chmod key=funciones`. What happened to the file?",
@@ -43,7 +43,7 @@
       "explicacion": "The auid tells accounts apart. If the agent signs in with Nadia’s, no filter separates them afterwards. Searching by `comm` or by the time may give hints, but it depends on neither of them changing the way they work. An account of its own fixes the log and also allows least privilege, from Introduction to security: the agent gets only its task. Check that your answer has both tests, the one that separates the two and the one that fails."
     },
     "final-6": {
-      "enunciado": "Fictional case. The sheet `reservas.txt` of a mountain hut is watched. It was last modified at 06:30:02. There are three events: 06:29:10, `auid=oscar`, `success=yes`; 06:30:02, `auid=unset`, `ppid=1`, `success=yes`; 06:41:00, `auid=lidia`, `success=yes`. All three opened it to add. Which session or service made the last modification?",
+      "enunciado": "Fictional case. The sheet `reservas.txt` of a mountain hut is watched. It was last modified at 06:30:02. There are three events: 06:29:10, `auid=oscar`, `success=yes`; 06:30:02, `auid=unset`, `ppid=1`, `success=yes`; 06:41:00, `auid=lidia`, `success=yes`. All three programs opened it to add and ended in that same second. Which session or service made the last modification?",
       "opciones": [
         "Lidia’s session: it’s the last event",
         "The 06:30:02 service",

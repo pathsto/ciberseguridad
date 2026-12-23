@@ -15,6 +15,8 @@ En la corrida de prueba, maia corrió dos veces `sudo tee -a` sobre la planilla.
 
 Los dos eventos dicen lo mismo, y uno solo cambió el contenido. Para distinguirlos hace falta otra fuente. `stat` muestra la última modificación del archivo: coincidía con el 47 y era anterior al 60. Tampoco es una prueba perfecta: guarda solo la última, y root puede ponerle otra fecha.
 
+La hora del evento es la de la apertura. Un programa puede dejar el archivo abierto y escribir más tarde: acá `tee` terminó enseguida.
+
 El evento tampoco dice **qué** se escribió. Para eso hacen falta el archivo de antes y el de después.
 
 ## El silencio
