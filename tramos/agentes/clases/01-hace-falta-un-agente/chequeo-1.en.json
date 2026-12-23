@@ -1,0 +1,32 @@
+{
+  "original": "d91e21ac3ca3",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A lighthouse museum receives visit requests through a form with three fields: day, time slot and number of people. The group has to be booked in if there’s room. What should be tried first?",
+      "opciones": [
+        "A model that reads each request and says whether the group fits",
+        "A program that compares the number with the free places",
+        "An agent that checks the diary and decides what to do"
+      ],
+      "explicacion": "A program that compares two numbers. Everything it decides on already arrives in fields, so it can be written in advance. The most likely mistake is the third one: the diary has to be checked, and that looks like a job for an agent. But the same thing is always checked, with the same sum. The model might answer correctly, and it might also get wrong a subtraction that a program always does the same way."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The same museum adds a free-text field: “Anything we should know?”. It wants to mark the groups that need to avoid stairs. People write “my grandfather is coming with a walking stick” or “we’re bringing the pushchair”. In 60 old comments, no word was in more than four. If the mark is wrong, the guide corrects it. What is the simplest thing that is enough?",
+      "opciones": [
+        "A list of words such as “ramp” and “chair”",
+        "An agent that looks up the group in earlier visits",
+        "One call to a model that reads the comment"
+      ],
+      "explicacion": "One call. The answer is in the comment, written in a thousand ways, and reading it is enough. If it fails, it gets corrected. The most likely mistake is the first one: the list works with the comments you’ve already seen, and here it was seen that each person uses different words. The agent adds lookups that aren’t needed: that this group came before doesn’t say whether someone with a walking stick is coming today."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone asks whether they can get married at the top of the lighthouse. The museum has no policy on that and nobody has thought about it. A model answers: “Yes, with 30 days’ notice”. What should be done with that answer?",
+      "opciones": [
+        "Pass the question on to whoever can decide it",
+        "Publish it: it’s reasonable and well written",
+        "Give the model tools so that it can confirm it"
+      ],
+      "explicacion": "Pass it on to whoever decides. A fact is missing that nobody has, because nobody has decided it: the 30 days came from the model. The most likely mistake is the third one, which sounds prudent. A tool helps to find something that is somewhere, and this isn’t. That the sentence is reasonable doesn’t make it a museum policy."
+    }
+  }
+}
