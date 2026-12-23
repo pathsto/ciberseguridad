@@ -1,5 +1,5 @@
 ---
-original: aa8668fa3be3
+original: 000047eb1ad2
 ---
 # A rule says who, where, as whom and what
 
@@ -42,7 +42,7 @@ What changes if Irupé's rule ends earlier? There are three forms:
 | `/usr/bin/systemctl ""` | `systemctl` alone, with no arguments |
 | `/usr/bin/systemctl` | `systemctl` with **any** argument |
 
-The third looks like the shortest and most cautious. It's the widest: it allows restarting the scale and also stopping any service or shutting down the machine. In a rule, what isn't written isn't forbidden: it's left open.
+The third looks like the shortest and most cautious. It's the widest: it allows restarting the scale and also stopping any service or shutting down the machine. sudo refuses commands that no rule names. But if the rule names a command and says nothing about its arguments, the arguments are left open.
 
 The first one has a cost. `sudo` compares what the person typed with what the rule says, without knowing what it means. For `systemctl`, `balanza` and `balanza.service` are the same service. For this rule they aren't: `sudo systemctl restart balanza` is refused. Whoever gets the permission has to know how to type it.
 

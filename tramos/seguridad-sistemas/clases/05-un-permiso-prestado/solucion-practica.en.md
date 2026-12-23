@@ -1,5 +1,5 @@
 ---
-original: 4fb7a657508e
+original: f74aa6bbda8e
 ---
 # Reference solution: a rule for Teo
 
@@ -72,7 +72,7 @@ Other forms are fine: both on one line separated by a comma, without `(root)` in
 ## 6. The planetarium
 
 1. **Yes.** The rule is exact and what it hands over isn't in the rule. The service runs as root, because the unit has no `User=`, and it runs a file from Lucio's folder. He can change it, and with the restart he chooses when it runs. It's the third question: who can change what's going to be run.
-2. Have the service run with an account of its own and without privileges: `User=proyector` in the unit. The rule can stay the same. Lucio still chooses what that program does, which is his job, but no longer as root. Another option is for the program to live in a folder of root's and for someone to review each change: it protects more and takes part of his task away from Lucio.
+2. Have the service run with an account of its own and without privileges: `User=proyector` in the unit. The rule can stay the same. Lucio still chooses what that program does, which is his job, but no longer as root. That account has to be able to read the program: if Lucio's home folder is closed, as in Debian 13, it's better to move the program to `/srv/proyector`, owned by Lucio, and change `ExecStart`. `User=lucio` is also fine, if it's enough to move the projector: the service then lends him nothing. Another option is for the program to live in a folder of root's and for someone to review each change: it protects more and takes part of his task away from Lucio.
 3. Take the `s` off and give Renata a rule: `renata ALL=(root) /opt/cupula/girar ""`, or with its exact arguments if it takes any. First: what it needs from root, whether an account that can use the motor is enough, who wrote the program, and whether anyone else can change that file or its folder. As it is, any account on the machine can run it.
 4. It has to go through: Lucio restarts, the projector works and the process runs as `proyector`, with `ps -o user,args`. It mustn't go through: that program can't read a file only root can read. Another one is fine, if it tests the change and not what was already right.
 5. For example: that `iniciar.py` is root's and so is its folder; that Lucio already administers the entire machine; or that `girar` is called by another program. Any one is fine if it says which answer changes.

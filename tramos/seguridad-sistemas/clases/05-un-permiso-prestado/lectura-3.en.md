@@ -1,11 +1,11 @@
 ---
-original: deaacc119f89
+original: 303211559519
 ---
 # When the permission is in the file
 
 ## A program that runs as its owner
 
-Your password is stored in `/etc/shadow`, a file your account can neither read nor change. Even so, `passwd` lets you change it, and without any sudo rule. Look at its permissions:
+Your password is stored in `/etc/shadow`, a file your account can neither read nor change. Even so, `passwd` lets you change it, and without any sudo rule. Look at its permissions (on your machine the size and date may differ):
 
 ```text
 $ ls -l /usr/bin/passwd
@@ -57,7 +57,7 @@ A package name answers **where it came from**. The **what for** is missing: if n
 
 ## Takeaways
 
-- A sudo rule says who, where, as whom and what. What isn't written is left open.
+- A sudo rule says who, where, as whom and what. If it names a command without arguments, it lets any of them through.
 - `visudo -c` checks the writing; what the rule lets through is tested on both sides.
 - Three questions for each rule: what else matches, what else the program can do and who can change it.
 - A setuid program lends its owner to anyone who runs it. Each one needs an origin and a reason.

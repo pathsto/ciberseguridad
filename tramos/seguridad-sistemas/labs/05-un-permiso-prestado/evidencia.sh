@@ -25,6 +25,8 @@ grep -Ev '^(#|$)' /etc/sudoers; ls -la /etc/sudoers.d
 find / -xdev -type f -perm /6000 -printf '%M %u:%g %p\n' | sort -k3 > /tmp/antes.txt
 bash vivero.sh crear
 ls -la /srv/turnos /usr/local/lib/turnos /usr/local/bin/turnos-ayuda
+mostrar ls -l /srv/turnos /usr/local/lib/turnos
+mostrar ls -ld /srv/turnos
 mostrar systemd-analyze verify /etc/systemd/system/turnos.service
 
 echo '== parte 2: la regla'
@@ -145,6 +147,7 @@ exigir 'lo que agregó el laboratorio' '-rwsr-xr-x root:root /usr/local/bin/turn
 buscar | awk '{print $3}' | while read -r archivo; do dpkg -S "$archivo" 2>&1 || true; done
 mostrar dpkg -V sudo
 mostrar dpkg -V passwd
+mostrar ls -l /usr/bin/passwd
 echo '-- passwd, por dentro: quién lo corre y con qué permisos'
 (sleep 3 | runuser -u teo -- passwd > /dev/null 2>&1 || true) &
 sleep 1; quien=$(ps -o ruser,euser,args -C passwd); echo "$quien"; wait $!

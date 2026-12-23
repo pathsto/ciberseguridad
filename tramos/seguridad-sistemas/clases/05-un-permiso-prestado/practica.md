@@ -87,7 +87,7 @@ Teo va a escribir exactamente `sudo systemctl restart turnos.service` y `sudoedi
 
 ## 3. Instalarla y probar los dos lados (40 min)
 
-1. **La vuelta atrás, primero.** Abrí otra consola de la máquina virtual (Alt+F2, y Alt+F1 para volver) y dejá ahí una sesión de root abierta, con `sudo -i`. Si algo sale mal con las reglas, desde esa sesión podés borrar el archivo.
+1. **La vuelta atrás, primero.** Abrí otra consola de la máquina virtual (Alt+F2, y Alt+F1 para volver) u otra ventana de terminal, y dejá ahí una sesión de root abierta, con `sudo -i`. Si algo sale mal con las reglas, desde esa sesión podés borrar el archivo.
 2. Instalá la regla. `install` copia el archivo y le pone dueño y permisos en un solo paso; `0440` es solo lectura para root y su grupo:
 
    ```sh
@@ -99,7 +99,7 @@ Teo va a escribir exactamente `sudo systemctl restart turnos.service` y `sudoedi
 3. Anotá qué esperás de `sudo -l -U teo` y corrélo. ¿Aparece alguna regla que no escribiste vos? Después corré `sudo bash check.sh instalada`: muestra todas las reglas que le tocan a Teo en la máquina y revisa los mismos pedidos con ellas.
 
    Con salidas guardadas: **salida B**.
-4. Las dos comprobaciones anteriores son consultas. Falta hacer los pedidos de verdad, con la cuenta de Teo. Ponele una contraseña con `sudo passwd teo` y entrá con su cuenta en una tercera consola (Alt+F3), o con `su - teo`.
+4. Las dos comprobaciones anteriores son consultas. Falta hacer los pedidos de verdad, con la cuenta de Teo. Ponele una contraseña con `sudo passwd teo` y entrá con su cuenta en una tercera consola o ventana, o con `su - teo`.
 5. **Pedido 2, con el editor abierto.** Como Teo:
 
    ```sh
@@ -147,7 +147,7 @@ El registro es de la cuenta `balanza`, que lo puede leer. En `/etc/balanza` escr
 
    Con salidas guardadas: **salida E**.
 2. Para cada uno, buscá el paquete con `dpkg -S` y la ruta. Armá una tabla: ruta, si es setuid o setgid y de quién, paquete, para qué sirve, y tu decisión (dejar, averiguar o sacar el permiso). Para saber qué hace un programa, `man` y su nombre.
-3. Hay uno que ningún paquete trae. Encontralo y contestá: ¿qué pudo haberlo puesto ahí? Buscalo en `vivero.sh`. ¿Qué habrías hecho si no supieras de dónde salió?
+3. Al menos uno no lo trae ningún paquete: el que está en `/usr/local/bin`. Encontralo y contestá: ¿qué pudo haberlo puesto ahí? Buscalo en `vivero.sh`. ¿Qué habrías hecho si no supieras de dónde salió?
 4. Es una copia de `true`, un programa que no hace nada, puesta para esta práctica. Sacale el permiso con `sudo chmod u-s` y su ruta, anotá qué esperás ver y repetí la búsqueda.
 5. Elegí un paquete de tu tabla y corré `sudo dpkg -V` con su nombre. ¿Qué comprueba esa salida y qué no?
 6. No le saques el permiso a los demás. Elegí uno que en tu máquina no se use y escribí qué comprobarías antes de sacárselo, y cuándo volverías a mirarlo.

@@ -1,5 +1,5 @@
 ---
-original: 205cd8027e53
+original: 039ca8012417
 ---
 # Solution: the nursery's guide to permissions
 
@@ -7,7 +7,7 @@ The wrong ones are **2**, **7** and **8**.
 
 ## The three wrong ones
 
-**2. It's the other way round: with no arguments in the rule, any of them gets through.** **Evidence:** `sudoers(5)` says that, if no arguments are specified, the person can run the command with whichever ones they want. **Smallest test:** in a practice file, a rule ending in `/usr/bin/systemctl`, and `bash check.sh`: the requests to stop `turnos` and to restart `ssh` show up as allowed. **What was needed:** writing the arguments, or `""` if it takes none.
+**2. It's the other way round: with no arguments in the rule, any of them gets through.** **Evidence:** `sudoers(5)` says that, if no arguments are specified, the person can run the command with whichever ones they want. **Smallest test:** in `trabajo/turnos-teo`, without installing it, a rule ending in `/usr/bin/systemctl`, and `bash check.sh`: the requests to stop `turnos` and to restart `ssh` show up as allowed. **What was needed:** writing the arguments, or `""` if it takes none.
 
 **7. Rules add up.** The exact rule takes nothing away from someone who can already do everything. **Evidence and smallest test:** `sudo -l -U teo` shows both rules, and a request the exact one doesn't name, such as stopping `turnos`, matches the group's. **What was needed:** taking Teo out of the `sudo` group, as well as giving him his rule.
 

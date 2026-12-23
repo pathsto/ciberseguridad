@@ -2,7 +2,7 @@
 
 ## Un programa que corre como su dueño
 
-Tu contraseña está guardada en `/etc/shadow`, un archivo que tu cuenta no puede leer ni cambiar. Aun así, `passwd` te deja cambiarla, y sin ninguna regla de sudo. Mirá sus permisos:
+Tu contraseña está guardada en `/etc/shadow`, un archivo que tu cuenta no puede leer ni cambiar. Aun así, `passwd` te deja cambiarla, y sin ninguna regla de sudo. Mirá sus permisos (en tu máquina, el tamaño y la fecha pueden cambiar):
 
 ```text
 $ ls -l /usr/bin/passwd
@@ -54,7 +54,7 @@ Un nombre de paquete contesta **de dónde vino**. Falta el **para qué**: si nad
 
 ## Para llevarte
 
-- Una regla de sudo dice quién, dónde, como quién y qué. Lo que no se escribe queda abierto.
+- Una regla de sudo dice quién, dónde, como quién y qué. Si nombra un comando sin argumentos, deja pasar cualquiera.
 - `visudo -c` comprueba la escritura; lo que la regla deja pasar se prueba de los dos lados.
 - A cada regla, tres preguntas: qué más coincide, qué más sabe hacer el programa y quién puede cambiarlo.
 - Un programa setuid le presta su dueño a cualquiera que lo ejecute. Cada uno necesita un origen y un motivo.

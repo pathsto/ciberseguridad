@@ -39,7 +39,7 @@ Son las mismas cuatro partes: quien esté en el grupo `sudo`, en cualquier equip
 | `/usr/bin/systemctl ""` | `systemctl` solo, sin ningún argumento |
 | `/usr/bin/systemctl` | `systemctl` con **cualquier** argumento |
 
-La tercera parece la más corta y prudente. Es la más ancha: permite reiniciar la balanza y también parar cualquier servicio o apagar el equipo. En una regla, lo que no se escribe no queda prohibido: queda abierto.
+La tercera parece la más corta y prudente. Es la más ancha: permite reiniciar la balanza y también parar cualquier servicio o apagar el equipo. sudo rechaza los comandos que ninguna regla nombra. Pero si la regla nombra un comando y no dice nada de sus argumentos, los argumentos quedan abiertos.
 
 La primera tiene un costo. `sudo` compara lo que la persona escribió con lo que dice la regla, sin saber qué significa. Para `systemctl`, `balanza` y `balanza.service` son el mismo servicio. Para esta regla no: `sudo systemctl restart balanza` se rechaza. Quien reciba el permiso tiene que saber cómo escribirlo.
 

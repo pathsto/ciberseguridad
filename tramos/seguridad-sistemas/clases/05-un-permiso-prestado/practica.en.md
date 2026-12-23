@@ -1,5 +1,5 @@
 ---
-original: f34a9840a58c
+original: 20b929b9871b
 ---
 # A rule for Teo
 
@@ -90,7 +90,7 @@ Teo will type exactly `sudo systemctl restart turnos.service` and `sudoedit -u t
 
 ## 3. Install it and test both sides (40 min)
 
-1. **The way back, first.** Open another console on the virtual machine (Alt+F2, and Alt+F1 to go back) and leave a root session open there, with `sudo -i`. If something goes wrong with the rules, you can delete the file from that session.
+1. **The way back, first.** Open another console on the virtual machine (Alt+F2, and Alt+F1 to go back) or another terminal window, and leave a root session open there, with `sudo -i`. If something goes wrong with the rules, you can delete the file from that session.
 2. Install the rule. `install` copies the file and sets its owner and permissions in one step; `0440` is read-only for root and its group:
 
    ```sh
@@ -102,7 +102,7 @@ Teo will type exactly `sudo systemctl restart turnos.service` and `sudoedit -u t
 3. Note what you expect from `sudo -l -U teo` and run it. Does any rule you didn't write show up? Then run `sudo bash check.sh instalada`: it shows all the rules on the machine that apply to Teo and checks the same requests against them.
 
    With saved output: **output B**.
-4. The two checks above are queries. What's left is making the real requests, with Teo's account. Give it a password with `sudo passwd teo` and log in with his account on a third console (Alt+F3), or with `su - teo`.
+4. The two checks above are queries. What's left is making the real requests, with Teo's account. Give it a password with `sudo passwd teo` and log in with his account on a third console or window, or with `su - teo`.
 5. **Request 2, with the editor open.** As Teo:
 
    ```sh
@@ -150,7 +150,7 @@ The log belongs to the `balanza` account, which can read it. Only root writes in
 
    With saved output: **output E**.
 2. For each one, look up the package with `dpkg -S` and the path. Build a table: path, whether it's setuid or setgid and whose, package, what it's for, and your decision (leave it, find out or take the permission off). To know what a program does, `man` and its name.
-3. There's one no package brings. Find it and answer: what may have put it there? Look for it in `vivero.sh`. What would you have done if you didn't know where it came from?
+3. At least one isn't brought by any package: the one in `/usr/local/bin`. Find it and answer: what may have put it there? Look for it in `vivero.sh`. What would you have done if you didn't know where it came from?
 4. It's a copy of `true`, a program that does nothing, put there for this practice. Take the permission off with `sudo chmod u-s` and its path, note what you expect to see and repeat the search.
 5. Choose a package from your table and run `sudo dpkg -V` with its name. What does that output check and what doesn't it?
 6. Don't take the permission off the others. Choose one that isn't used on your machine and write what you'd check before taking it off, and when you'd look at it again.
