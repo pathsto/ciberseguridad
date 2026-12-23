@@ -1,5 +1,5 @@
 ---
-original: 7ac8e2c11cc4
+original: 769772421da9
 ---
 # Where to ask each question
 
@@ -44,4 +44,4 @@ F1 travels over the internet with TLS. That answers two of its three questions: 
 
 TLS also lets you check which server you are talking to. Checking who is at the other end, the client, is optional: if nobody said it is done, you ask.
 
-> **Sources:** adapted from [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), section “Threat Identification”, by OWASP Cheat Sheet Series, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), on going through components, flows and boundaries with the six categories. Changes: translation, summary, and our own case and rules for noting. Link only: S. Hernan, S. Lambert, T. Ostwald and A. Shostack, [Uncover Security Design Flaws Using The STRIDE Approach](https://learn.microsoft.com/en-us/archive/msdn-magazine/2006/november/uncover-security-design-flaws-using-the-stride-approach) (2006), figure 5, where the table comes from; Microsoft Learn, [Repudiation](https://learn.microsoft.com/en-us/training/modules/tm-use-a-framework-to-identify-threats-and-find-ways-to-reduce-or-eliminate-risk/4-repudiation-not-claiming-responsibility-for-an-action-taken), on logs; E. Rescorla, [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html), §1, on what TLS 1.3 offers.
+> **Sources:** adapted from [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html), section “Threat Identification”, by OWASP Cheat Sheet Series, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), on going through components, flows and boundaries with the six categories. Changes: translation, summary, and our own case and rules for noting. Link only: S. Hernan, S. Lambert, T. Ostwald and A. Shostack, [Uncover Security Design Flaws Using The STRIDE Approach](https://learn.microsoft.com/en-us/archive/msdn-magazine/2006/november/uncover-security-design-flaws-using-the-stride-approach) (2006), figure 5, where the table comes from; Microsoft Learn, [Repudiation](https://learn.microsoft.com/en-us/training/modules/tm-use-a-framework-to-identify-threats-and-find-ways-to-reduce-or-eliminate-risk/4-repudiation-not-claiming-responsibility-for-an-action-taken), on logs; E. Rescorla, [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html), §1, on what TLS 1.3 offers.

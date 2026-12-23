@@ -58,4 +58,4 @@ Antes de pasar a los dos encargos, guardá en el campo de resultado las tres dec
 
 **Para retomar:** guardá ambos resultados, tu explicación y el dato que te hizo revisar o sostener una decisión.
 
-**Referencia de la clase 06.** E. Rescorla, [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html), §1, en inglés. Solo enlace para el alcance del canal TLS 1.3.
+**Referencia de la clase 06.** E. Rescorla, [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html), §1, en inglés. Solo enlace para el alcance del canal TLS 1.3.

@@ -10,7 +10,7 @@
         "Recupera la medida por retransmisión TLS"
       ],
       "correcta": 1,
-      "explicacion": "Si falla la autenticación del registro, el receptor termina la conexión (RFC 8446, §5.2). Conservar el tamaño no valida el contenido y TLS no reconstruye automáticamente la medida. Repaso previsto: clase 11."
+      "explicacion": "Si falla la autenticación del registro, el receptor termina la conexión (RFC 9846, §5.2). Conservar el tamaño no valida el contenido y TLS no reconstruye automáticamente la medida. Repaso previsto: clase 11."
     },
     {
       "id": "final-2",

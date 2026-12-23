@@ -1,5 +1,5 @@
 ---
-original: 9f48499ea368
+original: f87db9f61316
 ---
 # The limit of the channel (8 min)
 
@@ -11,7 +11,7 @@ On the Web, HTTPS uses that protection for HTTP communication, the exchange of r
 
 At the endpoint where TLS terminates, the program can receive the original data. If it then forwards them, that other stretch has to be studied. If it stores them, you need to find out how it stores them. And verifying the server's identity does not assess the honesty of the business, nor does it identify the person sitting in front of the browser.
 
-> **Sources:** Electronic Frontier Foundation, [What Should I Know About Encryption?](https://ssd.eff.org/module/what-should-i-know-about-encryption), original English edition; the class card links its official Spanish translation, [¿Qué debo saber sobre el cifrado?](https://ssd.eff.org/es/module/%C2%BFqu%C3%A9-es-el-cifrado), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Summary of the section on transport, with its example of what an eavesdropper sees, and our own example. E. Rescorla, [RFC 8446, §§1, 5.4 and E.3](https://www.rfc-editor.org/rfc/rfc8446.html), [IETF Trust](https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/), link only to contrast guarantees and sizes, not reproduced.
+> **Sources:** Electronic Frontier Foundation, [What Should I Know About Encryption?](https://ssd.eff.org/module/what-should-i-know-about-encryption), original English edition; the class card links its official Spanish translation, [¿Qué debo saber sobre el cifrado?](https://ssd.eff.org/es/module/%C2%BFqu%C3%A9-es-el-cifrado), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Summary of the section on transport, with its example of what an eavesdropper sees, and our own example. E. Rescorla, [RFC 9846, §§1, 5.4 and F.3](https://www.rfc-editor.org/rfc/rfc9846.html), [IETF Trust](https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/), link only to contrast guarantees and sizes, not reproduced.
 
 ## Individual ruling
 
