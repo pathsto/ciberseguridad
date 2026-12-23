@@ -25,7 +25,7 @@ Copiá la ficha y completala. Las pistas dicen dónde mirar, no qué vas a encon
 | Pregunta | Tu respuesta | Dónde lo dice | Pista |
 |---|---|---|---|
 | Norma, enlace, versión y fecha de consulta | | | El encabezado |
-| ¿A quién obliga? | | | El primer párrafo y el que sigue; las definiciones del artículo 2 |
+| ¿A quién obliga? | | | El primer párrafo y los que siguen; las definiciones del artículo 2 |
 | ¿A qué? | | | El verbo, y para qué son las medidas |
 | ¿Desde cuándo? | | | La parte 1 |
 | ¿Con qué excepción? | | | Buscá «no se aplicará». Después leé el 14 septies y decidí si exime a alguien |

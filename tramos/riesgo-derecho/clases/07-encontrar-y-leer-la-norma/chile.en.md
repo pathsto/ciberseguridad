@@ -1,5 +1,5 @@
 ---
-original: 3f33e3e9db3b
+original: 55c4b3c0863d
 ---
 **Help allowed:** documentation. Only the linked official pages and the readings. The texts are in Spanish. A browser translation can help you find a passage; on the sheet, note the article number and copy the original phrase next to your translation.
 
