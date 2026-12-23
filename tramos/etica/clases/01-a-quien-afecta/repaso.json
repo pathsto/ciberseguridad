@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En el cuaderno de la portería no hay ninguna visita anotada el martes. No sabés si se anotan todas. ¿Qué podés afirmar?",
+      "opciones": [
+        "Que el martes no vino nadie de visita",
+        "Que alguien se olvidó de anotar una visita",
+        "Que en el cuaderno no figura ninguna visita"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no figura ninguna. Es lo único que muestra el cuaderno. Para decir que no vino nadie, tendrías que saber que se anotan todas las visitas. Que alguien se olvidó también es posible, pero es un supuesto. Hoy vas a usar la misma diferencia: lo que el texto dice, lo que no dice y lo que suponés."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. «En el club nadie se quejó del horario nuevo de la pileta. Por lo tanto, a nadie le molesta.» Imaginá un caso posible en el que lo primero sea cierto y lo segundo sea falso.",
+      "respuesta_modelo": "Por ejemplo: a una nadadora el horario no le sirve y dejó de ir sin decir nada. O le molesta a alguien que no sabe dónde quejarse.",
+      "explicacion": "Si existe un caso así, la conclusión no se sigue. El argumento usa sin decirlo que toda persona molesta se queja. Tu caso puede ser otro: sirve si nadie se quejó y a alguien le molesta igual."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «El local tiene rampa. Por lo tanto, cualquiera puede entrar sin ayuda.» ¿Qué premisa usa sin decirla?",
+      "opciones": [
+        "Que antes de la rampa había escalones",
+        "Que con una rampa alcanza para todos",
+        "Que mucha gente ya usa esa rampa"
+      ],
+      "correcta": 1,
+      "explicacion": "Que con una rampa alcanza para todos. Sin eso, la conclusión no se sostiene: quien no ve bien o no puede empujar la puerta quizás necesite otra cosa. Las otras dos pueden ser ciertas, pero si fueran falsas el argumento quedaría igual. Es la prueba de la clase 2 de Pensamiento crítico: imaginá que la premisa es falsa y mirá si algo se cae."
+    }
+  ]
+}

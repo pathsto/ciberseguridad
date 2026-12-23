@@ -1,0 +1,56 @@
+{
+  "original": "693c3c48c0b9",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bus line's sheet says: “1. People waiting let the bus know through the app. 2. A program skips the stops where nobody did. 3. The driver gets the list of stops when leaving”. The table has a row for those who use the app and another for the driver. Which row can be added without assuming anything?",
+      "opciones": [
+        "Someone waiting who doesn't have the app",
+        "Someone who programmed the list of stops",
+        "Someone who lives opposite a skipped stop"
+      ],
+      "explicacion": "Someone waiting without the app. It comes from putting lines 1 and 2 together: if nobody else let the bus know, it goes straight past. They are someone “outside”: they would like to travel and can't let the bus know. Something may also change for whoever programmed it and whoever lives opposite, but the sheet doesn't show what. They would go in as assumptions."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A school's sheet says: “Before bringing in the program that puts the classes together, the management held an open meeting for the families. 12 out of 80 came”. It says nothing else about the meeting. What goes under “Did they have a say?” for the families?",
+      "opciones": [
+        "Yes, and they agreed: nobody objected",
+        "No: so few came that the meeting doesn't count",
+        "There was one. It doesn't say what was discussed"
+      ],
+      "explicacion": "There was a meeting and we don't know what was discussed. They may have been asked and they may only have been informed. The first option invents an agreement. The second turns low attendance into a “no”: it is a reason to find out what time it was and how it was announced, and the sheet doesn't tell."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At an ice cream shop, a program sets the shifts. The table says: “Server: knows their shift ten days ahead”, “The owner: no longer sets the shifts by hand” and “Customer: finds two people serving, as before”. One fact changes: now the program announces the shift the day before. A row is corrected if it stopped being true or became incomplete. Which do you correct?",
+      "opciones": [
+        "The server's and the owner's",
+        "Only the server's",
+        "All three, because it is the same program"
+      ],
+      "explicacion": "Only the server's: “ten days” stopped being true. The owner still doesn't set the shifts by hand, and customers find the same number of people. There may now be more absences and that may change something for both of them, but that is an assumption and goes separately. All the rows depending on the same program doesn't make them depend on the same fact."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A radio station uses a program that throws out of the chat whoever sends misleading ads. The table has a row for that person: “They can no longer write in the chat”. A listener protests. What do you answer?",
+      "opciones": [
+        "That the row says what changes for them, not that they are right",
+        "That the row is unnecessary: the table is for those who are harmed",
+        "That the row obliges the station to give them somewhere to complain"
+      ],
+      "explicacion": "The row shows a specific change. How much it weighs is discussed later. Leaving that person out can also be defended, but not for that reason: people who gain go in the table too. And someone being there doesn't decide what they must be given; it only lets you see that nobody has decided it yet."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a building, a new program runs the elevator. Someone says: “It doesn't affect the neighbor on the first floor: she always takes the stairs”. She pays the building fees just like everyone else, and the program raised them. Which premise does this use without saying it, and which fact breaks it?",
+      "respuesta_modelo": "That something only changes for someone if they use the system. It is broken by her paying higher building fees: she doesn't use the elevator and what she pays changes.",
+      "explicacion": "The premise is “whoever doesn't use it isn't affected”. Finding it is the same as in class 2 of Critical thinking: what would have to be true for what was said to be enough? Here, in addition, a fact of the case shows that it is false."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. “1. Tenants ask for repairs by message. 2. An agent decides which are done first. 3. The plumber gets the list in the morning and can't change the order. 4. In one apartment, a leak wets the ceiling of the apartment below, which belongs to another agency.” Write two rows for people who don't write to the agent. For each one: what changes for them, who they can complain to and the lines.",
+      "respuesta_modelo": "Whoever lives below: their ceiling keeps getting wet until the agent puts that repair on the list (lines 2 and 4); who to complain to, the sheet doesn't say. The plumber: does the repairs in an order they can't change (lines 2 and 3); who to complain to, the sheet doesn't say.",
+      "explicacion": "Both come from asking “beside” and “after”. If you put “nobody” for the complaint, go back to the sheet: it doesn't mention complaints. If you put “their agency”, it is reasonable, but it goes as an assumption."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. An institute uses an agent that ranks scholarship applications. One student met the requirements and didn't apply, because the call was only posted on a page she didn't know. Does she go in the table of people affected by the agent? Decide with a rule in one sentence and say which fact would make you change.",
+      "respuesta_modelo": "She doesn't go in: whoever receives something from what the agent decides goes in, and her application never arrived. What changed things for her was the call. I would include her if the agent also chose whom to notify. The opposite answer holds up too: whoever is left without a scholarship because of how the whole system is set up goes in, and the call is part of it. I would take her out if the same call had already been used before the agent was brought in.",
+      "explicacion": "The two positions argue about how far “the system” goes: is it only the agent, or the call too? That is why the rule has to say so. Yours works if it lets you decide about someone else and if the fact you named really changes the result."
+    }
+  }
+}
