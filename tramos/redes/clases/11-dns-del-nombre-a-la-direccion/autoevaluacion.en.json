@@ -1,5 +1,5 @@
 {
-  "original": "8290ef8b7a6f",
+  "original": "82fffa9d200a",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. Since yesterday, `clases.yoga.test` (*clases*, classes) has given SERVFAIL on every resolver you tried, and so have the other names in `yoga.test`. You ask `203.0.113.61`, the server for that zone, directly, and it answers with the correct address. What do you check?",
@@ -29,13 +29,13 @@
       "explicacion": "`/etc/hosts`. `dig` asks the DNS server; `curl` asks the system for the name, and the system may look at that file first. An old line there has no TTL: it stays until someone deletes it. The other two options happen before reaching the computer, and there the answer is correct: `dig` showed it. What separates the cases is that two programs on the same machine, at the same moment, receive different things."
     },
     "final-4": {
-      "enunciado": "Fictional case. A school installs a resolver on `aula` (`10.4.0.9`). From `aula` itself, asking `127.0.0.1` works. From the other computers, `10.4.0.9` resolves no names. On `aula`, `ss -lunp` shows it listening on `127.0.0.1:53`. There are no filters and `10.4.0.9` answers `ping`. What is the cause?",
+      "enunciado": "Fictional case. At a vet’s, `caja` (till) uses the resolver `10.0.7.53`, which is on another network. After a change on `caja`, no name resolves from there and `dig @10.0.7.53` gets no answer. A computer on the same network uses that resolver without trouble, and `caja` can open, by its address, a server on its own network. What do you look at first?",
       "opciones": [
-        "The cache on `aula` stored a “no” for each name the others asked it for",
-        "The program accepts only what comes from its own machine: it listens on `127.0.0.1`",
-        "The other computers have no delegation to `aula`, and that’s why they can’t find it"
+        "The resolver’s cache, which may have stored a “no” for each of the names",
+        "The routing table on `caja`: which route it uses to reach `10.0.7.53`",
+        "The delegation of those zones, which may point to the wrong server"
       ],
-      "explicacion": "The address it listens on. With `127.0.0.1:53`, the kernel doesn’t hand it what arrives at `10.4.0.9`, as you saw in class 13 of Computer architecture and operating systems with a web server and in class 7 of this stage with UDP. The first option can’t be: those queries didn’t reach the program, and a stored “no” would be an answer. The third mixes two things: a delegation says who has a zone, and a resolver isn’t found by delegation, it’s configured by its address. Not every name failure is a DNS failure."
+      "explicacion": "The route. What fails is reaching the other network: on its own, `caja` works. The resolver is alive, because another computer uses it. A stored “no” would be an answer, and here none arrives. A wrong delegation would give SERVFAIL on both computers and only for that zone. It’s what you saw in class 4 of this stage, with another service. Not every name failure is a DNS failure."
     },
     "final-5": {
       "enunciado": "Fictional case. A choir has `coro.test`. The record `ensayos.coro.test` `A` has TTL 3600, and the SOA, TTL 1800 and `MINIMUM` 600. The zone’s only server goes down at 12:10 and comes back at 13:40. Three resolvers respect the TTLs and don’t use expired answers. **North** queried `ensayos` at 11:30. **South** never queried anything. **East** queried `gira.coro.test` (*gira*, tour), which doesn’t exist, at 12:05. At 12:20, each one receives a query for `ensayos.coro.test` `A`, and at 12:40, another identical one. East is also asked for `gira.coro.test` at 12:12 and at 12:20. Predict what each one answers and why. Then say what you would conclude if you only had North’s result at 12:20, and which query you would make so as not to be mistaken.",

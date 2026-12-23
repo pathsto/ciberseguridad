@@ -1,5 +1,5 @@
 ---
-original: 1693f4a6bc81
+original: 59934f8b29ae
 ---
 # From a name to its address · local practice
 
@@ -24,7 +24,7 @@ Write your prediction before running each command. `preguntar` talks to a single
 
 A network is a text file: `raíz` (root) and an address, `servidor` (server) with its name and address, `zona` (zone) with the SOA’s two numbers, and the records as `name TTL type value`. In a script, each line starts with the time and goes on with `RESOLVER pregunta NAME TYPE` (asks), `cambia SERVER NAME TTL TYPE VALUE` (changes), `borra SERVER NAME TYPE` (deletes), `calla SERVER` (goes silent) or `contesta SERVER` (answers again).
 
-The program opens no connections and doesn’t query your computer’s DNS. Nor is it a complete server: it only has `A`, `AAAA` and `NS` records, doesn’t remember failures, never uses an expired answer and shows no delays or lost messages. `check.sh` calculates the answers with the same rules. It’s for practising, not for proving who wrote them.
+The program opens no connections and doesn’t query your computer’s DNS. Nor is it a complete server: it only has `A`, `AAAA` and `NS` records, doesn’t remember failures, never uses an expired answer and shows no delays or lost messages. It always asks for the whole name, and keeps the NS records given by the server above, without comparing them with the zone’s own. `check.sh` calculates the answers with the same rules. It’s for practising, not for proving who wrote them.
 
 ## With BIND and dnsmasq
 
@@ -43,6 +43,8 @@ It needs `iproute2`, `bind9`, `bind9-dnsutils` and `dnsmasq-base`, the package n
 Everything runs in the namespace `rd11`, with the four addresses on its `lo` interface and no connection to the machine’s network. The files go in `/var/cache/bind/rd11`, because on Debian AppArmor only lets `named` read certain folders. If you already use that namespace or that folder for something else, don’t run it: `armar` and `borrar` delete them. Read the script before giving it `sudo`.
 
 `dnsmasq` doesn’t follow the delegation. It asks the `bicis.test` server directly and stores copies. You do the walk from the root, with `dig +norecurse`.
+
+The `dnsmasq` changelog says, in version 2.61, that it doesn’t store answers from a server that doesn’t offer recursion. That’s why the `bicis.test` server offers it only to `10.11.0.53`, and `dnsmasq` asks from that address. `armar` checks that all four answer; if one doesn’t, it deletes everything and ends. Then it looks at whether the TTL of `ns.bicis.test` goes down in two seconds. If it doesn’t, it warns you and leaves the servers running, because the walk with `dig` doesn’t use the cache.
 
 ## Maintenance
 

@@ -1,5 +1,5 @@
 ---
-original: 9349bce3439d
+original: 98946a69f727
 ---
 # A reference solution
 
@@ -73,8 +73,8 @@ The round is different every time. If `check.sh` says `revisala` (check it again
 
 - The first two servers answer with no error and an empty `ANSWER`. The NS comes in `AUTHORITY` and its address, in `ADDITIONAL`. The third brings the address in `ANSWER`.
 - For `fichas`, `status` is `NXDOMAIN`. For `AAAA`, `status` is `NOERROR`, with no `ANSWER` and with the SOA in `AUTHORITY`: that’s NODATA. A referral is also `NOERROR` with no `ANSWER`, but it carries NS and not SOA.
-- The old address is seen at `10.11.0.53` until 300 seconds after the **first** query in point 3, not after the change. `203.0.113.53` gives the new one as soon as it rereads the zone.
-- With the server paused, `turnos` answers while the copy is valid. For `nuevo` there’s no copy: what you see, silence or an error, depends on `dnsmasq`.
+- If `armar` said that `dnsmasq` stores copies, the old address is seen at `10.11.0.53` until 300 seconds after the **first** query in point 3, not after the change. `203.0.113.53` gives the new one as soon as it rereads the zone.
+- With the server paused, `turnos` answers while the copy is valid. For `nuevo` there’s no copy: what you see, silence or an error, depends on `dnsmasq`. If it’s silence, that doesn’t mean `dnsmasq` is down: it’s waiting for a server that doesn’t answer, and `dig` gives up first.
 - After deleting, `diff` shouldn’t show anything, because the addresses were inside `rd11`.
 
 **Without a virtual machine:**
@@ -101,12 +101,12 @@ The round is different every time. If `check.sh` says `revisala` (check it again
 
 **Point by point.**
 
-1. **It doesn’t follow.** Only those who ask from 17:00 on receive the TTL of 60. Whoever asked at 16:59:59 stored the old address for 14400 seconds.
+1. **It doesn’t follow.** Only those who ask from 13:30 on receive the TTL of 120. Whoever asked at 13:29:59 stored the old address for 21600 seconds.
 2. **Supported only for the office.** It proves that that resolver had no valid copy. It says nothing about the others.
-3. **The calls fit the calculation; the explanation doesn’t.** Nothing propagates: copies were expiring. And something could be done: lower the TTL four hours earlier or leave the old server on until 21:00.
+3. **The calls fit the calculation; the explanation doesn’t.** Nothing propagates: copies were expiring. And something could be done: lower the TTL six hours earlier or leave the old server on until 19:30.
 4. **There’s no evidence that the record was wrong.** The “no” the member’s resolver stored at 18:10:30 lasted 120 seconds, until 18:12:30. At 18:12:00 it was still valid and at 18:13:00 it no longer was: the wait is enough to explain it. That it works after being remade doesn’t prove that remaking it fixed it. You’d have known by asking `ns-bicis` directly at 18:12:00.
 
-**Until what time:** 17:00 + 4 hours = 21:00, for resolvers that respect the TTL. 20:30 fits within that.
+**Until what time:** 13:30 + 6 hours = 19:30, for resolvers that respect the TTL. 19:00 fits within that.
 
 **What those members’ resolver was answering:** an address, `203.0.113.20`. Their DNS was working. What failed was what came next: connecting to a machine that was switched off.
 

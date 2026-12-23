@@ -1,5 +1,5 @@
 {
-  "original": "26091c3e989c",
+  "original": "a1d269a8231c",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -127,7 +127,23 @@
     },
     "dns-fallas-rfc": {
       "titulo": "RFC 9520: Negative Caching of DNS Resolution Failures",
-      "por_que": "Class 11. Read: the abstract and §3.2. Says how long a resolver remembers that it could not get an answer: between one second and five minutes. Link only."
+      "por_que": "Class 11. Read: the abstract, §2 and §3.2. Says what SERVFAIL and REFUSED mean and who gives them, and how long a resolver remembers that it could not get an answer: between one second and five minutes. Link only."
+    },
+    "man-getaddrinfo": {
+      "titulo": "getaddrinfo(3)",
+      "por_que": "Class 11. Read: the list of errors. Says that a program may learn that the name is not known, that it exists without addresses, or that there was a temporary failure. It does not say which DNS answer leads to each. Link only."
+    },
+    "glibc-resolver": {
+      "titulo": "glibc 2.41 source code: resolv/res_query.c",
+      "por_que": "Class 11. Read: the function __res_context_query, together with nss/getaddrinfo.c. Shows that NXDOMAIN ends up as “the name is not known”, and that SERVFAIL or getting no answer end up as a temporary failure. Link only."
+    },
+    "bind-referencia": {
+      "titulo": "BIND 9 Administrator Reference Manual, chapter 8: Configuration Reference",
+      "por_que": "Class 11. Read: recursion, allow-recursion, allow-query-cache, qname-minimization and resolver-query-timeout. Says for whom a server looks names up, which part of the name it shows and how long it waits before giving up. Link only."
+    },
+    "dnsmasq-cambios": {
+      "titulo": "dnsmasq changelog (Debian 13 package 2.91)",
+      "por_que": "Class 11. Read: version 2.61. Says that it does not cache data from servers that do not offer recursion. In the 2.91 code that condition seems to be always met: the lab offers recursion and checks the TTL so as not to depend on it. Link only."
     },
     "nombres-de-prueba-rfc": {
       "titulo": "RFC 6761: Special-Use Domain Names",

@@ -348,7 +348,51 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9520.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: el resumen y el §3.2. Dice cuánto recuerda un resolver que no pudo conseguir una respuesta: entre un segundo y cinco minutos. Solo enlace.",
+      "por_que": "Clase 11. Leído: el resumen, el §2 y el §3.2. Dice qué quieren decir SERVFAIL y REFUSED y quién los da, y cuánto recuerda un resolver que no pudo conseguir una respuesta: entre un segundo y cinco minutos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-getaddrinfo",
+      "titulo": "getaddrinfo(3)",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://manpages.debian.org/trixie/manpages-dev/getaddrinfo.3.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: la lista de errores. Dice que un programa puede enterarse de que el nombre no se conoce, de que existe sin direcciones o de una falla temporal. No dice qué respuesta del DNS lleva a cada uno. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "glibc-resolver",
+      "titulo": "Código fuente de glibc 2.41: resolv/res_query.c",
+      "autor": "Proyecto GNU",
+      "url": "https://github.com/bminor/glibc/blob/glibc-2.41/resolv/res_query.c",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: la función __res_context_query, junto con nss/getaddrinfo.c. Muestra que NXDOMAIN termina en «el nombre no se conoce», y que SERVFAIL o quedarse sin respuesta terminan en una falla temporal. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "bind-referencia",
+      "titulo": "BIND 9 Administrator Reference Manual, chapter 8: Configuration Reference",
+      "autor": "Internet Systems Consortium",
+      "url": "https://bind9.readthedocs.io/en/stable/reference.html",
+      "licencia": "MPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: recursion, allow-recursion, allow-query-cache, qname-minimization y resolver-query-timeout. Dice a quién le busca nombres un servidor, qué parte del nombre muestra y cuánto espera antes de rendirse. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dnsmasq-cambios",
+      "titulo": "Historial de cambios de dnsmasq (paquete 2.91 de Debian 13)",
+      "autor": "Simon Kelley",
+      "url": "https://sources.debian.org/src/dnsmasq/2.91-1%2Bdeb13u2/CHANGELOG/",
+      "licencia": "GPL-2.0 o GPL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: la versión 2.61. Dice que no guarda datos de servidores que no ofrecen recursión. En el código de la 2.91 esa condición parece cumplirse siempre: el laboratorio ofrece recursión y comprueba el TTL para no depender de eso. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

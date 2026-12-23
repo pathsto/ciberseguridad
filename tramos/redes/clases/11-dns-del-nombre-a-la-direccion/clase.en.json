@@ -1,5 +1,5 @@
 {
-  "original": "524353bef478",
+  "original": "92d81d566835",
   "titulo": "DNS: from the name to the address",
   "objetivos": [
     "Walk through a resolution from the root, and say what each server answers and why.",
@@ -10,7 +10,7 @@
   ],
   "saber_antes": [
     "Read a configuration file and a short Python program, and run them from the terminal.",
-    "Say what it means for a program to listen on an address and a port, as in class 13 of Computer architecture and operating systems.",
+    "Explain why a service may go on with an old configuration after its file changed, as in class 13 of Computer architecture and operating systems.",
     "Tell, in UDP, a refusal from silence, and know that a request can arrive and its reply get lost on the way back. They’re topics from classes 7 and 4 of this stage, and the review recalls them."
   ],
   "entender": [
@@ -42,7 +42,7 @@
       "para_que": "In English. §§4 and 5: when an answer that has already expired may be used."
     },
     "dns-fallas-rfc": {
-      "para_que": "In English. §3.2, how long a failure is remembered."
+      "para_que": "In English. §2, what SERVFAIL and REFUSED mean, and who gives them. §3.2, how long a failure is remembered."
     },
     "nombres-de-prueba-rfc": {
       "para_que": "In English. §6.2: why the examples end in `.test` and what resolvers are recommended to answer."
@@ -61,6 +61,18 @@
     },
     "man-netns": {
       "para_que": "In English. What a network namespace separates, for the lab."
+    },
+    "man-getaddrinfo": {
+      "para_que": "In English. The list of errors: what the system may tell a program that asks for an address."
+    },
+    "glibc-resolver": {
+      "para_que": "In English. C code, for anyone who wants to see which error each DNS answer leads to."
+    },
+    "bind-referencia": {
+      "para_que": "In English. The `allow-recursion`, `qname-minimization` and `resolver-query-timeout` options."
+    },
+    "dnsmasq-cambios": {
+      "para_que": "In English. Version 2.61: which servers it says it doesn’t store answers from."
     },
     "debian-dns-es": {
       "para_que": "In Spanish, with parts in English. BIND zones in an administration case. Example 10.13 has a mistake: it puts an address where a name goes."

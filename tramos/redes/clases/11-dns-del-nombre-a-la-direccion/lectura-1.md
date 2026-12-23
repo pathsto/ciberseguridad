@@ -37,6 +37,8 @@ El registro **NS** delega: «por `bicis.test.` preguntale a `ns.bicis.test.`». 
 
 El segundo registro es una **dirección de ayuda** (*glue record*). ¿Por qué hace falta? Porque `ns.bicis.test.` está **adentro** de lo que se delega. Sin esa línea, para saber la dirección del servidor habría que preguntarle al mismo servidor. Si el NS nombrara a uno de afuera, por ejemplo `dns-bicis.test.`, su dirección se podría averiguar aparte.
 
+¿Y si a un servidor le preguntan por un nombre que no está en ninguna de sus zonas? Lo habitual es que **rechace** la consulta (`REFUSED`). No dice que el nombre no exista: dice que no es asunto suyo.
+
 ## Un recorrido resuelto
 
 Esta raíz es de prueba, propia de la clase. El resolver arranca sin nada guardado. Lo único que sabe de antemano es la dirección de un servidor raíz: `192.0.2.53`. Busca `turnos.bicis.test`, tipo `A`:
@@ -49,10 +51,10 @@ Esta raíz es de prueba, propia de la clase. El resolver arranca sin nada guarda
 
 Mirá tres cosas:
 
-- **La pregunta fue siempre la misma**, con el nombre entero. Cambió a quién se la hizo.
+- **La pregunta fue siempre la misma**, con el nombre entero. Cambió a quién se la hizo. Es la forma más simple: hay resolvers que le muestran a cada servidor solo la parte del nombre que necesita. El recorrido es el mismo.
 - **«No lo sé, preguntale a» no es un error.** Es una **derivación** (*referral*), y es la respuesta correcta de un servidor que delegó esa parte.
 - **La computadora no hizo ese recorrido.** Mandó una consulta y recibió un resultado. Si algo sale mal en el paso 2, ella solo ve que su resolver no pudo.
 
 Al terminar, el resolver no guarda solo la dirección. Guarda también las dos derivaciones. Si enseguida le piden otro nombre de `bicis.test.`, empieza directo por el paso 3.
 
-> **Fuente:** el árbol, las zonas, los registros y el recorrido de servidor en servidor, del §9.3.1 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/applications/infrastructure.html), de Larry Peterson y Bruce Davie. La diferencia entre buscar por otro y derivar, y para qué sirven las direcciones de ayuda, de los §§4.2.1 y 4.3.1 de [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html), y que el resolver prueba con otro servidor, del §5.3.3 del mismo RFC. Los nombres de cada rol, de [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html). El puerto 53, del §4.2 de [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035.html). `/etc/hosts`, del §5.1.1 de la [Referencia de Debian](https://www.debian.org/doc/manuals/debian-reference/ch05.es.html). Que `.test` está reservado para pruebas, del §6.2 de [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761.html). Todo eso solo se enlaza. El caso, las zonas y las tablas son propios.
+> **Fuente:** el árbol, las zonas, los registros y el recorrido de servidor en servidor, del §9.3.1 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/applications/infrastructure.html), de Larry Peterson y Bruce Davie. La diferencia entre buscar por otro y derivar, y para qué sirven las direcciones de ayuda, de los §§4.2.1 y 4.3.1 de [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html), y que el resolver prueba con otro servidor, del §5.3.3 del mismo RFC. Los nombres de cada rol, de [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html). El rechazo, del §2.2 de [RFC 9520](https://www.rfc-editor.org/rfc/rfc9520.html). Que un resolver puede mostrar solo una parte del nombre, de la opción `qname-minimization` de la [referencia de BIND](https://bind9.readthedocs.io/en/stable/reference.html). El puerto 53, del §4.2 de [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035.html). `/etc/hosts`, del §5.1.1 de la [Referencia de Debian](https://www.debian.org/doc/manuals/debian-reference/ch05.es.html). Que `.test` está reservado para pruebas, del §6.2 de [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761.html). Todo eso solo se enlaza. El caso, las zonas y las tablas son propios.

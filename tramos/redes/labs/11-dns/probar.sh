@@ -161,29 +161,46 @@ case "$1 $2" in
     'netns del') grep -vxF "$3" "$NETNS" > "$NETNS.n"; mv "$NETNS.n" "$NETNS" ;;
     'netns exec')
         if [[ -n "${FALLAR:-}" && "$4" == "$FALLAR" ]]; then exit 1; fi
-        if [[ "$4" == named ]]; then echo "$PID_FALSO" > "$(dirname "${@: -1}")/pid"; fi ;;
+        if [[ "$4" == named ]]; then echo "$PID_FALSO" > "$(dirname "${@: -1}")/pid"; fi
+        if [[ "$4" == dig && "$7" != "${MUDO:-}" ]]; then
+            # Cada consulta baja el TTL, salvo que se pida lo contrario.
+            if [[ -z "${TTL_FIJO:-}" ]]; then echo x >> "$REGISTRO.dig"; fi
+            echo ";; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1"
+            echo "$8 $((86400 - $(wc -l < "$REGISTRO.dig"))) IN $9 203.0.113.53"
+        fi ;;
 esac
 exit 0
 F
 printf '#!/bin/sh\necho 0\n' > falso/id
 printf '#!/bin/sh\necho Linux\n' > falso/uname
-printf '#!/bin/sh\nexit 0\n' > falso/chown
+printf '#!/bin/sh\nexit 0\n' | tee falso/chown > falso/sleep
 chmod +x falso/*
 export REGISTRO=$tmp/registro NETNS=$tmp/netns DIR_LAB=$tmp/bind/rd11
 mkdir bind
-sleep 60 &
+: > "$REGISTRO.dig"
+sleep 60 > /dev/null 2>&1 &
 export PID_FALSO=$!
 echo otra-red > "$NETNS"
 con_falso() { PATH="$tmp/falso:$PATH" bash laboratorio.sh "$@" > /dev/null; }
 con_falso armar; con_falso armar
 [[ "$(cat "$NETNS")" == $'otra-red\nrd11' ]] || falla 'armar dos veces no deja un solo rd11'
+grep -qF -- '--server=/bicis.test/203.0.113.53@10.11.0.53' "$REGISTRO" || falla 'dnsmasq no pregunta desde su dirección'
+grep -qF 'recursion yes; allow-recursion { 10.11.0.53; };' "$DIR_LAB/bicis/named.conf" || falla 'bicis no le ofrece recursión a dnsmasq'
+for z in raiz test; do grep -qxF '    recursion no;' "$DIR_LAB/$z/named.conf" || falla "$z ofrece recursión"; done
+if grep ' dig ' "$REGISTRO" | grep -qF turnos; then falla 'armar deja una copia de turnos'; fi
+# Avisa si el TTL no baja, y deja los tres servidores armados.
+armado() { PATH="$tmp/falso:$PATH" bash laboratorio.sh armar 2>&1; }
+[[ "$(armado)" == *'guarda copias: el TTL de ns.bicis.test bajó de '*Armado.* ]] || falla "armar no comprobó el TTL: $(armado)"
+[[ "$(TTL_FIJO=1 armado)" == *'no está guardando copias'*Armado.* ]] || falla 'armar no avisa si el TTL no baja'
 con_falso callar; con_falso contestar; con_falso cambiar 203.0.113.80
 # El que hace de servidor es un sleep: la señal de releer la zona lo termina.
 salio=0; wait "$PID_FALSO" 2> /dev/null || salio=$?
 [[ $salio -eq 129 ]] || falla "cambiar tenía que mandar HUP y sleep salió con $salio"
 grep -qE '^turnos.bicis.test. 300 IN A 203.0.113.80$' "$DIR_LAB/bicis/zona" || falla 'cambiar no cambió la zona'
 grep -qF '( 2 3600' "$DIR_LAB/bicis/zona" || falla 'cambiar no subió el número de serie'
-if con_falso cambiar 8.8 2> /dev/null; then falla 'aceptó algo que no es una dirección'; fi
+for mala in 8.8 203.0.113.0 203.0.113.255 203.0.113.999 203.0.113.08; do
+    if con_falso cambiar "$mala" 2> /dev/null; then falla "cambiar aceptó $mala"; fi
+done
 con_falso borrar; con_falso borrar
 [[ "$(cat "$NETNS")" == otra-red && ! -e "$DIR_LAB" ]] || falla 'borrar dejó algo o tocó algo ajeno'
 if con_falso callar 2> /dev/null; then falla 'callar sin armar no avisa'; fi
@@ -192,5 +209,10 @@ ajenas=$(grep -vE '^ip (netns list|(-n|netns (add|del|exec|pids)) rd11( |$))' "$
 for f in named dnsmasq; do
     if FALLAR=$f con_falso armar 2> /dev/null; then falla "armar no avisa si falla $f"; fi
     [[ "$(cat "$NETNS")" == otra-red && ! -e "$DIR_LAB" ]] || falla "armar cortado en $f dejó restos"
+done
+for s in 192.0.2.53 198.51.100.53 203.0.113.53 10.11.0.53; do
+    if MUDO=@$s con_falso armar 2> salida; then falla "armar no avisa si $s no contesta"; fi
+    grep -qF "$s no contesta" salida || falla "armar no dice que $s no contesta: $(cat salida)"
+    [[ "$(cat "$NETNS")" == otra-red && ! -e "$DIR_LAB" ]] || falla "armar con $s mudo dejó restos"
 done
 echo 'Todo bien.'

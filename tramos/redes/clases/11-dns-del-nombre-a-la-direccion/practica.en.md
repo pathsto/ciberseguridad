@@ -1,11 +1,11 @@
 ---
-original: 7b160527bb78
+original: f5fd67538455
 ---
 # From the root to the name, and from the copy to the change
 
 **Help allowed: documentation** in parts 1 to 4: the texts of this class, the linked sources and the manual pages (`man dig`). It’s for looking up how something is written, not for getting the prediction done for you. In part 5, **no help**. Everything is free and needs no account.
 
-It’s 175 minutes in five parts. You can stop at the end of any of them and continue another day with what you saved under “To pick up later”.
+It’s 175 minutes in five parts. You can stop at the end of any of them and continue another day with what you saved under “To pick up later”. In two sessions, the best place to stop is after part 2; in three, after part 3 as well.
 
 **Before checking,** write what you expect to see. **Afterwards,** compare and explain the difference. Close each part with something your evidence demonstrates and something it doesn’t.
 
@@ -33,6 +33,14 @@ The program’s commands and messages are in Spanish. These are the ones you’l
 | `no contesta` | doesn’t answer |
 | `está en la caché` | it’s in the cache |
 | `lo guarda`, `le quedan`, `hasta las` | stores it for, has left, until |
+| `el resolver no consiguió una respuesta` | the resolver couldn’t get an answer |
+| `quien pregunta justo antes de las … guarda … hasta las …` | whoever asks just before … stores … until … |
+| `ese servidor se apaga a las …` | that server is switched off at … |
+| `el trabajo empieza a las …` | work starts at … |
+| `la dirección nueva todavía no atiende` | the new address isn’t serving yet |
+| `el plan termina sin pasar a la dirección nueva` | the plan ends without moving to the new address |
+| `al final el TTL tiene que volver a …` | at the end the TTL has to go back to … |
+| `El plan cierra`, `El plan está vacío` | the plan works, the plan is empty |
 | `bien`, `revisala`, `revisalo`, `sin contestar` | right, check it again, not answered |
 
 **Choose a route** for part 4 and write it down. The other parts are the same for both:
@@ -47,7 +55,7 @@ The program’s commands and messages are in Spanish. These are the ones you’l
 - If a file isn’t found, check with `pwd` that you’re in the lab folder.
 - If `laboratorio.sh` stops while setting up, it deletes what it had done and ends. Read the message and, if you can’t solve it, continue by the route without a virtual machine.
 
-## 1. The walk in the source (25 min)
+## 1. The walk in the source (20 min)
 
 1. In [Computer Networks: A Systems Approach](https://book.systemsapproach.org/applications/infrastructure.html), §9.3.1, read the part “Name Resolution”. Answer in your own words:
    - Which two records does the root return when it can’t answer?
@@ -60,7 +68,7 @@ If the book’s page doesn’t open, do points 1 and 2 with the table in reading
 
 **To pick up later:** save the answers and the list of servers.
 
-## 2. Follow a delegation and break it (40 min)
+## 2. Follow a delegation and break it (35 min)
 
 Open `redes/bicis.txt`. It has the root’s address and three servers. Under each server are its zone, the SOA’s two numbers and its records.
 
@@ -91,7 +99,13 @@ Open `redes/bicis.txt`. It has the root’s address and three servers. Under eac
 
 `redes/bicis-dia.txt` is a script: queries from two resolvers, `oficina` (office) and `casa` (home), and changes in `ns-bicis`. Each resolver has its own cache, which starts empty. `calla` means that server stops answering, and `contesta`, that it answers again.
 
-1. **Without running it**, make a table with one row per query: time, resolver, what it answers, whether it comes from the cache and until what time it’s valid. Keep two separate lists, one per resolver, with what it has stored and when it expires. The TTLs and the SOA are in `redes/bicis.txt`.
+1. **Without running it**, make a table with one row per query: time, resolver, what it answers, whether it comes from the cache and until what time it’s valid. Keep two separate lists, one per resolver, with what it has stored and when it expires. The TTLs and the SOA are in `redes/bicis.txt`. The first two rows are done for you:
+
+   | Time | Resolver | Answers | From the cache? | Valid until |
+   | --- | --- | --- | --- | --- |
+   | 10:00:00 | office | `203.0.113.20` | no | 10:05:00 |
+   | 10:02:00 | office | `203.0.113.20` | yes | 10:05:00 |
+
 2. Compare:
 
    ```sh
@@ -110,11 +124,13 @@ The program doesn’t remember failures, and a real resolver remembers them for 
 
 **To pick up later:** save your corrected table and the round. For another round, rename `trabajo`.
 
-## 4. The same servers, up close (35 min)
+## 4. The same servers, up close (45 min)
 
 ### With a virtual machine
 
 **This lab hasn’t been run yet.** The script and the commands were written from the documentation. There’s no reference output: what counts is what you see on your machine. Read `laboratorio.sh` before giving it `sudo`. Everything stays in one network namespace, `rd11`, with no cable to the outside: three BIND servers with the zones in `zonas/` and, in front of the last one, `dnsmasq`, which stores copies. **`dnsmasq` doesn’t follow the delegation:** it asks `203.0.113.53` directly. You do the walk.
+
+The `dnsmasq` changelog says that it doesn’t store answers from a server that doesn’t offer to look things up for others. That’s why the `bicis.test` server offers it to `dnsmasq` and to no one else. To you, it answers only for its own zone. When it finishes, `armar` checks that all four answer and that `dnsmasq` stores copies, and tells you what it found.
 
 1. On Debian, the packages are `bind9`, `bind9-dnsutils` and `dnsmasq-base`. Installing them needs internet once, and `bind9` also starts a server on the machine, outside the lab. It isn’t needed: stop it with `sudo systemctl disable --now named`. Save `ip -br addr > antes.txt`.
 2. `sudo bash laboratorio.sh armar` sets it up. With `+norecurse` you ask a server not to look things up for you:
@@ -130,7 +146,7 @@ The program doesn’t remember failures, and a real resolver remembers them for 
    sudo ip netns exec rd11 dig +noall +answer @10.11.0.53 turnos.bicis.test A
    ```
 
-   If the TTL doesn’t go down, `dnsmasq` isn’t storing copies: points 4 and 5 won’t give what the class predicts. Write it down and do them by the route without a virtual machine.
+   The TTL has to go down. If it’s 300 both times, or if `armar` warned that copies aren’t being stored (`no está guardando copias`), don’t go on with points 4 and 5 here: they won’t give what the class predicts. Write down the output and do them by the route without a virtual machine.
 4. **The change.** Predict until what time you’ll see the old address. Run `sudo bash laboratorio.sh cambiar 203.0.113.80` and ask `203.0.113.53` and `10.11.0.53`. Ask again after the time you calculated.
 5. **The silence.** While the copy is still valid, run `sudo bash laboratorio.sh callar`. Predict what happens with `turnos.bicis.test` and with `nuevo.bicis.test`, both through `10.11.0.53`. Do you get a SERVFAIL or nothing? `dnsmasq` forwards and doesn’t walk: it may not match the program. Write down what you saw. Then, `sudo bash laboratorio.sh contestar`.
 6. `sudo bash laboratorio.sh borrar` deletes it. Save `ip -br addr > despues.txt` and compare with `diff antes.txt despues.txt`. What do you expect?
@@ -150,11 +166,11 @@ The program doesn’t remember failures, and a real resolver remembers them for 
 
 **No help.** Fictional case, with an account made up for this class.
 
-Last month the co-op moved `turnos.bicis.test` from `203.0.113.20` to `203.0.113.80`. The record had TTL 14400, four hours. The SOA, the same numbers as in `redes/bicis.txt`. Whoever did it left this note:
+Last month the co-op moved `turnos.bicis.test` from `203.0.113.20` to `203.0.113.80`. The record had TTL 21600, six hours. The SOA, the same numbers as in `redes/bicis.txt`. Whoever did it left this note:
 
-> 1. At 17:00 I changed the address and, in the same save, lowered the TTL to 60. That way, by 17:01 everyone was on the new server.
-> 2. At 17:02 I tried from the office and it gave the new address. The change had reached everyone.
-> 3. At 18:00 I switched off the old server. Until 20:30 members kept calling because they couldn’t book. It’s DNS propagation: it takes as long as it takes and nothing can be done.
+> 1. At 13:30 I changed the address and, in the same save, lowered the TTL to 120. That way, by 13:32 everyone was on the new server.
+> 2. At 13:35 I tried from the office and it gave the new address. The change had reached everyone.
+> 3. At 15:00 I switched off the old server. Until 19:00 members kept calling because they couldn’t book. It’s DNS propagation: it takes as long as it takes and nothing can be done.
 > 4. At 18:10:30 a member tried `ayuda.bicis.test`, which didn’t exist yet. I created it at 18:11:00. At 18:12:00 it still told her it didn’t exist, so the record was wrong: I deleted it and made it again right away, identical. At 18:13:00 it worked for her.
 
 Hand in:
@@ -164,7 +180,7 @@ Hand in:
 - what those members’ resolver was answering: SERVFAIL, NXDOMAIN or an address?;
 - what you can’t know from this note.
 
-**Now do it right.** Suppose the move is tomorrow. The record has TTL 14400 and points to `203.0.113.20`. Work starts at 09:00:00. The new server, `203.0.113.80`, only starts serving at 17:00:00. The old one is switched off at 18:00:00, and that can’t be moved. At the end, the TTL has to be back at 14400. Write the plan in `trabajo/plan.txt`, one line per change, in this form:
+**Now do it right,** with other numbers. Suppose the move is tomorrow. The record has TTL 14400 and points to `203.0.113.20`. Work starts at 09:00:00. The new server, `203.0.113.80`, only starts serving at 17:00:00. The old one is switched off at 18:00:00, and that can’t be moved. At the end, the TTL has to be back at 14400. Write the plan in `trabajo/plan.txt`, one line per change, in this form:
 
 ```text
 12:34:56 cambia ns-bicis turnos.bicis.test TTL A ADDRESS
@@ -176,4 +192,4 @@ Only then run `bash check.sh`. If it says `revisalo` (check it again), read whic
 
 **To pick up later:** save your assessment and your plan before opening the solution.
 
-> **Source:** the questions in part 1, about §9.3.1 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/applications/infrastructure.html), by Larry Peterson and Bruce Davie. The lab commands, from [dig(1)](https://manpages.debian.org/trixie/bind9-dnsutils/dig.1.en.html), [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html), [ip-netns(8)](https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html) and the [BIND manual](https://bind9.readthedocs.io/en/stable/chapter3.html). All of that is only linked. The cases, the zones and the program are our own.
+> **Source:** the questions in part 1, about §9.3.1 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/applications/infrastructure.html), by Larry Peterson and Bruce Davie. The lab commands, from [dig(1)](https://manpages.debian.org/trixie/bind9-dnsutils/dig.1.en.html), [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html), [ip-netns(8)](https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html) and the [BIND manual](https://bind9.readthedocs.io/en/stable/chapter3.html). Whom recursion is offered to, from `allow-recursion` in the [BIND reference](https://bind9.readthedocs.io/en/stable/reference.html). Which answers `dnsmasq` says it doesn’t store, from version 2.61 in its [changelog](https://sources.debian.org/src/dnsmasq/2.91-1%2Bdeb13u2/CHANGELOG/). All of that is only linked. The cases, the zones and the program are our own.

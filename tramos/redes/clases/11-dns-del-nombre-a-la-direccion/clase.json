@@ -1,11 +1,11 @@
 {
   "id": "redes/11",
   "titulo": "DNS: del nombre a la dirección",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "estado": "borrador",
   "saber_antes": [
     "Leer un archivo de configuración y un programa corto en Python, y correrlos desde la terminal.",
-    "Decir qué quiere decir que un programa escuche en una dirección y un puerto, como en la clase 13 de Arquitectura.",
+    "Explicar por qué un servicio puede seguir con una configuración vieja después de que cambió su archivo, como en la clase 13 de Arquitectura.",
     "Separar en UDP un rechazo de un silencio, y saber que un pedido puede llegar y su respuesta perderse en la vuelta. Son temas de las clases 7 y 4 de este tramo, y el repaso los recuerda."
   ],
   "entender": [
@@ -63,7 +63,7 @@
     {
       "ref": "dns-fallas-rfc",
       "grupo": "base",
-      "para_que": "En inglés. §3.2, cuánto se recuerda una falla."
+      "para_que": "En inglés. §2, qué quieren decir SERVFAIL y REFUSED, y quién los da. §3.2, cuánto se recuerda una falla."
     },
     {
       "ref": "nombres-de-prueba-rfc",
@@ -94,6 +94,26 @@
       "ref": "man-netns",
       "grupo": "base",
       "para_que": "En inglés. Qué separa un network namespace, para el laboratorio."
+    },
+    {
+      "ref": "man-getaddrinfo",
+      "grupo": "base",
+      "para_que": "En inglés. La lista de errores: qué le puede decir el sistema a un programa que pide una dirección."
+    },
+    {
+      "ref": "glibc-resolver",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Código en C, para quien quiera ver a qué error lleva cada respuesta del DNS."
+    },
+    {
+      "ref": "bind-referencia",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `allow-recursion`, `qname-minimization` y `resolver-query-timeout`."
+    },
+    {
+      "ref": "dnsmasq-cambios",
+      "grupo": "base",
+      "para_que": "En inglés. La versión 2.61: de qué servidores dice que no guarda respuestas."
     },
     {
       "ref": "debian-dns-es",

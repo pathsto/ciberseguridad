@@ -4,7 +4,7 @@
 
 Si cada visita recorriera el árbol entero, la raíz recibiría todas las consultas del mundo. Por eso el resolver guarda lo que aprende en una **caché**. El **TTL** (*time to live*) de cada registro dice cuántos segundos puede guardarlo. Lo elige quien administra la zona. No es el TTL de un paquete IP, que cuenta saltos: comparten el nombre y nada más.
 
-Con TTL 300, un resolver que preguntó a las 10:00:00 usa su copia hasta las 10:05:00. En ese rato no le pregunta a nadie. A quien le pide el nombre a las 10:02:00 le contesta la dirección con **TTL 180**, lo que le queda. Así, quien guarda una copia de la copia no la estira.
+Con TTL 300, un resolver que preguntó a las 10:00:00 usa su copia hasta las 10:05:00. En ese rato no le pregunta a nadie. A quien le pide el nombre a las 10:02:00 le contesta la dirección con **TTL 180**, lo que le queda. Así, quien guarda una copia de la copia no la estira. A las 10:05:00 en punto, la copia ya está vencida.
 
 ## Nadie avisa que hubo un cambio
 
@@ -45,7 +45,7 @@ Caso ficticio. Una biblioteca muda `catalogo.biblio.test` el sábado. El TTL es 
 | 15:00 | Se cambia la dirección | La última vence a las …, porque … |
 | 15:00 | Se apaga el servidor viejo | ¿Está bien? … |
 
-¿Qué pasaría si el primer paso se hiciera a las 14:00 en lugar de las 12:00? Hacé la cuenta con los dos TTL, no con uno.
+¿Qué pasaría si el primer paso se hiciera a las 14:00 en lugar de las 12:00? Hacé la cuenta con los dos TTL, no con uno. La respuesta está al final de la solución de la práctica.
 
 ## Lo que el TTL no garantiza
 

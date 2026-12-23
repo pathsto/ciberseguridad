@@ -1,5 +1,5 @@
 ---
-original: 6ff2903ab6be
+original: 993d547b1f15
 ---
 # Who asks whom
 
@@ -40,6 +40,8 @@ The **NS** record delegates: “for `bicis.test.`, ask `ns.bicis.test.`”. It c
 
 The second record is a **glue record**: the address that helps you get there. Why is it needed? Because `ns.bicis.test.` is **inside** what is being delegated. Without that line, to learn the server’s address you would have to ask that same server. If the NS named one outside, for example `dns-bicis.test.`, its address could be found separately.
 
+And what if a server is asked for a name that isn’t in any of its zones? It usually **refuses** the query (`REFUSED`). That doesn’t say the name doesn’t exist: it says it isn’t its business.
+
 ## A worked resolution
 
 This is a test root, made for this class. The resolver starts with nothing stored. The only thing it knows beforehand is the address of a root server: `192.0.2.53`. It’s looking for `turnos.bicis.test`, type `A`:
@@ -52,10 +54,10 @@ This is a test root, made for this class. The resolver starts with nothing store
 
 Notice three things:
 
-- **The question was always the same**, with the whole name. What changed was whom it was put to.
+- **The question was always the same**, with the whole name. What changed was whom it was put to. This is the simplest form: some resolvers show each server only the part of the name it needs. The walk is the same.
 - **“I don’t know, ask them” isn’t an error.** It’s a **referral**, and it’s the correct answer from a server that delegated that part.
 - **The computer didn’t do that walk.** It sent one query and received one result. If something goes wrong in step 2, all it sees is that its resolver couldn’t do it.
 
 When it finishes, the resolver doesn’t store only the address. It also stores the two referrals. If right afterwards it’s asked for another name in `bicis.test.`, it starts straight from step 3.
 
-> **Source:** the tree, the zones, the records and the walk from server to server, from §9.3.1 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/applications/infrastructure.html), by Larry Peterson and Bruce Davie. The difference between looking something up for someone and referring them, and what glue is for, from §§4.2.1 and 4.3.1 of [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html), and that the resolver tries another server, from §5.3.3 of the same RFC. The names of each role, from [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html). Port 53, from §4.2 of [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035.html). `/etc/hosts`, from §5.1.1 of the [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/ch05.en.html). That `.test` is reserved for testing, from §6.2 of [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761.html). All of that is only linked. The case, the zones and the tables are our own.
+> **Source:** the tree, the zones, the records and the walk from server to server, from §9.3.1 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/applications/infrastructure.html), by Larry Peterson and Bruce Davie. The difference between looking something up for someone and referring them, and what glue is for, from §§4.2.1 and 4.3.1 of [RFC 1034](https://www.rfc-editor.org/rfc/rfc1034.html), and that the resolver tries another server, from §5.3.3 of the same RFC. The names of each role, from [RFC 9499](https://www.rfc-editor.org/rfc/rfc9499.html). The refusal, from §2.2 of [RFC 9520](https://www.rfc-editor.org/rfc/rfc9520.html). That a resolver may show only part of the name, from the `qname-minimization` option in the [BIND reference](https://bind9.readthedocs.io/en/stable/reference.html). Port 53, from §4.2 of [RFC 1035](https://www.rfc-editor.org/rfc/rfc1035.html). `/etc/hosts`, from §5.1.1 of the [Debian Reference](https://www.debian.org/doc/manuals/debian-reference/ch05.en.html). That `.test` is reserved for testing, from §6.2 of [RFC 6761](https://www.rfc-editor.org/rfc/rfc6761.html). All of that is only linked. The case, the zones and the tables are our own.

@@ -70,8 +70,8 @@ La ronda es distinta cada vez. Si `check.sh` dice «revisala», el error más co
 
 - Los dos primeros servidores contestan sin error y con `ANSWER` vacía. El NS viene en `AUTHORITY` y su dirección, en `ADDITIONAL`. El tercero trae la dirección en `ANSWER`.
 - Para `fichas`, `status` es `NXDOMAIN`. Para `AAAA`, `status` es `NOERROR`, sin `ANSWER` y con el SOA en `AUTHORITY`: eso es NODATA. Una derivación también es `NOERROR` sin `ANSWER`, pero trae NS y no SOA.
-- La dirección vieja se ve en `10.11.0.53` hasta 300 segundos después de la **primera** consulta del punto 3, no del cambio. `203.0.113.53` da la nueva apenas relee la zona.
-- Con el servidor frenado, `turnos` contesta mientras valga la copia. Para `nuevo` no hay copia: lo que veas, silencio o un error, depende de `dnsmasq`.
+- Si `armar` dijo que `dnsmasq` guarda copias, la dirección vieja se ve en `10.11.0.53` hasta 300 segundos después de la **primera** consulta del punto 3, no del cambio. `203.0.113.53` da la nueva apenas relee la zona.
+- Con el servidor frenado, `turnos` contesta mientras valga la copia. Para `nuevo` no hay copia: lo que veas, silencio o un error, depende de `dnsmasq`. Si es silencio, no quiere decir que `dnsmasq` esté caído: espera a un servidor que no contesta, y `dig` se cansa antes.
 - Al borrar, `diff` no tendría que mostrar nada, porque las direcciones estaban dentro de `rd11`.
 
 **Sin máquina virtual:**
@@ -98,12 +98,12 @@ La ronda es distinta cada vez. Si `check.sh` dice «revisala», el error más co
 
 **Punto por punto.**
 
-1. **No se sigue.** El TTL de 60 solo lo reciben los que preguntan desde las 17:00. Quien preguntó a las 16:59:59 guardó la dirección vieja por 14400 segundos.
+1. **No se sigue.** El TTL de 120 solo lo reciben los que preguntan desde las 13:30. Quien preguntó a las 13:29:59 guardó la dirección vieja por 21600 segundos.
 2. **Sostenido solo para la oficina.** Prueba que ese resolver no tenía una copia vigente. No dice nada de los demás.
-3. **Las llamadas cierran con la cuenta; la explicación, no.** Nada se propaga: vencían copias. Y sí se podía hacer algo: bajar el TTL cuatro horas antes o dejar prendido el servidor viejo hasta las 21:00.
+3. **Las llamadas cierran con la cuenta; la explicación, no.** Nada se propaga: vencían copias. Y sí se podía hacer algo: bajar el TTL seis horas antes o dejar prendido el servidor viejo hasta las 19:30.
 4. **No hay evidencia de que el registro estuviera mal.** El «no» que guardó el resolver de la socia a las 18:10:30 duraba 120 segundos, hasta las 18:12:30. A las 18:12:00 todavía valía y a las 18:13:00 ya no: la espera alcanza para explicarlo. Que ande después de rehacerlo no prueba que rehacerlo lo arregló. Se sabía preguntándole directo a `ns-bicis` a las 18:12:00.
 
-**Hasta qué hora:** 17:00 + 4 horas = 21:00, para los resolvers que respetan el TTL. Las 20:30 entran.
+**Hasta qué hora:** 13:30 + 6 horas = 19:30, para los resolvers que respetan el TTL. Las 19:00 entran.
 
 **Qué contestaba el resolver de esos socios:** una dirección, la `203.0.113.20`. El DNS les funcionaba. Lo que fallaba era lo que venía después: conectarse a un equipo apagado.
 

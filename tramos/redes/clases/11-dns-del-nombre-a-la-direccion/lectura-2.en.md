@@ -1,5 +1,5 @@
 ---
-original: 7865f57499a7
+original: 9e8f53e7d906
 ---
 # How long an answer lasts
 
@@ -7,7 +7,7 @@ original: 7865f57499a7
 
 If every visit walked the whole tree, the root would receive every query in the world. That’s why the resolver stores what it learns in a **cache**. The **TTL** (time to live) of each record says for how many seconds it may be stored. Whoever manages the zone chooses it. It isn’t the TTL of an IP packet, which counts hops: they share the name and nothing else.
 
-With a TTL of 300, a resolver that asked at 10:00:00 uses its copy until 10:05:00. During that time it asks no one. To someone who asks for the name at 10:02:00 it answers with the address and **TTL 180**, which is what it has left. That way, whoever stores a copy of the copy doesn’t stretch it.
+With a TTL of 300, a resolver that asked at 10:00:00 uses its copy until 10:05:00. During that time it asks no one. To someone who asks for the name at 10:02:00 it answers with the address and **TTL 180**, which is what it has left. That way, whoever stores a copy of the copy doesn’t stretch it. At exactly 10:05:00, the copy has already expired.
 
 ## No one announces that there was a change
 
@@ -48,7 +48,7 @@ Fictional case. A library moves `catalogo.biblio.test` on Saturday. The TTL is 7
 | 15:00 | The address is changed | The last one expires at …, because … |
 | 15:00 | The old server is switched off | Is that right? … |
 
-What would happen if the first step were done at 14:00 instead of 12:00? Do the calculation with both TTLs, not with one.
+What would happen if the first step were done at 14:00 instead of 12:00? Do the calculation with both TTLs, not with one. The answer is at the end of the practice solution.
 
 ## What the TTL doesn’t guarantee
 

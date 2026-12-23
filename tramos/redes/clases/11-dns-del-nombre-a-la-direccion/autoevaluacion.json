@@ -38,15 +38,15 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. En una escuela instalan un resolver en `aula` (`10.4.0.9`). Desde la propia `aula`, preguntarle a `127.0.0.1` anda. Desde las otras computadoras, `10.4.0.9` no resuelve ningún nombre. En `aula`, `ss -lunp` muestra que escucha en `127.0.0.1:53`. No hay filtros y el `ping` a `10.4.0.9` contesta. ¿Cuál es la causa?",
+      "enunciado": "Caso ficticio. En una veterinaria, `caja` usa el resolver `10.0.7.53`, que está en otra red. Después de un cambio en `caja`, ningún nombre se resuelve desde ahí y `dig @10.0.7.53` no recibe respuesta. Una computadora de su misma red usa ese resolver sin problemas, y `caja` abre por su dirección un servidor que está en su propia red. ¿Qué mirás primero?",
       "tipo": "opcion",
       "opciones": [
-        "La caché de `aula` guardó un «no» para cada nombre que le pidieron las otras",
-        "El programa acepta solo lo que sale de la misma máquina: escucha en `127.0.0.1`",
-        "Las otras computadoras no tienen delegación hacia `aula`, y por eso no la encuentran"
+        "La caché del resolver, que puede tener guardado un «no» para cada nombre",
+        "La tabla de rutas de `caja`: qué ruta usa para llegar a `10.0.7.53`",
+        "La delegación de esas zonas, que puede apuntar a un servidor equivocado"
       ],
       "correcta": 1,
-      "explicacion": "La dirección en la que escucha. Con `127.0.0.1:53`, el kernel no le entrega lo que llega a `10.4.0.9`, como viste en la clase 13 de Arquitectura con un servidor web y en la clase 7 de este tramo con UDP. La primera opción no puede ser: esas consultas no le llegaron al programa, y un «no» guardado sería una respuesta. La tercera mezcla dos cosas: una delegación dice quién tiene una zona, y el resolver no se encuentra por delegación, se configura por su dirección. No toda falla de nombres es una falla de DNS."
+      "explicacion": "La ruta. Lo que falla es llegar a la otra red: en la propia, `caja` anda. El resolver está vivo, porque otra computadora lo usa. Un «no» guardado sería una respuesta, y acá no llega ninguna. Una delegación equivocada daría SERVFAIL en las dos computadoras y solo para esa zona. Es lo que viste en la clase 4 de este tramo, con otro servicio. No toda falla de nombres es una falla de DNS."
     },
     {
       "id": "final-5",

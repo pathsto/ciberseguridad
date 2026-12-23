@@ -21,7 +21,7 @@ Escribí tu predicción antes de correr cada orden. `preguntar` le habla a un so
 
 Una red es un archivo de texto: `raíz` y una dirección, `servidor` con su nombre y su dirección, `zona` con los dos números del SOA, y los registros como `nombre TTL tipo valor`. En un guion, cada línea empieza con la hora y sigue con `RESOLVER pregunta NOMBRE TIPO`, `cambia SERVIDOR NOMBRE TTL TIPO VALOR`, `borra SERVIDOR NOMBRE TIPO`, `calla SERVIDOR` o `contesta SERVIDOR`.
 
-El programa no abre conexiones ni consulta el DNS de tu computadora. Tampoco es un servidor completo: solo tiene registros `A`, `AAAA` y `NS`, no recuerda las fallas, nunca usa una respuesta vencida y no muestra demoras ni mensajes perdidos. `check.sh` calcula las respuestas con las mismas reglas. Sirve para practicar, no para demostrar quién las escribió.
+El programa no abre conexiones ni consulta el DNS de tu computadora. Tampoco es un servidor completo: solo tiene registros `A`, `AAAA` y `NS`, no recuerda las fallas, nunca usa una respuesta vencida y no muestra demoras ni mensajes perdidos. Pregunta siempre por el nombre entero y se queda con los NS que da el servidor de arriba, sin compararlos con los de la propia zona. `check.sh` calcula las respuestas con las mismas reglas. Sirve para practicar, no para demostrar quién las escribió.
 
 ## Con BIND y dnsmasq
 
@@ -40,6 +40,8 @@ Hacen falta `iproute2`, `bind9`, `bind9-dnsutils` y `dnsmasq-base`, los nombres 
 Todo corre en el namespace `rd11`, con las cuatro direcciones en su interfaz `lo` y sin conexión con la red de la máquina. Los archivos van en `/var/cache/bind/rd11`, porque en Debian AppArmor solo le deja leer a `named` algunas carpetas. Si ya usás ese namespace o esa carpeta para otra cosa, no lo corras: `armar` y `borrar` los eliminan. Leé el script antes de darle `sudo`.
 
 `dnsmasq` no recorre la delegación. Le pregunta directo al servidor de `bicis.test` y guarda copias. El recorrido desde la raíz lo hacés vos con `dig +norecurse`.
+
+El historial de cambios de `dnsmasq` dice, en la versión 2.61, que no guarda respuestas de un servidor que no ofrece recursión. Por eso el de `bicis.test` se la ofrece solo a `10.11.0.53`, y `dnsmasq` pregunta desde esa dirección. `armar` comprueba que los cuatro contesten; si alguno no contesta, borra todo y termina. Después mira si el TTL de `ns.bicis.test` baja en dos segundos. Si no baja, avisa y deja los servidores armados, porque el recorrido con `dig` no usa la caché.
 
 ## Mantenimiento
 
