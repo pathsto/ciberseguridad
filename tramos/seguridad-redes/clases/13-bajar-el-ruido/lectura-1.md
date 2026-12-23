@@ -10,8 +10,8 @@ Lo primero que sorprende es de dónde sale el ruido. No hace falta que la regla 
 
 1. **Los problemas.** Avisa en 9 y se le escapa 1.
 2. **Lo demás.** Son 10.000 − 10 = 9.990 conexiones. El 1 % da 99,9.
-3. **La cola.** 9 + 99,9 da unas 109 alertas.
-4. **Lo que sirve.** 9 de 109, más o menos una de cada doce.
+3. **La cola.** 9 + 99,9 da unos 109 avisos.
+4. **Lo que sirve.** 9 de 109, más o menos uno de cada doce.
 
 | | Conexiones | Con aviso | Sin aviso |
 | --- | --- | --- | --- |
