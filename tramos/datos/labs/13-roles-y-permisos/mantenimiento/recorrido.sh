@@ -148,6 +148,7 @@ recorrido() {
     echo '== El verificador rechaza lo que no cumple'
     rechazar 2 'lectura, socios' "$solucion GRANT SELECT ON ALL TABLES IN SCHEMA public TO lectura; GRANT SELECT (nombre) ON socios TO agente;"
     rechazar 1 "VALUES (1, 11, 'aprobado')" "$solucion GRANT INSERT ON pedidos TO agente;"
+    cp salida.txt obtenidas/8-permiso-de-mas.txt
     rechazar 1 "UPDATE pedidos SET estado" "$solucion GRANT UPDATE (estado) ON pedidos TO agente;"
     rechazar 2 'aplicacion, pedidos' "$solucion GRANT ALL ON pedidos TO aplicacion;"
     rechazar 4 'agente, socios_sin_telefono' "$solucion GRANT ALL ON socios_sin_telefono TO agente;"
@@ -177,11 +178,11 @@ recorrido() {
     super -q -v ON_ERROR_STOP=1 -d postgres -c 'GRANT CREATE ON DATABASE radio TO PUBLIC;'
     { echo 'GRANT CREATE ON SCHEMA public TO PUBLIC;'; cat mantenimiento/radio.sql; echo 'REVOKE CREATE ON SCHEMA public FROM PUBLIC;'; } |
         super -q -v ON_ERROR_STOP=1 -d radio
-    for rol in tablero bot secretaria; do
+    for rol in duenio_radio tablero bot secretaria; do
         super -q -d postgres -c "ALTER ROLE $rol PASSWORD 'prueba';"
         echo "localhost:*:radio:$rol:prueba" >> trabajo/claves
     done
-    { echo '$ psql -X -U duenio_radio -d radio -c "\dp"'; super -d radio -c '\dp'; } > obtenidas/6-radio-permisos.txt
+    { echo '$ psql -X -U duenio_radio -d radio -c "\dp"'; psql -X -w -U duenio_radio -d radio -c '\dp'; } > obtenidas/6-radio-permisos.txt
     (
         export PGDATABASE=radio
         radio=obtenidas/7-radio-intentos.txt

@@ -1,1 +1,19 @@
-pendiente
+$ psql -X -U propietario -c "\dp"
+                                               Access privileges
+ Schema |        Name         |   Type   |        Access privileges         |   Column privileges    | Policies 
+--------+---------------------+----------+----------------------------------+------------------------+----------
+ public | mapas               | table    | propietario=arwdDxtm/propietario+|                        | 
+        |                     |          | aplicacion=r/propietario        +|                        | 
+        |                     |          | lectura=r/propietario           +|                        | 
+        |                     |          | agente=r/propietario             |                        | 
+ public | pedidos             | table    | propietario=arwdDxtm/propietario+| mapa:                 +| 
+        |                     |          | aplicacion=arw/propietario      +|   agente=a/propietario+| 
+        |                     |          | lectura=r/propietario           +| socio:                +| 
+        |                     |          | agente=r/propietario             |   agente=a/propietario | 
+ public | pedidos_id_seq      | sequence |                                  |                        | 
+ public | socios              | table    | propietario=arwdDxtm/propietario+|                        | 
+        |                     |          | aplicacion=arw/propietario       |                        | 
+ public | socios_sin_telefono | view     | propietario=arwdDxtm/propietario+|                        | 
+        |                     |          | lectura=r/propietario           +|                        | 
+        |                     |          | agente=r/propietario             |                        | 
+(5 rows)

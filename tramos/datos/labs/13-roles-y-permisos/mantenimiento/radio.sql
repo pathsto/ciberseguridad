@@ -1,7 +1,7 @@
 -- La base que se audita en la parte 5. Los permisos tienen fallas a propósito.
 -- Se corre como superusuario sobre una base vacía.
 SET client_min_messages = warning;
-CREATE ROLE duenio_radio;
+CREATE ROLE duenio_radio LOGIN;
 CREATE ROLE tablero LOGIN;
 CREATE ROLE bot LOGIN;
 CREATE ROLE secretaria LOGIN;

@@ -1,1 +1,22 @@
-pendiente
+$ bash intentar.sh propietario "SELECT titulo FROM mapas"
+rol: propietario
+     titulo     
+----------------
+ Laguna Honda
+ Paso del Zorro
+ Sierra Baja
+(3 rows)
+
+código: 00000
+
+$ bash intentar.sh lectura "SELECT titulo FROM mapas"
+rol: lectura
+ERROR:  permission denied for table mapas
+código: 42501
+
+$ bash intentar.sh lectura "SELECT titulo FROM mapa"
+rol: lectura
+ERROR:  relation "mapa" does not exist
+LINE 1: SELECT titulo FROM mapa
+                           ^
+código: 42P01

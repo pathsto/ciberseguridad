@@ -1,1 +1,20 @@
-pendiente
+$ psql -X -U duenio_radio -d radio -c "\dp"
+                                              Access privileges
+ Schema |        Name         |   Type   |         Access privileges          | Column privileges | Policies 
+--------+---------------------+----------+------------------------------------+-------------------+----------
+ public | equipos             | table    | duenio_radio=arwdDxtm/duenio_radio+|                   | 
+        |                     |          | tablero=r/duenio_radio            +|                   | 
+        |                     |          | bot=r/duenio_radio                +|                   | 
+        |                     |          | secretaria=r/duenio_radio          |                   | 
+ public | operadores          | table    | duenio_radio=arwdDxtm/duenio_radio+|                   | 
+        |                     |          | tablero=r/duenio_radio            +|                   | 
+        |                     |          | secretaria=arwd/duenio_radio       |                   | 
+ public | operadores_publicos | view     | duenio_radio=arwdDxtm/duenio_radio+|                   | 
+        |                     |          | tablero=r/duenio_radio            +|                   | 
+        |                     |          | secretaria=r/duenio_radio          |                   | 
+ public | reservas            | table    | duenio_radio=arwdDxtm/duenio_radio+|                   | 
+        |                     |          | tablero=r/duenio_radio            +|                   | 
+        |                     |          | bot=ar/duenio_radio               +|                   | 
+        |                     |          | secretaria=arwd/duenio_radio       |                   | 
+ public | reservas_id_seq     | sequence |                                    |                   | 
+(5 rows)
