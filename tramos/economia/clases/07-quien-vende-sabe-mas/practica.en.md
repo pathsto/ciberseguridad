@@ -1,5 +1,5 @@
 ---
-original: 2e6ea6e03d3e
+original: b3797d9569b6
 ---
 **Help allowed:** no help. Use paper, a calculator and this class’s readings. In parts 1 and 3 you open pages. Write each answer before checking it.
 
@@ -55,15 +55,16 @@ Then answer:
 1. Add up what the audits that left were worth to the network and subtract what they cost to do. What is that number?
 2. If each audit were worth 40% more than it costs, who would drop out? Predict, then calculate.
 3. In The Economy the market disappears and here it doesn’t. Look at how much the cheapest one costs in each case and suggest why.
-4. An independent exam appears. It costs 100, the auditing team pays for it and it shows exactly what their audit is worth. The network pays up to that value to whoever shows it. To whoever doesn’t, it keeps offering your last price. Is it worth paying for the team that spends 2,000 and for the one that spends 1,000? Do both calculations.
+4. An independent exam appears. It costs 100, the auditing team pays for it and it shows exactly what their audit is worth. The network pays up to that value to whoever shows it. To whoever doesn’t, it keeps offering your last price. Is it worth paying for the team that spends 2,000 and for the one that spends 1,000? Do both calculations with that maximum.
 
 ## 3. What they recommend asking (22 min)
 
 Read two short texts.
 
-**First,** in the [Secure by Demand guide](https://www.ic3.gov/CSA/2024/240806.pdf), by CISA and the FBI, the introduction and the page that starts with “Software Manufacturer Questions”. You’ll need these abbreviations:
+**First,** in the [Secure by Demand guide](https://www.ic3.gov/CSA/2024/240806.pdf), by CISA and the FBI, the introduction and the page that starts with “Software Manufacturer Questions”. You’ll need these terms:
 
 - **SBOM:** the list of third-party components a program uses.
+- **Logging:** keeping logs, that is, writing down who signed in, when and what they did.
 - **SSO:** signing in to several programs with a single account.
 - **MFA:** asking for something more than the password to sign in.
 - **CVE:** a public record of a known flaw, with its number.
@@ -126,7 +127,7 @@ For what comes after signing, the request has a written commitment, a way of see
 **Check each request:**
 
 - ask yourself the two-supplier question: if the one for whom the sentence is false would give it to you just as easily, change it;
-- read only the result column: another person should be able to say whether it happened or not without asking you.
+- read only the result column: from that alone it has to be possible to say whether it happened or not.
 
 If a request doesn’t pass, what’s missing is almost always who shows it or a number.
 

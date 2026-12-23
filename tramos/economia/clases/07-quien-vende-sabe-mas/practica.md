@@ -52,15 +52,16 @@ Después contestá:
 1. Sumá lo que valían para la red las auditorías que se fueron y restale lo que costaba hacerlas. ¿Qué es ese número?
 2. Si cada auditoría valiera un 40 % más de lo que cuesta, ¿quiénes se retirarían? Predecí y calculá.
 3. En La Economía el mercado desaparece y acá no. Mirá cuánto cuesta la más barata en cada caso y proponé por qué.
-4. Aparece un examen independiente. Cuesta 100, lo paga quien audita y muestra exactamente cuánto vale su auditoría. A quien lo muestra, la red le paga hasta ese valor. A quien no, le sigue ofreciendo tu último precio. ¿Les conviene pagarlo al equipo que gasta 2000 y al que gasta 1000? Hacé las dos cuentas.
+4. Aparece un examen independiente. Cuesta 100, lo paga quien audita y muestra exactamente cuánto vale su auditoría. A quien lo muestra, la red le paga hasta ese valor. A quien no, le sigue ofreciendo tu último precio. ¿Les conviene pagarlo al equipo que gasta 2000 y al que gasta 1000? Hacé las dos cuentas con ese máximo.
 
 ## 3. Qué recomiendan preguntar (22 min)
 
 Leé dos textos en inglés, cortos.
 
-**Primero,** en la [guía Secure by Demand](https://www.ic3.gov/CSA/2024/240806.pdf), de CISA y el FBI, la introducción y la página que empieza con «Software Manufacturer Questions». Estas siglas te van a hacer falta:
+**Primero,** en la [guía Secure by Demand](https://www.ic3.gov/CSA/2024/240806.pdf), de CISA y el FBI, la introducción y la página que empieza con «Software Manufacturer Questions». Estas palabras te van a hacer falta:
 
 - **SBOM:** la lista de componentes de terceros que usa un programa.
+- **Logging:** guardar registros, o sea, anotar quién entró, cuándo y qué hizo.
 - **SSO:** entrar a varios programas con una sola cuenta.
 - **MFA:** pedir algo más que la contraseña para entrar.
 - **CVE:** un registro público de una falla conocida, con su número.
@@ -123,7 +124,7 @@ Para lo que viene después de firmar, el pedido lleva un compromiso escrito, una
 **Comprobá cada pedido:**
 
 - hacete la pregunta de los dos proveedores: si aquel para quien la frase es falsa te lo daría igual de fácil, cambialo;
-- leé solo la columna del resultado: otra persona tendría que poder decir si pasó o no pasó, sin preguntarte.
+- leé solo la columna del resultado: con eso solo tiene que poder decirse si pasó o no pasó.
 
 Si un pedido no pasa, casi siempre falta quién lo muestra o un número.
 

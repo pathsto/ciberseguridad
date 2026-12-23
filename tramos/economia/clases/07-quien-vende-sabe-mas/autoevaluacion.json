@@ -3,7 +3,7 @@
     {
       "id": "final-1",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una sala de ensayo no distingue entre dos servicios de copias y ofrece 800 por cualquiera. Uno gasta 900 y para la sala vale 1200. El otro gasta 500 y vale 650. Aparece un examen que cuesta 150, lo paga el servicio y muestra cuánto vale su trabajo. A quien lo muestra, la sala le paga hasta ese valor; a quien no, le sigue ofreciendo 800. ¿A cuál le conviene pagarlo?",
+      "enunciado": "Caso ficticio. Una sala de ensayo no distingue entre dos servicios de copias y ofrece 800 por cualquiera. Uno gasta 900 y para la sala vale 1200. El otro gasta 500 y vale 650. Aparece un examen que cuesta 150, lo paga el servicio y muestra cuánto vale su trabajo. A quien lo muestra, la sala le paga hasta ese valor; a quien no, le sigue ofreciendo 800. Si cobra ese máximo, ¿a cuál le conviene pagarlo?",
       "opciones": [
         "A los dos",
         "Solo al que gasta 900",
@@ -34,8 +34,8 @@
     {
       "id": "final-4",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Un refugio de animales está por firmar por un año. Comprobar la frase más importante del proveedor lleva 12 horas del equipo. Esas horas solo sirven esta semana, y si no, se usarían en un arreglo que ahorra 40 horas en el año. Por compras anteriores, el refugio estima que una frase así resulta falsa 1 de cada 4 veces. Si es falsa y firman, deshacer todo lleva 300 horas. La comprobación siempre la descubre, y hay otro proveedor que cobra igual y ya fue comprobado. ¿Conviene comprobar? Mostrá la cuenta y decí qué dato la daría vuelta.",
-      "respuesta_modelo": "Sí. Sin comprobar se pierden, en promedio, 300 dividido 4: 75 horas. Comprobar cuesta lo que se deja, 40 horas. Se ganan 35 en promedio. No convendría si la frase resultara falsa menos de 40 de cada 300 veces, un 13 %, o si el arreglo ahorrara más de 75 horas.",
+      "enunciado": "Caso ficticio. Un refugio de animales está por firmar por un año. Comprobar la frase más importante del proveedor lleva 12 horas del equipo. Esas horas solo sirven esta semana, y si no, se usarían en un arreglo que ahorra 40 horas en el año. Por compras anteriores, el refugio estima que una frase así resulta falsa 1 de cada 4 veces. Si es falsa y firman, deshacer todo lleva 300 horas. La comprobación siempre la descubre: en ese caso el refugio no firma y sigue como hasta ahora, sin perder las 300 horas. Entre firmar sin comprobar y comprobar antes, ¿qué conviene? Mostrá la cuenta y decí qué dato la daría vuelta.",
+      "respuesta_modelo": "Comprobar antes. Sin comprobar se pierden, en promedio, 300 dividido 4: 75 horas. Comprobar cuesta lo que se deja, 40 horas. Se ganan 35 en promedio. No convendría si la frase resultara falsa menos de 40 de cada 300 veces, un 13 %, o si el arreglo ahorrara más de 75 horas.",
       "explicacion": "Hay dos cuentas mezcladas. El costo de comprobar no son las 12 horas: es lo que habrían dado, 40. Lo que se evita es un promedio, 75, porque 3 de cada 4 veces no pasa nada. Si usaste 300 en lugar de 75, contaste como segura una pérdida que ocurre 1 de cada 4. También vale nombrar otro dato, como que deshacer llevara menos de 160 horas."
     },
     {
@@ -53,7 +53,7 @@
     {
       "id": "final-6",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Un proveedor le dice a un coro: «Cuando dejás el servicio, borramos todos tus datos». El borrador del contrato no habla de eso. ¿Es algo que oculta hoy o algo que podría no hacer después? Escribí qué pedirías y qué resultado te haría descartarlo.",
+      "enunciado": "Caso ficticio. Un proveedor le dice a un coro: «Cuando dejes el servicio, vamos a borrar todos tus datos». El borrador del contrato no habla de eso. ¿Es algo que oculta hoy o algo que podría no hacer después? Escribí qué pedirías y qué resultado te haría descartarlo.",
       "respuesta_modelo": "Es algo que podría no hacer después. Pediría que el contrato diga que borra todo en 30 días, también las copias, que me mande una constancia con la fecha y que pague una suma fija si no la manda. Además, antes de firmar, que me muestre la constancia de un cliente que se fue, sin su nombre. Lo descarto si no acepta escribir el plazo.",
       "explicacion": "Habla de una conducta futura, así que hacen falta un compromiso, una forma de verlo y una consecuencia. Acá la consecuencia no puede ser «me voy», porque ya te fuiste. La constancia la escribe el proveedor: es su palabra con fecha y firma. Le cuesta más mentir, pero no podés ver el borrado, y vale decirlo. También ayuda no cargar datos que no hacen falta."
     }

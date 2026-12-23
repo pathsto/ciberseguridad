@@ -1,5 +1,5 @@
 ---
-original: 4371cdeb570e
+original: 023a7a707239
 ---
 # Proof that’s costly to give (9 min)
 
@@ -30,7 +30,7 @@ You classify **the whole sentence**. If it says two things and you can only see 
 
 **Fictional case.** A pharmacy wants a program for its prescriptions. The seller sends a certificate, and the pharmacy confirms with whoever issued it that it’s genuine. But it says what was reviewed: the company’s office and its internal network. About the program, not a word.
 
-The *Secure by Demand* guide, by CISA and the FBI, makes that separation. **Enterprise security** is how the company protects its own infrastructure. **Product security** is what it does so that what it delivers withstands attacks. The guide says both matter and that many of the standards people ask for when buying look only at the first.
+The *Secure by Demand* guide, by CISA and the FBI, makes that separation. **Enterprise security** is how the company protects its own infrastructure. **Product security** is what it does so that what it delivers withstands attacks. The guide says both matter and that many of the standards people ask for when buying focus on the first.
 
 Something similar happens with services. According to the NCSC, the United Kingdom’s cyber security centre, the quality of a penetration test depends a lot on the abilities of the people who do it. In a test like that, a team you hired tries to get into your systems, with permission, to show you where it can be done. And it only holds for known issues and for the day it was done. The company’s name doesn’t tell you who’s going to come, and a report from March says nothing about September.
 

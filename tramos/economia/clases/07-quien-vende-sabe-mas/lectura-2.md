@@ -27,7 +27,7 @@ Se clasifica **la frase entera**. Si dice dos cosas y solo podés ver una, no la
 
 **Caso ficticio.** Una farmacia quiere un programa para sus recetas. El vendedor manda un certificado, y la farmacia confirma con quien lo emitió que es verdadero. Pero dice qué se revisó: la oficina de la empresa y su red interna. Del programa, ni una palabra.
 
-La guía *Secure by Demand*, de CISA y el FBI, hace esa separación. La **seguridad de la empresa** (*enterprise security*) es cómo protege su propia infraestructura. La **seguridad del producto** (*product security*) es lo que hace para que lo que entrega resista ataques. La guía dice que las dos importan y que muchas de las normas que se piden al comprar miran solo la primera.
+La guía *Secure by Demand*, de CISA y el FBI, hace esa separación. La **seguridad de la empresa** (*enterprise security*) es cómo protege su propia infraestructura. La **seguridad del producto** (*product security*) es lo que hace para que lo que entrega resista ataques. La guía dice que las dos importan y que muchas de las normas que se piden al comprar se centran en la primera.
 
 Con los servicios pasa algo parecido. Según el NCSC, el centro de ciberseguridad del Reino Unido, la calidad de una prueba de penetración (*penetration test*) depende mucho de la capacidad de las personas que la hacen. En una prueba así, un equipo contratado intenta entrar a tus sistemas, con permiso, para mostrarte por dónde se puede. Y solo vale para problemas conocidos y para el día en que se hizo. El nombre de la empresa no te dice quién va a venir, y un informe de marzo no habla de septiembre.
 

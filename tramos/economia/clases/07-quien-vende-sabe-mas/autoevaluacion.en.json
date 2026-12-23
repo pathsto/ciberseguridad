@@ -1,8 +1,8 @@
 {
-  "original": "016d1ed386fc",
+  "original": "5ea84664396f",
   "preguntas": {
     "final-1": {
-      "enunciado": "Fictional case. A rehearsal studio can’t tell two backup services apart and offers 800 for either. One spends 900 and is worth 1,200 to the studio. The other spends 500 and is worth 650. An exam appears that costs 150, is paid for by the service and shows what its work is worth. The studio pays up to that value to whoever shows it; to whoever doesn’t, it keeps offering 800. Which one is it worth paying for?",
+      "enunciado": "Fictional case. A rehearsal studio can’t tell two backup services apart and offers 800 for either. One spends 900 and is worth 1,200 to the studio. The other spends 500 and is worth 650. An exam appears that costs 150, is paid for by the service and shows what its work is worth. The studio pays up to that value to whoever shows it; to whoever doesn’t, it keeps offering 800. If it’s paid that maximum, which one is it worth paying for?",
       "opciones": [
         "For both",
         "Only for the one that spends 900",
@@ -25,8 +25,8 @@
       "explicacion": "The ones that hardly use it: to them the support is worth little, and the new price may be more than that. The ones that call often remain, and the cooperative’s average spend goes up again. It’s the same problem with the places swapped: here it’s the buyer who knows more. They all pay the same, but they don’t get the same."
     },
     "final-4": {
-      "enunciado": "Fictional case. An animal shelter is about to sign for one year. Checking the supplier’s most important claim takes 12 hours of the team’s time. Those hours are only available this week, and otherwise they’d go into a fix that saves 40 hours over the year. From earlier purchases, the shelter estimates that a claim like this turns out to be false 1 time in 4. If it’s false and they sign, undoing everything takes 300 hours. The check always finds out, and there’s another supplier that charges the same and has already been checked. Is it worth checking? Show the calculation and say which fact would flip it.",
-      "respuesta_modelo": "Yes. Without checking, they lose on average 300 divided by 4: 75 hours. Checking costs what is given up, 40 hours. They gain 35 on average. It wouldn’t be worth it if the claim turned out to be false less than 40 times in 300, about 13%, or if the fix saved more than 75 hours.",
+      "enunciado": "Fictional case. An animal shelter is about to sign for one year. Checking the supplier’s most important claim takes 12 hours of the team’s time. Those hours are only available this week, and otherwise they’d go into a fix that saves 40 hours over the year. From earlier purchases, the shelter estimates that a claim like this turns out to be false 1 time in 4. If it’s false and they sign, undoing everything takes 300 hours. The check always finds out: in that case the shelter doesn’t sign and carries on as it does now, without losing the 300 hours. Between signing without checking and checking first, which is better? Show the calculation and say which fact would flip it.",
+      "respuesta_modelo": "Checking first. Without checking, they lose on average 300 divided by 4: 75 hours. Checking costs what is given up, 40 hours. They gain 35 on average. It wouldn’t be worth it if the claim turned out to be false less than 40 times in 300, about 13%, or if the fix saved more than 75 hours.",
       "explicacion": "Two calculations are mixed here. The cost of checking isn’t the 12 hours: it’s what they would have given, 40. What’s avoided is an average, 75, because 3 times in 4 nothing happens. If you used 300 instead of 75, you counted as certain a loss that happens 1 time in 4. Another fact is also valid, such as undoing it taking less than 160 hours."
     },
     "final-5": {
@@ -39,7 +39,7 @@
       "explicacion": "That none were found in what was tested, in March. The team’s ability makes the result more credible, but it doesn’t stretch the date: in six months new flaws become known and the network changes. There’s no need to throw it away either: it says something specific about one day and one scope."
     },
     "final-6": {
-      "enunciado": "Fictional case. A supplier tells a choir: “When you leave the service, we delete all your data”. The draft contract says nothing about it. Is it something they’re hiding today or something they might not do afterwards? Write down what you’d ask for and which result would make you rule them out.",
+      "enunciado": "Fictional case. A supplier tells a choir: “When you leave the service, we’ll delete all your data”. The draft contract says nothing about it. Is it something they’re hiding today or something they might not do afterwards? Write down what you’d ask for and which result would make you rule them out.",
       "respuesta_modelo": "It’s something they might not do afterwards. I’d ask for the contract to say that they delete everything within 30 days, the backups too, that they send me a dated confirmation and that they pay a fixed sum if they don’t send it. Also, before signing, for them to show me the confirmation of a customer who left, without the name. I rule them out if they won’t put the deadline in writing.",
       "explicacion": "It’s about future behaviour, so it takes a commitment, a way of seeing it and a consequence. Here the consequence can’t be “I leave”, because you’ve already left. The supplier writes the confirmation: it’s their word with a date and a signature. Lying costs them more, but you can’t see the deletion, and it’s worth saying so. It also helps not to load data that isn’t needed."
     }
