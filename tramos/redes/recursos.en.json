@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "e546dfcfcd06",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -95,7 +95,7 @@
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 8 and 16. Read: §3.5.2. States when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+      "por_que": "Classes 8, 12 and 16. Read: §3.5.2. States when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
     },
     "rto-rfc": {
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
@@ -115,7 +115,7 @@
     },
     "nombres-de-prueba-rfc": {
       "titulo": "RFC 6761: Special-Use Domain Names",
-      "por_que": "Classes 11 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
+      "por_que": "Classes 11, 12 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
     },
     "debian-red-es": {
       "titulo": "Debian Reference, chapter 5: Network setup (in Spanish)",
@@ -139,11 +139,19 @@
     },
     "http-rfc": {
       "titulo": "RFC 9110: HTTP Semantics",
-      "por_que": "Class 12. Read: §§9.2.1 and 9.2.2 and the start of §15. States what the first digit of the status code tells you and when an interrupted request may be repeated. Link only."
+      "por_que": "Class 12. Read: §§3.7, 6.6.1, 7.2, 7.6.3, 8.6, 9.2.1 and 9.2.2, the start of §15 and the codes 400, 404, 408, 500, 502, 503 and 504. States what the first digit of the status code tells you, what an intermediary is and when an interrupted request may be repeated. Link only."
     },
     "http11-rfc": {
       "titulo": "RFC 9112: HTTP/1.1",
-      "por_que": "Class 12. Read: §2.1 and the rules in §6.3 for knowing where a message ends. Needed to separate two responses that travel over the same connection. Link only."
+      "por_que": "Class 12. Read: §§2.1, 2.2, 3.2, 6, 7.1, 8 and 9.1 to 9.6. Gives the ordered rules for knowing where a message ends, the chunks and when it is incomplete. Needed to separate two responses that travel over the same connection. Link only."
+    },
+    "curl-manual": {
+      "titulo": "curl man page",
+      "por_que": "Class 12. Read: the list of exit codes and the options --resolve, --max-time, --noproxy, --show-error, --show-headers and --write-out (time_connect, num_connects). 28 covers any timeout: you have to check whether there was a connection. It describes the newest version. Link only."
+    },
+    "nginx-upstream": {
+      "titulo": "nginx 1.26.3 source code: ngx_http_upstream.c",
+      "por_que": "Class 12. Read: the places where the connection to the other server fails and the function ngx_http_upstream_next. It shows that a real intermediary answers 502 when it can’t connect and 504 when time runs out. Link only."
     },
     "tls-rfc": {
       "titulo": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3",

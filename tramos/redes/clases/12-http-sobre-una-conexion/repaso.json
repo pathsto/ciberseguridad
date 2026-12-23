@@ -23,6 +23,18 @@
       ],
       "correcta": 1,
       "explicacion": "Un 0. `$?` guarda el código del último comando que terminó, haya fallado o no, y ese fue el `echo`. Para conservar el de `curl` hay que leerlo enseguida, por ejemplo con `resultado=$?`. La primera opción supone que Bash recuerda errores viejos, y no lo hace. Todo comando que termina deja un código, así que nunca queda vacío. Hoy vas a leer el código de `curl` inmediatamente después de cada pedido, porque cada número cuenta una falla distinta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una máquina virtual corre un contenedor con su propia red y sin puertos publicados. Adentro, un servidor web acepta conexiones en `127.0.0.1:8080`. Desde la máquina virtual, afuera del contenedor, alguien corre `curl http://127.0.0.1:8080/` y no se puede conectar. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el contenedor tiene otro kernel, y dos kernels distintos no comparten conexiones",
+        "Porque el servidor del contenedor está caído: si anduviera, se vería desde la máquina",
+        "Porque cada red tiene su propio `127.0.0.1`: afuera, en ese puerto no hay nadie"
+      ],
+      "correcta": 2,
+      "explicacion": "Porque hay dos `127.0.0.1`. Un contenedor con su propia red tiene sus propias direcciones y sus propios puertos, y `127.0.0.1` nombra siempre a la red en la que se corre el comando. La primera opción falla en el dato: un contenedor usa el mismo kernel que la máquina, y lo que lo separa son los namespaces. La segunda saca una conclusión que la prueba no permite: desde afuera se miró otro lugar. Antes de decir que un servidor no anda, conviene preguntar desde dónde se lo está probando. Hoy vas a hacer esa pregunta varias veces."
     }
   ]
 }

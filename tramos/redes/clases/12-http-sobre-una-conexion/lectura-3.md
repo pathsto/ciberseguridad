@@ -16,7 +16,7 @@
 Tres detalles que confunden:
 
 - **El 28 aparece dos veces.** `curl` lo usa siempre que se agota el tiempo. Para separar los casos hay que saber si llegó a conectarse. Con `-w '%{time_connect}'`, `curl` muestra a los cuántos segundos lo logró; si nunca lo logró, muestra 0.
-- **El 6 tampoco dice por qué.** El nombre puede no existir, o puede no contestar el servidor DNS.
+- **El 6 y el 7 no dicen todo.** Con el 6, el nombre puede no existir o puede no contestar el servidor DNS. El 7 es «no se pudo conectar»: un rechazo es lo más común, y `curl -v` agrega la causa, por ejemplo `Connection refused`.
 - **Con un 404 o un 500, `curl` sale con 0.** Para `curl` la transferencia salió bien, y es verdad: pidió, y le contestaron.
 
 ## Qué dice la primera cifra

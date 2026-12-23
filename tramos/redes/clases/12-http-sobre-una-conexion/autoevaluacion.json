@@ -26,7 +26,7 @@
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. Alguien instala un servidor de turnos en la máquina `sala`. Desde `sala`, `curl http://127.0.0.1:8080/` da 200. Desde otra máquina de la misma red, `curl http://sala.test:8080/` sale con 7 enseguida, y `sala.test` se resuelve a la dirección correcta. No hay filtros. ¿Qué mirás primero?",
+      "enunciado": "Caso ficticio. Alguien instala un servidor de turnos en la máquina `sala`. Desde `sala`, `curl http://127.0.0.1:8080/` da 200. Desde otra máquina de la misma red, `curl -v http://sala.test:8080/` sale con 7 enseguida y dice `Connection refused`, y `sala.test` se resuelve a la dirección correcta. No hay filtros. ¿Qué mirás primero?",
       "tipo": "opcion",
       "opciones": [
         "Con `ss -ltn` en `sala`, en qué dirección acepta conexiones el programa",
@@ -34,7 +34,7 @@
         "La tabla de rutas de la otra máquina, para ver si sabe llegar hasta `sala`"
       ],
       "correcta": 0,
-      "explicacion": "En qué dirección escucha. Un 7 inmediato es un rechazo: el intento llegó a una máquina y ahí no había nadie en ese puerto. Con el programa andando, lo más probable es que acepte conexiones solo en `127.0.0.1`, que sirve para `sala` y para nadie más. En el registro del servidor no va a haber nada, porque la conexión nunca se abrió. Y si faltara una ruta, no habría rechazo desde `sala`: habría otro error o un silencio. El caso junta dos criterios: qué significa un rechazo y qué quiere decir cada dirección de escucha."
+      "explicacion": "En qué dirección escucha. `Connection refused` es un rechazo: el intento llegó a una máquina y ahí no había nadie en ese puerto. Con el programa andando, lo más probable es que acepte conexiones solo en `127.0.0.1`, que sirve para `sala` y para nadie más. En el registro del servidor no va a haber nada, porque la conexión nunca se abrió. Y si faltara una ruta, no habría rechazo desde `sala`: habría otro error o un silencio. El caso junta dos criterios: qué significa un rechazo y qué quiere decir cada dirección de escucha."
     },
     {
       "id": "final-4",

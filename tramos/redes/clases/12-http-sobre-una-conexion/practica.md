@@ -117,7 +117,7 @@ Hoy la tablet no muestra los turnos. Iván hizo estas pruebas entre las 10:00 y 
 | --- | --- | --- | --- |
 | A | la tablet | `http://turnos.test/hoy` | 504, `Server: recepcion`; anuncia 48 bytes y llegan 48 |
 | B | `recepcion` | `http://10.20.8.9:8080/hoy` | `curl` sale con 28; el tiempo de conexión es 0 |
-| C | `recepcion` | `http://10.20.8.9:8099/` | `curl` sale con 7, enseguida |
+| C | `recepcion` | `http://10.20.8.9:8099/` | `curl -v` sale con 7, enseguida, y dice `Connection refused` |
 | D | `archivo` | `http://127.0.0.1:8080/hoy` | 200; anuncia 300 bytes y llegan 300 |
 | E | `archivo` | `ss -ltn` | Se aceptan conexiones en `0.0.0.0:8080`; en el 8099 no hay nada |
 | F | la tablet | `http://turnos.test/avisos` | 200; anuncia 90 bytes y llegan 60; `curl` sale con 18 |

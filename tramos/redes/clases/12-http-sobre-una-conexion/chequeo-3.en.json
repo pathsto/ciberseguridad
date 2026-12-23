@@ -1,0 +1,32 @@
+{
+  "original": "00298361ea49",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. You open a page and `404 Not Found` appears, sent by the site’s server. Someone suggests restarting your router. What do you answer?",
+      "opciones": [
+        "That it may help: a 404 appears when requests get lost before arriving",
+        "That there’s no need: the request arrived and the response came back, so the path is what to look at",
+        "That DNS has to be looked at first: a 404 says that the server’s name wasn’t found"
+      ],
+      "explicacion": "There’s no need. For you to see a 404 the name had to be resolved, the connection opened, the request arrived and the response came back. What it says is that there’s nothing at that path, or that the server doesn’t want to tell. If the request had got lost, there’d be no code: there’d be a timeout. The third option confuses two things that “aren’t found”: the server’s name, which is a matter for DNS, and the path inside the server."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A library’s tablet shows `502 Bad Gateway`, with the header `Server: entrada`. `entrada` is an intermediary that asks the catalogue server. What can you state?",
+      "opciones": [
+        "That the tablet is communicating with `entrada`, and that `entrada` didn’t get a valid response",
+        "That the catalogue server is off, and that `entrada` found out when it connected",
+        "That the tablet’s network is failing, and that’s why the message says there’s a gateway problem"
+      ],
+      "explicacion": "The first. The response arrived, so between the tablet and `entrada` the network worked. The 502 says that `entrada`, as an intermediary, didn’t get a valid response from the catalogue. The catalogue being off is one possible cause, not the only one: there may be a filter, a misconfigured port or a broken response. The third option comes from another use of the word: the “gateway” in this message is the intermediary program, not your network’s router. The next step is `entrada`’s log, or repeating the request from that machine."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. `curl` exits with 28 after ten seconds, and shows that it connected at 0.004. Where do you go next?",
+      "opciones": [
+        "The route to the server: if time ran out, the packets aren’t arriving",
+        "The port: if nobody answers, it’s most likely closed",
+        "The program that serves it: the connection opened and the response didn’t arrive in time"
+      ],
+      "explicacion": "The program. A connection time greater than 0 says that the connection opened: at that moment there was a way there and back, and something was accepting connections on that port. A closed port would have given a refusal, which in `curl` is a 7. The most likely mistake is the first option, because 28 also comes out when nobody answers the attempt to connect, but there the time is 0. It isn’t entirely ruled out that the network failed after connecting: that’s why it’s worth looking at the server’s log to see whether the request arrived."
+    }
+  }
+}

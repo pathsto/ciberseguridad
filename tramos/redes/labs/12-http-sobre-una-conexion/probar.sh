@@ -110,6 +110,8 @@ cat "$tmp/caso"
 tiene "$tmp/caso" '[salida: 6]'
 caso 0 'Server: ferreteria' "$base" /precio
 caso 7 '[conexión: 0.000000 s]' "$((base + 3))" /precio
+curl -v --noproxy '*' --max-time 3 "http://127.0.0.1:$((base + 3))/precio" > "$tmp/caso" 2>&1
+tiene "$tmp/caso" 'Connection refused'
 caso 28 '[conexión: 0.000000 s]' "$((base + 2))" /precio
 caso 28 '0 bytes received' "$base" /lenta
 if grep -qF '[conexión: 0.000000 s]' "$tmp/caso"; then falla '/lenta tenía que conectarse'; fi

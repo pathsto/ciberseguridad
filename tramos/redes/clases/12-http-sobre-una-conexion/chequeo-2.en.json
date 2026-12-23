@@ -1,0 +1,32 @@
+{
+  "original": "4d1be8222cef",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A chunked response brings three chunks, with sizes `10`, `8` and `0`. How many bytes of content does it have?",
+      "opciones": [
+        "18",
+        "24",
+        "26"
+      ],
+      "explicacion": "24. The sizes are in hexadecimal: `10` is 1 × 16 + 0 = 16, `8` is 8, and chunk 0 brings nothing. The most likely mistake is 18, which comes from reading `10` as a ten. It’s easy to make because that size has no letter to warn you. 26 also adds one `\\r\\n`, which is part of the wrapping and not of the content."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program receives `HTTP/1.1 200 OK`, the header `Content-Type: text/plain`, the empty line and 300 bytes of text. Then the server closes the connection, without any error. Can you state that the list arrived whole?",
+      "opciones": [
+        "Yes: the server closed without errors, and that confirms it had nothing left to send",
+        "Yes: the code is 200, and the server sends it only when it has finished answering",
+        "No: no header states the length, and a program that gets cut off closes too"
+      ],
+      "explicacion": "You can’t state it. Without `Content-Length` or chunked, the only ending is the close, and the close is the same whether the server finished or the program sending the list failed halfway. The standard treats it as complete if there was no error on the connection, but it warns that there’s no way to tell it from one that was cut off; that’s why it recommends stating the length. The 200 doesn’t help: it travels in the first line, before the body. To know, you’d need another piece of data, such as how many lines there should be."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A server receives a request that states its length in two ways at once: it has `Content-Length` and `Transfer-Encoding: chunked`. What’s the most prudent response?",
+      "opciones": [
+        "Reject the request and close the connection: there’s no ending everyone is going to agree on",
+        "Use the smaller of the two lengths and carry on with the connection: that way it never reads too much",
+        "Use `Content-Length` and carry on with the connection: an exact number is more reliable"
+      ],
+      "explicacion": "Reject it and close. If another program along the way chose the other method, the two no longer agree on where the next message starts. The standard allows rejecting it; if the server prefers to process it, it has to use only chunked and still close after answering. The other two options keep using a connection where nobody knows any more where each side stands, and they also choose a rule the standard doesn’t allow."
+    }
+  }
+}

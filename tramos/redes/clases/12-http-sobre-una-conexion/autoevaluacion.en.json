@@ -1,0 +1,55 @@
+{
+  "original": "9a603fd6f43a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A station’s clock asks, over a single HTTP/1.1 connection, first for `/hora` (the time) and right after that for `/clima` (the weather), without waiting for the first response. A `404` arrives, complete, and then a `200` with some text. Which piece of data is the clock missing?",
+      "opciones": [
+        "There’s no knowing: neither of the two responses says which request it belongs to",
+        "The weather: the server answers first with what it has ready, and the time is always ready",
+        "The time: over a single connection, responses arrive in the order of the requests"
+      ],
+      "explicacion": "The time. In HTTP/1.1 messages don’t carry a number joining each response to its request: order is used, and the server is obliged to respect it. The first option starts from something true, that the response doesn’t say, and forgets the rule that solves it. The second describes something the server can’t do over a single connection: even if the weather is ready earlier, it has to wait its turn."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The sign at a fresh pasta shop asks for its prices over HTTP. The others come out fine, but “Ñoquis: 3000” always shows as “Ñoquis: 300”, with no error. The server is a home-made program that writes `Content-Length: 12`. What’s the firmest explanation?",
+      "opciones": [
+        "The network loses the last byte: the shop’s cables or wifi need looking at",
+        "The server counts letters: the `Ñ` takes two bytes, and the text takes 13",
+        "The sign cuts long texts: each line needs to be given more room"
+      ],
+      "explicacion": "The server counts letters. “Ñoquis: 3000” has 12 letters, counting signs and the space, and 13 bytes in UTF-8. The sign does the right thing: it reads the 12 it’s told about and misses the last zero. TCP doesn’t silently lose a byte, and a bad network wouldn’t always pick the same line. The width of the sign is possible in general, but it doesn’t explain why the announcement says 12. The test is short: count the bytes of the text and compare them with the header. There was no error because, for whoever reads, the message is complete."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Someone installs a booking server on the machine `sala`. From `sala`, `curl http://127.0.0.1:8080/` gives 200. From another machine on the same network, `curl -v http://sala.test:8080/` exits with 7 right away and says `Connection refused`, and `sala.test` resolves to the correct address. There are no filters. What do you look at first?",
+      "opciones": [
+        "With `ss -ltn` on `sala`, on which address the program accepts connections",
+        "The server’s log on `sala`, to see which error it gave for that request",
+        "The other machine’s routing table, to see whether it knows how to reach `sala`"
+      ],
+      "explicacion": "On which address it listens. `Connection refused` is a refusal: the attempt reached a machine and there was nobody on that port there. With the program running, the most likely thing is that it accepts connections only on `127.0.0.1`, which works for `sala` and for nobody else. There won’t be anything in the server’s log, because the connection never opened. And if a route were missing, there’d be no refusal from `sala`: there’d be another error or a silence. The case joins two criteria: what a refusal means and what each listening address means."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Every night a program downloads a warehouse’s inventory, with a `GET` that changes nothing on the server. Today it received `200 OK`, chunked, with thousands of well-formed lines. The connection closed before the chunk of size 0 arrived. What does it do with what it has?",
+      "opciones": [
+        "Save it as today’s inventory: the code was 200 and every line is fine",
+        "Mark it as incomplete and request it again: without chunk 0 it doesn’t know if lines are missing",
+        "Save it and take off the last line: if something was cut, it was what came at the end"
+      ],
+      "explicacion": "It’s incomplete and has to be requested again. The chunk of size 0 is the only thing that says “there’s no more.” Without it, zero lines or ten thousand may be missing, and looking at the ones that arrived doesn’t settle it. Repeating the request carries no risk, because it only fetches data. The 200 was written at the start, before anyone knew it was going to be cut off. Taking off the last line fixes a broken one, but hides the ones that never arrived, which are the problem."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A neighbourhood theatre sells tickets at `entradas.test`. That name leads to an intermediary, which asks a server in the office for the data. The intermediary waits 30 seconds at most. Today, `curl` from a mobile phone exits with 0 and shows `504 Gateway Timeout` after 30 seconds. From the intermediary’s machine, the same request made directly to the office server connects at 0.003 seconds and gives 200 after 48. Say which moment was reached on each of the two connections, who wrote the 504 and which part of the network is ruled out as the cause. Predict what the phone would see if tomorrow the server answered in 10 seconds. Say what evidence would make you change your mind.",
+      "explicacion": "The key is that there are two connections. `curl` exits with 0 because it did get an answer: the time that ran out is the intermediary’s. The most common mistake is to read “timeout” and check the phone’s network. The other is to say that the server is down, when the direct test gives 200 after 48 seconds. That test has a limit: it’s another request, made at another time, and it shows how the server answers, not exactly what happened with the phone’s. That’s why the missing evidence is in the logs.",
+      "respuesta_modelo": "Between the phone and the intermediary the response was reached: there was a name, a connection and a code. Between the intermediary and the office the connection got to open, because when the request was repeated it connected in 0.003 seconds, and what didn’t arrive in time was the response. The 504 was written by the intermediary, at the 30 seconds it has as its maximum. The name and the network between the phone and the intermediary are ruled out, and there are no signs of a problem in reaching the office: the server answers, but takes 48 seconds. If tomorrow it took 10, the phone would see a 200, because 10 is less than 30. What would make me change my mind is the office server’s log not showing the phone’s request, or the intermediary asking a different address or port from the one in my test: then the 504 would have another cause."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Every hour a script checks a museum’s page: it runs `curl -sS http://museo.test/ > pagina.txt`, keeps the exit code and sends an alert if it isn’t 0. The page has been showing `500 Internal Server Error` for a week and nobody got an alert. What’s the script missing?",
+      "opciones": [
+        "Keeping `$?` earlier: when output is redirected, the code left behind is the file’s",
+        "Waiting longer: with a longer maximum time, `curl` would have managed to see the error",
+        "Looking at the status code: `curl` exits with 0 if it got an answer, even if it’s a 500"
+      ],
+      "explicacion": "Looking at the status code. They’re two different codes: the exit code is set by `curl` and says whether the transfer worked; the status code is set by the server and says how the request went. A 500 received properly is a transfer that worked. You can add `-w '%{http_code}'` and compare, or use `--fail`, which makes `curl` exit with an error if the code is 400 or higher. Redirecting with `>` doesn’t change `$?`, which is still `curl`’s. And there was no lack of time: the response arrived, and it was an error."
+    }
+  }
+}

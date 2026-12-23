@@ -260,7 +260,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 8 y 16. Leído: §3.5.2. Dice en qué casos un equipo contesta con RST. Si contesta así a un SYN, el programa ve una conexión rechazada; en una conexión ya abierta, ve un corte. Solo enlace.",
+      "por_que": "Clases 8, 12 y 16. Leído: §3.5.2. Dice en qué casos un equipo contesta con RST. Si contesta así a un SYN, el programa ve una conexión rechazada; en una conexión ya abierta, ve un corte. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -315,7 +315,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc6761.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 11 y 15. Leído: §6.2. Reserva los nombres terminados en .test, que son los que usan los laboratorios para no consultar dominios ajenos. Recomienda que un servidor DNS con caché conteste que no existen salvo que se lo configure. Solo enlace.",
+      "por_que": "Clases 11, 12 y 15. Leído: §6.2. Reserva los nombres terminados en .test, que son los que usan los laboratorios para no consultar dominios ajenos. Recomienda que un servidor DNS con caché conteste que no existen salvo que se lo configure. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -381,7 +381,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §§9.2.1 y 9.2.2 y el comienzo del §15. Dice qué informa la primera cifra del código de estado y cuándo se puede repetir un pedido que se cortó. Solo enlace.",
+      "por_que": "Clase 12. Leído: §§3.7, 6.6.1, 7.2, 7.6.3, 8.6, 9.2.1 y 9.2.2, el comienzo del §15 y los códigos 400, 404, 408, 500, 502, 503 y 504. Dice qué informa la primera cifra del código de estado, qué es un intermediario y cuándo se puede repetir un pedido que se cortó. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -392,7 +392,29 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §2.1 y las reglas del §6.3 para saber dónde termina un mensaje. Hace falta para separar dos respuestas que viajan por la misma conexión. Solo enlace.",
+      "por_que": "Clase 12. Leído: §§2.1, 2.2, 3.2, 6, 7.1, 8 y 9.1 a 9.6. Trae las reglas ordenadas para saber dónde termina un mensaje, los trozos y cuándo está incompleto. Hace falta para separar dos respuestas que viajan por la misma conexión. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "curl-manual",
+      "titulo": "Manual de curl",
+      "autor": "Daniel Stenberg y colaboradores",
+      "url": "https://curl.se/docs/manpage.html",
+      "licencia": "curl (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: la lista de códigos de salida y las opciones --resolve, --max-time, --noproxy, --show-error, --show-headers y --write-out (time_connect, num_connects). El 28 vale para cualquier tiempo agotado: hay que mirar si hubo conexión. Describe la versión más nueva. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nginx-upstream",
+      "titulo": "Código fuente de nginx 1.26.3: ngx_http_upstream.c",
+      "autor": "nginx",
+      "url": "https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http_upstream.c",
+      "licencia": "BSD-2-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: los lugares donde falla la conexión con el otro servidor y la función ngx_http_upstream_next. Muestra que un intermediario real contesta 502 cuando no logra conectarse y 504 cuando se agota el tiempo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

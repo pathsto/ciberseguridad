@@ -46,7 +46,7 @@ La forma es la misma. La primera línea trae el **código de estado**, 200, que 
 
 ## Un caso resuelto: dos respuestas pegadas
 
-En HTTP/1.1 la conexión queda abierta después de cada respuesta, salvo que alguno avise lo contrario con `Connection: close`. Así se ahorra abrir otra. El sobrino manda dos pedidos juntos, `/precio` y `/horario`, y llegan estos 248 bytes:
+En HTTP/1.1 la conexión queda abierta después de cada respuesta, salvo que alguno avise lo contrario con `Connection: close`. Así se ahorra abrir otra. El sobrino manda dos pedidos juntos, `/precio` y `/horario`, y llegan los 248 bytes de abajo. (Muchos programas esperan una respuesta antes de mandar el pedido siguiente; las respuestas se separan con la misma regla.)
 
 ```text
 HTTP/1.1 200 OK\r\n

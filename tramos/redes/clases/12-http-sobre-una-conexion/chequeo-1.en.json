@@ -1,0 +1,32 @@
+{
+  "original": "7f378afa58a6",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A program asks for two pieces of data over the same connection, and the two responses reach it as a single row of bytes. What does it have to look at to know where the first one ends?",
+      "opciones": [
+        "The pause: between one response and the next there’s a moment when nothing arrives",
+        "The packets: each response travels in its own, so they end together",
+        "The response itself: it brings data that says how long it is or how it ends"
+      ],
+      "explicacion": "The response itself. TCP delivers bytes in order and doesn’t mark where each message ends, so the length has to be stated by the message: with the empty line and `Content-Length`, for example. If you answered before reading and chose the pause, it’s the most common mistake: it usually works on a fast network, until a pause falls in the middle. Packets don’t work either: a long response takes several, and two short ones can go together in one."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Two responses arrive stuck together. The head of the first takes 80 bytes, counting its empty line, and says `Content-Length: 25`. If the first byte that arrived is number 1, at which one does the second response start?",
+      "opciones": [
+        "At 81, the one after the empty line",
+        "At 106, the one after the body",
+        "At 26, the one after the 25 announced"
+      ],
+      "explicacion": "At 106. The head takes bytes 1 to 80 and the body, the next 25: 81 to 105. At 81 the body of the first one starts, not the second response. 26 comes from believing that `Content-Length` counts the whole message from the beginning, and it’s the most likely mistake: it counts only what comes after the empty line. To check it, `HTTP/1.1` has to start at byte 106."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. You write a `GET` request by hand, with its first line and the `Host` header, and send it. The connection opened, but for several seconds nothing happens. What would you look at first in what you sent?",
+      "opciones": [
+        "Whether it ends with an empty line: without it, the server keeps waiting for headers",
+        "Whether it has `Content-Length`: without it, the server doesn’t know how long the request is",
+        "Whether it has `Connection: close`: without it, the server doesn’t answer until the close"
+      ],
+      "explicacion": "The empty line. It’s what ends the head, and in a request without a body it also ends the message. Until it arrives, your program waits for the response and the server waits for the rest of the request. A request without `Content-Length` or chunked has no body, so there’s no need to say how long it is. `Connection: close` asks to close after answering, and without it the server answers just the same: what’s delayed is the close."
+    }
+  }
+}
