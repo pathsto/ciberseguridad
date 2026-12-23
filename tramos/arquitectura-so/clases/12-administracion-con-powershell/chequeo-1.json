@@ -10,7 +10,7 @@
         "Nada, y ningún error: los objetos que llegan al filtro ya no tienen `WorkingSet64`, y ninguno cumple"
       ],
       "correcta": 2,
-      "explicacion": "Nada, y sin aviso. `Select-Object` devolvió objetos nuevos, solo con `Id` y `ProcessName`. Cuando `Where-Object` pregunta por `WorkingSet64`, el valor es `$null`, y `$null` no es mayor que 1 MB. La primera opción supone que el objeto sigue conectado al proceso; lo que pasa por el pipeline es lo que devolvió el paso anterior y nada más. La segunda es lo que uno querría: por omisión, PowerShell no se queja de una propiedad que falta. La salida es agregar la propiedad a la función o filtrar antes de elegir columnas."
+      "explicacion": "Nada, y sin aviso. `Select-Object` devolvió objetos nuevos, solo con `Id` y `ProcessName`. Cuando `Where-Object` pregunta por `WorkingSet64`, el valor es `$null`, y `$null` no es mayor que 1 MB. La primera opción supone que el objeto sigue conectado al proceso; lo que pasa por el pipeline es lo que devolvió el paso anterior y nada más. La segunda es lo que uno querría: por defecto, PowerShell no se queja de una propiedad que falta. La salida es agregar la propiedad a la función o filtrar antes de elegir columnas."
     },
     {
       "id": "c1-2",

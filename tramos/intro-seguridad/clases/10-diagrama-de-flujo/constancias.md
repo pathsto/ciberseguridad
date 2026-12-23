@@ -10,7 +10,7 @@
 |---|---|
 | C1 | La clienta abre la página en su celular y ve el menú con precios. Envía los productos elegidos, su nombre, su teléfono y su dirección. No necesita una cuenta. |
 | C2 | El programa de toma de pedidos recibe ese envío. Lee productos y precios en el menú, calcula el importe, le asigna un número al pedido y lo guarda en la lista de pedidos. |
-| C3 | Ese programa le manda a la empresa de pagos el número de pedido y el importe. La empresa le devuelve un link de pago y el programa se lo pasa a la clienta. Ella carga la tarjeta en la página de la empresa. Después, la empresa le avisa al programa el número de pedido y si el pago se aprobó o se rechazó. El programa anota ese resultado en la lista de pedidos. |
+| C3 | Ese programa le manda a la empresa de pagos el número de pedido y el importe. La empresa le devuelve un enlace de pago y el programa se lo pasa a la clienta. Ella carga la tarjeta en la página de la empresa. Después, la empresa le avisa al programa el número de pedido y si el pago se aprobó o se rechazó. El programa anota ese resultado en la lista de pedidos. |
 | C4 | La clienta puede volver a la página para ver el número y el estado de su pedido. El programa los busca en la lista de pedidos. |
 | C5 | El cocinero entra al programa de cocina y reparto desde una tablet, con usuario y contraseña. El programa lee de la lista el número, los productos, el nombre y la dirección de los pedidos pagados. En la tablet muestra solo el número y los productos. |
 | C6 | Cuando el cocinero marca un número como listo, el programa de cocina y reparto anota ese estado en la lista de pedidos. También le manda al cadete un mensaje de texto con el número, el nombre y la dirección. El cadete trabaja por su cuenta y usa su propio celular. |

@@ -1,5 +1,5 @@
 ---
-original: c1a8294aaa47
+original: ec80c1272318
 ---
 **Help allowed:** Documentation. You can use your earlier work and the readings from classes 10 to 15. If you work with the prepared system, do not open the reference until you finish.
 

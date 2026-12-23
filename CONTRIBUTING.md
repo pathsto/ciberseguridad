@@ -34,7 +34,7 @@ Si tocaste un laboratorio, corré su prueba: `.github/probar-lab.sh <carpeta del
 
 ## English
 
-This repository follows the [Paths To contribution guide](https://github.com/pathsto/.github/blob/main/CONTRIBUTING.md#english). The guides above are in Spanish, the language the material starts from: [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md) (how to build a class, translate it and review it) and [DESAFIOS.md](DESAFIOS.md) (how to build a challenge). Shared tracks are proposed in [pathsto/base](https://github.com/pathsto/base).
+This repository follows the [Paths To contribution guide](https://github.com/pathsto/.github/blob/main/CONTRIBUTING.md#english). The guides above are in Spanish, the language the material starts from: [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md) (how to build a class, translate it and review it) and [DESAFIOS.md](DESAFIOS.md) (how to build a challenge). Shared stages are proposed in [pathsto/base](https://github.com/pathsto/base).
 
 Before opening a pull request, run `npm run validar -- ../ciberseguridad` from the app (cloned next to this repository, with `base`): it must end with `Contenido válido`. If you changed a lab, run `.github/probar-lab.sh <lab folder> linux` (or `docker`) as a regular user.
 

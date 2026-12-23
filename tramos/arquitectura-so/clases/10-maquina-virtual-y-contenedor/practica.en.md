@@ -5,7 +5,7 @@ original: 10626f580c95
 
 **Help allowed: documentation** in parts 1 to 4: the Docker and Microsoft texts, Docker’s documentation and the man pages (`man 7 namespaces`, `man 1 nproc` or man7.org). In part 5, **no help** for the predictions and the ruling: what you gathered in the earlier parts and what you saw in the class. Everything is free and needs no account: the texts are open on the web, Docker is installed from Debian’s packages and the Alpine and Debian images are downloaded from Docker Hub without signing up.
 
-**Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. What you do in parts 2 to 4 goes into the track’s server log: keep it.
+**Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. What you do in parts 2 to 4 goes into the stage’s server log: keep it.
 
 ## 1. What the texts say (20 min)
 

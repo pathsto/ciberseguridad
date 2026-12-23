@@ -26,7 +26,7 @@ Mirá también al revés. Si algo de tu lista no está en la otra, volvé a la c
 
 **Caso ficticio.** El cineclub Butaca revisa sus reservas. Esto es lo que consta:
 
-- **a.** La gente reserva por la página con su nombre y su mail. El público no tiene cuentas: no existe un registro de usuarios.
+- **a.** La gente reserva por la página con su nombre y su correo. El público no tiene cuentas: no existe un registro de usuarios.
 - **b.** Las reservas quedan en una planilla. La abren tres voluntarios, cada uno con su cuenta.
 - **c.** El martes se intentó abrir la planilla sin cuenta, y no abrió.
 - **d.** Los avisos de función cancelada salen del correo del cineclub. Los tres voluntarios comparten esa contraseña.
@@ -36,7 +36,7 @@ Un agente propuso estas cuatro amenazas. El texto es ficticio, escrito para esta
 
 1. Alguien borra todas las reservas de una función.
 2. Alguien entra con la cuenta de un espectador y ve sus reservas anteriores.
-3. Alguien sin cuenta abre la planilla y copia los mails.
+3. Alguien sin cuenta abre la planilla y copia los correos.
 4. Alguien manda desde el correo del cineclub un aviso de cancelación falso.
 
 Sin ayuda: dale a cada una su veredicto y su constancia. Agregá una amenaza que falte en la lista. Después elegí una de las que quedan y escribí qué la previene hoy, qué la detecta y qué harías si pasara. Guardá la hoja: el chequeo vuelve sobre este caso.

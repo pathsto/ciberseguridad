@@ -5,7 +5,7 @@ original: 5b9861bfd258
 
 **Help allowed: documentation** in parts 1 to 3: the book, the Debian handbook and the man pages (`man chmod`, `man 7 path_resolution`, `man 2 unlink` or man7.org). In part 4, **no help** for the predictions and the ruling: what you gathered in the earlier parts and what you saw in the class. Everything is free and needs no account: the texts are open on the web and everything else runs in your virtual machine.
 
-**Before checking**, write down what you expect: whether it works and, if not, which error and at which component of the path. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. What you do in parts 2 and 3 goes into the track’s server log: keep it.
+**Before checking**, write down what you expect: whether it works and, if not, which error and at which component of the path. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t. What you do in parts 2 and 3 goes into the stage’s server log: keep it.
 
 ## 1. The book (25 min)
 
