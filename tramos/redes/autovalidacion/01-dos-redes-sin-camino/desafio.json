@@ -1,0 +1,15 @@
+{
+  "id": "redes/desafio-01",
+  "titulo": "Encontrar por qué dos redes no se comunican y reparar el camino",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "validacion": "agente",
+  "clases": ["redes/01", "redes/02", "redes/03", "redes/04", "redes/05"],
+  "objetivos": [
+    "Leer en hexadecimal las cabeceras de dos tramas y decidir qué muestran juntas",
+    "Ubicar cada falla de un camino entre dos redes con el dato que la causa y la prueba que la muestra",
+    "Reparar la ida, la vuelta y los avisos para las dos redes enteras sin romper lo que anda",
+    "Predecir qué se ve en el origen después de cada cambio"
+  ],
+  "minutos": 90
+}
