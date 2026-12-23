@@ -1,5 +1,5 @@
 ---
-original: 45d10071ed33
+original: 61267f85d77d
 ---
 # A queue of eight alerts and two cards
 
@@ -12,7 +12,7 @@ You need Linux or macOS, Bash and Python 3.9 or later. Nothing gets installed an
 | File | What it is |
 | --- | --- |
 | `mirar.py` | `cola` lists the alerts, `aviso` shows one, `buscar` finds the records that name something and `recorrer` shows a card with what it cites. |
-| `datos/avisos.en.json` | The eight alerts, one JSON object per line. |
+| `datos/avisos.en.jsonl` | The eight alerts, one JSON object per line. |
 | `datos/*.csv` | Flows, lookups, leases, web requests, files, hosts, calendar, steps and contacts. |
 | `datos/resumen-agente.en.txt` | What the agent wrote at 15:00. |
 | `preparar.sh` | Creates `trabajo/`, with the file for the queue and two empty cards. |
@@ -70,4 +70,4 @@ The programs write their messages in Spanish:
 
 `bash probar.sh` runs in a few seconds, in a temporary folder. It checks that each alert has its flow and its web request, that both versions of the texts have the same identifiers, that the checker accepts more than twenty valid forms and rejects more than thirty that aren’t, and that the files published in the class are the ones that come out.
 
-The data is made up. `avisos.json` uses the fields that Suricata 7.0.10 documents for `eve.json`, but **it didn’t come from running Suricata**, and the rules don’t exist. The internet addresses are from the blocks for documentation. In `revisar.py`, the answers are stored as hashes so that you don’t read them by accident.
+The data is made up. `avisos.jsonl` uses the fields that Suricata 7.0.10 documents for `eve.json`, but **it didn’t come from running Suricata**, and the rules don’t exist. The internet addresses are from the blocks for documentation. In `revisar.py`, the answers are stored as hashes so that you don’t read them by accident.

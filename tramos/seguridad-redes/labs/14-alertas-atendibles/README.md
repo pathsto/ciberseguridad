@@ -9,7 +9,7 @@ Necesitás Linux o macOS, Bash y Python 3.9 o posterior. No se instala nada ni h
 | Archivo | Qué es |
 | --- | --- |
 | `mirar.py` | `cola` lista los avisos, `aviso` muestra uno, `buscar` encuentra los registros que nombran algo y `recorrer` muestra una ficha con lo que cita. |
-| `datos/avisos.json` | Los ocho avisos, un objeto JSON por renglón. |
+| `datos/avisos.jsonl` | Los ocho avisos, un objeto JSON por renglón. |
 | `datos/*.csv` | Flujos, consultas, préstamos, pedidos web, archivos, equipos, calendario, pasos y contactos. |
 | `datos/resumen-agente.txt` | Lo que escribió el agente a las 15:00. |
 | `preparar.sh` | Crea `trabajo/`, con el archivo para la cola y dos fichas vacías. |
@@ -55,4 +55,4 @@ En las fichas, el texto va después de los dos puntos y puede seguir en los reng
 
 `bash probar.sh` corre en unos segundos, en una carpeta temporal. Comprueba que cada aviso tenga su flujo y su pedido web, que las dos versiones de los textos tengan los mismos identificadores, que el verificador acepte más de veinte formas válidas y rechace más de treinta que no lo son, y que los archivos publicados en la clase sean los que salen.
 
-Los datos son inventados. `avisos.json` usa los campos que documenta Suricata 7.0.10 para `eve.json`, pero **no salió de correr Suricata**, y las reglas no existen. Las direcciones de internet son de los bloques para documentación. En `revisar.py`, las respuestas van como huellas para no leerlas sin querer.
+Los datos son inventados. `avisos.jsonl` usa los campos que documenta Suricata 7.0.10 para `eve.json`, pero **no salió de correr Suricata**, y las reglas no existen. Las direcciones de internet son de los bloques para documentación. En `revisar.py`, las respuestas van como huellas para no leerlas sin querer.

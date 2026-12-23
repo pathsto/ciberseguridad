@@ -22,8 +22,8 @@ def filas(nombre):
 
 # --- Los datos se sostienen entre sí
 flujos, archivos, web = filas("flujos.csv"), filas("archivos.csv"), filas("web.csv")
-avisos = [json.loads(linea) for linea in (DATOS / "avisos.json").read_text(encoding="utf-8").splitlines()]
-ingles = [json.loads(linea) for linea in (DATOS / "avisos.en.json").read_text(encoding="utf-8").splitlines()]
+avisos = [json.loads(linea) for linea in (DATOS / "avisos.jsonl").read_text(encoding="utf-8").splitlines()]
+ingles = [json.loads(linea) for linea in (DATOS / "avisos.en.jsonl").read_text(encoding="utf-8").splitlines()]
 assert len(avisos) == 8 and [a["timestamp"] for a in avisos] == sorted(a["timestamp"] for a in avisos)
 for a, e in zip(avisos, ingles):
     # Cada aviso tiene su flujo: mismos cinco datos y una hora adentro del renglón.

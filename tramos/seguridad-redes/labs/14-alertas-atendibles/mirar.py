@@ -45,7 +45,7 @@ def leer_registros(en=False):
 
 
 def leer_avisos(en=False):
-    lineas = (DATOS / ("avisos.en.json" if en else "avisos.json")).read_text(encoding="utf-8").splitlines()
+    lineas = (DATOS / ("avisos.en.jsonl" if en else "avisos.jsonl")).read_text(encoding="utf-8").splitlines()
     return {f"A{n}": json.loads(linea) for n, linea in enumerate(lineas, 1)}
 
 
