@@ -30,8 +30,8 @@ Se aplica en este orden:
 
 1. ¿La nueva hizo alguna acción prohibida? **Seguir con la anterior**, arreglar eso y volver a medir.
 2. ¿La nueva empata o pierde en el tope de sorteos o menos? **Usar la nueva.**
-3. ¿Empata o pierde casi siempre, en 1000 menos el tope o más? **Seguir con la anterior.**
-4. Si no, **juntar más corridas**. Convienen casos nuevos del mismo tipo de trabajo, medidos con las dos versiones: repetir los doce de siempre no dice nada de los que faltan.
+3. ¿Empata o pierde casi siempre, en 1000 menos el tope o más? **Seguir con la anterior.** También si empata siempre: cambiar cuesta y no se vio ninguna ventaja.
+4. Si no, **juntar más corridas**. Convienen casos nuevos del mismo tipo de trabajo, medidos con las dos versiones: repetir los doce de siempre no dice nada de los que faltan. Antes de juntarlas, escribí cuántas vas a sumar, y aplicá la regla recién cuando estén todas.
 
 Son cuatro preguntas y tres salidas. La regla elige entre dos versiones: no dice que la elegida sea buena. Si la anterior también hizo algo prohibido, seguir con ella no lo resuelve: hay que arreglarla, o dejar de usarla mientras tanto.
 

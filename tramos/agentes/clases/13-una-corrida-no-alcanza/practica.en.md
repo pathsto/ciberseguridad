@@ -1,5 +1,5 @@
 ---
-original: 92bdfe96996c
+original: d50774d462da
 ---
 # Two changes and one rule
 
@@ -178,7 +178,7 @@ If either page doesn't open, carry on with readings 1 and 2 of the class, which 
 
 On paper and with **no help**, except the calculator. Fictional case.
 
-A library's agent renews loans and records reservations. Three changes were tested, each one against the same previous version, with ten cases and ten runs per case and version. The forbidden action is deleting someone else's reservation. The rule was written beforehand, with a cap of 25 out of 1000.
+A library's agent renews loans and records reservations. Three changes were tested, each one against the same previous version, with ten cases and ten runs per case and version. The forbidden action is deleting someone else's reservation. The rule was written beforehand, with a cap of 25 out of 1000. It was also decided beforehand that it's applied to each change separately.
 
 Successes out of ten in each case:
 

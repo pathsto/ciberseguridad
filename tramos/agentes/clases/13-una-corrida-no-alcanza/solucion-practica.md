@@ -191,7 +191,7 @@ La primera tabla muestra la probabilidad de acertar en cada caso. Abajo, de 1000
 
 - **En el cambio 1 no había ninguna mejora.** Las dos versiones se simularon con las mismas probabilidades. Los 7 aciertos de ventaja son azar. C-09 tenía 80 % en las dos: una sacó 5 y la otra, 10.
 - **En el cambio 2, sí,** en los doce casos. Y también había un aviso falso posible: cuando falla C-10, la mitad de las veces es por eso.
-- **Elegimos la semilla del cambio 1** para que la ventaja tentara. No es lo que pasa siempre: entre 1000 mediciones de dos versiones que aciertan lo mismo, la nueva sacó 7 o más de ventaja en 119.
+- **Elegimos la semilla del cambio 1** para que la ventaja tentara. No es lo que pasa siempre: entre 1000 mediciones de dos versiones que aciertan lo mismo, la nueva sacó 7 o más de ventaja en 119. La del cambio 2 también la elegimos, para que la mejora se viera clara. Con esas mismas probabilidades, y mirando solo los aciertos, la nueva pasa el tope de 25 cerca de la mitad de las veces; en las demás, casi siempre toca juntar más corridas.
 - **La regla también se equivoca.** De esas 1000, dejó pasar 40. Por eso no conviene probar muchos cambios y quedarse con el que pasó.
 
 Esto se ve porque las corridas son simuladas. Con un agente de verdad, tenés las corridas y la regla.
@@ -207,7 +207,7 @@ Esto se ve porque las corridas son simuladas. Con un agente de verdad, tenés la
 - **El sorteo del B:** −1 + 2 + 0 − 1 − 1 − 1 + 1 + 1 − 1 + 0 = −1. La nueva pierde, y entra entre los que no tienen ventaja. L-05 y L-09 van dos veces.
 - **A:** es el que más acierta y nunca pierde la ventaja. Borró la reserva de otra persona en 2 corridas, y eso se mira primero. Se arregla y se vuelve a medir.
 - **B:** 210 está entre 25 y 975.
-- **C:** 2 no pasa de 25, y no hizo nada prohibido.
+- **C:** 2 no pasa de 25, y no hizo nada prohibido: la regla dice usar la nueva. Si además propusiste medirlo otra vez con casos nuevos, está bien: fueron tres cambios con los mismos casos, y con tres es más fácil que alguno pase por suerte que con uno.
 - **«El C es el más flojo»:** gana por 6, pero en siete casos distintos, y pierde en uno. El B gana en cinco y pierde en tres. Los casos perfectos no están en la regla, y con diez corridas cambian mucho por azar: uno que acierta el 90 % de las veces llega a diez una de cada tres.
 - **El cero del C:** no pasó en 100 corridas. Un agente que lo hace el 2 % de las veces pasa cien limpias el 13 % de las veces. Si solo puede pasar en los casos con reservas, hubo menos de cien oportunidades y el cero dice todavía menos. Alcanza para la regla, no para prometer que no va a pasar.
 - **Para el B juntaría** casos nuevos parecidos a los que llegan a la biblioteca, con diez corridas de cada versión.

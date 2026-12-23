@@ -15,6 +15,8 @@ lab = Path(sys.argv[1])
 clase = lab.parent.parent / "clases" / "13-una-corrida-no-alcanza"
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(lab / "inicial"))
+sys.path.insert(1, str(lab))
+import generar  # noqa: E402
 from datos import leer  # noqa: E402
 
 problemas = []
@@ -133,6 +135,15 @@ def cuentas(temporal):
     exigir(sorteos([0, 1, 3, -1]) == (802, 84, 114), "los mil sorteos de la lectura 2")
     exigir(sum(sorteos([1, 1, 3, -1])[1:]) == 136, "los mil sorteos de final-5")
     exigir(sum(sorteos([1])[1:]) == 0, "un solo caso, 5 contra 6")
+    # El cambio 2, medido muchas veces con sus probabilidades y mirando solo los aciertos.
+    azar = random.Random(13)
+    pasa = junta = 0
+    for _ in range(1000):
+        a, b = ([c.count("1") for c in generar.correr(p, azar)] for p in (generar.ANTERIOR, generar.CAMBIO_2))
+        perdidos = sum(sorteos([n - v for v, n in zip(a, b)], semilla=azar.random())[1:])
+        pasa += perdidos <= 25
+        junta += 25 < perdidos < 975
+    exigir(400 <= pasa <= 600 and junta >= 0.95 * (1000 - pasa), f"el cambio 2 pasa cerca de la mitad de las veces: {pasa}, junta {junta}")
     potencias = {(.9, 10): .35, (.8, 10): .11, (.8, 5): .33, (.75, 3): .42, (.95, 30): .21, (.99, 30): .74, (.95, 120): .002,
                  (.99, 120): .30, (.95, 10): .60, (.98, 100): .13, (.95, 40): .13}
     for (base, veces), citado in potencias.items():

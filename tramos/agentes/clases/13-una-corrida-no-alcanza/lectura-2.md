@@ -21,7 +21,7 @@ En total, la nueva acierta 17 de 20 y la anterior, 14.
 
 1. **Sale C, A, C, B.** Diferencias: 3 + 0 + 3 + 1 = 7. La nueva gana.
 2. **Sale D, A, D, B.** Diferencias: −1 + 0 − 1 + 1 = −1. La nueva pierde.
-3. **Se repite mil veces.** Con un programa, la nueva ganó 802, empató 84 y perdió 114.
+3. **Se repite mil veces.** Con un programa, la nueva ganó 802, empató 84 y perdió 114. El programa arranca de un número, la **semilla**: con la misma, los sorteos se repiten iguales; con otra, cambian un poco los resultados.
 
 Contamos juntos los empates y las derrotas: en 84 + 114 = **198** de 1000 sorteos la nueva se queda sin ventaja. Bastante. Casi todo lo que gana sale de C, y cuando C no aparece, no queda mucho.
 

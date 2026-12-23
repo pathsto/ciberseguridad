@@ -19,7 +19,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 3. En 997 de los 1000 sorteos, el cambio 2 gana, y la regla dice que igual no se use.
 > 4. Si se sortean casos aparte para cada versión, el cambio 2 parece mucho menos claro, porque a una le pueden tocar casos más fáciles que a la otra.
 > 5. El 187 quiere decir que hay un 18,7 % de probabilidad de que el cambio 1 y la anterior acierten lo mismo.
-> 6. La versión anterior no manda avisos falsos: en 120 corridas no hubo ninguno.
+> 6. Que en 120 corridas no haya habido ningún aviso falso prueba que la versión anterior no los manda.
 > 7. Si la corrida del aviso falso se hubiera marcado como acierto, el cambio 2 tendría 106, y la decisión sería la misma.
 > 8. Con un tope de 60 en lugar de 25, las dos decisiones habrían sido las mismas.
 > 9. Para salir de la duda con el cambio 1, conviene sumar casos nuevos del mismo tipo y medir las dos versiones; repetir el sorteo más veces con estos doce no agrega ningún caso.

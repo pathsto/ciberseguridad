@@ -1,5 +1,5 @@
 ---
-original: e8ad88977136
+original: 5720b95aee74
 ---
 # The report for the person in charge
 
@@ -22,7 +22,7 @@ For each statement, decide whether it's correct. For each one you mark as wrong,
 > 3. In 997 of the 1000 resamples, change 2 wins, and the rule still says not to use it.
 > 4. If cases are drawn separately for each version, change 2 looks much less clear, because one can get easier cases than the other.
 > 5. The 187 means that there is an 18.7% probability that change 1 and the previous version succeed equally often.
-> 6. The previous version doesn't send false notices: in 120 runs there wasn't a single one.
+> 6. The fact that there wasn't a single false notice in 120 runs proves that the previous version doesn't send them.
 > 7. If the run with the false notice had been marked as a success, change 2 would have 106, and the decision would be the same.
 > 8. With a cap of 60 instead of 25, both decisions would have been the same.
 > 9. To settle the doubt about change 1, it's best to add new cases of the same type and measure both versions; repeating the resampling more times with these twelve doesn't add any cases.

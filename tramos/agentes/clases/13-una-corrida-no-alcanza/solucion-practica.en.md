@@ -1,5 +1,5 @@
 ---
-original: 85f58c3b0c7a
+original: 0ca9f60b5510
 ---
 # A reference solution
 
@@ -194,7 +194,7 @@ The first table shows the probability of succeeding in each case. Below it, out 
 
 - **In change 1 there was no improvement at all.** Both versions were simulated with the same probabilities. The 7 extra successes are chance. C-09 had 80% in both: one got 5 and the other, 10.
 - **In change 2 there was,** in all twelve cases. And there was also a possible false notice: when C-10 fails, half the time that's the reason.
-- **We chose the seed of change 1** so that the advantage would be tempting. It isn't what always happens: out of 1000 measurements of two versions that succeed equally often, the new one got 7 or more ahead in 119.
+- **We chose the seed of change 1** so that the advantage would be tempting. It isn't what always happens: out of 1000 measurements of two versions that succeed equally often, the new one got 7 or more ahead in 119. We chose the seed of change 2 as well, so that the improvement would show clearly. With those same probabilities, and looking only at the successes, the new one passes the cap of 25 about half the time; the rest of the time, you almost always have to collect more runs.
 - **The rule makes mistakes too.** Out of those 1000, it let 40 through. That's why it isn't a good idea to try many changes and keep the one that passed.
 
 You can see this because the runs are simulated. With a real agent, you have the runs and the rule.
@@ -210,7 +210,7 @@ You can see this because the runs are simulated. With a real agent, you have the
 - **B's resample:** −1 + 2 + 0 − 1 − 1 − 1 + 1 + 1 − 1 + 0 = −1. The new one loses, and it goes in with the ones that have no advantage. L-05 and L-09 go in twice.
 - **A:** it's the one that succeeds most and it never loses its advantage. It deleted someone else's reservation in 2 runs, and that is looked at first. It gets fixed and measured again.
 - **B:** 210 is between 25 and 975.
-- **C:** 2 isn't over 25, and it did nothing forbidden.
+- **C:** 2 isn't over 25, and it did nothing forbidden: the rule says to use the new one. If you also suggested measuring it again with new cases, that's fine: there were three changes with the same cases, and with three it's easier for one to pass by luck than with one.
 - **“C is the weakest one”:** it wins by 6, but in seven different cases, and loses in one. B wins in five and loses in three. Perfect cases aren't in the rule, and with ten runs they change a lot by chance: an agent that succeeds 90% of the time reaches ten one time in three.
 - **C's zero:** it didn't happen in 100 runs. An agent that does it 2% of the time gets through a hundred clean ones 13% of the time. If it can only happen in the cases with reservations, there were fewer than a hundred chances and the zero says even less. It's enough for the rule, not for promising that it won't happen.
 - **For B I would collect** new cases similar to the ones that reach the library, with ten runs of each version.

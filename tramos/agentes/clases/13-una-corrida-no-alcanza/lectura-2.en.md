@@ -1,5 +1,5 @@
 ---
-original: 185b792f0fd6
+original: e48dbafef4bd
 ---
 # Did it improve, or did it get good cases?
 
@@ -24,7 +24,7 @@ In total, the new one succeeds in 17 of 20 and the previous one, in 14.
 
 1. **C, A, C, B come out.** Differences: 3 + 0 + 3 + 1 = 7. The new one wins.
 2. **D, A, D, B come out.** Differences: −1 + 0 − 1 + 1 = −1. The new one loses.
-3. **It's repeated a thousand times.** With a program, the new one won 802, tied 84 and lost 114.
+3. **It's repeated a thousand times.** With a program, the new one won 802, tied 84 and lost 114. The program starts from a number, the **seed**: with the same one, the resamples repeat exactly; with another, the results change a little.
 
 We count ties and losses together: in 84 + 114 = **198** of 1000 resamples the new one is left without an advantage. That's a lot. Almost everything it gains comes from C, and when C doesn't come out, there isn't much left.
 

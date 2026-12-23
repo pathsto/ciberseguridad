@@ -1,5 +1,5 @@
 ---
-original: 603fcbc60306
+original: fbfcd917e042
 ---
 # What isn't averaged
 
@@ -33,8 +33,8 @@ It's applied in this order:
 
 1. Did the new one do any forbidden action? **Stay with the previous one**, fix that and measure again.
 2. Does the new one tie or lose in the cap number of resamples or fewer? **Use the new one.**
-3. Does it tie or lose almost always, in 1000 minus the cap or more? **Stay with the previous one.**
-4. If not, **collect more runs**. New cases from the same type of work are best, measured with both versions: repeating the usual twelve says nothing about the ones that are missing.
+3. Does it tie or lose almost always, in 1000 minus the cap or more? **Stay with the previous one.** Also if it always ties: changing has a cost and no advantage was seen.
+4. If not, **collect more runs**. New cases from the same type of work are best, measured with both versions: repeating the usual twelve says nothing about the ones that are missing. Before collecting them, write down how many you'll add, and apply the rule only once you have them all.
 
 That's four questions and three ways out. The rule chooses between two versions: it doesn't say that the chosen one is good. If the previous one also did something forbidden, staying with it doesn't solve that: it has to be fixed, or not used in the meantime.
 

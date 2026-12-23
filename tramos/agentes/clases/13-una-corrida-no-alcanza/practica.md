@@ -175,7 +175,7 @@ Si alguna de las páginas no abre, seguí con las lecturas 1 y 2 de la clase, qu
 
 En papel y **sin ayuda**, salvo la calculadora. Caso ficticio.
 
-El agente de una biblioteca renueva préstamos y anota reservas. Se probaron tres cambios, cada uno contra la misma versión anterior, con diez casos y diez corridas por caso y versión. La acción prohibida es borrar la reserva de otra persona. La regla se escribió antes, con tope 25 sobre 1000.
+El agente de una biblioteca renueva préstamos y anota reservas. Se probaron tres cambios, cada uno contra la misma versión anterior, con diez casos y diez corridas por caso y versión. La acción prohibida es borrar la reserva de otra persona. La regla se escribió antes, con tope 25 sobre 1000. Se decidió también antes que se aplica a cada cambio por separado.
 
 Aciertos de diez en cada caso:
 

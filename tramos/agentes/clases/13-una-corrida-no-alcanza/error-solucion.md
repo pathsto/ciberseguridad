@@ -8,7 +8,7 @@ Las equivocadas son la **2**, la **5** y la **6**.
 
 **5. El 187 cuenta sorteos en los que la nueva empata o pierde.** Ninguna parte de la cuenta supone que las versiones aciertan lo mismo ni calcula cuán probable es. **Evidencia:** en esos 187 están también los sorteos donde gana la anterior. **Prueba mínima:** una medición con un solo caso, 5 aciertos contra 6. Da 0 de 1000, porque la bolsa tiene un único caso y ahí la nueva gana. Leído como el informe, sería imposible que acierten lo mismo, y con diez corridas una diferencia de uno aparece seguido por azar. **Qué hacía falta:** decir en voz alta qué se cuenta en cada sorteo.
 
-**6. Cero en 120 no es nunca.** **Evidencia:** un agente que lo hace el 1 % de las veces pasa 120 corridas limpias el 30 % de las veces: 0,99¹²⁰ ≈ 0,30. Y si solo puede pasar en C-10, las oportunidades fueron diez. **Prueba mínima:** esa cuenta, o más corridas de casos en los que se pide un aviso. **Qué hacía falta:** escribir «no mandó ninguno en 120 corridas», que es lo que se vio.
+**6. Cero en 120 no es nunca.** **Evidencia:** un agente que lo hace el 1 % de las veces pasa 120 corridas limpias el 30 % de las veces: 0,99¹²⁰ ≈ 0,30. Y si solo puede pasar en C-10, las oportunidades fueron diez. **Prueba mínima:** esa cuenta, `python3 -c "print(0.99 ** 120)"`, que da cerca de 0,30. **Qué hacía falta:** escribir «no mandó ninguno en 120 corridas», que es lo que se vio. En `generar.py`, a la anterior no se le puso ningún aviso falso. Eso se sabe por abrir el programa, no por las 120 corridas.
 
 Las tres hacen lo mismo: toman lo que pasó en unas corridas y lo dan por cierto para todas, o le hacen decir a un número algo que no cuenta.
 
