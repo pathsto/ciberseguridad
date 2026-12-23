@@ -50,7 +50,7 @@ Si comparás solo las IP, sobran dos: la `.44` y la `.45`. Compará las MAC:
 
 ## Qué no te dice el nombre
 
-`camara-2` suena a algo que alguien compró y se olvidó de anotar. Puede ser. Pero ese nombre lo manda el propio equipo cuando pide la dirección. Si se llamara `impresora` o `vera`, el archivo lo repetiría igual.
+`camara-2` suena a algo que alguien compró y se olvidó de anotar. Puede ser. Pero ese nombre lo suele mandar el propio equipo cuando pide la dirección; el router solo pone otro si alguien se lo cargó para esa MAC. Si se llamara `impresora` o `vera`, el archivo lo repetiría igual.
 
 La MAC es mejor pista, porque suele quedar fija en la placa. Tampoco es una prueba de identidad: se puede cambiar, y muchos teléfonos usan una distinta en cada red.
 
@@ -60,4 +60,4 @@ Entonces, ante un equipo de más, lo que se escribe es: «hay un equipo con esta
 
 `fichas` no está en los préstamos. ¿Falta? No: tiene la dirección puesta a mano, como muchos servidores, y nunca la pidió. Aparece en los vecinos. Una sola fuente que no muestra un equipo no alcanza para decir que no existe.
 
-> **Fuente:** mantener al día una lista de todos los equipos que pueden conectarse, para reconocer un uso que no corresponde, del punto 7 de [Preventing lateral movement](https://www.ncsc.gov.uk/guidance/preventing-lateral-movement), del NCSC del Reino Unido, [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), parafraseado. Los estados de un vecino, de [ip-neighbour(8)](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html). El archivo de préstamos y que el nombre lo da el equipo, de [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html), opciones `--dhcp-leasefile` y `--dhcp-ignore-names`. Los dos manuales, solo enlace. El caso, los archivos y la tabla de fuentes son propios.
+> **Fuente:** mantener al día una lista de todos los equipos que pueden conectarse, para reconocer un uso que no corresponde, del punto 7 de [Preventing lateral movement](https://www.ncsc.gov.uk/guidance/preventing-lateral-movement), del NCSC del Reino Unido, [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), parafraseado. Los estados de un vecino, de [ip-neighbour(8)](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html). El archivo de préstamos y de dónde sale el nombre, de [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html), opciones `--dhcp-leasefile`, `--dhcp-ignore-names` y `--dhcp-host`. Los dos manuales, solo enlace. El caso, los archivos y la tabla de fuentes son propios.

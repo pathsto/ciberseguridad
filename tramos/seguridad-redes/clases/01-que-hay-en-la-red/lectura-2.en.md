@@ -1,5 +1,5 @@
 ---
-original: 3f7de7e0b211
+original: 3d5358130654
 ---
 # The host nobody wrote down
 
@@ -53,7 +53,7 @@ If you compare only the IPs, there are two extra ones: `.44` and `.45`. Compare 
 
 ## What the name doesn’t tell you
 
-`camara-2` sounds like something someone bought and forgot to write down. It could be. But that name is sent by the host itself when it asks for the address. If it were called `impresora` (printer) or `vera`, the file would repeat it just the same.
+`camara-2` sounds like something someone bought and forgot to write down. It could be. But that name is usually sent by the host itself when it asks for the address; the router only uses another one if someone set it for that MAC. If it were called `impresora` (printer) or `vera`, the file would repeat it just the same.
 
 The MAC is a better clue, because it usually stays fixed on the card. It isn’t proof of identity either: it can be changed, and many phones use a different one on each network.
 
@@ -63,4 +63,4 @@ So, faced with an extra host, what you write is: “there is a host with this MA
 
 `fichas` isn’t in the leases. Is it missing? No: its address was set by hand, as on many servers, and it never asked for one. It appears among the neighbours. A single source that doesn’t show a host isn’t enough to say it doesn’t exist.
 
-> **Source:** keeping an up-to-date list of every device that can connect, to recognise illegitimate use, from point 7 of [Preventing lateral movement](https://www.ncsc.gov.uk/guidance/preventing-lateral-movement), from the UK’s NCSC, [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), paraphrased. A neighbour’s states, from [ip-neighbour(8)](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html). The lease file, and that the host provides the name, from [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html), options `--dhcp-leasefile` and `--dhcp-ignore-names`. Both manuals, links only. The case, the files and the table of sources are our own.
+> **Source:** keeping an up-to-date list of every device that can connect, to recognise illegitimate use, from point 7 of [Preventing lateral movement](https://www.ncsc.gov.uk/guidance/preventing-lateral-movement), from the UK’s NCSC, [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/), paraphrased. A neighbour’s states, from [ip-neighbour(8)](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html). The lease file, and where the name comes from, from [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html), options `--dhcp-leasefile`, `--dhcp-ignore-names` and `--dhcp-host`. Both manuals, links only. The case, the files and the table of sources are our own.

@@ -61,7 +61,7 @@ Caso ficticio. En `fichas` quedan estos, después de hablar con Vera:
 - `192.168.50.10:873`, la copia. La usa otro equipo, una vez por mes.
 - `*:9090`, el tablero. Nadie.
 
-Antes del chequeo, escribí qué hacés con cada uno y cuál va primero.
+Antes del chequeo, escribí qué hacés con cada uno y cuál va primero. Después compará: el 9090 va primero, porque sobra y se alcanza desde la red. El 631 también sobra y va después: es local. El 873 se queda, porque tiene una tarea; lo que sigue es limitar quién llega.
 
 ## Para llevarte
 

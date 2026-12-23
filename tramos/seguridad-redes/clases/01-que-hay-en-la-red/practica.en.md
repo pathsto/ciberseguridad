@@ -1,5 +1,5 @@
 ---
-original: 4eed3b384138
+original: b4890242deb3
 ---
 # The trout farm inventory
 
@@ -89,7 +89,7 @@ That creates `trabajo/`, where you’ll write. **Without Bash:** `python3 red.py
    - **Reach:** `local` if all its addresses belong to the machine itself; `red` (network) if any can be reached from another host.
    - **Tasks:** the numbers from `red/tareas.txt` that use it, or `nadie` (nobody).
    - **Owner:** the host’s, according to the plan.
-2. **Prediction.** Without opening `red/intentos.txt`, note next to each TCP service what you expect it answered from the office: open, refused or no answer.
+2. **Prediction.** Without opening `red/intentos.txt`, note on paper, for each TCP service, what you expect it answered from the office: open, refused or no answer.
 3. Open `red/intentos.txt` and compare. In one case, what `ss` says and what is seen from the office seem to contradict each other. Write two possible explanations and which test, made from which host, would separate them.
 4. Which services in your inventory weren’t tried in those attempts? And which hosts? Look at where the addresses came from.
 5. Fill in the line `servicio sin uso` (unused service) in `trabajo/hallazgos.txt`: the one that can be reached from the network and no task uses. It asks for host, port and the two files where you can see it working.
@@ -100,7 +100,7 @@ That creates `trabajo/`, where you’ll write. **Without Bash:** `python3 red.py
    bash check.sh
    ```
 
-   It says which line doesn’t match the files, without giving the answer. **Without Bash:** `python3 red.py revisar clase`. If it says it couldn’t read a line, check that it has all five fields.
+   It says which line doesn’t match the files, without giving the answer. Its messages are in Spanish; `README.en.md`, in the same folder, explains them. **Without Bash:** `python3 red.py revisar clase`. If it says it couldn’t read a line, check that it has all five fields.
 8. The sensors aren’t in `ss/`. Write what still has to be found out about them and who you’d ask.
 
 **To pick up later:** save the two files in `trabajo/`.

@@ -1,5 +1,5 @@
 {
-  "original": "15ece4734036",
+  "original": "9ab9057fa643",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. The DHCP leases of a library show a host called `impresora-sala` (reading room printer). Its MAC isn’t on the plan. What do you note?",
@@ -8,7 +8,7 @@
         "That there’s a host not on the plan that says that’s its name",
         "That an intruder got in and is posing as a printer"
       ],
-      "explicacion": "That there’s a host not on the plan, which says that’s its name. The host itself sends the name when it asks for the address, and the file repeats it. The first option takes it as identification. The third also concludes too much, in the other direction: nothing shows bad intent. You still have to find out what it is and whose it is, and for that the name is a clue about who to ask."
+      "explicacion": "That there’s a host not on the plan, which says that’s its name. The host itself usually sends the name when it asks for the address, and the file repeats it. The first option takes it as identification. The third also concludes too much, in the other direction: nothing shows bad intent. You still have to find out what it is and whose it is, and for that the name is a clue about who to ask."
     },
     "c2-2": {
       "enunciado": "Fictional case. The plan says `reloj` (clock) uses `10.2.0.15`. Among the router’s neighbours, `10.2.0.15` says `FAILED` and `10.2.0.62` has the MAC that the plan gives for `reloj`. What is most likely?",

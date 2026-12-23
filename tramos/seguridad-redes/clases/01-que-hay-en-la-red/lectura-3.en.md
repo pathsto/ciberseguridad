@@ -1,5 +1,5 @@
 ---
-original: 1a50fbf91c1c
+original: 54f044bd8e5d
 ---
 # What isn’t needed gets turned off
 
@@ -64,7 +64,7 @@ Fictional case. These are left on `fichas`, after talking to Vera:
 - `192.168.50.10:873`, the copy. Another host uses it, once a month.
 - `*:9090`, the dashboard. Nobody.
 
-Before the check, write what you’d do with each one and which goes first.
+Before the check, write what you’d do with each one and which goes first. Then compare: 9090 goes first, because it isn’t needed and can be reached from the network. 631 isn’t needed either and goes later: it’s local. 873 stays, because it has a task; what comes next is limiting who gets there.
 
 ## To take away
 

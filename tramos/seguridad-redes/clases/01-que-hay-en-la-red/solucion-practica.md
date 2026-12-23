@@ -41,9 +41,9 @@ Del equipo de la .57:
 | --- | --- |
 | Un equipo con esa MAC pidió una dirección y el router le prestó la .57 | Qué es, de quién y quién lo conectó |
 | Hacía muy poco el router había confirmado que estaba ahí | Qué servicios tiene |
-| Dijo llamarse `sonda-nueva` | Si es una sonda |
+| En los préstamos figura como `sonda-nueva` | Si es una sonda |
 
-El nombre va partido: que lo dijo está probado; que lo sea, no. Sirve para saber a quién preguntarle primero: Hugo cuida las sondas.
+El nombre va partido: que figura así está probado; que sea una sonda, no. Sirve para saber a quién preguntarle primero: Hugo cuida las sondas.
 
 ## 3. El inventario
 
@@ -83,7 +83,7 @@ Donde es fácil equivocarse:
 1. El router descarta lo que va de la oficina a ese puerto.
 2. Lo descarta un filtro en el propio `sondas`.
 
-Se separan probando el mismo puerto desde `balanza`, que está en la subred de `sondas`: ese pedido no pasa por el router. Si contesta, `sondas` acepta al menos a ese vecino, y lo más probable es que el corte esté en el camino desde la oficina. Si tampoco contesta, el router no explica ese segundo silencio: el filtro de `sondas` queda como sospechoso. Igual es `red`: los sensores llegan, y otro equipo del galpón puede probar. Que el programa se haya cerrado entre las 09:09 y las 09:30 no lo explica: si nadie escucha, lo esperable es un rechazo y no un silencio.
+Primero, el mismo puerto desde `balanza`, que está en la subred de `sondas`: ese pedido no pasa por el router. Si no contesta, el router no explica ese segundo silencio, y queda como sospechoso un filtro en `sondas`. Si contesta, que es lo esperable porque los sensores ya le mandan lecturas, todavía quedan las dos explicaciones: un filtro en `sondas` puede aceptar al galpón y descartar a la oficina. Para separarlas, se repite el intento desde la oficina mientras en `sondas` se mira, con `tcpdump`, si el pedido llega. Si no llega, se cortó antes, en el camino. Si llega y `sondas` no contesta, el corte está en `sondas`. Si propusiste solo `balanza`, es un buen primer paso: fijate qué te deja sin contestar. Igual es `red`: los sensores llegan, y otro equipo del galpón puede probar. Que el programa se haya cerrado entre las 09:09 y las 09:30 no lo explica: si nadie escucha, lo esperable es un rechazo y no un silencio.
 
 **Lo que no se probó.** Los dos servicios UDP del router, porque los intentos eran de TCP. Y tres equipos: los dos sensores y el de la .57. Las direcciones salieron del plano, y el de la .57 no podía aparecer: quien probó no sabía que existía.
 

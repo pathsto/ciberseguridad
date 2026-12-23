@@ -1,5 +1,5 @@
 ---
-original: 48fd8d4c42d3
+original: 417cd598e90b
 ---
 # Solution: the trout farm inventory
 
@@ -44,9 +44,9 @@ About the host at .57:
 | --- | --- |
 | A host with that MAC asked for an address and the router lent it .57 | What it is, whose it is and who connected it |
 | Very shortly before, the router had confirmed it was there | What services it has |
-| It said its name was `sonda-nueva` (new probe) | Whether it’s a probe |
+| The leases list it as `sonda-nueva` (new probe) | Whether it’s a probe |
 
-The name is split: that it said so is proven; that it is one, no. It’s useful for knowing who to ask first: Hugo looks after the probes.
+The name is split: that it’s listed that way is proven; that it’s a probe isn’t. It’s useful for knowing who to ask first: Hugo looks after the probes.
 
 ## 3. The inventory
 
@@ -86,7 +86,7 @@ Where it’s easy to go wrong:
 1. The router drops what goes from the office to that port.
 2. A filter on `sondas` itself drops it.
 
-You separate them by trying the same port from `balanza`, which is on the same subnet as `sondas`: that request doesn’t go through the router. If it answers, `sondas` accepts at least that neighbour, and the cut is most likely on the way from the office. If it doesn’t answer either, the router doesn’t explain that second silence: the filter on `sondas` is left as the suspect. It’s `red` anyway: the sensors get there, and another host in the shed can try. The program having closed between 09:09 and 09:30 doesn’t explain it: if nobody is listening, you’d expect a refusal, not silence.
+First, the same port from `balanza`, which is on the same subnet as `sondas`: that request doesn’t go through the router. If it doesn’t answer, the router doesn’t explain that second silence, and a filter on `sondas` is left as the suspect. If it answers, which is what you’d expect because the sensors already send it readings, both explanations are still open: a filter on `sondas` can accept the shed and drop the office. To separate them, repeat the attempt from the office while you watch on `sondas`, with `tcpdump`, whether the request arrives. If it doesn’t arrive, it was cut earlier, on the way. If it arrives and `sondas` doesn’t answer, the cut is on `sondas`. If you only suggested `balanza`, that’s a good first step: look at what it leaves unanswered. It’s `red` anyway: the sensors get there, and another host in the shed can try. The program having closed between 09:09 and 09:30 doesn’t explain it: if nobody is listening, you’d expect a refusal, not silence.
 
 **What wasn’t tried.** The router’s two UDP services, because the attempts were TCP. And three hosts: the two sensors and the one at .57. The addresses came from the plan, and .57 couldn’t appear: whoever ran the test didn’t know it existed.
 

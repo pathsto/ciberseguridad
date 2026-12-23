@@ -1,5 +1,5 @@
 {
-  "original": "6001a0224a3c",
+  "original": "8ecc02aafa1d",
   "titulo": "What is on the network and what is needed",
   "objetivos": [
     "Say, from `ss`, which of a host’s services can be reached from outside and which only from the host itself.",
@@ -32,7 +32,7 @@
       "para_que": "In English. A neighbour’s states, for reading `vecinos.txt`: `REACHABLE`, `STALE` and `FAILED`."
     },
     "dnsmasq-manual": {
-      "para_que": "In English. The options `--dhcp-leasefile` and `--dhcp-ignore-names`: where the leases are kept, and that each host provides the name."
+      "para_que": "In English. The options `--dhcp-leasefile`, `--dhcp-ignore-names` and `--dhcp-host`: where the leases are kept, and where each host’s name comes from."
     },
     "nist-servidor": {
       "para_que": "In English. §4.2.1: why you remove or disable what isn’t needed, and which of the two is better."

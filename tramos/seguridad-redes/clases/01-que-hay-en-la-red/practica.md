@@ -72,7 +72,7 @@ Eso crea `trabajo/`, donde vas a escribir. **Sin Bash:** `python3 red.py armar`.
    - **Alcance:** `local` si todas sus direcciones son de la propia máquina; `red` si alguna se alcanza desde otro equipo.
    - **Tareas:** los números de `red/tareas.txt` que lo usan, o `nadie`.
    - **Dueño:** el del equipo, según el plano.
-2. **Predicción.** Sin abrir `red/intentos.txt`, anotá al lado de cada servicio TCP qué esperás que haya contestado desde la oficina: abierto, rechazado o sin respuesta.
+2. **Predicción.** Sin abrir `red/intentos.txt`, anotá en papel, para cada servicio TCP, qué esperás que haya contestado desde la oficina: abierto, rechazado o sin respuesta.
 3. Abrí `red/intentos.txt` y compará. En un caso, lo que dice `ss` y lo que se ve desde la oficina parecen contradecirse. Escribí dos explicaciones posibles y qué prueba, hecha desde qué equipo, las separaría.
 4. ¿Qué servicios de tu inventario no se probaron con esos intentos? ¿Y qué equipos? Mirá de dónde salieron las direcciones.
 5. Completá el renglón «servicio sin uso» en `trabajo/hallazgos.txt`: el que se alcanza desde la red y ninguna tarea usa. Pide los dos archivos donde se lo ve funcionando.
