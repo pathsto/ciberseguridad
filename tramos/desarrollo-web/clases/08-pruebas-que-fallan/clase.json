@@ -1,0 +1,171 @@
+{
+  "id": "desarrollo-web/08",
+  "titulo": "Pruebas que fallan cuando tienen que fallar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir y leer funciones de Python con condiciones, listas y diccionarios, como en Programación.",
+    "Reconocer el método, la ruta y el código de un pedido HTTP, como en la clase 12 de Redes de datos.",
+    "Saber que un cambio en una base queda guardado recién con COMMIT, y pasarle valores como parámetros desde Python, como en las clases 9 y 12 de Datos y bases de datos.",
+    "No hace falta saber Flask ni haber escrito pruebas: la clase explica lo que usa, y la aplicación ya viene hecha."
+  ],
+  "entender": [
+    "Por qué «pasan todas las pruebas» puede ser cierto aunque algo esté roto.",
+    "Por qué, en un envío, hay que mirar lo que contestó la aplicación y también lo que quedó guardado."
+  ],
+  "construir": {
+    "que": "Las pruebas automáticas de una aplicación web chica, que corren en tu computadora con una base temporal cada una: la lista, un envío que entra y los que se rechazan. Y una tabla de seis cambios, con la prueba que cada uno hizo fallar.",
+    "comprobar": "Aplicá de a uno los seis cambios de la clase, cada uno en una copia, y anotá antes qué prueba esperás que falle. Tienen que avisar los cinco que rompen algo y no el que solo cambia un nombre. Si uno de los cinco pasa, falta mirar un comportamiento. `python ../laboratorio.py revisar` corre tus pruebas sobre cada cambio, compara con tu tabla y controla que la base de trabajo siga igual."
+  },
+  "objetivos": [
+    "Escribir con unittest una prueba que prepara su propia base, hace un pedido y compara el resultado con lo esperado.",
+    "Comprobar un envío en dos lugares: lo que contestó la aplicación y lo que quedó guardado.",
+    "Predecir qué prueba falla con un cambio dado y explicar la diferencia con lo que pasó.",
+    "Encontrar un comportamiento que ninguna prueba mira y escribir la que falta.",
+    "Distinguir un cambio que rompe algo de uno que solo cambia cómo está escrito el código."
+  ],
+  "requiere": [
+    "redes/12",
+    "datos/09",
+    "datos/12"
+  ],
+  "minutos": 279,
+  "bibliografia": [
+    {
+      "ref": "python-unittest-es",
+      "grupo": "base",
+      "para_que": "En español, con párrafos sin traducir. «Organización del código de pruebas» es la lectura de la práctica; «Ejemplo sencillo» y «Descubrimiento de pruebas» explican el resto de lo que se usa."
+    },
+    {
+      "ref": "python-unittest-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés de la misma página."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Sending Requests with the Test Client» y «Form Data»: cómo hacerle pedidos a la aplicación sin un servidor. Los ejemplos usan pytest."
+    },
+    {
+      "ref": "flask-config",
+      "grupo": "base",
+      "para_que": "En inglés. TESTING: por qué un error del código llega hasta la prueba en lugar de quedar en una página de error."
+    },
+    {
+      "ref": "python-tempfile-es",
+      "grupo": "base",
+      "para_que": "TemporaryDirectory: la carpeta de cada prueba, que se borra sola. Con párrafos sin traducir."
+    },
+    {
+      "ref": "python-tempfile-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés de la misma página."
+    },
+    {
+      "ref": "google-revision",
+      "grupo": "base",
+      "para_que": "En inglés. «Tests»: qué se pregunta sobre una prueba antes de aceptarla. De ahí sale la pregunta de la tercera lectura."
+    },
+    {
+      "ref": "python-venv-es",
+      "grupo": "base",
+      "para_que": "§12.2: crear y activar el entorno virtual en cada sistema, para la parte 1 de la práctica."
+    },
+    {
+      "ref": "python-venv-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés del mismo capítulo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Doce pruebas y ningún aviso (7 min)",
+      "texto": "Caso ficticio. Un club tiene una página para anotarse como socio. Cada noche corren doce pruebas automáticas, y pasan todas. Un martes alguien descubre que, desde el sábado, quien completa el formulario ve «Listo, ya sos parte del club» y no queda anotado en ningún lado. Las doce pruebas siguieron pasando. ¿Cómo puede ser? ¿Qué pudieron estar mirando, y qué no? Escribí qué tendría que hacer una prueba para avisar el mismo sábado, y cómo te asegurarías de que de verdad avisa. Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué hace una prueba (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Leer el resultado (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que contestó y lo que quedó (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Dónde mirar (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Probar la prueba (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice ese OK (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-pruebas-que-fallan",
+      "verifica": "labs/08-pruebas-que-fallan/check.sh",
+      "titulo": "Tres pruebas y seis cambios (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, seguí el cambio hasta la última línea de cada prueba: qué valor llega ahí, y desde dónde se leyó.",
+      "titulo": "Las notas sobre los préstamos (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa abre una transacción en la base de una veterinaria, agrega un turno y todavía no corrió `COMMIT`. En ese momento, otro programa, con su propia conexión, cuenta los turnos. ¿Ve el nuevo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: la fila ya está escrita, y `COMMIT` solo cierra la transacción",
+        "No: lo ve quien lo agregó; los demás, recién después del `COMMIT`",
+        "No lo ve ninguno de los dos hasta que se corra el `COMMIT`"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo lo ve quien lo agregó. Como en la clase 9 de Datos y bases de datos, la conexión que hizo el cambio ve sus propias filas; las demás ven lo último que se confirmó. La tercera opción es un error común: si pregunta el mismo programa, el turno le aparece y parece guardado. Hoy vas a comprobar qué quedó en una base, y va a importar desde qué conexión mirás."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un cine tiene una regla: «los menores de 12 pagan la mitad». Un commit cambia esto. ¿Quién paga distinto desde ahora?\n\n```text\n-    if edad < 12:\n+    if edad <= 12:\n         precio = precio // 2\n```",
+      "tipo": "opcion",
+      "opciones": [
+        "Quien tiene 12: antes pagaba la entrada entera y ahora la mitad",
+        "Quien tiene 11: antes pagaba la mitad y ahora la entrada entera",
+        "Nadie: las dos líneas dicen lo mismo de otra manera"
+      ],
+      "correcta": 0,
+      "explicacion": "Quien tiene 12. La línea con `-` sale y la línea con `+` entra, como en la clase 3 de este tramo. `<` deja afuera al 12 y `<=` lo incluye. Con 11 o con 13 las dos versiones dan lo mismo, así que hay que probar justo el borde. Y como la regla dice «menores de 12», el cambio la rompe."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa le manda un formulario a la página de una biblioteca y recibe un 422. ¿Qué podés asegurar solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la red anduvo y que alguien contestó que el problema está en lo que se mandó",
+        "Que el servidor no guardó nada de lo que venía en el formulario",
+        "Que el servidor se frenó por un error de su propio programa"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo primero. Los códigos que empiezan con 4 dicen que el problema está en el pedido, y si llegó un código, la red anduvo, como en la clase 12 de Redes de datos. Un error propio del servidor sería un 5xx. La segunda es la más tentadora: tendría que ser así, pero el código es lo que el servidor **dice**. Lo que guardó se sabe mirando la base."
+    }
+  ]
+}

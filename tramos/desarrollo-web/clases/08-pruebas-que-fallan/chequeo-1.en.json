@@ -1,0 +1,32 @@
+{
+  "original": "1507879d57cf",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. You wrote the test for a function and ran `python -m unittest`. It answers this. What happened?\n\n```text\nE\nERROR: test_total (test_caja.PruebasDeCaja.test_total)\n…\nNameError: name 'totl' is not defined\n```",
+      "opciones": [
+        "The function returned a different total from the one you expected",
+        "Something stopped before comparing: there’s a name that doesn’t exist",
+        "The test passed, with a warning about a misspelled name"
+      ],
+      "explicacion": "It stopped before comparing. The `E` is for error, and `NameError` says that `totl` doesn’t exist: it looks like `total` misspelled, in the test or in the function. A check that isn’t met comes out with an `F` and shows both values. Mixing them up leads you to go over the sum when the problem is one letter."
+    },
+    "c1-2": {
+      "enunciado": "You added a test with the name `probar_descuento` to a class that already had two. You run it and it says `Ran 2 tests` and `OK`. What do you conclude?",
+      "opciones": [
+        "That the new one passed, and is counted together with another",
+        "That you have to run it with `-v` for it to be added",
+        "That the new one didn’t run: its name doesn’t start with `test`"
+      ],
+      "explicacion": "It didn’t run. `unittest` takes as tests the functions that start with `test`, and says nothing about the others. `-v` shows the names of the ones that run; it doesn’t add any. That’s why it’s worth looking at the number and not only at the `OK`: if you added a test, it has to go up."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An ice cream shop charges 1000 a kilo and takes off 200 if you buy two or more. You want to test `cobrar(2)`, the function that charges for two kilos. Where do you get the expected value from?",
+      "opciones": [
+        "I run `cobrar(2)`, see what it returns and copy it into the test",
+        "I do the sum with the rule: two kilos, 2000, minus 200",
+        "I repeat in the test the same calculation the function makes"
+      ],
+      "explicacion": "From the rule: 1800, worked out by hand. If you copy what the function returns, the test always passes, even if the function is wrong: it only says that today it does what it does. Repeating its calculation inside the test has the same problem, because it copies the error too."
+    }
+  }
+}

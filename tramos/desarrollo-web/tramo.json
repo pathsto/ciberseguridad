@@ -81,6 +81,7 @@
     {
       "numero": 8,
       "titulo": "Pruebas que fallan cuando tienen que fallar",
+      "carpeta": "08-pruebas-que-fallan",
       "practica": "Qué se aprende: escribir pruebas que avisen cuando un cambio rompe algo, y comprobar que avisan. Leer «Organización del código de pruebas» en la documentación de unittest y «Sending Requests with the Test Client» en la de Flask, en inglés; Flask usa pytest y la clase muestra la misma idea con unittest, que viene con Python. Escribir pruebas para tres comportamientos: la lista, un envío válido y uno rechazado. Cada una arma su propia base temporal y mira lo que quedó guardado, no solo el código de respuesta. Después, aplicar de a uno seis cambios que trae la clase, cada uno en una copia: cinco rompen algo y uno solo cambia un nombre interno. Predecir qué prueba falla con cada uno. Si uno de los que rompen pasa todas las pruebas, encontrar qué comportamiento quedó sin mirar y escribir la que falta; si ninguno pasa, quitar una comprobación propia y ver cuál se escapa. Comprobar que la base de trabajo no cambió. Resultado: las pruebas y una tabla de cambios, con la prueba que cada uno hizo fallar. Se apoya en la clase 7."
     },
     {
