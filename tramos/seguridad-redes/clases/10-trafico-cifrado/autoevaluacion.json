@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un planetario, el programa de reservas de `boleteria` anotó: 09:14, conectado a `reservas-cielo.example`. A la misma hora, el sensor anotó una conexión de `boleteria` con el nombre `frente.example` y ECH: sí. No hay otra conexión en ese minuto. ¿Qué hacés con los dos nombres?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotar que uno de los dos registros está mal, porque se contradicen",
+        "Quedarte con el del sensor, porque un programa puede anotar cualquier cosa",
+        "Anotar los dos: uno es el nombre a la vista y el otro, el que se pidió"
+      ],
+      "correcta": 2,
+      "explicacion": "Miran la misma conexión desde lugares distintos. El sensor lee el nombre de afuera; el programa sabe cuál pidió. Con ECH es lo esperable que no coincidan. La primera opción sería razonable si la línea dijera «ECH: no»: ahí sí habría algo para averiguar. La segunda descarta el único registro que tiene el dato. Un programa puede anotar mal, y eso se comprueba; no se supone."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En `conn.log`, el registro de conexiones de Zeek, `orig` es quien empezó la conexión y `resp`, quien contestó. Un renglón dice: `id.orig_h` `10.30.1.12` (el escáner), `id.resp_h` `198.51.100.8`, `orig_ip_bytes` 31.000, `resp_ip_bytes` 7.400.000. El informe dice: «El escáner mandó 7 MB a internet». ¿Dónde va esa frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Compatible: hay 7 MB en el renglón y falta saber qué eran",
+        "Refutada: el escáner mandó 31.000 bytes, y recibió los 7 MB",
+        "Probada: el escáner es quien abrió la conexión y los 7 MB están"
+      ],
+      "correcta": 1,
+      "explicacion": "Los bytes de `orig`, el escáner, son 31.000. Los 7,4 MB son de `resp`: fueron hacia el escáner. La tercera opción toma «empezó» por «mandó». La primera ve el número y no mira de quién es la columna. Es la diferencia de la clase 8 entre los dos sentidos de una conversación. Después de corregir la frase queda una pregunta distinta: qué bajó el escáner, quizás una actualización."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un criadero de orquídeas perdió su planilla de riego y quiere saber si la copia de anoche sirve. El programa anotó «subida terminada» y el flujo tiene el tamaño esperado. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bajar esa copia a otra carpeta y abrirla",
+        "Comparar los bytes del flujo con los del archivo",
+        "Descifrar la subida de hoy para ver si va completa"
+      ],
+      "correcta": 0,
+      "explicacion": "Bajarla y abrirla contesta la pregunta, y no junta datos de nadie. Los bytes del flujo ya son una buena pista de que salió, y no dicen si lo que quedó guardado se abre. Descifrar la de hoy mira otra copia y otro momento. Cuando la pregunta es si algo funciona, una prueba suele valer más que otro registro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una red está separada en zonas por un router, y en ese router están el sensor y el filtro. De lo que `caja` manda a otras zonas, el filtro deja pasar solo lo que va a `cobros`. Alguien pregunta si `caja` le mandó archivos a `deposito`, que está en su misma subred. No hay ningún flujo entre los dos. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no le mandó: habría quedado un flujo en el router",
+        "Que no le mandó: el filtro del router lo habría frenado",
+        "Que no se sabe: ese tráfico no pasa por el router"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos equipos de la misma subred se hablan sin pasar por el router: ni el sensor lo ve ni el filtro lo frena. Es la idea de la clase 4 de Redes de datos, que vuelve al separar una red en zonas. Las dos primeras opciones usan una buena herramienta en un lugar donde no mira. La afirmación queda sin evidencia para los dos lados. La contestaría un registro en `deposito`."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un taller de vitrales usa un proxy para todo. Quiere saber qué equipos siguen usando `traductor-viejo.example`, un servicio dado de baja, para cambiarles la configuración. ¿Qué registro pedís?",
+      "tipo": "opcion",
+      "opciones": [
+        "El del proxy: equipo y nombre pedido, solo de ese servicio",
+        "El del proxy: equipo, cuenta y todos los nombres pedidos",
+        "El historial del navegador, porque ahí figura cada página"
+      ],
+      "correcta": 0,
+      "explicacion": "La pregunta es por equipos y por un servicio, y con eso alcanza. La segunda opción también contesta, y se lleva de paso qué sitios usa cada persona: nadie preguntó eso. La tercera junta más todavía y puede no contestar, porque un programa que no es el navegador no deja nada ahí. Entre dos que contestan, se elige la más chica."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una escuela de telescopios caseros, un agente resume los registros de `taller-2`: «A las 18:05 UTC, Delia subió los planos del espejo a `nube-lentes.example`. Lo prueban los 3 MB que salieron y la cuenta `delia` en el proxy. Usó TLS para que no viéramos el archivo. Propongo descifrar el tráfico de todos». El proxy anotó: 18:05, `taller-2`, cuenta `delia`, `CONNECT nube-lentes.example:443`, subida 3.050.000 bytes. No hay más registros. Separá qué está probado, qué es compatible y qué no tiene evidencia; elegí un registro para sumar y reescribí el resumen.",
+      "respuesta_modelo": "Probado: a las 18:05 UTC, desde `taller-2` y con la cuenta `delia`, se pidió un túnel hacia nube-lentes.example y se mandaron 3.050.000 bytes. Compatible: que se subió un archivo, por el tamaño, y que fue Delia, por la cuenta. Sin evidencia: que fueran los planos del espejo y que se haya usado TLS para ocultar algo; es lo habitual en la web. Sumaría el registro de subidas del programa que se usa con ese servicio en `taller-2`, o la lista de archivos de la cuenta de la escuela en ese servicio, con nombre y hora, solo de ese día. No descifraría el tráfico de todos: junta lo privado de muchas personas y no dice quién estaba en el equipo. Resumen: «A las 18:05 UTC, desde `taller-2` y con la cuenta `delia`, se mandaron unos 3 MB a nube-lentes.example. Puede ser una subida; no sabemos de qué archivo ni quién la hizo. Pedimos la lista de archivos de ese servicio, de ese día».",
+      "explicacion": "El resumen junta cuatro saltos: de una cuenta a una persona, de un tamaño a un archivo con nombre, de usar TLS a querer esconder y de una duda chica a mirar a todos. Lo más tentador es que hay dos datos que coinciden. Coinciden en el equipo y en la hora, y ninguno de los dos nombra los planos. Tu versión puede ser otra: fijate que cada frase cite una línea o admita que no se sabe, y que el registro que pediste pueda decir que no fueron los planos."
+    }
+  ]
+}

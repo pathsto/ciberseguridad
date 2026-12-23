@@ -1,0 +1,32 @@
+{
+  "original": "d24ce65e5058",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `ls -l` shows `-rw-r--r-- 1 berta archivo padron.csv`. A program runs as the account `carteles`, which isn't `berta` and isn't in the group `archivo`. It can get into the folder. What can it do with the contents?",
+      "opciones": [
+        "Nothing, because the file belongs to someone else",
+        "Read them, but not modify them",
+        "Read and modify them, because a program isn't a person"
+      ],
+      "explicacion": "Read them. As you saw in File permissions, the kernel picks one class according to the process's account. `carteles` isn't the owner and isn't in the group, so it gets the last three characters, `r--`. The first option mixes up “it isn't mine” with “I can't read it”. The third assumes programs have separate rules: the ones that apply are those of the account they run as. Today you're going to choose that account."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On a server, `systemctl is-active buscador` answers `active` and `systemctl is-enabled buscador` answers `disabled`. Tonight there's a power cut. What will happen to `buscador` when the machine comes back?",
+      "opciones": [
+        "It will start, because it was running before the cut",
+        "It will start and stop right away, because it's disabled",
+        "It won't start on its own"
+      ],
+      "explicacion": "It won't start on its own. As you saw in The baseline Linux server, systemd keeps separately whether a service is running and whether it will start with the machine. The first option uses today's fact to predict the next startup. The second imagines that `disabled` stops something: it only means startup doesn't include it. Today you'll need both facts to really switch a service off."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The permissions of a shared printer are changed so that only the afternoon shift uses it. Someone from the afternoon shift prints without trouble. What's missing before calling the change good?",
+      "opciones": [
+        "Someone from the morning shift trying and not being able to",
+        "Other people from the afternoon shift printing",
+        "Nothing: whoever had to be able to, was"
+      ],
+      "explicacion": "The other side is missing. As you saw in Defense in depth, a privilege is checked with two tests: that whoever has to be able to can, and that whoever shouldn't can't. If nobody from the morning shift tries, the change might have had no effect at all and everything would look the same. Adding more people from the afternoon shift repeats the first test. In this class, every line you add will have both."
+    }
+  }
+}

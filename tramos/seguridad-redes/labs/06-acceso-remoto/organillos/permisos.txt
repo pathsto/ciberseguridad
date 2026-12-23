@@ -1,0 +1,8 @@
+# Lo que tiene que pasar por el router, y nada más. Caso ficticio.
+# fila | desde | hacia | protocolo | puerto | familias | para qué
+T1 | irma      | dibujos   | tcp | 8443  | IPv4 IPv6 | mirar los planos mientras restaura en la casa del cliente
+T2 | bruno     | cuentas   | tcp | 8443  | IPv4 IPv6 | cargar facturas desde su casa
+T3 | camioneta | piezas    | tcp | 8080  | IPv4 IPv6 | saber qué repuesto hay antes de prometerlo
+T4 | piezas    | impresora | tcp | 9100  | IPv4      | imprimir la etiqueta del repuesto en la camioneta
+T5 | afuera    | puente    | tcp | 22    | IPv4      | dos proveedores entran por SSH
+T6 | afuera    | router    | udp | 51820 | IPv4 IPv6 | el túnel

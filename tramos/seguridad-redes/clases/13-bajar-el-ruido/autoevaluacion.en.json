@@ -1,0 +1,55 @@
+{
+  "original": "660baa9474a3",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Two mosaic factories use the same rule and have 10,000 connections a day. In both, the rule detects 9 out of every 10 problems and alerts on 1% of everything else. At the North factory, two out of every three alerts are useful. At the South one, one in twenty. What explains it best?",
+      "opciones": [
+        "At the South one, the rule is loaded incorrectly and is wrong more often",
+        "At the South one, the rule detects a smaller share of the problems",
+        "At the South one there are far fewer problems to find"
+      ],
+      "explicacion": "There are fewer problems. With 200, the rule gives 180 useful alerts and 98 useless ones: close to two out of three. With 6, it gives about 5 useful and 100 useless: one in twenty. The other two options contradict the question, which says the rule detects and errs equally in both. They’re the first ones you think of, because the queue feels like a measure of the rule."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The rule “SSH login to `archivo`” gave 40 alerts in a month. All 40 are from Irma, who logs in from `soporte` on Thursdays from 9 to 10 to maintain it, with permission. Which change do you choose?",
+      "opciones": [
+        "An exception for `soporte` towards `archivo`, Thursdays from 9 to 10, with a date to review it",
+        "Correct what the rule looks for: it alerted 40 times about something that didn’t happen",
+        "An exception for `soporte` in every rule, because you already know who uses it"
+      ],
+      "explicacion": "The small exception. The rule was right 40 times: there were 40 logins, and they were allowed. There’s nothing to correct in what it looks for, so the second option starts from something false. The third removes the same noise and leaves unwatched everything else that comes out of `soporte`, at any time, whether Irma or someone else does it: the rule sees the host, not who’s sitting at it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A rule gave these alerts in one night. `horno`: 01:00, noise; 01:20, problem H1; 03:00, problem H2; 03:10, problem H2. `molino`: 01:30, problem H3. The proposal is one alert per host every 60 minutes, counted from the last one that went out. Which cases are missed?",
+      "opciones": [
+        "H1 and H2",
+        "Only H1",
+        "H1 and H3"
+      ],
+      "explicacion": "Only H1. The 01:00 noise silences `horno` until 02:00, and H1’s only alert falls there. At 03:00 it can alert again, so the first one for H2 goes out and the second, which repeated it, is silenced. H3 is from `molino`, which keeps its own count. Anyone who answers H1 and H2 is counting silenced alerts instead of cases. Anyone who answers H1 and H3 is using a single clock for all the hosts."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A rule alerts once for each flow towards a destination. Yesterday it gave 240 alerts and today, 60. Nobody touched the rule. A flow is a line that sums up the packets of one communication. Yesterday it was closed after 30 seconds without packets and today, after 10 minutes. The packets and bytes towards that destination are the same. Did the noise drop because there was less activity?",
+      "opciones": [
+        "Yes: 60 alerts are a quarter of 240",
+        "No: it’s the same activity, spread over fewer lines",
+        "No: with fewer flows, the sensor lost packets"
+      ],
+      "explicacion": "No. As in class 8, that time without packets, the silence, changes how many flows the packets are spread over, not how many packets there are. With one alert per flow, fewer flows give fewer alerts. The first option compares two queues built with different rules. The third invents a loss that the totals disprove: the packets are the same. Before saying that some tuning worked, you check whether something else changed."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An exception says: “`10.9.1.60`, the supplier’s test host; review on 1 April”. On 1 April, the supplier has already left, and that address is now used by an AI agent’s host. Since January there’s been no problem with that address. What do you do?",
+      "opciones": [
+        "I remove it: today it silences another host, for a reason that’s over",
+        "I renew it until October: in three months it missed no case",
+        "I leave it and change the text: now it’s the agent’s exception"
+      ],
+      "explicacion": "Remove it. The reason was the supplier and it’s over; the address stayed, and with it the silence. If the agent needs an exception, it’s requested separately, with its own reason and scope. The second option takes “nothing was missed that we know of” as a permission, and what that exception silences is precisely what wouldn’t raise an alert. The third looks for a reason to fit the exception, when it has to be the other way round."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a plant nursery, a rule gave 200 alerts in a week: 6 useful, about three problems. An assistant proposes a change and writes: “I made an exception for the network 10.9.1.0/24, which gave almost all the alerts, and set a limit of one per host per day. It dropped from 200 to 15 alerts and no case was missed. The rule is no longer wrong”. The alerts that were silenced were, almost all of them, from one host that measures humidity, with permission. There are 40 hosts on that network. Say which part can be checked and how, which sentence doesn’t hold, what change you’d make and what you’d test it with.",
+      "respuesta_modelo": "You can check that 15 alerts remain and that the three problems keep at least one, by applying the change to that week and looking for each case. I’d also look for problems that were found some other way. “The rule is no longer wrong” doesn’t hold: the humidity host was allowed, so the rule was right, and besides, silencing alerts doesn’t change whether it’s right. “No case was missed” isn’t enough to keep the change either: it’s about one week and known cases, and 40 hosts are left unwatched because of the noise from one. I’d do this: an exception only for the humidity host, towards the server it sends its readings to, in that rule, with a reason and a date. Without the daily limit, which can cover up a problem with an alert from the morning, unless there are still repetitions after the exception. I’d test it with the week before or after, counting useful, useless and missed cases.",
+      "explicacion": "The change looks good because of its most striking number, and that week’s count may be true. What fails is the scope: 40 hosts to silence one. Check whether your answer separates what can be verified with the saved alerts from what is promised for later, and whether your change goes for the cause, which was something allowed. Your scope may be different if you explain why it’s needed."
+    }
+  }
+}

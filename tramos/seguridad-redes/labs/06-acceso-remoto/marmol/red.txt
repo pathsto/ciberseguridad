@@ -1,0 +1,13 @@
+# El taller de mármol de la parte 6. Caso ficticio.
+interfaz servicios 10.72.30.1/24
+interfaz wg0       10.72.99.1/24
+interfaz afuera    203.0.113.72/24          # internet: por acá puede llegar cualquier dirección
+
+equipo cortes   servicios 10.72.30.11
+equipo facturas servicios 10.72.30.12
+equipo panel    servicios 10.72.30.13       # muestra y detiene las máquinas
+equipo entrada  servicios 10.72.30.20       # el servidor de SSH
+
+peer gerardo GERARDO/clave/inventada/para/la/clase/////0= 10.72.99.11
+peer nora    NORA/clave/inventada/para/la/clase////////0= 10.72.99.12
+peer grua    GRUA/clave/inventada/para/la/clase////////0= 10.72.99.13

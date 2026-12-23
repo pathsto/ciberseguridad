@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el router de un circo, la cadena `forward` tiene política `drop` y tres reglas, en este orden: 1, aceptar `established,related`; 2, aceptar todo lo que entra por `carpa`; 3, aceptar de `carpa` a `boletos`, TCP 443. Alguien agregó la 3 para que desde `carpa` se llegue solo a `boletos`. ¿Qué pasa con una conexión nueva de `carpa` a `sueldos`, TCP 443?",
+      "tipo": "opcion",
+      "opciones": [
+        "La descarta la política, porque la 3 nombra solo a `boletos`",
+        "La acepta la 2: la 3 no le quita nada",
+        "La acepta la 1, porque `sueldos` contesta y eso es `established`"
+      ],
+      "correcta": 1,
+      "explicacion": "La acepta la 2. En una cadena decide la primera regla que coincide, y la 2 coincide con todo lo que entra por `carpa`. Agregar un permiso más preciso abajo no achica el que ya estaba arriba: hay que sacarlo. La primera opción describe lo que pasaría sin la 2. En la tercera, la conexión es nueva: `established` recién aparece si algo la dejó empezar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una tabla `inet` con política `accept`, una regla dice `ip daddr 192.168.40.7 tcp dport 5432 drop`. Desde otra red, por IPv4, ese puerto no abre. El equipo tiene también una dirección IPv6. ¿Qué se sabe del acceso por IPv6?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sigue abierto en el filtro: esa regla no ve IPv6 y la política acepta",
+        "Que está cerrado: una tabla `inet` aplica cada regla a las dos familias",
+        "Que está cerrado: el puerto 5432 es el mismo en las dos familias"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el filtro lo deja pasar. La tabla `inet` ve paquetes de las dos familias, pero la condición `ip daddr` la cumple solo uno de IPv4. El de IPv6 sigue hasta la política, que acepta. Para cerrarlo hace falta otra regla con `ip6 daddr`, y probarlo por IPv6. Lo que el filtro deja pasar todavía puede fallar por otra causa, por ejemplo si el servicio no escucha ahí."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una biblioteca, cada persona entra a la computadora con su usuario y su contraseña. Una vez adentro, cualquiera puede abrir la planilla de sueldos. ¿Qué falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "La autenticación: hay que pedir un segundo factor para saber mejor quién entra",
+        "La autorización: se sabe quién es cada uno y no se decide qué puede abrir",
+        "El registro: no se anota quién abrió la planilla, así que nadie se entera"
+      ],
+      "correcta": 1,
+      "explicacion": "La autorización. El sistema comprueba quién es cada uno y después no decide nada con eso. Un segundo factor haría más segura la primera pregunta, y la planilla seguiría abierta para todos los que entran. Un registro ayuda a enterarse después, pero no lo impide."
+    }
+  ]
+}

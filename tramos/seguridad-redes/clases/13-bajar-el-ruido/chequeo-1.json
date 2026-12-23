@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Una regla detecta 95 de cada 100 problemas. También avisa, sin motivo, en 2 de cada 100 conexiones que no tienen ninguno. Hoy hubo 20.000 conexiones y 20 eran un problema. Llega un aviso cualquiera de esa regla. ¿Qué es más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sea un problema: la regla detecta casi todos",
+        "Que no lo sea: casi todos los avisos son ruido",
+        "Las dos cosas por igual: puede acertar o equivocarse"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no lo sea. Los problemas dan 19 avisos (95 % de 20). Las otras 19.980 conexiones dan unos 400 (2 %). De unos 419, solo 19 sirven: cerca de uno de cada 22. El error más común es la primera opción, que contesta otra pregunta: si hay un problema, ¿avisa? Acá se pregunta al revés: si avisa, ¿hay un problema? Para eso hay que mirar también cuántas conexiones sin problema hay. La tercera confunde «hay dos posibilidades» con «son igual de probables»."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una regla se llama «Alguien cambió la contraseña de administración». Avisa el martes a las 15:00. Se averigua que la encargada de sistemas la cambió a esa hora, como estaba previsto. ¿Qué pasó con la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se equivocó, porque no había ningún problema",
+        "Se equivocó, y hay que corregir lo que busca",
+        "Acertó: pasó lo que dice, y estaba permitido"
+      ],
+      "correcta": 2,
+      "explicacion": "Acertó sobre algo permitido. Primero se pregunta si pasó lo que dice el aviso: sí, alguien cambió la contraseña. Después, si estaba permitido: también. El aviso es inútil para la cuenta, pero la regla anda bien. El error más probable es la primera opción, que junta «inútil» con «equivocada». La segunda trae un costo: si cambiás lo que busca, puede dejar de avisar cuando la cambie otra persona."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un cambio hace que una regla pase de 30 avisos útiles a 12. Los 30 hablaban de cuatro problemas, y los 12 que quedan hablan de los mismos cuatro. ¿Cuántos casos perdió el cambio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno",
+        "Uno, porque 30 dividido 12 no da justo",
+        "Dieciocho"
+      ],
+      "correcta": 0,
+      "explicacion": "Ninguno. Un caso se pierde cuando un problema se queda sin ningún aviso, y los cuatro conservan al menos uno. Dieciocho es la cantidad de avisos útiles callados, que es otra cuenta. Las dos importan: con menos avisos de un caso puede costar más ver cuánto duró. La opción del medio hace una división que no responde nada."
+    }
+  ]
+}

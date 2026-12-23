@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un servicio atiende en el puerto 443. Le ponen `User=taquilla` y `CapabilityBoundingSet=CAP_NET_BIND_SERVICE`. Ya no arranca: el registro dice que no pudo abrir el puerto. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar `CapabilityBoundingSet=`, que está bloqueando el puerto",
+        "Agregar `AmbientCapabilities=CAP_NET_BIND_SERVICE`",
+        "Volver a root: un puerto menor que 1024 lo abre solo root"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta dársela. `CapabilityBoundingSet=` es un techo: dice cuál podría tener, y no se la da. Al dejar de ser root, el servicio perdió todas. Sacar el techo no cambia nada, porque la cuenta `taquilla` sigue sin tener ninguna. La tercera opción era la respuesta de antes: el poder de root está dividido, y se puede dar esa parte sola. El error más común es leer las dos directivas como si fueran la misma."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "En el acuario de la lectura, el servicio lee los sensores, atiende en el puerto 8443 y no guarda nada. ¿Qué dos líneas de `turnos` están de más?",
+      "tipo": "opcion",
+      "opciones": [
+        "`AmbientCapabilities=` y `StateDirectory=`",
+        "`User=` y `NoNewPrivileges=`",
+        "`StateDirectory=` y `CapabilityBoundingSet=`"
+      ],
+      "correcta": 0,
+      "explicacion": "Sobran esas dos. El 8443 no es menor que 1024, así que no hace falta ninguna capability, y el servicio no guarda nada, así que no necesita una carpeta. `CapabilityBoundingSet=` se queda y va vacía: con el valor vacío, el techo es «ninguna». `User=` y `NoNewPrivileges=` no dependen de lo que hace el servicio: sin la primera correría como root. Copiar una unidad ajena trae permisos que nadie pidió, y no se nota porque todo anda."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un servicio corre con su cuenta propia, sin ninguna capability. En el equipo hay una carpeta de recibos que no tiene nada que ver con él. Sus permisos son `drwxr-xr-x`, y los de los archivos, `-rw-r--r--`. ¿El servicio puede leer los recibos?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: una cuenta propia solo llega a lo suyo",
+        "No: sin capabilities no se puede leer un archivo ajeno",
+        "Sí: esos permisos dejan leer a cualquier cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. La cuenta propia saca los poderes de root y nada más. Lo que está abierto a todas las cuentas sigue abierto también para esta. La primera opción le atribuye a la cuenta un límite que no tiene. La segunda usa mal las capabilities: hacen falta para saltear un permiso, y acá el permiso alcanza. Conviene corregir los permisos de esa carpeta. La próxima lectura muestra cómo taparla para el servicio, aunque alguien los vuelva a abrir."
+    }
+  ]
+}

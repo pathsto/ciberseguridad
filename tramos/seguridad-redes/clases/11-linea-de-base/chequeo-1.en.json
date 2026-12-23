@@ -1,0 +1,32 @@
+{
+  "original": "6685707b74bf",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Over six days, a computer sent 12, 15, 11, 300, 14 and 13 MB. What’s the median?",
+      "opciones": [
+        "60.8 MB",
+        "13.5 MB",
+        "155.5 MB"
+      ],
+      "explicacion": "Sorted, they’re 11, 12, 13, 14, 15 and 300. There are six, so you average the third and the fourth: 13.5. 60.8 is the mean of them all, which the 300 day pushes up. 155.5 is halfway between the smallest and the largest, and it depends only on the ends. If you got something else, check whether you sorted before looking for the middle."
+    },
+    "c1-2": {
+      "enunciado": "The same six days: 12, 15, 11, 300, 14 and 13 MB. Today the computer sent 200 MB. What do you write down?",
+      "opciones": [
+        "Within the range, and the 300 day needs a review",
+        "Outside the range, because it’s many times the median",
+        "Within the range, so it’s a day like the others"
+      ],
+      "explicacion": "The range goes from 11 to 300, and 200 is within. But that 300 is so far from the median that you need to know what happened that day before using it as a measure. The second option notices something true, that 200 is a huge amount, and calls it by the wrong name: the range doesn’t look at the median. The third keeps the result and doesn’t look at where it came from."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In 14 days, a computer started flows at 23 UTC on 4 of them. Before looking, you wrote down that an hour is usual if it appears on half of the days or more. Today there was a flow at 23. What’s right?",
+      "opciones": [
+        "Lowering the rule to 4 days, so the hour is included",
+        "Writing the hour down as usual, because it had happened",
+        "Writing the hour down as outside, and noting the 4 times"
+      ],
+      "explicacion": "It’s outside, because 4 doesn’t reach 7. That it has already happened four times is a useful fact for finding out: there may be a task on some days. What isn’t a good idea is changing the rule after seeing the result, because then nothing is ever outside. If the rule doesn’t work, you change it before the next comparison and write down the reason."
+    }
+  }
+}

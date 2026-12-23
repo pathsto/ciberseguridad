@@ -1,0 +1,32 @@
+{
+  "original": "489c96fb800d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An automatic program helps the person in charge of a map archive. It signs in with her username and password. A month later a map is missing, and the log says the person in charge deleted it. What can be stated?",
+      "opciones": [
+        "That she deleted it: the log has her name",
+        "That her account was used, and not which of the two did it",
+        "That the program deleted it: she would have asked for a copy"
+      ],
+      "explicacion": "That her account was used. The log records which account signed in, and here two use it. The most likely mistake is the first: a name in a log looks like a person. The third picks a culprit by what sounds reasonable, with no evidence. To be able to answer, the program would need its own identity."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Every night a service downloads the tide forecast and saves it in a folder. It always does it the same way and nobody asks it to each time. On whose behalf should it act?",
+      "opciones": [
+        "The person who installed it",
+        "Whoever reads the forecast in the morning",
+        "Its own, with its own account"
+      ],
+      "explicacion": "Its own. It’s its job and it represents nobody on each run: one name is enough. The most likely mistake is the first. If it ran with the account of whoever installed it, the log would blame that person for everything, and the service would stop the day they leave. Knowing who answers for the service is another matter: that’s noted separately."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A log says: “asked by olga · done by agente-catalogo · change record 88 · accepted”. Olga insists she never talked about record 88. What does that line show?",
+      "opciones": [
+        "That the agent changed the record with a permission Olga lent it",
+        "That Olga ordered record 88 to be changed and doesn’t remember now",
+        "That someone signed in with Olga’s password"
+      ],
+      "explicacion": "That the agent changed it with a permission from Olga. The permission allowed changing records, and the agent chose that one. The most likely mistake is the second: “asked by” reads like an order about that record, and it only says on whose behalf it was working. What she asked it to do has to be looked for in the request, not here. The third has no evidence behind it: if someone had signed in as her, the one who acted would be her."
+    }
+  }
+}
