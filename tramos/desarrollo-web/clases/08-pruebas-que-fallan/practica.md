@@ -62,7 +62,7 @@ Hacen falta Python 3.10 o posterior e internet para instalar Flask una vez. Desp
 
 1. Abrí `test_arreglos.py`. Ya trae la carpeta temporal y dos ayudas: `poner`, que agrega un arreglo directamente en la base, y `guardados`, que devuelve lo que hay en ella. ¿Por qué ninguna de las dos corre como prueba?
 2. En `setUp` faltan tres líneas. Escribilas: `crear_base(…)` arma las tablas en el archivo que recibe; `create_app({…})` recibe la configuración, con `"TESTING"` y `"BASE"`; y `self.cliente` guarda el cliente de prueba. **Si te olvidás de `"BASE"`, la aplicación usa la base de trabajo.**
-3. Escribí la primera prueba, la de la lista. Poné al menos dos arreglos, pedí `/arreglos` y mirá el código y que cada título esté en la página. `self.assertIn(a, b)` exige que `a` esté dentro de `b`. Antes, releé lo prometido y decidí **en qué estado** poner cada uno.
+3. Escribí la primera prueba, la de la lista. Poné al menos dos arreglos, pedí `/arreglos` y mirá el código y que cada título esté en la página. `self.assertIn(a, b)` exige que `a` esté dentro de `b`. Antes, releé lo prometido y decidí **en qué estado** poner cada uno: `nuevo`, `en_curso` o `cerrado`.
 4. Predecí qué va a mostrar y corré:
 
    ```sh
@@ -75,6 +75,8 @@ Hacen falta Python 3.10 o posterior e internet para instalar Flask una vez. Desp
 **Para retomar:** guardá `test_arreglos.py` con una prueba que pasa.
 
 ## 3. Un envío que entra y uno que no (30 min)
+
+Los sectores de la lista son `Escalera`, `Garaje`, `Lavadero`, `Patio` y `Terraza`.
 
 1. **El válido.** Mandá un `POST` a `/arreglos` con título, detalle y sector. Mirá las dos cosas: el código y lo que devuelve `guardados()`.
 2. **El rechazado.** Elegí **una sola** regla para romper y anotá cuál. Mirá también las dos cosas.
