@@ -1,0 +1,55 @@
+# DATOS INVENTADOS para esta clase. Horas en UTC.
+# Una semana del equipo «agente», cuando todavía podía salir a cualquier lado.
+# «proxy»: lo que pidió por el proxy. «router»: lo que mandó sin pasar por el proxy.
+# La dirección es la que tenía ese nombre en ese momento. Subidos y bajados van en bytes.
+#
+# fecha    hora  quien  forma   destino                          direccion      subidos  bajados
+2026-11-02 05:30 router UDP     192.168.50.3:53                  -                   637      674
+2026-11-02 05:33 proxy  CONNECT paquetes.sistema.example:443     192.0.2.60         5372   742912
+2026-11-02 11:28 proxy  CONNECT correo.tranvias.example:443      192.0.2.30        60229   546570
+2026-11-02 11:41 proxy  CONNECT api.modelo.example:443           198.51.100.20     99355    82100
+2026-11-02 14:05 proxy  CONNECT precios.barnices.example:8443    203.0.113.18       1937    42709
+2026-11-02 14:06 proxy  CONNECT archivos.barnices.example:443    203.0.113.40       5812  7828658
+2026-11-02 16:05 proxy  CONNECT api.modelo.example:443           198.51.100.20    141227    42070
+2026-11-02 16:35 proxy  CONNECT uso.editor.example:443           192.0.2.71         3914      739
+2026-11-03 05:30 router UDP     192.168.50.3:53                  -                   505     1406
+2026-11-03 05:33 proxy  CONNECT paquetes.sistema.example:443     192.0.2.60         3232   435272
+2026-11-03 11:24 proxy  CONNECT correo.tranvias.example:443      192.0.2.30        78129   338638
+2026-11-03 11:43 proxy  CONNECT api.modelo.example:443           198.51.100.20    196592    37421
+2026-11-03 16:09 proxy  CONNECT api.modelo.example:443           198.51.100.20     90873    70806
+2026-11-03 16:31 router UDP     203.0.113.9:53                   -                    69      200
+2026-11-03 16:38 proxy  CONNECT uso.editor.example:443           192.0.2.71         2437      829
+2026-11-04 05:30 router UDP     192.168.50.3:53                  -                   676     1558
+2026-11-04 05:34 proxy  CONNECT paquetes.sistema.example:443     192.0.2.60         4511   674846
+2026-11-04 11:22 proxy  CONNECT correo.tranvias.example:443      192.0.2.30        20366   204926
+2026-11-04 11:49 proxy  CONNECT api.modelo.example:443           198.51.100.20    165484    80870
+2026-11-04 14:01 proxy  CONNECT precios.barnices.example:8443    203.0.113.18       2034    60530
+2026-11-04 14:02 proxy  CONNECT archivos.barnices.example:443    203.0.113.40       3988  8499080
+2026-11-04 16:08 proxy  CONNECT api.modelo.example:443           198.51.100.20    117166    76586
+2026-11-04 16:31 proxy  CONNECT uso.editor.example:443           192.0.2.71         1262      685
+2026-11-04 19:12 router TCP     192.0.2.143:443                  -                  2310     5127
+2026-11-05 03:12 proxy  CONNECT pegar.example:443                203.0.113.40   48210377     2204
+2026-11-05 05:30 router UDP     192.168.50.3:53                  -                   781      682
+2026-11-05 05:31 proxy  CONNECT paquetes.sistema.example:443     192.0.2.60         5541   521476
+2026-11-05 11:26 proxy  CONNECT correo.tranvias.example:443      192.0.2.30        35371   226793
+2026-11-05 11:40 proxy  CONNECT api.modelo.example:443           198.51.100.77     77454    72654
+2026-11-05 16:09 proxy  CONNECT api.modelo.example:443           198.51.100.77     62314    50875
+2026-11-05 16:33 router UDP     203.0.113.9:53                   -                    81      178
+2026-11-05 16:35 proxy  CONNECT uso.editor.example:443           192.0.2.71         3660      831
+2026-11-06 05:30 router UDP     192.168.50.3:53                  -                   390      522
+2026-11-06 05:33 proxy  CONNECT paquetes.sistema.example:443     192.0.2.60         3308   253440
+2026-11-06 11:22 proxy  CONNECT correo.tranvias.example:443      192.0.2.30        36051   273030
+2026-11-06 11:44 proxy  CONNECT api.modelo.example:443           198.51.100.77    151016    41512
+2026-11-06 14:01 proxy  CONNECT precios.barnices.example:8443    203.0.113.18       2413    53356
+2026-11-06 14:02 proxy  CONNECT archivos.barnices.example:443    203.0.113.40       4228  8502027
+2026-11-06 16:00 proxy  CONNECT api.modelo.example:443           198.51.100.77    121593    87724
+2026-11-06 16:34 proxy  CONNECT uso.editor.example:443           192.0.2.71         3603      327
+2026-11-07 05:30 router UDP     192.168.50.3:53                  -                   345      797
+2026-11-07 05:34 proxy  CONNECT paquetes.sistema.example:443     192.0.2.60         5846   755343
+2026-11-07 11:28 proxy  CONNECT correo.tranvias.example:443      192.0.2.30        81291   264826
+2026-11-07 11:41 proxy  CONNECT api.modelo.example:443           198.51.100.77    140870    54728
+2026-11-07 16:04 proxy  CONNECT api.modelo.example:443           198.51.100.77    191558    37101
+2026-11-07 16:30 router UDP     203.0.113.9:53                   -                    67      200
+2026-11-07 16:38 proxy  CONNECT uso.editor.example:443           192.0.2.71         1028      409
+2026-11-08 05:30 router UDP     192.168.50.3:53                  -                   512     1130
+2026-11-08 05:32 proxy  CONNECT paquetes.sistema.example:443     192.0.2.60         6889   566256

@@ -58,7 +58,8 @@
     {
       "numero": 5,
       "titulo": "Limitar también lo que sale de un equipo",
-      "practica": "Se aprende a limitar los destinos de un equipo y a decir qué queda sin resolver. El caso es el equipo de un agente que lee textos ajenos. Leer en inglés el §9.3.6 del RFC 9110: con CONNECT, un proxy (un intermediario que hace la conexión por el cliente) conoce el destino y el puerto, pero no el contenido cifrado. Con una semana de registros inventados y la lista de tareas del agente, escribir los destinos permitidos, el puerto y el servidor de DNS que puede usar. Explicar por qué filtrar por IP falla si el servicio cambia de dirección o la comparte. Se comprueba con un script que aplica la lista a pedidos nuevos, incluidos uno a un puerto no previsto y uno por DNS directo, y con una respuesta escrita: ¿podría salir un dato por un destino permitido y qué lo limitaría? La versión con tinyproxy en la máquina virtual es optativa. Depende de la clase 4."
+      "practica": "Se aprende a limitar los destinos de un equipo y a decir qué queda sin resolver. El caso es el equipo de un agente que lee textos ajenos. Leer en inglés el §9.3.6 del RFC 9110: con CONNECT, un proxy (un intermediario que hace la conexión por el cliente) conoce el destino y el puerto, pero no el contenido cifrado. Con una semana de registros inventados y la lista de tareas del agente, escribir los destinos permitidos, el puerto y el servidor de DNS que puede usar. Explicar por qué filtrar por IP falla si el servicio cambia de dirección o la comparte. Se comprueba con un script que aplica la lista a pedidos nuevos, incluidos uno a un puerto no previsto y uno por DNS directo, y con una respuesta escrita: ¿podría salir un dato por un destino permitido y qué lo limitaría? La versión con tinyproxy en la máquina virtual es optativa. Depende de la clase 4.",
+      "carpeta": "05-limitar-lo-que-sale"
     },
     {
       "numero": 6,
