@@ -1,0 +1,111 @@
+{
+  "original": "5c3102997e02",
+  "titulo": "A server that builds the response",
+  "objetivos": [
+    "Predict which function handles a request, or what Flask answers if it doesn’t call any.",
+    "Write two routes and their templates to show a list and the detail of one element.",
+    "Tell a 404 decided by the function from one decided by Flask, and both from a 405.",
+    "Check, in the HTML that arrived, whether a piece of data came in as text or as a tag."
+  ],
+  "saber_antes": [
+    "Write a function in Python with a loop and a condition, and use lists and dictionaries, as in Programming.",
+    "Recognise the method, the path and the code of an HTTP request, as in class 12 of Computer networks. The first reading recalls it in two sentences.",
+    "Go into a folder from the terminal, run a program and close it with Ctrl-C, as in Computer architecture and operating systems.",
+    "You don’t need to know HTML or Flask: the class explains what it uses and the practice brings the pages already made."
+  ],
+  "entender": [
+    "What happens between an address and the page that comes back, and at which point it can be cut short.",
+    "Why what a person wrote can’t reach the page as a tag, and how to check it."
+  ],
+  "construir": {
+    "que": "A small Flask application, running on your computer, with two pages built from a list: all the repairs and the detail of one. And a table of six requests, with what you expected, what arrived and who answered.",
+    "comprobar": "Write the code you expect for each request before making it. Then make them with a program that shows the HTML without interpreting it. `python ../laboratorio.py revisar` tests your pages with other data and compares your table with what your application did. To test whether you’ve understood it, tell the three 404s apart without looking at the code: if you only say “it doesn’t exist”, you still need to know who answered each one."
+  },
+  "bibliografia": {
+    "flask-inicio": {
+      "para_que": "In English: there’s no Spanish edition. “Routing”, “Rendering Templates” and “HTML Escaping” are the practice’s reading."
+    },
+    "python-venv-es": {
+      "para_que": "The Spanish edition, with a few paragraphs untranslated. §12.2: creating and activating a virtual environment on each system."
+    },
+    "python-venv-en": {
+      "para_que": "The same page, in English."
+    },
+    "flask-instalar": {
+      "para_que": "In English. “Dependencies”: what each package that comes with Flask is for."
+    },
+    "flask-depurar": {
+      "para_que": "In English. Why debug mode isn’t used outside your machine, and why the PIN isn’t enough."
+    },
+    "flask-errores": {
+      "para_que": "In English. `abort` with a `description` of your own."
+    },
+    "jinja-plantillas": {
+      "para_que": "In English. “Variables”, “For” and “HTML Escaping”: what’s written between braces and what happens with a name that doesn’t exist."
+    },
+    "mdn-405-es": {
+      "para_que": "The Spanish edition. What a 405 says and what `Allow` brings."
+    },
+    "mdn-405-en": {
+      "para_que": "The same page, in English."
+    },
+    "mdn-entidad-es": {
+      "para_que": "In Spanish. What `&lt;` and `&gt;` are, and which characters HTML reserves."
+    },
+    "mdn-entidad-en": {
+      "para_que": "In English, the equivalent page, more complete."
+    },
+    "mdn-b-en": {
+      "para_que": "In English: the Spanish edition is much older. What `<b>` does and why it’s almost always seen in bold."
+    },
+    "firefox-fuente": {
+      "para_que": "In English. How to open a page’s source in Firefox."
+    },
+    "mdn-servidor-es": {
+      "para_que": "The Spanish edition. “Sitios dinámicos” (dynamic sites) shows the same journey, with a database in between."
+    },
+    "mdn-servidor-en": {
+      "para_que": "The same page, in English: “Dynamic sites”."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The recipe nobody can find (8 min)",
+      "texto": "Fictional case. A cooking group has an application with 300 recipes, each at an address such as `/recetas/41`. Clara looks in the server’s folder for the file of recipe 41, to correct it, and there isn’t one with that number. Next come `/recetas/900`, which doesn’t exist, and `/receta/41`, without the “s”: in both cases Clara reads “Not Found”. Lastly, someone entered a recipe with the title `Pan <b>sin</b> gluten` (gluten-free bread). In the list you can read those signs; on the page for printing you can’t, and “sin” appears in bold. Where does the page of recipe 41 come from, if there’s no file? Is each “Not Found” decided by the same thing? Which of the two pages shows the title correctly, and why do they come out different? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "From the address to the function (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who answers? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "From the function to the page (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What comes out of the template (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Data isn’t a tag (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Text or tag? (5 min)"
+    },
+    "practica": {
+      "titulo": "The two repair pages (170 min)"
+    },
+    "error": {
+      "titulo": "The application’s guide (17 min)",
+      "pista": "For each statement, ask yourself who decides that: Flask when looking for the route, the function, the template or the browser. Then look for a request from the practice that puts it to the test."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

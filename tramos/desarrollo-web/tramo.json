@@ -61,6 +61,7 @@
     {
       "numero": 5,
       "titulo": "Un servidor que arma la respuesta",
+      "carpeta": "05-un-servidor-que-arma-la-respuesta",
       "practica": "Qué se aprende: seguir un pedido desde la dirección hasta la función que lo atiende y la página que vuelve. Leer «Routing», «Rendering Templates» y «HTML Escaping» en la guía de inicio de Flask, en inglés, y §12.2 del tutorial de Python sobre entornos virtuales. Crear un entorno virtual, instalar Flask en la versión que indica la clase y escribir dos rutas, la lista y el detalle de un arreglo, con plantillas y los datos en una lista de Python. Antes de probar, predecir el código y el contenido de seis pedidos: una dirección que existe, una que no, un arreglo que no está, un número que no es número, un método que la ruta no acepta y un título con <b>. Comparar esa última página con la de una ruta dada que arma el HTML pegando textos, y mirar el HTML que llegó, no solo lo que muestra el navegador. El servidor queda en 127.0.0.1 y sin el modo debug, que permite ejecutar código desde el navegador. Resultado: las dos rutas y la tabla de los seis pedidos. Se apoya en las clases 1 y 2; la práctica trae el HTML hecho."
     },
     {

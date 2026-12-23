@@ -1,5 +1,5 @@
 {
-  "original": "924203dc1563",
+  "original": "1762cc17ee1a",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -113,6 +113,42 @@
       "titulo": "Flask: Debugging Application Errors",
       "por_que": "Classes 5 and 14. Read: “In Production” and “The Built-In Debugger”. It warns that the debugger allows running code from the browser."
     },
+    "jinja-plantillas": {
+      "titulo": "Jinja: Template Designer Documentation",
+      "por_que": "Class 5. Read: “Variables”, “HTML Escaping” and “For”. It says what happens with a name that doesn’t exist, how a part is repeated and what |safe does."
+    },
+    "mdn-405-es": {
+      "titulo": "405 Method Not Allowed (in Spanish)",
+      "por_que": "Class 5. Read: the whole page. It says what the code means and that the response has to carry Allow."
+    },
+    "mdn-405-en": {
+      "titulo": "405 Method Not Allowed",
+      "por_que": "Class 5. Read: the whole page. It says what the code means and that the response has to carry Allow."
+    },
+    "mdn-entidad-es": {
+      "titulo": "Entity (in Spanish)",
+      "por_que": "Class 5. Read: the whole page. It says which characters HTML reserves and how they are written as text."
+    },
+    "mdn-entidad-en": {
+      "titulo": "Character reference",
+      "por_que": "Class 5. Read: the whole page. It says which characters HTML reserves and the three ways of writing them as text."
+    },
+    "mdn-b-en": {
+      "titulo": "<b> HTML bring attention to element",
+      "por_que": "Class 5. Read: the definition and the usage notes. It says that most browsers show it in bold; the Spanish edition is older."
+    },
+    "firefox-fuente": {
+      "titulo": "View Source (Firefox DevTools)",
+      "por_que": "Class 5. Read: the whole page. It gives the shortcut for viewing a page’s source in Firefox."
+    },
+    "mdn-servidor-es": {
+      "titulo": "Introduction to the server side (in Spanish)",
+      "por_que": "Class 5. Read: “Sitios dinámicos” (dynamic sites). It shows a request’s journey to the template, with a database in between."
+    },
+    "mdn-servidor-en": {
+      "titulo": "Introduction to the server side",
+      "por_que": "Class 5. Read: “Dynamic sites”. It shows a request’s journey to the template, with a database in between."
+    },
     "flask-base": {
       "titulo": "Flask tutorial: Define and Access the Database",
       "por_que": "Class 6. Read: the whole page. It shows one connection per request and how to close it. Its schema drops the tables every time the database is created: fine for starting out, not for a database with data."
@@ -207,7 +243,7 @@
     },
     "flask-errores": {
       "titulo": "Flask: Handling Application Errors",
-      "por_que": "Classes 11 and 12. Read: “Error Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
+      "por_que": "Classes 5, 11 and 12. Read: “Error Handlers”, “Unhandled Exceptions” and “Returning API Errors as JSON”. It shows how to separate what the person sees from what stays in the log."
     },
     "owasp-registros": {
       "titulo": "Logging Cheat Sheet",

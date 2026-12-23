@@ -1,0 +1,32 @@
+{
+  "original": "05c77ec0cb50",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. On the page of a photo exhibition, where it should say who the author is there’s nothing, and no error appears. The function ends with `return render_template(\"foto.html\", foto=foto)`, and `foto` is a dictionary with `titulo` and `autora`. The template says `<p>De: {{ foto.autor }}</p>`. Why is it left empty?",
+      "opciones": [
+        "Because `autora` still has to be passed to `render_template`",
+        "Because the dictionary doesn’t have `autor`, and Jinja writes nothing",
+        "Because the browser doesn’t understand the braces and hides them"
+      ],
+      "explicacion": "Because the data is called `autora`. The template asks for something the dictionary doesn’t have and, in that case, Jinja leaves the place empty without warning. `autora` is already there: it travels inside `foto`. The braces don’t reach the browser; the server replaces them first. That’s why it’s worth looking at the page after each change: a misspelt name doesn’t always give an error."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. When it doesn’t find a file, the function of a records office ends with `return render_template(\"no-esta.html\")`. The page says “That file doesn’t exist”. A program requests each file and notes down as lost the ones that give 404. What does it note when it gets one that doesn’t exist?",
+      "opciones": [
+        "It notes it as lost, because the page says it doesn’t exist",
+        "It doesn’t note it, because the server answers 500",
+        "It doesn’t note it, because the server answers 200"
+      ],
+      "explicacion": "It doesn’t note it: a 200 arrives. The function returned a page and nothing else, and Flask doesn’t read what it says. It would be a 500 if the function stopped or returned nothing; here it returned a page. For the code to say the same as the text you need `abort(404)`, or to return the page together with its code. The most common mistake is believing that the code comes from the content."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A template has to show a list with five films. It says `{% for peli in pelis %}`, and inside the loop there are `<ul>`, an `<li>` with the title and `</ul>`. Then, `{% endfor %}`. What HTML arrives?",
+      "opciones": [
+        "Five lists, with one film in each",
+        "One list with the five films",
+        "One list with a single film, the last one"
+      ],
+      "explicacion": "Five lists of one film. Everything between `for` and `endfor` is repeated, `<ul>` and `</ul>` included. On the screen it may look like a single list, and that’s why the mistake is found by looking at the HTML. To have one list with five, `<ul>` goes before the `for` and `</ul>`, after the `endfor`. The last option confuses this with a variable that’s overwritten on each turn: the template writes on each turn and doesn’t erase what came before."
+    }
+  }
+}
