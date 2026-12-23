@@ -20,7 +20,7 @@ Dividí la hoja en dos. A la izquierda poné fila, puerto de origen, destino, by
 
 Cada grupo de dos signos representa un byte en hexadecimal. Se usan las cifras del 0 al 9 y las letras de la a a la f. Contá grupos, no signos.
 
-**Con herramientas ya disponibles.** Desde la carpeta del tramo, entrá en `labs/06-redes-tls`. Leé su README y ejecutá `sh preparar.sh` en una copia local limpia. En Wireshark (visor de paquetes), sin iniciar captura, entrá en Ver → Resolución de nombres y desmarcá las opciones de resolución de direcciones de red, transporte y MAC. Después abrí el archivo `trabajo/mesa.pcap` mediante Archivo → Abrir. Si no tenés el visor, usá `trabajo/mesa.txt`. No abras aún `extremos.txt`.
+**Con herramientas ya disponibles.** Desde la carpeta del tramo, entrá en `labs/06-redes-tls`. Leé su README y ejecutá `sh preparar.sh` en una copia local limpia. El programa crea un certificado de prueba para el modo TLS. Para firmar usamos P-384 por ahora. No es poscuántica: habrá que reemplazarla. En Wireshark (visor de paquetes), sin iniciar captura, entrá en Ver → Resolución de nombres y desmarcá las opciones de resolución de direcciones de red, transporte y MAC. Después abrí el archivo `trabajo/mesa.pcap` mediante Archivo → Abrir. Si no tenés el visor, usá `trabajo/mesa.txt`. No abras aún `extremos.txt`.
 
 Solo en Wireshark, desplegá IP y TCP en cada fila. Leé las direcciones, los puertos y la longitud de datos TCP (`tcp.len`), no el largo total. En estos paquetes fabricados el payload empieza después de 40 bytes de cabeceras, en el offset (desplazamiento) hexadecimal 0028. Podés seleccionar los datos para ubicarlos en el panel de bytes. No dependas de que el visor rotule el protocolo de aplicación.
 

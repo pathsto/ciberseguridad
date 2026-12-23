@@ -1,0 +1,144 @@
+{
+  "id": "datos/04",
+  "titulo": "Unir tablas sin perder ni repetir filas",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Seguir un bucle dentro de otro y decir cuántas veces se cumple una condición, como en la clase 12 de Resolución de problemas y programación.",
+    "Decidir si una relación entre dos conjuntos es función y nombrar el elemento que lo impide, como en la clase 6 de Lógica y matemática discreta.",
+    "Escribir comandos en una terminal y moverte entre carpetas. Lo que hace falta de tablas, claves, `SELECT` y `NULL` se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué una unión puede perder filas sin avisar, y qué consulta muestra las que faltan.",
+    "Por qué una fila sale repetida, y qué dice y qué no dice una cuenta que cierra."
+  ],
+  "construir": {
+    "que": "Cinco consultas que contestan quién tiene cada equipo, qué préstamos no tienen socio y qué socios no tienen préstamos, con la cantidad de filas de cada una predicha en papel y una cuenta de control. Además, el dictamen de un informe de accesos hecho con una unión.",
+    "comprobar": "Corré `check.sh`: prueba tus consultas con tus tablas y con otras que cambian en cada corrida. Después sumá los préstamos que encontraron socio y los que no: tienen que dar todos los préstamos. Si comparás solo el total del INNER JOIN con la cantidad de préstamos, un préstamo repetido puede tapar a uno que falta."
+  },
+  "objetivos": [
+    "Predecir cuántas filas dan un INNER JOIN y un LEFT JOIN empezando por cada tabla, y explicar la diferencia.",
+    "Escribir la consulta que muestra las filas de una tabla que no encontraron pareja en la otra.",
+    "Identificar qué filas se repiten porque la columna usada para unir no es única.",
+    "Comprobar una unión con una cuenta de control y señalar qué deja sin probar."
+  ],
+  "minutos": 245,
+  "bibliografia": [
+    {
+      "ref": "swc-join",
+      "grupo": "base",
+      "para_que": "En inglés. De todas las combinaciones a las que cumplen la condición: es la que se sigue en la parte 1 de la práctica. No enseña LEFT JOIN."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés. §§2.1 a 2.3, donde dice qué filas agrega un LEFT JOIN y por qué no es lo mismo poner una condición en `ON` que en `WHERE`; §2.6 para `DISTINCT`."
+    },
+    {
+      "ref": "pg-join",
+      "grupo": "base",
+      "para_que": "En inglés. El mismo problema en otro motor: una ciudad que desaparece del INNER JOIN y vuelve con un LEFT JOIN."
+    },
+    {
+      "ref": "sqlite-consola",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones con las que la práctica corre cada consulta: `-readonly`, `-box` y `-nullvalue`."
+    },
+    {
+      "ref": "join-wiki",
+      "grupo": "profundizar",
+      "para_que": "En castellano. Los otros tipos de unión, con dos tablas chicas y el resultado de cada una. Los dibujos con círculos no muestran las filas repetidas: para eso, volvé a las flechas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Cuarenta préstamos, dos planillas (8 min)",
+      "texto": "Caso ficticio. Una agrupación de aficionados a la astronomía les presta telescopios a sus socios. Tiene dos listas: una con 40 préstamos, donde cada uno dice el número del socio, y otra con los socios y sus nombres. Dos personas las juntan por separado, para ver al lado de cada préstamo el nombre de quien se lo llevó. A una le queda una planilla de 37 filas. A la otra, una de 43. Nadie borró ni agregó préstamos. ¿Cómo puede dar 37? ¿Cómo puede dar 43? Escribí al menos una causa posible para cada una y qué mirarías en las listas para confirmarla. Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos tablas y una condición (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Cuántas flechas hay (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Que no se pierda nadie (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Por qué tabla empezar (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Que no se repita nadie (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice una cuenta (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-unir-tablas",
+      "verifica": "labs/04-unir-tablas/check.sh",
+      "titulo": "Predecir, unir y controlar (135 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué tabla sale entera en esa consulta y qué pareja representa cada fila. Después fijate si la conclusión habla de eso o de otra cosa.",
+      "titulo": "Las notas de la agrupación (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
