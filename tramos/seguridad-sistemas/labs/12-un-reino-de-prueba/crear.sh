@@ -58,7 +58,12 @@ FIN
 export KRB5_CONFIG=$t/krb5.conf KRB5_KDC_PROFILE=$t/kdc.conf LC_ALL=C.UTF-8
 
 azar() { od -An -N"$1" -tx1 /dev/urandom | tr -d ' \n'; }
-administrar() { kadmin.local -q "$1" >> trabajo/kdc/armado.txt 2>&1; }
+administrar() {
+    kadmin.local -q "$1" >> trabajo/kdc/armado.txt 2>&1 && return
+    echo 'No se pudo armar el reino:' >&2
+    tail -n 3 trabajo/kdc/armado.txt >&2
+    exit 1
+}
 
 # La base del reino, cifrada con una clave maestra al azar que queda en trabajo/kdc/clave-maestra.
 maestra=$(azar 24)

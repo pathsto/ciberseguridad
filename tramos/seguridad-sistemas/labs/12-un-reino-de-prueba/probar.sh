@@ -8,6 +8,7 @@ copia=$(mktemp -d)
 trap 'bash "$copia/kdc.sh" apagar > /dev/null 2>&1 || true; rm -rf "$copia"' EXIT
 cp ./*.sh ./*.py ./*.txt "$copia"
 cd "$copia"
+export USER=${USER:-practica} # en el contenedor del CI el usuario no tiene nombre, y kadmin.local pide uno
 
 python3 -B - <<'PY'
 import contextlib, io, pathlib, re, revisar
