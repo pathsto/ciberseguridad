@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente puede hacer 6 de las 10 tareas de un puesto. ¿Qué se sabe sobre las horas que va a necesitar ese puesto?",
+      "opciones": [
+        "Que con menos de la mitad de las horas va a alcanzar",
+        "Que va a necesitar las mismas horas que hasta ahora",
+        "Que falta información para decir cuántas va a necesitar"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta información. Las 6 tareas pueden llevar una hora por semana o treinta, y revisar lo que hizo el agente también lleva tiempo. El error más común es la primera opción: pasa de contar tareas a contar horas como si todas duraran lo mismo. La segunda tampoco se sigue: alguna hora puede quedar libre."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una tarea lleva 300 minutos por semana: el agente la hace y revisarla lleva 80. Otra lleva 200: el agente ayuda, una persona sigue haciendo 120 y revisar lleva 30. ¿Cuánto queda libre en total?",
+      "opciones": [
+        "270 minutos",
+        "380 minutos",
+        "420 minutos"
+      ],
+      "correcta": 0,
+      "explicacion": "270: 300 − 80 = 220 en la primera, y 200 − 120 − 30 = 50 en la segunda. 380 es lo que se libera, sin restar la revisión: es el error más común. 420 trata la segunda tarea como si el agente la hiciera entera y resta solo la primera revisión."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un archivo probó un agente que borra fotos repetidas. Lo que borra no se puede recuperar. Si el agente las borra solo, quedan libres 200 minutos. Si propone cuáles borrar y una persona decide, quedan libres 90. Con las tres preguntas de la lectura, ¿cuál es el tope?",
+      "opciones": [
+        "La hace",
+        "Ayuda",
+        "No entra"
+      ],
+      "correcta": 1,
+      "explicacion": "Ayuda. Se probó, así que pasa la primera pregunta. En la segunda, el error no se deshace: alguien tiene que decidir antes de que se borre. Y ayudando todavía quedan 90 minutos. «La hace» se deja llevar por los 200 y salta la segunda pregunta. «No entra» sería una elección posible por debajo del tope, pero no es el tope."
+    }
+  ]
+}
