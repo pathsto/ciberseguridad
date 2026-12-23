@@ -73,7 +73,18 @@ cat variantes.txt
 echo '----- sesiones.txt'
 cat sesiones.txt
 echo '----- fin'
+# Las salidas guardadas son las de verdad, salvo la hora.
+sin_hora() { sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:]{8}[+-][0-9:]+/HORA/' "$1"; }
+diff <(sin_hora guardado/sesiones.txt) <(sin_hora sesiones.txt) || fallar 'guardado/sesiones.txt no es lo que da la práctica'
+diff guardado/variantes.txt variantes.txt || fallar 'guardado/variantes.txt no es lo que dan las variantes'
 [[ $(grep -c 'ERROR:' sesiones.txt) == 20 ]] || fallar 'tenían que fallar los veinte intentos'
+
+# Las notas del error plantado que se prueban con una orden.
+nota() { bash base.sh consulta postgres bonsais "BEGIN; SET SESSION AUTHORIZATION app; $1; RESET SESSION AUTHORIZATION; $2; ROLLBACK"; }
+ultima='SELECT operacion, arbol, riego_antes, riego_despues, telefono_cambio FROM cambios ORDER BY id DESC LIMIT 1'
+[[ $(nota 'UPDATE arboles SET riego = 2 WHERE id = 1' "$ultima") == 'UPDATE|1|2|2|f' ]] || fallar 'nota 8: el mismo riego tenía que quedar anotado'
+[[ $(bash base.sh consulta duena bonsais 'SELECT string_agg(id::text, $$ $$ ORDER BY id) FROM cambios') == '1 2 4 5 6' ]] || fallar 'nota 4: tenía que faltar solo el 3'
+[[ $(bash base.sh consulta duena bonsais 'BEGIN; DELETE FROM arboles; SELECT count(*) FROM cambios; ROLLBACK') == 9 ]] || fallar 'nota 6: DELETE tenía que anotar los cuatro árboles'
 
 bash check.sh | tee salida.txt
 if grep -q '^MAL' salida.txt; then fallar 'rechazó el registro de la clase'; fi
@@ -103,6 +114,19 @@ duena 'ALTER TABLE arboles DISABLE TRIGGER anotar_cambio'
 debe_ver 'MAL   anota un alta'
 duena 'ALTER TABLE arboles ENABLE TRIGGER anotar_cambio'
 bash check.sh > /dev/null || fallar 'no volvió a aprobar'
+
+# Parte 1 de la práctica: el ejemplo 41.4, tal como está, falla si a la tabla le agregan una columna.
+if bash base.sh consulta postgres postgres "BEGIN;
+    CREATE TABLE emp (empname text NOT NULL, salary integer);
+    CREATE TABLE emp_audit (operation char(1) NOT NULL, stamp timestamp NOT NULL, userid text NOT NULL, empname text NOT NULL, salary integer);
+    CREATE FUNCTION process_emp_audit() RETURNS trigger AS \$\$ BEGIN
+        INSERT INTO emp_audit SELECT 'U', now(), current_user, NEW.*; RETURN NULL; END; \$\$ LANGUAGE plpgsql;
+    INSERT INTO emp VALUES ('Prueba', 5000);
+    CREATE TRIGGER emp_audit AFTER UPDATE ON emp FOR EACH ROW EXECUTE FUNCTION process_emp_audit();
+    UPDATE emp SET salary = 6000;
+    ALTER TABLE emp ADD COLUMN documento text;
+    UPDATE emp SET salary = 7000" > salida.txt 2>&1; then fallar 'el ejemplo 41.4 aceptó una columna más'; fi
+tiene salida.txt 'INSERT has more expressions than target columns'
 
 # Varias rondas al azar, resueltas por otro camino: con consultas.
 respuesta() { sed -i "s/^$1=.*/$1=$2/" trabajo/ronda/respuestas.txt; }
@@ -135,8 +159,4 @@ if [[ ! -d guardado/ronda ]]; then echo 'SIN GUARDADO'; exit 0; fi
 cat > guardado/ronda/respuestas.txt < solucion-guardada.txt
 python3 revisar.py guardado/ronda || fallar 'la ronda guardada no da lo que dice la solución'
 
-# Las salidas guardadas son las de verdad, salvo la hora.
-sin_hora() { sed -E 's/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9:]{8}[+-][0-9:]+/HORA/' "$1"; }
-diff <(sin_hora guardado/sesiones.txt) <(sin_hora sesiones.txt) || fallar 'guardado/sesiones.txt no es lo que da la práctica'
-diff guardado/variantes.txt variantes.txt || fallar 'guardado/variantes.txt no es lo que dan las variantes'
 echo 'Pruebas completas.'

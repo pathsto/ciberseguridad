@@ -21,10 +21,10 @@ revisar_cambio() {
     if salida=$(cambio "$2") && [[ "$salida" == "$3" ]]; then bien "$1"; else mal "$1: se esperaba «$3» y dio «$salida»"; fi
 }
 alta="INSERT INTO arboles VALUES (900, 'Prueba', 3, '555-0900')"
-revisar_cambio 'anota un alta' "$alta" 'app|INSERT|900||3|t'
+revisar_cambio 'anota un alta' "$alta" 'app|INSERT|900|NULL|3|t'
 revisar_cambio 'anota el valor anterior y el nuevo' "$alta; UPDATE arboles SET riego = 8 WHERE id = 900" 'app|UPDATE|900|3|8|f'
 revisar_cambio 'anota que cambió el teléfono' "$alta; UPDATE arboles SET telefono = '555-0901' WHERE id = 900" 'app|UPDATE|900|3|3|t'
-revisar_cambio 'anota una baja' "$alta; DELETE FROM arboles WHERE id = 900" 'app|DELETE|900|3||t'
+revisar_cambio 'anota una baja' "$alta; DELETE FROM arboles WHERE id = 900" 'app|DELETE|900|3|NULL|t'
 
 if salida=$(sql postgres bonsais "BEGIN; $alta; UPDATE arboles SET telefono = '555-0901' WHERE id = 900;
     SELECT count(*) FROM cambios c WHERE c::text LIKE '%555-%'; ROLLBACK" 2>&1) && [[ "$salida" == 0 ]]
