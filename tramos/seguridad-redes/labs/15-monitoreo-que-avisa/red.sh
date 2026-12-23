@@ -51,6 +51,16 @@ armar() {
     en servidores python3 -I servidor.py "$PWD/trabajo/servidor.txt" "$dueno" "$grupo" > /dev/null 2>&1 &
     sleep 1
     en servidores ss -ltn | grep -q '10.15.2.10:80 ' || { echo 'El servidor no arrancó.' >&2; false; }
+    # Las interfaces tardan unos segundos en pasar tráfico.
+    local zona intento
+    for zona in taller agente; do
+        for intento in {1..15}; do
+            if [[ $(pedir "$zona" 80 /lista) == 200 ]]; then break; fi
+            [[ $intento != 15 ]] || { echo "$zona no llega al servidor." >&2; false; }
+            sleep 1
+        done
+    done
+    : > trabajo/servidor.txt
     trap - ERR
     echo 'Armada: taller 10.15.1.10, agente 10.15.3.10, servidor 10.15.2.10.'
 }
