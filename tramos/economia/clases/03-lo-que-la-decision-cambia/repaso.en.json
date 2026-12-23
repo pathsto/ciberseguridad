@@ -1,0 +1,24 @@
+{
+  "original": "985a5a278e0e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "“If an expense has already been paid, it can’t be avoided. This expense hasn’t been paid yet. Therefore, it can be avoided”. What’s wrong with this argument, if anything?",
+      "opciones": [
+        "It’s well built: what hasn’t been paid can be avoided",
+        "It doesn’t follow: nothing says what happens with what hasn’t been paid",
+        "The first sentence is false: what’s been paid is sometimes avoided"
+      ],
+      "explicacion": "The conclusion doesn’t follow. The first sentence is only about what has already been paid. An expense still to be paid can be just as unavoidable, for example the last instalment of a contract that can’t be ended. The first option reads the rule backwards. The third confuses avoiding with recovering: even if you get the money back, the payment already happened."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A repair costs 120. Out of every 4 times, 3 go well. The other one fails and 200 more has to be paid. How much is spent on average, if it’s repeated many times?",
+      "respuesta_modelo": "170. Four repairs cost 4 times 120, 480, plus 200 once: 680. Divided by 4 that’s 170.",
+      "explicacion": "It’s 170: the 120 is always paid and the 200, one time in four, that is, 50 on average. If you got 320, you added the 200 as if it always failed. If you got 220, you counted it half the time."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An alert can be set up in two ways. With the first there are 6 unnecessary alerts and 1 case is missed. With the second there are 2 unnecessary alerts and 3 cases are missed. Each unnecessary alert costs 10. How much does a missed case have to cost for the first to be better? How do you check it?",
+      "respuesta_modelo": "More than 20. The first costs 60 plus one case; the second, 20 plus three cases. The first saves two cases and spends 40 more, so they tie at 20 per case. With 20 both come to 80. With 21 they come to 81 and 83.",
+      "explicacion": "They tie at 20. The method is to write both calculations with the missing number and find when they come out the same. Then you try a number just above it. If you got 40, you found the difference between the alerts and still had to share it between the two cases."
+    }
+  }
+}

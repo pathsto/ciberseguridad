@@ -1,0 +1,74 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un teatro vende entradas en una página. Al comprar, cada persona baja la entrada a su teléfono. En la puerta, un lector revisa la entrada sin usar internet, con una lista que se carga a las 18. La función es a las 21 y ya no quedan entradas. A las 20 se cae la página. ¿Qué le pasa a «dejar entrar al público» esa noche?",
+      "opciones": [
+        "Se detiene: las entradas salieron de esa página",
+        "Sigue en parte: entra solo quien llegó antes de que se cayera la página",
+        "Sigue igual: las entradas y la lista ya estaban cargadas"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue igual. La página hizo falta antes: a las 20 no quedaba nada por vender, las entradas estaban en los teléfonos y la lista, en el lector. La primera opción sigue la flecha sin mirar la hora. La segunda le pone un corte a la puerta que no depende de la página. Si la caída fuera a las 17, la lista de las 18 podría no cargarse, y la respuesta cambiaría."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una revista, Pablo pidió que le devuelvan lo que paga por un programa que transcribe entrevistas. Nadie más sabía que existía. Las entrevistas pueden traer datos que las fuentes pidieron no publicar. ¿Qué hacés primero?",
+      "opciones": [
+        "Pedirle que lo dé de baja hoy y avisar a todo el equipo que no se usan programas sin permiso",
+        "Agregar una fila y preguntarle a Pablo qué sube, qué guarda el programa y quién puede entrar",
+        "Pasar el pago a la cuenta de la revista, para que quede dentro de las facturas de siempre"
+      ],
+      "correcta": 1,
+      "explicacion": "La fila y las preguntas. Todavía no se sabe qué se subió ni si alguna entrevista en curso depende de eso, y Pablo es quien puede contarlo. Darlo de baja hoy puede ser la decisión de mañana, pero sin saber qué quedó guardado no resuelve el problema, y retar a todos hace que la próxima herramienta no aparezca. Pasar el pago ordena la factura y deja los datos igual que antes."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un camping cruza dos listas completas. En las facturas hay un programa de reservas cuyo contacto es `nico@`. Entre las cuentas de correo del camping no hay ninguna `nico@`, y los mensajes a direcciones que no están en la lista se rechazan. ¿Qué se puede afirmar?",
+      "opciones": [
+        "Que un aviso del proveedor a esa dirección no le llega a nadie",
+        "Que el programa de reservas va a dejar de funcionar",
+        "Que Nico ya no puede entrar al programa de reservas"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo primero: sale de juntar las dos listas. Nada dice que el programa vaya a fallar; el problema es que, si hay un aviso, nadie se entera. Y las listas no muestran quién puede entrar al programa: que Nico no tenga correo no quiere decir que no tenga una cuenta ahí. Es otra pregunta para averiguar."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un museo chico tiene un agente que contesta preguntas y puede cambiar los horarios que muestra la página. Lo contrató Elsa, de Administración. Lo mantiene un proveedor. Qué se publica lo decide Fabio, de Comunicación. El sábado la página mostró un horario equivocado que cambió el agente. ¿Quién tenía que figurar como responsable de esa fila?",
+      "opciones": [
+        "Elsa, que firmó el contrato",
+        "Fabio, que decide qué se publica",
+        "El proveedor, que lo mantiene",
+        "Nadie: el cambio lo hizo el agente"
+      ],
+      "correcta": 1,
+      "explicacion": "Fabio. La fila tiene a quien decide sobre lo que hace el agente, y lo que hizo fue publicar un horario. Responder no quiere decir que él haya tenido la culpa: es a quien se le pregunta y quien puede decidir que el agente deje de cambiar horarios. Elsa decide sobre el contrato, y para eso es la persona indicada. La última opción deja sin respuesta justo lo que el inventario tiene que contestar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. «1. Un refugio de montaña recibe reservas por radio. 2. La radio funciona con una batería. 3. La batería se carga con un panel solar. 4. Inés es la única que sabe cambiar el panel. 5. Con la batería llena, la radio anda dos días sin panel.» Hoy se rompió el panel, la batería está llena e Inés vuelve en cuatro días. ¿Qué pasa con las reservas hoy, y qué pasa al tercer día? Mostrá las flechas.",
+      "respuesta_modelo": "Reservas → radio → batería → panel → Inés. Hoy siguen igual: la batería está llena (5). Al tercer día se detienen: la batería se terminó (5) y nadie más sabe cambiar el panel (4). Vuelven cuando Inés lo cambie.",
+      "explicacion": "Si contestaste que hoy se detienen, seguiste bien las flechas y no miraste el tiempo. Si llegaste hasta el panel y paraste, faltó una vuelta más de «¿y para eso?»: la última dependencia es una persona. El inventario tendría que decir quién decide que otra persona aprenda a hacerlo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Alguien arma esta fila: «Planilla de turnos. Se usa para dar turnos. Datos: ninguno. Depende de: nada. Responsable: recepción». La planilla está en internet, tiene nombre y teléfono de cada cliente, y la creó Julia, de recepción, con su cuenta personal. Quien decide cómo se dan los turnos es Mateo. Corregí las tres columnas que están mal.",
+      "respuesta_modelo": "Datos: nombre y teléfono de cada cliente. Depende de: internet, el servicio donde está la planilla y la cuenta personal de Julia. Responsable: Mateo, que decide cómo se dan los turnos; si las listas no dicen que ya lo tiene a cargo, propuesto.",
+      "explicacion": "«Nada» casi nunca es cierto en esa columna: si te salió, preguntá dónde está la cosa y quién puede entrar. «Recepción» es un área. Y Julia creó la planilla, pero eso no la convierte en quien decide: hay que pedirle que la pase a una cuenta de la organización."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un vivero, dos problemas el mismo día: la planilla de pedidos no abre, y otra planilla, la de clientes, quedó a la vista de cualquiera. Con lo que viste en la clase 1 de Introducción a la seguridad, ¿qué propiedad se perdió en cada caso? ¿Y a cuál de los dos problemas lo encontrarías preguntando «qué pasa si falta»?",
+      "respuesta_modelo": "La de pedidos perdió disponibilidad. La de clientes, confidencialidad: dejó de estar limitada a quienes tienen permiso, aunque no se sepa si alguien la leyó. «Qué pasa si falta» encuentra el primero. Para el segundo hace falta la columna de datos.",
+      "explicacion": "Seguir dependencias sirve para saber qué frena el trabajo. Una planilla que quedó a la vista no frena nada, y por eso se escapa. Es la razón por la que el inventario tiene una columna de qué datos toca cada cosa, además de una de qué pasa si falta."
+    }
+  ]
+}

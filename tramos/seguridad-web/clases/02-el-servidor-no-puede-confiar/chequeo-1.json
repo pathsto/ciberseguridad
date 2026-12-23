@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una página vende entradas. El precio que la persona ve viaja también en un campo oculto, y el servidor cobra ese número. Alguien pagó 1 peso por una entrada de 9000. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cifrar el campo oculto, para que nadie lo pueda leer ni cambiar",
+        "Rechazar los precios que no sean números o que sean menores que 1",
+        "Que el servidor busque el precio de esa entrada en sus propios datos"
+      ],
+      "correcta": 2,
+      "explicacion": "Que lo busque el servidor. Ya sabe cuánto sale cada entrada, así que no necesita que se lo digan. Cifrar el campo tapa el número, pero deja al servidor cobrando lo que llega: alguien puede mandar el valor cifrado de una entrada más barata. La segunda regla la cumple el pago de 1 peso. El error más común es buscar cómo proteger el dato, cuando la pregunta anterior es si hace falta pedirlo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un formulario, el campo `motivo` tiene `required`. En la base aparece una fila con el motivo vacío. El servidor no comprueba nada. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que llegó un envío sin motivo y se guardó; no se sabe con qué se mandó",
+        "Que alguien quiso perjudicar al sitio y usó un programa para lograrlo",
+        "Que el navegador de esa persona no funciona bien y hay que actualizarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que llegó y se guardó. `required` lo aplica el navegador, y el pedido no trae ningún rastro de esa página. Pudo mandarlo un programa, un agente, una versión vieja de la página o alguien que cambió el HTML. Las otras dos opciones eligen una de esas historias sin un dato que la distinga. Para arreglarlo no hace falta saber cuál fue: la regla va en el servidor."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un hotel recibe una reserva: entrada el 20 de mayo de 2027, salida el 18 de mayo de 2027, dos personas. Hoy es 1 de mayo. El servidor comprueba que las dos fechas existan y no sean pasadas, y que las personas sean entre 1 y 4. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza, porque una de las dos fechas no cumple su regla",
+        "Se guarda: cada dato cumple, y nadie comparó las dos fechas",
+        "Se guarda, y está bien: el orden de las fechas no afecta la reserva"
+      ],
+      "correcta": 1,
+      "explicacion": "Se guarda, y no debería. Las dos fechas tienen la forma correcta y ninguna es pasada. Lo que no tiene sentido es la combinación: salir antes de entrar. Una regla por campo no lo ve, hace falta una que compare dos. La primera opción supone que el servidor lo nota solo. Conviene preguntarse por cada par de datos si uno limita al otro."
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Las únicas rutas de un cine son `@app.get(\"/funciones\")` y `@app.get(\"/funciones/<int:numero>\")`. La segunda busca la función de cine y, si no está, llama a `abort(404, description=\"No hay esa función.\")`. En el registro hay un `\"GET /funciones/12 HTTP/1.1\" 404`. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falta escribir la ruta para esa dirección",
+        "Que la función 12 no estaba en los datos cuando llegó el pedido",
+        "Que alguien escribió mal la dirección"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la 12 no estaba en los datos en ese momento. La dirección tiene la forma de la segunda ruta y el método es `GET`, así que el programa la buscó y el 404 salió del `abort`. La ruta existe. Y la dirección puede estar bien escrita y ser de una función que ya se dio: el registro no dice cómo llegó esa persona. Si la línea dijera `/funcion/12`, el 404 sería de Flask."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una aplicación en Flask, de un taller literario, muestra cada cuento. La plantilla `cuento.html` dice `<h1>{{ cuento.titulo }}</h1>`. El correo de aviso se arma en Python: `\"<p>Nuevo cuento: \" + cuento[\"titulo\"] + \"</p>\"`, y se manda como HTML. Se carga el título `Amar <tres> veces`. ¿Dónde puede salir mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "En los dos: el título tiene un signo que HTML usa para otra cosa",
+        "En ninguno: `<tres>` no es una etiqueta que exista",
+        "En el correo: ahí el título entra sin escapar"
+      ],
+      "correcta": 2,
+      "explicacion": "En el correo. La plantilla escribe `Amar &lt;tres&gt; veces`, y se lee completo. En el correo, `<tres>` viaja tal cual. Que no exista una etiqueta con ese nombre no lo salva: un navegador la toma igual por una etiqueta, no muestra nada en su lugar y se lee «Amar veces». Y con otro título, el mismo renglón deja pasar una de verdad. El criterio no es la página ni el correo, sino por dónde entra el dato."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Bautista muestra su aplicación en una feria. La levanta con `--debug` y `--host 0.0.0.0`, para que el público la abra desde el teléfono. Dice que no hay riesgo, porque la aplicación solo muestra fotos de su huerta. ¿Qué le contestarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modo debug puede dejar que otros ejecuten código en su computadora, muestre lo que muestre la aplicación",
+        "Que está bien mientras el PIN del depurador no se vea en la pantalla",
+        "Que alcanza con que las fotos no tengan datos personales"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo del modo debug. Cuando algo falla, abre en el navegador un depurador que permite ejecutar código de Python, y con `0.0.0.0` lo puede alcanzar cualquiera de esa red. Qué muestre la aplicación no importa: el riesgo es la computadora. La documentación de Flask dice que el PIN no alcanza para confiar. Para mostrarla en su máquina, sin debug y en `127.0.0.1`. Abrirla a otras personas pide además un servidor preparado para eso: el de desarrollo no lo es."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una radio guarda los pedidos de temas en SQLite y los muestra en una página. Llega el tema `Rock 'n' <roll>`. El programa lo guarda con `INSERT INTO temas (nombre) VALUES (?)`, con el nombre aparte, y la página, una plantilla `.html` de Flask, lo muestra con `{{ tema.nombre }}`. Alguien propone reemplazar `<` por `&lt;` también antes de guardarlo, «para más seguridad». ¿Qué pasaría en la página?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: es la misma protección, dos veces",
+        "Se leería `Rock 'n' &lt;roll>`, con los caracteres `&lt;` a la vista",
+        "El `INSERT` fallaría, porque `&` y `;` rompen la consulta"
+      ],
+      "correcta": 1,
+      "explicacion": "Se leería `&lt;` en la pantalla. Lo guardado ya diría `&lt;`, y la plantilla escaparía el `&` una segunda vez. El dato quedaría cambiado en la base, y también en cualquier otro lugar que lo use. El `INSERT` no falla: con el `?`, los signos son parte del valor, como en la clase 12 de Datos y bases de datos. Cada protección va en su lugar: el parámetro, al hablar con la base; el escape, al armar el HTML. El dato se guarda como lo escribieron."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de música publica sus conciertos. Este es el programa completo, con los datos en `CONCIERTOS`, una lista de diccionarios con `id`, `titulo` y `sala`:\n\n```python\n@app.get(\"/conciertos/<numero>\")\ndef ver(numero):\n    concierto = CONCIERTOS[int(numero)]\n    return \"<h1>\" + concierto[\"titulo\"] + \"</h1>\"\n```\n\nHay tres conciertos, con `id` 5, 8 y 2, en ese orden. El título del 2 es `Noche de <i>jazz</i>`. Predecí qué contesta a `GET /conciertos/2`, `GET /conciertos/8`, `GET /conciertos/coro` y `GET /concierto/2`: código, y qué se ve si llega una página. Decí qué cambiarías y qué contestaría después cada uno. Decí qué mirarías para comprobar el cambio del título, y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "`/conciertos/2` da 200 y parece andar, pero por casualidad: `CONCIERTOS[2]` es la tercera posición, y ahí está el de `id` 2. Se ve «Noche de jazz», con «jazz» en cursiva y sin los signos. `/conciertos/8` da 500: no hay posición 8. `/conciertos/coro` también da 500, porque `int(\"coro\")` se frena. `/concierto/2` da 404, de Flask: ninguna ruta tiene esa forma. Cambiaría tres cosas. La ruta, con `<int:numero>`. La búsqueda, recorriendo la lista y comparando `id`, con `abort(404)` si no aparece. Y la página, con una plantilla y `{{ concierto.titulo }}`. Después: `/conciertos/2` da 200 y se leen los signos `<i>`; `/conciertos/8` da 200 con el concierto 8; `/conciertos/coro` da 404 de Flask, y `/concierto/2` sigue en 404. Para el título miraría el HTML que llegó: tiene que decir `&lt;i&gt;`. Me haría cambiar de idea que `/conciertos/0`, antes del cambio, no mostrara el concierto 5: querría decir que el número no se usa como posición.",
+      "explicacion": "Lo que más engaña es el primer pedido: contesta 200 y muestra el concierto correcto, pero porque su `id` coincide con su posición. Con el 8 no pasa, y con `/conciertos/0` se ve el 5, que nadie pidió. Por eso probar un solo caso no alcanza. Los dos 500 tienen causas distintas: en uno falta la posición y en el otro falla la conversión. Los dos dicen que se frenó el programa, cuando lo que hay que decir es que ese concierto no está. Si dijiste que `/conciertos/coro` ya daba 404, mirá la ruta: sin `int`, acepta cualquier texto y la función corre. Y si después de tu cambio esperás ver «jazz» en cursiva, revisalo: lo que se carga es un texto, y se tiene que ver como se escribió. Si quieren cursiva, la pone la plantilla."
+    }
+  ]
+}

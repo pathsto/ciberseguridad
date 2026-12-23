@@ -1,0 +1,28 @@
+{
+  "original": "be103b924bc2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The director of a museum can accept that a single event costs up to 100 hours of work. She is given three risks of 40, 45 and 35 hours. All three come from the same thing: one single person knows how to do three tasks, and may be away. The director signs all three, because each one is below 100. Is that right?",
+      "opciones": [
+        "Yes: none goes over what she can accept",
+        "No: if that person is away, the blow is 120 hours",
+        "No: a risk with that cause cannot be accepted"
+      ],
+      "explicacion": "No: a single absence brings all three, and 40 + 45 + 35 = 120. She accepts up to 100 for a single event, and that event is the person being away. The first option looks at each paper separately, which is exactly what hides the total. The third goes too far: if someone else learns one of the tasks and the total drops below 100, she can accept it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A workshop accepted living with an old program until December. The written reason is: “It is the only one that reads the clients’ files”. In August another program appears that reads them too. Nothing failed. What do you do with the acceptance?",
+      "opciones": [
+        "I leave it: it has a date and has not expired yet",
+        "I reopen it: the reason it was accepted changed",
+        "I cancel it and change the program that same day"
+      ],
+      "explicacion": "I reopen it. The written reason is no longer true, even though the old program works the same as ever. Reopening means deciding again with what is known now: it may be worth changing, or the new program may bring other problems. That is why cancelling it and changing on the same day skips the decision."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the cinema, which is changing internet provider. Which rows do you reopen and which one do you not? Why?",
+      "respuesta_modelo": "I reopen 1 and 2, because their cause is that the internet goes down and with another provider it is not known whether it will go down more or less. I do not reopen 3: the projector overheats just the same with any provider.",
+      "explicacion": "Row 3 cancels the screening, just like row 2, and that invites you to reopen it. But the news has to touch something in the row: the cause, the measure, what is left, the reason or the event that forces an earlier look. Reopening does not mean the new provider is worse."
+    }
+  }
+}

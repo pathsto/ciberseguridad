@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "La orquesta calculó 50 horas para su programa, que ahorra 5 por mes y se va a usar 12 meses. Sus tres trabajos anteriores llevaron un 30 % más de lo calculado. ¿Qué dice la cuenta corregida?",
+      "opciones": [
+        "Se recupera en 13 meses: no llega",
+        "Se recupera en 10 meses: llega",
+        "Se recupera en menos de 8 meses: llega bien"
+      ],
+      "correcta": 0,
+      "explicacion": "Las 50 horas pasan a 65 y, a 5 por mes, son 13 meses. Con 12 de uso quedan 5 horas en contra. 10 meses es la cuenta sin corregir. La tercera sube un 30 % el ahorro en lugar de la construcción, y eso la vuelve más optimista todavía."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club compara dos opciones que hacen lo mismo. Armar un programa propio: calculan 600, y sus trabajos anteriores salieron un 50 % más caros de lo calculado. Comprar uno hecho: 750, precio cerrado y firmado. ¿Qué números conviene comparar?",
+      "opciones": [
+        "600 contra 750",
+        "900 contra 750",
+        "900 contra 1125"
+      ],
+      "correcta": 1,
+      "explicacion": "900 contra 750. Lo propio es una estimación de un equipo que suele pasarse, así que se corrige. El precio firmado no puede subir. La primera opción compara un deseo con un compromiso. La tercera corrige las dos cosas por igual, y ahí una no lo necesita: corregir parejo quiere decir corregir todo lo que sea estimación."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Dos equipos de la misma empresa proponen un programa cada uno. Quien arma el informe le suma un 40 % al del otro equipo y deja el suyo como está: «El nuestro lo conocemos bien». ¿Qué le pedirías?",
+      "respuesta_modelo": "Que muestre cuánto calcularon y cuánto llevaron los trabajos anteriores de los dos equipos, y que corrija cada estimación con sus propios datos. Si el suyo siempre acertó, que lo muestre.",
+      "explicacion": "Conocer bien un trabajo no prueba que se lo estime bien. Tampoco hace falta usar el mismo porcentaje para los dos: hace falta la misma regla, que es mirar qué pasó antes. Si un equipo no tiene datos, eso también se escribe."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un recetario busca así: `WHERE persona_id = ? AND dulce = 1 OR vegana = 1`. La sesión es de Olga. ¿Qué recetas trae?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las de Olga que sean dulces o veganas",
+        "Las dulces de Olga y las veganas de cualquiera",
+        "Las de cualquiera que sean dulces o veganas"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dulces de Olga y las veganas de cualquiera. `AND` se resuelve antes que `OR`, así que la cuenta queda pegada solo a «dulce». El error más probable es el primero: se lee como se quiso escribir. Para que diga eso hacen falta paréntesis: `persona_id = ? AND (dulce = 1 OR vegana = 1)`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un club de ajedrez por correo, cada persona ve solo sus partidas. La página de inicio dice «partidas sin terminar: 41» y cuenta las de todo el club, sin nombres. Nadie decidió que ese total fuera público. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlo: un número sin nombres no dice nada de nadie",
+        "Sacar la página: muestra tanto como abrir las partidas",
+        "Decidir si ese total es público y, si no, contar solo lo propio"
+      ],
+      "correcta": 2,
+      "explicacion": "Decidirlo, y si no es público contar lo propio. El total cambia cuando otra persona empieza o termina una partida: algo cuenta. No es lo mismo que abrir la partida, así que el segundo exagera. El error más probable es el primero, que mira si hay nombres y no de dónde sale el número. Puede ser un dato que el club quiera mostrar, y entonces se escribe como regla."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una ruta hace `UPDATE fichas SET nota = ? WHERE numero = ? AND cuenta_id = ?` con la cuenta de la sesión, y siempre contesta «guardado». Mandás el número de una ficha ajena. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No cambia ninguna ficha, y la respuesta dice que sí",
+        "Cambia la ficha ajena, porque existe",
+        "La base da un error, porque no encontró esa ficha"
+      ],
+      "correcta": 0,
+      "explicacion": "No cambia nada y la respuesta miente. La consulta cuida el dato: ninguna fila cumple las dos condiciones. Pero cambiar cero filas no es un error para la base, así que el tercero, que es el más probable, no ocurre. Hay que mirar si había algo para cambiar y contestar según eso. Si no, quien se equivoque de número con una ficha propia tampoco se entera."
+    }
+  ]
+}

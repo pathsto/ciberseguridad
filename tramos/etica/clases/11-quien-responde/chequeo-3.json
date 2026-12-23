@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La nota de una biblioteca dice: «Se envió por error la lista de deudores a todos los socios». Los hechos: el agente la envió, y Martín le había dado ese día permiso para escribirles a todos. No se sabe quién le pidió el envío. ¿Qué reescritura se sostiene?",
+      "opciones": [
+        "«El agente envió la lista. Martín le había dado permiso para escribirles a todos. No sabemos quién pidió el envío»",
+        "«Martín envió la lista de deudores a todos los socios, usando el agente al que le había dado permiso ese mismo día»",
+        "«El sistema envió la lista a todos los socios por un error de configuración, que ya se está revisando»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera nombra lo que hizo cada parte y dice lo que falta saber. La segunda pone un nombre donde había un hueco: Martín dio un permiso, y nada muestra que haya pedido el envío. La tercera vuelve a esconder a quien dio el permiso detrás de «configuración». Una buena reescritura puede incluir un «no sabemos»."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente de una inmobiliaria mandó contratos a direcciones equivocadas. Ya hiciste el reparto. Ahora aparece un dato: la semana anterior, un empleado le había contado la falla a Pilar, la gerenta, y a nadie más. Pilar puede apagar el agente. Rubén aprobó los envíos desde una pantalla que no mostraba la dirección. ¿Qué corregís?",
+      "opciones": [
+        "Lo que sabían Pilar y Rubén, porque trabajan juntos",
+        "Solo quién repara: ahora le toca a Pilar, de su bolsillo",
+        "Lo que sabía Pilar; en la fila de Rubén no cambia nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que sabía Pilar. El dato le llegó a ella y a nadie más, y ella podía apagar el agente. Rubén sigue sin ver la dirección: que trabajen juntos no prueba que se lo haya contado. La segunda opción salta de prevenir a reparar. Que Pilar cargue con más no quita que sea la inmobiliaria la que tenga que arreglarlo con sus clientes."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio usa un agente que responde mensajes. Por una falla que el proveedor no le contó a nadie, el agente publicó el teléfono de un oyente. La radio no tenía cómo saberlo. Escribí en una frase qué diría cada una de las dos posturas y en qué pregunta coinciden.",
+      "respuesta_modelo": "La primera: responde sobre todo la radio, porque eligió usar el agente y es a quien el oyente le escribió. La segunda: no haberlo prevenido le toca al proveedor, que conocía la falla y no avisó. Pueden coincidir en que la radio repara ahora con el oyente y después le reclama al proveedor.",
+      "explicacion": "Coinciden en los hechos y pueden coincidir en quién repara hoy. Discuten cuánto pesa en contra de la radio algo que no podía saber. También vale otra coincidencia, si la apoyás con el caso: por ejemplo, que alguien le tiene que explicar al oyente qué pasó."
+    }
+  ]
+}

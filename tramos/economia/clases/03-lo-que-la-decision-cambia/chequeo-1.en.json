@@ -1,0 +1,28 @@
+{
+  "original": "74c0ccec8c81",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club paid 800 for a system that’s half installed. Nobody will give it back. Finishing it costs 300 more. Another one that does the same job costs 200 in total. Which calculation helps to decide?",
+      "opciones": [
+        "300 against 1,000: if it switches, it also loses the 800",
+        "1,100 against 200: what each complete system costs",
+        "300 against 200: what’s left to pay with each option"
+      ],
+      "explicacion": "300 against 200: it’s better to switch. The 800 has already gone out in both cases. The first calculation charges it only to switching, and that’s why it says “finish”. The second charges it only to finishing. Here it reaches the same decision, but by chance: if the other system cost 500, it would say “switch”, and it would be better to finish."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A library estimated 1,000 for a catalogue and has already paid 2,000. One last payment of 400 is left, at a fixed price. Another catalogue that’s just as good costs 650. Which is better and why?",
+      "opciones": [
+        "Finish, because 400 is less than 650",
+        "Switch, because it already cost twice the estimate",
+        "Finish, because otherwise the 2,000 is lost"
+      ],
+      "explicacion": "Finish, because from here on it costs 400 against 650. The third option chooses the same thing for a reason that doesn’t work: the 2,000 doesn’t come back with any option, and that reason would also finish a project with 5,000 still to pay. The second uses the past the wrong way round. Having gone over would be a reason to distrust an estimate, but here the price is fixed."
+    },
+    "c1-3": {
+      "enunciado": "Someone built a table and says: “I changed the 900 already spent to 600 and the decision was the same. So it’s built right”. What do they still have to look at? What other number would you try?",
+      "respuesta_modelo": "They still have to look at whether the difference between the options stayed the same. If it moved, the 900 is charged to only one option. I’d also try 0.",
+      "explicacion": "The decision can hold even if the table is wrong, when the mistake isn’t big enough to flip it. The difference gives it away: what doesn’t depend on the decision doesn’t move it even by 1. Trying 0 helps, because it wipes out the mistake completely."
+    }
+  }
+}

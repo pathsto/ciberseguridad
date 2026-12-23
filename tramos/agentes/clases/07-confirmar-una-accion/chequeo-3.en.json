@@ -1,0 +1,32 @@
+{
+  "original": "4ae65b4513f4",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A residents’ association uses an agent. The screen says: “The agent wants to update the diary. Shall we go on?”. What’s going to be run is `cambiar_turno {\"salon\": \"jueves 19 h\", \"accion\": \"cancelar\", \"avisar\": true}` (change booking; room: Thursday 7 pm; action: cancel; notify: true). What’s missing from the screen?",
+      "opciones": [
+        "A second button, to confirm twice",
+        "The name of the model that asked for it",
+        "That Thursday at 7 pm is cancelled and a notice goes out"
+      ],
+      "explicacion": "What’s going to be done: which booking, that it’s cancelled and that someone gets a notice. “Update the diary” is a summary, and it hides all three. The most likely mistake is the first: confirming twice something you can’t see is not seeing it twice. Knowing which model it was may be useful in a log, and doesn’t help to decide about this booking."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A log shows: “20:14:10, the 12 lines of the order were shown. 20:14:50, answer: yes. 20:15:02, run”. What can you state?",
+      "opciones": [
+        "That there was a yes for that order before it was run",
+        "That the person didn’t read the 12 lines",
+        "That the person agreed with the 12 lines"
+      ],
+      "explicacion": "That there was a yes for that order, and that it came first. In forty seconds they may or may not have read it: the log doesn’t watch the person. The most likely mistake is the third, which takes the answer as proof of what they thought. The second errs the other way and takes as proven something that’s only suspected. The log shows what was answered and when."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A community radio’s agent asks 30 questions a day: 24 are for reading the schedule or changing a draft that only whoever uses it sees and that can be reverted; 6 are for sending messages to listeners. They want it to bother them less without losing any stop that prevents harm. What should they do?",
+      "opciones": [
+        "Let each yes last all day",
+        "Remove the 24",
+        "Ask for a single yes in the morning for the day’s messages"
+      ],
+      "explicacion": "Remove the 24. Reading changes nothing, and the draft can be reverted and reaches nobody else. A no there wouldn’t prevent any harm. The other two bring the count down by touching precisely the six that matter: a yes that lasts all day, or one given before the message exists, is no longer for a specific message. The most likely mistake is the third, because it seems tidier."
+    }
+  }
+}
