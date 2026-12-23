@@ -1,0 +1,32 @@
+{
+  "original": "b4abe7482d53",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A warehouse log says: “19:42:10 puerta-2 opened with card 118”. Card 118 is Celia’s. Which of these sentences goes in “fact”?",
+      "opciones": [
+        "Celia opened door 2 of the warehouse",
+        "Door 2 was opened with card 118",
+        "Someone entered the warehouse with Celia’s card"
+      ],
+      "explicacion": "The second repeats what the line says. The first goes from the card to the person: it may have been lent. The third looks more careful and adds something too: that the door was opened doesn’t show that anyone went in. Both can go in “deduced”, with their reason: the card list says 118 is Celia’s."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a hardware shop, invoices were copied to a USB stick from `caja`. From `oficina`, where the same invoices are, that week’s log of copies didn’t arrive. How does `oficina` stand in the scope?",
+      "opciones": [
+        "Maybe: its log of copies for that week is missing",
+        "Out: no event shows it in the case",
+        "Certain: it has the same invoices as `caja`"
+      ],
+      "explicacion": "Maybe, and with the gap next to it. If they were also copied from there, today it wouldn’t show. “Out” turns the lack of data into an answer, which is the mistake of reading “it doesn’t appear” as “it didn’t happen”. “Certain” needs an event that shows it, and having the invoices isn’t that. The gap also says what to ask for: that log."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. On Monday, a report says “the last copy was at 18:20” and on that basis it is decided not to change a password. On Wednesday a line arrives with another copy, from 19:05 on Sunday. What do you do with the report?",
+      "opciones": [
+        "Change 18:20 to 19:05, so that nobody reads an old value",
+        "Leave 18:20 and note somewhere else that a line turned up",
+        "Put 19:05 and leave in writing that until Wednesday it was believed to be 18:20"
+      ],
+      "explicacion": "The third: the conclusion is corrected, and what was believed, why it changed and from when it is known stay in view. With the first, a month from now it looks as if on Monday someone saw 19:05 and did nothing. With the second, whoever reads the report still has the wrong value. Then the decision about the password has to be looked at again, because it was made with the old time."
+    }
+  }
+}

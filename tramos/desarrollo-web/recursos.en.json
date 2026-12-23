@@ -1,5 +1,5 @@
 {
-  "original": "d9ba480a6a10",
+  "original": "2ed0b56041cd",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -295,7 +295,7 @@
     },
     "jinja-plantillas": {
       "titulo": "Jinja: Template Designer Documentation",
-      "por_que": "Class 5. Read: “Variables”, “HTML Escaping” and “For”. It says what happens with a name that doesn’t exist, how a part is repeated and what |safe does."
+      "por_que": "Classes 5 and 6. Read: “Variables”, “HTML Escaping” and “For”. It says what happens with a name that doesn’t exist, how a part is repeated, what else shows when there are no elements, and what |safe does."
     },
     "mdn-405-es": {
       "titulo": "405 Method Not Allowed (in Spanish)",
@@ -332,6 +332,30 @@
     "flask-base": {
       "titulo": "Flask tutorial: Define and Access the Database",
       "por_que": "Class 6. Read: the whole page. It shows one connection per request and how to close it. Its schema drops the tables every time the database is created: fine for starting out, not for a database with data."
+    },
+    "flask-contexto": {
+      "titulo": "Flask: The Application Context",
+      "por_que": "Class 6. Read: the whole page. It says what g is, that it’s emptied when each request ends and how to close what was left there."
+    },
+    "flask-sqlite": {
+      "titulo": "Flask: Using SQLite 3 with Flask",
+      "por_que": "Class 6. Read: the whole page. It shows another way of tying the connection to the request and a function that shortens the queries."
+    },
+    "sqlite-claves": {
+      "titulo": "SQLite Foreign Key Support",
+      "por_que": "Class 6. Read: §2. Foreign keys come turned off and are turned on in each connection; it warns that this default might change."
+    },
+    "sqlite-select": {
+      "titulo": "SQLite: SELECT",
+      "por_que": "Class 6. Read: §4, “The ORDER BY clause”. Without ORDER BY, the order of the rows is undefined."
+    },
+    "sqlite-create": {
+      "titulo": "SQLite: CREATE TABLE",
+      "por_que": "Class 6. Read: §2, the part about IF NOT EXISTS. If there’s already a table with that name, the statement does nothing and gives no error."
+    },
+    "sqlite-isolation": {
+      "titulo": "Isolation In SQLite",
+      "por_que": "Class 6. Read: the whole page. A connection doesn’t see another’s changes until they’re committed."
     },
     "python-sqlite-es": {
       "titulo": "sqlite3 — DB-API 2.0 interface for SQLite databases (in Spanish)",
