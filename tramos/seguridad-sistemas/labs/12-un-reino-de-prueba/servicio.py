@@ -27,6 +27,7 @@ def main():
     import gssapi
     from pedir import motivo
 
+    gssapi.SecurityContext.__DEFER_STEP_ERRORS__ = False  # que un rechazo se vea enseguida
     try:
         propia = gssapi.Credentials(usage="accept", name=gssapi.Name(
             f"{servicio}/faro.example", gssapi.NameType.kerberos_principal))
