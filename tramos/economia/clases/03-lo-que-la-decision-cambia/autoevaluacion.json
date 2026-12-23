@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un canal de radio compró un servidor por 4000. Hoy se lo compran por 900. Puede usarlo para un proyecto o venderlo y alquilar uno equivalente por 700 todo el tiempo que hace falta. Al terminar, el propio no valdría nada. Todo lo demás es igual. ¿Cuánto le cuesta usar el propio en este proyecto?",
+      "opciones": [
+        "Nada, porque ya está pago",
+        "900, lo que deja de cobrar",
+        "4000, lo que pagó por él"
+      ],
+      "correcta": 1,
+      "explicacion": "900. Si lo usa, no lo vende. Por eso conviene alquilar: vende por 900, paga 700 y le quedan 200. Los 4000 están hundidos. «Ya está pago» habla de esos 4000 y se olvida de lo que el equipo vale hoy."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un proyecto lleva gastados 12 000 y calculan que faltan 4000. Cambiar cuesta 3500 más 800 de cancelación, precios cerrados. Las dos veces anteriores, lo que faltaba terminó costando un cuarto más de lo calculado. ¿Qué parte del pasado usás y cuál no? ¿Desde qué costo de lo que falta convendría cambiar?",
+      "respuesta_modelo": "No uso los 12 000: no cambian con ninguna opción. Sí uso que las dos veces se pasaron un cuarto, porque habla de lo que falta. Cambiar cuesta 4300, así que conviene cambiar si lo que falta pasa de 4300. Con 4000 convendría terminar; con un cuarto más, 5000, cambiar.",
+      "explicacion": "El pasado no se suma, pero enseña. El empate está en 4300, apenas 300 más que lo calculado. Dos veces son pocas para asegurar que va a pasar de nuevo. Alcanzan para no dar los 4000 por firmes y pedir un precio cerrado antes de decidir. Vale elegir cualquiera de las dos si tu respuesta dice qué costo esperás y lo compara con 4300."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un antivirus se vende en paquetes de 10 equipos, a 90 por año. Una oficina renueva todos los años para sus 31 equipos. Antes de renovar, retiran uno. ¿Cuánto menos paga?",
+      "opciones": [
+        "Unos 12",
+        "Nada",
+        "90"
+      ],
+      "correcta": 2,
+      "explicacion": "90: con 31 hacen falta 4 paquetes, 360, y con 30 alcanzan 3, 270. «Unos 12» es el promedio, 360 dividido 31. «Nada» sería lo correcto si pasara de 30 a 29. Sacar uno también se calcula con una resta entre totales."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un estudio contable decide si seguir con su programa de respaldo o pasar a otro. Anotó cuatro cosas: a) 1500 que pagó el año pasado por el actual; b) 40 por mes del actual hasta junio, que el contrato cobra igual; c) 25 horas de Noa para hacer el cambio; d) 100 de descuento en el actual si se queda. ¿Cuáles entran en la cuenta? ¿Qué más preguntarías sobre alguna?",
+      "respuesta_modelo": "Entran la c y la d. La c, solo si cambia; la d, solo si se queda. La a ya se pagó y la b se paga en los dos casos. Sobre la c preguntaría qué haría Noa en esas 25 horas: si no hay nada que dejar de hacer, no cuestan nada.",
+      "explicacion": "Dos quedan afuera por razones distintas: la a es pasada y la b es futura, pero ninguna cambia. El error más común es contar la b porque todavía no se pagó. Las horas de Noa entran aunque su sueldo sea el mismo, siempre que haya algo que dejaría de hacer."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un proyecto ya costó 3000. Terminarlo cuesta 1000 y funciona 4 de cada 5 veces. Si no funciona, hay que comprar igual el sistema que ya existe, por 1600. También se puede comprar ese sistema ahora y no terminar. ¿Qué opción cuesta menos en promedio? ¿Qué puede salir mal si la elegís?",
+      "respuesta_modelo": "Terminar: 1000 más un quinto de 1600, 320. Da 1320 en promedio, contra 1600. Los 3000 no entran. Puede salir mal: 1 de cada 5 veces se pagan 2600.",
+      "explicacion": "Son 1320 contra 1600. Los 1000 se pagan siempre y los 1600, solo si falla. Si sumaste los 3000 a terminar, te dio 4320 y elegiste al revés. El promedio no decide solo: quien no pueda pagar 2600 puede preferir los 1600 seguros, y conviene que lo escriba así."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Terminar un proyecto cuesta 2000 y cambiarlo, 2600. Ya se gastaron 6000. En el informe alguien suma esos 6000 a las dos opciones. ¿Qué le pasa a la decisión?",
+      "opciones": [
+        "Nada: sigue conviniendo terminar, por 600",
+        "Se da vuelta: ahora conviene cambiar",
+        "No se puede saber hasta sacar los 6000"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada: 8000 contra 8600, la misma diferencia de 600. Lo hundido hace daño cuando se le carga a una sola opción. Conviene sacarlo igual, porque agranda los totales y hace que 600 parezca poco. La tercera opción repite la regla sin mirar qué hace el número."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una reunión alguien dice: «Si cambiamos, tiramos los 5000 que ya pusimos». Terminar cuesta 3000 y cambiar, 2200 con todo incluido. Contestale en dos o tres frases, con números y sin decirle que se equivoca.",
+      "respuesta_modelo": "«Los 5000 ya salieron, y tampoco vuelven si terminamos. Lo que elegimos hoy es si ponemos 3000 más o 2200. Cambiando gastamos 800 menos y tenemos lo mismo».",
+      "explicacion": "Una buena respuesta dice tres cosas: que los 5000 se pierden en los dos casos, cuáles son los dos números que quedan y cuánto los separa. Si la tuya solo nombra la falacia, sumale los números: con ellos la otra persona puede revisar la cuenta."
+    }
+  ]
+}

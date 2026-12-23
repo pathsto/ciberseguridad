@@ -1,0 +1,55 @@
+{
+  "original": "970b6bd04401",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a mountain hut, the requirement says: “A volunteer cannot cancel another person’s booking, and it shows because they get a 403”. They test it on a copy nobody else is using, and the 403 arrives. But the booking, which was active just before the request, is listed as cancelled afterwards. Which conclusion is right?",
+      "opciones": [
+        "The application holds back the action: it answered what the requirement asked for",
+        "The action was carried out anyway, and the requirement’s result should have looked at the booking too",
+        "The database has an error, because a 403 means nothing was changed"
+      ],
+      "explicacion": "The booking was cancelled. The response code is what the application says; the row is what it did. It may have changed the data before checking the permission. The most likely mistake is the third: a 403 says the request was rejected, and doesn’t guarantee that nothing changed. For an action that changes something, the result names both things: the answer and the data that stays the same."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a print shop, `/turnos/nuevo` shows the booking form with `GET` and saves the booking with `POST`. The only requirement for that route says: “Someone who has not signed in cannot see the form, and it shows because they get a 302 to the sign-in screen”. A script says the route is covered. What is left unchecked?",
+      "opciones": [
+        "Nothing: without seeing the form, there’s no way to save a booking",
+        "Whether the 302 really leads to the sign-in screen",
+        "Whether someone who has not signed in can save a booking by sending the `POST`"
+      ],
+      "explicacion": "The `POST`. A program can send it without having seen the page. The script counts that the route has a requirement, not that there is one for each thing it does. The most likely mistake is the first, mistaking the screen for the door. The second is already within the result the requirement asks to look at."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A small publisher has a page that lists every contract. Whoever made it wrote: “No requirement needed: only the office knows that address”. The code checks nothing. What do you answer?",
+      "opciones": [
+        "That it’s enough, as long as the address isn’t in the README or the menu",
+        "That a rule is missing: the page answers anyone who requests it",
+        "That it’s enough if everyone in the office is trusted"
+      ],
+      "explicacion": "A rule is missing. The address may stay in a browser’s history, in an email or in a log, and the application doesn’t tell apart who requests it. The most likely mistake is the first: not noting a route doesn’t close it, and it means nobody reviews it. The third changes the subject: the office may be trusted and the request may come from somewhere else."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A puppet festival sells tickets on its site. Three threats are not held back: **M**, any account can sign in as another person knowing only their email address; **N**, ushers can see which seat each person bought, and they don’t need it; **O**, the show’s programme can be downloaded without having signed in, and it’s the same one handed out at the door. Which order holds up best?",
+      "opciones": [
+        "M, N, O",
+        "N, M, O",
+        "O, M, N"
+      ],
+      "explicacion": "M, N, O. With M, the other rules are looking at the wrong person: it opens everything each account can do, and it takes only an email address. N shows more data than needed to someone on the inside. O exposes nothing: that paper is handed out. The most likely mistake is to put N first, because we already know who can see it; but M also lets seats be seen, and tickets be used as well. O draws attention because it’s the only one without signing in, and that matters only if the data isn’t public."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A book-swapping market has three roles: someone who has not signed in, someone who offers books and someone who moderates. These are all its routes. **1.** `GET /libros`: the list of books, for anyone. **2.** `POST /libros/<n>/editar`, to edit: it checks that the book belongs to whoever asks and saves **all** the fields that arrive. One of the fields is `destacado` (featured), which under the market’s rules is set only by moderators. **3.** `POST /libros/<n>/ocultar`, to hide: it checks that whoever asks is a moderator and notes nothing down. Write one requirement for 2 and another for 3, each for a different threat that the code does **not** hold back. Say which goes first and why. Then write the full note if you decided to accept the risk of the other one.",
+      "respuesta_modelo": "2: “Someone who offers books cannot mark their own as featured, and it shows because they send that field when editing and the book is still not featured”. 3: “A moderator cannot deny having hidden a book, and it shows because the log has their name, the book and the time”. First 2: anyone who offers books can do it, with one request, and it takes space away from the others. Note for 3: a moderator could hide a book without anyone knowing who it was; it affects whoever offered it; it isn’t being solved now because only one person moderates, so it’s known; it’s reviewed when there are two. Another order is valid with a reason, and so is another motive for accepting if it says what would change it.",
+      "explicacion": "In 2 the data is their own, so “cannot edit someone else’s book” is already held back: what’s missing is a rule by field. It’s the most likely mistake. In 3 the permission is fine; what’s missing is being able to show who it was. A requirement such as “someone who offers books cannot hide” is also already held back. Review your two results with the usual question: if the rule were missing, would you see something else? And in the note, look for the four pieces of information: what could happen, to whom, why not now and what would change it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a film club, someone without an account sends a request with the treasurer’s name written in a field, and the program believes it: it saves the action as if the treasurer had done it. Which STRIDE question describes **how they managed it**?",
+      "opciones": [
+        "Denial of service: the treasurer was left unable to use the site",
+        "Information disclosure: the request revealed some of the treasurer’s data",
+        "Spoofing: the program took them for someone else"
+      ],
+      "explicacion": "Spoofing: they passed themselves off as the treasurer, and the program didn’t check it. It’s from class 11 of Introduction to security. It showed them no data and left nobody without service. Something being saved afterwards is another row, with its own requirement. The missing rule: who is asking is taken from the session, not from what the sender of the request writes."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "original": "afc84e7126c9",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a cowbell factory, a script stores and compares the rules in `/etc/pam.d/sshd`. So that a change of place doesn’t get in the way, it **sorts the lines alphabetically** before comparing. Someone moves a `sufficient` rule from the end to the start of the file. What does the report say, and is it right?",
+      "opciones": [
+        "It says “the same”, and it’s right: the rules are the same as before, line by line",
+        "It says “the same”, and it’s a mistake: in PAM the order changes who gets in",
+        "It says “different”, because the file is no longer the same"
+      ],
+      "explicacion": "It says “the same”, and it’s a mistake. PAM reads the rules in order, and a `sufficient` one that is met can accept the login without reaching the ones below. At the very top, it skips the ones that used to be checked. The most likely mistake is the first: the lines are the same ones, the decision isn’t. Before evening out two texts, ask yourself whether what you wipe in doing so changes what the program does. A comment, no; the order in PAM, yes."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a lavender distillery, the baseline says: “`openssh-server`, version 1:10.0p1-7+deb13u3”. Debian published a security fix, it was installed, and the report shows `DISTINTO` (different). What had been decided was to keep security fixes up to date. What gets corrected?",
+      "opciones": [
+        "The row: it has to ask for the latest version Debian offers",
+        "The machine: it has to go back to the version in the baseline",
+        "Nothing: it’s noted that this row will always come out different"
+      ],
+      "explicacion": "The row. What was decided was to be up to date, and that day’s number was copied from the machine. The most likely mistake is the second: treating the baseline as if it outranked the decision, and removing a security fix so that the report comes out the same. With the third, the day the version really is old nobody will notice, because that row isn’t read any more."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a broom factory, the decision says: “Irene can run with sudo only `/home/irene/limpiar.sh`, which deletes temporary files.” The folder and the file belong to Irene. The rule is the same as on the first day, and the review script compares only the rule. What doesn’t that “the same” say?",
+      "opciones": [
+        "Whether the rule allows more than one command",
+        "Whether Irene knows the password sudo asks for before running the program",
+        "What `limpiar.sh` does today: Irene can change what runs as root"
+      ],
+      "explicacion": "What the file does today. The rule names a path, and Irene can rewrite what’s at that path: anything can then run as root without a single letter of the rule changing. It’s fixed by putting the program in a folder only root writes to, and watched with another row, the one for its permissions. The comparison does answer the first: if the rule is the same, it allows that command and no other. Nobody looks at the second here, but it doesn’t change what the rule gives."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An airship workshop updated `libssl3t64`, the library its web service uses for encryption. The report says: package up to date, service `active`, unit file the same. The service started four months ago and nobody restarted it. What can be said?",
+      "opciones": [
+        "That the fix is installed; whether the process uses it is still to be seen",
+        "That the service already uses the fix, because the package is up to date",
+        "That the update failed, because the service wasn’t restarted"
+      ],
+      "explicacion": "It’s installed, and the process still has to be looked at. A program that’s already running goes on with the library it loaded when it started. The most likely mistake is the second: “up to date” is about the disk. The third goes too far as well: the update may have gone fine and the process be going on with the old one. You check it in `/proc`, where the old library is listed as deleted, and solve it by restarting."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a wicker workshop with Windows, a script compares the **names** of the members of the group that administers the machine. In March the `lautaro` account was deleted and another was created with the same name. In April, the script shows `lautaro` in the group and reports “the same”. What would it have to compare to notice that it isn’t the same account?",
+      "opciones": [
+        "The full name and the description shown on each account in the group",
+        "Each member’s SID, which isn’t repeated when a new account is created",
+        "The number of members the group has"
+      ],
+      "explicacion": "The SID, the identifier Windows gives each account. The new one gets a different one even if it has the same name. It being in the group means someone added it after creating it: it didn’t inherit the previous one’s place. The most likely mistake is the first, which swaps one text someone chooses for another that someone also chooses. The number is the same before and after. In a baseline, compare by what identifies, and show the name so that it can be understood."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A whistle factory changed the password its service uses to log in to the database, because the previous one turned up in a repository. They want a row that shows the previous one no longer works, **without keeping any secret in the baseline**. Which one is best?",
+      "opciones": [
+        "“The service’s password is” and the new one, to be able to compare it",
+        "“The service answers”: if it works, it’s using the new one",
+        "“Logging in with the previous one is rejected”, with the date and the result of that test"
+      ],
+      "explicacion": "The third records the result of a test, not the secret. The first leaves the new password in a file that’s copied and shared, which is how the previous one was lost. The second is the most likely mistake: the service can work with the new one while the old one is still open, because they’re two separate facts. The test is done with the old password, already known to be exposed, against your own database, and it isn’t written in the report."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a fan maker’s, an agent is going to run the review every night. Its task is to leave the report in a folder and give warning if there are differences. What permission would you give it?",
+      "opciones": [
+        "To run only that script, and write only in the reports folder",
+        "The above, and to change the baseline when a difference doesn’t matter",
+        "Full root, because the script needs to read root’s files"
+      ],
+      "explicacion": "What the task asks for: running a script that only looks, which the agent can’t change, and leaving the report. The most likely mistake is the second, because it sounds like it saves work. With that permission, a difference can disappear without anyone having decided it, and if the agent reads a deceptive instruction in a file, the baseline is within its reach. The third mixes up what the script needs with what whoever asks for it needs: a rule for that single command is enough."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. An anvil factory has a server with these decisions: Ramona and Eliseo log in, with one key each; Eliseo can only restart the `hornos` service with sudo; `hornos` runs with the `hornos` account; the logs are kept for 90 days; the packages are at the latest version Debian offers; each person’s shell is open. Today’s report, with sudo, says: **(a)** `DISTINTO` Ramona’s shell, from bash to zsh. **(b)** `DISTINTO` Eliseo’s rule: observed `ALL`, which allows everything. **(c)** `DISTINTO` `hornos.service User`: observed `root`. **(d)** `DISTINTO` logs: observed 7 days. **(e)** `NO PUDE` versions: the `apt` list has expired. For each one, say whether it breaks a decision and what you do. Put the repairs in order, with your reason. For (b) and (c), write a test for each side. What do you save before touching anything, and which sentence in the final report couldn’t you write yet?",
+      "respuesta_modelo": "(a) It breaks nothing: the shell is open. I update the baseline with the date, or change it back. (b) It breaks it: Eliseo has root permission for everything. I put the rule back to what was decided. (c) It breaks it: I correct the unit file, `daemon-reload` and `restart`. (d) It breaks it: I go back to 90 days. (e) I don’t know whether it breaks it: I update the list and run it again. Before touching anything I save this report and a copy of the logs outside the machine, because with 7 days the ones that could say who changed this are being deleted. Order: first (d), which is quick and stops the loss; then (b), which gives the widest permission; then (c); (e) and (a) at the end. Tests for (b): `sudo -l -U eliseo` no longer shows `ALL`, and Eliseo can still restart `hornos`. For (c): `ps` shows the process with the `hornos` account, not root, and the service answers. Then I run everything again. I can’t write “the machine is up to date” until I solve (e).",
+      "explicacion": "Starting with (b) is valid if you explain that it closes the most dangerous permission, as long as you copied the logs first. What isn’t valid is leaving them for the end: with each day that passes, another one is deleted. Three things are most often forgotten. In (c), correcting the unit file and not restarting. In (b), testing only that everything is no longer allowed, and not that the restart still is. And in (e), counting it as a difference or as “fine”: it isn’t either of the two yet. That (b) and (c) appeared together doesn’t say who did it: it’s something to look for in the logs, not to write in the report."
+    }
+  }
+}

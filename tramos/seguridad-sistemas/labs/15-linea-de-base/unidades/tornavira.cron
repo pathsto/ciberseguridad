@@ -1,0 +1,2 @@
+# Calesitas Tornavira: los lunes a las 6, aparta la copia de la semana.
+0 6 * * 1 agenda /usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/semana.csv

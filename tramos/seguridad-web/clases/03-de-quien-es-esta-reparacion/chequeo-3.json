@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente resume contratos de alquiler y entra con una cuenta que lee todos. Julia le pide el 52, que no es suyo, y lo recibe. ¿Dónde va el arreglo?",
+      "tipo": "opcion",
+      "opciones": [
+        "En las instrucciones del agente: que no resuma contratos ajenos",
+        "En la búsqueda: que se haga con los permisos de Julia",
+        "En la respuesta: que tape los nombres antes de mostrarla"
+      ],
+      "correcta": 1,
+      "explicacion": "En la búsqueda. Si se hace con los permisos de Julia, el 52 no llega al agente y no hay nada que resumir. El error más probable es el primero: una instrucción es un pedido, y el agente puede no seguirla. Tapar los nombres deja pasar el monto, la dirección y lo demás."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un correo privado contesta 403 si la encomienda es ajena y 404 si no existe. Los números tienen seis cifras. ¿Qué aprende alguien que prueba varios?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuáles de esos números corresponden a una encomienda",
+        "A quién pertenece cada encomienda",
+        "Nada: en los dos casos se queda sin ver la encomienda"
+      ],
+      "correcta": 0,
+      "explicacion": "Cuáles existen. No ve ninguna, y aun así separa los números usados de los libres. El error más probable es el tercero: mira solo si se abrió la encomienda. De quién es cada una no lo dice ningún código. Si eso importa, las dos respuestas tienen que ser iguales."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un club de fotografía cambia los números de sus álbumes privados por textos al azar de 22 caracteres. La consulta sigue sin mirar de quién es el álbum. ¿Quién deja de entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquiera que no sea dueño del álbum",
+        "Nadie: sin mirar la cuenta, el cambio no sirve para nada",
+        "Quien probaba números, no quien recibió el enlace"
+      ],
+      "correcta": 2,
+      "explicacion": "Quien probaba números. A quien le reenviaron el enlace le alcanza con abrirlo. El error más probable es el primero, porque «no se adivina» suena a «no se entra». El segundo se va al otro extremo: el cambio cierra un camino real y suma como una capa más. Lo que falta es la pregunta por la cuenta."
+    }
+  ]
+}

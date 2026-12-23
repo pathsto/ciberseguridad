@@ -1,0 +1,56 @@
+{
+  "original": "79577272904b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a warehouse, a rule says: “The last person to leave sets the alarm”. The alarm keeps the day, the time and the code each time it is set. The four people who close up use the same code. This month it was set once every night. What does that record show?",
+      "opciones": [
+        "That the alarm was set every night of the month",
+        "That all four people followed the rule when it was their turn",
+        "Nothing, because with a shared code the record is no use"
+      ],
+      "explicacion": "That it was set every night. With a single code you cannot know who did it: it may always have been the same person, and not the last one to leave. But that does not erase what is known, the night and the time. To know who as well, each person needs their own code. Saying “nothing” and saying “everything” are the same rush: not looking at what the record keeps."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A dry cleaner’s has two rules. One: “When the clothes are ready, the customer is told by message”. The other: “Messages do not include the name, the address or the details of the clothes”. Someone says one of the two has to go. What do you answer?",
+      "opciones": [
+        "That they are right: the notice is a message and it is about someone’s clothes",
+        "That both stay: the notice can say only that they can come by now",
+        "That both stay, with an exception for each notice that is sent"
+      ],
+      "explicacion": "Both stay. For two rules to contradict each other it is not enough for them to be about the same thing: following one has to force you to break the other. “You can come by the shop now” follows both. If they can be followed together, no exception is needed, and asking for one per message would be a new rule nobody would follow. The test is to write the message and see whether it passes."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A museum signed up for an agent that answers questions on its website and an automatic translator that the guides use. Both work well and management wants to keep them. The policy says “Using AI is forbidden”. Which text do you replace it with?",
+      "opciones": [
+        "“Using AI is allowed, with good judgement and looking after visitors’ data”",
+        "“Using AI is forbidden, except for the agent that answers questions on the website”",
+        "“The agent and the translator we signed up for are used. For another tool, ask management first”"
+      ],
+      "explicacion": "The one that names both and says what to do about the rest. “With good judgement” swaps one clash for another: it no longer forbids what was decided, but nobody can say whether it was followed. The second fixes half of it: the guides are still using something forbidden. It still lacks parts, such as which data is not entered and which record shows it, but it is the only one that can already be followed."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a theatre company, exceptions are granted by Olivia, in writing and with a date. Bruna has one to log in without a second factor until 10 August, while her security key arrives. The key arrived on 2 August and it works. Today is 5 August. The exception says: “as long as she does not have the key, and never beyond 10 August”. How does Bruna log in today?",
+      "opciones": [
+        "With the key: the reason for the exception ended on 2 August",
+        "Without the key, if she wants: the exception is dated until the 10th",
+        "Without the key, until Olivia writes to her that the exception has ended"
+      ],
+      "explicacion": "With the key. The text sets two limits, having the key and 10 August, and it ends with whichever comes first. The second option reads only the date. The third adds a step the text does not ask for. The date is the longest an exception can last, not how long it has to last."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a party production company, a rule says: “Tablets will be stored securely at the end of each event”. The tablets hold guests’ data. There is a locked cupboard at the office. At each event there is a person in charge, and sometimes it ends at 4 in the morning, with the office closed until 9. The office has a sheet of equipment going out and coming in, which Delfina fills in. Write the rule with its five parts and say what your record does not show.",
+      "explicacion": "What decides this case is the time. If you wrote “they are put in the cupboard at the end”, the rule cannot be followed at 4 in the morning. It is also valid for the person in charge to have a key to the office, if you make clear that this would have to be decided. Counting the tablets matters: without the number, the sheet does not show whether one was missing.",
+      "respuesta_modelo": "Who: the person in charge of the event. What they do: collect the tablets and hand them to Delfina, who puts them in the locked cupboard. When: at the end of the event or, if the office is closed, at 9, when it opens; until then they keep them with them, switched off. Record: Delfina’s sheet, with the number of each tablet and the time. If they cannot: they call Delfina at 9 and agree who takes them in that day. It does not show where they were between 4 and 9."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A sewing cooperative has this rule: “To log in to the orders spreadsheet, two factors are used. Record: the spreadsheet keeps that two steps were asked for”. The two steps are the password and the answer to “what street did you grow up on?”. The record says that both were always asked for. Is the rule followed? What would you change, in the system and in the record?",
+      "explicacion": "Two ideas come together. From class 5 of Introduction to security: you count kinds of proof, not screens. From this class: the record has to show what the rule asks for. Here the record is complete and true, but it answers another question.",
+      "respuesta_modelo": "It is not followed: both proofs are things the person knows, so it is a single factor asked for twice. I would replace the question with something the person has, such as the code from an app or a security key. And I would ask for the record to keep what was used for each login, not how many steps there were."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a chess club, the rule says that whoever finishes the shift uploads the members’ spreadsheet to the folder. Over three months, the record shows that on Tuesdays it was never uploaded and on the other days, always. Nobody asked for an exception or reported a problem. Someone concludes: “On Tuesdays there are people who do not respect the rules”. What is known, what is not known and what would you do first?",
+      "explicacion": "The fact that it always fails on the same day is a good clue that something is going on with Tuesdays, but it does not prove it: it may also be that the same person always closes. The silence does not prove that there is no problem either, above all if asking for an exception is frightening or nobody explained how. If it turns out on looking that it could be followed, only then is the conversation with the person.",
+      "respuesta_modelo": "It is known that on Tuesdays the spreadsheet was not uploaded. It is not known why: neither that there is ill will, nor that there is an obstacle. First I would follow a Tuesday with the person who closes and look at whether they can do it: whether they have access, whether there is internet, whether the folder is available at that time. I would also ask whether they knew who to tell."
+    }
+  }
+}

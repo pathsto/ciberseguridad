@@ -1,0 +1,32 @@
+{
+  "original": "c47a78dbe41f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A rowing club’s site keeps medical records. Tomorrow someone who wasn’t at any meeting will review it. Which of these sentences can they check without asking anyone anything?",
+      "opciones": [
+        "Medical records are treated with the care that such sensitive data deserves",
+        "A coach cannot open a record from another group: the site answers that it can’t find it",
+        "Nobody without a valid reason can get to a medical record, from inside or from outside"
+      ],
+      "explicacion": "The one about the coach. It says which account to test with, what to try and what should be seen. The first names nobody and doesn’t say what care is deserved. The most likely mistake is to choose the third, because it sounds stricter: to test it you need to know which reasons are valid, and it doesn’t say."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. “Someone who isn’t in the club cannot see the training calendar, and it shows because…” Which ending makes it possible to discover that the rule is missing?",
+      "opciones": [
+        "…the link to the calendar doesn’t appear in the menu",
+        "…with a club account, the calendar is shown in full",
+        "…requesting its address without having signed in leads to the sign-in screen"
+      ],
+      "explicacion": "Requesting the address without having signed in. If the rule were missing, the calendar would be shown: the result changes. The most likely mistake is the first: the link may be missing from the menu and the address may still open for whoever types it. The second proves that legitimate use works, and it’s needed, but it would give the same with the calendar open to everyone."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The club’s threat model says: “Repudiation: the person who handles the fees could delete a payment and say it wasn’t them”. Deleting payments is part of their job. Which requirement responds to that threat?",
+      "opciones": [
+        "The person who handles the fees cannot delete a payment without leaving their name: it appears in the log",
+        "The person who handles the fees cannot delete payments: they get a 403 and the payment is still there",
+        "A rower cannot delete payments: they get a 403 and the payment is still there"
+      ],
+      "explicacion": "The one that asks for the name to be kept. The threat isn’t the deleting, but having nothing afterwards to show who did it. The most likely mistake is the second: it holds back the action, but stops them doing their job. The third is a good requirement for another threat, Elevation of privilege: it’s about someone else."
+    }
+  }
+}

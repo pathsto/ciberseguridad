@@ -1,0 +1,53 @@
+{
+  "original": "436f7de03bd2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A veterinary clinic fears “that the appointment book will get ruined”. The appointments are in a spreadsheet that four people edit at the same time, with no change history. Write a scenario with a cause, an event and a consequence, and say how you would know at the end of the year whether it happened.",
+      "respuesta_modelo": "Because four people edit the spreadsheet and no history is kept, one of them deletes appointments that another entered, and the clients have to be called to put the day back together. I would know if someone writes down each time a day had to be put back together.",
+      "explicacion": "Your scenario may be a different one. Check three things: that it says what lets it through, that the event can be seen and that the consequence can be counted in hours. The most likely mistake is at the end: with no history, deleting an appointment leaves no trace. If nobody writes it down, the scenario is well written and the record is missing to know whether it happened."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A pottery school looks at its matrix. “Kilns programmed wrongly” came out red: it happens 14 times a year and costs 12 hours each time. “Loss of the student register” came out yellow: it happens 0.3 times a year and costs 700 hours. The school can withstand 250 hours from a single event. What can be said?",
+      "opciones": [
+        "The red one goes first by any criterion, because that is what the colour is for",
+        "They add up to 168 and 210 hours a year, and only the yellow one goes over the limit in one go",
+        "The yellow one can wait: it happens less than once a year"
+      ],
+      "explicacion": "14 × 12 = 168 and 0.3 × 700 = 210. The yellow one adds up to more a year, and a single occurrence also goes over the 250 hours. The most likely mistake is the first one: the red comes from it happening often, not from it costing more. “Less than once a year” does not mean it is a long way off either: it can happen tomorrow."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A campsite has complete records for three years. Bookings entered wrongly: 4, 9 and 6 times, from 2 to 5 hours each. Outages of the access system: 2, 1 and 2 times, from 10 to 30 hours each. Calculate the two ranges of hours a year, say which goes first and what data you would ask for.",
+      "respuesta_modelo": "Bookings: from 4 × 2 = 8 to 9 × 5 = 45. Outages: from 1 × 10 = 10 to 2 × 30 = 60. They overlap: by hours a year we cannot tell which goes first. I would ask for the hours of each case, to add up what each year really cost.",
+      "explicacion": "The ranges overlap between 10 and 45. The most likely mistake is to choose the outages because 60 is more than 45. Asking for the hours case by case narrows the ranges a lot: right now the maximum assumes that all the cases in a year were the most expensive ones. Other data is valid if you explain which range it narrows. By worst case there is an order: an outage costs from 10 to 30 hours and a booking, from 2 to 5."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Three weeks ago a pharmacy started using an agent that summarises prescriptions for the counter. Nobody compares the summaries with the prescriptions. A report says: “Agent errors: 0 a year.” Which problem with that number would still be there even if the agent had been working for a year?",
+      "opciones": [
+        "The period is too short to calculate what happens in a year",
+        "It is rounded: a low number, such as 1 a year, would be better",
+        "Nobody compared anything, so there is no data to write down"
+      ],
+      "explicacion": "The zero does not come from having looked: nobody compares the summaries with the prescriptions. You have to write “no data” and ask for a review of a sample. The most likely mistake is the first one. Three weeks is not much, and that problem goes away with time; the other one does not: a whole year without comparing would give the same zero. Putting 1 swaps one made-up number for another. And there is more than hours here: a wrong summary can harm a person."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A dance studio wants to estimate how many hours it would cost to lose its list of students. It has four sources. Which one lets you write a range and defend it?",
+      "opciones": [
+        "“Between 25 and 40 hours”: the person who keeps it timed ten records and multiplied by how many there are",
+        "“A huge amount”: says the owner, who has known the studio since it opened",
+        "“32.5 hours”: calculated by a program, which does not show where it comes from",
+        "“Zero”: the list has never been lost since the studio opened"
+      ],
+      "explicacion": "The first one says who estimated, how and with what margin: it can be repeated and discussed. The most likely mistake is the third. A decimal looks exact, and without a source nobody can check it. The owner’s opinion can be useful if it gives a minimum, a maximum and what it is based on. The last one answers another question: how many times it happened, not how much it would cost."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An orchestra fears that someone will take the recordings of an unreleased concert. Its attack tree has two branches, and either one is enough: getting into the shared folder, which is possible today, or copying the studio disk, which is in a safe. No cases are recorded and nobody reviews who gets into the folder. The orchestra writes: “It is possible, so it is going to happen once a year.” What do you correct, and what would you do first to get a number?",
+      "respuesta_modelo": "The tree shows that it can be done, through the folder. It does not say how many times a year. I would write “no data” for the frequency. First I would review the sign-ins to the folder.",
+      "explicacion": "They are two different tools. The tree answers whether there is a complete path; the range, how many times it happens and how much it costs. “Possible” does not come with a number. The most likely mistake is to put 1 so that the row is complete. Not knowing the frequency does not force you to wait either: the open folder can be closed today, and reviewing the sign-ins tells you whether it has already happened, as long as they were kept."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A publisher ordered its risks only by hours a year. The loss of the original manuscripts came last: it happens once every twenty years at similar publishers and costs 900 hours. It can withstand 350 from a single event. First came the typos on the website: 60 times a year and 1 hour each. Write what that order shows, what it does not show and what you would add.",
+      "respuesta_modelo": "Typos: 60 hours a year. Manuscripts: 900 ÷ 20 = 45. The order shows where most work goes. It does not show that a single loss of manuscripts goes over the 350 hours. I would add the order by worst case and the comparison with the limit.",
+      "explicacion": "The sum is right: 60 is more than 45. What is missing is the other question. A typo costs 1 hour and gets corrected; losing the manuscripts costs more than the publisher can withstand. The most likely mistake is to say the order is done wrongly. It is incomplete: it answers only one of the two questions. To decide, you have to write down by what criterion you choose."
+    }
+  }
+}

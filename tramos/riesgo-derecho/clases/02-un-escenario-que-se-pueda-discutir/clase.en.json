@@ -1,0 +1,90 @@
+{
+  "original": "efad6c3fa092",
+  "titulo": "A risk scenario people can discuss",
+  "objetivos": [
+    "Turn a fear into a scenario with a cause, an event and a consequence, so that it is possible to say whether it happened",
+    "Estimate how many times a year it happens and how many hours it costs, with a minimum, a maximum and a source, and say which data is missing",
+    "Show with sums what differences a colour in the matrix hides",
+    "Order risks by hours a year and by worst case, and recognise when the data is not enough to order them"
+  ],
+  "saber_antes": [
+    "Separate likelihood and impact and build a table of risks with words, as in class 3 of Introduction to security.",
+    "Tell what is on record from what is not, as in class 12 of that stage.",
+    "Multiply, divide and fill in a table by hand or in a spreadsheet."
+  ],
+  "entender": [
+    "Why a vague fear cannot be discussed and a scenario can.",
+    "Why zero recorded cases does not mean zero risk.",
+    "Why two risks of the same colour can call for different decisions."
+  ],
+  "construir": {
+    "que": "Five risk scenarios for a fictional school, with ranges and sources, and an order of attention with the criterion for each line.",
+    "comprobar": "Compare each sum with the figures in the fact sheet and test each sentence: with the records in front of you, it has to be possible to say whether it happened. Then look for two ranges that overlap. If your order says which of the two costs more a year, it claims something the data does not show."
+  },
+  "bibliografia": {
+    "incibe-riesgos": {
+      "para_que": "Only in Spanish, §§2.1 and 2.2. Threat, vulnerability and impact come from there, and so does the sum of impact times likelihood."
+    },
+    "nist-ir8286a": {
+      "para_que": "In English, §2.2.5: a risk written as cause and effect. Page 50 explains why to record a range."
+    },
+    "nist-80030": {
+      "para_que": "In English, tables G-2 and G-3 in appendix G. Compare which one ties the words to times a year and which one does not."
+    },
+    "ncsc-riesgo-basico": {
+      "para_que": "In English, steps 6 and 7. The three-by-three matrix and the advice to show what is not known come from there."
+    },
+    "ncsc-riesgo-info": {
+      "para_que": "In English. A table for placing your sources: what is measured, what is opinion, what is numbers and what is words."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Don’t let us get hacked” · 6 min",
+      "texto": "Fictional case. The director of a language school tells you: “I’m afraid we’ll get hacked and that everything will go down. Put them in order.” Without looking anything up, write: 1) what you would ask so that, a year from now, it is possible to say whether each thing happened or not; 2) what you would use to decide which goes first; 3) what you would do if there is no data at all about one of the two. Save your answer: you will come back to it at the end."
+    },
+    "repaso": {
+      "titulo": "Before putting numbers on them · 6 min"
+    },
+    "lectura": {
+      "titulo": "From fear to scenario · 7 min"
+    },
+    "chequeo-1": {
+      "titulo": "Did it happen or not? · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "A range that says where it comes from · 8 min"
+    },
+    "chequeo-2": {
+      "titulo": "Where does that number come from? · 6 min"
+    },
+    "guia-incibe": {
+      "titulo": "A multiplication with a catch · 7 min",
+      "para_que": "Read sections 2.1 and 2.2, pages 4 to 6. The guide calculates risk as impact times likelihood. As you read, invent two very different situations that give the same result and write down what is lost by looking only at that number. You will use it in the next reading. The guide is only in Spanish. In English, steps 6 and 7 of the NCSC method, which is in the bibliography, work for the same task."
+    },
+    "lectura-3": {
+      "titulo": "What a colour hides · 8 min"
+    },
+    "chequeo-3": {
+      "titulo": "Which goes first? · 6 min"
+    },
+    "temores": {
+      "titulo": "Five fears at the school · 65 min"
+    },
+    "medidos": {
+      "titulo": "Three events already measured · 40 min"
+    },
+    "caso-nuevo": {
+      "titulo": "The only yellow · 30 min"
+    },
+    "error": {
+      "titulo": "The cooperative’s report · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your revised decision · 20 min"
+    }
+  }
+}

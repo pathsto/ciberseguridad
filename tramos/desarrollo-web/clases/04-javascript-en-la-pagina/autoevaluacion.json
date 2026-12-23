@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En el plano de un teatro, cada butaca tiene `data-fila`, por ejemplo `data-fila=\"3\"`. El programa muestra solo las de la fila elegida con `butaca.hidden = butaca.dataset.fila !== 3`. ¿Qué se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las butacas de la fila 3",
+        "Ninguna butaca, y la consola sin errores",
+        "Todas las butacas, y un error en la consola"
+      ],
+      "correcta": 1,
+      "explicacion": "No se ve ninguna. `dataset` da siempre un string, `\"3\"`, y `!==` lo compara con el número 3: son distintos, así que todas se esconden. La primera es lo que se quería, y se arregla comparando con `\"3\"`. No hay error, porque comparar un string con un número está permitido. La consola vacía no demuestra que el programa haga lo que uno cree."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una ferretería lista productos con `innerHTML`, y «Manguera <reforzada>» sale como «Manguera». Alguien propone borrar los signos `<` y `>` de lo que se escribe, antes de mostrarlo. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se ve el producto tal como lo escribieron",
+        "Se ve «Manguera reforzada», que no es lo que escribieron",
+        "Sigue saliendo «Manguera», sin la segunda palabra"
+      ],
+      "correcta": 1,
+      "explicacion": "Se ve «Manguera reforzada». Sin los signos no hay tag, y la palabra aparece, pero el texto ya es otro. En este caso molesta poco; en «Caño < 2 m», borrar el signo cambia la medida. El arreglo que no pierde nada es `textContent`: muestra lo que se escribió, con sus signos. Había que preguntarse qué se perdía, y no solo si dejaba de fallar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una biblioteca popular pregunta por qué no están las tres reservas que Nora cargó a las 10:05. El registro del servidor, completo, tiene un solo pedido de Nora en toda la mañana, sin contar los archivos que usa la página: `10:02 GET /reservas 200`. Nora dice que vio las tres en la lista. ¿Qué explica las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "La página las sumó en el navegador y no las envió",
+        "El servidor las recibió y falló al guardarlas",
+        "Nora se confundió: sin un `POST` no pudo haberlas visto"
+      ],
+      "correcta": 0,
+      "explicacion": "La página las sumó y no las envió. Lo que se ve y lo que se guarda son cosas distintas: un programa pudo cambiar la página después del `GET`, sin pedir nada. Si el servidor las hubiera recibido, habría otro pedido en el registro, y está completo. La tercera opción descarta lo que Nora vio porque no está en el servidor, y eso es justo lo que un programa en la página puede producir. Es el registro de la clase 12 de Redes de datos, leído con lo de hoy."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa anda bien. Alguien saca el `defer` del `<script>`, que está en el `<head>`. Ahora, al abrir la página, la consola dice que no se puede leer `addEventListener` de `null`. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque sin `defer` el archivo no se descarga",
+        "Porque `addEventListener` necesita `defer` para funcionar",
+        "Porque el programa corrió antes de que existiera el botón"
+      ],
+      "correcta": 2,
+      "explicacion": "Porque corrió antes. El navegador lee la página de arriba hacia abajo: en el `<head>` todavía no hay botón, `querySelector` no encuentra nada y da `null`. `null` no tiene `addEventListener`. Si el archivo no se hubiera descargado, no habría un error de ese programa. Y `addEventListener` no sabe nada de `defer`: el problema es cuándo se corre, no con qué."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un equipo guarda su página con Git. Luis abre `socios.html` en el navegador, suma dos socios con el formulario de la página y los ve en la lista. El programa de la página no envía nada. Después corre `git status`, que muestra los archivos que cambiaron desde el último commit. Desde el último commit no pasó otra cosa. ¿Qué dice de `socios.html`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no cambió",
+        "Que tiene dos renglones nuevos",
+        "Que cambió, y que falta guardarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no cambió. El programa cambió la página que Luis tiene abierta; el archivo del disco es el mismo. Git mira los archivos, no las pestañas. La segunda y la tercera suponen que la página es el archivo. Para que los dos socios queden, hay que editar el archivo o tener un servidor que los guarde en algún lado."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La página de un consultorio lista turnos con nombre y motivo. Al apretar «Borrar» en un turno, el programa hace `fila.remove()`, que saca esa fila de la página, y muestra «Turno borrado». No hace nada más. Rita borra el turno de Pablo y le escribe: «Listo, tus datos ya no están». Contestá: ¿qué borró Rita? ¿Qué parte de su mensaje no se sostiene? Proponé una prueba sencilla que lo muestre y qué esperás ver. ¿Qué cambiarías en la página mientras no haya un servidor que borre?",
+      "respuesta_modelo": "Rita sacó la fila de la página abierta en su navegador. No se sostiene que los datos ya no estén: el archivo o el servidor de donde salió la página sigue igual, y otra persona que la abra ve el turno. Prueba: recargar la página, o abrirla en otro navegador, y buscar el turno de Pablo; espero que esté. Cambio: el aviso no puede decir «borrado». Podría decir «Oculto solo en esta pantalla», o no ofrecer el botón hasta que haya un servidor que borre. A Pablo hay que avisarle que sus datos siguen.",
+      "explicacion": "Vale otra prueba si distingue la página abierta de lo guardado: por ejemplo, abrir el archivo con un editor. Mirar otra vez la misma pestaña no sirve, porque ahí la fila falta en los dos casos. Lo que más se olvida es la última parte: además del programa, está mal el aviso, porque dice algo que no pasó y alguien tomó una decisión con eso. Que Rita vuelva a abrir la página y el turno no esté sería una sorpresa que contradice esta explicación."
+    }
+  ]
+}

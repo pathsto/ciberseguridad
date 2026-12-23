@@ -1,0 +1,24 @@
+{
+  "original": "6134e7f3e826",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A note says: “Bruna may check the lights in the courtyard on Thursday”. On Thursday, Bruna sees the basement door open and wants to check those lights too. What do you answer?",
+      "respuesta_modelo": "That she should check the ones in the courtyard and not go down to the basement. The note says who, what and when, and the basement isn’t in it. An open door isn’t a permission. She can report that she found it like that and ask for another permission.",
+      "explicacion": "The ones in the courtyard, yes; the ones in the basement, no. The person and the day match, but the place doesn’t. An open door shows that you can get in, not that someone authorized it. The most likely mistake is to be carried along by how similar the task is. What Bruna can do is tell the right person that the door was open."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A bookshop says: “Nobody complained about the new page. Therefore, the page has no flaws”. What’s wrong with this argument, if anything?",
+      "opciones": [
+        "The premise is false: there’s always someone who complains",
+        "The conclusion doesn’t follow: there may be flaws without complaints",
+        "It’s complete: a flaw would have brought in some complaint"
+      ],
+      "explicacion": "The conclusion doesn’t follow. There may be a flaw nobody saw, or that someone saw and didn’t mention. The third option is the most common mistake, because it takes for granted what had to be shown. The first makes up something the case doesn’t say. That there are no complaints is a fact about the complaints."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An email says: “At 9 the printer wasn’t working. Someone broke it last night”. What does it report as seen, what does it assume and what would you find out first?",
+      "respuesta_modelo": "It reports as seen that at 9 it wasn’t working. It assumes that it’s broken, that someone did it and that it was last night. First I’d look at whether it’s plugged in and when the last printout was.",
+      "explicacion": "What was seen is that it wasn’t working at 9. “Broke”, “someone” and “last night” are three different assumptions, and a loose cable can bring down all three. In this class you’ll write a report for someone else, and there that separation decides whether it helps them or wastes their time."
+    }
+  }
+}

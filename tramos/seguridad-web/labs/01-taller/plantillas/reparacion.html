@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Reparación {{ r.numero }}{% endblock %}
+{% block cuerpo %}
+  <p>{{ r.titulo }}</p>
+  <p>{{ r.detalle }}</p>
+  <p>Estado: {{ r.estado }}. Costo: {{ r.costo if r.costo is not none else "sin definir" }}.</p>
+  <p>Cliente: {{ r.de }}{% if correo %}, {{ correo }}{% endif %}. Repara: {{ r.repara or "nadie todavía" }}.</p>
+  {% if resumen %}<p>Resumen del agente: {{ resumen }}</p>{% endif %}
+  <h2>Comentarios</h2>
+  <ul>
+    {% for c in comentarios %}
+    <li>{{ c.de }}: {{ c.texto }}</li>
+    {% else %}
+    <li>Todavía no hay.</li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="/reparaciones/{{ r.numero }}/comentar">
+    <p><label>Comentario <input name="texto" maxlength="500" required></label> <button>Comentar</button></p>
+  </form>
+  <form method="post" action="/reparaciones/{{ r.numero }}/resumir">
+    <p><button>Pedirle un resumen al agente</button></p>
+  </form>
+  {% if cuenta.rol == "tecnico" and not r.repara %}
+  <form method="post" action="/reparaciones/{{ r.numero }}/tomar"><p><button>Tomar</button></p></form>
+  {% endif %}
+  {% if cuenta.rol == "tecnico" and r.repara %}
+  <form method="post" action="/reparaciones/{{ r.numero }}/estado">
+    <p><label>Estado <select name="estado"><option>en curso</option><option>lista</option></select></label>
+      <button>Cambiar</button></p>
+  </form>
+  {% endif %}
+  {% if cuenta.rol == "coordinacion" %}
+  <form method="post" action="/reparaciones/{{ r.numero }}/asignar">
+    <p><label>Asignar a <input name="tecnico" maxlength="40" required></label>
+      <label>Costo <input name="costo" type="number" min="0" max="10000000" required></label>
+      <button>Asignar</button></p>
+  </form>
+  {% endif %}
+{% endblock %}

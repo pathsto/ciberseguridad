@@ -1,0 +1,32 @@
+{
+  "original": "7fa8bc93817e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A bakery's agent checks the oven once a minute, from minute 1, until it answers “ready”. A normal bake takes between 6 and 12 minutes. What is the lowest cap on identical calls that doesn't cut any normal bake?",
+      "opciones": [
+        "6",
+        "9",
+        "12"
+      ],
+      "explicacion": "12: in the worst case, the check at minute 12 is the first to find the oven ready. With 6 almost everything is cut; with 9, which is the middle of the range, the slowest ones. The number comes from the worst legitimate case, not from the average. In the example in the reading, the first lookup that is any use is the 7th; with a cap of 5 the run ends up cut, and 7 or a little more can be defended because looking up changes nothing."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A photo studio's program checks the stop notice only at the start of each turn. Someone turns it on while the model is answering. The answer is a request to delete the Tests folder. What happens?",
+      "opciones": [
+        "It's deleted, and the program stops on the next turn",
+        "It isn't deleted, because the notice arrived before the request",
+        "It's deleted, and then the program recovers it because it was stopped"
+      ],
+      "explicacion": "It's deleted. Between the start of the turn and the action, nobody looked again. The most likely mistake is the second: the notice arrived first, but the program didn't find out. Stopping doesn't recover anything either. It's fixed by checking the notice just before running as well."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent's prompt says: “Don't make more than 10 lookups”. The program has no cap. What guarantees that it cuts at the 10th?",
+      "opciones": [
+        "The model, if it's good at counting",
+        "Nothing: it's a request the model may not follow",
+        "The model's provider, which reads the instruction"
+      ],
+      "explicacion": "Nothing. The sentence may help, but the one that cuts is the program, and it isn't counting anything. A model that counts well could also carry on. There's no reason to suppose the provider enforces an instruction written for the model. The cap goes in the program, where the model can't change it."
+    }
+  }
+}

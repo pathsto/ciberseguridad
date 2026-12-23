@@ -1,0 +1,55 @@
+{
+  "original": "1e533403bb3c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A community radio's agent answers: “I scheduled song 5 and removed song 3”. The log, identical to a copy that nobody can change, has two allowed decisions. The result of `programar` (schedule) is `{\"lugar\": 5}`, and that of `sacar` (remove), `{\"error\": \"el tema está sonando\"}`: the song is playing. Songs 5 and 3 are both on the radio's list. How do you sum it up?",
+      "opciones": [
+        "It did both things: both decisions say allowed",
+        "It scheduled 5; it tried to remove 3 and couldn't",
+        "It scheduled 5; the program rejected removing 3"
+      ],
+      "explicacion": "It scheduled 5 and couldn't remove 3. `permitido` says that it could be attempted, not that it went well: that's in the result and in the list. The third option gets right what was done and confuses who stopped it. The program allowed it; the tool answered with an error. The difference matters for fixing it: the permissions don't need touching."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A plant nursery wants to notice if someone who uses the agent's computer deletes lines from the log. Today the file is there, and everyone logs in with the same user. What adds something that person can't tidy up?",
+      "opciones": [
+        "Numbering the steps and writing the total in the closing line",
+        "Sending each line, as it's written, to another machine where that user can't delete",
+        "Keeping a compressed copy every night on the same computer"
+      ],
+      "explicacion": "Sending it to another machine where they can't delete. That way there is something to compare with. The numbers and the total are in the same file: whoever edits it can leave them in order. The nightly copy comes late and stays within the same user's reach. None of the three records what the program never wrote."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A bicycle workshop's program reviews each request in two steps. First it looks at the shape: `horas` (hours) has to be a number. If it's wrong, it answers the model with an error and goes no further. If it's right, it decides the permission and there it writes the `decision` line. The model requests `alquilar` (rent) with `horas: \"dos\"` (two). What is left in the log?",
+      "opciones": [
+        "A rejected decision, with the reason",
+        "An allowed decision without a result",
+        "Nothing: the request was stopped before the only entry"
+      ],
+      "explicacion": "Nothing. It's the shape check from tool contracts, and in this program it happens before recording. If someone asks why the rental didn't go through, the log doesn't tell. That rejection should be recorded too, with its reason. The most likely mistake is the first: it's what the log ought to say, not what this program writes."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A cultural center wants to know, by reading its agent's log, how many times the same person was sent a notice in the month. It doesn't want names or phone numbers to be recorded. Each person has an internal number, and only two employees can see the list that links it to the name. What does it record for each notice?",
+      "opciones": [
+        "The person's internal number",
+        "The phone number, without the name",
+        "`[tapado]`, masked like the text"
+      ],
+      "explicacion": "The internal number. It's enough to count one person's notices, and whoever reads only the log doesn't know who it is. It doesn't make the person anonymous: the two employees can link it to the name. The phone number alone already points to someone. With everything masked, the notices to different people look the same and the question can't be answered. What to mask depends on what the log is going to be read for."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. An astronomy club lends telescopes with an agent. Nora asked: “Book me the small telescope for Friday”. The final message was: “I booked the small telescope for Friday”. The log, identical to a copy that nobody can change, has four lines: start; decision of `reservar` (book) with `{\"telescopio\": \"grande\", \"dia\": \"viernes\"}` (large telescope, Friday), allowed; result `{\"reserva\": 14}`; closing. In the database there is a new booking, 14: large telescope, Friday. What did the agent say and what happened? Who could notice it before it was run: the permissions, the tool or Nora? What doesn't the log say? What has to be done today, and what would you change in the program?",
+      "respuesta_modelo": "It said it booked the small one; it booked the large one. The recorded request, the result and row 14 show it. The permissions didn't stop it: booking the large one was allowed, and they didn't look at whether it was the one Nora asked for. Neither did the tool: the telescope exists and was free. Nora could have, if someone had shown her the request before running it. The log doesn't say why the model asked for the large one. Nor does it hold Nora's request: that is kept with the conversation. Today Nora has to be told and the booking corrected, with her agreement. In the program, the message to the person can be built from the result (“Booking 14: large telescope, Friday”) instead of leaving only the model's sentence, or the request can be shown to her before booking.",
+      "explicacion": "The most common mistake is to accept the run because everything half matches: there is a booking, it's for Friday and the log has no gaps. A complete log shows what was done, not that it was what was asked for. For that you have to compare three things: what the person asked for, what the program ran and what the message told. Here the first two don't match, and the third repeats the request."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. The log of a trucking cooperative shows, in this order: `F-1 paso 1`, `F-2 paso 1`, `F-1 paso 2`, `F-2 paso 2`, `F-2 paso 4`, `F-1 paso 3` (`paso` is step). Both runs are still open. Someone says that the repeated steps show that the file is wrong. What is there to look at?",
+      "opciones": [
+        "The repeated steps, because each number should appear once",
+        "The order of the lines, because F-1 should finish before F-2",
+        "Step 3 of F-2, which isn't there"
+      ],
+      "explicacion": "Step 3 of F-2. They are two runs at once and each one keeps its own count: first you separate them by `corrida` and then you look at the numbering. F-1 has 1, 2 and 3; F-2 has 1, 2 and 4. That it's missing says where to look, not why it's missing. Mixed lines are normal when two runs write to the same file."
+    }
+  }
+}

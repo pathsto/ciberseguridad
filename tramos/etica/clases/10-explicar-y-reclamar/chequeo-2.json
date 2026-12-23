@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una pileta bloquea carnets con un programa. Su aviso dice qué día empezó el bloqueo, qué cuota figura impaga, que mientras tanto se puede entrar con el recibo y que «Atención te contesta en 24 horas». Atención recibe los mensajes, pero no puede cambiar un carnet ni pasarle el caso a nadie. ¿Qué arreglás primero?",
+      "opciones": [
+        "El plazo: 24 horas es poco para revisar bien un caso",
+        "A quién llega: ahí nadie puede cambiar la decisión",
+        "El dato: falta explicar cómo se calcula la cuota"
+      ],
+      "correcta": 1,
+      "explicacion": "A quién llega. El aviso contesta casi todo y termina en alguien que no puede hacer nada: una respuesta en 24 horas de quien no decide no corrige el error. El plazo no es el problema mientras nadie revise. Y el dato alcanza para discutirlo: la persona sabe qué cuota figura impaga. Es fácil no verlo, porque el aviso está bien escrito."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Completá la sexta celda del aviso de Amparo: qué pasa mientras Irene revisa. Podés inventar lo que ofrece la biblioteca.",
+      "respuesta_modelo": "«Mientras tanto no podés llevarte libros, pero sí leer en la sala. Los que ya tenés no cambian de fecha, y no se suma ninguna multa.»",
+      "explicacion": "La respuesta sirve si dice qué no puede hacer, qué sí puede hacer y si algo empeora con los días. «Te pedimos paciencia» no contesta. Si no hay nada que ofrecer, también se dice: así la persona puede buscar el libro en otro lado."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un banco de datos privado de Argentina recibe este pedido: «Mi domicilio está mal». Alguien del equipo dice: «El artículo 16 habla de bloquear mientras se verifica. Suspendamos a la persona». ¿Qué le contestás, según lo que leíste?",
+      "opciones": [
+        "Que lo que se bloquea o se marca en revisión es el dato",
+        "Que está bien, si la suspensión dura menos de cinco días hábiles",
+        "Que primero hay que borrar el domicilio y después verificar"
+      ],
+      "correcta": 0,
+      "explicacion": "El artículo 16 habla del archivo: se bloquea, o se informa que está en revisión. No manda dejar a la persona sin servicio por haber pedido una corrección. Los cinco días hábiles son el máximo para corregir, no un permiso para suspender. Y borrar antes de verificar puede hacer perder el dato correcto."
+    }
+  ]
+}
