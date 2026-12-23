@@ -1,0 +1,22 @@
+{% extends "marco.html" %}
+{% block titulo %}Un arreglo{% endblock %}
+{% block principal %}
+      <h1>{{ arreglo.titulo }}</h1>
+      <p>{{ arreglo.detalle }}</p>
+      <dl>
+        <dt>Sector</dt>
+        <dd>{{ arreglo.sector }}</dd>
+        <dt>Estado</dt>
+        <dd>{{ arreglo.estado }}</dd>
+      </dl>
+      <form method="post" action="/arreglos/{{ arreglo.id }}/estado">
+        <label for="estado">Estado nuevo</label>
+        <select id="estado" name="estado">
+          <option>nuevo</option>
+          <option>en_curso</option>
+          <option>cerrado</option>
+        </select>
+        <button>Cambiar el estado</button>
+      </form>
+      <p><a href="/arreglos">Volver a la lista</a></p>
+{% endblock %}
