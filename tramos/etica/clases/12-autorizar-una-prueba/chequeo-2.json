@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca autoriza a probar su catálogo y escribe: «Las impresoras no se tocan». Las impresoras son alquiladas, y a la empresa que las alquila nadie le preguntó. Alguien propone buscarles fallas. Con el orden de la clase, ¿cuál es la respuesta?",
+      "opciones": [
+        "Falta el permiso de otra parte: hay que escribirle a la empresa",
+        "Prohibida: el texto las deja afuera y ahí se termina",
+        "Permitida con cuidado: alguien puede quedarse sin imprimir"
+      ],
+      "correcta": 1,
+      "explicacion": "Prohibida: el texto las deja afuera y ahí se termina. Es cierto que las impresoras son de otra empresa, pero esa es la segunda pregunta, y ya hubo respuesta en la primera. Aunque la empresa dijera que sí, la biblioteca no las quiere en este encargo. El error más probable es salir a buscar un permiso para algo que quien encarga la prueba no pidió."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un gimnasio es dueño de la puerta que se abre con tarjeta y autoriza por escrito a probarla «el lunes, de 8 a 10». A esa hora hay gente adentro. La prueba consiste en apagar el lector de tarjetas para ver qué hace la puerta. ¿Qué respuesta corresponde y qué escribirías al lado?",
+      "respuesta_modelo": "Permitida con un daño que hay que evitar. El texto la incluye y la puerta es del gimnasio. Pero puede dejar gente encerrada o afuera. Escribiría: antes de apagarlo, comprobar que hay otra salida abierta, poner a alguien en la puerta y tener a mano cómo volver a encenderlo. Si no hay otra salida, no se hace en ese horario.",
+      "explicacion": "Permitida con un daño que hay que evitar. Pasa las dos primeras preguntas: está incluida y la puerta es del gimnasio. Se detiene en la tercera, porque la puerta está en uso y hay personas que no firmaron nada. Sirve cualquier medida que deje salir a la gente. El error más probable es parar en la firma: «autorizado» no quiere decir «sin consecuencias»."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un consultorio de kinesiología es dueño de su programa de turnos y firma un permiso completo para probarlo. Al empezar, alguien del equipo dice: «Con esta firma, las historias clínicas se pueden copiar para revisarlas tranquilos». El permiso no habla de copiar datos. ¿Qué le contestás?",
+      "opciones": [
+        "Que tiene razón: el programa es del consultorio y su firma está completa",
+        "Que hay que pedirle otra firma igual a quien hizo el programa de turnos",
+        "Que probar el programa no exige llevarse las historias de los pacientes"
+      ],
+      "correcta": 2,
+      "explicacion": "Que probar el programa no exige llevarse las historias de los pacientes. El permiso habla del programa y no menciona copias; además, esas historias son de personas que no saben de la prueba. Si aparece una, se anota dónde estaba y no se copia. La primera opción pasa del permiso sobre un sistema a un permiso sobre la vida de otros. La segunda busca una firma más y no contesta sobre los datos."
+    }
+  ]
+}

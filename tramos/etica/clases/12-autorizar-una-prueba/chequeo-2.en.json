@@ -1,0 +1,28 @@
+{
+  "original": "74bec880ef3d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A library authorizes testing its catalog and writes: “The printers are not to be touched.” The printers are rented, and nobody asked the company that rents them out. Someone suggests looking for flaws in them. Following the order of the class, what is the answer?",
+      "opciones": [
+        "Someone else’s permission is missing: write to the company",
+        "Forbidden: the text leaves them out and it ends there",
+        "Allowed with care: someone may be unable to print"
+      ],
+      "explicacion": "Forbidden: the text leaves them out and it ends there. It is true that the printers belong to another company, but that is the second question, and the first one already had an answer. Even if the company said yes, the library does not want them in this assignment. The most likely mistake is to go after a permission for something that whoever ordered the test did not ask for."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A gym owns its card-operated door and authorizes in writing testing it “on Monday, from 8 to 10.” At that time there are people inside. The test consists of turning off the card reader to see what the door does. Which answer applies, and what would you write next to it?",
+      "respuesta_modelo": "Allowed with a harm to avoid. The text includes it and the door belongs to the gym. But it can leave people locked in or out. I would write: before turning it off, check that another exit is open, put someone at the door and have a way to turn it back on at hand. If there is no other exit, it is not done at that time.",
+      "explicacion": "Allowed with a harm to avoid. It gets past the first two questions: it is included and the door belongs to the gym. It stops at the third, because the door is in use and there are people who did not sign anything. Any measure that lets people out works. The most likely mistake is to stop at the signature: “authorized” does not mean “without consequences”."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A physical therapy practice owns its appointment program and signs a complete permission to test it. At the start, someone on the team says: “With this signature, the medical records can be copied so we can go over them calmly.” The permission does not mention copying data. What do you answer?",
+      "opciones": [
+        "That they are right: the program is the practice’s and its signature is complete",
+        "That another signature like it is needed from whoever made the program",
+        "That testing the program does not require taking the patients’ records away"
+      ],
+      "explicacion": "That testing the program does not require taking the patients’ records away. The permission is about the program and does not mention copies; besides, those records belong to people who do not know about the test. If one turns up, you write down where it was and do not copy it. The first option goes from a permission over a system to a permission over other people’s lives. The second looks for one more signature and does not answer about the data."
+    }
+  }
+}
