@@ -1,0 +1,32 @@
+{
+  "original": "87e029eab900",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An agent sends 500 tokens on its first call. On each turn 300 are added to the list, and everything is always sent. How many input tokens do the first three calls add up to?",
+      "opciones": [
+        "1,500",
+        "2,400",
+        "1,100"
+      ],
+      "explicacion": "2,400: they are 500, 800 and 1,100. The most likely mistake is 1,500, which comes from multiplying the first by three, as if the turns added nothing. And 1,100 is only the last call: the previous two were paid for too."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Two tasks of the same agent start the same way, and each turn adds the same amount. One is solved in 5 turns and the other in 10. Everything is always sent, at the same price. How much does the 10-turn one cost compared with the 5-turn one?",
+      "opciones": [
+        "Less than double, because the beginning is the same",
+        "Exactly double, because it has twice the turns",
+        "More than double, because the last ones send more"
+      ],
+      "explicacion": "More than double. Turns 6 to 10 are also five, but each one carries everything from the first ones, so they cost more than those did. Exactly double would be right if every call cost the same. Less than double would be right if the beginning were paid for only once, and it's paid for on every call."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Per 1,000 tokens, input costs 4 credits and output, 20. A call carries 3,000 of input and 100 of output. Which part weighs more in its cost?",
+      "opciones": [
+        "The input: 12 credits against 2",
+        "The output: 20 credits against 4",
+        "Both the same: 12 credits and 12"
+      ],
+      "explicacion": "The input: 3 × 4 = 12, and 0.1 × 20 = 2. The most likely mistake is 20 against 4, which compares the prices and not what was paid. Output is more expensive per token, but here there are thirty times more input tokens. With other sizes it could be the other way round: you have to multiply."
+    }
+  }
+}

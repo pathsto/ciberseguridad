@@ -1,0 +1,32 @@
+{
+  "original": "d784a63d3f0d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A chat program sends, on every call, all the previous messages. A person writes three messages of 100 tokens and the model answers each one with 50. How many tokens did the model receive, adding up the three calls?",
+      "opciones": [
+        "300",
+        "400",
+        "750"
+      ],
+      "explicacion": "750. The first call carries 100; the second, 100 + 50 + 100 = 250; the third, 250 + 50 + 100 = 400. As in class 13 of How AI models work, the sum of what was sent isn't the last request, which is 400, or what the person wrote, which is 300. The most likely mistake is counting each message only once. Today you're going to put a price on that sum."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A club's agent answers: “Done, I booked the court”. The booking can only be saved in the diary. Someone opens it straight away, without anyone else having touched it, and there is no new booking. How do you count that task?",
+      "opciones": [
+        "As completed, because the agent confirmed it",
+        "As not completed, because the booking isn't there",
+        "As half completed, because it answered"
+      ],
+      "explicacion": "As not completed. What was asked for was a booking, and there isn't one. As in class 15 of How AI models work, a model can write something false in the same tone as something true. The most likely mistake is taking the final sentence as proof. It matters today because you're going to divide by the number of completed tasks, and counting wrong there changes everything."
+    },
+    "rep-3": {
+      "enunciado": "In Python, `gasto = 12` and `hechas = 0`. What happens with `gasto / hechas`?",
+      "opciones": [
+        "The program stops with an error",
+        "It gives 0, because none was done",
+        "It gives 12, the full spending"
+      ],
+      "explicacion": "It stops, with `ZeroDivisionError`. There is no number that says what each one cost if none was done. The most likely mistake is expecting a 0, which would also read as “it was free”. In the practice you'll have to look at that case before dividing."
+    }
+  }
+}

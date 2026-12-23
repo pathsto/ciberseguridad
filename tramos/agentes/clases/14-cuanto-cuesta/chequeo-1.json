@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un agente manda 500 tokens en su primera llamada. En cada vuelta se agregan 300 a la lista, y siempre se manda todo. ¿Cuántos tokens de entrada suman las tres primeras llamadas?",
+      "tipo": "opcion",
+      "opciones": [
+        "1.500",
+        "2.400",
+        "1.100"
+      ],
+      "correcta": 1,
+      "explicacion": "2.400: son 500, 800 y 1.100. El error más probable es 1.500, que sale de multiplicar la primera por tres, como si las vueltas no agregaran nada. Y 1.100 es solo la última llamada: las dos anteriores también se pagaron."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Dos tareas del mismo agente empiezan igual, y en cada vuelta agregan lo mismo. Una se resuelve en 5 vueltas y la otra en 10. Siempre se manda todo, al mismo precio. ¿Cuánto cuesta la de 10 comparada con la de 5?",
+      "tipo": "opcion",
+      "opciones": [
+        "Menos del doble, porque el comienzo es el mismo",
+        "El doble justo, porque tiene el doble de vueltas",
+        "Más del doble, porque las últimas mandan más"
+      ],
+      "correcta": 2,
+      "explicacion": "Más del doble. Las vueltas 6 a 10 son también cinco, pero cada una lleva todo lo de las primeras, así que cuestan más que ellas. El doble justo saldría si cada llamada costara igual. Menos del doble saldría si el comienzo se pagara una sola vez, y se paga en cada llamada."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Cada 1.000 tokens, la entrada cuesta 4 créditos y la salida, 20. Una llamada lleva 3.000 de entrada y 100 de salida. ¿Qué parte pesa más en su costo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La entrada: 12 créditos contra 2",
+        "La salida: 20 créditos contra 4",
+        "Las dos por igual: 12 créditos y 12"
+      ],
+      "correcta": 0,
+      "explicacion": "La entrada: 3 × 4 = 12, y 0,1 × 20 = 2. El error más probable es 20 contra 4, que compara los precios y no lo que se pagó. La salida es más cara por token, pero acá hay treinta veces más tokens de entrada. Con otros tamaños podría dar al revés: hay que multiplicar."
+    }
+  ]
+}
