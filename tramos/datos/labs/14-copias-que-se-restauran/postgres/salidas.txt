@@ -1,0 +1,214 @@
+### A. Copiar y restaurar sin mirar nada más
+
+$ pg_dump -h "$ORIGEN" -d orquideario > trabajo/copia.sql
+
+$ grep -A 3 "^COPY public.plantas" trabajo/copia.sql
+COPY public.plantas (id, genero, sala) FROM stdin;
+1	Cattleya	norte
+2	Miltonia	norte
+3	Oncidium	sur
+
+$ grep -E "OWNER TO|^GRANT" trabajo/copia.sql
+ALTER TABLE public.floraciones OWNER TO orq_duenio;
+ALTER TABLE public.plantas OWNER TO orq_duenio;
+GRANT SELECT,INSERT,DELETE ON TABLE public.floraciones TO orq_app;
+GRANT SELECT,INSERT,UPDATE ON TABLE public.plantas TO orq_app;
+GRANT SELECT ON TABLE public.plantas TO orq_lectura;
+
+$ createdb -h "$NUEVO" -T template0 ensayo
+
+$ psql -X -q -h "$NUEVO" -d ensayo < trabajo/copia.sql; echo "código: $?"
+ set_config 
+------------
+ 
+(1 row)
+
+ERROR:  role "orq_duenio" does not exist
+ERROR:  role "orq_duenio" does not exist
+ERROR:  role "orq_app" does not exist
+ERROR:  role "orq_app" does not exist
+ERROR:  role "orq_lectura" does not exist
+código: 0
+
+### B. Comparar
+
+$ psql -X -At -h "$ORIGEN" -d orquideario -c 'SELECT * FROM plantas ORDER BY id' > trabajo/plantas-origen.txt
+
+$ psql -X -At -h "$NUEVO" -d ensayo -c 'SELECT * FROM plantas ORDER BY id' > trabajo/plantas-ensayo.txt
+
+$ diff trabajo/plantas-origen.txt trabajo/plantas-ensayo.txt && echo iguales
+iguales
+
+$ psql -X -At -h "$ORIGEN" -d orquideario -c 'SELECT * FROM floraciones ORDER BY id' > trabajo/floraciones-origen.txt
+
+$ psql -X -At -h "$NUEVO" -d ensayo -c 'SELECT * FROM floraciones ORDER BY id' > trabajo/floraciones-ensayo.txt
+
+$ diff trabajo/floraciones-origen.txt trabajo/floraciones-ensayo.txt && echo iguales
+iguales
+
+$ psql -X -h "$ORIGEN" -d orquideario -c "\d floraciones"
+            Table "public.floraciones"
+ Column |  Type   | Collation | Nullable | Default 
+--------+---------+-----------+----------+---------
+ id     | integer |           | not null | 
+ planta | integer |           | not null | 
+ fecha  | date    |           | not null | 
+Indexes:
+    "floraciones_pkey" PRIMARY KEY, btree (id)
+Foreign-key constraints:
+    "floraciones_planta_fkey" FOREIGN KEY (planta) REFERENCES plantas(id)
+
+
+$ psql -X -h "$NUEVO" -d ensayo -c "\d floraciones"
+            Table "public.floraciones"
+ Column |  Type   | Collation | Nullable | Default 
+--------+---------+-----------+----------+---------
+ id     | integer |           | not null | 
+ planta | integer |           | not null | 
+ fecha  | date    |           | not null | 
+Indexes:
+    "floraciones_pkey" PRIMARY KEY, btree (id)
+Foreign-key constraints:
+    "floraciones_planta_fkey" FOREIGN KEY (planta) REFERENCES plantas(id)
+
+
+$ psql -X -h "$NUEVO" -d ensayo -c "INSERT INTO floraciones VALUES (9, 99, '2026-10-01')"
+ERROR:  insert or update on table "floraciones" violates foreign key constraint "floraciones_planta_fkey"
+DETAIL:  Key (planta)=(99) is not present in table "plantas".
+[salió con 1]
+
+$ psql -X -h "$ORIGEN" -d orquideario -c "\dt" -c "\dp"
+             List of relations
+ Schema |    Name     | Type  |   Owner    
+--------+-------------+-------+------------
+ public | floraciones | table | orq_duenio
+ public | plantas     | table | orq_duenio
+(2 rows)
+
+                                      Access privileges
+ Schema |    Name     | Type  |       Access privileges       | Column privileges | Policies 
+--------+-------------+-------+-------------------------------+-------------------+----------
+ public | floraciones | table | orq_duenio=arwdDxt/orq_duenio+|                   | 
+        |             |       | orq_app=ard/orq_duenio        |                   | 
+ public | plantas     | table | orq_duenio=arwdDxt/orq_duenio+|                   | 
+        |             |       | orq_app=arw/orq_duenio       +|                   | 
+        |             |       | orq_lectura=r/orq_duenio      |                   | 
+(2 rows)
+
+
+$ psql -X -h "$NUEVO" -d ensayo -c "\dt" -c "\dp"
+            List of relations
+ Schema |    Name     | Type  |  Owner   
+--------+-------------+-------+----------
+ public | floraciones | table | postgres
+ public | plantas     | table | postgres
+(2 rows)
+
+                                Access privileges
+ Schema |    Name     | Type  | Access privileges | Column privileges | Policies 
+--------+-------------+-------+-------------------+-------------------+----------
+ public | floraciones | table |                   |                   | 
+ public | plantas     | table |                   |                   | 
+(2 rows)
+
+
+$ psql -X -h "$ORIGEN" -U orq_lectura -d orquideario -c "SELECT COUNT(*) FROM plantas"
+ count 
+-------
+     6
+(1 row)
+
+
+$ psql -X -h "$NUEVO" -U orq_lectura -d ensayo -c "SELECT COUNT(*) FROM plantas" 2>&1 | sed "s/on socket .* failed/on socket «...» failed/"
+psql: error: connection to server on socket «...» failed: FATAL:  role "orq_lectura" does not exist
+
+### C. Los roles, aparte
+
+$ pg_dumpall -h "$ORIGEN" --roles-only > trabajo/roles.sql
+
+$ grep "ROLE orq_" trabajo/roles.sql > trabajo/roles-orq.sql
+
+$ sed "s/SCRAM-SHA-256[^']*/SCRAM-SHA-256.../" trabajo/roles-orq.sql
+CREATE ROLE orq_app;
+ALTER ROLE orq_app WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS PASSWORD 'SCRAM-SHA-256...';
+CREATE ROLE orq_duenio;
+ALTER ROLE orq_duenio WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB NOLOGIN NOREPLICATION NOBYPASSRLS;
+CREATE ROLE orq_lectura;
+ALTER ROLE orq_lectura WITH NOSUPERUSER INHERIT NOCREATEROLE NOCREATEDB LOGIN NOREPLICATION NOBYPASSRLS;
+
+$ psql -X -q -v ON_ERROR_STOP=1 -h "$NUEVO" -d postgres < trabajo/roles-orq.sql
+
+$ psql -X -h "$NUEVO" -U orq_lectura -d ensayo -c "SELECT COUNT(*) FROM plantas"
+ERROR:  permission denied for table plantas
+[salió con 1]
+
+### D. Restaurar de nuevo, en otra base
+
+$ createdb -h "$NUEVO" -T template0 ensayo2
+
+$ psql -X -q -v ON_ERROR_STOP=1 -1 -h "$NUEVO" -d ensayo2 < trabajo/copia.sql; echo "código: $?"
+ set_config 
+------------
+ 
+(1 row)
+
+código: 0
+
+$ psql -X -h "$NUEVO" -d ensayo2 -c "\dt" -c "\dp"
+             List of relations
+ Schema |    Name     | Type  |   Owner    
+--------+-------------+-------+------------
+ public | floraciones | table | orq_duenio
+ public | plantas     | table | orq_duenio
+(2 rows)
+
+                                      Access privileges
+ Schema |    Name     | Type  |       Access privileges       | Column privileges | Policies 
+--------+-------------+-------+-------------------------------+-------------------+----------
+ public | floraciones | table | orq_duenio=arwdDxt/orq_duenio+|                   | 
+        |             |       | orq_app=ard/orq_duenio        |                   | 
+ public | plantas     | table | orq_duenio=arwdDxt/orq_duenio+|                   | 
+        |             |       | orq_app=arw/orq_duenio       +|                   | 
+        |             |       | orq_lectura=r/orq_duenio      |                   | 
+(2 rows)
+
+
+$ psql -X -h "$NUEVO" -U orq_lectura -d ensayo2 -c "SELECT COUNT(*) FROM plantas"
+ count 
+-------
+     6
+(1 row)
+
+
+$ psql -X -h "$NUEVO" -U orq_lectura -d ensayo2 -c "SELECT COUNT(*) FROM floraciones"
+ERROR:  permission denied for table floraciones
+[salió con 1]
+
+### E. Lo que se perdería
+
+$ psql -X -q -h "$ORIGEN" -d orquideario < postgres/despues.sql
+
+$ psql -X -At -h "$ORIGEN" -d orquideario -c 'SELECT * FROM plantas ORDER BY id' > trabajo/plantas-ahora.txt
+
+$ psql -X -At -h "$NUEVO" -d ensayo2 -c 'SELECT * FROM plantas ORDER BY id' > trabajo/plantas-ensayo2.txt
+
+$ diff trabajo/plantas-ensayo2.txt trabajo/plantas-ahora.txt
+2c2
+< 2|Miltonia|norte
+---
+> 2|Miltonia|sur
+6a7
+> 7|Miltonia|sur
+[salió con 1]
+
+$ psql -X -At -h "$ORIGEN" -d orquideario -c 'SELECT * FROM floraciones ORDER BY id' > trabajo/floraciones-ahora.txt
+
+$ psql -X -At -h "$NUEVO" -d ensayo2 -c 'SELECT * FROM floraciones ORDER BY id' > trabajo/floraciones-ensayo2.txt
+
+$ diff trabajo/floraciones-ensayo2.txt trabajo/floraciones-ahora.txt
+4d3
+< 4|5|2026-09-21
+5a5
+> 6|7|2026-10-03
+[salió con 1]
+
