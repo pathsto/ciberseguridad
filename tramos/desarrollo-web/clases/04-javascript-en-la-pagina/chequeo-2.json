@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. La página de un torneo tiene la lista de anotados. Un programa de la página suma a la lista el nombre que se escribe y no manda nada a ningún lado. Julia agrega el suyo y lo ve. Un minuto después, Omar abre la misma página en su teléfono. ¿Qué ve Omar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La lista con el nombre de Julia",
+        "La lista sin el nombre de Julia",
+        "La lista con el nombre, cuando Julia cierre la página"
+      ],
+      "correcta": 1,
+      "explicacion": "La ve sin Julia. El programa cambió la página abierta en el navegador de Julia, y nada más. A Omar le llega el archivo de siempre. Es fácil elegir la primera, porque Julia vio su nombre en «la página», como si hubiera una sola; hay una por cada navegador que la abrió. Cerrar la pestaña no guarda: descarta el cambio. Para que Omar la vea, el nombre tiene que viajar a un servidor que lo guarde."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En la página de una radio hay un botón «Ver más». El programa dice `boton.addEventListener(\"click\", abrir())`. La función `abrir` anda bien y no devuelve nada. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se abre sola al cargar, y el clic no hace nada",
+        "Se abre con cada clic, como se esperaba",
+        "No se abre nunca, y la consola queda vacía"
+      ],
+      "correcta": 0,
+      "explicacion": "Se abre sola al cargar. Con los paréntesis, `abrir()` se llama en ese momento, y al navegador le queda como encargo lo que devolvió: nada. Por eso el clic no hace nada. Sin paréntesis se entrega la función. La tercera opción es lo que pasaría con el nombre del evento mal escrito, como `\"clik\"`: ahí tampoco hay error, y la función no corre ni una vez."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un club publica una lista con el teléfono de cada socio. Para que los vea solo la comisión, el programa pone `hidden = true` en los teléfonos cuando quien mira no es de la comisión. ¿Alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: un elemento con `hidden` no se dibuja",
+        "Sí, si la función se llama también al cargar la página",
+        "No: los teléfonos ya están en ese navegador"
+      ],
+      "correcta": 2,
+      "explicacion": "No alcanza. Los teléfonos llegaron con la página, y cualquiera los lee con las herramientas del navegador. Que no se dibujen es cierto, y contesta otra pregunta: qué se ve, no qué se tiene. Llamar a la función al cargar evita que aparezcan un instante; el dato igual llegó. Para que alguien no pueda ver algo, el servidor no se lo tiene que mandar."
+    }
+  ]
+}

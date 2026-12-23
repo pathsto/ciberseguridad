@@ -1,0 +1,28 @@
+{
+  "original": "06031c9f0705",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "In the chess club’s table, what are the totals for Finish and Switch?",
+      "opciones": [
+        "450 and 420",
+        "450 and 290",
+        "450 and 550"
+      ],
+      "explicacion": "450 and 290: it’s better to switch, by 160. Switching adds the service, 360, and the cancellation, 60, and subtracts the sale, 130. The site’s name stays out, because it’s renewed in both cases; if you put it in both, you got 470 and 310, with the same difference. 420 forgets the sale. 550 adds it as if it were an expense, and that flips the decision."
+    },
+    "c2-2": {
+      "enunciado": "At the chess club, the cancellation is still under discussion. From what amount would it be better to finish? Write the calculation and how you check it.",
+      "respuesta_modelo": "More than 220. Switching costs 360 minus 130, 230, plus the cancellation. It takes 220 to reach 450. I check it by putting in 220: both come to 450. With 230, switching comes to 460 and it’s better to finish.",
+      "explicacion": "The tie is at 220. If you got 90, you forgot the sale: 450 minus 360. The number alone isn’t enough; you have to try one just above it to see which way it flips."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A workshop pays 70 per month for a program. The contract requires it to pay until December, whether it uses it or not. Another program that does the same job costs 50 per month. If it switches today, what changes in its monthly spending until December?",
+      "opciones": [
+        "It goes down by 20 per month",
+        "It goes up by 50 per month",
+        "It goes up by 120 per month"
+      ],
+      "explicacion": "It goes up by 50. The 70 is paid in both cases, so it stays out even though it’s a future payment. The first option compares the two prices as if the contract could be ended. 120 is what it would pay in total, not what changes. From January the calculation is different: then you do compare 70 and 50."
+    }
+  }
+}

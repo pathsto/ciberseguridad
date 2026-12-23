@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Arreglos de la cooperativa</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script defer src="arreglos.js"></script>
+  </head>
+  <body>
+    <header>
+      <p>Cooperativa de vivienda</p>
+      <nav>
+        <a href="arreglos.html">Arreglos</a>
+        <a href="nuevo.html">Cargar un arreglo</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Arreglos</h1>
+
+      <label for="filtro">Mostrar</label>
+      <select id="filtro">
+        <option value="">Todos</option>
+        <option value="nuevo">Nuevos</option>
+        <option value="en_curso">En curso</option>
+        <option value="cerrado">Cerrados</option>
+      </select>
+      <p id="aviso" role="status"></p>
+
+      <table>
+        <caption>Arreglos cargados, del más nuevo al más viejo</caption>
+        <thead>
+          <tr>
+            <th scope="col">N.º</th>
+            <th scope="col">Arreglo</th>
+            <th scope="col">Sector</th>
+            <th scope="col">Estado</th>
+          </tr>
+        </thead>
+        <tbody id="filas">
+          <tr data-estado="en_curso">
+            <td>3</td>
+            <td>Luz quemada en el pasillo</td>
+            <td>Escalera</td>
+            <td>En curso</td>
+          </tr>
+          <tr data-estado="en_curso">
+            <td>2</td>
+            <td>Pérdida de agua bajo la pileta</td>
+            <td>Lavadero</td>
+            <td>En curso</td>
+          </tr>
+          <tr data-estado="cerrado">
+            <td>1</td>
+            <td>Baldosa floja en la entrada</td>
+            <td>Entrada</td>
+            <td>Cerrado</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>Carga rápida</h2>
+      <form id="carga" method="post" action="/arreglos">
+        <label for="titulo">Qué hay que arreglar (obligatorio)</label>
+        <input id="titulo" name="titulo" type="text" required>
+
+        <label for="sector">Sector</label>
+        <select id="sector" name="sector">
+          <option>Patio</option>
+          <option>Escalera</option>
+          <option>Lavadero</option>
+          <option>Entrada</option>
+        </select>
+
+        <button type="submit">Agregar</button>
+      </form>
+    </main>
+  </body>
+</html>

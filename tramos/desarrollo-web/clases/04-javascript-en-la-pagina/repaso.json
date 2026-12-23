@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "En Python, `notas = [\"baja\", \"alta\", \"baja\"]`. Una función arranca con `total = 0` y hace `for n in notas:`, `if n == \"baja\":`, `total = total + 1`. El `return total` quedó con la misma sangría que ese último renglón, adentro del `if`. ¿Qué devuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "2",
+        "1",
+        "0"
+      ],
+      "correcta": 1,
+      "explicacion": "Devuelve 1. En la primera vuelta encuentra «baja», suma uno y ahí mismo termina la función. La primera opción es lo que daría el `return` afuera del bucle, que es donde uno cree leerlo. El 0 saldría si volviera antes de sumar. En Python, la sangría decide qué está adentro de qué. Hoy vas a ver un lenguaje donde lo deciden las llaves."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El formulario de una guardería tiene `<input id=\"edad\" name=\"edad_nena\">` y se envía a un servidor. Alguien escribe 4. ¿Con qué nombre viaja ese 4?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con `edad`, que es el que identifica al campo",
+        "Con los dos, uno por cada atributo",
+        "Con `edad_nena`, que es el del envío"
+      ],
+      "correcta": 2,
+      "explicacion": "Con `edad_nena`. El atributo `name` es el nombre con el que viaja el dato. El `id` identifica al campo adentro de la página: lo usan la etiqueta, el CSS y, desde hoy, tu programa. La primera opción es el error más común, porque casi siempre los dos dicen lo mismo y no se nota cuál trabaja."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Alguien abre la página de una feria y el servidor contesta un `GET`. Después lee la lista de puestos durante diez minutos, sin tocar nada. ¿Qué sabe el servidor de esos diez minutos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la página sigue abierta, porque la conexión queda en uso",
+        "Nada, por lo que dice el caso: HTTP contesta pedidos y no hubo otro",
+        "Qué puestos leyó, porque la página los manda al mostrarlos"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. En HTTP, el navegador pide y el servidor contesta; con ese pedido contestado, no hay otra cosa que mirar, como en la clase 12 de Redes de datos. La tercera opción solo sería cierta si la página trajera un programa que avise, y eso serían otros pedidos. Una conexión abierta, si quedara, tampoco cuenta qué se está leyendo. Tenelo presente: hoy la página va a cambiar mucho sin que el servidor se entere."
+    }
+  ]
+}

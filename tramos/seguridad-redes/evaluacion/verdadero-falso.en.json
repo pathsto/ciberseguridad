@@ -1,0 +1,581 @@
+{
+  "original": "83f977e451dd",
+  "preguntas": {
+    "vf-inv-01": {
+      "enunciado": "On a server, `ss -ltunp` shows `0.0.0.0:8081` with the program column empty. So no program is listening on that port.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The line already says that something is listening there. The empty column means that `ss` did not show you the program: that happens when it belongs to another user and it is run without `sudo`. Class 1."
+    },
+    "vf-inv-02": {
+      "enunciado": "`ss` shows a program on `[::1]:5984` and on no other address. A machine on the same network cannot open a connection to it, even if no filter cuts it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `::1` is the address each machine uses to talk to itself. It cannot be reached from another machine. Class 1."
+    },
+    "vf-inv-03": {
+      "enunciado": "The plan says that `balanza` is `10.40.1.7`. Today `10.40.1.9` has the MAC of `balanza` in the leases and in the neighbour table. That shows that a machine nobody wrote down has connected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The MAC belongs to a machine on the list. What both sources show is that `balanza` appears with another address, and what has to be corrected is the plan. Class 1."
+    },
+    "vf-inv-04": {
+      "enunciado": "An unused dashboard listens on `*:9200`. A rule on the router that cuts that port does not stop a machine on the same subnet from connecting to it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Two machines on the same subnet talk without going through the router. Turned off, on the other hand, it serves nobody. Class 1."
+    },
+    "vf-inv-05": {
+      "enunciado": "The router allows `cocina -> stock 443` and `stock -> cuentas 5432`, with each machine in its own zone. In the reach count, from `cocina` you also get to `cuentas`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. You get there through `stock`. The count assumes that each machine reached can also fall, and goes on until no new one appears. Class 2."
+    },
+    "vf-inv-06": {
+      "enunciado": "A switch has three VLANs and the router that joins them lets everything through between them. A compromised machine only reaches the ones on its VLAN, because that is the limit.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The VLAN draws the border and the rule decides what crosses it. If the router lets everything through, the reach is that of a single network. Class 2."
+    },
+    "vf-inv-07": {
+      "enunciado": "The only rule between the two is `copias -> servidor 22`: `copias` goes to fetch the data every night. Whoever takes over the server can use it to open a connection to `copias`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The rule lets `copias` start. In the other direction, only the replies of that connection come back. Class 2."
+    },
+    "vf-inv-08": {
+      "enunciado": "Two machines on the same subnet do not need each other. Isolating their ports on the switch stops what they send each other; forbidding it on the router does not.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What they send goes through the switch and does not cross the router. With both ports isolated they do not talk, and both still reach the router. Class 2."
+    },
+    "vf-loc-01": {
+      "enunciado": "A computer receives an ARP reply nobody asked for, with another MAC for the printer. That proves that the message arrived, and not that the printer has changed its card.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Whoever replies writes the MAC and the IP they want, and nobody checks. A change of card is one of the explanations. Class 3."
+    },
+    "vf-loc-02": {
+      "enunciado": "Two DHCP offers arrive for the same request, from two different servers. That proves that someone wants to divert the network's traffic.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It may be a home router plugged in by mistake or a second server that was planned. Two offers are an open question. The list and the switch port help to answer it. Class 3."
+    },
+    "vf-loc-03": {
+      "enunciado": "`.30` appears with a MAC that is not on the list. To know whether it is the usual machine, it is enough to ask again over ARP and see whether the same one answers.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. That is believing the same source again. The fact that separates the explanations comes from elsewhere, such as the machine itself or the switch port. Class 3."
+    },
+    "vf-loc-04": {
+      "enunciado": "A switch accepts IPv6 router advertisements only through the router's port. A machine plugged into another port can still answer with a false MAC over ARP.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. That filter discards router advertisements. ARP is another protocol and still gets through: it takes another measure, such as isolating ports or watching for changes. Class 3."
+    },
+    "vf-loc-05": {
+      "enunciado": "A rule that accepts TCP 3306 has had its counter at zero for a month. That fact is enough to know that it can be deleted without cutting anything.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The zero does not say why. It may be waiting for something that happens once a year, or be covered by another rule. You look at which one decides first and ask about the task. Class 4."
+    },
+    "vf-loc-06": {
+      "enunciado": "The first rule that looks at TCP 443 from `oficina` accepts it towards every server. Further down, another one discards it towards `nomina`. That traffic still gets through.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The first one that matches decides, and it accepts. The one below is covered: someone wanted to forbid something that still gets through. Class 4."
+    },
+    "vf-loc-07": {
+      "enunciado": "In an `inet` table, a rule accepts whatever carries `ip saddr 10.41.2.6`. If that machine makes the same request over IPv6, that rule does not match.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `ip` looks only at IPv4. Another rule or the policy decides the IPv6 request, which is why you test over both families. Class 4."
+    },
+    "vf-loc-08": {
+      "enunciado": "A rule's comment says “review: 2026-10-01” and that date has passed. Since that day `nft` does not apply it, until someone renews it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. To `nft` the comment is just text. The rule stays the same, and the date is only useful if someone looks at it. Class 4."
+    },
+    "vf-sal-01": {
+      "enunciado": "A machine only goes out through a proxy that decrypts nothing, and asks it for `CONNECT clima.test:443`. If it uses HTTPS inside the tunnel, the proxy's log can say which page it requested.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The proxy knows the name, the port and how many bytes went through. The page travels encrypted inside the tunnel. Class 5."
+    },
+    "vf-sal-02": {
+      "enunciado": "A machine asks for names only at its network's DNS server, which looks outside for what it does not know. Even so it can take data out, written into the names it asks for.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The owner of the name receives the question anyway, through an intermediary. Choosing the server does not limit what is asked. Class 5."
+    },
+    "vf-sal-03": {
+      "enunciado": "In a week of logs, `agente` connected to five names. All five go on the list of allowed exits, because the log shows what is needed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The log shows what happened. What is needed comes from the tasks, and a name without a task is asked about before allowing it. Class 5."
+    },
+    "vf-sal-04": {
+      "enunciado": "The filter lets traffic out to `203.0.113.70`, port 443, to use a service. If another site is served from that same address and port, the filter lets you reach it too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The filter sees addresses and ports, not names. Many sites with different owners share an address. Class 5."
+    },
+    "vf-sal-05": {
+      "enunciado": "On the router, the peer `ana` has `AllowedIPs = 10.42.9.5/32`. That line says which address `ana` can use as its own, and not which servers it can reach.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A filter decides what it reaches, and then each service. WireGuard checks that the source matches the key. Class 6."
+    },
+    "vf-sal-06": {
+      "enunciado": "A laptop that comes in through WireGuard was lost. Once its `[Peer]` is deleted from the router's file, its key stops working at that moment.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The running interface keeps accepting it until the file is read again. It has to be removed from both places. Class 6."
+    },
+    "vf-sal-07": {
+      "enunciado": "An SSH key has `command=\"/usr/bin/false\"` and no other option, and the server allows port forwarding. That key cannot use `-L`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `command` changes which program is run and does not touch forwarding. To limit it there are `restrict` and `permitopen`. Class 6."
+    },
+    "vf-sal-08": {
+      "enunciado": "Someone comes in over SSH to `puente` and forwards a port to `camara`, which is on the same subnet. The router does not see the connection from `puente` to `camara`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `puente` opens it and it does not cross the router, which only sees the connection to port 22. The limit goes on `puente` or on `camara`. Class 6."
+    },
+    "vf-sen-01": {
+      "enunciado": "A sensor watches on the internet side, after NAT. It sees a connection to a site, but from that capture alone you cannot tell which computer inside made it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. They all go out with the router's address. To know, you have to watch before NAT, or have the log of the translations. Class 7."
+    },
+    "vf-sen-02": {
+      "enunciado": "A capture on the router ends with `0 packets dropped by kernel`. That proves that the sensor saved everything the machines on the network sent each other in that time.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The counter is about what reached that sensor. What goes from one machine to another through the switch does not pass there, and is not listed as lost. Class 7."
+    },
+    "vf-sen-03": {
+      "enunciado": "A log says `2026-12-02T22:15:00-03:00`. Converted to UTC, that moment is 2 December at 19:15.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Local time is three hours behind, so you add three: it is 01:15 on 3 December. Class 7."
+    },
+    "vf-sen-04": {
+      "enunciado": "The same packet appears at 10:02:30 on `horno` and at 10:00:00 on the router, which sets its time over the network. The clock on `horno` runs 150 seconds ahead.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The router is the reference. From the times on `horno` around then you have to subtract 2 minutes and 30 seconds. Class 7."
+    },
+    "vf-sen-05": {
+      "enunciado": "A question and its answer go between the same two machines and the same two ports. With the five facts the stage uses, they are a single flow.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In the answer, the source and the destination have swapped places. The way out is one flow and the way back, another. Class 8."
+    },
+    "vf-sen-06": {
+      "enunciado": "The same packets are summarized with a silence of 20 seconds and with one of 90. The number of flows may change, and the sum of bytes comes out the same.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The silence decides how many lines the packets are split into. It does not add or remove any. Class 8."
+    },
+    "vf-sen-07": {
+      "enunciado": "A flow shows 3,000,000 IP bytes towards a backup service. That line is enough to state that a 3 MB file was uploaded.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. There are headers in there too, and there may be repeated data or several things. The flow says how much went through, not what it was. Class 8."
+    },
+    "vf-sen-08": {
+      "enunciado": "There is an outgoing flow with one 60-byte packet and none coming back. That is not enough to know whether the server was off or a filter discarded the request.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Both things leave the same line. The answer may also have come back by another path. Class 8."
+    },
+    "vf-dns-01": {
+      "enunciado": "`10.43.1.9` asked for `pasajes.test` and received an address. That line proves that it then connected to the site.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Asking and connecting are two steps. The second one takes a later flow, from the same machine, to that address. Class 9."
+    },
+    "vf-dns-02": {
+      "enunciado": "A DHCP lease runs from 09:00 to 11:00, local time `-03:00`. A query made from that address at 13:30 UTC falls inside the lease.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. In UTC the lease runs from 12:00 to 14:00. First you convert everything to the same zone and then you compare. Class 9."
+    },
+    "vf-dns-03": {
+      "enunciado": "There is a flow to an internet address and no DNS query that gave it. One possible explanation is that the program had it written in.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It may also have kept it from an earlier question, asked another server over encrypted DNS, or a part of the log may be missing. Class 9."
+    },
+    "vf-dns-04": {
+      "enunciado": "`10.43.1.16` asked only once for `horarios.test`, and the answer can be reused for one hour. So in that hour it connected to the site only once.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. With the saved answer it could connect many times, or none, without asking again. Connections are counted in the flows. Class 9."
+    },
+    "vf-dns-05": {
+      "enunciado": "In a TLS 1.3 record the server's certificate is missing. That shows that the site did not present one when connecting.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In TLS 1.3 the certificate travels encrypted. The sensor cannot write it down, even if the server sent it. Class 10."
+    },
+    "vf-dns-06": {
+      "enunciado": "A TLS line shows the name `entrada.test` and says there was ECH. From that line you cannot tell whether the site requested was that one or another.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With ECH, the outer name may be a public one, and the real one goes encrypted. There are also programs that send a similar extension without hiding anything. Class 10."
+    },
+    "vf-dns-07": {
+      "enunciado": "Someone says that another company ordered a transfer. No record speaks to that and none contradicts it, so the sentence is noted down as compatible.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It goes under “without evidence”. For it to be compatible, some line has to point to it. That nothing contradicts it is not a clue. Class 10."
+    },
+    "vf-dns-08": {
+      "enunciado": "You need to know whether a program sent a certain file at 10. Its own log can say so with less data about people than decrypting everyone's traffic.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The program knows the file before encrypting it. You ask only for those fields and that time, and not for everybody else's messages. Class 10."
+    },
+    "vf-lin-01": {
+      "enunciado": "A machine sent 12, 14, 15, 13 and 800 MB over five days. The median is 14 MB, even though the average is above 150.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. In order they are 12, 13, 14, 15 and 800, and the middle one is 14. A single odd day moves the average a lot and the median hardly at all. Class 11."
+    },
+    "vf-lin-02": {
+      "enunciado": "A destination appears on every day the baseline was taken. That shows that someone authorized that connection.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The baseline describes what happened, including what was already wrong. Whoever answers for the machine says whether it is allowed. Class 11."
+    },
+    "vf-lin-03": {
+      "enunciado": "The fourteen-day range goes from 20 to 90 MB. Today the machine sent 4 MB: since it did not go over the maximum, it is within the baseline.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It did not reach the minimum, and that is also being outside. Something done every day may have stopped being done. Class 11."
+    },
+    "vf-lin-04": {
+      "enunciado": "A service moved and several machines have a new destination. To work out the baseline again you use the days after the move, without mixing them with the earlier ones.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The mix describes neither of the two situations. It is worth keeping the previous baseline to see how much it changed. Class 11."
+    },
+    "vf-lin-05": {
+      "enunciado": "A Suricata rule says `http.method; content:\"PUT\";`. If someone requests `GET /PUT`, it raises an alert, because the text is in the request.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `http.method` tells it to look only at the method, and that is `GET`. The `PUT` in the path is left out. Class 12."
+    },
+    "vf-lin-06": {
+      "enunciado": "A rule looks for `/admin` in `http.uri` and raises its alert correctly. If the same request travels over HTTPS and the sensor does not decrypt it, it will not raise one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The sensor sees the addresses, the ports and the start of TLS, but not the path. Its silence does not mean that nobody requested it. Class 12."
+    },
+    "vf-lin-07": {
+      "enunciado": "An alert in `eve.json` carries `action: allowed`. That field says that the request was authorized by someone in the organization.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It says that Suricata did not stop the packet. A rule that only raises an alert puts `allowed` even when the request had no permission. Class 12."
+    },
+    "vf-lin-08": {
+      "enunciado": "Suricata receives a copy of the traffic. Even if a rule changes `alert` to `drop`, the request still arrives, because the original does not go through there.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. To stop it you have to be inline, in the middle of the path. With a copy, the original has already gone on. Class 12."
+    },
+    "vf-ale-01": {
+      "enunciado": "Out of 5,000 connections, 5 are a problem. A rule detects all 5 and is wrong on 1 % of the rest. It raises more useless alerts than useful ones.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 1 % of 4,995 is about 50 alerts, against 5 useful ones. How useful the queue is also depends on how many problems there are. Class 13."
+    },
+    "vf-ale-02": {
+      "enunciado": "A `suppress` silences rule 1000300 for the source `10.44.1.8`, because of an allowed task. If that machine triggers it for another reason, the alert is still written.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It does not tell reasons or destinations apart: it silences the rule for everything that address does. That is why the exception carries a review date. Class 13."
+    },
+    "vf-ale-03": {
+      "enunciado": "A rule changes to one alert per machine and per hour. Since the first one goes out, that limit removes repeats and cannot hide a different problem.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The limit looks at the machine and the time, not the content. The first one may be noise and the one silenced, the one that mattered. Class 13."
+    },
+    "vf-ale-04": {
+      "enunciado": "An alert says that the console was opened, and the person in charge, who has permission, opened it. The rule was right: what is missing is noting the permission, not changing what it looks for.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What the alert says did happen and was allowed. If the rule had been wrong, then it would need correcting. Class 13."
+    },
+    "vf-ale-05": {
+      "enunciado": "In Suricata there is one alert with priority 1 and another with priority 3. The 1 is handled first, because that number already takes into account what your server holds.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The number usually comes from the rule's class, written by someone who does not know your network. The order comes from what is at stake, the evidence and what changes if it waits. Class 14."
+    },
+    "vf-ale-06": {
+      "enunciado": "As a first step, a card proposes cutting the path between two machines and says how to undo it. It is a better start than reinstalling one, which erases records.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. At the beginning little is known and it is easy to be wrong. That is why you start with something that stops or finds out and can be undone. Class 14."
+    },
+    "vf-ale-07": {
+      "enunciado": "A request's `User-Agent` says “source authorized by systems”. That proves that the request carried that text, and not that anyone authorized it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Whoever sent the request wrote it. You quote it with its origin and check it in another source, such as the calendar. Class 14."
+    },
+    "vf-ale-08": {
+      "enunciado": "An agent summarizes alerts and can also close them. Once it is asked not to obey what they say, a text from outside can no longer make it close one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Asking helps and is not enough. The limit goes outside the model: it should not have permission to close them. Class 14."
+    },
+    "vf-mon-01": {
+      "enunciado": "The list of notices is empty, and this hour's test did not arrive either. That does not let you say that the network was quiet.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Something was cut between the test request and the list. The same may have happened with any other notice. Class 15."
+    },
+    "vf-mon-02": {
+      "enunciado": "A request is in the capture, and Suricata, run by hand on it, gives the alert. The `eve.json` the script reads does not have it. The cut is at the rule.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The rule matches when it is tested. The cut is at the log: the alert did not reach the file being read. Class 15."
+    },
+    "vf-mon-03": {
+      "enunciado": "The test leaves the `deposito` zone every hour and arrives fine. That shows that the sensor also sees what `agente` requests, from another zone.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A test holds for its zone, its path and its rule. That is why it is worth making one from each zone. Class 15."
+    },
+    "vf-mon-04": {
+      "enunciado": "An `eve.json` keeps several rounds and the script looks for any test alert. With the sensor turned off, it may say that everything is fine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It finds the alert from an earlier round. That is why each test carries a mark that is not repeated, and you look for this round's one. Class 15."
+    },
+    "vf-mon-05": {
+      "enunciado": "A script writes `FALLA` when a test is missing. If there is no `FALLA` today, you know that it ran and that it found every test.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. If the script does not run, it does not write `FALLA` either. The good news is a line for a correct test with today's time. Class 15."
+    },
+    "vf-mon-06": {
+      "enunciado": "A request is in the server's log and not in the capture. Changing the Suricata rule will not make that alert arrive.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The rule had nothing to compare. The cut is at the sensor: in its location, its command or what it lost. Class 15."
+    },
+    "vf-mon-07": {
+      "enunciado": "Someone narrows the filter to remove a permission too many. Afterwards you also look at the sensor test again, because that change may have cut it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A change in one step can break another. You repeat the whole table: what is allowed, what is forbidden, the notices and the sensor turned off. Class 15."
+    },
+    "vf-mon-08": {
+      "enunciado": "A sensor lost 0.5 % of the packets. Since that is less than 1 %, a request that is not in the capture did not go through there.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The number says how much is missing, not what is missing. The request you want may be among the lost ones. Class 15."
+    }
+  }
+}

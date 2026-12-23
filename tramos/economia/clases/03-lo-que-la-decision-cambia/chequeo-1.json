@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club pagó 800 por un sistema que está a medio instalar. Nadie se los devuelve. Terminarlo cuesta 300 más. Otro que hace lo mismo cuesta 200 en total. ¿Qué cuenta sirve para decidir?",
+      "opciones": [
+        "300 contra 1000: si cambia, pierde también los 800",
+        "1100 contra 200: lo que cuesta cada sistema completo",
+        "300 contra 200: lo que falta pagar con cada opción"
+      ],
+      "correcta": 2,
+      "explicacion": "300 contra 200: conviene cambiar. Los 800 ya salieron en los dos casos. La primera cuenta se los carga solo a cambiar, y por eso dice «terminar». La segunda se los carga solo a terminar. Acá llega a la misma decisión, pero de casualidad: si el otro sistema costara 500, diría «cambiar», y convendría terminar."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca calculó 1000 para un catálogo y ya pagó 2000. Falta un último pago de 400, con precio cerrado. Otro catálogo igual de bueno cuesta 650. ¿Qué conviene y por qué?",
+      "opciones": [
+        "Terminar, porque 400 es menos que 650",
+        "Cambiar, porque ya costó el doble de lo previsto",
+        "Terminar, porque si no se pierden los 2000"
+      ],
+      "correcta": 0,
+      "explicacion": "Terminar, porque de acá en adelante cuesta 400 contra 650. La tercera elige lo mismo por una razón que no sirve: los 2000 no vuelven con ninguna opción, y con esa razón también se terminaría un proyecto al que le faltan 5000. La segunda usa el pasado al revés. Haberse pasado haría desconfiar de una estimación, pero acá el precio está cerrado."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Alguien armó una tabla y dice: «Cambié los 900 ya gastados por 600 y la decisión fue la misma. Entonces está bien hecha». ¿Qué le falta mirar? ¿Con qué otro número probarías?",
+      "respuesta_modelo": "Le falta mirar si la diferencia entre las opciones quedó igual. Si se movió, los 900 están cargados en una sola opción. Probaría también con 0.",
+      "explicacion": "La decisión puede aguantar aunque la tabla esté mal, si el error no alcanza para darla vuelta. La diferencia no perdona: lo que no depende de la decisión no la mueve ni en 1. Probar con 0 ayuda, porque borra el error por completo."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un hotel usa un programa de reservas que funciona en las computadoras de otra empresa, y le paga por mes. El contrato no dice nada sobre pruebas de seguridad. La dueña del hotel firma: «Autorizo a buscar fallas en el programa de reservas y en las computadoras donde funciona, del 3 al 5 de mayo, de 9 a 12». Antes de tocar esas computadoras, ¿qué falta?",
+      "opciones": [
+        "Que la dueña firme otra hoja, solo para esas computadoras",
+        "Que la dueña muestre que está al día con el pago del servicio",
+        "Que la empresa de las computadoras dé su permiso por escrito"
+      ],
+      "correcta": 2,
+      "explicacion": "Que la empresa de las computadoras dé su permiso por escrito. Son de ella: la dueña del hotel decide sobre el hotel. Otra hoja más precisa seguiría firmada por quien no decide sobre esas computadoras. Y pagar da derecho a usar el servicio, no a probarlo. El error más probable es completar el papel sin mirar quién lo firma."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Damián mantiene la página de un club: tiene todas las claves y entra cuando quiere. Un equipo le pide probarla y contesta: «Dale, si la administro yo». ¿Alcanza? ¿Qué harías?",
+      "respuesta_modelo": "No alcanza todavía. Damián puede entrar a mantenerla, y eso no muestra que el club le haya dado poder para autorizar pruebas. Le preguntaría quién decide por el club y pediría el permiso escrito de esa persona, o una nota del club que diga que Damián puede darlo.",
+      "explicacion": "No alcanza con lo que se sabe. Tener las claves muestra que puede entrar, no que puede autorizar a otros. Puede que el club le haya dado ese poder: por eso se pregunta en vez de descartarlo. El error más probable es tomar por dueño a quien contesta más rápido."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un servicio de envíos publica: «Cualquier cliente puede probar su cuenta en nuestro simulador, sin pedir permiso. El sistema real no se prueba». Una librería es clienta y autoriza por escrito a probar sus envíos. ¿Qué se puede hacer hoy?",
+      "opciones": [
+        "Usar el simulador con la cuenta de la librería",
+        "Usar el sistema real, pero con envíos de la librería",
+        "Nada, hasta que el servicio conteste un pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "Usar el simulador con la cuenta de la librería. El dueño del servicio ya lo permitió por escrito, y la librería también. Pedir otro permiso para eso no agrega nada. El sistema real queda afuera aunque los envíos sean propios: los envíos son de la librería, el sistema no. El error más probable es creer que todo lo ajeno espera una respuesta, sin leer si ya la dieron."
+    }
+  ]
+}

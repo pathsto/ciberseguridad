@@ -1,0 +1,135 @@
+{
+  "id": "etica/11",
+  "titulo": "Quién responde cuando actúa un agente",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Separar en un caso lo que está probado de lo que se supone, como en Pensamiento crítico y argumentación.",
+    "Encontrar lo que un argumento da por supuesto, como en la clase 2 de ese mismo tramo.",
+    "No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué causar un daño, no haberlo prevenido, repararlo y rendir cuentas son cuatro preguntas distintas.",
+    "Por qué «lo decidió el agente» no contesta quién responde.",
+    "Por qué la persona más cercana al daño puede no ser la que podía evitarlo."
+  ],
+  "construir": {
+    "que": "El reparto de responsabilidades de un caso ficticio en el que un agente borró copias de respaldo: una línea de tiempo, lo que sabía y podía hacer cada parte, y cuatro respuestas con el hecho que las apoya.",
+    "comprobar": "Tapá los nombres y leé solo los hechos citados: tienen que alcanzar para llegar a tu reparto. Después aplicá el dato nuevo, que el proveedor había avisado. Si con ese dato también cambia lo que sabía quien nunca vio el aviso, volvé a la tabla: corregiste de más."
+  },
+  "objetivos": [
+    "Contestar por separado qué causó un daño, quién tenía que prevenirlo, quién repara y quién rinde cuentas.",
+    "Anotar de cada parte qué sabía, qué podía hacer y qué le tocaba, con el hecho que lo muestra.",
+    "Reescribir frases que esconden quién hizo o decidió algo.",
+    "Revisar un reparto cuando cambia un dato y corregir solo lo que ese dato toca.",
+    "Sostener una postura sobre quién responde, frente a la mejor razón en contra."
+  ],
+  "requiere": [],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "moffatt",
+      "grupo": "base",
+      "para_que": "En inglés. Los párrafos 14 a 32: una empresa dice que no responde por lo que contestó su chatbot, y el tribunal no lo acepta. Es una decisión sobre un reclamo menor en una provincia de Canadá, no una regla general."
+    },
+    {
+      "ref": "responsabilidad-algoritmica",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.1 y 3.3: cómo se pierde de vista a quien responde cuando intervienen muchas personas o cuando se culpa a la computadora. Del §2.2 sale la idea de rendir cuentas ante alguien."
+    },
+    {
+      "ref": "elish",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El resumen y la introducción: cómo la culpa puede caer sobre la persona más cercana aunque casi no controlara el sistema."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Los abrigos del lavadero (8 min)",
+      "texto": "Caso ficticio. Un lavadero de ropa usa un agente que lleva la lista de prendas. Ramona, que atiende el mostrador, le escribe: «Liberá las perchas de lo que ya nadie viene a buscar». El agente marca para donar todo lo que lleva más de un mes. Tito carga las bolsas con esa lista y las lleva a un ropero comunitario. Entre lo donado había doce abrigos ya pagos, y sus dueños los querían. Cuando reclaman, el dueño del lavadero contesta: «Lo decidió el agente». Escribí qué causó que los abrigos se perdieran, quién tendría que haberlo evitado, quién tiene que arreglarlo con esas doce personas y quién les debe una explicación. Puede ser la misma parte en más de una. Al lado de cada respuesta anotá qué dato del caso la apoya y qué te falta saber. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cuatro preguntas que se mezclan (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué pregunta contesta cada frase (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué sabía, qué podía hacer, qué le tocaba (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que se le puede pedir a cada parte (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Frases que esconden a alguien y dos posturas (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Nombrar y revisar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Las copias que se borraron (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Los recargos de los disfraces (18 min)",
+      "pista": "Para cada afirmación, preguntá qué línea lo muestra. Haber podido saber algo no es lo mismo que haberlo sabido."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
