@@ -47,7 +47,10 @@ def lugares():
         sys.exit("turnos no está corriendo. Mirá: sudo systemctl status turnos --no-pager")
     unidad = [propiedad("FragmentPath"), *propiedad("DropInPaths").split()]
     archivos = sorted(glob.glob("/etc/turnos/*")) + glob.glob("/etc/credstore/clave-humedad")
-    archivos += [p for p in re.findall(r":(/\S+)", propiedad("LoadCredential")) if p not in archivos]
+    for ruta in unidad:  # «systemctl show» no muestra LoadCredential=: la ruta sale del archivo de la unidad
+        with open(ruta, encoding="utf-8") as f:
+            nombradas = re.findall(r"^\s*LoadCredential(?:Encrypted)?=[^:\s]+:(/\S+)", f.read(), re.M)
+        archivos += [p for p in nombradas if p not in archivos]
     return {
         "argumentos": ["ps", "-ww", "-o", "args=", "-p", pid],
         "entorno": ["cat", f"/proc/{pid}/environ"],

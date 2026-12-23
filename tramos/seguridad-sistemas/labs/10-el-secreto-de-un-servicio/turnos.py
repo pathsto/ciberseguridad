@@ -34,19 +34,21 @@ def tomar_clave():
         return ARGS.clave, "los argumentos"
     if os.environ.get("TURNOS_CLAVE"):
         return os.environ["TURNOS_CLAVE"], "el entorno"
+    carpeta = os.environ.get("CREDENTIALS_DIRECTORY")
+    if not carpeta:
+        sys.exit("turnos: no encontré la clave: no vino en los argumentos, en el entorno ni como credencial")
     try:
-        with open(os.path.join(os.environ["CREDENTIALS_DIRECTORY"], "clave-humedad"), encoding="utf-8") as f:
+        with open(os.path.join(carpeta, "clave-humedad"), encoding="utf-8") as f:
             clave = f.read().strip()
-    except (KeyError, OSError) as error:
-        sys.exit(f"turnos: no encontré la clave: {error!r}")
+    except OSError as error:
+        sys.exit(f"turnos: no encontré la clave: {error}")
     return clave or sys.exit("turnos: el archivo de la clave está vacío"), "la credencial de systemd"
 
 
 def pedir_humedad():
-    cabecera = f"Bearer {CLAVE}"
     if ARGS.detalle:
-        anotar(f"pido {HUMEDAD} con Authorization: {cabecera}")
-    pedido = urllib.request.Request(HUMEDAD, headers={"Authorization": cabecera})
+        anotar(f"pido {HUMEDAD} con la clave {CLAVE}")
+    pedido = urllib.request.Request(HUMEDAD, headers={"Authorization": f"Bearer {CLAVE}"})
     abrir = urllib.request.build_opener(urllib.request.ProxyHandler({})).open
     with abrir(pedido, timeout=5) as respuesta:
         return respuesta.read().decode().strip()

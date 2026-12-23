@@ -22,13 +22,17 @@ ultima() { journalctl --sync; journalctl -u humedad -n 1 -o cat --no-pager; }
 buscar() { echo '$ python3 buscar.py'; python3 buscar.py | tee /tmp/tabla.txt; }
 fila() { local l=$1; shift; exigir "$l" "$*" "$(awk -v l="$l" '$1 == l {$1 = ""; print substr($0, 2)}' /tmp/tabla.txt)"; }
 
+# Al arrancar en una máquina, systemd deja compartidos los montajes; en un contenedor no lo hace, y sin eso las
+# credenciales no llegan al servicio.
+mount --make-rshared /
+
 titulo 'El equipo'
 grep PRETTY_NAME /etc/os-release; systemctl --version | head -n 1; python3 --version; git --version; uname -r
 
 titulo '1. Crear'
 mostrar bash vivero.sh crear
 if bash vivero.sh crear 2> /dev/null; then falla 'crear corrió dos veces'; fi
-mostrar curl -i http://127.0.0.1/
+mostrar curl -si http://127.0.0.1/
 exigir 'contesta' 200 "$(codigo)"
 exigir 'dueño de la copia' estudiante "$(stat -c %U trabajo/turnos.service)"
 
@@ -78,12 +82,14 @@ sed "s/ --clave $valor//; /^ExecStart=/i $carga" /tmp/inicial.service > trabajo/
 aplicar; exigir 'contesta con detalle' 200 "$(codigo)"; mostrar journalctl -u turnos -n 3 -o cat --no-pager
 sed -i 's/ --detalle//' trabajo/turnos.service
 mostrar cat trabajo/turnos.service
-aplicar; mostrar curl -i http://127.0.0.1/; exigir 'contesta' 200 "$(codigo)"
+aplicar; mostrar curl -si http://127.0.0.1/; exigir 'contesta' 200 "$(codigo)"
 mostrar journalctl -u turnos -n 3 -o cat --no-pager
 buscar
 fila argumentos no no no no; fila entorno no no no no; fila unidad no no no no; fila systemd no no no no
 fila registro no k1 no k1; fila historial k1 k1 k1 k1; fila archivo no no no k1; fila credencial no no k1 k1
 visita systemctl show turnos -p LoadCredential
+visita grep LoadCredential /etc/systemd/system/turnos.service
+mostrar findmnt /run/credentials/turnos.service
 visita cat /etc/turnos/clave-humedad
 visita cat /run/credentials/turnos.service/clave-humedad
 mostrar ls -la /run/credentials/turnos.service
@@ -107,7 +113,7 @@ exigir 'reiniciado usa k2' 'humedad: 200, clave k2' "$(codigo > /dev/null; ultim
 mostrar python3 emisor.py retirar k1
 mostrar python3 emisor.py probar "$clave.vieja"
 exigir 'la vieja' '401: la rechazan' "$(python3 emisor.py probar "$clave.vieja")"
-mostrar curl -i http://127.0.0.1/
+mostrar curl -si http://127.0.0.1/
 exigir 'después de retirar' 200 "$(codigo)"
 mostrar journalctl -u humedad -n 6 -o cat --no-pager
 buscar
@@ -118,7 +124,7 @@ mostrar bash check.sh; bash check.sh > /dev/null || falla 'check rechazó la pr�
 titulo '6. La rotación al revés'
 python3 emisor.py emitir "$clave.nueva"
 mostrar python3 emisor.py retirar k2
-mostrar curl -i http://127.0.0.1/
+mostrar curl -si http://127.0.0.1/
 exigir 'retirar antes de cambiar' 502 "$(codigo)"
 mostrar journalctl -u humedad -n 1 -o cat --no-pager
 mv "$clave.nueva" "$clave"; echo '-- con el archivo ya cambiado, sin reiniciar'; codigo; echo
@@ -143,7 +149,16 @@ if systemd-creds encrypt --with-key=host --name=clave-humedad "$clave" /etc/turn
     rm /etc/turnos/clave.cred
 else falla 'no cifró la credencial'; fi
 sed "s#^LoadCredential=.*#SetCredential=clave-humedad:$nueva#" /tmp/referencia.service > trabajo/turnos.service
-aplicar; buscar; fila systemd k3 k3 k3 k3; fila unidad k3 k3 k3 k3
+aplicar; buscar; fila unidad k3 k3 k3 k3
+visita systemctl show turnos -p SetCredential
+echo '-- con la unidad cerrada, se lo pregunta por D-Bus'
+chmod 600 "$unidad"; systemctl daemon-reload
+visita systemctl cat turnos
+visita busctl --json=short get-property org.freedesktop.systemd1 /org/freedesktop/systemd1/unit/turnos_2eservice org.freedesktop.systemd1.Service SetCredential | tee /tmp/bus.txt
+python3 - "$nueva" <<'PY' || falla 'SetCredential no se vio por D-Bus'
+import json, sys
+print('el valor es la clave:', bytes(json.loads(open('/tmp/bus.txt').read().split('\n')[1])['data'][0][1]).decode() == sys.argv[1])
+PY
 bash check.sh > /tmp/r.txt && falla 'check aceptó SetCredential'; cat /tmp/r.txt
 cp /tmp/referencia.service trabajo/turnos.service
 chmod 755 /etc/turnos; chmod 644 "$clave"; revisar 'el archivo de la clave abierto' 1 'archivo: la puede leer'
