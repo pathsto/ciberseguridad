@@ -1,5 +1,5 @@
 ---
-original: dacb416da339
+original: 6dae1c245cfb
 ---
 # Reference solution: a rule for Teo
 
@@ -62,10 +62,10 @@ Other forms are fine: both on one line separated by a comma, without `(root)` in
 
 ## 5. The setuid programs
 
-- Your list will be longer than the one in output E, which comes from a container with few packages. `passwd`, `chsh`, `chfn`, `gpasswd` and `newgrp` change account data; `su` and `sudo` change account; `mount` and `umount` mount devices. The ones that are setgid `shadow`, such as `chage` and `unix_chkpwd`, only need to read the stored passwords, and that's why they ask for less than root.
+- Your list will be longer than the one in output E, which comes from a container with few packages. `passwd`, `chsh`, `chfn`, `gpasswd` and `newgrp` change account data; `su` and `sudo` change account; `mount` and `umount` mount devices. `ssh-keysign` and `ssh-agent` come with the SSH client. The ones that are setgid `shadow` (`chage`, `expiry` and `unix_chkpwd`) only need to read the stored passwords, and that's why they ask for less than root.
 - **The one in `/usr/local/bin` is `turnos-ayuda`, and no package brings it.** `vivero.sh` put it there. If you found others without a package, the same question applies. Without knowing that, you'd have to note down how it was (owner, date, permissions), take the `s` off and find out who put it there, before deleting it or trusting it again.
 - **After `chmod u-s`** the file is still there and can be run, with the account of whoever calls it. It no longer shows up in the search.
-- **`dpkg -V` with no output** says the contents match what was recorded. It doesn't say the program has no bugs, and it's no use against someone who could change both things.
+- **`dpkg -V` with no output** says the contents match what was recorded. In output E only missing documentation and translation files show up, not the program. It doesn't say the program has no bugs, and it's no use against someone who could change both things.
 - **Taking it off another one:** I'd check who uses it and what stops working, test it on a copy of the machine and look again after each update of the package.
 - **The clean-up:** `visudo -c` answers `parsed OK` and doesn't name `turnos-teo`; `getent passwd teo` shows nothing.
 

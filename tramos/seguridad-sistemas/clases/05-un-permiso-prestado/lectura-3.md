@@ -6,7 +6,7 @@ Tu contraseña está guardada en `/etc/shadow`, un archivo que tu cuenta no pued
 
 ```text
 $ ls -l /usr/bin/passwd
--rwsr-xr-x 1 root root 118168 Apr  7  2025 /usr/bin/passwd
+-rwsr-xr-x 1 root root 121656 Dec 15 16:18 /usr/bin/passwd
 ```
 
 Donde iría la `x` del dueño hay una `s`. Es el permiso **setuid** (*set user ID*): cuando alguien ejecuta ese archivo, el programa corre con la cuenta **del dueño del archivo** y no con la de quien lo llamó. El dueño es root, así que `passwd` puede escribir en `/etc/shadow`. Existe también **setgid**, con la `s` en el lugar del grupo: el programa corre con el grupo del archivo.
@@ -34,14 +34,14 @@ sudo find / -xdev -type f -perm /6000 -printf '%M %u:%g %p\n'
 
 `-xdev` se queda en el mismo sistema de archivos, así que no entra en `/proc`. Si tu máquina tiene `/home` u otra carpeta en una partición aparte, hay que buscar también ahí. `%M` muestra los permisos, `%u:%g` el dueño y el grupo, y `%p` la ruta.
 
-Después, a cada uno se le pregunta de dónde vino. `dpkg -S` busca qué paquete trae ese archivo, y `dpkg -V` compara el contenido de los archivos de un paquete con lo que quedó anotado al instalarlo. Si no muestra nada, no encontró diferencias:
+Después, a cada uno se le pregunta de dónde vino. `dpkg -S` busca qué paquete trae ese archivo:
 
 ```text
 $ dpkg -S /usr/bin/passwd
 passwd: /usr/bin/passwd
-$ dpkg -V passwd
-$
 ```
+
+`dpkg -V` y el nombre del paquete compara el contenido de sus archivos con lo que quedó anotado al instalarlo. Si no muestra nada, no encontró diferencias.
 
 Un nombre de paquete contesta **de dónde vino**. Falta el **para qué**: si nadie usa esa función en ese equipo, se puede retirar. Y si ningún paquete lo trae, alguien lo puso a mano: hay que saber quién y por qué antes de confiar.
 

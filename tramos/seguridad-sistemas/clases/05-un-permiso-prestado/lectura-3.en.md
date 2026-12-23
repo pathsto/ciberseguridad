@@ -1,5 +1,5 @@
 ---
-original: 303211559519
+original: db8cb16b75ab
 ---
 # When the permission is in the file
 
@@ -9,7 +9,7 @@ Your password is stored in `/etc/shadow`, a file your account can neither read n
 
 ```text
 $ ls -l /usr/bin/passwd
--rwsr-xr-x 1 root root 118168 Apr  7  2025 /usr/bin/passwd
+-rwsr-xr-x 1 root root 121656 Dec 15 16:18 /usr/bin/passwd
 ```
 
 Where the owner's `x` would go there's an `s`. It's the **setuid** permission (*set user ID*): when someone runs that file, the program runs with the account **of the file's owner** and not with that of whoever called it. The owner is root, so `passwd` can write to `/etc/shadow`. There's also **setgid**, with the `s` in the group's place: the program runs with the file's group.
@@ -37,14 +37,14 @@ sudo find / -xdev -type f -perm /6000 -printf '%M %u:%g %p\n'
 
 `-xdev` stays on the same file system, so it doesn't go into `/proc`. If your machine has `/home` or another folder on a separate partition, you have to search there too. `%M` shows the permissions, `%u:%g` the owner and the group, and `%p` the path.
 
-Then you ask each one where it came from. `dpkg -S` looks up which package brings that file, and `dpkg -V` compares the contents of a package's files with what was recorded when it was installed. If it shows nothing, it found no differences:
+Then you ask each one where it came from. `dpkg -S` looks up which package brings that file:
 
 ```text
 $ dpkg -S /usr/bin/passwd
 passwd: /usr/bin/passwd
-$ dpkg -V passwd
-$
 ```
+
+`dpkg -V` and the package's name compares the contents of its files with what was recorded when it was installed. If it shows nothing, it found no differences.
 
 A package name answers **where it came from**. The **what for** is missing: if nobody uses that feature on that machine, it can be withdrawn. And if no package brings it, someone put it there by hand: you have to know who and why before trusting it.
 

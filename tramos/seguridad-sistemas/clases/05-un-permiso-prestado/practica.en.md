@@ -1,5 +1,5 @@
 ---
-original: 20b929b9871b
+original: a38089e3cf6f
 ---
 # A rule for Teo
 
@@ -65,7 +65,7 @@ Teo will type exactly `sudo systemctl restart turnos.service` and `sudoedit -u t
    ```
 
 2. Review how it's written with `sudo visudo -cf trabajo/turnos-teo`. Don't go on until it answers `parsed OK`.
-3. Make a copy, `cp trabajo/turnos-teo trabajo/rota`, and take the path off `systemctl`, so it just says `systemctl`. What do you expect `sudo visudo -cf trabajo/rota` to answer? Check it and delete the copy.
+3. Make a copy, `cp trabajo/turnos-teo trabajo/rota`, and take the path off `systemctl`, so it just says `systemctl`. What do you expect `sudo visudo -cf trabajo/rota` to answer? Check it and delete the copy. With saved output: **output F**.
 4. **The prediction.** Teo is going to make these ten requests. Copy the table and write “goes through” or “doesn't” for each one, according to your rule, with the reason in a few words. Notice that 6 asks for the same as 1, written differently:
 
    | No. | Teo's request | With your rule | The result |
@@ -153,6 +153,8 @@ The log belongs to the `balanza` account, which can read it. Only root writes in
 3. At least one isn't brought by any package: the one in `/usr/local/bin`. Find it and answer: what may have put it there? Look for it in `vivero.sh`. What would you have done if you didn't know where it came from?
 4. It's a copy of `true`, a program that does nothing, put there for this practice. Take the permission off with `sudo chmod u-s` and its path, note what you expect to see and repeat the search.
 5. Choose a package from your table and run `sudo dpkg -V` with its name. What does that output check and what doesn't it?
+
+   With saved output, steps 4 and 5 are at the end of **output E**.
 6. Don't take the permission off the others. Choose one that isn't used on your machine and write what you'd check before taking it off, and when you'd look at it again.
 7. Copy your tables outside the virtual machine and clean up with `sudo bash vivero.sh borrar`. Check with `sudo visudo -c` and `getent passwd teo` that nothing is left. What do you expect each one to show?
 
@@ -187,4 +189,193 @@ $ sudo find / -xdev -type f -perm /6000 -printf '%M %u:%g %p\n'
 
 ## Saved output
 
-(In preparation: they come from the test on Debian 13.)
+They come from a run of this lab in a disposable Debian 13 container, with the solution's rule. Don't open them before writing your predictions. A script typed the passwords and changed the notice, so the password prompts don't appear. The page was requested with Python, the commands are as the practice writes them and `[...]` marks what was shortened.
+
+**Output A.** The case just created.
+
+```text
+$ ls -l /srv/turnos /usr/local/lib/turnos
+/srv/turnos:
+total 8
+-rw-r--r-- 1 turnos turnos 47 Dec 23 20:44 avisos.txt
+-rw-r--r-- 1 turnos turnos 37 Dec 23 20:44 plantilla.txt
+
+/usr/local/lib/turnos:
+total 4
+-rw-r--r-- 1 root root 877 Dec 23 20:44 turnos.py
+$ ls -ld /srv/turnos
+drwxr-xr-x 2 root root 4096 Dec 23 20:44 /srv/turnos
+$ wget -qO- http://127.0.0.1:8044/
+Turnos de riego
+- 7:00 invernadero norte
+- 18:30 almácigos
+
+Avisos
+El martes no se riega el vivero sur: hay poda.
+```
+
+**Output B.** The rule installed.
+
+```text
+$ sudo visudo -c
+/etc/sudoers: parsed OK
+/etc/sudoers.d/README: parsed OK
+/etc/sudoers.d/turnos-teo: parsed OK
+$ sudo -l -U teo
+Matching Defaults entries for teo on localhost:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin,
+    use_pty
+
+User teo may run the following commands on localhost:
+    (root) /usr/bin/systemctl restart turnos.service
+    (turnos) sudoedit /srv/turnos/avisos.txt
+```
+
+```text
+$ sudo bash check.sh instalada
+[...]
+lo deja  lo pide la tarea  pedido
+sí       sí                sudo systemctl restart turnos.service
+sí       sí                sudoedit -u turnos /srv/turnos/avisos.txt
+no       no                sudo systemctl stop turnos.service
+no       no                sudo systemctl restart ssh.service
+no       no                sudo systemctl restart turnos.service ssh.service
+no       da lo mismo       sudo systemctl restart turnos
+no       no                sudoedit -u turnos /srv/turnos/plantilla.txt
+no       no                sudoedit /srv/turnos/avisos.txt
+no       no                sudo -u turnos cat /srv/turnos/avisos.txt
+no       no                sudo bash
+
+[...]
+BIEN     coincide con la tarea en estos 10 pedidos. No prueba los que no están en la lista.
+```
+
+**Output C.** The requests with Teo's account. The editor is a script from the test that shows which account it runs with and which file it opened. After request 1, the program was started again by hand, because systemd isn't running there.
+
+```text
+teo$ sudoedit -u turnos /srv/turnos/avisos.txt
+el editor corre como teo y abre /var/tmp/avisosQowCsV2v.txt
+-rw------- 1 teo teo 47 Dec 23 20:44 /var/tmp/avisosQowCsV2v.txt
+$ cat /srv/turnos/avisos.txt
+El jueves no se riega el vivero sur: hay poda.
+$ ls -l /srv/turnos/avisos.txt
+-rw-r--r-- 1 turnos turnos 47 Dec 23 20:44 /srv/turnos/avisos.txt
+$ wget -qO- http://127.0.0.1:8044/ | tail -n1
+El martes no se riega el vivero sur: hay poda.
+teo$ sudo systemctl restart turnos.service
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to system scope bus via local transport: Host is down
+$ wget -qO- http://127.0.0.1:8044/ | tail -n1
+El jueves no se riega el vivero sur: hay poda.
+teo$ sudo systemctl stop turnos.service
+Sorry, user teo is not allowed to execute '/usr/bin/systemctl stop turnos.service' as root on localhost.
+teo$ sudo systemctl restart ssh.service
+Sorry, user teo is not allowed to execute '/usr/bin/systemctl restart ssh.service' as root on localhost.
+teo$ sudo systemctl restart turnos.service ssh.service
+Sorry, user teo is not allowed to execute '/usr/bin/systemctl restart turnos.service ssh.service' as root on localhost.
+teo$ sudo systemctl restart turnos
+Sorry, user teo is not allowed to execute '/usr/bin/systemctl restart turnos' as root on localhost.
+teo$ sudoedit -u turnos /srv/turnos/plantilla.txt
+Sorry, user teo is not allowed to execute 'sudoedit /srv/turnos/plantilla.txt' as turnos on localhost.
+teo$ sudoedit /srv/turnos/avisos.txt
+Sorry, user teo is not allowed to execute 'sudoedit /srv/turnos/avisos.txt' as root on localhost.
+teo$ sudo -u turnos cat /srv/turnos/avisos.txt
+Sorry, user teo is not allowed to execute '/usr/bin/cat /srv/turnos/avisos.txt' as turnos on localhost.
+teo$ sudo bash
+Sorry, user teo is not allowed to execute '/usr/bin/bash' as root on localhost.
+teo$ echo x >> /srv/turnos/avisos.txt
+sh: 1: cannot create /srv/turnos/avisos.txt: Permission denied
+```
+
+**Output D.** The same rule, with Teo in the `sudo` group.
+
+```text
+$ sudo -l -U teo
+Matching Defaults entries for teo on localhost:
+    env_reset, mail_badpass,
+    secure_path=/usr/local/sbin\:/usr/local/bin\:/usr/sbin\:/usr/bin\:/sbin\:/bin,
+    use_pty
+
+User teo may run the following commands on localhost:
+    (ALL : ALL) ALL
+    (root) /usr/bin/systemctl restart turnos.service
+    (turnos) sudoedit /srv/turnos/avisos.txt
+```
+
+```text
+$ sudo bash check.sh instalada
+[...]
+lo deja  lo pide la tarea  pedido
+sí       sí                sudo systemctl restart turnos.service
+sí       sí                sudoedit -u turnos /srv/turnos/avisos.txt
+sí       no                sudo systemctl stop turnos.service
+sí       no                sudo systemctl restart ssh.service
+sí       no                sudo systemctl restart turnos.service ssh.service
+sí       da lo mismo       sudo systemctl restart turnos
+sí       no                sudoedit -u turnos /srv/turnos/plantilla.txt
+sí       no                sudoedit /srv/turnos/avisos.txt
+sí       no                sudo -u turnos cat /srv/turnos/avisos.txt
+sí       no                sudo bash
+[...]
+```
+
+**Output E.** The setuid and setgid programs, and what `dpkg -S` answers for each one.
+
+```text
+$ sudo find / -xdev -type f -perm /6000 -printf '%M %u:%g %p\n'
+-rwxr-sr-x root:shadow /usr/bin/chage
+-rwsr-xr-x root:root /usr/bin/chfn
+-rwsr-xr-x root:root /usr/bin/chsh
+-rwxr-sr-x root:shadow /usr/bin/expiry
+-rwsr-xr-x root:root /usr/bin/gpasswd
+-rwsr-xr-x root:root /usr/bin/mount
+-rwsr-xr-x root:root /usr/bin/newgrp
+-rwsr-xr-x root:root /usr/bin/passwd
+-rwxr-sr-x root:_ssh /usr/bin/ssh-agent
+-rwsr-xr-x root:root /usr/bin/su
+-rwsr-xr-x root:root /usr/bin/sudo
+-rwsr-xr-x root:root /usr/bin/umount
+-rwsr-xr-x root:root /usr/lib/openssh/ssh-keysign
+-rwsr-xr-x root:root /usr/local/bin/turnos-ayuda
+-rwxr-sr-x root:shadow /usr/sbin/unix_chkpwd
+```
+
+```text
+passwd: /usr/bin/chage
+passwd: /usr/bin/chfn
+passwd: /usr/bin/chsh
+passwd: /usr/bin/expiry
+passwd: /usr/bin/gpasswd
+mount: /usr/bin/mount
+login: /usr/bin/newgrp
+passwd: /usr/bin/passwd
+openssh-client: /usr/bin/ssh-agent
+util-linux: /usr/bin/su
+sudo: /usr/bin/sudo
+mount: /usr/bin/umount
+openssh-client: /usr/lib/openssh/ssh-keysign
+dpkg-query: no path found matching pattern /usr/local/bin/turnos-ayuda
+libpam-modules-bin: /usr/sbin/unix_chkpwd
+```
+
+Then, the permission taken off and `dpkg -V`. `missing` is a file the package brings and that isn't there: that image comes without documentation or translations. On an ordinary virtual machine it shouldn't happen.
+
+```text
+$ sudo chmod u-s /usr/local/bin/turnos-ayuda
+$ ls -l /usr/local/bin/turnos-ayuda
+-rwxr-xr-x 1 root root 43432 Dec 23 20:44 /usr/local/bin/turnos-ayuda
+$ sudo dpkg -V sudo
+missing     /usr/share/doc/sudo/CONTRIBUTING.md
+missing     /usr/share/doc/sudo/CONTRIBUTORS.md.gz
+[...]
+```
+
+**Output F.** The broken copy from part 2. In the test it was in another folder; here it has the path from the practice.
+
+```text
+$ sudo visudo -cf trabajo/rota
+trabajo/rota:1:16: expected a fully-qualified path name
+teo ALL=(root) systemctl restart turnos.service
+               ^~~~~~~~~
+```
