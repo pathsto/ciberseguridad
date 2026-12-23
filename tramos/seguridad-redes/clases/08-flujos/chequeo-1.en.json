@@ -1,0 +1,28 @@
+{
+  "original": "c2f2017dfa29",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A sensor saw these four TCP packets in one second:\n\n```text\n10.3.1.5:50001 -> 10.3.2.9:443\n10.3.1.5:50002 -> 10.3.2.9:443\n10.3.2.9:443   -> 10.3.1.5:50001\n10.3.1.5:50001 -> 10.3.2.9:443\n```\n\nHow many flows are there?",
+      "opciones": [
+        "One: they’re the same two hosts and the same service",
+        "Two: one for each direction between the two hosts",
+        "Three: the source port changes in one and the direction in another"
+      ],
+      "explicacion": "Three. The first and the fourth match on all five pieces of data and go together. The second leaves from port 50002: it’s another connection from the same host. The third is the return traffic of the first, with source and destination swapped. The most common mistake is looking only at the addresses, which gives two. Before joining two packets, compare the five pieces of data in order."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. `tcpdump -v` shows a TCP packet like this:\n\n```text\nIP (tos 0x0, ttl 64, id 77, offset 0, flags [DF], proto TCP (6), length 252)\n    10.3.1.5.50001 > 10.3.2.9.443: Flags [P.], ack 1, win 502, length 200\n```\n\nHow many bytes does this packet add to its flow, with the count used in this stage?",
+      "opciones": [
+        "200",
+        "252",
+        "452"
+      ],
+      "explicacion": "252, the size of the IP packet: 200 of data and 52 of headers. 200 is the most frequent mistake, because it’s the number at the end of the line and the only one you see without `-v`. 452 adds the two and counts the data twice. No count is the only possible one: some logs keep both. What doesn’t work is mixing them when you compare."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A sheet of flows has a line from `10.3.1.5` to `10.3.1.8`. The two hosts are on the same network, connected to the same switch. The sensor is on the router. What would you ask yourself before using that line?",
+      "respuesta_modelo": "How that sensor could have seen it. What two hosts on the same network say to each other doesn’t normally go through the router. Either the line comes from another sensor, or the traffic took that detour for some reason, or there’s an error in the data. And if that one shows up, others are missing: the absence of more lines between hosts on that network doesn’t mean they didn’t talk.",
+      "explicacion": "A flow says what passed by the sensor’s location. Any answer that asks where the data comes from before drawing conclusions is fine. The reverse matters even more: a missing line only means that it wasn’t seen there."
+    }
+  }
+}

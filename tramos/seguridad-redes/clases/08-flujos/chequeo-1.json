@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un sensor vio estos cuatro paquetes TCP en un segundo:\n\n```text\n10.3.1.5:50001 -> 10.3.2.9:443\n10.3.1.5:50002 -> 10.3.2.9:443\n10.3.2.9:443   -> 10.3.1.5:50001\n10.3.1.5:50001 -> 10.3.2.9:443\n```\n\n¿Cuántos flujos hay?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno: son los mismos dos equipos y el mismo servicio",
+        "Dos: uno por cada sentido entre los dos equipos",
+        "Tres: cambia el puerto de origen en uno y el sentido en otro"
+      ],
+      "correcta": 2,
+      "explicacion": "Tres. El primero y el cuarto coinciden en los cinco datos y van juntos. El segundo sale del puerto 50002: es otra conexión del mismo equipo. El tercero es la vuelta de la primera, con origen y destino cambiados de lugar. El error más común es mirar solo las direcciones, que da dos. Antes de juntar dos paquetes, compará los cinco datos en orden."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. `tcpdump -v` muestra un paquete TCP así:\n\n```text\nIP (tos 0x0, ttl 64, id 77, offset 0, flags [DF], proto TCP (6), length 252)\n    10.3.1.5.50001 > 10.3.2.9.443: Flags [P.], ack 1, win 502, length 200\n```\n\n¿Cuántos bytes suma este paquete a su flujo, con la cuenta de este tramo?",
+      "tipo": "opcion",
+      "opciones": [
+        "200",
+        "252",
+        "452"
+      ],
+      "correcta": 1,
+      "explicacion": "252, el tamaño del paquete IP: 200 de datos y 52 de cabeceras. 200 es el error más frecuente, porque es el número que está al final del renglón y el único que se ve sin `-v`. 452 suma los dos y cuenta los datos dos veces. Ninguna cuenta es la única posible: hay registros que guardan las dos. Lo que no sirve es mezclarlas al comparar."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una planilla de flujos tiene un renglón de `10.3.1.5` a `10.3.1.8`. Los dos equipos están en la misma red, conectados al mismo switch. El sensor está en el router. ¿Qué te preguntarías antes de usar ese renglón?",
+      "respuesta_modelo": "Cómo pudo verlo ese sensor. Lo que hablan entre sí dos equipos de la misma red normalmente no pasa por el router. O el renglón viene de otro sensor, o el tráfico dio esa vuelta por alguna razón, o hay un error en los datos. Y si aparece ese, faltan otros: que no haya más renglones entre equipos de esa red no quiere decir que no hayan hablado.",
+      "explicacion": "Un flujo dice lo que pasó por el lugar del sensor. Está bien cualquier respuesta que pregunte de dónde sale el dato antes de sacar conclusiones. La inversa importa todavía más: la ausencia de un renglón solo significa que ahí no se vio."
+    }
+  ]
+}

@@ -165,6 +165,14 @@
       "titulo": "Zeek: conn.log",
       "por_que": "Class 8. Read: uid, conn_state, history and the byte fields. Explains how to read a connection log, which joins both directions; the class supplies it already saved and does not ask you to install Zeek."
     },
+    "zeek-conn-campos": {
+      "titulo": "Zeek: base/protocols/conn/main.zeek",
+      "por_que": "Class 8. Read: Conn::Info, with duration, conn_state, history and the packet and byte fields. Says what each field of conn.log counts and what duration leaves out. Link only."
+    },
+    "zeek-tiempos": {
+      "titulo": "Zeek: base/init-bare.zeek",
+      "por_que": "Class 8. Read: tcp_inactivity_timeout and udp_inactivity_timeout, with their default values. Says after how much silence Zeek closes a connection. The page is very long: it is best to search for the name. Link only."
+    },
     "zeek-dns": {
       "titulo": "Zeek: dns.log",
       "por_que": "Class 9. Read in full. Shows what a query and response record keeps, and how to join it with its connection."
