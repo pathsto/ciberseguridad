@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una escuela de música tiene una planilla con una fila por alumno y por curso, y en cada fila, el aula del curso. El único alumno de arpa se da de baja y se borra su fila. Un mes después, nadie sabe en qué aula se daba arpa. ¿Qué cambio evita que vuelva a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar la fila de arpa con el alumno vacío cada vez que un curso se queda sin gente",
+        "Guardar el aula de cada curso en una tabla aparte, con una fila por curso",
+        "Hacer una copia de la planilla antes de cada baja, y buscar ahí lo que falte"
+      ],
+      "correcta": 1,
+      "explicacion": "La tabla de cursos. El aula es un dato del curso, y estaba guardada en filas que hablan de alumnos: se fue con el último. Con una fila por curso, borrar alumnos no la toca. Dejar el alumno vacío conserva el aula, pero obliga a acordarse en cada baja y deja filas que no son de ningún alumno, que después se cuentan como si lo fueran. La copia permite recuperar el dato si alguien nota que falta, y no evita que se pierda."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la planilla de turnos de un lavadero de autos, cada fila dice qué persona trabajó qué día y en qué sector. En tres meses, cada persona apareció siempre en el mismo sector. ¿Alcanza eso para guardar el sector una sola vez por persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: con tres meses de filas y ningún caso en contra, el sector depende de la persona",
+        "No: aunque una regla lo fijara, conviene dejarlo escrito en cada turno para no perderlo",
+        "Todavía no: falta saber si el lavadero permite que alguien cambie de sector"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta la regla. Las filas muestran lo que pasó, y lo que hay que saber es qué puede pasar. Si alguien puede cubrir otro sector un día, guardar uno solo por persona no deja anotarlo. La primera opción es el error más común: tomar una coincidencia larga por una regla. Un solo caso en contra la habría descartado, pero que no haya ninguno no la prueba. La segunda se va al otro extremo: si la regla dijera que el sector es fijo, repetirlo en cada turno solo daría ocasión de que se contradiga."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una planilla de empleados tiene estas tres filas, con legajo, nombre, sector y encargado: (7, Ana, secado, Luz), (9, Ana, aspirado, Luz) y (7, Ana, aspirado, Luz). ¿Cuál de estas flechas ya queda descartada por las filas?",
+      "tipo": "opcion",
+      "opciones": [
+        "`nombre → legajo`",
+        "`sector → encargado`",
+        "`legajo → nombre`"
+      ],
+      "correcta": 0,
+      "explicacion": "`nombre → legajo`. Ana aparece con el 7 y con el 9: un mismo nombre con dos legajos alcanza para descartarla. En las otras dos no hay ningún choque: el 7 siempre es Ana, y cada sector tiene siempre a Luz. Eso no las prueba, solo las deja en pie hasta conocer la regla. El error más probable es leer la flecha al revés: que dos legajos compartan el nombre no molesta a `legajo → nombre`."
+    }
+  ]
+}
