@@ -1,0 +1,32 @@
+{
+  "original": "9efc4b9f77af",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A theater stores each booking with AES-GCM and uses the show number as associated data. When opening a booking, the program gives `InvalidTag`. What is known?",
+      "opciones": [
+        "That someone without permission modified that booking",
+        "That something used to open doesn't match what was used to encrypt",
+        "That the key is right and the associated data isn't"
+      ],
+      "explicacion": "Only that something doesn't match: the key, the nonce, the ciphertext, the tag or the show number. The message doesn't say which, or whether it was on purpose. The first option is the most common mistake: an attack gives that message, and so does using another year's key by accident. Today you'll work with several keys at once, and `InvalidTag` will appear when one isn't the right one."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A rowing club has a folder and a list with the SHA-256 of each file, made yesterday. The list is on a USB stick that nobody else could touch. Today the hashes are calculated again and only one is different. What does that show?",
+      "opciones": [
+        "That that file changed since yesterday, and the others didn't",
+        "That that file was changed by someone from outside the club",
+        "That the list is no longer any good for the other files"
+      ],
+      "explicacion": "That that file changed. With SHA-256, the same content gives the same hash, and there's no known way to build other content that gives the same one. It holds because the list was out of reach of whoever could change the files: if it had been in the same folder, it could have been redone. It doesn't say who made the change or why. Today you'll use hashes for the opposite: showing that some files did **not** change."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A sheet music library uses HKDF to derive one key per collection from a single secret. The salt and the info values are written in a program that anyone can read. Someone copied **the secret**. The library keeps it, moves every info value from `v1` to `v2` and encrypts everything again. What can whoever has the copy open now, if they get hold of the new files?",
+      "opciones": [
+        "None: with another info value, the keys are different",
+        "Only those in one collection: each one has its own key",
+        "All of them: with the secret they can calculate the `v2` keys too"
+      ],
+      "explicacion": "All of them. The `v2` keys are different from the `v1` ones, but they come from the same secret, and the salt and the info values are in plain view: they do the same calculation as the library. Moving to `v2` would help if a derived key had leaked, because there's no way back from it to the secret. The second option also belongs to that other case. What was needed here was another secret, and encrypting again. Today you'll ask yourself the same question with other keys: what can be obtained from what was copied."
+    }
+  }
+}

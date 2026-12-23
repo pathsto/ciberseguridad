@@ -1,0 +1,55 @@
+{
+  "original": "b48216b8b2b5",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In March, someone who left a radio museum took the data key for the “buyers” file. The museum's system changes the master key on its own every three months. In June, the person in charge says: “It's sorted, there was a change after March.” What do you look at to know whether that person's key opens today's file?",
+      "opciones": [
+        "Whether the date of the last master key change is after March",
+        "Whether the master key used in March has been destroyed",
+        "Whether “buyers” was encrypted again with another data key after March"
+      ],
+      "explicacion": "Whether the file has another data key. It's the only thing that changes what the key they took can do. The automatic change renews the master key and redoes the cards; the data key is still the one from March, even after ten changes. Destroying the old master key doesn't affect it either, because that person doesn't need it. And even if the file was encrypted again, if they took the box too, they can read what was there in March."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A choir keeps its recordings in boxes with cards, and the master key on another machine. So as not to lose anything, every night a program copies everything, the folder and the master key, to a single unencrypted external disk. The disk is stolen. What can the thief read?",
+      "opciones": [
+        "Nothing: on the disk, the recordings are still encrypted",
+        "All the recordings",
+        "The recordings from the last night, and not the earlier ones"
+      ],
+      "explicacion": "All of them. The disk had the boxes, the cards and the master key: the complete path. Keeping the master key apart worked while it was apart, and the backup put them together again. It isn't an argument against having backups: without a copy of the master key, one broken machine leaves everything unreadable. The copy of the master key goes somewhere other than the copy of the boxes. Now the master key has to be changed, and all the data keys too."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An agent puts together a hat factory's monthly report. It asks a service window for each invoice; the window opens only that month's and writes everything down. The report carries a single figure, the total sold, and the invoices have names and addresses. Which change most reduces what can get out through the agent?",
+      "opciones": [
+        "Having the window add up the invoices and hand over the total",
+        "Having the window hand over the data key for each of the month's invoices, and not the invoice",
+        "Having the window also write down the time and the reason for each request"
+      ],
+      "explicacion": "Having it hand over the total. The agent can't repeat a name it never read, and a text hidden in an invoice doesn't reach it either. Handing over data keys is worse than what there is now: with them it opens the same invoices, afterwards too, and with no log. A fuller log helps to go over what happened, and doesn't change what the agent sees. The useful question isn't only whether it has the key: it's what it needs for the errand."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A map archive changes its master key. To check that the boxes weren't touched, it compares their hashes with a list stored in the same folder, where several people can write. They all match. What does that check show?",
+      "opciones": [
+        "That nobody modified the boxes during the change",
+        "That the boxes and the list match each other now",
+        "That the new cards open with the new master key"
+      ],
+      "explicacion": "That they match today. As in class 3 of this stage, a hash only detects a change if the reference is out of reach of whoever made it: here, whoever modifies a box can redo the list too. For what they're after, the list would have to be somewhere else. And it says nothing about the cards, because it doesn't look at them: that's checked by opening a file."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A crossword magazine stores the solutions for the issues that haven't come out yet. Each one has its own data key, wrapped with the master key. On **Tuesday**, someone copies the complete folder, with boxes and cards, and no key. The cards say `m1`. On **Thursday**, as scheduled, the magazine moves to master key `m2` and redoes all the cards. It doesn't delete `m1`, because “it's no longer used.” On **Saturday**, the same person gets hold of `m1`. What can they read, and how do they get there? Would anything have been different if `m1` and all its copies had been destroyed on Thursday? What would you do on Saturday, in what order, and what isn't fixed? Say too which test would change your mind.",
+      "respuesta_modelo": "They can read all the solutions they copied on Tuesday. With `m1` they open Tuesday's cards, get the data keys out and with those open the boxes. And if they can see today's folder, they also open today's boxes that already existed on Tuesday: redoing the cards didn't change their data key. They don't reach what was stored for the first time after the change, because that data key was never wrapped with `m1`. If `m1` and all its copies had been destroyed on Thursday, on Saturday there would have been nothing to get hold of, and Tuesday's copy would still be closed. On Saturday: I stop using `m1` for anything; I give a new data key to each file that existed on Tuesday and encrypt it again; I check that they all open and destroy `m1` and the old data keys. What was copied on Tuesday isn't fixed: I assume those solutions have been read and, if possible, change the crosswords that haven't come out. Test: with `m1` and Tuesday's folder, I try to open today's boxes; before, they open, and afterwards they have to be rejected. Finding out that Tuesday's copy didn't include the cards would change my mind: without them, `m1` opens nothing of what was copied.",
+      "explicacion": "The key is putting together two copies from different days. On Tuesday the folder wasn't enough, and on Saturday `m1` looks old and unused; together they open everything. An easy mistake is to look only at today's cards, which say `m2`, and conclude that `m1` opens nothing. Another is to answer with a master key `m3`: it redoes cards and leaves the same data keys. “It's no longer used” doesn't mean “it no longer opens”: a retired master key counts as long as some old card exists, including in someone else's hands. That's why retiring a key includes destroying it, after deciding what happens with the backups."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. It's confirmed that someone copied the data key for a pastry shop's recipe file. It's the only key that opens it, and the file is needed. Which of these plans do you follow?",
+      "opciones": [
+        "Delete the key immediately, so that it's never used again",
+        "Carry on with it until the next scheduled change, and write it down",
+        "Open the file with it, check that the content is right, encrypt it again with another one and then delete it"
+      ],
+      "explicacion": "Open it, check, encrypt again and delete. An exposed key is no longer used to protect anything new, but it may be needed, with care, to open what was already encrypted. Checking the content isn't a detail: whoever copied the key may have encrypted a fake file that opens just the same. Deleting it right away leaves the recipes unreadable for the pastry shop, and takes nothing away from whoever already has their copy. Waiting for the scheduled change leaves it working all that time."
+    }
+  }
+}
