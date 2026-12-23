@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un pedido empezó el 28 de abril y terminó el 6 de mayo. Alguien lo trabajó el 28 de abril, el 2 de mayo y el 6 de mayo. Abril tiene 30 días. ¿Cuántos días hubo de trabajo y cuántos de espera?",
+      "opciones": [
+        "3 de trabajo y 5 de espera",
+        "3 de trabajo y 6 de espera",
+        "3 de trabajo y 9 de espera"
+      ],
+      "correcta": 1,
+      "explicacion": "3 y 6. En abril hay tres días, 28, 29 y 30, y en mayo seis: 9 en total, contando el primero y el último. 9 − 3 = 6. Quien pone 5 restó las fechas y no sumó un día. Quien pone 9 tomó el total como espera."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un museo, la comisión aprueba solo los días 20. Un pedido le llegó el 17 y se aprobó el 20. Si le hubiera llegado el 12, y nada más cambiara, ¿cuándo se aprobaba?",
+      "opciones": [
+        "El 15, cinco días antes",
+        "El 17, tres días antes",
+        "El 20, el mismo día"
+      ],
+      "correcta": 2,
+      "explicacion": "El 20. La reunión tiene día fijo, así que los cinco días que se ganan antes se esperan ahí. Mover toda la cola cinco días para atrás solo vale cuando lo que sigue también puede adelantarse."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el recorrido de una compra, el pedido estuvo 10 días quieto en Depósito. Alguien escribe: «Depósito es lento». ¿Qué parte sostiene el recorrido, cuál no, y qué preguntarías?",
+      "respuesta_modelo": "Sostiene que el pedido estuvo 10 días en Depósito sin que nadie lo tocara. No sostiene que Depósito sea lento. Preguntaría qué otras tareas tenía esos días y si sabía que el pedido estaba ahí.",
+      "explicacion": "La espera dice dónde, no por qué. Pudo haber un inventario, una licencia o un correo que nunca llegó. Si tu pregunta es otra, sirve si su respuesta ayuda a distinguir entre esos motivos."
+    }
+  ]
+}
