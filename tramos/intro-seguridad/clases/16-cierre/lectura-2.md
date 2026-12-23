@@ -33,7 +33,7 @@ Mirá también **el archivo**. Una foto de tu dibujo puede mostrar lo que había
 
 Y mirá **quién publica**. Tu nombre junto a «el local de mi tía» puede señalar el lugar. No cuentes qué relación tenés con el sistema.
 
-**Guardá dos versiones.** La completa queda con vos y con quien es responsable del sistema. La que se muestra, con su lista de constancias, es la que reciben también los dos pares. Cambiar datos para mostrarla no cambia las conclusiones: si al sacar una línea se corta un hilo, poné en su lugar una equivalente inventada. Avisá que hay datos cambiados, sin decir cuáles eran.
+**Guardá dos versiones.** La completa queda con vos y con quien es responsable del sistema. La que se muestra, con su lista de constancias, es también la que le pegás a tu asistente si validás el proyecto con él. Cambiar datos para mostrarla no cambia las conclusiones: si al sacar una línea se corta un hilo, poné en su lugar una equivalente inventada. Avisá que hay datos cambiados, sin decir cuáles eran.
 
 Lo que se publica no siempre se puede deshacer: alguien pudo guardar una copia. La revisión va antes.
 

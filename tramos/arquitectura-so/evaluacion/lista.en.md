@@ -1,13 +1,13 @@
 ---
-original: 0c42ebeaed35
+original: 7e82932cfa89
 ---
 
 # Checklist for Computer Architecture and Operating Systems
 
 This is the stage's rubric, written as boxes you can observe. Use it after answering a [case](casos.md) or the [examiner](examinador.md):
 
-- **On your own:** from what you wrote or recorded.
-- **With another person:** they give you a case you have not seen and tick the boxes while you answer, or afterwards from the recording or the text.
+- **With a case:** from what you wrote or recorded.
+- **With the examiner:** from your own sentences, copied from the chat. You tick the boxes yourself.
 
 **How to tick.**
 

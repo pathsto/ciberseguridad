@@ -1,11 +1,11 @@
 ---
-original: 6960be6c210c
+original: a54e575723b4
 ---
 # The oral rehearsal
 
 **Help allowed: no help.** You can use paper, the terminal and `diagnostico.py`. No notes and no search engines. Don’t read “The case” until you have the clock ready. It’s fictional.
 
-It’s a rehearsal: it shows you where you get stuck and doesn’t count as the stage’s oral, even if you do it with someone else. It doesn’t include the challenges, which haven’t been published yet, or the questions from two earlier stages. For those, another day, choose a question from the final self-assessment of two stages you’ve already taken and answer it out loud.
+It’s a rehearsal: it shows you where you get stuck. You can do it on your own or with someone: it’s worth the same. It doesn’t include the questions from two earlier stages. For those, another day, choose a question from the final self-assessment of two stages you’ve already taken and answer it out loud.
 
 ## Getting ready (5 min)
 
@@ -17,7 +17,7 @@ In the lab folder, run `bash preparar.sh`. Then choose how you’re going to do 
 
 **Without Python,** say what you expect from each command all the same. The other person reads you the output, which is in the solution; if there’s nobody, cover the solution with a sheet of paper and move it down one point at a time.
 
-This way of dividing the time is ours. Whoever gives you your oral may use another.
+This way of dividing the time is ours. You can use another.
 
 | Minutes | What you do |
 | --- | --- |
@@ -76,4 +76,4 @@ If you’re stuck for more than a minute, note where and go on to the next one. 
 1. Without correcting anything, write in one line what you said at each point and where you got stuck. Next to it, your confidence from 1 to 5.
 2. Save those lines on the site and only then open the solution. Next to each row of its list, copy the sentence you said. If there’s no sentence, that point is missing.
 
-The case and the way the time is divided are our own. What the live practice and the oral ask for comes from the [stage plan](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json), in Spanish.
+The case and the way the time is divided are our own. What the practice and the oral ask for comes from the [stage plan](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json), in Spanish.

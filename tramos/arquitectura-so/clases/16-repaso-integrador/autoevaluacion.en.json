@@ -1,5 +1,5 @@
 {
-  "original": "81ecef38e45b",
+  "original": "ed82d4ef66a2",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A program that does sums without a pause runs with 4 threads on a virtual machine with 1 virtual CPU. The real computer has 8 cores, almost idle. To make it finish sooner, someone changes it to 8 threads. What do you expect?",
@@ -20,7 +20,7 @@
       "explicacion": "Each one has its own. A program sees virtual addresses, and each process has its own address space with its own table. The same number can lead to different places in real memory. To share it they’d have had to ask for that, with shared memory, and the address alone doesn’t show it. The test: change it in one and look at it in the other. It’s from classes 2 and 4."
     },
     "final-3": {
-      "enunciado": "Fictional case. A peer is reviewing your project and wants to know whether the list the server delivers is the right one. Which evidence is most use to them?",
+      "enunciado": "Fictional case. Someone is reading your project and wants to know whether the list the server delivers is the right one. Which evidence is most use to them?",
       "opciones": [
         "Your script’s last line, `listo`, with the code 0 and the date you ran it",
         "The request with its output, the original file and the comparison between the two",

@@ -1,5 +1,5 @@
 ---
-original: 186029290d6f
+original: 35b3b7331164
 ---
 # One answer for the rehearsal
 
@@ -24,7 +24,7 @@ Repair: remove the one that drops, or move it below the one that accepts. Wideni
 10.160.20.14, puerto 7700: conexión rechazada
 ```
 
-Now it gets there. The filter is ruled out for this request, and so is the path there and back: the RST came back. To know who sent it, the capture on `camas`:
+The request no longer gets lost: a RST came back. To find out whether it reached `camas` and who sent it, the capture on `camas`:
 
 ```text
 IP (ttl 63) 10.160.10.21.41000 > 10.160.20.14.7700: Flags [S], seq 1000, length 0
@@ -71,6 +71,6 @@ The empty rows tell you what to rehearse again.
 
 You need a network that fails for a reason you don’t know. **With someone else:** have them copy your repaired `trabajo/refugio.txt`, change two values in the `camas` block or in the rules on `r1` and not tell you which. You start with the request. **Without anyone else:** change just one yourself, chosen with a die, and write down the exact message and what would be seen on `camas` before you run anything: 1 or 2, the prefix of `camas`, to `/16`; 3 or 4, its default route, to `10.160.20.2`; 5 or 6, the port in the rule, to 7701. If you get the message right and the capture wrong, carry on from there.
 
-With your project built, the closest thing to the live practice is for someone else to break two things on your virtual machine, on a copy.
+With your project built, the closest thing to the final practice is to break two things on your virtual machine, on a copy, chosen with a die or by someone else, if you like.
 
-A complete list doesn’t replace the oral either. All the material is our own.
+With another case, use only the rows of the list that apply to it: the ones about `seq 0` and the RST, for example, don’t apply if none came back. When none of the rows that apply is left empty, the oral is done. You decide. All the material is our own.

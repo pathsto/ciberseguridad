@@ -1,25 +1,26 @@
 # Evaluación de Arquitectura de computadoras y sistemas operativos
 
-Cuatro piezas para comprobar por tu cuenta lo aprendido en las dieciséis clases del tramo. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 10.
+Cinco piezas para comprobar por tu cuenta lo aprendido en las dieciséis clases del tramo. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 10.
 
 | Pieza | Qué es | Quién corrige |
 |---|---|---|
 | [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 64 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 32, 4 de cada criterio. Mide si reconocés una idea, no si la sabés usar. | El sitio, solo |
 | [`casos.md`](casos.md) | Dos casos nuevos, cada uno con una variante para otro día. Algo falla, hay salidas preparadas y varias personas proponen arreglos. Cinco preguntas por caso, y al final un dato para comprobar tu predicción. | Vos, con la lista |
-| [`lista.md`](lista.md) | La rúbrica en casillas que se pueden observar. Cada casilla se marca solo si copiás al lado la frase o la cuenta tuya que la muestra. | Vos u otra persona |
+| [`lista.md`](lista.md) | La rúbrica en casillas que se pueden observar. Cada casilla se marca solo si copiás al lado la frase o la cuenta tuya que la muestra. | Vos |
 | [`examinador.md`](examinador.md) | **Opcional.** Un texto para pegar en el chat de tu propio asistente de IA (está pensado para que alcance uno gratuito). Te toma un oral con un caso nuevo, repregunta y te da una devolución con citas tuyas. No decide si aprobaste. | Tu asistente, como sugerencia |
+| [`validar-proyecto.md`](validar-proyecto.md) | Un prompt para que tu asistente mire tu proyecto objetivo por objetivo, y una lista corta para hacerlo sin asistente. | Vos, con esa ayuda |
 
-**Todo se hace en papel.** Los casos traen salidas preparadas para el caso, que no salen de una máquina que hayamos corrido, y lo dicen. No hace falta máquina virtual, ni Docker, ni `sudo`.
+**La evaluación se hace en papel.** Los casos traen salidas preparadas para el caso, que no salen de una máquina que hayamos corrido, y lo dicen. No hace falta máquina virtual, ni Docker, ni `sudo`. El proyecto sí pide una máquina virtual propia.
 
-## Qué cubre y qué no reemplaza
+## Qué cubre y qué validás aparte
 
-Cubre las clases 1 a 16. No reemplaza lo que el camino pide para aprobar el tramo:
+Cubre las clases 1 a 16.
 
-- **Los tres desafíos previstos.** Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad. Todavía no hay ninguno publicado.
-- **El proyecto**, un servidor montado con scripts, que revisan dos pares y quien mantiene el camino.
-- **La práctica en vivo y el oral sin ayuda**, con otra persona. En la práctica, diagnosticar y reparar un sistema que no funciona, en una máquina virtual sin conexión. En el oral, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo, y contestar preguntas de dos tramos anteriores.
+**Nadie más tiene que aprobarte.** La regla de más abajo dice si ya podés seguir, y la cumplís por tu cuenta. El proyecto y la evaluación final de [`tramo.json`](../tramo.json) también los validás vos:
 
-**«Aprobado para vos» y aprobar el tramo son dos cosas distintas.** La primera es la regla de esta página: la corregís vos, con evidencia, y hoy se puede cumplir. La segunda la decide el camino, con los desafíos, el proyecto, la práctica en vivo y el oral. Como los desafíos no están publicados, hoy nadie puede aprobar todavía el tramo.
+- **El proyecto:** un servidor montado con scripts, con su informe de verificación. Validalo con el prompt de [`validar-proyecto.md`](validar-proyecto.md), que le pegás a tu asistente, o con la lista corta de esa misma página. Después decidís vos si está. No entra en la regla.
+- **La evaluación final, sin ayuda:** diagnosticar y reparar un sistema que no funciona, explicar una decisión, predecir el efecto de un cambio y comprobarlo. Son los casos de este kit, en papel. En una máquina virtual propia y sin conexión, el [ensayo de la clase 16](../clases/16-repaso-integrador/practica.md) rompe tu servidor al azar y trae preguntas de otros tramos. Te corregís con la [lista](lista.md).
+- **Los desafíos:** problemas sin pasos ni pistas, para practicar. El plan prevé tres y todavía no hay ninguno publicado. También los vas a validar vos. No frenan «aprobado para vos» ni lo que sigue.
 
 ## Los criterios
 
@@ -50,9 +51,9 @@ La lista y los casos usan **cinco criterios**, todos **esenciales**. No van por 
 2. **Caso nuevo.** Resolvé un caso de [`casos.md`](casos.md) sin apuntes y guardá lo que escribiste. Anotá cuánta confianza tenés en cada respuesta (de 1 a 5) antes de comparar.
 3. **Cotejar con evidencia.** Leé «Para comparar» y marcá la [lista](lista.md). Una casilla cuenta solo con la frase tuya copiada al lado. Después compará lo que marcaste con la confianza que habías anotado.
 4. **Variante, otro día.** Al menos un día después, resolvé la variante del mismo caso y volvé a cotejar con una lista nueva.
-5. **Si algo quedó en «todavía no».** Repasá las clases que nombra la lista y probá con el otro caso, con el examinador o con un caso que te escriba otra persona.
+5. **Si algo quedó en «todavía no».** Repasá las clases que nombra la lista y probá con el otro caso, con el examinador o con un caso nuevo que le pidas a tu asistente.
 
-El examinador sirve para practicar más y para que alguien te repregunte, pero no reemplaza a la lista ni decide nada.
+El examinador sirve para practicar más y para que te repregunten, pero no reemplaza a la lista ni decide nada.
 
 ## Cuándo las dieciséis clases cuentan como aprobadas para vos
 
@@ -60,8 +61,6 @@ Cuando se cumplen las dos cosas a la vez:
 
 - **Los cinco criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
 - **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell, y de eso solo se ocupa el examen.
-
-Cuando haya desafíos publicados, se suma una tercera: que pasen sus pruebas automáticas.
 
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
@@ -124,6 +123,6 @@ El número más bajo vale cuando las que no sabés se juntan en la menor cantida
 - Puntaje con descuento por error y la opción de no responder: Burton (2004), [Multiple choice and true/false tests: reliability measures and some implications of negative marking](https://doi.org/10.1080/02602930410001689153); Burton (2005), [Multiple-choice and true/false tests: myths and misapprehensions](https://doi.org/10.1080/0260293042003243904). No hay acuerdo: Frary (1988), [Formula Scoring of Multiple-Choice Tests (Correction for Guessing)](https://doi.org/10.1111/j.1745-3992.1988.tb00434.x), lo considera inadecuado para la mayoría de las pruebas de clase. Acá se usa para que «No sé» sea una respuesta útil.
 - Las rúbricas ayudan a evaluar con más consistencia si tienen criterios claros y ejemplos: Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002).
 - Recuperar de memoria y espaciar los intentos: Carpenter, Pan y Butler (2022), [The science of effective learning with spacing and retrieval practice](https://www.nature.com/articles/s44159-022-00089-1). Es buena base para practicar, no prueba de que se transfiera a casos lejanos.
-- Cotejar con otra persona: Double, McGrane y Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), con un efecto positivo en promedio.
+- Corregirse con una lista: Double, McGrane y Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), encontraron que corregirse entre pares ayuda, en promedio, frente a no evaluar, y no encontraron una diferencia significativa frente a la autoevaluación. Una lista propia puede dar falsa seguridad: por eso cada casilla pide su evidencia.
 - Avanzar por dominio y reintentar: Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of mastery learning programs](https://doi.org/10.3102/00346543060002265). No prueba el umbral de esta página ni el estudio sin acompañamiento.
 - Un asistente general puede mejorar la práctica y empeorar lo que se hace después sin ayuda: Bastani y colegas (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122). Por eso el examinador es opcional y no decide.

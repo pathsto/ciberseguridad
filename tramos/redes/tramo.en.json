@@ -1,5 +1,5 @@
 {
-  "original": "bc715c4862d3",
+  "original": "05651e06ad03",
   "titulo": "Data networks",
   "saber_antes": [
     "Administer your own Linux virtual machine: install a program, read its log and undo a change, as in the Computer architecture and operating systems stage.",
@@ -27,8 +27,8 @@
     "NAT, stateful filtering and segmentation",
     "Captures and diagnosis with tcpdump and Wireshark"
   ],
-  "proyecto": "A small network for a fictional organization, inside your own virtual machine: one subnet for work, another for services and another for guests, joined by a router. It has to supply the IPv4 configuration through DHCP and the IPv6 configuration through router advertisements, resolve its own names, publish an internal HTTPS service and allow only the planned traffic between the subnets, over IPv4 and over IPv6. Everything is built with scripts on a clean machine and does not touch anyone else’s networks. Publish in a repository the network plan, the table of what may talk to what between the subnets, the scripts and a verification report with the evidence for each row, without private keys or captures of personal traffic. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. It is reviewed by two peers who have already passed the stage and by whoever maintains the path.",
-  "evaluacion_sin_ia": "Live practical exam, without assistance and on an offline virtual machine with the tools already installed: diagnose and repair a network that has more than one fault, stating before each change what you expect to observe. In the oral exam without assistance, read a new capture, solve part of a randomly chosen challenge with a new instance, explain a decision, predict the effect of a change and check it. The oral exam includes questions from two previous stages.",
+  "proyecto": "A small network for a fictional organization, inside your own virtual machine: one subnet for work, another for services and another for guests, joined by a router. It has to supply the IPv4 configuration through DHCP and the IPv6 configuration through router advertisements, resolve its own names, publish an internal HTTPS service and allow only the planned traffic between the subnets, over IPv4 and over IPv6. Everything is built with scripts on a clean machine and does not touch anyone else’s networks. Publish in a repository the network plan, the table of what may talk to what between the subnets, the scripts and a verification report with the evidence for each row, without private keys or captures of personal traffic. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. You validate it yourself: in tramos/redes/evaluacion/validar-proyecto.en.md, in the path’s repository, there is a prompt for your assistant and a checklist to do it without one.",
+  "evaluacion_sin_ia": "Without help, on an offline virtual machine of your own with the tools already installed: diagnose and repair a network that has more than one fault, writing down before each change what you expect to observe. Then, out loud or in writing, read a new capture, explain a decision, predict the effect of a change and check it, and answer questions from two previous stages. You mark it yourself: you compare each prediction with what you observed and, when you finish, you test the whole network again.",
   "clases": {
     "1": {
       "titulo": "From a request to the bytes that travel",

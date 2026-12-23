@@ -1,5 +1,5 @@
 ---
-original: 464cc881d27c
+original: 4bbda2f7bbe4
 ---
 # A test that separates, one change at a time
 
@@ -21,7 +21,7 @@ An observation talks about the moment it was made. If at 10 the permissions were
 
 ## The oral’s three steps
 
-The stage’s oral asks for three things about a decision: explaining it, predicting what happens if something changes and checking it. They’re the same steps as in a repair. An example with the hardware store’s price server, which answers on `127.0.0.1:8080`:
+The oral is the spoken part of the final assessment, and you give it to yourself. It asks for three things about a decision: explaining it, predicting what happens if something changes and checking it. They’re the same steps as in a repair. An example with the hardware store’s price server, which answers on `127.0.0.1:8080`:
 
 | Step | An answer that isn’t enough | An answer that is |
 | --- | --- | --- |

@@ -1,5 +1,5 @@
 ---
-original: 926307b6ec03
+original: 808d4cc3c055
 ---
 # A review, a diagnosis and a rehearsal
 
@@ -198,7 +198,7 @@ If you haven’t finished after 50 minutes, write down what’s left and go on a
 
 ## 4. The oral, against the clock (60 min)
 
-In the oral you’re given part of a challenge with an instance you haven’t seen. **This rehearsal doesn’t use a challenge:** the instance comes from your own server, broken by a script that doesn’t tell you what it broke.
+You give yourself the oral, without help and with a broken system you haven’t seen. Here the instance comes from your own server, broken by a script that doesn’t tell you what it broke.
 
 ### Prepare the instance (25 min)
 
@@ -321,7 +321,7 @@ Set a timer and speak **out loud**, even if there’s nobody there. If you don�
    - run `./2-sitio.sh /tmp/oral 9090` and request the list on 8080 **without** running 3; then run 3 with 9090 and request it on both ports;
    - `chmod 640` on `lista.txt`;
    - `chmod 711` on `precios`.
-4. **From other stages (5 min).** The oral includes questions from two earlier stages. If you saw other things in yours, change them:
+4. **From other stages (5 min).** The final assessment includes questions from two earlier stages. If you saw other things in yours, change them:
    - *Programming.* `n = 3`, and then `while n > 0: show n; n = n - 2`. What does it show? What changes if the condition is `n != 0`?
    - *Introduction to security.* For an hour your server published someone else’s list. Was confidentiality, integrity or availability affected? Which piece of data are you missing to answer better?
 
@@ -354,9 +354,7 @@ As soon as you finish, without looking again, write in five lines what you said.
 
 Now you can open `rotura.txt` (on paper, the solution) and compare the number with the cause you gave. If two boxes were left unmarked or the cause was another one, delete the folder and the number with `rm -r /tmp/oral` and `rm -f rotura.txt`, put together another instance **another day** and repeat.
 
-**This is a rehearsal.** It doesn’t replace the assessment, where another person asks follow-up questions about something you didn’t prepare, or the people who review the project: two peers and whoever maintains the path. A list you mark yourself can be generous. What it tells you is whether you’re ready to ask for the oral.
-
-**Challenges also count towards passing the stage.** A challenge is a problem without steps or hints, which shows whether you’ve mastered a unit. The plan has three, as well as the project, the live practice and the oral, which uses part of one of those challenges. None have been published yet: nobody can pass the stage yet. You can still prepare the rehearsal and the project.
+**When it’s done.** A list you mark yourself can be generous: that’s why each box asks for the sentence of yours that meets it. When none is left empty with a new instance and the cause is the right one, this part is done. You decide: nobody else has to give you the oral. The stage assessment has cases on paper and an examiner for your assistant, if you want more follow-up questions.
 
 ### On your virtual machine (separate, about 30 minutes)
 

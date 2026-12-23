@@ -2,8 +2,8 @@
 
 Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa después de responder un [caso](casos.md) o el [examinador](examinador.md):
 
-- **Solo o sola:** a partir de lo que escribiste o grabaste.
-- **Con otra persona:** ella te da un caso que no viste y marca las casillas mientras respondés, o después con la grabación o el texto.
+- **Con un caso:** a partir de lo que escribiste o grabaste.
+- **Con el examinador:** a partir de tus propias frases, copiadas de la charla. Las casillas las marcás vos.
 
 **Cómo se marca.**
 

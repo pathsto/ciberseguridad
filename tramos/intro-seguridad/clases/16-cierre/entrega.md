@@ -10,7 +10,7 @@
 
 Entregá la versión que se puede mostrar. Si está en otro archivo, decí dónde lo guardaste y qué tiene.
 
-- La vía que usé: mi sistema (ficticio, descartable o real transformado) o el preparado. El preparado sirve para practicar y no cuenta como proyecto aprobado, porque su referencia está publicada: si lo usé, anoto que me falta hacer el proyecto con otro sistema.
+- La vía que usé: mi sistema (ficticio, descartable o real transformado) o el preparado. El preparado sirve para practicar y no cuenta como tu proyecto, porque su referencia está publicada: si lo usé, anoto que me falta hacer el proyecto con otro sistema.
 - La lista de constancias con su código, el diagrama con su tabla, la lista de amenazas, el árbol con sus estados y los controles con sus pruebas.
 - Qué atendería primero, con las cuatro partes de la defensa.
 - Una diferencia que tuve con la referencia: qué había puesto, qué lo corrige y a qué decisión me habría llevado.
@@ -23,14 +23,14 @@ Pegá el informe que ya escribiste, corregido. No lo escribas de nuevo. Comprob�
 
 - Qué clases de datos saqué o cambié para poder mostrarlo (por ejemplo, «un nombre» o «un detalle del lugar»), sin escribir cuáles eran. Si el sistema es real, confirmo que tengo permiso de quien es responsable, sin nombrar a esa persona ni decir qué relación tenemos:
 
-**Lo que falta para aprobar el tramo.** Contestá sí o no, con la fecha:
+**Dónde estoy en el tramo.** Contestá sí o no, con la fecha:
 
-- ¿Aprobé los desafíos del tramo que están publicados? Cuando se escribió esta clase había uno solo, «Auditar el servidor de un taller». Mientras falten los de las otras unidades, nadie puede aprobar todavía el tramo.
-- ¿Dos pares revisaron el proyecto?
-- ¿Quien mantiene el camino aprobó el proyecto, después de los dos pares?
-- ¿Hice el ensayo con otra persona, o sin nadie?
-- ¿Di el oral del tramo, con un sistema que no había visto y una persona que me lo tomara?
+- ¿Validé mi proyecto, con mi asistente o con la lista corta? ¿Qué quedó en «todavía no»?
+- ¿Hice el oral con un sistema que no había visto? ¿Qué casillas quedaron vacías?
+- ¿Cumplí la regla de la evaluación del tramo, con los casos y el verdadero o falso?
 
-Completar esta clase no reemplaza los desafíos, la revisión del proyecto ni el oral. Tampoco prueba que el modelo cubra todas las amenazas ni te habilita para un trabajo. Muestra que hiciste un modelo que otra persona puede seguir y discutir.
+Con eso decidís vos si terminaste: no hay que esperar a nadie. Los desafíos son para practicar y no frenan lo que sigue.
+
+Terminar no prueba que el modelo cubra todas las amenazas ni te habilita para un trabajo. Muestra que hiciste un modelo que otra persona puede seguir y discutir.
 
 No pegues datos de personas, contraseñas, direcciones, capturas ni fallas de un sistema real que sigan abiertas.

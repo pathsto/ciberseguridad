@@ -1,9 +1,9 @@
 ---
-original: b806917e0c30
+original: 3e2cf735611a
 ---
 # Reference: what to answer
 
-## Without peers
+## The eight answers
 
 **Fictional case: El Banco Largo.** One is accepted, two confirm what is there and four are not accepted as they stand. O6 depends on what you decide.
 
@@ -35,17 +35,17 @@ original: b806917e0c30
 - *Leaf 2.1.* It is not on record who can get to the disk on the premises, and no question asks. *Needs clarifying:* who has access.
 - *C3.* It does not say who closes the account or how soon. Meanwhile, row 7 stays open. *Needs clarifying:* both things.
 
-## With peers
+## Your three observations
 
 There is no single answer. Check this:
 
-- [ ] No observation, yours or theirs, copies a person's data.
-- [ ] Every observation you sent says where, what, why and what it asks for.
-- [ ] Each of your “I do not accept” answers has a record or a rule. “I like it better this way” only works for a suggestion.
-- [ ] If the two reviews disagreed, you wrote what settled it.
-- [ ] An observation you did not understand was answered with a question, not with a “no”.
+- [ ] No observation copies a person's data.
+- [ ] Every observation says where, what, why and what it asks for.
+- [ ] Each “must fix” has a record or a rule. “I like it better this way” only works for a suggestion.
+- [ ] What is not known stayed as a question, with who should be asked.
+- [ ] At least one names something you had not seen when you wrote it. If you used Nahir's, something the eight do not name.
 
-If someone did not understand a part of your model, change the model. Explaining it only to that person does not help whoever reads it later.
+If you had to fill something in from memory while rereading, change the model: whoever reads it later does not have that memory.
 
 ## Frequent differences
 

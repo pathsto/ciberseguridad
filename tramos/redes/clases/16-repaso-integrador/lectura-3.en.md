@@ -1,18 +1,18 @@
 ---
-original: 284d14e90900
+original: 236f90f16ef0
 ---
 # Saying it without help and closing the stage
 
 ## What the stage asks for without help
 
-There are two occasions, and neither allows assistance:
+There are two parts. You do them on your own, without help, and mark them yourself:
 
-- **A live practice.** On a virtual machine with no connection, you’re given a network with more than one fault. Before each change you say what you expect to happen.
-- **An oral.** You explain a capture you haven’t seen, solve part of a challenge chosen at random, defend a decision from your project, predict the effect of a change and check it, and answer questions from two earlier stages.
+- **A practice.** On a virtual machine of your own with no connection, you repair a network with more than one fault. Before each change you write down what you expect to happen.
+- **An oral.** Out loud or in writing, you explain a capture you haven’t seen, defend a decision from your project, predict the effect of a change and check it, and answer questions from two earlier stages.
 
-A challenge is a problem with no steps and no hints. None has been published in this stage yet, so that part can’t be rehearsed.
+Challenges, problems with no steps and no hints, are for practice. None has been published in this stage yet, and that holds nothing back.
 
-What people listen for is the path, more than the answer. “I don’t know whether it was the server or the filter; I’ll separate them by looking there” is worth more than getting it right without being able to say how.
+What counts is the path, more than the answer. “I don’t know whether it was the server or the filter; I’ll separate them by looking there” is worth more than getting it right without being able to say how.
 
 ## Three sentences worth changing
 
@@ -36,7 +36,7 @@ The project is a small network on your virtual machine. Check that each piece is
 | Report | What you decided, what you checked, what failed and what was left untested |
 | Help, if any | What you asked for, what you discarded and how you checked what you accepted |
 
-It’s reviewed by two peers who have already passed the stage and by the person who maintains the path. This class doesn’t replace any of that: it shows you where you get stuck while there’s still time to go back.
+You validate it yourself: nobody else has to approve it. In [`validar-proyecto.en.md`](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/evaluacion/validar-proyecto.en.md) there’s a prompt, a text to paste into your assistant, and a short checklist to do it without one. If something stays at “not yet,” you fix it and validate again.
 
 ## Decide without help
 
@@ -52,4 +52,4 @@ Before the check, write down which part of that note is proven, which part isn�
 - If the message doesn’t change, see whether the request gets further before you undo anything.
 - “It works” holds for one machine, one path and one IP version. The rest has to be tested.
 
-> **Source:** what the live practice, the oral and the project ask for comes from the [stage plan](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json) and [the challenge guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), both in Spanish. The tables and the case are our own.
+> **Source:** what the practice, the oral and the project ask for comes from the [stage plan](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json) and [the challenge guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), both in Spanish. The tables and the case are our own.

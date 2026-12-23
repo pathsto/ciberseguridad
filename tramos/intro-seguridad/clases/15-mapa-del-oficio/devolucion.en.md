@@ -1,5 +1,5 @@
 ---
-original: b1a878c2b937
+original: 95dcb401c5bd
 ---
 **Help allowed:** None. Use the third reading and your observations from the previous part.
 
@@ -7,26 +7,11 @@ original: b1a878c2b937
 
 ## On the other side of the table (60 min)
 
-Now the model is yours and the observations come from other people. Choose an option. Both take about the same time, not counting the wait.
+Now you are on the side of whoever wrote the model. First you answer eight observations about El Banco Largo. Then you review yourself. Everything you need is on this page.
 
-| | **With peers** | **Without peers** |
-|---|---|---|
-| What you need | Your draft and two people to read it, ideally with drafts of their own | This page |
-| What you do | You review half of each project and answer what you receive | You answer the comments on El Banco Largo and review yourself |
+### 1. Answer as the author (40 min)
 
-**A draft is enough.** It needs a chosen system, a diagram, some threats, the tree started, some control and what is still unknown. The final submission is another class. If you do not have a draft yet, use the option without peers.
-
-### With peers
-
-1. **Agree before sending anything (5 min).** Each draft goes without names, phone numbers, addresses, passwords or screenshots. Decide who does Review 1 and who does Review 2 of each project.
-2. **Review (35 min).** One half of each of the other projects, about 17 minutes each. Five observations at most, the ones that change a decision most, and one thing that is right. You only read: do not test anything.
-3. **Answer (20 min).** Fill in the answer table further down with what you received.
-
-If they have no draft of their own, they read yours and you do part 1 of the other option. If one of the two does not make it, do the missing half yourself, another day, and note that you did that review and that you are still missing one peer: yours does not replace it. If both fall through, switch to the other option.
-
-### Without peers
-
-**1. Answer as the author (40 min).** **Fictional case.** Nahir fixed the seven flaws and sent the second version to two people. Now Nahir asks you to answer in their place. The second version says:
+**Fictional case.** Nahir fixed the seven flaws and sent the second version to two people. Now Nahir asks you to answer in their place. The second version says:
 
 > **Diagram:** E3, messaging company, was added; F11, P2 → E3, with phone number and tool; and a boundary between the two.
 > **Row 2:** in part (B6). **Row 3:** removed (B4). **Row 4:** in part (B7).
@@ -58,10 +43,12 @@ Before answering, note how many you expect to accept. Then fill in the table. **
 
 Two pairs disagree. Find them and apply the four steps from the reading: does a record settle it, or do both hold up?
 
-**2. Review yourself (20 min).** Take your draft. If you have none, use your work on La Hornalla (classes 10 to 12). If you did not keep that either, use Nahir's second version: it still has things to improve that the eight observations do not name. Do only one of the two reviews, the one you find harder, and write three observations with their four parts. If you can, let a day go by between writing it and reviewing it.
+### 2. Review yourself (20 min)
 
-**What this option does not replace.** You learn to review and to answer, but nobody else read your model. The project for this stage asks for two peers: note in your report that this step is pending. It can be read by someone who does not study security, if they know how the system works.
+Take your project draft. It is enough to have a chosen system, a diagram, some threats, the tree started, some control and what is still unknown: the final submission is another class. If you have none, use your work on La Hornalla (classes 10 to 12). If you did not keep that either, use Nahir's second version: it still has things to improve that the eight observations do not name. Do only one of the two reviews, the one you find harder, and write three observations with their four parts. If you can, let a day go by between writing it and reviewing it.
+
+**What this practice does not show.** You compare the parts of the model with each other. If the system exists, that does not prove that the drawing matches how it works: note it in your report. When you finish the project, you validate it with the prompt or the short checklist in the [stage assessment](https://github.com/pathsto/ciberseguridad/blob/main/tramos/intro-seguridad/evaluacion/validar-proyecto.en.md).
 
 ### Answer table
 
-Write in the results field which option you did, your answers with their reasons, and what you decided where they disagreed. Do not paste another person's project. Only then open the reference.
+Write in the results field your answers with their reasons, what you decided where they disagreed and the three observations about the model you reviewed. Do not paste anyone's data. Only then open the reference.

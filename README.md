@@ -14,10 +14,16 @@ The classes are published. No one has reviewed them yet; if you find a mistake, 
 - `tramos/<id>/`: una carpeta por tramo, con su plan (`tramo.json`), sus recursos externos (`recursos.json`), sus clases, sus laboratorios y sus desafíos. Un ejemplo es `tramos/intro-seguridad/`.
 - Los tramos comunes, que sirven también para otros caminos, están en [pathsto/base](https://github.com/pathsto/base): Pensamiento crítico, Programación, Lógica, Escritura, Probabilidad y Modelos de IA. `camino.json` los nombra con su paso y sus correlativas y `"desde": "pathsto/base"`, y su material se propone en ese repo. Lo que avances en ellos cuenta también en los otros caminos que los usen.
 - [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md): las reglas para sumar o mejorar una clase. Cualquiera puede proponer una por pull request.
-- [DESAFIOS.md](DESAFIOS.md): qué es un desafío, cómo se arma y cómo se corrige. Los desafíos son la forma de demostrar lo que sabés para avanzar.
+- [DESAFIOS.md](DESAFIOS.md): qué es un desafío, cómo se arma y cómo lo validás. Los desafíos son para practicar y no frenan nada.
 - `desafiar.sh`: genera una instancia de un desafío en tu máquina y la verifica, por ejemplo `bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller`.
 
-## Validarlo en tu máquina
+## Cómo se termina un tramo · How to finish a stage
+
+Cada tramo se termina sin depender de nadie. En `tramos/<id>/evaluacion/` hay un prompt para validar tu proyecto con tu propio asistente, o una lista para hacerlo a mano. Introducción a la seguridad y Arquitectura traen además los casos y la lista para corregirte. Decidís vos.
+
+You can finish every stage without depending on anyone. In `tramos/<id>/evaluacion/` there is a prompt to validate your project with your own assistant, or a checklist to do it by hand. Introduction to security and Architecture also have the cases and the checklist to mark yourself. You decide.
+
+## Validar el contenido en tu máquina
 
 Necesitás Git y Node 22.23.4 o más nuevo. La app y la base de tramos comunes se clonan al lado de este repo:
 

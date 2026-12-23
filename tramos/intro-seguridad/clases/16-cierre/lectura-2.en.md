@@ -1,5 +1,5 @@
 ---
-original: 6d3f925bd347
+original: 841df50a5a7a
 ---
 # What you take out before showing it
 
@@ -36,7 +36,7 @@ Look at **the file** too. A photo of your drawing can show what was on the table
 
 And look at **who is publishing**. Your name next to “my aunt's shop” can point to the place. Do not say how you are connected to the system.
 
-**Keep two versions.** The full one stays with you and with whoever is responsible for the system. The one you show, with its list of records, is also the one the two peers receive. Changing details in order to show it does not change the conclusions: if removing a line breaks a thread, put an equivalent invented one in its place. Say that some details were changed, without saying what they were.
+**Keep two versions.** The full one stays with you and with whoever is responsible for the system. The one you show, with its list of records, is also the one you paste into your assistant if you validate the project with it. Changing details in order to show it does not change the conclusions: if removing a line breaks a thread, put an equivalent invented one in its place. Say that some details were changed, without saying what they were.
 
 What is published cannot always be undone: someone may have kept a copy. The review comes first.
 

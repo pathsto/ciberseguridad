@@ -2,9 +2,9 @@
 
 ## Qué se publica
 
-El proyecto del tramo es tu servidor: los scripts que lo montan, la hoja con el orden y un **informe de verificación** que dice qué evidencia hay de cada resultado. Va a un repositorio, una carpeta con historia que otras personas pueden leer, y lo revisan dos pares que ya aprobaron el tramo y quien mantiene el camino.
+El proyecto del tramo es tu servidor: los scripts que lo montan, la hoja con el orden y un **informe de verificación** que dice qué evidencia hay de cada resultado. Va a un repositorio, una carpeta con historia que otras personas pueden leer. Lo validás vos, con el prompt o la lista corta de [`validar-proyecto.md`](https://github.com/pathsto/ciberseguridad/blob/main/tramos/arquitectura-so/evaluacion/validar-proyecto.md): nadie más tiene que aprobarlo.
 
-Un par no estuvo en tu máquina. Solo puede creer lo que puede comprobar. Por eso, cada fila del informe tiene cuatro datos:
+Quien lo lea no estuvo en tu máquina. Tampoco tu asistente, si validás con él. Solo puede creer lo que puede comprobar. Por eso, cada fila del informe tiene cuatro datos:
 
 | Resultado | Evidencia | Cómo se obtuvo | Qué no muestra |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Montar un servidor deja datos tuyos en lugares que no esperás:
 | Las cinco fotos completas | `/etc`, paquetes con su versión, cuentas | Solo las líneas que prueban algo |
 | Capturas de pantalla | La barra de tareas, otras ventanas | El texto de la salida, copiado y recortado |
 
-`127.0.0.1` y `0.0.0.0` se pueden dejar: no son la dirección de nadie en particular. Al recortar una salida, avisá que está recortada. Al reemplazar un dato, también: si no, el par ve una salida que no existe.
+`127.0.0.1` y `0.0.0.0` se pueden dejar: no son la dirección de nadie en particular. Al recortar una salida, avisá que está recortada. Al reemplazar un dato, también: si no, quien lee ve una salida que no existe.
 
 ## Borrar no es sacar
 
@@ -49,7 +49,7 @@ Caso ficticio. Ramiro va a publicar su servidor. Preparó tres versiones de la m
 2. El comando y su salida como texto, con la dirección cambiada por `192.0.2.10`, una nota que dice qué cambió y qué recortó, y «corrido en Debian 13».
 3. La frase «Probado, anda perfecto en mi máquina».
 
-Antes del chequeo, decidí cuál le sirve a un par y qué le falta a cada una de las otras dos.
+Antes del chequeo, decidí cuál le sirve a quien quiera comprobarlo y qué le falta a cada una de las otras dos.
 
 ## Para llevarte
 
@@ -58,4 +58,4 @@ Antes del chequeo, decidí cuál le sirve a un par y qué le falta a cada una de
 - Una observación vale para el momento en que se hizo.
 - Se publica una lista corta de archivos elegidos, en una carpeta nueva. Una clave publicada se anula primero.
 
-> **Fuente:** que una clave publicada se anula o se cambia antes de limpiar la historia, y dónde puede seguir, de [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository), de la documentación de GitHub; `192.0.2.0/24`, reservado para documentación, de [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737.html), y `example.org`, de [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606.html). Se enlazan. Qué lleva el proyecto y quién lo revisa, del plan del tramo. Las tablas y el caso son propios.
+> **Fuente:** que una clave publicada se anula o se cambia antes de limpiar la historia, y dónde puede seguir, de [Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository), de la documentación de GitHub; `192.0.2.0/24`, reservado para documentación, de [RFC 5737](https://www.rfc-editor.org/rfc/rfc5737.html), y `example.org`, de [RFC 2606](https://www.rfc-editor.org/rfc/rfc2606.html). Se enlazan. Qué lleva el proyecto, del plan del tramo. Las tablas y el caso son propios.

@@ -2,8 +2,8 @@
 
 Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa después de responder un [caso](casos.md), una práctica con un caso nuevo o el [examinador](examinador.md):
 
-- **Solo o sola:** a partir de lo que escribiste o grabaste.
-- **Con otra persona:** ella te da un caso que no viste y marca las casillas mientras respondés, o después con la grabación o el texto.
+- **Con un caso:** a partir de lo que escribiste o grabaste.
+- **Con el examinador:** a partir de tus propias frases, copiadas de la charla. Las casillas las marcás vos.
 
 **Cómo se marca.**
 
@@ -16,7 +16,7 @@ No se suma por estilo, largo ni fluidez.
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
-**Los ocho criterios son esenciales.** Para dar el tramo por aprobado para vos, los ocho tienen que quedar en logrado o destacado en un caso nuevo **y** en su variante, otro día. La regla completa, con el examen de verdadero o falso y las pruebas del desafío, está en la [regla de la evaluación](README.md). Los criterios 6, 7 y 8 entrenan lo que pide el oral del tramo, y practicarlos acá no lo reemplaza. Las capas y las dos pruebas del 8 las suma este kit. No hay nota ni promedio: un criterio en «todavía no» no se compensa con otro destacado.
+**Los ocho criterios son esenciales.** Para dar el tramo por aprobado para vos, los ocho tienen que quedar en logrado o destacado en un caso nuevo **y** en su variante, otro día. La regla completa, con el examen de verdadero o falso, está en la [regla de la evaluación](README.md). Los criterios 6, 7 y 8 son los de la evaluación final del tramo. Las capas y las dos pruebas del 8 las suma este kit. No hay nota ni promedio: un criterio en «todavía no» no se compensa con otro destacado.
 
 ## 1. Qué se protege · esencial
 
@@ -131,7 +131,7 @@ Destacado:
 | 7. Tres amenazas | 11 · Modelado de amenazas II: STRIDE; 8 · Ingeniería social y phishing; 9 · Malware y ransomware: cómo entran y qué hacen; 13 · Agentes como nueva superficie: indirect prompt injection y la lethal trifecta |
 | 8. Cuál primero y con qué capas | 12 · Árboles de ataque y cómo priorizar; 14 · Defensa en capas: prevenir, detectar, responder y privilegio mínimo; 9, para separar recuperar un dato de volver a trabajar |
 
-Las clases 15 y 16 no tienen un criterio propio en esta lista: las cubre `vf-rev` en el examen de verdadero o falso, y sobre todo el proyecto con sus dos pares.
+Las clases 15 y 16 no tienen un criterio propio en esta lista: las cubre `vf-rev` en el examen de verdadero o falso, y sobre todo el proyecto, que validás vos con [este prompt o su lista corta](validar-proyecto.md).
 
 ## De dónde sale
 

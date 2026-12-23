@@ -1,6 +1,6 @@
 # Referencia: qué contestar
 
-## Vía sin pares
+## Las ocho respuestas
 
 **Caso ficticio: El Banco Largo.** Se acepta una, dos confirman lo que hay y cuatro no se aceptan como están. O6 depende de lo que decidas.
 
@@ -32,17 +32,17 @@
 - *Hoja 2.1.* No consta quién llega al disco del local, y ninguna pregunta lo pide. *Falta aclarar:* quién tiene acceso.
 - *C3.* No dice quién cierra la cuenta ni en cuánto tiempo. Mientras tanto, la fila 7 sigue abierta. *Falta aclarar:* las dos cosas.
 
-## Vía con pares
+## Tus tres observaciones
 
 No hay una respuesta única. Revisá esto:
 
-- [ ] Ninguna observación, ni tuya ni ajena, copia un dato de una persona.
-- [ ] Cada observación que mandaste dice dónde, qué, por qué y qué pide.
-- [ ] Cada «no acepto» tuyo tiene una constancia o una regla. «Me gusta más así» sirve solo para una sugerencia.
-- [ ] Si las dos revisiones no coincidían, escribiste qué lo decidió.
-- [ ] Una observación que no entendiste se contestó con una pregunta, no con un «no».
+- [ ] Ninguna observación copia un dato de una persona.
+- [ ] Cada observación dice dónde, qué, por qué y qué pide.
+- [ ] Cada «hay que corregir» tiene una constancia o una regla. «Me gusta más así» sirve solo para una sugerencia.
+- [ ] Lo que no se sabe quedó como pregunta, con a quién habría que hacérsela.
+- [ ] Al menos una nombra algo que no habías visto al escribirlo. Si usaste el de Nahir, algo que las ocho no nombran.
 
-Si alguien no entendió una parte de tu modelo, cambiá el modelo. Explicárselo solo a esa persona no le sirve a quien lo lea después.
+Si al releer tuviste que completar algo de memoria, cambiá el modelo: quien lo lea después no tiene esa memoria.
 
 ## Diferencias frecuentes
 
