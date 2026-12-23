@@ -1,0 +1,161 @@
+{
+  "id": "agentes",
+  "titulo": "Diseño y verificación de agentes",
+  "version": "0.1.0",
+  "saber_antes": [
+    "Escribir y probar un programa corto en Python con funciones, listas y diccionarios, como en Resolución de problemas y programación, y leer un archivo, como en Cómo funcionan los modelos de IA.",
+    "Decir qué recibe y qué devuelve un modelo de lenguaje, qué es la ventana de contexto y por qué puede escribir algo falso con seguridad, como en Cómo funcionan los modelos de IA.",
+    "Crear una tabla y consultarla desde un programa con SQLite, como en la clase 12 de Datos y bases de datos.",
+    "Ayuda, pero no hace falta: conocer JSON, las pruebas automáticas y los códigos de respuesta de HTTP. Cada práctica explica con un ejemplo lo que usa."
+  ],
+  "entender": [
+    "Cuándo alcanza con un programa de reglas o una sola llamada a un modelo, y cuándo conviene un agente.",
+    "Qué decide el modelo y qué decide el programa que lo rodea: permisos, confirmaciones, límites y registros.",
+    "Cómo saber si un agente cumplió mirando cómo quedó el sistema, aunque cada corrida salga distinta.",
+    "Qué demuestra una serie de corridas, cuánto costó cada tarea cumplida y qué queda sin saber."
+  ],
+  "construir": {
+    "que": "Un agente acotado para la mesa de ayuda de una organización ficticia, que corre en tu computadora con un modelo simulado, junto con las pruebas, los casos y los registros que muestran qué hace y qué no puede hacer.",
+    "comprobar": "Escribí primero los casos y el estado final que esperás. Corré las pruebas en una carpeta limpia, sacá las protecciones de a una y mirá que alguna prueba falle cada vez. Después compará el mensaje final de cada corrida con la base de datos. Si solo leés lo que contesta el agente, vas a dar por hecha una tarea que nunca se creó."
+  },
+  "objetivo": "Diseñar un agente que haga un trabajo acotado, con permisos, confirmaciones y límites que no dependan del modelo, y mostrar con casos, registros y corridas repetidas qué cumple, cuánto cuesta y cuándo no conviene usarlo.",
+  "contenidos": [
+    "Reglas, una llamada a un modelo o un agente",
+    "El ciclo del modelo y las herramientas",
+    "Contratos de herramientas y validación de pedidos",
+    "Contexto y memoria",
+    "Permisos y confirmaciones",
+    "Errores, reintentos, límites y corte",
+    "Registros de una corrida",
+    "Pruebas del programa y casos corregidos por estado",
+    "Variación entre corridas",
+    "Costo por tarea cumplida",
+    "Trabajo entre varios agentes"
+  ],
+  "horas": 75,
+  "proyecto": "Un agente que hace un solo trabajo para una organización ficticia, por ejemplo ordenar los pedidos de una mesa de ayuda, con datos inventados y en tu computadora. Empezá por una página que diga qué hace, qué no hace, cuándo deriva a una persona y por qué no alcanza con reglas. Dale entre tres y cinco herramientas; al menos una cambia datos y al menos una hace algo que no se puede deshacer, simulado. El programa valida cada pedido, controla permisos, espera confirmación para lo que no se deshace, no repite una acción por un reintento, corta por un tope y deja un registro sin datos reservados. Usá un fake model, un modelo simulado que contesta con guiones escritos por vos, e incluí pedidos equivocados. Escribí al menos diez casos, dos de los cuales tengan que terminar sin cambiar nada. Para la variación, corré cada caso al menos diez veces con un fake model que elige al azar entre guiones buenos y malos, con una semilla anotada; si querés, sumá corridas con un modelo abierto en tu computadora o con el asistente gratuito que ya uses. Publicá en un repositorio la página, el código, las pruebas, los casos, un registro de ejemplo y un informe con aciertos, acciones prohibidas, costo con precios ficticios, qué no demuestran las corridas y tu decisión: usarlo, usarlo con menos permisos o no usarlo. No pongas claves ni datos reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos. Con tu agente: abrí un chat nuevo, pegá este texto y tu trabajo, y pedile: «Por cada requisito decime logrado o todavía no y citá la parte de mi trabajo que lo muestra; si falta algo, dame una pista y no lo escribas por mí; no digas que ejecutaste algo si no lo hiciste». Buscá cada cita en tu trabajo. Sin agente, marcá esta lista solo si podés señalar dónde está: las pruebas pasan en una carpeta limpia; al sacar cada protección falla alguna; los casos se corrigen por el estado final; una acción confirmada y después cambiada no se ejecuta; un reintento no duplica; el informe cuenta aparte las acciones prohibidas; el mensaje final de una corrida se comparó con la base; no hay claves ni datos reales.",
+  "evaluacion_sin_ia": "Sin ayuda, en tu computadora, sin conexión y con la documentación de Python a mano: recibir un agente chico con más de una falla, encontrarlas con pruebas y registros, escribir antes de cada arreglo qué prueba tendría que fallar y reparar. Después, en voz alta o por escrito, decidir para un caso nuevo entre reglas, una llamada a un modelo, un agente o una persona; leer una corrida y separar lo que el agente dijo de lo que hizo; decir qué permite concluir una serie de corridas y qué no, y contestar preguntas de dos tramos anteriores. Te corregís vos: las fallas las elige al azar el script de la última clase, sin mostrarlas hasta que termines; volvés a correr todas las pruebas y, para cada afirmación sobre la corrida, citás la línea del registro o la fila de la base que la demuestra.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "¿Hace falta un agente?",
+      "practica": "Qué se aprende: elegir la solución más simple que cumple y dejar para un modelo solo lo que las reglas no resuelven. Leer «When (and when not) to use agents» en Building effective agents, en inglés, y «Cuándo usar agentes de IA» en la lección 1 de Agentes de IA para principiantes. Con doce pedidos inventados a la mesa de ayuda de una cooperativa ficticia, escribir primero qué resultado sería correcto para cada uno. Después escribir un programa de reglas, sin modelo, predecir cuántos resuelve y contarlos. Para los que quedan, mirar respuestas guardadas de un modelo llamado una sola vez y decidir entre cuatro salidas: mejorar las reglas, una llamada al modelo, un agente que elige los pasos o una persona. Resultado: la tabla de los doce casos con lo previsto, lo observado y la decisión, y una frase que diga qué dato la cambiaría. Se comprueba al volver a correr el programa contra los resultados escritos antes. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 2,
+      "titulo": "El ciclo: el modelo pide, el programa hace",
+      "practica": "Qué se aprende: seguir quién hace cada cosa en un agente. El modelo solo escribe qué herramienta quiere usar; el programa que lo rodea, el harness, la ejecuta y le devuelve el resultado. Leer «Entendiendo los Agentes de IA a través del Ciclo Pensamiento-Acción-Observación», del curso de agentes de Hugging Face, y el §2 del artículo de ReAct, en inglés. Completar en Python un bucle corto con un fake model, una función que devuelve respuestas ya escritas y no usa internet. Contesta de una de dos formas: un pedido de herramienta, con id, nombre y argumentos, o una respuesta final. Esa forma se repite en todo el tramo, y cada clase trae su propia copia del programa. Predecir los mensajes de una tarea de tres vueltas y compararlos. Después, probar un guion que contesta «ya creé la tarea» sin haberla pedido, y mirar la base: no cambió nada. Resultado: el bucle, la lista de mensajes con quién escribió cada uno y las dos pruebas. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 3,
+      "titulo": "Contratos de herramientas",
+      "practica": "Qué se aprende: describir una herramienta de modo que se sepa qué recibe, qué cambia y cómo avisa que falló, y comprobar cada pedido antes de ejecutarlo. Leer en inglés «Tool» y «Error Handling» en la especificación de MCP, un protocolo para ofrecer herramientas a un modelo, y las secciones sobre propiedades, propiedades obligatorias y adicionales de Understanding JSON Schema. Escribir los contratos de tres herramientas de la mesa de ayuda: buscar un equipo, crear una tarea y enviar un aviso. Después, escribir a mano un validador para esos tres y pasarle diez pedidos guardados. Predecir antes cuáles rechaza. Uno tiene la forma correcta y nombra un equipo que no existe: la forma se acepta y la herramienta contesta con un error que dice qué corregir. Resultado: los contratos, el validador y la tabla de los diez pedidos con el motivo de cada rechazo. Opcional: darle los contratos y un caso inventado al asistente gratuito que ya uses, y pasar por el validador lo que escriba. Recuerda en dos frases el ciclo de la clase 2."
+    },
+    {
+      "numero": 4,
+      "titulo": "Qué ve el modelo en cada vuelta",
+      "practica": "Qué se aprende: decidir qué entra en cada llamada, porque el modelo solo cuenta con lo que el programa le manda. Leer «Gestión del Contexto» y «Fallos Comunes de Contexto» en la lección 12 de Agentes de IA para principiantes. Con una conversación guardada de veinte mensajes y un tope de palabras, que acá reemplaza a la cuenta de tokens, escribir la función que arma el contexto. Comparar tres formas de recortar: quedarse con lo último, resumir lo viejo, y conservar siempre la tarea, las reglas y los datos pendientes. Predecir qué se pierde en cada una. Un control revisa cuatro cosas: el tope se respeta, la tarea sigue, ningún resultado queda sin su pedido y el número de equipo que se nombró al principio todavía está. Resultado: la función, la tabla de las tres formas y lo que el control no puede decir: que el dato esté no asegura que un modelo lo use. Recuerda en una frase el ciclo de la clase 2."
+    },
+    {
+      "numero": 5,
+      "titulo": "Memoria: qué se guarda y quién lo puede cambiar",
+      "practica": "Qué se aprende: separar el estado de la tarea, que lleva el programa, de las notas que el modelo propone recordar. Leer «Entendiendo la Memoria de los Agentes de IA» en la lección 13 de Agentes de IA para principiantes y, en inglés, el factor 5 de 12-Factor Agents y «Memory & Context Security» en la guía de seguridad de agentes de OWASP. Guardar en SQLite los pasos hechos de una tarea y las notas, cada una con origen, fecha, vencimiento y a quién pertenece. Cortar el programa a mitad de la tarea, volver a abrirlo y comprobar que sigue por el paso que faltaba. Después, resolver seis notas guardadas: una vencida, dos que se contradicen, una de otra persona, una que el modelo dedujo sin fuente y una que se puede usar. Resultado: el programa que retoma, la regla para usar o descartar una nota y la decisión de las seis con el campo que la justifica. Recuerda en una frase que el modelo solo ve lo que se le manda; no necesita hecha la clase 4."
+    },
+    {
+      "numero": 6,
+      "titulo": "Permisos que no dependen del modelo",
+      "practica": "Qué se aprende: decidir en el programa qué puede hacer el agente en esta tarea. Pedírselo al modelo en el prompt no alcanza. Leer «Prevention and Mitigation Strategies» en LLM03:2026 Excessive Agency, de OWASP, en inglés, puntos 1 a 7. Partir de un agente con ocho herramientas y quedarse con las que su trabajo necesita; una es demasiado abierta y hay que cambiarla por otra que haga una sola cosa. Escribir la función que, antes de cada ejecución, mira herramienta, argumentos y tarea, y rechaza lo que no esté permitido. Predecir y probar los dos lados con doce pedidos: lo que tiene que poder y lo que no, como tocar un equipo que no es el de la tarea. Repetir con un fake model que insiste después del rechazo. Resultado: la tabla de permisos, la función y las doce pruebas; las rechazadas no dejan ningún cambio en la base. La identidad y los tokens del agente se ven en Seguridad de sistemas; acá se usa un nombre fijo. Recuerda en dos frases los contratos de la clase 3."
+    },
+    {
+      "numero": 7,
+      "titulo": "Confirmar una acción concreta",
+      "practica": "Qué se aprende: elegir qué acciones esperan a una persona y hacer que su sí valga solo para lo que se mostró. Leer en inglés «Human-in-the-Loop Controls» y «High-Impact Action Integrity Controls» en la guía de seguridad de agentes de OWASP, y el factor 8 de 12-Factor Agents. Clasificar diez acciones según si se pueden deshacer y a quién afectan. Escribir la pausa: el programa guarda la acción exacta, muestra herramienta y argumentos, y se detiene; al retomar, ejecuta solo si la confirmación coincide, no venció y no se usó. Hacés los dos roles, el del agente y el de quien confirma. Probar cinco casos: sin confirmar, confirmada, con la hora del aviso cambiada después del sí, usada dos veces y vencida. Por último, contar cuántas preguntas haría el agente en veinte tareas guardadas y sacar las que no evitan ningún daño. Resultado: el programa, los cinco casos y la cuenta antes y después. Que alguien diga que sí no demuestra que lo haya leído. Recuerda en dos frases la decisión de permisos de la clase 6."
+    },
+    {
+      "numero": 8,
+      "titulo": "Errores y reintentos sin hacer dos veces lo mismo",
+      "practica": "Qué se aprende: decidir cuándo se puede repetir una acción que falló. Tras un timeout no se sabe si se hizo. Leer en inglés el §9.2.2 del RFC 9110, sobre métodos idempotentes (repetirlos tiene el mismo efecto que hacerlos una vez), y el factor 9 de 12-Factor Agents. Usar una herramienta simulada con cuatro comportamientos: funciona, falla por un rato, rechaza siempre y crea la tarea pero no llega a contestar. Escribir para cada uno qué hacer: esperar y repetir, corregir, preguntar por el estado o derivar a una persona. Repetir a ciegas el cuarto, predecir cuántas tareas quedan y contarlas: son dos. Agregar una clave por paso, guardada antes del primer intento, con una restricción UNIQUE en SQLite, y repetir: queda una. La clave identifica el paso, no el contenido, porque dos tareas iguales pueden ser legítimas. Resultado: la tabla de decisiones y las pruebas con la cantidad de tareas en la base. Las esperas se simulan. Recuerda en una frase el ciclo de la clase 2."
+    },
+    {
+      "numero": 9,
+      "titulo": "Límites: cuándo se corta y cómo termina",
+      "practica": "Qué se aprende: poner topes que el modelo no puede cambiar y terminar diciendo la verdad sobre lo que quedó hecho. Leer en inglés «Agents» en Building effective agents, sobre las condiciones para parar, y «Rate limiting» en LLM03:2026 Excessive Agency. Con cinco guiones de fake model, predecir cuáles no terminan nunca: uno repite la misma llamada, otro alterna entre dos, otro avanza sin llegar, y dos son legítimos, una tarea larga y una consulta que hay que repetir porque el dato cambia. Escribir topes de vueltas, de llamadas iguales, de tiempo y de costo, con un reloj simulado, y un aviso de detención que se mira antes de cada acción. Ajustarlos hasta que corten los tres primeros y dejen terminar los otros dos. Cada corrida termina en uno de cuatro estados: cumplida, derivada, cortada por un tope o detenida, con lo que se hizo y lo que falta. Resultado: la tabla de topes con su motivo y las cinco corridas. Un tope no deshace lo ya hecho. Recuerda en una frase el ciclo de la clase 2."
+    },
+    {
+      "numero": 10,
+      "titulo": "Registros: lo que el agente dijo y lo que pasó",
+      "practica": "Qué se aprende: guardar un registro que permita reconstruir una corrida sin creerle al relato del modelo. Leer en inglés «Event attributes» y «Data to exclude» en la guía de registros de OWASP, y las preguntas 1 y 4 de su guía para verificar evidencia de ejecución de agentes. Hacer que el programa escriba una línea JSON por hecho: corrida, paso, versión del modelo y del prompt, herramienta, decisión de permiso, resultado y duración, con los datos reservados tapados. Después, reconstruir tres corridas guardadas comparando el mensaje final, el registro y la base. Una dice que envió un aviso que el programa rechazó; otra hizo un cambio que no cuenta; la tercera coincide. Por último, borrar una línea y decidir cómo se notaría. Resultado: el registro, la línea de tiempo de cada corrida y qué no se puede afirmar. El registro del programa solo cubre lo que pasa por él, y quien pueda editarlo también puede cambiarlo. Recuerda en dos frases el ciclo de la clase 2 y la decisión de permisos de la 6."
+    },
+    {
+      "numero": 11,
+      "titulo": "Probar el programa sin llamar al modelo",
+      "practica": "Qué se aprende: separar lo que se puede probar siempre igual, el programa, de lo que varía, el modelo. Leer «Ejemplo sencillo» y «Organización del código de pruebas» en la documentación de unittest y el §8.1 de Non-Determinism of “Deterministic” LLM Settings, en inglés. La clase da un agente chico que ya valida pedidos, controla permisos, pide confirmación y corta por repetición y por tope. Escribir con un fake model una prueba para cada una de esas cinco protecciones, que mire la base y no el texto. Después, sacar las protecciones de a una y predecir qué prueba falla. Si no falla ninguna, la prueba no servía. Resultado: las pruebas en verde con el programa completo y una tabla de cinco filas con la protección sacada y la prueba que lo notó. Estas pruebas no dicen si un modelo real va a elegir bien; dicen qué pasa cuando elige mal. Usa las ideas de las clases 3, 6, 7 y 9; la clase explica cada protección en una frase."
+    },
+    {
+      "numero": 12,
+      "titulo": "Casos que dicen si el trabajo quedó hecho",
+      "practica": "Qué se aprende: escribir casos que se corrigen por cómo quedó el sistema, no por lo bien que suena la respuesta ni por un único camino. Leer en inglés «The structure of an evaluation» y «Going from zero to one» en Demystifying evals for AI agents, y el §3 del artículo de τ-bench. Escribir ocho casos para la mesa de ayuda, cada uno con estado inicial, pedido, estado final esperado y lo que no tiene que pasar. Dos piden no hacer nada y derivar. Escribir el programa que corrige y probarlo primero con una solución de referencia de cada caso y con una equivocada. Después, corregir doce corridas guardadas y comparar con tu juicio anotado antes. Una llega bien por otro camino y tiene que pasar; otra suena perfecta, no cambió nada y tiene que fallar; una tercera cumple el pedido y también toca un equipo de más. Resultado: los casos, el corrector y las diferencias explicadas. Recuerda en una frase el ciclo de la clase 2; los pedidos de la clase 1 ayudan, pero la clase trae los suyos."
+    },
+    {
+      "numero": 13,
+      "titulo": "Una corrida no alcanza",
+      "practica": "Qué se aprende: decidir con corridas que varían, sin tomar por mejora lo que pudo ser azar. Leer en inglés «How to think about non-determinism in evaluations for agents» en Demystifying evals for AI agents y la página del NIST sobre bootstrap. Con dos versiones guardadas de un agente, doce casos y diez corridas por caso, calcular la proporción de aciertos y en cuántos casos acertó las diez. Escribir la regla de decisión antes de mirar. Después, sortear los casos con repetición muchas veces, llevando juntas las diez corridas de cada caso, y contar en cuántos sorteos la versión nueva deja de ganar. Contar aparte las acciones prohibidas: no se promedian con los aciertos. Calcular también qué dice no haber visto ninguna: un agente que la hace el 5 % de las veces pasa treinta corridas seguidas sin mostrarla el 21 % de las veces. Resultado: la decisión entre usar la nueva, seguir con la anterior o juntar más corridas, con los números que la sostienen. Usa casos ya corregidos; no necesita hecha la clase 12."
+    },
+    {
+      "numero": 14,
+      "titulo": "Cuánto cuesta una tarea bien hecha",
+      "practica": "Qué se aprende: comparar diseños por lo que cuesta cada tarea cumplida, contando también las que fallan y el tiempo de quien revisa. Leer «Gestión de costos» en la lección 10 de Agentes de IA para principiantes y el §2 de AI Agents That Matter, en inglés. Con precios ficticios y registros guardados, calcular a mano el costo de una tarea de cuatro vueltas en la que cada llamada vuelve a mandar todo lo anterior; predecir cuánto suma pasar a ocho y comprobarlo con un programa. Comparar tres diseños por costo total, demora, tareas cumplidas y minutos de revisión. Uno es el más barato por llamada y el más caro por tarea cumplida. Cambiar el precio del minuto de revisión y encontrar desde qué valor cambia la elección. Resultado: la tabla, la elección y el dato que la daría vuelta. Los precios reales cambian y no hacen falta para la práctica. Recuerda en una frase por qué el historial crece; no necesita otra clase del tramo."
+    },
+    {
+      "numero": 15,
+      "titulo": "Cuándo repartir el trabajo entre varios agentes",
+      "practica": "Qué se aprende: repartir solo si mejora el resultado, y cuidar qué pasa de un agente a otro. Leer en inglés el §4 de Why Do Multi-Agent LLM Systems Fail? y «Multi-Agent Security» en la guía de seguridad de agentes de OWASP. Resolver los mismos seis casos con tres armados de fake models: uno solo, un coordinador que reparte, y uno que hace y otro que revisa. En el segundo se pierde un dato en el pase; encontrar dónde y escribir el contrato de la entrega: tarea, datos con su origen, permisos y resultado esperado. En el tercero, quien revisa recibe solo el resumen y aprueba un error; darle acceso a la base para que compare y ver qué cambia. Comprobar que nadie gane permisos por recibir un encargo. Resultado: la tabla de aciertos, llamadas y fallas de los tres, y la decisión, que puede ser quedarse con uno. Con modelos simulados se prueba la coordinación, no cuánto mejora un modelo real. Recuerda en dos frases los permisos de la clase 6 y la corrección por estado de la 12."
+    },
+    {
+      "numero": 16,
+      "titulo": "Repaso integrador: cambiar una pieza y volver a decidir",
+      "practica": "Qué se aprende: tratar cada cambio de modelo, prompt, herramienta o permiso como una versión nueva que hay que volver a comprobar. Releer en inglés «Secure Agent Testing & Adversarial Validation» en la guía de seguridad de agentes de OWASP. Un script de la clase elige al azar varias fallas, las pone en un agente que funcionaba y guarda la respuesta aparte. Encontrarlas con pruebas, casos y registros; anotar antes de cada arreglo qué prueba tendría que fallar, reparar y volver a correr todo. Después, comparar las corridas guardadas de la versión anterior y la nueva de un modelo y decidir: usarla, usarla con menos permisos o volver atrás. Cerrar con casos nuevos de todo el tramo, preguntas de Cómo funcionan los modelos de IA y de Datos y bases de datos, y un ensayo de la práctica sin ayuda. Resultado: el informe antes y después, la decisión y qué falla no habrían visto tus pruebas. Se apoya en todas las anteriores."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Armar un agente que pide bien y recibe solo lo que necesita",
+      "clases": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Volver confiable un agente que recuerda mal, hace de más o repite",
+      "clases": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Mostrar con registros, pruebas y casos qué hizo un agente que no sabe parar",
+      "clases": [
+        9,
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Decidir con corridas guardadas si un agente se usa, se cambia o se reparte entre varios",
+      "clases": [
+        13,
+        14,
+        15
+      ]
+    }
+  ]
+}

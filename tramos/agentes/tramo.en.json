@@ -1,0 +1,116 @@
+{
+  "original": "bcd0e77ae9ee",
+  "titulo": "Agent design and verification",
+  "saber_antes": [
+    "Write and test a short Python program with functions, lists and dictionaries, as in Problem solving and programming, and read a file, as in How AI models work.",
+    "Say what a language model receives and returns, what the context window is and why it can write something false with confidence, as in How AI models work.",
+    "Create a table and query it from a program with SQLite, as in class 12 of Data and databases.",
+    "Helpful but not required: knowing JSON, automated tests and HTTP response codes. Each practice explains what it uses with an example."
+  ],
+  "entender": [
+    "When a rule-based program or a single call to a model is enough, and when an agent is worth it.",
+    "What the model decides and what the program around it decides: permissions, confirmations, limits and logs.",
+    "How to know whether an agent did its job by looking at the state the system ended up in, even if every run comes out different.",
+    "What a series of runs proves, how much each completed task cost and what remains unknown."
+  ],
+  "construir": {
+    "que": "A bounded agent for the help desk of a fictional organization, running on your computer with a simulated model, together with the tests, cases and logs that show what it does and what it cannot do.",
+    "comprobar": "Write the cases and the final state you expect first. Run the tests in a clean folder, remove the protections one at a time and check that some test fails each time. Then compare the final message of each run with the database. If you only read what the agent answers, you will take as done a task that was never created."
+  },
+  "objetivo": "Design an agent that does one bounded job, with permissions, confirmations and limits that do not depend on the model, and show with cases, logs and repeated runs what it achieves, how much it costs and when it is not worth using.",
+  "contenidos": [
+    "Rules, one call to a model or an agent",
+    "The loop between model and tools",
+    "Tool contracts and request validation",
+    "Context and memory",
+    "Permissions and confirmations",
+    "Errors, retries, limits and stopping",
+    "Logs of a run",
+    "Program tests and cases marked by state",
+    "Variation between runs",
+    "Cost per completed task",
+    "Work between several agents"
+  ],
+  "proyecto": "An agent that does a single job for a fictional organization, for example sorting the requests of a help desk, with invented data and on your computer. Start with one page that says what it does, what it does not do, when it hands over to a person and why rules are not enough. Give it between three and five tools; at least one changes data and at least one does something that cannot be undone, simulated. The program validates each request, checks permissions, waits for confirmation for whatever cannot be undone, does not repeat an action because of a retry, stops at a cap and leaves a log without private data. Use a fake model, a simulated model that answers from scripts you write, and include wrong requests. Write at least ten cases, two of which have to end without changing anything. For variation, run each case at least ten times with a fake model that chooses at random between good and bad scripts, with the seed written down; if you like, add runs with an open model on your computer or with the free assistant you already use. Publish in a repository the page, the code, the tests, the cases, a sample log and a report with successes, forbidden actions, cost with fictional prices, what the runs do not prove and your decision: use it, use it with fewer permissions or do not use it. Do not include keys or real data. If you got help, say what you asked for, what you discarded and why, and how you checked what you accepted. You validate it yourself. With your agent: open a new chat, paste this text and your work, and ask: “For each requirement tell me achieved or not yet and quote the part of my work that shows it; if something is missing, give me a hint and do not write it for me; do not say you ran something if you did not”. Look up each quote in your work. Without an agent, tick this list only if you can point to where it is: the tests pass in a clean folder; removing each protection makes one fail; the cases are marked by the final state; an action confirmed and then changed is not run; a retry does not duplicate; the report counts forbidden actions separately; the final message of a run was compared with the database; there are no keys or real data.",
+  "evaluacion_sin_ia": "Without help, on your computer, offline and with the Python documentation at hand: receive a small agent with more than one fault, find them with tests and logs, write before each fix which test should fail, and repair it. Then, out loud or in writing, decide for a new case between rules, one call to a model, an agent or a person; read a run and separate what the agent said from what it did; say what a series of runs lets you conclude and what it does not, and answer questions from two earlier stages. You mark yourself: the script from the last class chooses the faults at random, without showing them until you finish; you run all the tests again and, for each claim about the run, you cite the log line or the database row that proves it.",
+  "clases": {
+    "1": {
+      "titulo": "Do you need an agent?",
+      "practica": "What you learn: to choose the simplest solution that does the job and leave to a model only what rules cannot solve. Read “When (and when not) to use agents” in Building effective agents and “When to Use AI Agents” in lesson 1 of AI Agents for Beginners. With twelve invented requests to the help desk of a fictional cooperative, first write down which result would be correct for each one. Then write a rule-based program, with no model, predict how many it solves and count them. For the rest, look at saved answers from a model called only once and decide between four ways out: better rules, one model call, an agent that chooses the steps, or a person. Result: the table of the twelve cases with what you predicted, what you observed and the decision, and one sentence saying which fact would change it. You check it by running the program again against the results written beforehand. It needs no other class in the stage."
+    },
+    "2": {
+      "titulo": "The loop: the model asks, the program acts",
+      "practica": "What you learn: to follow who does what in an agent. The model only writes which tool it wants to use; the program around it, the harness, runs the tool and returns the result. Read “Understanding AI Agents through the Thought-Action-Observation Cycle”, from the Hugging Face agents course, and §2 of the ReAct paper. In Python, complete a short loop with a fake model, a function that returns answers written in advance and uses no internet. It answers in one of two ways: a tool request, with id, name and arguments, or a final answer. That format is the same throughout the stage, and each class brings its own copy of the program. Predict the messages of a three-turn task and compare them. Then try a script that answers “I have created the task” without having asked for it, and look at the database: nothing changed. Result: the loop, the list of messages with who wrote each one, and the two tests. It needs no other class in the stage."
+    },
+    "3": {
+      "titulo": "Tool contracts",
+      "practica": "What you learn: to describe a tool so that it is clear what it takes, what it changes and how it reports a failure, and to check every request before running it. Read “Tool” and “Error Handling” in the specification of MCP, a protocol for offering tools to a model, and the sections on properties, required properties and additional properties in Understanding JSON Schema. Write the contracts of three help desk tools: look up a machine, create a task and send a notice. Then write by hand a validator for those three and give it ten saved requests. Predict beforehand which ones it rejects. One has the right shape and names a machine that does not exist: the shape is accepted and the tool answers with an error that says what to correct. Result: the contracts, the validator and the table of the ten requests with the reason for each rejection. Optional: give the contracts and an invented case to the free assistant you already use, and run what it writes through the validator. It recalls the loop from class 2 in two sentences."
+    },
+    "4": {
+      "titulo": "What the model sees on each turn",
+      "practica": "What you learn: to decide what goes into each call, because the model only has what the program sends it. Read “Managing Context” and “Common Context Failures” in lesson 12 of AI Agents for Beginners. With a saved conversation of twenty messages and a word cap, which here stands in for the token count, write the function that builds the context. Compare three ways of trimming: keep the latest, summarise the old part, and always keep the task, the rules and the pending facts. Predict what each one loses. A check looks at four things: the cap is respected, the task is still there, no result is left without its request, and the machine number mentioned at the start is still present. Result: the function, the table of the three ways, and what the check cannot tell you: a fact being present does not guarantee that a model uses it. It recalls the loop from class 2 in one sentence."
+    },
+    "5": {
+      "titulo": "Memory: what is kept and who can change it",
+      "practica": "What you learn: to separate the state of the task, which the program keeps, from the notes the model proposes to remember. Read “Understanding AI Agent Memory” in lesson 13 of AI Agents for Beginners, factor 5 of 12-Factor Agents and “Memory & Context Security” in the OWASP agent security cheat sheet. Store in SQLite the completed steps of a task and the notes, each with its origin, date, expiry and who it belongs to. Stop the program halfway through the task, open it again and check that it continues from the step that was missing. Then resolve six saved notes: one expired, two that contradict each other, one belonging to someone else, one the model deduced with no source and one that can be used. Result: the program that resumes, the rule for using or discarding a note, and the decision on all six with the field that justifies it. It recalls in one sentence that the model only sees what it is sent; you do not need to have done class 4."
+    },
+    "6": {
+      "titulo": "Permissions that do not depend on the model",
+      "practica": "What you learn: to decide in the program what the agent can do in this task. Asking the model in the prompt is not enough. Read “Prevention and Mitigation Strategies” in OWASP’s LLM03:2026 Excessive Agency, points 1 to 7. Start from an agent with eight tools and keep the ones its job needs; one is too open-ended and has to be replaced by another that does a single thing. Write the function that, before each execution, looks at the tool, the arguments and the task, and rejects whatever is not allowed. Predict and test both sides with twelve requests: what it must be able to do and what it must not, such as touching a machine that is not the one in the task. Repeat with a fake model that insists after being rejected. Result: the permission table, the function and the twelve tests; the rejected ones leave no change in the database. The agent’s identity and tokens are covered in System security; here it uses a fixed name. It recalls the contracts from class 3 in two sentences."
+    },
+    "7": {
+      "titulo": "Confirming one specific action",
+      "practica": "What you learn: to choose which actions wait for a person and make their yes count only for what was shown. Read “Human-in-the-Loop Controls” and “High-Impact Action Integrity Controls” in the OWASP agent security cheat sheet, and factor 8 of 12-Factor Agents. Classify ten actions by whether they can be undone and whom they affect. Write the pause: the program stores the exact action, shows the tool and the arguments, and stops; when it resumes, it runs the action only if the confirmation matches, has not expired and has not been used. You play both roles, the agent’s and the person confirming. Test five cases: not confirmed, confirmed, with the time in the notice changed after the yes, used twice and expired. Finally, count how many questions the agent would ask in twenty saved tasks and remove the ones that prevent no harm. Result: the program, the five cases and the count before and after. Someone saying yes does not prove that they read it. It recalls the permission decision from class 6 in two sentences."
+    },
+    "8": {
+      "titulo": "Errors and retries without doing the same thing twice",
+      "practica": "What you learn: to decide when an action that failed can be repeated. After a timeout you do not know whether it was done. Read §9.2.2 of RFC 9110, on idempotent methods (repeating them has the same effect as doing them once), and factor 9 of 12-Factor Agents. Use a simulated tool with four behaviours: it works, it fails for a while, it always rejects, and it creates the task but never gets to answer. Write what to do for each one: wait and repeat, correct, ask about the state, or hand over to a person. Repeat the fourth one blindly, predict how many tasks there will be and count them: there are two. Add one key per step, stored before the first attempt, with a UNIQUE constraint in SQLite, and repeat: there is one. The key identifies the step, not the content, because two identical tasks can be legitimate. Result: the decision table and the tests with the number of tasks in the database. Waiting times are simulated. It recalls the loop from class 2 in one sentence."
+    },
+    "9": {
+      "titulo": "Limits: when it stops and how it ends",
+      "practica": "What you learn: to set caps the model cannot change and to end by telling the truth about what was done. Read “Agents” in Building effective agents, on stopping conditions, and “Rate limiting” in LLM03:2026 Excessive Agency. With five fake model scripts, predict which ones never finish: one repeats the same call, another alternates between two, another moves forward without getting there, and two are legitimate, a long task and a query that has to be repeated because the data changes. Write caps on turns, identical calls, time and cost, with a simulated clock, and a stop signal that is checked before each action. Adjust them until they cut off the first three and let the other two finish. Each run ends in one of four states: completed, handed over, cut off by a cap or stopped, with what was done and what is missing. Result: the table of caps with their reasons and the five runs. A cap does not undo what was already done. It recalls the loop from class 2 in one sentence."
+    },
+    "10": {
+      "titulo": "Logs: what the agent said and what happened",
+      "practica": "What you learn: to keep a log that lets you reconstruct a run without trusting the model’s account of it. Read “Event attributes” and “Data to exclude” in the OWASP logging cheat sheet, and questions 1 and 4 of its cheat sheet on verifying agent execution evidence. Make the program write one JSON line per event: run, step, model and prompt version, tool, permission decision, result and duration, with private data masked. Then reconstruct three saved runs by comparing the final message, the log and the database. One says it sent a notice that the program rejected; another made a change it does not mention; the third one matches. Finally, delete a line and decide how anyone would notice. Result: the log, the timeline of each run and what cannot be claimed. The program’s log only covers what goes through it, and whoever can edit it can also change it. It recalls the loop from class 2 and the permission decision from class 6 in two sentences."
+    },
+    "11": {
+      "titulo": "Testing the program without calling the model",
+      "practica": "What you learn: to separate what can always be tested the same way, the program, from what varies, the model. Read “Basic example” and “Organizing test code” in the unittest documentation and §8.1 of Non-Determinism of “Deterministic” LLM Settings. The class gives you a small agent that already validates requests, checks permissions, asks for confirmation and stops on repetition and at a cap. With a fake model, write one test for each of those five protections, looking at the database and not at the text. Then remove the protections one at a time and predict which test fails. If none fails, the test was no use. Result: the tests passing with the complete program, and a five-row table with the protection removed and the test that noticed. These tests do not tell you whether a real model will choose well; they tell you what happens when it chooses badly. It uses the ideas from classes 3, 6, 7 and 9; the class explains each protection in one sentence."
+    },
+    "12": {
+      "titulo": "Cases that tell whether the job was done",
+      "practica": "What you learn: to write cases that are marked by the state the system ends up in, not by how good the answer sounds or by a single path. Read “The structure of an evaluation” and “Going from zero to one” in Demystifying evals for AI agents, and §3 of the τ-bench paper. Write eight cases for the help desk, each with an initial state, a request, the expected final state and what must not happen. Two of them call for doing nothing and handing over. Write the program that marks them and test it first with a reference solution for each case and with a wrong one. Then mark twelve saved runs and compare with your own judgement, written down beforehand. One gets there by another path and has to pass; another sounds perfect, changed nothing and has to fail; a third does what was asked and also touches an extra machine. Result: the cases, the marker and the differences explained. It recalls the loop from class 2 in one sentence; the requests from class 1 help, but the class brings its own."
+    },
+    "13": {
+      "titulo": "One run is not enough",
+      "practica": "What you learn: to decide with runs that vary, without taking for an improvement what may have been chance. Read “How to think about non-determinism in evaluations for agents” in Demystifying evals for AI agents and the NIST page on the bootstrap. With two saved versions of an agent, twelve cases and ten runs per case, calculate the proportion of successes and in how many cases it succeeded all ten times. Write the decision rule before looking. Then resample the cases with replacement many times, keeping the ten runs of each case together, and count in how many resamples the new version stops winning. Count forbidden actions separately: they are not averaged with the successes. Also calculate what it means not to have seen any: an agent that does it 5% of the time gets through thirty runs in a row without showing it 21% of the time. Result: the decision between using the new one, staying with the previous one or collecting more runs, with the numbers that support it. It uses cases already marked; you do not need to have done class 12."
+    },
+    "14": {
+      "titulo": "What a job well done costs",
+      "practica": "What you learn: to compare designs by what each completed task costs, also counting the ones that fail and the time of whoever reviews. Read “Managing Costs” in lesson 10 of AI Agents for Beginners and §2 of AI Agents That Matter. With fictional prices and saved logs, calculate by hand the cost of a four-turn task in which each call sends everything before it again; predict how much going to eight turns adds and check it with a program. Compare three designs by total cost, delay, completed tasks and minutes of review. One is the cheapest per call and the most expensive per completed task. Change the price of a minute of review and find the value at which the choice changes. Result: the table, the choice and the fact that would turn it around. Real prices change and are not needed for the practice. It recalls in one sentence why the history grows; it needs no other class in the stage."
+    },
+    "15": {
+      "titulo": "When to split the work between several agents",
+      "practica": "What you learn: to split the work only if it improves the result, and to take care of what passes from one agent to another. Read §4 of Why Do Multi-Agent LLM Systems Fail? and “Multi-Agent Security” in the OWASP agent security cheat sheet. Solve the same six cases with three set-ups of fake models: a single one, a coordinator that hands out work, and one that does the work and another that reviews it. In the second, a fact is lost in the handoff; find where and write the handoff contract: task, facts with their origin, permissions and expected result. In the third, the reviewer receives only the summary and approves an error; give it access to the database so it can compare, and see what changes. Check that nobody gains permissions by receiving a job. Result: the table of successes, calls and failures for all three, and the decision, which may be to stay with one. With simulated models you are testing the coordination, not how much a real model improves. It recalls the permissions from class 6 and marking by state from class 12 in two sentences."
+    },
+    "16": {
+      "titulo": "Integrative review: change one part and decide again",
+      "practica": "What you learn: to treat every change of model, prompt, tool or permission as a new version that has to be checked again. Reread “Secure Agent Testing & Adversarial Validation” in the OWASP agent security cheat sheet. A script from the class picks several faults at random, puts them into an agent that used to work and keeps the answer elsewhere. Find them with tests, cases and logs; before each fix, write down which test should fail, repair it and run everything again. Then compare the saved runs of the previous and the new version of a model and decide: use it, use it with fewer permissions or go back. Close with new cases from the whole stage, questions from How AI models work and from Data and databases, and a rehearsal of the practice without help. Result: the report before and after, the decision, and which fault your tests would not have seen. It builds on all the previous ones."
+    }
+  },
+  "desafios": {
+    "1": {
+      "titulo": "Build an agent that asks properly and receives only what it needs"
+    },
+    "2": {
+      "titulo": "Make reliable an agent that remembers wrongly, does too much or repeats itself"
+    },
+    "3": {
+      "titulo": "Show with logs, tests and cases what an agent that does not know when to stop did"
+    },
+    "4": {
+      "titulo": "Decide from saved runs whether an agent is used, changed or split between several"
+    }
+  }
+}

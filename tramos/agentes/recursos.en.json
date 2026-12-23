@@ -1,0 +1,197 @@
+{
+  "original": "1b8bc7a521a4",
+  "recursos": {
+    "anthropic-agentes": {
+      "titulo": "Building effective agents",
+      "por_que": "Classes 1 and 9. Read: from “What are agents?” to the summary. Recommends starting with the simplest option, tells a fixed workflow from an agent and names stopping conditions. It is from 2024 and warns that the tooling it mentions has changed. Link only."
+    },
+    "ms-intro-agentes-es": {
+      "titulo": "AI Agents for Beginners, lesson 1: Introduction to AI Agents (automatic Spanish translation)",
+      "por_que": "Class 1. Read: “What are AI Agents?”, the types and “When to Use AI Agents”. Gives three situations in which an agent makes sense. The page itself says the translation is automatic and that the English original prevails."
+    },
+    "ms-intro-agentes-en": {
+      "titulo": "AI Agents for Beginners, lesson 1: Introduction to AI Agents",
+      "por_que": "Class 1. Useful sections: “What are AI Agents?”, the types and “When to Use AI Agents”. Gives three situations in which an agent makes sense. This is the original; the reading was done in the Spanish translation."
+    },
+    "hf-ciclo-es": {
+      "titulo": "Agents course, unit 1: the Thought-Action-Observation cycle (in Spanish)",
+      "por_que": "Class 2. Read: the components, the loop and the beginning of the weather example. Explains the loop with a small case. This is the Spanish edition."
+    },
+    "hf-ciclo-en": {
+      "titulo": "Agents course, unit 1: the Thought-Action-Observation cycle",
+      "por_que": "Class 2. The English edition of the same page; it was opened, and the reading was done in the Spanish edition."
+    },
+    "hf-herramientas-es": {
+      "titulo": "Agents course, unit 1: What are Tools? (in Spanish)",
+      "por_que": "Class 3, to go deeper. Read: what a tool contains, how it works and how it is described to the model. Says that the model only writes text and that the agent makes the call."
+    },
+    "hf-herramientas-en": {
+      "titulo": "Agents course, unit 1: What are Tools?",
+      "por_que": "Class 3, to go deeper. The English edition of the same page; the reading was done in the Spanish edition."
+    },
+    "react": {
+      "titulo": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "por_que": "Class 2. Read: the abstract and §2. Describes how thinking, acting and observing are interleaved: thinking changes nothing outside; acting does. The main model it uses is from 2022."
+    },
+    "mcp-herramientas": {
+      "titulo": "Model Context Protocol, version 2026-07-28: Tools",
+      "por_que": "Class 3. Read: “Tool”, “Stateful Tools”, “Error Handling” and “Security Considerations”. Shows what a tool definition contains and separates a malformed request from an error the model can correct."
+    },
+    "json-schema-objetos": {
+      "titulo": "Understanding JSON Schema: object",
+      "por_que": "Class 3. Read: “Properties”, “Required Properties” and “Additional Properties”. Shows something easy to miss: by default, missing fields and extra fields are accepted."
+    },
+    "anthropic-herramientas": {
+      "titulo": "Writing effective tools for agents",
+      "por_que": "Class 3, to go deeper. Read: “What is a tool?”, “Choosing the right tools for agents” and “Prompt-engineering your tool descriptions”. Proposes few tools with a clear purpose, described as you would to someone new on the team. Link only."
+    },
+    "ms-contexto-es": {
+      "titulo": "AI Agents for Beginners, lesson 12: Context Engineering (automatic Spanish translation)",
+      "por_que": "Class 4. Read: “Managing Context”, “Inspecting Context” and “Common Context Failures”. Names what goes wrong when what the model reads is too much or contradicts itself. The page itself says the translation is automatic and that the English original prevails."
+    },
+    "ms-contexto-en": {
+      "titulo": "AI Agents for Beginners, lesson 12: Context Engineering",
+      "por_que": "Class 4. Useful sections: “Managing Context”, “Inspecting Context” and “Common Context Failures”. Names what goes wrong when what the model reads is too much or contradicts itself. This is the original; the reading was done in the Spanish translation."
+    },
+    "anthropic-contexto": {
+      "titulo": "Effective context engineering for AI agents",
+      "por_que": "Class 4, to go deeper. Read: why context is limited, “Compaction” and “Structured note-taking”. Warns that summarising too much loses facts that only matter later. Link only."
+    },
+    "perdido-en-el-medio": {
+      "titulo": "Lost in the Middle: How Language Models Use Long Contexts",
+      "por_que": "Class 4, to go deeper. Read: the abstract. Measures that a fact in the middle of a long context is used less well; the models are from 2023. Link only."
+    },
+    "ms-memoria-es": {
+      "titulo": "AI Agents for Beginners, lesson 13: Memory for AI Agents (automatic Spanish translation)",
+      "por_que": "Class 5. Read: “Understanding AI Agent Memory” and the types of memory. Separates what lasts one session from what is stored. The page itself says the translation is automatic and that the English original prevails."
+    },
+    "ms-memoria-en": {
+      "titulo": "AI Agents for Beginners, lesson 13: Memory for AI Agents",
+      "por_que": "Class 5. Useful sections: “Understanding AI Agent Memory” and the types of memory. Separates what lasts one session from what is stored. This is the original; the reading was done in the Spanish translation."
+    },
+    "doce-factores-5": {
+      "titulo": "12-Factor Agents, factor 5: Unify execution state and business state",
+      "por_que": "Class 5. Read. Proposes that completed and pending steps can be saved and resumed from a single place."
+    },
+    "doce-factores-8": {
+      "titulo": "12-Factor Agents, factor 8: Own your control flow",
+      "por_que": "Class 7. Read. Shows why you need to be able to stop between the model choosing a tool and the tool running."
+    },
+    "doce-factores-9": {
+      "titulo": "12-Factor Agents, factor 9: Compact Errors into Context Window",
+      "por_que": "Classes 8 and 9. Read. Counts consecutive errors and, at a cap, stops or hands over to a person."
+    },
+    "owasp-agentes": {
+      "titulo": "AI Agent Security Cheat Sheet",
+      "por_que": "Classes 5, 6, 7, 15 and 16. Read: sections 1, 3, 4, 6, 7 and 9. Says that a “confirmed” flag is not enough: the confirmation has to be for that exact call, not expired and not already used."
+    },
+    "owasp-exceso": {
+      "titulo": "LLM03:2026 Excessive Agency",
+      "por_que": "Classes 6 and 9. Read: definition, risk examples and the nine measures. Separates excess tools, permissions and autonomy, and asks that the model not be the one deciding authorization."
+    },
+    "rfc-9110-idempotencia": {
+      "titulo": "RFC 9110: HTTP Semantics, §9.2.2, Idempotent Methods",
+      "por_que": "Class 8. Read: §9.2.2. Says when a request can be repeated without knowing whether the previous one arrived."
+    },
+    "aws-reintentos": {
+      "titulo": "Timeouts, retries, and backoff with jitter",
+      "por_que": "Class 8, to go deeper. Read: timeouts, retries and jitter. Explains why an action with effects should not be repeated unless it is idempotent, and how retries in several layers multiply. Link only."
+    },
+    "sqlite-unique": {
+      "titulo": "CREATE TABLE, §3.6, UNIQUE constraints",
+      "por_que": "Class 8. Read: the beginning of §3.6. It is the constraint that stops the key of a step from being stored twice."
+    },
+    "python-monotonic-es": {
+      "titulo": "time.monotonic (in Spanish)",
+      "por_que": "Class 9. Read: the monotonic() entry. It is a clock that does not go backwards and is suited to measuring a time cap."
+    },
+    "python-monotonic-en": {
+      "titulo": "time.monotonic",
+      "por_que": "Class 9. The English edition of the same entry; the reading was done in the Spanish edition."
+    },
+    "owasp-registros": {
+      "titulo": "Logging Cheat Sheet",
+      "por_que": "Class 10. Read: “Event attributes” and “Data to exclude”. Gives what to record about each event and what must not be written down."
+    },
+    "owasp-evidencia": {
+      "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
+      "por_que": "Class 10. Read: the introduction and the six questions. Separates what someone else can check again, what is only claimed by whoever made the record, and what gives no information. It is meant for third-party agents; the class applies two of the questions to your own."
+    },
+    "otel-herramienta": {
+      "titulo": "Semantic conventions for generative AI tool execution",
+      "por_que": "Class 10, to go deeper. Read: the beginning and “Agent as a tool”. They are shared names for recording a tool execution. It is under development and may change."
+    },
+    "hf-observabilidad-es": {
+      "titulo": "Agents course, bonus unit 2: Observability and evaluation (in Spanish)",
+      "por_que": "Classes 10 and 12, to go deeper. Read: traces and spans, metrics, and online and offline evaluation. Useful for the names used by the tools of the trade; there is no need to install any."
+    },
+    "hf-observabilidad-en": {
+      "titulo": "Agents course, bonus unit 2: AI Agent Observability and Evaluation",
+      "por_que": "Classes 10 and 12, to go deeper. The English edition of the same page; the reading was done in the Spanish edition."
+    },
+    "python-unittest-es": {
+      "titulo": "unittest: Unit testing framework (in Spanish)",
+      "por_que": "Class 11. Read: “Basic example” and “Organizing test code”. Shows how to set up a clean state before each test. Part of the page is still in English."
+    },
+    "python-unittest-en": {
+      "titulo": "unittest: Unit testing framework",
+      "por_que": "Class 11. The English edition of the same page; the reading was done in the Spanish edition."
+    },
+    "no-determinismo": {
+      "titulo": "Non-Determinism of “Deterministic” LLM Settings",
+      "por_que": "Classes 11 and 13. Read: abstract, §§3, 7, 8 and 9. Measures that five models give different answers to the same request even with the temperature at 0, and explains why ordinary tests are not enough. The models are from 2024 or earlier."
+    },
+    "anthropic-evals": {
+      "titulo": "Demystifying evals for AI agents",
+      "por_que": "Classes 12, 13 and 16. Read: the structure of an evaluation, the types of grader, variation between runs and the step-by-step guide. Asks you to look at the final state, to also test what must not happen and to have a reference solution for each case. Link only."
+    },
+    "tau-bench": {
+      "titulo": "τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+      "por_que": "Classes 12 and 13. Read: abstract, §1, the beginning of §3, the pass^k measure and part of §5. Marks by comparing the final database with the expected one and measures whether the agent succeeds every time. The models are from 2024."
+    },
+    "nist-bootstrap": {
+      "titulo": "Bootstrap Plot (NIST/SEMATECH e-Handbook, §1.3.3.4)",
+      "por_que": "Class 13. Read: the purpose and the median example. Explains how to resample the same data with replacement to estimate how much a result can vary. The class resamples cases, not single runs."
+    },
+    "ms-produccion-es": {
+      "titulo": "AI Agents for Beginners, lesson 10: Observability & Evaluation in production (automatic Spanish translation)",
+      "por_que": "Class 14. Read: “Managing Costs”. Proposes smaller models, routing by difficulty and caching repeated answers; the class adds measuring whether that lowers the cost per completed task. The page itself says the translation is automatic and that the English original prevails."
+    },
+    "ms-produccion-en": {
+      "titulo": "AI Agents for Beginners, lesson 10: Observability & Evaluation in production",
+      "por_que": "Class 14. Useful sections: “Managing Costs”. Proposes smaller models, routing by difficulty and caching repeated answers; the class adds measuring whether that lowers the cost per completed task. This is the original; the reading was done in the Spanish translation."
+    },
+    "agentes-que-importan": {
+      "titulo": "AI Agents That Matter",
+      "por_que": "Class 14. Read: abstract, §2.1 and the beginning of §2.2. Shows that accuracy can be improved by spending without limit, and so asks for both numbers to be looked at together. Link only."
+    },
+    "mast": {
+      "titulo": "Why Do Multi-Agent LLM Systems Fail?",
+      "por_que": "Class 15. Read: abstract, §4 and the definitions in appendix A. Sorts fourteen failures into three groups: design, coordination and verification. Link only."
+    },
+    "anthropic-multiagente": {
+      "titulo": "How we built our multi-agent research system",
+      "por_que": "Class 15, to go deeper. Read: the benefits, the architecture, the principles for delegating and the appendix. Tells when splitting helped them and how much more it spent. The figures are from their own system. Link only."
+    },
+    "ms-multiagente-es": {
+      "titulo": "AI Agents for Beginners, lesson 8: Multi-agent design patterns (automatic Spanish translation)",
+      "por_que": "Class 15, to go deeper. Read: the scenarios, the advantages and the building blocks. Presents the advantages of splitting work; useful to contrast them with what the class measures. The page itself says the translation is automatic and that the English original prevails."
+    },
+    "ms-multiagente-en": {
+      "titulo": "AI Agents for Beginners, lesson 8: Multi-agent design patterns",
+      "por_que": "Class 15, to go deeper. Useful sections: the scenarios, the advantages and the building blocks. Presents the advantages of splitting work; useful to contrast them with what the class measures. This is the original; the reading was done in the Spanish translation."
+    },
+    "autocorreccion": {
+      "titulo": "Large Language Models Cannot Self-Correct Reasoning Yet",
+      "por_que": "Class 15, to go deeper. Read: abstract and the beginning of §4. Measures that reviewing without outside information did not improve the answers and sometimes made them worse. The models are from 2023."
+    },
+    "atajo-langchain": {
+      "titulo": "LangChain shortcut",
+      "por_que": "Optional, after classes 2 to 9. Checked: the list of lessons. Uses a well-known library to do part of what is written by hand here."
+    },
+    "atajo-agent-evals": {
+      "titulo": "Agent Evals shortcut",
+      "por_que": "Optional, after class 13. Checked: the README and the list of lessons. Continues with what this stage does not teach: when to use a model as a grader and how to calibrate it."
+    }
+  }
+}
