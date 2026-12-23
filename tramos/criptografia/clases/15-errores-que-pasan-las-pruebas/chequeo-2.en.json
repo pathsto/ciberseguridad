@@ -1,0 +1,32 @@
+{
+  "original": "0548ef4ceedf",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. You write a test to show that a program repeats the nonce. You run it before fixing anything, and it passes. What do you do?",
+      "opciones": [
+        "I review the test or my suspicion: I haven't shown the flaw yet",
+        "I fix it anyway, and the test stays as a guarantee",
+        "I take it that the program doesn't repeat the nonce, and look for another flaw"
+      ],
+      "explicacion": "Review. A test that passes with the unfixed program doesn't show the flaw: it may be looking at something else, or the suspicion may be wrong. If you fix it anyway, it will go on passing and you won't know whether the fix did anything. It isn't enough to say that it doesn't repeat either: perhaps it only repeats after a restart, and the test doesn't restart. The next step is to read where the nonce is chosen."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A test checks that a program rejects an altered score, and it passes. Later someone notices that the program doesn't open healthy scores either. What was the test missing?",
+      "opciones": [
+        "Altering more bytes, and in more places",
+        "Opening a healthy score as well",
+        "Showing the text of the error on the screen"
+      ],
+      "explicacion": "Opening a healthy one. That's the control: the same request, without the defect, has to work. Without it, a program that rejects everything looks very secure. Altering more bytes adds cases and they would all be rejected, for the same wrong reason. Seeing the text of the error helps, because it hints at the cause, but it depends on someone reading it and understanding it. The control shows it by itself."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A program chooses the nonce with `os.urandom(12)` just once, when it starts, and uses it for everything it encrypts that day. Which test finds it out?",
+      "opciones": [
+        "Checking that the nonce is 12 bytes long",
+        "Running the program two days in a row and comparing the nonces from each",
+        "Encrypting two texts in the same run and comparing the nonces"
+      ],
+      "explicacion": "Encrypting two in the same run. The nonce changes from one day to the next, so comparing days gives different ones and the flaw stays hidden. The length is fine and doesn't say how many times it's used. The clue is in “just once, when it starts”: the test has to repeat the action **without** repeating that moment."
+    }
+  }
+}

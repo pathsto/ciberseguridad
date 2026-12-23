@@ -128,7 +128,7 @@
       "url": "https://docs.python.org/es/3/library/random.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 2. Leído en parte: la introducción con su advertencia, seed, getrandbits y «Notas sobre la Reproducibilidad». La edición en español tiene párrafos en inglés. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
+      "por_que": "Clases 2 y 15. Leído en parte: la introducción con su advertencia, seed, getrandbits y «Notas sobre la Reproducibilidad». La edición en español tiene párrafos en inglés. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -139,7 +139,7 @@
       "url": "https://docs.python.org/3/library/random.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 2. La misma página en inglés, con las mismas partes leídas. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
+      "por_que": "Clases 2 y 15. La misma página en inglés, con las mismas partes leídas. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -315,7 +315,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 5 y 6. Leído: el comienzo del §8, el §8.3 y parte del apéndice A. Fija el límite de 2^32 usos por clave con nonces al azar y explica por qué el modo contador deja cambiar bits. Llama IV al nonce.",
+      "por_que": "Clases 5, 6 y 15. Leído: el comienzo del §8, el §8.3 y parte del apéndice A. Fija el límite de 2^32 usos por clave con nonces al azar y explica por qué el modo contador deja cambiar bits. Llama IV al nonce.",
       "tipo": "documento",
       "revisado": null
     },
@@ -326,7 +326,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/aead/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5, 6 y 13. Leído en parte: los ejemplos y las advertencias de ChaCha20Poly1305 y AESGCM. Muestra encrypt y decrypt con datos asociados y la excepción InvalidTag. Sirve desde la 48.0.1, la última con instalador para Mac con Intel. Se instala con `python -m pip install --only-binary=:all: \"cryptography>=48.0.1\"`, que elige sola la que corresponde a cada equipo. Solo enlace.",
+      "por_que": "Clases 5, 6, 8, 13 y 15. Leído en parte: los ejemplos y las advertencias de ChaCha20Poly1305 y AESGCM. Muestra encrypt y decrypt con datos asociados y la excepción InvalidTag. Sirve desde la 48.0.1, la última con instalador para Mac con Intel. Se instala con `python -m pip install --only-binary=:all: \"cryptography>=48.0.1\"`, que elige sola la que corresponde a cada equipo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -348,7 +348,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 7 y 8. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de las clases se miraron el 23 de diciembre de 2026. La 8 usa los mínimos de Argon2id.",
+      "por_que": "Clases 7, 8 y 15. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de las clases se miraron el 23 de diciembre de 2026. La 8 usa los mínimos de Argon2id.",
       "tipo": "documento",
       "revisado": null
     },
@@ -381,7 +381,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/key-derivation-functions/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 7 y 8. Leído en parte: la presentación de Argon2 y el ejemplo, los parámetros y la advertencia de HKDF, que no se usa para guardar contraseñas. Solo enlace.",
+      "por_que": "Clases 7, 8 y 15. Leído en parte: la presentación de Argon2 y el ejemplo, los parámetros y la advertencia de HKDF, que no se usa para guardar contraseñas. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -425,7 +425,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable).",
+      "por_que": "Clases 8, 10, 13 y 15. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable). Para la 10: el apéndice B.3.8.1 (respaldar una clave privada que abre algo guardado). Para la 13, además: los §§5.3 a 5.3.3, el §5.3.5 y el §5.3.6, punto 7 (qué acorta el plazo de una clave y cuánto puede durar una que envuelve otras), y el §5.5 completo, con su plan de recuperación.",
       "tipo": "documento",
       "revisado": null
     },
@@ -491,7 +491,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 9. Leído en parte: la explicación del rechazo implícito en el §6.3. Dice por qué un texto cifrado alterado da otro secreto y no un error. Se comprobó con OpenSSL. El resto es para quien implementa y no hace falta.",
+      "por_que": "Clases 9 y 10. Leído en parte: la explicación del rechazo implícito en el §6.3. Dice por qué un texto cifrado alterado da otro secreto y no un error. Se comprobó con OpenSSL. El resto es para quien implementa y no hace falta. En la 10 el §3.1 queda para profundizar: solo se comprobó que existe y de qué trata.",
       "tipo": "documento",
       "revisado": null
     },
@@ -502,7 +502,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mlkem/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: «Encapsulation & Decapsulation». Trae el ejemplo para acordar un secreto. Las versiones publicadas lo incluyen desde la 48. Solo enlace.",
+      "por_que": "Clases 9 y 10. Leído: «Encapsulation & Decapsulation» y, para la 10, cómo se guarda y se carga cada clave. Trae el ejemplo para acordar un secreto. Las versiones publicadas lo incluyen desde la 48. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -513,7 +513,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9180.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: los §§8.1, 9.1 y 9.7.3. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe y que no protege de repeticiones. Solo enlace.",
+      "por_que": "Clase 10. Leído: los §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 y 9.8. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe, que no protege de repeticiones y que no oculta el largo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -529,13 +529,24 @@
       "revisado": null
     },
     {
+      "id": "cryptography-x25519",
+      "titulo": "cryptography: X25519 key exchange",
+      "autor": "Python Cryptographic Authority",
+      "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/x25519/",
+      "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído en parte: cómo se guardan y se cargan los 32 bytes de cada clave. Hace falta para volver a armar la clave híbrida. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "cryptography-mldsa",
       "titulo": "cryptography: ML-DSA signing",
       "autor": "Python Cryptographic Authority",
       "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. Leído en parte: «Signing & Verification», «Context-based Signing & Verification» y los métodos de las claves de ML-DSA. Muestra cómo firmar, comprobar y atar una firma a un uso. El mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
+      "por_que": "Clases 11 y 14. Leído en parte: «Signing & Verification», «Context-based Signing & Verification» y los métodos de las claves de ML-DSA. Muestra cómo firmar, comprobar y atar una firma a un uso. El mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -557,7 +568,7 @@
       "url": "https://docs.python.org/es/3/library/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 5 y 11. Leído en parte: la introducción y cómo se crea y se activa un entorno en cada sistema. La edición en español tiene la mayor parte en inglés. Dice qué es un entorno virtual y que se puede borrar y volver a crear. Solo enlace.",
+      "por_que": "Clases 5, 10, 11 y 13. Leído en parte: la introducción y cómo se crea y se activa un entorno en cada sistema. La edición en español tiene la mayor parte en inglés. Dice qué es un entorno virtual y que se puede borrar y volver a crear. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -568,7 +579,7 @@
       "url": "https://docs.python.org/3/library/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5 y 11. La misma página en inglés, completa. Leído en parte: la introducción y cómo se crea y se activa un entorno. Solo enlace.",
+      "por_que": "Clases 5, 10, 11 y 13. La misma página en inglés, completa. Leído en parte: la introducción y cómo se crea y se activa un entorno. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -645,7 +656,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
+      "por_que": "Clases 8, 10 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Zeroization and Destruction». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -667,7 +678,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 12 y 14. Leído: las definiciones de «deprecated» y «disallowed» y las tablas 2 y 4 con su texto. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
+      "por_que": "Clases 10, 12 y 14. Leído: el comienzo del §3, el del §4, el §3.2, las definiciones de «deprecated» y «disallowed», las tablas 2 y 4 con su texto y la introducción a las tablas 6 a 8. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
       "tipo": "documento",
       "revisado": null
     },
@@ -678,7 +689,7 @@
       "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 12 y 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. Hay que volver a mirarlo antes de publicar.",
+      "por_que": "Clases 12 y 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. El 23 de diciembre de 2026 todavía no había un calendario nuevo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -689,7 +700,7 @@
       "url": "https://www.aha.org/system/files/media/file/2026/12/national-security-agency-cybersecurity-advisory-immediate-actions-to-push-toward-post-quantum-december-2026.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: las seis acciones. Pide inventariar, entre otros, EdDSA y las curvas que no sean P-384 o P-521, y no explica el motivo. Está dirigido a sistemas de seguridad nacional de Estados Unidos. Lo que se leyó es una copia que publica la American Hospital Association: el original, en el sitio del Departamento de Defensa, no se pudo abrir y no se comparó.",
+      "por_que": "Clase 14. Leído: las seis acciones. Pide inventariar, entre otros, EdDSA y las curvas que no sean P-384 o P-521, y no explica el motivo. Está dirigido a los sistemas de seguridad nacional de Estados Unidos, a su Departamento de Guerra y a las empresas que lo proveen. Lo que se leyó es una copia que publica la American Hospital Association: el original, en el sitio del Departamento de Defensa, no se pudo abrir y no se comparó.",
       "tipo": "documento",
       "revisado": null
     },
@@ -766,7 +777,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 1 y 15. Leído: «Custom Algorithms» y «Cipher Modes», y el índice. Dice no usar algoritmos propios y preferir los modos autenticados.",
+      "por_que": "Clases 1, 5, 13 y 15. Leído: «Custom Algorithms», «Cipher Modes» y «Key Management», y el índice. Dice no usar algoritmos propios y preferir los modos autenticados.",
       "tipo": "documento",
       "revisado": null
     }

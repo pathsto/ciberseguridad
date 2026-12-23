@@ -1,0 +1,96 @@
+{
+  "original": "40d25fad63e9",
+  "titulo": "Mistakes that pass the tests",
+  "objetivos": [
+    "Say what it shows that an encrypted text is recovered, and name bad programs that would pass that same test.",
+    "Write, before fixing, a test that fails for the cause you're after, with a control that has to pass.",
+    "Recognize a flaw that doesn't show in the results and say which line gives it away.",
+    "Use published cases to test a program of your own and say what they don't cover."
+  ],
+  "saber_antes": [
+    "Read a short Python function and change a few lines of it, as in Problem solving and programming. Files, bytes, exceptions and `assert` are explained here.",
+    "Say why `random` is no good for a secret code, as in class 2 of this stage.",
+    "Open a backup encrypted with AES-GCM and say what `InvalidTag` means, as in class 5.",
+    "Explain what a salt and a slow function add, as in class 7. What a nonce is and what is done with an exposed key are recalled in the readings."
+  ],
+  "entender": [
+    "Why a program that encrypts and decrypts correctly may protect nothing.",
+    "What a passing test shows, which flaw it can't see and when you have to read the code."
+  ],
+  "construir": {
+    "que": "A fictional program for encrypted backups, fixed, with tests that detect four flaws of use, and an explanation of how the fifth is found.",
+    "comprobar": "Run your tests before fixing: the new ones have to fail. After each fix, one more has to pass. The checker also tries them against programs in which it left a single flaw: if your tests pass with one of those, they don't detect it."
+  },
+  "bibliografia": {
+    "fallas-owasp": {
+      "para_que": "In English. The list of questions in “Description” is useful for reviewing a program. It's the first reading of the practice."
+    },
+    "wycheproof": {
+      "para_que": "In English. The README says what the cases are and how they're used. The 81 you run through your program come from there."
+    },
+    "cryptography-aead": {
+      "para_que": "In English. The part on `AESGCM`: the warning about repeating the nonce and when `InvalidTag` appears."
+    },
+    "cryptography-kdf": {
+      "para_que": "In English. `Argon2id`: what the function that turns a phrase into a key receives."
+    },
+    "contrasenas-owasp": {
+      "para_que": "In English. The minimum Argon2id values used in the fix for the phrase."
+    },
+    "gcm-nist": {
+      "para_que": "In English. Appendix A: what's lost in GCM when a nonce is repeated with the same key."
+    },
+    "claves-nist": {
+      "para_que": "In English. §5.5: what is done, and what no longer is, with a key that was exposed."
+    },
+    "python-random-es": {
+      "para_que": "In Spanish, with parts in English. The security warning and `seed`, which sets the seed."
+    },
+    "python-random-en": {
+      "para_que": "The same page, in English."
+    },
+    "almacenamiento-owasp": {
+      "para_que": "In English. Another list for reviewing a program that stores encrypted data, with more detail on modes."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Done, the tests pass” (10 min)",
+      "texto": "Fictional case. A workshop that casts bells asked an AI assistant for a program that keeps encrypted backups of its job notebook. The assistant delivered it with one test, which encrypts a text, opens it and checks that it's the same. The test passes. The owner says: “If it opens correctly, it's encrypted, and if it's encrypted, it's protected.” What did that test show and what didn't it? Imagine two bad programs, with different defects, that would pass it just the same. For each one, say what you would do to find it out. Answer without looking anything up and explain why. Also write down what would change your mind. Keep your answer: you'll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What a test tells apart (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What did it show? (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "First, watch it fail (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Is that why it rejected? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "How far a test goes (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Test or read (6 min)"
+    },
+    "practica": {
+      "titulo": "Five flaws the test doesn't see (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for reviewing the next program (18 min)",
+      "pista": "For each statement, ask yourself which bad program would do the same. If it's about a key or a phrase, also ask who has it and how much it costs them to try another."
+    },
+    "final": {
+      "titulo": "New cases (27 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

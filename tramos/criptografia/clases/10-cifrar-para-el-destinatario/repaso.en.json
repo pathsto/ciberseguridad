@@ -1,0 +1,32 @@
+{
+  "original": "c2adc1958380",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A plant nursery receives an ML-KEM-768 encapsulated secret. `decapsulate` gives no error and the program notes “secret agreed”. What can whoever reads it state?",
+      "opciones": [
+        "That it got a secret, and that it doesn’t know yet whether it’s the same one the other side has",
+        "That what was encapsulated arrived intact, because an altered one would have given an error",
+        "That it was sent by who it says, because only that person could encapsulate it"
+      ],
+      "explicacion": "That it got a secret, and nothing more. An altered encapsulated secret of the right size gives another secret, with no warning, as in class 9. You know they match when a message encrypted with a key that comes from that secret opens. The third doesn’t hold either: the public key is enough to encapsulate. The most likely mistake is the second. Today the encrypted file travels with the encapsulated secret, and that’s why the change does get noticed: it gives `InvalidTag`."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A chess club encrypts each result with AES-GCM and puts the table number as associated data. Someone who can write to the folder puts yesterday’s result for table 3 in the place of today’s for table 3. What happens when it’s opened?",
+      "opciones": [
+        "It’s rejected: that result had already been opened once",
+        "It opens: it was encrypted with that key and it’s from table 3",
+        "It’s rejected: yesterday’s associated data doesn’t match today’s"
+      ],
+      "explicacion": "It opens. The associated data is the table number, and it’s the same on both days. Nobody changed a byte. To notice, you’d need a piece of data that changes every day and that whoever opens it knows on their own. The most likely mistake is the third: associated data protects what it says, and this doesn’t say the date."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library receives a file by email and, in the same message, that file’s SHA-256. It calculates it and it matches. What’s proven?",
+      "opciones": [
+        "That the file was sent by whoever appears as the sender",
+        "That nobody changed the file since it was sent",
+        "That the file and the hash in the message correspond"
+      ],
+      "explicacion": "That they correspond. A hash carries no key: whoever could change the message could change the file and calculate the hash again, as in class 3. For it to help, the reference has to arrive by another path. The most likely mistake is the second. Today you’ll compare fingerprints you noted down on paper, and that’s why they’ll help."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa guarda cifrado el diario de una expedición. Quien lo hizo cifró y abrió mil páginas, y todas volvieron iguales. ¿Qué mostró eso sobre la protección?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que protege, por lo menos esas mil páginas",
+        "Muy poco: un programa que no protege puede dar lo mismo",
+        "Que cifra bien; faltaría probar con páginas bastante más largas"
+      ],
+      "correcta": 1,
+      "explicacion": "Muy poco. Mostró que quien tiene la clave recupera el texto. Un programa que apenas disfraza las páginas, o que no avisa si alguien las cambió, da el mismo resultado. El error más común es contar repeticiones: mil veces la misma pregunta contesta mil veces lo mismo. Con páginas más largas se vuelve a preguntar si van y vuelven. Faltaba darle algo malo y ver si lo rechaza."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una prueba cambia un byte de un archivo cifrado y lo abre. Está bien escrita. El programa corta con un error y no muestra ningún texto. ¿Cómo tiene que terminar la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tiene que fallar, porque el programa terminó en un error",
+        "Tiene que pasar: rechazar era lo correcto",
+        "No se puede decir sin saber la clave"
+      ],
+      "correcta": 1,
+      "explicacion": "Tiene que pasar. El programa rechazó algo malo, y eso es lo que se esperaba. «Rechazar» es lo que hace el programa; «fallar», lo que le pasa a la prueba cuando el programa no hace lo debido. Es fácil mezclarlas, porque en la pantalla las dos se ven como un error. La pregunta que ordena es: frente a esto, ¿qué tenía que hacer el programa?"
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Al abrir una receta cifrada que fue alterada, la biblioteca corta con `InvalidTag`. El programa atrapa ese error y muestra la última receta que abrió bien. ¿Dónde está la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la biblioteca, que tendría que haber corregido la receta",
+        "En quien alteró la receta, porque el programa hizo lo que pudo",
+        "En el programa, que recibió el aviso y lo tapó"
+      ],
+      "correcta": 2,
+      "explicacion": "En el programa. La biblioteca detectó el cambio y avisó, que es lo que promete: no puede corregir, porque no sabe qué decía. El programa cambió ese aviso por algo que parece normal, y quien lee no se entera. Que haya alguien que altera no es una falla del programa, pero es justo la situación para la que se eligió AES-GCM. Mostrar algo viejo suena amable y esconde el problema."
+    }
+  ]
+}
