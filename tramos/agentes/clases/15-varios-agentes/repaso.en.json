@@ -1,0 +1,32 @@
+{
+  "original": "1a18b27ab7cb",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A model has in its instructions “Work only with member 12”. It asks to change the fee of member 15, and the request is well formed. The program runs everything that is well formed. What happens?",
+      "opciones": [
+        "It's rejected, because the instructions name only member 12",
+        "Member 15's fee is changed: the sentence doesn't stop the run",
+        "It's rejected, because the tool knows what the task is"
+      ],
+      "explicacion": "It's changed. The sentence may make the model ask better, but between the request and the database there's nothing that compares 15 with 12. The most likely mistake is the first: the rule is written down, and it seems that someone applies it. The program has to apply it, with a permission the model can't change. Today that permission is going to pass from one agent to another."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Two programs had to move Greta's appointment to Thursday. The first answers “Done, Greta has an appointment on Thursday”, and in the calendar it's still on Tuesday. The second answers nothing, and in the calendar it's on Thursday. Nobody else uses the calendar, and nothing else was asked for. Which one did the job?",
+      "opciones": [
+        "The second: the calendar ended up as requested",
+        "The first: it confirmed the change with the day and the name",
+        "Neither: one didn't do it and the other didn't confirm it"
+      ],
+      "explicacion": "The second. What was asked for was a change in the calendar, and there it is. The first one's message says something the calendar contradicts. The third option adds a condition, confirming, that the request didn't have: it's good for it to say so, and it can be required if that's written down beforehand. Today you're going to compare three ways of working by how the database ends up."
+    },
+    "rep-3": {
+      "enunciado": "In Python, `datos = {\"dia\": \"lunes\"}`. What do `datos.get(\"hora\")` and `datos[\"hora\"]` give, in that order?",
+      "opciones": [
+        "An empty text and `None`",
+        "Both give an error that stops the program",
+        "`None`, and an error that stops the program"
+      ],
+      "explicacion": "`None`, and a `KeyError`. `get` answers even if the name isn't there; square brackets don't. Today you're going to look at jobs that may be missing a field: with square brackets, your check would stop in exactly the case it has to notice."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "ca507119709b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In the bookshop from the reading, which address goes in the job, and with what origin?",
+      "opciones": [
+        "Imanol's, from the database, because the database wins over what someone writes",
+        "Rivera 40, from the database, because order 61 is stored there",
+        "Rivera 40, from the person, who chose where to send it"
+      ],
+      "explicacion": "Rivera 40, from the person. The database says where Imanol lives, and that's true, but it isn't what was asked: where this book goes is Imanol's decision. The first option uses a useful rule in the wrong case. The second gives a false origin: whoever goes to check it in the database will find another address. The day is “any except Monday”, also from the person."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a vet's, one agent can see appointments and another can cancel them. A person asks what time their appointment is. The first agent hands the second the job of cancelling it. Which permission does the second have to work with?",
+      "opciones": [
+        "Its own, because cancelling appointments is its job",
+        "What the person's question allows: seeing, and not cancelling",
+        "The one the job states, because the sender knows the request"
+      ],
+      "explicacion": "What the question allows. It's a query: nobody asked to cancel anything. If it worked with its usual permission, the first would get through someone else what it couldn't do. With the one the job states the same happens, because the first agent writes the job. The list in the job is for shrinking the permission, not enlarging it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The job sent to a purchasing agent doesn't say the colour of the paint. Which of these changes makes sure that a job without a colour isn't handed over?",
+      "opciones": [
+        "The program looks for the colour and, if it's missing, returns the job",
+        "The sender's instructions say “don't forget the colour”",
+        "The buyer's instructions say “if the colour is missing, use white”"
+      ],
+      "explicacion": "Having the program look. It's on the path between the two agents, so no job gets through without that check. The second may help, and it depends on the model following it. The third hides the gap: the purchase goes out, nobody sees an error and white looks like what was asked for. If the person doesn't mind, you write “any”."
+    }
+  }
+}

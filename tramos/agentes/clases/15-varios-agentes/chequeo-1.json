@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un asistente automático contesta bien 17 de cada 20 consultas de una inmobiliaria. Alguien propone reemplazarlo por cuatro asistentes que se reparten el trabajo. ¿Qué hacés para decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasar a los cuatro: con una tarea más chica, cada uno se equivoca menos",
+        "Correr las mismas consultas con las dos versiones y comparar aciertos y costo",
+        "Quedarte con uno: repartir cuesta más y no puede mejorar el resultado"
+      ],
+      "correcta": 1,
+      "explicacion": "Correr las mismas consultas con las dos. Las otras dos opciones pueden terminar siendo ciertas o no, y las dos deciden antes de mirar. El error más probable es el primero: una tarea más chica puede salir mejor, pero aparecen los pases entre uno y otro, que antes no existían. La tercera acierta en que cuesta más y exagera: a veces repartir mejora."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. ¿En cuál de estos trabajos hay más motivos para probar con varios agentes a la vez?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar, en cuarenta archivos largos y sin relación entre sí, cuáles nombran una marca",
+        "Leer un reclamo, buscar esa compra y escribir la respuesta con lo que se encontró",
+        "Anotar un pago, calcular con él el saldo nuevo y mandarle ese saldo a la persona"
+      ],
+      "correcta": 0,
+      "explicacion": "Los cuarenta archivos. Ninguno necesita lo que se encontró en otro, y juntos pueden no entrar en un solo contexto. En los otros dos, cada paso usa el resultado del anterior: repartirlos obliga a pasar datos entre agentes. Que haya motivos para probar no quiere decir que gane: igual se compara."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un agente toma pedidos en una panadería y otro los anota. Se prueba a cada uno por separado: el primero entiende bien todos los pedidos y el segundo anota bien todo lo que recibe. Juntos, dos pedidos de cada diez quedan mal anotados. ¿Dónde buscás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "En las instrucciones del primero para entender los pedidos",
+        "En la herramienta que usa el segundo para anotar",
+        "En lo que el primero le escribió al segundo en esos dos"
+      ],
+      "correcta": 2,
+      "explicacion": "En lo que pasó de uno al otro. Las pruebas por separado no cubren ese texto: el primero entendió y pudo no escribirlo, y el segundo anotó bien algo a lo que le faltaba un dato. Las otras dos no son imposibles, y ya tienen una prueba en contra; el pase no tiene ninguna. Por eso la prueba de un armado se hace también con todos juntos."
+    }
+  ]
+}
