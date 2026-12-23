@@ -386,6 +386,94 @@
       "revisado": null
     },
     {
+      "id": "windows-tokens",
+      "titulo": "Access tokens",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/access-tokens",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: qué contiene un token y cuándo se arma.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-sid-atributos",
+      "titulo": "SID Attributes in an Access Token",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/sid-attributes-in-an-access-token",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído completo. Define qué SID cuentan para permitir y cuáles solo para negar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-dacl-vacia",
+      "titulo": "Null DACLs and Empty DACLs",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/null-dacls-and-empty-dacls",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído completo. Separa el archivo sin lista, que se abre a cualquiera, del que tiene una lista vacía, que no se abre a nadie.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-permisos-archivo",
+      "titulo": "File security and access rights",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/fileio/file-security-and-access-rights",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: los permisos genéricos, la advertencia sobre las negaciones y los privilegios de respaldo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-integridad",
+      "titulo": "Mandatory Integrity Control mechanism",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/secauthz/mandatory-integrity-control",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído completo. Explica el control que se hace antes de mirar la lista de permisos.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-algoritmo",
+      "titulo": "[MS-DTYP] §2.5.3.2, Access Check Algorithm Pseudocode",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dtyp/4f1bbcbb-814a-4c70-a11e-2a5b8779a6f9",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: la descripción general y los casos de permitir y negar. Muestra que una negación se compara con los permisos que todavía faltan. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-uac-tokens",
+      "titulo": "Getting to Know User Account Control",
+      "autor": "Mark Minasi, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/previous-versions/tn-archive/cc512679(v=technet.10)",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: «Creating the Standard User Token». Cuenta por qué los grupos de administración quedan en el token común solo para negar. Es de la época de Windows Vista. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-proteccion-admin",
+      "titulo": "Administrator protection",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/administrator-protection/",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: los requisitos y cómo funciona. Es el modo de Windows 11 que eleva con una cuenta oculta. No se pudo comprobar la licencia. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "debian-autenticidad-es",
       "titulo": "El manual del Administrador de Debian, §6.6, «Comprobación de la autenticidad de un paquete» (edición para Debian 11)",
       "autor": "Raphaël Hertzog y Roland Mas",

@@ -1,5 +1,5 @@
 {
-  "original": "1edb375fe58d",
+  "original": "55f71975c5f9",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -140,6 +140,38 @@
     "windows-icacls": {
       "titulo": "icacls",
       "por_que": "Class 8. Read: the letters for permissions and inheritance. Useful for reading the sample listings."
+    },
+    "windows-tokens": {
+      "titulo": "Access tokens",
+      "por_que": "Class 8. Read: what a token contains and when it is built."
+    },
+    "windows-sid-atributos": {
+      "titulo": "SID Attributes in an Access Token",
+      "por_que": "Class 8. Read in full. Defines which SIDs count for allowing and which count only for denying."
+    },
+    "windows-dacl-vacia": {
+      "titulo": "Null DACLs and Empty DACLs",
+      "por_que": "Class 8. Read in full. Separates a file with no list, open to anyone, from one with an empty list, open to nobody."
+    },
+    "windows-permisos-archivo": {
+      "titulo": "File security and access rights",
+      "por_que": "Class 8. Read: the generic access rights, the warning about denials and the backup privileges."
+    },
+    "windows-integridad": {
+      "titulo": "Mandatory Integrity Control mechanism",
+      "por_que": "Class 8. Read in full. Explains the check that happens before the permission list is looked at."
+    },
+    "windows-algoritmo": {
+      "titulo": "[MS-DTYP] §2.5.3.2, Access Check Algorithm Pseudocode",
+      "por_que": "Class 8. Read: the overview and the allow and deny cases. Shows that a denial is compared with the rights still pending. Link only."
+    },
+    "windows-uac-tokens": {
+      "titulo": "Getting to Know User Account Control",
+      "por_que": "Class 8. Read: “Creating the Standard User Token”. Tells why the administrative groups stay in the standard token only for denying. It is from the Windows Vista era. Link only."
+    },
+    "windows-proteccion-admin": {
+      "titulo": "Administrator protection",
+      "por_que": "Class 8. Read: the requirements and how it works. It is the Windows 11 mode that elevates with a hidden account. The licence could not be checked. Link only."
     },
     "debian-autenticidad-es": {
       "titulo": "The Debian Administrator’s Handbook, §6.6, “Checking Package Authenticity” (Debian 11 edition, in Spanish)",
