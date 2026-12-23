@@ -2,9 +2,9 @@
 
 ## Pensar en voz alta (10 min)
 
-El oral del tramo dura 30 minutos. Te cuentan un sistema que no viste. Dibujás su diagrama, encontrás tres amenazas y defendés cuál atenderías primero. No se espera un modelo completo. Se mira **cómo decidís y en qué te apoyás**.
+El oral es la evaluación final del tramo. Dura 30 minutos y te lo tomás vos: sin ayuda, con reloj y con un sistema que no viste. Dibujás su diagrama, encontrás tres amenazas y defendés cuál atenderías primero. No se espera un modelo completo. Se mira **cómo decidís y en qué te apoyás**.
 
-Además, el oral toma una parte de un desafío del tramo, con datos nuevos: explicás una decisión, decís qué cambiaría si cambia una condición y lo comprobás. Eso se practica volviendo a resolver el desafío; acá ensayás lo otro. En la evaluación del tramo hay otro ensayo como este, para hacer con tu propio asistente, y un oral de práctica distinto, de cinco partes y unos 20 minutos.
+Después te corregís con una lista, y cada casilla pide una frase tuya. En la evaluación del tramo hay más casos con su lista, y un examinador: un texto que le pegás a tu propio asistente para que te cuente otro sistema y te repregunte.
 
 Para el ensayo de esta clase, repartí el tiempo así:
 
@@ -50,4 +50,4 @@ Poné un reloj en cuatro minutos. Decí en voz alta qué atenderías primero, co
 - Una prioridad se defiende comparando: daño, quién puede y qué consta.
 - Una repregunta pide razones. Lo que no sabés también se dice.
 
-> **Fuentes:** la consigna del oral es la del plan del tramo. El reparto del tiempo es para este ensayo, no una regla del examen. Las cuatro partes de una defensa y los casos son propios. Ensayar sin mirar los apuntes se apoya en [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), del IES (2007), recomendación 5, en inglés, de dominio público; esa guía habla de pruebas de estudio, no de este oral.
+> **Fuentes:** la consigna del oral es la del plan del tramo. El reparto del tiempo es para este ensayo, no una regla fija. Las cuatro partes de una defensa y los casos son propios. Ensayar sin mirar los apuntes se apoya en [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), del IES (2007), recomendación 5, en inglés, de dominio público; esa guía habla de pruebas de estudio, no de este oral.

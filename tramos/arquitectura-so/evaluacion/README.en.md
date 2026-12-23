@@ -1,29 +1,30 @@
 ---
-original: 0f6abf0ae1ba
+original: fb23bc33153c
 ---
 
 # Computer Architecture and Operating Systems assessment
 
-Four pieces to check on your own what you learned in the stage's sixteen classes. None requires a paid service. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
+Five pieces to check on your own what you learned in the stage's sixteen classes. None requires a paid service. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
 | [`verdadero-falso.json`](verdadero-falso.json) | A bank of 64 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
 | [`casos.md`](casos.md) | Two new cases, each with a variant for another day. Something fails, there are prepared outputs and several people propose fixes. Five questions per case, and at the end a fact to check your prediction. | You, with the checklist |
-| [`lista.md`](lista.md) | The rubric as boxes you can observe. Each box is ticked only if you copy next to it the sentence or calculation of yours that shows it. | You or another person |
+| [`lista.md`](lista.md) | The rubric as boxes you can observe. Each box is ticked only if you copy next to it the sentence or calculation of yours that shows it. | You |
 | [`examinador.md`](examinador.md) | **Optional.** A text to paste into the chat of your own AI assistant (it is meant to work with a free one). It gives you an oral exam with a new case, asks follow-up questions and gives you feedback quoting you. It does not decide whether you passed. | Your assistant, as a suggestion |
+| [`validar-proyecto.en.md`](validar-proyecto.en.md) | A prompt for your assistant to look at your project objective by objective, and a short checklist to do it without an assistant. | You, with that help |
 
-**Everything is done on paper.** The cases have outputs prepared for the case, which do not come from a machine we ran, and they say so. You do not need a virtual machine, Docker or `sudo`.
+**The assessment is done on paper.** The cases have outputs prepared for the case, which do not come from a machine we ran, and they say so. You do not need a virtual machine, Docker or `sudo`. The project does ask for a virtual machine of your own.
 
-## What it covers and what it does not replace
+## What it covers and what you validate separately
 
-It covers classes 1 to 16. It does not replace what the path requires to pass the stage:
+It covers classes 1 to 16.
 
-- **The three planned challenges.** A challenge is a problem without steps or hints, which shows whether you have mastered a unit. None have been published yet.
-- **The project**, a server set up with scripts, reviewed by two peers and by whoever maintains the path.
-- **The live practice and the oral without help**, with another person. In the practice, diagnosing and repairing a system that does not work, on a virtual machine without a connection. In the oral, solving part of a challenge chosen at random with a new instance, explaining a decision, predicting the effect of a change and checking it, and answering questions from two previous stages.
+**Nobody else has to pass you.** The rule further down says whether you can move on, and you meet it on your own. You also validate the project and the final assessment in [`tramo.json`](../tramo.json) yourself:
 
-**“Passed for you” and passing the stage are two different things.** The first is the rule on this page: you mark it yourself, with evidence, and it can be met today. The second is decided by the path, with the challenges, the project, the live practice and the oral. Since the challenges have not been published, nobody can pass the stage yet.
+- **The project:** a server set up with scripts, with its verification report. Validate it with the prompt in [`validar-proyecto.en.md`](validar-proyecto.en.md), which you paste into your assistant, or with the short checklist on that same page. Then you decide whether it is done. It is not part of the rule.
+- **The final assessment, without help:** diagnosing and repairing a system that does not work, explaining a decision, predicting the effect of a change and checking it. Those are the cases in this kit, on paper. On an offline virtual machine of your own, the [rehearsal in class 16](../clases/16-repaso-integrador/practica.en.md) breaks your server at random and brings questions from other stages. You mark yourself with the [checklist](lista.md).
+- **The challenges:** problems with no steps or hints, for practice. The plan has three and none have been published yet. You will validate them yourself too. They do not hold back “passed for you” or anything that comes next.
 
 ## The criteria
 
@@ -54,9 +55,9 @@ The checklist and the cases use **five criteria**, all of them **essential**. Th
 2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote. Write down how confident you are in each answer (from 1 to 5) before comparing.
 3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your own sentence copied next to it. Then compare what you ticked with the confidence you had written down.
 4. **Variant, another day.** At least one day later, solve the variant of the same case and check again with a fresh checklist.
-5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a case someone else writes for you.
+5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for.
 
-The examiner is there to practise more and to have someone ask you follow-up questions, but it does not replace the checklist or decide anything.
+The examiner is there to practise more and to get follow-up questions, but it does not replace the checklist or decide anything.
 
 ## When the sixteen classes count as passed for you
 
@@ -64,8 +65,6 @@ When both things hold at the same time:
 
 - **All five criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
 - **The true or false test passed** (26 points or more out of 32, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the cases do not ask for cache calculations, page tables, Windows or PowerShell, and only the test deals with those.
-
-Once there are published challenges, a third is added: their automatic tests have to pass.
 
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 
@@ -128,6 +127,6 @@ The lowest number applies when the ones you do not know are gathered in as few c
 - Scoring with a penalty for wrong answers and the option not to answer: Burton (2004), [Multiple choice and true/false tests: reliability measures and some implications of negative marking](https://doi.org/10.1080/02602930410001689153); Burton (2005), [Multiple-choice and true/false tests: myths and misapprehensions](https://doi.org/10.1080/0260293042003243904). There is no agreement: Frary (1988), [Formula Scoring of Multiple-Choice Tests (Correction for Guessing)](https://doi.org/10.1111/j.1745-3992.1988.tb00434.x), considers it inappropriate for most classroom tests. Here it is used so that “I don't know” is a useful answer.
 - Rubrics help assess more consistently when they have clear criteria and examples: Jonsson and Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002).
 - Retrieving from memory and spacing attempts: Carpenter, Pan and Butler (2022), [The science of effective learning with spacing and retrieval practice](https://www.nature.com/articles/s44159-022-00089-1). It is a good basis for practice, not proof of transfer to distant cases.
-- Checking with another person: Double, McGrane and Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), with a positive effect on average.
+- Marking yourself with a checklist: Double, McGrane and Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), found that peer assessment helps, on average, compared with no assessment, and found no significant difference compared with self-assessment. A checklist of your own can give false confidence: that is why every box asks for its evidence.
 - Advancing by mastery and retrying: Kulik, Kulik and Bangert-Drowns (1990), [Effectiveness of mastery learning programs](https://doi.org/10.3102/00346543060002265). It does not prove this page's threshold or studying without support.
 - A general-purpose assistant can improve practice and worsen what is done afterwards without help: Bastani and colleagues (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122). That is why the examiner is optional and does not decide.

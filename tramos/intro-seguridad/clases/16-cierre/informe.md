@@ -21,14 +21,13 @@ Mirá también si tu nombre, o lo que contás de vos, señala el lugar.
 
 En la vía B, el sistema es ficticio: revisá solo que no hayas sumado un dato tuyo. En la vía A, si es un sistema real, anotá **en la versión completa, que no se publica**, quién te dio permiso y qué cambiaste. En la que se muestra poné solo que hay permiso y que hay datos cambiados. Si queda una duda, no lo publiques: cambialo por un sistema ficticio.
 
-**3. Anotá qué está pendiente (5 min).** El proyecto del tramo pide que lo revisen **dos pares**: dos personas que contrasten el modelo con cómo funciona el sistema y con tu informe.
+**3. Validá el proyecto (5 min).** Lo validás vos: nadie más tiene que aprobarlo. Elegí una de estas dos maneras. Valen lo mismo.
 
-- **Si ya lo revisaron,** escribí qué observación aceptaste, cuál no y qué lo decidió.
-- **Si tenés a quién pedírselo,** acordá una fecha. Mandá la versión que se muestra **con su lista de constancias**. En la vía A, también transformada, con el aviso de que hay datos cambiados. Si tus pares conocen el sistema y quien es responsable está de acuerdo, pueden mirar la completa con vos, sin llevarse una copia.
-- **Si no tenés a nadie,** dejá pasar un día y revisalo vos con las tablas de «Para comprobar» de las tres referencias. Escribí tres observaciones con las cuatro partes de la clase 15: dónde, qué viste, por qué importa y qué pedís. Después anotá: «Falta que lo revisen dos pares».
+- **Con tu asistente.** Copiá el prompt de [`validar-proyecto.md`](https://github.com/pathsto/ciberseguridad/blob/main/tramos/intro-seguridad/evaluacion/validar-proyecto.md), el texto que le dice qué mirar, y pegalo en un chat nuevo con la versión que se muestra y **su lista de constancias**. Por cada objetivo contesta «logrado» o «todavía no». Buscá en tu trabajo cada dato que cita: se puede equivocar.
+- **Sin asistente.** Dejá pasar un día y revisalo con la lista corta que está al final de esa misma página y con las tablas de «Para comprobar» de las tres referencias.
 
-**Revisarte no reemplaza a los dos pares.** Una persona que no lo escribió puede ver lo que vos diste por sabido. Ese requisito queda abierto hasta que ocurra. Después de los pares, el proyecto lo aprueba quien mantiene el camino.
+Escribí la observación más importante que encontraste, con las cuatro partes de la clase 15: dónde, qué viste, por qué importa y qué pedís. Anotá qué corregiste y qué quedó en «todavía no». El proyecto está cuando no queda ninguno, y eso lo decidís vos. Si hoy no llegás a corregir todo, seguí otro día.
 
-Escribí en el campo de resultado el informe y qué está pendiente. En la vía A, si el sistema es real, no escribas acá una falla que sigue abierta: guardala en tu versión completa. Recién entonces abrí la referencia.
+Escribí en el campo de resultado el informe y qué dio la validación. En la vía A, si el sistema es real, no escribas acá una falla que sigue abierta: guardala en tu versión completa. Recién entonces abrí la referencia.
 
 **Para retomar:** podés cortar acá. Hacé el ensayo del oral otro día, con la cabeza fresca.

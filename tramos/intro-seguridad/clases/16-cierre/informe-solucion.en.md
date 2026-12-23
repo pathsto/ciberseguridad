@@ -1,5 +1,5 @@
 ---
-original: 85db491adb3d
+original: 5992239a9cb6
 ---
 # Reference: the report
 
@@ -15,7 +15,7 @@ original: 85db491adb3d
 | Does it say what help there was and how it was checked? | Add it, even if there was none |
 | Can it be read in full without knowing which place or which person it is? | Go back to the two questions |
 | Does the list of records go with the model? | Add it: without it, the codes cannot be followed |
-| Does it say whether two peers reviewed it? | Add “yes”, with what changed, or “pending” |
+| Does it say how you validated it and what stayed at “not yet”? | Add what you did it with, what changed and what is missing |
 
 ## The full example: Cordel Azul
 
@@ -31,7 +31,7 @@ original: 85db491adb3d
 >
 > **5. What help I used.** No person or assistant. I used the prepared system. After seeing the reference I added row 9: I had not noticed that the sheet also helps.
 >
-> **Pending:** still needs review by two peers and approval by whoever maintains the path.
+> **Validation:** I did it with the short checklist, a day later. I corrected branch 2. No box was left empty. Since this is the prepared system, I still have to do the project with one of my own.
 
 **The thread, to check the decision.** M1 → leaf 1.1.1 → rows 5 and 2 → F8 → R9 and R10. It also closes going forward: R10 says the sheet is in plain view, F8 says what it carries, row 5 says what is lost, row 2, what it could be used for, and M1 puts it away without removing it.
 

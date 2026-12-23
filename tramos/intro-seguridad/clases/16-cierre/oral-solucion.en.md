@@ -1,5 +1,5 @@
 ---
-original: b322c2900c1d
+original: c2d2ac452a11
 ---
 # Reference: the rehearsal
 
@@ -31,7 +31,7 @@ It works for any system. Tick a box only if you can copy beside it **the sentenc
 - [ ] I said what changes and also what stays the same.
 - [ ] I answered with a fact from the case, or said that I do not know and who I would ask.
 
-The ones left empty tell you what to rehearse. There is no passing score: that is decided by the oral, with another person and another system.
+The ones left empty tell you what to rehearse. There is no passing score. When none is left empty with a new system, the oral is done: you decide, with your own sentences in front of you.
 
 ## What could be drawn
 

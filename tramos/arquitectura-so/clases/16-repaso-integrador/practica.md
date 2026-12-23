@@ -193,7 +193,7 @@ Si a los 50 minutos no terminaste, anotá qué te falta y seguí otro día. Lo q
 
 ## 4. El oral, con reloj (60 min)
 
-En el oral te toman parte de un desafío con una instancia que no viste. **Este ensayo no usa un desafío:** la instancia sale de tu propio servidor, roto por un script que no te dice qué rompió.
+El oral te lo tomás vos, sin ayuda y con un sistema roto que no viste. Acá la instancia sale de tu propio servidor, roto por un script que no te dice qué rompió.
 
 ### Prepará la instancia (25 min)
 
@@ -316,7 +316,7 @@ Poné un reloj y hablá **en voz alta**, aunque no haya nadie. Si no hablás, o 
    - correr `./2-sitio.sh /tmp/oral 9090` y pedir la lista en 8080 **sin** correr el 3; después, correr el 3 con 9090 y pedirla en los dos puertos;
    - `chmod 640` a `lista.txt`;
    - `chmod 711` a `precios`.
-4. **De otros tramos (5 min).** El oral incluye preguntas de dos tramos anteriores. Si en los tuyos viste otras cosas, cambialas:
+4. **De otros tramos (5 min).** La evaluación final incluye preguntas de dos tramos anteriores. Si en los tuyos viste otras cosas, cambialas:
    - *Programación.* `n = 3`, y después `mientras n > 0: mostrar n; n = n - 2`. ¿Qué muestra? ¿Qué cambia si la condición es `n != 0`?
    - *Introducción a la seguridad.* Tu servidor publicó durante una hora la lista de otro. ¿Se afectó la confidencialidad, la integridad o la disponibilidad? ¿Qué dato te falta para contestar mejor?
 
@@ -349,9 +349,7 @@ Apenas termines, sin volver a mirar, escribí en cinco líneas lo que dijiste. S
 
 Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con la causa que diste. Si te quedaron dos casillas sin marcar o la causa era otra, borrá la carpeta y el número con `rm -r /tmp/oral` y `rm -f rotura.txt`, armá otra instancia **otro día** y repetí.
 
-**Esto es un ensayo.** No reemplaza la evaluación, donde otra persona repregunta sobre algo que no preparaste, ni a quienes revisan el proyecto: dos pares y quien mantiene el camino. Una lista propia puede marcar de más. Lo que te dice es si estás para pedir el oral.
-
-**Para aprobar el tramo también cuentan los desafíos.** Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad. El plan prevé tres, además del proyecto, de la práctica en vivo y del oral, que toma parte de uno de esos desafíos. No hay ninguno publicado: hoy nadie puede aprobar todavía el tramo. El ensayo y el proyecto los podés preparar igual.
+**Cuándo está.** Una lista propia puede marcar de más: por eso cada casilla pide la frase tuya que la cumple. Cuando con una instancia nueva no te quede ninguna vacía y la causa sea la correcta, esta parte está. Lo decidís vos: nadie más tiene que tomarte el oral. En la evaluación del tramo hay casos en papel y un examinador para tu asistente, si querés más repreguntas.
 
 ### En tu máquina virtual (aparte, unos 30 minutos)
 

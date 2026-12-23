@@ -10,7 +10,7 @@ El título de arriba no se muestra (la página ya lo tiene). Cada "##" es una se
 
 Este camino forma a alguien que defiende, ataca con permiso e investiga sistemas donde ya trabajan agentes de IA, y que verifica lo que hacen esos agentes en vez de creerles.
 
-Son 27 tramos y un proyecto final, sin cuatrimestres: se avanza cuando se demuestra lo que se sabe. Es abierto y gratuito, y está en construcción: el plan completo ya está, y los tramos y las clases se suman de a poco.
+Son 27 tramos y un proyecto final, sin cuatrimestres: se avanza cuando se demuestra lo que se sabe. Te validás vos, con tu asistente o con una lista, sin esperar a que nadie te apruebe. Es abierto y gratuito, y está en construcción: el plan completo ya está, y los tramos y las clases se suman de a poco.
 
 ## Reglas del camino
 

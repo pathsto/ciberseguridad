@@ -1,5 +1,5 @@
 ---
-original: 7c088a28d2fc
+original: be00b57b3ed1
 ---
 # Your diagnosis and what is missing
 
@@ -46,7 +46,7 @@ Use this table to go over what you got wrong in the review, the three checks and
 - From the rehearsal: my clearest sentence was… The weakest was… Now I’d say it like this…
 - For the project, write “ready,” “missing” or “not yet”: the plan; DHCP and IPv6 advertisements; DNS and the page over HTTPS; the table and its tests; the scripts; the report.
 
-This class doesn’t pass anything the project, the live practice and the oral ask for.
+The project, the practice and the oral are separate from this class. You validate them yourself too, without waiting for anyone.
 
 ## Verification report (2 min)
 

@@ -1,5 +1,5 @@
 ---
-original: 23ab7ab22253
+original: 86b88ad37f49
 ---
 # Your revised decision
 
@@ -27,7 +27,7 @@ Write up a clean copy of:
 
 Next to each result, say whether you **ran** it, whether it was **with the imitator** or whether you **predicted** it.
 
-Then choose one: **I’m ready to ask for the oral** or **not yet**, and copy the two pieces of evidence you rely on. The project with its review by the two peers and by whoever maintains the path, the live practice, the oral and the three planned challenges are still pending: this class doesn’t replace them. No challenges have been published yet, so nobody can pass the stage yet.
+Then choose one: **I’m ready for the final assessment** or **not yet**, and copy the two pieces of evidence you rely on. You do and mark the final assessment yourself, and you validate the project with the prompt or the short checklist in [`validar-proyecto.en.md`](https://github.com/pathsto/ciberseguridad/blob/main/tramos/arquitectura-so/evaluacion/validar-proyecto.en.md). There’s nobody to wait for. The stage’s challenges are for practice: none have been published yet, and that holds nothing back.
 
 ## Verification report (5 min)
 

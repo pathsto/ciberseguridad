@@ -4,7 +4,7 @@ Cualquiera puede sumar una clase a este camino, o mejorar una que ya existe, sin
 
 Para armar un desafío, la tarea con la que se demuestra que se domina una unidad, mirá [DESAFIOS.md](DESAFIOS.md).
 
-Las reglas existen por una razón: **una clase de Paths To tiene que formar pensamiento propio, no delegarlo en un modelo**. Por eso la forma está fija y el validador la controla; lo que un programa no puede juzgar lo mira una persona. En la sección 8 está qué controla cada uno.
+Las reglas existen por una razón: **una clase de Paths To tiene que formar pensamiento propio, no delegarlo en un modelo**. Por eso la forma está fija y el validador la controla; lo que un programa no puede juzgar lo mira una revisión independiente. En la sección 8 está qué controla cada uno.
 
 ## 1. Dónde va cada cosa
 
@@ -25,7 +25,7 @@ tramos/<id>/
     error-solucion.md
     autoevaluacion.json
     entrega.md                 # plantilla de lo que se entrega
-  evaluacion/                  # kit para comprobar el tramo sin profesor (DESAFIOS.md, sección 10)
+  evaluacion/                  # kit para comprobar el tramo sin profesor y prompt para validar el proyecto (DESAFIOS.md, sección 10)
   labs/<NN-nombre-corto>/      # opcional: laboratorio que corre en la máquina de quien estudia
     README.md
     check.sh
@@ -88,7 +88,7 @@ La clase puede tener una `decision`: la pregunta que quien estudia contesta ante
 
 Cómo elegir la pregunta está en la sección 3, en "Los chequeos". La regla completa está en `docs/decision.md`, en el repo de la app.
 
-La clase también tiene un `estado`: `borrador` mientras se escribe, `revisada` cuando otra persona la leyó completa y `publicada` cuando está lista. El sitio muestra las tres, con una etiqueta en las que no están publicadas.
+La clase también tiene un `estado`: `borrador` mientras se escribe, `revisada` solo si una persona la leyó completa y `publicada` cuando pasó una revisión independiente y el CI está en verde. No hace falta pasar por `revisada` para publicar. Si ninguna persona la revisó, se avisa: hoy lo dice el README. El sitio muestra las tres, con una etiqueta en las que no están publicadas.
 
 El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
 
@@ -206,7 +206,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 ### En dos idiomas
 
-**Toda clase y todo desafío se publican en español y en inglés.** El español es el idioma de partida: se escribe, se revisa y se aprueba primero en español, y la versión en inglés se traduce de esa.
+**Toda clase y todo desafío se publican en español y en inglés.** El español es el idioma de partida: se escribe y se revisa primero en español, y la versión en inglés se traduce de esa.
 
 **Cómo se guarda.** Cada traducción vive al lado de su original, en la misma carpeta, con el código del idioma antes de la extensión. La estructura (ids, orden de los pasos, respuestas correctas) está solo en el español; la traducción tiene solo texto.
 
@@ -243,25 +243,25 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - **Lo que tiene que funcionar igual:** las preguntas tienen las mismas opciones, en el mismo orden y con la misma correcta; los comandos, nombres de archivo y salidas de un laboratorio no se traducen.
 - **Las fuentes adaptadas mantienen su licencia.** Traducir es adaptar: solo se traduce lo que la tabla de arriba permite adaptar. Lo que solo se enlaza sigue solo enlazado, en los dos idiomas.
 
-**Quién la verifica.** Una persona que lee bien los dos idiomas compara la traducción con el español, párrafo por párrafo, antes de publicarla: que no falte ni sobre nada, que los términos sean los del oficio y que los datos, cifras y respuestas correctas coincidan. No puede ser quien tradujo. Una traducción entra con el mismo `estado` que tenía el español y, mientras nadie la verificó, la clase no pasa a `revisada`.
+**Cómo se verifica.** Antes de publicarla, una revisión independiente, hecha por alguien o por un agente que no la tradujo, compara la traducción con el español, párrafo por párrafo: que no falte ni sobre nada, que los términos sean los del oficio y que los datos, cifras y respuestas correctas coincidan. Se publica con esa revisión y el CI en verde, y se avisa que ninguna persona la revisó. Una traducción entra con el mismo `estado` que tenía el español. `revisada` se usa solo si una persona leyó la clase completa.
 
 **Cuando cambia el español,** la traducción se actualiza en el mismo pull request o queda marcada como desactualizada hasta que alguien la ponga al día.
 
-**Nada de traducción automática en el sitio.** Cada versión la escribió y la revisó una persona. Si una clase todavía no está en un idioma, el sitio muestra la versión en español o en inglés, nunca una traducción generada al vuelo.
+**El sitio no traduce al vuelo.** Cada versión es un archivo de este repo, con su revisión independiente. Si una clase todavía no está en un idioma, el sitio muestra la versión en español o en inglés, nunca una traducción generada al vuelo.
 
 ### Aportá un idioma
 
 El español y el inglés son obligatorios. **Cualquier otro idioma es bienvenido**: si querés que el camino se pueda estudiar en portugués, chino, francés o el idioma que hables, podés traducirlo vos, de a una clase por vez.
 
-1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté `revisado` o `publicado` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que medio camino a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
+1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté en `publicada` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que medio camino a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
 2. **Creá los archivos.** Cada archivo traducido va al lado del original, con el mismo nombre y el código del idioma antes de la extensión: `lectura.pt.md`, `chequeo-1.pt.json`. El código es el de dos letras de la norma ISO 639-1 (`pt`, `zh`, `fr`).
    Los JSON llevan solo los textos, como se explica en «Cómo se guarda». Si el idioma es nuevo, sumalo al final de `"idiomas"` en `camino.json` (por ejemplo `["es", "en", "pt"]`): el sitio arma `/pt/` solo. La interfaz del sitio (botones, menús) se traduce aparte, en `site/src/textos/<idioma>.json` del repo `pathsto/app`; mientras falte, se ve en español.
 3. **Marcá de qué versión sale.** Cada archivo traducido lleva `original` con la huella del archivo en español del que partiste: en el frontmatter si es Markdown, como primer campo si es JSON. `npm run traducir -- --idioma <código>` te la da y te arma la plantilla. Con eso el sitio avisa cuando el original cambió y la traducción quedó vieja.
 4. **Traducí desde el español**, con las reglas de arriba: fiel, sin agregar datos, con las mismas fuentes y los términos del oficio de tu idioma. Si encontrás un error en el original, abrí un issue o un pull request aparte para el español: así lo corregimos para todos.
-5. **Buscá quien la revise.** Hace falta otra persona que lea bien el español y tu idioma, y que compare párrafo por párrafo. Puede ser alguien que conozcas: nombrala en el pull request. Si no conocés a nadie, decilo y la buscamos entre quienes estudian el camino.
-6. **Abrí el pull request** con el título «Traducción al <idioma>: <clase>». Contá de qué versión partiste, quién revisó y qué términos te costó traducir y cómo los resolviste. El validador tiene que pasar igual que con una clase nueva (sección 8).
+5. **Hacé revisar la comparación.** Alguien que lea los dos idiomas, o un agente en una conversación nueva, compara párrafo por párrafo y anota qué falta, qué sobra y qué dato no coincide. Comprobá vos cada observación. No hace falta esperar a una persona.
+6. **Abrí el pull request** con el título «Traducción al <idioma>: <clase>». Contá de qué versión partiste, cómo se revisó, si alguna persona la leyó completa y qué términos te costó traducir y cómo los resolviste. El validador tiene que pasar igual que con una clase nueva (sección 8).
 
-Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revisada, y si el original cambia después, queda marcada como desactualizada hasta que alguien la ponga al día. Gracias por sumarte.
+Una traducción a un idioma nuevo no bloquea nada: se publica con esa revisión y el CI en verde, y si el original cambia después, queda marcada como desactualizada hasta que alguien la ponga al día. Gracias por sumarte.
 
 ## 5. Reglas de contenido
 
@@ -289,7 +289,7 @@ Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revis
 - **Ninguna práctica puede exigir un servicio pago** ni una cuenta. Si una actividad usa un asistente, la clase da una alternativa gratuita para quien no tenga.
 - **Tramos que estudian modelos y agentes** (`modelos-ia`, `agentes`, `seguridad-modelos`, `seguridad-agentes`, `agentes-en-operaciones`): se puede trabajar con el asistente que cada uno tenga. Siempre hay una alternativa gratuita que permite hacer la misma práctica: un **modelo abierto que corre localmente** (la clase dice cuál, de dónde se descarga, con qué licencia y cuánta memoria pide) o **salidas ya guardadas** de un agente, con su fecha y su contexto, para quien no pueda correr un modelo. Lo que se evalúa no puede depender de qué asistente tenga cada uno.
 
-- Una regla de "sin ayuda" en casa ordena la práctica; no prueba que se cumplió. Lo que demuestra que alguien sabe hacerlo solo es la variante sin ayuda del cierre (abajo) y, para aprobar, los desafíos y el oral ([DESAFIOS.md](DESAFIOS.md)). Nunca se usa un detector de texto generado para acusar a nadie.
+- Una regla de "sin ayuda" en casa ordena la práctica; no prueba que se cumplió. Lo que demuestra que alguien sabe hacerlo solo es la variante sin ayuda del cierre (abajo) y la evaluación del tramo, que la persona se toma sin ayuda ([DESAFIOS.md](DESAFIOS.md), sección 10). Nunca se usa un detector de texto generado para acusar a nadie.
 
 **Práctica.**
 - La primera vez que se hace algo, se hace **a mano**: de memoria, sin ayuda y con sus propias palabras. La consigna lo dice con su línea "Ayuda permitida", no con una etiqueta "sin IA" en cada paso. El agente aparece en clases posteriores, cuando la persona ya sabe hacerlo y puede detectar sus errores.
@@ -335,7 +335,7 @@ Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha e
 ## 7. Antes de proponer la clase
 
 - Leé y revisá **todo** antes de proponerlo, y verificá cada dato contra su fuente.
-- Otra persona tiene que poder resolver la práctica **sin ver la solución**. Si no puede, la clase vuelve a escribirse.
+- La revisión independiente tiene que poder resolver la práctica **sin ver la solución**. Si no puede, la clase vuelve a escribirse.
 
 ## 8. Cómo proponer la clase
 
@@ -374,13 +374,13 @@ Si algo de esto no se cumple, el validador falla y el sitio no se arma:
 - Cada obra de la `bibliografia` cita una ficha que existe, con `grupo` `base` o `profundizar` y su `para_que`, y ninguna ficha se cita dos veces.
 - La `decision`, si la hay, apunta a una pregunta de opción de un chequeo que viene después de una lectura.
 
-### Qué mira una persona
+### Qué mira la revisión independiente
 
-Quien mantiene el camino revisa con esta lista:
+La hace alguien, o un agente, que no escribió la clase. Se publica con esta lista cumplida y el CI en verde. Si ninguna persona leyó la clase completa, se avisa y no se usa `revisada`.
 
 - [ ] El validador pasa.
 - [ ] La pregunta previa hace pensar y no se contesta con la lectura.
-- [ ] Está en español y en inglés, la traducción es fiel (sin datos ni fuentes de más o de menos) y la verificó otra persona que lee los dos idiomas.
+- [ ] Está en español y en inglés, la traducción es fiel (sin datos ni fuentes de más o de menos) y la comparó párrafo por párrafo quien no la tradujo.
 - [ ] Cada video tiene subtítulos comprobados en español y en inglés, o, si es en castellano, subtítulos en inglés o una alternativa en inglés.
 - [ ] La lectura va en bloques cortos, cada uno con su chequeo, y la ayuda disminuye de un bloque al siguiente.
 - [ ] Hay repaso de clases anteriores al principio y al menos una pregunta de una clase anterior en la autoevaluación final (salvo en la primera clase).

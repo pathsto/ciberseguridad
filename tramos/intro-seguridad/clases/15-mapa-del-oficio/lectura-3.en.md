@@ -1,13 +1,13 @@
 ---
-original: d387e2a1b5e7
+original: d199cdf7d3c9
 ---
 # An observation someone can use
 
 ## Reading someone else's model (10 min)
 
-Your project for this stage is the threat model of an everyday system. Two peers will read it. A **peer** is someone who reads with the same rules as you: they do not have to know more.
+Your project for this stage is the threat model of an everyday system. You validate it yourself. To find what is missing, it helps to read it as if it were someone else's. You practise first on other people's models and then on your own.
 
-Each review looks at one half, so that the two do not say the same thing:
+It is read in two reviews. Each one looks at one half, so you do not search for everything at once:
 
 | | What it looks at | Questions |
 |---|---|---|

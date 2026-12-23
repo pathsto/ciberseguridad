@@ -1,11 +1,11 @@
 ---
-original: 938e4f7ba80f
+original: add54d635386
 ---
 # One capture, one broken network and six cases
 
 **Help allowed: documentation.** Your notes, the class pages, the manuals and the RFC. It’s for looking up how something is written or what a standard says, not for being given the finished diagnosis. Everything is free and needs no account.
 
-**Before each test write what you expect.** Then compare and explain the difference. It’s the same thing you’ll be asked for in the live practice.
+**Before each test write what you expect.** Then compare and explain the difference. It’s the same thing the stage’s final practice asks for.
 
 It’s 165 minutes in five parts. You can stop at the end of any of them. The best places are between parts 2 and 3, and after part 5.
 

@@ -16,7 +16,7 @@ El proyecto del tramo es el modelo de amenazas de un sistema cotidiano: diagrama
 
 Un sistema del tamaño justo tiene entre seis y diez piezas. Si el tuyo es más grande, elegí una parte y decí cuál dejás afuera. **No pruebes nada en un sistema ajeno**, ni en uno propio si puede afectar a otras personas. Para el modelo alcanza con preguntar y mirar lo que ya usás.
 
-**El sistema preparado sirve para practicar y no cuenta como proyecto aprobado,** porque su referencia está publicada. Si no tenés un sistema propio, elegí después otro para el proyecto: uno ficticio que inventes, o uno que hayas armado para practicar y se pueda descartar.
+**El sistema preparado sirve para practicar y no cuenta como tu proyecto,** porque su referencia está publicada. Si no tenés un sistema propio, elegí después otro para el proyecto: uno ficticio que inventes, o uno que hayas armado para practicar y se pueda descartar.
 
 Si ya tenés terminadas las tres primeras partes de tu proyecto, comprobalas con las tablas de las referencias y seguí con el informe.
 

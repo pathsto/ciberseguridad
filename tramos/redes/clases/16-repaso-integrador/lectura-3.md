@@ -2,14 +2,14 @@
 
 ## Qué pide el tramo sin ayuda
 
-Son dos instancias, y ninguna permite asistencia:
+Son dos partes. Las hacés por tu cuenta, sin ayuda, y te corregís vos:
 
-- **Una práctica en vivo.** En una máquina virtual sin conexión, te dan una red con más de una falla. Antes de cada cambio decís qué esperás que pase.
-- **Un oral.** Explicás una captura que no viste, resolvés parte de un desafío elegido al azar, defendés una decisión de tu proyecto, predecís el efecto de un cambio y lo comprobás, y contestás preguntas de dos tramos anteriores.
+- **Una práctica.** En una máquina virtual propia y sin conexión, reparás una red con más de una falla. Antes de cada cambio escribís qué esperás que pase.
+- **Un oral.** En voz alta o por escrito, explicás una captura que no viste, defendés una decisión de tu proyecto, predecís el efecto de un cambio y lo comprobás, y contestás preguntas de dos tramos anteriores.
 
-Un desafío es un problema sin pasos ni pistas. Todavía no hay ninguno publicado en este tramo, así que esa parte no se puede ensayar.
+Los desafíos, problemas sin pasos ni pistas, son para practicar. Todavía no hay ninguno publicado en este tramo, y eso no frena nada.
 
-Lo que se escucha es el camino, más que la respuesta. «No sé si fue el servidor o el filtro; lo separo mirando ahí» vale más que acertar sin poder decir cómo.
+Lo que se mira es el camino, más que la respuesta. «No sé si fue el servidor o el filtro; lo separo mirando ahí» vale más que acertar sin poder decir cómo.
 
 ## Tres frases que conviene cambiar
 
@@ -33,7 +33,7 @@ El proyecto es una red chica en tu máquina virtual. Revisá que esté cada piez
 | Informe | Qué decidiste, qué comprobaste, qué falló y qué quedó sin probar |
 | Ayuda, si hubo | Qué pediste, qué descartaste y cómo comprobaste lo que aceptaste |
 
-Lo revisan dos pares que ya aprobaron el tramo y quien mantiene el camino. Esta clase no reemplaza nada de eso: te muestra dónde te trabás cuando todavía se puede volver atrás.
+Lo validás vos: nadie más tiene que aprobarlo. En [`validar-proyecto.md`](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/evaluacion/validar-proyecto.md) hay un prompt, un texto para pegarle a tu asistente, y una lista corta para hacerlo sin asistente. Si algo queda en «todavía no», lo corregís y volvés a validar.
 
 ## Decidí sin ayuda
 
@@ -49,4 +49,4 @@ Antes del chequeo escribí qué parte de esa nota está probada, qué parte no y
 - Si el mensaje no cambia, mirá si el pedido llega más lejos antes de deshacer.
 - «Anda» vale para un equipo, un camino y una versión de IP. Lo demás hay que probarlo.
 
-> **Fuente:** lo que piden la práctica en vivo, el oral y el proyecto sale del [plan del tramo](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json) y de [la guía de desafíos](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md). Las tablas y el caso son propios.
+> **Fuente:** lo que piden la práctica, el oral y el proyecto sale del [plan del tramo](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json) y de [la guía de desafíos](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md). Las tablas y el caso son propios.
