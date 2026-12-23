@@ -18,7 +18,7 @@ for field in integridad exposicion copia; do
 done
 actual=$(printf '%s\n' "${values[@]}" | sha256sum | cut -d' ' -f1)
 if [[ "$actual" != "$(cat .control)" ]]; then
-    echo 'El conjunto no coincide. Revisá las huellas, los permisos y las copias.'
+    echo 'El conjunto no coincide. Revisá los hashes, los permisos y las copias.'
     exit 1
 fi
 echo 'Coinciden los tres nombres. Falta justificar cada uno con evidencia.'

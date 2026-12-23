@@ -300,7 +300,7 @@ Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revis
 - Antes de comprobar algo (correr el verificador, abrir la solución, mirar una salida), la consigna pide **anotar qué se espera ver**. Después, comparar y explicar la diferencia.
 - Cada hallazgo se escribe con lo que la evidencia **no** demuestra.
 - Si tiene laboratorio, corre **en la computadora de quien estudia**, sin exponer nada a internet (`--network none` cuando se puede), con un `README.md` que explique cómo levantarlo, un verificador (`check.sh`) que diga si se resolvió y un `probar.sh` que lo resuelva de punta a punta para quien mantiene la clase.
-- Si el laboratorio tiene respuestas, que no se puedan leer a simple vista (por ejemplo, guardadas como huellas) y que cambien en cada corrida.
+- Si el laboratorio tiene respuestas, que no se puedan leer a simple vista (por ejemplo, guardadas como hashes, también llamados huellas) y que cambien en cada corrida.
 - **Nunca** se practica contra sistemas de terceros sin autorización escrita. Las plataformas externas (picoCTF, PortSwigger, TryHackMe...) solo se enlazan; no se copian sus retos.
 
 **Error plantado.**
