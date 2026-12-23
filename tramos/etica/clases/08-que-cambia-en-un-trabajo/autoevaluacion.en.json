@@ -1,0 +1,56 @@
+{
+  "original": "f2dbe978450f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A plant nursery tried an agent to save time. The labels take 240 minutes a week; if the agent does them, reviewing takes 70. Putting orders together takes 400; if the agent helps, a person still does 250 and reviewing takes 170. Where is it worth bringing it in?",
+      "opciones": [
+        "Only for the labels",
+        "For both tasks",
+        "Only for the orders"
+      ],
+      "explicacion": "Only for the labels: 170 minutes are left free. For the orders, 250 + 170 = 420, twenty more than without the agent. If it comes in for both, 150 are left. What’s confusing is that for the orders a person stops doing 150 minutes: that time is released, but reviewing takes more."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a campsite, an agent can answer enquiries and cancel old bookings. It was tried on both tasks, and it saves time on both, even if it only helps. A wrong answer is corrected with another message. A cancelled pitch is sold within minutes and can’t be recovered. Where do the three questions require a person to decide first?",
+      "opciones": [
+        "On both tasks",
+        "On neither: reviewing afterwards is enough",
+        "Only on the cancellations"
+      ],
+      "explicacion": "Only on the cancellations, because that error can’t be undone: reviewing afterwards finds the pitch already sold. With enquiries it can be corrected, so the cap is that the agent does them. The campsite may prefer someone to look at the enquiries too, but that would be its own choice and not something the questions require."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The director of a theatre says: “The agent already sells the tickets. Therefore, the box office job disappears.” The person who works there also helps people who arrive without a ticket and sorts out double-booked seats. What two things are missing to reach that conclusion? Rewrite the sentence so it says only what’s known.",
+      "respuesta_modelo": "It’s missing how many hours selling tickets took, and how many the other tasks and the review take. And it’s missing someone’s decision about what to do with the hours left. Rewritten: “The agent already sells the tickets. We don’t yet know how many hours are left free, and we haven’t decided what to do with them.”",
+      "explicacion": "It works if you named a missing measurement and a missing decision. If you wrote “the job isn’t going to disappear”, you went from one unsupported conclusion to the opposite one: the director could decide it, and the case doesn’t say."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A report compares libraries. The ones that brought in an agent hired fewer young people than the others. Its authors warn that in some of them the difference had already started before. Which headline is faithful to the report?",
+      "opciones": [
+        "An agent puts young library workers out of a job",
+        "Libraries with an agent hire fewer young people; the cause isn’t clear",
+        "Libraries were already hiring less: the agent had nothing to do with it"
+      ],
+      "explicacion": "The second says what was counted and what isn’t known. The first changes two things: it talks about people losing their job, when hires were counted, and it treats the cause as proved. The third uses the warning to rule out the agent, and the warning is only about some libraries."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a radio station, an agent writes the programme summaries. 15 hours a week are left free, with the review already subtracted. There are 60 hours of old recordings to sort. A 15-hour contract ends this month. The director decides on contracts and tasks. Write the best reason not to renew, the best reason to renew and sort the recordings, and what happens in the fifth week.",
+      "respuesta_modelo": "Not renewing: each week’s work is covered and the station can spend the money on something else. Renewing: with those 15 hours the recordings are finished in four weeks, and without them there’s nobody to sort them. In the fifth week 15 hours are free again and the director has to decide once more.",
+      "explicacion": "Both reasons use the same 15 hours and both could be signed. Check that you wrote that the director decides, not “the agent”. The sum is 60 ÷ 15 = 4. The backlog being finished doesn’t prove the person is no longer needed afterwards: the same question comes back."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. “During the trial, the agent answered 300 messages and nobody complained. Therefore, it answered well.” What premise does it use without saying so?",
+      "opciones": [
+        "That whoever gets a bad answer complains",
+        "That 300 messages are a lot for a trial",
+        "That a person would have answered worse"
+      ],
+      "explicacion": "That whoever gets a bad answer complains. If someone got one and sorted it out on their own, there was no complaint and the answer was still bad. Whether 300 is a lot or a few doesn’t fix that problem. Comparing it with a person is another question."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. In a photo lab, the agent does all the simple retouching and 10 hours a week are left free. Someone new joins. They’ll do simple retouching by hand 3 hours a week, and an experienced person will go over it with them for 1 hour. How much is left free during that time? What do you answer to someone who says it’s wasted time, because the agent already does it?",
+      "respuesta_modelo": "6 hours are left: 10 − 3 − 1. I’d answer that those hours aren’t for getting the retouching done, but for the person to learn to do it and to notice when the agent got it wrong. It’s a cost, and it’s worth saying so.",
+      "explicacion": "If you got 7, you forgot the hour of the person going over it. Your answer works if it says what the practice is for and doesn’t deny that it costs something. You can also decide it’s too many hours: then you have to say how else the person learns."
+    }
+  }
+}
