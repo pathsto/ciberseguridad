@@ -1,5 +1,5 @@
 ---
-original: e2c293016a14
+original: ea8528530806
 ---
 # Three things you need to find out (9 min)
 
@@ -28,7 +28,7 @@ The order matters. A rule tested in November raises no alerts at all if no data 
 
 The third name falls short. It also covers the rule that was tested and failed, and the one that changed after the test.
 
-**How you know whether the log arrived.** Each source on each machine sends a **signal** every hour, even when nothing happens. If the signal is there and there are no events, there was nothing to record. If it’s missing, there is no data. In a complete day there is a signal in 24 different hours. Counting 24 rows isn’t enough: one may be a repeated line that hides the missing hour.
+**How you know whether the log arrived.** Each source on each machine sends a **signal** every hour, even when nothing happens. If the signal is there and there are no events, that source recorded none. If the signal is missing, there is no data. In a complete day there is a signal in 24 different hours. Counting 24 rows isn’t enough: one may be a repeated line that hides the missing hour.
 
 With a single lost hour the row goes under `no data`. It’s a demanding choice, and it’s made because of what the table answers: “would I find out?”. With a gap, the answer is “not always”.
 

@@ -22,7 +22,7 @@ En `ingresos`, `movil-2` tiene 24 filas y 23 horas: falta la señal de las 13 y 
 | H01 | `movil-2` | sin dato | 23 horas; P07 salió bien y no alcanza |
 | H01 | `movil-3` | sin dato | No manda ingresos |
 | H06 | `catalogo` | probada | P17 y P18 |
-| H06 | `respaldo` | sin dato | No manda los cambios de su base |
+| H06 | `respaldo` | sin dato | No manda el registro de su base |
 | H08 | `catalogo` | probada | P19 |
 | H08 | `puesto-1` | probada | P20 |
 | H08 | `puesto-2` | con regla sin probar | P21: tenía que avisar y no avisó |
@@ -73,7 +73,7 @@ Errores probables, y qué filas los muestran:
 | Pedís `esperado = salio` | H01 en `puesto-3`, que acertó al callarse |
 | Mirás solo `salio = 'avisa'` | H02 en `puesto-3`: P16 avisó en un caso permitido |
 | Preguntás por la prueba antes que por el dato | H01 en `movil-2` y H08 en `puesto-3` |
-| Unís con `reglas` y `pruebas` sin agrupar | H06 en `catalogo` y H02 en `catalogo`, repetidas |
+| Unís con `reglas` y `pruebas` sin agrupar | H06 en `catalogo` y `respaldo`, y H02 en `catalogo`, repetidas |
 
 ## 4. Sacar un equipo
 
@@ -134,7 +134,7 @@ Su costo queda a la vista al simular:
 
 ```text
 T3 (5 h): escribir una regla para H07 y probarla en catalogo
-T4 (5 h): que respaldo mande los cambios de su base
+T4 (5 h): que respaldo mande lo que se lee y se cambia en su base
 Son 10 horas de 10. Así quedaría si todo sale bien:
 hipotesis | equipo   | antes                | ahora
 --------- | -------- | -------------------- | --------------------

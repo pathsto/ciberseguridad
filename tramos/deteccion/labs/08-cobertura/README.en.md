@@ -1,5 +1,5 @@
 ---
-original: dcb72d961987
+original: 3c311b244962
 ---
 # What would be seen and what wouldn’t
 
@@ -54,7 +54,7 @@ On Windows the command may be `py` instead of `python3`. With Bash, `bash prepar
 | `pruebas` | a test of a rule on a machine: which version, what was expected and what came out |
 | `ensayo` | a test event for `R1.sql` |
 
-`eventos` has the columns used throughout the stage: `id`, `hora` (time) and `hora_llegada` (arrival time) in UTC, `fuente` (source), `equipo` (machine), `actor`, `en_nombre_de` (on behalf of), `accion` (action), `objeto` (object), `resultado` (result), `origen`, `original` and `repite`. `id` is the file and the line number, `origen` is the address the action came from, if the line gives it, and `repite` holds the `id` of the first identical line. In this class, each machine sends its own network flows.
+`eventos` has the columns used throughout the stage: `id`, `hora` (time) and `hora_llegada` (arrival time) in UTC, `fuente` (source), `equipo` (machine), `actor`, `en_nombre_de` (on behalf of), `accion` (action), `objeto` (object), `resultado` (result), `origen`, `original` and `repite`. `id` is the file and the line number, `origen` is the address the action came from, if the line gives it, and `repite` holds the `id` of the first identical line. In this class, each machine sends its own network flows, and `base` also records what is read, not only the changes.
 
 ## If something fails
 

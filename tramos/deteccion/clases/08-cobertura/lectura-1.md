@@ -25,7 +25,7 @@ El orden importa. Una regla probada en noviembre no avisa de nada si hoy no le l
 
 El tercer nombre queda corto. Ahí entran también la regla que se probó y falló, y la que cambió después de la prueba.
 
-**Cómo se sabe si el registro llegó.** Cada fuente de cada equipo manda una **señal** por hora, aunque no pase nada. Si la señal está y no hay eventos, no hubo nada para registrar. Si falta, no hay datos. En un día completo hay señal en 24 horas distintas. No alcanza con contar 24 filas: una puede ser una línea repetida que tapa la hora que falta.
+**Cómo se sabe si el registro llegó.** Cada fuente de cada equipo manda una **señal** por hora, aunque no pase nada. Si la señal está y no hay eventos, esa fuente no registró ninguno. Si falta la señal, no hay datos. En un día completo hay señal en 24 horas distintas. No alcanza con contar 24 filas: una puede ser una línea repetida que tapa la hora que falta.
 
 Con una sola hora perdida la fila va `sin dato`. Es una elección exigente, y se hace por lo que la tabla contesta: «¿me enteraría?». Con un hueco, la respuesta es «no siempre».
 

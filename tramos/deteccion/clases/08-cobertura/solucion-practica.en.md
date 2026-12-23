@@ -1,5 +1,5 @@
 ---
-original: 70f2ce5eee55
+original: 0a11601aab2a
 ---
 # Solution: from six rules to fifty-five rows
 
@@ -25,7 +25,7 @@ In `ingresos`, `movil-2` has 24 rows and 23 hours: the 13:00 signal is missing a
 | H01 | `movil-2` | no data | 23 hours; P07 went well and that isn’t enough |
 | H01 | `movil-3` | no data | It doesn’t send logins |
 | H06 | `catalogo` | tested | P17 and P18 |
-| H06 | `respaldo` | no data | It doesn’t send the changes in its database |
+| H06 | `respaldo` | no data | It doesn’t send its database log |
 | H08 | `catalogo` | tested | P19 |
 | H08 | `puesto-1` | tested | P20 |
 | H08 | `puesto-2` | untested rule | P21: it should have raised an alert and didn’t |
@@ -78,7 +78,7 @@ Likely mistakes, and which rows show them:
 | Ask for `esperado = salio` | H01 on `puesto-3`, which was right to stay quiet |
 | Look only at `salio = 'avisa'` | H02 on `puesto-3`: P16 raised an alert on a permitted case |
 | Ask about the test before the data | H01 on `movil-2` and H08 on `puesto-3` |
-| Join with `reglas` and `pruebas` without grouping | H06 on `catalogo` and H02 on `catalogo`, repeated |
+| Join with `reglas` and `pruebas` without grouping | H06 on `catalogo` and `respaldo`, and H02 on `catalogo`, repeated |
 
 ## 4. Take a machine away
 
@@ -139,7 +139,7 @@ Its cost is plain when you simulate it:
 
 ```text
 T3 (5 h): escribir una regla para H07 y probarla en catalogo
-T4 (5 h): que respaldo mande los cambios de su base
+T4 (5 h): que respaldo mande lo que se lee y se cambia en su base
 Son 10 horas de 10. Así quedaría si todo sale bien:
 hipotesis | equipo   | antes                | ahora
 --------- | -------- | -------------------- | --------------------

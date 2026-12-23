@@ -37,6 +37,17 @@ Todos los datos son inventados. Los programas leen una base local: ninguno usa l
    python3 cobertura.py tabla alcance
    ```
 
+   Esto guarda cada fuente en esta clase:
+
+   | Fuente | Qué guarda |
+   | --- | --- |
+   | `ingresos` | Cada ingreso, cada uso de `sudo`, que corre un comando con permisos de administrador, y cada cambio de grupo de una cuenta |
+   | `flujos` | Quién le habló a quién en la red, y cuánto mandó |
+   | `base` | Lo que se lee y lo que se cambia en la base de datos |
+   | `agente` | Lo que hace `asistente-catalogo` |
+
+   Borrar las copias o apagar «copias» pide `sudo`: por eso H10 se busca en `ingresos`.
+
    `alcance` tiene una fila por cada hipótesis y equipo donde podría pasar. ¿Cuántas son? Esa es la cantidad de filas que va a tener tu tabla.
 4. ¿Cuántas de las diez hipótesis tienen al menos una regla? ¿Por qué el informe no puede decir 60 %, ni siquiera contando reglas?
 5. **La predicción.** De todas las filas, ¿en cuántas pensás que va a quedar `probada`? Escribí un número y por qué.
@@ -144,7 +155,7 @@ Hay diez horas de trabajo hasta fin de mes. Tomás estimó siete trabajos, y cad
 | T1 | 3 | Probar R1 en `puesto-2`, `puesto-3` y `movil-1` |
 | T2 | 4 | Que `movil-3` mande sus ingresos |
 | T3 | 5 | Escribir una regla para H07 y probarla en `catalogo` |
-| T4 | 5 | Que `respaldo` mande los cambios de su base |
+| T4 | 5 | Que `respaldo` mande lo que se lee y se cambia en su base |
 | T5 | 7 | Escribir una regla para H09 y probarla donde actúa el agente y llegan sus registros |
 | T6 | 4 | Escribir una regla para H10 y probarla en los tres servidores |
 | T7 | 6 | Escribir una regla para H01 «a-la-primera» y probarla en los cuatro equipos donde R1 está probada |

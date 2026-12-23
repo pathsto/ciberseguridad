@@ -31,7 +31,7 @@ TRABAJOS = {
     "T1": (3, "probar R1 en puesto-2, puesto-3 y movil-1"),
     "T2": (4, "que movil-3 mande sus ingresos"),
     "T3": (5, "escribir una regla para H07 y probarla en catalogo"),
-    "T4": (5, "que respaldo mande los cambios de su base"),
+    "T4": (5, "que respaldo mande lo que se lee y se cambia en su base"),
     "T5": (7, "escribir una regla para H09 y probarla donde actúa el agente"),
     "T6": (4, "escribir una regla para H10 y probarla en los tres servidores"),
     "T7": (6, "escribir una regla para H01 «a-la-primera» y probarla en los cuatro equipos donde R1 está probada"),
@@ -88,7 +88,7 @@ def crear_eventos(base):
                 sumar(fuente, equipo, un_rato, "ingreso", cuentas[equipo], resultado="éxito", llegada=llegada,
                       origen=direcciones[equipo])
             elif fuente == "base" and abierto:
-                sumar(fuente, equipo, un_rato, "cambiar", "mostrador", "prestamos", "éxito")
+                sumar(fuente, equipo, un_rato, "leer" if hora.hour % 2 else "cambiar", "mostrador", "prestamos", "éxito")
             elif fuente == "agente" and abierto and hora.hour % 3 == 0:
                 sumar(fuente, equipo, un_rato, "leer", "asistente-catalogo", "fichas", "éxito", por="irene")
             elif fuente == "flujos" and abierto and hora.hour % 4 == 0:

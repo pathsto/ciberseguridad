@@ -51,7 +51,7 @@ En Windows el comando puede ser `py` en lugar de `python3`. Con Bash también si
 | `pruebas` | una prueba de una regla en un equipo: qué versión, qué se esperaba y qué salió |
 | `ensayo` | un evento de prueba para `R1.sql` |
 
-`eventos` tiene las columnas de todo el tramo: `id`, `hora` y `hora_llegada` en UTC, `fuente`, `equipo`, `actor`, `en_nombre_de`, `accion`, `objeto`, `resultado`, `origen`, `original` y `repite`. `id` es el archivo y el número de línea, `origen` es la dirección desde la que se actuó, si la línea la dice, y `repite` guarda el `id` de la primera línea igual. En esta clase, cada equipo manda sus propios flujos de red.
+`eventos` tiene las columnas de todo el tramo: `id`, `hora` y `hora_llegada` en UTC, `fuente`, `equipo`, `actor`, `en_nombre_de`, `accion`, `objeto`, `resultado`, `origen`, `original` y `repite`. `id` es el archivo y el número de línea, `origen` es la dirección desde la que se actuó, si la línea la dice, y `repite` guarda el `id` de la primera línea igual. En esta clase, cada equipo manda sus propios flujos de red, y `base` guarda también lo que se lee, no solo los cambios.
 
 ## Si algo falla
 

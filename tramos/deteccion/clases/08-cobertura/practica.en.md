@@ -1,5 +1,5 @@
 ---
-original: 542ffce2b102
+original: d7fced02768f
 ---
 # From six rules to fifty-five rows
 
@@ -40,7 +40,18 @@ All the data is made up. The programs read a local database: none of them uses t
    python3 cobertura.py tabla alcance
    ```
 
-   They are the hypotheses, the rules and the scope. The texts are in Spanish; this is what each hypothesis says and the source where it would leave a trace:
+   This is what each source records in this class:
+
+   | Source | What it records |
+   | --- | --- |
+   | `ingresos` (logins) | Each login, each use of `sudo`, which runs a command with administrator permissions, and each change to an account’s groups |
+   | `flujos` (network flows) | Who talked to whom on the network, and how much was sent |
+   | `base` (database) | What is read and what is changed in the database |
+   | `agente` (agent) | What `asistente-catalogo` does |
+
+   Deleting the backups or turning `copias` off takes `sudo`: that’s why H10 is looked for in `ingresos`.
+
+   The three tables are the hypotheses, the rules and the scope. The texts are in Spanish; this is what each hypothesis says and the source where it would leave a trace:
 
    | Hypothesis | Source | What would happen |
    | --- | --- | --- |
@@ -49,7 +60,7 @@ All the data is made up. The programs read a local database: none of them uses t
    | H03 | `ingresos` | someone uses `mostrador` outside opening hours |
    | H04 | `flujos` (network flows) | a machine sends out far more than usual |
    | H05 | `flujos` | a machine goes round the others looking for services |
-   | H06 | `base` (database changes) | someone deletes debts or loans on their own account |
+   | H06 | `base` (reads and changes in the database) | someone deletes debts or loans on their own account |
    | H07 | `base` | someone takes the full list of readers |
    | H08 | `agente` (the agent’s actions) | `asistente-catalogo` uses its permission outside the task |
    | H09 | `agente` | `asistente-catalogo` obeys an instruction from someone else’s text |
@@ -162,7 +173,7 @@ There are ten hours of work until the end of the month. Tomás estimated seven j
 | T1 | 3 | Test R1 on `puesto-2`, `puesto-3` and `movil-1` |
 | T2 | 4 | Get `movil-3` to send its logins |
 | T3 | 5 | Write a rule for H07 and test it on `catalogo` |
-| T4 | 5 | Get `respaldo` to send the changes in its database |
+| T4 | 5 | Get `respaldo` to send what is read and changed in its database |
 | T5 | 7 | Write a rule for H09 and test it where the agent acts and its logs arrive |
 | T6 | 4 | Write a rule for H10 and test it on the three servers |
 | T7 | 6 | Write a rule for H01 `a-la-primera` and test it on the four machines where R1 is tested |
