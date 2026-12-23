@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un estudio contable quiere saber si su programa de facturas mandó `octubre.zip` el viernes. Las tres opciones se pueden hacer. ¿Cuál contesta con menos datos de personas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar los paquetes cifrados de ese equipo durante el viernes",
+        "Descifrar en el medio las conexiones de ese equipo el viernes",
+        "Activar en ese programa el registro de los archivos que manda"
+      ],
+      "correcta": 2,
+      "explicacion": "El registro del programa trae el archivo, la hora y el resultado, y nada de lo demás que se haga en ese equipo. Los paquetes cifrados no contestan: muestran cuánto salió, no qué. Descifrar puede contestar, y junta también lo personal que se haya hecho ahí ese día. Primero se descartan las que no contestan; recién después se compara cuánto juntan."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una escuela de esgrima piensa descifrar en el medio todo su tráfico web. ¿Cuál de estas preguntas seguiría abierta igual?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué página de un sitio pidió la computadora de la entrada",
+        "Qué persona estaba sentada en la computadora de la entrada",
+        "Qué nombre tenía un archivo que se subió desde la entrada"
+      ],
+      "correcta": 1,
+      "explicacion": "La persona. El contenido puede traer una cuenta, y una cuenta la puede usar otro. La página y el nombre del archivo sí viajan adentro de lo cifrado, y quedarían a la vista. Es útil hacerse esta pregunta antes de juntar más datos: a veces, lo que se quiere saber no pasa por la red."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé al boceto que el cliente dice no haber recibido. ¿Qué afirmación hay que decidir, qué registro la contesta y qué le dirías a la jefa sobre descifrar todo?",
+      "respuesta_modelo": "La afirmación es «el servicio entregó el boceto al cliente». La contesta el registro de ese envío en el servicio, que dice si se entregó y cuándo. A la jefa le diría que descifrar mostraría lo que salió de la fábrica, no si llegó, y que juntaría lo privado de todos para una duda sobre un solo envío. Para la próxima, pediría al servicio un aviso de entrega.",
+      "explicacion": "El flujo de 2 MB ya sugiere que algo salió. La duda está del otro lado, donde ningún sensor de la fábrica llega. Si elegiste el registro del programa que mandó el boceto, contesta otra pregunta: si salió. Sirve como primer paso, y no cierra el caso. Fijate que el registro que pediste pueda decir que no."
+    }
+  ]
+}

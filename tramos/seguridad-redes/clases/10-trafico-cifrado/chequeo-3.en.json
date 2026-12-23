@@ -1,0 +1,28 @@
+{
+  "original": "48f22b553060",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An accounting firm wants to know whether its invoicing program sent `octubre.zip` on Friday. All three options can be done. Which one answers with the least data about people?",
+      "opciones": [
+        "Keep that computer’s encrypted packets for the whole of Friday",
+        "Decrypt that computer’s connections in the middle on Friday",
+        "Turn on, in that program, the log of the files it sends"
+      ],
+      "explicacion": "The program’s log has the file, the time and the result, and nothing of whatever else is done on that computer. The encrypted packets don’t answer: they show how much went out, not what. Decrypting can answer, and it also collects whatever personal things were done there that day. First you rule out the ones that don’t answer; only then do you compare how much they collect."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A fencing school is thinking of decrypting all its web traffic in the middle. Which of these questions would stay open anyway?",
+      "opciones": [
+        "Which page of a site the front desk computer asked for",
+        "Which person was sitting at the front desk computer",
+        "Which name a file uploaded from the front desk had"
+      ],
+      "explicacion": "The person. The content may contain an account, and someone else can use an account. The page and the file’s name do travel inside the encrypted part, and would be in view. It is useful to ask yourself this before collecting more data: sometimes, what you want to know doesn’t go over the network."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the sketch the customer says they didn’t receive. Which claim has to be decided, which record answers it and what would you tell the manager about decrypting everything?",
+      "respuesta_modelo": "The claim is “the service delivered the sketch to the customer”. It is answered by the record of that delivery at the service, which says whether it was delivered and when. I would tell the manager that decrypting would show what left the factory, not whether it arrived, and that it would collect everyone’s private data over a doubt about a single delivery. For next time, I would ask the service for a delivery notice.",
+      "explicacion": "The 2 MB flow already suggests that something went out. The doubt is on the other side, where no sensor in the factory reaches. If you chose the log of the program that sent the sketch, it answers another question: whether it went out. It works as a first step, and doesn’t close the case. Check that the record you asked for could say no."
+    }
+  }
+}
