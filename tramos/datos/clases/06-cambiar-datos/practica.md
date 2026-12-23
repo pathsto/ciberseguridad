@@ -2,7 +2,7 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 4: las lecturas, el `README.md` del laboratorio y las páginas de SQLite que se nombran. Sirve para buscar cómo se escribe algo, no para que te den la instrucción hecha. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
-Son 120 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar». El mejor corte es después de la parte 3.
+Son 120 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar». El mejor corte es después de la parte 3: contando toda la clase, quedan unas 2 h 10 min antes y 1 h 50 min después.
 
 **Antes de cada cambio** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
@@ -19,7 +19,7 @@ La última orden arma `trabajo/` con cinco bases. `original.db` es de solo lectu
 **Si algo falla, no sigas con el paso siguiente.** Anotá la orden y el mensaje.
 
 - Si `sqlite3` no aparece o es anterior a la 3.35, el `README.md` dice cómo conseguirla y qué usar en su lugar. Si no tenés Bash, también.
-- Si la consola muestra `...>` y no pasa nada, falta el `;`. Escribilo y apretá Enter. Si te arrepentiste, escribí `#;` y Enter: da un error y no corre nada. No salgas con Ctrl+D: la consola corre lo que quedó a medias.
+- Si la consola muestra `...>` y no pasa nada, falta el `;`. Escribilo y apretá Enter. Si te arrepentiste, escribí `#;` y Enter: da un error y no corre nada. Si `;` y `#;` no hacen nada, quedó una comilla sin cerrar: escribí `'#;` y Enter, y empezá de nuevo esa instrucción. No salgas con Ctrl+D: la consola corre lo que quedó a medias.
 - Si dice `no such table`, abriste otro archivo o estás en otra carpeta. La consola crea una base vacía cuando el nombre no existe. Salí con `.quit` y mirá la ruta.
 - Si te equivocaste en un cambio, no lo arregles con otro. Salí de la consola, cambiale el nombre a `copia.db`, corré `python3 titeres.py copiar trabajo/original.db trabajo/copia.db` y repetí los pedidos anteriores. Para eso, guardá cada instrucción que funcionó en un archivo de texto.
 
@@ -70,7 +70,7 @@ Caso ficticio. Es el inventario de los títeres de la misma compañía. La tabla
 
 2. Los pedidos se cumplen **en orden**. Los dos primeros:
 
-   > 1. Llegó una títere nueva para Faroles: Lechuza. Es de varilla, va a la caja 3 y está a reparar.
+   > 1. Llegó un títere nuevo para Faroles: Lechuza. Es de varilla, va a la caja 3 y está a reparar.
    > 2. Todo lo de Luna que está listo pasa a la caja 7.
 
 3. Para cada pedido, este es el ciclo:
@@ -82,7 +82,7 @@ Caso ficticio. Es el inventario de los títeres de la misma compañía. La tabla
 
 4. `comparar.sql` hace las dos preguntas de la lectura 2 juntas. Pone `antes` en las filas de la original que ya no están iguales y `despues` en las de tu copia que no estaban así. Leelo: es un archivo corto. Siempre compara con la original, así que **se acumula**: al terminar el pedido 2 también muestra lo del 1.
 
-5. Anotá los números de cada pedido en `trabajo/cuentas.txt`. El archivo explica qué va en cada columna.
+5. Anotá cada pedido en una línea de `trabajo/cuentas.txt`, con cinco números: el pedido; las filas de tu **último** `SELECT`, el que tiene el mismo `WHERE` que el cambio; las que devolvió `RETURNING`; y cuántas `despues` y cuántas `antes` muestra `comparar.sql`. En el pedido 1, el `SELECT` es el que busca si ya estaba.
 
 En el pedido 2, ¿todas las filas que devolvió `RETURNING` aparecen en la comparación? Si falta alguna, explicá por qué antes de seguir.
 
@@ -129,7 +129,7 @@ sqlite3 trabajo/sin-where.db
 
 ## 5. El informe del museo (30 min)
 
-**Sin ayuda.** Caso ficticio. Un museo de barrio anota sus radios en la tabla `radios`: `id`, `tipo`, `sala` y `estado` (`funciona`, `no funciona` o `en taller`). Hubo tres pedidos:
+**Sin ayuda.** Podés mirar las lecturas y tus instrucciones guardadas; nada más. Caso ficticio. Un museo de barrio anota sus radios en la tabla `radios`: `id`, `tipo`, `sala` y `estado` (`funciona`, `no funciona` o `en taller`). Hubo tres pedidos:
 
 > 1. En la sala 4 no hay electricidad: todas las de esa sala quedan en «no funciona».
 > 2. Volvieron del taller la 3, la 4 y la 7. Funcionan.

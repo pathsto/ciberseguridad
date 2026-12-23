@@ -16,7 +16,7 @@ TRABAJO = os.path.join(AQUI, "trabajo")
 PLANTILLA = """\
 # Una línea por pedido, con cinco números separados por espacios:
 #   pedido      el número del pedido
-#   select      cuántas filas mostró tu SELECT, antes de cambiar nada
+#   select      cuántas filas mostró tu último SELECT, el que tiene el mismo WHERE que el cambio
 #   returning   cuántas filas devolvió RETURNING
 #   despues     cuántas filas «despues» muestra comparar.sql, al terminar ese pedido
 #   antes       cuántas filas «antes» muestra comparar.sql, al terminar ese pedido

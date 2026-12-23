@@ -1,5 +1,5 @@
 {
-  "original": "b84c9f7b28de",
+  "original": "7f182706f430",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. At a club, the credentials of three people who left have to be cancelled. Someone makes the change and the system replies: “3 credentials cancelled”. What is known from that message alone?",
@@ -11,13 +11,13 @@
       "explicacion": "That three were touched, and nothing about which ones. If Ana left and another Ana’s was cancelled, the number is the same. The first option compares quantities, and the request was about people. The third goes too far: the number is useful. A 2 or a 40 would have warned of a problem. To know whether they are the right ones you have to see the rows, with their `id`, and put them next to the request."
     },
     "c2-2": {
-      "enunciado": "An `UPDATE` that sets `sala = 2` gave back five rows with `RETURNING`. When compared with the copy made right before, only three ended up different. Nobody else uses the database. What explains it?",
+      "enunciado": "In a table where every row has a different `id`, an `UPDATE` that sets `sala = 2` gave back five rows with `RETURNING`. When compared with the copy made right before, only three ended up different. Nobody else uses the database. What explains it?",
       "opciones": [
         "Two of the five already had `sala` set to 2, and the change wrote the same thing",
         "Two of the five couldn’t be changed, and it has to be run again",
         "The comparison is incomplete: `EXCEPT` shows only part of the changes"
       ],
-      "explicacion": "Two were already in room 2. `RETURNING` counts the rows it touched and the comparison, the ones that ended up different. It’s what happened in “Fill in the blanks”: two rows in the `SELECT`, two in `RETURNING` and one different, the hoop, because the Circo bucket was already in box 4. The second option invents a fault: if a row couldn’t have been changed, there would be an error. Nor is it the third: `EXCEPT` shows every row that isn’t the same in the copy."
+      "explicacion": "Two were already in room 2. `RETURNING` counts the rows it touched and the comparison, the ones that ended up different. It’s what happened in “Fill in the blanks”: two rows in the `SELECT`, two in `RETURNING` and one different, the hoop, because the Circo bucket was already in box 4. The second option invents a fault: if a row couldn’t have been changed, there would be an error. Nor is it the third: since every row has its own `id`, `EXCEPT` shows all the ones that aren’t the same in the copy."
     },
     "c2-3": {
       "enunciado": "After `UPDATE turnos SET estado = 'cerrado' WHERE estado = 'abierto' RETURNING *;`, which gave back eight rows, you repeat `SELECT * FROM turnos WHERE estado = 'abierto';` and it shows none. (`abierto` is open and `cerrado`, closed.) What do you conclude?",

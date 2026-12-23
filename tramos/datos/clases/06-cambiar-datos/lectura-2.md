@@ -39,7 +39,7 @@ id  objeto  obra  caja  cantidad
 4   balde   Luna  2     2
 ```
 
-`EXCEPT` es la diferencia de conjuntos: las filas del primer `SELECT` que no están, iguales en todas sus columnas, en el segundo. Se pregunta en los dos sentidos:
+`EXCEPT` es la diferencia de conjuntos: las filas del primer `SELECT` que no están, iguales en todas sus columnas, en el segundo. Si hay filas repetidas, muestra una sola; acá no pasa, porque cada una tiene su `id`. Se pregunta en los dos sentidos:
 
 - **Original menos la de ahora:** cómo eran las filas que cambiaron o salieron.
 - **La de ahora menos original:** cómo quedaron las que cambiaron o entraron.

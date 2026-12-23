@@ -1,5 +1,5 @@
 ---
-original: 7c51084255b0
+original: d28daa137b03
 ---
 # What’s missing when WHERE is missing
 
@@ -37,7 +37,7 @@ sqlite> UPDATE utileria SET caja = 6
    ...> RETURNING *;
 ```
 
-As long as there’s no `;`, the shell waits: Enter doesn’t run anything. That’s the moment to read whether the `WHERE` is there and whether it’s the same one. If you change your mind, `#;` and Enter: `#` isn’t valid SQL, so it gives an error and runs nothing. Ctrl+C doesn’t erase what you wrote, and Ctrl+D is worse: it closes the shell and **runs** what was there, even without the `;`.
+As long as there’s no `;`, the shell waits: Enter doesn’t run anything. That’s the moment to read whether the `WHERE` is there and whether it’s the same one. If you change your mind, `#;` and Enter: `#` isn’t valid SQL, so it gives an error and runs nothing. If a quote was left open, it’s `'#;`. Ctrl+C doesn’t erase what you wrote, and Ctrl+D is worse: it closes the shell and **runs** what was there, even without the `;`.
 
 If the `SELECT` has no `WHERE` either, it still helps: it shows six rows and the request was about the Circo ones. For that you have to know, **before** looking, how many you expect, or at least which ones shouldn’t be there.
 

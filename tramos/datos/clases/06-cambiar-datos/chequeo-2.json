@@ -14,7 +14,7 @@
     },
     {
       "id": "c2-2",
-      "enunciado": "Un `UPDATE` que pone `sala = 2` devolvió cinco filas con `RETURNING`. Al comparar con la copia hecha justo antes, solo tres quedaron distintas. Nadie más usa la base. ¿Qué lo explica?",
+      "enunciado": "En una tabla donde cada fila tiene un `id` distinto, un `UPDATE` que pone `sala = 2` devolvió cinco filas con `RETURNING`. Al comparar con la copia hecha justo antes, solo tres quedaron distintas. Nadie más usa la base. ¿Qué lo explica?",
       "tipo": "opcion",
       "opciones": [
         "Dos de las cinco ya tenían `sala` en 2, y el cambio les escribió lo mismo",
@@ -22,7 +22,7 @@
         "La comparación está incompleta: `EXCEPT` muestra solo una parte de los cambios"
       ],
       "correcta": 0,
-      "explicacion": "Dos ya estaban en la sala 2. `RETURNING` cuenta las filas que tocó y la comparación, las que quedaron distintas. Es lo que pasaba en «Para completar»: dos filas en el `SELECT`, dos en `RETURNING` y una distinta, el aro, porque el balde de Circo ya estaba en la caja 4. La segunda opción inventa una falla: si una fila no se hubiera podido cambiar, habría un error. La tercera tampoco: `EXCEPT` muestra toda fila que no esté igual en la copia."
+      "explicacion": "Dos ya estaban en la sala 2. `RETURNING` cuenta las filas que tocó y la comparación, las que quedaron distintas. Es lo que pasaba en «Para completar»: dos filas en el `SELECT`, dos en `RETURNING` y una distinta, el aro, porque el balde de Circo ya estaba en la caja 4. La segunda opción inventa una falla: si una fila no se hubiera podido cambiar, habría un error. La tercera tampoco: como cada fila tiene su `id`, `EXCEPT` muestra todas las que no estén iguales en la copia."
     },
     {
       "id": "c2-3",

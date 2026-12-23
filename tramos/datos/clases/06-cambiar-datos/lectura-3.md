@@ -34,7 +34,7 @@ sqlite> UPDATE utileria SET caja = 6
    ...> RETURNING *;
 ```
 
-Mientras no hay `;`, la consola espera: Enter no ejecuta nada. Es el momento de leer si está el `WHERE` y si es el mismo. Si te arrepentís, `#;` y Enter: el `#` no es SQL válido, así que da un error y no corre nada. Ctrl+C no borra lo escrito, y Ctrl+D es peor: cierra la consola y **corre** lo que había, aunque le falte el `;`.
+Mientras no hay `;`, la consola espera: Enter no ejecuta nada. Es el momento de leer si está el `WHERE` y si es el mismo. Si te arrepentís, `#;` y Enter: el `#` no es SQL válido, así que da un error y no corre nada. Si quedó una comilla abierta, es `'#;`. Ctrl+C no borra lo escrito, y Ctrl+D es peor: cierra la consola y **corre** lo que había, aunque le falte el `;`.
 
 Si el `SELECT` tampoco tiene `WHERE`, también sirve: muestra seis filas y el pedido hablaba de las de Circo. Para eso hay que saber, **antes** de mirar, cuántas esperás o al menos cuáles no tendrían que estar.
 

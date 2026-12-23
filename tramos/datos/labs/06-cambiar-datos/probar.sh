@@ -46,6 +46,8 @@ da '1,2,3,4,5,6' "$(sql l.db 'UPDATE utileria SET caja = 6 RETURNING *;' | ids)"
 copia trabajo/ejemplo.db l.db
 printf '%s\n' 'UPDATE utileria SET caja = 6' '#;' | sqlite3 l.db 2>/dev/null || true
 da '1,2,2,3,3,4' "$(sql l.db 'SELECT caja FROM utileria ORDER BY id;' | paste -sd, -)" 'con «#;» el cambio a medias no corre'
+printf '%s\n' "UPDATE utileria SET caja = 6 WHERE obra = 'Circo" ';' '#;' "'#;" "UPDATE utileria SET cantidad = 9 WHERE id = 1;" | sqlite3 l.db 2>/dev/null || true
+da '1|9,2|1,2|1,3|2,3|4,4|1' "$(sql l.db 'SELECT caja, cantidad FROM utileria ORDER BY id;' | paste -sd, -)" 'con una comilla abierta, «'"'"'#;» la descarta y la consola sigue'
 printf '%s\n' 'UPDATE utileria SET caja = 6' | sqlite3 l.db
 da '6,6,6,6,6,6' "$(sql l.db 'SELECT caja FROM utileria ORDER BY id;' | paste -sd, -)" 'al cerrar la entrada, el cambio a medias corre'
 
@@ -73,6 +75,19 @@ da '9 11' "$(comparadas $c)" 'pedido 5, comparar'
 da '14' "$(sql $c 'SELECT * FROM titeres;' | wc -l | tr -d ' ')" '16 filas, más 9, menos 11'
 printf '%s\n' '1 0 1 1 0' '2 4 4 4 3' '3 1 1 5 4' '4 5 5 9 8' '5 3 3 9 11' > trabajo/cuentas.txt
 bash check.sh pedidos
+
+echo '   El pedido 3 por id, y por nombre solo'
+cp $c buena.db
+cp trabajo/original.db b.db && chmod u+w b.db
+da '8' "$(sql b.db "UPDATE titeres SET estado = 'listo' WHERE id = 8 RETURNING *;" | ids)" 'por id toca una: vale la misma cuenta, 1 1'
+python3 -I titeres.py copiar trabajo/original.db n.db >/dev/null
+da '1,8' "$(sql n.db "UPDATE titeres SET estado = 'listo' WHERE nombre = 'Bruno' RETURNING *;" | sort -n | ids)" 'por nombre solo toca dos'
+da "$(sql b.db 'SELECT * FROM titeres;')" "$(sql n.db 'SELECT * FROM titeres;')" 'y las dos tablas quedan iguales: lo separan las cuentas'
+cp trabajo/cuentas.txt bien.txt
+sed 's/^3 1 1/3 2 2/' bien.txt > trabajo/cuentas.txt
+if bash check.sh pedidos > salida.txt; then falla 'check.sh aceptó las cuentas del cambio por nombre solo'; fi
+grep -qF 'pedido 3: returning no es 2' salida.txt || falla 'no señaló el pedido 3'
+cp bien.txt trabajo/cuentas.txt
 
 echo '4. Lo que check.sh tiene que rechazar'
 cp $c buena.db

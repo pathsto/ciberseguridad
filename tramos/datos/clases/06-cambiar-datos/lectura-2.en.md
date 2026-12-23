@@ -1,5 +1,5 @@
 ---
-original: 83b462be1e8c
+original: 8f5c79e0d876
 ---
 # Three questions and three answers
 
@@ -42,7 +42,7 @@ id  objeto  obra  caja  cantidad
 4   balde   Luna  2     2
 ```
 
-`EXCEPT` is set difference: the rows of the first `SELECT` that aren’t in the second, equal in every column. You ask in both directions:
+`EXCEPT` is set difference: the rows of the first `SELECT` that aren’t in the second, equal in every column. If there are repeated rows, it shows only one; that doesn’t happen here, because each has its own `id`. You ask in both directions:
 
 - **Original minus the current one:** what the rows that changed or left were like.
 - **The current one minus original:** how the ones that changed or came in ended up.

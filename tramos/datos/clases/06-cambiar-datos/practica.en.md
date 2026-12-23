@@ -1,11 +1,11 @@
 ---
-original: a30827f5bd17
+original: e7a4a27ac4a6
 ---
 # Five requests on a copy
 
 **Help allowed: documentation** in parts 1 to 4: the readings, the lab’s `README.md` and the SQLite pages that are named. It’s for looking up how to write something, not for being given the finished statement. In part 5, **no help**. Everything is free and needs no account.
 
-It’s 120 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again”. The best place to stop is after part 3.
+It’s 120 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again”. The best place to stop is after part 3: counting the whole class, that leaves about 2 h 10 min before and 1 h 50 min after.
 
 **Before each change** write what you expect to see. **Afterwards** compare and explain the difference. Close each part with something your evidence shows and something it doesn’t.
 
@@ -22,7 +22,7 @@ The last command builds `trabajo/` with five databases. `original.db` is read-on
 **If something fails, don’t go on to the next step.** Note down the command and the message.
 
 - If `sqlite3` doesn’t show up or is older than 3.35, `README.md` says how to get it and what to use instead. Also if you don’t have Bash.
-- If the shell shows `...>` and nothing happens, the `;` is missing. Type it and press Enter. If you changed your mind, type `#;` and Enter: it gives an error and runs nothing. Don’t leave with Ctrl+D: the shell runs whatever was left half written.
+- If the shell shows `...>` and nothing happens, the `;` is missing. Type it and press Enter. If you changed your mind, type `#;` and Enter: it gives an error and runs nothing. If `;` and `#;` do nothing, a quote was left open: type `'#;` and Enter, and start that statement again. Don’t leave with Ctrl+D: the shell runs whatever was left half written.
 - If it says `no such table`, you opened another file or you’re in another folder. The shell creates an empty database when the name doesn’t exist. Leave with `.quit` and check the path.
 - If you got a change wrong, don’t fix it with another one. Leave the shell, rename `copia.db`, run `python3 titeres.py copiar trabajo/original.db trabajo/copia.db` and repeat the earlier requests. For that, save every statement that worked in a text file.
 
@@ -85,7 +85,7 @@ Fictional case. It’s the same company’s puppet inventory. The table is calle
 
 4. `comparar.sql` asks both questions from reading 2 together. It puts `antes` (before) on the rows of the original that are no longer the same and `despues` (after) on the ones in your copy that weren’t like that. Read it: it’s a short file. It always compares with the original, so **it adds up**: at the end of request 2 it also shows what request 1 did.
 
-5. Write each request’s numbers in `trabajo/cuentas.txt`. The file explains what goes in each column.
+5. Write each request on one line of `trabajo/cuentas.txt`, with five numbers: the request; the rows from your **last** `SELECT`, the one with the same `WHERE` as the change; the ones `RETURNING` gave back; and how many `despues` and how many `antes` rows `comparar.sql` shows. In request 1, the `SELECT` is the one that checks whether it was already there.
 
 In request 2, do all the rows that `RETURNING` gave back appear in the comparison? If one is missing, explain why before going on.
 
@@ -132,7 +132,7 @@ sqlite3 trabajo/sin-where.db
 
 ## 5. The museum’s report (30 min)
 
-**No help.** Fictional case. A neighborhood museum records its radios in the `radios` table: `id`, `tipo` (type), `sala` (room) and `estado` (state: `funciona`, works; `no funciona`, doesn’t work; or `en taller`, in the workshop). There were three requests:
+**No help.** You can look at the readings and your saved statements; nothing else. Fictional case. A neighborhood museum records its radios in the `radios` table: `id`, `tipo` (type), `sala` (room) and `estado` (state: `funciona`, works; `no funciona`, doesn’t work; or `en taller`, in the workshop). There were three requests:
 
 > 1. There’s no electricity in room 4: all the ones in that room are set to `no funciona`.
 > 2. 3, 4 and 7 are back from the workshop. They work.
