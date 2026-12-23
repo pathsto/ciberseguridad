@@ -375,6 +375,28 @@
       "revisado": null
     },
     {
+      "id": "zeek-conn-campos",
+      "titulo": "Zeek: base/protocols/conn/main.zeek",
+      "autor": "Proyecto Zeek",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "licencia": "CC-BY-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: Conn::Info, con duration, conn_state, history y los campos de paquetes y bytes. Dice qué cuenta cada campo de conn.log y qué deja afuera duration. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "zeek-tiempos",
+      "titulo": "Zeek: base/init-bare.zeek",
+      "autor": "Proyecto Zeek",
+      "url": "https://docs.zeek.org/en/master/scripts/base/init-bare.zeek.html",
+      "licencia": "CC-BY-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: tcp_inactivity_timeout y udp_inactivity_timeout, con sus valores por defecto. Dice después de cuánto silencio cierra Zeek una conexión. La página es muy larga: conviene buscar el nombre. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "zeek-dns",
       "titulo": "Zeek: dns.log",
       "autor": "Proyecto Zeek",
