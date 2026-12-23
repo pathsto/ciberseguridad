@@ -867,6 +867,39 @@
       "revisado": null
     },
     {
+      "id": "paginas-man-segunda-maquina",
+      "titulo": "Páginas de manual de Debian 13: sudo(8), hostname(5) y machine-id(5)",
+      "autor": "Proyectos sudo y systemd; publicadas por el proyecto Debian",
+      "url": "https://manpages.debian.org/trixie/sudo/sudo.8.en.html",
+      "licencia": "varias, una por proyecto (solo enlace)",
+      "idioma": "en",
+      "por_que": "En «EXIT VALUE» de sudo(8), que devuelve el código del programa que corrió, y un 1 si no lo pudo ejecutar o falló la contraseña. En hostname(5) y machine-id(5), el nombre y el identificador de cada máquina: dos archivos que tienen que dar distinto al comparar dos instalaciones. Las licencias son las de cada proyecto: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "apt-codigo",
+      "titulo": "Código fuente de APT 3.0.4 (Debian 13): update.cc y private-install.cc",
+      "autor": "Equipo de APT, proyecto Debian",
+      "url": "https://sources.debian.org/src/apt/3.0.4/apt-pkg/update.cc/",
+      "licencia": "GPL-2.0 o posterior (solo enlace)",
+      "idioma": "en",
+      "por_que": "Muestra que un problema pasajero de red en `apt-get update` deja un aviso y no un error, salvo con `--error-on=any`, y de dónde sale el error de `apt-get install` cuando no puede bajar los paquetes (https://sources.debian.org/src/apt/3.0.4/apt-private/private-install.cc/). Solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nginx-pedidos",
+      "titulo": "How nginx processes a request",
+      "autor": "nginx",
+      "url": "https://nginx.org/en/docs/http/request_processing.html",
+      "licencia": "BSD-2-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Qué sitio contesta cuando varios escuchan en el mismo puerto: si ninguno coincide con el nombre pedido, el primero. El aviso «conflicting server name», con el que `nginx -t` igual sale bien, está en su código fuente (https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http.c). Solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "paginas-man-scripts",
       "titulo": "Páginas de manual: execve(2), access(2), path_resolution(7), find(1), adduser.conf(5) y mount(8)",
       "autor": "Proyecto Linux man-pages, GNU findutils, util-linux y adduser de Debian; publicadas en man7.org y manpages.debian.org",

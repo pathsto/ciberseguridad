@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé a las once de la noche. El 0, el 1 y el 2 salieron con 0 desde la snapshot; el 3 falló, el sobrino lo arregló, anotó el arreglo en la hoja, corrió solo el 3 y salió con 0. Marta pregunta si ya se puede montar otro servidor siguiendo la hoja. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sí: todo lo que se hizo está escrito, y los cuatro scripts ya salieron con 0 en la misma máquina",
+        "Que todavía no se sabe: falta volver a la snapshot y ver si la hoja, tal como quedó, alcanza de punta a punta",
+        "Que no: si hubo que arreglar algo después del 2, los scripts están mal y hay que escribirlos de nuevo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que falta una corrida entera. Es el caso más engañoso, porque el sobrino hizo casi todo bien: diagnosticó y lo anotó. Pero nadie siguió esa hoja. El arreglo puede estar anotado en el lugar equivocado, incompleto, o con un comando distinto del que escribió en la terminal. La primera opción junta cuatro ceros que no son de la misma corrida. La tercera exagera: un requisito que faltaba en la hoja no es un defecto de los scripts. Son unos minutos más desde la snapshot, y recién ahí la respuesta es sí para una instalación como esa."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Volvé a la máquina que tenía `agenda`. Los tres scripts salieron con 0 y la dirección muestra `lunes 9 h`. ¿Qué comprobación, al final de la hoja, lo habría encontrado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `curl` reciba un 200 al pedir `lista.txt`, y no un 403 ni un 404",
+        "Que el archivo `ferreteria` tenga el mismo hash que en la primera máquina",
+        "Que lo que entrega el 8080 sea igual, línea por línea, a la lista que dio Marta"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparar lo que se entrega con lo que se quería entregar. Las otras dos dan bien en este caso: `agenda` contesta con un 200, y el archivo `ferreteria` está escrito como corresponde, solo que nginx no lo elige. Son comprobaciones de un paso del camino. La que sirve al final mira lo mismo que va a mirar quien use el servidor. No reemplaza a las otras: dice que está mal, y las otras ayudan a encontrar por qué."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un script arma la ruta de un archivo con el nombre del equipo: `/srv/coro/$(hostname).conf`. En la máquina `coro1` anda y en `coro2` falla, porque el archivo se llama `coro1.conf`. ¿Cuál de estas correcciones sirve también para la próxima máquina?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasarle al script la ruta del archivo como argumento, y que salga con 1 si no existe",
+        "Cambiarle el nombre a la segunda máquina por `coro1`, que es el que el script espera encontrar",
+        "Copiar `coro1.conf` con el nombre `coro2.conf` en la segunda máquina, y anotarlo en el registro"
+      ],
+      "correcta": 0,
+      "explicacion": "El argumento. El dato deja de salir de la máquina y lo elige quien corre el script; si se equivoca, el script lo dice. Cambiar el nombre del equipo hace andar el script y deja dos máquinas que se llaman igual. Copiar el archivo es mejor, y anotarlo, mejor todavía, pero el que monte la tercera va a tener que descubrir por qué hace falta. Las dos últimas acomodan la máquina a lo que el script supone; la primera saca la suposición."
+    }
+  ]
+}

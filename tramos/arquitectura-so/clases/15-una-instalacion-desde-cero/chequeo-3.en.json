@@ -1,0 +1,32 @@
+{
+  "original": "20e056c0a10c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to eleven at night. 0, 1 and 2 exited with 0 from the snapshot; 3 failed, the nephew fixed it, wrote the fix down in the sheet, ran only 3 and it exited with 0. Marta asks whether another server can now be set up by following the sheet. What do you answer?",
+      "opciones": [
+        "Yes: everything that was done is written down, and all four scripts have now exited with 0 on the same machine",
+        "It isn’t known yet: you still have to go back to the snapshot and see whether the sheet, as it now stands, is enough from end to end",
+        "No: if something had to be fixed after 2, the scripts are wrong and have to be written again"
+      ],
+      "explicacion": "That a whole run is missing. It’s the most misleading case, because the nephew did almost everything right: he diagnosed and wrote it down. But nobody has followed that sheet. The fix may be written down in the wrong place, be incomplete, or have a different command from the one he typed in the terminal. The first option puts together four zeros that aren’t from the same run. The third goes too far: a requirement missing from the sheet isn’t a defect in the scripts. It’s a few more minutes from the snapshot, and only then is the answer yes for an installation like that one."
+    },
+    "c3-2": {
+      "enunciado": "Go back to the machine that had `agenda`. The three scripts exited with 0 and the address shows `lunes 9 h`. Which check, at the end of the sheet, would have found it?",
+      "opciones": [
+        "That `curl` gets a 200 when requesting `lista.txt`, and not a 403 or a 404",
+        "That the `ferreteria` file has the same hash as on the first machine",
+        "That what 8080 delivers is the same, line by line, as the list Marta provided"
+      ],
+      "explicacion": "Comparing what’s delivered with what was meant to be delivered. The other two come out fine in this case: `agenda` answers with a 200, and the `ferreteria` file is written as it should be, only nginx doesn’t choose it. They’re checks on one step along the way. The one that’s useful at the end looks at the same thing whoever uses the server will look at. It doesn’t replace the others: it says something’s wrong, and the others help find out why."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A script builds a file’s path from the machine’s name: `/srv/coro/$(hostname).conf`. On the machine `coro1` it works and on `coro2` it fails, because the file is called `coro1.conf`. Which of these corrections also works for the next machine?",
+      "opciones": [
+        "Passing the script the file’s path as an argument, and having it exit with 1 if it doesn’t exist",
+        "Renaming the second machine `coro1`, which is the one the script expects to find",
+        "Copying `coro1.conf` under the name `coro2.conf` on the second machine, and noting it in the change log"
+      ],
+      "explicacion": "The argument. The data stops coming from the machine and is chosen by whoever runs the script; if they get it wrong, the script says so. Renaming the machine makes the script work and leaves two machines called the same. Copying the file is better, and noting it down better still, but whoever sets up the third one will have to find out why it’s needed. The last two fit the machine to what the script assumes; the first removes the assumption."
+    }
+  }
+}

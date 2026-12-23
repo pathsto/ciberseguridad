@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En la máquina nueva de una escuela, `boletines.sh` sale con 1 y este mensaje: `./boletines.sh: line 14: pdftotext: command not found`. En la vieja anda desde hace un año. ¿Qué corrección deja listo el montaje para la próxima?",
+      "tipo": "opcion",
+      "opciones": [
+        "Instalar en la nueva el paquete que trae `pdftotext` y volver a correr `boletines.sh` hasta que salga con 0",
+        "Sumar ese paquete al script que instala, y correr todo otra vez desde una máquina recién instalada",
+        "Sacar el corte de la línea 14, así el script sigue con los pasos que no necesitan `pdftotext`"
+      ],
+      "correcta": 1,
+      "explicacion": "Sumarlo al script que instala, y empezar de cero. `pdftotext` estaba en la vieja porque alguien lo instaló y no lo escribió: es un requisito que nadie anotó. La primera opción hace el diagnóstico correcto y arregla solo esa máquina. La tercera convierte una falla que se ve en una que no: el script saldría con 0 y los boletines quedarían mal. Notá también que el código es 1 y no 127: el número de Bash se perdió en el corte del script, y lo que nombra la causa es el mensaje."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Después de montar el servidor de una radio en otra máquina con el mismo script y los mismos argumentos, comparás las dos. ¿Cuál de estas diferencias investigarías primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "`/etc/hostname`: en una dice `radio` y en la otra, `radio-b`",
+        "`/etc/machine-id`: ninguna de las dos líneas se parece a la otra",
+        "`/etc/radio/emision.conf`, el archivo que escribe el script: tiene otro hash"
+      ],
+      "correcta": 2,
+      "explicacion": "El archivo que escribe el script. Con los mismos argumentos tendría que decir lo mismo en las dos; si no, el contenido depende de algo más, o alguien lo tocó. Las otras dos diferencias son las que se esperan de dos máquinas: cada una tiene su nombre y su identificador. Si `machine-id` diera igual, eso sí llamaría la atención: haría pensar en un clon. No se trata de cuántas diferencias hay, sino de cuáles no tendrían que estar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un script escribe `listen 192.168.0.20:7000;` en la configuración de un servicio, para que lo consulten las otras computadoras del club. 192.168.0.20 es la dirección de la primera máquina. En la segunda, que tiene otra, el servicio no arranca: no puede usar una dirección que no es suya. La primera sigue encendida. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el script reciba la dirección como parámetro, y correrlo en la segunda con la que le corresponde",
+        "Darle a la segunda la dirección 192.168.0.20, así el script anda sin tocarle una línea",
+        "Cambiar la dirección por `0.0.0.0` en el script, así vale para cualquier máquina donde se corra"
+      ],
+      "correcta": 0,
+      "explicacion": "El parámetro. La dirección es un dato de la máquina, y estaba escrito como si fuera siempre igual. La segunda opción acomoda la máquina al script y pone dos equipos con la misma dirección en la misma red: los pedidos pueden llegar a cualquiera de los dos. La tercera anda en todas partes y cambia otra cosa: acepta conexiones por todas las direcciones que tenga la máquina, no solo por la que se eligió. Puede ser una buena decisión, pero es una decisión sobre quién llega al servicio, no un arreglo de este error."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Al final de una instalación nueva, la hoja pide `find /srv/coro -name '*.pdf' 2>/dev/null | wc -l` para contar las partituras. En la primera máquina da 42. En la segunda, con tu cuenta, da 0. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la copia falló: en la segunda máquina no hay ninguna partitura, y hay que copiarlas de nuevo",
+        "Que tu cuenta no contó ninguna: puede que falten o que no la dejen entrar, y `2>/dev/null` tapó ese aviso",
+        "Que la cuenta está bien hecha, porque el comando no mostró errores: el que está mal es el 42 de la primera"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no las viste, que es menos. Como en las clases 11 y 12, un resultado vacío puede querer decir «no hay» o «no me dejan ver». Si `/srv/coro` quedó en 700, `find` no puede entrar, escribe un error que la hoja manda a `/dev/null`, y el conteo da 0. Copiarlas de nuevo sin mirar puede no cambiar nada. La tercera confunde «no mostró errores» con «no los hubo»: el comando pide que no se vean. Se repite con una cuenta que pueda entrar, o sin tapar los errores, y se compara también con qué permisos quedó la carpeta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo monta su servidor de fotos con `montar.sh`, que tiene dos líneas: `./datos.sh; ./sitio.sh 7000 && ./servicio.sh 7000` y después `echo \"montado\"`. `datos.sh` copia las fotos desde `/media/usb/fotos` a `/srv/museo` y sale con 1 si no encuentra el origen, sin cambiar nada. `sitio.sh` escribe la configuración y no mira las fotos. `servicio.sh` arranca el servidor, pide `/` y sale con 0 si algo contesta, sea lo que sea. En la primera máquina el pendrive siempre está puesto. En la segunda, recién instalada, no hay ningún pendrive, y ningún otro paso falla. Predecí qué mensajes aparecen, con qué código sale `montar.sh` y qué ve quien abre una foto. Decí en qué paso está la causa y en qué paso se notaría. Después respondé qué cambia si la segunda máquina no es nueva, sino un clon de la primera sin el pendrive. Escribí cómo lo corregirías y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Aparece el error de `datos.sh`, que no encuentra el origen, después lo que digan los otros dos y al final «montado». `montar.sh` sale con 0: el `;` deja seguir después de la falla y el último comando es un `echo`. `sitio.sh` y `servicio.sh` salen con 0, porque ninguno mira las fotos. Quien abre una foto recibe un 404 o algo parecido: `/srv/museo` está vacía o no existe. La causa está en el primer paso; no se nota en ningún código, solo en un mensaje que quedó arriba y al abrir una foto. En el clon, `datos.sh` falla igual, el código y los mensajes son los mismos, pero las fotos se ven: ya estaban en el disco copiado, tal como el día del clon. Parece que anduvo, y lo que se ve no lo puso esta corrida. Lo corregiría encadenando los tres con `&&` y cortando si alguno falla, pasando el origen como parámetro para no depender de `/media/usb`, y comparando al final una foto pedida al servidor con la original. Después lo correría entero en una máquina recién instalada. Me haría cambiar de idea ver las fotos en una instalación nueva sin haberlas copiado: querría decir que llegan por otro camino que no conozco.",
+      "explicacion": "El criterio es seguir cada código hasta quien lo puso y preguntar qué comprobó. El error más común es decir que `montar.sh` sale con 1 porque su primer paso falló: el código de un script es el de su último comando, salvo que use `exit`. El segundo es leer el `&&` de la línea como si cubriera también a `datos.sh`; une solo a los otros dos. La comparación con el clon muestra por qué no sirve para probar: con los mismos mensajes y el mismo código, una máquina quedó sin fotos y la otra las muestra. También es correcto cortar con `|| exit 1` en cada línea en lugar de `&&`. No importa el número exacto del error que recibe quien pide la foto, sino que no la ve."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Seguiste tu hoja en una máquina recién instalada y todo salió con 0, sin tocar nada a mano. El contenido es el correcto. La reiniciás y el servicio no contesta: `is-active` dice `inactive` e `is-enabled`, `disabled`. En la primera máquina vuelve solo después de cada corte de luz. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los scripts lo hayan habilitado bien y que en la segunda el reinicio haya borrado ese cambio",
+        "Que la configuración haya quedado escrita y sin cargar: al reiniciar volvió a valer la anterior",
+        "Que en la primera alguien lo haya habilitado a mano, y que ese paso no esté en los scripts ni en la hoja"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falte ese paso. `disabled` dice que nadie pidió que arranque con la máquina, y la primera arranca: ahí alguien lo hizo y no lo anotó. La primera opción choca con cómo funciona habilitar: es un cambio guardado en el disco, y reiniciar no lo deshace. La segunda confunde dos cosas de la clase 13: al arrancar, un servicio lee lo que está escrito, y acá el problema es que ni siquiera arrancó. Ninguna corrida lo habría mostrado sin reiniciar: por eso esa prueba va en la hoja. Se agrega el paso al script y se empieza de cero."
+    }
+  ]
+}
