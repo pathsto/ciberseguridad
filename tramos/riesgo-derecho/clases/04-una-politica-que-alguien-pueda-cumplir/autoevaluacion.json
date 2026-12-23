@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un depósito, una regla dice: «Quien se va último activa la alarma». La alarma guarda el día, la hora y el código de cada activación. Las cuatro personas que cierran usan el mismo código. Este mes hay una activación por noche. ¿Qué muestra ese registro?",
+      "opciones": [
+        "Que la alarma se activó todas las noches del mes",
+        "Que las cuatro personas cumplieron la regla cuando les tocó",
+        "Nada, porque con un código compartido el registro no sirve"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se activó todas las noches. Con un solo código no se sabe quién lo hizo: pudo ser siempre la misma persona, y no la última en irse. Pero eso no borra lo que sí se sabe, la noche y la hora. Para saber también quién, cada persona necesita su propio código. Decir «nada» y decir «todo» son el mismo apuro: no mirar qué guarda el registro."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una tintorería tiene dos reglas. Una: «Cuando la ropa está lista, se le avisa al cliente por mensaje». Otra: «Los mensajes no llevan el nombre, la dirección ni el detalle de la ropa». Alguien dice que hay que sacar una de las dos. ¿Qué le contestás?",
+      "opciones": [
+        "Que tiene razón: el aviso es un mensaje y habla de la ropa de una persona",
+        "Que se quedan las dos: el aviso puede decir solo que ya se puede pasar",
+        "Que se quedan las dos, con una excepción para cada aviso que se mande"
+      ],
+      "correcta": 1,
+      "explicacion": "Se quedan las dos. Para que dos reglas se contradigan no alcanza con que hablen de lo mismo: cumplir una tiene que obligar a romper la otra. «Ya podés pasar por el local» cumple las dos. Si se pueden cumplir juntas, no hace falta ninguna excepción, y pedir una por cada mensaje sería una regla nueva que nadie seguiría. La prueba es escribir el mensaje y ver si pasa."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un museo contrató un agente que contesta preguntas en su página y un traductor automático que usan las guías. Los dos funcionan bien y la dirección quiere seguir con ellos. La política dice «Prohibido usar IA». ¿Con qué texto la reemplazás?",
+      "opciones": [
+        "«Está permitido usar IA con criterio y cuidando los datos de los visitantes»",
+        "«Está prohibido usar IA, salvo el agente que contesta las preguntas de la página»",
+        "«Se usan el agente y el traductor contratados. Otra herramienta se le pide antes a la dirección»"
+      ],
+      "correcta": 2,
+      "explicacion": "La que nombra las dos y dice qué hacer con el resto. «Con criterio» pasa de un choque a otro: ya no prohíbe lo que se decidió, pero nadie puede decir si se cumplió. La segunda corrige la mitad: las guías siguen usando algo prohibido. Todavía le faltan partes, como qué datos no se cargan y qué registro lo muestra, pero es la única que ya se puede seguir."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una compañía de teatro, las excepciones las da Olivia, por escrito y con fecha. Bruna tiene una para entrar sin segundo factor hasta el 10 de agosto, mientras llega su llave física. La llave llegó el 2 de agosto y anda. Hoy es 5 de agosto. La excepción dice: «mientras no tenga la llave, y nunca más allá del 10 de agosto». ¿Cómo entra Bruna hoy?",
+      "opciones": [
+        "Con la llave: la razón de la excepción terminó el 2 de agosto",
+        "Sin la llave, si quiere: la excepción tiene fecha hasta el 10",
+        "Sin la llave, hasta que Olivia le escriba que la excepción terminó"
+      ],
+      "correcta": 0,
+      "explicacion": "Con la llave. El texto pone dos límites, tener la llave y el 10 de agosto, y termina con el primero que se cumple. La segunda opción lee solo la fecha. La tercera agrega un paso que el texto no pide. La fecha es lo último que puede durar una excepción, no lo que tiene que durar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una productora de fiestas, una regla dice: «Las tabletas se guardarán de manera segura al finalizar cada evento». Las tabletas tienen datos de invitados. Hay un armario con llave en la oficina. En cada evento hay una persona encargada, y a veces termina a las 4, con la oficina cerrada hasta las 9. La oficina tiene una planilla de entradas y salidas de equipos, que completa Delfina. Escribí la regla con sus cinco partes y decí qué no muestra tu dato.",
+      "respuesta_modelo": "Quién: la persona encargada del evento. Qué hace: junta las tabletas y se las entrega a Delfina, que las guarda en el armario con llave. Cuándo: al terminar el evento o, si la oficina está cerrada, a las 9, cuando abre; hasta entonces las tiene consigo, apagadas. Dato: la planilla de Delfina, con el número de cada tableta y la hora. Si no puede: llama a Delfina a las 9 y acuerda quién las lleva ese día. No muestra dónde estuvieron entre las 4 y las 9.",
+      "explicacion": "Lo que decide este caso es la hora. Si escribiste «se guardan en el armario al terminar», la regla no se puede cumplir a las 4. También vale que la encargada tenga una llave de la oficina, si aclarás que eso habría que decidirlo. Contar las tabletas importa: sin el número, la planilla no muestra si faltó una."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperativa de costura tiene esta regla: «Para entrar a la planilla de pedidos se usan dos factores. Dato: la planilla guarda que se pidieron dos pasos». Los dos pasos son la contraseña y la respuesta a «¿en qué calle creciste?». El registro dice que siempre se pidieron los dos. ¿Se cumple la regla? ¿Qué cambiarías, en el sistema y en el dato?",
+      "respuesta_modelo": "No se cumple: las dos pruebas son cosas que la persona sabe, así que es un solo factor pedido dos veces. Cambiaría la pregunta por algo que la persona tiene, como el código de una aplicación o una llave física. Y pediría que el registro guarde con qué se hizo cada entrada, no cuántos pasos hubo.",
+      "explicacion": "Se juntan dos ideas. De la clase 5 de Introducción a la seguridad: se cuentan clases de prueba, no pantallas. De esta clase: el dato tiene que mostrar lo que pide la regla. Acá el registro está completo y es verdadero, pero contesta otra pregunta."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un club de ajedrez, la regla dice que quien termina el turno sube la planilla de socios a la carpeta. En tres meses, el registro muestra que los martes no se subió nunca y los demás días, siempre. Nadie pidió una excepción ni avisó de un problema. Alguien concluye: «Los martes hay gente que no respeta las reglas». ¿Qué se sabe, qué no se sabe y qué harías primero?",
+      "respuesta_modelo": "Se sabe que los martes la planilla no se subió. No se sabe por qué: ni que haya mala voluntad, ni que haya un obstáculo. Primero seguiría un martes con la persona que cierra y miraría si puede hacerlo: si tiene acceso, si hay internet, si la carpeta está disponible a esa hora. También preguntaría si sabía a quién avisarle.",
+      "explicacion": "Que falle siempre el mismo día es una buena pista de que pasa algo con los martes, pero no lo prueba: también puede cerrar siempre la misma persona. El silencio tampoco prueba que no haya un problema, sobre todo si pedir una excepción da miedo o nadie explicó cómo. Si al mirar resulta que se podía cumplir, recién ahí la conversación es con la persona."
+    }
+  ]
+}
