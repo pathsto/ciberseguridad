@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una estación de esquí, un servicio recibe su clave con `EnvironmentFile=/etc/nieve/entorno`. El archivo lo lee solo root. Para armar una imagen, el servicio arranca otro programa, hecho por terceros. ¿Quién recibe la clave, además del servicio y de root?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquier cuenta, porque `systemctl show` muestra el entorno",
+        "El programa que arma la imagen",
+        "Nadie más: el archivo está bien cerrado"
+      ],
+      "correcta": 1,
+      "explicacion": "El otro programa. El entorno se hereda: lo recibe todo lo que el servicio arranque, salvo que el servicio se lo saque. La primera opción sería cierta con `Environment=`, donde el valor está en la unidad; con `EnvironmentFile=`, systemd cuenta la ruta. La tercera mira solo el archivo. Con `LoadCredential=`, el otro programa recibiría una ruta y no la clave. Podría abrirla si corre con la misma cuenta, pero ya no la recibe sin pedirla ni la vuelca sin querer con el resto de su entorno."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un museo rotan la clave de un servicio. `probar` da 200 con la nueva. Reemplazan el archivo, retiran la vieja y a los minutos el servicio empieza a recibir 401. La unidad usa `LoadCredential=` y nadie la tocó. ¿Cuál es el arreglo más chico?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reiniciar el servicio",
+        "Volver a aceptar la clave vieja",
+        "Emitir otra clave, porque la nueva quedó mal guardada"
+      ],
+      "correcta": 0,
+      "explicacion": "Reiniciarlo. El servicio sigue con la copia que recibió al arrancar, que es la vieja, y la vieja ya se rechaza. El archivo tiene la nueva, y `probar` mostró que sirve: la tercera opción contradice ese dato. Volver a aceptar la vieja también lo hace andar, y deshace lo que se quería lograr. En una rotación de rutina, reiniciar antes de retirar habría evitado el corte."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un equipo de una sala de juegos tiene el disco entero cifrado y pide una contraseña para arrancar. La clave de un servicio está en `/etc/fichas/clave`, con permisos `-rw-r--r--`, en una carpeta que abre cualquiera. Alguien dice: «El disco está cifrado, así que ese archivo está protegido». ¿Contra qué lo protege?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contra las demás cuentas del equipo, mientras no sean root",
+        "Contra nada, porque el equipo descifra el disco cada vez que arranca",
+        "Contra quien se lleve el disco con el equipo apagado"
+      ],
+      "correcta": 2,
+      "explicacion": "Contra el robo del disco apagado: sin la contraseña del arranque no se puede leer. Con el equipo encendido, el sistema les entrega los archivos ya descifrados a quienes tengan permiso, y acá lo tiene cualquiera. La primera opción le pide al cifrado lo que hacen los permisos. La segunda exagera: contra el robo sí sirve. Son dos cuidados distintos y hacen falta los dos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una escuela de buceo quiere comprobar que las demás cuentas no pueden leer la clave de un servicio. Corren `sudo cat /etc/buceo/clave`, ven la clave y concluyen que está expuesta. ¿Qué falló?",
+      "tipo": "opcion",
+      "opciones": [
+        "El archivo: debería impedirle la lectura también a root",
+        "La cuenta con la que hicieron la prueba",
+        "Nada: si se puede leer, está expuesta"
+      ],
+      "correcta": 1,
+      "explicacion": "La cuenta. Probaron con root, que lee los archivos de cualquiera, y con eso no se aprende nada sobre las demás. Había que usar `sudo -u` con una cuenta común. Los permisos de un archivo no frenan a root, así que la primera opción pide algo que no hacen. La tercera toma «alguien la lee» por «la lee quien no debería». Es el mismo criterio que con cualquier permiso: se prueba con quien no tiene que poder."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un refugio de montaña, el servicio `partes` publica el estado de los senderos. La clave para publicar está en `ExecStart=`, y la unidad está en un repositorio que leen todas las personas voluntarias. Con esa clave se puede publicar un parte falso, y hay gente que decide si sale según ese parte. Si el servicio se corta, los partes se pueden dar por teléfono. Escribí en qué lugares está la clave, si retirás la clave antes o después de tener andando la nueva, los pasos en orden, cómo queda la unidad y con qué pruebas lo cerrás. ¿Qué cosa no vas a poder saber?",
+      "respuesta_modelo": "Está en los argumentos del proceso, en la unidad, en lo que contesta systemd, en el historial del repositorio y en las copias de quienes lo clonaron. Puede estar también en el registro, si el programa la anota: hay que mirarlo. La retiro ya: con ella se puede publicar un parte falso, y eso pone en riesgo a personas, mientras que el corte tiene reemplazo por teléfono. Pasos: avisar que los partes se dan por teléfono; retirar la vieja; emitir otra y guardarla, sin mostrarla, en `/etc/partes/clave`, de root y con permisos `-rw-------`; sacar la clave de `ExecStart=`, poner `LoadCredential=clave:/etc/partes/clave` y hacer que el programa la lea de `CREDENTIALS_DIRECTORY`; `daemon-reload` y `restart`. Pruebas: un pedido con la vieja se rechaza; el servicio publica con la nueva; con una cuenta común no la encuentro en `ps`, en la unidad, en `systemctl show` ni en el archivo; no aparece en el registro ni en el repositorio. También reviso los partes ya publicados. No voy a poder saber quién la copió. Un registro sin publicaciones raras no lo descarta.",
+      "explicacion": "Lo que decide es comparar dos daños. Acá un mal uso de la clave puede lastimar a alguien y el corte tiene un reemplazo, así que se retira primero. Si el corte fuera lo grave y la clave permitiera poco, convendría superponer un rato. El olvido más común es pasar la unidad a `LoadCredential=` con la misma clave: queda muy bien entregada una clave que ya leyó todo el mundo. El otro es no revisar lo que se publicó mientras estuvo expuesta. Vale otro orden si explicás qué daño evita."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un servicio de un taller de relojes corre con la cuenta `relojes`, tiene `ProtectSystem=strict`, que deja los archivos en solo lectura para él, y recibe su clave con `LoadCredential=`. Una falla deja que otra persona maneje el programa a distancia. ¿Qué pasa con la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "La puede leer: la tiene el mismo servicio",
+        "Está a salvo, porque el archivo es de root",
+        "Está a salvo, porque el servicio ve todo en solo lectura"
+      ],
+      "correcta": 0,
+      "explicacion": "La puede leer. El servicio necesita la clave para trabajar, y quien lo maneja tiene lo mismo que él. La segunda opción mira el archivo original y se olvida de la copia que systemd le deja. La tercera confunde no poder cambiar con no poder mirar: solo lectura deja leer. La entrega separa al servicio de las demás cuentas, no de sí mismo. Lo que achica el daño es que esa clave permita poco, que no la comparta con otros y que se pueda retirar rápido."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "agentes/03",
+  "titulo": "Contratos de herramientas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta en Python con listas, diccionarios, `for` e `if`, como en Resolución de problemas y programación.",
+    "Saber que un modelo de lenguaje devuelve texto y que puede escribir algo falso con seguridad, como en Cómo funcionan los modelos de IA.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. JSON y el ciclo de un agente se explican acá."
+  ],
+  "entender": [
+    "Qué tiene que decir la descripción de una herramienta para que se sepa qué recibe, qué cambia y cómo falla.",
+    "Qué puede notar un validador, qué puede notar solo la herramienta y qué no nota ninguno de los dos.",
+    "Por qué una regla escrita que ningún programa comprueba no frena nada."
+  ],
+  "construir": {
+    "que": "Los contratos de tres herramientas de una mesa de ayuda ficticia y un validador en Python que compara cada pedido con ellos antes de ejecutarlo.",
+    "comprobar": "Pasá los diez pedidos guardados y compará con lo que predijiste. El verificador prueba además tu validador con herramientas que no viste: si escribiste los nombres adentro en lugar de leer el contrato, falla. El caso que muestra el límite es el pedido 10: pasa todo y crea la tarea sobre otro equipo. Se ve al comparar la base con lo que dijo la persona, no en el mensaje."
+  },
+  "objetivos": [
+    "Escribir el contrato de una herramienta con lo que recibe, lo que cambia y cómo avisa que falló.",
+    "Predecir qué pedidos acepta un contrato, incluidos los que traen campos de menos o de más.",
+    "Escribir un validador que lea el contrato y junte todos los problemas de un pedido, sin cambiarlo.",
+    "Distinguir un problema de forma, uno de datos y uno de intención, y decir quién puede notarlo.",
+    "Corregir un contrato que deja pasar un pedido equivocado y mostrar con qué caso se comprueba."
+  ],
+  "minutos": 293,
+  "bibliografia": [
+    {
+      "ref": "mcp-herramientas",
+      "grupo": "base",
+      "para_que": "En inglés. «Tool» y «Error Handling» son la primera lectura de la parte 1: qué lleva la definición de una herramienta y qué errores vuelven al modelo."
+    },
+    {
+      "ref": "json-schema-objetos",
+      "grupo": "base",
+      "para_que": "En inglés. «Properties», «Required Properties» y «Additional Properties», la segunda lectura de la parte 1. Los ejemplos muestran qué se acepta y qué no."
+    },
+    {
+      "ref": "json-schema-numeros",
+      "grupo": "base",
+      "para_que": "En inglés. «integer»: por qué `\"42\"` no es un entero y `1.0` sí."
+    },
+    {
+      "ref": "json-schema-enum",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se limita un campo a una lista de valores."
+    },
+    {
+      "ref": "json-schema-textos",
+      "grupo": "base",
+      "para_que": "En inglés. «Length»: `minLength`, la regla que agregás en la parte 5."
+    },
+    {
+      "ref": "python-tipos-es",
+      "grupo": "base",
+      "para_que": "La documentación de Python en castellano; esta sección todavía está en inglés. «Boolean Type - bool»: por qué `True` pasa por un entero."
+    },
+    {
+      "ref": "python-tipos-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma sección."
+    },
+    {
+      "ref": "anthropic-herramientas",
+      "grupo": "base",
+      "para_que": "En inglés. «Prompt-engineering your tool descriptions»: describir una herramienta como a alguien que recién llega al equipo."
+    },
+    {
+      "ref": "hf-herramientas-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano. Otra explicación de qué contiene una herramienta y de cómo se le cuenta al modelo. Sirve si el inglés de la parte 1 te frena."
+    },
+    {
+      "ref": "hf-herramientas-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La misma página."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En la cocina de un club, un programa usa un modelo de lenguaje para hacer las compras. El modelo no compra: escribe un pedido, y el programa lo manda al proveedor. A la función que hace la compra la describieron así: «pedir: hace un pedido». Hoy el modelo escribió tres. Uno: «pedir harina», sin cantidad. Dos: «pedir 20 levaduras», y el proveedor las vende por caja de 50. Tres: «pedir 3 kilos de cacao», cuando la cocinera había dicho café. ¿Qué le agregarías a esa descripción para que se sepa qué hay que mandar, qué cambia y qué pasa si algo falla? Y para cada uno de los tres pedidos: ¿quién o qué podría notar el problema antes de comprar, y mirando qué cosa? Contestá sin buscar y explicá por qué. Guardala: la vas a revisar al final.",
+      "titulo": "Tres compras para la cocina (10 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que hay que saber antes de pedir (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo que el contrato dice y lo que no (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Comprobar antes de ejecutar (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué contesta el validador (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Tres maneras de estar mal (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién lo puede notar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-contratos-de-herramientas",
+      "verifica": "labs/03-contratos-de-herramientas/check.sh",
+      "titulo": "Tres herramientas y diez pedidos (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué parte la hace cumplir: el contrato, el validador, la herramienta o ninguna. Después buscá un pedido que la contradiga.",
+      "titulo": "Las notas para sumar una cuarta herramienta (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

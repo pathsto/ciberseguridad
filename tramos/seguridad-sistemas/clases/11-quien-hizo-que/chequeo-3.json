@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un servidor manda cada registro a otro equipo en el momento. A las 15:00 alguien consigue root completo en el servidor. Ese permiso no le sirve para entrar al otro equipo. ¿Qué vale la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sirve todo, lo de antes y lo de después: quien actuó no puede entrar al otro equipo",
+        "No sirve nada: con root pudo cambiar también lo que ya se había mandado",
+        "Lo anterior a las 15:00 quedó a salvo; lo posterior pudo faltar o ser inventado"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que ya había llegado quedó a salvo. Desde las 15:00, lo que sale del servidor lo decide quien tiene root: puede parar el envío o mandar mensajes falsos, y la copia los guarda igual. La primera opción confunde proteger lo recibido con que sea cierto. La segunda se olvida de que el otro equipo está fuera de su alcance."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Volvé al caso de los contratos. La búsqueda por clave no trae nada de ayer y la regla se agregó hoy a las 9. ¿Qué se puede afirmar sobre ayer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie abrió los contratos",
+        "Que esa búsqueda no puede contestar por ayer",
+        "Que alguien borró los eventos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esa búsqueda no puede contestar por ayer: no había regla que anotara. La primera opción toma el silencio como prueba. La tercera inventa una causa cuando hay una más simple a la vista. Otras fuentes que ayudan: la última modificación de los archivos, los `sudo` y los ingresos de ayer en el journal. Ninguna muestra por sí sola quién los leyó."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Un evento dice `syscall=openat success=yes auid=lara uid=root comm=nano key=precios`. ¿Cuál es la frase más fuerte que ese evento sostiene por sí solo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde una sesión de la cuenta `lara`, `nano` abrió como root un archivo vigilado",
+        "Lara, con el permiso de root prestado, cambió los precios del archivo con `nano`",
+        "Alguien que consiguió root cambió los precios y lo hizo pasar por un cambio de Lara"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Nombra la cuenta y no la persona, y dice abrir y no cambiar. La segunda es la que sale sola, y agrega dos cosas que el evento no trae: que fue Lara y que el contenido cambió. La tercera agrega un engaño. Para llegar más lejos hacen falta otras fuentes: la versión anterior del archivo y la última modificación."
+    }
+  ]
+}

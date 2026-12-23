@@ -1,0 +1,86 @@
+{
+  "original": "8d283fecb60c",
+  "titulo": "Checking that monitoring is still watching and reviewing everything",
+  "objetivos": [
+    "Explain, with the documentation in English, what the packets dropped by the kernel count and what that number leaves out.",
+    "Follow a test event through the filter, the sensor, the rule, the log and the notice, and cite the evidence for each step.",
+    "Locate the first step at which a request is cut, repeating a single step when needed.",
+    "Propose the fix for one rule too many, for a sensor that doesn’t see a zone and for an alert that doesn’t arrive.",
+    "Check a fix with the allowed accesses, the forbidden ones, one event per alert and the sensor turned off."
+  ],
+  "saber_antes": [
+    "Read an `nftables` filter and compare what it allows with what it should allow, as in classes 2 to 4 of this stage.",
+    "Say what is seen and what isn’t from each interface of a router, and read a capture, as in class 7.",
+    "Read a Suricata rule and an alert in `eve.json`, as in class 12.",
+    "Use the terminal and edit a text file."
+  ],
+  "entender": [
+    "Why an empty list of alerts can mean that nothing happened or that nobody was watching.",
+    "Why a test that arrives proves a single path: its zone, its rule and its time.",
+    "Why a dropped-packet counter at zero doesn’t prove the capture is complete."
+  ],
+  "construir": {
+    "que": "A test sensor with a script that passes the alerts to a list and says when the test event is missing, and the fix for an invented network with three faults, with the evidence for each one.",
+    "comprobar": "Turn the sensor off or change its interface: the script has to write `FALLA` (failure) for the zone it stopped seeing. In the invented network, `check.sh arreglo` goes through the allowed accesses, the forbidden ones and one event per alert again, and turns off each sensor. Then look at the list without running the script: nothing changes, and someone has to notice it by the time."
+  },
+  "bibliografia": {
+    "suricata-estadisticas": {
+      "para_que": "In English, §§11.6.1.1 and 11.6.2. What `kernel_drops` counts and why it isn’t the whole story. It’s the reading for part 1 of the practice."
+    },
+    "suricata-perdidas": {
+      "para_que": "In English, §11.11.2. Below which loss it’s best to stay and what is missed if it’s higher. Also read in part 1."
+    },
+    "suricata-opciones": {
+      "para_que": "In English. The options `-r`, `-S`, `-l` and `-k` the practice uses."
+    },
+    "tcpdump-perdidos": {
+      "para_que": "In English. What the three counters `tcpdump` shows when it ends mean."
+    },
+    "nist-ids": {
+      "para_que": "In English, §3.3.2.2 and its note 13. Why you check from time to time that the system processes events and raises alerts, taking care not to disrupt the working network. It’s from 2007."
+    },
+    "zeek-perdidas": {
+      "para_que": "In English. Another way to measure what the sensor didn’t see: counting the gaps in TCP connections."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three weeks without alerts (8 min)",
+      "texto": "Fictional case. At a whistle factory, a program watches the network and raises an alert if someone requests the page where prices are changed. The list of alerts has been empty for three weeks. The owner asks: “Can we relax?” What do you answer? Name at least two different explanations for that empty list. What would you do today, without waiting for someone to really request the page, to find out which one it is? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "Zero alerts can mean two things"
+    },
+    "chequeo-1": {
+      "titulo": "Is anyone watching? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Following a request and seeing where it’s cut"
+    },
+    "chequeo-2": {
+      "titulo": "At which step it was cut (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What a test proves, and what it doesn’t"
+    },
+    "chequeo-3": {
+      "titulo": "After the fix (5 min)"
+    },
+    "practica": {
+      "titulo": "Your sensor, and a network with three faults"
+    },
+    "error": {
+      "titulo": "The tin-toy workshop’s closing note (18 min)",
+      "pista": "For each statement ask yourself which step, which zone and which time the evidence shows, and who wrote that line."
+    },
+    "final": {
+      "titulo": "New cases from the whole stage (30 min)"
+    },
+    "entrega": {
+      "titulo": "Your monitoring, with its limits (20 min)"
+    }
+  }
+}

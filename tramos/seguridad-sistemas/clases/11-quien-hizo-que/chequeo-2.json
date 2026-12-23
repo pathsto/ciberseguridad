@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a las dos fichas del club de barriletes. A: `SYSLOG_IDENTIFIER=respaldo _COMM=respaldo _EXE=/usr/local/bin/respaldo _UID=0`. B: `SYSLOG_IDENTIFIER=respaldo _COMM=python3 _EXE=/usr/bin/python3 _UID=1004`. Las dos dicen «copia terminada». ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "B no la mandó el programa del club; A sí, y no prueba que la copia sirva",
+        "A y B las mandó el programa del club, porque las dos se identifican como `respaldo`",
+        "A demuestra que la copia terminó bien; B es un ataque"
+      ],
+      "correcta": 0,
+      "explicacion": "B no la mandó el programa del club: `_COMM`, `_EXE` y `_UID` muestran otro proceso, de la cuenta 1004. `-t respaldo` trae las dos y `_COMM=respaldo`, solo A. A viene del programa correcto, pero el journal no comprueba lo que un mensaje cuenta: que la copia sirva se prueba restaurándola. La segunda opción confía en el nombre que cada uno dice tener. La tercera suma dos conclusiones de más: B puede ser un script de prueba."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Querés una búsqueda que no traiga los mensajes que otros programas mandan con el nombre `cron`. El programa de verdad es `/usr/sbin/cron` y corre como root. ¿Cuál es la más estricta?",
+      "tipo": "opcion",
+      "opciones": [
+        "`journalctl -t cron`",
+        "`journalctl _EXE=/usr/sbin/cron`",
+        "`journalctl _COMM=cron`"
+      ],
+      "correcta": 1,
+      "explicacion": "`_EXE=/usr/sbin/cron`. Lo agrega el journal y nombra el archivo exacto del programa. `-t cron` compara con el nombre que cada mensaje dice tener. `_COMM=cron` es mejor, pero deja pasar un programa propio que alguien haya llamado `cron`. El costo de la más estricta: puede dejar afuera un mensaje legítimo si el journal no llegó a completar `_EXE`."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un renglón del journal dice `sudo[2041]: gaston : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/id`. Alguien va a escribirle a Gastón para pedirle explicaciones. ¿Qué dos campos mirarías antes, y qué resultado te haría frenar?",
+      "respuesta_modelo": "`_EXE` (o `_COMM`) y `_AUDIT_LOGINUID`. Frenaría si el programa no es `/usr/bin/sudo`, por ejemplo si dice `logger`, o si el auid es de otra cuenta: en esos casos el renglón no muestra que Gastón haya usado `sudo`.",
+      "explicacion": "El nombre `sudo` y el texto los elige quien manda el mensaje. Los dos campos que sirven empiezan con guion bajo: uno dice qué programa escribió y el otro, desde qué cuenta se entró. También vale `_UID`: en Debian 13, los renglones de `sudo` llegan con la cuenta de quien lo pidió, no con 0. Si todo coincide, queda probado que se usó la cuenta de Gastón, y todavía no que fue Gastón."
+    }
+  ]
+}

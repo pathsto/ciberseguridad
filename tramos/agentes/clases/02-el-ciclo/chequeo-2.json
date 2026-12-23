@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El agente de un museo resuelve un pedido con cuatro herramientas, una por vuelta, y cierra con una respuesta final. ¿Cuántos mensajes quedan en la lista, contando el de la persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Diez",
+        "Seis",
+        "Nueve"
+      ],
+      "correcta": 0,
+      "explicacion": "Diez: el de la persona, cuatro pedidos, cuatro resultados y la respuesta final. Seis sale de olvidar los resultados; nueve, de olvidar el primero o el último. En el caso de la lectura, el mensaje 3 lleva rol `herramienta` e `id` `\"1\"`; el modelo se llamó dos veces, recibió 1 y 3 mensajes, y el aviso salió entre el 2 y el 3."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una lista hay dos pedidos seguidos a `ver_clima`, uno para Salta con `id` `\"p1\"` y otro para Ushuaia con `id` `\"p2\"`. Después llegan dos resultados: 24 grados, con `id` `\"p2\"`, y 9 grados, con `id` `\"p1\"`. ¿Qué temperatura corresponde a Salta?",
+      "tipo": "opcion",
+      "opciones": [
+        "24 grados: es el primer resultado, y Salta fue el primer pedido",
+        "9 grados: es el que lleva el `id` del pedido de Salta",
+        "24 grados: en Salta hace más calor que en Ushuaia"
+      ],
+      "correcta": 1,
+      "explicacion": "9 grados. El `id` une cada resultado con su pedido, aunque lleguen en otro orden. Para eso está. La primera opción confía en el orden, que en este caso está cambiado. La tercera corrige el dato con lo que uno sabe del clima: si el resultado te parece raro, se revisa la herramienta, no se cambia de pedido."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El programa de una biblioteca ejecuta bien `prestar_libro`, y la base anota el préstamo. Pero se olvida de agregar el resultado a la lista. ¿Qué pasa en la vuelta siguiente?",
+      "tipo": "opcion",
+      "opciones": [
+        "El préstamo se deshace, porque nadie lo confirmó",
+        "El modelo ve el préstamo, porque ya está en la base",
+        "El modelo no recibe nada sobre cómo salió su pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "No recibe nada sobre cómo salió. El préstamo está hecho, y la lista que le llega termina en su propio pedido. Podría pedirlo otra vez, o dar por hecho algo que no sabe. La base no deshace nada por lo que haya en una lista de Python. Y el modelo no mira la base: solo cuenta con los mensajes."
+    }
+  ]
+}

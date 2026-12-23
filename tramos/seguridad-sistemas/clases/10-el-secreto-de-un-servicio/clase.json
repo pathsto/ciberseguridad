@@ -1,0 +1,78 @@
+{
+  "id": "seguridad-sistemas/10",
+  "titulo": "El secreto de un servicio: entregarlo, rotarlo y retirarlo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Trabajar en la terminal de una máquina virtual con Debian, usar `sudo` y distinguir un cambio escrito de uno cargado, como en la clase 13 de Arquitectura de computadoras y sistemas operativos. Sin máquina virtual, la clase trae salidas guardadas.",
+    "Decir qué puede hacer una cuenta con un archivo según sus permisos, como en la clase 9 de ese tramo.",
+    "Probar los dos lados de un permiso, como en la clase 14 de Introducción a la seguridad.",
+    "No hace falta haber escrito una unidad de systemd, usado Git ni saber Python: la clase explica lo necesario."
+  ],
+  "entender": [
+    "Por qué una clave se ve en más lugares que el archivo donde se guardó, y con qué cuenta se comprueba.",
+    "Por qué borrar una clave expuesta no alcanza, y qué prueba que la anterior ya no sirve."
+  ],
+  "construir": {
+    "que": "Un servicio que recibe su clave con `LoadCredential=`, una tabla de los lugares donde se veía antes y después, y una rotación con sus dos pruebas.",
+    "comprobar": "Antes de cada cambio, escribí qué cuenta va a ver la clave y dónde. Después buscala con esa cuenta, no con root. Hacé un pedido con la clave vieja: si tu informe dice «rotada» porque el servicio anda con la nueva, falta la mitad. `sudo bash check.sh` repite la búsqueda y prueba la vieja."
+  },
+  "objetivos": [
+    "Encontrar en qué lugares queda a la vista una clave, buscándola con la cuenta que no debería verla.",
+    "Entregar una clave a un solo servicio con `LoadCredential=` y comprobar qué cuentas dejaron de verla.",
+    "Rotar una clave en orden y mostrar con dos pruebas que la nueva se acepta y la anterior se rechaza.",
+    "Decidir si conviene superponer dos claves o retirar una enseguida, según el daño de cada opción.",
+    "Explicar por qué borrar una clave expuesta no alcanza."
+  ],
+  "requiere": [
+    "intro-seguridad/14",
+    "arquitectura-so/09",
+    "arquitectura-so/13"
+  ],
+  "minutos": 283,
+  "bibliografia": [
+    { "ref": "systemd-credenciales", "grupo": "base", "para_que": "En inglés. Es la primera lectura de la práctica: qué es una credencial, qué línea la entrega y cuál no sirve para un secreto." },
+    { "ref": "owasp-secretos", "grupo": "base", "para_que": "En inglés. §2.7, la vida de un secreto; §2.4.1, dos claves a la vez; §9.2, qué se hace con una expuesta." },
+    { "ref": "systemd-exec-man", "grupo": "base", "para_que": "En inglés. `Environment=` explica por qué el entorno no es para secretos; `LoadCredential=`, qué ruta acepta y quién lee la copia." },
+    { "ref": "journalctl-man", "grupo": "base", "para_que": "En inglés. Qué grupos pueden leer el registro de todo el sistema." },
+    { "ref": "github-datos-sensibles", "grupo": "base", "para_que": "En inglés. Por qué primero se rota y después, si hace falta, se limpia el historial, y qué copias no se alcanzan." },
+    { "ref": "nist-discos", "grupo": "base", "para_que": "En inglés, §3.2. Contra qué protege cifrar el disco entero, y desde cuándo deja de proteger." }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La clave que ya se borró (8 min)",
+      "texto": "Caso ficticio. En Vivero Quintral, un programa muestra los turnos de riego y le pide la humedad del suelo a otro. Para que se la dé, manda una clave, que es un texto secreto. La clave estaba escrita en el archivo que dice cómo arrancar el programa. Ese archivo se guarda también en un repositorio, que conserva todas las versiones. Ayer alguien la vio ahí, la borró y guardó la versión nueva. El programa sigue andando. ¿Quién pudo haber visto la clave, y en qué lugares buscarías? ¿Está resuelto? ¿Qué harías ahora, en orden? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría decir «ya está». Guardá tu respuesta: la vas a revisar al final."
+    },
+    { "id": "repaso", "tipo": "autoevaluacion", "archivo": "repaso.json", "sin_ia": true, "titulo": "Lo que ya traés (5 min)" },
+    { "id": "lectura", "tipo": "lectura", "archivo": "lectura-1.md", "titulo": "Por dónde se ve una clave (9 min)" },
+    { "id": "chequeo-1", "tipo": "autoevaluacion", "archivo": "chequeo-1.json", "sin_ia": true, "titulo": "Quién más la ve (5 min)" },
+    { "id": "lectura-2", "tipo": "lectura", "archivo": "lectura-2.md", "titulo": "Entregarla solo a quien la usa (9 min)" },
+    { "id": "chequeo-2", "tipo": "autoevaluacion", "archivo": "chequeo-2.json", "sin_ia": true, "titulo": "Qué llega y a quién (5 min)" },
+    { "id": "lectura-3", "tipo": "lectura", "archivo": "lectura-3.md", "titulo": "Cambiarla y retirar la anterior (9 min)" },
+    { "id": "chequeo-3", "tipo": "autoevaluacion", "archivo": "chequeo-3.json", "sin_ia": true, "titulo": "¿Ya está? (5 min)" },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/10-el-secreto-de-un-servicio",
+      "verifica": "labs/10-el-secreto-de-un-servicio/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "La clave de turnos, de un lugar a otro (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate dónde está escrita la clave en ese momento, quién la acepta y con qué cuenta lo probarías.",
+      "titulo": "La nota sobre claves (18 min)"
+    },
+    { "id": "final", "tipo": "autoevaluacion", "archivo": "autoevaluacion.json", "sin_ia": true, "titulo": "Casos nuevos (25 min)" },
+    { "id": "entrega", "tipo": "entrega", "plantilla": "entrega.md", "va_a": "progreso", "titulo": "Tu decisión revisada (20 min)" }
+  ]
+}
