@@ -5,12 +5,12 @@
       "enunciado": "Caso ficticio. En `forward`, con política `drop`, la regla 1 acepta todo lo que entra por `trabajo`. La regla 4 descarta lo que viene de `10.81.10.9`, un equipo de `trabajo`. ¿Qué hace la regla 4?",
       "tipo": "opcion",
       "opciones": [
-        "Corta a `10.81.10.9`: nombra un solo equipo, y la más específica tiene prioridad",
         "Nada: los paquetes de `10.81.10.9` que entran por `trabajo` ya coincidieron con la 1",
+        "Corta a `10.81.10.9`: nombra un solo equipo, y la más específica tiene prioridad",
         "Corta las conexiones nuevas de `10.81.10.9` y deja seguir las que ya estaban abiertas"
       ],
-      "correcta": 1,
-      "explicacion": "Nada. Como en la clase 14 de este tramo, en una cadena decide la primera regla que coincide, y la 1 ya aceptó esos paquetes. La primera opción usa el criterio de las rutas, donde gana la más específica. La tercera describe lo que pasaría si la 4 estuviera antes que la 1 y después de una que acepte `established`: ahí el orden sí separaría lo nuevo de lo abierto. Para que la 4 tenga efecto va antes que la 1."
+      "correcta": 0,
+      "explicacion": "Nada. Como en la clase 14 de este tramo, en una cadena decide la primera regla que coincide, y la 1 ya aceptó esos paquetes. La segunda opción usa el criterio de las rutas, donde gana la más específica. La tercera describe lo que pasaría si la 4 estuviera antes que la 1 y después de una que acepte `established`: ahí el orden sí separaría lo nuevo de lo abierto. Para que la 4 tenga efecto va antes que la 1."
     },
     {
       "id": "rep-2",

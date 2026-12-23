@@ -1,5 +1,5 @@
 ---
-original: 1952a5cd2d50
+original: d39b6984da49
 ---
 # The filter’s record
 
@@ -12,7 +12,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > **Record**
 >
 > 1. That a customer can’t open the saw’s panel isn’t decided by a written rule. It’s decided by the `forward` policy, over IPv4 and over IPv6.
-> 2. Row 8 was tested with the panel running. Without rules, the customer opened it; with rules, there was no reply. Over IPv4, the filter stopped it.
+> 2. Row 8 was tested **over IPv4**, with the panel running. Without rules, the customer opened it; with rules, there was no reply. Over that family, the filter stopped it.
 > 3. Row 10 was tested with the rules in place and no SSH running on `banco`. It gave “refused.” That’s a no, so the row is met.
 > 4. The `established,related` rule in `forward` has no section of §4.1 next to it, because §4.1 doesn’t explain how a reply is recognized.
 > 5. The two TCP 53 rules can be removed: DNS uses UDP, and the table is still met.

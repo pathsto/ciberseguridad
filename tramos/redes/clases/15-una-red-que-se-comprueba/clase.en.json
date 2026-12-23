@@ -1,5 +1,5 @@
 {
-  "original": "fb970ecbf5f7",
+  "original": "768395672202",
   "titulo": "A small network that can be checked",
   "objetivos": [
     "Turn a request in words into a permissions table in which every row can be tested.",
@@ -10,7 +10,8 @@
   "saber_antes": [
     "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
     "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
-    "Read an address with its prefix, in IPv4 and in IPv6. What you need about rules, connections and neighbor messages is recalled in the readings."
+    "Read an address with its prefix, in IPv4 and in IPv6. What neighbor messages are is recalled in the first reading.",
+    "Write and read `input` and `forward` rules in nftables, and say why a reply comes back, as in class 14 of this stage."
   ],
   "entender": [
     "Why a rule can’t be taken as right without a table to compare it with.",
@@ -29,6 +30,12 @@
     },
     "icmpv6-filtrado-rfc": {
       "para_que": "In English. §4.4.1: which ICMPv6 messages the router itself has to accept."
+    },
+    "ipv6-vecinos-rfc": {
+      "para_que": "In English. §3: what neighbor messages do and how they resemble ARP. §7.2.2 says which address a machine asks with."
+    },
+    "tcp-rfc": {
+      "para_que": "In English. §3.5.2: why a machine answers with a refusal if nobody listens on the port."
     },
     "man-netns": {
       "para_que": "In English. How a named network namespace is created, used and deleted, for the optional part."
@@ -67,7 +74,7 @@
       "titulo": "Did the rule stop it? (6 min)"
     },
     "practica": {
-      "titulo": "From a meeting to a tested network (170 min)"
+      "titulo": "From a meeting to a tested network (180 min)"
     },
     "error": {
       "titulo": "The filter’s write-up (20 min)",

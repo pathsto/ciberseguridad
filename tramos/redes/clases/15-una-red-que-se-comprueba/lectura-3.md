@@ -41,6 +41,8 @@ Para ver de cuál se trata se mira en las **dos interfaces** del router:
 | el pedido | nada | no cruzó el router |
 | el pedido | el pedido, sin respuesta | cruzó: el filtro no lo frenó |
 | el pedido y un rechazo | el pedido y un rechazo | llegó al servidor, que dijo que no |
+| el pedido y un rechazo | nada | no cruzó, y el router contestó que no |
+| el pedido | el pedido y la respuesta | cruzó, y lo que se frenó fue la vuelta |
 | nada | nada | no llegó al router: el problema está antes |
 
 Cuidado con la primera fila. «No cruzó» no es lo mismo que «lo descartó la regla»: un router que no reenvía IPv6 se ve igual. Las capturas dicen **dónde** se quedó el pedido; la prueba de control, si fue **por el filtro**.
@@ -69,4 +71,4 @@ Antes del chequeo escribí: qué relación puede haber entre los dos renglones, 
 - Antes de creerle a un bloqueo, comprobá que el camino anda sin la regla.
 - Tu proyecto va a tener filas que este ejemplo no tiene. Un router que entrega DHCP y anuncios de IPv6 recibe otros pedidos.
 
-> **Fuente:** que la respuesta predeterminada de `reject` es un aviso de ICMP, y que un `accept` puede no ser definitivo mientras que un `drop` sí, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), que solo se enlaza. Los casos y las tablas son propios; los resultados de la carpintería los calculó `red.py`.
+> **Fuente:** que un equipo contesta con un rechazo si nadie escucha en el puerto, del §3.5.2 de [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), que solo se enlaza; que la respuesta predeterminada de `reject` es un aviso de ICMP, y que un `accept` puede no ser definitivo mientras que un `drop` sí, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), que solo se enlaza. Los casos y las tablas son propios; los resultados de la carpintería los calculó `red.py`.

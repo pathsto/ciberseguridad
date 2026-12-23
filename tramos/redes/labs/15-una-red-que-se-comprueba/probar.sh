@@ -93,7 +93,16 @@ mala '/^9 /d' 'nota 7: hay algo'
 mala '/^6 /s/tesoreria/trabajo/; /^13 /d' 'fila 6: permite algo'
 mala '/^6 /s/tesoreria/trabajo/' 'filas 6 y 13: dicen lo contrario'
 mala '/^3 /s/cartelera/servicios/' 'fila 3: permite algo'
-mala '/^1[1-4] /d' 'van cuatro o más'
+mala '/^1[1-4] /d' 'van cuatro pedidos distintos o más'
+# La nota 8 se niega, y eso también va en la tabla, por las dos familias.
+mala '/^14 /d' 'nota 8: es un pedido que no se concede'
+mala '/^14 /s/ipv4 ipv6/ipv4/' 'nota 8: es un pedido que no se concede'
+mala '/^14 /s/| no |/| sí |/' 'nota 8: es un pedido que no se concede'
+# Repetir un pedido, o elegir puertos donde nadie escucha, no suma filas del «no».
+mala 's/^\(1[1235]\) .*/\1 | invitados | router | udp | 9 | ipv4 ipv6 | no | relleno/' 'a un puerto donde algo escucha'
+mala 's/^\(1[1235]\) .*/\1 | invitados | router | tcp | 22 | ipv4 ipv6 | no | repetida/' 'van cuatro pedidos distintos o más'
+sed '/^14 /s/cartelera | secretaria/servicios | trabajo/' tabla-1 > tabla-3
+tabla tabla-3
 mala '/^14 /s/secretaria/copias/' 'no cruza el router'
 mala '/^1 /s/| las fichas.*/|/' 'fila 1: falta el porqué'
 mala '/^1 /s/8443/todos/' 'línea 1'
@@ -181,6 +190,30 @@ cambio 's/iifname "trabajo" ip daddr 10.62.20.10 tcp dport 8443/iifname "trabajo
 cambio 's/tcp dport 9000/tcp dport 9000-9001/' 'a copias, tcp'
 cambio 's/tcp dport 22 accept/tcp dport 22 accept; tcp sport 443 accept/' 'a router, tcp'
 cambio '/hook forward/s/policy drop/policy accept/' 'fila 11, IPv4: no tiene que pasar y pasa'
+# Una link-local también llega al router: ni abre el SSH ni reemplaza a la regla de vecinos.
+cambio 's/^\( *\)iifname "trabajo" tcp dport 22 accept/&\n\1ip6 saddr fe80::\/10 accept/' 'fila 15, IPv6: no tiene que pasar y pasa'
+cambio 's/^\( *\)iifname "trabajo" tcp dport 22 accept/&\n\1ip6 daddr fe80::\/10 accept/' 'fila 15, IPv6: no tiene que pasar y pasa'
+cambio 's/^\( *\)iifname "trabajo" tcp dport 22 accept/&\n\1ip6 saddr fe80::\/10 tcp dport 8080 accept/' 'con una dirección link-local, a router, tcp 8080'
+cambio 's/^\( *\)iifname "trabajo" tcp dport 22 accept/&\n\1ip6 daddr fe80::\/10 tcp dport 8080 accept/' 'a router, por su dirección link-local, tcp 8080'
+cambio 's/icmpv6 type {[^}]*} accept/ip6 saddr fe80::\/10 accept/' 'fila 15, IPv6: no tiene que pasar y pasa'
+cambio 's/icmpv6 type {[^}]*} accept/ip6 saddr fe80::\/10 accept/' 'fila 8, IPv6: tiene que pasar y no pasa'
+cambio 's/icmpv6 type {/ip6 saddr fe80::\/10 &/' 'fila 8, IPv6: tiene que pasar y no pasa'
+cambio 's/icmpv6 type {/ip6 daddr fe80::\/10 &/' 'fila 8, IPv6: tiene que pasar y no pasa'
+cambio 's/icmpv6 type {/ip6 saddr 2001:db8:62::\/48 &/' 'fila 8, IPv6: tiene que pasar y no pasa'
+cambio 's/icmpv6 type { nd-neighbor-solicit, /icmpv6 type { /' 'fila 8, IPv6: tiene que pasar y no pasa'
+sed 's/icmpv6 type {/ip6 saddr { fe80::\/10, 2001:db8:62::\/48 } &/' base.nft > trabajo/reglas.nft
+buenas 'vecinos limitados a las direcciones que usan'
+# Las dos copias del punto 5 de la parte 3: qué filas fallan y qué aparece de más.
+sed '/hook forward/,$s/established,related/established/' base.nft > trabajo/reglas.nft
+if bash check.sh reglas > salida; then falla 'aceptó reglas sin related'; fi
+{ for n in 1 2 3 4 5 6; do for v in 4 6; do echo "fila $n, IPv$v: tiene que pasar y no pasa"; done; done; echo 'Las reglas no cumplen la tabla.'; } | cmp - salida || falla "sin related: $(cat salida)"
+sed 's/ip daddr 10.62.20.10 tcp dport 8443/tcp dport 8443/' base.nft > trabajo/reglas.nft
+if bash check.sh reglas > salida; then falla 'aceptó una regla sin destino'; fi
+if grep -q '^fila' salida; then falla "sin destino no tenía que fallar ninguna fila: $(cat salida)"; fi
+if grep '^de más' salida | grep -v 'tcp 8443$'; then falla "sin destino: $(cat salida)"; fi
+for a in cartelera copias nombres visita; do grep -q "IPv4: de trabajo a $a, tcp 8443" salida || falla "sin destino, falta $a: $(cat salida)"; done
+grep -q 'IPv6: de trabajo a' salida || falla "sin destino, falta IPv6: $(cat salida)"
+grep -q 'una fila lo permita: 4$' salida || falla "sin destino no son doce renglones: $(cat salida)"
 # Con ping permitido en la tabla para una red, aceptar todo ICMPv6 sigue siendo de más.
 { cat tabla-1; for r in trabajo servicios invitados; do echo "4${#r} | $r | router | ping | - | ipv6 | sí | diagnóstico"; done; } | sed 's/^49 | invitados/50 | invitados/' > trabajo/tabla.txt
 sed 's/icmpv6 type {[^}]*}/meta l4proto icmpv6/' base.nft > trabajo/reglas.nft

@@ -1,5 +1,5 @@
 {
-  "original": "4bf6a2d36051",
+  "original": "e6db28856183",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. In a museum, `puerta` (door) is on the `invitados` network and counts visitors. Every minute it opens a connection to `conteo` (count), on `servicios`, TCP 6000, and sends it the number. At night, `conteo` opens a connection to `direccion` (management), on `trabajo`, TCP 25, and sends it a summary. Which “yes” rows does the table need?",
@@ -35,7 +35,7 @@
         "That the router isn’t forwarding IPv6",
         "That the router is missing the route to `servicios`"
       ],
-      "explicacion": "The rule. If it were the only cause, it would work without rules. Since it still doesn’t go out, there is something earlier: forwarding turned off or a missing route give exactly that. It may be that the rule is **also** wrong, and that won’t be known until the first thing is repaired. The most likely mistake is to look only at the captures: “comes in and doesn’t go out” is also what you see with a `drop`. The one that separates them is the test without rules."
+      "explicacion": "The rule. If it were the only cause, it would work without rules. Since it still doesn’t go out, there is something earlier. Forwarding turned off gives that, and so does a route missing on the router; in that case you would also see, on the incoming side, the notice that there is no route, as in class 5 of this stage. It may be that the rule is **also** wrong, and that won’t be known until the first thing is repaired. The most likely mistake is to look only at the captures: “comes in and doesn’t go out” is also what you see with a `drop`. The one that separates them is the test without rules."
     },
     "final-5": {
       "enunciado": "Fictional case. A sports center’s table says, over IPv4 and over IPv6: `invitados` → `turnos` (bookings), TCP 8443, yes; `trabajo` → `camaras` (cameras), TCP 5540, yes; `invitados` → `camaras`, TCP 5540, no; `camaras` → `trabajo`, TCP 22, no; everything else, no. `turnos` and `camaras` are on `servicios`. The `forward` rules, in a `table inet` with an **`accept`** policy, are: 1, accept `established,related`; 2, `iifname \"invitados\"` with the `ip daddr` of `camaras`, drop; 3, `iifname \"invitados\" tcp dport 8443`, accept; 4, `iifname \"invitados\"`, drop; 5, `iifname \"trabajo\"`, accept. Say what decides each of these new requests and whether it gets through: **a)** from `invitados` to `camaras`, TCP 5540, over IPv4; **b)** the same, over IPv6; **c)** from `camaras` to a machine on `trabajo`, TCP 22, over IPv4. Then: which row isn’t met, what is allowed beyond the table, what you would change and how you would check the row that wasn’t met, with its control.",

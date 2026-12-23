@@ -46,7 +46,7 @@
         "Que al router le falte la ruta hacia `servicios`"
       ],
       "correcta": 0,
-      "explicacion": "La regla. Si fuera la única causa, sin reglas andaría. Como sigue sin salir, hay algo antes: el reenvío apagado o una ruta que falta dan exactamente eso. Puede ser que **además** la regla esté mal, y no se va a saber hasta reparar lo primero. El error más probable es mirar solo las capturas: «entra y no sale» es también lo que se ve con un `drop`. La que separa es la prueba sin reglas."
+      "explicacion": "La regla. Si fuera la única causa, sin reglas andaría. Como sigue sin salir, hay algo antes. El reenvío apagado da eso, y una ruta que falta en el router también; en ese caso, en la entrada se vería además el aviso de que no hay ruta, como en la clase 5 de este tramo. Puede ser que **además** la regla esté mal, y no se va a saber hasta reparar lo primero. El error más probable es mirar solo las capturas: «entra y no sale» es también lo que se ve con un `drop`. La que separa es la prueba sin reglas."
     },
     {
       "id": "final-5",

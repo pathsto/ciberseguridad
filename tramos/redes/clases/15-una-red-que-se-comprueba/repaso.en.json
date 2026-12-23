@@ -1,14 +1,14 @@
 {
-  "original": "355272a1f285",
+  "original": "a3c717abe59c",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. In `forward`, with a `drop` policy, rule 1 accepts everything that comes in on `trabajo` (work). Rule 4 drops what comes from `10.81.10.9`, a machine on `trabajo`. What does rule 4 do?",
       "opciones": [
-        "It cuts off `10.81.10.9`: it names a single machine, and the most specific one has priority",
         "Nothing: the packets from `10.81.10.9` that come in on `trabajo` already matched rule 1",
+        "It cuts off `10.81.10.9`: it names a single machine, and the most specific one has priority",
         "It cuts off new connections from `10.81.10.9` and lets the ones already open continue"
       ],
-      "explicacion": "Nothing. As in class 14 of this stage, in a chain the first rule that matches decides, and rule 1 already accepted those packets. The first option uses the criterion for routes, where the most specific one wins. The third describes what would happen if rule 4 came before rule 1 and after one that accepts `established`: there the order would separate what is new from what is open. For rule 4 to have an effect, it goes before rule 1."
+      "explicacion": "Nothing. As in class 14 of this stage, in a chain the first rule that matches decides, and rule 1 already accepted those packets. The second option uses the criterion for routes, where the most specific one wins. The third describes what would happen if rule 4 came before rule 1 and after one that accepts `established`: there the order would separate what is new from what is open. For rule 4 to have an effect, it goes before rule 1."
     },
     "rep-2": {
       "enunciado": "Fictional case. From your computer you test three TCP ports on a server of yours that is on another network. 8080 opens. 8081 gives “connection refused” instantly. 8082 waits until the timeout. You don’t know which rules the router has. Of the two that fail, for which one can you say that someone received the request and answered?",

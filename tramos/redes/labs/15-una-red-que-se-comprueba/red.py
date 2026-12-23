@@ -403,6 +403,7 @@ class Reglas(list):
     def __init__(self, cadenas=()):
         super().__init__(cadenas)
         self.memoria = {}
+        self.vecinos = {}
 
     def candidatas(self, p):
         clave = (p.entra, p.sale, p.proto, p.origen.version, p.tipo, p.estado)
@@ -453,12 +454,29 @@ def leer_reglas(ruta):
     return Reglas() if ruta == "-" else Reglas(Lector(ruta).leer())
 
 
+GRUPO_VECINOS = ipaddress.ip_network("ff02::1:ff00:0/104")      # solicited-node multicast
+LINK_LOCAL = ipaddress.ip_network("fe80::/64")
+
+
 def hay_vecinos(red, cadenas, interfaz):
-    """Si el router acepta por esa interfaz las preguntas y las respuestas de los vecinos."""
-    router = ipaddress.ip_address("fe80::1")
-    otro = ipaddress.ip_address("fe80::20")
-    return all(pasa(cadenas, Paquete(interfaz, None, "icmpv6", otro, router, 0, 0, tipo, "untracked"))
-               for tipo in ("nd-neighbor-solicit", "nd-neighbor-advert"))
+    """Si el router acepta por esa interfaz las preguntas y las respuestas de los vecinos.
+
+    Un equipo pregunta y contesta con su dirección link-local o con una global, y la pregunta
+    va a un grupo multicast o directo al router. Si se corta una de esas formas, no alcanza.
+    """
+    clave = (id(red), interfaz)
+    if clave not in cadenas.vecinos:
+        otros, router = [ipaddress.ip_address("fe80::20")], [ipaddress.ip_address("fe80::1")]
+        if 6 in red.interfaces[interfaz]:
+            router.append(red.interfaces[interfaz][6].ip)
+            otros += [e.ip[6] for e in red.equipos.values() if e.red == interfaz and 6 in e.ip]
+            otros.append(red.interfaces[interfaz][6].network[0xfffe])     # un equipo que no está en el plano
+        grupos = [ipaddress.IPv6Address(int(GRUPO_VECINOS[0]) + (int(ip) & 0xffffff)) for ip in router]
+        cadenas.vecinos[clave] = all(
+            pasa(cadenas, Paquete(interfaz, None, "icmpv6", o, d, 0, 0, tipo, "untracked"))
+            for tipo, destinos in (("nd-neighbor-solicit", router + grupos), ("nd-neighbor-advert", router))
+            for o in otros for d in destinos)
+    return cadenas.vecinos[clave]
 
 
 # ---------------------------------------------------------------- un pedido
@@ -586,6 +604,9 @@ class Universo:
             self.direcciones[v] = {
                 nombre: [fabricar(x) for x in representantes(int(i[v].network[0]), int(i[v].network[-1]), cortes)]
                 for nombre, i in red.interfaces.items() if v in i}
+            if v == 6:
+                # Todas las interfaces tienen una link-local, también las del router, y el plano no las nombra.
+                self.locales = [fabricar(x) for x in representantes(int(LINK_LOCAL[0]) + 1, int(LINK_LOCAL[-1]), cortes)]
         self.puertos = {}
         for campo in ("sport", "dport"):
             cortes = {x for c, _, valores in condiciones if c.endswith(campo) for a, b in valores for x in (a, b + 1)}
@@ -649,9 +670,14 @@ def revisar(red, filas, cadenas):
                 bien = hay_vecinos(red, cadenas, f.origen)
             else:
                 entra = lado(red, f.origen)
+                origenes, destinos = u.origenes(f.origen, v), u.destinos(f.destino, v, entra)
+                if v == 6 and not f.pasa and f.destino == "router":
+                    # Al router también se llega con una link-local, de los dos lados.
+                    origenes = origenes + u.locales
+                    destinos = destinos + [(ip, None) for ip in u.locales]
                 pruebas = [Paquete(entra, sale, pr, o, d, s, dp, tipo, "new")
-                           for proto in f.protos for o in u.origenes(f.origen, v)
-                           for d, sale in u.destinos(f.destino, v, entra)
+                           for proto in f.protos for o in origenes
+                           for d, sale in destinos
                            for pr, s, dp, tipo in u.pedidos(proto, v, f.puerto, f.pasa)]
                 if not pruebas:
                     mal.append(f"fila {f.n}, IPv{v}: no se puede probar: falta una dirección en la red")
@@ -679,17 +705,24 @@ def cubre(red, f, entra, origen, destino, sale, proto, puerto, v):
     return f.destino == sale or (f.destino in red.equipos and red.equipos[f.destino].ip.get(v) == destino)
 
 
+LOCAL = "link-local"
+ROUTER_LOCAL = "router, por su dirección link-local"
+
+
 def de_mas(red, filas, cadenas, u, avisadas):
     grupos = {}
     for v in (4, 6):
+        # Una link-local llega hasta el router y no se reenvía. Vale como origen y como destino.
+        locales = u.locales if v == 6 else []
         for entra in u.direcciones[v]:
-            for red_origen in u.direcciones[v]:
-                for origen in u.origenes(red_origen, v):
-                    for hacia in u.direcciones[v]:
-                        for destino in u.direcciones[v][hacia]:
-                            sale = None if red.es_router(destino) else hacia
-                            if sale == entra:
+            for red_origen in [*u.direcciones[v], *([LOCAL] if locales else [])]:
+                for origen in locales if red_origen == LOCAL else u.origenes(red_origen, v):
+                    for hacia in [*u.direcciones[v], *([LOCAL] if locales else [])]:
+                        for destino in locales if hacia == LOCAL else u.direcciones[v][hacia]:
+                            sale = None if hacia == LOCAL or red.es_router(destino) else hacia
+                            if sale == entra or (sale and red_origen == LOCAL):
                                 continue
+                            a = ROUTER_LOCAL if hacia == LOCAL else red.nombre_de(destino)
                             for proto in ("tcp", "udp", "ping", OTRO_ICMP, "gre"):
                                 for pr, s, dp, tipo in u.pedidos(proto, v, 0, False):
                                     p = Paquete(entra, sale, pr, origen, destino, s, dp, tipo, "new")
@@ -702,7 +735,7 @@ def de_mas(red, filas, cadenas, u, avisadas):
                                         continue
                                     if any(w == v and cubre(red, f, entra, origen, destino, sale, proto, dp, v) for f, w in avisadas):
                                         continue
-                                    clave = (v, entra, red_origen, red.nombre_de(destino), proto, "" if nuevo else ", una respuesta que nadie pidió")
+                                    clave = (v, entra, red_origen, a, proto, "" if nuevo else ", una respuesta que nadie pidió")
                                     grupos.setdefault(clave, set()).add(dp)
     sal = []
     escritos = {f.puerto for f in filas} | {p for _, _, p, _ in red.escucha}
@@ -711,7 +744,9 @@ def de_mas(red, filas, cadenas, u, avisadas):
         if red_origen != entra:
             if (v, entra, entra, a, proto, nota) in grupos:
                 continue        # ya pasa con cualquier dirección: basta decirlo una vez
-            de = f"{entra}, con una dirección de {red_origen},"
+            de = f"{entra}, con una dirección {LOCAL if red_origen == LOCAL else 'de ' + red_origen},"
+        if a == ROUTER_LOCAL and any((v, entra, o, "router", proto, nota) in grupos for o in (entra, red_origen)):
+            continue
         ejemplo = min(ps & escritos or ps)
         sal.append(f"de más, IPv{v}: de {de} a {a}, " + (proto if proto not in ("tcp", "udp") else f"{proto} {ejemplo}")
                    + (" y otros puertos" if len(ps) > 1 else "") + nota)
@@ -725,7 +760,7 @@ def mostrar(mal, demas, tope=8):
         print(renglon)
     if len(demas) > tope:
         print(f"y más cosas que pasan sin que una fila lo permita: {len(demas) - tope}")
-    print("La tabla se cumple y no pasa nada más." if not mal + demas else "Las reglas no cumplen la tabla.")
+    print("La tabla se cumple, y no pasa nada más de lo que este programa prueba." if not mal + demas else "Las reglas no cumplen la tabla.")
     return not mal + demas
 
 
@@ -760,6 +795,14 @@ PEDIDOS = {
 }
 
 
+def negados(red, f):
+    """Los pedidos distintos que pone a prueba una fila del «no»: solo los que alguien contestaría."""
+    if f.protos == ("ping",):
+        return {(lado(red, f.origen), f.destino, "ping", 0)}
+    return {(lado(red, f.origen), quien, p, f.puerto) for quien in miembros(red, f.destino)
+            for p in f.protos for v in f.versiones if (quien, p, f.puerto, v) in red.escucha}
+
+
 def comprobar_tabla(callar=False):
     red = leer_red(AQUI / "red.txt")
     filas, problemas = leer_tabla(TRABAJO / "tabla.txt", red)
@@ -777,8 +820,12 @@ def comprobar_tabla(callar=False):
         if f.pasa and f.protos not in (("vecinos",), ("ping",)) and not expandir(red, f) <= previsto:
             problemas.append(f"fila {f.n}: permite algo que ninguna nota necesita")
     niegan = [f for f in filas if not f.pasa]
-    if len(niegan) < 4 or len({lado(red, f.origen) for f in niegan}) < 2:
-        problemas.append("faltan filas que tengan que fallar: van cuatro o más, y no todas desde la misma red")
+    dicho_no = set().union(*(expandir(red, f) for f in niegan), set())
+    if not all(any(("cartelera", d, "tcp", 22, v) in dicho_no for d in miembros(red, "trabajo")) for v in (4, 6)):
+        problemas.append("nota 8: es un pedido que no se concede, y falta la fila que lo prueba")
+    distintos = set().union(*(negados(red, f) for f in niegan), set())
+    if len(distintos) < 4 or len({p[0] for p in distintos}) < 2:
+        problemas.append("faltan filas que tengan que fallar: van cuatro pedidos distintos o más, a un puerto donde algo escucha, y no todos desde la misma red")
     if callar:
         return not problemas
     for p in problemas:
@@ -786,7 +833,7 @@ def comprobar_tabla(callar=False):
     for f in niegan:
         for v in f.versiones:
             if f.protos != ("ping",) and f.destino in [*red.equipos, "router"] and not any((f.destino, p, f.puerto, v) in red.escucha for p in f.protos):
-                print(f"ojo, fila {f.n}, IPv{v}: en esa red nadie escucha ahí. No es un error de la tabla")
+                print(f"ojo, fila {f.n}, IPv{v}: en esa red nadie escucha ahí. La fila vale, pero no cuenta entre las cuatro")
     print("La tabla dice lo que piden las notas." if not problemas else "La tabla todavía no dice lo que piden las notas.")
     return not problemas
 

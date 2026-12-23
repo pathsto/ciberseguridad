@@ -15,7 +15,7 @@ Comparala con lo tuyo después de escribirlo. Lo que dice «calculado» salió d
 
 La **d** tiene su matiz: el texto habla de los firewalls que no están en el perímetro y agrega «unless security needs outweigh network operational needs». La **f** es razonable y es tuya: es una necesidad, y va en la columna del porqué.
 
-**Punto 2.** Hablan del perímetro las recomendaciones sobre direcciones externas inválidas y sobre direcciones privadas, y la lista que empieza «Organizations should also block the following types of traffic at the perimeter». La que se lee mal es la de las direcciones privadas: aplicada a `10.62.x.x`, cortaría todo el tráfico entre las tres redes. El texto habla de que no crucen el borde con internet.
+**Punto 2.** Hablan del perímetro las recomendaciones sobre direcciones externas inválidas y sobre direcciones privadas, y la lista que empieza «Organizations should also block the following types of traffic at the perimeter». También el último párrafo, que empieza «Firewalls at the network perimeter». La que se lee mal es la de las direcciones privadas: aplicada a `10.62.x.x`, cortaría todo el tráfico entre las tres redes. El texto habla de que no crucen el borde con internet.
 
 **Punto 3.** Aparece antes, en la introducción del capítulo 4. Dentro del §4.1 está la idea, y la expresión vuelve en el §4.1.3, para el TCP y el UDP que entra.
 
@@ -41,6 +41,7 @@ Una que pasa el comprobador:
 
 - **La nota 4 no produce ninguna fila.** `socios` y `copias` están en la misma red: ese pedido no cruza el router. No hay que permitirlo ni se lo puede frenar ahí.
 - **La nota 8 produce la fila 14.** «Por las dudas» no es una necesidad. Si mañana alguien explica para qué, la fila cambia con su porqué.
+- **Las filas del «no» no tienen que ser estas.** El comprobador pide la de la nota 8 y cuatro pedidos distintos en total, a puertos donde algo escucha. Que sean los que más daño harían lo decidís vos: ¿están `copias`, `socios` y el SSH del router?
 - **El `ping`.** Las dos decisiones sirven si están escritas. Permitirlo desde `trabajo` hacia `servicios` ayuda a diagnosticar, y el §4.1.4 va en esa dirección. No permitirlo desde `invitados` también se defiende: es gente de paso, y ahí la seguridad puede pesar más.
 - **Los errores más comunes:** olvidar TCP en el 53, poner `servicios` entero donde iba un equipo, y dar las copias a todo `trabajo`.
 
@@ -79,9 +80,10 @@ Hay otras que también valen: una `table ip` y una `table ip6`, política `accep
 
 - **Las filas del «no» no tienen regla.** Las cumple la política. Una regla que descarta algo que la política ya descarta no agrega nada.
 - **La fila 6 depende de una dirección.** `tesoreria` tiene que conservar la suya. Por IPv6, un equipo puede armar otras para salir, y con una de esas la regla no la reconoce. El §4.1.1 avisa algo parecido de las direcciones que se quieren bloquear: cambian con el tiempo. La regla tampoco prueba quién está sentado ahí: eso lo decide `copias`, pidiendo usuario.
+- **La regla de vecinos no lleva direcciones.** Un equipo pregunta con su link-local o con una global, según el caso. Limitarla a `fe80::/10` corta una parte. Y aceptar **todo** lo que venga de `fe80::/10` es peor: cualquier equipo de `invitados` tiene una dirección así, y con ella llegaría al SSH del router.
 - **La interfaz va igual en la fila 6.** Sin ella, un paquete que entre por `invitados` con la dirección de `tesoreria` escrita como origen también coincide. El programa lo muestra como «de invitados, con una dirección de trabajo».
 
-**Punto 5, calculado.** Sin el destino en la regla de IPv4 de `socios`, ninguna fila deja de cumplirse, y aparece de más el 8443 de todos los otros equipos, también por IPv6 y también en `invitados`. Una regla que perdía una condición pasó a valer para las dos familias. Sin la regla de vecinos fallan, por IPv6, **las diez filas del «sí»**: cuando todo IPv6 cae junto, no son diez causas.
+**Punto 5, calculado.** Sin el destino en la regla de IPv4 de `socios`, ninguna fila deja de cumplirse, y aparece de más el 8443 de todos los otros equipos, también por IPv6 y también en `invitados`. Una regla que perdía una condición pasó a valer para las dos familias. Sin `related` fallan las filas 1 a 6, por las dos familias, y no aparece nada de más. El pedido y su respuesta siguen pasando: lo que se corta son los avisos de ICMP que hablan de ellos, como el de que un paquete es demasiado grande. En una red de verdad casi todo parecería andar.
 
 ## 4. ¿Lo frenó la regla?
 
@@ -93,9 +95,11 @@ Hay otras que también valen: una `table ip` y una `table ip6`, política `accep
 | d | **rechazada** | rechazada | el pedido y un rechazo | el pedido y un rechazo | contesta |
 
 - **a: lo frenó el filtro.** Sin reglas anda y con reglas no, y no cambió nada más.
-- **b: no lo frenó.** El pedido salió hacia `servicios`. Lo que no vuelve es la respuesta: a `copias` le falta la ruta por defecto de IPv4. Es el caso donde `cartelera` anda y no alcanza: prueba el camino de **otro** equipo.
+- **b: no lo frenó.** El pedido salió hacia `servicios`. Lo que no vuelve es la respuesta: a `copias` le falta la ruta por defecto de IPv4. `cartelera` anda, y no alcanza: prueba el camino de **otro** equipo.
 - **c: no se puede saber.** Sin reglas tampoco anda, y en la salida no aparece nada, igual que en `a`. El router no reenvía IPv6. `cartelera` da la pista: tampoco anda, y tendría que andar.
 - **d: no lo frenó.** El rechazo vino del servidor, porque nadie escucha en el 9000. Estas reglas no usan `reject`.
+
+Los casos donde `cartelera` anda y que `copias` falle no prueba nada de la regla son `b` y `d`. En `b` falta la vuelta; en `d` nadie escucha.
 
 **Con la red reparada,** calculado: `b` y `d` quedan **abiertos**; `c` sigue sin respuesta, y ahora sin reglas contesta: recién ahí se puede decir que lo frena el filtro. En `b`, la regla 3 de `forward` incluye a `copias`. En `d`, la regla 2 incluye a `invitados`.
 
@@ -107,7 +111,7 @@ Hay otras que también valen: una `table ip` y una `table ip6`, política `accep
 
 1. **Se sostiene, para ese puerto.** `cupula` contesta a `oficina`, así que está prendida y escuchando. `tablet` llega a `entradas`, así que tiene camino hasta `servicios`. Es buena evidencia y no la completa: falta el mismo pedido sin reglas, en una red de prueba. No dice nada de otros puertos de `cupula`.
 2. **No se sostiene.** El punto 3 da la razón: desde `oficina`, `cupula` tampoco contesta por IPv6. Lo que falla es la vuelta, y le falla a todos. El bloqueo no está probado.
-3. **El diagnóstico es bueno y el plan abre la cúpula.** Que el pedido salga hacia `servicios` y no vuelva nada cuadra con una ruta que falta. Pero la regla 6 no dice por dónde entra: acepta también a `tablet`. Hoy lo tapa la ruta. **El lunes, el público va a poder manejar el proyector por IPv6.**
+3. **El diagnóstico es bueno y el plan abre la cúpula.** Que el pedido salga hacia `servicios` y no vuelva nada cuadra con una ruta que falta. Pero la regla 6 no dice por dónde entra: acepta también a `tablet`. Hoy lo tapa la ruta. **El lunes, desde la red del público se va a llegar por IPv6 al puerto que maneja el proyector.**
 4. **No se sostiene.** Que ande desde `oficina` prueba la fila del «sí». La regla 3 de `input` no nombra una interfaz: el SSH del router está abierto también para `invitados` y para `servicios`.
 5. **Las dos partes están mal.** El §4.1.1 habla de direcciones privadas en el **perímetro**. Acá las dos redes son internas; si valiera, tampoco podría pasar `oficina`. Y la regla 2 no protege nada que la política no proteja: sin ella, ese pedido no coincide con ninguna otra y lo descarta la política.
 
@@ -117,11 +121,11 @@ Hay otras que también valen: una `table ip` y una `table ip6`, política `accep
 
 | Cambio | Prueba | Qué espero |
 | --- | --- | --- |
-| 1. En `input`, `iifname "trabajo"` en la regla del SSH | SSH al router desde `tablet` y desde `oficina`, por las dos familias | Desde `oficina` anda, y desde `tablet` ya no. Antes del cambio andaba desde los dos: ese es el control |
-| 2. En `forward`, `iifname "trabajo"` en la regla 6 | Con lo que hay hoy, por IPv6: mirar la interfaz `servicios` mientras `tablet` lo intenta | El pedido deja de salir. Antes salía |
+| 1. En `input`, `iifname "trabajo"` en la regla del SSH | SSH al router desde `tablet` y desde `oficina`, por las dos familias | Desde `oficina` anda, y desde `tablet` ya no. Probalo también **antes** del cambio: según las reglas, anda desde los dos. Ese es el control |
+| 2. En `forward`, `iifname "trabajo"` en la regla 6 | Con lo que hay hoy, por IPv6: mirar la interfaz `servicios` mientras `tablet` lo intenta | El pedido no sale. Probalo también **antes** del cambio: según las reglas, sale. Ese es el control |
 | 3. Recién entonces, la ruta de `cupula` | `cupula` por IPv6, desde `oficina` y desde `tablet` | Desde `oficina` contesta. Desde `tablet`, no |
 
-El 1 y el 2 pueden ir en cualquier orden: el SSH está abierto ahora mismo y conviene empezar por ahí. Lo que no se puede cambiar es que el 2 va **antes** que el 3. La regla 2 se puede sacar o dejar, pero no como la que protege.
+El 1 y el 2 pueden ir en cualquier orden: según las reglas, el SSH está abierto ahora mismo, y conviene empezar por ahí. Lo que no se puede cambiar es que el 2 va **antes** que el 3. La regla 2 se puede sacar o dejar, pero no como la que protege.
 
 **La fila que falta en el informe** es la de `invitados` al SSH del router. Tampoco hay ninguna prueba que empiece en `servicios`.
 

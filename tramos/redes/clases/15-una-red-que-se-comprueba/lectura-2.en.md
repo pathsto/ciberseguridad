@@ -1,5 +1,5 @@
 ---
-original: ad134ff0a8db
+original: 07afcaa34db5
 ---
 # From each row, a rule
 
@@ -61,7 +61,9 @@ All three let what has to work, work. Whoever tests only the “yes” rows noti
 | --- | --- |
 | `iifname "trabajo" tcp dport 8080 accept` | port 8080 on **every** machine in `servicios` and `invitados`, over IPv4 and over IPv6 |
 | `iifname "trabajo" ip daddr 10.51.20.30 accept` | **every** port on `sierra`, its SSH too |
-| `ip saddr 10.51.10.0/24 ip daddr 10.51.20.30 tcp dport 8080 accept` | the panel, to whoever comes in on **another** interface with a `trabajo` address written as the source |
+| `ip saddr 10.51.10.0/24 ip daddr 10.51.20.30 tcp dport 8080 accept` | the way to the panel, for requests that come in on **another** interface with a `trabajo` address written as the source |
+
+In the third, the reply goes to `trabajo` and not to whoever sent the request: that isn’t enough to open the panel. But the filter let something cross that the row doesn’t allow.
 
 That’s why the “yes” row isn’t enough: you also have to review what nobody allowed.
 

@@ -2,7 +2,7 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, el `README.md` del laboratorio, el manual `nft(8)` y la guía de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la tabla hecha. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
-Son 170 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Son 180 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar». El mejor corte es después de la parte 2, y la 5, que va sin ayuda, conviene hacerla otro día.
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
@@ -20,7 +20,7 @@ La última orden muestra las que vas a usar. `red.py` lee una red, una tabla y u
 **Si algo falla, no sigas con el paso siguiente.** Anotá la orden y el mensaje.
 
 - Si `python3` no aparece, instalá Python desde los paquetes de tu sistema o desde python.org.
-- Si `red.py` nombra una línea de un archivo, esa línea está mal escrita o usa algo que el programa no conoce. El `README.md` dice qué entiende.
+- Si `red.py` nombra una línea de un archivo, esa línea está mal escrita o usa algo que el programa no conoce. El `README.md` dice qué entiende. No entiende `flush ruleset`, y los puertos van con su número: `22`, no `ssh`.
 - Si `preparar.sh` dice que ya hay una carpeta `trabajo/`, cambiale el nombre: ahí están tus respuestas.
 - Si no tenés Bash, usá `python3 red.py preparar`, `python3 red.py comprobar tabla` y `python3 red.py comprobar reglas`.
 
@@ -38,7 +38,7 @@ Abrí la [SP 800-41 Rev. 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspec
 2. En el §4.1.1, marcá qué recomendaciones hablan del **perímetro**, el borde con internet. ¿Cuál leería mal alguien que tiene tres redes `10.62.x.x` unidas por un router?
 3. ¿Dónde aparece la expresión *deny by default* por primera vez en el capítulo 4? ¿Está dentro del §4.1?
 
-Si la página no abre, hacé el punto 1 con la tabla de la lectura 2 y anotá que quedó sin cotejar.
+Si la página no abre, o si se terminan los 25 minutos y te falta leer, hacé lo que quede del punto 1 con la tabla de la lectura 2 y anotá qué quedó sin cotejar.
 
 **Para retomar:** guardá las seis ideas con su apartado. Las vas a citar en la parte 3.
 
@@ -58,27 +58,29 @@ Caso ficticio. Una sociedad de fomento de barrio va a separar su red en tres. `r
 
 1. `bash preparar.sh` deja en `trabajo/` la plantilla de la tabla y la de las reglas.
 2. **En papel**, pasá las notas a filas: desde, hacia, protocolo, puerto, familias, si pasa y por qué. Una de las notas no produce ninguna fila. ¿Cuál, y por qué? Otra es un pedido que no se concede: también merece una fila.
-3. Agregá las filas que tienen que **fallar**: cuatro como mínimo, y no todas desde la misma red. Elegilas por el daño que harían o porque están al lado de algo permitido.
-4. Las notas no dicen nada del `ping`. El §4.1.4 sí. Decidí si lo permitís, desde dónde y hacia dónde, y escribí la fila o la razón para no ponerla. El comprobador acepta las dos cosas.
+3. Agregá las filas que tienen que **fallar**: cuatro como mínimo, y no todas desde la misma red. Elegilas por el daño que harían o porque están al lado de algo permitido. Para que la prueba diga algo, tienen que ir a un puerto donde algo escucha.
+4. Las notas no dicen nada del `ping`. El §4.1.4 sí. Decidí si lo permitís, desde dónde y hacia dónde, y escribí la fila, o la razón para no ponerla en un comentario con `#`. El comprobador acepta las dos cosas.
 5. Pasá la tabla a `trabajo/tabla.txt`. La plantilla dice cómo se escribe cada columna.
-6. Escribí cuántas filas esperás tener mal y corré `bash check.sh tabla`. Dice qué nota no está cubierta o qué fila permite algo que nadie pidió. No dice cómo se arregla.
+6. Escribí cuántas filas esperás tener mal y corré `bash check.sh tabla`. Dice qué nota no está cubierta, qué fila permite algo que nadie pidió o si faltan filas del «no». No dice cómo se arregla, ni si elegiste las del «no» que más importan: eso lo comparás con la solución.
 
 **Todavía no abras** `trabajo/reglas.nft`.
 
 **Para retomar:** guardá `trabajo/tabla.txt` y la lista de lo que corregiste.
 
-## 3. De la tabla a las reglas (45 min)
+## 3. De la tabla a las reglas (55 min)
 
 1. Completá `trabajo/reglas.nft`. Las cadenas vienen con política `accept`: eso también lo decidís vos. Al lado de cada regla, en un comentario con `#`, poné **qué fila cumple** y **qué apartado del §4.1 la sostiene**. Si un apartado no la sostiene, decilo: no inventes uno.
 2. **Antes de comprobar**, elegí una fila del «sí» y una del «no» y escribí qué regla decide cada una, por IPv4 y por IPv6.
-3. Corré `bash check.sh reglas`. Compara tus reglas con **tu** tabla y dice dos clases de cosas: las filas que no se cumplen y lo que pasa **de más**, sin que ninguna fila lo permita. No dice cómo arreglarlo.
+3. Corré `bash check.sh reglas`. Compara tus reglas con **tu** tabla y dice dos clases de cosas: las filas que no se cumplen y lo que pasa **de más**, sin que ninguna fila lo permita. No dice cómo arreglarlo. Una fila del «sí» pasa si pasan el pedido, su respuesta y los avisos de ICMP que hablan de él. Si la lista es larga, empezá por las políticas. Si dice «de invitados, con una dirección de trabajo», tu regla mira la dirección de origen y no la interfaz por la que entra el pedido.
 4. Corregí **una cosa por vez** y volvé a correrlo. Si no entendés quién decidió un pedido, preguntalo:
 
    ```sh
    python3 red.py decide red.txt trabajo/reglas.nft visita copias tcp 9000 ipv6
    ```
 
-5. Con todo bien, hacé dos copias. En la primera, quitá la dirección de destino de una regla. En la segunda, borrá la regla de los mensajes de vecinos. Predecí qué filas van a fallar y qué va a aparecer de más. Compará con `python3 red.py revisar red.txt trabajo/tabla.txt` y el nombre de cada copia.
+   Si el mismo renglón falla tres veces, seguilo con `decide` y compará con `ejemplo/reglas.nft`. Una fila sin resolver, con lo que probaste, también se entrega.
+
+5. Con todo bien, hacé dos copias. En la primera, quitá la dirección de destino de una regla. En la segunda, borrá `related` de la regla de `forward` que acepta las respuestas. Predecí qué filas van a fallar y qué va a aparecer de más. Compará con `python3 red.py revisar red.txt trabajo/tabla.txt` y el nombre de cada copia.
 
 **Lo que este resultado no demuestra.** `red.py` prueba un ejemplo de cada clase de pedido que tus reglas distinguen, entre los que conoce: TCP, UDP, `ping`, otro mensaje de ICMP y GRE, otro protocolo que va sobre IP. **No prueba todo**, no sabe si `nft` acepta el archivo y no mira si el servidor contesta. Que diga que está bien no quiere decir que una red ande.
 
@@ -105,13 +107,13 @@ El guion solo es el router **sin ningún filtro**: la prueba de control.
    | --- | --- | --- | --- | --- | --- |
    | a | | | | | |
 
-3. Para cada uno, elegí: lo frenó el filtro, no lo frenó el filtro o no se puede saber con esto. Escribí qué columna te hizo decidir. ¿En qué caso `cartelera` anda y aun así el bloqueo de `copias` no prueba nada?
-4. Ahora sí, abrí los archivos. En `b`, `c` y `d` hay algo roto en la red. Copiá `red.txt` a `trabajo/`, reparalo y repetí la prueba con las mismas reglas. Predecí antes cuáles van a quedar abiertos.
+3. Para cada uno, elegí: lo frenó el filtro, no lo frenó el filtro o no se puede saber con esto. Escribí qué columna te hizo decidir. ¿En qué **casos** `cartelera` anda y aun así que `copias` falle no prueba que la regla lo frene?
+4. Ahora sí, abrí los archivos. En `b`, `c` y `d` hay algo roto en la red. Copiá el `red.txt` de cada caso con otro nombre, por ejemplo `cp casos/b/red.txt trabajo/red-b.txt`, repará la copia y repetí la prueba con las reglas de ese caso: para `b`, `casos/b/reglas.nft`. Para encontrar qué está roto, comparalo con `casos/a/red.txt`. Predecí antes cuáles van a quedar abiertos.
 5. ¿En qué orden repararías `b` en una red en uso: primero la ruta o primero la regla? ¿Por qué?
 
 ### Optativo: en tu máquina virtual
 
-Son unos 40 minutos más, que **no están** en los 170. **Este laboratorio todavía no se corrió:** `laboratorio.sh`, las reglas y las órdenes se escribieron con la documentación. No hay una salida de referencia. Necesitás Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` y Python. Leé el script antes de darle `sudo`: arma cuatro equipos con network namespaces y toca **solo** las reglas del router simulado.
+Son unos 40 minutos más, que **no están** en los 180. **Este laboratorio todavía no se corrió:** `laboratorio.sh`, las reglas y las órdenes se escribieron con la documentación. No hay una salida de referencia. Necesitás Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` y Python. Leé el script antes de darle `sudo`: arma cuatro equipos con network namespaces y toca **solo** las reglas del router simulado.
 
 1. `sudo bash laboratorio.sh armar`. Todavía sin reglas.
 2. En dos terminales, dos servidores de prueba en `servicios`. Quedan andando; al terminar se cortan con Ctrl+C:

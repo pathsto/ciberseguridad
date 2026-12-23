@@ -58,7 +58,9 @@ Las tres dejan andar lo que tienen que dejar andar. Quien prueba solo las filas 
 | --- | --- |
 | `iifname "trabajo" tcp dport 8080 accept` | el 8080 de **todos** los equipos de `servicios` e `invitados`, por IPv4 y por IPv6 |
 | `iifname "trabajo" ip daddr 10.51.20.30 accept` | **todos** los puertos de `sierra`, también su SSH |
-| `ip saddr 10.51.10.0/24 ip daddr 10.51.20.30 tcp dport 8080 accept` | el panel, a quien entre por **otra** interfaz con una dirección de `trabajo` escrita como origen |
+| `ip saddr 10.51.10.0/24 ip daddr 10.51.20.30 tcp dport 8080 accept` | el paso hacia el panel, a pedidos que entran por **otra** interfaz con una dirección de `trabajo` escrita como origen |
+
+En la tercera, la respuesta va a `trabajo` y no a quien mandó el pedido: con eso no alcanza para abrir el panel. Pero el filtro dejó cruzar algo que la fila no permite.
 
 Por eso la fila del «sí» no alcanza: hace falta revisar también lo que nadie permitió.
 

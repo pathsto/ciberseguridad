@@ -6,7 +6,8 @@
   "saber_antes": [
     "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
     "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura.",
-    "Leer una dirección con su prefijo, en IPv4 y en IPv6. Lo que hace falta de reglas, de conexiones y de mensajes de vecinos se recuerda en las lecturas."
+    "Leer una dirección con su prefijo, en IPv4 y en IPv6. Qué son los mensajes de vecinos se recuerda en la primera lectura.",
+    "Escribir y leer reglas de `input` y `forward` en nftables, y decir por qué vuelve una respuesta, como en la clase 14 de este tramo."
   ],
   "entender": [
     "Por qué una regla no se puede dar por buena sin una tabla con la que compararla.",
@@ -23,9 +24,10 @@
     "Distinguir un bloqueo producido por el filtro de otra falla, con una prueba de control y lo que se ve en las dos interfaces del router."
   ],
   "requiere": [
-    "arquitectura-so/13"
+    "redes/11",
+    "redes/14"
   ],
-  "minutos": 300,
+  "minutos": 310,
   "bibliografia": [
     {
       "ref": "nist-firewalls",
@@ -41,6 +43,16 @@
       "ref": "icmpv6-filtrado-rfc",
       "grupo": "base",
       "para_que": "En inglés. El §4.4.1: qué mensajes de ICMPv6 tiene que aceptar el propio router."
+    },
+    {
+      "ref": "ipv6-vecinos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3: qué hacen los mensajes de vecinos y en qué se parecen a ARP. El §7.2.2 dice con qué dirección pregunta un equipo."
+    },
+    {
+      "ref": "tcp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.5.2: por qué un equipo contesta con un rechazo si nadie escucha en el puerto."
     },
     {
       "ref": "man-netns",
@@ -124,7 +136,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/15-una-red-que-se-comprueba",
       "verifica": "labs/15-una-red-que-se-comprueba/check.sh",
-      "titulo": "De una reunión a una red probada (170 min)"
+      "titulo": "De una reunión a una red probada (180 min)"
     },
     {
       "id": "error",

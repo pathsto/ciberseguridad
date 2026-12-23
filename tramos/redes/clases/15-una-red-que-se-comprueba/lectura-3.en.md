@@ -1,5 +1,5 @@
 ---
-original: 4fe75f5180e4
+original: 5817c940905d
 ---
 # Testing what has to fail
 
@@ -44,6 +44,8 @@ To see which one it is, you look at **both interfaces** of the router:
 | the request | nothing | it didn’t cross the router |
 | the request | the request, with no reply | it crossed: the filter didn’t stop it |
 | the request and a refusal | the request and a refusal | it reached the server, which said no |
+| the request and a refusal | nothing | it didn’t cross, and the router answered no |
+| the request | the request and the reply | it crossed, and what was stopped was the way back |
 | nothing | nothing | it didn’t reach the router: the problem is before it |
 
 Careful with the first row. “It didn’t cross” isn’t the same as “the rule dropped it”: a router that doesn’t forward IPv6 looks the same. The captures say **where** the request stopped; the control test, whether it was **because of the filter**.
@@ -72,4 +74,4 @@ Before the check, write down: what connection there may be between the two lines
 - Before believing a block, check that the path works without the rule.
 - Your project is going to have rows this example doesn’t. A router that hands out DHCP and IPv6 advertisements receives other requests.
 
-> **Source:** that the default reply of `reject` is an ICMP notice, and that an `accept` may not be final while a `drop` is, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), which is only linked. The cases and the tables are our own; the workshop’s results were calculated by `red.py`.
+> **Source:** that a machine answers with a refusal if nobody listens on the port, from §3.5.2 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), which is only linked; that the default reply of `reject` is an ICMP notice, and that an `accept` may not be final while a `drop` is, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), which is only linked. The cases and the tables are our own; the workshop’s results were calculated by `red.py`.

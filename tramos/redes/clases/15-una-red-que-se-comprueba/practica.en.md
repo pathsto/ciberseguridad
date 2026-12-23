@@ -1,11 +1,11 @@
 ---
-original: 405887a04422
+original: 584b47a92518
 ---
 # From a meeting to a tested network
 
 **Help allowed: documentation** in parts 1 to 4: the class’s texts, the lab’s `README.en.md`, the `nft(8)` manual and the guide from part 1. It’s for looking up how something is written, not for being given the finished table. In part 5, **no help**. Everything is free and needs no account.
 
-It’s 170 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.”
+It’s 180 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.” The best place to stop is after part 2, and part 5, which is done with no help, is best left for another day.
 
 **Before checking**, write what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
@@ -23,7 +23,7 @@ The last command shows the ones you’re going to use. `red.py` reads a network,
 **If something fails, don’t go on to the next step.** Write down the command and the message.
 
 - If `python3` isn’t found, install Python from your system’s packages or from python.org.
-- If `red.py` names a line in a file, that line is badly written or uses something the program doesn’t know. `README.en.md` says what it understands.
+- If `red.py` names a line in a file, that line is badly written or uses something the program doesn’t know. `README.en.md` says what it understands. It doesn’t understand `flush ruleset`, and ports are written as numbers: `22`, not `ssh`.
 - If `preparar.sh` says there is already a `trabajo/` folder, rename it: your answers are in there.
 - If you don’t have Bash, use `python3 red.py preparar`, `python3 red.py comprobar tabla` and `python3 red.py comprobar reglas`.
 
@@ -41,7 +41,7 @@ Open [SP 800-41 Rev. 1](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialp
 2. In §4.1.1, mark which recommendations talk about the **perimeter**, the border with the internet. Which one would be misread by someone who has three `10.62.x.x` networks joined by a router?
 3. Where does the expression *deny by default* first appear in chapter 4? Is it inside §4.1?
 
-If the page doesn’t open, do step 1 with the table in reading 2 and note that it wasn’t checked against the source.
+If the page doesn’t open, or if the 25 minutes run out before you finish reading, do what is left of step 1 with the table in reading 2 and note what wasn’t checked against the source.
 
 **To pick up again:** save the six ideas with their section. You’re going to cite them in part 3.
 
@@ -61,27 +61,29 @@ Fictional case. A neighborhood association is going to split its network in thre
 
 1. `bash preparar.sh` leaves the template for the table and the one for the rules in `trabajo/`.
 2. **On paper**, turn the notes into rows: from, to, protocol, port, families, whether it’s allowed and why. One of the notes produces no row. Which one, and why? Another is a request that isn’t granted: it deserves a row too.
-3. Add the rows that have to **fail**: four at least, and not all from the same network. Choose them for the harm they would do or because they sit next to something allowed.
-4. The notes say nothing about `ping`. §4.1.4 does. Decide whether you allow it, from where and to where, and write the row or the reason for leaving it out. The checker accepts both.
+3. Add the rows that have to **fail**: four at least, and not all from the same network. Choose them for the harm they would do or because they sit next to something allowed. For the test to say something, they have to go to a port where something listens.
+4. The notes say nothing about `ping`. §4.1.4 does. Decide whether you allow it, from where and to where, and write the row, or the reason for leaving it out in a comment with `#`. The checker accepts both.
 5. Copy the table into `trabajo/tabla.txt`. The template says, in Spanish, how each column is written; `README.en.md` says it in English.
-6. Write how many rows you expect to have wrong and run `bash check.sh tabla`. It says which note isn’t covered or which row allows something nobody asked for. It doesn’t say how to fix it.
+6. Write how many rows you expect to have wrong and run `bash check.sh tabla`. It says which note isn’t covered, which row allows something nobody asked for or whether “no” rows are missing. It doesn’t say how to fix it, or whether you chose the “no” rows that matter most: you compare that with the solution.
 
 **Don’t open** `trabajo/reglas.nft` **yet.**
 
 **To pick up again:** save `trabajo/tabla.txt` and the list of what you corrected.
 
-## 3. From the table to the rules (45 min)
+## 3. From the table to the rules (55 min)
 
 1. Complete `trabajo/reglas.nft`. The chains come with an `accept` policy: that’s for you to decide as well. Next to each rule, in a comment with `#`, put **which row it meets** and **which section of §4.1 supports it**. If no section supports it, say so: don’t make one up.
 2. **Before checking**, choose one “yes” row and one “no” row and write which rule decides each one, over IPv4 and over IPv6.
-3. Run `bash check.sh reglas`. It compares your rules with **your** table and says two kinds of things: the rows that aren’t met and what gets through **beyond them**, with no row allowing it. It doesn’t say how to fix it.
+3. Run `bash check.sh reglas`. It compares your rules with **your** table and says two kinds of things: the rows that aren’t met and what gets through **beyond them**, with no row allowing it. It doesn’t say how to fix it. A “yes” row gets through if the request, its reply and the ICMP notices that talk about it all do. If the list is long, start with the policies. If it says “de invitados, con una dirección de trabajo” (from guests, with a work address), your rule looks at the source address and not at the interface the request comes in on.
 4. Correct **one thing at a time** and run it again. If you don’t understand who decided a request, ask:
 
    ```sh
    python3 red.py decide red.txt trabajo/reglas.nft visita copias tcp 9000 ipv6
    ```
 
-5. With everything right, make two copies. In the first, remove the destination address from one rule. In the second, delete the neighbor message rule. Predict which rows are going to fail and what is going to appear beyond them. Compare with `python3 red.py revisar red.txt trabajo/tabla.txt` and the name of each copy.
+   If the same line fails three times, follow it with `decide` and compare with `ejemplo/reglas.nft`. A row you couldn’t solve, with what you tried, can be handed in too.
+
+5. With everything right, make two copies. In the first, remove the destination address from one rule. In the second, delete `related` from the `forward` rule that accepts the replies. Predict which rows are going to fail and what is going to appear beyond them. Compare with `python3 red.py revisar red.txt trabajo/tabla.txt` and the name of each copy.
 
 **What this result doesn’t prove.** `red.py` tests one example of each kind of request your rules tell apart, among the ones it knows: TCP, UDP, `ping`, another ICMP message and GRE, another protocol that travels over IP. **It doesn’t test everything**, it doesn’t know whether `nft` accepts the file and it doesn’t check whether the server answers. The program saying it’s right doesn’t mean a network works.
 
@@ -108,13 +110,13 @@ The dash on its own is the router **with no filter at all**: the control test.
    | --- | --- | --- | --- | --- | --- |
    | a | | | | | |
 
-3. For each one, choose: the filter stopped it, the filter didn’t stop it, or it can’t be known from this. Write which column made you decide. In which case does `cartelera` work and yet the block on `copias` proves nothing?
-4. Now do open the files. In `b`, `c` and `d` something is broken in the network. Copy `red.txt` to `trabajo/`, repair it and repeat the test with the same rules. Predict beforehand which ones are going to be left open.
+3. For each one, choose: the filter stopped it, the filter didn’t stop it, or it can’t be known from this. Write which column made you decide. In which **cases** does `cartelera` work and yet `copias` failing doesn’t prove the rule stops it?
+4. Now do open the files. In `b`, `c` and `d` something is broken in the network. Copy each case’s `red.txt` under another name, for example `cp casos/b/red.txt trabajo/red-b.txt`, repair the copy and repeat the test with that case’s rules: for `b`, `casos/b/reglas.nft`. To find what is broken, compare it with `casos/a/red.txt`. Predict beforehand which ones are going to be left open.
 5. In which order would you repair `b` on a network in use: the route first or the rule first? Why?
 
 ### Optional: on your virtual machine
 
-It’s about 40 more minutes, which are **not** in the 170. **This lab hasn’t been run yet:** `laboratorio.sh`, the rules and the commands were written from the documentation. There is no reference output. You need Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` and Python. Read the script before giving it `sudo`: it sets up four machines with network namespaces and touches **only** the simulated router’s rules.
+It’s about 40 more minutes, which are **not** in the 180. **This lab hasn’t been run yet:** `laboratorio.sh`, the rules and the commands were written from the documentation. There is no reference output. You need Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` and Python. Read the script before giving it `sudo`: it sets up four machines with network namespaces and touches **only** the simulated router’s rules.
 
 1. `sudo bash laboratorio.sh armar`. Still without rules.
 2. In two terminals, two test servers in `servicios`. They stay running; at the end you stop them with Ctrl+C:

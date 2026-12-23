@@ -1,14 +1,14 @@
 {
-  "original": "e7e7a506566a",
+  "original": "3e1f0c70f594",
   "preguntas": {
     "c2-1": {
       "enunciado": "The rule `iifname \"trabajo\" ip daddr 10.44.20.7 tcp dport 8443 accept` allows the office to open the appointments system. Which is the best justification to write next to it?",
       "opciones": [
         "“§4.1 of SP 800-41: necessary protocols have to be allowed”",
-        "“Row 3: the office gives appointments. One machine and one port, per §4.1”",
-        "“TCP 8443 is the appointments system’s port, and without this rule it doesn’t work”"
+        "“TCP 8443 is the appointments system’s port, and without this rule it doesn’t work”",
+        "“Row 3: the office gives appointments. One machine and one port, per §4.1”"
       ],
-      "explicacion": "The second. It joins the two parts: the need, which comes from the organization, and the way to limit it, which comes from the guide. The first cites §4.1 correctly, but it would do just as well for any rule: the guide doesn’t know who gives appointments. The third explains what the rule does and not why it should exist. A useful test: if the office stops giving appointments tomorrow, which justification warns that the rule is no longer needed?"
+      "explicacion": "The third. It joins the two parts: the need, which comes from the organization, and the way to limit it, which comes from the guide. The first cites §4.1 correctly, but it would do just as well for any rule: the guide doesn’t know who gives appointments. The second explains what the rule does and not why it should exist. A useful test: if the office stops giving appointments tomorrow, which justification warns that the rule is no longer needed?"
     },
     "c2-2": {
       "enunciado": "Someone wants to allow `invitados` to open the noticeboard, `10.44.20.8`, and writes `iifname \"invitados\" tcp dport 8080 accept` in `forward`, in a `table inet`. They test from a phone and the noticeboard opens. What else did they allow?",

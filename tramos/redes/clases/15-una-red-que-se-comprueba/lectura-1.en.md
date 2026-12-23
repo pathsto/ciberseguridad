@@ -1,5 +1,5 @@
 ---
-original: df77c587e27e
+original: 2339af4235b2
 ---
 # The table first
 
@@ -55,4 +55,4 @@ If everything else is forbidden, why write rows 8, 9 and 10? Because a general b
 
 And there is a decision hidden in the word “from.” A row’s source is **the interface the request comes in on**, not the address the packet states. Your router sets the interface. The source address is written by whoever sends.
 
-> **Source:** that only what is necessary is allowed, and to the machines that need it, from §4.1 of NIST’s [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), which is in the public domain; that DNS lookups can go over UDP or TCP, from its §4.1.3. What neighbor messages do, from §4.4.1 of [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html), which is only linked. The case and the table are our own.
+> **Source:** that only what is necessary is allowed, and to the machines that need it, from §4.1 of NIST’s [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), which is in the public domain; that DNS lookups can go over UDP or TCP, from its §4.1.3. What neighbor messages do and how they relate to ARP, from §3 of [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861.html); that the router must not drop them, from §4.4.1 of [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). Both are only linked. The case and the table are our own.

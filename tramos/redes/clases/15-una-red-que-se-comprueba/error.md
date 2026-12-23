@@ -9,7 +9,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > **Memoria**
 >
 > 1. Que una clienta no abra el panel de la sierra no lo decide una regla escrita. Lo decide la política de `forward`, por IPv4 y por IPv6.
-> 2. La fila 8 se probó con el panel andando. Sin reglas, la clienta lo abrió; con reglas, quedó sin respuesta. Por IPv4, la frenó el filtro.
+> 2. La fila 8 se probó **por IPv4**, con el panel andando. Sin reglas, la clienta lo abrió; con reglas, quedó sin respuesta. Por esa familia, la frenó el filtro.
 > 3. La fila 10 se probó con las reglas puestas y sin ningún SSH prendido en `banco`. Dio «rechazada». Es un no, así que la fila se cumple.
 > 4. La regla de `established,related` de `forward` no lleva un apartado del §4.1 al lado, porque el §4.1 no explica cómo se reconoce una respuesta.
 > 5. Las dos reglas de TCP 53 se pueden sacar: DNS usa UDP, y la tabla se cumple igual.

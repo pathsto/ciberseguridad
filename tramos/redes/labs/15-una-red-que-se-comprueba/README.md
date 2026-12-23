@@ -39,14 +39,14 @@ Hay dos fallas que se pueden agregar: `sin-router-ipv4` o `sin-router-ipv6` al f
 - `iifname`, `oifname`, `ip` e `ip6` con `saddr` y `daddr`, `tcp`, `udp` y `th` con `sport` y `dport`, `icmp type`, `icmpv6 type`, `ct state`, `meta l4proto` y `meta nfproto`, con `!=`, conjuntos `{ }` y rangos de puertos;
 - `accept`, `drop`, `reject`, `counter` y `comment`.
 
-Si algo no está en esa lista, nombra la línea y para. Con varias cadenas en el mismo lugar, las recorre en el orden en que están escritas, no por su prioridad: cambia quién decide, no si el paquete pasa.
+Si algo no está en esa lista, nombra la línea y para. No entiende `flush ruleset`, y los puertos van con su número: `22`, no `ssh`. Para vaciar el router simulado está `laboratorio.sh`. Con varias cadenas en el mismo lugar, las recorre en el orden en que están escritas, no por su prioridad: cambia quién decide, no si el paquete pasa.
 
-**Qué prueba y qué no.** `revisar` toma los valores que aparecen en tus reglas y en tu tabla, y prueba un ejemplo de cada clase de pedido que distinguen: TCP, UDP, `ping`, otro mensaje de ICMP y GRE, desde cada red, hacia cada equipo y hacia el router. Es una muestra, no todo lo que puede cruzar una red. Además:
+**Qué prueba y qué no.** `revisar` toma los valores que aparecen en tus reglas y en tu tabla, y prueba un ejemplo de cada clase de pedido que distinguen: TCP, UDP, `ping`, otro mensaje de ICMP y GRE, desde cada red, hacia cada equipo y hacia el router. En IPv6 prueba también con una dirección link-local (`fe80:`), como origen y como dirección del router: todas las interfaces tienen una. Es una muestra, no todo lo que puede cruzar una red. Además:
 
 - mira solo las reglas: las fallas de la red las ven `probar` y `mirar`;
 - da por buenos, sin exigir una fila, los mensajes de vecinos y de anuncios del router que tus reglas acepten;
-- no mira lo que crea el propio router, ni prueba con direcciones de origen que no sean de ninguna de las redes;
-- si por una interfaz no entran las preguntas y las respuestas de vecinos, da por cortado todo IPv6 en esa red. En una red de verdad puede tardar en notarse.
+- no mira lo que crea el propio router, ni prueba con direcciones de origen de afuera de las tres redes, ni con destinos multicast o broadcast, salvo los de vecinos;
+- si por una interfaz no entran las preguntas y las respuestas de vecinos, las que salen de una link-local y las que salen de una global, da por cortado todo IPv6 en esa red. En una red de verdad puede tardar en notarse.
 
 No abre conexiones, no mira la red de tu computadora y no usa `nft`: que acepte un archivo no quiere decir que `nft` lo acepte.
 
@@ -68,4 +68,4 @@ No arma DHCP, anuncios de IPv6, DNS ni HTTPS: eso es de tu proyecto.
 
 ## Mantenimiento
 
-`bash probar.sh`, como usuario común, comprueba los resultados que cita la clase, tablas y reglas buenas y malas contra los comprobadores, más de cuarenta cambios de a uno en unas reglas buenas y cuarenta mil pedidos al azar contra una lista escrita a mano. De `laboratorio.sh` mira solamente, con un `ip` de mentira, que las órdenes nombren esos cuatro namespaces, que las direcciones sean las de `red.txt`, que se pueda repetir y que no vacíe las reglas si las nuevas tienen un error. En CI no se puede armar la red de verdad: `unshare -Urn` contesta `Operation not permitted`.
+`bash probar.sh`, como usuario común, comprueba los resultados que cita la clase, tablas y reglas buenas y malas contra los comprobadores, más de cuarenta cambios de a uno en unas reglas buenas, reglas que confunden las direcciones link-local con los mensajes de vecinos y cuarenta mil pedidos al azar contra una lista escrita a mano. De `laboratorio.sh` mira solamente, con un `ip` de mentira, que las órdenes nombren esos cuatro namespaces, que las direcciones sean las de `red.txt`, que se pueda repetir y que no vacíe las reglas si las nuevas tienen un error. El CI no arma la red de verdad: `laboratorio.sh` se prueba en una máquina virtual.
