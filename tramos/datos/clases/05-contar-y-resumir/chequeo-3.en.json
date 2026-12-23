@@ -1,5 +1,5 @@
 {
-  "original": "4fb0f90ec368",
+  "original": "9d86905c47d1",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A club has a list of court bookings, with the hours of each one, and another list with the people signed up for each booking. There are bookings with several people and bookings with nobody signed up. Someone copies, next to each person, the hours of their booking, and adds up that whole column. What do we know about the result, compared with the total number of hours booked?",
@@ -20,13 +20,13 @@
       "explicacion": "Each number answers its own question correctly: how many books have that subject. They add up to 75 because a book with two subjects is in two groups. The most likely mistake is the first option: seeing that they don’t add up to 60 and “fixing” something that isn’t wrong. The third takes each row of the join as a book. Before comparing with the source total, you have to know whether the groups can overlap."
     },
     "c3-3": {
-      "enunciado": "Fictional case. A campsite wants to know, by pitch, how many complaints there were, and wants the pitches with no complaints to come out with 0. It does `parcelas LEFT JOIN quejas` and groups by pitch (`parcelas` are the pitches and `quejas`, the complaints). `quejas.id` is never `NULL` in its table. What should be counted?",
+      "enunciado": "Fictional case. A street market wants to know, by stall, how many complaints there were, and wants the stalls with no complaints to come out with 0. It does `puestos LEFT JOIN quejas` and groups by stall (`puestos` are the stalls and `quejas`, the complaints). `quejas.id` is never `NULL` in its table. What should be counted?",
       "opciones": [
         "`COUNT(*)`",
         "`COUNT(quejas.id)`",
-        "`COUNT(parcelas.id)`"
+        "`COUNT(puestos.id)`"
       ],
-      "explicacion": "`LEFT JOIN` keeps the pitch with no complaints in one row, with `NULL` in the `quejas` columns. `COUNT(quejas.id)` doesn’t count that `NULL` and gives 0. `COUNT(*)` is the most likely mistake: it counts that row and gives a 1 to a pitch that had no complaints. `COUNT(parcelas.id)` has the same flaw, because the pitch is always there. To avoid getting it wrong, ask which column is left empty when there’s nothing to count."
+      "explicacion": "`LEFT JOIN` keeps the stall with no complaints in one row, with `NULL` in the `quejas` columns. `COUNT(quejas.id)` doesn’t count that `NULL` and gives 0. `COUNT(*)` is the most likely mistake: it counts that row and gives a 1 to a stall that had no complaints. `COUNT(puestos.id)` has the same flaw, because the stall is always there. To avoid getting it wrong, ask which column is left empty when there’s nothing to count."
     }
   }
 }

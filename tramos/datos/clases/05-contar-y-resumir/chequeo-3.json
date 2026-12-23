@@ -26,15 +26,15 @@
     },
     {
       "id": "c3-3",
-      "enunciado": "Caso ficticio. Un camping quiere, por parcela, cuántas quejas tuvo, y que las parcelas sin quejas salgan con 0. Hace `parcelas LEFT JOIN quejas` y agrupa por parcela. `quejas.id` nunca es `NULL` en su tabla. ¿Qué hay que contar?",
+      "enunciado": "Caso ficticio. Una feria quiere, por puesto, cuántas quejas tuvo, y que los puestos sin quejas salgan con 0. Hace `puestos LEFT JOIN quejas` y agrupa por puesto. `quejas.id` nunca es `NULL` en su tabla. ¿Qué hay que contar?",
       "tipo": "opcion",
       "opciones": [
         "`COUNT(*)`",
         "`COUNT(quejas.id)`",
-        "`COUNT(parcelas.id)`"
+        "`COUNT(puestos.id)`"
       ],
       "correcta": 1,
-      "explicacion": "`LEFT JOIN` conserva la parcela sin quejas en una fila, con `NULL` en las columnas de `quejas`. `COUNT(quejas.id)` no cuenta ese `NULL` y da 0. `COUNT(*)` es el error más probable: cuenta esa fila y le pone 1 a una parcela que no tuvo ninguna queja. `COUNT(parcelas.id)` tiene el mismo defecto, porque la parcela siempre está. Para no equivocarte, preguntá qué columna queda vacía cuando no hay nada que contar."
+      "explicacion": "`LEFT JOIN` conserva el puesto sin quejas en una fila, con `NULL` en las columnas de `quejas`. `COUNT(quejas.id)` no cuenta ese `NULL` y da 0. `COUNT(*)` es el error más probable: cuenta esa fila y le pone 1 a un puesto que no tuvo ninguna queja. `COUNT(puestos.id)` tiene el mismo defecto, porque el puesto siempre está. Para no equivocarte, preguntá qué columna queda vacía cuando no hay nada que contar."
     }
   ]
 }
