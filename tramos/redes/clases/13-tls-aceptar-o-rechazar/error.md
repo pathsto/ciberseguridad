@@ -2,7 +2,9 @@
 
 Caso ficticio. Quien cuidaba los servidores del club de remo se muda y deja esta guía. Los servidores son como los del laboratorio: usan TLS 1.3 sin ECH, leen su certificado una vez, al abrir, y los clientes comprueban siempre autoridad, fecha y nombre. Está ordenada y suena segura. **Tres de las nueve afirmaciones están equivocadas.**
 
-Para cada afirmación, decidí si es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: un comando del laboratorio y qué esperás que dé. Ninguna prueba necesita apagar la verificación. Para las correctas, escribí qué la sostiene.
+Para cada afirmación, decidí si es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: un comando del laboratorio y qué esperás que dé. Ninguna prueba necesita apagar la verificación. Para las correctas, escribí qué las sostiene.
+
+Alcanza con escribir el comando y lo que esperás. Si querés correrlo, armá todo de nuevo con `bash autoridad.sh`, copiá la línea `export` y abrí el servidor.
 
 > **Guía para cuidar los servidores del club**
 >

@@ -1,5 +1,5 @@
 {
-  "original": "2a08f3aa6688",
+  "original": "d7b65cd32f5b",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A baker runs `curl` against `https://pedidos.horno.test/`. It exits with 60, and `time_connect` says 0.003. What’s ruled out?",
@@ -11,13 +11,13 @@
       "explicacion": "That it’s off or that there’s no route. The TCP connection opened at 0.003 seconds: there was a way there and back and something was accepting connections. What failed comes later, when checking the certificate. The second option has it backwards: with no connection, `curl` would have exited with 7 or 28. And the third confuses two codes: the exit code is set by `curl`, not by the server. The baker’s machine isn’t ruled out: its clock or its list of authorities may be the cause."
     },
     "final-2": {
-      "enunciado": "Fictional case. A museum’s certificate is valid for `museo.test` and `www.museo.test`. They add `entradas.museo.test`, served by the same server, and clients reject it. The other two names work. What’s the fix?",
+      "enunciado": "Fictional case. A greenhouse’s certificate is valid for `invernadero.test` and `www.invernadero.test`. They add `visitas.invernadero.test`, served by the same server, and clients reject it. The other two names work. What’s the fix?",
       "opciones": [
-        "Make DNS give the same address for `entradas` as for `www`",
+        "Make DNS give the same address for `visitas` as for `www`",
         "Renew the certificate with the same names and a later date",
-        "Issue a certificate that includes `entradas` and make the server load it"
+        "Issue a certificate that includes `visitas` and make the server load it"
       ],
-      "explicacion": "Issue one that includes the new name, and load it. The client compares the name it asked for with the certificate’s list, and `entradas` isn’t there. Changing DNS doesn’t help: the server is already the same one, and the address plays no part in the comparison. Renewing with the same names leaves the same failure. The other two names working shows that the authority and the dates are fine for those clients."
+      "explicacion": "Issue one that includes the new name, and load it. The client compares the name it asked for with the certificate’s list, and `visitas` isn’t there. Changing DNS doesn’t help: the server is already the same one, and the address plays no part in the comparison. Renewing with the same names leaves the same failure. The other two names working shows that the authority and the dates are fine for those clients."
     },
     "final-3": {
       "enunciado": "Fictional case. Behind `radar.puerto.test` there are three identical machines, and each connection goes to one of them at random. Yesterday the certificate was renewed on all three. Today, from the same client machine, roughly one attempt in three says “expired.” What do you check first?",
@@ -40,7 +40,7 @@
     "final-5": {
       "enunciado": "Fictional case. A school publishes student files at `legajos.escuela.test`, with a certificate from the school’s own authority. At the same time, three machines try the same server. **Dirección** (the head’s office) gets in fine. **Biblioteca** (the library) says the certificate isn’t valid yet; its clock reads 2019. **Guardia** (the front desk), installed yesterday, says it doesn’t know the authority. All three use a client that reports only the first failure. Someone suggests setting all three not to verify. Say what the most likely cause is on each, what you fix and where, whether you touch the server, what would be lost with the suggestion and which observation would change your mind.",
       "respuesta_modelo": "The server isn’t touched: Dirección accepts it, so for that machine the authority, the date and the name pass. On Biblioteca, the most likely cause is the clock: correct the time and try again. On Guardia, the school’s authority is missing from its list: add it, after confirming by another route that it’s the school’s. Both have to be tried again, because each one showed only its first failure. With the suggestion, all three would send student files to anyone answering for that name, and Dirección would lose something that works today. It would change my mind if Biblioteca kept failing with the right time, or if Guardia, with the authority in place, showed another error. So would other machines with their time and list in order rejecting the server: then I would look at the certificate.",
-      "explicacion": "The key is that the same server gives three results, and what changes is the client. The most common mistake is to issue another certificate, which fixes neither a clock nor a list. The other is to consider each case closed with the first message: a client that reports one failure may be keeping quiet about another. The suggestion looks quick because it makes both messages disappear, and what it does is stop asking who’s answering, right in a service with students’ data."
+      "explicacion": "The key is that the same server gives three results, and what changes is the client. One easy mistake is to issue another certificate, which fixes neither a clock nor a list. Another is to consider each case closed with the first message: a client that reports one failure may be keeping quiet about another. The suggestion looks quick because it makes both messages disappear, and what it does is stop asking who’s answering, right in a service with students’ data."
     },
     "final-6": {
       "enunciado": "Fictional case. Someone renews a web server’s certificate and restarts it. Now `curl -v` exits with 7 straight away and says `Connection refused`. Before the change it said that the certificate had expired. What do you look at first?",

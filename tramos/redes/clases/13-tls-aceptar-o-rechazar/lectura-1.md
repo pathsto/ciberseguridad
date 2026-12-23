@@ -52,7 +52,7 @@ servidor -> cliente      69 bytes  datos cifrados
 
 1. **ClientHello**: el cliente ofrece versiones y algoritmos, manda su parte para acordar una clave y dice el nombre que busca.
 2. **ServerHello**: el servidor elige y manda su parte. Con las dos partes, cada lado calcula las mismas claves. Quien solo mira no puede calcularlas.
-3. **Desde ahí, todo lo del handshake va cifrado**, incluido el certificado. `ChangeCipherSpec` no lleva información: queda por compatibilidad con equipos viejos.
+3. **Desde ahí, todo lo del handshake va cifrado**, incluido el certificado. `ChangeCipherSpec` no lleva información: queda para que algunos equipos del camino, que esperan ver TLS 1.2, no corten la conexión.
 
 Hasta la versión 1.2, el certificado viajaba a la vista. En la práctica vas a comparar las dos.
 

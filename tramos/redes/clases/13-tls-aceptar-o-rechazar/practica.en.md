@@ -1,9 +1,9 @@
 ---
-original: e27608e05eee
+original: 78e6ef208f67
 ---
 # Predict a rejection and fix its cause
 
-The practice adds up to 175 minutes in six parts. You can stop at the end of any of them: the “To pick up later” note says what to keep.
+The practice adds up to 175 minutes in six parts. You can stop at the end of any of them: the “To pick up later” note says what to keep. If you do it in two sessions, the best place to stop is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class texts, the lab’s README, the manuals and the linked pages. It’s for looking up how something is used, not for being given the result. In part 6, **no help**. Everything is free and needs no account.
 
@@ -39,25 +39,27 @@ Everything happens on `127.0.0.1`, with names ending in `.test`, which are reser
 | `la respuesta del servidor no se lee` | the server’s response can’t be read |
 | `Emitido … firmado por` | issued … signed by |
 
-## 1. What travels encrypted (35 min)
+## 1. What travels encrypted (40 min)
+
+The first thing you’ll see working comes in point 6. Up to there it’s preparation.
 
 1. **From memory**, draw the TLS 1.3 handshake: who sends each message and in what order. Then open [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html#section-2), §2, and read figure 1 with its legend and the three phases that follow. You don’t need to read the rest. Make a list of the messages that are in view and another of the ones that are encrypted. Which signs in the figure say so?
 2. Get the lab. With Internet, `git clone --depth 1 https://github.com/pathsto/ciberseguridad` brings the repository. Go into `ciberseguridad/tramos/redes/labs/13-tls-aceptar-o-rechazar` in three terminals.
 3. **Read `autoridad.sh` before running it**, and `emitir.sh` too, which is the one that signs. Look for which files they create, where they’re left and who can read them. That’s enough for now: in part 2 you read them in detail. Then run `bash autoridad.sh` and copy into **all three terminals** the `export TLS13=…` line that it shows.
 4. In the first terminal, `python3 servidor.py`. It has to say “listo” (ready). Leave it in view.
 5. **The prediction.** `mirar.py` sits between the client and the server, passes the bytes along and notes down what it can read without keys. If you ask for `reservas.remo.test`, which `.test` names will it read in each direction? Will it see the certificate? And the response?
-6. In the second terminal, `python3 mirar.py`. In the third, the client, towards `mirar.py`’s port:
+6. In the second terminal, `python3 mirar.py`, which waits for up to 5 minutes. In the third, the client, towards `mirar.py`’s port:
 
    ```sh
    python3 cliente.py 8129 reservas.remo.test
    ```
 
    Mark in `mirar.py`’s output how far what’s in view goes, and compare it with your list.
-7. `mirar.py` serves a single connection and ends. Run it again, and this time add `--tls12` at the end of the client’s command. Beforehand, write down what changes. On which line does the certificate appear? What still can’t be read in either version?
+7. `mirar.py` serves a single connection and ends. You’re going to run it again, this time with `--tls12` at the end of the client’s command. Before opening it, write down what changes. On which line does the certificate appear? What still can’t be read in either version?
 
 Without Linux: **output A**.
 
-**To pick up later:** keep your lists and both outputs. You can close the server with Ctrl-C. The certificates stay in the temporary folder, which may be deleted when the machine restarts: if that happens, run `autoridad.sh` again.
+**To pick up later:** keep your lists and both outputs. You can close the server with Ctrl-C. Keep the `export TLS13=…` line too. The certificates stay in the temporary folder, which may be deleted when the machine restarts: if that happens, run `autoridad.sh` again.
 
 ## 2. Reading the certificates (25 min)
 
@@ -77,7 +79,7 @@ Without Linux: **output B**.
 
 ## 3. Five servers and one client (30 min)
 
-With `servidor.py` open, ports 8130 to 8134 have `bueno`, `nombre`, `vencido`, `ajeno` and `doble`, in that order.
+With `servidor.py` open, ports 8130 to 8134 have `bueno`, `nombre`, `vencido`, `ajeno` and `doble`, in that order. If you closed it, open it again with `python3 servidor.py`. It closes on its own after 4 hours. If you changed terminals, copy the `export TLS13=…` line again.
 
 1. Run the client against all five and compare with your table:
 
@@ -96,13 +98,13 @@ With `servidor.py` open, ports 8130 to 8134 have `bueno`, `nombre`, `vencido`, `
    python3 cliente.py 8130 reservas.remo.test --confia ajena.crt
    ```
 
-4. Try another client. Predict `curl`’s exit code for 8130 and for 8132:
+4. Try another client. Predict `curl`’s exit code for 8130, 8132 and 8134:
 
    ```sh
    curl -sS --noproxy '*' --cacert "$TLS13/club.crt" --resolve reservas.remo.test:8132:127.0.0.1 https://reservas.remo.test:8132/reservas; echo "[salida: $?]"
    ```
 
-   For 8130, change the port **in both places**. Is the exit code enough to know which of the three checks failed?
+   For the others, change the port **in both places**. Is the exit code enough to know which of the three checks failed? On 8134, does `curl` name the same failure as `cliente.py`? What does that tell you about fixing only what the error names?
 5. The server on 8133 has the right name and its dates are fine. What’s the only thing that sets it apart from the one you expected? What would have happened to the request if the client didn’t check it? Answer with what you saw: there’s no need to turn anything off.
 
 Without Linux: **output C**.
@@ -112,6 +114,8 @@ Without Linux: **output C**.
 ## 4. Fixing the cause (35 min)
 
 The club decided that all five servers have to serve `reservas.remo.test`. Nobody knows who runs the “Otra autoridad” (the other authority): it turned up on the 8133 server and there’s no paperwork explaining it.
+
+**Before issuing**, the server has to be open with the old certificates. Check it: `python3 cliente.py 8132 reservas.remo.test` has to say that it has expired. If it says “No hubo conexión TCP” (there was no TCP connection), open the server now, before going on. And don’t stop between points 1 and 2.
 
 1. Start with `vencido`. Issue a new one, without dates so that it’s valid from now:
 
@@ -131,11 +135,11 @@ The club decided that all five servers have to serve `reservas.remo.test`. Nobod
    rm -r -- "${TLS13:?}"
    ```
 
-Without Linux: write the commands you’d use and compare with **output D**.
+Without Linux: compare points 1 and 2 with **output D**. For point 3, write the commands you’d use; you’ll compare them with the solution after saving your result. Point 5 is answered in the same way, and you skip 4 and 6.
 
 **To pick up later:** keep your four decisions: cause, change and discarded option.
 
-## 5. Six cases to decide (20 min)
+## 5. Six cases to decide (15 min)
 
 1. Run `bash preparar.sh`. It leaves six cases in `trabajo/`, different for each round number. This program **calculates** with the rules of the class: it opens no connections and looks at no real certificates. Without Linux: **round 13**, in the saved output.
 2. In `trabajo/respuestas.txt` write one line per case: the letter and `accepts`, or the letter and **all** the checks that fail: `name`, `date`, `authority`.
@@ -147,24 +151,24 @@ Without Linux: write the commands you’d use and compare with **output D**.
 
 Both routes do this part in the same way, on paper. Fictional case.
 
-A community radio station has a server, `antena`, at 198.51.100.7. On 1 December 2026, Iván issued a new certificate and saved it on `antena`, in place of the previous one. It’s the only certificate file the web server uses. Since that day, two machines can’t get into `https://programas.radio.test`. Today is 10 December. Both machines have the right time and use a client that reports only the first failure it finds. The table sums up the facts of the case, written for the class; it isn’t output from a program.
+A community radio station has a server, `antena`, at 198.51.100.7. On 1 December 2026 the station launched the address `https://programas.radio.test`, served by the same server. That day, Tamara issued a new certificate and saved it on `antena`, in place of the previous one. It’s the only certificate file the web server uses. Two machines have never been able to get into the new address. Today is 10 December. Both machines have the right time and use a client that reports only the first failure it finds. The table sums up the facts of the case, written for the class; it isn’t output from a program.
 
 | | Where | What was done | Result |
 | --- | --- | --- | --- |
-| A | `estudio` | Ask for `programas.radio.test`; the connection goes to 198.51.100.7 | Rejected: the certificate isn’t for that name |
-| B | `estudio` | Ask for `vivo.radio.test`; the connection goes to the same address | Accepted |
+| A | `cabina` | Ask for `programas.radio.test`; the connection goes to 198.51.100.7 | Rejected: the certificate isn’t for that name |
+| B | `cabina` | Ask for `vivo.radio.test`; the connection goes to the same address | Accepted |
 | C | `movil` | Ask for `programas.radio.test`; the connection goes to the same address | Rejected: unknown authority |
 | D | `antena` | Look at the certificate file | For `programas.radio.test` and `vivo.radio.test`; valid from 1 December 2026 to 1 December 2027; signed by the “Autoridad de la radio” |
 | E | `antena` | Look at the web server | It’s been open since 3 November; it wasn’t restarted and didn’t reread its configuration |
-| F | `estudio` and `movil` | Look at the list of authorities | `estudio` has the “Autoridad de la radio”; `movil` doesn’t |
+| F | `cabina` and `movil` | Look at the list of authorities | `cabina` has the “Autoridad de la radio”; `movil` doesn’t |
 
-This is Iván’s report:
+This is Tamara’s report:
 
 1. “The certificate I issued is wrong: another one has to be issued with the name `programas.radio.test`.”
 2. “On `movil` the name is fine, because the error is a different one.”
 3. “The server is showing a certificate that isn’t the one in the file.”
 4. “DNS is sending `programas.radio.test` to the wrong machine.”
-5. “While we look into it, let’s turn verification off on `estudio`: the connection is still encrypted.”
+5. “While we look into it, let’s turn verification off on `cabina`: the connection is still encrypted.”
 
 Hand in:
 
@@ -177,7 +181,7 @@ Hand in:
 
 ## Saved output for the route without Linux
 
-This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3, OpenSSL 3.0.13 and curl 8.5.0. With other versions the sizes change and the wording of an error may change. The lines that repeat were taken out: “conexión TCP: abierta” (TCP connection: open), which appears in all of them, and in the rejections “pedido HTTP: no se mandó” (HTTP request: not sent).
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3, OpenSSL 3.0.13 and curl 8.5.0. With other versions the sizes change and the wording of an error may change. The lines that repeat were taken out: “conexión TCP: abierta” (TCP connection: open), which appears in all of them, and in the rejections “pedido HTTP: no se mandó” (HTTP request: not sent). The file, the port or the command number was added at the start of some lines.
 
 **Output A.** What `mirar.py` noted down, first with TLS 1.3 and then with `--tls12`. In both the client accepted:
 
@@ -278,11 +282,13 @@ The five commands from point 3, in order:
 5  RECHAZADO: error 20, unable to get local issuer certificate
 ```
 
-And `curl`, with 8130 and 8132, without the lines of help it adds afterwards:
+And `curl`, with 8130, 8132 and 8134, without the lines of help it adds afterwards:
 
 ```text
 Bote 4: libre a las 10
 [salida: 0]
+curl: (60) SSL certificate problem: certificate has expired
+[salida: 60]
 curl: (60) SSL certificate problem: certificate has expired
 [salida: 60]
 ```

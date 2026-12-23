@@ -1,5 +1,5 @@
 ---
-original: 02c6c8b8e52b
+original: 24c34d09d044
 ---
 # Three checks, and all three have to pass
 
@@ -14,6 +14,8 @@ The server sends its certificate. Before sending a single byte of the request, t
 | **Name** | Is it for the name I asked for? | The name it **asked for** and the ones the certificate carries |
 
 Look at the last column. A good part of the answer isn’t in the certificate: it’s in the client. That’s why the same server can be accepted by one client and rejected by another.
+
+There’s one more check that this class doesn’t practise: whether the authority **revoked** the certificate, that is, cancelled it before its date, for example because someone got hold of the private key. The lab’s client doesn’t do it. So here “accepts” means that these three passed, not that nobody has cancelled the certificate.
 
 ## Authority: building a chain
 
@@ -31,27 +33,29 @@ The client compares **the name it asked for** with the ones in the `subjectAltNa
 
 ## A solved case
 
-The client asks for `reservas.remo.test`. It trusts only the “Autoridad de prueba del club” (the club’s test authority) and its clock says 23 December 2026. The server presents this certificate:
+The client asks for `fotos.remo.test`. It trusts only the “Autoridad de prueba del club” (the club’s test authority) and its clock says 23 December 2026. The server presents this certificate:
 
 ```text
 subject=CN = servidor de prueba
-issuer=CN = Autoridad de prueba del club
-notBefore=Jan  1 00:00:00 2024 GMT
-notAfter=Mar 31 23:59:59 2024 GMT
-    DNS:turnos.remo.test
+issuer=CN = Otra autoridad de prueba
+notBefore=May  1 00:00:00 2024 GMT
+notAfter=Jul 31 23:59:59 2024 GMT
+    DNS:fotos.remo.test
 ```
 
-1. **Authority.** `issuer` says who signed it: the club’s, which is on the list. It passes. (`issuer` is only text: the client also checks the signature.)
-2. **Date.** It expired on 31 March 2024. **It fails.**
-3. **Name.** It’s for `turnos.remo.test` and `reservas` was asked for. **It fails.** What `subject` says doesn’t count for this.
+1. **Authority.** `issuer` says who signed it: “Otra autoridad de prueba” (another test authority), which isn’t on the list. **It fails.** (Naming the club’s wouldn’t be enough either: `issuer` is only text, and the client also checks the signature.)
+2. **Date.** It expired on 31 July 2024. **It fails.**
+3. **Name.** `fotos.remo.test` was asked for, and it’s there. It passes. What `subject` says doesn’t count for this.
 
 Two fail. What does the client show?
 
 ```text
-RECHAZADO: error 62, Hostname mismatch, certificate is not valid for 'reservas.remo.test'.
+RECHAZADO: error 20, unable to get local issuer certificate
 ```
 
-`RECHAZADO` means rejected. **Only one.** This client reports the first failure it finds and stops. The message says which check failed; it doesn’t say that the others passed. If you fix only the name, the date appears:
+`RECHAZADO` means rejected. **Only one.** This client reports the first failure it finds and stops. The message says which check failed; it doesn’t say that the others passed. Which one comes up first isn’t guaranteed: another program, or another version of this one, may name the date.
+
+If you fix only the authority, and the club signs another one with the same dates, the missing one appears:
 
 ```text
 RECHAZADO: error 10, certificate has expired
@@ -70,4 +74,4 @@ In all of them, the client trusts only the club’s authority. The first row is 
 | `fotos.sur.remo.test` | `*.remo.test` | another | 5 May | 9 May | … |
 | `FOTOS.remo.test` | `fotos.remo.test` | club | 5 May | 4 May | … |
 
-> **Source:** the signature and date checks, from §§4.1.2.5 and 6.1.3 of [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html), which also asks you to look at whether the authority revoked the certificate: this class doesn’t practise that. The comparison of names, from §§2, 6.1.1, 6.2 and 6.3 of [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525.html). The chain the server sends, from §4.5.1 of [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html); trust anchors, from the [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/) manual. All of them are only linked. The certificate and the errors are output from this class’s lab, on Ubuntu 24.04; the table is our own.
+> **Source:** the signature and date checks, from §§4.1.2.5 and 6.1.3 of [RFC 5280](https://www.rfc-editor.org/rfc/rfc5280.html); revocation, from its §§3.3 and 6.1.3. That the lab’s client doesn’t look at it, from `VERIFY_DEFAULT` in the documentation of Python’s [ssl](https://docs.python.org/3/library/ssl.html) module. The comparison of names, from §§2, 6.1.1, 6.2 and 6.3 of [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525.html). The chain the server sends, from §4.5.1 of [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html); trust anchors, from the [openssl-verification-options](https://docs.openssl.org/3.5/man1/openssl-verification-options/) manual. All of them are only linked. The certificate and the errors are output from this class’s lab, on Ubuntu 24.04; the table is our own.

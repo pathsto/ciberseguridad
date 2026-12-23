@@ -1,11 +1,11 @@
 ---
-original: 3d7db29efed3
+original: 1624589c263a
 ---
 # Fixing the cause
 
 ## Why turning the check off fixes nothing
 
-Many programs have an option to carry on even if the certificate isn’t valid. It shows up in plenty of forum answers, with a soothing sentence: “the connection is still encrypted anyway.”
+Many programs have an option to carry on even if the certificate isn’t valid. It’s sometimes recommended with a soothing sentence: “the connection is still encrypted anyway.”
 
 It’s true that it’s still encrypted. The question is **with whom**. The keys are agreed on with whoever is at the other end, whoever that may be. Someone sitting on the path can answer in the server’s place, with a certificate they made themselves. The client that doesn’t check accepts it, encrypts the request for that person and sends it to them.
 
@@ -19,14 +19,14 @@ That’s why in this class it’s never turned off, not even for a test. A rejec
 
 ## From the failure to the cause
 
-| What this class’s client says | Common causes | The fix |
+| What this class’s client says | Possible causes | The fix |
 | --- | --- | --- |
 | `Hostname mismatch` | Another name was asked for, one is missing from the certificate, or another server answered | Ask for the right name, or issue a certificate that includes it |
 | `certificate has expired` | Nobody renewed it, or the server is still using the old one | Renew it **and** make the server load it |
 | `certificate is not yet valid` | The client’s clock is slow, or the certificate starts later on | Look at the clock first |
 | `unable to get local issuer certificate` | The authority isn’t on the client’s list, or the middle certificate is missing | Complete the chain, use a known authority, or add that authority after checking whose it is |
 
-The wording changes with the program. `curl` exits with 60 for all three failures in the practice, and the reason is in the text.
+The wording changes with the program and the version. `curl` exits with 60 for all three failures in the practice, and the reason is in the text.
 
 Notice that in all four cases the TCP connection opened. The server is on, the route works and the port accepts connections. And there’s no HTTP code, because the request wasn’t sent.
 

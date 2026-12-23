@@ -1,5 +1,5 @@
 {
-  "original": "e0abd1196783",
+  "original": "d07711e98e79",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A client asks for `pagos.feria.test`. The server presents a certificate that’s in date, signed by an authority on the client’s list, for `puestos.feria.test`. DNS gives the same address for both names. What does the client do?",
@@ -26,7 +26,7 @@
         "It had already expired, and the client had reported only the first failure",
         "The client’s clock went back between one test and the other"
       ],
-      "explicacion": "It had already expired. The dates didn’t change, so the failure was there from before, covered by the other one. A certificate doesn’t lose its dates by having another name: each one is a new document, with everything signed together. And a slow clock would do the opposite: something expired could look in date. To avoid fixing them one at a time, look at the three checks before issuing."
+      "explicacion": "It had already expired. The dates didn’t change, so the failure was there from before, covered by the other one. A certificate doesn’t lose its dates by having another name: each one is a new document, with everything signed together. And a slow clock would do the opposite: something expired could look in date. To avoid fixing them one at a time, look at the three checks before issuing. In the reading’s table, the answers are: accepts; name and authority; date."
     }
   }
 }

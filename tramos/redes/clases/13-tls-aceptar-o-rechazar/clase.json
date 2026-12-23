@@ -40,7 +40,7 @@
     {
       "ref": "x509-rfc",
       "grupo": "base",
-      "para_que": "En inglés. El §4.1.2.5 para las dos fechas y el §6.1.3 para lo que se comprueba en cada certificado de la cadena."
+      "para_que": "En inglés. El §3.3 para la revocación, el §4.1.2.5 para las dos fechas y el §6.1.3 para lo que se comprueba en cada certificado de la cadena."
     },
     {
       "ref": "sni-rfc",
@@ -99,8 +99,8 @@
     }
   ],
   "decision": {
-    "paso": "chequeo-3",
-    "pregunta": "c3-1"
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
   },
   "pasos": [
     {

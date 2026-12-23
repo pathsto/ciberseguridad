@@ -1,11 +1,13 @@
 ---
-original: 10fba66a2167
+original: 0c5ed4127bcd
 ---
 # The guide for the next person in charge
 
 Fictional case. The person who looked after the rowing club’s servers is moving away and leaves this guide. The servers are like the ones in the lab: they use TLS 1.3 without ECH, they read their certificate once, when they open, and the clients always check authority, date and name. The guide is tidy and sounds confident. **Three of the nine statements are wrong.**
 
 For each statement, decide whether it’s correct. For each one you mark as wrong, write **the evidence that refutes it** and **the smallest test** that shows it: a lab command and what you expect it to give. No test needs verification to be turned off. For the correct ones, write what supports them.
+
+Writing the command and what you expect is enough. If you want to run it, set everything up again with `bash autoridad.sh`, copy the `export` line and open the server.
 
 > **Guide to looking after the club’s servers**
 >

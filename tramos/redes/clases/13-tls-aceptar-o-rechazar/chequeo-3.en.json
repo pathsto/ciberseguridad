@@ -1,5 +1,5 @@
 {
-  "original": "1cf4c3f053c6",
+  "original": "6952aaa1903d",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A program stops working because a server’s certificate expired. To get by, someone changes it so that it goes on without checking the certificate. What changed?",
@@ -8,7 +8,7 @@
         "Everything that’s sent now travels unencrypted, in view of anyone looking",
         "The program accepts anyone who answers, and doesn’t know who it’s talking to"
       ],
-      "explicacion": "It doesn’t know who it’s talking to. When it stops checking, it isn’t just the date that’s ignored: so are the name and the authority, and with them the proof of who’s on the other side. The first option is the sentence people repeat most, and the half that’s true makes it dangerous: it’s still encrypted, but for whoever answered. The second exaggerates the other way: the encryption is still there. What has to be done is renew the certificate."
+      "explicacion": "It doesn’t know who it’s talking to. When it stops checking, it isn’t just the date that’s ignored: so are the name and the authority, and with them the proof of who’s on the other side. The first option sounds reasonable, and the half that’s true makes it dangerous: it’s still encrypted, but for whoever answered. The second exaggerates the other way: the encryption is still there. What has to be done is renew the certificate."
     },
     "c3-2": {
       "enunciado": "Fictional case. Twenty tills in a supermarket get into the price server without trouble. Just one rejects it: it says the certificate isn’t valid yet. What do you look at first?",
@@ -26,7 +26,7 @@
         "Find out by another route whose authority it is before deciding",
         "Install it on a single machine: that way, if something goes wrong, the damage stays there"
       ],
-      "explicacion": "Find out whose it is, by a route that doesn’t depend on the server in doubt. An impostor would send its authority’s certificate too, and it would match perfectly. Being the one that signed doesn’t mean it should be trusted. Trying it on a single machine makes the damage smaller, but that machine would start accepting any name that authority signs. If it belongs to your organisation, whoever runs it can give you the certificate."
+      "explicacion": "Find out whose it is, by a route that doesn’t depend on the server in doubt. An impostor would send its authority’s certificate too, and it would match perfectly. Being the one that signed doesn’t mean it should be trusted. Trying it on a single machine makes the damage smaller, but that machine would start accepting any name that authority signs. If it belongs to your organisation, whoever runs it can give you the certificate. Something similar happens in the reading’s library: in the storeroom you look at the clock first; in the reading room, at the list of authorities; and the server isn’t touched, because the entrance accepts it."
     }
   }
 }

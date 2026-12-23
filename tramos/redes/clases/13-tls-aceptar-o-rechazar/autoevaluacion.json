@@ -14,15 +14,15 @@
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. El certificado de un museo vale para `museo.test` y `www.museo.test`. Agregan `entradas.museo.test`, que atiende el mismo servidor, y los clientes lo rechazan. Los otros dos nombres andan. ¿Cuál es el arreglo?",
+      "enunciado": "Caso ficticio. El certificado de un invernadero vale para `invernadero.test` y `www.invernadero.test`. Agregan `visitas.invernadero.test`, que atiende el mismo servidor, y los clientes lo rechazan. Los otros dos nombres andan. ¿Cuál es el arreglo?",
       "tipo": "opcion",
       "opciones": [
-        "Hacer que DNS dé para `entradas` la misma dirección que para `www`",
+        "Hacer que DNS dé para `visitas` la misma dirección que para `www`",
         "Renovar el certificado con los mismos nombres y una fecha más lejana",
-        "Emitir un certificado que incluya `entradas` y hacer que el servidor lo cargue"
+        "Emitir un certificado que incluya `visitas` y hacer que el servidor lo cargue"
       ],
       "correcta": 2,
-      "explicacion": "Emitir uno que incluya el nombre nuevo, y cargarlo. El cliente compara el nombre que pidió con la lista del certificado, y `entradas` no está. Cambiar DNS no ayuda: el servidor ya es el mismo, y la dirección no entra en la comparación. Renovar con los mismos nombres deja la misma falla. Que los otros dos nombres anden muestra que la autoridad y las fechas están bien para esos clientes."
+      "explicacion": "Emitir uno que incluya el nombre nuevo, y cargarlo. El cliente compara el nombre que pidió con la lista del certificado, y `visitas` no está. Cambiar DNS no ayuda: el servidor ya es el mismo, y la dirección no entra en la comparación. Renovar con los mismos nombres deja la misma falla. Que los otros dos nombres anden muestra que la autoridad y las fechas están bien para esos clientes."
     },
     {
       "id": "final-3",
@@ -53,7 +53,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una escuela publica los legajos en `legajos.escuela.test`, con un certificado de la autoridad propia de la escuela. A la misma hora, tres equipos prueban contra el mismo servidor. **Dirección** entra bien. **Biblioteca** dice que el certificado todavía no empezó a valer; su reloj marca 2019. **Guardia**, instalado ayer, dice que no conoce la autoridad. Los tres usan un cliente que informa solo la primera falla. Alguien propone configurar los tres para que no verifiquen. Decí la causa más probable en cada uno, qué arreglás y dónde, si tocás el servidor, qué se perdería con la propuesta y qué observación te haría cambiar de idea.",
       "respuesta_modelo": "El servidor no se toca: Dirección lo acepta, así que para ese equipo pasan la autoridad, la fecha y el nombre. En Biblioteca, la causa más probable es el reloj: se corrige la hora y se prueba de nuevo. En Guardia falta la autoridad de la escuela en su lista: se suma, después de confirmar por otro camino que es la de la escuela. Hay que volver a probar en los dos, porque cada uno mostró solo su primera falla. Con la propuesta, los tres mandarían legajos a cualquiera que contestara por ese nombre, y Dirección perdería algo que hoy anda. Me haría cambiar de idea que Biblioteca siguiera fallando con la hora corregida, o que Guardia, con la autoridad puesta, mostrara otro error. También, que otros equipos con la hora y la lista en orden rechazaran al servidor: ahí sí miraría el certificado.",
-      "explicacion": "La clave es que el mismo servidor da tres resultados, y lo que cambia es el cliente. El error más común es emitir otro certificado, que no arregla ni un reloj ni una lista. El otro es dar por cerrado cada caso con el primer mensaje: un cliente que informa una falla puede estar callando otra. La propuesta parece rápida porque hace desaparecer los dos mensajes, y lo que hace es dejar de preguntar quién contesta, justo en un servicio con datos de alumnos."
+      "explicacion": "La clave es que el mismo servidor da tres resultados, y lo que cambia es el cliente. Un error fácil de cometer es emitir otro certificado, que no arregla ni un reloj ni una lista. Otro es dar por cerrado cada caso con el primer mensaje: un cliente que informa una falla puede estar callando otra. La propuesta parece rápida porque hace desaparecer los dos mensajes, y lo que hace es dejar de preguntar quién contesta, justo en un servicio con datos de alumnos."
     },
     {
       "id": "final-6",

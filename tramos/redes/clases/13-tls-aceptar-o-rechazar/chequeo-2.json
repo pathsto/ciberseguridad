@@ -22,7 +22,7 @@
         "`norte.puestos.feria.test`"
       ],
       "correcta": 0,
-      "explicacion": "`Puestos.Feria.test`. El comodín cubre una sola parte, la primera, y las mayúsculas no cuentan. En `feria.test` no hay ninguna parte en el lugar del asterisco: es el error más frecuente al pedir un certificado, y por eso conviene incluir los dos nombres. En `norte.puestos.feria.test` hay dos partes donde el asterisco cubre una."
+      "explicacion": "`Puestos.Feria.test`. El comodín cubre una sola parte, la primera, y las mayúsculas no cuentan. En `feria.test` no hay ninguna parte en el lugar del asterisco: es fácil pasarlo por alto al pedir un certificado, y por eso conviene incluir los dos nombres. En `norte.puestos.feria.test` hay dos partes donde el asterisco cubre una."
     },
     {
       "id": "c2-3",
@@ -34,7 +34,7 @@
         "El reloj del cliente se atrasó entre una prueba y la otra"
       ],
       "correcta": 1,
-      "explicacion": "Ya estaba vencido. Las fechas no cambiaron, así que la falla estaba desde antes, tapada por la otra. Un certificado no pierde sus fechas por tener otro nombre: cada uno es un documento nuevo, con todo firmado junto. Y un reloj atrasado daría lo contrario: algo vencido podría parecer vigente. Para no arreglar de a una, se miran las tres comprobaciones antes de emitir."
+      "explicacion": "Ya estaba vencido. Las fechas no cambiaron, así que la falla estaba desde antes, tapada por la otra. Un certificado no pierde sus fechas por tener otro nombre: cada uno es un documento nuevo, con todo firmado junto. Y un reloj atrasado daría lo contrario: algo vencido podría parecer vigente. Para no arreglar de a una, se miran las tres comprobaciones antes de emitir. En la tabla de la lectura, las respuestas son: acepta; nombre y autoridad; fecha."
     }
   ]
 }

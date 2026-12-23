@@ -1,5 +1,5 @@
 ---
-original: fd0d5252bc3b
+original: 2f089212f9ad
 ---
 # A test authority and five HTTPS servers
 
@@ -38,7 +38,7 @@ The last line it shows starts with `export TLS13=`. Copy it into every terminal 
 python3 servidor.py
 ```
 
-Leave it open: it shows whether a request reached each server. It closes with Ctrl-C, or on its own after 90 minutes. In another one, follow the practice.
+Leave it open: it shows whether a request reached each server. It closes with Ctrl-C, or on its own after 4 hours. In another one, follow the practice.
 
 Part 5 needs neither the certificates nor the server:
 
@@ -56,8 +56,11 @@ bash check.sh
 - **“Falta la variable TLS13”** (the TLS13 variable is missing): that terminal doesn’t have the `export TLS13=…` line. If you lost it, run `bash autoridad.sh` again: it builds a new folder, and you have to copy the new line into every terminal and reopen the server.
 - **The client rejects all of them with `unable to get local issuer certificate`**: the server and the client are using different folders. Compare `echo "$TLS13"` in both terminals.
 - **“No pude abrir … en el puerto”** (I couldn’t open … on port): another program is using that port, or an earlier server was left open. Look with `ss -ltn`, or use others with `python3 servidor.py --puerto 9130`, and add 1000 to the numbers in the practice. For `mirar.py`, `python3 mirar.py 9130 --puerto 9129`.
-- **“No hubo conexión TCP”** (there was no TCP connection): the server, or `mirar.py`, isn’t open. It isn’t a certificate failure.
+- **“No hubo conexión TCP”** (there was no TCP connection): the server, or `mirar.py`, isn’t open. `mirar.py` waits 5 minutes and closes. It isn’t a certificate failure.
 - **The client says “Falló TLS, y no por el certificado”** (TLS failed, and not because of the certificate) through `mirar.py`: check that `servidor.py` is still open.
+- **You renewed `vencido` and the client accepted without you restarting the server**: the server wasn’t open when you issued, and on opening it read the new certificate. To see the difference, issue the expired one again with `bash emitir.sh vencido reservas.remo.test club 20240101000000Z 20240331235959Z`, reopen the server and repeat the point.
+- **`autoridad.sh` says “Hace falta OpenSSL 3”** (OpenSSL 3 is needed): check it with `openssl version`. The one that comes with macOS is LibreSSL and won’t do: use the virtual machine.
+- **The client says `ACEPTADO con TLSv1.2` without you having added `--tls12`**: your Python is old. Check it with `python3 --version`: you need 3.10 or later.
 
 ## Maintenance
 

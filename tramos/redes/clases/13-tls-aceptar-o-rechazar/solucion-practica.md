@@ -34,7 +34,7 @@ En 1.3, lo que va a la vista termina en el `ServerHello`. Después hay cuatro re
 | `ajeno` | **Falla** | Pasa | Pasa | Autoridad |
 | `doble` | Pasa | **Falla** | **Falla** | Nombre. No muestra la fecha |
 
-Si en `doble` predijiste la fecha, tu tabla está bien igual. Cuál de las dos aparece primero depende del programa, y la lectura solo mostró lo que hace este. Lo que importa es que anotaste las dos.
+Si en `doble` predijiste la fecha, tu tabla está bien igual. Cuál de las dos aparece primero depende del programa: en la parte 3, `curl` nombra la otra. Lo que importa es que anotaste las dos.
 
 ## 3. Cinco servidores y un cliente
 
@@ -48,7 +48,7 @@ En los cinco hubo conexión TCP. Solo en el 8130 llegó un pedido HTTP. En los o
 | 8133, confiando en `ajena` | Acepta | Mismo servidor, otra lista |
 | 8130, confiando en `ajena` | Rechaza por autoridad | Con esa lista, la autoridad del club es la desconocida |
 
-`curl` sale con 0 en el 8130 y con 60 en el 8132. El 60 sale también con las otras dos fallas: el código no las separa, el texto sí.
+`curl` sale con 0 en el 8130 y con 60 en el 8132 y en el 8134. El 60 sale también en el 8131 y en el 8133: el código no separa las fallas, el texto sí. En el 8134, este `curl` nombra la **fecha** y `cliente.py`, el **nombre**. Es el mismo certificado, con las mismas dos fallas. Quien arregle solo lo que nombra el error va a hacer un arreglo distinto según el programa que mire, y los dos quedan a medias.
 
 **El 8133.** Lo único que lo distingue es quién firmó. Cualquiera puede armar una autoridad y firmarse un certificado con ese nombre y esas fechas: es lo que hace `autoridad.sh`. Sin la comprobación, el cliente habría mandado el pedido, bien cifrado, a un servidor que no sabe de quién es.
 
@@ -94,25 +94,25 @@ En las otras rondas cambian los casos y el orden. Si `check.sh` dice «Todo coin
 
 1. **Equivocado.** El archivo trae los dos nombres, está vigente y lo firmó la autoridad de la radio (D). Emitir otro igual no cambia nada mientras el servidor no lo lea.
 2. **Sin sustento.** El cliente informa solo la primera falla. En `movil` la autoridad falló, y del nombre no se sabe nada por C. Por A se sabe más: el servidor presenta un certificado que no vale para `programas.radio.test`. Es probable que `movil` reciba el mismo.
-3. **Correcto.** El archivo vale para `programas` (D), y `estudio` recibió uno que no (A). Son distintos. B agrega que el que presenta sí vale para `vivo`, y E lo explica: el servidor está abierto desde antes del cambio.
+3. **Correcto.** El archivo vale para `programas` (D), y `cabina` recibió uno que no (A). Son distintos. B agrega que el que presenta sí vale para `vivo`, y E lo explica: el servidor está abierto desde antes de que se emitiera el nuevo.
 4. **Equivocado.** Las conexiones van a 198.51.100.7, que es `antena`, el servidor correcto (A y C). Ahí mismo se aceptó `vivo` (B).
-5. **Equivocado.** Seguiría cifrada, pero `estudio` aceptaría a cualquiera que conteste. Además no arregla `movil`, y el arreglo real es más corto que el parche.
+5. **Equivocado.** Seguiría cifrada, pero `cabina` aceptaría a cualquiera que conteste. Además no arregla `movil`, y el arreglo real es más corto que el parche.
 
 **Causas y arreglos:**
 
-1. El servidor sigue usando el certificado anterior. Hay que reiniciarlo o hacer que relea su configuración.
+1. El servidor sigue usando el certificado anterior, que no vale para `programas`. Por eso la dirección nueva no anduvo desde el primer día, y `vivo` siguió andando. Hay que reiniciarlo o hacer que relea su configuración.
 2. `movil` no tiene la «Autoridad de la radio». Hay que sumarla, después de comprobar por otro camino que el archivo es el de la radio.
 
 **Qué va a pasar:**
 
-| | `estudio` | `movil` |
+| | `cabina` | `movil` |
 | --- | --- | --- |
 | Hoy | Falla el nombre | Falla la autoridad |
 | Después de recargar el servidor | Acepta | Falla la autoridad |
 | Después de sumar la autoridad en `movil` | Acepta | Acepta |
 
-Si se empieza por `movil`, es probable que pase de fallar por autoridad a fallar por nombre, hasta que se recargue el servidor. Los dos órdenes sirven. Se comprueba desde `estudio` y desde `movil`, pidiendo `programas.radio.test`, y no mirando el archivo.
+Si se empieza por `movil`, es probable que pase de fallar por autoridad a fallar por nombre, hasta que se recargue el servidor. No es seguro, porque no se sabe quién firmó el certificado anterior. Los dos órdenes sirven. Se comprueba desde `cabina` y desde `movil`, pidiendo `programas.radio.test`, y no mirando el archivo.
 
-**Lo que no se puede saber:** cuándo vencía el certificado anterior, qué otros nombres traía y por qué `movil` no tiene la autoridad.
+**Lo que no se puede saber:** cuándo vence el certificado anterior, quién lo firmó, qué otros nombres trae y por qué `movil` no tiene la autoridad.
 
-El error más común es el 1: el mensaje habla del nombre, y uno corrige el archivo. La prueba que lo evita es la D.
+El error más tentador es el 1: el mensaje habla del nombre, y uno corrige el archivo. La prueba que lo evita es la D.

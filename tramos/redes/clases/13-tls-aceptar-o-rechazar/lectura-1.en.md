@@ -1,5 +1,5 @@
 ---
-original: b874c2449751
+original: 65ddf68cd268
 ---
 # What TLS protects and what stays in view
 
@@ -57,7 +57,7 @@ The program writes in Spanish: `cliente` is client, `servidor` is server, `a la 
 
 1. **ClientHello**: the client offers versions and algorithms, sends its part for agreeing on a key and says the name it’s looking for.
 2. **ServerHello**: the server chooses and sends its part. With both parts, each side works out the same keys. Whoever is only watching can’t work them out.
-3. **From there on, everything in the handshake is encrypted**, including the certificate. `ChangeCipherSpec` carries no information: it’s kept for compatibility with old equipment.
+3. **From there on, everything in the handshake is encrypted**, including the certificate. `ChangeCipherSpec` carries no information: it’s kept so that some devices on the path, which expect to see TLS 1.2, don’t cut the connection.
 
 Up to version 1.2, the certificate travelled in view. In the practice you’ll compare the two.
 

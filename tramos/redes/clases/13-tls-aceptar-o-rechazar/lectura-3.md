@@ -2,7 +2,7 @@
 
 ## Por qué apagar la comprobación no arregla nada
 
-Muchos programas tienen una opción para seguir aunque el certificado no valga. Aparece en muchas respuestas de foros, con una frase tranquilizadora: «total, la conexión sigue cifrada».
+Muchos programas tienen una opción para seguir aunque el certificado no valga. A veces se la recomienda con una frase tranquilizadora: «total, la conexión sigue cifrada».
 
 Es cierto que sigue cifrada. La pregunta es **con quién**. Las claves se acuerdan con quien esté del otro lado, sea quien sea. Alguien metido en el camino puede contestar en lugar del servidor, con un certificado hecho por él mismo. El cliente que no comprueba lo acepta, cifra el pedido para esa persona y se lo manda.
 
@@ -16,14 +16,14 @@ Por eso en esta clase no se apaga nunca, ni para probar. Un rechazo no es el pro
 
 ## De la falla a la causa
 
-| Lo que dice el cliente de esta clase | Causas comunes | El arreglo |
+| Lo que dice el cliente de esta clase | Causas posibles | El arreglo |
 | --- | --- | --- |
 | `Hostname mismatch` | Se pidió otro nombre, falta uno en el certificado, o contestó otro servidor | Pedir el nombre correcto, o emitir un certificado que lo incluya |
 | `certificate has expired` | Nadie lo renovó, o el servidor sigue usando el viejo | Renovar **y** hacer que el servidor lo cargue |
 | `certificate is not yet valid` | El reloj del cliente está atrasado, o el certificado empieza más adelante | Mirar primero el reloj |
 | `unable to get local issuer certificate` | La autoridad no está en la lista del cliente, o falta el certificado del medio | Completar la cadena, usar una autoridad conocida, o sumar esa autoridad después de comprobar de quién es |
 
-Los textos cambian con el programa. `curl` sale con 60 en las tres fallas de la práctica, y el motivo está en el texto.
+Los textos cambian con el programa y con la versión. `curl` sale con 60 en las tres fallas de la práctica, y el motivo está en el texto.
 
 Fijate que en los cuatro casos la conexión TCP se abrió. El servidor está encendido, la ruta anda y el puerto acepta conexiones. Y no hay ningún código HTTP, porque el pedido no se mandó.
 

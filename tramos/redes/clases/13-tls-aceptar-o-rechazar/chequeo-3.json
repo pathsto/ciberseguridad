@@ -10,7 +10,7 @@
         "El programa acepta a cualquiera que conteste, y no sabe con quién habla"
       ],
       "correcta": 2,
-      "explicacion": "No sabe con quién habla. Al dejar de comprobar no se ignora solo la fecha: se ignoran también el nombre y la autoridad, y con ellos la prueba de quién está del otro lado. La primera opción es la frase que más se repite, y su mitad cierta la vuelve peligrosa: sigue cifrada, pero para quien haya contestado. La segunda exagera para el otro lado: el cifrado sigue. Lo que hay que hacer es renovar el certificado."
+      "explicacion": "No sabe con quién habla. Al dejar de comprobar no se ignora solo la fecha: se ignoran también el nombre y la autoridad, y con ellos la prueba de quién está del otro lado. La primera opción suena razonable, y su mitad cierta la vuelve peligrosa: sigue cifrada, pero para quien haya contestado. La segunda exagera para el otro lado: el cifrado sigue. Lo que hay que hacer es renovar el certificado."
     },
     {
       "id": "c3-2",
@@ -34,7 +34,7 @@
         "Instalarlo en un solo equipo: así, si algo sale mal, el daño queda ahí"
       ],
       "correcta": 1,
-      "explicacion": "Averiguar de quién es, por un camino que no dependa del servidor en duda. Un impostor también mandaría el certificado de su autoridad, y coincidiría perfectamente. Que sea la que firmó no dice que haya que confiar en ella. Probar en un solo equipo achica el daño, pero ese equipo pasaría a aceptar cualquier nombre que esa autoridad firme. Si es la de tu organización, quien la administra puede darte el certificado."
+      "explicacion": "Averiguar de quién es, por un camino que no dependa del servidor en duda. Un impostor también mandaría el certificado de su autoridad, y coincidiría perfectamente. Que sea la que firmó no dice que haya que confiar en ella. Probar en un solo equipo achica el daño, pero ese equipo pasaría a aceptar cualquier nombre que esa autoridad firme. Si es la de tu organización, quien la administra puede darte el certificado. En la biblioteca de la lectura pasa algo parecido: en el depósito se mira primero el reloj; en la sala, la lista de autoridades; y el servidor no se toca, porque la entrada lo acepta."
     }
   ]
 }

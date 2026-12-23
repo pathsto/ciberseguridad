@@ -1,5 +1,5 @@
 ---
-original: b394140a3651
+original: 72a79f041a9d
 ---
 # A reference solution
 
@@ -37,7 +37,7 @@ In 1.3, what’s in view ends at the `ServerHello`. After that there are four en
 | `ajeno` | **Fails** | Passes | Passes | Authority |
 | `doble` | Passes | **Fails** | **Fails** | Name. It doesn’t show the date |
 
-If you predicted the date for `doble`, your table is still right. Which of the two comes up first depends on the program, and the reading only showed what this one does. What matters is that you wrote down both.
+If you predicted the date for `doble`, your table is still right. Which of the two comes up first depends on the program: in part 3, `curl` names the other one. What matters is that you wrote down both.
 
 ## 3. Five servers and one client
 
@@ -51,7 +51,7 @@ There was a TCP connection to all five. Only on 8130 did an HTTP request arrive.
 | 8133, trusting `ajena` | Accepts | Same server, another list |
 | 8130, trusting `ajena` | Rejects because of the authority | With that list, the club’s authority is the unknown one |
 
-`curl` exits with 0 on 8130 and with 60 on 8132. The 60 comes out with the other two failures too: the code doesn’t separate them, the text does.
+`curl` exits with 0 on 8130 and with 60 on 8132 and 8134. The 60 comes out on 8131 and 8133 too: the code doesn’t separate the failures, the text does. On 8134, this `curl` names the **date** and `cliente.py`, the **name**. It’s the same certificate, with the same two failures. Whoever fixes only what the error names will make a different fix depending on which program they look at, and both are left half done.
 
 **8133.** The only thing that sets it apart is who signed. Anyone can set up an authority and sign themselves a certificate with that name and those dates: it’s what `autoridad.sh` does. Without the check, the client would have sent the request, nicely encrypted, to a server whose owner it doesn’t know.
 
@@ -97,25 +97,25 @@ In the other rounds the cases and the order change. If `check.sh` says “Todo c
 
 1. **Wrong.** The file carries both names, is in date and was signed by the radio station’s authority (D). Issuing another one like it changes nothing while the server doesn’t read it.
 2. **Unsupported.** The client reports only the first failure. On `movil` the authority failed, and C says nothing about the name. A tells us more: the server presents a certificate that isn’t valid for `programas.radio.test`. `movil` probably receives the same one.
-3. **Correct.** The file is valid for `programas` (D), and `estudio` received one that isn’t (A). They’re different. B adds that the one being presented is valid for `vivo`, and E explains it: the server has been open since before the change.
+3. **Correct.** The file is valid for `programas` (D), and `cabina` received one that isn’t (A). They’re different. B adds that the one being presented is valid for `vivo`, and E explains it: the server has been open since before the new one was issued.
 4. **Wrong.** The connections go to 198.51.100.7, which is `antena`, the right server (A and C). `vivo` was accepted right there (B).
-5. **Wrong.** It would still be encrypted, but `estudio` would accept anyone who answered. Besides, it doesn’t fix `movil`, and the real fix is shorter than the patch.
+5. **Wrong.** It would still be encrypted, but `cabina` would accept anyone who answered. Besides, it doesn’t fix `movil`, and the real fix is shorter than the patch.
 
 **Causes and fixes:**
 
-1. The server is still using the previous certificate. It has to be restarted or made to reread its configuration.
+1. The server is still using the previous certificate, which isn’t valid for `programas`. That’s why the new address hasn’t worked since day one, and `vivo` kept working. It has to be restarted or made to reread its configuration.
 2. `movil` doesn’t have the “Autoridad de la radio.” It has to be added, after checking by another route that the file is the radio station’s.
 
 **What will happen:**
 
-| | `estudio` | `movil` |
+| | `cabina` | `movil` |
 | --- | --- | --- |
 | Today | The name fails | The authority fails |
 | After reloading the server | Accepts | The authority fails |
 | After adding the authority on `movil` | Accepts | Accepts |
 
-If you start with `movil`, it will probably go from failing on authority to failing on name, until the server is reloaded. Both orders work. You check it from `estudio` and from `movil`, asking for `programas.radio.test`, and not by looking at the file.
+If you start with `movil`, it will probably go from failing on authority to failing on name, until the server is reloaded. It isn’t certain, because it’s unknown who signed the previous certificate. Both orders work. You check it from `cabina` and from `movil`, asking for `programas.radio.test`, and not by looking at the file.
 
-**What can’t be known:** when the previous certificate expired, which other names it carried and why `movil` doesn’t have the authority.
+**What can’t be known:** when the previous certificate expires, who signed it, which other names it carries and why `movil` doesn’t have the authority.
 
-The most common mistake is 1: the message talks about the name, and you correct the file. The test that prevents it is D.
+The most tempting mistake is 1: the message talks about the name, and you correct the file. The test that prevents it is D.

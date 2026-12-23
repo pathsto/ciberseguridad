@@ -1,5 +1,5 @@
 {
-  "original": "ebe5f7efd25e",
+  "original": "0cd1782dc9fd",
   "titulo": "TLS: why a client accepts or rejects a server",
   "objetivos": [
     "Locate which TLS 1.3 handshake messages are encrypted and say what someone watching the network can read.",
@@ -28,7 +28,7 @@
       "para_que": "In English. §§6.1.1, 6.2 and 6.3: which name the client compares with and what a wildcard covers."
     },
     "x509-rfc": {
-      "para_que": "In English. §4.1.2.5 for the two dates and §6.1.3 for what’s checked on each certificate in the chain."
+      "para_que": "In English. §3.3 for revocation, §4.1.2.5 for the two dates and §6.1.3 for what’s checked on each certificate in the chain."
     },
     "sni-rfc": {
       "para_que": "In English. §3: why the client says the name it’s looking for in its first message."
