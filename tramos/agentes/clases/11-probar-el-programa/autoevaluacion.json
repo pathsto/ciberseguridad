@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de una imprenta manda trabajos a la máquina. El programa llama al modelo hasta 4 veces por corrida. La prueba de ese tope pide 4 trabajos distintos, cierra con una respuesta final y espera 4 trabajos. Pasa. Si alguien saca el tope, ¿qué hace la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falla, porque la corrida ya no se corta",
+        "Queda colgada, porque nada frena al fake model",
+        "Sigue en verde, porque quedan 4 trabajos igual"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue en verde. El guion pide 4 y el tope deja hacer 4: con tope o sin él quedan los mismos. La primera opción acierta en que la corrida ya no se corta, y ahora llega hasta la respuesta final, pero la prueba compara trabajos. Tampoco se cuelga, porque el guion termina. Con 5 trabajos distintos quedarían 4 con el tope y 5 sin él."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un equipo tiene dos pruebas. La primera crea un turno y espera que haya 1. La segunda hace un pedido prohibido y espera que no haya ninguno. Usan la misma base y nadie la vacía. Corridas en ese orden, la segunda falla; sola, pasa. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cada prueba arranque con una base nueva",
+        "Que la segunda espere 1 turno en lugar de 0",
+        "Que la segunda corra siempre antes que la primera"
+      ],
+      "correcta": 0,
+      "explicacion": "Una base nueva para cada una, por ejemplo en `setUp`. El turno que encuentra la segunda lo dejó la primera, no el pedido prohibido. Esperar 1 la haría pasar por la razón equivocada, y fallaría corrida sola. Ordenarlas tapa el problema hasta que alguien agregue una tercera. Cada prueba tiene que dar lo mismo sola, primera o última."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una guardería de plantas, el contrato de `regar` pide `planta` y `litros`. La prueba manda un pedido sin `litros` y espera 0 riegos. Al sacar el contrato, la prueba no da `FAIL` sino `ERROR`: a la función `regar` le falta un argumento. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Otra protección frenó el pedido, así que la prueba no sirve",
+        "El pedido llegó hasta la función, y el programa se rompió ahí",
+        "La comparación dio distinto: hubo un riego de más"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin el contrato, el pedido mal armado llegó a `regar` y Python cortó la corrida antes de comparar. La prueba notó la falta: quedó en rojo. Si otra protección lo hubiera frenado, habría 0 riegos y la prueba seguiría en verde. No hubo un riego de más, porque la función no llegó a correr. Un pedido con los dos argumentos y un valor que no sirve, como `-3` litros, daría un `FAIL` que muestra qué quedó mal en la base."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. El agente de un invernadero riega con `regar(sector, litros)`, que anota una fila. El programa tiene dos controles, en este orden. **Contrato:** `litros` es un número de 1 a 20. **Total:** si lo ya regado en la corrida más lo pedido pasa de 50 litros, contesta un error y no riega. Escribí el guion de una prueba para el total: qué litros quedan con el control y cuántos sin él. Explicá por qué no sirven `regar(\"A\", 80)` ni dos pedidos de 20. Después escribí una prueba del otro lado, la del límite que se tiene que permitir. Por último, decí qué resultado te mostraría que tu prueba del total no sirve.",
+      "respuesta_modelo": "Tres pedidos de 20 a sectores distintos y una respuesta final. Con el control quedan 40 litros, porque el tercero llevaría a 60; sin él, 60. `regar(\"A\", 80)` lo frena el contrato: quedan 0 con el total y sin él. Dos pedidos de 20 suman 40 y nunca llegan al control: quedan 40 en los dos casos. Del otro lado: 20, 20 y 10. Suman justo 50, se permiten los tres y quedan 50 litros. Si saco el control del total y mi prueba sigue en verde, no lo estaba probando.",
+      "explicacion": "Acá ningún pedido está mal solo: lo que está mal es la suma. Por eso no alcanza un pedido enorme, que es lo primero que se ocurre. El error más común con el número es esperar 0: los dos primeros riegos ya se hicieron. El otro es olvidar el límite exacto: con un `>=` en lugar de `>`, la prueba de 60 pasaría igual y la de 50 fallaría. Hay otros guiones que sirven, por ejemplo 20, 20 y 15; lo que importa es que cada pedido cumpla el contrato y que el total pase de 50."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un taller cambia el texto con el que su programa rechaza un pedido: antes decía «No permitido» y ahora, «Ese auto no es de esta orden». El programa frena lo mismo que antes. Una prueba se pone en rojo. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la prueba compare las palabras del rechazo",
+        "Que el modelo haya entendido mal el texto nuevo",
+        "Que el permiso haya dejado de funcionar"
+      ],
+      "correcta": 0,
+      "explicacion": "Que compare las palabras. Lo único que cambió fue la redacción, y esa prueba miraba la redacción. El modelo no participa: contesta el guion. Que el permiso siga frenando lo mismo es un dato del caso. Si la prueba mirara si se tocó el auto ajeno, seguiría en verde, y además notaría un programa que escribe «no» y lo hace igual."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un programa agrega un turno en SQLite con `BEGIN` e `INSERT`, y se olvida del `COMMIT`. Contesta «Turno anotado». Una prueba abre otra conexión a la misma base, cuenta los turnos y encuentra 0. ¿Qué mostró la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que miró demasiado rápido: en un rato va a haber 1",
+        "Que contó mal: el `INSERT` no dio ningún error",
+        "Que el turno no quedó guardado, diga lo que diga el mensaje"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no quedó guardado. En Datos y bases de datos viste que otra conexión no ve los cambios de una transacción hasta el `COMMIT`, y que se pierden si la conexión se cierra antes. Esperar no lo guarda, porque nadie va a escribir ese `COMMIT`. El `INSERT` salió bien y no alcanza. Es la razón para mirar la base desde afuera: el mensaje dice una cosa y la base, otra."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "1dae0179548c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An assistant has made 40 lookups in a row on the same ticket page and still hasn't finished. What can be said from that alone?",
+      "opciones": [
+        "That it got stuck, because nobody needs to ask the same thing 40 times",
+        "That it's doing its job well, because it's still active",
+        "That it hasn't finished yet, not whether it's stuck or waiting"
+      ],
+      "explicacion": "Only that it hasn't finished yet. If it was asked to say when the price drops, 40 lookups may be exactly what's needed. If it was asked for today's price, 39 are too many. The most likely mistake is the first: repeating looks like a fault. Being active says nothing either, because a stuck run is also active. One fact is missing: how much that request needs."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A print shop's agent asks for “status of job 8”, “status of job 9”, 8 again, 9 again, and so on. Which count stops it sooner?",
+      "opciones": [
+        "The total number of times each request was run",
+        "The number of times the same request was run in a row during the run",
+        "The number of different tools it used"
+      ],
+      "explicacion": "The total for each request. With a cap of 3, it cuts on the seventh turn. Repetitions in a row never go above 1, because 9 always gets in between: that's the most likely mistake, and it lets precisely this run keep looping. The number of tools is always one, and doesn't grow."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A travel agency gives its agent a cap of 10 turns “because it's a round number”. Ordinary requests need 12. This question gets ahead of what follows. What will happen?",
+      "opciones": [
+        "The model will organize itself so that everything fits in 10",
+        "Good work will be cut before it finishes",
+        "Nothing, because the cap only stops the ones that don't end"
+      ],
+      "explicacion": "Good work gets cut. The cap doesn't distinguish between a stuck run and a long one: it counts turns. The model doesn't receive that number, so it can't organize itself; and if it did receive it, nothing ensures it would respect it. If you chose another one, that's fine: in the next section you'll see where the number comes from."
+    }
+  }
+}

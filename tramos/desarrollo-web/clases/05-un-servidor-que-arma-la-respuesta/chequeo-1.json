@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club tiene 400 socios, y cada uno tiene su página: `/socios/31`, `/socios/32` y así. Los datos están en una lista y cambian todos los días. Para contestar las 400 direcciones, ¿qué es lo mínimo que hay que escribir en el servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un archivo por socio, que el servidor busca por su número",
+        "Una función por socio, unida a su dirección",
+        "Una función que recibe el número y arma la página"
+      ],
+      "correcta": 2,
+      "explicacion": "Una sola función. La dirección tiene una parte fija y una que cambia, y esa parte llega a la función como un dato. Con un archivo por socio también se puede contestar, pero son 400 y habría que rehacerlos cada vez que algo cambia. Con una función por socio, las 400 harían lo mismo. El error más común es imaginar que detrás de cada dirección hay algo guardado con ese nombre: puede no haberlo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La única ruta de un programa es `@app.get(\"/recetas/<int:numero>\")`. La función busca la receta y, si no está, llama a `abort(404, description=\"No tenemos esa receta.\")`. Llega `GET /recetas/flan`. ¿Qué recibe quien lo pidió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un 404 con «No tenemos esa receta.»",
+        "Un 404 con el texto propio de Flask",
+        "Un 500, porque «flan» no se puede convertir en número"
+      ],
+      "correcta": 1,
+      "explicacion": "Un 404 con el texto de Flask. `int` no acepta «flan», así que la ruta no coincide y la función no corre: nadie llega al `abort`. No hay un error del programa, porque Flask descarta la ruta antes de llamar a nadie. El primer 404 sería el de `GET /recetas/900`, si esa receta no está. Qué había que mirar: si la dirección tiene la forma de alguna ruta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En el mismo programa de recetas, sin otras rutas, llega `POST /recetas/900`. La receta 900 no existe. ¿Qué código vuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "405, porque la dirección tiene una ruta y ninguna acepta `POST`",
+        "404, porque la receta 900 no está en la lista",
+        "200, porque la dirección tiene la forma correcta"
+      ],
+      "correcta": 0,
+      "explicacion": "405. La dirección coincide con la ruta, pero `@app.get` no acepta `POST`. Flask contesta antes de llamar a la función, así que nadie llegó a buscar la receta: que no exista no cambia nada. El 404 es la respuesta tentadora, porque el dato de verdad falta. Mirá el orden: primero se compara la forma y el método; recién después corre la función."
+    }
+  ]
+}

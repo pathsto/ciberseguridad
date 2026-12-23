@@ -1,0 +1,28 @@
+{
+  "original": "c1d8a987d4f7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Write the museum’s conclusion with its five parts. Under “what is not known”, put at least one thing.",
+      "respuesta_modelo": "Each day the museum opens, the alarm is set that night. From 2 to 8 November 2026. 6 of the 6 days it opened were looked at. It was set on 5; Thursday 5 is missing. It is not known why that day is missing, whether the alarm would have gone off on the nights it was set, or what happened in other weeks.",
+      "explicacion": "It is 5 out of 6, not 6 out of 6: Monday’s setting does not belong to any open day. If under what is not known you put whether anyone got in on Thursday, that is valid too: neither list says so. What is not valid is “it is almost always done”, because it does not let anyone see how many cases it talks about."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a cooperative, every large payment has to be approved in a program first. You want to check whether that happened in March. Where do you get the list of payments from?",
+      "opciones": [
+        "From the program where they are approved",
+        "From the bank transactions",
+        "From the person who approves them"
+      ],
+      "explicacion": "From the bank transactions. A payment made without approval shows up at the bank and not in the program: exactly the case you are looking for. The program is the other half of the cross-check. The person who approves knows about the payments that reached them, not the ones that bypassed them."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In April, 9 suppliers of a pasta factory finished their work. That month, 9 supplier accesses were removed. What do you do with those two numbers?",
+      "opciones": [
+        "Look, for each supplier that finished, for its removed access",
+        "Write that 9 out of 9 were removed and close the review",
+        "Count the removed accesses again with someone else"
+      ],
+      "explicacion": "Look for each supplier. Having 9 and 9 does not mean they are the same ones: one removed access may belong to another supplier while one was left open. Counting again confirms the total, and the problem is not in the total."
+    }
+  }
+}

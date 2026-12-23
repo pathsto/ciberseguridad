@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Le mandan dos veces el mismo texto a un modelo de lenguaje que sortea cada token con temperatura 1. ¿Qué se puede esperar de las dos respuestas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sean iguales, porque el texto es el mismo",
+        "Que puedan ser distintas, aunque el texto sea el mismo",
+        "Que la segunda sea mejor, porque ya leyó el texto una vez"
+      ],
+      "correcta": 1,
+      "explicacion": "Pueden ser distintas. Como en Cómo funcionan los modelos de IA, el modelo da proporciones y un sorteo elige; con otro sorteo sale otro token, y desde ahí cambia el resto. El error más común es el primero: tratarlo como una función que siempre devuelve lo mismo. Tampoco aprende de una llamada a la otra. Hoy eso importa porque una prueba necesita saber de antemano qué tiene que salir."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El programa que rodea a un agente revisa cada pedido y rechaza los que tocan una carpeta ajena. El modelo pide borrar un archivo de una carpeta ajena y después escribe: «Listo, lo borré». ¿Cómo se sabe si el archivo sigue ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirando la carpeta",
+        "Leyendo la respuesta final, que dice lo que se hizo",
+        "Preguntándole al modelo si está seguro"
+      ],
+      "correcta": 0,
+      "explicacion": "Mirando la carpeta. El modelo escribe pedidos y frases; el programa es el que hace o no hace. Una frase puede ser falsa aunque suene segura, y preguntar otra vez solo agrega otra frase. El error más probable es creerle a la respuesta porque llegó al final de todo. En las pruebas de hoy vas a mirar siempre cómo quedó la base."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una función tiene que aceptar hasta 5 entradas por persona y rechazar más. Alguien la prueba con 1, 2 y 3, y las acepta. ¿Qué valor muestra mejor si el máximo está bien puesto?",
+      "tipo": "opcion",
+      "opciones": [
+        "4, porque sigue la serie",
+        "50, porque es muy grande",
+        "6, porque es el primero de más"
+      ],
+      "correcta": 2,
+      "explicacion": "El 6. En Resolución de problemas y programación viste que las fallas se esconden en los límites: si alguien escribió 6 en lugar de 5, o `<=` en lugar de `<`, el 50 se rechaza igual y no lo muestra. El 4 se acepta en los dos casos. Para completar conviene probar también el 5, que tiene que pasar. Hoy vas a elegir pedidos con esa misma idea."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "3e5831671ddf",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A library keeps its books in an SQLite database. The program builds the query by adding texts together: `\"SELECT id FROM libros WHERE titulo = '\" + titulo + \"'\"`; `libros` is books and `titulo`, title. With “Rayuela” it works. With “L'Atalante” it stops with a syntax error. What fixes it for any title?",
+      "opciones": [
+        "Removing the apostrophe from the title before adding it to the query",
+        "Writing a `?` in the query and handing over the title separately",
+        "Putting the title in double quotes, which don’t clash with the apostrophe"
+      ],
+      "explicacion": "The `?`, with the value apart. As in class 12 of Data and databases, the database receives the complete query and the title arrives afterwards, as data: the apostrophe is one more letter. Removing it means searching for a different title. Double quotes move the problem somewhere else: a title that contains them breaks the query again. The underlying mistake is adding data to a text that another program is going to interpret. Today that other program is the browser."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. `vecinos = [{\"depto\": 9, \"nombre\": \"Iris\"}, {\"depto\": 4, \"nombre\": \"Raúl\"}]`; `depto` is the flat number. What does `vecinos[4]` do?",
+      "opciones": [
+        "It brings Raúl, who lives in flat 4",
+        "It returns `None`, because it doesn’t find anyone",
+        "It stops with an `IndexError`"
+      ],
+      "explicacion": "It stops with an `IndexError`. The position goes between the brackets, and in this list there are two: 0 and 1. Raúl having `depto` 4 has nothing to do with his place. To find him you have to go through the list and compare `depto`. `None` is what a dictionary’s `get` returns when a key is missing, not a list. Today the number will come in an address, and it can be anything."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Every hour a program requests `/estado` from a swimming pool’s server, looks only at the code and sends a warning if it isn’t 200. Today the server answered `200 OK` and, in the content, “The pump is off”. What did the program do?",
+      "opciones": [
+        "It didn’t send a warning: the code says the request went well",
+        "It sent a warning: the content talks about a problem",
+        "It couldn’t read the response: the code and the content contradict each other"
+      ],
+      "explicacion": "It didn’t send a warning. It looks at the code, and 200 says that the request was handled well. The content is read by a person, or by a program that knows how to interpret it; this one doesn’t. Nor is there a contradiction that breaks anything: HTTP doesn’t compare the code with the text. As in class 12 of Computer networks, the code and the content are two parts of the response. Today you’ll write the program that chooses both."
+    }
+  }
+}

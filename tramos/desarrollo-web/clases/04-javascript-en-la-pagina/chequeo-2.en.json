@@ -1,0 +1,32 @@
+{
+  "original": "8230906837d7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A tournament’s page has the list of people who signed up. A program on the page adds the name you type to the list and sends nothing anywhere. Julia adds hers and sees it. A minute later, Omar opens the same page on his phone. What does Omar see?",
+      "opciones": [
+        "The list with Julia’s name",
+        "The list without Julia’s name",
+        "The list with the name, once Julia closes the page"
+      ],
+      "explicacion": "He sees it without Julia. The program changed the page that is open in Julia’s browser, and nothing else. Omar receives the same file as always. It is easy to choose the first one, because Julia saw her name on “the page”, as if there were only one; there is one for each browser that opened it. Closing the tab does not save: it discards the change. For Omar to see it, the name has to travel to a server that saves it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On a radio station’s page there is a “See more” button. The program says `boton.addEventListener(\"click\", abrir())`. The function `abrir` (open) works well and returns nothing. What happens?",
+      "opciones": [
+        "It opens by itself on loading, and the click does nothing",
+        "It opens with each click, as was expected of it",
+        "It never opens, and the console is left empty"
+      ],
+      "explicacion": "It opens by itself on loading. With the parentheses, `abrir()` is called at that moment, and what the browser is left with as its instruction is what it returned: nothing. That is why the click does nothing. Without parentheses you hand over the function. The third option is what would happen with the event name misspelt, such as `\"clik\"`: there is no error there either, and the function does not run even once."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A club publishes a list with each member’s phone number. So that only the committee sees them, the program sets `hidden = true` on the phone numbers when the person looking is not on the committee. Is that enough?",
+      "opciones": [
+        "Yes: an element with `hidden` is not drawn",
+        "Yes, if the function is also called when the page loads",
+        "No: the phone numbers are already in that browser"
+      ],
+      "explicacion": "It is not enough. The phone numbers arrived with the page, and anyone can read them with the browser’s tools. It is true that they are not drawn, and that answers another question: what can be seen, not what one has. Calling the function on loading stops them from showing up for an instant; the data arrived all the same. For someone not to be able to see something, the server must not send it to them."
+    }
+  }
+}

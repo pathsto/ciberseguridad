@@ -1,0 +1,62 @@
+{
+  "original": "d1e06f4a761e",
+  "titulo": "Looking after whoever responds: how many alerts fit in a shift",
+  "objetivos": [
+    "Work out, for each shift, how many interruptions there were, how many repeated a cause and how many were closed without doing anything.",
+    "Set a limit per shift from the time available and what a case takes.",
+    "Decide for each rule whether it interrupts, is looked at in working hours, is grouped, is fixed or is retired, with a reason, a person responsible and a review date.",
+    "Check a plan by running the alerts again: the load, the real cases and the delay.",
+    "Explain why rewarding fast closing invites people to close without looking and suggest another measure."
+  ],
+  "saber_antes": [
+    "Join two tables with `LEFT JOIN` without losing rows, as in class 4 of Data and databases.",
+    "Count by group with `GROUP BY` and `COUNT`, as in class 5 of Data and databases.",
+    "Open a terminal, move between folders and edit a text file. You don’t need to have done another class in this stage: the alerts come already grouped by cause, and what you need about rules is explained here."
+  ],
+  "entender": [
+    "Why an average that meets the limit can hide a night nobody could cope with.",
+    "Why an alert closed without doing anything doesn’t prove that the alert was no use.",
+    "Why rewarding fast closing means that closing time stops telling you anything."
+  ],
+  "construir": {
+    "que": "An SQL query that measures the load of each shift and a plan with a decision for each of eight rules, with a reason, a person responsible and a review date, tested on four weeks of alerts.",
+    "comprobar": "`check.sh` runs the four weeks again with your plan: no shift goes over the limit, each real case keeps an alert and it arrives within the time it could wait. Then send `copia demorada` to working hours: the limit is still met, and C33 is seen 51 hours later when it could wait 20."
+  },
+  "bibliografia": {
+    "sre-guardia": {
+      "para_que": "In English. “Balance in Quality” and “Operational Overload” are the reading for part 1 of the practice: where a limit per shift comes from and what tiredness does."
+    },
+    "sre-interrupciones": {
+      "para_que": "In English, “Actually analyze tickets”. Looking for the cause of what keeps coming back and silencing the alert until the date of the fix."
+    },
+    "ncsc-practicas": {
+      "para_que": "In English. Reviewing the rules that go off most, removing cautiously and why a rule that never alerted can be useful."
+    },
+    "guardia-cultura": {
+      "para_que": "In English, “Iteration and Improvement”. Why the mean response time, on its own, says little."
+    },
+    "alarmas-soc": {
+      "para_que": "In English, the introduction. What happens in security centres where people are assessed on the tickets they close."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two per shift (8 min)",
+      "texto": "Fictional case. At the Biblioteca Rodante Amancay, Irene Paz, Tomás Luna and Rocío Vera take 12-hour turns dealing with the alerts from their machines. Irene reviews the last four weeks: “There were 112 alerts in 56 shifts. That’s two per shift, and two can be dealt with well. We’re right on the limit.” Rocío answers: “On the night of the 11th I couldn’t look at anything calmly.” Tomás suggests switching off every rule whose alerts were always closed without doing anything. Irene, putting up a poster showing who closes fastest, and giving a prize. Can Irene and Rocío both be right? What would make you accept or reject Tomás’s idea? What do you expect to happen with the poster? Answer without looking anything up. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "Before starting (6 min)" },
+    "lectura": { "titulo": "Attention runs out too" },
+    "chequeo-1": { "titulo": "How much did each shift get? (5 min)" },
+    "lectura-2": { "titulo": "Five destinations for a rule" },
+    "chequeo-2": { "titulo": "What do you do with this rule? (5 min)" },
+    "lectura-3": { "titulo": "Testing the change without rewarding haste" },
+    "chequeo-3": { "titulo": "What’s left to look at? (5 min)" },
+    "practica": { "titulo": "Four weeks at Amancay" },
+    "error": {
+      "titulo": "The December report (18 min)",
+      "pista": "When a sentence explains why something works, look for that rule’s real case: which day it went off, how many times and how it was closed."
+    },
+    "final": { "titulo": "New cases (22 min)" },
+    "entrega": { "titulo": "Your decisions and your answer, revised (20 min)" }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "En la radio, ¿cuánto cuesta cada opción a 12 meses y cuál conviene? ¿Por qué no es la misma que a 24?",
+      "respuesta_modelo": "El equipo propio cuesta 450 más 600, 1050. El servicio cuesta 250 más 540, 790. A 12 meses conviene el servicio, por 260. A 24 convenía el equipo propio porque recién desde el mes 13 el servicio cobra más, y porque instalarlo cuesta más pero se paga una sola vez.",
+      "explicacion": "La mitad de 1650 es 825 y la mitad de 1810 es 905. Quien divide sigue eligiendo el equipo propio. Al rehacer la cuenta, conviene el servicio. Si no recordás los números, lo que importa es qué renglones no se achican con el plazo."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un museo va a usar un programa 24 meses. La oferta A dice «2400 pesos por 24 meses». La oferta B dice «1500 pesos por 12 meses» y no aclara nada más. ¿Cuál cuesta menos para el museo?",
+      "opciones": [
+        "No se sabe todavía: falta el total de B a 24 meses",
+        "La A, porque sale 100 pesos por mes y la B, 125",
+        "La B, porque su total es 900 pesos más bajo"
+      ],
+      "correcta": 0,
+      "explicacion": "No se sabe. B puede tener una parte que se paga una sola vez: si fueran 1200 de instalación y 25 por mes, a 24 meses costaría 1800, menos que A. Si fueran 125 por mes parejos, costaría 3000. Pasar a pesos por mes parece resolverlo, pero reparte también lo que se paga una vez. Restar los totales compara 24 meses con 12."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos programas necesitan las mismas 40 horas de capacitación, al mismo valor. Quien los compara deja ese renglón afuera de las dos cuentas. ¿Qué pasa con el resultado?",
+      "opciones": [
+        "La diferencia queda mal y los totales también",
+        "La diferencia queda bien y los totales, cortos",
+        "La diferencia queda bien y los totales también"
+      ],
+      "correcta": 1,
+      "explicacion": "La diferencia queda bien, porque se saca lo mismo de los dos lados. Los totales quedan cortos: quien apruebe el pedido se va a encontrar con 40 horas que nadie anunció. Por eso se puede dejar afuera para elegir, y hay que volver a sumarlo para pedir."
+    }
+  ]
+}
