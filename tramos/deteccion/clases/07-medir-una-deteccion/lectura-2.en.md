@@ -1,5 +1,5 @@
 ---
-original: cf07653f3d63
+original: db9cb6fae931
 ---
 # Forty to speak for four hundred (9 min)
 
@@ -44,7 +44,7 @@ en porcentaje:  de 8,3 % a 37,7 %
 
 The **95%** describes the method, not your range: out of every 100 samples drawn this way, about 95 or more give a range that contains the real value. Resampling your own data, as in Probability, gives a similar result.
 
-> **Source:** the method that rules out the values that would make the result odd is Clopper and Pearson’s, described in [Binomial proportion confidence interval](https://en.wikipedia.org/w/index.php?title=Binomial_proportion_confidence_interval&oldid=1388356742), and the sum for a draw without repeats, in [Hypergeometric distribution](https://en.wikipedia.org/wiki/Hypergeometric_distribution), both by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en). Changes: explanation without formulas and our own case.
+> **Source:** the method that rules out the values that would make the result odd is Clopper and Pearson’s, described in [Binomial proportion confidence interval](https://en.wikipedia.org/w/index.php?title=Binomial_proportion_confidence_interval&oldid=1388356742), and the sum for a draw without repeats, in [Hypergeometric distribution](https://en.wikipedia.org/w/index.php?title=Hypergeometric_distribution&oldid=1364778061), both by Wikipedia contributors, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.en). Changes: explanation without formulas and our own case.
 
 ## How many to review
 

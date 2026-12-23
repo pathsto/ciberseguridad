@@ -41,7 +41,7 @@ en porcentaje:  de 8,3 % a 37,7 %
 
 El **95 %** describe al método, no a tu rango: de cada 100 muestras sorteadas así, cerca de 95 o más dan un rango que contiene el valor real. Volver a muestrear los propios datos, como en Probabilidad, da un resultado parecido.
 
-> **Fuente:** el método que descarta los valores que harían raro el resultado es el de Clopper y Pearson, contado en [Binomial proportion confidence interval](https://en.wikipedia.org/w/index.php?title=Binomial_proportion_confidence_interval&oldid=1388356742), y la cuenta de un sorteo sin repetir, en [Hypergeometric distribution](https://en.wikipedia.org/wiki/Hypergeometric_distribution), los dos de colaboradores de Wikipedia, en inglés, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: explicación sin fórmulas y caso propio.
+> **Fuente:** el método que descarta los valores que harían raro el resultado es el de Clopper y Pearson, contado en [Binomial proportion confidence interval](https://en.wikipedia.org/w/index.php?title=Binomial_proportion_confidence_interval&oldid=1388356742), y la cuenta de un sorteo sin repetir, en [Hypergeometric distribution](https://en.wikipedia.org/w/index.php?title=Hypergeometric_distribution&oldid=1364778061), los dos de colaboradores de Wikipedia, en inglés, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: explicación sin fórmulas y caso propio.
 
 ## Cuántas revisar
 

@@ -48,7 +48,7 @@ Una medida de una regla se puede usar si dice cinco cosas: **qué** se midió, *
 
 La segunda es más larga y promete menos. También es la única con la que alguien puede decidir algo.
 
-> **Solo consulta:** que toda medida tiene incertidumbre, y que un intervalo de confianza ayuda a verla, en el §3.1.5 de [SP 800-55v1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf), del NIST, el instituto de estándares de Estados Unidos, en inglés. Paráfrasis; la panadería es inventada.
+> **Solo consulta:** que una medida hecha con cuidado igual puede tener errores, y que un intervalo de confianza ayuda a verlos, en el §3.1.5 de [SP 800-55v1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf), del NIST, el instituto de estándares de Estados Unidos, en inglés. Paráfrasis; la panadería es inventada.
 
 ## Para llevarte
 

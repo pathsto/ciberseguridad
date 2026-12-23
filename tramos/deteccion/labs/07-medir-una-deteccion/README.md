@@ -39,8 +39,8 @@ python3 trabajo/cuenta.py
 nano trabajo/respuestas.txt
 bash check.sh dia
 python3 consultar.py regla.sql
-bash check.sh prueba
 nano trabajo/criterio.txt
+bash check.sh prueba
 python3 muestra.py sortear
 python3 muestra.py ver
 nano trabajo/muestra.csv
@@ -53,7 +53,7 @@ bash check.sh abrir
 
 En `nano`, Ctrl-O y Enter guardan, y Ctrl-X sale. `bash preparar.sh 16` arma siempre la ronda 16. Para empezar otra, cambiale el nombre a `trabajo/`.
 
-En `muestra.csv`, la decisión es `util`, `no` o `duda`. También valen `útil`, `useful`, `yes`, `inútil`, `not useful` y `doubt`. Si en `por_que` escribís una coma, poné el texto entre comillas. El rango puede ir en alertas (`de 20 a 90`) o en porcentaje (`de 5 % a 22,5 %`), con coma o con punto decimal.
+En `muestra.csv`, la decisión es `util`, `no` o `duda`. También valen `útil`, `useful`, `yes`, `inútil`, `not useful` y `doubt`. Si en `por_que` escribís una coma, poné el texto entre comillas. El rango puede ir en alertas (`de 20 a 90`) o en porcentaje (`de 5 % a 22,5 %`), con coma o con punto decimal. En las respuestas con números podés dejar la cuenta a la vista: `3 ÷ 30 = 10 %`.
 
 ## Si algo falla
 

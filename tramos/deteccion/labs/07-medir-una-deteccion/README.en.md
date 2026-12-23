@@ -1,5 +1,5 @@
 ---
-original: 72091f368b55
+original: 39cb019a32d5
 ---
 # Measuring a rule: how many alerts are useful and how much gets away
 
@@ -42,8 +42,8 @@ python3 trabajo/cuenta.py
 nano trabajo/respuestas.txt
 bash check.sh dia
 python3 consultar.py regla.sql
-bash check.sh prueba
 nano trabajo/criterio.txt
+bash check.sh prueba
 python3 muestra.py sortear
 python3 muestra.py ver
 nano trabajo/muestra.csv
@@ -56,7 +56,7 @@ bash check.sh abrir
 
 In `nano`, Ctrl-O and Enter save, and Ctrl-X exits. `bash preparar.sh 16` always sets up round 16. To start another one, rename `trabajo/`.
 
-In `muestra.csv`, the decision is `util` (useful), `no` or `duda` (doubt). `útil`, `useful`, `yes`, `inútil`, `not useful` and `doubt` also work. If you write a comma in `por_que` (why), put the text in quotation marks. The range can go in alerts (`de 20 a 90`, or `20 to 90`) or as a percentage (`5% to 22.5%`), with a decimal comma or point.
+In `muestra.csv`, the decision is `util` (useful), `no` or `duda` (doubt). `útil`, `useful`, `yes`, `inútil`, `not useful` and `doubt` also work. If you write a comma in `por_que` (why), put the text in quotation marks. The range can go in alerts (`de 20 a 90`, or `20 to 90`) or as a percentage (`5% to 22.5%`), with a decimal comma or point. In answers with numbers you can leave the sum in view: `3 ÷ 30 = 10%`.
 
 These are the names in `respuestas.txt`. Write after the colon, on a single line:
 

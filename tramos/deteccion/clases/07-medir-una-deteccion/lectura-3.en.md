@@ -1,5 +1,5 @@
 ---
-original: e8301f71e210
+original: 5ac5a097532a
 ---
 # What raised no alert (8 min)
 
@@ -51,7 +51,7 @@ A measure of a rule can be used if it says five things: **what** was measured, *
 
 The second one is longer and promises less. It’s also the only one that lets someone decide anything.
 
-> **For reference only:** that every measurement has uncertainty, and that a confidence interval helps to see it, in §3.1.5 of [SP 800-55v1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf), by NIST, the United States standards institute. Paraphrase; the bakery is invented.
+> **For reference only:** that a careful measurement can still have errors, and that a confidence interval helps to see them, in §3.1.5 of [SP 800-55v1](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-55v1.pdf), by NIST, the United States standards institute. Paraphrase; the bakery is invented.
 
 ## To take away
 

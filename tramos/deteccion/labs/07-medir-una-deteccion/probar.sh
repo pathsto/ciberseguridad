@@ -75,6 +75,11 @@ resp alertas_dia 403,5; resp utiles_dia 3.6; acepta dia 'la solución'
 resp alertas_dia 404; resp utiles_dia 4; acepta dia 'redondeada'
 resp alertas_dia 400; rechaza dia 'sin sumar las útiles' 'alertas_dia: revisalo'
 resp alertas_dia 404; resp utiles_dia 90; rechaza dia 'las del ensayo' 'utiles_dia: revisalo'
+resp alertas_dia '3,6 + 399,9 = 403,5'; resp utiles_dia '3,6 (unas 4)'; acepta dia 'con la cuenta a la vista'
+resp utiles_dia '4 × 0,9 = 3,6'; acepta dia 'con la cuenta a la vista'
+resp utiles_dia '100 × 0,9 = 90'; rechaza dia 'la cuenta del ensayo' 'utiles_dia: revisalo'
+resp utiles_dia '90 (3,6)'; rechaza dia 'el dato bueno entre paréntesis' 'utiles_dia: revisalo'
+resp alertas_dia 404
 resp utiles_dia 4
 cp trabajo/cuenta.py bien.py
 sed -i.bak 's/^    inutiles = .*/    inutiles = eventos * avisa_normal/' trabajo/cuenta.py
@@ -127,6 +132,11 @@ PY
 sed -n 's/^rango: //p' trabajo/respuestas.txt
 resp rango "$((utiles * 10)) a $((utiles * 10))"; rechaza muestra 'sin rango, solo la proporción' 'no sale de tu muestra'
 resp rango "$(python3 rango.py $((utiles * 10)) 400 | sed -n 's/.*%: //p')"; rechaza muestra 'como si se hubieran decidido las 400' 'no sale de tu muestra'
+resp rango "$en_alertas en las 400"; acepta muestra 'como lo muestra rango.py'
+resp rango "${en_alertas/ a / to } in the 400"; acepta muestra 'en inglés, con el total'
+resp rango "$en_alertas ($en_pct)"; acepta muestra 'de las dos formas'
+resp rango "$en_alertas = $en_pct"; acepta muestra 'de las dos formas, con igual'
+resp rango "200 a 300 ($en_alertas)"; rechaza muestra 'el rango bueno entre paréntesis' 'no sale de tu muestra'
 resp rango "$en_alertas"
 sed 5d decidida.csv > trabajo/muestra.csv; rechaza muestra 'una difícil afuera' 'hay 39 alertas'
 { cat decidida.csv; sed -n 2p decidida.csv; } > trabajo/muestra.csv; rechaza muestra 'una repetida' 'está dos veces'
@@ -152,9 +162,11 @@ echo '== parte 5'
 python3 consultar.py regla.sql ensayo > puestos.txt; tiene puestos.txt '(30 filas)'
 python3 rango.py 0 30 | tee tope.txt
 resp prediccion_puestos 'uno o dos'; resp puestos_avisados '30 de 30'
-for tope in '9,5 %' '10%' '0.095' '3/30' '1 de cada 10' '9.5'; do resp tope "$tope"; acepta puestos "tope $tope"; done
-for tope in '0 %' '3 %' '30' '100 %'; do resp tope "$tope"; rechaza puestos "tope $tope" 'tope: es el porcentaje'; done
+for tope in '9,5 %' '10%' '0.095' '3/30' '1 de cada 10' '9.5' '3 ÷ 30' '3 ÷ 30 = 10 %' '3/30 = 10 %' '3/30 = 0,1 = 10%' '3 ÷ 30 ≈ 10 %' '10 % (3 ÷ 30)' '10 % = 3/30' '(9,5 %)'; do resp tope "$tope"; acepta puestos "tope $tope"; done
+for tope in '0 %' '3 %' '30' '100 %' '3 ÷ 30 = 1 %' '3/30 = 100 %' '3 ÷ 30 = 30 %' '0 % (el tope es 10 %)'; do resp tope "$tope"; rechaza puestos "tope $tope" 'tope: es el porcentaje'; done
 resp tope '10 %'; resp puestos_avisados 29; rechaza puestos 'uno de menos' 'puestos_avisados'
+resp puestos_avisados '30 (el 100 %)'; acepta puestos 'con una aclaración'
+resp puestos_avisados '29 (de 30)'; rechaza puestos 'uno de menos, con el total' 'puestos_avisados'
 resp puestos_avisados 30
 
 echo '== parte 6'

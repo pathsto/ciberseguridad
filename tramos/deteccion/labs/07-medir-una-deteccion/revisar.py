@@ -89,10 +89,27 @@ def numeros(texto):
     return [float(x.replace(",", ".")) for x in re.findall(r"\d+(?:[.,]\d+)?", texto)]
 
 
+def un_numero(texto):
+    n = numeros(texto)
+    return n[0] if len(n) == 1 else None
+
+
+def sin_aclarar(texto):
+    """Saca lo que va entre paréntesis, si afuera queda algún número."""
+    sin = re.sub(r"\([^)]*\)", "", texto)
+    return sin if re.search(r"\d", sin) else texto
+
+
+def resultado(leer, texto):
+    """Con la cuenta a la vista («3 ÷ 30 = 10 %»), vale lo último que se pueda leer."""
+    leidos = [leer(parte) for parte in re.split("[=≈]", sin_aclarar(texto))]
+    return next((x for x in reversed(leidos) if x is not None), None)
+
+
 def como_porcentaje(texto):
     """«9,5 %», «0,095», «1 de cada 10» y «3/30» se leen todos como porcentaje."""
     n = numeros(texto)
-    if len(n) == 2 and re.search(r"\d\s*(/|de cada|de|en|in|out of|of)\s*\d", texto) and n[1]:
+    if len(n) == 2 and re.search(r"\d\s*(/|÷|de cada|de|en|in|out of|of)\s*\d", texto) and n[1]:
         return 100 * n[0] / n[1]
     if len(n) != 1:
         return None
@@ -120,10 +137,10 @@ def revisar_dia(trabajo, resp):
         ("alertas_dia", 403, 405, "son las útiles más las que salen de los eventos normales."),
         ("utiles_dia", 3.5, 4, "la regla avisa en 90 de cada 100 problemas, y hay 4."),
     ]:
-        n = numeros(resp.get(clave, ""))
-        if not n:
+        n = resultado(un_numero, resp.get(clave, ""))
+        if not numeros(resp.get(clave, "")):
             fallas.append(f"{clave}: falta.")
-        elif len(n) != 1 or not bajo <= n[0] <= alto:
+        elif n is None or not bajo <= n <= alto:
             fallas.append(f"{clave}: revisalo: {pista}")
     if not resp.get("prediccion_dia"):
         fallas.append("prediccion_dia: falta. Escribí lo que esperabas, aunque no haya coincidido.")
@@ -169,7 +186,7 @@ def leer_muestra(trabajo):
 
 def leer_rango(texto, bajo, alto):
     """Devuelve (bajo, alto) en porcentaje. Los extremos de referencia deciden si un número suelto es cantidad o porcentaje."""
-    n = numeros(re.sub(r"\b(?:de|en) (?:las )?400\b", "", texto))
+    n = numeros(re.sub(r"\b(?:de|en|of|in) (?:las |the )?400\b", "", texto))
     if len(n) != 2:
         return None
     if "%" in texto:
@@ -198,7 +215,7 @@ def revisar_muestra(trabajo, resp):
     if fallas:
         return fallas[:8] + ([f"... y {len(fallas) - 8} más."] if len(fallas) > 8 else [])
     bajo, alto, utiles, dudas = referencia(decisiones)
-    dicho = leer_rango(resp.get("rango", ""), bajo / 4, alto / 4)
+    dicho = resultado(lambda texto: leer_rango(texto, bajo / 4, alto / 4), resp.get("rango", ""))
     if dicho is None:
         return ["rango: falta, o no entiendo. Van dos números: de 20 a 90, o de 5 % a 22,5 %."]
     if abs(dicho[0] - bajo / 4) > MARGEN or abs(dicho[1] - alto / 4) > MARGEN:
@@ -210,10 +227,10 @@ def revisar_puestos(trabajo, resp):
     fallas = []
     if not resp.get("prediccion_puestos"):
         fallas.append("prediccion_puestos: falta.")
-    n = numeros(resp.get("puestos_avisados", ""))
+    n = numeros(sin_aclarar(resp.get("puestos_avisados", "")))
     if not n or n[0] != 30 or n[1:] not in ([], [30]):
         fallas.append("puestos_avisados: corré regla.sql sobre «ensayo» y contá las filas.")
-    tope = como_porcentaje(resp.get("tope", ""))
+    tope = resultado(como_porcentaje, resp.get("tope", ""))
     if tope is None:
         fallas.append("tope: falta, o no entiendo. Va un porcentaje.")
     elif not 9.4 <= tope <= 11.7:

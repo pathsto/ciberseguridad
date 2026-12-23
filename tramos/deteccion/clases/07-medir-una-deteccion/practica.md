@@ -18,8 +18,8 @@ Todos los datos son inventados. Los programas leen archivos del laboratorio: nin
 ## 1. Las dos definiciones (25 min)
 
 1. Leé en inglés «Alerting Considerations», en el [capítulo 5 de The Site Reliability Workbook](https://sre.google/workbook/alerting-on-slos/). Son cuatro definiciones cortas; alcanza con las dos primeras, *Precision* y *Recall*. Copiá de cada una la parte que dice **por qué número se divide**.
-2. Leé en español la introducción y «Concepto» en [Precisión y exhaustividad](https://es.wikipedia.org/w/index.php?title=Precisi%C3%B3n_y_exhaustividad&oldid=165808233), de Wikipedia. Habla de buscar documentos. Hacé la traducción: ¿qué es una alerta?, ¿qué es un problema?
-3. La página da un ejemplo: un buscador devuelve 30 páginas, 20 son relevantes y deja 40 relevantes afuera. Calculá la precisión y la sensibilidad antes de mirar las que da la página.
+2. Primero hacé la cuenta del paso 3. Después leé en español la introducción y «Concepto» en [Precisión y exhaustividad](https://es.wikipedia.org/w/index.php?title=Precisi%C3%B3n_y_exhaustividad&oldid=165808233), de Wikipedia. Habla de buscar documentos. Hacé la traducción: ¿qué es una alerta?, ¿qué es un problema?
+3. La página da un ejemplo: un buscador devuelve 30 páginas, 20 son relevantes y deja 40 relevantes afuera. Calculá la precisión y la sensibilidad antes de abrir la página: la introducción da las dos.
 4. Al final de «Exhaustividad», la página dice que, si esa medida da 1, «no se tendrá ni ruido, ni silencio informativo». Ruido es lo que se recuperó sin ser relevante; silencio, lo relevante que no se recuperó. **Una de las dos partes es falsa.** Encontrá cuál con una regla de detección muy simple que tenga sensibilidad 1.
 
 **Para retomar:** guardá las dos frases copiadas, las cuentas y tu contraejemplo.

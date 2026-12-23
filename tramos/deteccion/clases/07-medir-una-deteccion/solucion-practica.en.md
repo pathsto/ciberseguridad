@@ -1,5 +1,5 @@
 ---
-original: 134d2ff1b0c0
+original: 5b3c95a99650
 ---
 # A reference solution
 
@@ -85,7 +85,7 @@ In round 16 there are 8 useful ones. The other 32 are covered by a task:
 | Alert | Why it’s useful |
 | --- | --- |
 | A006 | T03 was written down after the change |
-| A012, A247, A326 and A365 | No task covers that account |
+| A012, A247, A326 and A365 | At that time, no task names that account |
 | A073 | T18 is `rocio`’s, and the change was made by the agent at their request |
 | A117 | `copias`, at 02:47: its task starts at 05:00 |
 | A214 | T47 is for another machine |

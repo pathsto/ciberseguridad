@@ -80,7 +80,7 @@ En la ronda 16 hay 8 útiles. Las otras 32 están cubiertas por una tarea:
 | Alerta | Por qué es útil |
 | --- | --- |
 | A006 | T03 se anotó después del cambio |
-| A012, A247, A326 y A365 | Ninguna tarea cubre a esa cuenta |
+| A012, A247, A326 y A365 | A esa hora, ninguna tarea nombra a esa cuenta |
 | A073 | T18 es de `rocio`, y el cambio lo hizo el agente a su pedido |
 | A117 | `copias`, a las 02:47: su tarea empieza a las 05:00 |
 | A214 | T47 es para otro equipo |
