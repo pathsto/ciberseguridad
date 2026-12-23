@@ -1,5 +1,5 @@
 {
-  "original": "95c485521057",
+  "original": "dd675a3bbe36",
   "preguntas": {
     "c4-1": {
       "enunciado": "A computer in your home gets an address of its own, valid across the whole internet, and the router doesn’t swap it for another on the way out. What follows from that?",
@@ -22,11 +22,11 @@
     "c4-3": {
       "enunciado": "Go back to the school that turned IPv4 off: the page doesn’t open by its name and does open with the IPv6 address typed in the browser, from the same computer. Where do you go on looking?",
       "opciones": [
-        "At how that computer finds out the address: whom it asks and which records the name has",
         "At the web server: it may be listening only on `0.0.0.0`, which means IPv4 addresses",
-        "At the router: the IPv6 route between the computer and the server’s network may be missing"
+        "At the router: the IPv6 route between the computer and the server’s network may be missing",
+        "At how that computer finds out the address: whom it asks and which records the name has"
       ],
-      "explicacion": "At the name. The attempt with the address proves that the request arrives, that the reply comes back and that the server answers over IPv6: that rules out the second and the third. What that attempt skips is precisely looking up the name, so two places are left: the name server, if the computer has it listed by IPv4, and the AAAA record. Concluding that IPv4 has to be turned back on would make the page work and cover up the cause. One detail: some servers choose the page by the name requested, so check that it’s the same one."
+      "explicacion": "At the name. The attempt with the address proves that the request arrives, that the reply comes back and that the server answers over IPv6: that rules out the first and the second. What that attempt skips is precisely looking up the name, so two places are left: the name server, if the computer has it listed by IPv4, and the AAAA record. Concluding that IPv4 has to be turned back on would make the page work and cover up the cause. One detail: some servers choose the page by the name requested, so check that it’s the same one."
     }
   }
 }

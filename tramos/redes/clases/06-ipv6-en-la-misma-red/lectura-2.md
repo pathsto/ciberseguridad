@@ -15,7 +15,7 @@ Toda interfaz con IPv6 tiene su link-local, haya o no un router. Por eso ver una
 
 ## Por qué lleva la interfaz
 
-La imprenta tiene dos redes. En el mostrador está la `caja`; en el taller, el `plotter`. Las une un router, `r1`:
+Es la imprenta de la clase 4, ahora con IPv6 y un solo router. Tiene dos redes. En el mostrador está la `caja`; en el taller, el `plotter`. Las une `r1`:
 
 ```text
 caja ------------ eth0 r1 eth1 ------------ plotter
@@ -38,7 +38,7 @@ Una global no lleva `%`. Para elegir por dónde sale está la tabla de rutas, ig
 
 Para entregar una trama en su propio cable, un equipo necesita la dirección física (MAC) del vecino. En IPv4 la averigua con ARP: les pregunta a todos quién tiene esa dirección IP, y contesta el que la tiene. IPv6 no usa ARP. Usa dos mensajes de **ICMPv6**, el protocolo de avisos de IPv6:
 
-1. **Neighbor Solicitation:** «¿quién tiene `fe80::7`? Mandame tu dirección física». No va a todos los equipos, sino a un grupo que sale de los últimos 24 bits de la dirección buscada. Casi siempre, en ese grupo está solo el que la tiene.
+1. **Neighbor Solicitation:** «¿quién tiene `fe80::7`? Mandame tu dirección física». No va a todos los equipos, sino a un grupo, el *solicited-node multicast*, que sale de los últimos 24 bits de la dirección buscada. El de `fe80::7` es `ff02::1:ff00:7`. Casi siempre, en ese grupo está solo el que la tiene.
 2. **Neighbor Advertisement:** «yo, y mi dirección física es esta».
 
 Lo aprendido queda en una tabla de vecinos, que en Linux se mira con `ip -6 neigh`. Una entrada `REACHABLE` tuvo confirmación hace poco. Una `FAILED` es de un vecino que no contestó.

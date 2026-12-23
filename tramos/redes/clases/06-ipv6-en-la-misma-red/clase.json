@@ -6,7 +6,8 @@
   "saber_antes": [
     "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
     "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura.",
-    "Leer una dirección de IPv4 con su prefijo, como `192.168.10.20/24`, y saber que un router une dos redes. ARP y la tabla de rutas se recuerdan en la segunda lectura."
+    "Leer una dirección de IPv4 con su prefijo, como `192.168.10.20/24`, y saber que un router une dos redes. ARP y la tabla de rutas se recuerdan en la segunda lectura.",
+    "Decir a quién le llega el aviso cuando un router descarta un paquete, como en la clase 5."
   ],
   "entender": [
     "Por qué una interfaz tiene varias direcciones de IPv6 a la vez, y por qué eso no es un error.",
@@ -96,7 +97,7 @@
     {
       "ref": "ipv6-kernel",
       "grupo": "base",
-      "para_que": "En inglés. `addr_gen_mode` y `accept_ra`: qué hace Linux si nadie cambia nada."
+      "para_que": "En inglés. `addr_gen_mode`, `use_tempaddr` y `accept_ra`: qué hace Linux si nadie cambia nada."
     },
     {
       "ref": "kernel-red",
@@ -161,7 +162,7 @@
       "tipo": "autoevaluacion",
       "archivo": "repaso.json",
       "sin_ia": true,
-      "titulo": "Lo que traés de Arquitectura (5 min)"
+      "titulo": "Lo que ya traés (5 min)"
     },
     {
       "id": "lectura",

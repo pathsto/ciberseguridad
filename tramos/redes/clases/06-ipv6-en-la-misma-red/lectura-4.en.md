@@ -1,5 +1,5 @@
 ---
-original: f2b1d9466974
+original: ebaafd926aa8
 ---
 # Without IPv4 and without NAT
 
@@ -39,7 +39,7 @@ A filter can do that same thing on purpose and without translating: let through 
 
 So a machine having a global address doesn’t mean it’s open. It doesn’t mean it’s closed either. You have to look at the IPv6 rules and test from outside your own network, on a machine of yours.
 
-“It’s a very long address, nobody will guess it” isn’t a filter either. Trying every address in a `/64` network is far harder than in IPv4, but every server that machine connects to sees the address it used.
+“It’s a very long address, nobody will guess it” isn’t a filter either. Trying every address in a `/64` network is far harder than in IPv4, but every server that machine connects to sees the address it used. And one set by hand, like `2001:db8:20::30`, is among the first anyone would try.
 
 ## Decide without help
 

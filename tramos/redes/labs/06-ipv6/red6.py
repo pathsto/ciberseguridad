@@ -98,7 +98,9 @@ class Red:
                 return final_con_mac(interfaz.mac)
             return final_estable(prefijo, interfaz.nombre, equipo.clave)
 
-        lista = [(ipaddress.ip_interface((unir(LINK_LOCAL, final(LINK_LOCAL)), 64)), "la arma el equipo solo")]
+        manera = "hecha con la MAC" if equipo.clave is None else "estable y opaca"
+        lista = [(ipaddress.ip_interface((unir(LINK_LOCAL, final(LINK_LOCAL)), 64)),
+                  f"la arma el equipo solo, parte final {manera}")]
         for ip in interfaz.a_mano:
             if ip.version == 6 or self.ipv4:
                 lista.append((ip, "puesta a mano"))
@@ -106,7 +108,7 @@ class Red:
             for router, suya in self.routers_que_anuncian(interfaz.cable):
                 for prefijo in suya.anuncia:
                     lista.append((ipaddress.ip_interface((unir(prefijo, final(prefijo)), 64)),
-                                  f"prefijo que anuncia {router.nombre}, parte final estable"))
+                                  f"prefijo que anuncia {router.nombre}, parte final {manera}"))
                     if equipo.temporal is not None:
                         lista.append((ipaddress.ip_interface((unir(prefijo, equipo.temporal), 64)),
                                       f"prefijo que anuncia {router.nombre}, parte final temporal"))
@@ -368,7 +370,7 @@ def orden_preparar():
     lineas = [f"abreviar {completa(n)}" for n in abreviar] + [f"completar {entera}", f"link-local {mac(macs[0])}"]
     lineas += [f"sale-de-la-mac {d} {mac(m)}" for d, m in casos]
     lineas = [f"{letra} {linea}" for letra, linea in zip("abcdefgh", lineas)]
-    veterinaria = pathlib.Path("redes/veterinaria.txt").read_text("utf-8")
+    inmobiliaria = pathlib.Path("redes/inmobiliaria.txt").read_text("utf-8")
     TRABAJO.mkdir()
     (TRABAJO / "ronda.txt").write_text(
         "# abreviar: la forma fija. completar: los ocho grupos de cuatro cifras.\n"
@@ -376,7 +378,7 @@ def orden_preparar():
         + "\n".join(lineas) + "\n", "utf-8")
     (TRABAJO / "respuestas.txt").write_text(
         "# Completá a mano, mirando trabajo/ronda.txt.\n" + "".join(f"{x} = \n" for x in "abcdefgh"), "utf-8")
-    (TRABAJO / "veterinaria.txt").write_text(veterinaria, "utf-8")
+    (TRABAJO / "inmobiliaria.txt").write_text(inmobiliaria, "utf-8")
     print("Listo: leé trabajo/ronda.txt y completá trabajo/respuestas.txt a mano.")
 
 
@@ -426,7 +428,7 @@ def comprobar_ronda():
 
 
 def comprobar_red():
-    original, mia = leer("redes/veterinaria.txt"), leer(TRABAJO / "veterinaria.txt")
+    original, mia = leer("redes/inmobiliaria.txt"), leer(TRABAJO / "inmobiliaria.txt")
 
     def aparatos(red):
         return {(e.nombre, e.es_router, i.nombre, i.cable, i.mac) for e in red.equipos.values() for i in e.interfaces}
@@ -436,13 +438,13 @@ def comprobar_red():
         return False
     bien = True
     recepcion = equipo_de(mia, "recepcion")
-    viejas = [d for d in original.nombres["rayos.vete.test"] if d.version == 4]
-    if pedir(mia, recepcion, str(viejas[0]), 8080)[0] is not mia.equipos["rayos"]:
-        print("Red: por IPv4, el pedido de recepcion a rayos dejó de andar")
+    viejas = [d for d in original.nombres["contratos.inmo.test"] if d.version == 4]
+    if pedir(mia, recepcion, str(viejas[0]), 8080)[0] is not mia.equipos["contratos"]:
+        print("Red: por IPv4, el pedido de recepcion a contratos dejó de andar")
         bien = False
     mia.ipv4 = False
-    if pedir(mia, recepcion, "rayos.vete.test", 8080)[0] is not mia.equipos["rayos"]:
-        print("Red: sin IPv4, el pedido de recepcion a rayos.vete.test todavía no anda")
+    if pedir(mia, recepcion, "contratos.inmo.test", 8080)[0] is not mia.equipos["contratos"]:
+        print("Red: sin IPv4, el pedido de recepcion a contratos.inmo.test todavía no anda")
         bien = False
     if bien:
         print("Red: bien")

@@ -18,13 +18,13 @@ Este mecanismo se llama SLAAC. El router no reparte direcciones ni lleva una lis
 
 | Manera | Cómo se hace | Qué se nota |
 | --- | --- | --- |
-| Con la MAC | se parte la MAC al medio, se mete `ff:fe` y se invierte un bit | la misma parte final en todas las redes: permite seguir al equipo |
+| Con la MAC (*EUI-64*) | se parte la MAC al medio, se mete `ff:fe` y se invierte un bit | la misma parte final en todas las redes: permite seguir al equipo |
 | Estable y opaca | un hash del prefijo, la interfaz y una clave secreta del equipo | en la misma red, siempre la misma; en otra red, otra |
 | Temporal | al azar, y se renueva cada tanto | cambia aunque el equipo no se mueva |
 
 Muchos textos enseñan solo la primera. Desde 2017, la recomendación vigente pide lo contrario: **no** poner la MAC en la dirección y usar por defecto la estable y opaca. La temporal se suma a esa: se usa para salir, y la estable queda para que otros encuentren al equipo.
 
-Que esté recomendado no quiere decir que todos lo hagan. El kernel de Linux, si nadie cambia el ajuste `addr_gen_mode`, sigue usando la MAC. NetworkManager, un programa que configura la red en muchas computadoras de escritorio, usa la estable si nadie elige otra cosa. En tu máquina, miralo: no lo supongas.
+Que esté recomendado no quiere decir que todos lo hagan. El kernel de Linux, si nadie cambia el ajuste `addr_gen_mode`, sigue usando la MAC. NetworkManager, un programa que configura la red en muchas computadoras de escritorio, usa la estable si nadie elige otra cosa. Si NetworkManager administra la interfaz, vale su ajuste y no el del kernel. La temporal tampoco viene siempre: el kernel, solo, no la arma. En tu máquina, no lo supongas: compará lo que muestra `ip -6 addr` con la MAC.
 
 ## Reconocer la MAC: un caso resuelto
 
@@ -52,4 +52,4 @@ La `caja` muestra estas tres. Su MAC es `00:00:5e:00:53:10`. Decidí de dónde s
 - `2001:db8:10:0:9b07:ed38:c357:f48f`
 - `2001:db8:10:0:6c1e:93d7:a5b:e248`
 
-> **Fuente:** los pasos, del §4 del [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). Que el anuncio sale de la link-local del router, y que nada comprueba quién lo manda, de los §§4.2 y 11.1 del [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861.html). La cuenta con la MAC, del apéndice A del [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html). La recomendación actual, del §3 del [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html); el hash, del §5 del [RFC 7217](https://www.rfc-editor.org/rfc/rfc7217.html); las temporales, del [RFC 8981](https://www.rfc-editor.org/rfc/rfc8981.html). `addr_gen_mode`, de la [documentación del kernel de Linux](https://docs.kernel.org/networking/ip-sysctl.html). NetworkManager, de [nm-settings-nmcli(5)](https://manpages.debian.org/trixie/network-manager/nm-settings-nmcli.5.en.html). Todo eso solo se enlaza. El caso y las tres direcciones, calculadas con el programa de la práctica, son propios.
+> **Fuente:** los pasos, del §4 del [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). Que el anuncio sale de la link-local del router, y que nada comprueba quién lo manda, de los §§4.2 y 11.1 del [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861.html). La cuenta con la MAC, del apéndice A del [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html). La recomendación actual, del §3 del [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html); el hash, del §5 del [RFC 7217](https://www.rfc-editor.org/rfc/rfc7217.html); las temporales, del [RFC 8981](https://www.rfc-editor.org/rfc/rfc8981.html). `addr_gen_mode` y `use_tempaddr`, de la [documentación del kernel de Linux](https://docs.kernel.org/networking/ip-sysctl.html). NetworkManager, de [nm-settings-nmcli(5)](https://manpages.debian.org/trixie/network-manager/nm-settings-nmcli.5.en.html). Todo eso solo se enlaza. El caso y las tres direcciones, calculadas con el programa de la práctica, son propios.

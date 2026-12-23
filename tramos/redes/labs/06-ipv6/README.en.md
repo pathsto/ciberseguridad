@@ -1,5 +1,5 @@
 ---
-original: bc7152bee724
+original: cdaf460ac86c
 ---
 # IPv6 on the same network · local practice
 
@@ -20,7 +20,7 @@ python3 red6.py probar redes/imprenta.txt caja 2001:db8:20::30
 python3 red6.py --sin-ipv4 pedir redes/imprenta.txt caja plotter.imprenta.test 8080
 bash preparar.sh       # sets up a random round in trabajo/, without overwriting another
 bash check.sh ronda    # reviews trabajo/respuestas.txt
-bash check.sh red      # reviews trabajo/veterinaria.txt
+bash check.sh red      # reviews trabajo/inmobiliaria.txt
 bash check.sh          # both; exits with 0 if they are right
 ```
 
@@ -52,15 +52,15 @@ It isn’t a complete simulator. It has no filters, timings, error notices or ne
 ```sh
 sudo bash laboratorio.sh armar          # can be repeated: it deletes its own things and sets up again
 sudo bash laboratorio.sh armar opaca    # the same, but caja's final part doesn't come from its MAC
-sudo bash laboratorio.sh ver            # shows addresses, routes and neighbors
+sudo bash laboratorio.sh ver            # shows addresses and routes
 sudo bash laboratorio.sh sin-ipv4       # removes IPv4 from the three simulated machines
-sudo bash laboratorio.sh borrar         # deletes everything
+sudo bash laboratorio.sh borrar         # deletes everything the lab created
 ```
 
-You need `iproute2`, `iputils-ping`, `procps`, `tcpdump` and `radvd`, the package names on Debian. Installing them may need the internet once. `radvd` is the program that sends the router’s advertisements: the lab runs its own, inside `rd6-r1`. If the package also left a service and you don’t use it, turn it off with `sudo systemctl disable --now radvd`.
+You need `iproute2`, `iputils-ping`, `procps`, `tcpdump` and `radvd`, the package names on Debian. Installing them may need the internet once. `radvd` is the program that sends the router’s advertisements: the lab runs its own, inside `rd6-r1`. If the package also left a service and you don’t use it, turn it off with `sudo systemctl disable --now radvd`. The lab’s own runs as root while the lab is set up. It leaves `r1`’s physical address out of its advertisements (`AdvSourceLLAddress off`), so that `caja` has to ask for it; on a real network it’s usually there.
 
 The three machines are the namespaces `rd6-caja`, `rd6-r1` and `rd6-plotter`, and nothing connects to the machine’s network. If you already use any of those names, or the folder `/run/rd6-lab`, for something else, don’t run it: `armar` and `borrar` delete them. Read the script before giving it `sudo`.
 
 ## Maintenance
 
-`bash probar.sh`, as a regular user, checks the calculations, the paths, twenty random rounds solved another way and several repairs of the veterinary clinic, good and bad. For `laboratorio.sh` it only looks, with a fake `ip`, at whether the commands name those three namespaces and whether it can be repeated. The real network can’t be set up in the CI: `unshare -Urn` answers `Operation not permitted`.
+`bash probar.sh`, as a regular user, checks the calculations, the paths, twenty random rounds solved another way and several repairs of the letting agency, good and bad. For `laboratorio.sh` it only looks, with a fake `ip`, at whether the commands name those three namespaces and whether it can be repeated. The real network can’t be set up in the CI: `unshare -Urn` answers `Operation not permitted`.

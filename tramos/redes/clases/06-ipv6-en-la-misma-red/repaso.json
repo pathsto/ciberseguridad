@@ -26,15 +26,15 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. En un servidor, `systemctl is-enabled agenda` dice `enabled`. Para probar si alguien usa ese servicio, corrés `systemctl stop agenda` y avisás que quedó apagado. A la noche hay un corte de luz y la máquina se reinicia sola. ¿Cómo está el servicio a la mañana?",
+      "enunciado": "Caso ficticio. Desde `oficina`, los pedidos chicos a `archivo`, que está en otra red, andan. Al bajar un archivo grande por IPv4, un router del medio descarta un paquete por tamaño y avisa. ¿A quién le llega el aviso?",
       "tipo": "opcion",
       "opciones": [
-        "Apagado: `stop` cambia el estado del servicio, y ese estado se conserva hasta que alguien corra `start`",
-        "Apagado: después de un corte, systemd arranca solo los servicios que estaban andando",
-        "Andando: `stop` lo apagó en ese momento, y sigue habilitado para arrancar con la máquina"
+        "A `oficina`, porque fue quien empezó el pedido",
+        "A los dos: el router avisa en los dos sentidos del camino",
+        "A `archivo`, porque fue quien mandó el paquete descartado"
       ],
       "correcta": 2,
-      "explicacion": "Andando. Como en la clase 13 de Arquitectura, `stop` actúa sobre lo que corre ahora y `disable`, sobre lo que arranca con la máquina. Son dos cosas y se miran con dos comandos. La primera opción es el error más común: tomar un cambio del momento por uno que queda. La segunda inventa una memoria que systemd no tiene: al arrancar mira qué está habilitado, no qué andaba antes. Hoy importa porque quitar IPv4 para una prueba también puede ser un cambio del momento, y conviene saber qué lo deshace."
+      "explicacion": "A `archivo`. Como en la clase 5, un aviso de ICMP va al origen del paquete descartado, y en una bajada los paquetes grandes los manda el servidor. La primera opción confunde quién empezó con quién mandó ese paquete. La segunda inventa un aviso de más: el otro extremo no se entera. En IPv6 el aviso viaja por ICMPv6, y es otra razón para no cortarlo entero."
     }
   ]
 }

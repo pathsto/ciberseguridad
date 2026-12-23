@@ -20,7 +20,7 @@ Dejá en limpio:
 - tu ronda, con las que te salieron mal y qué paso de la regla faltó;
 - la tabla de direcciones de la imprenta, con el origen de cada una;
 - los pedidos con y sin IPv4, y los tres cambios de `trabajos.imprenta.test` con el síntoma después de cada uno;
-- tu dictamen de la veterinaria, los cambios en orden y la regla que pedirías.
+- tu dictamen de la inmobiliaria, los cambios en orden y la regla que pedirías.
 
 Al lado de cada resultado, poné si lo **observaste** en una red o lo **calculó un programa**. Cerrá con algo que tus resultados no demuestran.
 

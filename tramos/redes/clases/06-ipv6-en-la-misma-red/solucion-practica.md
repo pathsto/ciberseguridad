@@ -42,7 +42,7 @@ La ronda es distinta cada vez. Si `check.sh` dice «es la misma dirección, pero
 | | `2001:db8:20::30` | a mano |
 | | `2001:db8:20:0:200:5eff:fe00:5330` | prefijo anunciado, con su MAC |
 
-- **`r1` no usa anuncios** porque es el que los manda. En Linux es general: un equipo que reenvía IPv6 ignora los anuncios de otros, salvo que se le pida lo contrario.
+- **`r1` no arma una global con los anuncios** porque es un router: según el §4 del RFC 4862, después de la link-local, los demás pasos son solo para los equipos que no son routers. En Linux, un equipo que reenvía IPv6 ignora los anuncios, salvo que se le pida lo contrario.
 - **En la caja conviene anotar `2001:db8:20::30`**, o mejor un nombre que lleve ahí. La otra sale de la MAC: si se cambia la placa de red, cambia, y quien la tenía anotada deja de llegar.
 
 ## 4. La imprenta sin IPv4
@@ -65,7 +65,8 @@ La ronda es distinta cada vez. Si `check.sh` dice «es la misma dirección, pero
 
 - Al armar sin `opaca`, la caja muestra `fe80::200:5eff:fe00:5310` y `2001:db8:10:0:200:5eff:fe00:5310`: con las dos partes finales iguales, hechas con la MAC. Un namespace nuevo arranca con los ajustes de IPv6 de fábrica del kernel, y ahí `addr_gen_mode` es 0. Por eso puede no coincidir con lo que muestra la máquina afuera del laboratorio.
 - La ruta por defecto apunta a `fe80::200:5eff:fe00:5301`, la link-local de `r1`.
-- Con la tabla de vecinos vacía, antes del primer `ping` sale un `neighbor solicitation` y vuelve un `neighbor advertisement`. Después la tabla muestra a `r1` con su MAC. Puede haber otros mensajes en el medio, como los anuncios de `r1`.
+- No aparece ninguna temporal: el kernel solo no las arma (`use_tempaddr` es 0). En `redes/imprenta.txt` la caja sí tiene una.
+- Con la tabla de vecinos vacía, antes del primer `ping` sale un `neighbor solicitation` hacia `ff02::1:ff00:5301`, el grupo que sale de los últimos 24 bits, y vuelve un `neighbor advertisement`. Si la pregunta falta, la caja ya sabía la dirección física porque algún mensaje de `r1` se la trajo: no es un error, y muestra que se puede aprender sin preguntar. Los anuncios de este laboratorio no la llevan, para que eso sea menos probable; en una red real suelen llevarla. En los dos casos, la tabla termina mostrando a `r1` con su MAC.
 - Sin IPv4, `ping` a `192.168.20.30` tendría que fallar enseguida, porque no hay ruta. A la link-local del plotter no contesta nadie, con IPv4 o sin él.
 - Con `opaca`, las dos partes finales de la caja ya no salen de la MAC y son distintas entre sí.
 - Al borrar, `diff` puede mostrar tiempos de vencimiento distintos, pero ninguna interfaz ni ruta de más.
@@ -92,33 +93,33 @@ La segunda fila ya fallaba antes: quitar IPv4 no la rompió. Por eso conviene pr
 | 2. `nombre trabajos.imprenta.test 2001:db8:20::30` | el pedido llega y el puerto 9100 lo rechaza |
 | 3. `escucha :: 9100` en el plotter | anda |
 
-## 5. La veterinaria
+## 5. La inmobiliaria
 
 **Punto por punto.**
 
-1. **No se sigue.** La link-local la arma `rayos` solo, sin ningún anuncio. En el archivo se ve que `r1` anuncia en el frente y **no** en el fondo.
-2. **La primera parte es un dato; la segunda no se sigue.** El `ping` prueba que `rayos` contesta por IPv6 a un vecino de su cable. No dice nada del puerto 8080, y tampoco de si `rayos` puede contestarle a otra red. El programa escucha solo en `0.0.0.0`.
-3. **El dato es cierto y la conclusión no.** `r1` anuncia en el frente otro servidor de nombres, `2001:db8:50::53`. El primero no contesta y el segundo sí. En un sistema de verdad puede notarse una demora, mientras espera al primero.
-4. **Mezcla dos preguntas.** Con una global, a `rayos` se lo puede nombrar desde afuera. Que entren depende de un filtro, y el archivo no dice si hay. Volver a IPv4 no contesta esa pregunta. La preocupación es buena, porque son radiografías: lo que hay que hacer es pedir la regla y probarla.
+1. **No se sigue.** La link-local la arma `contratos` solo, sin ningún anuncio. En el archivo se ve que `r1` anuncia en el frente y **no** en el fondo.
+2. **La primera parte es un dato; la segunda no se sigue.** El `ping` prueba que `contratos` contesta por IPv6 a un vecino de su cable. No dice nada del puerto 8080, y tampoco de si `contratos` puede contestarle a otra red. El programa escucha solo en `0.0.0.0`.
+3. **El dato es cierto y la conclusión no.** `r1` anuncia en el frente otro servidor de nombres, `2001:db8:90::53`. El primero no contesta y el segundo sí. En un sistema de verdad puede notarse una demora, mientras espera al primero.
+4. **Mezcla dos preguntas.** Con una global, a `contratos` se lo puede nombrar desde afuera. Que entren depende de un filtro, y el archivo no dice si hay. Volver a IPv4 no contesta esa pregunta. La preocupación es buena, porque son contratos con datos de personas: lo que hay que hacer es pedir la regla y probarla.
 
-**El pedido, sin IPv4.** El nombre se averigua por `2001:db8:50::53` y trae `2001:db8:60::30`. La ida llega: `recepcion` usa la ruta por defecto que aprendió del anuncio y `r1` tiene conectado el fondo. El programa no acepta ese pedido, y la vuelta tampoco sale: `rayos` tiene una dirección puesta a mano y ninguna ruta hacia el frente. **Son dos fallas.** Como el rechazo tampoco vuelve, en `recepcion` se ve una espera.
+**El pedido, sin IPv4.** El nombre se averigua por `2001:db8:90::53` y trae `2001:db8:100::30`. La ida llega: `recepcion` usa la ruta por defecto que aprendió del anuncio y `r1` tiene conectado el fondo. El programa no acepta ese pedido, y la vuelta tampoco sale: `contratos` tiene una dirección puesta a mano y ninguna ruta hacia el frente. **Son dos fallas.** Como el rechazo tampoco vuelve, en `recepcion` se ve una espera.
 
 **Los cambios, en orden:**
 
-| Cambio | En `recepcion` | En `rayos` |
+| Cambio | En `recepcion` | En `contratos` |
 | --- | --- | --- |
 | Ninguno | Espera, sin respuesta | El pedido entra |
-| 1. En `r1`, `anuncia 2001:db8:60::/64` en `eth1` | **Rechazo enseguida** | Entra el pedido y sale el rechazo |
-| 2. En `rayos`, `escucha :: 8080`, sin sacar la de `0.0.0.0` | Abre | Entra el pedido y sale la respuesta |
+| 1. En `r1`, `anuncia 2001:db8:100::/64` en `eth1` | **Rechazo enseguida** | Entra el pedido y sale el rechazo |
+| 2. En `contratos`, `escucha :: 8080`, sin sacar la de `0.0.0.0` | Abre | Entra el pedido y sale la respuesta |
 
-El paso 1 parece un fracaso, porque sigue sin abrir. Es un avance: pasar de esperar a ser rechazado muestra que la vuelta ya anda. El orden puede ser el inverso, y entonces después del primer cambio **sigue la espera**: que el programa escucha se comprueba en `rayos`.
+El paso 1 parece un fracaso, porque sigue sin abrir. Es un avance: pasar de esperar a ser rechazado muestra que la vuelta ya anda. El orden puede ser el inverso, y entonces después del primer cambio **sigue la espera**: que el programa escucha se comprueba en `contratos`.
 
-**También valen:** en lugar del anuncio, una ruta a mano en `rayos`, `ruta ::/0 via fe80::200:5eff:fe00:53a2%eth0` o una solo hacia el frente, `ruta 2001:db8:50::/64 via 2001:db8:60::1`. El anuncio les sirve a todos los equipos del fondo; la ruta a mano, solo a ese. Y `escucha 2001:db8:60::30 8080` en lugar de `::`. **No vale** cambiar `0.0.0.0` por `::`: en este programa, `::` acepta solo IPv6, y dejaría afuera a las computadoras que usan IPv4.
+**También valen:** en lugar del anuncio, una ruta a mano en `contratos`, `ruta ::/0 via fe80::200:5eff:fe00:53a2%eth0` o una solo hacia el frente, `ruta 2001:db8:90::/64 via 2001:db8:100::1`. El anuncio les sirve a todos los equipos del fondo; la ruta a mano, solo a ese. Y `escucha 2001:db8:100::30 8080` en lugar de `::`. **No vale** cambiar `0.0.0.0` por `::`: en este programa, `::` acepta solo IPv6, y dejaría afuera a las computadoras que usan IPv4.
 
-**La regla del punto 4.** Una para el fondo, sobre IPv6: dejar entrar al puerto 8080 de `rayos` solo lo que viene del prefijo del frente, `2001:db8:50::/64`; dejar pasar las respuestas a lo que empezó en el fondo; frenar lo demás que venga de otras redes, sin cortar los mensajes ICMPv6 que IPv6 necesita. Se comprueba en la red propia con dos intentos: uno desde el frente, que tiene que abrir, y otro desde una red que no sea el frente, que no. Con el segundo hay que asegurarse de que el equipo de prueba tenga IPv6 andando: si no, falla por otra razón. Y hay que repetir los dos por IPv4, que lleva sus propias reglas.
+**La regla del punto 4.** Una para el fondo, sobre IPv6: dejar entrar al puerto 8080 de `contratos` solo lo que viene del prefijo del frente, `2001:db8:90::/64`; dejar pasar las respuestas a lo que empezó en el fondo; frenar lo demás que venga de otras redes, sin cortar los mensajes ICMPv6 que IPv6 necesita. Se comprueba en la red propia con dos intentos: uno desde el frente, que tiene que abrir, y otro desde una red que no sea el frente, que no. Con el segundo hay que asegurarse de que el equipo de prueba tenga IPv6 andando: si no, falla por otra razón. Y hay que repetir los dos por IPv4, que lleva sus propias reglas.
 
-**Qué me haría cambiar de idea.** Que `rayos` mostrara una ruta por defecto de IPv6: entonces recibe anuncios de alguien, y el archivo no es lo que está en uso. O que en `rayos` no se viera entrar ningún pedido.
+**Qué me haría cambiar de idea.** Que `contratos` mostrara una ruta por defecto de IPv6: entonces recibe anuncios de alguien, y el archivo no es lo que está en uso. O que en `contratos` no se viera entrar ningún pedido.
 
-**Lo que no se puede saber con el archivo.** Si hay filtros, qué conexión a internet tiene el local y si alguien de afuera ya puede llegar, si `rayos` pide usuario y contraseña, y cuánto espera de verdad cada computadora.
+**Lo que no se puede saber con el archivo.** Si hay filtros, qué conexión a internet tiene la oficina y si alguien de afuera ya puede llegar, si `contratos` pide usuario y contraseña, y cuánto espera de verdad cada computadora.
 
-> **Fuente:** los pasos y la marca de uso autónomo, del §4 del [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). La recomendación, del §3 del [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html). Que un equipo que reenvía ignora los anuncios, y `addr_gen_mode`, de la [documentación del kernel de Linux](https://docs.kernel.org/networking/ip-sysctl.html); con qué ajustes arranca un namespace, de `devconf_inherit_init_net` en [/proc/sys/net](https://docs.kernel.org/admin-guide/sysctl/net.html). Que un anuncio puede traer servidores de nombres, del [RFC 8106](https://www.rfc-editor.org/rfc/rfc8106.html). Todo eso solo se enlaza. El resto es propio.
+> **Fuente:** los pasos y la marca de uso autónomo, del §4 del [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). La recomendación, del §3 del [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html). Que un equipo que reenvía ignora los anuncios, `addr_gen_mode` y `use_tempaddr`, de la [documentación del kernel de Linux](https://docs.kernel.org/networking/ip-sysctl.html); con qué ajustes arranca un namespace, de `devconf_inherit_init_net` en [/proc/sys/net](https://docs.kernel.org/admin-guide/sysctl/net.html). Que un anuncio puede traer servidores de nombres, del [RFC 8106](https://www.rfc-editor.org/rfc/rfc8106.html). Todo eso solo se enlaza. El resto es propio.

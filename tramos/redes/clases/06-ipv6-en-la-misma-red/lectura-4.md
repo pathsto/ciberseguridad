@@ -36,7 +36,7 @@ Un filtro puede hacer eso mismo a propósito y sin traducir: dejar pasar las res
 
 Entonces, de que un equipo tenga una global no se sigue que esté abierto. Tampoco que esté cerrado. Hay que mirar las reglas de IPv6 y probar desde afuera de tu propia red, sobre un equipo tuyo.
 
-«Es una dirección larguísima, nadie la va a adivinar» tampoco es un filtro. Probar todas las de una red `/64` es muchísimo más difícil que en IPv4, pero cada servidor al que ese equipo se conecta ve la dirección que usó.
+«Es una dirección larguísima, nadie la va a adivinar» tampoco es un filtro. Probar todas las de una red `/64` es muchísimo más difícil que en IPv4, pero cada servidor al que ese equipo se conecta ve la dirección que usó. Y una puesta a mano, como `2001:db8:20::30`, está entre las primeras que alguien probaría.
 
 ## Para decidir sin ayuda
 

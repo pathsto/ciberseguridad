@@ -1,9 +1,9 @@
 ---
-original: 37609806fead
+original: b410e812d8e1
 ---
 # Where it comes from and how far it reaches
 
-**Help allowed: documentation** in parts 1 to 4: the class texts, the manual pages (`man ip-address`, `man ip-neighbour`, `man tcpdump`) and the sources in part 1. It’s for looking up how something is written, not for being given the prediction ready-made. In part 5, **no help**. Everything is free and needs no account.
+**Help allowed: documentation** in parts 1 to 4: the class texts, the manual pages (`man ip-address`, `man ip-neighbour`, `man tcpdump`) and the sources in part 1. It’s for looking up how something is written, not for being given the prediction ready-made. In part 5, **no help**: only the table of lines in the lab’s `README.en.md`. Everything is free and needs no account.
 
 It’s 170 minutes in five parts. You can stop after any of them and go on another day with what you saved under “To pick up later.”
 
@@ -24,10 +24,11 @@ Its commands and its output are in Spanish. This is what you’ll need:
 | --- | --- |
 | `escribir`, `formar`, `direcciones` | write, build, addresses |
 | `probar`, `pedir`, `preparar`, `comprobar` | test, request, prepare, check |
-| `estable`, `temporal`, `--sin-ipv4` | stable, temporary, without IPv4 |
+| `estable`, `temporal`, `--sin-ipv4` | stable (and opaque), temporary, without IPv4 |
 | `forma fija` | fixed form |
 | `la arma el equipo solo`, `puesta a mano` | the machine builds it by itself, set by hand |
-| `prefijo que anuncia r1, parte final estable` | prefix advertised by `r1`, stable final part |
+| `prefijo que anuncia r1` | prefix advertised by `r1` |
+| `parte final hecha con la MAC`, `estable y opaca`, `temporal` | final part made with the MAC, stable and opaque, temporary |
 | `IDA`, `VUELTA`, `LLEGA`, `NO LLEGA` | way there, way back, arrives, doesn’t arrive |
 | `lo entrega en el cable mostrador, sin router` | delivers it on the counter cable, with no router |
 | `es para él`, `conectada` | it’s for this machine, connected |
@@ -48,7 +49,7 @@ Its commands and its output are in Spanish. This is what you’ll need:
 
 - If `python3` isn’t found, install Python from your system’s packages or from python.org.
 - If `red6.py` names a line of the file, that line is written wrong. Correct it or copy the original again.
-- If `laboratorio.sh` stops, it deletes what it had set up and ends. Run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, go on with the option without a virtual machine.
+- If `laboratorio.sh` fails, read the message. If it names `radvd.log`, open it **before** deleting. Then run `sudo bash laboratorio.sh borrar`, also if you stopped it with Ctrl+C. If you can’t solve it, go on with the option without a virtual machine.
 - If you set up the network again, the capture you had stops. Start it over.
 
 ## 1. The steps in the source (20 min)
@@ -98,7 +99,7 @@ If a page doesn’t open, make the list with reading 3 and write down that it wa
    Each one is run like this: `python3 red6.py formar 2001:db8:10::/64 mac 00:00:5e:00:53:10`.
 
 2. A laptop is used in the morning at a café and in the afternoon at a library. A site sees it in both places. With each way, can it tell that it’s the same machine **from the final part alone**? Use the pairs that apply.
-3. Open `redes/imprenta.txt`. The lab’s `README.en.md` explains each kind of line. **Before running anything**, write down which IPv6 addresses each interface of `caja`, `r1` and `plotter` will have, and where each one comes from. You don’t need to calculate the hashes: write “hash.”
+3. Open `redes/imprenta.txt`. The lab’s `README.en.md` explains each kind of line. **Before running anything**, write down which IPv6 addresses each interface of `caja`, `r1` and `plotter` will have, and where each one comes from: by hand, with the MAC, stable and opaque, or temporary. You don’t need to calculate the hashes: write “hash.”
 4. Check with `python3 red6.py direcciones redes/imprenta.txt caja`, and the same with `r1` and `plotter`.
 5. Answer:
    - Why doesn’t `r1` build a global address from the advertisement?
@@ -108,7 +109,7 @@ If a page doesn’t open, make the list with reading 3 and write down that it wa
 
 ## 4. The print shop without IPv4 (50 min)
 
-It’s two halves of 25 minutes.
+It’s two halves of 25 minutes. With a virtual machine, the first takes about 45, not counting installation: those 20 extra minutes are optional and aren’t part of the 170. To shorten it, leave step 6 for another day.
 
 ### First half, with a virtual machine
 
@@ -122,17 +123,22 @@ It’s two halves of 25 minutes.
    sudo ip netns exec rd6-caja tcpdump -n -i eth0 icmp6
    ```
 
-   In the first one, empty the neighbor table with `sudo ip -n rd6-caja -6 neigh flush dev eth0`. Predict which messages will appear **before** the first `ping` goes out, and run:
+   In the first one, **write down beforehand** which messages will appear until the first `ping` goes out. Then empty the neighbor table and send the `ping`, all in a single command:
 
    ```sh
-   sudo ip netns exec rd6-caja ping -c 3 -W 1 fe80::200:5eff:fe00:5301%eth0
+   sudo sh -c 'ip -n rd6-caja -6 neigh flush dev eth0; ip netns exec rd6-caja ping -c 3 -W 1 fe80::200:5eff:fe00:5301%eth0'
    ```
 
-   Look in the capture for `neighbor solicitation` and `neighbor advertisement`, and compare with `sudo ip -n rd6-caja -6 neigh`.
+   In the capture, look at what comes just before the first `echo request`. **Since it hasn’t been run, we can’t guarantee which of these two cases you’ll see:**
+
+   - **The question appears:** a `neighbor solicitation` from `caja` and a `neighbor advertisement` from `r1`. Write down which address the question goes to and compare its ending with the one you were looking for.
+   - **It doesn’t appear:** `caja` already knew `r1`’s physical address. Look further up for a message sent by `r1`, such as a `neighbor solicitation` or a `router advertisement`: it may have carried it. Write down which one it was and repeat the command once.
+
+   In both cases, `sudo ip -n rd6-caja -6 neigh` has to show `r1` with its MAC, `00:00:5e:00:53:01`. They go in a single command so that nothing arrives in between.
 4. Predict and test three more: `2001:db8:20::30`, `192.168.20.30` and `fe80::200:5eff:fe00:5330%eth0`.
 5. Run `sudo bash laboratorio.sh sin-ipv4`, which removes IPv4. Predict the four addresses in steps 3 and 4 and test them again. If one fails, write down whether an error appears at once or you have to wait.
 6. Run `sudo bash laboratorio.sh armar opaca` and `ver`. What changed in `caja`’s addresses? Are its two final parts the same as each other?
-7. If a capture was left running, stop it with Ctrl+C. Run `sudo bash laboratorio.sh borrar` (delete). Save `ip addr` and `ip -6 route` again in `despues.txt` and compare with `diff antes.txt despues.txt`. What do you expect? The seconds left until an address expires (`valid_lft`) change on their own.
+7. If a capture was left running, stop it with Ctrl+C. Run `sudo bash laboratorio.sh borrar` (delete). Save `ip addr` and `ip -6 route` again in `despues.txt` and compare with `diff antes.txt despues.txt`. What do you expect? The seconds left until an address or a route expires (`valid_lft` and `expires`) change on their own.
 
 ### First half, without a virtual machine
 
@@ -176,16 +182,16 @@ python3 red6.py --sin-ipv4 pedir redes/imprenta.txt caja plotter.imprenta.test 8
 
 **To pick up later:** save the tables and the list of changes with their symptom.
 
-## 5. The veterinary clinic (40 min, no help)
+## 5. The letting agency (40 min, no help)
 
-Fictional case. A veterinary clinic has two networks joined by `r1`. At the front (`frente`) are the computer `recepcion` and the machine `nombres`, which answers name queries. At the back (`fondo`) is `rayos`, which keeps the X-rays and shows them on port 8080. On Saturday, with the clinic closed, they removed IPv4 as a test. From `recepcion`, `rayos.vete.test` on port 8080 keeps waiting and doesn’t open. With IPv4 it opened.
+Fictional case. A letting agency has two networks joined by `r1`. At the front (`frente`) are the computer `recepcion` and the machine `nombres`, which answers name queries. At the back (`fondo`) is `contratos`, which keeps the leases and shows them on port 8080. On Saturday, with the office closed, they removed IPv4 as a test. From `recepcion`, `contratos.inmo.test` on port 8080 keeps waiting and doesn’t open. With IPv4 it opened.
 
-The network, before anyone touched it, is in `trabajo/veterinaria.txt`, which was created with your round. If you no longer have that folder, run `bash preparar.sh` again. Whoever looked into it wrote this report:
+The network, before anyone touched it, is in `trabajo/inmobiliaria.txt`, which was created with your round. If you no longer have that folder, run `bash preparar.sh` again. Whoever looked into it wrote this report:
 
-> 1. `rayos` shows an address that starts with `fe80:`, so it received `r1`’s advertisement.
-> 2. From `r1`, the `ping` to that address with `%eth1` gets a reply. So the X-ray program works over IPv6.
-> 3. On `recepcion`, the name server is listed only as `192.168.50.53`. Without IPv4 it can’t find out any name: that’s the fault.
-> 4. Besides, in IPv6 there’s no NAT: once `rayos` works, its X-rays will be left open to the internet. It’s better to go back to IPv4.
+> 1. `contratos` shows an address that starts with `fe80:`, so it received `r1`’s advertisement.
+> 2. From `r1`, the `ping` to that address with `%eth1` gets a reply. So the leases program works over IPv6.
+> 3. On `recepcion`, the name server is listed only as `192.168.90.53`. Without IPv4 it can’t find out any name: that’s the fault.
+> 4. Besides, in IPv6 there’s no NAT: once `contratos` works, the leases will be left open to the internet. It’s better to go back to IPv4.
 
 Read the file, without running the program yet, and hand in:
 
@@ -195,7 +201,7 @@ Read the file, without running the program yet, and hand in:
 - for point 4, which rule you’d ask for, in words, and how you’d check it on a network of your own;
 - what would change your mind and what you can’t know from that file.
 
-Only then compare with `python3 red6.py --sin-ipv4 pedir trabajo/veterinaria.txt recepcion rayos.vete.test 8080`. Make your changes one at a time in that file and request again after each one. When you think it’s done, run `bash check.sh red`; `Red: bien` means it’s right. It accepts any repair that works over both versions without changing machines, cables or MACs. If it says `todavía no anda` (it still doesn’t work), run `pedir` again before undoing anything: since the name has two addresses, it tries the IPv6 one first and then the IPv4 one. Look for where the first one breaks.
+Only then compare with `python3 red6.py --sin-ipv4 pedir trabajo/inmobiliaria.txt recepcion contratos.inmo.test 8080`. Make your changes one at a time in that file and request again after each one. When you think it’s done, run `bash check.sh red`; `Red: bien` means it’s right. It accepts any repair that works over both versions without changing machines, cables or MACs. If it says `todavía no anda` (it still doesn’t work), run `pedir` again before undoing anything: since the name has two addresses, it tries the IPv6 one first and then the IPv4 one. Look for where the first one breaks.
 
 **To pick up later:** save your verdict before opening the solution.
 

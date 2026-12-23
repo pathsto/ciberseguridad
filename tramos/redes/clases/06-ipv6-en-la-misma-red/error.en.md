@@ -1,5 +1,5 @@
 ---
-original: 844d04ed1463
+original: ab001baee0a4
 ---
 # The print shop’s notes, now with IPv6
 
@@ -11,11 +11,11 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 >
 > 1. `2001:db8:0:0:5:0:0:7` is written `2001:db8::5:0:0:7`. There are two runs of zeros of the same length and the first is replaced, so `2001:db8:0:0:5::7` isn’t the fixed form, even if a program accepts it.
 > 2. If `r1` is switched off, `caja` keeps its link-local address, because it didn’t get it from `r1`.
-> 3. The plotter’s link-local address also works from `caja`: just add which way to go out, `%eth0`.
+> 3. To `ping` the plotter’s link-local address from `r1`, add `%eth0`: it’s the interface the plotter has in the workshop.
 > 4. On `caja`, the IPv6 default route points to an address that starts with `fe80:`. There’s nothing to correct: it’s `r1`’s address on the counter cable.
 > 5. Without IPv4, `plotter.imprenta.test` doesn’t open from `caja`, and that doesn’t prove that the plotter is failing: `caja` looks up names at an IPv4 address.
 > 6. If the plotter’s log has requests from two global addresses at the counter, they’re from two machines: each interface uses only one.
-> 7. With IPv6, the internet router doesn’t translate addresses. So it can’t stop a connection that starts outside.
+> 7. With IPv6, the internet router doesn’t translate addresses. So it can’t stop a connection that starts outside, even if no machine inside asked for it.
 > 8. A final part with `ff:fe` in the middle suggests that it was built with a MAC. To say that it’s a given machine’s, you also have to compare the other six bytes, with one bit flipped in the first.
 > 9. Don’t cut all ICMPv6 “just in case”: without it, a machine can’t find out the physical address of a new neighbor on its cable, and has nobody to deliver the frame to.
 

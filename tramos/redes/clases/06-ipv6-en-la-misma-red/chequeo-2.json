@@ -29,12 +29,12 @@
       "enunciado": "Caso ficticio. Para «que no se vea la red», una persona configura en todas las computadoras de una oficina un filtro que descarta todo ICMPv6. IPv4 sigue igual. Al otro día se conecta una computadora nueva, con el mismo filtro. ¿Qué le pasa por IPv6 con sus vecinas de cable?",
       "tipo": "opcion",
       "opciones": [
-        "Pierde el `ping`, y lo demás anda: los otros programas usan TCP o UDP",
         "No puede entregarles nada: ni ella ni las otras averiguan la dirección física ajena",
+        "Pierde el `ping`, y lo demás anda: los otros programas usan TCP o UDP",
         "Anda todo, más lento: si no hay respuesta por ICMPv6, el equipo pregunta por ARP"
       ],
-      "correcta": 1,
-      "explicacion": "No puede hablar con ninguna. En IPv6, la pregunta «¿qué dirección física tenés?» y su respuesta son mensajes ICMPv6: sin ellos no hay a quién dirigir la trama, y tampoco salen los pedidos TCP o UDP. La primera opción traslada lo que pasaba en IPv4, donde la búsqueda va por ARP, aparte. La tercera inventa un respaldo: ARP averigua direcciones físicas para IPv4, no para IPv6."
+      "correcta": 0,
+      "explicacion": "No puede hablar con ninguna. En IPv6, la pregunta «¿qué dirección física tenés?» y su respuesta son mensajes ICMPv6: sin ellos no hay a quién dirigir la trama, y tampoco salen los pedidos TCP o UDP. La segunda opción traslada lo que pasaba en IPv4, donde la búsqueda va por ARP, aparte. La tercera inventa un respaldo: ARP averigua direcciones físicas para IPv4, no para IPv6."
     }
   ]
 }

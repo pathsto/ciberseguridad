@@ -1,5 +1,5 @@
 ---
-original: 60d1fec40134
+original: 6e395c5a98e4
 ---
 # Your revised decision
 
@@ -23,7 +23,7 @@ Write up:
 - your round, with the ones you got wrong and which step of the rule was missing;
 - the print shop’s table of addresses, with the origin of each one;
 - the requests with and without IPv4, and the three changes for `trabajos.imprenta.test` with the symptom after each one;
-- your verdict on the veterinary clinic, the changes in order and the rule you’d ask for.
+- your verdict on the letting agency, the changes in order and the rule you’d ask for.
 
 Next to each result, say whether you **observed** it on a network or a **program calculated** it. Close with something your results don’t prove.
 

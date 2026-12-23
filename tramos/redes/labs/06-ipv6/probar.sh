@@ -65,6 +65,15 @@ sed 's/^  escucha 0.0.0.0 9100$/&\
   escucha :: 9100/' dos.txt > tres.txt
 dice 'ANDA, por 2001:db8:20::30' --sin-ipv4 pedir tres.txt caja trabajos.imprenta.test 9100
 
+# De dónde sale cada parte final, con las palabras de la lectura 3.
+dice 'fe80::200:5eff:fe00:5330/64: la arma el equipo solo, parte final hecha con la MAC' direcciones $R plotter
+dice '2001:db8:20:0:200:5eff:fe00:5330/64: prefijo que anuncia r1, parte final hecha con la MAC' direcciones $R plotter
+dice '2001:db8:10:0:9b07:ed38:c357:f48f/64: prefijo que anuncia r1, parte final estable y opaca' direcciones $R caja
+dice '2001:db8:10:0:6c1e:93d7:a5b:e248/64: prefijo que anuncia r1, parte final temporal' direcciones $R caja
+# El error plantado: el % nombra la interfaz propia.
+no_va probar $R r1 'fe80::200:5eff:fe00:5330%eth0'
+van probar $R r1 'fe80::200:5eff:fe00:5330%eth1'
+
 echo '== archivos mal escritos'
 mala() { printf '%s\n' "$2" > mala.txt; dice "$1" direcciones mala.txt a; }
 mala 'falta el prefijo' $'equipo a\ninterfaz eth0 c 00:00:5e:00:53:10\nip 2001:db8::1'
@@ -124,34 +133,34 @@ P
     bash check.sh ronda > salida && falla 'aceptó una MAC mal leída'
 done
 
-echo '== la veterinaria: varias reparaciones valen'
-V=redes/veterinaria.txt
+echo '== la inmobiliaria: varias reparaciones valen'
+V=redes/inmobiliaria.txt
 prueba_red() {
-    cp "$1" trabajo/veterinaria.txt
+    cp "$1" trabajo/inmobiliaria.txt
     if bash check.sh red > salida; then [[ "$2" == bien ]]; else [[ "$2" == mal ]]; fi || falla "$1 tenía que dar $2: $(cat salida)"
 }
-dice 'rayos: no tiene ruta de IPv6' --sin-ipv4 pedir $V recepcion rayos.vete.test 8080
-sed 's/^    ip 2001:db8:60::1\/64$/&\
-    anuncia 2001:db8:60::\/64/' $V > anuncio.txt
-dice 'rayos rechaza' --sin-ipv4 pedir anuncio.txt recepcion rayos.vete.test 8080
+dice 'contratos: no tiene ruta de IPv6' --sin-ipv4 pedir $V recepcion contratos.inmo.test 8080
+sed 's/^    ip 2001:db8:100::1\/64$/&\
+    anuncia 2001:db8:100::\/64/' $V > anuncio.txt
+dice 'contratos rechaza' --sin-ipv4 pedir anuncio.txt recepcion contratos.inmo.test 8080
 escuchar() { sed 's/^  escucha 0.0.0.0 8080$/&\
   escucha '"$2"' 8080/' "$1"; }
 escuchar $V :: > solo-escucha.txt
 escuchar anuncio.txt :: > las-dos.txt
-escuchar anuncio.txt 2001:db8:60::30 > una-direccion.txt
-con_ruta() { sed 's/^  ruta 0.0.0.0\/0 via 192.168.60.1$/&\
+escuchar anuncio.txt 2001:db8:100::30 > una-direccion.txt
+con_ruta() { sed 's/^  ruta 0.0.0.0\/0 via 192.168.100.1$/&\
   ruta '"${1//\//\\/}"' via '"$2"'/' solo-escucha.txt; }
 con_ruta ::/0 fe80::200:5eff:fe00:53a2%eth0 > ruta-link-local.txt
-con_ruta 2001:db8:50::/64 2001:db8:60::1 > ruta-chica.txt
+con_ruta 2001:db8:90::/64 2001:db8:100::1 > ruta-chica.txt
 sed 's/^  escucha 0.0.0.0 8080$/  escucha :: 8080/' anuncio.txt > sin-lo-viejo.txt
 sed 's/53:c0/53:c1/' las-dos.txt > otra-mac.txt
 sed 's/^  escucha 0.0.0.0 8080$//' las-dos.txt | sed 's/^equipo recepcion$/&\
-  escucha :: 8080/; s/^nombre rayos.vete.test 2001.*/nombre rayos.vete.test 2001:db8:50::1/' > trampa.txt
+  escucha :: 8080/; s/^nombre contratos.inmo.test 2001.*/nombre contratos.inmo.test 2001:db8:90::1/' > trampa.txt
 for bien in las-dos una-direccion ruta-link-local ruta-chica; do prueba_red $bien.txt bien; done
 for mal in $V anuncio.txt solo-escucha.txt sin-lo-viejo.txt otra-mac.txt trampa.txt; do prueba_red $mal mal; done
-cp buenas trabajo/respuestas.txt; cp las-dos.txt trabajo/veterinaria.txt
+cp buenas trabajo/respuestas.txt; cp las-dos.txt trabajo/inmobiliaria.txt
 bash check.sh > /dev/null || falla 'check.sh no acepta todo resuelto'
-cp $V trabajo/veterinaria.txt
+cp $V trabajo/inmobiliaria.txt
 if bash check.sh > /dev/null; then falla 'check.sh aceptó la red sin reparar'; fi
 
 echo '== laboratorio.sh, sin correrlo de verdad'
@@ -183,6 +192,7 @@ con_falso armar opaca; con_falso ver; con_falso sin-ipv4
 grep -qxF -- '-n rd6-caja link set dev eth0 addrgenmode random' "$REGISTRO" || falla 'armar opaca no lo pidió'
 if con_falso armar cualquiera 2> /dev/null; then falla 'aceptó un modo que no existe'; fi
 [[ $(wc -l < "$NETNS") -eq 4 ]] || falla 'armar dos veces no deja tres equipos y el ajeno'
+[[ $(grep -c 'AdvSourceLLAddress off;' run/radvd.conf) == 2 ]] || falla 'los anuncios llevarían la dirección física de r1'
 con_falso borrar; con_falso borrar
 [[ $(cat "$NETNS") == otra-red && ! -e run ]] || falla 'borrar tocó algo ajeno o dejó restos'
 ajenas=$(grep -vxF 'netns list' "$REGISTRO" | grep -vE '^(-n|netns (add|del|exec|pids)) rd6-(caja|r1|plotter)( |$)' || true)

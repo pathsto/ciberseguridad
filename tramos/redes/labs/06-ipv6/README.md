@@ -17,7 +17,7 @@ python3 red6.py probar redes/imprenta.txt caja 2001:db8:20::30
 python3 red6.py --sin-ipv4 pedir redes/imprenta.txt caja plotter.imprenta.test 8080
 bash preparar.sh       # arma una ronda al azar en trabajo/, sin pisar otra
 bash check.sh ronda    # revisa trabajo/respuestas.txt
-bash check.sh red      # revisa trabajo/veterinaria.txt
+bash check.sh red      # revisa trabajo/inmobiliaria.txt
 bash check.sh          # las dos cosas; sale con 0 si están bien
 ```
 
@@ -49,15 +49,15 @@ No es un simulador completo. No tiene filtros, tiempos, avisos de error ni vecin
 ```sh
 sudo bash laboratorio.sh armar          # se puede repetir: borra lo suyo y lo arma de nuevo
 sudo bash laboratorio.sh armar opaca    # igual, pero la parte final de la caja no sale de su MAC
-sudo bash laboratorio.sh ver
+sudo bash laboratorio.sh ver            # muestra direcciones y rutas
 sudo bash laboratorio.sh sin-ipv4       # les quita IPv4 a los tres equipos simulados
-sudo bash laboratorio.sh borrar
+sudo bash laboratorio.sh borrar         # borra todo lo del laboratorio
 ```
 
-Hacen falta `iproute2`, `iputils-ping`, `procps`, `tcpdump` y `radvd`, los nombres de los paquetes en Debian. Instalarlos puede necesitar internet una vez. `radvd` es el programa que manda los anuncios del router: el laboratorio corre uno propio, adentro de `rd6-r1`. Si el paquete dejó además un servicio y no lo usás, apagalo con `sudo systemctl disable --now radvd`.
+Hacen falta `iproute2`, `iputils-ping`, `procps`, `tcpdump` y `radvd`, los nombres de los paquetes en Debian. Instalarlos puede necesitar internet una vez. `radvd` es el programa que manda los anuncios del router: el laboratorio corre uno propio, adentro de `rd6-r1`. Si el paquete dejó además un servicio y no lo usás, apagalo con `sudo systemctl disable --now radvd`. El del laboratorio corre como root mientras está armado. En sus anuncios no pone la dirección física de `r1` (`AdvSourceLLAddress off`), para que la caja tenga que preguntarla; en una red real suele venir.
 
 Los tres equipos son los namespaces `rd6-caja`, `rd6-r1` y `rd6-plotter`, y nada se conecta con la red de la máquina. Si ya usás alguno de esos nombres, o la carpeta `/run/rd6-lab`, para otra cosa, no lo corras: `armar` y `borrar` los eliminan. Leé el script antes de darle `sudo`.
 
 ## Mantenimiento
 
-`bash probar.sh`, con un usuario común, comprueba las cuentas, los recorridos, veinte rondas al azar resueltas por otro camino y varias reparaciones de la veterinaria, buenas y malas. De `laboratorio.sh` solo mira, con un `ip` de mentira, que las órdenes nombren esos tres namespaces y que se pueda repetir. En el CI no se puede armar la red de verdad: `unshare -Urn` responde `Operation not permitted`.
+`bash probar.sh`, con un usuario común, comprueba las cuentas, los recorridos, veinte rondas al azar resueltas por otro camino y varias reparaciones de la inmobiliaria, buenas y malas. De `laboratorio.sh` solo mira, con un `ip` de mentira, que las órdenes nombren esos tres namespaces y que se pueda repetir. En el CI no se puede armar la red de verdad: `unshare -Urn` responde `Operation not permitted`.

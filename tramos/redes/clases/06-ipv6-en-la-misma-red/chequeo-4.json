@@ -29,12 +29,12 @@
       "enunciado": "Volvé a la escuela que apagó IPv4: la página no abre por su nombre y sí abre con la dirección IPv6 escrita en el navegador, desde la misma computadora. ¿Dónde seguís?",
       "tipo": "opcion",
       "opciones": [
-        "En cómo esa computadora averigua la dirección: a quién le pregunta y qué registros tiene el nombre",
         "En el servidor web: puede estar escuchando solo en `0.0.0.0`, que son direcciones de IPv4",
-        "En el router: puede faltar la ruta de IPv6 entre la computadora y la red del servidor"
+        "En el router: puede faltar la ruta de IPv6 entre la computadora y la red del servidor",
+        "En cómo esa computadora averigua la dirección: a quién le pregunta y qué registros tiene el nombre"
       ],
-      "correcta": 0,
-      "explicacion": "En el nombre. El intento con la dirección prueba que el pedido llega, que la respuesta vuelve y que el servidor atiende por IPv6: eso descarta la segunda y la tercera. Lo que ese intento saltea es justo la consulta del nombre, así que quedan dos lugares: el servidor de nombres, si la computadora lo tiene anotado por IPv4, y el registro AAAA. La conclusión de volver a prender IPv4 haría andar la página y taparía la causa. Un detalle: algunos servidores eligen la página según el nombre pedido, así que conviene comprobar que sea la misma."
+      "correcta": 2,
+      "explicacion": "En el nombre. El intento con la dirección prueba que el pedido llega, que la respuesta vuelve y que el servidor atiende por IPv6: eso descarta la primera y la segunda. Lo que ese intento saltea es justo la consulta del nombre, así que quedan dos lugares: el servidor de nombres, si la computadora lo tiene anotado por IPv4, y el registro AAAA. La conclusión de volver a prender IPv4 haría andar la página y taparía la causa. Un detalle: algunos servidores eligen la página según el nombre pedido, así que conviene comprobar que sea la misma."
     }
   ]
 }

@@ -1,5 +1,5 @@
 ---
-original: 8c94b938d06e
+original: 9cb0d89d9ba6
 ---
 # Where each address comes from
 
@@ -21,13 +21,13 @@ This mechanism is called SLAAC. The router doesn’t hand out addresses or keep 
 
 | Way | How it’s done | What you notice |
 | --- | --- | --- |
-| With the MAC | the MAC is split in half, `ff:fe` is inserted and one bit is flipped | the same final part in every network: it lets others follow the machine |
+| With the MAC (*EUI-64*) | the MAC is split in half, `ff:fe` is inserted and one bit is flipped | the same final part in every network: it lets others follow the machine |
 | Stable and opaque | a hash of the prefix, the interface and a secret key of the machine | in the same network, always the same; in another network, a different one |
 | Temporary | at random, and renewed every so often | it changes even if the machine doesn’t move |
 
 Many texts teach only the first. Since 2017, the current recommendation asks for the opposite: **don’t** put the MAC in the address, and use the stable and opaque one by default. The temporary one is added to it: it’s used for going out, and the stable one stays so that others can find the machine.
 
-A recommendation doesn’t mean everyone follows it. The Linux kernel, if nobody changes the `addr_gen_mode` setting, still uses the MAC. NetworkManager, a program that configures the network on many desktop computers, uses the stable one if nobody chooses otherwise. On your machine, look: don’t assume.
+A recommendation doesn’t mean everyone follows it. The Linux kernel, if nobody changes the `addr_gen_mode` setting, still uses the MAC. NetworkManager, a program that configures the network on many desktop computers, uses the stable one if nobody chooses otherwise. If NetworkManager manages the interface, its setting counts, not the kernel’s. The temporary one isn’t always there either: on its own, the kernel doesn’t build it. On your machine, don’t assume: compare what `ip -6 addr` shows with the MAC.
 
 ## Recognizing the MAC: a worked case
 
@@ -55,4 +55,4 @@ Any machine on the cable can send an advertisement, and the others have no way o
 - `2001:db8:10:0:9b07:ed38:c357:f48f`
 - `2001:db8:10:0:6c1e:93d7:a5b:e248`
 
-> **Source:** the steps, from §4 of [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). That the advertisement comes from the router’s link-local address, and that nothing checks who sends it, from §§4.2 and 11.1 of [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861.html). The calculation with the MAC, from appendix A of [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html). The current recommendation, from §3 of [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html); the hash, from §5 of [RFC 7217](https://www.rfc-editor.org/rfc/rfc7217.html); the temporary ones, from [RFC 8981](https://www.rfc-editor.org/rfc/rfc8981.html). `addr_gen_mode`, from the [Linux kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). NetworkManager, from [nm-settings-nmcli(5)](https://manpages.debian.org/trixie/network-manager/nm-settings-nmcli.5.en.html). All of that is only linked. The case and the three addresses, calculated with the practice program, are our own.
+> **Source:** the steps, from §4 of [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). That the advertisement comes from the router’s link-local address, and that nothing checks who sends it, from §§4.2 and 11.1 of [RFC 4861](https://www.rfc-editor.org/rfc/rfc4861.html). The calculation with the MAC, from appendix A of [RFC 4291](https://www.rfc-editor.org/rfc/rfc4291.html). The current recommendation, from §3 of [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html); the hash, from §5 of [RFC 7217](https://www.rfc-editor.org/rfc/rfc7217.html); the temporary ones, from [RFC 8981](https://www.rfc-editor.org/rfc/rfc8981.html). `addr_gen_mode` and `use_tempaddr`, from the [Linux kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). NetworkManager, from [nm-settings-nmcli(5)](https://manpages.debian.org/trixie/network-manager/nm-settings-nmcli.5.en.html). All of that is only linked. The case and the three addresses, calculated with the practice program, are our own.

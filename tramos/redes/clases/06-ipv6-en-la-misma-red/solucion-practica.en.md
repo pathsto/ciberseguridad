@@ -1,5 +1,5 @@
 ---
-original: 037bc9f6f0fb
+original: 0d4686e34a91
 ---
 # A reference solution
 
@@ -45,7 +45,7 @@ The round is different each time. If `check.sh` says “es la misma dirección, 
 | | `2001:db8:20::30` | by hand |
 | | `2001:db8:20:0:200:5eff:fe00:5330` | advertised prefix, with its MAC |
 
-- **`r1` doesn’t use advertisements** because it’s the one that sends them. On Linux it’s general: a machine that forwards IPv6 ignores other machines’ advertisements, unless it’s told otherwise.
+- **`r1` doesn’t build a global address from advertisements** because it’s a router: according to §4 of RFC 4862, after the link-local address the remaining steps are only for machines that aren’t routers. On Linux, a machine that forwards IPv6 ignores advertisements, unless it’s told otherwise.
 - **On `caja` it’s better to write down `2001:db8:20::30`**, or better still a name that leads there. The other one comes from the MAC: if the network card is changed, it changes, and whoever had it written down can no longer reach it.
 
 ## 4. The print shop without IPv4
@@ -68,7 +68,8 @@ The round is different each time. If `check.sh` says “es la misma dirección, 
 
 - When you set it up without `opaca`, `caja` shows `fe80::200:5eff:fe00:5310` and `2001:db8:10:0:200:5eff:fe00:5310`: both final parts the same, made with the MAC. A new namespace starts with the kernel’s factory IPv6 settings, and there `addr_gen_mode` is 0. That’s why it may not match what the machine shows outside the lab.
 - The default route points to `fe80::200:5eff:fe00:5301`, `r1`’s link-local address.
-- With the neighbor table empty, before the first `ping` a `neighbor solicitation` goes out and a `neighbor advertisement` comes back. Afterwards the table shows `r1` with its MAC. There may be other messages in between, such as `r1`’s advertisements.
+- No temporary address appears: on its own, the kernel doesn’t build them (`use_tempaddr` is 0). In `redes/imprenta.txt`, `caja` does have one.
+- With the neighbor table empty, before the first `ping` a `neighbor solicitation` goes out to `ff02::1:ff00:5301`, the group derived from the last 24 bits, and a `neighbor advertisement` comes back. If the question is missing, `caja` already knew the physical address because some message from `r1` brought it: it isn’t a mistake, and it shows that it can be learned without asking. This lab’s advertisements don’t carry it, to make that less likely; on a real network they usually do. In both cases, the table ends up showing `r1` with its MAC.
 - Without IPv4, `ping` to `192.168.20.30` should fail at once, because there’s no route. Nobody answers for the plotter’s link-local address, with or without IPv4.
 - With `opaca`, `caja`’s two final parts no longer come from the MAC and are different from each other.
 - After deleting, `diff` may show different expiry times, but no extra interface or route.
@@ -95,33 +96,33 @@ The second row already failed before: removing IPv4 didn’t break it. That’s 
 | 2. `nombre trabajos.imprenta.test 2001:db8:20::30` | the request arrives and port 9100 rejects it |
 | 3. `escucha :: 9100` on the plotter | it works |
 
-## 5. The veterinary clinic
+## 5. The letting agency
 
 **Point by point.**
 
-1. **It doesn’t follow.** `rayos` builds the link-local address by itself, with no advertisement. In the file you can see that `r1` advertises at the front and **not** at the back.
-2. **The first part is a fact; the second doesn’t follow.** The `ping` proves that `rayos` replies over IPv6 to a neighbor on its cable. It says nothing about port 8080, nor about whether `rayos` can reply to another network. The program listens only on `0.0.0.0`.
-3. **The fact is true and the conclusion isn’t.** `r1` advertises another name server at the front, `2001:db8:50::53`. The first one doesn’t answer and the second does. On a real system you may notice a delay, while it waits for the first one.
-4. **It mixes two questions.** With a global address, `rayos` can be named from outside. Whether anyone gets in depends on a filter, and the file doesn’t say whether there is one. Going back to IPv4 doesn’t answer that question. The worry is a good one, because they’re X-rays: what needs doing is asking for the rule and testing it.
+1. **It doesn’t follow.** `contratos` builds the link-local address by itself, with no advertisement. In the file you can see that `r1` advertises at the front and **not** at the back.
+2. **The first part is a fact; the second doesn’t follow.** The `ping` proves that `contratos` replies over IPv6 to a neighbor on its cable. It says nothing about port 8080, nor about whether `contratos` can reply to another network. The program listens only on `0.0.0.0`.
+3. **The fact is true and the conclusion isn’t.** `r1` advertises another name server at the front, `2001:db8:90::53`. The first one doesn’t answer and the second does. On a real system you may notice a delay, while it waits for the first one.
+4. **It mixes two questions.** With a global address, `contratos` can be named from outside. Whether anyone gets in depends on a filter, and the file doesn’t say whether there is one. Going back to IPv4 doesn’t answer that question. The worry is a good one, because they’re leases with people’s data: what needs doing is asking for the rule and testing it.
 
-**The request, without IPv4.** The name is found through `2001:db8:50::53` and brings `2001:db8:60::30`. The way there arrives: `recepcion` uses the default route it learned from the advertisement and `r1` has the back network connected. The program doesn’t accept that request, and the way back doesn’t leave either: `rayos` has an address set by hand and no route towards the front. **There are two faults.** Since the rejection doesn’t come back either, at `recepcion` you see a wait.
+**The request, without IPv4.** The name is found through `2001:db8:90::53` and brings `2001:db8:100::30`. The way there arrives: `recepcion` uses the default route it learned from the advertisement and `r1` has the back network connected. The program doesn’t accept that request, and the way back doesn’t leave either: `contratos` has an address set by hand and no route towards the front. **There are two faults.** Since the rejection doesn’t come back either, at `recepcion` you see a wait.
 
 **The changes, in order:**
 
-| Change | At `recepcion` | At `rayos` |
+| Change | At `recepcion` | At `contratos` |
 | --- | --- | --- |
 | None | It waits, no reply | The request comes in |
-| 1. On `r1`, `anuncia 2001:db8:60::/64` on `eth1` | **Rejected at once** | The request comes in and the rejection goes out |
-| 2. On `rayos`, `escucha :: 8080`, without removing the `0.0.0.0` one | It opens | The request comes in and the reply goes out |
+| 1. On `r1`, `anuncia 2001:db8:100::/64` on `eth1` | **Rejected at once** | The request comes in and the rejection goes out |
+| 2. On `contratos`, `escucha :: 8080`, without removing the `0.0.0.0` one | It opens | The request comes in and the reply goes out |
 
-Step 1 looks like a failure, because it still doesn’t open. It’s progress: going from waiting to being rejected shows that the way back now works. The order can be the reverse, and then after the first change **the wait goes on**: that the program is listening is checked on `rayos`.
+Step 1 looks like a failure, because it still doesn’t open. It’s progress: going from waiting to being rejected shows that the way back now works. The order can be the reverse, and then after the first change **the wait goes on**: that the program is listening is checked on `contratos`.
 
-**These work too:** instead of the advertisement, a route set by hand on `rayos`, `ruta ::/0 via fe80::200:5eff:fe00:53a2%eth0` or one only towards the front, `ruta 2001:db8:50::/64 via 2001:db8:60::1`. The advertisement serves every machine at the back; the route by hand, only that one. And `escucha 2001:db8:60::30 8080` instead of `::`. **Changing** `0.0.0.0` to `::` **doesn’t work**: in this program, `::` accepts only IPv6, and it would leave out the computers that use IPv4.
+**These work too:** instead of the advertisement, a route set by hand on `contratos`, `ruta ::/0 via fe80::200:5eff:fe00:53a2%eth0` or one only towards the front, `ruta 2001:db8:90::/64 via 2001:db8:100::1`. The advertisement serves every machine at the back; the route by hand, only that one. And `escucha 2001:db8:100::30 8080` instead of `::`. **Changing** `0.0.0.0` to `::` **doesn’t work**: in this program, `::` accepts only IPv6, and it would leave out the computers that use IPv4.
 
-**The rule in point 4.** One for the back network, over IPv6: let in to port 8080 on `rayos` only what comes from the front prefix, `2001:db8:50::/64`; let through the replies to what started at the back; stop everything else that comes from other networks, without cutting the ICMPv6 messages IPv6 needs. You check it on your own network with two attempts: one from the front, which has to open, and another from a network that isn’t the front, which mustn’t. For the second you have to make sure that the test machine has working IPv6: if not, it fails for another reason. And both have to be repeated over IPv4, which has its own rules.
+**The rule in point 4.** One for the back network, over IPv6: let in to port 8080 on `contratos` only what comes from the front prefix, `2001:db8:90::/64`; let through the replies to what started at the back; stop everything else that comes from other networks, without cutting the ICMPv6 messages IPv6 needs. You check it on your own network with two attempts: one from the front, which has to open, and another from a network that isn’t the front, which mustn’t. For the second you have to make sure that the test machine has working IPv6: if not, it fails for another reason. And both have to be repeated over IPv4, which has its own rules.
 
-**What would change my mind.** That `rayos` showed an IPv6 default route: then it receives someone’s advertisements, and the file isn’t what is in use. Or that no request was seen coming in at `rayos`.
+**What would change my mind.** That `contratos` showed an IPv6 default route: then it receives someone’s advertisements, and the file isn’t what is in use. Or that no request was seen coming in at `contratos`.
 
-**What can’t be known from the file.** Whether there are filters, what internet connection the clinic has and whether someone outside can already get in, whether `rayos` asks for a username and password, and how long each computer really waits.
+**What can’t be known from the file.** Whether there are filters, what internet connection the office has and whether someone outside can already get in, whether `contratos` asks for a username and password, and how long each computer really waits.
 
-> **Source:** the steps and the autonomous flag, from §4 of [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). The recommendation, from §3 of [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html). That a machine that forwards ignores advertisements, and `addr_gen_mode`, from the [Linux kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html); which settings a namespace starts with, from `devconf_inherit_init_net` in [/proc/sys/net](https://docs.kernel.org/admin-guide/sysctl/net.html). That an advertisement can carry name servers, from [RFC 8106](https://www.rfc-editor.org/rfc/rfc8106.html). All of that is only linked. The rest is our own.
+> **Source:** the steps and the autonomous flag, from §4 of [RFC 4862](https://www.rfc-editor.org/rfc/rfc4862.html). The recommendation, from §3 of [RFC 8064](https://www.rfc-editor.org/rfc/rfc8064.html). That a machine that forwards ignores advertisements, `addr_gen_mode` and `use_tempaddr`, from the [Linux kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html); which settings a namespace starts with, from `devconf_inherit_init_net` in [/proc/sys/net](https://docs.kernel.org/admin-guide/sysctl/net.html). That an advertisement can carry name servers, from [RFC 8106](https://www.rfc-editor.org/rfc/rfc8106.html). All of that is only linked. The rest is our own.

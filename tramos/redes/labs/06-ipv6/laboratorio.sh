@@ -39,7 +39,7 @@ armar() {
     [[ -z "$modo" || "$modo" == opaca ]] || { echo 'Después de «armar» va «opaca» o nada.' >&2; return 2; }
     command -v radvd > /dev/null || { echo 'Falta radvd: instalalo y volvé a probar.' >&2; return 1; }
     borrar
-    trap 'echo "No se pudo armar: borro lo que quedó a medias." >&2; borrar' ERR
+    trap 'echo "No se pudo armar: borro lo que quedó a medias." >&2; cat "$CARPETA/radvd.log" >&2 2> /dev/null || true; borrar' ERR
     for nombre in "${NOMBRES[@]}"; do
         ip netns add "$nombre"
         ip -n "$nombre" link set lo up
@@ -76,17 +76,21 @@ armar() {
     ip -n rd6-plotter route add default via 192.168.20.1
 
     mkdir -m 755 "$CARPETA"
+    # Un anuncio puede traer la dirección física del router. Acá se le pide a radvd
+    # que no la ponga: si llegara una antes del ping, la caja no tendría que preguntarla.
     cat > "$CARPETA/radvd.conf" << 'F'
 interface eth0 {
     AdvSendAdvert on;
     MinRtrAdvInterval 3;
     MaxRtrAdvInterval 10;
+    AdvSourceLLAddress off;
     prefix 2001:db8:10::/64 { AdvOnLink on; AdvAutonomous on; };
 };
 interface eth1 {
     AdvSendAdvert on;
     MinRtrAdvInterval 3;
     MaxRtrAdvInterval 10;
+    AdvSourceLLAddress off;
     prefix 2001:db8:20::/64 { AdvOnLink on; AdvAutonomous on; };
 };
 F

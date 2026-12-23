@@ -1,5 +1,5 @@
 {
-  "original": "e50d45bc4cd0",
+  "original": "bfe99e816ca8",
   "titulo": "IPv6 on the same network",
   "objetivos": [
     "Write an IPv6 address in its fixed form and decide whether two texts are the same address.",
@@ -11,7 +11,8 @@
   "saber_antes": [
     "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
     "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
-    "Read an IPv4 address with its prefix, such as `192.168.10.20/24`, and know that a router joins two networks. ARP and the routing table are recalled in the second reading."
+    "Read an IPv4 address with its prefix, such as `192.168.10.20/24`, and know that a router joins two networks. ARP and the routing table are recalled in the second reading.",
+    "Say who receives the notice when a router discards a packet, as in class 5."
   ],
   "entender": [
     "Why an interface has several IPv6 addresses at once, and why that isn’t a mistake.",
@@ -62,7 +63,7 @@
       "para_que": "In English. §§1 and 2.1: the AAAA record, and why it doesn’t matter which version it is queried over."
     },
     "ipv6-kernel": {
-      "para_que": "In English. `addr_gen_mode` and `accept_ra`: what Linux does if nobody changes anything."
+      "para_que": "In English. `addr_gen_mode`, `use_tempaddr` and `accept_ra`: what Linux does if nobody changes anything."
     },
     "kernel-red": {
       "para_que": "In English. `devconf_inherit_init_net`: which IPv6 settings a new namespace starts with."
@@ -98,7 +99,7 @@
       "texto": "Fictional case. A print shop has the till in one network and the plotter, the printer for posters, in another. A supplier proposes removing IPv4 this weekend: “you already have IPv6, every computer shows an address that starts with `fe80:`.” The owner has a different doubt: they read that with IPv6 there is no NAT and fear that the computers will be left open to the internet. What does that address prove and what doesn’t it? What could stop working on Monday even though the machines have IPv6? If a machine has an address of its own that nobody translates, is that enough for someone outside to get into it? Answer without looking anything up and explain your reasoning. Also write down what would change your mind. Save your answer: you’ll review it at the end."
     },
     "repaso": {
-      "titulo": "What you bring from Architecture (5 min)"
+      "titulo": "What you already bring (5 min)"
     },
     "lectura": {
       "titulo": "One address, a single form (8 min)"

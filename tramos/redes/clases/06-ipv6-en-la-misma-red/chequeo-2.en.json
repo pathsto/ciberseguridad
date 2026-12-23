@@ -1,5 +1,5 @@
 {
-  "original": "98e67f6c4b29",
+  "original": "4bf75f892288",
   "preguntas": {
     "c2-1": {
       "enunciado": "At the print shop, someone writes down the link-local address of the plotter, which is in the workshop, and from `caja`, at the counter, runs `ping` to that address with `%eth0`. Nobody replies. The plotter is working fine. Why?",
@@ -22,11 +22,11 @@
     "c2-3": {
       "enunciado": "Fictional case. “So that the network can’t be seen,” a person sets up a filter that discards all ICMPv6 on every computer in an office. IPv4 stays the same. The next day a new computer is connected, with the same filter. What happens to it over IPv6 with its neighbors on the cable?",
       "opciones": [
-        "It loses `ping`, and the rest works: the other programs use TCP or UDP",
         "It can’t deliver anything to them: neither it nor the others can find out each other’s physical address",
+        "It loses `ping`, and the rest works: the other programs use TCP or UDP",
         "Everything works, more slowly: if ICMPv6 gets no answer, the machine asks with ARP"
       ],
-      "explicacion": "It can’t talk to any of them. In IPv6, the question “what is your physical address?” and its answer are ICMPv6 messages: without them there’s nobody to address the frame to, and TCP or UDP requests don’t go out either. The first option carries over what happened in IPv4, where the search goes over ARP, separately. The third invents a fallback: ARP finds out physical addresses for IPv4, not for IPv6."
+      "explicacion": "It can’t talk to any of them. In IPv6, the question “what is your physical address?” and its answer are ICMPv6 messages: without them there’s nobody to address the frame to, and TCP or UDP requests don’t go out either. The second option carries over what happened in IPv4, where the search goes over ARP, separately. The third invents a fallback: ARP finds out physical addresses for IPv4, not for IPv6."
     }
   }
 }

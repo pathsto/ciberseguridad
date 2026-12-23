@@ -1,6 +1,6 @@
 # De dónde sale y hasta dónde llega
 
-**Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, las páginas de manual (`man ip-address`, `man ip-neighbour`, `man tcpdump`) y las fuentes de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la predicción hecha. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
+**Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, las páginas de manual (`man ip-address`, `man ip-neighbour`, `man tcpdump`) y las fuentes de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la predicción hecha. En la parte 5, **sin ayuda**: solo la tabla de líneas del `README.md` del laboratorio. Todo es gratis y sin cuenta.
 
 Son 170 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
 
@@ -24,7 +24,7 @@ La última orden muestra las que vas a usar. `red6.py` lee redes escritas en arc
 
 - Si `python3` no aparece, instalá Python desde los paquetes de tu sistema o desde python.org.
 - Si `red6.py` nombra una línea del archivo, esa línea está mal escrita. Corregila o volvé a copiar el original.
-- Si `laboratorio.sh` se corta, borra lo que había armado y termina. Corré `sudo bash laboratorio.sh borrar`, leé el mensaje y, si no lo podés resolver, seguí por la vía sin máquina virtual.
+- Si `laboratorio.sh` falla, leé el mensaje. Si nombra `radvd.log`, abrilo **antes** de borrar. Después corré `sudo bash laboratorio.sh borrar`, también si lo cortaste con Ctrl+C. Si no lo podés resolver, seguí por la vía sin máquina virtual.
 - Si volvés a armar la red, la captura que tenías se corta. Empezala de nuevo.
 
 ## 1. Los pasos en la fuente (20 min)
@@ -38,7 +38,7 @@ La última orden muestra las que vas a usar. `red6.py` lee redes escritas en arc
 
 Si una página no abre, hacé la lista con la lectura 3 y anotá que quedó sin cotejar.
 
-**Para retomar:** guardá la lista y las cuatro respuestas.
+**Para retomar:** guardá la lista y tus respuestas.
 
 ## 2. Escribir y leer (30 min)
 
@@ -74,7 +74,7 @@ Si una página no abre, hacé la lista con la lectura 3 y anotá que quedó sin 
    Cada una se corre así: `python3 red6.py formar 2001:db8:10::/64 mac 00:00:5e:00:53:10`.
 
 2. Una computadora portátil se usa a la mañana en un bar y a la tarde en una biblioteca. Un sitio la ve en los dos lados. Con cada manera, ¿puede darse cuenta de que es la misma máquina **solo por la parte final**? Usá los pares que corresponden.
-3. Abrí `redes/imprenta.txt`. **Antes de correr nada**, escribí qué direcciones de IPv6 va a tener cada interfaz de la caja, de `r1` y del plotter, y de dónde sale cada una. No hace falta que calcules los hash: poné «hash».
+3. Abrí `redes/imprenta.txt`. El `README.md` del laboratorio explica cada tipo de línea. **Antes de correr nada**, escribí qué direcciones de IPv6 va a tener cada interfaz de la caja, de `r1` y del plotter, y de dónde sale cada una: a mano, con la MAC, estable y opaca, o temporal. No hace falta que calcules los hash: poné «hash».
 4. Comprobá con `python3 red6.py direcciones redes/imprenta.txt caja`, y lo mismo con `r1` y `plotter`.
 5. Contestá:
    - ¿Por qué `r1` no arma una global con el anuncio?
@@ -84,7 +84,7 @@ Si una página no abre, hacé la lista con la lectura 3 y anotá que quedó sin 
 
 ## 4. La imprenta sin IPv4 (50 min)
 
-Son dos mitades de 25 minutos.
+Son dos mitades de 25 minutos. Con máquina virtual, la primera lleva unos 45, sin contar la instalación: esos 20 de más son optativos y no están en los 170. Si querés acortar, dejá el punto 6 para otro día.
 
 ### Primera mitad, con máquina virtual
 
@@ -98,17 +98,22 @@ Son dos mitades de 25 minutos.
    sudo ip netns exec rd6-caja tcpdump -n -i eth0 icmp6
    ```
 
-   En la primera, vaciá la tabla de vecinos con `sudo ip -n rd6-caja -6 neigh flush dev eth0`. Predecí qué mensajes van a aparecer **antes** de que salga el primer `ping`, y corré:
+   En la primera, **escribí antes** qué mensajes van a aparecer hasta que salga el primer `ping`. Después vaciá la tabla de vecinos y mandá el `ping`, todo en una sola orden:
 
    ```sh
-   sudo ip netns exec rd6-caja ping -c 3 -W 1 fe80::200:5eff:fe00:5301%eth0
+   sudo sh -c 'ip -n rd6-caja -6 neigh flush dev eth0; ip netns exec rd6-caja ping -c 3 -W 1 fe80::200:5eff:fe00:5301%eth0'
    ```
 
-   Buscá en la captura `neighbor solicitation` y `neighbor advertisement`, y compará con `sudo ip -n rd6-caja -6 neigh`.
+   Mirá en la captura lo que hay justo antes del primer `echo request`. **Como no se corrió, no podemos asegurarte cuál de estos dos casos vas a ver:**
+
+   - **Aparece la pregunta:** un `neighbor solicitation` de la caja y un `neighbor advertisement` de `r1`. Anotá a qué dirección va la pregunta y compará su final con la que buscabas.
+   - **No aparece:** la caja ya conocía la dirección física de `r1`. Buscá más arriba un mensaje que haya mandado `r1`, como un `neighbor solicitation` o un `router advertisement`: pudo traerla. Anotá cuál fue y repetí la orden una vez.
+
+   En los dos casos, `sudo ip -n rd6-caja -6 neigh` tiene que mostrar a `r1` con su MAC, `00:00:5e:00:53:01`. Van en una sola orden para que no llegue nada en el medio.
 4. Predecí y probá otras tres: `2001:db8:20::30`, `192.168.20.30` y `fe80::200:5eff:fe00:5330%eth0`.
 5. Corré `sudo bash laboratorio.sh sin-ipv4`. Predecí las cuatro direcciones de los puntos 3 y 4 y volvé a probarlas. Si una falla, anotá si aparece un error enseguida o hay que esperar.
 6. Corré `sudo bash laboratorio.sh armar opaca` y `ver`. ¿Qué cambió en las direcciones de la caja? ¿Sus dos partes finales son iguales entre sí?
-7. Si quedó una captura andando, cortala con Ctrl+C. Corré `sudo bash laboratorio.sh borrar`. Guardá otra vez `ip addr` e `ip -6 route` en `despues.txt` y compará con `diff antes.txt despues.txt`. ¿Qué esperás? Los segundos que faltan para que venza una dirección (`valid_lft`) cambian solos.
+7. Si quedó una captura andando, cortala con Ctrl+C. Corré `sudo bash laboratorio.sh borrar`. Guardá otra vez `ip addr` e `ip -6 route` en `despues.txt` y compará con `diff antes.txt despues.txt`. ¿Qué esperás? Los segundos que faltan para que venzan una dirección o una ruta (`valid_lft` y `expires`) cambian solos.
 
 ### Primera mitad, sin máquina virtual
 
@@ -152,16 +157,16 @@ python3 red6.py --sin-ipv4 pedir redes/imprenta.txt caja plotter.imprenta.test 8
 
 **Para retomar:** guardá las tablas y la lista de cambios con su síntoma.
 
-## 5. La veterinaria (40 min, sin ayuda)
+## 5. La inmobiliaria (40 min, sin ayuda)
 
-Caso ficticio. Una veterinaria tiene dos redes unidas por `r1`. En el frente están la computadora `recepcion` y el equipo `nombres`, que contesta los nombres. En el fondo está `rayos`, que guarda las radiografías y las muestra en el puerto 8080. El sábado, con el local cerrado, quitaron IPv4 para probar. Desde `recepcion`, `rayos.vete.test` en el puerto 8080 queda esperando y no abre. Con IPv4 abría.
+Caso ficticio. Una inmobiliaria tiene dos redes unidas por `r1`. En el frente están la computadora `recepcion` y el equipo `nombres`, que contesta los nombres. En el fondo está `contratos`, que guarda los contratos de alquiler y los muestra en el puerto 8080. El sábado, con el local cerrado, quitaron IPv4 para probar. Desde `recepcion`, `contratos.inmo.test` en el puerto 8080 queda esperando y no abre. Con IPv4 abría.
 
-La red, antes de que alguien la tocara, está en `trabajo/veterinaria.txt`, que se creó con tu ronda. Si ya no tenés esa carpeta, corré otra vez `bash preparar.sh`. Quien lo revisó escribió este informe:
+La red, antes de que alguien la tocara, está en `trabajo/inmobiliaria.txt`, que se creó con tu ronda. Si ya no tenés esa carpeta, corré otra vez `bash preparar.sh`. Quien lo revisó escribió este informe:
 
-> 1. `rayos` muestra una dirección que empieza con `fe80:`, así que le llegó el anuncio de `r1`.
-> 2. Desde `r1`, el `ping` a esa dirección con `%eth1` contesta. Entonces el programa de las radiografías anda por IPv6.
-> 3. En `recepcion`, el servidor de nombres figura solo como `192.168.50.53`. Sin IPv4 no puede averiguar ningún nombre: esa es la falla.
-> 4. Además, en IPv6 no hay NAT: cuando `rayos` ande, sus radiografías van a quedar abiertas a internet. Conviene volver a IPv4.
+> 1. `contratos` muestra una dirección que empieza con `fe80:`, así que le llegó el anuncio de `r1`.
+> 2. Desde `r1`, el `ping` a esa dirección con `%eth1` contesta. Entonces el programa de los contratos anda por IPv6.
+> 3. En `recepcion`, el servidor de nombres figura solo como `192.168.90.53`. Sin IPv4 no puede averiguar ningún nombre: esa es la falla.
+> 4. Además, en IPv6 no hay NAT: cuando `contratos` ande, los alquileres van a quedar abiertos a internet. Conviene volver a IPv4.
 
 Leé el archivo, sin correr el programa todavía, y entregá:
 
@@ -171,7 +176,7 @@ Leé el archivo, sin correr el programa todavía, y entregá:
 - para el punto 4, qué regla pedirías, en palabras, y cómo la comprobarías en una red propia;
 - qué te haría cambiar de idea y qué no podés saber con ese archivo.
 
-Recién entonces compará con `python3 red6.py --sin-ipv4 pedir trabajo/veterinaria.txt recepcion rayos.vete.test 8080`. Hacé tus cambios de a uno en ese archivo y volvé a pedir después de cada uno. Cuando creas que está, corré `bash check.sh red`. Acepta cualquier reparación que ande por las dos versiones sin cambiar equipos, cables ni MAC. Si dice que todavía no anda, volvé a correr `pedir` antes de deshacer nada: como el nombre tiene dos direcciones, prueba primero la de IPv6 y después la de IPv4. Buscá dónde se corta la primera.
+Recién entonces compará con `python3 red6.py --sin-ipv4 pedir trabajo/inmobiliaria.txt recepcion contratos.inmo.test 8080`. Hacé tus cambios de a uno en ese archivo y volvé a pedir después de cada uno. Cuando creas que está, corré `bash check.sh red`. Acepta cualquier reparación que ande por las dos versiones sin cambiar equipos, cables ni MAC. Si dice que todavía no anda, volvé a correr `pedir` antes de deshacer nada: como el nombre tiene dos direcciones, prueba primero la de IPv6 y después la de IPv4. Buscá dónde se corta la primera.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

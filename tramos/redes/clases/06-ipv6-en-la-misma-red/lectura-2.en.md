@@ -1,5 +1,5 @@
 ---
-original: a6e70aa94a1d
+original: ca1951dcd465
 ---
 # Two addresses on the same interface
 
@@ -18,7 +18,7 @@ Every interface with IPv6 has its link-local address, router or no router. That�
 
 ## Why it carries the interface
 
-The print shop has two networks. At the counter (`mostrador`) is the till, `caja`; in the workshop (`taller`), the `plotter`. A router, `r1`, joins them:
+It’s the print shop from class 4, now with IPv6 and a single router. It has two networks. At the counter (`mostrador`) is the till, `caja`; in the workshop (`taller`), the `plotter`. `r1` joins them:
 
 ```text
 caja ------------ eth0 r1 eth1 ------------ plotter
@@ -41,7 +41,7 @@ A global address carries no `%`. To choose where to send there’s the routing t
 
 To deliver a frame on its own cable, a machine needs the neighbor’s physical address (MAC). In IPv4 it finds it with ARP: it asks everyone who has that IP address, and the one that has it answers. IPv6 doesn’t use ARP. It uses two **ICMPv6** messages; ICMPv6 is IPv6’s protocol for notices:
 
-1. **Neighbor Solicitation:** “who has `fe80::7`? Send me your physical address.” It doesn’t go to every machine, but to a group derived from the last 24 bits of the address being looked for. Almost always, only the machine that has it is in that group.
+1. **Neighbor Solicitation:** “who has `fe80::7`? Send me your physical address.” It doesn’t go to every machine, but to a group, the *solicited-node multicast* address, derived from the last 24 bits of the address being looked for. For `fe80::7` it’s `ff02::1:ff00:7`. Almost always, only the machine that has it is in that group.
 2. **Neighbor Advertisement:** “I do, and this is my physical address.”
 
 What is learned goes into a neighbor table, which on Linux you see with `ip -6 neigh`. A `REACHABLE` entry was confirmed recently. A `FAILED` one is a neighbor that didn’t answer.
