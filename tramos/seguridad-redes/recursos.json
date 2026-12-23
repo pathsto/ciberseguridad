@@ -249,7 +249,7 @@
       "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: las opciones --check y --stateless, «RULESET», «RULES», «FIB EXPRESSIONS», «LOG STATEMENT», «COUNTER STATEMENT» y «XT STATEMENT». Dice cómo revisar un juego de reglas sin aplicarlo, guardarlo y volver a cargarlo, comentar cada regla, contar paquetes y registrar los que decide una regla.",
+      "por_que": "Clases 4 y 6. Leído: para la 4, las opciones --check y --stateless, «RULESET», «RULES», «FIB EXPRESSIONS», «LOG STATEMENT», «COUNTER STATEMENT» y «XT STATEMENT»; para la 6, «CHAINS», «META EXPRESSIONS» y «VERDICT STATEMENT». Dice cómo revisar un juego de reglas sin aplicarlo, guardarlo y volver a cargarlo, comentar cada regla, contar paquetes y registrar los que decide una regla; también qué mira cada condición y qué pasa cuando una regla acepta o ninguna coincide.",
       "tipo": "documento",
       "revisado": null
     },
@@ -293,7 +293,7 @@
       "url": "https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: la descripción y los comandos add, delete, exec y pids. Es la base de la parte optativa, que arma la red simulada. Solo enlace.",
+      "por_que": "Clases 4 y 6. Leído: la descripción y los comandos add, delete, exec y pids. Es la base de la parte optativa de las dos, que arma la red simulada. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -326,7 +326,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5 y 9. Leído: para la 5, §9.3.6, que define CONNECT y pide limitarlo a puertos conocidos o a una lista de destinos; para la 9, §7.2, que explica cómo un servidor distingue entre varios nombres que comparten su dirección. Solo enlace.",
+      "por_que": "Clases 5, 9 y 10. Leído: para la 5 y la 10, §9.3.6, que define CONNECT y pide limitarlo a puertos conocidos o a una lista de destinos; para la 9, §7.2, que explica cómo un servidor distingue entre varios nombres que comparten su dirección. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -474,17 +474,6 @@
       "revisado": null
     },
     {
-      "id": "nft-acceso-remoto",
-      "titulo": "nft(8)",
-      "autor": "Proyecto netfilter",
-      "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
-      "licencia": "CC-BY-SA-4.0",
-      "idioma": "en",
-      "por_que": "Clase 6. Leído: «CHAINS», «META EXPRESSIONS» y «VERDICT STATEMENT». Dice qué mira cada condición y qué pasa cuando una regla acepta o ninguna coincide.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
       "id": "ssh-cliente",
       "titulo": "ssh(1)",
       "autor": "Proyecto OpenBSD",
@@ -492,17 +481,6 @@
       "licencia": "BSD (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 6. Leído: -D, -L, -N, -R y -W. Define la redirección de puertos en los dos sentidos. Solo enlace.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "ip-netns-acceso",
-      "titulo": "ip-netns(8): network namespace management",
-      "autor": "Proyecto iproute2, manual de Debian",
-      "url": "https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html",
-      "licencia": "GPL-2.0 (solo enlace)",
-      "idioma": "en",
-      "por_que": "Clase 6. Leído: la descripción y los comandos add, delete, exec y pids. Es la base de la parte optativa. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -524,7 +502,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 7, 8 y 10 a 14. Leído: final del §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3 y 6.1.3 a 6.2.3.2. Es la fuente principal del monitoreo: ubicación de sensores, firmas, línea de base, ajuste y límites. Es de 2007: los conceptos sirven, los ejemplos de productos no.",
+      "por_que": "Clases 7, 8 y 10 a 14. Leído: final del §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3 y 6.1.3 a 6.2.3.3. Es la fuente principal del monitoreo: ubicación de sensores, firmas, línea de base, ajuste y límites. Es de 2007: los conceptos sirven, los ejemplos de productos no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -557,7 +535,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc6973.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: §§5.2.3 y 6.1. Da razones para guardar lo mínimo y no usar los datos para otro fin. Solo enlace.",
+      "por_que": "Clases 7 y 10. Leído: §§5.2.3 y 6.1. La 10 usa el §6.1. Da razones para guardar lo mínimo y no usar los datos para otro fin. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -854,7 +832,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/configuration/global-thresholds.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §12.2.1.3. Muestra cómo callar una regla para un solo equipo en vez de apagarla para todos. Solo enlace.",
+      "por_que": "Clase 13. Leído: §§12.2.1.3 y 12.2.2.1. Muestra cómo callar una regla para un solo equipo en vez de apagarla para todos, y que `suppress` sin dirección la calla siempre. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

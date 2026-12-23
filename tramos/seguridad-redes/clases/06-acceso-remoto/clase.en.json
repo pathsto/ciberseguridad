@@ -1,5 +1,5 @@
 {
-  "original": "5f7b110488db",
+  "original": "066d8041c5a8",
   "titulo": "Remote access is not permission for everything",
   "objetivos": [
     "Predict which WireGuard peer each packet goes to and which one is dropped because its inner address isn’t in AllowedIPs.",
@@ -37,7 +37,7 @@
     "wireguard-allowedips": {
       "para_que": "In English, C code. How it chooses the more specific network when two overlap."
     },
-    "nft-acceso-remoto": {
+    "nft-contadores": {
       "para_que": "In English. The conditions and verdicts the class’s rules use."
     },
     "ssh-cliente": {
@@ -58,7 +58,7 @@
     "nist-zero-trust": {
       "para_que": "In English. §2.1: access is given to each resource separately."
     },
-    "ip-netns-acceso": {
+    "man-netns-filtro": {
       "para_que": "In English. How the simulated machines in the optional part are created, used and deleted."
     },
     "ip-link-acceso": {
