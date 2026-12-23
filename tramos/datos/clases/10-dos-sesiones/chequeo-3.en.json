@@ -1,0 +1,32 @@
+{
+  "original": "3edf3868fd35",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. One program reserves a room's row with `SELECT ... FOR UPDATE`. Another, older one looks at the same row with a plain `SELECT`, and if it says “free” it takes the room with an `UPDATE` with no condition. What can happen?",
+      "opciones": [
+        "The old one sees “free”, waits in the `UPDATE` and then takes it anyway",
+        "The old one waits when reading, just as if it used `FOR UPDATE` too",
+        "The old one's `UPDATE` gives an error, because the row is reserved"
+      ],
+      "explicacion": "It can be taken twice. The plain `SELECT` doesn't wait and shows “free”, the last thing committed. Its `UPDATE` does wait for the other program, but asks nothing again: when its turn comes, it changes the row. The second option assumes the reservation also holds up those who only read. The third confuses waiting with failing. It's fixed by reserving in both programs, or by putting the condition in the old one's `UPDATE`."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a repair shop, the program reserves the spare part's row with `FOR UPDATE`, shows the customer the price and waits for an answer. The customer steps out to make a phone call. What happens to everyone else?",
+      "opciones": [
+        "Nobody can read or change any spare part until the customer comes back",
+        "Whoever wants to change that part waits; the other parts are still free",
+        "Nothing: PostgreSQL drops the reservation after a few seconds of no activity"
+      ],
+      "explicacion": "Those who want to change or reserve that row wait, and they can wait a long time. The reservation is on the rows read, not on the table, and a plain `SELECT` still works: that's why the first option exaggerates. The third counts on a limit that doesn't exist by default. It's better to show the price without reserving anything and to reserve only when the customer accepts, checking again that the part is still there."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A gym keeps how many classes each member has left in one row per member. On entry, the turnstile has to take one off if any is left. There are two turnstiles. Which option doesn't take off too many and doesn't make other members wait either?",
+      "opciones": [
+        "Read every row of the table with `FOR UPDATE`, pick the member's and subtract",
+        "Read the row with `SELECT`, and subtract if any is left, all between `BEGIN` and `COMMIT`",
+        "Subtract with the condition in that row's `UPDATE`, and open if it changed one"
+      ],
+      "explicacion": "The `UPDATE` with the condition. The whole decision fits in “any left”, so there's no need to read first, and it touches only that member's row. The first option doesn't take off too many either, but it reserves everyone: each person who comes in holds up the rest. The second leaves a gap between looking and subtracting, and `BEGIN` doesn't close it. Before choosing, see whether the decision fits in a condition and how many rows need touching."
+    }
+  }
+}

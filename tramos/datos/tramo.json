@@ -90,7 +90,8 @@
     {
       "numero": 10,
       "titulo": "Dos sesiones a la vez",
-      "practica": "Seguir «Read Committed Isolation Level» en el §13.2.1 de la documentación de PostgreSQL en inglés. En la máquina virtual propia, abrir dos sesiones que prestan la última herramienta disponible: las dos leen que queda una y las dos la descuentan. Escribir antes, paso por paso, qué ve cada sesión y cuál espera. Corregirlo de dos maneras, con la condición dentro del UPDATE y con SELECT ... FOR UPDATE, y comprobar en cada caso que se registra un solo préstamo. Quien no tenga la máquina virtual lo resuelve con la transcripción guardada de las dos sesiones."
+      "practica": "Seguir «Read Committed Isolation Level» en el §13.2.1 de la documentación de PostgreSQL en inglés. En la máquina virtual propia, abrir dos sesiones que prestan la última herramienta disponible: las dos leen que queda una y las dos la descuentan. Escribir antes, paso por paso, qué ve cada sesión y cuál espera. Corregirlo de dos maneras, con la condición dentro del UPDATE y con SELECT ... FOR UPDATE, y comprobar en cada caso que se registra un solo préstamo. Quien no tenga la máquina virtual lo resuelve con la transcripción guardada de las dos sesiones.",
+      "carpeta": "10-dos-sesiones"
     },
     {
       "numero": 11,

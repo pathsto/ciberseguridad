@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa cuenta las visitas a un museo en una variable que vale 10. Dos hilos le suman 1 cada uno, sin ninguna protección. Para sumar, cada hilo carga el valor, le suma 1 y lo guarda. ¿Con qué valores puede terminar la variable?",
+      "opciones": [
+        "Solo con 12, porque cada hilo hace su suma completa",
+        "Con 11 o con 12, según cuándo se cruzan los dos hilos",
+        "Con 10, 11 o 12, porque se pueden perder las dos sumas"
+      ],
+      "correcta": 1,
+      "explicacion": "Con 11 o con 12. Si uno termina antes de que el otro cargue, da 12. Si los dos cargan el 10, los dos guardan 11 y una suma se pierde. No puede quedar en 10: los dos guardan un número que ya tiene su propio 1. La primera opción olvida que el cruce puede llegar entre cargar y guardar. Es la race condition de la clase 5 de Arquitectura. Hoy vas a ver el mismo problema con dos personas y una base de datos."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club tiene 4 mesas de ping-pong. Una tabla dice cuántas hay libres y otra tiene una fila por cada mesa prestada. Hoy dicen: 0 libres y 5 préstamos. ¿Qué sabés solo con eso?",
+      "opciones": [
+        "Que las dos tablas no pueden estar bien a la vez, y no cuál está mal",
+        "Que sobra un préstamo, porque las mesas libres no pueden ser menos de 0",
+        "Que está todo bien: no hay mesas libres y todas figuran prestadas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que algo no cierra. Libres más prestadas tiene que dar 4 y da 5. Es una cuenta de control, como la de la clase 4 de este tramo. No dice dónde está la falla: puede sobrar un préstamo, o puede haber una mesa nueva que nadie sumó. La segunda opción elige una causa sin evidencia. La tercera mira cada número por separado, y así los dos parecen razonables. Hoy esta cuenta va a encontrar una falla que ningún mensaje avisa."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "¿Qué muestra este programa de Python?\n\n```python\ncascos = 3\nquedan = cascos\ncascos = cascos - 1\nprint(quedan)\n```",
+      "opciones": [
+        "2, porque `quedan` sigue los cambios de `cascos`",
+        "3, porque `quedan` guarda el número que había al leerlo",
+        "2 la primera vez y 1 si se vuelve a correr el programa"
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra 3. La segunda línea copia el número en `quedan`, y lo que pase después con `cascos` no lo cambia. La primera opción supone que las dos variables quedan unidas. La tercera olvida que cada corrida empieza otra vez con 3. Si dudaste, hacé el seguimiento línea por línea, como en el tramo de Programación. Un número leído de una base se comporta igual: es una copia de lo que había en ese momento."
+    }
+  ]
+}

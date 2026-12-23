@@ -1,0 +1,32 @@
+{
+  "original": "c85803bfd9b0",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program counts visits to a museum in a variable that holds 10. Two threads add 1 each, with no protection. To add, each thread loads the value, adds 1 and stores it. Which values can the variable end with?",
+      "opciones": [
+        "Only 12, because each thread does its whole addition",
+        "11 or 12, depending on when the two threads cross",
+        "10, 11 or 12, because both additions can be lost"
+      ],
+      "explicacion": "11 or 12. If one finishes before the other loads, it gives 12. If both load the 10, both store 11 and one addition is lost. It can't stay at 10: both store a number that already has their own 1. The first option forgets that the crossing can come between loading and storing. It's the race condition from class 5 of Architecture. Today you'll see the same problem with two people and a database."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A club has 4 ping-pong tables. One database table says how many are free and another has one row for each one lent. Today they say: 0 free and 5 loans. What do you know from that alone?",
+      "opciones": [
+        "That the two tables can't both be right, and not which one is wrong",
+        "That there's one loan too many, because free tables can't go below 0",
+        "That all is well: there are no free tables and all of them are lent"
+      ],
+      "explicacion": "That something doesn't balance. Free plus lent has to give 4 and it gives 5. It's a control count, like the one in class 4 of this stage. It doesn't say where the failure is: there may be a loan too many, or a new table that nobody added. The second option picks a cause with no evidence. The third looks at each number separately, and that way both seem reasonable. Today this count will find a failure that no message reports."
+    },
+    "rep-3": {
+      "enunciado": "What does this Python program show?\n\n```python\ncascos = 3\nquedan = cascos\ncascos = cascos - 1\nprint(quedan)\n```",
+      "opciones": [
+        "2, because `quedan` follows the changes in `cascos`",
+        "3, because `quedan` keeps the number there was when it was read",
+        "2 the first time and 1 if the program is run again"
+      ],
+      "explicacion": "It shows 3. The second line copies the number into `quedan`, and whatever happens to `cascos` afterwards doesn't change it. The first option assumes that the two variables stay linked. The third forgets that each run starts again with 3. If you hesitated, trace it line by line, as in the Programming stage. A number read from a database behaves the same way: it's a copy of what was there at that moment."
+    }
+  }
+}
