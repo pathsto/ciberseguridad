@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé a las cuatro opciones del taller de vitrales. Alguien consiguió la cuenta que publica las plantillas. ¿Qué lista le avisa a quien baja una plantilla cambiada?",
+      "tipo": "opcion",
+      "opciones": [
+        "B, porque el archivo comprimido no se puede editar por partes",
+        "C, porque esa cuenta no alcanza para editar la otra página",
+        "D, porque el cambio y la lista quedan en lugares separados"
+      ],
+      "correcta": 1,
+      "explicacion": "La C. Quien tiene la cuenta de las plantillas no puede escribir ahí, y la encargada anotó las huellas antes del cambio. La D es el error más probable: hay dos lugares, pero una sola cuenta los abre. En la B, alcanza con armar otro archivo comprimido con la plantilla cambiada y la lista rehecha. La C también falla si alguien consigue la cuenta de la encargada, o si ella actualiza la lista sin mirar qué cambió."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un museo instala un programa que cada noche calcula las huellas de sus fichas y las guarda en un disco donde solo ese programa escribe. Una mañana, el control contra la lista de esa noche da todo OK. El día anterior a la tarde alguien había cambiado una ficha. ¿Por qué no avisó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque la lista se calculó cuando la ficha ya estaba cambiada",
+        "Porque quien cambió la ficha también pudo escribir en ese disco",
+        "Porque SHA-256 no distingue cambios chicos en un archivo grande"
+      ],
+      "correcta": 0,
+      "explicacion": "La lista de esa noche describe la ficha ya cambiada. El disco estaba bien protegido, y por eso la segunda opción no corre: el caso dice que solo escribe el programa. Es fácil quedarse con «la lista está afuera» y saltear cuándo se anotó. Comparar con la lista de la noche anterior sí habría mostrado la diferencia, si el museo guarda más de una. Un cambio de un solo carácter da otra huella, sea cual sea el largo del archivo."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de cocina baja una receta y la compara con una lista impresa que recibió a principio de año. Da FAILED. Alguien propone usar la receta igual, «porque seguro la actualizaron», y anotar la huella nueva en el papel. ¿Qué hacés y qué explicaciones siguen abiertas?",
+      "respuesta_modelo": "No la uso todavía ni toco la lista. Bajo la receta otra vez y repito el control, para descartar una bajada incompleta. Si sigue dando FAILED, le pregunto a quien aprueba las recetas, por un medio que no sea la misma página, si la cambió y cuál es la huella nueva. Siguen abiertas: una corrección aprobada que no llegó al papel, un cambio sin permiso o un error al anotar la lista.",
+      "explicacion": "FAILED dice que no se corresponden, no por qué. Que la hayan actualizado es posible, y hasta probable, pero todavía es una suposición. Anotar la huella nueva sin preguntar es lo que haría el programa del museo: calcular la referencia sobre algo que no se sabe si está bien. La pregunta va por otro medio porque, si alguien cambió la página, también puede haber puesto ahí una explicación."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "original": "64bc1f104567",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A map publisher offers a program to download. On the same page it gives the installer’s SHA-256. You download it, compute the hash and it matches. What is ruled out?",
+      "opciones": [
+        "That someone changed both",
+        "That the installer carries a harmful program",
+        "That the installer was damaged while downloading"
+      ],
+      "explicacion": "That it was damaged along the way. Damage would change the file and not the text on the page. Whoever could replace the installer could probably also edit the hash next to it: you need to know it by another means, out of reach of whoever controls the page. And the hash doesn’t analyze what the program does. A harmful one published by the publisher itself would match just the same."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A system truncates hashes to 40 bits. Two uses: in **one**, anyone can register whatever files they want, and something breaks if two match. In **two**, someone has to match a file that’s already registered and that they didn’t prepare. Roughly how many attempts does each take?",
+      "opciones": [
+        "One, around a million; two, around a trillion",
+        "One, around half a trillion; two, around a trillion",
+        "Both, around a trillion, because the hash is the same"
+      ],
+      "explicacion": "2^40 is around a trillion, a million million. Matching a given one takes that. Finding a pair takes 1.25 times the square root: 2^20, around a million. The second option divides by two instead of taking the root. The third looks at the length of the hash and not at the task. It’s what you should ask about any short hash: who chooses the files?"
+    },
+    "final-3": {
+      "enunciado": "Fictional case. On day 1 a plant nursery writes the hashes of its watering sheets in a notebook. On day 9 a program gives FAILED for one. Nobody else writes in the notebook. What can you state?",
+      "opciones": [
+        "Today’s sheet doesn’t have the same content as the one from day 1",
+        "Someone changed the sheet without permission",
+        "Today’s sheet has some wrong watering figure"
+      ],
+      "explicacion": "Only that it isn’t the same one, assuming it was written down correctly. FAILED doesn’t separate a change without permission from a correction nobody passed on to the notebook. It also has no opinion on the data: the new sheet may be the right one and the old one, the wrong one. The second option is the most tempting because the notebook is well kept. That makes the comparison trustworthy, not the explanation."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A shipyard uses hashes in three places and can change only one this week. Which do you change first?",
+      "opciones": [
+        "MD5 to notice errors when copying photos between two disks of its own",
+        "MD5 to record which plan from each supplier was approved",
+        "SHA-256 to compare the weekly copy with the previous one"
+      ],
+      "explicacion": "The record of plans. The supplier prepares the files, so they can manufacture two with the same MD5, get one approved and deliver the other. It’s the use where collisions matter. In the copy of photos nobody chooses the files so that they match, and what’s being looked for is an error: it’s worth moving it to SHA-256 when possible, but it doesn’t come first. The third already uses SHA-256. The same algorithm can be urgent in one use and not in another."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A musical instrument library lets an agent update the loan records in a folder. The same agent, with the same account, rebuilds the list of hashes every hour. All of the month’s loans depend on those records. The checks always say OK, and the management concludes that the risk is covered. Say which change that check wouldn’t detect, where you’d keep the reference and who would update it, which permission you’d take away from the agent and what would be left uncovered. Add a test that shows your fix works.",
+      "respuesta_modelo": "It wouldn’t detect a change made by the agent, by mistake or because of someone else’s instruction, or one by someone who gets hold of its account: within an hour the list describes the already changed records. I’d keep the reference where the agent can’t write, for example under another account. A person would update it when approving the day’s changes, looking at which records changed. I’d take away the agent’s permission to write the list, and leave it the one for the records, which is its task. It would be left uncovered that the person approves without looking, and that an approved figure is wrong. Test: in a copy, change a record with the agent’s account and try to rebuild the list. The second has to fail and the check has to give FAILED.",
+      "explicacion": "The case joins two defects: the same account writes everything, and the list is rebuilt after each change. Fixing only one isn’t enough. If another account rebuilds the list every hour without looking, the check still says OK. The management’s argument, that it never failed, isn’t evidence: this check would say OK with and without a problem. Removing excess permissions is what you saw in class 2 of Introduction to security: you remove the one the task doesn’t need, not all of them. Your answer may choose another place or another person. Make sure the test includes a change that has to give FAILED."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A hotel compares its menu with yesterday’s closing version and gets FAILED. Separately there’s a complete record of approved changes, kept by the head chef with her own account. It lists a change to the menu, with a new hash that doesn’t match today’s either. What do you do?",
+      "opciones": [
+        "Use today’s menu: the record shows that a change was approved",
+        "Don’t use today’s menu, and ask the head chef",
+        "Write today’s hash in the record, because it’s out of date"
+      ],
+      "explicacion": "Don’t use it, and ask. The record approves a precise version, and today’s isn’t that one or yesterday’s. The first option confuses “a change was approved” with “this one was approved”. The third computes the reference from something nobody reviewed. Perhaps the chef made one more correction and didn’t record it, but that’s for her to say, not the hash. Meanwhile, the approved version can be used if there’s a copy that matches."
+    }
+  }
+}
