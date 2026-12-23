@@ -10,12 +10,12 @@ Alcanza con escribir el comando y lo que esperás. Si querés correrlo, cambiale
 >
 > 1. Si se corta la conexión y una plantilla baja incompleta, el control con la lista de la misma carpeta lo va a mostrar.
 > 2. Que coincida no dice que las medidas estén bien: una plantilla equivocada también tiene huella.
-> 3. Si todos los renglones del control dan `OK`, quiere decir que nadie cambió ninguna plantilla desde que las publicamos.
+> 3. Si todos los renglones del control dan `OK`, nadie cambió ninguna plantilla desde que las publicamos.
 > 4. Una lista nueva no se hace con MD5, porque ya se sabe fabricar dos archivos distintos con la misma huella.
 > 5. Las huellas que anotaste en papel el lunes siguen sirviendo aunque el martes alguien cambie la carpeta entera.
 > 6. Para comparar por teléfono bastan los primeros 6 dígitos: nadie va a lograr otra plantilla que empiece igual.
 > 7. Cualquiera que baje una plantilla puede calcular la misma huella que nosotros, sin pedirnos ninguna contraseña.
-> 8. Desde mayo la lista va a estar en otra página, que se edita con la misma cuenta: ahí ya nadie la cambia sin permiso.
+> 8. Desde mayo la lista va a estar en otra página, que se edita con la misma cuenta: así queda a salvo.
 > 9. Un `FAILED` indica que el archivo y la lista no se corresponden, y no dice cuál cambió.
 
 Quien reciba el instructivo lo va a seguir al pie de la letra: lo que no corrijas, lo va a hacer.

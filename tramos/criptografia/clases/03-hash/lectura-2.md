@@ -26,7 +26,7 @@ Con las huellas pasa lo mismo. El intento número 5.000 se compara con los 4.999
 
 La cuenta que resume esto es: en promedio, **1,25 por la raíz cuadrada de la cantidad de huellas posibles**. Acá, la raíz de 16.777.216 es 4.096, y 1,25 x 4.096 da unos **5.100** intentos. La otra tarea pide más de 3.000 veces eso.
 
-> **Fuente:** ejemplo del curso y cuenta adaptados de [Birthday attack](https://en.wikipedia.org/wiki/Birthday_attack), Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: traducción, recorte, comparación con las parejas y aplicación a 24 bits.
+> **Fuente:** cuenta adaptada de [Ataque de cumpleaños](https://es.wikipedia.org/wiki/Ataque_de_cumplea%C3%B1os), Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El ejemplo del curso de 30 personas y el valor 1,25 salen de la edición en inglés del mismo artículo. Cambios: traducción, recorte, comparación con las parejas y aplicación a 24 bits.
 
 ## Completá vos el caso de 4 dígitos
 

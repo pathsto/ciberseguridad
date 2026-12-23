@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Las salidas son del laboratorio, corrido por su `probar.sh` en VERSIONES. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
+Las salidas son del laboratorio, corrido por su `probar.sh` en Ubuntu 24.04 con Python 3.12.3. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
 
 ## 1. Mirar una huella y leer dos fuentes
 
@@ -37,7 +37,7 @@ Está bien si en la predicción pusiste 4.096 o 4.800 para la pareja: son otras 
 
 - **La tabla de 40 rondas.** El promedio queda cerca de la cuenta. La mitad de las rondas queda por debajo de 10,5 millones, porque unas pocas muy largas, como la de 91 millones, suben el promedio. Por eso una ronda sola no confirma ni desmiente la cuenta.
 
-**Los 6 dígitos por teléfono: no.** Igualar una huella recortada llevó SEGUNDOS en la máquina de prueba. Quien quiera cambiar una medida puede probar variantes de su plantilla falsa, por ejemplo agregando espacios, hasta que los 6 dígitos coincidan. Para una bajada cortada alcanzaría, pero el taller pide detectar un cambio a propósito.
+**Los 6 dígitos por teléfono: no.** Igualar una huella recortada llevó 6 segundos en la máquina de prueba. Quien quiera cambiar una medida puede probar variantes de su plantilla falsa, por ejemplo agregando espacios, hasta que los 6 dígitos coincidan. Para una bajada cortada alcanzaría, pero el taller pide detectar un cambio a propósito.
 
 **Lo que esto no demuestra:** que SHA-256 entero sea imposible de igualar. Muestra cómo crece la cuenta con el largo. Que no haya un camino más corto lo sostienen los años de estudio del algoritmo, no este conteo.
 

@@ -1,0 +1,63 @@
+{
+  "original": "c7364a7b6709",
+  "titulo": "Hashes: what a fingerprint proves and what it does not",
+  "objetivos": [
+    "Explain what is proven when a hash matches and what condition the reference has to meet.",
+    "Estimate and count the attempts that two tasks take: finding any pair and matching a given file.",
+    "Show with a test that a list kept next to the files doesn’t detect a deliberate change.",
+    "Decide where to keep a list of hashes and who can update it, and say what is left uncovered."
+  ],
+  "saber_antes": [
+    "Compare files with a list of hashes using `sha256sum -c` and read `OK` and `FAILED`, as in class 2 of Introduction to security.",
+    "Follow a `while` loop and a short Python function with a dictionary, as in Problem solving and programming. The terminal, `import` and files are explained here.",
+    "You don’t need to have done another class in this stage or to know cryptography."
+  ],
+  "entender": [
+    "Why a check that says `OK` may say nothing about who changed a file.",
+    "Why finding any two files that match costs much less than matching a given one."
+  ],
+  "construir": {
+    "que": "A count of the attempts that two searches take with a truncated hash, and a justified decision about where to keep the list of hashes of a shared folder.",
+    "comprobar": "First write how many attempts you expect and how much the two tasks will differ. Then change a template and rebuild the list: if the place you chose doesn’t give `FAILED` in that case, the list is still within reach of whoever made the change."
+  },
+  "bibliografia": {
+    "nist-criptografia": {
+      "para_que": "In English. §3.1 describes how a hash is generated and verified; §4.2.1 says when it isn’t advisable to use it alone. They’re the reading for part 1 of the practice."
+    },
+    "md5-rfc": {
+      "para_que": "In English, §2. What MD5 stopped promising, why it matters in signatures and what figure it gives about matching a given hash."
+    },
+    "cumpleanos-wiki-en": {
+      "para_que": "In English, “Understanding the problem” and “Mathematics”. The example of the class of 30 people and the formula of 1.25 times the square root come from there."
+    },
+    "cumpleanos-wiki-es": {
+      "para_que": "In Spanish, “La matemática”. The same formula, shorter and without the example of the class."
+    },
+    "python-hashlib-en": {
+      "para_que": "In English. The module that the practice programs use: which other algorithms it has and what it warns about those with known collisions."
+    },
+    "python-hashlib-es": {
+      "para_que": "The same page in Spanish. It sometimes translates hash as “cifrado” (encryption), which is something else: a hash isn’t decrypted."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three OKs and a piece that doesn’t fit (10 min)",
+      "texto": "Fictional case. A stained glass workshop publishes, in a shared folder, the templates that other workshops use to cut the glass. Next to them it leaves a list with the SHA-256 of each template: 64 letters and numbers that come from the content and change if the content changes. A workshop downloads everything, runs the check and all three templates say OK. When it assembles the rose window, one piece doesn’t fit. Someone says: “The template is ours, the check was fine.” What does that OK prove and what doesn’t it? If someone had wanted to change a measurement without it being noticed, what would they have had to touch? Where would you keep the list? Also, to dictate it over the phone, they suggest using only the first 6 characters of each hash: does that seem right to you? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "Before starting (5 min)" },
+    "lectura": { "titulo": "A hash compares, it has no opinions" },
+    "chequeo-1": { "titulo": "What an OK proves (5 min)" },
+    "lectura-2": { "titulo": "Two tasks that look like the same one" },
+    "chequeo-2": { "titulo": "Any pair or a given one (5 min)" },
+    "lectura-3": { "titulo": "Where to keep the reference" },
+    "chequeo-3": { "titulo": "Choose the list that works (5 min)" },
+    "practica": { "titulo": "Count attempts and fool your own check" },
+    "error": {
+      "titulo": "The stained glass instructions (20 min)",
+      "pista": "For each statement ask yourself who could have written the reference and what your own count showed."
+    },
+    "final": { "titulo": "New cases (24 min)" },
+    "entrega": { "titulo": "Your revised decision (20 min)" }
+  }
+}

@@ -90,7 +90,7 @@ No corrijas estas respuestas después: anotá al lado lo que dio.
    python3 intentos.py dado
    ```
 
-   Si a los 15 minutos de intentarlo tu función no anda, usá la que viene resuelta con `python3 intentos.py dado 2 resuelto`, abrí `resuelto.py` y anotá qué te faltaba. El resultado de la ronda 2 tiene que ser el mismo con las dos. Si lleva más de 10 minutos y querés cortarla, Ctrl-C la frena; probá con la ronda 1: `python3 intentos.py dado 1`.
+   Si a los 15 minutos de intentarlo tu función no anda, usá la que viene resuelta con `python3 intentos.py dado 2 resuelto`, abrí `resuelto.py` y anotá qué te faltaba. El resultado de la ronda 2 tiene que ser el mismo con las dos. Si lleva más de 10 minutos y querés cortarla, Ctrl-C la frena y muestra `KeyboardInterrupt`; probá con la ronda 1: `python3 intentos.py dado 1`.
 6. Una corrida sola dice poco. Corré otra ronda, por ejemplo `python3 intentos.py dado 6`, y después compará con esta tabla. Es de 40 rondas que corrimos al escribir la clase, de la 1 a la 40:
 
    | | Intentos para igualar la plantilla dada |
@@ -204,4 +204,91 @@ Entregá:
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 
-SALIDAS
+## Salidas guardadas
+
+Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3. Se sacaron los renglones que se repiten. Los conteos dan lo mismo en cualquier máquina; los tiempos, no.
+
+**Salidas A.** `huella.py` con las tres plantillas. Las huellas de `HUELLAS.txt` son las mismas:
+
+```text
+994d26 994d26a91c822f94fb28280e3c2fabc961f59761f042d67c3505e549f99976b0 trabajo/publicado/borde.csv
+d60a95 d60a95ea2d695d84fbe2a61a876d2265857e474d58349a4a862bc8c23920c940 trabajo/publicado/escalera.csv
+06693f 06693fdb9263bae026dfe762927ec46263fba1781d2aa2b9b04d773d7abbb380 trabajo/publicado/roseton.csv
+```
+
+**Salidas B.** `intentos.py pares` y las huellas de la pareja de la ronda 1:
+
+```text
+ronda  1:   5991 intentos
+ronda  2:   7102 intentos
+ronda  3:   2862 intentos
+ronda  4:   7482 intentos
+ronda  5:   5469 intentos
+ronda  6:   4126 intentos
+ronda  7:  10367 intentos
+ronda  8:   8767 intentos
+ronda  9:   6209 intentos
+ronda 10:   8627 intentos
+ronda 11:   3707 intentos
+ronda 12:   2045 intentos
+ronda 13:   5836 intentos
+ronda 14:   4196 intentos
+ronda 15:   3914 intentos
+ronda 16:   3154 intentos
+ronda 17:   3497 intentos
+ronda 18:   4420 intentos
+ronda 19:   1757 intentos
+ronda 20:   1959 intentos
+promedio: 5074
+b1a8a1 b1a8a1decdfd2891a145f7d5157f7054d67a2ba9f4bd71a7e06f45c0135fed0f trabajo/par-a.txt
+b1a8a1 b1a8a11270e872120a1018d137013fd87c14d553ba793c9b94bdc806fb784bf7 trabajo/par-b.txt
+```
+
+`intentos.py dado`, con la función completa, en las rondas 2 y 1, y las huellas de los dos textos de la ronda 2:
+
+```text
+Esta máquina prueba unos 2110000 textos por segundo.
+ronda 2: 11134070 intentos, 6 segundos
+Quedaron en trabajo/dado.txt y trabajo/otro.txt
+Esta máquina prueba unos 2200000 textos por segundo.
+ronda 1: 857804 intentos, 0 segundos
+Quedaron en trabajo/dado.txt y trabajo/otro.txt
+734058 73405819ca9ca979c2a1d130bc771bd1b0a145f2f7bc3470ec56bfba734ac9a3 trabajo/dado.txt
+734058 734058f8f3bee5d9b71ebf974c4a1504cea798e44a591305ffc86ba5729bc629 trabajo/otro.txt
+```
+
+**Salidas C.** Los cinco controles de la parte 4, en orden:
+
+```text
+$ sha256sum -c HUELLAS.txt
+borde.csv: OK
+escalera.csv: OK
+roseton.csv: OK
+$ sha256sum -c HUELLAS.txt
+borde.csv: OK
+escalera.csv: OK
+roseton.csv: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+$ sha256sum -c HUELLAS.txt
+borde.csv: OK
+escalera.csv: OK
+roseton.csv: OK
+$ sha256sum -c ../cuaderno/lunes.txt
+borde.csv: OK
+escalera.csv: OK
+roseton.csv: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+$ sha256sum -c ../cuaderno/miercoles.txt
+borde.csv: OK
+escalera.csv: OK
+roseton.csv: OK
+```
+
+**Ronda 3 de la parte 5:**
+
+- **A.** La lista está en otra página, y quien cambia las plantillas no puede editarla. Todas las noches un programa del taller calcula las huellas de la carpeta y las publica ahí. El martes a la tarde alguien cambia una plantilla. El miércoles usás la lista de la página.
+- **B.** Un agente ordena la carpeta y también puede editar la página donde está la lista. El martes, por una instrucción mal entendida, cambia una medida y actualiza la lista. El miércoles usás la lista de la página.
+- **C.** La lista está en otra página, que se edita con la misma cuenta que la carpeta. El martes alguien entra con esa cuenta, cambia una plantilla y rehace la lista. El miércoles usás la lista de la otra página.
+- **D.** La lista está en otra página, con una cuenta que solo tiene la encargada, y ella la actualiza a mano. El martes alguien entra con la cuenta de la carpeta y cambia una plantilla. El miércoles usás la lista de la página, que nadie tocó.
+- **E.** El martes alguien cambia una plantilla en la carpeta. El miércoles bajás todo, calculás vos las huellas y las anotás en tu cuaderno, que nadie más toca. El jueves controlás tus archivos con el cuaderno.
+- **F.** La lista está en otra página. El martes alguien consigue la cuenta de esa página, pero no la de la carpeta, y cambia un dígito de un renglón. Las plantillas siguen iguales. El miércoles usás la lista de la página.
