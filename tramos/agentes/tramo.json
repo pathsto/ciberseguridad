@@ -95,6 +95,7 @@
     {
       "numero": 11,
       "titulo": "Probar el programa sin llamar al modelo",
+      "carpeta": "11-probar-el-programa",
       "practica": "Qué se aprende: separar lo que se puede probar siempre igual, el programa, de lo que varía, el modelo. Leer «Ejemplo sencillo» y «Organización del código de pruebas» en la documentación de unittest y el §8.1 de Non-Determinism of “Deterministic” LLM Settings, en inglés. La clase da un agente chico que ya valida pedidos, controla permisos, pide confirmación y corta por repetición y por tope. Escribir con un fake model una prueba para cada una de esas cinco protecciones, que mire la base y no el texto. El guion para el tope tiene que ser más largo que el tope, pero terminar: así, sin la protección, la prueba falla y no queda colgada. Después, sacar las protecciones de a una y predecir qué prueba falla. Si no falla ninguna, la prueba no servía. Resultado: las pruebas en verde con el programa completo y una tabla de cinco filas con la protección sacada y la prueba que lo notó. Estas pruebas no dicen si un modelo real va a elegir bien; dicen qué pasa cuando elige mal. Usa las ideas de las clases 3, 6, 7 y 9; la clase explica cada protección en una frase."
     },
     {
