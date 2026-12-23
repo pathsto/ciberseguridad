@@ -1,0 +1,15 @@
+{
+  "id": "redes/desafio-02",
+  "titulo": "Explicar con una captura, por IPv4 o por IPv6, por qué una conexión falla o se demora",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "validacion": "agente",
+  "clases": ["redes/06", "redes/07", "redes/08", "redes/09"],
+  "objetivos": [
+    "Seguir los números de secuencia de una conexión y señalar qué segmento faltó",
+    "Repartir la demora de una conexión entre la red, las repeticiones y el programa",
+    "Decidir si una afirmación se sostiene, es falsa o no se puede saber con una captura",
+    "Arreglar cada problema en el equipo que lo causa y decir qué observación lo mostraría"
+  ],
+  "minutos": 90
+}
