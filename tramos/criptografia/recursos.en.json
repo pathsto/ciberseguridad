@@ -1,5 +1,5 @@
 {
-  "original": "b9cfcbc08c48",
+  "original": "481820e578a9",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -120,6 +120,18 @@
     "cryptography-aead": {
       "titulo": "cryptography: Authenticated encryption",
       "por_que": "Classes 5, 6 and 13. Partly read: the examples and warnings for ChaCha20Poly1305 and AESGCM. It shows encrypt and decrypt with associated data and the InvalidTag exception. Version 48.0.1 or later works; it is the last one with an installer for Intel Macs. Install it with `python -m pip install --only-binary=:all: \"cryptography>=48.0.1\"`, which picks the right one for each machine. Link only."
+    },
+    "cryptography-simetrico": {
+      "titulo": "cryptography: Symmetric encryption",
+      "por_que": "Class 5. Read: the introduction, the Cipher example and CTR mode. It says that encrypting this way gives secrecy and not authenticity, and that the CTR nonce is not secret and must not repeat. Link only."
+    },
+    "python-venv-es": {
+      "titulo": "venv: Creación de entornos virtuales",
+      "por_que": "Class 5. Read: the introduction and the start of the section on creating virtual environments. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
+    },
+    "python-venv-en": {
+      "titulo": "venv: Creation of virtual environments",
+      "por_que": "Class 5. The same page, complete and in English. Read: the introduction and the start of “Creating virtual environments”. Link only."
     },
     "contrasenas-owasp": {
       "titulo": "Password Storage Cheat Sheet",

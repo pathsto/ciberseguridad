@@ -1,0 +1,32 @@
+{
+  "original": "21f1458d5c73",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a plant nursery, someone without permission changed the dose of a fertilizer in a spreadsheet. They didn't copy anything or show it to anyone, and the spreadsheet still opens on time. What was lost?",
+      "opciones": [
+        "Availability",
+        "Confidentiality",
+        "Integrity"
+      ],
+      "explicacion": "Integrity: there was an unauthorized change. As in class 1 of Introduction to security, confidentiality has to do with who can find out, and nothing was disclosed here; availability, with being able to use the data on time, and the spreadsheet opens. Today it matters to tell them apart because a tool can look after one of the three and leave another uncovered."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a folder there's a price list and, next to it, a file with its SHA-256 hash. Many people can write to the folder. Today the hash matches. What does that show?",
+      "opciones": [
+        "That nobody has changed the list since it was published",
+        "That the list and the hash belong together now",
+        "That the list was published by whoever was supposed to"
+      ],
+      "explicacion": "Only that they belong together today. Whoever changes the list can compute the new hash and replace both, because that takes no secret. In class 2 of Introduction to security, the record used for comparison was kept apart and taken as reliable: that's what's missing here. A hash doesn't say who made the file either. Today you're going to use a code that does need a key."
+    },
+    "rep-3": {
+      "enunciado": "In Python, this program swaps two values in a dictionary (`cajas` means boxes and `aparte`, aside):\n\n```python\ncajas = {\"A\": 120, \"B\": 80}\naparte = cajas[\"A\"]\ncajas[\"A\"] = cajas[\"B\"]\ncajas[\"B\"] = aparte\nprint(cajas[\"A\"], cajas[\"B\"])\n```\n\nWhat does it show?",
+      "opciones": [
+        "`80 120`",
+        "`80 80`",
+        "`120 80`"
+      ],
+      "explicacion": "It shows `80 120`. `aparte` keeps the 120 before `cajas[\"A\"]` becomes 80, and then that 120 goes to `B`. Without that variable, the 120 would be lost and both would end up as 80. The keys `A` and `B` didn't move: what changed is which value is in each place. In today's practice a program does the same with two encrypted records."
+    }
+  }
+}
