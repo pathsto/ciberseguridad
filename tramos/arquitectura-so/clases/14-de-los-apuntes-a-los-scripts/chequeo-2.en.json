@@ -1,0 +1,32 @@
+{
+  "original": "434b18fbce12",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A script sets up a server: it creates a folder if it’s missing and adds a line at the end of a configuration file. It ran fine. The next day someone runs it again, just in case, and it finishes without showing any error. What can you state?",
+      "opciones": [
+        "That the server is the same as yesterday: if anything had changed that shouldn’t, the script would have shown an error",
+        "That the commands ran without failing: the line may have ended up repeated, and you have to look at the file",
+        "That the second time it did nothing: it found the folder and the line in place, and finished without touching them"
+      ],
+      "explicacion": "Only that the commands didn’t fail. Adding a line that’s already there isn’t an error for whatever adds it: the file grows and the code is 0. The first option is the most common, and treats the absence of complaints as proof of the state. The third assumes a check the case doesn’t mention: it says it creates the folder “if it’s missing,” but about the line it only says that it adds it. A script that can be repeated asks before changing, and you check it by comparing the state, not by reading whether there were errors."
+    },
+    "c2-2": {
+      "enunciado": "Go back to the link step. In `sites-enabled/ferreteria` there’s something that isn’t the expected link. The script stops. What’s the best reason not to overwrite it with `ln -sf`?",
+      "opciones": [
+        "That someone put it there and the script doesn’t know what for: overwriting it erases that before a person looks at it",
+        "That `ln -sf` can’t replace an existing file, so the step was going to fail in any case",
+        "That overwriting it would make the script stop being idempotent: the second run would give another result"
+      ],
+      "explicacion": "That there’s something nobody foresaw. It may be a configuration written by hand that isn’t anywhere else. The script knows how it wants things to end up, but it doesn’t know what gets lost. The second option is false: `-f` exists for that, and it deletes what was there. So is the third: always overwriting it with the same thing is idempotent. That’s why idempotent isn’t enough as the only criterion: a script can always leave the same state and, the first time, take something that mattered with it. With the site’s file a different decision was made, overwriting it, because it belongs to the script and because it first shows what it said."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A library’s script has to leave `/etc/catalogo.conf` with two lines, `idioma=es` and `puerto=P`, where P is its parameter. It has already been run with 7000. Which of these steps leaves it right if it’s now run with 7001, and also if it’s repeated afterwards?",
+      "opciones": [
+        "Look for `puerto=7001` in the file and, if it isn’t there, add it at the end with `>>`",
+        "If the file already exists, leave it alone; if it doesn’t, write it with the two lines",
+        "Compare the whole file with the two lines requested and, if it differs, write it again with `>`"
+      ],
+      "explicacion": "Compare the whole thing and rewrite. With 7001 the text differs, it’s written again and a single port is left; on repeating, it doesn’t differ. The first option passes the test of running twice with the same value, and with another value leaves `puerto=7000` and `puerto=7001`. The second never changes anything after the first run: it can be repeated, but it doesn’t get to what was requested. The question to ask is “is it as it has to end up?”, not “does this line appear?” or “does the file exist?”"
+    }
+  }
+}

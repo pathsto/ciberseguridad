@@ -1,0 +1,55 @@
+{
+  "original": "dfa5505511b2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a school, a script has to make sure the line `10.0.0.5 impresora` is in `/etc/hosts`, a file where other people add lines too. Today it does `echo \"10.0.0.5 impresora\" >> /etc/hosts`, and after a month the line is repeated thirty times. What’s the best fix?",
+      "opciones": [
+        "Change `>>` to `>`: that way the file always ends up with the same contents, however many times it’s run",
+        "Add it only if that exact line isn’t there: the script owns its line, and not the whole file",
+        "Add `|| exit 1` after the `echo`: that way the script stops when it tries to add a line that was there"
+      ],
+      "explicacion": "Add it only if it isn’t there. The first option is idempotent and destroys other people’s work: `>` replaces the whole file, and the other lines are lost. It was the right solution for the hardware store’s site because that file belongs to the script; here it doesn’t. The third does nothing: adding a repeated line doesn’t fail, so it never stops. Before choosing how to look and change, you have to ask who owns what’s being changed. If one day the printer had another address, adding wouldn’t be enough either: the old line would have to be replaced."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A cinema’s script publishes the new version of its page with `ln -sf /srv/cine/v2 /srv/cine/actual`. `actual` was a link to the folder `/srv/cine/v1`. The command exits with 0, the script says “v2 published” and the page is still v1. Which check, placed after the `ln`, would have detected it?",
+      "opciones": [
+        "That `readlink /srv/cine/actual` gives `/srv/cine/v2`, stopping with a message if it gives anything else",
+        "That `ln` exited with 0, with `|| exit 1`, so as not to say “published” when the link failed",
+        "That `actual` exists and is a link, with `[ -L /srv/cine/actual ]`, before writing the message"
+      ],
+      "explicacion": "Looking at where it leads. Since `actual` led to a folder, `ln` went into it and created the link inside, `/srv/cine/v1/v2`: in our own test it exited with 0 and `readlink` kept showing v1. The second option detects nothing, because the command didn’t fail. The third is true before and after: `actual` is still a link, to the wrong folder. You check the result you wanted, not that something happened. The cause is fixed with `ln -sfn`, which treats `actual` as a name and not as the folder it leads to."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A script uses `sudo` to write the list of members that nginx publishes; nginx reads files with the `www-data` account. On the test server it works. On the one at headquarters, where root creates files with `-rw-------` permissions, the same script exits with 0 and the page gives 403. The folders along the path are fine. What would you add?",
+      "opciones": [
+        "`chmod 666` after writing: that way any account can open the file, nginx’s included",
+        "`sudo -u www-data` in front of the script: that way the file is created by the account that reads it",
+        "`chmod 644` after writing: that way the permissions don’t depend on how each machine creates files"
+      ],
+      "explicacion": "`chmod 644`. As in class 9, `www-data` falls into the class of all other accounts, and with `-rw-------` it can’t read. The script took the permissions from each machine’s configuration: on one it gave 644 and on the other 600. Setting them is describing that part of the state too. 666 fixes the 403 and lets any account change the list. Running it as `www-data` would give the server’s account permission to write in those folders, which it doesn’t need today, and if what’s published can be modified from the server itself, a flaw in nginx costs more."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. `limpiar.sh RAIZ` deletes the files in `$RAIZ/var/tmp/informes`. Someone calls it from another script with `./limpiar.sh \"$copia\"`, and that day `copia` is empty. The machine’s reports are deleted instead of the copy’s. Which check, at the beginning of `limpiar.sh`, would have stopped it?",
+      "opciones": [
+        "`[ \"$#\" -ne 1 ] && exit 2`, because with the variable empty the script receives no argument",
+        "`[[ \"$1\" != /* ]] && exit 2`, because an empty text doesn’t start with a slash",
+        "`[ ! -d \"$1/var/tmp/informes\" ] && exit 2`, because with the root empty that folder doesn’t exist"
+      ],
+      "explicacion": "The one that requires it to start with `/`. In quotes, an empty `\"$copia\"` arrives as **one** empty argument: `$#` is 1 and the first check lets it through. The third asks about `/var/tmp/informes`, which exists on the machine, because the case says reports were deleted from there: it lets it through too. The check has to look at the value, not just at how many there are or at what comes of using it. Even so, it has a limit: `/` starts with a slash. If `limpiar.sh` must never touch the machine, that has to be rejected as well."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. `cartelera.sh PUERTO` configures a radio station’s service, `cartelera`, which reads its file only when it starts and is enabled. The script does this: if the file doesn’t say the requested port, it writes the whole file and runs `systemctl restart cartelera`; if it already does, it writes `igual` and finishes with 0. The service answers on 7000. Someone runs `cartelera.sh 7100` and, right after the file is written and before the `restart`, the terminal is cut off and the script dies. Predict which port it answers on at that moment and what a second run with 7100 does. Then answer the same assuming that, instead of the terminal, the power was cut once the file had already been saved to disk, and the machine came back on. Explain the difference, say what you’d change in the script and what evidence would make you change your mind.",
+      "respuesta_modelo": "If the terminal is cut off: the file says 7100 and the service is still on 7000, because the process didn’t find out. The second run reads the file, says `igual`, exits with 0 and doesn’t restart: it’s still on 7000 and the script claims everything is fine. If the power is cut: when the machine comes on, the service is enabled, starts and reads the file, so it answers on 7100. The second run says the same, `igual` and 0, but this time it matches what’s happening. The difference is that the machine’s reboot did the missing step. The script gives the same output in both cases: its message can’t tell them apart. I’d change it so the decision to restart doesn’t depend on the file: it should always end with a request to the given port and, if that doesn’t answer, restart, request again and exit with 1 if it still doesn’t. What would make me change my mind is a request to 7100 that answered before anything was restarted: it would mean the service rereads its file on its own, and not only when it starts.",
+      "explicacion": "The criterion is to separate written from loaded and ask which step takes you from one to the other. In the first case nobody did it; in the second, the boot did. The most common mistake is answering that the second run fixes the problem, because “the script is idempotent”: it is for the file, and that’s exactly why it skips the restart. The other is answering that the power cut leaves things worse. Always restarting, without looking, also works: it’s simpler, and it cuts the service off for a moment on every run. With nginx you can always reload because the reload doesn’t cut off what it’s handling; with a service that can only be restarted, it’s worth thinking about."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A museum’s script makes three changes, and each one looks at the state before touching anything. Today it made the first two and stopped at the third, with code 1, because the disk was full. You’ve already freed up space. How do you go on?",
+      "opciones": [
+        "Undo the first two changes by hand and only then run it: it has to start from scratch",
+        "Make the third change by hand and write it down: the first two are done, and running it again would repeat them",
+        "Run it again with the same arguments and read what it says about each step, as well as the code it exits with"
+      ],
+      "explicacion": "Run it again. The first two steps will find their part done and say so, and the third gets done. That’s what it’s for that each step looks first. The first option would be necessary if the script assumed a clean starting point, like `sitio-v1.sh`; here it adds manual work and a chance to make a mistake. The second may get to the same state, but by a path the script didn’t check, and the reason is false: it wouldn’t repeat them. It’s worth reading the lines of the first two as well: if one of them says “changed,” something happened in between."
+    }
+  }
+}

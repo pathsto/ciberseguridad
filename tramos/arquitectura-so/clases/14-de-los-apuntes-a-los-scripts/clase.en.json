@@ -1,0 +1,89 @@
+{
+  "original": "ed8476d7b39a",
+  "titulo": "From notes to scripts: run them twice and end up in the same place",
+  "objetivos": [
+    "Classify the data in a change log entry into parameters, fixed values, requirements and decisions.",
+    "Write a Bash script that looks at the state before changing it, and compare a picture taken after each run to see whether the state you asked for is the same.",
+    "Order the checks and the changes so that a failure doesn’t leave the machine halfway without warning.",
+    "Document the order of execution and the expected result so that someone else can compare it with theirs."
+  ],
+  "saber_antes": [
+    "Write a Bash script that receives arguments, sends errors to standard error and returns an exit code that tells the truth, as in class 11 of this stage.",
+    "Explain what a symbolic link holds and where a relative path is resolved from, as in class 8, and which account needs which permission to read a file, as in class 9.",
+    "Tell apart a change that’s written, loaded and ready for the next boot, and read a change log entry with its check, as in class 13."
+  ],
+  "entender": [
+    "Why a script that finishes without errors may have left the machine wrong, and what has to be compared to know whether it can be run twice.",
+    "Why each step needs to stop if it fails, and what is left undone when a script decides what’s missing by looking in the wrong place."
+  ],
+  "construir": {
+    "que": "Three Bash scripts, `1-paquetes.sh`, `2-sitio.sh` and `3-servicio.sh`, that repeat the change log entry that publishes the price list, with the root and the port as parameters, and a sheet, `ORDEN.md`, with the order, the requirements and the expected result. The second is tested in full in a rehearsal folder, and the third, with doubles, without a virtual machine.",
+    "comprobar": "Before each run, write down what the script will say, what code it exits with and what changes. Take a picture after the first run and another after the second: if `diff` shows a difference other than just the time, or if with another port both are left in the file, there’s a mistake. Both runs exiting with 0 doesn’t rule it out."
+  },
+  "bibliografia": {
+    "bash": {
+      "para_que": "In English. The beginning of “Shell Scripting”: how a function receives `$1`, with the `mcd` example, and the list of special variables. It’s the reading for part 1 of the practice."
+    },
+    "wikibooks-bash": {
+      "para_que": "In English. “Positional Parameters,” from which reading 1’s explanation of the arguments is adapted."
+    },
+    "idempotencia-wiki": {
+      "para_que": "In English. The “Computer science meaning” section, where reading 2’s definition comes from. The Spanish version covers only the mathematical meaning."
+    },
+    "bash-manual": {
+      "para_que": "In English. “Parameter Expansion” for `${1%/}` and “CONDITIONAL EXPRESSIONS” for `-e`, `-f`, `-L` and `[[ ]]`."
+    },
+    "paginas-man-montaje": {
+      "para_que": "In English. What each command does the second time: mkdir(1) with `-p`, ln(1) with `-f` and `-n`, apt-get(8) with `--no-upgrade`, systemctl(1) with `reload-or-restart` and curl(1) with `-f` and `--retry`."
+    },
+    "nginx-control": {
+      "para_que": "In English. “Changing Configuration”: what nginx does when it’s asked to reload and can’t apply the new configuration."
+    },
+    "missing-semester-2026": {
+      "para_que": "In English. For after the class: a script with `set -euo pipefail`, another way of stopping when a command fails. Compare what each option does with the `|| exit 1` in the practice. Careful: `-e` doesn’t stop if the failing command is in an `if` condition, before an `&&` or `||`, or in a pipeline without being the last; `pipefail` changes that last one."
+    },
+    "shellcheck": {
+      "para_que": "In English. A free program that reads a script and warns about common mistakes. Run the practice’s three through it and decide, warning by warning, whether it’s right."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“I’ll run it again, just in case” (10 min)",
+      "texto": "Fictional case. Marta’s nephew turned the steps he used to publish the hardware store’s price list into a script: install the server, write its configuration, activate the site and reload. He ran it and it worked. A week later the port has to be changed, and he doesn’t remember whether he had left it right after the last test. “I’ll run it again, just in case,” he says. What should happen the second time for you to be able to trust that script? What could go wrong even if no error appears? Which data is it good to be able to choose when calling it, and which not? If it’s cut off halfway, how would you go on? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (5 min)"
+    },
+    "lectura": {
+      "titulo": "From the change log entry to the script (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What you choose and what was left (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Run it twice and end up in the same place (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The second run (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Stop in time, in order and with an expected result (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What’s missing and what it says (5 min)"
+    },
+    "practica": {
+      "titulo": "Three scripts and their order sheet (180 min)"
+    },
+    "error": {
+      "titulo": "The scripts guide (15 min)",
+      "pista": "For each statement, ask yourself what the proof it gives looks at: whether a command complained, what a file says or what nginx has loaded. Then look at whether the conclusion is about that same thing or about something else."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

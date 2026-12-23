@@ -1,0 +1,160 @@
+{
+  "id": "arquitectura-so/14",
+  "titulo": "De los apuntes a los scripts: correrlos dos veces y llegar a lo mismo",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Escribir un script de Bash que recibe argumentos, manda los errores a la salida de errores y devuelve un código de salida que dice la verdad, como en la clase 11 de este tramo.",
+    "Explicar qué guarda un enlace simbólico y desde dónde se resuelve una ruta relativa, como en la clase 8, y qué cuenta necesita qué permiso para leer un archivo, como en la clase 9.",
+    "Distinguir un cambio escrito, cargado y listo para el próximo arranque, y leer una entrada de registro con su comprobación, como en la clase 13."
+  ],
+  "entender": [
+    "Por qué un script que termina sin errores puede haber dejado mal la máquina, y qué hay que comparar para saber si se puede correr dos veces.",
+    "Por qué cada paso necesita cortar si falla, y qué queda sin hacer cuando un script decide qué falta mirando el lugar equivocado."
+  ],
+  "construir": {
+    "que": "Tres scripts de Bash, `1-paquetes.sh`, `2-sitio.sh` y `3-servicio.sh`, que repiten la entrada del registro que publica la lista de precios, con la raíz y el puerto como parámetros, y una hoja, `ORDEN.md`, con el orden, los requisitos y el resultado esperado. El segundo se prueba entero en una carpeta de ensayo, y el tercero, con dobles, sin máquina virtual.",
+    "comprobar": "Antes de cada corrida, anotá qué va a decir el script, con qué código sale y qué cambia. Sacá una foto después de la primera corrida y otra después de la segunda: si `diff` muestra una diferencia que no sea solo la hora, o si con otro puerto quedan los dos en el archivo, hay un error. Que las dos corridas salgan con 0 no lo descarta."
+  },
+  "objetivos": [
+    "Clasificar los datos de una entrada de registro en parámetros, valores fijos, requisitos y decisiones.",
+    "Escribir un script de Bash que mire el estado antes de cambiarlo, y comparar una foto de después de cada corrida para ver si el estado que se pidió es el mismo.",
+    "Ordenar las comprobaciones y los cambios para que una falla no deje la máquina a medias sin avisar.",
+    "Documentar el orden de ejecución y el resultado esperado de modo que otra persona pueda compararlo con el suyo."
+  ],
+  "requiere": [
+    "arquitectura-so/13"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "bash",
+      "grupo": "base",
+      "para_que": "En inglés. El principio de «Shell Scripting»: cómo recibe `$1` una función, con el ejemplo `mcd`, y la lista de variables especiales. Es la lectura del tramo 1 de la práctica."
+    },
+    {
+      "ref": "wikibooks-bash",
+      "grupo": "base",
+      "para_que": "En inglés. «Positional Parameters», del que se adapta la explicación de los argumentos en la lectura 1."
+    },
+    {
+      "ref": "idempotencia-wiki",
+      "grupo": "base",
+      "para_que": "En inglés. La sección «Computer science meaning», de la que sale la definición de la lectura 2. La versión en castellano trata solo el sentido matemático."
+    },
+    {
+      "ref": "bash-manual",
+      "grupo": "base",
+      "para_que": "En inglés. «Parameter Expansion» para `${1%/}` y «CONDITIONAL EXPRESSIONS» para `-e`, `-f`, `-L` y `[[ ]]`."
+    },
+    {
+      "ref": "paginas-man-montaje",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace cada comando la segunda vez: mkdir(1) con `-p`, ln(1) con `-f` y `-n`, apt-get(8) con `--no-upgrade`, systemctl(1) con `reload-or-restart` y curl(1) con `-f` y `--retry`."
+    },
+    {
+      "ref": "nginx-control",
+      "grupo": "base",
+      "para_que": "En inglés. «Changing Configuration»: qué hace nginx cuando se le pide recargar y no puede aplicar la configuración nueva."
+    },
+    {
+      "ref": "missing-semester-2026",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Para después de la clase: un script con `set -euo pipefail`, otra manera de cortar cuando un comando falla. Compará qué hace cada opción con los `|| exit 1` de la práctica. Ojo: `-e` no corta si el comando que falla está en la condición de un `if`, antes de un `&&` o un `||`, o en un pipeline sin ser el último; esto último lo cambia `pipefail`."
+    },
+    {
+      "ref": "shellcheck",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Un programa libre que lee un script y avisa de errores comunes. Pasale los tres de la práctica y decidí, aviso por aviso, si tiene razón."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Lo corro de nuevo, por las dudas» (10 min)",
+      "texto": "Caso ficticio. El sobrino de Marta pasó a un script los pasos con los que publicó la lista de precios de la ferretería: instalar el servidor, escribir su configuración, activar el sitio y recargar. Lo corrió y anduvo. Una semana después hay que cambiar el puerto, y no recuerda si después de la última prueba lo había dejado bien. «Lo corro de nuevo, por las dudas», dice. ¿Qué tendría que pasar la segunda vez para que puedas confiar en ese script? ¿Qué podría salir mal aunque no aparezca ningún error? ¿Qué datos conviene poder elegir al llamarlo, y cuáles no? Si se corta por la mitad, ¿cómo seguirías? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De la entrada del registro al script (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se elige y qué quedó (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Correrlo dos veces y llegar a lo mismo (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "La segunda corrida (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cortar a tiempo, en orden y con un resultado esperado (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que falta y lo que se dice (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tres scripts y su hoja de orden (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué mira la prueba que da: si un comando se quejó, qué dice un archivo o qué tiene cargado nginx. Después fijate si la conclusión habla de eso mismo o de otra cosa.",
+      "titulo": "La guía de los scripts (15 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

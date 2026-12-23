@@ -1,0 +1,32 @@
+{
+  "original": "6829b966be6e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club publishes its fixture list with nginx. The script will be run in a rehearsal folder and on the server, and the port changes with the season. The published folder is always `/srv/club/fixture`, and it only answers on `127.0.0.1`. What should it receive as parameters?",
+      "opciones": [
+        "The root, the port, the address and the folder: the more data you can choose, the more often the script is useful",
+        "None: all four are written at the top, and whoever uses it edits the one they need before each run",
+        "The root and the port: they’re the two pieces of data that will change from one run to another in this case"
+      ],
+      "explicacion": "The root and the port. They’re the ones that change; the other two are decisions already made. The first option looks more flexible, but it turns the address into something that can be typed wrong, and a `0.0.0.0` would open the server to other machines. The second works, and leaves a different script on each run: afterwards nobody knows which one each thing was done with. What you had to look at is what really changes, not what might change some day."
+    },
+    "c1-2": {
+      "enunciado": "Go back to the second run of `sitio-v1.sh`, with the errors from `ln` and `rm` and code 1. How was the rehearsal folder left?",
+      "opciones": [
+        "As after the first run: the file was rewritten the same, the link was already there and `default` was gone",
+        "Half done: the file is new, but the site was left deactivated because `ln` couldn’t create the link",
+        "With the file repeated: the `echo` wrote the four lines below the ones the first run had left there"
+      ],
+      "explicacion": "As after the first one. `>` replaces the whole file with the same text. `ln` failed because the link already existed, and didn’t touch it. `rm` failed because there was nothing to delete. Both errors are about steps that were already done. The second option takes the error as if `ln` had removed something. The third describes `>>`, not `>`. The problem with this version isn’t the state, but that whoever runs it can’t tell “it was already there” from “it broke”: both give errors and a 1."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Standing in `/tmp`, the nephew types `./sitio-v1.sh ensayo 8080`, without the full path. No error appears and it exits with 0. What ended up wrong?",
+      "opciones": [
+        "Nothing: `ensayo` and `/tmp/ensayo` are the same folder, so the file and the link end up the same as before",
+        "The link: it holds a path that starts with `ensayo/`, and it’s looked up from `sites-enabled`, where it leads nowhere",
+        "The file: it was written in the machine’s `/etc/nginx`, because without the leading slash the root becomes empty"
+      ],
+      "explicacion": "The link. In our own test, `readlink` showed `ensayo/etc/nginx/sites-available/ferreteria`, and opening it gave `No such file or directory`. The file was written properly, because Bash looks up a relative path from the current folder; the link is resolved from where it is. The first option is right about the folder and forgets that the link holds text. The third confuses a relative root with an empty one: `ensayo` isn’t empty. And once again, the 0 gave no warning: `ln -s` doesn’t check where what it creates leads."
+    }
+  }
+}
