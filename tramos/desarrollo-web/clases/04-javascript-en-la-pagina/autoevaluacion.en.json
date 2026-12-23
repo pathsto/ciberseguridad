@@ -1,0 +1,55 @@
+{
+  "original": "e0767387cbff",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On a theatre’s seating plan, each seat has `data-fila` (row), for example `data-fila=\"3\"`. The program shows only the ones in the chosen row with `butaca.hidden = butaca.dataset.fila !== 3` (`butaca` is the seat). What do you see?",
+      "opciones": [
+        "The seats in row 3",
+        "No seats at all, and the console without errors",
+        "All the seats, and an error in the console"
+      ],
+      "explicacion": "You see none. `dataset` always gives a string, `\"3\"`, and `!==` compares it with the number 3: they are different, so all of them are hidden. The first is what was wanted, and it is fixed by comparing with `\"3\"`. There is no error, because comparing a string with a number is allowed. An empty console does not demonstrate that the program does what you think."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A hardware shop lists products with `innerHTML`, and “Hose <reinforced>” comes out as “Hose”. Someone suggests deleting the signs `<` and `>` from what is typed, before showing it. What is the result?",
+      "opciones": [
+        "You see the product just as it was typed",
+        "You see “Hose reinforced”, which is not what was typed",
+        "It still comes out as “Hose”, without the second word"
+      ],
+      "explicacion": "You see “Hose reinforced”. Without the signs there is no tag, and the word appears, but the text is a different one now. In this case it hardly matters; in “Pipe < 2 m”, deleting the sign changes the measurement. The fix that loses nothing is `textContent`: it shows what was typed, with its signs. You had to ask what was being lost, and not only whether it stopped failing."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A community library asks why the three reservations Nora added at 10:05 are not there. The server log, which is complete, has a single request from Nora in the whole morning, not counting the files the page uses: `10:02 GET /reservas 200` (reservations). Nora says she saw the three of them on the list. What explains both things?",
+      "opciones": [
+        "The page added them in the browser and did not send them",
+        "The server received them and failed when saving them",
+        "Nora got it wrong: without a `POST` she cannot have seen them"
+      ],
+      "explicacion": "The page added them and did not send them. What is seen and what is saved are different things: a program could change the page after the `GET`, without requesting anything. If the server had received them, there would be another request in the log, and it is complete. The third option dismisses what Nora saw because it is not on the server, and that is exactly what a program on the page can produce. It is the log from class 12 of Computer networks, read with what you learned today."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A program works well. Someone removes the `defer` from the `<script>`, which is in the `<head>`. Now, on opening the page, the console says that `addEventListener` cannot be read from `null`. Why?",
+      "opciones": [
+        "Because without `defer` the file is not downloaded",
+        "Because `addEventListener` needs `defer` to work",
+        "Because the program ran before the button existed"
+      ],
+      "explicacion": "Because it ran too early. The browser reads the page from top to bottom: in the `<head>` there is no button yet, `querySelector` finds nothing and gives `null`. `null` has no `addEventListener`. If the file had not been downloaded, there would be no error from that program. And `addEventListener` knows nothing about `defer`: the problem is when it runs, not what it uses."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A team keeps its page in Git. Luis opens `socios.html` (members) in the browser, adds two members with the page’s form and sees them on the list. The program on the page sends nothing. Then he runs `git status`, which shows the files that changed since the last commit. Nothing else has happened since the last commit. What does it say about `socios.html`?",
+      "opciones": [
+        "That it did not change",
+        "That it has two new lines",
+        "That it changed, and still has to be saved"
+      ],
+      "explicacion": "That it did not change. The program changed the page Luis has open; the file on the disk is the same. Git looks at the files, not at the tabs. The second and the third assume that the page is the file. For the two members to stay, you have to edit the file or have a server that saves them somewhere."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A clinic’s page lists appointments with a name and a reason. When you press “Delete” on an appointment, the program does `fila.remove()`, which takes that row off the page, and shows “Appointment deleted”. It does nothing else. Rita deletes Pablo’s appointment and writes to him: “Done, your data is no longer there”. Answer: what did Rita delete? Which part of her message does not hold up? Propose a simple test that shows it and what you expect to see. What would you change on the page while there is no server to do the deleting?",
+      "respuesta_modelo": "Rita took the row off the page open in her browser. It does not hold up that the data is no longer there: the file or the server the page came from is still the same, and another person who opens it sees the appointment. Test: reload the page, or open it in another browser, and look for Pablo’s appointment; I expect it to be there. Change: the notice cannot say “deleted”. It could say “Hidden on this screen only”, or the button could be left out until there is a server that deletes. Pablo has to be told that his data is still there.",
+      "explicacion": "Another test is fine if it tells the open page apart from what is saved: for example, opening the file with an editor. Looking at the same tab again is no use, because there the row is missing in both cases. What people forget most is the last part: besides the program, the notice is wrong, because it says something that did not happen and someone made a decision based on it. If Rita opened the page again and the appointment were gone, that would be a surprise that contradicts this explanation."
+    }
+  }
+}

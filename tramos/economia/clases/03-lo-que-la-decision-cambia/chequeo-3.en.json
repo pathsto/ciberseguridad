@@ -1,0 +1,28 @@
+{
+  "original": "603254875351",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The travel agency pays a fixed 200 per month plus 3 per person. There are 40 people and it’s adding 10. How much more does it pay per month?",
+      "opciones": [
+        "80, because the average is 8",
+        "350, the total with 50 people",
+        "30, what changes in the total"
+      ],
+      "explicacion": "30: it goes from 320 to 350. The fixed 200 doesn’t move. Today’s average is 8, 320 divided by 40, and it includes a part of that 200; that’s why multiplying it by 10 gives too much. 350 is what it pays in total, not what’s added."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An email service sells mailboxes in groups of 10, at 60 per month for each group. An office uses 28 and pays for 3 groups. The free ones have no other use. 5 people are going to join together. How much more will it pay per month?",
+      "opciones": [
+        "60",
+        "30",
+        "180"
+      ],
+      "explicacion": "60: 28 plus 5 is 33 and 4 groups are needed. It goes from 180 to 240. 30 comes from multiplying 6, the average with full groups, by 5. 180 charges a group for each person who doesn’t fit in today’s three: the 31st, the 32nd and the 33rd share the same one."
+    },
+    "c3-3": {
+      "enunciado": "With that same service, three areas want to share the bill according to how many mailboxes each one uses. Is the average useful here? Why wasn’t it before?",
+      "respuesta_modelo": "Yes. Sharing asks how much each one owes of a total that’s already known, and that’s what the average is for. Before, the question was how much the total changes when you add, and you get that by subtracting.",
+      "explicacion": "The average isn’t a mistake: it answers how much falls to each unit. The mistake is using it to predict the next bill. Before dividing, ask yourself whether you’re sharing out a total or deciding whether to add something."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un mayorista, un agente propone qué pedidos cancelar y Marta los aprueba. Se canceló por error un pedido que ya estaba pagado. ¿Qué dato alcanza para decir que Marta no podía notar ese error?",
+      "opciones": [
+        "Tardó veinte segundos en aprobarlo, mucho menos que en otros",
+        "Ese mes aprobó todas las propuestas que le llegaron",
+        "La pantalla no mostraba los pagos, ni tenía dónde verlos"
+      ],
+      "correcta": 2,
+      "explicacion": "La pantalla no mostraba los pagos, ni tenía dónde verlos. Sin ese dato, ninguna atención alcanzaba. Los veinte segundos pueden ser pocos o suficientes: el caso no dice cuánto lleva revisar un pedido. Que haya aprobado todo puede querer decir que no miraba o que las propuestas eran buenas. El error más probable es buscar la falla en la conducta de Marta antes de mirar qué tenía delante."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente propone 90 etiquetas para las piezas de un museo. Ciro las aprueba todas en tres horas. Revisar bien una lleva cuatro minutos. ¿Cuánto tuvo para cada una, en promedio? ¿Cuántas horas harían falta? ¿Cuántas revisiones completas entran en las tres horas?",
+      "respuesta_modelo": "Tuvo dos minutos por etiqueta: 180 ÷ 90. Harían falta seis horas: 90 × 4 = 360 minutos. En tres horas entran 45: 180 ÷ 4.",
+      "explicacion": "Dos minutos por etiqueta (180 ÷ 90), seis horas para todas (90 × 4 = 360 minutos) y 45 revisiones completas (180 ÷ 4). El error más probable es mezclar horas y minutos: pasá todo a minutos antes de empezar. La cuenta dice que no alcanzó para las 90. No dice cuáles revisó."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una persona aprobó 50 propuestas de un agente y las 50 salieron bien. ¿Qué se puede afirmar?",
+      "opciones": [
+        "Que las revisó, porque no pasó ningún error",
+        "Que esas 50 estaban bien, y nada sobre la revisión",
+        "Que ya se puede dejar de revisar las próximas"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esas 50 estaban bien, y nada sobre la revisión. Si el agente acertó las 50, el resultado es el mismo con una revisión cuidadosa que con los ojos cerrados. La tercera opción pasa de 50 casos a todos los que vienen, sin saber si se parecen ni qué daño haría un error."
+    }
+  ]
+}

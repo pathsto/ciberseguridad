@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una fábrica de hielo, un script de Bash revisa si alguien dejó un archivo que no corresponde en `/root/pendientes`. Usa esta línea y corre con una cuenta común, que no puede entrar en `/root`:\n\n```sh\n[[ -f /root/pendientes/clave.txt ]] && echo 'HAY UN ARCHIVO' || echo 'todo bien'\n```\n\nMuestra `todo bien`. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el archivo no existe",
+        "Nada sobre el archivo: no pudo entrar a mirar",
+        "Que el archivo existe y está protegido con los permisos de root"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. `[[ -f … ]]` contesta que no tanto si el archivo falta como si no puede llegar a él, y la línea convierte los dos casos en «todo bien». El error más probable es el primero: es lo que dice la pantalla. El tercero también inventa una respuesta. El script tiene que distinguir los dos casos y decir que no pudo, o correr con permiso."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El informe de un astillero de canoas dice: 24 filas iguales, ninguna distinta y una sin comprobar, la de las reglas de sudo. Hay que mandar una frase a la dirección. ¿Cuál se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "«El equipo está como se decidió: la revisión no encontró ninguna diferencia»",
+        "«El equipo está casi bien: 24 de 25»",
+        "«Lo que miramos está como se decidió. Falta mirar quién puede usar sudo»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera dice qué se miró y qué no. La segunda parece prudente y es engañosa: un porcentaje trata a todas las filas por igual, y la que falta decide quién puede hacer de root. La primera la redondea a «bien» directamente. Lo que sigue no es discutir la frase, sino correr el script con permiso."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un taller de mosaicos, un script encuentra una cuenta que no esperaba y la borra solo. Al otro día anota: «1 diferencia, reparada». Era la cuenta de una técnica que había empezado ese lunes. Además de dejarla sin acceso, ¿qué se perdió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo que se podía averiguar mirando la cuenta antes de tocarla",
+        "Nada más: la cuenta se puede crear otra vez igual, con el mismo nombre",
+        "La línea de base, que ya no sirve para comparar"
+      ],
+      "correcta": 0,
+      "explicacion": "La evidencia. Con la cuenta delante se podía ver desde cuándo estaba, qué claves tenía y qué corría, y preguntar. El error más probable es el segundo: una cuenta nueva con el mismo nombre no trae las claves ni los archivos. La línea de base sigue sirviendo. Lo que le faltaba era la decisión sobre la técnica. Por eso el script mira y una persona decide."
+    }
+  ]
+}
