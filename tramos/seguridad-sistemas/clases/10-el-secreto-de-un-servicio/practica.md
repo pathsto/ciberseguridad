@@ -101,12 +101,12 @@ El script crea tres cuentas sin contraseña. `turnos` es la del servicio. `visit
    sudo install -m 644 trabajo/turnos.service /etc/systemd/system/turnos.service
    sudo systemctl daemon-reload
    sudo systemctl restart turnos
-   curl -i http://127.0.0.1/
+   curl -i --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/
    sudo python3 buscar.py | tee trabajo/tabla-2.txt
    diff trabajo/tabla-1.txt trabajo/tabla-2.txt
    ```
 
-   `install -m 644` copia el archivo con esos permisos. `daemon-reload` le pide a systemd que vuelva a leer las unidades. `diff` muestra solo los renglones que cambiaron: con `<` los de antes y con `>` los de ahora. Con salidas guardadas: **salida D**.
+   `install -m 644` copia el archivo con esos permisos. `daemon-reload` le pide a systemd que vuelva a leer las unidades. `--retry` y `--retry-connrefused` hacen que `curl` insista unos segundos: `restart` termina antes de que `turnos` abra el puerto. Si avisa que va a reintentar, esperá: importa la última respuesta. `diff` muestra solo los renglones que cambiaron: con `<` los de antes y con `>` los de ahora. Con salidas guardadas: **salida D**.
 8. Alguien propone cerrar el archivo de la unidad con `sudo chmod 600`. Escribí qué renglones cambiarían y cuáles no, y leé la **salida E**. Es una salida guardada también para quien tiene máquina virtual.
 
 **Para retomar:** guardá las dos tablas. Si reiniciaste la máquina virtual, `turnos` arranca con la última unidad que copiaste.
@@ -147,7 +147,7 @@ El script crea tres cuentas sin contraseña. `turnos` es la del servicio. `visit
 
 **Para retomar:** guardá `trabajo/turnos.service` y `trabajo/tabla-3.txt`.
 
-## 4. Rotarla (30 min)
+## 4. Rotarla (25 min)
 
 `emisor.py` hace de quien emite las claves de `humedad`. Las llama `k1`, `k2`, y nunca las muestra.
 
@@ -175,7 +175,7 @@ El script crea tres cuentas sin contraseña. `turnos` es la del servicio. `visit
    sudo journalctl -u humedad -n 1 -o cat --no-pager
    ```
 
-4. Corré `sudo systemctl restart turnos` y repetí los dos comandos.
+4. Corré `sudo systemctl restart turnos`, esperá unos segundos y repetí los dos comandos. Si el primero no muestra la planilla, repetilo antes de mirar el registro.
 5. Retirá la anterior y hacé **las dos pruebas de la rotación**. Escribí antes qué código esperás en cada una:
 
    ```sh
@@ -196,7 +196,7 @@ El script crea tres cuentas sin contraseña. `turnos` es la del servicio. `visit
 
 **Para retomar:** guardá `trabajo/tabla-4.txt` y el resultado de las dos pruebas.
 
-## 5. Qué arregló cada cosa (10 min)
+## 5. Qué arregló cada cosa (15 min)
 
 1. Armá la tabla que te llevás: los ocho lugares, y qué clave veía una cuenta que no debía en `tabla-1.txt` y en `tabla-4.txt`.
 2. En el registro y en el historial la tabla casi no cambió. ¿Por qué ya no importa igual? Contestá en dos frases por qué borrar la clave del archivo no alcanzaba.

@@ -1,5 +1,5 @@
 ---
-original: f21636848f84
+original: 9667e53dfca9
 ---
 # The turnos key, from one place to another
 
@@ -104,12 +104,12 @@ The script creates three accounts without a password. `turnos` is the service's.
    sudo install -m 644 trabajo/turnos.service /etc/systemd/system/turnos.service
    sudo systemctl daemon-reload
    sudo systemctl restart turnos
-   curl -i http://127.0.0.1/
+   curl -i --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/
    sudo python3 buscar.py | tee trabajo/tabla-2.txt
    diff trabajo/tabla-1.txt trabajo/tabla-2.txt
    ```
 
-   `install -m 644` copies the file with those permissions. `daemon-reload` asks systemd to read the unit files again. `diff` shows only the lines that changed: with `<` the ones from before and with `>` the current ones. With saved output: **output D**.
+   `install -m 644` copies the file with those permissions. `daemon-reload` asks systemd to read the unit files again. `--retry` and `--retry-connrefused` make `curl` keep trying for a few seconds: `restart` finishes before `turnos` opens the port. If it warns that it will retry, wait: the last answer is the one that counts. `diff` shows only the lines that changed: with `<` the ones from before and with `>` the current ones. With saved output: **output D**.
 8. Someone suggests closing off the unit file with `sudo chmod 600`. Write which lines would change and which wouldn't, and read **output E**. It's saved output for those with a virtual machine too.
 
 **To resume:** save both tables. If you restarted the virtual machine, `turnos` starts with the last unit file you copied.
@@ -150,7 +150,7 @@ The script creates three accounts without a password. `turnos` is the service's.
 
 **To resume:** save `trabajo/turnos.service` and `trabajo/tabla-3.txt`.
 
-## 4. Rotating it (30 min)
+## 4. Rotating it (25 min)
 
 `emisor.py` plays whoever issues the keys for `humedad`. It calls them `k1`, `k2`, and never shows them.
 
@@ -178,7 +178,7 @@ The script creates three accounts without a password. `turnos` is the service's.
    sudo journalctl -u humedad -n 1 -o cat --no-pager
    ```
 
-4. Run `sudo systemctl restart turnos` and repeat both commands.
+4. Run `sudo systemctl restart turnos`, wait a few seconds and repeat both commands. If the first one doesn't show the schedule, repeat it before looking at the log.
 5. Withdraw the previous one and run **the two tests of the rotation**. First write which code you expect in each:
 
    ```sh
@@ -199,7 +199,7 @@ The script creates three accounts without a password. `turnos` is the service's.
 
 **To resume:** save `trabajo/tabla-4.txt` and the result of the two tests.
 
-## 5. What each thing fixed (10 min)
+## 5. What each thing fixed (15 min)
 
 1. Put together the table you take with you: the eight places, and which key an account that shouldn't have was seeing in `tabla-1.txt` and in `tabla-4.txt`.
 2. In the log and in the history the table hardly changed. Why doesn't it matter the same way anymore? Answer in two sentences why deleting the key from the file wasn't enough.

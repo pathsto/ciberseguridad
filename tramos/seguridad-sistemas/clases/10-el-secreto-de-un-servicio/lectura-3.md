@@ -6,7 +6,7 @@ Caso ficticio. Rocío, que lleva los sistemas del vivero, encontró la clave en 
 
 Podría reescribir el historial para sacarla también de ahí. Le quedarían las copias que ya bajaron otras personas, el registro, y lo que alguien haya anotado. No tiene cómo saber quién la vio. Lo que sí puede hacer es que **ver la clave no sirva de nada**: que `humedad` deje de aceptarla.
 
-Eso es **rotar**: poner una clave nueva en lugar de la anterior y **retirar** la que estaba. Retirarla es decirle a quien la acepta que no la acepte más. Sin ese paso hay dos claves que sirven, y una es la que se escapó.
+Eso es **rotar**: poner una clave nueva en lugar de la anterior y **retirar** la que estaba. En la documentación, retirar es **revocar** (*revoke*). Retirarla es decirle a quien la acepta que no la acepte más. Sin ese paso hay dos claves que sirven, y una es la que se escapó.
 
 ## Los cuatro pasos
 
@@ -28,7 +28,7 @@ Para saber cuál es cuál sin escribirlas, cada clave tiene un **nombre**: `k1`,
 | Es de rutina, o se fue alguien que la tenía y no hay señales de un mal uso | Superponer: valen las dos hasta comprobar que nadie usa la vieja |
 | Se expuso, o se sospecha | Achicar el rato todo lo posible. Si lo que abre es grave, retirarla ya, aunque el servicio se corte |
 
-La guía de OWASP pide retirar enseguida un secreto ante cualquier sospecha. Cortar un servicio también cuesta, y por eso se decide mirando dos cosas: qué puede hacer quien la tenga y qué pasa si el servicio para. La humedad de unas plantas y la caja de un comercio no dan la misma respuesta.
+La guía de OWASP pide retirar enseguida un secreto ante cualquier sospecha. La guía no hace excepciones. Esta clase agrega un criterio propio: cortar un servicio también cuesta, así que se decide mirando dos cosas: qué puede hacer quien la tenga y qué pasa si el servicio para. La humedad de unas plantas y la caja de un comercio no dan la misma respuesta.
 
 Que en el registro no aparezca un uso raro no demuestra que nadie la copió. Demuestra que `humedad` no anotó otra cosa.
 

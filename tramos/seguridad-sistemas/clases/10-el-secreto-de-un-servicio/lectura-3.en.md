@@ -1,5 +1,5 @@
 ---
-original: 938ba7eb7dae
+original: 11e8f87e2a88
 ---
 # Changing it and withdrawing the previous one
 
@@ -9,7 +9,7 @@ Fictional case. Rocío, who looks after the nursery's systems, found the key in 
 
 She could rewrite the history to take it out of there too. That would leave the copies other people already downloaded, the log, and whatever someone may have noted down. She has no way of knowing who saw it. What she can do is make **seeing the key useless**: have `humedad` stop accepting it.
 
-That's **rotating**: putting a new key in place of the previous one and **withdrawing** the one that was there. Withdrawing it means telling whoever accepts it not to accept it anymore. Without that step there are two keys that work, and one of them is the one that got out.
+That's **rotating**: putting a new key in place of the previous one and **withdrawing** the one that was there. In the documentation, withdrawing is called **revoking**. Withdrawing it means telling whoever accepts it not to accept it anymore. Without that step there are two keys that work, and one of them is the one that got out.
 
 ## The four steps
 
@@ -31,7 +31,7 @@ To know which is which without writing them, each key has a **name**: `k1`, `k2`
 | It's routine, or someone who had it left and there are no signs of misuse | Overlap: both are valid until you've checked that nobody uses the old one |
 | It was exposed, or that's suspected | Shorten that time as much as possible. If what it opens is serious, withdraw it now, even if the service goes down |
 
-The OWASP guide asks for a secret to be revoked immediately on any suspicion. Taking a service down has a cost too, which is why you decide by looking at two things: what whoever has it can do, and what happens if the service stops. The moisture of some plants and a shop's cash register don't give the same answer.
+The OWASP guide asks for a secret to be revoked immediately on any suspicion. The guide makes no exceptions. This class adds a criterion of its own: taking a service down has a cost too, so you decide by looking at two things: what whoever has it can do, and what happens if the service stops. The moisture of some plants and a shop's cash register don't give the same answer.
 
 No odd use showing up in the log doesn't prove that nobody copied it. It proves that `humedad` didn't write down anything else.
 

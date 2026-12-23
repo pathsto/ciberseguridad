@@ -1,5 +1,5 @@
 ---
-original: b5baf4cc71bd
+original: fd3a037a646e
 ---
 # The note about keys
 
@@ -12,8 +12,8 @@ For each statement, decide whether it's correct. For each one you mark as wrong,
 > 1. A key that goes in a program's arguments can be seen by any account on the machine while the program runs.
 > 2. `SetCredential=` delivers the key as a credential, so the other accounts don't see it.
 > 3. With `LoadCredential=` and a path, any account can find out which file the key is in, and that isn't enough for it to read the key.
-> 4. If a key appears in an old commit and not in the latest one, whoever clones the repository receives it anyway.
-> 5. If you replace the key's file, the service uses the new one on its next request.
+> 4. If a key appears in an old commit and not in the latest one, whoever clones the repository with its full history receives it anyway.
+> 5. With `LoadCredential=`, if you replace the key's file, the service uses the new one on its next request.
 > 6. If the service works after you restart it with the new key, the previous one is no longer accepted.
 > 7. A key that the program wrote in the log can be read by an account in the `systemd-journal` group, even if it can't open the key's file.
 > 8. Withdrawing a key also makes the copies you didn't find stop working.

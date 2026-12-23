@@ -1,5 +1,5 @@
 ---
-original: d88a6b50bb3d
+original: da0a9e93f25b
 ---
 # Solution: the turnos key, from one place to another
 
@@ -95,4 +95,10 @@ With `--detalle` in place, `k2` would have ended up in the log on the first requ
 5. **Calmly:** move `alarma` to `LoadCredential=`, so `emitir-radio` stops receiving the key; delete the email from the mailboxes; agree that a key isn't sent by email. One key per service is already done.
 6. If `k7` made it possible to change what the buoy says, or if nobody were on the water, it would be best to withdraw it now.
 
-Starting with a single new key for both is fine too, if they're separated later: it's shorter today. What isn't fine is withdrawing `k7` while `alarma` is still using it, or leaving it valid “just in case.”
+Starting with a single new key for both is fine too, if they're separated later: it's shorter today. What isn't fine is withdrawing `k7` while `alarma` is still using it, or leaving it valid “just in case.” Waiting until the sailboats are back to restart `alarma` is fine too, if a time is set for today. If you do it earlier, have someone watch the wind with the radio at hand while it restarts. If the log still shows `k7` after both have been moved, someone else is using it: withdraw it now.
+
+## The cases in the readings
+
+**The vivarium.** The key can be seen in the unit file and in what systemd answers. The line that changes is `SetCredential=`, and it becomes `LoadCredential=clave-sensor:/etc/terrario/clave-sensor`. The file belongs to root, with the permissions `-rw-------`. You have to look at what `--registrar-todo` does, because it may write the key down. Since the key was already in view, it also has to be rotated.
+
+**The box office.** Don't wait until Monday: that key can charge people, and the repository is public. The plan also forgets the second service. Today: issue another one, move the page and the summary, check both and withdraw the old one. If there are odd charges or the change takes too long, withdraw it now and sell some other way. Tests: the old one is rejected, the page charges and the summary goes out. The charges already made are reviewed too. Another order is fine if you explain which harm it avoids.

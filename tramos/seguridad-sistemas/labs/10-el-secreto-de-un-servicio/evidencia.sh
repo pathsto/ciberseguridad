@@ -17,6 +17,13 @@ clave=/etc/turnos/clave-humedad
 aplicar() { install -m 644 trabajo/turnos.service "$unidad"; reiniciar; }
 reiniciar() { systemctl daemon-reload; systemctl reset-failed turnos 2> /dev/null || true; systemctl restart turnos; sleep 1; }
 codigo() { curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1/ || true; }
+# Como en la práctica: el pedido va pegado a «restart», sin esperar.
+instalar() {
+    install -m 644 trabajo/turnos.service "$unidad"; systemctl daemon-reload; systemctl restart turnos
+    curl -i --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/ > /tmp/pedido.txt 2> /tmp/avisos.txt || falla "$1: curl salió con $?"
+    echo "-- $1, con el pedido pegado a restart"; grep -E '^(curl|Warning)' /tmp/avisos.txt; grep '^HTTP' /tmp/pedido.txt
+    exigir "$1" 200 "$(awk '/^HTTP/ {c = $2} END {print c}' /tmp/pedido.txt)"
+}
 ultima() { journalctl --sync; journalctl -u humedad -n 1 -o cat --no-pager; }
 # fila LUGAR VISITA SOPORTE TURNOS ROOT: lo que tiene que decir ese renglón de la última búsqueda
 buscar() { echo '$ python3 buscar.py'; python3 buscar.py | tee /tmp/tabla.txt; }
@@ -59,7 +66,7 @@ cp trabajo/turnos.service /tmp/inicial.service
 valor=$(tr -d '\n' < /var/lib/vivero-10/clave-inicial)
 sed "s/ --clave $valor//; /^ExecStart=/i Environment=TURNOS_CLAVE=$valor" /tmp/inicial.service > trabajo/turnos.service
 sed -n '/^\[Service\]/,/^$/p' trabajo/turnos.service
-aplicar; exigir 'contesta con el entorno' 200 "$(codigo)"
+instalar 'entorno'; exigir 'contesta con el entorno' 200 "$(codigo)"
 visita systemctl show turnos -p ExecStart -p Environment
 buscar
 fila argumentos no no no no; fila entorno no no k1 k1; fila unidad k1 k1 k1 k1; fila systemd k1 k1 k1 k1
@@ -82,7 +89,7 @@ sed "s/ --clave $valor//; /^ExecStart=/i $carga" /tmp/inicial.service > trabajo/
 aplicar; exigir 'contesta con detalle' 200 "$(codigo)"; mostrar journalctl -u turnos -n 3 -o cat --no-pager
 sed -i 's/ --detalle//' trabajo/turnos.service
 mostrar cat trabajo/turnos.service
-aplicar; mostrar curl -si http://127.0.0.1/; exigir 'contesta' 200 "$(codigo)"
+instalar 'credencial'; mostrar curl -si http://127.0.0.1/; exigir 'contesta' 200 "$(codigo)"
 mostrar journalctl -u turnos -n 3 -o cat --no-pager
 buscar
 fila argumentos no no no no; fila entorno no no no no; fila unidad no no no no; fila systemd no no no no

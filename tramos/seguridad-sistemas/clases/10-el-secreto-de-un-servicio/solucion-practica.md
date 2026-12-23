@@ -92,4 +92,10 @@ Con `--detalle` puesto, `k2` habría quedado en el registro en el primer pedido 
 5. **Con calma:** pasar `alarma` a `LoadCredential=`, así `emitir-radio` deja de recibir la clave; borrar el correo de las casillas; acordar que una clave no se manda por correo. Una clave por servicio ya quedó hecha.
 6. Si con `k7` se pudiera cambiar lo que dice la boya, o si no hubiera nadie en el agua, convendría retirarla ya.
 
-También vale empezar con una sola clave nueva para los dos, si después se separan: es más corto hoy. Lo que no vale es retirar `k7` con `alarma` todavía usándola, ni dejarla vigente «por las dudas».
+También vale empezar con una sola clave nueva para los dos, si después se separan: es más corto hoy. Lo que no vale es retirar `k7` con `alarma` todavía usándola, ni dejarla vigente «por las dudas». También vale esperar a que vuelvan los veleros para reiniciar `alarma`, si queda una hora fijada para hoy. Si lo hacés antes, que alguien mire el viento y tenga la radio a mano mientras reinicia. Si después de pasar los dos el registro todavía muestra `k7`, la está usando alguien más: retirala ya.
+
+## Los casos de las lecturas
+
+**El terrario.** La clave se ve por la unidad y por lo que contesta systemd. Cambia la línea `SetCredential=`, y queda `LoadCredential=clave-sensor:/etc/terrario/clave-sensor`. El archivo es de root, con permisos `-rw-------`. Hay que mirar qué hace `--registrar-todo`, porque puede anotar la clave. Como ya estuvo a la vista, además hay que rotarla.
+
+**La boletería.** No se espera al lunes: con esa clave se cobra, y el repositorio es público. El plan, además, se olvida del segundo servicio. Hoy mismo: emitir otra, pasar la página y el resumen, comprobar los dos y retirar la vieja. Si hay cobros raros o el cambio se demora, retirarla ya y vender de otra forma. Pruebas: la vieja se rechaza, la página cobra y el resumen sale. También se revisan los cobros hechos. Vale otro orden si explicás qué daño evita.
