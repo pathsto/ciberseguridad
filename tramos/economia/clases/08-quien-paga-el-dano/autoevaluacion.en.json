@@ -1,0 +1,52 @@
+{
+  "original": "979bcd7e88e4",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. It costs an alarm company 3,400 to replace some faulty batteries. If it doesn’t, it loses 1,000, and its 12 customers lose 700 each. Above what compensation per customer is it better off replacing them, if everyone claims it?",
+      "opciones": [
+        "More than 283",
+        "More than 200",
+        "More than 700"
+      ],
+      "explicacion": "More than 200: it is 2,400 short of a tie, split between 12. With 199, not replacing them costs it 3,388; with 201, 3,412. The 283 one divides the whole 3,400 and forgets the 1,000 it already loses. 700 is each customer’s harm: it’s more than enough, but the decision changes long before that."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Fixing a flaw costs 5,000. If it isn’t fixed, the company loses 800 and 6 other people lose 300 each, with no other harm. Is it worth fixing, looking at everyone together?",
+      "opciones": [
+        "Yes: there are people outside who lose and didn’t decide it",
+        "No: the company loses 800 and fixing costs it 5,000",
+        "No: everyone together loses 2,600 and fixing costs 5,000"
+      ],
+      "explicacion": "No, because 800 plus 1,800 is 2,600, less than 5,000. The first option sees the externality and skips the sum. The second reaches the same “no” with the company’s calculation alone, which would say the same with 6,000 people affected. That fixing isn’t worth it doesn’t stop you from looking for something cheaper, such as compensating or giving notice."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A laboratory asks for a weekly report that takes each of its 150 people 3 minutes, 44 weeks a year. Quality asks for it and it prevents about 200 hours of rework a year. Is it worth it? Who pays? Suggest a change and say what fact you’d look at to know if it works.",
+      "respuesta_modelo": "It’s 3 × 150 × 44, 19,800 minutes, 330 hours a year, to prevent 200. As it is, it isn’t worth it. The 150 people pay, and it doesn’t show in Quality’s budget. I’d suggest asking only those who do the work that later has to be redone, and I’d look at how many of the 200 hours are still prevented.",
+      "explicacion": "330 against 200. Your suggestion can be different: fewer questions, once a month, only some people. What it needs is a fact to look at, because making the request smaller can also lower what it prevents. If you only said “remove it”, you left out what happens to the 200 hours."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. It costs a company 1,200 to comply with a rule. If it doesn’t, it loses 300, and there’s also a fine of 3,000 that is charged to 1 in 4. It decides by what it costs on average. Does it comply?",
+      "opciones": [
+        "Yes: not complying can cost it 3,300",
+        "No: not complying costs it 1,050 on average",
+        "Yes: the fine is more than double the cost of complying"
+      ],
+      "explicacion": "No: 300 plus a quarter of 3,000 is 1,050, less than 1,200. The other two look at the size of the fine and not at how often it’s charged. If checks went up to 1 in 3, it would be 1,300 and complying would be better. A company that couldn’t face 3,300 might comply anyway, but the case says how this one decides."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A supplier has already spent 7,000 on a fix that’s half done. Finishing it costs 2,000. If it doesn’t finish, it loses 1,200 and its 10 customers lose 150 each. Its manager says: “We have to finish it, we’ve already put in 7,000”. Is it worth finishing? For whom? Is the manager’s reason a good one?",
+      "respuesta_modelo": "For the supplier it isn’t: 2,000 against 1,200. For everyone together it is: 2,000 against 2,700. The 7,000 doesn’t work as a reason, because it’s already spent with both options. If there were a compensation of more than 80 per customer, it would be worth it for the supplier too.",
+      "explicacion": "Two criteria are mixed here. What has already been spent stays out of both calculations. What the customers lose stays out of one and goes into the other. The manager proposes what’s best for everyone, for a reason that would also finish something of no use to anyone. The tie is at 80: the 800 that’s missing, split between 10."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Building a list of addresses that send fake emails costs a cooperative 500 a year and saves it 350. If it shares the list, each of its 8 neighbours saves 40. Sharing it costs nothing. Today it doesn’t build it. What’s best for everyone together? What would make it possible?",
+      "respuesta_modelo": "Building it: it saves 350 plus 320, 670, and costs 500. For the cooperative alone it isn’t worth it, because it loses 150. It’s enough for the neighbours to put in more than 18.75 each. With 19 they collect 152, and each one saves 40.",
+      "explicacion": "Here what falls outside is a benefit, not a harm. The method is the same: two calculations and a payment that brings them closer. The cooperative has to cover 150, split between 8. If one neighbour doesn’t pay and gets it anyway, 19 each is no longer enough: 7 × 19 is 133."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. In a meeting someone says: “If they make us compensate the customers, the total harm will double: what there already is plus what we pay”. Answer in two or three sentences and say what the compensation is for.",
+      "respuesta_modelo": "“What we pay is received by the customers: we lose more and they lose less, and the sum doesn’t change. It’s there so that the harm goes into our calculation. If that makes it worth fixing, the harm doesn’t happen and the total goes down”.",
+      "explicacion": "A good answer says both things: that the payment is a transfer and that it can change the decision. An expensive claims process or a lawsuit would add a new cost, so it’s also fine to make clear that you mean the payment, not the cost of collecting it."
+    }
+  }
+}

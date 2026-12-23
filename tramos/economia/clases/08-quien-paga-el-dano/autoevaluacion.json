@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A una empresa de alarmas le cuesta 3400 cambiar unas baterías que fallan. Si no las cambia, pierde 1000, y sus 12 clientes pierden 700 cada uno. ¿Desde qué compensación por cliente le conviene cambiarlas, si la reclaman todos?",
+      "opciones": [
+        "Más de 283",
+        "Más de 200",
+        "Más de 700"
+      ],
+      "correcta": 1,
+      "explicacion": "Más de 200: le faltan 2400 para empatar, repartidos entre 12. Con 199, no cambiarlas le cuesta 3388; con 201, 3412. La de 283 divide los 3400 enteros y se olvida de los 1000 que ya pierde. La de 700 es el daño de cada cliente: alcanza de sobra, pero la decisión cambia mucho antes."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Corregir una falla cuesta 5000. Si no se corrige, la empresa pierde 800 y otras 6 personas, 300 cada una, sin otro daño. ¿Conviene corregirla, mirando a todos juntos?",
+      "opciones": [
+        "Sí: hay personas de afuera que pierden y no lo decidieron",
+        "No: la empresa pierde 800 y corregir le cuesta 5000",
+        "No: todos juntos pierden 2600 y corregir cuesta 5000"
+      ],
+      "correcta": 2,
+      "explicacion": "No, porque 800 más 1800 son 2600, menos que 5000. La primera opción ve la externalidad y se saltea la suma. La segunda llega al mismo «no» con la cuenta de la empresa sola, que diría lo mismo con 6000 personas afectadas. Que no convenga corregir no impide buscar algo más barato, como compensar o avisar."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un laboratorio pide un informe semanal que lleva 3 minutos a cada una de sus 150 personas, 44 semanas por año. Lo pide Calidad y evita unas 200 horas por año de retrabajo. ¿Conviene? ¿Quién paga? Proponé un cambio y decí qué dato mirarías para saber si sirve.",
+      "respuesta_modelo": "Son 3 × 150 × 44, 19 800 minutos, 330 horas por año, para evitar 200. Así no conviene. Pagan las 150 personas, y en el presupuesto de Calidad no figura. Propondría pedirlo solo a quienes hacen el trabajo que después se rehace, y miraría cuántas de las 200 horas se siguen evitando.",
+      "explicacion": "330 contra 200. Tu propuesta puede ser otra: menos preguntas, una vez por mes, solo algunas personas. Lo que tiene que tener es un dato para mirar, porque al achicar el pedido también puede bajar lo que evita. Si dijiste solo «sacarlo», faltó decir qué pasa con las 200 horas."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A una empresa le cuesta 1200 cumplir una norma. Si no la cumple, pierde 300, y además hay una multa de 3000 que le cobran a 1 de cada 4. Decide por lo que le cuesta en promedio. ¿La cumple?",
+      "opciones": [
+        "Sí: no cumplirla le puede costar 3300",
+        "No: no cumplirla le cuesta 1050 en promedio",
+        "Sí: la multa es más del doble que cumplirla"
+      ],
+      "correcta": 1,
+      "explicacion": "No: 300 más un cuarto de 3000 son 1050, menos que 1200. Las otras dos miran el tamaño de la multa y no cada cuánto se cobra. Si la revisión pasara a 1 de cada 3, serían 1300 y le convendría cumplirla. Una empresa que no pueda afrontar 3300 podría cumplirla igual, pero el caso dice cómo decide esta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un proveedor ya gastó 7000 en una corrección que está a medias. Terminarla cuesta 2000. Si no la termina, pierde 1200 y sus 10 clientes, 150 cada uno. Su gerente dice: «Hay que terminarla, ya pusimos 7000». ¿Conviene terminarla? ¿Para quién? ¿Sirve su razón?",
+      "respuesta_modelo": "Para el proveedor no: 2000 contra 1200. Para todos juntos sí: 2000 contra 2700. Los 7000 no sirven como razón, porque ya se gastaron con las dos opciones. Si hubiera una compensación de más de 80 por cliente, al proveedor también le convendría.",
+      "explicacion": "Hay dos criterios mezclados. Lo ya gastado queda afuera de las dos cuentas. Lo que pierden los clientes queda afuera de una y adentro de la otra. El gerente propone lo que conviene a todos, por una razón que también lo haría terminar algo que no le sirve a nadie. El empate está en 80: los 800 que faltan, entre 10."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Armar una lista de direcciones que mandan correos falsos le cuesta 500 por año a una cooperativa y le ahorra 350. Si la comparte, cada uno de sus 8 vecinos se ahorra 40. Compartirla no cuesta nada. Hoy no la arma. ¿Qué conviene a todos juntos? ¿Qué lo haría posible?",
+      "respuesta_modelo": "Conviene armarla: ahorra 350 más 320, 670, y cuesta 500. A la cooperativa sola no le conviene, porque pierde 150. Alcanza con que los vecinos pongan más de 18,75 cada uno. Con 19 juntan 152, y cada uno se ahorra 40.",
+      "explicacion": "Acá lo que cae afuera es un beneficio, no un daño. El método es el mismo: dos cuentas y un pago que las acerque. La cooperativa tiene que cubrir 150, repartidos entre 8. Si un vecino no pone y la recibe igual, con 19 cada uno ya no alcanza: 7 × 19 da 133."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una reunión alguien dice: «Si nos obligan a compensar a los clientes, el daño total va a ser el doble: el que ya hay más lo que paguemos». Contestale en dos o tres frases y decile para qué sirve la compensación.",
+      "respuesta_modelo": "«Lo que pagamos lo reciben los clientes: nosotros perdemos más y ellos menos, y la suma no cambia. Sirve para que el daño entre en nuestra cuenta. Si con eso nos conviene corregir, el daño no ocurre y el total baja».",
+      "explicacion": "Una buena respuesta dice las dos cosas: que el pago es una transferencia y que puede cambiar la decisión. Un trámite caro o un juicio sí sumarían un costo nuevo, así que también vale aclarar que hablás del pago, no de los gastos para cobrarlo."
+    }
+  ]
+}

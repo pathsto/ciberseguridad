@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Mudar un archivo a otro servicio cuesta 750. Quedarse cuesta 300 fijos más un cargo por cada una de las 9 carpetas, y ese cargo se está negociando. ¿Con qué cargo da lo mismo? ¿Cómo lo comprobás?",
+      "respuesta_modelo": "Con 50 por carpeta: 300 más 9 × 50 da 750. Pruebo un número de cada lado. Con 49 quedarse cuesta 741, menos que mudar. Con 51 cuesta 759, más.",
+      "explicacion": "Empatan en 50. Primero se resta lo fijo, 750 menos 300, y después se reparte entre las 9. Si te dio 83, dividiste los 750 sin restar los 300. Probar un número apenas menor y uno apenas mayor muestra de qué lado conviene cada opción."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club estaciona sus camionetas en la calle. Una cochera cuesta 260 por año. Si no la paga, 1 de cada 5 años le rompen un vidrio y gasta 900. ¿Qué le cuesta menos en promedio? ¿Qué puede pasar en un año cualquiera?",
+      "respuesta_modelo": "No pagarla: 900 dividido 5 da 180 por año en promedio, menos que 260. En un año cualquiera gasta 0 o 900, nunca 180.",
+      "explicacion": "180 contra 260. Si comparaste 900 con 260, contaste el vidrio como si se rompiera todos los años. El promedio sirve para comparar cuando algo se repite. Un club que no pueda pagar 900 de golpe puede preferir los 260 seguros."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un museo, Compras aprobó un sistema de turnos nuevo. Lo paga Administración y Sala carga los turnos a mano, una hora por día. Compras escribe: «Nadie va a tener más trabajo». ¿Qué le faltó preguntar?",
+      "opciones": [
+        "Quién lo paga, porque no sale de Compras",
+        "Quién lo mantiene andando todos los días",
+        "Quién lo aprueba, porque afecta a dos áreas"
+      ],
+      "correcta": 1,
+      "explicacion": "Quién lo mantiene: la gente de Sala, una hora por día. Aprobar, pagar y mantener pueden tocarles a personas distintas, y el trabajo que se repite es lo que más se olvida. Quién paga también importa, pero no contesta si alguien va a trabajar más. Quién aprueba ya se sabe: fue Compras."
+    }
+  ]
+}

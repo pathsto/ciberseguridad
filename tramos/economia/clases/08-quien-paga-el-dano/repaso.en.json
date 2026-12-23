@@ -1,0 +1,24 @@
+{
+  "original": "208a41749015",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Moving an archive to another service costs 750. Staying costs a fixed 300 plus a charge for each of its 9 folders, and that charge is being negotiated. At what charge do the two come out the same? How do you check it?",
+      "respuesta_modelo": "At 50 per folder: 300 plus 9 × 50 is 750. I try a number on each side. At 49, staying costs 741, less than moving. At 51 it costs 759, more.",
+      "explicacion": "They tie at 50. First you subtract the fixed part, 750 minus 300, and then you split it between the 9. If you got 83, you divided the 750 without subtracting the 300. Trying a number just below and one just above shows which option is better on each side."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A club parks its vans in the street. A garage costs 260 per year. Without it, in 1 out of 5 years a window gets broken and the club spends 900. Which costs less on average? What can happen in any given year?",
+      "respuesta_modelo": "Not paying for the garage: 900 divided by 5 is 180 per year on average, less than 260. In any given year it spends 0 or 900, never 180.",
+      "explicacion": "180 against 260. If you compared 900 with 260, you counted the window as if it broke every year. The average helps to compare when something repeats. A club that can’t pay 900 all at once may prefer the certain 260."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a museum, Purchasing approved a new booking system. Administration pays for it and the Front Desk enters the bookings by hand, one hour a day. Purchasing writes: “Nobody will have more work”. What did they fail to ask?",
+      "opciones": [
+        "Who pays for it, because it doesn’t come from Purchasing",
+        "Who keeps it running every day",
+        "Who approves it, because it affects two areas"
+      ],
+      "explicacion": "Who keeps it running: the Front Desk staff, one hour a day. Approving, paying and maintaining can fall to different people, and the work that repeats is what gets forgotten most. Who pays matters too, but it doesn’t answer whether anyone will work more. Who approves is already known: it was Purchasing."
+    }
+  }
+}
