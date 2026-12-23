@@ -1,0 +1,32 @@
+{
+  "original": "93366e34fdc1",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At an observatory, the “low battery” rule goes off once a night, every night, for the same old battery. It never goes off twice in one shift. What does grouping it by cause within each shift achieve?",
+      "opciones": [
+        "It leaves a single alert for the whole month",
+        "Nothing: it will keep going off every night",
+        "It goes off by day instead of by night"
+      ],
+      "explicacion": "Nothing. Grouping joins what repeats within a shift, and here there is one per shift. The cause is the same every night, and that calls for something else: replacing the battery and, meanwhile, silencing the alert until the date of the replacement. The first option would be grouping by month. It would silence 29 nights, and also a battery that suddenly runs out on the 12th."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a clinic, the rule “mass reading of medical records” went off 30 times in the month and all 30 were closed without doing anything. Someone suggests retiring it. What do you look at first?",
+      "opciones": [
+        "What each case turned out to be, and whether another rule would see it",
+        "How many minutes it took to close each of the 30",
+        "Whether the 30 fell in the same shift or in several"
+      ],
+      "explicacion": "What the cases were. “Without doing anything” tells you what the person on shift did, not what was going on: there may have been nothing, or no time. The minutes can hint at haste, but don’t say what each alert was. How they were spread over shifts helps to measure the load, and doesn’t answer either whether the rule sees something nobody else sees."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A workshop looks at its pending items Monday to Friday at 9:00. The rule “the gate lost its connection” went off on a Friday at 18:00. If nobody fixes it within 24 hours, the gate locks. Does sending it to working hours do the job?",
+      "opciones": [
+        "Yes: 24 hours is more than one night",
+        "Yes, if whoever closes on Friday looks at it",
+        "No: it would be seen only on Monday, 63 hours later"
+      ],
+      "explicacion": "It doesn’t. During the week the wait is a few hours, and that’s why the decision looks reasonable. On a Friday afternoon it stretches to Monday: 63 hours against 24. You work out the delay with the worst day, not with an ordinary one. The second option changes the proposal: if someone has to look at it on Friday at 18:00, that is interrupting."
+    }
+  }
+}

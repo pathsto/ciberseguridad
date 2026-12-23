@@ -1,0 +1,64 @@
+{
+  "original": "f05eb1daa7d7",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A printing house counts the alerts in its 20 shifts: 12 shifts with 0, 6 with 1, one with 2 and one with 12. Its limit is 3. What do you write in the report?",
+      "opciones": [
+        "That the average load is one per shift, a third of the limit",
+        "That one shift had four times the limit, and the other 19 met it",
+        "That the load is high, because there were 20 alerts in 20 shifts"
+      ],
+      "explicacion": "The second tells what happened to each person. The first is true and is too reassuring: 20 alerts in 20 shifts give 1, and nobody would read there that someone got 12 in a row. The third uses the same total and concludes the opposite, also without looking at the shifts. The next step is that shift: how many different cases there were in the 12."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a planetarium, the rule “high temperature in the equipment room” goes off every 15 minutes while the heat lasts. In the month there were two episodes, with 18 and 22 alerts. If the room doesn’t cool down within an hour, the machines shut down. Which decision is best?",
+      "opciones": [
+        "Look at it in working hours, because there were only two episodes",
+        "Retire it, because 38 of the 40 alerts repeat the same thing",
+        "Group it: let the first one of each episode go off"
+      ],
+      "explicacion": "Group it. There is something to do and it can’t wait more than an hour, so it has to interrupt. What’s surplus is the repeats, not the alert. In working hours it would be seen with the machines already off. Retiring it confuses a rule that repeats with one that’s no use. It’s worth writing down the cost: with a single alert per episode, you don’t find out that the heat goes on."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A historical archive reviews its rules. “Someone turned off the logs” hasn’t gone off in a year. The other rules use those logs. What do you do with it?",
+      "opciones": [
+        "Leave it interrupting, and test that it goes off",
+        "Retire it: in a year it alerted nobody to anything",
+        "Move it to working hours, so it takes less attention"
+      ],
+      "explicacion": "Leave it and test it. A year of silence can mean that nobody turned anything off, or that the rule is broken: a test tells them apart. If it’s retired and it happens, the others are left without data and don’t alert either. Moving it to working hours saves no attention, because it wasn’t costing any, and adds a delay exactly where waiting leaves all the others blind."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A night shift runs from 21:00 to 9:00. Someone groups with `GROUP BY date(hora)` (`hora` is the time) and announces that the maximum number of alerts in one night was 4. There were alerts at 22:00, 22:30, 23:00 and 23:40 on the 7th, and at 00:20, 01:00 and 05:00 on the 8th. How many did that night have?",
+      "opciones": [
+        "3",
+        "4",
+        "7"
+      ],
+      "explicacion": "Seven. `date(hora)` cuts at midnight and splits a single night into two groups, of 4 and 3. The maximum it shows is lower than what the person went through, and the overall total doesn’t give it away, because it’s still 7. You fix it by joining on the time each shift starts and the time it ends."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a cooperative, `resguardo` deletes old files on Sundays from 4:00 to 5:00, with authorization. The rule “many deletions” always goes off then, with about 900. Last month, on a Wednesday, it went off for 300 deletions by another account, and it was a real problem. Which fix keeps that case?",
+      "opciones": [
+        "Raising the threshold to 1,000 deletions for every account",
+        "An exception for `resguardo` on Sundays from 4:00 to 5:00, with a review",
+        "An exception for all deletions on Sundays, by any account"
+      ],
+      "explicacion": "The bounded exception. What’s allowed is recognized by the account, the day and the time, not by the amount. A threshold of 1,000 silences `resguardo` and the real case too, which had 300: the serious one was smaller than the usual. The third keeps Wednesday’s case, but leaves anyone who deletes on a Sunday without an alert. It’s the scope criterion from class 13 of Network security and monitoring."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A hotel stopped publishing who closes fastest, and now each week it picks 15 closed alerts at random and looks at them again. It finds 3 that were closed without doing anything and were a problem. What’s the best thing to do with that 3?",
+      "opciones": [
+        "Hold the mistake against whoever closed each of those three",
+        "Look at the load in those shifts and at what each alert said",
+        "Ask for every alert to stay open for at least ten minutes"
+      ],
+      "explicacion": "Look for what made the mistake easy: a shift with too many alerts, an alert that explains nothing, a rule that almost always goes off for nothing. That can be changed. If the 3 becomes a punishment, the sample turns into another measure worth dressing up, and mistakes stop showing. The compulsory ten minutes measure that the clock ran, not that someone looked."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a kindergarten, an AI assistant wrote this plan: “There were 90 alerts in 30 shifts: 3 per shift, right on the limit, so nobody was overloaded. The night sign-in rule went off 12 times and all 12 were closed without action: I’m retiring it. The full-disk rule moves to working hours, because it can wait 48 hours. I ran the month again and no shift goes over the limit. This proves that next month will go well.” The data says: one night had 14 alerts; 2 of the 12 night sign-ins were from a stolen account, and no other rule saw them; the queue is looked at Monday to Friday at 9:00, and the disk alert went off on a Friday at 10:00. Correct the plan: what holds up, what doesn’t, what’s missing and how you would write it.",
+      "respuesta_modelo": "The calculation holds up, 90 in 30 shifts is 3, and nothing contradicts that with those changes no shift in the month goes over the limit. That nobody was overloaded doesn’t hold up: one night had 14. Nor does retiring the sign-in rule: two of those alerts were a real problem, nobody else saw it, and “without action” tells how they were closed. The disk can’t go to working hours either: from Friday at 10:00 to Monday at 9:00 is 71 hours, and it could wait 48. And running the same month again proves nothing about the next one. What’s missing is looking at the real cases and their delay, as well as the load, and adding a person responsible and a date. Text: “The average was 3 per shift and one night had 14. The night sign-in rule keeps interrupting, and we’re looking for what the other 10 have in common so we can make an exception for them with a scope and a date. The disk rule interrupts too, grouped by cause. We ran the month again and will repeat it with next month’s alerts, on the day shown in each decision.”",
+      "explicacion": "The plan passes the only check it looked at, the load, and fails the other two: one real case with no alert and another that arrives late. Notice that every number in the text is correct. What fails is what is concluded from them. Your version can be different: for the disk, for example, having the queue looked at on Saturdays works too. Which of your decisions would you review first, and with what data?"
+    }
+  }
+}
