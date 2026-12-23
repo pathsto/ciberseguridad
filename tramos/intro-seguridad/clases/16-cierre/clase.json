@@ -1,0 +1,210 @@
+{
+  "id": "intro-seguridad/16",
+  "titulo": "Cierre",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Reconocer, en casos mezclados y sin rótulo, qué criterio del tramo decide cada uno, y volver a practicar los dos que más costaron",
+    "Terminar el modelo de amenazas de un sistema cotidiano, con diagrama, STRIDE, árbol de ataque y controles, de modo que otra persona pueda seguir cada respuesta hasta una constancia",
+    "Preparar una versión del modelo que se pueda mostrar sin exponer un sistema ni a una persona",
+    "Escribir un informe de verificación que separe lo comprobado, lo contado y lo que no se sabe",
+    "Dibujar un sistema nuevo en diez minutos, nombrar tres amenazas y defender en voz alta cuál va primero"
+  ],
+  "saber_antes": [
+    "Dibujar un diagrama con sus constancias (clase 10), escribir amenazas con STRIDE (clase 11), subir los estados de un árbol (clase 12), proponer controles con sus dos pruebas (clases 12 y 14) y escribir una observación que otra persona pueda usar (clase 15). Si no tenés un proyecto avanzado, la clase trae un sistema preparado."
+  ],
+  "entender": [
+    "Por qué un modelo termina cuando se puede seguir y dice qué falta saber, y no cuando «está todo».",
+    "Por qué sacar el nombre no alcanza para mostrar el modelo de un sistema real."
+  ],
+  "construir": {
+    "que": "El proyecto del tramo: el modelo de amenazas de un sistema cotidiano y su informe de verificación, en una versión que se puede mostrar.",
+    "comprobar": "Elegí la medida que pusiste primero y volvé hacia atrás: control, hoja del árbol, fila, flujo del diagrama y constancia. Si algún paso no nombra al anterior, ahí falta trabajo. Los dos pares y el oral quedan aparte."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07",
+    "intro-seguridad/08",
+    "intro-seguridad/09",
+    "intro-seguridad/10",
+    "intro-seguridad/11",
+    "intro-seguridad/12",
+    "intro-seguridad/13",
+    "intro-seguridad/14",
+    "intro-seguridad/15"
+  ],
+  "minutos": 397,
+  "bibliografia": [
+    {
+      "ref": "manifiesto-modelado",
+      "grupo": "base",
+      "para_que": "En inglés. Leé las cuatro preguntas del principio: la última es la de la primera lectura. Después mirá los errores frecuentes y buscá uno que hayas tenido en tu proyecto."
+    },
+    {
+      "ref": "modelado-owasp-hoja",
+      "grupo": "base",
+      "para_que": "En inglés, sección «Review and Validation». Son las preguntas para revisar un modelo antes de darlo por terminado. Compará con los cinco controles de la clase."
+    },
+    {
+      "ref": "controles-nist",
+      "grupo": "base",
+      "para_que": "En inglés, control PL-2, punto e: pide proteger el plan de seguridad de quien no corresponde. Está escrito para organizaciones; fijate qué parte sirve para tu proyecto."
+    },
+    {
+      "ref": "metadatos-eff",
+      "grupo": "base",
+      "para_que": "En español; también existe en inglés. Mirá qué cuenta un archivo además de su contenido, antes de publicar una foto de tu diagrama."
+    },
+    {
+      "ref": "desidentificacion-nist",
+      "grupo": "profundizar",
+      "para_que": "En inglés, sección 3.4. Explica cómo varios datos que solos no señalan a nadie pueden hacerlo juntos. Habla de bases con datos de personas."
+    },
+    {
+      "ref": "estudio-ies",
+      "grupo": "profundizar",
+      "para_que": "En inglés, recomendación 5. Muestra qué evidencia hay para contestar sin mirar los apuntes. Sirve para planear otro ensayo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Publicar esta noche · 8 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un vecino terminó el modelo de amenazas de la lavandería del edificio, que se paga con una tarjeta. Te dice: «Tiene treinta filas, así que está completo. Lo publico esta noche, con el nombre del edificio. Y mañana tengo que defender en media hora un sistema que nunca vi». Sin buscar nada, escribí tres cosas: cómo sabrías si el modelo está terminado, qué mirarías antes de publicarlo y qué harías en los primeros cinco minutos de mañana. Conservá esta primera versión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres respuestas pendientes · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "¿Cuándo está terminado? · 10 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Seguir el hilo · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Lo que se saca antes de mostrarlo · 10 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Esto sale así? · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Media hora con un sistema que no viste · 10 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Defender y dudar · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "costo",
+      "tipo": "practica",
+      "titulo": "Lo que más te costó: doce casos · 40 min",
+      "archivo": "costo.md",
+      "entrega": true,
+      "solucion": "costo-solucion.md"
+    },
+    {
+      "id": "vuelta",
+      "tipo": "practica",
+      "titulo": "Otra vuelta: dos casos nuevos · 15 min",
+      "archivo": "vuelta.md",
+      "entrega": true,
+      "solucion": "vuelta-solucion.md"
+    },
+    {
+      "id": "diagrama",
+      "tipo": "practica",
+      "titulo": "Tu proyecto: el diagrama · 40 min",
+      "archivo": "diagrama.md",
+      "entrega": true,
+      "solucion": "diagrama-solucion.md"
+    },
+    {
+      "id": "amenazas",
+      "tipo": "practica",
+      "titulo": "Tu proyecto: las amenazas · 45 min",
+      "archivo": "amenazas.md",
+      "entrega": true,
+      "solucion": "amenazas-solucion.md"
+    },
+    {
+      "id": "controles",
+      "tipo": "practica",
+      "titulo": "Tu proyecto: el árbol y los controles · 50 min",
+      "archivo": "controles.md",
+      "entrega": true,
+      "solucion": "controles-solucion.md"
+    },
+    {
+      "id": "informe",
+      "tipo": "practica",
+      "titulo": "Tu proyecto: el informe y la versión que se muestra · 30 min",
+      "archivo": "informe.md",
+      "entrega": true,
+      "solucion": "informe-solucion.md"
+    },
+    {
+      "id": "oral",
+      "tipo": "practica",
+      "titulo": "Ensayo del oral · 50 min",
+      "archivo": "oral.md",
+      "entrega": true,
+      "solucion": "oral-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de Antifaz Verde · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu proyecto y lo que falta · 20 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

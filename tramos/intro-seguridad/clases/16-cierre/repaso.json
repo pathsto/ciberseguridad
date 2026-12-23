@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un archivo de fotos tiene dos backups (copias para recuperar los datos) en dos ciudades. De los dos se recuperó una foto este mes. Los dos se abren y se borran con la misma cuenta, la de la directora. «Tenemos dos defensas», dice. ¿Qué le contestás?",
+      "respuesta_modelo": "Contra un disco roto o un incendio, sí: están en lugares distintos y los dos se probaron. Contra alguien que use la cuenta de la directora, no: con ella se borran los dos. Haría que al menos uno no se pueda borrar con esa cuenta.",
+      "explicacion": "Contra un disco roto o un incendio, sí: están en lugares distintos y los dos se probaron. Contra alguien que use la cuenta de la directora, no: con ella se borran los dos. Haría que al menos uno no se pueda borrar con esa cuenta. El error más probable es contar lugares. Lo que decide es la causa: la distancia separa los incendios, no los permisos."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Tres personas revisan el modelo de una granja de hongos. Dos piden sacar la fila «alguien sin permiso cambia las fechas de entrega», porque nunca pasó. La tercera señala una constancia: la planilla se abre desde cualquier computadora del depósito, sin cuenta. ¿Qué hacés con la fila?",
+      "respuesta_modelo": "La dejo. La constancia muestra que alguien sin permiso podría cambiarlas. Que nunca haya pasado no muestra que algo lo impida. No se decide por votos: la sacaría con una constancia de que las fechas no están ahí.",
+      "explicacion": "La dejo. La constancia muestra que alguien sin permiso podría cambiarlas. Que nunca haya pasado no muestra que algo lo impida. No se decide por votos: la sacaría con una constancia de que las fechas no están ahí. El error más probable es seguir a la mayoría. Dos opiniones iguales no reemplazan un dato."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un árbol, para llevarse el sello de un club hacen falta dos cosas a la vez: que la oficina esté abierta y que el cajón esté sin llave. Consta que la oficina queda abierta toda la tarde. También consta que el cajón se miró cada día de las últimas dos semanas y estaba siempre con llave. ¿Cómo queda ese camino?",
+      "respuesta_modelo": "Cortado. Es un AND: alcanza con que una de las dos condiciones esté cortada, y el cajón lo está. Vale mientras el cajón siga así. Si alguien deja de cerrarlo, el camino pasa a posible.",
+      "explicacion": "Cortado. Es un AND: alcanza con que una de las dos condiciones esté cortada, y el cajón lo está. Vale mientras el cajón siga así. Si alguien deja de cerrarlo, el camino pasa a posible. El error más probable es decir «posible» porque la oficina abierta llama la atención. Eso pasaría si fuera un OR."
+    }
+  ]
+}

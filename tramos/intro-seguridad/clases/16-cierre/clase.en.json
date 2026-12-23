@@ -1,0 +1,99 @@
+{
+  "original": "6d92d606bb75",
+  "titulo": "Wrap-up",
+  "objetivos": [
+    "Recognize, in mixed cases with no label, which criterion from the stage decides each one, and practice again the two that were hardest",
+    "Finish the threat model of an everyday system, with a diagram, STRIDE, an attack tree and controls, so that someone else can follow each answer back to a record",
+    "Prepare a version of the model that can be shown without exposing a system or a person",
+    "Write a verification report that separates what was checked, what was told and what is not known",
+    "Draw a new system in ten minutes, name three threats and defend out loud which one goes first"
+  ],
+  "saber_antes": [
+    "Draw a diagram with its records (class 10), write threats with STRIDE (class 11), move a tree's states up (class 12), propose controls with their two tests (classes 12 and 14) and write an observation someone else can use (class 15). If you do not have an advanced project, the class brings a prepared system."
+  ],
+  "entender": [
+    "Why a model is finished when it can be followed and says what is still unknown, and not when “everything is there”.",
+    "Why removing the name is not enough to show the model of a real system."
+  ],
+  "construir": {
+    "que": "The stage project: the threat model of an everyday system and its verification report, in a version that can be shown.",
+    "comprobar": "Choose the measure you put first and go backwards: control, tree leaf, row, diagram flow and record. If any step does not name the one before it, there is work left there. The two peers and the oral are separate."
+  },
+  "bibliografia": {
+    "manifiesto-modelado": {
+      "para_que": "Read the four questions at the beginning: the last one is the one in the first reading. Then look at the common mistakes and find one you had in your project."
+    },
+    "modelado-owasp-hoja": {
+      "para_que": "Section “Review and Validation”. These are the questions for reviewing a model before calling it finished. Compare them with the five checks in the class."
+    },
+    "controles-nist": {
+      "para_que": "Control PL-2, item e: it asks for the security plan to be protected from people who should not see it. It is written for organizations; look at which part is useful for your project."
+    },
+    "metadatos-eff": {
+      "para_que": "The link opens the Spanish edition; the English one is linked in the second reading. See what a file tells besides its content, before publishing a photo of your diagram."
+    },
+    "desidentificacion-nist": {
+      "para_que": "Section 3.4. It explains how several pieces of data that point to nobody on their own can do so together. It is about databases with people's data."
+    },
+    "estudio-ies": {
+      "para_que": "Recommendation 5. It shows what evidence there is for answering without looking at your notes. It is useful for planning another rehearsal."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Publish tonight · 8 min",
+      "texto": "Fictional case. A neighbor finished the threat model of the building's laundry room, which is paid for with a card. They tell you: “It has thirty rows, so it's complete. I'm publishing it tonight, with the building's name. And tomorrow I have half an hour to defend a system I've never seen”. Without looking anything up, write three things: how you would know whether the model is finished, what you would look at before publishing it and what you would do in tomorrow's first five minutes. Keep this first version."
+    },
+    "repaso": {
+      "titulo": "Three pending answers · 6 min"
+    },
+    "lectura": {
+      "titulo": "When is it finished? · 10 min"
+    },
+    "chequeo-1": {
+      "titulo": "Following the thread · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "What you take out before showing it · 10 min"
+    },
+    "chequeo-2": {
+      "titulo": "Does this go out as it is? · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "Half an hour with a system you have not seen · 10 min"
+    },
+    "chequeo-3": {
+      "titulo": "Defending and doubting · 6 min"
+    },
+    "costo": {
+      "titulo": "What you found hardest: twelve cases · 40 min"
+    },
+    "vuelta": {
+      "titulo": "Another round: two new cases · 15 min"
+    },
+    "diagrama": {
+      "titulo": "Your project: the diagram · 40 min"
+    },
+    "amenazas": {
+      "titulo": "Your project: the threats · 45 min"
+    },
+    "controles": {
+      "titulo": "Your project: the tree and the controls · 50 min"
+    },
+    "informe": {
+      "titulo": "Your project: the report and the version you show · 30 min"
+    },
+    "oral": {
+      "titulo": "Oral rehearsal · 50 min"
+    },
+    "error": {
+      "titulo": "The Antifaz Verde report · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your project and what is left · 20 min"
+    }
+  }
+}

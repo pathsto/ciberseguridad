@@ -1,0 +1,61 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Lara publicó ayer el modelo de la bicicletería de su hermano, sin el nombre. Hoy un vecino comenta: «Es la de la curva, ¿no?». El modelo dice que la ventana del fondo no traba. ¿Qué hace primero?",
+      "opciones": [
+        "Borra el comentario del vecino y deja el modelo, que no tiene ningún nombre.",
+        "Agrega una nota que diga que el modelo es ficticio y que nadie pruebe nada.",
+        "Baja el modelo, le avisa a su hermano y después revisa qué más lo señala."
+      ],
+      "correcta": 2,
+      "explicacion": "Baja el modelo, le avisa a su hermano y después revisa qué más lo señala. Bajarlo reduce quién lo ve desde ahora. No borra las copias que alguien ya guardó: por eso hay que arreglar la ventana. Borrar el comentario deja la misma información publicada. Decir que es ficticio es falso y no cambia lo que se puede reconocer."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un museo del juguete, un agente lee los mensajes de quienes quieren donar y anota cada donación en la lista de la colección. Puede cambiar cualquier línea de esa lista. No le contesta a nadie y no puede abrir otra cosa. ¿Pueden salir datos? ¿Puede hacer daño igual? Proponé un control.",
+      "respuesta_modelo": "Con esto no consta una salida: no contesta ni manda nada afuera. Daño puede hacer: un mensaje ajeno podría llevarlo a cambiar líneas que ya estaban. Es Tampering sobre la lista. Le daría permiso solo para agregar en una lista de pendientes, y que una persona la pase a la colección. Se comprueba así: el agente no puede cambiar una línea vieja, y una donación de prueba llega a pendientes.",
+      "explicacion": "Con esto no consta una salida: no contesta ni manda nada afuera. Daño puede hacer: un mensaje ajeno podría llevarlo a cambiar líneas que ya estaban. Es Tampering sobre la lista. Le daría permiso solo para agregar en una lista de pendientes, y que una persona la pase a la colección. Se comprueba así: el agente no puede cambiar una línea vieja, y una donación de prueba llega a pendientes. El error más probable es quedarse tranquilo porque los datos no salen. Leer textos ajenos y poder cambiar algo ya alcanza para que haya un problema. Es *indirect prompt injection*: el texto que lee trae una instrucción."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un salón de baile, la lista de socios se abre sin cuenta en la computadora de la entrada. Tiene un backup que se recuperó el lunes. ¿Cuál de estas defensas de una prioridad está mejor armada?",
+      "opciones": [
+        "«La lista abierta, porque los datos personales son lo más importante y hay que cuidarlos siempre, cueste lo que cueste. Cambiaría si tuviera menos datos.»",
+        "«La lista abierta, antes que perderla. Hoy la lee cualquiera que entre, y de una pérdida ya se sabe volver. Cambiaría si la entrada estuviera siempre atendida.»",
+        "«El backup, porque el ransomware está en todas las noticias y puede dejar al salón sin la lista de un día para el otro. Cambiaría si hubiera menos socios.»"
+      ],
+      "correcta": 1,
+      "explicacion": "«La lista abierta, antes que perderla. Hoy la lee cualquiera que entre, y de una pérdida ya se sabe volver. Cambiaría si la entrada estuviera siempre atendida.» Compara dos opciones, usa las dos constancias y dice qué la haría cambiar. La primera elige lo mismo, pero serviría para cualquier lugar: no usa ningún dato del salón. La última se apoya en las noticias y no mira que el backup ya se probó."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una terminal prestan paraguas. Una persona da su nombre y su teléfono, y la empleada los escribe en el programa Préstamos, que los guarda en una lista. La pantalla del programa mira hacia la fila de gente. Escribí las piezas y los flujos, una amenaza con sus cinco datos y un control con sus dos pruebas.",
+      "respuesta_modelo": "Piezas: E1 Persona, E2 Empleada, P1 Préstamos, D1 Lista. La persona le habla a la empleada: se anota al lado. Flujos: E2 → P1, nombre y teléfono; P1 → E2, la pantalla con los préstamos; P1 → D1 y D1 → P1, los mismos datos. Amenaza: en el flujo P1 → E2, Information disclosure, quien hace la fila lee nombres y teléfonos; no consta un control, consta que la pantalla mira hacia la fila; falta preguntar si se puede girar. Control: girarla. Desde la fila no se lee ningún dato, y la empleada puede anotar un préstamo.",
+      "explicacion": "Piezas: E1 Persona, E2 Empleada, P1 Préstamos, D1 Lista. La persona le habla a la empleada: se anota al lado. Flujos: E2 → P1, nombre y teléfono; P1 → E2, la pantalla con los préstamos; P1 → D1 y D1 → P1, los mismos datos. Amenaza: en el flujo P1 → E2, Information disclosure, quien hace la fila lee nombres y teléfonos; no consta un control, consta que la pantalla mira hacia la fila; falta preguntar si se puede girar. Control: girarla. Desde la fila no se lee ningún dato, y la empleada puede anotar un préstamo. Valen otras amenazas si nombran un lugar y un dato que están ahí. El error más probable es dibujar una flecha de la persona a la lista: nadie escribe en un data store sin un programa en el medio."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Terminaste esta clase con el sistema preparado y ensayaste el oral sin nadie. Alguien te pregunta qué sabés hacer. ¿Qué frase es cierta?",
+      "opciones": [
+        "«Hice el modelo de amenazas de un sistema ficticio. Todavía falta que lo revisen dos pares y dar el oral.»",
+        "«Hice el modelo de amenazas completo de una papelería, con todas las amenazas y todos sus controles.»",
+        "«Terminé el tramo de seguridad y ya puedo revisar los sistemas de cualquier comercio que me lo pida.»"
+      ],
+      "correcta": 0,
+      "explicacion": "«Hice el modelo de amenazas de un sistema ficticio. Todavía falta que lo revisen dos pares y dar el oral.» Dice qué hiciste, sobre qué y qué falta. La segunda calla que el sistema era ficticio y promete todas las amenazas, que nadie puede asegurar. La tercera salta de un ejercicio a un trabajo sobre sistemas ajenos, que además pide permiso y otras cosas que acá no se practicaron."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En octubre terminaste el modelo de un taller de guitarras. La rama «leer la lista de clientes desde afuera» quedó cortada, porque la lista solo se abría en la computadora del local. En diciembre el dueño activó el acceso desde su casa. ¿Qué partes del modelo revisás, y en qué orden?",
+      "respuesta_modelo": "Primero el diagrama: hay un flujo nuevo que cruza un límite. Después la lista: las preguntas de ese flujo y del proceso que lo recibe. Después el árbol: la rama ya no está cortada; queda en «no consta» hasta saber cómo se entra. Al final, los controles con sus pruebas y la fecha del informe.",
+      "explicacion": "Primero el diagrama: hay un flujo nuevo que cruza un límite. Después la lista: las preguntas de ese flujo y del proceso que lo recibe. Después el árbol: la rama ya no está cortada; queda en «no consta» hasta saber cómo se entra. Al final, los controles con sus pruebas y la fecha del informe. El error más probable es agregar un control y dejar el árbol como estaba. La constancia de octubre era cierta en octubre: «cortada» vale mientras no cambie lo que la sostiene."
+    }
+  ]
+}
