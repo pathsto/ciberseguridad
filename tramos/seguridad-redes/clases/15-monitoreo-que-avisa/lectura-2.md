@@ -20,15 +20,15 @@ Por eso cada prueba lleva una **marca** que no se repite: `/prueba-del-sensor?ro
 
 ## Un caso para completar
 
-**Caso ficticio.** Una fábrica de trompos manda dos pruebas en la ronda 42, una por zona. No llegó ningún aviso.
+**Caso ficticio.** Una fábrica de dedales manda dos pruebas en la ronda 42, una por zona. No llegó ningún aviso.
 
-| | Prueba de `torneado` | Prueba de `ventas` |
+| | Prueba de `estampado` | Prueba de `ventas` |
 | --- | --- | --- |
 | Quien pidió | 200 | 200 |
 | Registro del servidor | está, 15:00:02 | está, 15:00:03 |
 | Captura | no está | está, 15:00:03 |
 | Suricata a mano | ninguna alerta | una alerta, `ronda=42` |
-| `eve.json` que lee el script | sin alerta de `torneado` | última alerta: `ronda=41`, de las 14:00 |
+| `eve.json` que lee el script | sin alerta de `estampado` | última alerta: `ronda=41`, de las 14:00 |
 | Avisos | nada | nada |
 | **Se cortó en** | **el sensor** | ______ |
 

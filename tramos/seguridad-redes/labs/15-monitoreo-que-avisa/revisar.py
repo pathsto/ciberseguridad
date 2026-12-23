@@ -185,9 +185,9 @@ def leer_sensor(ruta):
 
 
 def leer_reglas():
-    """Las de calesitas/vigilancia.rules, con lo justo para decidir si un pedido coincide."""
+    """Las de hojalata/vigilancia.rules, con lo justo para decidir si un pedido coincide."""
     reglas = {}
-    for linea in (LAB / "calesitas/vigilancia.rules").read_text(encoding="utf-8").splitlines():
+    for linea in (LAB / "hojalata/vigilancia.rules").read_text(encoding="utf-8").splitlines():
         origen, destino = re.match(r"alert http (\S+) any -> (\S+) any", linea).groups()
         metodo = re.search(r'http\.method; content:"(\w+)"', linea)
         ruta = re.search(r'http\.uri; content:"([^"]+)"; startswith', linea)[1]
@@ -290,12 +290,12 @@ def leer_respuestas(destino, nombres):
 
 
 def huella(id_, paso):
-    return hashlib.sha256(f"calesitas {id_} {paso}".encode()).hexdigest()[:10]
+    return hashlib.sha256(f"hojalata {id_} {paso}".encode()).hexdigest()[:10]
 
 
-HUELLAS = {"E1": "2ebfb7ef66", "E2": "6fe5205f41", "E3": "fabe3213b2", "E4": "f19e2f88d3",
-           "E5": "2a7ee6d635", "E6": "4d7842754a", "E7": "260e3d360f", "E8": "7b99ca8576",
-           "E9": "70f0df24b7"}
+HUELLAS = {"E1": "9995f9a907", "E2": "b03c43cc34", "E3": "e7e2be5b3a", "E4": "bf4d54cc61",
+           "E5": "56661348ad", "E6": "f2ad369514", "E7": "713bad43f3", "E8": "12636e432e",
+           "E9": "de23f511bb"}
 
 
 def revisar_pasos(correctas, destino, pista):

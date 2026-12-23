@@ -1,4 +1,4 @@
-table inet calesitas {
+table inet hojalata {
 	chain forward {
 		type filter hook forward priority filter; policy drop;
 		ct state established,related accept

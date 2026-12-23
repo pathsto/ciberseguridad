@@ -54,7 +54,7 @@ rechaza("pasos", "una palabra que no va", "no entiendo «script»")
 escribir(PASOS)
 
 # --- El arreglo
-ORIGINAL = {n: Path("calesitas", n).read_text(encoding="utf-8") for n in ("filtro.nft", "sensor.txt", "avisar.txt")}
+ORIGINAL = {n: Path("hojalata", n).read_text(encoding="utf-8") for n in ("filtro.nft", "sensor.txt", "avisar.txt")}
 F, S, V = ORIGINAL["filtro.nft"], ORIGINAL["sensor.txt"], ORIGINAL["avisar.txt"]
 extra = next(r for r in F.splitlines(True) if "instalar el asistente" in r)
 c4 = next(r for r in F.splitlines(True) if "C4" in r)
@@ -156,10 +156,10 @@ def pasar(config, numero, captura, eve):
     return list(avisar.renglones(avisar.leer_config(config), numero, captura, eve))
 
 
-publicados = Path("calesitas/avisos.txt").read_text(encoding="utf-8").splitlines()
-assert pasar("calesitas/avisar.txt", "7", "calesitas/captura", "calesitas/eve.jsonl") == publicados[1:]
+publicados = Path("hojalata/avisos.txt").read_text(encoding="utf-8").splitlines()
+assert pasar("hojalata/avisar.txt", "7", "hojalata/captura", "hojalata/eve.jsonl") == publicados[1:]
 poner()
-con_arreglo = pasar(A / "avisar.txt", "7", "calesitas/captura", "calesitas/eve.jsonl")
+con_arreglo = pasar(A / "avisar.txt", "7", "hojalata/captura", "hojalata/eve.jsonl")
 assert any("1001612" in r for r in con_arreglo) and con_arreglo[-1] == "FALLA   agente: la prueba no está en la captura"
 G = Path("propia/guardado")
 casos = {("1", "r1", "s1"): "bien bien", ("2", "r2", "s2"): "no está en no está en", ("2", "r1", "s1"): "no está en no está en",
@@ -186,12 +186,12 @@ for lengua in ("", ".en"):
     bloques = {"captura r1": sale("python3", "leer.py", "captura", "propia/guardado/r1.pcap"),
                "eve s1": sale("python3", "leer.py", "eve", "propia/guardado/s1.jsonl"),
                "captura r3": sale("python3", "leer.py", "captura", "propia/guardado/r3.pcap"),
-               "captura calesitas": sale("python3", "leer.py", "captura", "calesitas/captura"),
-               "eve calesitas": sale("python3", "leer.py", "eve", "calesitas/eve.jsonl"),
+               "captura hojalata": sale("python3", "leer.py", "captura", "hojalata/captura"),
+               "eve hojalata": sale("python3", "leer.py", "eve", "hojalata/eve.jsonl"),
                "ronda 5": texto(5)}
     for ruta in ("propia/vigilancia.rules", "propia/avisar.txt", "propia/guardado/avisos.txt", "propia/guardado/r1.txt",
                  "propia/guardado/servidor.txt",
-                 *(f"calesitas/{n}" for n in ("red.txt", "permisos.txt", "filtro.nft", "sensor.txt", "vigilancia.rules",
+                 *(f"hojalata/{n}" for n in ("red.txt", "permisos.txt", "filtro.nft", "sensor.txt", "vigilancia.rules",
                                               "avisar.txt", "pedidos.txt", "clientes.txt", "servidores.txt", "avisos.txt"))):
         bloques[ruta] = Path(ruta).read_text(encoding="utf-8")
     for nombre, bloque in bloques.items():

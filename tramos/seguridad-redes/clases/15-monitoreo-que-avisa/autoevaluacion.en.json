@@ -2,7 +2,7 @@
   "original": "000000000000",
   "preguntas": {
     "final-1": {
-      "enunciado": "Fictional case. On a funicular, a sensor raises an alert if someone opens the brakes page. The test leaves every hour from the ticket-office network and today it always arrived. The sensor is on the ticket-office interface. They ask whether anyone opened that page from the workshop network. What do you answer?",
+      "enunciado": "Fictional case. On a roller coaster, a sensor raises an alert if someone opens the brakes page. The test leaves every hour from the ticket-office network and today it always arrived. The sensor is on the ticket-office interface. They ask whether anyone opened that page from the workshop network. What do you answer?",
       "opciones": [
         "No: the sensor worked all day and raised no alert",
         "That sensor can’t tell: workshop traffic doesn’t go through there",
@@ -11,7 +11,7 @@
       "explicacion": "It isn’t known. The test proves the ticket-office path, and nothing else. The first makes a successful test say too much, and it’s the most likely mistake. The third turns silence into evidence of the opposite. You can look in the log of the server that holds the page, and then add a sensor and a test for the workshops."
     },
     "final-2": {
-      "enunciado": "Fictional case. At a herbarium, an AI agent’s host only has to reach `fichas`, port 443. `fichas` saves to `imagenes` on 443, and `copias` fetches the files from both. Nothing else is allowed. What can someone who controls the agent reach, directly or through other hosts?",
+      "enunciado": "Fictional case. At a bird-feather collection, an AI agent’s host only has to reach `fichas`, port 443. `fichas` saves to `imagenes` on 443, and `copias` fetches the files from both. Nothing else is allowed. What can someone who controls the agent reach, directly or through other hosts?",
       "opciones": [
         "Only `fichas`: it’s all the filter opens for it",
         "`fichas` and, if they compromise it, `imagenes`",
@@ -29,7 +29,7 @@
       "explicacion": "You keep it and ask. Twenty days isn’t enough to see a task that runs every three months, so the zero doesn’t prove it’s unneeded. The comment doesn’t prove it’s still needed either: that’s why it has an owner and a date. The most likely mistake is taking the zero as an answer. It’s like a sensor’s silence: you need to know whether there was a chance to count."
     },
     "final-4": {
-      "enunciado": "Fictional case. At a honey cooperative, a host asked for `subir.panal.example`, got `203.0.113.40` and sent 700 encrypted MB to that address. That host’s median is 20 MB per day. Which sentence goes under “observed”?",
+      "enunciado": "Fictional case. At a lavender cooperative, a host asked for `subir.ramos.example`, got `203.0.113.40` and sent 700 encrypted MB to that address. That host’s median is 20 MB per day. Which sentence goes under “observed”?",
       "opciones": [
         "“Someone uploaded the members’ spreadsheets to an outside site”",
         "“It’s the backup: that’s why it sends more than on other days”",
@@ -56,7 +56,7 @@
       "explicacion": "The label: it’s a source that doesn’t depend on what the network says. If it matches, the replacement explains the change. The network working tells you nothing, because a host posing as the router can also forward the traffic. No further alerts doesn’t help either: ARP doesn’t check who answers, and both cases would look the same."
     },
     "final-7": {
-      "enunciado": "Fictional case. An AI agent reads a sawmill’s notices and writes the day’s summary. Today it wrote: “Nothing new: 0 alerts”. The list of notices is empty, with no test line. What should it have said?",
+      "enunciado": "Fictional case. An AI agent reads a window-blind factory’s notices and writes the day’s summary. Today it wrote: “Nothing new: 0 alerts”. The list of notices is empty, with no test line. What should it have said?",
       "opciones": [
         "“Nothing new”, because there’s no alert to report",
         "“There was an attack: someone deleted the list of notices”",

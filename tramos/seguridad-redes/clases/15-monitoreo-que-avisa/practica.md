@@ -195,11 +195,11 @@ Sin máquina virtual: hacé 1, 2 y 3 con los archivos de `propia/guardado/`. Par
 
 **Para retomar:** guardá tus predicciones, lo que salió y la respuesta del punto 5. Este es un buen lugar para cortar.
 
-## 4. El taller de calesitas (45 min)
+## 4. El taller de hojalata (45 min)
 
 Es un ensayo de la evaluación del tramo: una red con una regla de más, un sensor que no ve una zona y una alerta que no llega. Acá se resuelve con archivos.
 
-Caso ficticio. Un taller restaura calesitas: los caballos, los espejos, los motores. En octubre sumó la zona `agente`, donde un asistente de IA contesta qué calesitas hay para alquilar. Todo está en `calesitas/`:
+Caso ficticio. Un taller restaura juguetes de hojalata: trenes, barcos, robots a cuerda. En octubre sumó la zona `agente`, donde un asistente de IA contesta qué juguetes hay a la venta. Todo está en `hojalata/`:
 
 | Archivo | Qué es |
 | --- | --- |
@@ -213,10 +213,10 @@ Caso ficticio. Un taller restaura calesitas: los caballos, los espejos, los moto
 2. **Los resultados.** Agregá una columna por paso y buscá cada pedido:
 
    ```sh
-   cat calesitas/clientes.txt calesitas/servidores.txt calesitas/contadores.txt
-   python3 leer.py captura calesitas/captura
-   python3 leer.py eve calesitas/eve.jsonl
-   cat calesitas/avisos.txt
+   cat hojalata/clientes.txt hojalata/servidores.txt hojalata/contadores.txt
+   python3 leer.py captura hojalata/captura
+   python3 leer.py eve hojalata/eve.jsonl
+   cat hojalata/avisos.txt
    ```
 
 3. Para cada pedido, anotá en `trabajo/respuestas.txt` **el primer paso en el que pasó algo distinto de lo esperado**: `filtro`, `sensor`, `regla`, `registro` o `aviso`. Si pasó todo lo esperado, `bien`. Después:
@@ -245,7 +245,7 @@ Caso ficticio. Un taller restaura calesitas: los caballos, los espejos, los moto
 7. Pasá la ronda 7 por tu lista corregida. ¿Qué aviso aparece ahora? ¿Y por qué sigue faltando el de `/clientes`?
 
    ```sh
-   python3 avisar.py trabajo/arreglo/avisar.txt 7 calesitas/captura calesitas/eve.jsonl trabajo/calesitas.txt
+   python3 avisar.py trabajo/arreglo/avisar.txt 7 hojalata/captura hojalata/eve.jsonl trabajo/hojalata.txt
    ```
 
 8. Elegiste dónde poner el sensor de la zona que faltaba. ¿Qué vería en la interfaz de esa zona que no vería en `serv0`? Pensá en un pedido que el filtro corta.
@@ -264,9 +264,9 @@ Sin computadora: **salidas D**.
 
 **Para retomar:** guardá los seis pasos y el que más te costó.
 
-## 6. La fábrica de rompecabezas (25 min)
+## 6. La fábrica de peines (25 min)
 
-**Sin ayuda.** Caso ficticio. Son las 14:30 UTC del 14 de diciembre. El sensor de una fábrica de rompecabezas captura en la interfaz de los servidores, y cada hora empieza un archivo nuevo. A los cinco minutos de cada hora, un equipo de la zona `corte` pide `/prueba-del-sensor` con la hora como marca. Un minuto después corre el script. La otra zona, `ventas`, no manda pruebas.
+**Sin ayuda.** Caso ficticio. Son las 14:30 UTC del 14 de diciembre. El sensor de una fábrica de peines captura en la interfaz de los servidores, y cada hora empieza un archivo nuevo. A los cinco minutos de cada hora, un equipo de la zona `corte` pide `/prueba-del-sensor` con la hora como marca. Un minuto después corre el script. La otra zona, `ventas`, no manda pruebas.
 
 ```text
 avisos.txt, los últimos renglones
@@ -314,7 +314,7 @@ Entregá:
 
 ## Salidas guardadas
 
-Para comparar, o para trabajar sin computadora. Las A y las B salieron de correr esta práctica el 23 de diciembre de 2026 en un contenedor Debian 13, con Suricata 7.0.10. En tu máquina cambian las horas y puede cambiar la cantidad de paquetes. Los datos de las C y las D son inventados; las alertas de las calesitas las escribió Suricata al leer esas capturas.
+Para comparar, o para trabajar sin computadora. Las A y las B salieron de correr esta práctica el 23 de diciembre de 2026 en un contenedor Debian 13, con Suricata 7.0.10. En tu máquina cambian las horas y puede cambiar la cantidad de paquetes. Los datos de las C y las D son inventados; las alertas del taller las escribió Suricata al leer esas capturas.
 
 ### A. Tu sensor, ronda 1
 
@@ -386,7 +386,7 @@ En el punto 4, Suricata mostró además este renglón:
 W: pcap: 1/1th of packets have an invalid checksum, consider setting pcap-file.checksum-checks variable to no or use '-k none' option on command line.
 ```
 
-### C. El taller de calesitas
+### C. El taller de hojalata
 
 Primero, lo que se espera:
 
@@ -403,7 +403,7 @@ id  desde                          hacia     puerto    para qué
 C1  cualquier equipo de taller     planos    TCP 80    ver, cambiar y borrar planos
 C2  mostrador                      catalogo  TCP 80    atender y cambiar precios
 C3  cuentas                        cobros    TCP 8080  cobrar
-C4  asistente                      catalogo  TCP 80    contestar qué calesitas hay
+C4  asistente                      catalogo  TCP 80    contestar qué juguetes hay
 
 Lo que no está en esta lista no tiene que pasar. La red usa solo IPv4.
 
@@ -461,8 +461,8 @@ oficina.pcap
 24 packets received by filter
 0 packets dropped by kernel
 
-$ python3 leer.py captura calesitas/captura
-calesitas/captura: conexiones: 7
+$ python3 leer.py captura hojalata/captura
+hojalata/captura: conexiones: 7
   13:00:02  10.16.1.11 -> 10.16.4.20:80  GET /prueba-del-sensor?ronda=7  200
   13:00:03  10.16.2.21 -> 10.16.4.10:80  GET /prueba-del-sensor?ronda=7  200
   13:01:10  10.16.2.21 -> 10.16.4.10:80  PUT /precios/12  200
@@ -471,8 +471,8 @@ calesitas/captura: conexiones: 7
   13:06:30  10.16.1.12 -> 10.16.4.20:80  GET /planos/7  200
   13:07:10  10.16.2.22 -> 10.16.4.30:8080  GET /saldos  200
 
-$ python3 leer.py eve calesitas/eve.jsonl
-calesitas/eve.jsonl: alertas: 4
+$ python3 leer.py eve hojalata/eve.jsonl
+hojalata/eve.jsonl: alertas: 4
   13:00:02  10.16.1.11 -> 10.16.4.20:80  1001600  Prueba del sensor
   13:00:03  10.16.2.21 -> 10.16.4.10:80  1001600  Prueba del sensor
   13:01:10  10.16.2.21 -> 10.16.4.10:80  1001603  Cambian un precio
@@ -489,7 +489,7 @@ Y al final, la configuración, para buscar las causas:
 
 ```text
 $ cat filtro.nft
-table inet calesitas {
+table inet hojalata {
 	chain forward {
 		type filter hook forward priority filter; policy drop;
 		ct state established,related accept

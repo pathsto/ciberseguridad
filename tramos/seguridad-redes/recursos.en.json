@@ -337,6 +337,10 @@
       "titulo": "LLM01:2026 Prompt Injection",
       "por_que": "Classes 5 and 14. Read: the description and the measures. Explains why text from outside may end up treated as an order, including when it arrives in a field of an alert."
     },
+    "suricata-estadisticas": {
+      "titulo": "Suricata 7.0.10: Statistics",
+      "por_que": "Class 15. Read: §§11.6.1.1 and 11.6.2. Says what the packets dropped by the kernel count, why that number isn’t the whole story and what else raises the gaps in a connection. Link only."
+    },
     "suricata-perdidas": {
       "titulo": "Suricata 7.0.10: Performance Analysis",
       "por_que": "Class 15. Read: §11.11.2. Says which counter shows lost packets and why a high loss reduces the alerts. Link only."

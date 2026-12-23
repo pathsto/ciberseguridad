@@ -1,6 +1,6 @@
 # Un sensor que avisa, y una red con tres fallas
 
-La primera mitad arma una red de prueba dentro de tu máquina virtual y sigue un pedido desde el filtro hasta el aviso. La segunda usa los archivos de un taller de calesitas inventado, con tres fallas para ubicar. Solo se captura la red de prueba, que nace y muere en tu equipo.
+La primera mitad arma una red de prueba dentro de tu máquina virtual y sigue un pedido desde el filtro hasta el aviso. La segunda usa los archivos de un taller de juguetes de hojalata inventado, con tres fallas para ubicar. Solo se captura la red de prueba, que nace y muere en tu equipo.
 
 Para la parte que lee archivos necesitás Linux o macOS, Bash y Python 3.9 o posterior. En Windows sirve WSL o una máquina virtual con Linux. Para la red de prueba hace falta una máquina virtual con Debian 13 y `sudo`. Sin ella usás las capturas guardadas. No hacen falta cuentas.
 
@@ -13,7 +13,7 @@ Para la parte que lee archivos necesitás Linux o macOS, Bash y Python 3.9 o pos
 | `leer.py` | `captura` muestra una conexión por renglón. `eve` muestra las alertas de Suricata. |
 | `avisar.py` | El script de avisos: pasa las alertas a una lista y dice si falta una prueba. |
 | `propia/` | El filtro, los accesos, las reglas y la configuración de tu red de prueba. En `guardado/` está lo que dejó una corrida. |
-| `calesitas/` | La red inventada: su configuración y lo que quedó en cada paso de la ronda 7. |
+| `hojalata/` | La red inventada: su configuración y lo que quedó en cada paso de la ronda 7. |
 | `check.sh` | Revisa tus respuestas y tu arreglo. |
 
 `servidor.py` es el servidor de la red de prueba. `capturas.py`, `ronda.py` y `revisar.py` arman y revisan los casos: abrilos al terminar. `probar.sh` y `probar.py` son para quien mantiene la clase y resuelven la práctica.
@@ -24,7 +24,7 @@ Desde esta carpeta:
 
 ```sh
 bash preparar.sh
-python3 leer.py captura calesitas/captura
+python3 leer.py captura hojalata/captura
 nano trabajo/respuestas.txt
 bash check.sh pasos
 bash check.sh arreglo
@@ -67,8 +67,8 @@ En Debian, instalar Suricata deja un servicio encendido que mira la red. Acá no
 
 ## Mantenimiento
 
-`bash probar.sh` prueba todo en una carpeta temporal, sin `sudo`, sin red y sin Suricata. Vuelve a armar las capturas de `calesitas/`, da al verificador arreglos buenos y malos, resuelve 901 rondas y comprueba que las salidas publicadas en la clase sean las que salen.
+`bash probar.sh` prueba todo en una carpeta temporal, sin `sudo`, sin red y sin Suricata. Vuelve a armar las capturas de `hojalata/`, da al verificador arreglos buenos y malos, resuelve 901 rondas y comprueba que las salidas publicadas en la clase sean las que salen.
 
-`propia/guardado/` y `calesitas/eve.jsonl` salieron de correr la práctica el 23 de diciembre de 2026 en un contenedor `debian:trixie` (`sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c`), con Suricata `1:7.0.10-1+deb13u4`, tcpdump `4.99.5-2` y nftables `1.1.3-1`. Las `s1.jsonl`, `s3.jsonl` y `eve.jsonl` son los `eve.json` sin los eventos `stats`, que cuentan el trabajo interno. `calesitas/avisos.txt` lo escribió `avisar.py`; la hora de la revisión se cambió por una del día inventado. `probar.sh` no vuelve a correr Suricata ni `red.sh armar`: si cambiás una captura, una regla o `red.sh`, hay que repetirlos.
+`propia/guardado/` y `hojalata/eve.jsonl` salieron de correr la práctica el 23 de diciembre de 2026 en un contenedor `debian:trixie` (`sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c`), con Suricata `1:7.0.10-1+deb13u4`, tcpdump `4.99.5-2` y nftables `1.1.3-1`. Las `s1.jsonl`, `s3.jsonl` y `eve.jsonl` son los `eve.json` sin los eventos `stats`, que cuentan el trabajo interno. `hojalata/avisos.txt` lo escribió `avisar.py`; la hora de la revisión se cambió por una del día inventado. `probar.sh` no vuelve a correr Suricata ni `red.sh armar`: si cambiás una captura, una regla o `red.sh`, hay que repetirlos.
 
 `leer.py` lee solo capturas como estas: pcap clásico, Ethernet, IPv4 y TCP. No es una herramienta para otras redes.

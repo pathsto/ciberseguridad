@@ -2,7 +2,7 @@
 
 La prueba de esta ronda llegó. ¿Qué quedó demostrado? Que **ese** pedido, desde **esa** zona, por **ese** camino y con **esa** regla, terminó en un aviso **a esa hora**. Cada «ese» es un límite.
 
-**Caso ficticio.** Una escuela de buceo tiene tres zonas: `aulas`, `taller` y `agente`, donde trabaja un agente de IA. La prueba sale de `aulas` cada hora y siempre llega. Aun así:
+**Caso ficticio.** Una escuela de ala delta tiene tres zonas: `aulas`, `taller` y `agente`, donde trabaja un agente de IA. La prueba sale de `aulas` cada hora y siempre llega. Aun así:
 
 - **Otra zona.** El sensor mira la interfaz de `aulas`. Lo que pide `agente` no pasa por ahí, y la prueba no se entera. Por eso conviene **una prueba por zona**.
 - **Otra regla.** La regla que reconoce la prueba anda. La que busca pedidos a `/legajos` puede tener un número mal copiado en la lista que usa el script. Por eso se prueba **un evento por alerta**, por lo menos cada vez que se cambia algo.

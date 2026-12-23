@@ -11,7 +11,7 @@ if [[ -e $destino/respuestas.txt ]]; then
     exit 1
 fi
 mkdir -p "$destino/arreglo"
-cp calesitas/filtro.nft calesitas/sensor.txt calesitas/avisar.txt "$destino/arreglo"
+cp hojalata/filtro.nft hojalata/sensor.txt hojalata/avisar.txt "$destino/arreglo"
 echo "$ronda" > "$destino/numero.txt"
 python3 -B ronda.py "$ronda" > "$destino/casos.txt"
 cp plantillas/respuestas.txt "$destino/respuestas.txt"

@@ -16,9 +16,9 @@ Dejá en limpio:
 - la vía que usaste: con máquina virtual o con los archivos guardados;
 - tu tabla con la prueba de `agente` en los cinco pasos;
 - qué escribió el script en cada manera de dejar de mirar, y qué habías predicho;
-- las tres fallas de las calesitas: el paso, el renglón que la muestra y tu arreglo;
+- las tres fallas del taller de hojalata: el paso, el renglón que la muestra y tu arreglo;
 - la salida de `check.sh arreglo`;
-- tu entrega de la fábrica de rompecabezas.
+- tu entrega de la fábrica de peines.
 
 Al lado de cada resultado, poné si lo **ejecutaste**, lo **calculó un programa** o lo **leíste**. Cerrá con algo que tu monitoreo todavía no vería.
 

@@ -1,12 +1,12 @@
 # Cero avisos puede querer decir dos cosas (8 min)
 
-**Caso ficticio.** Un jardín botánico tiene un sensor en su router. Avisa cuando alguien de la red de visitas pide la página que maneja el riego. El martes se cortó la luz y todo volvió a encenderse, menos el sensor. El viernes, alguien mira la lista de avisos: vacía. «Semana tranquila», anota.
+**Caso ficticio.** Un insectario tiene un sensor en su router. Avisa cuando alguien de la red de visitas pide la página que maneja la temperatura de los terrarios. El martes se cortó la luz y todo volvió a encenderse, menos el sensor. El viernes, alguien mira la lista de avisos: vacía. «Semana tranquila», anota.
 
 La lista estaría igual de vacía si nadie hubiera pedido la página y si la hubieran pedido cien veces. **Un sensor que funciona y no ve nada se ve igual que uno apagado.**
 
 ## Un evento que tiene que aparecer siempre
 
-La salida es generar, cada tanto y a propósito, algo inofensivo que **tiene que** dar aviso. Lo llamamos **evento de prueba**. En el jardín, una computadora de visitas pide cada hora `/prueba-del-sensor`, y hay una regla que la reconoce.
+La salida es generar, cada tanto y a propósito, algo inofensivo que **tiene que** dar aviso. Lo llamamos **evento de prueba**. En el insectario, una computadora de visitas pide cada hora `/prueba-del-sensor`, y hay una regla que la reconoce.
 
 Ahora el silencio se puede leer:
 
@@ -35,7 +35,7 @@ Desde la lista de avisos, las cinco fallas se ven igual: no hay nada. Se disting
 
 ## Un caso resuelto
 
-El sábado, en el jardín, encienden el sensor. A las 10:00 sale la prueba y no llega el aviso. Se sigue ese pedido, paso por paso:
+El sábado, en el insectario, encienden el sensor. A las 10:00 sale la prueba y no llega el aviso. Se sigue ese pedido, paso por paso:
 
 1. **Filtro.** La computadora de visitas recibió un 200, y el registro del servidor tiene el pedido a las 10:00:01. Pasó.
 2. **Sensor.** En la captura hay tráfico de las 10:00, pero ese pedido no está. **Se cortó acá.**

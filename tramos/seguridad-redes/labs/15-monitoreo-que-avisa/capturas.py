@@ -1,4 +1,4 @@
-"""Arma las capturas y los registros de calesitas/. Todo es inventado.
+"""Arma las capturas y los registros de hojalata/. Todo es inventado.
 
   python3 capturas.py CARPETA
 """
@@ -55,7 +55,7 @@ def conexion(cliente, servidor, pedido, nombre, llega):
     """(segundos desde el comienzo, paquete). Si no llega, solo se ven los intentos."""
     if not llega:
         return [(0, paquete(cliente, servidor, 1000, 0, SYN)), (1, paquete(cliente, servidor, 1000, 0, SYN))]
-    ida = f"{pedido} HTTP/1.1\r\nHost: {nombre}.calesitas.example\r\nContent-Length: 0\r\n\r\n".encode()
+    ida = f"{pedido} HTTP/1.1\r\nHost: {nombre}.hojalata.example\r\nContent-Length: 0\r\n\r\n".encode()
     cuerpo = "Datos inventados.\n"
     vuelta = f"HTTP/1.1 200 OK\r\nContent-Type: text/plain\r\nContent-Length: {len(cuerpo)}\r\n\r\n{cuerpo}".encode()
     n, m = 1001 + len(ida), 5001 + len(vuelta)

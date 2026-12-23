@@ -41,7 +41,7 @@ En `avisar.py`, la marca se arma en `marca = PRUEBA + ronda`. Si una alerta tien
 - **Sin `-k none`**, el corte está en la regla: el pedido está en la captura, y Suricata no llegó a compararlo. La regla no tiene nada malo. Suricata lo dice en su renglón `W: pcap`: las sumas no coinciden, y sugiere `-k none`. Usalo con capturas tomadas en equipos virtuales como estos, no como costumbre: esa revisión descarta paquetes que de verdad llegaron dañados.
 - **Si nadie corre el script**, `avisos.txt` queda igual que antes. Una respuesta posible: «yo, todos los días a las 9, miro que la última pasada sea de hoy». Vale otra, si dice quién, qué mira y cuándo.
 
-## 4. El taller de calesitas
+## 4. El taller de hojalata
 
 Lo esperado y lo que pasó:
 
@@ -111,7 +111,7 @@ La ronda 5, la de las salidas D:
 
 El método es el mismo en todas: leer «se espera», comparar con el cliente y seguir hacia abajo hasta el primer renglón que no corresponde. Los paquetes perdidos distraen en los dos sentidos: con 11 perdidos el pedido puede estar en la captura, y con 0 puede faltar, porque el sensor mira otra interfaz.
 
-## 6. La fábrica de rompecabezas
+## 6. La fábrica de peines
 
 | | Dictamen | Con qué |
 | --- | --- | --- |
