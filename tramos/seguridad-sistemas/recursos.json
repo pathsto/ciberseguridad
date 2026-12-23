@@ -56,6 +56,72 @@
       "revisado": null
     },
     {
+      "id": "passwd-man",
+      "titulo": "passwd(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/passwd/passwd.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: las opciones -l, -u, -S y -e. Aclara que bloquear la contraseña no deshabilita la cuenta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "chage-man",
+      "titulo": "chage(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/passwd/chage.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: las opciones -E y -l. Define la fecha de vencimiento como el día en que la cuenta ya no se puede usar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pam-unix-man",
+      "titulo": "pam_unix(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/libpam-runtime/pam_unix.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: qué comprueba para la cuenta. Es el módulo que mira el vencimiento. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "userdel-man",
+      "titulo": "userdel(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/passwd/userdel.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: la descripción y la opción -r. Dice qué archivos hay que buscar a mano. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "find-man",
+      "titulo": "find(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/findutils/find.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: -user, -nouser, -prune y -printf. Sirve para encontrar los archivos de una cuenta y los que quedaron sin dueño. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-politica-uid",
+      "titulo": "Debian Policy Manual, §9.2.2, UID and GID classes",
+      "autor": "Proyecto Debian",
+      "url": "https://www.debian.org/doc/debian-policy/ch-opersys.html#uid-and-gid-classes",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: §9.2.2. Dice qué rango de números usa cada clase de cuenta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "pam-man",
       "titulo": "pam.d(5)",
       "autor": "Debian Manpages, con los autores de cada programa",

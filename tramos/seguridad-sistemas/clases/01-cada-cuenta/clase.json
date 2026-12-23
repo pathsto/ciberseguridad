@@ -1,0 +1,84 @@
+{
+  "id": "seguridad-sistemas/01",
+  "titulo": "Cada cuenta, con dueño y motivo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Trabajar en la terminal de una máquina virtual con Debian y usar `sudo`, como en las clases 3 y 13 de Arquitectura de computadoras y sistemas operativos. Sin máquina virtual, la clase trae salidas guardadas.",
+    "Decir qué clase de permisos le toca a una cuenta en un archivo, como en la clase 9 de ese tramo.",
+    "Distinguir dos factores de dos caminos alternativos y probar los dos lados de un permiso, como en las clases 5 y 14 de Introducción a la seguridad.",
+    "No hace falta haber usado SSH: la clase explica lo necesario."
+  ],
+  "entender": [
+    "Por qué bloquear una contraseña no cierra una cuenta, y qué sigue abierto después de vencerla.",
+    "Por qué cada cuenta necesita alguien que responda por ella, y qué pasa con sus archivos cuando deja de existir."
+  ],
+  "construir": {
+    "que": "Una tabla de las cuentas de un equipo, con responsable, motivo, estado y la prueba de cada una, y una baja completa hecha paso por paso en una máquina virtual propia.",
+    "comprobar": "Antes de cada cambio, escribí por qué caminos se va a poder entrar. Después probá los tres: contraseña, clave de SSH y `su`. Si tu tabla da por cerrada una cuenta porque `passwd -S` muestra una `L`, hay un error: mirá `chage -l` y si tiene una clave. `sudo bash check.sh` compara tu tabla con el estado real de las cuentas."
+  },
+  "objetivos": [
+    "Comparar una lista de personas y servicios con las cuentas de un equipo, y decir cuáles sobran, cuáles faltan y cuáles no tienen responsable.",
+    "Distinguir una contraseña bloqueada de una cuenta vencida con `passwd -S` y `chage -l`.",
+    "Predecir y comprobar por qué caminos se puede entrar a una cuenta en cada estado.",
+    "Encontrar los archivos que quedarían sin dueño antes de borrar una cuenta, y explicar quién podría heredarlos.",
+    "Ordenar los pasos de una baja: cerrar, cortar lo abierto, revisar los archivos y borrar."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "intro-seguridad/14",
+    "arquitectura-so/09"
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    { "ref": "debian-cuentas-es", "grupo": "base", "para_que": "En español. El §8.4.4 es la primera lectura de la práctica: cómo se cierra una cuenta y por qué bloquear la contraseña no alcanza." },
+    { "ref": "debian-cuentas-en", "grupo": "base", "para_que": "La misma sección, en inglés." },
+    { "ref": "anssi-linux", "grupo": "base", "para_que": "En inglés. El §6.2 es la segunda lectura: qué cuentas sacar y por qué cada servicio lleva la suya." },
+    { "ref": "passwd-man", "grupo": "base", "para_que": "En inglés. Qué bloquea `passwd -l`, qué no, y qué quiere decir cada letra de `passwd -S`." },
+    { "ref": "shadow-man", "grupo": "base", "para_que": "En inglés. Qué guarda cada campo de `/etc/shadow`, donde están los dos estados." },
+    { "ref": "usermod-man", "grupo": "base", "para_que": "En inglés. Las opciones `-L` y `-e`, que se usan juntas para cerrar una cuenta." },
+    { "ref": "chage-man", "grupo": "base", "para_que": "En inglés. Qué significa la fecha de vencimiento: el primer día en que la cuenta ya no se usa." },
+    { "ref": "pam-unix-man", "grupo": "base", "para_que": "En inglés. El módulo que mira si la cuenta venció, entre la persona por donde entre." },
+    { "ref": "sshd-config-man", "grupo": "base", "para_que": "En inglés. `UsePAM`: por qué el servidor de SSH mira el vencimiento también cuando se entra con una clave." },
+    { "ref": "userdel-man", "grupo": "base", "para_que": "En inglés. Qué borra `userdel` y qué deja para buscar a mano." },
+    { "ref": "find-man", "grupo": "base", "para_que": "En inglés. `-user` y `-nouser`, para encontrar los archivos de una cuenta antes y después de borrarla." },
+    { "ref": "debian-politica-uid", "grupo": "base", "para_que": "En inglés. Qué números de cuenta usa Debian para el sistema, los servicios y las personas." }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-2" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La cuenta de Nahuel (8 min)",
+      "texto": "Caso ficticio. Nahuel trabajó dos años en Vivero Quintral. Se conectaba al equipo del vivero desde su notebook, sin escribir una contraseña, porque la notebook tenía una clave guardada. Se fue en octubre. Ese día Irupé, la encargada, corrió un comando que bloquea la contraseña de una cuenta y anotó: «Nahuel: cerrado». ¿Puede entrar Nahuel hoy? ¿Qué probarías para saberlo? Y otra cosa: en el equipo hay una cuenta, `etiquetas`, que nadie recuerda para qué está. Alguien propone borrarla ya. ¿Qué mirarías antes? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    { "id": "repaso", "tipo": "autoevaluacion", "archivo": "repaso.json", "sin_ia": true, "titulo": "Lo que ya traés (5 min)" },
+    { "id": "lectura", "tipo": "lectura", "archivo": "lectura-1.md", "titulo": "Una cuenta es un renglón (9 min)" },
+    { "id": "chequeo-1", "tipo": "autoevaluacion", "archivo": "chequeo-1.json", "sin_ia": true, "titulo": "¿Sobra, falta o no se ve? (5 min)" },
+    { "id": "lectura-2", "tipo": "lectura", "archivo": "lectura-2.md", "titulo": "Dos estados, dos comandos (9 min)" },
+    { "id": "chequeo-2", "tipo": "autoevaluacion", "archivo": "chequeo-2.json", "sin_ia": true, "titulo": "¿Puede entrar? (5 min)" },
+    { "id": "lectura-3", "tipo": "lectura", "archivo": "lectura-3.md", "titulo": "Cerrar, cortar y después borrar (7 min)" },
+    { "id": "chequeo-3", "tipo": "autoevaluacion", "archivo": "chequeo-3.json", "sin_ia": true, "titulo": "Lo que queda (5 min)" },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/01-cada-cuenta",
+      "verifica": "labs/01-cada-cuenta/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El vivero, cuenta por cuenta (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de qué habla: de la contraseña, de la cuenta, de lo que ya está abierto o del número que guarda un archivo. Y cuándo se mira cada cosa.",
+      "titulo": "El instructivo de bajas (17 min)"
+    },
+    { "id": "final", "tipo": "autoevaluacion", "archivo": "autoevaluacion.json", "sin_ia": true, "titulo": "Casos nuevos (25 min)" },
+    { "id": "entrega", "tipo": "entrega", "plantilla": "entrega.md", "va_a": "progreso", "titulo": "Tu decisión revisada (20 min)" }
+  ]
+}

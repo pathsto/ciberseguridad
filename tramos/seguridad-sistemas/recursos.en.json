@@ -1,5 +1,5 @@
 {
-  "original": "1edb375fe58d",
+  "original": "157abf4f55fc",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -20,6 +20,30 @@
     "shadow-man": {
       "titulo": "shadow(5)",
       "por_que": "Classes 1 and 2. Read: the password and expiry fields. Explains what an exclamation mark at the start of the password means and which date closes the account. Link only."
+    },
+    "passwd-man": {
+      "titulo": "passwd(1)",
+      "por_que": "Class 1. Read: the -l, -u, -S and -e options. Makes clear that locking the password does not disable the account. Link only."
+    },
+    "chage-man": {
+      "titulo": "chage(1)",
+      "por_que": "Class 1. Read: the -E and -l options. Defines the expiry date as the day the account can no longer be used. Link only."
+    },
+    "pam-unix-man": {
+      "titulo": "pam_unix(8)",
+      "por_que": "Class 1. Read: what it checks about the account. It is the module that looks at the expiry. Link only."
+    },
+    "userdel-man": {
+      "titulo": "userdel(8)",
+      "por_que": "Class 1. Read: the description and the -r option. Says which files have to be searched for by hand. Link only."
+    },
+    "find-man": {
+      "titulo": "find(1)",
+      "por_que": "Class 1. Read: -user, -nouser, -prune and -printf. Useful for finding an account’s files and the ones left without an owner. Link only."
+    },
+    "debian-politica-uid": {
+      "titulo": "Debian Policy Manual, §9.2.2, UID and GID classes",
+      "por_que": "Class 1. Read: §9.2.2. Says which range of numbers each kind of account uses. Link only."
     },
     "pam-man": {
       "titulo": "pam.d(5)",

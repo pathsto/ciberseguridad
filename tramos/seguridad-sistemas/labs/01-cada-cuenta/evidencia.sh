@@ -24,7 +24,6 @@ chmod 644 /evidencia/shadow.txt
     for c in irupe bruno nahuel turnos etiquetas; do mostrar getent passwd "$c"; mostrar passwd -S "$c"; mostrar chage -l "$c"; done
     mostrar getent passwd teo
     mostrar find /home -name authorized_keys -printf '%u %p\n'
-    mostrar grep -l _apt /var/lib/dpkg/info/apt.postinst
 } > /evidencia/estado.txt
 echo '== passwd.txt'; cat /evidencia/passwd.txt
 echo '== shadow.txt'; cat /evidencia/shadow.txt
