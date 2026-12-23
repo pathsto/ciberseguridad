@@ -1,5 +1,5 @@
 ---
-original: 8bb28d4adc83
+original: d28ba295b52f
 ---
 # One possible solution
 
@@ -50,7 +50,7 @@ Compare the reasons, not the words. In parts 2, 4 and 6 there is a single answer
 > - `tienda.example`: it is in use and has orders and data from real people. When an order comes in, the warehouse cuts the fabric. Everything a customer can try from their account may be tested, buying included. People from the team only.
 > - `copia.example`: made-up orders and customers; nothing reaches the store or the warehouse. The same is allowed. People and the agent.
 > - The payment service’s test mode, with made-up cards and Irene’s account: the service allows it in writing, without asking permission.
-> - The store and the copy are on the hosting company’s server, which lets each customer test the programs they installed “without interrupting the service”.
+> - The store and the copy are on the hosting company’s server, which lets each customer test the programs they installed, “without interrupting the service”. Irene installed them.
 >
 > **4. What waits for another permission.** Looking for flaws in the panel, which belongs to the hosting company, and in the payment page, which belongs to the payment service. They are not touched until each company allows it in writing and what it allowed, and when, is added here.
 >

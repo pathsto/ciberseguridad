@@ -16,7 +16,7 @@ Caso ficticio. Un museo quiere probar su audioguía, un programa que cuenta cada
 |---|---|---|---|
 | El programa, hecho por el museo | El museo | Sí: la firma de la directora | A quienes lo están usando |
 | La red wifi del edificio | La fundación dueña del edificio, que la presta | No | A las oficinas del mismo edificio |
-| El mapa que muestra el programa | La empresa de mapas | Sí, publicado: «Podés probar tu cuenta en nuestro entorno de ensayo. Nuestros servidores, no» | A todos los que usan esos mapas |
+| El mapa que muestra el programa | La empresa de mapas | Sí, publicado: «Podés probar tu cuenta en nuestro entorno de ensayo. Nuestro sistema real, no» | A todos los que usan esos mapas |
 
 Con esa firma se puede probar el programa. Para la red falta el permiso de la fundación. Del mapa se puede usar el entorno de ensayo, porque su dueño ya lo permitió, y nada más.
 
@@ -24,7 +24,7 @@ La directora no quiso engañar a nadie. Escribió «todo lo que la hace funciona
 
 ## Cuatro cosas que se confunden con ser dueño
 
-- **Pagar.** Alquilar un servidor da derecho a usarlo como dice el contrato. Sobre pruebas, manda lo que el dueño haya escrito.
+- **Pagar.** Alquilar un servidor, una computadora que atiende pedidos por la red, da derecho a usarlo como dice el contrato. Sobre pruebas, manda lo que el dueño haya escrito.
 - **Tener la clave.** Quien administra un sistema puede entrar a trabajar. Eso no quiere decir que pueda permitirle a otra persona que lo ponga a prueba.
 - **Ser jefe.** Una dueña decide sobre su negocio, no sobre el teléfono personal de quien trabaja ahí.
 - **Que esté a la vista.** Una página que cualquiera puede abrir no invita a buscarle fallas. El código de ética de ACM, una asociación profesional de computación, lo dice en su principio 2.8: que un sistema sea público no alcanza por sí solo.

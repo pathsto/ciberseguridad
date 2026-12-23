@@ -47,7 +47,7 @@ Quedan **dos** en «permitida»: la 1 y la 4.
 > - `tienda.example`: está en uso y tiene pedidos y datos de personas reales. Cuando entra un pedido, el depósito corta la tela. Se puede probar todo lo que puede intentar una clienta desde su cuenta, comprar incluido. Solo personas del equipo.
 > - `copia.example`: pedidos y clientas inventados; nada llega a la tienda ni al depósito. Se puede lo mismo. Personas y agente.
 > - Modo de prueba del servicio de pagos, con tarjetas inventadas y la cuenta de Irene: el servicio lo permite por escrito, sin pedir permiso.
-> - La tienda y la copia están en el servidor del alojamiento, que deja probar los programas instalados por cada cliente «sin cortar el servicio».
+> - La tienda y la copia están en el servidor del alojamiento, que deja a cada cliente probar los programas que instaló, «sin cortar el servicio». Los instaló Irene.
 >
 > **4. Qué espera otro permiso.** Buscar fallas en el panel, que es de la empresa de alojamiento, y en la página de pago, que es del servicio de pagos. No se tocan hasta que cada empresa lo permita por escrito y se agregue acá qué permitió y cuándo.
 >

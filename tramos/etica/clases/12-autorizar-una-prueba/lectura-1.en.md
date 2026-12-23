@@ -1,5 +1,5 @@
 ---
-original: b0c55146381e
+original: b5b1d6aa4661
 ---
 # Who each part belongs to
 
@@ -19,7 +19,7 @@ Fictional case. A museum wants to test its audio guide, a program that describes
 |---|---|---|---|
 | The program, made by the museum | The museum | Yes: the director’s signature | Those who are using it |
 | The building’s wifi network | The foundation that owns the building and lends it the network | No | The offices in the same building |
-| The map the program shows | The map company | Yes, published: “You may test your account in our trial environment. Not our servers” | Everyone who uses those maps |
+| The map the program shows | The map company | Yes, published: “You may test your account in our trial environment. Not our real system” | Everyone who uses those maps |
 
 With that signature you can test the program. For the network, the foundation’s permission is missing. For the map you can use the trial environment, because its owner already allowed it, and nothing else.
 
@@ -27,7 +27,7 @@ The director did not mean to deceive anyone. They wrote “everything that makes
 
 ## Four things that get mistaken for being the owner
 
-- **Paying.** Renting a server gives you the right to use it as the contract says. On testing, what the owner has written is what counts.
+- **Paying.** Renting a server, a computer that answers requests over the network, gives you the right to use it as the contract says. On testing, what the owner has written is what counts.
 - **Having the password.** Someone who manages a system can go in to work. That does not mean they can allow another person to put it to the test.
 - **Being the boss.** A business owner decides about their business, not about the personal phone of someone who works there.
 - **Being in plain sight.** A page anyone can open is not an invitation to look for flaws in it. The code of ethics of ACM, a professional computing association, says so in principle 2.8: a system being public is not enough on its own.

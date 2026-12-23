@@ -41,7 +41,7 @@ Irene vende telas por internet. Le encarga la prueba a tu equipo, que trabaja co
 
 | Parte | Qué hay | De quién es | Qué dejó escrito su dueño sobre pruebas |
 |---|---|---|---|
-| **La tienda**, `tienda.example` | Un programa en uso, con pedidos y datos de personas reales. Apenas entra un pedido, en el depósito cortan la tela | Irene | Sus respuestas, más abajo |
+| **La tienda**, `tienda.example` | Un programa que instaló Irene, en uso, con pedidos y datos de personas reales. Apenas entra un pedido, en el depósito cortan la tela | Irene | Sus respuestas, más abajo |
 | **La copia**, `copia.example` | El mismo programa con clientas y pedidos inventados. Nada de lo que pasa ahí llega a la tienda ni al depósito | Irene | Sus respuestas, más abajo |
 | **El servidor y su panel** | Las computadoras donde están la tienda, la copia y negocios de otra gente. El panel es la página donde cada cliente del alojamiento maneja lo suyo | La empresa de alojamiento (*hosting*) | «Podés probar los programas que instalaste, sin cortar el servicio. Para probar el servidor o el panel, pedinos permiso por escrito» |
 | **La página de pago** | Donde se escribe la tarjeta | El servicio de pagos | «Con tu cuenta de comercio podés usar el modo de prueba, que trabaja con tarjetas inventadas, sin pedir permiso. Para buscar fallas en nuestra página, sí hace falta» |

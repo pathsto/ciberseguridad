@@ -1,5 +1,5 @@
 ---
-original: cdb8cdf3c260
+original: 02a9369a445f
 ---
 # The fabric store’s permission
 
@@ -44,7 +44,7 @@ Irene sells fabric online. She gives the test to your team, which works with an 
 
 | Part | What is there | Whose it is | What its owner wrote about tests |
 |---|---|---|---|
-| **The store**, `tienda.example` | A program in use, with orders and data from real people. As soon as an order comes in, the warehouse cuts the fabric | Irene’s | Her answers, further down |
+| **The store**, `tienda.example` | A program Irene installed, in use, with orders and data from real people. As soon as an order comes in, the warehouse cuts the fabric | Irene’s | Her answers, further down |
 | **The copy**, `copia.example` | The same program with made-up customers and orders. Nothing that happens there reaches the store or the warehouse | Irene’s | Her answers, further down |
 | **The server and its panel** | The computers that hold the store, the copy and other people’s businesses. The panel is the page where each hosting customer manages what is theirs | The hosting company’s | “You may test the programs you installed, without interrupting the service. To test the server or the panel, ask us for written permission” |
 | **The payment page** | Where the card is entered | The payment service’s | “With your merchant account you may use test mode, which works with made-up cards, without asking permission. To look for flaws in our page, you do need it” |

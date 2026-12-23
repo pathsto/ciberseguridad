@@ -1,5 +1,5 @@
 ---
-original: b0d0f60802b8
+original: d8e809a8ba8f
 ---
 # The first answer that applies
 
@@ -24,15 +24,13 @@ Fictional case. A skating club signs this permission:
 
 - **Look for flaws in the turnstile, on the 4th at 10.** The text includes it, so the first question comes out as no. But the company that rents it out decides, and it has not answered. **Someone else’s permission is missing.**
 - **Read the messages in the families’ group.** The text leaves it out. **Forbidden.** The questions end there: it does not matter whose group it is.
-- **Cancel a booking in the program, on the 4th at 10, to see whether it deletes it properly.** You complete this one: at which question do you stop? Why? How would you do it?
-
-To compare the third one: the text includes it and the program belongs to the club, so it gets past the first two. It stops at the third: if the booking is someone’s, it leaves them without a class. It is **allowed with a harm to avoid**: you create a test booking and cancel that one.
+- **Cancel a booking in the program, on the 4th at 10, to see whether it deletes it properly.** Think about which question you stop at and why: you will answer it in the check.
 
 ## What the permission does not solve
 
 Even when properly given, a permission answers only one thing: whether the person who decides about the system accepted the test. Other things are left out:
 
-- **Harm.** The family that loses its booking did not sign anything. The code of FIRST, an association of incident response teams, puts both things in the same duty: act only on authorized systems **and** do not cause additional harm while doing so.
+- **Harm.** Those who get hurt often did not sign anything. The code of FIRST, an association of incident response teams, puts both things in the same duty: act only on authorized systems **and** do not cause additional harm while doing so.
 - **Other people’s data.** The club letting you look at its program does not mean that each family agreed to someone reading their record. You look at the minimum and do not copy it.
 - **The law.** A signed paper does not make just anything legal, and the rules that apply change from place to place. In a real assignment you ask someone who knows the law. This class is not legal advice.
 - **What happens afterwards.** If something breaks, the signature does not fix it. That is why you agree beforehand who to call.

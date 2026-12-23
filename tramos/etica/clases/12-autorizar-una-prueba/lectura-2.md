@@ -21,15 +21,13 @@ Caso ficticio. Un club de patín firma este permiso:
 
 - **Buscar fallas en el molinete, el 4 a las 10.** El texto lo incluye, así que la primera pregunta da que no. Pero decide la empresa que lo alquila, y no contestó. **Falta el permiso de otra parte.**
 - **Leer los mensajes del grupo de familias.** El texto lo deja afuera. **Prohibida.** Ahí se termina la pregunta: no importa de quién es el grupo.
-- **Anular un turno en el programa, el 4 a las 10, para ver si lo borra bien.** Completala vos: ¿en qué pregunta te detenés?, ¿por qué?, ¿cómo lo harías?
-
-Para cotejar la tercera: el texto la incluye y el programa es del club, así que pasa las dos primeras. En la tercera se frena: si el turno es de alguien, lo deja sin clase. Es **permitida con un daño que hay que evitar**: se crea un turno de prueba y se anula ese.
+- **Anular un turno en el programa, el 4 a las 10, para ver si lo borra bien.** Pensá en qué pregunta te detenés y por qué: la vas a contestar en el chequeo.
 
 ## Lo que el permiso no resuelve
 
 Aun bien dado, un permiso contesta una sola cosa: si quien decide sobre el sistema aceptó la prueba. Quedan afuera otras:
 
-- **El daño.** La familia que se queda sin turno no firmó nada. El código de FIRST, una asociación de equipos de respuesta a incidentes, junta las dos cosas en un mismo deber: actuar solo en los sistemas autorizados **y** no causar más daño al hacerlo.
+- **El daño.** Quien sale perjudicado muchas veces no firmó nada. El código de FIRST, una asociación de equipos de respuesta a incidentes, junta las dos cosas en un mismo deber: actuar solo en los sistemas autorizados **y** no causar más daño al hacerlo.
 - **Los datos de otras personas.** Que el club deje mirar su programa no quiere decir que cada familia haya aceptado que alguien lea su ficha. Se mira lo justo y no se copia.
 - **La ley.** Un papel firmado no vuelve legal cualquier cosa, y lo que rige cambia de un lugar a otro. En un encargo real se le pregunta a quien sabe de derecho. Esta clase no es asesoramiento legal.
 - **Lo que pasa después.** Si algo se rompe, la firma no lo arregla. Por eso se acuerda antes a quién llamar.
