@@ -10,7 +10,7 @@
         "«Se puede leer», y demuestra que vos, la persona que escribió `sudo`, podés leer ese archivo"
       ],
       "correcta": 0,
-      "explicacion": "Informa «se puede leer», y eso solo dice algo de root. La prueba la contesta el kernel para el proceso que pregunta, y con `sudo` ese proceso es de root, al que el kernel le saltea los controles de lectura y escritura. Por eso un informe corrido con `sudo` dice «se puede leer» en todo, también en lo que nadie más puede leer. La segunda opción tiene bien que `sudo` no cambia los permisos, pero no que root no los necesita. La tercera es el error más probable: `sudo` lanza el script como root, no como vos; si querés saber qué podés leer vos, corrélo sin `sudo`, y si querés saber qué puede leer Ana, corrélo con `sudo -u ana`."
+      "explicacion": "Informa «se puede leer», y eso solo dice algo de root. La prueba la contesta el kernel para el proceso que pregunta, y con `sudo` ese proceso es de root, al que el kernel le saltea los controles de lectura y escritura. Por eso un informe corrido con `sudo` dice «se puede leer» en todo, también en lo que nadie más puede leer. La segunda opción tiene bien que `sudo` no cambia los permisos, pero no que root no los necesita. La tercera es el error más probable: `sudo` lanza el script como root, no como vos; si querés saber qué podés leer vos, correlo sin `sudo`, y si querés saber qué puede leer Ana, correlo con `sudo -u ana`."
     },
     {
       "id": "c3-2",

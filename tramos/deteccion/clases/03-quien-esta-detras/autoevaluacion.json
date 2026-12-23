@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En la tabla de un vivero, `riego` en la fuente `ingresos` es de Teo, vigente desde enero. `riego` en la fuente `sensores` es de un servicio, vigente desde marzo. En abril, la fuente `sensores` anota que `riego` abrió una válvula a las 3:00. ¿Quién la abrió, según la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Teo",
+        "El servicio",
+        "No se puede separar: es dudoso"
+      ],
+      "correcta": 1,
+      "explicacion": "El servicio. El evento es de `sensores`, y en esa fuente `riego` tiene una sola fila que vale. No es dudoso, aunque el nombre esté dos veces en la tabla: dudoso es cuando la fuente, el nombre y la hora no alcanzan para separar, y acá alcanzan. Una unión que olvide comparar la fuente daría dos filas, una con cada uno."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un club náutico, un evento es del 9 de octubre a las 13:30 UTC, con la tarjeta 8. El cuaderno está en hora local, `-03:00`, y dice que ese día la tarjeta 8 la tuvo Iván de 8:00 a 11:00, y Sol de 11:00 a 15:00. ¿Con quién se une?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con Iván",
+        "Con Sol",
+        "Con nadie"
+      ],
+      "correcta": 0,
+      "explicacion": "Con Iván. Las 13:30 UTC son las 10:30 en hora local, adentro de su período. También se puede pasar el cuaderno a UTC: Iván de 11:00 a 14:00 y Sol de 14:00 a 18:00. Comparar 13:30 con las horas del cuaderno sin convertir da Sol, y nada avisa del error: la hora cae justo adentro de un período y la cuenta de control cierra."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una editorial, la cuenta `ines` es de Inés Bravo. Para adelantar trabajo, ella le dio su contraseña a un agente de IA el 2 de mayo, y sigue usando la cuenta. El 6 de mayo, a las 3:10, `ines` borró un capítulo. ¿Cómo queda ese evento?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es de Inés Bravo, porque la cuenta es suya",
+        "Es del agente, porque a esa hora ella no trabaja",
+        "Es dudoso, porque desde el 2 de mayo la usan dos"
+      ],
+      "correcta": 2,
+      "explicacion": "Dudoso. Desde el 2 de mayo la cuenta es compartida, aunque lleve el nombre de una persona, y el registro es igual si actuó ella o el agente. La hora es una pista para investigar, no una prueba. En la tabla, el período de Inés termina ese día y empieza otro, marcado como compartido. Hacia adelante, el arreglo es que el agente tenga su propia cuenta y que se anote a pedido de quién actúa."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una orquesta tiene 200 eventos. La unión da 200 filas, con 200 id distintos. Después, `SELECT COUNT(*), COUNT(quien)` sobre ese resultado da 200 y 188. ¿Qué son los 12 de diferencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Eventos que se perdieron en la unión",
+        "Eventos que no encontraron identidad",
+        "Eventos dudosos, de una cuenta compartida"
+      ],
+      "correcta": 1,
+      "explicacion": "Los que no encontraron identidad. `COUNT(*)` cuenta filas y `COUNT(quien)`, las que tienen algo en esa columna, como en la clase 5 de Datos y bases de datos. No se perdieron: siguen en las 200 filas, con `NULL`. Los dudosos sí tienen algo escrito, el nombre de la cuenta compartida, así que están entre los 188. Por eso 188 no es la cantidad de eventos atribuidos a alguien."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una ludoteca, la unión da 806 filas para 800 eventos. Alguien propone agregar `GROUP BY e.id`, que deja una fila por evento, y ahora da 800. ¿Qué decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sirve: ahora hay tantas filas como eventos",
+        "Sirve si las filas que se quitan son de cuentas compartidas",
+        "No sirve: elige una identidad sin decir por qué"
+      ],
+      "correcta": 2,
+      "explicacion": "No sirve. Había eventos con más de una identidad posible, y así queda una sola sin ningún motivo para preferirla: la cuenta cierra y el problema desaparece de la vista. Una cuenta compartida bien anotada va en una sola fila, así que no repite eventos. Lo que corresponde es buscar qué períodos se pisan, volver a los papeles y corregir la tabla. Lo que no se pueda resolver va a los dudosos, con los candidatos anotados."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un taller de cerámica, un asistente de IA leyó los registros y escribió: «Vera borró el inventario el 14 de julio a las 16:40 UTC. Lo prueba la cuenta `deposito`, que es de ella, y la conexión desde `10.3.0.12`, que es su notebook. El agente `inventarista` también tocó el inventario, pero lo hizo a pedido de Vera, así que es lo mismo». Los papeles dicen: `deposito` fue de Hugo hasta el 14 de julio a las 14:00, hora local (`-03:00`), y de Vera desde esa hora. `10.3.0.12` fue de `notebook-vera` hasta las 15:00 UTC de ese día, y después de nadie. El permiso que usó el agente lo pidió Vera y estaba vigente. Corregí el texto: qué se sostiene, qué está equivocado, qué falta y cómo lo escribirías.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Se sostiene que a las 16:40 UTC se borró el inventario con la cuenta `deposito`, y que el agente actuó con un permiso que pidió Vera. Está equivocado de quién era la cuenta: el cambio fue a las 14:00 locales, que son las 17:00 UTC, así que a las 16:40 UTC todavía era de Hugo. Está equivocada también la dirección: a esa hora, según los préstamos, `10.3.0.12` no era de ningún equipo. Y no es lo mismo que actúe el agente o que actúe Vera. Falta saber quién usó la cuenta, qué equipo tenía esa dirección y qué tarea le dieron al agente. Texto: «El 14 de julio a las 16:40 UTC, la cuenta `deposito`, que en ese momento era de Hugo, borró el inventario. La conexión salió de `10.3.0.12`, una dirección que en ese momento no figura prestada. Aparte, el agente `inventarista` lo modificó con un permiso pedido por Vera; no sabemos si ella pidió ese cambio».",
+      "explicacion": "Hay tres errores encadenados y los tres apuntan a la misma persona, por eso el texto convence. El primero compara una hora UTC con una local. El segundo mira de quién fue una dirección y no hasta cuándo. El tercero junta las dos columnas de un agente en una. Tu versión puede ser otra: fijate que no pase la culpa a Hugo, porque la tabla dice de quién era la cuenta y no quién la usó, y que diga qué falta averiguar."
+    }
+  ]
+}

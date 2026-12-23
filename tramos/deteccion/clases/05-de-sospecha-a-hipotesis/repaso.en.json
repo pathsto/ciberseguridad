@@ -1,0 +1,32 @@
+{
+  "original": "57080309552b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A bicycle workshop has the table `arreglos` (repairs) and the table `presupuestos` (quotes). You want the repairs that were done **without** a quote. You joined `arreglos` with `presupuestos` by repair number, with a `LEFT JOIN` that starts from `arreglos`. Which rows do you pick?",
+      "opciones": [
+        "The ones with `NULL` in the number that comes from `presupuestos`",
+        "The ones with `NULL` in the number that comes from `arreglos`",
+        "The ones that come out repeated when joining the two tables"
+      ],
+      "explicacion": "The ones left with `NULL` on the `presupuestos` side. As in class 4 of Data and databases, the `LEFT JOIN` keeps all the repairs, and the one that found no match has `NULL` in the other table’s columns. On the `arreglos` side nothing is missing, because all the rows come from there. The repeated ones are repairs with more than one quote. Today you’ll use this to look for what doesn’t fit a list of permitted things."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a vet’s, three people use the account `recepcion`. The log says that `recepcion` deleted an appointment on Friday at 17:12. What can be claimed with that line?",
+      "opciones": [
+        "That one of those three people deleted it",
+        "That it was deleted with the account `recepcion`",
+        "That whoever was at the desk at 17:12 deleted it"
+      ],
+      "explicacion": "That it was deleted with that account, and nothing else. As in class 1 of System security and identity, a shared account cuts off the way to a person. The first option seems careful and already assumes something: that nobody else knows the password and that no program uses it. The third uses the schedule to fill in what the log doesn’t say. Today you’ll write hypotheses about accounts, not about people."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The name server’s (DNS) log shows that the computer `taller` asked for `remates.example` at 11:04. Someone writes: “taller visited the auctions site”. What would you need to see to be able to write that?",
+      "opciones": [
+        "A second query from `taller` for the same name",
+        "The answer the server gave to that query",
+        "A record of the connection `taller` made afterwards"
+      ],
+      "explicacion": "The connection. Asking for a name and connecting are two events, and each leaves its trace in a different log, as in class 9 of Network security and monitoring. Another query proves that it asked twice. The answer proves that it received an address. Today the same question matters: which log keeps the action I’m looking for?"
+    }
+  }
+}

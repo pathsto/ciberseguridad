@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente de IA tiene la cuenta `agente-riego` y la tarea «ajustar el riego del vivero 2, de 6:00 a 7:00». El registro muestra un ajuste hecho con `agente-riego` en el vivero 5, a las 6:20. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con esa cuenta se tocó algo que la tarea no nombraba",
+        "Que el agente entendió mal el pedido y cambió de vivero",
+        "Que otra persona consiguió la clave de `agente-riego`"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo primero: la cuenta, el lugar y la hora. Las otras dos son causas posibles, y también lo es que el agente haya leído un texto con una orden ajena. La fila es la misma en los tres casos. Para separarlas hace falta otra cosa, como el registro de lo que hizo el programa del agente. El error más común es elegir la causa que mejor cierra la historia."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Buscabas ingresos de noche con la cuenta `prensa`. No hay ninguno, y el registro está completo. Mirando las filas ves que `prensa` entró tres mediodías desde un equipo que nunca había usado. ¿Cómo lo dejás escrito?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reescribo la hipótesis: «entró desde un equipo nuevo», y pongo «aparece»",
+        "Escribo «no aparece» y no nombro lo del equipo, que no era lo que buscaba",
+        "Escribo «no aparece» para la primera y abro otra hipótesis con lo que vi"
+      ],
+      "correcta": 2,
+      "explicacion": "Las dos cosas, cada una con su nombre. La primera búsqueda contestó: de noche no aparece. Lo del equipo es una idea nueva que salió de mirar, y para ponerla a prueba hay que decir qué se vería si no fuera nada: por ejemplo, que a `prensa` le cambiaron la computadora. La primera opción borra la pregunta original y hace pasar la segunda por un acierto. La segunda esconde un dato que sirve."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la escuela de música: se sospecha que descargan partituras con la cuenta de Quiroga, que viaja del 5 al 15 de junio. El servidor anota las descargas y no las aperturas en pantalla, y hay registro, sin huecos, del 1 al 10. Escribí la hipótesis, qué se vería si no fuera cierta y qué no se va a poder contestar.",
+      "respuesta_modelo": "Hipótesis: «la cuenta de Quiroga descargó partituras del servidor entre el 5 y el 10 de junio». Si no fuera cierta: ninguna descarga de esa cuenta en esos días. No se va a poder contestar si alguien miró partituras en pantalla, porque no se anota, ni qué pasó del 11 al 15, porque no hay registro. Explicación habitual para descartar: que Quiroga las haya descargado desde el viaje. Se le pregunta.",
+      "explicacion": "El plazo útil es donde se cruzan el viaje y el registro: del 5 al 10. Del 1 al 4 Quiroga estaba, así que una descarga ahí no dice nada. Los dos límites son distintos: uno es una acción que la fuente no guarda, y el otro, días que faltan. Si tu respuesta los separa y no nombra a ningún culpable, está bien aunque use otras palabras."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "acc4fe7123fd",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a print shop’s sign-ins, the account `taller` was Nora’s until `2026-08-10T15:00:00Z` and is Pablo’s from `2026-08-10T15:00:00Z`. There is a sign-in with `taller` at `2026-08-10T15:00:00Z`. In this table, whom is it joined with?",
+      "opciones": [
+        "With Nora",
+        "With Pablo",
+        "With both"
+      ],
+      "explicacion": "With Pablo: the start (`desde`) is included and the end (`hasta`) isn’t. The opposite rule could have been chosen; what matters is that there is only one, for the whole table. If both ends were included, the sign-in would come out twice and it would look as if there had been two. Notice that this says whose the account was in that second, not who typed the password."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a cooperative, the account `lucia` in the sign-ins is Lucía Ramos’s. In the database there is a change made by `lucia`, and the identity table has no row for that name in the database. Whom do you join the change with?",
+      "opciones": [
+        "With Lucía Ramos, because the name is the same",
+        "With Lucía Ramos, if she had signed in to a machine that day",
+        "With nobody, until you know who was given that account"
+      ],
+      "explicacion": "With nobody, for now. A name holds within its source, and whoever created the database account may have had another Lucía in mind, or a program. That she signed in that day makes her more likely, and it still isn’t a fact about the account. What’s missing is a paper: the opening of `lucia` in the database. When it turns up, you add a row to the table and the event joins by itself."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At 11:05, `10.2.0.9` connected to a server. According to the leases, that address belonged to `pc-caja` from 9:00 to 18:00. Which sentence do those facts support?",
+      "opciones": [
+        "“The address `pc-caja` had connected to the server”",
+        "“Whoever was at the till at 11:05 connected to the server”",
+        "“Nothing is known: an address can be falsified”"
+      ],
+      "explicacion": "The first, which goes as far as the facts go. The second jumps from a machine to a person, and no log names one; the connection may have been made by a program. The third takes a real limit seriously, the one NIST’s guide points out, and stretches it too far: that it can be falsified calls for care, not for throwing the fact away. If there are reasons to doubt it, you look for another record from the same machine."
+    }
+  }
+}

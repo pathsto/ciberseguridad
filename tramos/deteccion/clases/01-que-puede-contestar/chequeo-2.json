@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. La cerradura de un depósito anota cada apertura en un registro. Revisás la noche: entre las 2 y las 5 no hay ninguna línea. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie abrió el depósito entre las 2 y las 5",
+        "Que el registro estuvo cortado entre las 2 y las 5",
+        "Que no hay líneas, y no se sabe todavía por qué"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que no hay líneas. Puede ser una noche tranquila o un registro que dejó de llegar, y las dos se ven igual. La primera opción es la más tentadora y elige una de las dos. La segunda elige la otra, también sin prueba. Lo que las separa es algo que llegue aunque no pase nada, como una señal por hora."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una consulta parte de las 24 horas del día y hace `LEFT JOIN` con el registro de un equipo. A las 04 no llegó nada: ni señal ni eventos. ¿Qué da `COUNT(*)` en esa hora?",
+      "tipo": "opcion",
+      "opciones": [
+        "1, por la fila que quedó completada con `NULL`",
+        "0, porque de esa hora no llegó ninguna línea",
+        "Nada: la hora 04 no sale en el resultado"
+      ],
+      "correcta": 0,
+      "explicacion": "Da 1. El `LEFT JOIN` conserva la hora 04 y completa el resto con `NULL`, y `COUNT(*)` cuenta filas. Con ese 1, el hueco parece una hora con actividad. Para contar lo que llegó hay que contar una columna o un `CASE` del registro, que da `NULL` y no suma. La tercera opción es lo que pasaría agrupando el registro solo."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En la última tabla de la lectura, la hora 01 tiene 1 señal y 0 eventos, y la 02 tiene 0 y 0. ¿Qué escribiste en cada una, y por qué son distintas?",
+      "respuesta_modelo": "En la 01, «no hubo eventos registrados»: la señal muestra que el equipo estaba mandando. En la 02, «no hay datos»: no llegó ni la señal, así que pudo haber eventos que no se guardaron.",
+      "explicacion": "La diferencia está en la columna de señales, no en la de eventos, que es igual en las dos. Fijate si en la 01 escribiste «registrados». Sin esa palabra, la frase promete que no pasó nada, y el registro solo sabe lo que anota."
+    }
+  ]
+}

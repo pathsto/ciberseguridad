@@ -1,0 +1,32 @@
+{
+  "original": "d5ff9f45977f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A coverage table is built with a `LEFT JOIN` between 12 pairs of hypothesis and machine and each hypothesis’s rules, without grouping. One hypothesis that applies on three machines has two rules. The others have one or none. How many rows come out?",
+      "opciones": [
+        "12",
+        "13",
+        "15"
+      ],
+      "explicacion": "15. Each of those three pairs comes out twice, once per rule: 12 + 3. The ones with no rule come out once, with NULL. 12 would be the result with `EXISTS`, or after grouping. 13 adds one row for the extra rule and forgets that the hypothesis is on three machines. It helps to compare the number of rows with those of the scope: they have to be the same."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A `CASE` asks first “is there a test with an alert?”, then “is the data missing?” and finally “is the rule missing?”. The machine `muelle` has a good test of the current version and stopped sending logs two days ago. What comes out?",
+      "opciones": [
+        "`no data`, because nothing arrives from `muelle` today",
+        "`tested`, because that question is asked first",
+        "Both rows, because two conditions hold"
+      ],
+      "explicacion": "`tested`. `CASE` keeps the first `WHEN` that holds and doesn’t look at the others. `no data` is what should come out, and for that the data has to be asked about first. Two values never come out: `CASE` gives one per row. This mistake doesn’t show while every machine sends its logs; it shows when you take one away."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a coverage table, `faro` has three `tested` rows. In a copy you delete all its logs, run the query again and the three stay the same. What did the test show?",
+      "opciones": [
+        "That the three rules can withstand the loss of a machine",
+        "That the logs from `faro` were arriving with gaps",
+        "That the table doesn’t look at whether data arrives"
+      ],
+      "explicacion": "That the table doesn’t look at the data. Without logs, no rule can raise an alert about what happens on `faro`, so `tested` is no longer true and the table didn’t notice. The first option reads as a strength something that only shows that the table stands still. The second doesn’t follow from this test: to know whether there were gaps you have to count the signals before deleting."
+    }
+  }
+}

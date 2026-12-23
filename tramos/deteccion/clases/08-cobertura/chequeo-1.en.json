@@ -1,0 +1,32 @@
+{
+  "original": "72e3a7645ac9",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A candle factory has a rule that raises an alert if someone deletes invoices, and five computers where that could happen. You want to know on which ones you’d find out. Which fact gets you closest?",
+      "opciones": [
+        "On which ones the rule has been active for months, with no errors",
+        "On which ones a test invoice was deleted this month and the alert arrived",
+        "On which ones the rule didn’t raise a single alert all year"
+      ],
+      "explicacion": "The test invoice. It’s the only one of the three that shows the complete path: the log arrived, the rule read it and raised an alert. An active rule may be reading an empty log and give no error at all. That it never raised an alert may mean that nobody deleted invoices or that it doesn’t see them: the two cases look the same. The most common mistake is trusting that something is installed. Ask what showed it working, and where."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Yesterday, 24 signal rows arrived from the `ingresos` (logins) source on `horno-2`: one per hour from 00 to 22, and two for 05. There is a rule for the hypothesis and its current version raised an alert on `horno-2` last week. Which state applies?",
+      "opciones": [
+        "`tested`",
+        "`untested rule`",
+        "`no data`"
+      ],
+      "explicacion": "`no data`. From 00 to 22 is 23 hours; row 24 is the repeated signal for 05. The one for 23 is missing, and with one lost hour the answer to “would I find out?” is “not always”. `tested` is what you get if you count rows instead of different hours, or if you look at the test first. The order of the questions starts with the data."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. On `horno-3` the log arrives complete. The rule has been on version 4 since Monday. There are only two tests on that machine: the Friday before, with version 3, it should have raised an alert and did; on Tuesday, with version 4, a permitted case was tested and it raised no alert. Which state applies?",
+      "opciones": [
+        "`untested rule`: version 4 was never seen raising an alert",
+        "`tested`: between the two tests it was seen raising an alert and also staying quiet",
+        "`data but no rule`: version 4 doesn’t count as a rule yet"
+      ],
+      "explicacion": "`untested rule`. The test with an alert is for a rule that no longer runs. Tuesday’s is useful for something else: it shows that that permitted case is no bother, and a broken rule would stay quiet too. The second option adds up two halves of different rules. The third forgets that the rule exists and is running: what’s missing is the test."
+    }
+  }
+}

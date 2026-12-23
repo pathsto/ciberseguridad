@@ -61,7 +61,7 @@ No abras las salidas guardadas antes de escribir tu predicción. El servidor de 
    ```
 
    `-F` usa la configuración de la práctica, donde `esclusa` es un nombre corto para `127.0.0.1` y su puerto. `-i` dice con qué clave. Cuando pregunte si querés seguir, **pegá la huella que anotaste** en vez de escribir `yes`.
-8. Estás en otra sesión, con tu misma cuenta y en tu carpeta personal: por eso se ve casi igual. Para notar la diferencia, corré `echo $SSH_CONNECTION`. Adentro de la sesión muestra las direcciones y los puertos de la conexión. Salí con `exit` y corrélo otra vez.
+8. Estás en otra sesión, con tu misma cuenta y en tu carpeta personal: por eso se ve casi igual. Para notar la diferencia, corré `echo $SSH_CONNECTION`. Adentro de la sesión muestra las direcciones y los puertos de la conexión. Salí con `exit` y correlo otra vez.
 9. Entrá de nuevo. ¿Qué preguntó esta vez? Buscá la razón en `trabajo/known_hosts`.
 10. **Qué métodos se usaron.** `-v` hace que `ssh` cuente cada paso. `true` es un comando que no hace nada, y `2>&1 |` le pasa todo a `grep`, que se queda con los renglones que buscamos:
 
@@ -229,7 +229,7 @@ Con salidas guardadas: **salidas C**. En el punto 5, los archivos están en las 
 
    ¿Qué podés decir de lo que hizo quien la tenía? ¿Qué no?
 7. **La tabla.** Escribí quién entra a la cabina, con qué y a hacer qué. Una fila por cada clave que quedó, otra para la que retiraste y otra para la contraseña, con la prueba que lo muestra en cada una.
-8. Predecí qué va a decir el verificador, que prueba ocho puntos, y corrélo. Si alguno dice `REVISAR`, buscá la causa antes de abrir la solución:
+8. Predecí qué va a decir el verificador, que prueba ocho puntos, y correlo. Si alguno dice `REVISAR`, buscá la causa antes de abrir la solución:
 
    ```sh
    bash check.sh

@@ -1,0 +1,32 @@
+{
+  "original": "4f75b6ae293b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A chess club has 12 room bookings. Two were written down with no member, and none has more than one. How many rows does a `LEFT JOIN` give if it starts from the bookings and looks for each one’s member?",
+      "opciones": [
+        "10",
+        "12",
+        "14"
+      ],
+      "explicacion": "There are 12: the ten that found a member and the two that didn’t, with `NULL` in the member’s columns. Ten is what an `INNER JOIN` would give, since it leaves out what has no match. To get to 14, two bookings would have to have found one member too many. It’s what class 4 of Data and databases is about: before joining, say how many rows you expect. Today you’ll use it so as not to lose the events that can’t be attributed to anyone."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a swimming pool’s list of cards, `vence` (expires) is `NULL` if the card has no expiry date. What happens to those cards in a query that ends in `WHERE vence > '2026-05-01'`?",
+      "opciones": [
+        "They don’t come out",
+        "They all come out",
+        "The query gives an error"
+      ],
+      "explicacion": "They don’t come out. Comparing `NULL` with a date gives neither true nor false, and `WHERE` keeps only what gives true, as you saw in class 3 of Data and databases. It’s easy to fall for, because in your head “doesn’t expire” is “expires much later”. To keep them you have to say so: `vence IS NULL OR vence > …`. Today, the same oversight would erase precisely the accounts in use."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At an ice cream shop, the log of name queries (DNS) says that `10.5.0.7` asked for `cucharas.example` on Tuesday at 9:00. Today is Thursday. Where do you look to see which machine it was?",
+      "opciones": [
+        "At the machine that has `10.5.0.7` today",
+        "At the answer the query received",
+        "At Tuesday’s address leases"
+      ],
+      "explicacion": "At the leases, at the time of the query. An address is lent for a while, and on Thursday another machine may have it: looking at who has it today is the shortest way to accuse the wrong one. The query’s answer says which address `cucharas.example` has, not who asked. You saw it in class 9 of Network security and monitoring. Today the same idea applies to accounts."
+    }
+  }
+}

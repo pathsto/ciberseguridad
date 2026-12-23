@@ -120,7 +120,7 @@ Las cinco fallas: el nonce es fijo, el error de verificación se ignora, el cód
 
 **No corrijas nada todavía.** Vas a escribir pruebas en `trabajo/pruebas.py`, debajo de «Escribí tus pruebas acá». Cada una es una función con un nombre que empieza con `prueba_`. Después de cada una, corré el archivo: tiene que decir `FALLA`. No cambies en `copias.py` los nombres de las funciones ni lo que reciben.
 
-1. **El nonce, resuelto.** Copiá `prueba_nonce_distinto` de la segunda lectura, corrélo y mirá que falle.
+1. **El nonce, resuelto.** Copiá `prueba_nonce_distinto` de la segunda lectura, correlo y mirá que falle.
 2. **El error ignorado, a medio hacer.** Completá los dos puntos suspensivos:
 
    ```python
@@ -184,7 +184,7 @@ Trabajá en `trabajo/copias.py`. Después de **cada** arreglo, predecí qué pru
        return bytes.fromhex(archivo.read())
    ```
 
-   Predecí qué pasa si restaurás la copia del 2026-11-02, que nadie tocó. Corrélo.
+   Predecí qué pasa si restaurás la copia del 2026-11-02, que nadie tocó. Correlo.
 7. ¿Por qué no alcanzaba con mudar la misma clave a `clave.txt`? La carpeta del programa la ven quienes colaboran con el taller. ¿Qué harías con las copias viejas?
 8. Corré todo junto y, antes, anotá qué esperás. El verificador revisa tus pruebas y tu programa:
 

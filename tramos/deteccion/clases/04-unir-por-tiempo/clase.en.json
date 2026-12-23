@@ -1,0 +1,60 @@
+{
+  "original": "c5480306bb29",
+  "titulo": "Joining by time: what happened close to what",
+  "objetivos": [
+    "Write a time rule with its limit, its edge and its order before looking at the data.",
+    "Count in SQL what happened in the ten minutes before each event, by identity.",
+    "Explain with a case what a grouping by clock hour loses and what it adds.",
+    "Separate certain cases from doubtful ones when there are repeated lines or ties, and say what was known at a given time.",
+    "Choose a time limit and write down what is left out."
+  ],
+  "saber_antes": [
+    "Group by account and by hour with `GROUP BY` and `HAVING`, as in class 5 of Data and databases.",
+    "Recognize a missing value and look for it with `IS NULL`, as in class 3 of Data and databases.",
+    "Run a short Python program from a terminal, as in class 4 of Computer architecture and operating systems.",
+    "You don’t need to have done another class in this stage. What you need about identities, repeated lines and signals is explained here."
+  ],
+  "entender": [
+    "Why grouping by clock hour loses real sequences and shows others that don’t meet the time limit.",
+    "Why a case can be left doubtful even if the query is right, and what you would have to find out.",
+    "Why the same rule can be silent at one time and raise an alert later, and why “close” doesn’t mean “because of”."
+  ],
+  "construir": {
+    "que": "A rule in SQL that looks for five failed sign-ins and then a successful one within ten minutes, with its alerts and its list of doubtful cases, and a version that shows what was known at each time.",
+    "comprobar": "First solve twenty events by hand and compare. `check.sh` repeats the count with other records, different each time. Then change `RANGE` to `ROWS`: a case that takes 601 seconds and doesn’t belong has to appear."
+  },
+  "bibliografia": {
+    "sqlite-ventanas": {
+      "para_que": "In English, public domain. §§2.2.1 and 2.2.2 are the reading for part 1 of the practice: how `ROWS` differs from `RANGE` and what is in at the edge."
+    },
+    "sqlite-fechas": {
+      "para_que": "In English, public domain. How to turn a time into seconds so that you can subtract and compare it."
+    },
+    "sigma-correlacion": {
+      "para_que": "In English, public domain. It warns about what is lost with fixed periods and shows how the same question from the class is written in a format many tools use."
+    },
+    "python-sqlite-es": {
+      "para_que": "In Spanish. How to pass a value to a query from Python without pasting it into the text, which is what the lab does with `:corte`."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Do they ask for the same thing? (8 min)",
+      "texto": "Fictional case. The Biblioteca Rodante Amancay, a travelling library, wants an alert when someone tries passwords until one works. Irene proposes: “Five failed sign-ins and a successful one on the same account, in the same hour: from 8 to 9, from 9 to 10”. Tomás proposes: “Five failed ones and then a successful one, within ten minutes”. Do they ask for the same thing? Make up a case, with its times, that one proposal sees and the other doesn’t, and another the other way round. What gets past each one? Answer without looking anything up and explain why. Also write down what piece of data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "Before you start (5 min)" },
+    "lectura": { "titulo": "“Close” needs a number" },
+    "chequeo-1": { "titulo": "The time limit, the edge and the order (5 min)" },
+    "lectura-2": { "titulo": "A window that moves with each event" },
+    "chequeo-2": { "titulo": "Which rows are in the window (5 min)" },
+    "lectura-3": { "titulo": "What’s certain, what’s possible and what hasn’t arrived" },
+    "chequeo-3": { "titulo": "What can be answered, and when (5 min)" },
+    "practica": { "titulo": "Five failures and a sign-in, in ten minutes" },
+    "error": {
+      "titulo": "The report for 18 November (20 min)",
+      "pista": "If a sentence says two things, check them separately. If it gives a reason, check the reason as well as the result."
+    },
+    "final": { "titulo": "New cases (22 min)" },
+    "entrega": { "titulo": "Your rule, with what it doesn’t see (20 min)" }
+  }
+}

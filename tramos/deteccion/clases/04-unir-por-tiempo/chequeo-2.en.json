@@ -1,0 +1,32 @@
+{
+  "original": "ea0409ec275a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A gate logs each time it opens. Someone wants to know how many openings there were in the ten minutes before each one and writes `COUNT(*) OVER (ORDER BY segundos ROWS BETWEEN 600 PRECEDING AND CURRENT ROW)`. The gate opened 40 times in the whole month. What does the last row show?",
+      "opciones": [
+        "40: all the month’s openings are in",
+        "The openings in the last ten minutes",
+        "An error: `ROWS` doesn’t accept such a large number"
+      ],
+      "explicacion": "It shows 40. `ROWS` counts rows: the previous 600 and the current one, and there aren’t that many. The 600 looks like a time limit because it’s the seconds in ten minutes, but nobody reads it as time here. There’s no error and no warning. To measure time you use `RANGE`, with the order set in seconds."
+    },
+    "c2-2": {
+      "enunciado": "You delete the line `PARTITION BY identidad` from the nursery’s query. What changes in the `fallos` column?",
+      "opciones": [
+        "Nothing: `identidad` is already in the `SELECT` list",
+        "Each row also counts everyone else’s failures",
+        "A single row is left, with the total number of failures"
+      ],
+      "explicacion": "Everyone gets mixed. Without `PARTITION BY`, the whole table is a single group, and one person’s sign-in adds the failures someone else had a minute ago. Showing a column doesn’t separate by it. The third option mistakes the window for a summary with no `GROUP BY`: a window function never puts rows together. On a morning with many people making mistakes, that error raises alerts everywhere."
+    },
+    "c2-3": {
+      "enunciado": "With `RANGE BETWEEN 300 PRECEDING AND CURRENT ROW`, a row has `segundos` 5000. There are others from the same identity with 4699, 4700, 5000 and 5001. Which ones are in its window, besides itself?",
+      "opciones": [
+        "Only the 4700 one",
+        "The 4700 and 5000 ones",
+        "The 4699, 4700 and 5000 ones"
+      ],
+      "explicacion": "4700 and 5000 are in. 5000 − 300 = 4700, and the edge is inside; 4699 is left out by one second. The other 5000 is a tie, and `CURRENT ROW` with `RANGE` includes ties. The 5001 one comes later. The first option forgets the tie: it’s the detail that changes the most results, because two events in the same second are common."
+    }
+  }
+}

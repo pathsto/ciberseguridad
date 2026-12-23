@@ -1,0 +1,32 @@
+{
+  "original": "526bb15ae949",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At an airfield, a storm detector raises an alert on 9 out of every 10 storms, and also on 1 out of every 10 days without a storm. There, 1 day in every 100 has a storm. Today it raised an alert. Which is more likely?",
+      "opciones": [
+        "That there’s a storm, because it raises an alert on 9 out of 10",
+        "That there’s no storm, even though the alert counts",
+        "Both equally, because it rarely gets it wrong"
+      ],
+      "explicacion": "That there isn’t. In 1,000 days there are 10 with a storm, and it raises an alert on 9. Of the other 990 it raises an alert on 99. That’s 108 alerts and 9 are true: about 8 in every 100. The alert counts, because before it was 1 in every 100. The most common mistake is turning the “9 out of 10” around: it says what happens when there’s a storm, not what happens when there’s an alert. It’s the base rate from class 5 of Probability."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A table `eventos` has 100 rows: 10 with `actor` equal to `'copias'`, 85 with other names and 5 with `actor` set to `NULL`. How many does `SELECT * FROM eventos WHERE NOT actor = 'copias'` return?",
+      "opciones": [
+        "90: all those that don’t say `'copias'`",
+        "85: the ones with an empty actor are left out too",
+        "95: the ten with `'copias'` count as a single one"
+      ],
+      "explicacion": "85. Comparing something with `NULL` gives neither true nor false: it gives unknown, and `NOT` of unknown is still unknown. `WHERE` only lets through what’s true, as you saw in class 3 of Data. The query gives no error and doesn’t tell you it lost five rows. To keep them, in SQLite you write `actor IS NOT 'copias'`. It matters today because a rule can stop seeing events without anyone noticing."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A cinema wants to know what share of its audience buys popcorn. There are 900 people spread over three screens. Which of these ways of asking 60 of them lets you speak about the 900?",
+      "opciones": [
+        "Asking the first 60 who come out of the fullest screen",
+        "Asking 60 who are in the queue at the food counter",
+        "Drawing 60 ticket numbers at random from the 900 sold"
+      ],
+      "explicacion": "Drawing from all the tickets: every person has the same chance of coming up. In the queue at the counter are the people who are going to buy, so the result is pushed upwards. The fullest screen may be showing a children’s film, with different buying habits. All three samples are the same size; what changes is who they leave out, as in class 11 of Probability."
+    }
+  }
+}

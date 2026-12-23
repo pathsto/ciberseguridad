@@ -1,0 +1,28 @@
+{
+  "original": "db2dc52d72e4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The lock on a storeroom records each opening in a log. You review the night: between 2 and 5 there isn’t a single line. What can you state?",
+      "opciones": [
+        "That nobody opened the storeroom between 2 and 5",
+        "That the log was cut off between 2 and 5",
+        "That there are no lines, and we don’t yet know why"
+      ],
+      "explicacion": "Only that there are no lines. It may be a quiet night or a log that stopped arriving, and the two look the same. The first option is the most tempting and picks one of the two. The second picks the other, also with no proof. What separates them is something that arrives even when nothing happens, such as an hourly signal."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A query starts from the 24 hours of the day and does a `LEFT JOIN` with the log of one machine. At 04 nothing arrived: neither a signal nor events. What does `COUNT(*)` give for that hour?",
+      "opciones": [
+        "1, for the row that was filled in with `NULL`",
+        "0, because no line arrived from that hour",
+        "Nothing: hour 04 doesn’t come out in the result"
+      ],
+      "explicacion": "It gives 1. The `LEFT JOIN` keeps hour 04 and fills in the rest with `NULL`, and `COUNT(*)` counts rows. With that 1, the gap looks like an hour with activity. To count what arrived you have to count a column or a `CASE` from the log, which gives `NULL` and doesn’t add up. The third option is what would happen if you grouped the log on its own."
+    },
+    "c2-3": {
+      "enunciado": "In the reading’s last table, hour 01 has 1 signal and 0 events, and 02 has 0 and 0. What did you write for each one, and why are they different?",
+      "respuesta_modelo": "For 01, “no events were recorded”: the signal shows that the machine was sending. For 02, “there is no data”: not even the signal arrived, so there may have been events that weren’t stored.",
+      "explicacion": "The difference is in the signals column, not in the events one, which is the same in both. Check whether for 01 you wrote “recorded”. Without that word, the sentence promises that nothing happened, and the log only knows what it records."
+    }
+  }
+}

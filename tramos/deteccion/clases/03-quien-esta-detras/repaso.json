@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club de ajedrez tiene 12 reservas de sala. Dos se anotaron sin socio, y ninguna tiene más de uno. ¿Cuántas filas da un `LEFT JOIN` que empieza por las reservas y busca al socio de cada una?",
+      "tipo": "opcion",
+      "opciones": [
+        "10",
+        "12",
+        "14"
+      ],
+      "correcta": 1,
+      "explicacion": "Son 12: las diez que encontraron socio y las dos que no, con `NULL` en las columnas del socio. Diez daría un `INNER JOIN`, que deja afuera lo que no tiene pareja. Para llegar a 14, dos reservas tendrían que haber encontrado un socio de más. Es lo de la clase 4 de Datos y bases de datos: antes de unir, decir cuántas filas se esperan. Hoy lo vas a usar para no perder los eventos que no se pueden atribuir a nadie."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la lista de carnés de una pileta, `vence` es `NULL` si el carné no tiene vencimiento. ¿Qué pasa con esos carnés en una consulta que termina en `WHERE vence > '2026-05-01'`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No salen",
+        "Salen todos",
+        "La consulta da un error"
+      ],
+      "correcta": 0,
+      "explicacion": "No salen. Comparar `NULL` con una fecha no da verdadero ni falso, y `WHERE` conserva solo lo que da verdadero, como viste en la clase 3 de Datos y bases de datos. Es fácil caer, porque en la cabeza «no vence» es «vence mucho después». Para conservarlos hay que decirlo: `vence IS NULL OR vence > …`. Hoy, el mismo descuido borraría justo las cuentas que están en uso."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una heladería, el registro de nombres (DNS) dice que `10.5.0.7` preguntó por `cucharas.example` el martes a las 9:00. Hoy es jueves. ¿Dónde mirás qué equipo fue?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el equipo que hoy tiene `10.5.0.7`",
+        "En la respuesta que recibió la consulta",
+        "En los préstamos de direcciones del martes"
+      ],
+      "correcta": 2,
+      "explicacion": "En los préstamos, a la hora de la consulta. Una dirección se presta por un tiempo, y el jueves puede tenerla otro equipo: mirar quién la tiene hoy es el camino más corto para acusar al equivocado. La respuesta de la consulta dice qué dirección tiene `cucharas.example`, no quién preguntó. Lo viste en la clase 9 de Seguridad de redes y monitoreo. Hoy la misma idea se aplica a las cuentas."
+    }
+  ]
+}
