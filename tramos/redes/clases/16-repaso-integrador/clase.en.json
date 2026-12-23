@@ -1,5 +1,5 @@
 {
-  "original": "3a3832205019",
+  "original": "a1471c551f63",
   "titulo": "Integrative review",
   "saber_antes": [
     "Having done classes 1 to 15 of this stage. If one of them is still shaky, each solution tells you which one to go back to.",
@@ -24,6 +24,12 @@
   "bibliografia": {
     "tcp-rfc": {
       "para_que": "§3.5.2, “Reset Generation,” the first of the three groups. It’s what you need to explain the numbers of the three RSTs in the practice."
+    },
+    "rto-rfc": {
+      "para_que": "§§2.1 and 5.5: the one-second initial wait and its doubling, which explain the times in the fourth attempt."
+    },
+    "linux-icmp-errores": {
+      "para_que": "C code. In `icmp_err_convert`, look for which notices end in `EHOSTUNREACH`, which the program shows as `No route to host`. Not all of them are about an absent machine."
     },
     "linux-rst-filtro": {
       "para_que": "C code. In `nf_reject_ip_tcphdr_put`, look for which number it writes if the segment carried an ACK and which if it didn’t. Compare it with §3.5.2."

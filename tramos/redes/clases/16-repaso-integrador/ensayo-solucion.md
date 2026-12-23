@@ -2,7 +2,7 @@
 
 No hace falta que hayas usado estas palabras. Fijate si dijiste la idea. Las salidas son de `diagnostico.py`.
 
-**1. La captura.** `guardia` pide abrir una conexión y recibe un RST. El SYN no traía ACK, así que el RST va con `seq 0` y con `ack` 1000 + 1, porque el SYN ocupa un número. La nota está mal: el pedido fue a `10.160.10.1`, que es **`r1`**, no `camas`. En `r1` nadie escucha en el 7700 y contestó él. El TTL de 64 es compatible con eso: nadie lo restó. De `camas` no se sabe nada, porque nunca se le preguntó. *(Clase 8; quién es `10.160.10.1`, la 4)*
+**1. La captura.** `guardia` pide abrir una conexión y recibe un RST. El SYN no traía ACK, así que el RST va con `seq 0` y con `ack` 1000 + 1, porque el SYN ocupa un número. La nota está mal: el pedido fue a `10.160.10.1`, que es **`r1`**, no `camas`. El TTL de 64 es compatible con eso: nadie lo restó. Lo más probable es que en `r1` nadie escuche en el 7700. De `camas` no se sabe nada, porque nunca se le preguntó. *(Clase 8; quién es `10.160.10.1`, la 4)*
 
 **2. La primera falla.**
 
@@ -28,7 +28,7 @@ IP (ttl 63) 10.160.10.21.41000 > 10.160.20.14.7700: Flags [S], seq 1000, length 
 IP (ttl 64) 10.160.20.14.7700 > 10.160.10.21.41000: Flags [R.], seq 0, ack 1001, length 0
 ```
 
-Lo mandó `camas`: en esa dirección y ese puerto no escucha nadie. Dos causas: el programa está apagado, o escucha en otra dirección. `mostrar $R camas` dice `escucha 127.0.0.1:7700`: atiende solo a los pedidos que se hacen desde el mismo equipo. En una máquina de verdad se mira con `ss -ltn`.
+Lo mandó `camas`. Lo más probable es que en esa dirección y ese puerto no escuche nadie: el programa está apagado o escucha en otra dirección. También podría ser un filtro del propio `camas`. `mostrar $R camas` decide: no tiene reglas, y dice `escucha 127.0.0.1:7700`: atiende solo a los pedidos que se hacen desde el mismo equipo. En una máquina de verdad se mira con `ss -ltn`, y las reglas, con `nft list ruleset`.
 
 Reparación: `escucha 10.160.20.14:7700 http`. También valen `0.0.0.0:7700` y `*:7700`. Después: *(Clase 8)*
 
@@ -45,7 +45,7 @@ refugio: se cumplen todas las filas y no pasa nada de más.
 
 - La tabla no permite el `ping`, así que no contesta ande o no la página. Da lo mismo con cualquiera de las dos causas. *(Clase 5)*
 - Que lo demás siga cerrado, por ejemplo otro puerto de `camas`; que ande desde otro equipo de `puerta`, y que siga andando después de reiniciar. *(Clase 15)*
-- Porque en la captura tomada en `camas` se lo ve salir. Solo con la de `guardia` sería una deducción por el TTL: podría haberlo mandado el router, con la dirección de `camas`. *(Clases 8 y 14)*
+- Porque en la captura tomada en `camas` se lo ve salir. Solo con la de `guardia` sería una deducción por el TTL: podría haberlo mandado el router, con la dirección de `camas`. *(Clases 8 y 15)*
 
 ## Lista para comparar
 

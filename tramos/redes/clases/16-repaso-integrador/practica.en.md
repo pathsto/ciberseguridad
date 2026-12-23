@@ -1,5 +1,5 @@
 ---
-original: a439acc35ee5
+original: 938e4f7ba80f
 ---
 # One capture, one broken network and six cases
 
@@ -7,7 +7,9 @@ original: a439acc35ee5
 
 **Before each test write what you expect.** Then compare and explain the difference. It’s the same thing you’ll be asked for in the live practice.
 
-It’s 165 minutes in five parts. You can stop at the end of any of them. If you do it in two sittings, the best place to stop is between part 3 and part 4.
+It’s 165 minutes in five parts. You can stop at the end of any of them. The best places are between parts 2 and 3, and after part 5.
+
+The whole class takes more than five hours. One way to split it: up to part 2, two hours; parts 3 to 5, an hour and forty minutes; the planted error, the rehearsal, the seven cases and the submission, another hour and forty minutes.
 
 **What you need.** A terminal with Python 3.9 or later and the lab folder:
 
@@ -17,7 +19,7 @@ cd ciberseguridad/tramos/redes/labs/16-repaso-integrador
 bash preparar.sh
 ```
 
-`diagnostico.py` **calculates, it doesn’t observe**: it reads a network written in a file and applies protocol rules. It doesn’t open connections or look at your network. What it simplifies is in that folder’s `README.en.md`. You don’t need `sudo`. **Its output is in Spanish:** `README.en.md` translates every message. The ones you’ll see most are `conexión rechazada` (connection refused), `sin respuesta` (no reply) and `(no pasó nada por ahí)` (nothing went by there).
+`diagnostico.py` **calculates, it doesn’t observe**: it reads a network written in a file and applies protocol rules. It doesn’t open connections or look at your network. What it simplifies is in that folder’s `README.en.md`. You don’t need `sudo`. **Its output is in Spanish:** `README.en.md` translates its messages. The ones you’ll see most are `conexión rechazada` (connection refused), `sin respuesta` (no reply) and `(no pasó nada por ahí)` (nothing went by there).
 
 **Without Python or a terminal.** Parts 1, 4 and 5 are the same. In parts 2 and 3 write your prediction, look up the output of that same command in the solution and carry on. Write “read,” not “run.”
 
@@ -46,8 +48,8 @@ Now the capture. In a shipyard, `pizarra` (whiteboard, `172.27.6.14`) talks to `
 
 3. Separate the four attempts by their source port. For each one: what the program on `pizarra` saw, and whether it’s a **refused connection**, a **reset connection** or **silence**.
 4. Check the numbers in the three RSTs against the rule in point 2. Why doesn’t the third look like the other two?
-5. The RSTs in the first and the second follow the same calculation. There is **one** piece of data in the capture that tells them apart. Which one is it, and what does it suggest? Who could have sent each one?
-6. Is that piece of data enough to be sure? Say at what point you’d take another capture and what you expect to see there for each attempt. Only then run the command that shows the capture taken on `grua`:
+5. The RSTs in the first and the second follow the same calculation. Look in the capture for what tells them apart. What does it suggest? Who could have sent each one?
+6. Is **that** enough to be sure? Say at what point you’d take another capture and what you expect to see there for each attempt. Only then run the command that shows the capture taken on `grua`:
 
    ```sh
    python3 diagnostico.py intentos redes/astillero.txt grua
@@ -118,7 +120,7 @@ Follow this cycle until the network meets the table. Each round is one row of yo
 - **Look at one machine at a time.** `python3 diagnostico.py mostrar $R planes` shows only its configuration. Show one when your evidence points to it, not all of them to hunt by eye.
 - **One change at a time,** in `trabajo/aeroclub.txt`, and the same request from the same machine. Try from `tablero` too: if the two see something different, that’s a clue.
 - **If the message doesn’t change,** find out whether the request gets further before you undo anything. That’s what `capturar` is for, with the points `r1:oficina`, `r1:hangar`, `r1:equipos` and `planes`.
-- **What you can change:** the hosts’ addresses, prefixes and routes, DNS records, the router’s rules and the certificate on `planes`. In this network, issuing a certificate means writing the line. **What you can’t:** the hosts and the networks, the addresses of `r1`, each host’s ports and programs, and the authorities each one trusts.
+- **What you can change:** the hosts’ addresses, prefixes and routes, DNS records, the router’s rules and the certificate on `planes`. In this network, issuing a certificate means writing the line. **What you can’t:** the hosts and the networks, the addresses of `r1`, each host’s ports and programs, the DNS server each one uses, or the authorities it trusts.
 - **Every new rule has to fulfil a row,** and allow nothing else.
 
 When `despacho` and `tablero` open the page, and not before:
@@ -127,11 +129,15 @@ When `despacho` and `tablero` open the page, and not before:
 bash check.sh
 ```
 
-The checker says which row isn’t met (`No se cumple la fila…`), or on which interface something extra comes in (`Pasa algo que ninguna fila permite…`). It doesn’t say where the fault is. If it names a row that for you works, ask yourself which variant of that request you didn’t try: `pedir` accepts `-4` or `-6` at the end.
+The checker says which row isn’t met (`No se cumple la fila…`), or on which interface something extra comes in (`Pasa algo que ninguna fila permite…`). It doesn’t say where the fault is. Nor does it compare each value with the plan: a prefix that isn’t the network’s own can pass. When it comes out right, compare your changes with the plan yourself.
+
+If it names a row that works for you, ask yourself which variant of that request you didn’t try: `pedir` accepts `-4` or `-6` at the end. Check too whether `nombre` gives an address that doesn’t belong.
 
 **If you’re stuck for more than ten minutes in a round,** open the solution to part 3 and read only the round you’re in. Write down which test you were missing.
 
 **To finish, a prediction.** With everything repaired, save a copy of the file. Then put back the address the A record of `planes` gave before, without touching anything else. Predict what `despacho` sees with the ordinary request, with `-4` and with `-6`. Run all three, explain them and restore your copy.
+
+**Extra, if you have time left.** In a copy, make the certificate come from the `Instalador` (installer) **and** be for `planes-nuevo.aero.test`. Predict what `pedir` says with `-4`, what it says after you correct only the authority, and why it doesn’t report both things at once.
 
 **To pick up again:** save the log and the repaired file.
 
@@ -143,7 +149,7 @@ They’re all fictional and none needs the program. Allow about six minutes each
 
 **B. The scale that is sometimes something else.** In a hospital kitchen, everything is on a single network. `mesa-1` opens the scale’s page at `10.150.3.40`. `mesa-2`, with the same address, sees “connection refused.” Both get replies to `ping`. On `mesa-1`, `ip neigh` says that address is `00:00:5e:00:53:21`. On `mesa-2`, `00:00:5e:00:53:7c`. What’s going on? Why doesn’t `ping` show it? What do you look for in order to repair it?
 
-**C. The new link.** A publisher sends books to its printer. The round trip is 70 ms, nothing is lost, and the receiver never allows more than 64 segments of 1460 bytes in flight. They change the link from 20 to 100 Mbit/s and it takes just as long. Calculate the maximum speed that window allows. How many segments in flight would it take to fill the new link?
+**C. The new link.** A publisher sends books to its printer. The round trip is 70 ms, nothing is lost, and the receiver never allows more than 64 segments of 1460 bytes in flight. They change the link from 20 to 100 Mbit/s and it takes just as long. Calculate the maximum speed that window allows. How many segments in flight would it take to fill the new link? A byte is 8 bits, and an Mbit is 1,000,000 bits.
 
 **D. DNS moves at 15:00.** The DHCP server leases for 8 hours and also hands out the DNS address. At 15:00 the DNS changes address, the DHCP data is corrected and the old one is switched off right away. The machines renew halfway through the lease and stay on. `pc-a` got its address at 09:00; `pc-b`, at 13:30; `pc-c` is switched on at 15:20. Between what times is each one left without names? Until what time should the old one have been left on so that it didn’t happen to anyone?
 

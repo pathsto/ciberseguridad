@@ -1,8 +1,8 @@
 {
   "id": "redes/16",
   "titulo": "Repaso integrador",
-  "version": "0.1.0",
-  "estado": "borrador",
+  "version": "0.1.1",
+  "estado": "publicada",
   "saber_antes": [
     "Haber hecho las clases 1 a 15 de este tramo. Si alguna no te quedó firme, cada solución te dice a cuál volver.",
     "Correr un programa de Python desde la terminal y editar un archivo de texto. No hace falta haber guardado archivos de otras clases."
@@ -24,7 +24,11 @@
     "Nombrar qué clase repasar a partir de lo que falló."
   ],
   "requiere": [
-    "arquitectura-so/13"
+    "redes/09",
+    "redes/10",
+    "redes/11",
+    "redes/13",
+    "redes/14"
   ],
   "minutos": 321,
   "bibliografia": [
@@ -34,13 +38,23 @@
       "para_que": "En inglés. §3.5.2, «Reset Generation», el primero de los tres grupos. Es lo que hace falta para explicar los números de los tres RST de la práctica."
     },
     {
+      "ref": "rto-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §§2.1 y 5.5: la espera inicial de un segundo y su duplicación, que explican las horas del cuarto intento."
+    },
+    {
+      "ref": "linux-icmp-errores",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. En `icmp_err_convert`, buscá qué avisos terminan en `EHOSTUNREACH`, que el programa muestra como `No route to host`. No todos hablan de un equipo ausente."
+    },
+    {
       "ref": "linux-rst-filtro",
-      "grupo": "profundizar",
+      "grupo": "base",
       "para_que": "En inglés, código en C. En `nf_reject_ip_tcphdr_put`, buscá qué número pone si el segmento traía un ACK y cuál si no traía. Comparalo con el §3.5.2."
     },
     {
       "ref": "man-nft",
-      "grupo": "profundizar",
+      "grupo": "base",
       "para_que": "En inglés. «Reject statement»: qué contesta el router si la regla dice `reject`, y qué cambia con `with tcp reset`."
     }
   ],

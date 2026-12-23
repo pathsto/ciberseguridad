@@ -1,11 +1,11 @@
 ---
-original: 309c1ed1f614
+original: 186029290d6f
 ---
 # One answer for the rehearsal
 
 You don’t need to have used these words. See whether you said the idea. The output is from `diagnostico.py`.
 
-**1. The capture.** `guardia` asks to open a connection and gets a RST. The SYN carried no ACK, so the RST goes with `seq 0` and with `ack` 1000 + 1, because the SYN occupies one number. The note is wrong: the request went to `10.160.10.1`, which is **`r1`**, not `camas`. Nobody on `r1` listens on 7700 and it answered. The TTL of 64 fits with that: nobody subtracted from it. About `camas` we know nothing, because nobody ever asked it. *(Class 8; who `10.160.10.1` is, class 4)*
+**1. The capture.** `guardia` asks to open a connection and gets a RST. The SYN carried no ACK, so the RST goes with `seq 0` and with `ack` 1000 + 1, because the SYN occupies one number. The note is wrong: the request went to `10.160.10.1`, which is **`r1`**, not `camas`. The TTL of 64 fits with that: nobody subtracted from it. Most likely nobody on `r1` is listening on 7700. About `camas` we know nothing, because nobody ever asked it. *(Class 8; who `10.160.10.1` is, class 4)*
 
 **2. The first fault.** No reply, and nothing went by on `camas`:
 
@@ -31,7 +31,7 @@ IP (ttl 63) 10.160.10.21.41000 > 10.160.20.14.7700: Flags [S], seq 1000, length 
 IP (ttl 64) 10.160.20.14.7700 > 10.160.10.21.41000: Flags [R.], seq 0, ack 1001, length 0
 ```
 
-`camas` sent it: nobody is listening at that address and port. Two causes: the program is off, or it’s listening on another address. `mostrar $R camas` says `escucha 127.0.0.1:7700` (listens): it only serves requests made from the same machine. On a real machine you’d look with `ss -ltn`.
+`camas` sent it. Most likely nobody is listening at that address and port: the program is off or it’s listening on another address. It could also be a filter on `camas` itself. `mostrar $R camas` settles it: it has no rules, and it says `escucha 127.0.0.1:7700` (listens): it only serves requests made from the same machine. On a real machine you’d look with `ss -ltn`, and at the rules with `nft list ruleset`.
 
 Repair: `escucha 10.160.20.14:7700 http`. `0.0.0.0:7700` and `*:7700` are also valid. Afterwards it opens, and the checker has nothing to report: *(Class 8)*
 
@@ -48,7 +48,7 @@ refugio: se cumplen todas las filas y no pasa nada de más.
 
 - The table doesn’t allow `ping`, so it doesn’t answer whether the page works or not. It gives the same with either of the two causes. *(Class 5)*
 - That everything else is still closed, for example another port on `camas`; that it works from another machine on `puerta`, and that it still works after a restart. *(Class 15)*
-- Because in the capture taken on `camas` you can see it go out. With `guardia`’s alone it would be an inference from the TTL: the router could have sent it, with `camas`’s address. *(Classes 8 and 14)*
+- Because in the capture taken on `camas` you can see it go out. With `guardia`’s alone it would be an inference from the TTL: the router could have sent it, with `camas`’s address. *(Classes 8 and 15)*
 
 ## List for comparing
 

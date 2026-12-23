@@ -17,9 +17,9 @@ Compará después de escribir lo tuyo. Todas las salidas son de `diagnostico.py`
 
 El tercero no pide abrir nada: lleva 48 bytes y un ACK, así que para `pizarra` esa conexión estaba abierta. El otro lado no la conoce. Pudo haberse reiniciado, por ejemplo. Llamarlo «conexión rechazada» esconde lo importante: antes hubo una que sí se abrió. *(Clase 8)*
 
-**5.** El TTL. El primer RST llega con 63: cruzó un router, así que hace pensar en `grua`. El segundo llega con 64, sin que nadie le haya restado. Lo pudo mandar el router, que contesta **con la dirección de `grua`**. Eso hace un filtro con `reject with tcp reset`. Arma los mismos números que pide el RFC, por eso los números no los distinguen. *(Clases 5 y 14)*
+**5.** El TTL. El primer RST llega con 63: cruzó un router, así que hace pensar en `grua`. El segundo llega con 64, sin que nadie le haya restado. Lo pudo mandar el router, que contesta **con la dirección de `grua`**. Eso hace un filtro con `reject with tcp reset`. Arma los mismos números que pide el RFC, por eso los números no los distinguen. También los distingue la demora: el primero vuelve a los 600 microsegundos y el segundo, a los 200. Apunta a lo mismo, que contestó alguien más cerca. Es una pista más débil: en una red de verdad la demora cambia de un intento a otro. *(Clases 5 y 15)*
 
-**6.** No alcanza. Es una pista fuerte porque nos dijeron que todos salen con 64 y que hay un solo router. Un equipo puede usar otro valor inicial. La prueba es capturar en `grua`:
+**6.** No alcanza. El TTL es una pista fuerte porque nos dijeron que todos salen con 64 y que hay un solo router. Un equipo puede usar otro valor inicial. La prueba es capturar en `grua`:
 
 ```text
 09:14:02.100400 IP (ttl 63) 172.27.6.14.43110 > 172.27.19.8.6100: Flags [S], seq 1804220117, length 0
@@ -30,7 +30,7 @@ El tercero no pide abrir nada: lleva 48 bytes y un ACK, así que para `pizarra` 
 
 El primero y el tercero llegaron, y contestó `grua`. El segundo y el cuarto no aparecen. También vale capturar en el router, del lado de `grua`. *(Clase 15)*
 
-**7.** Una versión que se sostiene: «En el 6100, `grua` contestó que no hay nadie. Los pedidos al 6200 y al 6300 no llegan a `grua`, así que no se sabe si ahí hay un programa». Para saberlo, `ss -ltn` en `grua`. *(Clases 7 y 8)*
+**7.** Una versión que se sostiene: «Al 6100, `grua` contestó con un RST. Lo más probable es que nadie escuche ahí, aunque un filtro del propio `grua` daría la misma captura. Los pedidos al 6200 y al 6300 no llegan a `grua`, así que de esos no se sabe nada». Para saberlo, en `grua`, `ss -ltn` y sus reglas. *(Clases 7 y 8)*
 
 ## 2. El aeroclub, desde afuera
 
@@ -57,7 +57,7 @@ El nombre se resolvió, hubo ruta y **algo** contestó. Que ande `archivo` muest
 
 Si esperabas que el `ping` contestara, tu cuenta también era razonable. Lo que no podías hacer es concluir algo de su silencio: la tabla no lo permite. *(Clase 5)*
 
-Queda (b). El registro A da `10.112.40.20`, que en el plano es `archivo`. Ahí nadie escucha en el 9443, y por eso rechaza. Si capturás en `archivo`, se ve entrar el SYN y salir el RST. Para (c), esa misma captura alcanza: el RST salió de un equipo, no de `r1`. *(Clases 8 y 11)*
+Queda (b). El registro A da `10.112.40.20`, que en el plano es `archivo`. Si capturás en `archivo`, se ve entrar el SYN y salir el RST. Eso descarta que haya rechazado `r1`. Lo más probable es que en `archivo` nadie escuche en el 9443, y `mostrar $R archivo` lo confirma: solo tiene el 8200, y ninguna regla. *(Clases 8 y 11)*
 
 ## 3. Reparar de a una
 
@@ -69,7 +69,7 @@ Leé solo la vuelta en la que estás.
 - **Cambio:** en `nombres`, `registro planes.aero.test A 10.112.40.26`.
 - **Sale** `planes.aero.test, puerto 9443: sin respuesta`, desde los dos.
 
-¿Empeoró? Antes contestaba un equipo que no era. Ahora el pedido va al que corresponde y se pierde. El plano dice `.26`, así que el cambio queda. *(Clase 11)*
+¿Empeoró? Antes contestaba un equipo que no era. Ahora el pedido va al que corresponde y se pierde. El plano dice `.26`, así que el cambio queda. Cambiá el registro, no agregues otro: con los dos, algunos pedidos van a ir a la dirección vieja. *(Clase 11)*
 
 ### Vuelta 2: la regla
 
@@ -99,22 +99,16 @@ ARP, Request who-has 10.112.4.30 tell 10.112.40.26
 - El pedido llega. `planes` pregunta en su cable por `10.112.4.30`, como si fuera su vecino, y nadie contesta. Su prefijo es `/18`, que va de `10.112.0.0` a `10.112.63.255`: ahí entra `oficina`. `hangar`, en `.72`, queda afuera, y por eso a ese le contesta por el router.
 - **Cambio:** `/24` en `planes`. **Sale:** `despacho` también ve el error del certificado.
 
-También anda agregar en `planes` una ruta para `10.112.4.0/23` por `10.112.40.1`: es más específica que el `/18` y gana. Deja el prefijo mal, así que la próxima red en ese rango va a tener el mismo problema. Un `/19` pasa el comprobador por casualidad: las redes de hoy quedan afuera, pero no es el prefijo de la red. *(Clases 2, 3 y 4)*
+También anda agregar en `planes` una ruta para `10.112.4.0/23` por `10.112.40.1`: es más específica que el `/18` y gana. Deja el prefijo mal, así que la próxima red en ese rango va a tener el mismo problema. Otros prefijos, como `/19` o `/25`, pasan el comprobador porque los equipos de hoy quedan del lado que conviene. No son el de la red: el plano dice `/24`. *(Clases 2, 3 y 4)*
 
 ### Vuelta 4: quién firmó
 
 - **Veo** `no conozco la autoridad que lo firmó`. La conexión ya se abre: no hace falta volver a mirar rutas ni reglas de IPv4.
 - El certificado es del `Instalador`, el de prueba con el que vino el equipo.
 - **Cambio:** uno emitido por la `Autoridad del aeroclub`. **No** agregar el instalador a los clientes: cada uno pasaría a aceptar cualquier certificado que ese instalador firme.
-- **Sale** `certificado rechazado: no vale para el nombre que pedí`, si no miraste también el nombre. *(Clase 13)*
-
-### Vuelta 5: para qué nombre
-
-- El certificado dice `planes-nuevo.aero.test`. El cliente avisa una falla por vez, y la primera tapaba a esta.
-- **Cambio:** que diga `planes.aero.test`. Vale también que cubra los dos nombres. Si lo corregiste junto con la autoridad porque leíste la línea entera, está bien: lo sabías por la línea y no por el mensaje.
 - **Sale** `200 OK. Contestó 10.112.40.26`, desde los dos. *(Clase 13)*
 
-### Vuelta 6: lo que nadie avisaba
+### Vuelta 5: lo que nadie avisaba
 
 Con la página abierta, `check.sh` dice:
 
@@ -152,6 +146,17 @@ planes.aero.test, puerto 9443: sin respuesta
 ```
 
 Son el pedido común, `-4` y `-6`. Nadie que use la página lo nota, porque IPv6 anda. Y con `-4` ya no dice «rechazada», como al principio: la regla que dejaba llegar al 9443 de `archivo` no está más. **La misma falla da otro mensaje si cambió lo que la rodea.**
+
+### El extra: dos fallas en un certificado
+
+Con `-4`, primero las dos fallas y después con la autoridad corregida:
+
+```text
+certificado rechazado: no conozco la autoridad que lo firmó
+certificado rechazado: no vale para el nombre que pedí
+```
+
+El programa corta en la primera falla que encuentra, y esa tapa a la otra. Este mira primero la autoridad; otro cliente puede mirarlas en otro orden. Por eso conviene leer el certificado entero antes de pedir uno nuevo. *(Clase 13)*
 
 ## 4. Seis casos sueltos
 

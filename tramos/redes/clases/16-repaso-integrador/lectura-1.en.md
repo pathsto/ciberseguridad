@@ -1,5 +1,5 @@
 ---
-original: 1a71f9187618
+original: 5ff09d460b68
 ---
 # How far did it get?
 
@@ -12,17 +12,17 @@ A request for a page goes through several stages, always in the same order: find
 | What you see | What has already happened | What is still in doubt |
 | --- | --- | --- |
 | `NXDOMAIN` | a DNS server answered that the name doesn’t exist | whether that’s true now or it’s a stored copy |
-| *Network is unreachable* | nothing went out: your machine has no route | everything else |
-| *Host unreachable* | someone, already on that address’s network, asked for it and nobody answered | whether the machine is off or the address is a different one |
+| *Network is unreachable* | someone looked for a route and didn’t find one | **who**: your machine, and then nothing went out, or a router along the way that sent you a notice |
+| *Host unreachable* | almost always, someone asked for the next machine and nobody answered | **who** asked: your machine, a router in the middle or the one on the destination network. It can also be a filter that refuses |
 | no reply | nothing for certain | whether the way there was lost, the way back was lost or someone dropped it |
 | connection refused | something answered no | **who** answered |
 | certificate rejected | the connection opened and the other side speaks TLS | whether it’s the server you wanted |
 | `404` or `403` | all of the above, and a program read the request | what that program decided and why |
 | `502` | an intermediary answered | what is going on between it and the server |
 
-*Host unreachable* shows up in many Linux programs as `No route to host`. Don’t confuse that text with *Network is unreachable*: in the first there was a route and the last step failed.
+*Host unreachable* shows up in many Linux programs as `No route to host`. The text the program shows doesn’t say who sent the notice. Check your table with `ip route get` and, in a capture taken on your machine, the notice’s source address. If no notice arrived, the error comes from your own machine.
 
-One row misleads more than the others: **connection refused**. It seems to say “the server is there and doesn’t want to.” All it says is that a refusal came back. It may have been sent by the machine you were looking for, by another one that has that address or by a filter along the way.
+One row misleads more than the others: **connection refused**. It seems to say “the server is there and doesn’t want to.” All it says is that a refusal came back. It may have been sent by the machine you were looking for, by another one that has that address or by a filter along the way. A filter that refuses with a RST sends it with the address of the machine you were looking for, as if it were that machine.
 
 ## A worked case
 
@@ -50,4 +50,4 @@ Fictional case. From an ice cream shop, `https://stock.helados.test/` gives “t
 
 Which two items on the list have already been answered, at least in part, and why? What does the person who says “then DNS is fine” still not know? Write it down before you go on.
 
-> **Source:** that TCP answers with a RST to a segment that belongs to no connection, from §3.5.2 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), which is only linked. The rest reviews classes 4, 5, 8, 11, 12 and 13. The tables and the cases are our own.
+> **Source:** that TCP answers with a RST to a segment that belongs to no connection, from §3.5.2 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), which is only linked. Which error the program sees with each IPv4 notice, from `icmp_err_convert`, in [`net/ipv4/icmp.c`](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/icmp.c) from Linux 6.12, which is only linked. What a filter can refuse with, from “Reject statement” in [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), and which address that RST goes out with, from [`nf_reject_ipv4.c`](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/netfilter/nf_reject_ipv4.c), also from Linux 6.12 and also only linked. The rest reviews classes 4, 5, 8, 11, 12, 13 and 15. The tables and the cases are our own.

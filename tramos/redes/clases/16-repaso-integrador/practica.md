@@ -4,7 +4,9 @@
 
 **Antes de cada prueba escribí qué esperás.** Después compará y explicá la diferencia. Es lo mismo que te van a pedir en la práctica en vivo.
 
-Son 165 minutos en cinco partes. Podés cortar al terminar cualquiera. Si la hacés en dos veces, el mejor corte es entre la 3 y la 4.
+Son 165 minutos en cinco partes. Podés cortar al terminar cualquiera. Los mejores cortes son entre la 2 y la 3, y al terminar la 5.
+
+La clase completa son más de cinco horas. Un reparto posible: hasta la parte 2, dos horas; las partes 3 a 5, una hora y cuarenta; el error plantado, el ensayo, los siete casos y la entrega, otra hora y cuarenta.
 
 **Qué necesitás.** Una terminal con Python 3.9 o más nuevo y la carpeta del laboratorio:
 
@@ -43,8 +45,8 @@ Ahora la captura. En un astillero, `pizarra` (`172.27.6.14`) le habla a `grua` (
 
 3. Separá los cuatro intentos por su puerto de origen. Para cada uno: qué vio el programa de `pizarra`, y si es una **conexión rechazada**, una **conexión cortada** o **silencio**.
 4. Comprobá los números de los tres RST con la regla del punto 2. ¿Por qué el tercero no se parece a los otros dos?
-5. Los RST del primero y del segundo siguen la misma cuenta. Hay **un** dato de la captura que los distingue. ¿Cuál es y qué hace pensar? ¿Quién pudo mandar cada uno?
-6. ¿Alcanza ese dato para asegurarlo? Decí en qué punto pondrías otra captura y qué esperás ver ahí en cada intento. Recién entonces corré la orden que muestra la captura tomada en `grua`:
+5. Los RST del primero y del segundo siguen la misma cuenta. Buscá en la captura qué los distingue. ¿Qué hace pensar? ¿Quién pudo mandar cada uno?
+6. ¿Alcanza **eso** para asegurarlo? Decí en qué punto pondrías otra captura y qué esperás ver ahí en cada intento. Recién entonces corré la orden que muestra la captura tomada en `grua`:
 
    ```sh
    python3 diagnostico.py intentos redes/astillero.txt grua
@@ -115,7 +117,7 @@ Seguí este ciclo hasta que la red cumpla la tabla. Cada vuelta es un renglón d
 - **Mirá un equipo por vez.** `python3 diagnostico.py mostrar $R planes` muestra solo su configuración. Mostrá uno cuando tu evidencia lo señale, no todos para buscar a ojo.
 - **Un cambio por vez,** en `trabajo/aeroclub.txt`, y el mismo pedido desde el mismo equipo. Probá también desde `tablero`: que los dos vean algo distinto es una pista.
 - **Si el mensaje no cambia,** averiguá si el pedido llega más lejos antes de deshacer nada. Para eso está `capturar`, con los puntos `r1:oficina`, `r1:hangar`, `r1:equipos` y `planes`.
-- **Qué podés cambiar:** direcciones, prefijos y rutas de los equipos, registros de DNS, reglas del router y el certificado de `planes`. En esta red, emitir un certificado es escribir la línea. **Qué no:** los equipos y las redes, las direcciones de `r1`, los puertos y programas de cada equipo, y las autoridades en las que confía cada uno.
+- **Qué podés cambiar:** direcciones, prefijos y rutas de los equipos, registros de DNS, reglas del router y el certificado de `planes`. En esta red, emitir un certificado es escribir la línea. **Qué no:** los equipos y las redes, las direcciones de `r1`, los puertos y programas de cada equipo, el DNS que usa cada uno, ni las autoridades en las que confía.
 - **Cada regla nueva tiene que cumplir una fila,** y no permitir nada más.
 
 Cuando `despacho` y `tablero` abran la página, y no antes:
@@ -124,11 +126,15 @@ Cuando `despacho` y `tablero` abran la página, y no antes:
 bash check.sh
 ```
 
-El comprobador dice qué fila no se cumple, o por qué interfaz pasa algo de más. No dice dónde está la falla. Si nombra una fila que para vos anda, preguntate qué variante de ese pedido no probaste: `pedir` acepta `-4` o `-6` al final.
+El comprobador dice qué fila no se cumple, o por qué interfaz pasa algo de más. No dice dónde está la falla. Tampoco compara cada valor con el plano: un prefijo que no es el de la red puede pasar. Cuando dé bien, compará vos tus cambios con el plano.
+
+Si nombra una fila que para vos anda, preguntate qué variante de ese pedido no probaste: `pedir` acepta `-4` o `-6` al final. Fijate también si `nombre` da alguna dirección que no corresponde.
 
 **Si te trabás más de diez minutos en una vuelta,** abrí la solución de la parte 3 y leé solo la vuelta en la que estás. Anotá qué prueba te faltó.
 
 **Para cerrar, una predicción.** Con todo reparado, guardá una copia del archivo. Después volvé a poner la dirección que daba antes el registro A de `planes`, sin tocar nada más. Predecí qué ve `despacho` con el pedido común, con `-4` y con `-6`. Corré las tres, explicalas y restaurá tu copia.
+
+**Extra, si te queda tiempo.** En una copia, hacé que el certificado sea del `Instalador` **y** para `planes-nuevo.aero.test`. Predecí qué dice `pedir` con `-4`, qué dice después de corregir solo la autoridad, y por qué no avisa las dos cosas juntas.
 
 **Para retomar:** guardá la bitácora y el archivo reparado.
 
@@ -140,7 +146,7 @@ Todos son ficticios y ninguno necesita el programa. Son unos seis minutos cada u
 
 **B. La balanza que a veces es otra cosa.** En la cocina de un hospital, todo está en una sola red. `mesa-1` abre la página de la balanza en `10.150.3.40`. `mesa-2`, con la misma dirección, ve «conexión rechazada». Las dos reciben respuesta al `ping`. En `mesa-1`, `ip neigh` dice que esa dirección es `00:00:5e:00:53:21`. En `mesa-2`, `00:00:5e:00:53:7c`. ¿Qué está pasando? ¿Por qué el `ping` no lo muestra? ¿Qué buscás para repararlo?
 
-**C. El enlace nuevo.** Una editorial manda libros a su imprenta. La ida y vuelta es de 70 ms, no se pierde nada, y el receptor nunca deja tener más de 64 segmentos de 1460 bytes en viaje. Cambian el enlace de 20 a 100 Mbit/s y tarda lo mismo. Calculá la velocidad máxima que permite esa ventana. ¿Cuántos segmentos en viaje harían falta para llenar el enlace nuevo?
+**C. El enlace nuevo.** Una editorial manda libros a su imprenta. La ida y vuelta es de 70 ms, no se pierde nada, y el receptor nunca deja tener más de 64 segmentos de 1460 bytes en viaje. Cambian el enlace de 20 a 100 Mbit/s y tarda lo mismo. Calculá la velocidad máxima que permite esa ventana. ¿Cuántos segmentos en viaje harían falta para llenar el enlace nuevo? Un byte son 8 bits, y un Mbit son 1.000.000 de bits.
 
 **D. El DNS se muda a las 15:00.** El servidor DHCP presta por 8 horas y entrega también la dirección del DNS. A las 15:00 el DNS cambia de dirección, se corrige el dato en el DHCP y se apaga el viejo en el acto. Los equipos renuevan a la mitad del préstamo y quedan encendidos. `pc-a` recibió su dirección a las 09:00; `pc-b`, a las 13:30; `pc-c` se enciende a las 15:20. ¿Entre qué horas queda cada uno sin nombres? ¿Hasta qué hora habría que haber dejado encendido el viejo para que no le pasara a nadie?
 

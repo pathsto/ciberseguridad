@@ -37,7 +37,7 @@ equipo planes
     registro a.test A 10.112.40.26                   # solo en el equipo que contesta el DNS
 ```
 
-El router lleva además `politica drop` o `politica accept`, y una `regla` por línea. Es una parte chica del lenguaje de `nft`: `iifname`, `oifname`, `ip` e `ip6` con `saddr` y `daddr`, `tcp`, `udp` y `th` con `sport` y `dport`, `ct state`, `meta l4proto` y `meta nfproto`, con `!=`, conjuntos `{ }` y rangos de puertos; al final, `accept`, `drop`, `reject` o `reject with tcp reset`. Si algo no está en esa lista, el programa nombra la línea y para. Que él la acepte no quiere decir que `nft` la acepte.
+El router lleva además `politica drop` o `politica accept`, y una `regla` por línea. Es una parte chica del lenguaje de `nft`: `iifname`, `oifname`, `ip` e `ip6` con `saddr` y `daddr`, `tcp`, `udp` y `th` con `sport` y `dport`, `ct state`, `meta l4proto` y `meta nfproto`, con `!=`, conjuntos `{ }` y rangos de puertos; al final, `accept`, `drop`, `reject` o `reject with tcp reset`. Si algo no está en esa lista, el programa nombra la línea y para. Un bloque se escribe con su primera dirección: `10.112.40.0/24`, no `10.112.40.26/24`. Que él la acepte no quiere decir que `nft` la acepte.
 
 ## Lo que simplifica
 
@@ -46,15 +46,16 @@ El router lleva además `politica drop` o `politica accept`, y una `regla` por l
 - Muestra un solo intento. En `intentos`, un SYN sin respuesta se repite al segundo y a los tres segundos, con la espera inicial y la duplicación del RFC 6298. Un Linux actual puede repetir en otros momentos.
 - Las reglas son las de lo que **cruza** el router. A lo que va dirigido al propio router no se le aplica ningún filtro.
 - No hay copias guardadas de DNS, ni pérdidas, ni tamaños máximos. Los números de secuencia de `capturar` son de ejemplo.
+- `aviso: …` quiere decir que llegó un aviso de otro equipo. `sin ruta` y `sin vecino` los dice el propio equipo.
 - Con un certificado malo dice una sola falla, en este orden: autoridad, nombre, fecha.
 
 ## Qué mira el comprobador
 
-Hace los pedidos de la tabla, por IPv4 y por IPv6 cuando corresponde, desde el equipo de cada red y desde otros dos que agrega en la misma red. Después prueba una muestra de lo que ninguna fila permite. **«Desde» es la interfaz por la que entra el pedido**, no la dirección que dice el paquete.
+Hace los pedidos de la tabla, por IPv4 y por IPv6 cuando corresponde, desde el equipo de cada red y desde otros dos que agrega en la misma red. Mira también que el DNS no dé, además, la dirección de otro equipo. Después prueba una muestra de lo que ninguna fila permite, con paquetes nuevos y con paquetes que el seguimiento no reconoce (`invalid`). **«Desde» es la interfaz por la que entra el pedido**, no la dirección que dice el paquete.
 
-Dice qué fila no se cumple, o por qué interfaz pasa algo de más. No dice dónde está la falla. Acepta cualquier reparación que cumpla la tabla sin cambiar los equipos, las redes, las direcciones del router, los puertos y servicios ni las autoridades en las que confía cada uno. El `ping` puede pasar o no: la tabla no lo nombra.
+Dice qué fila no se cumple, o por qué interfaz pasa algo de más. No dice dónde está la falla. Acepta cualquier reparación que cumpla la tabla sin cambiar los equipos, las redes, las direcciones del router, los puertos y servicios, el DNS que usa cada uno ni las autoridades en las que confía. El `ping` puede pasar o no: la tabla no lo nombra.
 
-Un resultado bueno quiere decir que la red cumple la tabla en lo que se probó. No revisa si cada valor es el más prolijo.
+Un resultado bueno quiere decir que la red cumple la tabla en lo que se probó. No compara cada valor con el plano: en `planes`, un `/19` o un `/25` pasan, aunque el prefijo de la red sea `/24`.
 
 ## Mantenimiento
 

@@ -1,5 +1,5 @@
 ---
-original: da3f3a16b3a5
+original: d6b98f1f3969
 ---
 # Solution: one capture, one broken network and six cases
 
@@ -20,9 +20,9 @@ Compare after writing your own. All the output is from `diagnostico.py`, which c
 
 The third doesn’t ask to open anything: it carries 48 bytes and an ACK, so for `pizarra` that connection was open. The other side doesn’t know it. It may have restarted, for example. Calling it “connection refused” hides what matters: before, there was one that did open. *(Class 8)*
 
-**5.** The TTL. The first RST arrives with 63: it crossed a router, so it suggests `grua`. The second arrives with 64, without anyone having subtracted. The router could have sent it, answering **with `grua`’s address**. That’s what a filter with `reject with tcp reset` does. It builds the same numbers the RFC asks for, which is why the numbers don’t tell them apart. *(Classes 5 and 14)*
+**5.** The TTL. The first RST arrives with 63: it crossed a router, so it suggests `grua`. The second arrives with 64, without anyone having subtracted. The router could have sent it, answering **with `grua`’s address**. That’s what a filter with `reject with tcp reset` does. It builds the same numbers the RFC asks for, which is why the numbers don’t tell them apart. The delay tells them apart too: the first comes back after 600 microseconds and the second after 200. It points the same way, that someone closer answered. It’s a weaker clue: on a real network the delay changes from one attempt to the next. *(Classes 5 and 15)*
 
-**6.** It isn’t enough. It’s a strong clue because we were told that everyone starts at 64 and that there’s a single router. A machine may use another initial value. The test is to capture on `grua`:
+**6.** It isn’t enough. The TTL is a strong clue because we were told that everyone starts at 64 and that there’s a single router. A machine may use another initial value. The test is to capture on `grua`:
 
 ```text
 09:14:02.100400 IP (ttl 63) 172.27.6.14.43110 > 172.27.19.8.6100: Flags [S], seq 1804220117, length 0
@@ -33,7 +33,7 @@ The third doesn’t ask to open anything: it carries 48 bytes and an ACK, so for
 
 The first and the third arrived, and `grua` answered. The second and the fourth don’t appear. Capturing on the router, on `grua`’s side, is also valid. *(Class 15)*
 
-**7.** A version that holds up: “On 6100, `grua` answered that nobody is there. The requests to 6200 and 6300 don’t reach `grua`, so we don’t know whether there’s a program there.” To find out, `ss -ltn` on `grua`. *(Classes 7 and 8)*
+**7.** A version that holds up: “On 6100, `grua` answered with a RST. Most likely nobody is listening there, although a filter on `grua` itself would give the same capture. The requests to 6200 and 6300 don’t reach `grua`, so nothing is known about those.” To find out, on `grua`, `ss -ltn` and its rules. *(Classes 7 and 8)*
 
 ## 2. The flying club, from the outside
 
@@ -60,7 +60,7 @@ The name was resolved, there was a route and **something** answered. That `archi
 
 If you expected `ping` to answer, your reasoning was sound too. What you couldn’t do is conclude anything from its silence: the table doesn’t allow it. *(Class 5)*
 
-That leaves (b). The A record gives `10.112.40.20`, which in the plan is `archivo`. Nobody listens on 9443 there, and that’s why it refuses. If you capture on `archivo`, you see the SYN come in and the RST go out. For (c), that same capture is enough: the RST came from a host, not from `r1`. *(Classes 8 and 11)*
+That leaves (b). The A record gives `10.112.40.20`, which in the plan is `archivo`. If you capture on `archivo`, you see the SYN come in and the RST go out. That rules out `r1` as the one that refused. Most likely nobody on `archivo` is listening on 9443, and `mostrar $R archivo` confirms it: it has only 8200, and no rules. *(Classes 8 and 11)*
 
 ## 3. Repairing one at a time
 
@@ -72,7 +72,7 @@ Read only the round you’re in.
 - **Change:** on `nombres`, `registro planes.aero.test A 10.112.40.26`.
 - **It gives** `planes.aero.test, puerto 9443: sin respuesta`, from both.
 
-Did it get worse? Before, a machine that wasn’t the right one answered. Now the request goes to the right one and gets lost. The plan says `.26`, so the change stays. *(Class 11)*
+Did it get worse? Before, a machine that wasn’t the right one answered. Now the request goes to the right one and gets lost. The plan says `.26`, so the change stays. Change the record, don’t add another: with both, some requests will go to the old address. *(Class 11)*
 
 ### Round 2: the rule
 
@@ -102,22 +102,16 @@ ARP, Request who-has 10.112.4.30 tell 10.112.40.26
 - The request arrives. `planes` asks on its own cable for `10.112.4.30`, as if it were its neighbor, and nobody answers. Its prefix is `/18`, which goes from `10.112.0.0` to `10.112.63.255`: `oficina` falls inside it. `hangar`, at `.72`, is outside, and that’s why it answers that one through the router.
 - **Change:** `/24` on `planes`. **It gives:** `despacho` sees the certificate error too.
 
-Adding on `planes` a route for `10.112.4.0/23` via `10.112.40.1` also works: it’s more specific than the `/18` and wins. It leaves the prefix wrong, so the next network in that range will have the same problem. A `/19` passes the checker by chance: today’s networks fall outside it, but it isn’t the network’s prefix. *(Classes 2, 3 and 4)*
+Adding on `planes` a route for `10.112.4.0/23` via `10.112.40.1` also works: it’s more specific than the `/18` and wins. It leaves the prefix wrong, so the next network in that range will have the same problem. Other prefixes, such as `/19` or `/25`, pass the checker because today’s machines happen to fall on the convenient side. They aren’t the network’s own: the plan says `/24`. *(Classes 2, 3 and 4)*
 
 ### Round 4: who signed it
 
 - **I see** `no conozco la autoridad que lo firmó`. The connection opens now: there’s no need to look at routes or IPv4 rules again.
 - The certificate is from the `Instalador` (installer), the test one the machine came with.
 - **Change:** one issued by the `Autoridad del aeroclub`. **Don’t** add the installer to the clients: each of them would then accept any certificate that installer signs.
-- **It gives** `certificado rechazado: no vale para el nombre que pedí` (it isn’t valid for the name I asked for), if you didn’t look at the name as well. *(Class 13)*
-
-### Round 5: for which name
-
-- The certificate says `planes-nuevo.aero.test`. The client reports one fault at a time, and the first was covering this one.
-- **Change:** it should say `planes.aero.test`. One that covers both names is also valid. If you corrected it together with the authority because you read the whole line, that’s fine: you knew it from the line and not from the message.
 - **It gives** `200 OK. Contestó 10.112.40.26`, from both. *(Class 13)*
 
-### Round 6: what nobody was reporting
+### Round 5: what nobody was reporting
 
 With the page open, `check.sh` says row 1 isn’t met, from either network:
 
@@ -155,6 +149,17 @@ planes.aero.test, puerto 9443: sin respuesta
 ```
 
 They are the ordinary request, `-4` and `-6`. Nobody who uses the page notices, because IPv6 works. And with `-4` it no longer says “refused,” as it did at the start: the rule that let requests reach 9443 on `archivo` is gone. **The same fault gives another message if what surrounds it has changed.**
+
+### The extra: two faults in one certificate
+
+With `-4`, first with both faults and then with the authority corrected: “I don’t know the authority that signed it” and “it isn’t valid for the name I asked for.”
+
+```text
+certificado rechazado: no conozco la autoridad que lo firmó
+certificado rechazado: no vale para el nombre que pedí
+```
+
+The program stops at the first fault it finds, and that one hides the other. This one looks at the authority first; another client may check them in a different order. That’s why it’s worth reading the whole certificate before asking for a new one. *(Class 13)*
 
 ## 4. Six separate cases
 

@@ -36,6 +36,31 @@ class Error(Exception):
     pass
 
 
+class Mal(ValueError):
+    """Una línea mal escrita, con el motivo ya explicado."""
+
+
+FORMAS = {                              # lo que se dice si el motivo no está explicado
+    "hoy": "hoy 2026-04-20",
+    "fila": "fila 1 | oficina | https://a.test:9443/ | planes | ipv4 ipv6",
+    "interfaz": "interfaz equipos 10.112.40.26/24",
+    "ruta": "ruta 10.9.0.0/16 via 10.112.40.1",
+    "dns": "dns 10.112.40.53",
+    "escucha": "escucha *:8080 http",
+    "registro": "registro a.test A 10.112.40.26",
+    "certificado": "certificado a.test | Autoridad | 2027-03-31",
+    "regla": "regla iifname \"oficina\" ip daddr 10.112.40.26 tcp dport 9443 accept",
+}
+
+
+def leer_bloque(texto):
+    """Una dirección o un bloque de red. Si le sobran bits, dice cuál es el de esa red."""
+    justo = ipaddress.ip_network(texto, strict=False)
+    if "/" in texto and ipaddress.ip_interface(texto).ip != justo.network_address:
+        raise Mal(f"a ese bloque le sobran bits: el de esa red es {justo}")
+    return justo
+
+
 # ---------------------------------------------------------------- la red escrita
 
 @dataclass
@@ -102,7 +127,7 @@ class Red:
 def leer_escucha(texto):
     m = re.fullmatch(r"(\*|\[[0-9a-fA-F:.]+\]|[0-9.]+):(\d+) (http|https|dns|otro)", texto)
     if not m:
-        raise ValueError("se escribe «escucha *:8080 http»")
+        raise ValueError
     donde, puerto = m[1].strip("[]"), int(m[2])
     if donde == "*":
         return None, (4, 6), puerto, m[3]
@@ -125,7 +150,7 @@ def leer(ruta):
         try:
             if clave in ("equipo", "router"):
                 if not re.fullmatch(r"[\w-]+", resto) or resto in red.equipos:
-                    raise ValueError("falta el nombre, o está repetido")
+                    raise Mal("falta el nombre, o está repetido")
                 actual = red.equipos[resto] = Equipo(resto, clave == "router", [renglon])
                 continue
             if clave == "hoy":
@@ -140,20 +165,20 @@ def leer(ruta):
                 red.intentos.append(resto.split())
                 continue
             if actual is None:
-                raise ValueError("esta línea va debajo de un equipo o de un router")
+                raise Mal("esta línea va debajo de un equipo o de un router")
             actual.lineas.append(renglon)
             if clave == "interfaz":
                 nombre, direccion = resto.split()
                 if "/" not in direccion:
-                    raise ValueError("a la dirección le falta el prefijo")
+                    raise Mal("a la dirección le falta el prefijo")
                 actual.interfaces.append((nombre, ipaddress.ip_interface(direccion)))
             elif clave == "ruta":
                 destino, _, via = resto.partition(" via ")
                 via = ipaddress.ip_address(via)
                 por_defecto = "0.0.0.0/0" if via.version == 4 else "::/0"
-                bloque = ipaddress.ip_network(por_defecto if destino == "default" else destino)
+                bloque = leer_bloque(por_defecto if destino == "default" else destino)
                 if bloque.version != via.version:
-                    raise ValueError("el destino y el siguiente son de versiones distintas")
+                    raise Mal("el destino y el siguiente son de versiones distintas")
                 actual.rutas.append((bloque, via))
             elif clave == "dns":
                 actual.dns.append(ipaddress.ip_address(resto))
@@ -165,7 +190,7 @@ def leer(ruta):
                 nombre, tipo, direccion = resto.split()
                 direccion = ipaddress.ip_address(direccion)
                 if VERSION.get(tipo) != direccion.version:
-                    raise ValueError("A lleva una dirección IPv4 y AAAA, una IPv6")
+                    raise Mal("A lleva una dirección IPv4 y AAAA, una IPv6")
                 actual.registros.append((nombre.rstrip(".").lower(), tipo, direccion))
             elif clave == "certificado":
                 nombres, autoridad, hasta = (t.strip() for t in resto.split("|"))
@@ -173,14 +198,15 @@ def leer(ruta):
                                       datetime.date.fromisoformat(hasta))
             elif clave == "politica":
                 if resto not in ("accept", "drop"):
-                    raise ValueError("la política es accept o drop")
+                    raise Mal("la política es accept o drop")
                 actual.politica = resto
             elif clave == "regla":
                 actual.reglas.append(leer_regla(resto))
             else:
-                raise ValueError(f"no conozco «{clave}»")
+                raise Mal(f"no conozco «{clave}»")
         except ValueError as e:
-            raise Error(f"{ruta}, línea {n}: {e}. Dice: {limpio}") from None
+            motivo = e if isinstance(e, Mal) else f"se escribe «{FORMAS[clave]}»"
+            raise Error(f"{ruta}, línea {n}: {motivo}. Dice: {limpio}") from None
     usadas = {}
     for e in red.equipos.values():
         for direccion in e.direcciones():
@@ -205,9 +231,9 @@ ESTADOS = {"new", "established", "related", "invalid"}
 
 def valor(campo, texto, version):
     if campo in ("origen", "destino"):
-        bloque = ipaddress.ip_network(texto)
+        bloque = leer_bloque(texto)
         if bloque.version != version:
-            raise ValueError(f"{texto} no es de IPv{version}")
+            raise Mal(f"{texto} no es de IPv{version}")
         return bloque
     if campo in ("porigen", "pdestino"):
         a, _, b = texto.partition("-")
@@ -215,7 +241,7 @@ def valor(campo, texto, version):
     if campo == "version":
         return VERSIONES[texto]
     if campo == "estado" and texto not in ESTADOS:
-        raise ValueError(f"no conozco el estado {texto}")
+        raise Mal(f"no conozco el estado {texto}")
     return texto.strip('"')
 
 
@@ -226,7 +252,7 @@ def leer_regla(texto):
     while piezas:
         p = piezas.pop(0)
         if veredicto:
-            raise ValueError(f"no entiendo «{p}» después de «{veredicto}»")
+            raise Mal(f"no entiendo «{p}» después de «{veredicto}»")
         if p == "counter":
             continue
         if p in ("accept", "drop"):
@@ -236,7 +262,7 @@ def leer_regla(texto):
             veredicto = "reject"
             if piezas:
                 if piezas != ["with", "tcp", "reset"]:
-                    raise ValueError("de reject entiendo «reject» y «reject with tcp reset»")
+                    raise Mal("de reject entiendo «reject» y «reject with tcp reset»")
                 condiciones.append(("proto", False, ["tcp"]))
                 piezas, veredicto = [], "reset"
             continue
@@ -245,7 +271,7 @@ def leer_regla(texto):
         elif piezas and (p, piezas[0]) in CAMPOS:
             campo = CAMPOS[p, piezas.pop(0)]
         else:
-            raise ValueError(f"no entiendo «{p}»")
+            raise Mal(f"no entiendo «{p}»")
         version = {"ip": 4, "ip6": 6}.get(p)
         if version:
             condiciones.append(("version", False, [version]))
@@ -264,7 +290,7 @@ def leer_regla(texto):
                 if pieza != ",":
                     valores.append(pieza)
             if not piezas:
-                raise ValueError("falta cerrar una llave")
+                raise Mal("falta cerrar una llave")
             piezas.pop(0)
         elif piezas:
             valores.append(piezas.pop(0))
@@ -272,13 +298,15 @@ def leer_regla(texto):
                 piezas.pop(0)
                 valores.append(piezas.pop(0) if piezas else "")
         if not valores:
-            raise ValueError(f"falta el valor de «{p}»")
+            raise Mal(f"falta el valor de «{p}»")
         try:
             condiciones.append((campo, negada, [valor(campo, v, version) for v in valores]))
-        except KeyError:
-            raise ValueError(f"no entiendo {valores}") from None
+        except Mal:
+            raise
+        except (KeyError, ValueError):
+            raise Mal(f"no entiendo «{', '.join(valores)}»") from None
     if not veredicto:
-        raise ValueError("falta accept, drop o reject al final")
+        raise Mal("falta accept, drop o reject al final")
     return condiciones, veredicto
 
 
@@ -427,7 +455,7 @@ def conectar(red, equipo, destino, puerto, propio=PUERTO_PROPIO, proto="tcp", se
     p = Paquete(origen, destino, proto, propio, puerto, dice=abre, rst=numeros_rst(seq, None, 1))
     paso, otro = viaje.mandar(equipo, p)
     if paso == "sin vecino":
-        return "aviso: Host unreachable", None, viaje
+        return "sin vecino: Host unreachable", None, viaje
     if paso == "llegó":
         servicio = otro.atiende(destino, puerto)
         vuelta = Paquete(destino, origen, proto, puerto, propio, "established")
@@ -462,7 +490,7 @@ def ping(red, equipo, destino):
         return "sin ruta: Network is unreachable"
     paso, otro = viaje.mandar(equipo, Paquete(origen, destino, "icmp", dice="ICMP echo request"))
     if paso == "sin vecino":
-        return "aviso: Host unreachable"
+        return "sin vecino: Host unreachable"
     if paso == "llegó":
         r = Paquete(destino, origen, "icmp", estado="established", dice="ICMP echo reply")
         paso, quien = viaje.mandar(otro, r)
@@ -614,12 +642,12 @@ def otros_equipos(original, copia, red):
 
 def lo_que_no_se_toca(original, copia):
     def quieto(red):
-        return {n: (e.router, sorted({r for r, _ in e.interfaces}), sorted({(p, s) for _, _, p, s in e.escucha}),
+        return {n: (e.router, sorted({r for r, _ in e.interfaces}), sorted({(p, s) for _, _, p, s in e.escucha}), e.dns,
                     sorted(map(str, e.interfaces)) if e.router else None)
                 for n, e in red.equipos.items()}
     if copia.hoy != original.hoy or quieto(copia) != quieto(original):
         return ["Cambió algo que no se toca: los equipos, las redes, las direcciones del router, "
-                "los puertos y servicios de cada equipo o la fecha."]
+                "los puertos y servicios de cada equipo, el DNS que usa cada uno o la fecha."]
     if any(e.confia != original.equipos[n].confia for n, e in copia.equipos.items()):
         return ["Un equipo confía en otras autoridades que las del principio."]
     return []
@@ -640,6 +668,10 @@ def filas_que_fallan(original, copia):
                     else:
                         anduvo, _, otro = pedir(probada, quien, pide, (v,))
                         bien &= anduvo and otro.nombre == hacia
+                        # El DNS no tiene que dar, además, la dirección de otro equipo.
+                        dadas, _ = preguntar(probada, quien, urlsplit(pide).hostname)
+                        suyas = copia.equipos[hacia].direcciones()
+                        bien &= all(d in suyas for ds in dadas.values() for d in ds if d.version == v)
             if not bien:
                 malas.append(f"No se cumple la fila {numero}, desde {red}.")
     return malas
@@ -676,6 +708,7 @@ def pasa_de_mas(original, copia):
     mira = {campo for condiciones, _ in router.reglas for campo, _, _ in condiciones}
     origenes = direcciones if "origen" in mira else {i.version: i.ip for _, i in router.interfaces}.values()
     propios = propios if "porigen" in mira else {PUERTO_PROPIO}
+    estados = ("new", "invalid") if "estado" in mira else ("new",)
     malas = set()
     for entra in dict.fromkeys(r for r, _ in router.interfaces):
         for d, sale in destinos:
@@ -683,8 +716,8 @@ def pasa_de_mas(original, copia):
                 for puerto in puertos:
                     if sale == entra or (entra, d, proto, puerto) in permitido or entra in malas:
                         continue
-                    if any(filtrar(router, Paquete(o, d, proto, q, puerto), entra, sale) == "accept"
-                           for o in origenes if o.version == d.version for q in propios):
+                    if any(filtrar(router, Paquete(o, d, proto, q, puerto, estado), entra, sale) == "accept"
+                           for o in origenes if o.version == d.version for q in propios for estado in estados):
                         malas.add(entra)
     return [f"Pasa algo que ninguna fila permite: entra por {r}." for r in sorted(malas)]
 

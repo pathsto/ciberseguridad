@@ -78,10 +78,8 @@ cambiar 's#40.26/18#40.26/24#'
 da 'certificado rechazado: no conozco la autoridad que lo firmó' pedir $red despacho $url
 rechaza 'fila 1, desde oficina' 'también el prefijo'
 cambiar 's/| Instalador/| Autoridad del aeroclub/'
-da 'certificado rechazado: no vale para el nombre que pedí' pedir $red despacho $url
-rechaza 'fila 1, desde oficina' 'también la autoridad'
-cambiar 's/planes-nuevo/planes/'
 da '200 OK. Contestó 10.112.40.26' pedir $red despacho $url
+da '200 OK. Contestó 10.112.40.26' pedir $red tablero $url
 da "$nada" pedir $red despacho $url -6
 rechaza 'fila 1, desde oficina' 'anda por IPv4 y no por IPv6'
 regla='    regla iifname { "oficina", "hangar" } ip6 daddr 2001:db8:a1:40::26 tcp dport 9443 accept'
@@ -91,6 +89,17 @@ da '200 OK. Contestó 2001:db8:a1:40::26' pedir $red despacho $url
 da '200 OK. Contestó 10.112.40.26' pedir $red despacho $url -4
 acepta 'la red reparada'
 cp "$red" bien
+
+echo '== la predicción del cierre y el extra'
+cambiar 's/registro planes.aero.test A .*/registro planes.aero.test A 10.112.40.20/'
+da '200 OK. Contestó 2001:db8:a1:40::26' pedir $red despacho $url
+da "$nada" pedir $red despacho $url -4
+da '200 OK. Contestó 2001:db8:a1:40::26' pedir $red despacho $url -6
+cp bien "$red"
+cambiar 's/certificado .*/certificado planes-nuevo.aero.test | Instalador | 2027-03-31/'
+da 'certificado rechazado: no conozco la autoridad que lo firmó' pedir $red despacho $url -4
+cambiar 's/| Instalador/| Autoridad del aeroclub/'
+da 'certificado rechazado: no vale para el nombre que pedí' pedir $red despacho $url -4
 
 echo '== otras reparaciones que valen'
 vale() { cp bien "$red"; cambiar "$2"; acepta "$1"; }
@@ -107,6 +116,10 @@ vale 'otra dirección para planes' 's/10\.112\.40\.26/10.112.40.31/'
 vale 'una regla por red' "s/^$regla/    regla iifname \"oficina\" ip6 daddr 2001:db8:a1:40::26 tcp dport 9443 accept\\
     regla iifname \"hangar\" ip6 daddr 2001:db8:a1:40::26 tcp dport 9443 accept/"
 vale 'th dport' '/tcp dport 53/d; s/udp dport 53/th dport 53/'
+
+# No son el prefijo de la red, y la clase lo dice: el comprobador no compara con el plano.
+for n in 19 20 21 25 26 27; do vale "el prefijo /$n" "s#40.26/24#40.26/$n#"; done
+vale 'ct state new' 's/tcp dport 9443 accept/tcp dport 9443 ct state new accept/'
 
 echo '== reparaciones que no valen'
 no() { cp bien "$red"; cambiar "$3"; rechaza "$2" "$1"; }
@@ -125,6 +138,17 @@ no 'respuestas por puerto de origen' "$mas" 's/^    politica drop/&\
 no 'también visitas' "$mas" 's/{ "oficina", "hangar" } ip6/{ "oficina", "hangar", "visitas" } ip6/'
 no 'la regla vieja quedó' "$mas" 's/^    politica drop/&\
     regla iifname "oficina" ip daddr 10.112.40.20 tcp dport 9443 accept/'
+no 'paquetes inválidos' "$mas" 's/established,related accept/established,related,invalid accept/'
+no 'todo lo que no sea nuevo' "$mas" 's/ct state established,related accept/ct state != new accept/'
+no 'dos registros A' 'fila 1, desde oficina' 's/^    registro planes.aero.test A .*/&\
+    registro planes.aero.test A 10.112.40.20/'
+no 'dos registros A, al revés' 'fila 1, desde hangar' 's/^    registro planes.aero.test A .*/    registro planes.aero.test A 10.112.40.20\
+&/'
+no 'un AAAA de más' 'fila 1, desde oficina' 's/^    registro planes.aero.test AAAA .*/&\
+    registro planes.aero.test AAAA 2001:db8:a1:40::99/'
+for n in 16 17 18 28; do no "el prefijo /$n" 'fila 1, desde oficina' "s#40.26/24#40.26/$n#"; done
+no 'otro DNS' 'no se toca' 's/^    dns 10.112.40.53/    dns 10.112.40.20/'
+no 'sin DNS' 'no se toca' '/^    dns /d'
 no 'media oficina' 'fila 2, desde oficina' 's#regla iifname "oficina" ip daddr#regla iifname "oficina" ip saddr 10.112.4.0/24 ip daddr#'
 no 'un solo equipo' 'fila 2, desde oficina' 's#regla iifname "oficina" ip daddr#regla iifname "oficina" ip saddr 10.112.4.30 ip daddr#'
 no 'una ruta para media oficina' 'fila 1, desde oficina' 's#40.26/24#40.26/18#; s#^    escucha \*:9443 https#    ruta 10.112.4.0/24 via 10.112.40.1\
@@ -144,6 +168,13 @@ mal 'está en dos equipos' 's/10\.112\.40\.26/10.112.40.20/'
 mal 'le falta el prefijo' 's#10.112.40.26/24#10.112.40.26#'
 mal 'no es de IPv4' 's/ip daddr 10.112.40.26/ip daddr 2001:db8:a1:40::26/'
 mal 'no entiendo «puerto»' 's/tcp dport 9443/puerto 9443/'
+mal 'le sobran bits: el de esa red es 10.112.40.0/24' 's#ip daddr 10.112.40.26#ip daddr 10.112.40.26/24#'
+mal 'le sobran bits: el de esa red es 0.0.0.0/0' 's#ruta default via 10.112.40.1#ruta 10.112.40.1/0 via 10.112.40.1#'
+mal 'se escribe «registro' 's/A 10.112.40.26/A 10.112.40.260/'
+mal 'se escribe «interfaz' 's#interfaz equipos 10.112.40.26/24#interfaz 10.112.40.26/24#'
+mal 'se escribe «certificado' 's/| 2027-03-31/| marzo/'
+mal 'no entiendo «10.112.40.260»' 's/ip daddr 10.112.40.26/ip daddr 10.112.40.260/'
+mal 'no entiendo «https»' 's/tcp dport 9443/tcp dport https/'
 mal 'falta accept, drop o reject' 's/tcp dport 9443 accept/tcp dport 9443/'
 
 echo '== el refugio del ensayo'

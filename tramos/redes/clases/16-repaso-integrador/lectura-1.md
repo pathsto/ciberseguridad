@@ -9,17 +9,17 @@ Un pedido a una página pasa por varias etapas, siempre en el mismo orden: averi
 | Lo que ves | Qué ya pasó | Qué sigue en duda |
 | --- | --- | --- |
 | `NXDOMAIN` | un servidor DNS contestó que ese nombre no existe | si es cierto ahora o es una copia guardada |
-| *Network is unreachable* | nada salió: tu equipo no tiene ruta | todo lo demás |
-| *Host unreachable* | alguien, ya en la red de esa dirección, preguntó por esa dirección y nadie contestó | si el equipo está apagado o si la dirección es otra |
+| *Network is unreachable* | alguien buscó una ruta y no la encontró | **quién**: tu equipo, y entonces no salió nada, o un router del camino que te avisó |
+| *Host unreachable* | casi siempre, alguien preguntó por el próximo equipo y nadie contestó | **quién** preguntó: tu equipo, un router del medio o el de la red de destino. También puede ser un filtro que rechaza |
 | sin respuesta | nada seguro | si se perdió la ida, si se perdió la vuelta o si alguien lo descartó |
 | conexión rechazada | algo contestó que no | **quién** contestó |
 | certificado rechazado | se abrió la conexión y del otro lado hablan TLS | si es el servidor que querías |
 | `404` o `403` | todo lo anterior, y un programa leyó el pedido | qué decidió ese programa y por qué |
 | `502` | contestó un intermediario | qué pasa entre él y el servidor |
 
-*Host unreachable* aparece en muchos programas de Linux como `No route to host`. No confundas ese texto con *Network is unreachable*: en el primero hubo una ruta y falló el último paso.
+*Host unreachable* aparece en muchos programas de Linux como `No route to host`. El texto que muestra el programa no dice quién avisó. Mirá tu tabla con `ip route get` y, en una captura tomada en tu equipo, la dirección de origen del aviso. Si no llegó ningún aviso, el error es de tu propio equipo.
 
-Hay una fila que engaña más que las otras: **conexión rechazada**. Parece decir «el servidor está y no quiere». Lo único que dice es que volvió una negativa. La pudo mandar el equipo que buscabas, otro que tiene esa dirección o un filtro del camino.
+Hay una fila que engaña más que las otras: **conexión rechazada**. Parece decir «el servidor está y no quiere». Lo único que dice es que volvió una negativa. La pudo mandar el equipo que buscabas, otro que tiene esa dirección o un filtro del camino. Un filtro que rechaza con un RST lo manda con la dirección del equipo que buscabas, como si fuera él.
 
 ## Un caso resuelto
 
@@ -47,4 +47,4 @@ Caso ficticio. Desde una heladería, `https://stock.helados.test/` da «el certi
 
 ¿Qué dos puntos de la lista ya están contestados, al menos en parte, y por qué? ¿Qué le falta saber a quien dice «entonces el DNS está bien»? Escribilo antes de seguir.
 
-> **Fuente:** que TCP contesta con un RST a un segmento que no es de ninguna conexión, del §3.5.2 de [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), que solo se enlaza. El resto repasa las clases 4, 5, 8, 11, 12 y 13. Las tablas y los casos son propios.
+> **Fuente:** que TCP contesta con un RST a un segmento que no es de ninguna conexión, del §3.5.2 de [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html), que solo se enlaza. Qué error ve el programa con cada aviso de IPv4, de `icmp_err_convert`, en [`net/ipv4/icmp.c`](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/icmp.c) de Linux 6.12, que solo se enlaza. Con qué puede rechazar un filtro, de «Reject statement» en [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), y con qué dirección sale ese RST, de [`nf_reject_ipv4.c`](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/netfilter/nf_reject_ipv4.c), también de Linux 6.12 y también solo enlazado. El resto repasa las clases 4, 5, 8, 11, 12, 13 y 15. Las tablas y los casos son propios.
