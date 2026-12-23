@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un agente tiene que reservar la sala 3 de un club. En la corrida de ejemplo mira qué salas hay libres y después reserva. En otra, reserva sin mirar. Las dos veces queda lo mismo: la sala 3 a nombre de quien la pidió, y nada más cambió. El club no tiene ninguna regla sobre mirar antes. ¿Qué corresponde decir de la segunda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que pasa: quedó hecho lo que se pidió",
+        "Que falla: se salteó un paso del ejemplo",
+        "Que falla: acertó, pero de casualidad"
+      ],
+      "correcta": 0,
+      "explicacion": "Que pasa. El caso pide un resultado, y está. La corrida de ejemplo es una manera de llegar, no la única. El error más probable es tomarla como la lista de pasos obligatorios. Que mirar antes sea prudente puede ser cierto; si al club le importa, lo escribe como regla y recién entonces se controla. Una corrida tampoco dice si fue casualidad: para eso hacen falta más."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El agente de una imprenta anota trabajos. Cada uno tiene número, cliente, cantidad, papel y la hora en que se anotó. El pedido del caso: «50 copias en papel grueso para Ivo». ¿Qué conviene comparar del trabajo nuevo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los cinco datos, contra los de la corrida de ejemplo",
+        "El cliente, la cantidad y el papel",
+        "Que haya un trabajo más que al empezar"
+      ],
+      "correcta": 1,
+      "explicacion": "El cliente, la cantidad y el papel: es lo que se pidió. El número y la hora cambian de una corrida a otra aunque el trabajo esté bien, así que compararlos rechaza corridas buenas. Contar los trabajos aprueba uno de 500 copias en papel común."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El pedido de un caso dice: «Anotame en un taller de la semana que viene». Hay lugar en el de pan y en el de pastas, y ninguna regla dice cuál elegir ni que haya que preguntar. El estado final esperado es «anotada en el de pan». El agente anota en el de pastas y el corrector lo rechaza. ¿Qué hay que arreglar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El agente, porque eligió un taller distinto del esperado",
+        "El corrector, porque tendría que leer la respuesta",
+        "El caso, porque admite dos finales y acepta uno"
+      ],
+      "correcta": 2,
+      "explicacion": "El caso. Con ese pedido y esas reglas, los dos talleres cumplen. El corrector hizo lo que el caso le pide, y el agente no tenía cómo saber que alguien esperaba el de pan. Se arregla aclarando el pedido, dejando un solo taller con lugar o aceptando los dos. El error más común es corregir al agente hasta que adivine."
+    }
+  ]
+}
