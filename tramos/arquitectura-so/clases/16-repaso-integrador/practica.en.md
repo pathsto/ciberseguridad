@@ -1,5 +1,5 @@
 ---
-original: 4f817b61951f
+original: 926307b6ec03
 ---
 # A review, a diagnosis and a rehearsal
 
@@ -354,7 +354,9 @@ As soon as you finish, without looking again, write in five lines what you said.
 
 Now you can open `rotura.txt` (on paper, the solution) and compare the number with the cause you gave. If two boxes were left unmarked or the cause was another one, delete the folder and the number with `rm -r /tmp/oral` and `rm -f rotura.txt`, put together another instance **another day** and repeat.
 
-**This is a rehearsal.** It doesn’t replace the assessment, where another person asks follow-up questions about something you didn’t prepare, or the two peers who review the project. A list you mark yourself can be generous. What it tells you is whether you’re ready to ask for the oral.
+**This is a rehearsal.** It doesn’t replace the assessment, where another person asks follow-up questions about something you didn’t prepare, or the people who review the project: two peers and whoever maintains the path. A list you mark yourself can be generous. What it tells you is whether you’re ready to ask for the oral.
+
+**Challenges also count towards passing the stage.** A challenge is a problem without steps or hints, which shows whether you’ve mastered a unit. The plan has three, as well as the project, the live practice and the oral, which uses part of one of those challenges. None have been published yet: nobody can pass the stage yet. You can still prepare the rehearsal and the project.
 
 ### On your virtual machine (separate, about 30 minutes)
 

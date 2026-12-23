@@ -23,7 +23,7 @@
     "Scripts de administración en Bash y PowerShell"
   ],
   "horas": 80,
-  "proyecto": "Un servidor Linux de base, montado y documentado con scripts reproducibles. Comprobá en una máquina virtual propia que los scripts permiten repetir la instalación. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron el tramo.",
+  "proyecto": "Un servidor Linux de base, montado y documentado con scripts reproducibles. Comprobá en una máquina virtual propia que los scripts permiten repetir la instalación. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron el tramo y quien mantiene el camino.",
   "evaluacion_sin_ia": "Práctica en vivo, sin asistencia y en una máquina virtual sin conexión: diagnosticar y reparar un sistema que no funciona. En el oral sin asistencia, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos tramos anteriores.",
   "clases": [
     {
@@ -139,5 +139,28 @@
       "titulo": "Controlar los permisos y el aislamiento de archivos con scripts de Bash y PowerShell",
       "clases": [8, 9, 10, 11, 12]
     }
-  ]
+  ],
+  "evaluacion": {
+    "carpeta": "evaluacion",
+    "examinador": "examinador.md",
+    "casos": { "archivo": "casos.md", "pares": [{ "caso": "A", "variante": "A2" }, { "caso": "B", "variante": "B2" }] },
+    "lista": "lista.md",
+    "esenciales": [1, 2, 3, 4, 5],
+    "verdadero_falso": {
+      "archivo": "verdadero-falso.json",
+      "por_criterio": 4,
+      "aprueba": 26,
+      "minimo_por_criterio": 2,
+      "criterios": [
+        { "prefijo": "vf-cpu", "nombre": "CPU, caché y memoria virtual", "clases": [1, 2] },
+        { "prefijo": "vf-vir", "nombre": "Máquinas virtuales y contenedores", "clases": [3, 10] },
+        { "prefijo": "vf-pro", "nombre": "Procesos e hilos", "clases": [4, 5] },
+        { "prefijo": "vf-sis", "nombre": "Windows, Linux y llamadas al sistema", "clases": [6, 7] },
+        { "prefijo": "vf-arc", "nombre": "Archivos, enlaces y permisos", "clases": [8, 9] },
+        { "prefijo": "vf-scr", "nombre": "Scripts en Bash y PowerShell", "clases": [11, 12] },
+        { "prefijo": "vf-srv", "nombre": "El servidor y sus scripts", "clases": [13, 14] },
+        { "prefijo": "vf-dia", "nombre": "Otra máquina y diagnóstico", "clases": [15, 16] }
+      ]
+    }
+  }
 }

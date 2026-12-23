@@ -1,11 +1,11 @@
 ---
-original: 1eaae6ffec29
+original: 5ea09f9ebd77
 ---
 # What you show and what you take out first
 
 ## What gets published
 
-The stage’s project is your server: the scripts that set it up, the sheet with the order and a **verification report** that says what evidence there is for each result. It goes to a repository, a folder with a history that other people can read, and it’s reviewed by two peers who have already passed the stage.
+The stage’s project is your server: the scripts that set it up, the sheet with the order and a **verification report** that says what evidence there is for each result. It goes to a repository, a folder with a history that other people can read, and it’s reviewed by two peers who have already passed the stage and by whoever maintains the path.
 
 A peer wasn’t at your machine. They can only believe what they can check. That’s why each row of the report has four pieces of data:
 
