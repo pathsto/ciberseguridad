@@ -1,0 +1,32 @@
+{
+  "original": "beec062b3f47",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Two applications let people sign in with the account of one same service. When someone signs in to one, the service hands that application a signed message saying who they are. The person in charge of the first takes the message it received about Laura and shows it to the second. The service’s signature is authentic. What should the second one do?",
+      "opciones": [
+        "Accept it: the service says it’s Laura, and the signature proves it",
+        "Reject it: it was made for the other application",
+        "Accept it if it hasn’t expired yet"
+      ],
+      "explicacion": "Reject it. The signature shows that the service wrote it, and nothing more. It wrote it to the first application, when Laura signed in there. If the second one accepted it, any application that receives Laura could pass as her in the others. That’s why the token carries an audience, `aud`. The most likely mistake is the first: it confuses “it’s authentic” with “it’s for me”. The expiry doesn’t fix it either: a freshly made message is still for someone else."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Someone in support pastes a token into a program that shows what’s inside it. It says the right issuer, the right audience and a date that’s still valid. What can they state?",
+      "opciones": [
+        "That the provider issued it, because the fields match",
+        "That no one changed it, because it could be read without errors",
+        "What the token says, and nothing about who wrote it"
+      ],
+      "explicacion": "What it says, and nothing more. The fields are written by whoever builds the token: anyone can put in any issuer they like. The most likely mistake is the first, because the fields look perfect. It being read without errors proves nothing either: base64url uses no key. What’s missing is verifying the signature with the provider’s public key that the application already has."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A provider serves two veterinary hospitals and signs for both with the same key. The application of the North hospital receives a token with its signature in order, `aud` with its name and still valid. The issuer is the South hospital’s. What’s the right thing to do?",
+      "opciones": [
+        "Reject it because of the issuer, even if the signature passes",
+        "Accept it: the signature passes and the audience is right",
+        "Reject it because of the signature: it must have come from another key"
+      ],
+      "explicacion": "Reject it because of the issuer. The signature says which key was used, and here the key belongs to both hospitals. `iss` says who issued it, and the North’s application expects another one. The most likely mistake is the second, because the signature seems to settle everything. The third option reaches the right result for a false reason: the question says the signature is in order."
+    }
+  }
+}
