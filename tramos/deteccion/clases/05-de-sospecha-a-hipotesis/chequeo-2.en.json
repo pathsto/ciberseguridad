@@ -1,0 +1,32 @@
+{
+  "original": "f0a5183e40e3",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a historical archive you search for whether the account `visitas` deleted records from 1 to 5 April. The query gives zero rows. The source’s card says: “records additions and changes; deletions are not recorded”. Of the 120 signals, all 120 are there. What do you write?",
+      "opciones": [
+        "No deletion by `visitas` appears from 1 to 5 April",
+        "It cannot be seen: this source doesn’t record deletions",
+        "It can’t be known: part of the log may be missing"
+      ],
+      "explicacion": "It cannot be seen. The 120 signals, 5 days times 24 hours, say that the log worked. They don’t say that it keeps deletions, and the card warns that it doesn’t. With a hundred deletions the query would also give zero. The first option is the easiest trap, because it has dates and sounds complete. The third invents a gap that the signals rule out: the problem is a different one."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. You’re searching for logins by `invitado` on the machines `sala` and `taller`, from 10 to 12 May inclusive. The source records each login and sends one signal per hour from each machine. The query gives zero rows and you count 138 signals. What do you do?",
+      "opciones": [
+        "I write that it does not appear: 138 signals are more than the 72 hours in the period",
+        "I find out which signals are missing and separate those hours and that machine in the answer",
+        "I discard the whole search: with signals missing nothing can be said"
+      ],
+      "explicacion": "There should be 2 machines × 3 days × 24 hours = 144, and 6 are missing. In those hours it can’t be known, and in the rest it does not appear. The first counts the hours and forgets that there are two machines. The third throws away 138 hours of log that do answer. The answer is split, with the dates of each part."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A query searches for logins by the account `Lucía` in March and gives zero rows. The source records logins and is complete. In February there was a login of hers, which you saw in the log. You run the same query from February and it also gives zero rows. What did you learn?",
+      "opciones": [
+        "That the query doesn’t recognize that account: it has to be corrected",
+        "That she didn’t log in in March: the two searches give the same",
+        "That in February the log was incomplete for a few hours"
+      ],
+      "explicacion": "That the query doesn’t even find what you know is there. The name may be written wrong, for example `Lucía` where the log says `lucia`, or there may be a condition too many. That’s a control test, and it failed. The second option takes two bad results as a confirmation. The third can’t be the cause: you saw that February login in the log."
+    }
+  }
+}

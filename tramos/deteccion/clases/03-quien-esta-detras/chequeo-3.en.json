@@ -1,0 +1,32 @@
+{
+  "original": "5ff958e23d5d",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A museum has 500 events. The join with the identity table gives 504 rows, with 500 distinct ids. What happened?",
+      "opciones": [
+        "Some events found more than one identity",
+        "Four lines were repeated in the logs",
+        "Four events that had no identity were lost"
+      ],
+      "explicacion": "Some event found more than one row that held at that time: some periods overlap, or the source isn’t being compared. It may be four events with two matches or one with five. A line repeated in the log has its own id, so it’s already counted in the 500. And if events had been lost, there would be fewer distinct ids. You don’t fix it by taking rows out of the result: you correct the table or the query."
+    },
+    "c3-2": {
+      "enunciado": "Someone writes the join with `LEFT JOIN`, leaves the source and the name in `ON`, and moves the two conditions on the times to `WHERE`. What happens to the events that have no identity at all?",
+      "opciones": [
+        "They come out just the same, with `NULL`",
+        "They come out more than once",
+        "They don’t come out"
+      ],
+      "explicacion": "They don’t come out. The `LEFT JOIN` keeps them with `NULL` in `desde`, and then `WHERE` asks whether `desde <= hora`. With `NULL` that doesn’t give true, and the row goes. The result looks tidy, and what’s missing is precisely the events nobody can explain. You discover it by comparing the distinct ids with the total number of events. The conditions that decide the match go in `ON`."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A radio station joins 900 events: 840 with one identity, 40 with no identity and 20 doubtful. 900 rows come out, with 900 distinct ids. What is proven?",
+      "opciones": [
+        "That the 840 have the right identity",
+        "That each event came out once and is in a group",
+        "That there are no overlapping periods in the table"
+      ],
+      "explicacion": "Only that no event was lost or repeated. If someone wrote down the time of a change of owner wrong, the events from that stretch go to the wrong person and the numbers don’t change. And there can be overlapping periods without any event falling there: they’ll show up the day one does. The count is necessary and cheap; the rest is checked with the papers and by comparing the table with itself."
+    }
+  }
+}

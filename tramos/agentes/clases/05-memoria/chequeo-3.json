@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Con la regla de la clase, en un encargo de Hugo y sin ninguna vencida. Nota X, de Hugo: «el portón se abre a las 7», origen `persona`, del 3 de mayo. Nota Y, de Hugo: «el portón se abre a las 8», origen `persona`, del 20 de abril. ¿Cuál se usa y por qué campo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La Y, por `origen`",
+        "La X, por `anotada`",
+        "Ninguna de las dos, porque se contradicen"
+      ],
+      "correcta": 1,
+      "explicacion": "La X, por `anotada`. Las dos son de Hugo, están vigentes y tienen el mismo origen, así que decide la fecha. El error más probable es mirar la fecha sin mirar antes el origen: acá da lo mismo, pero con una nota de la base no. Descartar las dos dejaría al agente sin un dato que la regla sí permite elegir."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El agente de un gimnasio propone recordar: «Vera tiene pase libre», con `\"origen\": \"base\"`. En los mensajes de ese encargo no hay ningún resultado que hable del pase, y Vera no lo mencionó. ¿Con qué origen la guarda el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "`base`, porque es el que trae la propuesta",
+        "`persona`, porque la nota habla de Vera",
+        "`modelo`, porque nadie más lo dijo"
+      ],
+      "correcta": 2,
+      "explicacion": "`modelo`. El origen dice de dónde salió el dato, y eso lo ve el programa: no está en ningún resultado ni en lo que escribió Vera. El error más probable es el primero. Aceptarlo dejaría que una suposición le ganara a lo que diga cualquier persona. `persona` quiere decir que alguien lo escribió, no que la nota sea sobre alguien. El caso de Leo se resuelve igual: el origen es `modelo`, porque pidió un cuento y no dijo que le gustaran; la regla la descarta por `origen`, y para poder usarla hay que preguntarle y guardar su respuesta con origen `persona`."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una nota pasa la regla completa: es de la persona del encargo, no venció, salió de la base hace veinte días y no compite con otra. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cumple las condiciones, y no si el dato cambió",
+        "Que el dato es correcto hoy, porque salió de la base",
+        "Que el dato es dudoso, porque tiene veinte días"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cumple las condiciones. La nota es una copia de hace veinte días, y la base pudo cambiar el día siguiente. El error más probable es el segundo, porque «salió de la base» suena a confirmado. El tercero le pone un defecto que el caso no muestra. Si el dato importa y se puede volver a leer, se lee."
+    }
+  ]
+}

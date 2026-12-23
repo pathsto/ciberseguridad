@@ -67,7 +67,7 @@ Para entrar con un rol, `bash base.sh entrar app`. Para salir, `\q`. Con `< arch
 Cada prueba se hace **entrando con el rol**, como lo haría el programa.
 
 1. Leé los diez intentos de `pasos/4-intentos.sql`. Armá una tabla con cinco columnas: intento, qué busca quien lo hace, ¿puede `app`?, ¿puede `agente`? y qué respondió la base. Completá las tres del medio antes de correr.
-2. Corrélos con cada rol.
+2. Correlos con cada rol.
 
    ```sh
    bash base.sh entrar app < pasos/4-intentos.sql
@@ -75,9 +75,9 @@ Cada prueba se hace **entrando con el rol**, como lo haría el programa.
    ```
 
 3. Mirá los mensajes de los intentos 5 y 6. Los dos dicen que no, por razones distintas. ¿Cuál se podría habilitar dando con `GRANT` un permiso sobre la tabla, y cuál no?
-4. Ahora la dueña. Leé `pasos/5-duena.sql` y anotá qué va a mostrar cada `SELECT`. Las tres pruebas terminan en `ROLLBACK`, así que no queda nada cambiado. Corrélo con `bash base.sh entrar duena < pasos/5-duena.sql` y escribí en una frase qué demuestra cada una.
-5. Alguien prefiere no entrar con cada rol: entra como superusuario y usa `SET ROLE app`, que hace valer los permisos de `app`. Leé `pasos/6-set-role.sql`, predecí qué rol queda anotado y corrélo con `bash base.sh entrar postgres < pasos/6-set-role.sql`. ¿Para qué sirve esa forma de probar y qué deja sin probar?
-6. Escribí qué esperás que diga `bash check.sh` y corrélo. Repite estas pruebas y otras. Las respuestas de la parte 4 todavía no están: es normal que lo diga.
+4. Ahora la dueña. Leé `pasos/5-duena.sql` y anotá qué va a mostrar cada `SELECT`. Las tres pruebas terminan en `ROLLBACK`, así que no queda nada cambiado. Correlo con `bash base.sh entrar duena < pasos/5-duena.sql` y escribí en una frase qué demuestra cada una.
+5. Alguien prefiere no entrar con cada rol: entra como superusuario y usa `SET ROLE app`, que hace valer los permisos de `app`. Leé `pasos/6-set-role.sql`, predecí qué rol queda anotado y correlo con `bash base.sh entrar postgres < pasos/6-set-role.sql`. ¿Para qué sirve esa forma de probar y qué deja sin probar?
+6. Escribí qué esperás que diga `bash check.sh` y correlo. Repite estas pruebas y otras. Las respuestas de la parte 4 todavía no están: es normal que lo diga.
 
 **Sin máquina virtual:** hacé las predicciones y comparalas con `guardado/sesiones.txt`, una salida por vez.
 

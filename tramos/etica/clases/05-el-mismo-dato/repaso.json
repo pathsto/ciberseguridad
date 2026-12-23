@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un depósito informa: «El camión salió a horario. Por lo tanto, el pedido llegó a horario». ¿Qué da por supuesto ese argumento, sin decirlo?",
+      "opciones": [
+        "Que el pedido salió completo del depósito",
+        "Que nada demoró al camión en el viaje",
+        "Que el cliente firmó cuando lo recibió"
+      ],
+      "correcta": 1,
+      "explicacion": "Se comprueba imaginando que la premisa es falsa: si algo demoró al camión, salir a horario ya no apoya que llegó a horario. Un pedido incompleto o sin firma pudo llegar igual a tiempo, así que el argumento no necesita esas dos."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una panadería dicen: «Le sacamos el cartel a la puerta y esa semana vinieron menos clientes. Así que la gente entraba por el cartel». Suponé que los dos datos son ciertos. ¿Se sigue la conclusión? Mostralo con un caso.",
+      "respuesta_modelo": "No se sigue. Un caso que lo rompe: esa semana la calle estuvo cortada por una obra. El cartel se sacó, vinieron menos clientes y el motivo fue otro. Para acercarse a una respuesta, habría que comparar con otra semana sin cartel y con la calle abierta.",
+      "explicacion": "Que una cosa venga después de otra no muestra que la primera la haya causado. El caso tiene que dejar ciertas las razones y volver falsa la conclusión. Tampoco demuestra que el cartel no sirva: solo que esas razones no alcanzan."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Tres diarios publican que en un festival hubo 9000 personas. Los tres copian el comunicado de quienes lo organizaron. ¿Con cuántas fuentes contás para esa cifra?",
+      "opciones": [
+        "Con tres, porque son tres diarios distintos",
+        "Con cuatro: los tres diarios y el comunicado",
+        "Con una, porque la cifra tiene un solo origen"
+      ],
+      "correcta": 2,
+      "explicacion": "Repetir no agrega evidencia: si el comunicado se equivocó, los tres diarios se equivocan con él. Haría falta otra fuente que haya contado por su lado, por ejemplo las entradas cortadas en la puerta."
+    }
+  ]
+}

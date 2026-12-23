@@ -1,0 +1,28 @@
+{
+  "original": "50cca3baa915",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A gym's spreadsheet has no names: it has year of birth, neighbourhood and injury. A neighbour knows that a certain person is in the spreadsheet. The neighbour knows that person's year of birth and neighbourhood, but not their injury. When can the neighbour know for certain which row is theirs?",
+      "opciones": [
+        "When that year and that neighbourhood appear together in only one row",
+        "When that person's injury appears in only one row",
+        "Never: without names, there's no way to know whose row it is"
+      ],
+      "explicacion": "The neighbour searches with what they know. If the combination is there only once, they get to the row and read the injury there. The injury being rare doesn't help them find it, because it's precisely what they don't know. And taking out the names doesn't delete the other columns."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a spreadsheet without names, the group “born between 1960 and 1969, Lagunas neighbourhood” has five rows. All five say “hypertension”. Someone knows that a workmate is in the spreadsheet and in that group. What can they find out, and what can't they?",
+      "respuesta_modelo": "They can't tell which of the five rows is their workmate's. But they know the workmate has hypertension, because all five say the same. The repetition hid the row and not the diagnosis.",
+      "explicacion": "It's the same problem as the gym's third group, where both rows said “back”. The count of repetitions looks at year and neighbourhood, and there it's fine. The most common mistake is to answer “nothing, because there are five”. A second review is needed: reading what the sensitive column says in each group."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In 2026, a pensioners' centre needs to know how many people in a spreadsheet turn 65 or older that year, that is, how many were born in 1961 or earlier. The years are grouped by decade: 1950 to 1959, 1960 to 1969… What's the best thing to do?",
+      "opciones": [
+        "Keep the decades and count the 1960s as well",
+        "Go back to the exact years and remove the neighbourhood column",
+        "Cut at “1961 or earlier” and “1962 or later”, and count again"
+      ],
+      "explicacion": "The cut comes from the question: with two ranges you get an exact answer and hand over less detail than with decades or years. Counting the whole 1960s adds people born after 1961. The exact years give the answer, but they hand over much more than was asked. In any case the groups have to be counted again."
+    }
+  }
+}

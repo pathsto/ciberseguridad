@@ -111,12 +111,14 @@ sudo install -m 644 trabajo/turnos.service /etc/systemd/system/turnos.service
 sudo systemctl daemon-reload
 sudo systemctl restart turnos
 systemctl status turnos --no-pager
-curl -i http://127.0.0.1/
+curl -i --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/
 sudo bash sonda.sh | tee trabajo/paso-1.txt
 diff trabajo/paso-0.txt trabajo/paso-1.txt
 ```
 
 `install -m 644` copia el archivo con esos permisos. `daemon-reload` le pide a systemd que vuelva a leer las unidades. En cada vuelta sumá uno a los números de los dos últimos comandos: `diff` muestra solo lo que cambió. Los renglones con `<` son de antes y los que tienen `>`, de ahora.
+
+Las opciones `--retry` hacen que `curl` insista unos segundos, porque `restart` termina antes de que `turnos` abra el puerto. Importa la última respuesta. En los pasos donde el servicio tiene que fallar, eso también es lo esperado: si no arrancó, `curl` avisa que reintenta y termina diciendo que no se pudo conectar (`Failed to connect`); si arrancó y contesta con un error 500, muestra la misma respuesta varias veces.
 
 Con salidas guardadas, escribí la línea en tu archivo, anotá la predicción y compará `ejemplo/paso-0.txt` con `ejemplo/paso-1.txt`, y así. **Salida C** muestra qué contesta el servicio en los tres primeros pasos.
 
@@ -322,7 +324,7 @@ Dec 23 20:34:58 32c027f95a82 systemd[1]: turnos.service: Main process exited, co
 Dec 23 20:34:58 32c027f95a82 systemd[1]: turnos.service: Failed with result 'exit-code'.
 ```
 
-Paso 2, con `AmbientCapabilities=`. Primero el pedido, después el registro:
+Paso 2, con `AmbientCapabilities=`. Primero el pedido, hecho una sola vez y sin `--retry`; después, el registro:
 
 ```text
 $ curl -i http://127.0.0.1/

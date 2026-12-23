@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una casa de cambio busca cuatro pagos rechazados y después uno aceptado, de la misma tarjeta, en ocho minutos, con el borde adentro. Una tarjeta tiene rechazos a las 23:55:10, 23:57:00, 23:59:30 y 00:01:05, y un pago aceptado a las 00:03:10. ¿Qué da la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "No avisa: la secuencia empieza un día y termina en otro",
+        "Avisa: el primer rechazo está a ocho minutos justos",
+        "No avisa: el primer rechazo quedó afuera por diez segundos"
+      ],
+      "correcta": 1,
+      "explicacion": "Avisa. De 23:55:10 a 00:03:10 hay 480 segundos, que son ocho minutos. El cambio de día no corta nada si la ventana se mide en segundos; cortaría si alguien agrupa por fecha. La tercera opción sale de restar mal los minutos al cruzar las doce. Con horas así, pasar todo a segundos evita la cuenta de memoria."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un barco pesquero junta sus registros en alta mar y los manda todos al llegar a puerto, a las 18:00:02. Una regla de cinco fallos y un ingreso correcto en diez minutos mide la ventana con `hora_llegada`. ¿Qué va a pasar ese día?",
+      "tipo": "opcion",
+      "opciones": [
+        "No va a avisar, porque los registros del barco llegaron tarde",
+        "Va a avisar una hora más tarde, con los mismos casos de siempre",
+        "Puede avisar por fallos repartidos en todo el día"
+      ],
+      "correcta": 2,
+      "explicacion": "Para esa regla, todo lo del barco pasó a las 18:00:02. Cinco fallos sueltos, uno por la mañana y otro a la siesta, caen en la misma ventana. Medir con `hora_llegada` junta lo que viajó junto. La segunda opción sería razonable si la ventana usara `hora`: los casos aparecerían tarde, pero serían los correctos. `hora_llegada` sirve para saber desde cuándo se podía ver algo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una regla pide cuatro fallos en seis minutos antes de un ingreso correcto. En la ventana de un ingreso hay tres fallos con `repite` vacío, uno de ellos con la misma hora que el ingreso, y dos con `repite`. ¿Cuántos son seguros, cuántos posibles y qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "2 seguros y 5 posibles: dudoso",
+        "3 seguros y 5 posibles: dudoso",
+        "2 seguros y 3 posibles: no"
+      ],
+      "correcta": 0,
+      "explicacion": "Seguros son los que tienen `repite` vacío y pasaron antes: 3 menos el empatado, 2. Posibles son los cinco. Como 2 no llega a cuatro y 5 sí, queda dudoso. La segunda opción llega al mismo veredicto con una cuenta equivocada, y con un fallo más diría «avisa» sin poder sostenerlo. La tercera deja afuera los repetidos, que son justo los que no se sabe si contar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una imprenta une dos registros: el de la puerta, con la hora local (tres horas detrás de UTC), y el de las computadoras, en UTC. Busca una tarjeta rechazada y un ingreso a una computadora de la misma persona en diez minutos. Un día en que varias personas cuentan que les pasó, la consulta no da nada. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si las dos horas se pasaron a la misma zona antes de restarlas",
+        "Si diez minutos es poco y conviene probar con tres horas",
+        "Si la consulta usa `ROWS`, que mira muy pocas filas"
+      ],
+      "correcta": 0,
+      "explicacion": "La zona. Dos hechos con un minuto de diferencia quedan a tres horas, y ninguna ventana de diez minutos los junta. Es el cuidado de la clase 9 de Seguridad de redes y monitoreo: primero la zona, después la comparación. Estirar el plazo a tres horas haría aparecer casos, y también juntaría a cualquiera con cualquier cosa que haya pasado esa mañana. Un cero sorprendente es una razón para revisar los datos antes que la regla."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un hotel corre su regla dos veces sobre los registros del mismo mes. Con un plazo de 10 minutos da 6 avisos y con uno de 45, 90. ¿Qué se puede decir con ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con 10 minutos se escapaban 84 casos reales",
+        "Que los 84 nuevos son fallos sin relación entre sí",
+        "Que hay 84 secuencias de más de 10 minutos para mirar"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo eso: 84 secuencias que no entraban en 10 minutos y entran en 45. La primera opción las da por reales y la segunda por ruido, y el número no dice ninguna de las dos cosas. Para saberlo hay que mirar una muestra de esos avisos y anotar qué se encontró. Recién ahí se puede comparar lo que se gana con las horas que cuesta atenderlos."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un acuario busca tres ingresos fallidos y después uno correcto, de la misma identidad, en cinco minutos, con el borde adentro. Un agente lee los registros a las 12:00 y escribe: «Pablo avisa: falló a las 10:58:00, 10:59:30 y 11:01:00 y entró a las 11:03:00. A Julia no hay que mirarla: falló a las 11:20:00 y 11:21:00, entró a las 11:22:00, y la línea que llegó recién a las 11:50 es una repetida de la de 11:21:00. Además, la bomba del estanque se reinició a las 11:02:58, dos segundos antes de que Pablo entrara, así que el reinicio le abrió la cuenta». Todas las demás líneas llegaron en el momento. Corregí el texto: qué se sostiene, qué no, qué falta y cómo lo escribirías.",
+      "respuesta_modelo": "Se sostiene que Pablo avisa: tres fallos seguros, y el primero está a 300 segundos justos de las 11:03:00. Lo de Julia no: tiene dos fallos seguros y tres posibles, así que desde las 11:50 es un caso dudoso; antes de esa hora la regla daba que no. Lo de la bomba no tiene sustento: dos segundos de distancia no muestran que una cosa causó la otra, y ningún registro citado las une. Falta la línea original del ingreso de Pablo y la del reinicio, para ver si alguna nombra a la otra, y averiguar si el lote de las 11:50 se mandó dos veces. Texto: «A las 12:00, la regla avisa por Pablo (11:03:00) y deja a Julia (11:22:00) en la lista de dudosos, porque su tercer fallo puede ser una línea repetida. La bomba se reinició dos segundos antes del ingreso de Pablo; no tenemos un dato que los relacione».",
+      "explicacion": "Hay tres piezas mezcladas y cada una pide un criterio distinto. En Pablo decide el borde, y el cambio de hora no importa. En Julia decide la línea repetida: no alcanza para avisar ni para descartar. En la bomba, lo cercano se tomó por causa. Tu versión puede ser otra: fijate que diga «dudoso» para Julia con su motivo, que no afirme ni niegue de más sobre la bomba, y que lleve la hora a la que se miró."
+    }
+  ]
+}

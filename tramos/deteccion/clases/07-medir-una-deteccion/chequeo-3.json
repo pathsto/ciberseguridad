@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un museo puso 45 accesos de prueba a un depósito, en días y puertas distintas, y la regla avisó en los 45. ¿Qué frase se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "A la regla no se le escapa ningún acceso como esos",
+        "De accesos como esos, se le escapa cerca del 7 %",
+        "De accesos como esos, podría escaparse hasta cerca del 7 %"
+      ],
+      "correcta": 2,
+      "explicacion": "«Podría escaparse hasta cerca del 7 %»: 3 ÷ 45 = 0,067. La primera frase toma «no vi ninguna falla» por «no hay fallas». La segunda convierte el tope en una estimación: lo que viste es 0 %, y el 7 % es hasta dónde no podés descartar. Las tres se parecen mucho y solo una dice lo que se midió."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una regla dio 60 avisos en un mes. Los revisaron todos y 45 eran por un problema, cada uno distinto. No se miró nada más. ¿Cuál fue la sensibilidad?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 75 %: 45 de 60",
+        "El 100 %: se revisaron todos los avisos",
+        "No se sabe: falta cuántos problemas hubo"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. 45 de 60 es la precisión, y es exacta porque se revisaron todos. Para la sensibilidad hay que dividir por los problemas que hubo, y los que no avisaron no están en la lista. Revisar el 100 % de los avisos no dice nada de lo que quedó afuera. Haría falta otra fuente o casos puestos a propósito."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un informe dice: «La regla tiene una efectividad del 100 %». Lo que se hizo fue poner 30 cambios de prueba, todos desde la computadora de administración, en días distintos, y avisó en los 30. Reescribí la frase.",
+      "respuesta_modelo": "«Pusimos 30 cambios de prueba desde la computadora de administración, en días distintos, y la regla avisó en los 30. De cambios como esos podría escaparse hasta cerca del 10 %. No medimos otras computadoras ni qué parte de los avisos de todos los días es cierta».",
+      "explicacion": "Fijate que tu frase tenga las cinco cosas: qué se midió, sobre cuántos casos, de dónde salieron, el tope y qué no se midió. «Efectividad» no dice por qué número se divide, y por eso cada persona entiende lo que quiere. Si pusiste 9,5 % en vez de 10 %, también está bien."
+    }
+  ]
+}

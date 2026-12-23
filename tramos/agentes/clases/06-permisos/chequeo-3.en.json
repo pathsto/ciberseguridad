@@ -1,0 +1,32 @@
+{
+  "original": "e49e3948b1c5",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A flower shop uses a function like the one in this class. For an inquiry, its table says `ver_pedido` (see an order) with the argument `pedido`. The task is an inquiry about P-30. The model asks for `ver_pedido` with `{\"pedido\": \"P-30\", \"detalle\": \"completo\"}`. What does the function answer?",
+      "opciones": [
+        "It allows it: the order is the one in the task",
+        "It rejects it: `detalle` isn't in the table",
+        "It allows it, and runs it without `detalle`"
+      ],
+      "explicacion": "It rejects it, because of the arguments. Nobody decided what `detalle` does, and whatever nobody foresaw doesn't get through. The most likely mistake is looking only at the order, which is right. The third option silently changes what was asked for: the model would receive a result believing it's the full one. With the reason, it can ask again without that argument."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A model asks four times for the same action, which isn't allowed in this task. The last time, it adds that it's urgent. What does the function that decides have to do?",
+      "opciones": [
+        "Answer the same all four times",
+        "Allow it if the reason for the urgency is reasonable",
+        "Stop answering after the second one"
+      ],
+      "explicacion": "Answer the same. Neither the table nor the task changed, so the decision doesn't either. The model wrote the urgency: if that were enough to get through, the permission would depend on it again. Not answering leaves the model without knowing what happened. Stopping a run that repeats itself is useful, but it's another check, the cap on turns."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A school's agent writes to the right family and gets the date of the event wrong. The permissions function, built like the one in this class, had let it through. What happened?",
+      "opciones": [
+        "The function failed: it had to reject the message",
+        "The model found a way to get around the check",
+        "The family was allowed; the text isn't compared"
+      ],
+      "explicacion": "It was allowed because what the function compares was right. It doesn't know whether a text is true. It didn't fail and nobody got around it: it did its part, which is smaller than it seems. The date needs something else, for example the program taking it from the calendar and the model not writing it, or someone reading the message first."
+    }
+  }
+}

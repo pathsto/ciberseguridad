@@ -1,0 +1,55 @@
+{
+  "original": "6ec90117be22",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio station's agent is looking for the time a show goes out. Today is November 10 and the job is Pía's. Pía's three notes about that time: 1) “at 20:00”, from `base`, expired on October 31; 2) “at 21:00”, from `persona`, from November 1; 3) “at 22:00”, from `persona`, from October 25. 2 and 3 are still valid. With the rule of the class, which one is used?",
+      "opciones": [
+        "1, because it came from the database",
+        "2, because it's the newest of those left",
+        "3, because nobody corrected it"
+      ],
+      "explicacion": "2. 1 goes out first, because of `vence`, its expiry, and never gets to compete. Two are left with the same origin, and the newer one wins, because of `anotada`. The most likely mistake is the first: remembering “the database wins” and forgetting that what has expired is taken out beforehand. That nobody corrected 3 isn't a field of the note, and in fact 2 says something else."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. So as never to repeat a step, someone reverses the order: the program first records the step as done and then runs it. It closes between one thing and the other, when it was about to send a parcel. On resuming, what happens?",
+      "opciones": [
+        "The parcel is sent twice",
+        "The parcel is sent once, as it should be",
+        "The parcel isn't sent and is listed as sent"
+      ],
+      "explicacion": "It isn't sent, and the table says it was. The gap is still there; what changed is the error it produces. Before, a step already done could be repeated, and now one that wasn't done is skipped. The most likely mistake is thinking that this order solves it. Which of the two is better depends on what is worse in that job."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Two people use a residents' association's agent. When putting together each call, the program sends both people's notes and adds: “Use only those of whoever is asking”. Once, the model told one of them what the other had written down. Which fix doesn't depend on the model obeying?",
+      "opciones": [
+        "Choosing in the program the notes of whoever is asking, before calling",
+        "Repeating the instruction at the beginning and end of the text",
+        "Asking the model to review its answer before showing it"
+      ],
+      "explicacion": "Choosing before calling. What isn't sent can't be told. Repeating the instruction or asking for a review may reduce how often it happens, but in both cases the model has already received the other person's data. The most likely mistake is treating it as a wording problem."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A model answers: “Done, I'll keep it in mind for next time”. That agent's program can only store notes in the table `notas`. The whole table was copied before and after the run, with nobody else using it, and the two copies are identical. What can be stated?",
+      "opciones": [
+        "That the note was stored and has yet to be found",
+        "That no note was stored in that run",
+        "That the model meant to deceive the person"
+      ],
+      "explicacion": "That none was stored. It's the only place where it could be left, and it didn't change. As in How AI models work, a model can write something false with confidence: “I'll keep it in mind” is a sentence, not a record. Looking for it elsewhere contradicts what the case says. About intentions, none of this tells you anything."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. No help. A gym's agent records each step with three pieces of data: person, request and result. It doesn't record which job it belongs to. To resume, it builds the list with the text of the job that is open and all of that person's steps, in order. On Monday, Julia asked to sign up for yoga: there were two steps, `ver_clase` (look at a class) and `anotar_en_clase` (sign up for a class), and it closed properly. On Thursday Julia asks to sign up for swimming, and the program closes after the first step, `ver_clase`, already recorded. Which list of messages does the model receive on resuming? What could it do wrong with it? Write the fix and a test that tells the bad version from the good one. Why wouldn't stopping Monday's job, if it was Julia's first, have shown the fault? Say also which result would make you change your mind.",
+      "respuesta_modelo": "It receives seven messages: the swimming job and six more, two for each of the three steps. The first two steps are about yoga. There should be three messages. With that list, the model sees an `anotar_en_clase` that answered fine and may take the swimming sign-up as done, or mix up the data of the two classes. The fix is to add the job number to each step and, on resuming, read only that job's steps. The test: for the same person, finish one job, stop another after the first step and look at how many messages the model receives on returning. The good version sends three; the bad one, more. On Monday there were no other steps of Julia's: filtering by person or by job gave the same result. I would change my mind if, with two jobs from the same person, the original version sent only the three messages.",
+      "explicacion": "The most common mistake is testing with a single person and a single job, or with two different people: in both cases the bad version passes. The test has to have what the fault needs, two jobs from the same person. Note also that you can't be sure what the model will do with the wrong list. What you can check, always with the same result, is which list it receives."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A print shop's agent has three steps: look up the file, print it and send the pick-up notice. After a stop, the table has three rows. The last one has the request `mandar_aviso` (send notice) and the result `{\"error\": \"dirección inválida, no se envió\"}`, “invalid address, not sent”. Someone says: “All three steps are there, so the job is complete”. What do you answer?",
+      "opciones": [
+        "That they're right: there are as many rows as steps",
+        "That nothing can be known, because there was a stop",
+        "That the notice was requested and the tool didn't send it"
+      ],
+      "explicacion": "That the notice didn't go out. A row says that something was requested and what the tool answered, and here it answered that it wasn't sent. The most likely mistake is counting rows instead of reading them. The stop doesn't erase what was already saved either: that row can be read. On resuming, the model receives that error, and the program carries on from there."
+    }
+  }
+}

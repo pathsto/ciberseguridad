@@ -1,0 +1,32 @@
+{
+  "original": "1311f8ac2c64",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Yesterday Rita told an assistant that they wear size 38 shoes. Today they open a new conversation and ask for sneakers. The program sends the model only what Rita wrote today. What would it take for the model to have the 38 to go on?",
+      "opciones": [
+        "The program sending it again with today's request",
+        "Rita logging in with the same account as yesterday",
+        "Nothing: it learned it yesterday, when it read it"
+      ],
+      "explicacion": "The program sending it. As in How AI models work, the model answers from the text it receives on each call. The most likely mistake is the third: reading a message doesn't change the model. The same account helps the program find what is Rita's, if it stored it, but then it still has to send it. Today you'll write the part that stores and sends again."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A Python program adds an appointment with `INSERT`, shows “Appointment saved” and closes the connection. It uses `sqlite3` in its default mode, and nobody wrote `commit`. Another program opens the same database. What does it find?",
+      "opciones": [
+        "The appointment, because the `INSERT` gave no error",
+        "That the appointment isn't there",
+        "The appointment, but marked as pending"
+      ],
+      "explicacion": "It isn't there. As in class 12 of Data and databases, the module opens a transaction before the `INSERT`, and on closing without `COMMIT` that change is lost. The message is a text the program shows all the same. The most likely mistake is the first: that an instruction doesn't fail doesn't mean it was saved. There are no “pending” rows another program can see."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A workshop records in a table each repair it finishes, with an `id` that keeps growing. To show them in the order they were done it uses `SELECT trabajo FROM arreglos`, which reads the work from the table of repairs, and so far they have always come out right. What should it do?",
+      "opciones": [
+        "Leave it, because it has been seen to respect the order",
+        "Load the table again every time it is read",
+        "Ask for the order in the query, with `ORDER BY id`"
+      ],
+      "explicacion": "Ask for the order. As in class 2 of Data and databases, without `ORDER BY` the database promises none: that it has come out right shows what happened, not what is guaranteed. Loading the table again doesn't change that. Today the order will matter, because you're going to rebuild a conversation with the rows of a table."
+    }
+  }
+}

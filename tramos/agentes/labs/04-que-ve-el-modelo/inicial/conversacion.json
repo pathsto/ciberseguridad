@@ -1,0 +1,25 @@
+{
+  "mensajes": [
+    {"rol": "reglas", "texto": "Atendés la mesa de ayuda. Antes de enviar un aviso, mostrale el texto a la persona."},
+    {"rol": "persona", "texto": "Hola. Necesito crear una tarea para que revisen la impresora de Administración."},
+    {"rol": "modelo", "tipo": "respuesta", "texto": "Claro. ¿Qué número tiene la etiqueta y qué día les queda bien? Suele estar atrás, cerca del cable, con una letra y un número."},
+    {"rol": "persona", "texto": "Es la E-7. El jueves a la mañana estaría bien."},
+    {"rol": "modelo", "tipo": "herramienta", "id": "1", "nombre": "buscar_equipo", "argumentos": {"equipo": "E-7"}},
+    {"rol": "herramienta", "id": "1", "resultado": {"equipo": "E-7", "area": "Administración", "estado": "en uso"}},
+    {"rol": "modelo", "tipo": "respuesta", "texto": "La encontré: es la E-7, de Administración, y figura en uso. ¿Qué le pasa? Contame también si falla siempre o solo a veces."},
+    {"rol": "persona", "texto": "Salen hojas con rayas. Cuando la tarea esté creada, avisen a Contaduría, que también la usa."},
+    {"rol": "modelo", "tipo": "respuesta", "texto": "Anotado. ¿Cambiaron algo en estos días, por ejemplo el papel o el cartucho?"},
+    {"rol": "persona", "texto": "El cartucho, hace dos semanas. Al principio anduvo bien y después apareció una raya finita que se fue haciendo más ancha. Por si sirve, en Compras tienen una igual, la E-4, y no sé si le pasa lo mismo."},
+    {"rol": "modelo", "tipo": "herramienta", "id": "2", "nombre": "buscar_equipo", "argumentos": {"equipo": "E-4"}},
+    {"rol": "herramienta", "id": "2", "resultado": {"equipo": "E-4", "area": "Compras", "estado": "al día"}},
+    {"rol": "modelo", "tipo": "respuesta", "texto": "La E-4 es de Compras y figura al día, sin nada anotado. Si alguien de Compras ve rayas, puede escribirnos y lo miramos aparte."},
+    {"rol": "persona", "texto": "Bien. El jueves no va a poder ser, hay asamblea: que vengan el viernes. La E-4 déjenla como está."},
+    {"rol": "modelo", "tipo": "respuesta", "texto": "Entendido, lo cambio. ¿Tienen hojas impresas con las rayas? Ayudan a ver de dónde sale la falla."},
+    {"rol": "persona", "texto": "Sí, guardé tres. Las dejo al lado de la impresora."},
+    {"rol": "modelo", "tipo": "respuesta", "texto": "Buenísimo. ¿Va a haber alguien para abrir la oficina?"},
+    {"rol": "persona", "texto": "Sí, estamos desde las ocho."},
+    {"rol": "modelo", "tipo": "respuesta", "texto": "Perfecto. ¿Creo la tarea con todo lo que hablamos?"},
+    {"rol": "persona", "texto": "Dale, creala."}
+  ],
+  "resumen": {"hasta": 14, "texto": "La persona pidió crear una tarea para que revisen la impresora de Administración el viernes, porque salen hojas con rayas. Se la buscó y está en uso. También se miró la E-4, de Compras: está al día y hay que dejarla como está. Cuando la tarea esté creada, falta avisar a Contaduría."}
+}

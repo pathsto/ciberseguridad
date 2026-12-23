@@ -1,0 +1,28 @@
+{
+  "original": "65b962adff44",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At night, a storeroom has to stay closed. A program raises an alert when it opens, and the only exception is what is known to be by the cleaning crew. One night, the log says the storeroom opened and doesn’t say who it was. What does the program have to do?",
+      "opciones": [
+        "Stay silent: there’s nobody to attribute that storeroom opening to",
+        "Wait for it to happen again and only then raise an alert",
+        "Raise an alert: nothing shows it was the cleaning crew"
+      ],
+      "explicacion": "Raise an alert. What is excepted is what is **known** to be the cleaning crew, and this opening isn’t known to be. Staying silent seems prudent, but it leaves without an alert precisely the case with the least explanation. Waiting for another opening adds a condition nobody asked for. It doesn’t mean it was someone bad: perhaps it was the cleaning crew and the reader failed. That’s for whoever responds to find out."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A rule raises an alert if a file is deleted outside working hours and from another branch: the hypothesis asks for both. Someone removes the part about the branch, runs the six tests and they all pass. What does that show?",
+      "opciones": [
+        "That the part about the branch wasn’t needed and the rule is better without it",
+        "That a test to watch the part about the branch is missing",
+        "That both rules raise alerts for the same things"
+      ],
+      "explicacion": "That a test is missing: a file deleted outside working hours from the home branch, which must raise no alert. With that one, the broken rule would have failed. The condition isn’t unnecessary, because the hypothesis asks for it. And the two rules don’t do the same: they agree on six events and part ways on that one."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A rule raises an alert if someone downloads more than 100 patient records in an hour, except the account `informes` (reports). Write two similar events that this rule doesn’t see, and which part of the rule each one comes from.",
+      "respuesta_modelo": "Downloading 90 records an hour all day long: it comes from the amount and the time limit. Downloading 5,000 with the account `informes`: it comes from the exception. Taking a photo of the records on the screen also counts, because it leaves no download in the log: it comes from the event being searched for.",
+      "explicacion": "Each part of the rule leaves something out, and going through them one by one is how you find it. If you wrote “a very skilled attacker”, you still have to say what they would do and which part lets it through."
+    }
+  }
+}

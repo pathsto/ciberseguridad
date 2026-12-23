@@ -62,7 +62,7 @@ Arrancá la máquina virtual con Debian de la clase 3. Hace falta `sudo`; si tu 
    ```
 
    `--cpuset-cpus 0` deja al contenedor usar solo la CPU número 0. Explicá por qué `nproc` cambia con esa opción y no con `--cpus`. Si tu máquina virtual tiene una sola CPU, `nproc` va a dar 1 en los tres casos y la comparación no muestra nada: apagala y asignale 2 CPU, como en la clase 3, o, si no podés, escribí qué esperarías con más de una y marcalo como no comprobado.
-6. **Pasar el tope.** Este comando intenta juntar 200 MB en memoria con un tope de 64 MB. Anotá qué esperás, corrélo y mirá el código de salida:
+6. **Pasar el tope.** Este comando intenta juntar 200 MB en memoria con un tope de 64 MB. Anotá qué esperás, correlo y mirá el código de salida:
 
    ```sh
    sudo docker run --rm --memory 64m alpine:3.22 sh -c 'head -c 200m /dev/zero | tail > /dev/null'; echo "salida: $?"

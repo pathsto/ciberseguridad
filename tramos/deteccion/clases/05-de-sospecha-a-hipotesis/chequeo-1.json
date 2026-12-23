@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un vivero, Ema tuvo franco del 3 al 9 de agosto y sospecha que usaron su cuenta, `ema`, en la computadora de la caja. Hay un registro que anota cada ingreso: cuenta, equipo y hora. ¿Cuál de estas frases se puede poner a prueba con ese registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien aprendió la clave de `ema` y la usó en `caja` con mala intención durante el franco",
+        "La cuenta `ema` se comportó de una manera sospechosa en `caja` durante el franco",
+        "La cuenta `ema` entró en `caja` por lo menos una vez durante el franco"
+      ],
+      "correcta": 2,
+      "explicacion": "La última: una fila con `ema`, `caja` y una hora de esos días la confirma, y ninguna fila, con el registro completo, la contradice. La primera habla de cómo se supo la clave y de una intención, y el registro no guarda ninguna de las dos. La segunda suena a búsqueda, pero «sospechosa» no dice qué fila hay que mirar: cualquiera serviría. El error más común es escribir la conclusión en lugar de lo que se vería."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La hipótesis es: «la cuenta `depósito` cambió precios en `caja` entre el lunes y el viernes, fuera del horario de 8 a 12, que es el suyo». ¿Qué se vería si **no** fuera cierta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ningún cambio de precios en `caja` de lunes a viernes",
+        "Ningún cambio de `depósito` en `caja` fuera de 8 a 12",
+        "Algún cambio de `depósito` en `caja` entre las 8 y las 12"
+      ],
+      "correcta": 1,
+      "explicacion": "Ningún cambio suyo fuera de su horario. La primera pide de más: otras cuentas pueden cambiar precios, y `depósito` puede hacerlo a la mañana, sin que eso confirme nada. La tercera es lo que pasa cualquier día: se puede ver igual con la hipótesis cierta o falsa, así que no la pone a prueba. Para saber si una observación sirve, preguntate si cambiaría según la hipótesis sea cierta o no."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una radio, el programa de copias usa la cuenta `resguardo` y corre todas las noches a las 2:00 en el equipo `archivo`. Alguien dice: «me parece que usan `resguardo` para otra cosa». Escribí una hipótesis con actor, acción, lugar y plazo, y la explicación habitual que habría que descartar.",
+      "respuesta_modelo": "«La cuenta `resguardo` entró en un equipo distinto de `archivo`, o en `archivo` a una hora que no es la de la copia, entre el 1 y el 14 de septiembre, según el registro de ingresos». Explicación habitual: una copia que falló y alguien volvió a lanzar a mano. Se descarta mirando si hubo una falla esa noche y preguntando quién la relanzó.",
+      "explicacion": "Fijate que tu frase nombre una cuenta, una acción que el registro pueda anotar, un equipo y dos fechas. Vale elegir una sola de las dos formas de uso raro, si lo decís. La explicación habitual tiene que ser algo que pase de verdad en un día común y que se pueda descartar con un dato. «Que no sea nada» no es una explicación: no dice qué buscar."
+    }
+  ]
+}

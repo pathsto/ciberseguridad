@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "En Python, `pedidas = [\"sal\", \"arroz\", \"té\"]` y `compradas = [\"té\", \"sal\"]`. Un programa arranca con `faltan = []` y hace: `for cosa in pedidas:`, `if cosa not in compradas:`, `faltan.append(cosa)`. ¿Qué queda en `faltan`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`[\"arroz\"]`",
+        "`[\"sal\", \"té\"]`",
+        "`[]`"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda `[\"arroz\"]`. El bucle recorre lo pedido y guarda solo lo que no está en la otra lista. La segunda opción es lo que daría `in` sin el `not`. La tercera saldría si se recorriera `compradas`: todo lo comprado estaba pedido. Importa cuál de las dos listas se recorre y en cuál se busca. Hoy vas a escribir un programa con esta misma forma."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. La base de un vivero tiene una regla: el precio de una planta tiene que ser mayor que cero. Alguien carga un limonero de 9000 pesos con precio 900. ¿Qué hace la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza, porque el precio está mal",
+        "Lo acepta, porque 900 cumple la regla",
+        "Lo acepta y avisa que es más bajo que los otros"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo acepta. La base compara 900 con cero y no sabe cuánto cuesta un limonero. Es la clase 8 de Datos y bases de datos: una restricción frena lo que no cumple su condición, no lo que está equivocado. La tercera opción le pide una regla que nadie escribió. Hoy pasa lo mismo con un programa que revisa páginas."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa pide por HTTP la página de un cine y recibe una respuesta 200. La página dice que la función empieza a las 20, y empieza a las 21. ¿Qué afirma el 200?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la hora publicada de la función está bien",
+        "Que el programa entendió la página",
+        "Que el servidor pudo contestar el pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el servidor pudo contestar. El código habla del pedido, como viste en la clase 12 de Redes de datos, y no de si lo que dice la página es cierto. La primera opción le hace decir más de lo que dice. La segunda le atribuye algo que pasa después y en otro lado: qué hace el programa con lo que recibió. Hoy vas a leer otro resultado, «0 sin etiqueta», y a preguntarte lo mismo: qué afirma y qué no."
+    }
+  ]
+}

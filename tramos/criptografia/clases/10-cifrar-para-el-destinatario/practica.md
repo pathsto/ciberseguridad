@@ -104,7 +104,7 @@ Sin instalar: escribí las dos funciones en papel y compará el largo de cada pa
 
 ## 4. ¿Qué abre y qué no? (40 min)
 
-1. Leé `respaldar.py`, que corre en la notebook. ¿Qué claves lee? Corrélo con `python respaldar.py`. Al lado de cada archivo muestra una **huella**: los primeros 16 caracteres del SHA-256 del original. Copiá las tres huellas **en papel**.
+1. Leé `respaldar.py`, que corre en la notebook. ¿Qué claves lee? Correlo con `python respaldar.py`. Al lado de cada archivo muestra una **huella**: los primeros 16 caracteres del SHA-256 del original. Copiá las tres huellas **en papel**.
 2. Leé `abrir.py`. `try` quiere decir «intentá esto». Si la biblioteca avisa que algo no salió, lo hace con una **excepción**, y se corre lo que está en el `except` de ese nombre. `InvalidTag` es la del cifrado autenticado; `TypeError`, la de quien recibe una cosa de otro tipo.
 3. **La predicción.** Copiá la tabla y completala antes de correr nada:
 
@@ -189,7 +189,7 @@ Sin instalar: **salidas C**.
    python preparar.py --claves-nuevas
    ```
 
-   Predecí qué dan `python abrir.py` y `python abrir.py --con caja`, y corrélos. Ahora suponé que la clave de `caja` no la tiene el taller, sino alguien que la copió. ¿Qué protegió el cambio y qué no?
+   Predecí qué dan `python abrir.py` y `python abrir.py --con caja`, y correlos. Ahora suponé que la clave de `caja` no la tiene el taller, sino alguien que la copió. ¿Qué protegió el cambio y qué no?
 
 Sin instalar: **salidas D**.
 

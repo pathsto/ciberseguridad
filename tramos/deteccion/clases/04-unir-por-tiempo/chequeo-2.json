@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un portón registra cada apertura. Alguien quiere saber cuántas hubo en los diez minutos anteriores a cada una y escribe `COUNT(*) OVER (ORDER BY segundos ROWS BETWEEN 600 PRECEDING AND CURRENT ROW)`. El portón se abrió 40 veces en todo el mes. ¿Qué muestra la última fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "40: entran todas las aperturas del mes",
+        "Las aperturas de los últimos diez minutos",
+        "Un error: `ROWS` no acepta un número tan grande"
+      ],
+      "correcta": 0,
+      "explicacion": "Muestra 40. `ROWS` cuenta filas: las 600 anteriores y la actual, y no hay tantas. El 600 parece un plazo porque son los segundos de diez minutos, pero acá nadie lo lee como tiempo. No hay error ni aviso. Para medir tiempo va `RANGE`, con el orden puesto en segundos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "A la consulta del vivero le borrás la línea `PARTITION BY identidad`. ¿Qué cambia en la columna `fallos`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: `identidad` ya está en la lista del `SELECT`",
+        "Cada fila cuenta también los fallos de los demás",
+        "Queda una sola fila, con el total de fallos"
+      ],
+      "correcta": 1,
+      "explicacion": "Se mezclan todos. Sin `PARTITION BY`, la tabla entera es un solo grupo, y el ingreso de una persona suma los fallos que otra tuvo hace un minuto. Mostrar una columna no separa por ella. La tercera opción confunde la ventana con un resumen sin `GROUP BY`: la función de ventana nunca junta filas. En una mañana con mucha gente equivocándose, ese error da avisos por todos lados."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Con `RANGE BETWEEN 300 PRECEDING AND CURRENT ROW`, una fila tiene `segundos` 5000. Hay otras de la misma identidad con 4699, 4700, 5000 y 5001. ¿Cuáles entran en su ventana, además de ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo la de 4700",
+        "Las de 4700 y 5000",
+        "Las de 4699, 4700 y 5000"
+      ],
+      "correcta": 1,
+      "explicacion": "Entran 4700 y 5000. 5000 − 300 = 4700, y el borde está adentro; 4699 queda afuera por un segundo. La otra de 5000 es un empate, y `CURRENT ROW` con `RANGE` incluye los empates. La de 5001 viene después. La primera opción olvida el empate: es el detalle que más cambia resultados, porque dos eventos en el mismo segundo son comunes."
+    }
+  ]
+}

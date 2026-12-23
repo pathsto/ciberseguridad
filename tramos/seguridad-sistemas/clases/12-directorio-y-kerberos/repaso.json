@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. A Bruna le vencieron la cuenta de un equipo Linux a las 10:00, con una fecha pasada. Ella estaba trabajando ahí desde las 9:00, en una terminal abierta. ¿Qué es lo esperable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la terminal se cierre sola a las 10:00",
+        "Que la terminal siga abierta y no pueda entrar de nuevo",
+        "Que pueda entrar de nuevo con una clave de SSH"
+      ],
+      "correcta": 1,
+      "explicacion": "La terminal sigue y un ingreso nuevo se rechaza. Vencer la cuenta es un dato que se mira **al entrar**, y ella ya había entrado. El error más probable es el primero, porque «vencida» suena a que se corta todo. La tercera confunde dos cosas: bloquear solo la contraseña deja pasar una clave; en un Debian con su configuración habitual, la fecha de vencimiento se mira también cuando se entra con clave. Hoy vas a ver el mismo límite en otro sistema."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un depósito de vestuario, la misma cuenta abre el correo, el inventario y la agenda. ¿Qué cambia si alguien consigue esa contraseña y no hay otro control?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le alcanza para los tres: dependen de la misma cuenta",
+        "Le alcanza solo para el primero en el que la use",
+        "Nada: cada programa tiene su propio permiso"
+      ],
+      "correcta": 0,
+      "explicacion": "Le alcanza para los tres. Es la dependencia compartida de la clase 5 de Introducción a la seguridad: un solo factor abre todo lo que se apoya en él. El error más probable es el tercero. Los permisos de cada programa limitan qué puede hacer esa cuenta, no quién la está usando. La lectura de hoy empieza por ahí: juntar la identidad ayuda y también concentra el riesgo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa pudo comprobar que quien lo usa es Ulises. Ulises pide borrar el archivo de otra persona. ¿Alcanza con esa comprobación para hacerlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: ya se sabe que es él",
+        "Sí, si comprobó dos factores",
+        "No: falta mirar si tiene ese permiso"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta mirar el permiso. Saber quién es alguien y decidir qué puede hacer son dos pasos, como en la clase 14 de Introducción a la seguridad. El error más probable es el segundo: un factor más da más seguridad sobre **quién** es, y no contesta la otra pregunta. Hoy los vas a ver separados en la salida de un programa."
+    }
+  ]
+}

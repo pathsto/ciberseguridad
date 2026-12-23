@@ -1,0 +1,147 @@
+{
+  "id": "etica/04",
+  "titulo": "Consentir: saber qué se acepta y poder decir que no",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar la conclusión de un argumento y lo que da por supuesto, y buscar un caso que lo rompa, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "No hace falta saber derecho ni programar."
+  ],
+  "entender": [
+    "Por qué una tilde o una firma pueden no mostrar una elección.",
+    "Por qué algo puede estar permitido y no parecer correcto, o al revés."
+  ],
+  "construir": {
+    "que": "Una tabla que decide seis pedidos de permiso ficticios, con la frase, el dato o la falta que decidió cada uno, y dos pedidos reescritos.",
+    "comprobar": "Arreglá solo lo que anotaste como motivo y volvé a contestar las cuatro preguntas. Si el pedido pasa a valer, era lo único que fallaba. Si sigue sin valer, hay otro motivo y se agrega: al menos uno de los seis tiene más de uno. En los que valen, cambiá un dato y mostrá qué pregunta deja de cumplirse."
+  },
+  "objetivos": [
+    "Decidir si un «acepto» expresa una elección con cuatro preguntas: qué se informó, si se entiende, qué le pasa a quien dice que no y para qué y para quién vale.",
+    "Señalar la frase, el dato o la falta que decide cada caso y comprobarlo arreglando solo eso.",
+    "Reescribir un pedido para que se pueda elegir, o cambiarlo por un aviso cuando no hay nada para elegir.",
+    "Separar lo que pide una norma de lo que parece correcto, y sostener una postura sobre cuándo conviene preguntar."
+  ],
+  "requiere": [],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "ley-25326",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 5, 6 y 7: cuándo hace falta el permiso, qué hay que informar y qué datos nadie está obligado a dar. Es la primera lectura de la práctica."
+    },
+    {
+      "ref": "rgpd-es",
+      "grupo": "base",
+      "para_que": "En español. El considerando 43: por qué un sí puede no ser libre. De los considerandos 32 y 42 y del artículo 7 salen la casilla ya marcada, el «sin sufrir perjuicio» y el retiro."
+    },
+    {
+      "ref": "rgpd-en",
+      "grupo": "base",
+      "para_que": "En inglés. Las mismas partes, en su edición oficial."
+    },
+    {
+      "ref": "menlo",
+      "grupo": "base",
+      "para_que": "En inglés. El §C.2.1, página 10 del informe: informar, que se entienda y que sea voluntario. Está escrito para investigaciones."
+    },
+    {
+      "ref": "cepd-consentimiento-es",
+      "grupo": "base",
+      "para_que": "En español. Los apartados 21 a 23, sobre pedirle permiso al personal; el 87 y el 88, sobre el cansancio de contestar, y el 122, sobre pedir un permiso que no decide nada."
+    },
+    {
+      "ref": "cepd-consentimiento-en",
+      "grupo": "base",
+      "para_que": "En inglés. Los mismos apartados."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La tilde de la ludoteca (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una ludoteca presta juegos de mesa. Para asociarte hay que marcar: «☐ Acepto el reglamento, que publiquen mi foto y que le pasen mi correo a una editorial». En un mes se asociaron 120 personas. La encargada dice: «Las 120 estuvieron de acuerdo con todo: ahí está la tilde». Sin buscar nada, contestá: ¿le das la razón?, ¿qué dos cosas averiguarías?, ¿cómo lo preguntarías vos? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cuatro preguntas para un sí (9 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué muestra ese sí (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Arreglar una cosa y volver a mirar (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que falta y lo que sobra (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que pide una norma y lo que parece correcto (10 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Permitido no es lo mismo que correcto (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Seis pedidos de permiso (145 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la mensajería (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá a quién se le preguntó, para qué, y qué le pasa a quien dice que no."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

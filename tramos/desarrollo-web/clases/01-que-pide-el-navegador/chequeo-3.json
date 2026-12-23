@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La página de un club tiene un botón «Reservar la cancha». Al tocarlo, el servidor guarda la reserva y contesta con una página que la muestra. ¿Qué método corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "GET, porque lo que vuelve es una página para mirar",
+        "GET o POST, según cuántos datos haya que mandar",
+        "POST, porque le pide al servidor que guarde algo"
+      ],
+      "correcta": 2,
+      "explicacion": "`POST`. La pregunta es si el pedido busca un cambio, y reservar lo es. Que la respuesta sea una página no decide nada: casi todas las respuestas traen algo para mirar. La cantidad de datos puede ser un motivo para no usar `GET`, pero no al revés: una reserva con un solo dato sigue siendo un cambio. Si fuera un `GET`, un programa que recorre enlaces podría reservar canchas."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa le manda `POST /compras` a un comercio. Pasan diez segundos, se cumple su timeout y no llegó ninguna respuesta. No sabe cómo trata el comercio una compra repetida. ¿Qué le conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Averiguar si la compra quedó guardada antes de mandarla otra vez",
+        "Mandarla otra vez: si no hubo respuesta, el pedido no llegó",
+        "Mandarla otra vez como GET, que se puede repetir sin problemas"
+      ],
+      "correcta": 0,
+      "explicacion": "Averiguar primero. Sin respuesta no se sabe si se perdió el pedido o lo que contestó el servidor: en el segundo caso la compra ya está hecha. `POST` no promete que repetir sea inofensivo, así que mandarla de nuevo puede sumar otra. Cambiar la palabra por `GET` no cambia lo que se quiere hacer: o el servidor no compra nada, o compra con un método que decía no cambiar nada, que es peor."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En la página de un laboratorio, los resultados de cada paciente se ven con `GET /resultados/85`. Alguien dice: «es un método seguro, así que no hay que revisar quién lo pide». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: si no cambia nada, no hace falta controlar",
+        "Que «seguro» habla de no pedir cambios, no de quién puede ver",
+        "Que hay que pasarlo a POST para que los resultados queden protegidos"
+      ],
+      "correcta": 1,
+      "explicacion": "«Seguro», en HTTP, quiere decir que el pedido es de solo lectura. Leer los resultados de otra persona no cambia nada en el servidor y es un problema igual. Quién puede verlos lo tiene que comprobar el servidor en cada pedido. Pasarlo a `POST` tampoco protege: cualquiera puede mandar un `POST`. Es el mismo `GET` de antes, con una comprobación que falta. Las tres acciones del club: buscar horarios, `GET` e igual; anotarse, `POST`, y si el servidor no lo controla quedan dos socios; cambiar el teléfono, `POST` e igual."
+    }
+  ]
+}

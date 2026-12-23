@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En `contacto.html`, una persona corrige un teléfono equivocado y cambia el color del título. El color es una prueba: quizás no guste. ¿Cómo conviene guardarlo en la historia de la página?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos cosas en un paso, con una nota que nombre a cada una",
+        "Cada cosa en un paso distinto, cada una con su propia nota",
+        "Las dos en un paso ahora, y otro más si el color no gusta"
+      ],
+      "correcta": 1,
+      "explicacion": "Por separado: dos commits. Si el color no gusta, se deshace ese y el teléfono queda bien. Guardados juntos, deshacer el paso trae de vuelta el teléfono equivocado. La nota que nombra las dos cosas ayuda a encontrarlas, pero no permite deshacer una sola. Arreglar el color más tarde se puede, a mano y buscando cuál era el de antes. Que estén en el mismo archivo no los une: importa si se van a deshacer juntos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un comedor cambia de nombre. Hay que cambiarlo en la portada, en el pie de las otras cuatro páginas y en el menú: seis archivos. ¿Cuántos commits?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno",
+        "Dos",
+        "Seis"
+      ],
+      "correcta": 0,
+      "explicacion": "Uno. El nombre es un solo motivo: si se vuelve atrás, se vuelve atrás en los seis. Con seis commits habría momentos de la historia con dos nombres a la vez, y para deshacerlo habría que encontrar los seis. Contar archivos engaña en los dos sentidos: acá son muchos y un motivo, y puede haber uno solo con dos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En la rama `prueba` guardaste dos commits que cambian `menu.txt`. Corrés `git switch main`, abrís `menu.txt` y no están. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se perdieron: había que unir la rama antes de salir de ella",
+        "El editor quedó con una versión vieja; hay que volver a abrirlo",
+        "Están en `prueba`, y `main` no los tiene mientras no se unan"
+      ],
+      "correcta": 2,
+      "explicacion": "Están en `prueba`. Al cambiar de rama, Git acomoda los archivos de la carpeta a la rama en la que estás. Con `git switch prueba` vuelven a aparecer, y con `git merge prueba` desde `main` pasan a estar en las dos. La primera opción asusta y no es cierta: están en commits, y cambiar de rama no los toca."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "original": "ba175ee80d89",
+  "titulo": "Memory: what is kept and who can change it",
+  "objetivos": [
+    "Separate the state of a job from the notes and point out who writes each one.",
+    "Complete a program that records the steps in SQLite and, after a stop, carries on with the one that was missing.",
+    "Check in the database that resuming didn't repeat a step, and point out at which moment a stop can still repeat it.",
+    "Decide whether a note is used or discarded and justify it with the field that settles it."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with lists, dictionaries, `for` and `if`, as in Problem solving and programming. JSON and Python dates are explained here.",
+    "Add a row, read it with a condition and save it from a program with SQLite, as in class 12 of Data and databases.",
+    "Know that a language model answers from the text it receives on each call, as in How AI models work. The review recalls it."
+  ],
+  "entender": [
+    "What the difference is between the state of a job, which the program keeps, and a note the model proposes to remember.",
+    "How an agent resumes after a stop and why it doesn't depend on the model remembering.",
+    "Which fields decide whether a note is used, and what that decision doesn't guarantee."
+  ],
+  "construir": {
+    "que": "An agent that saves each step it takes in SQLite and, if it stops between two, carries on with the one that was missing. Also a rule for using or discarding what it has written down. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "Stop it after the second step, reopen it and look at the database with another program: there must be a single task. If you only run it from beginning to end, a version that saves nothing looks finished. For the rule, try an expired note that came from the database."
+  },
+  "bibliografia": {
+    "ms-memoria-es": {
+      "para_que": "In Spanish, automatically translated. The same lesson as the next entry."
+    },
+    "ms-memoria-en": {
+      "para_que": "In English. It's the first reading of the practice: what an agent's memory is and which types there are."
+    },
+    "doce-factores-5": {
+      "para_que": "In English. The second reading: why it's better to infer where to carry on from what has already happened."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. “Memory & Context Security” is the third reading: six recommendations to compare with the lab."
+    },
+    "ms-contexto-es": {
+      "para_que": "In Spanish, automatically translated. The same lesson as the next entry."
+    },
+    "ms-contexto-en": {
+      "para_que": "In English. “Common Context Failures” describes what happens when a wrong fact gets into what the model receives."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "It went off halfway through (8 min)",
+      "texto": "Fictional case. Rubén asks a greengrocer's assistant for three things: to set aside ten kilos of potatoes, to charge for them and to send a receipt. The assistant sets them aside and charges, and at that moment the computer goes off. When it's turned on again, the assistant has to carry on. What should have been saved so that Rubén isn't charged twice? Who should have written it, the language model or the program around it? In addition, the assistant “remembers” two sentences: “Rubén pays in cash”, which Rubén said a year ago, and “Rubén buys for a soup kitchen”, which nobody said. Would you use either of them to serve Rubén today? What would you need to know about each one? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Two different things that are kept (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "State or note (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Reopening a half-finished job (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What is left after a stop (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A note isn't a fact (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Use or discard (6 min)"
+    },
+    "practica": {
+      "titulo": "The agent that reopens its job (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever takes over the agent (18 min)",
+      "pista": "For each note, ask yourself which table and which field the program looks at in that moment. Then look for the case that would give something else."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

@@ -82,7 +82,7 @@ Y la tabla de lo que tiene que pasar, siempre por IPv4 **y** por IPv6:
 
 «Desde» es la interfaz por la que entra el pedido, sin importar qué dirección dice el paquete. Los clientes comprueban el certificado y confían solo en la «Autoridad del aeroclub».
 
-1. **Línea de base.** Escribí qué esperás de cada orden y corrélas. No leas todavía `trabajo/aeroclub.txt`.
+1. **Línea de base.** Escribí qué esperás de cada orden y correlas. No leas todavía `trabajo/aeroclub.txt`.
 
    ```sh
    R=trabajo/aeroclub.txt

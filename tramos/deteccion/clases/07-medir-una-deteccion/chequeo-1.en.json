@@ -1,0 +1,32 @@
+{
+  "original": "a0e7b7b83090",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A rule that raises an alert on improper access was tested with 200 accesses: 100 improper and 100 normal. Of every 100 alerts it raised, 97 were true. Now it’s going to watch a place where 1 access in every 5,000 is improper. What’s the most reasonable thing to expect of its alerts?",
+      "opciones": [
+        "That about 97 in every 100 will still be true: the rule is the same",
+        "That far fewer in every 100 will be true, even though the rule is the same",
+        "That just as many will be true, but more improper accesses will get past it"
+      ],
+      "explicacion": "Far fewer. The 97 came from a test where half were improper. Where almost everything is normal, the rule’s few mistakes are multiplied by thousands of normal accesses, and its hits, by a few improper ones. The first option is the most common mistake: taking the result of the test as a property of the rule. The third mixes up the two measures: what share gets past it doesn’t depend on how many normal accesses there are."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A campsite logs 8,000 openings of its barrier a month, and 5 are without a pass. A rule raises an alert on 4 of those 5 and, by mistake, on 1 in every 100 of the others. What share of the month’s alerts is true?",
+      "opciones": [
+        "About 80 in every 100",
+        "About 99 in every 100",
+        "About 5 in every 100"
+      ],
+      "explicacion": "About 5 in every 100. True alerts: 4. By mistake: 1 in every 100 of 7,995, about 80. That’s 84 alerts and 4 out of 84 is about 5%. The 80 is the sensitivity: 4 of 5 openings without a pass. The 99 is the share of normal openings on which the rule stays silent. All three numbers are true and answer different questions. To tell which is which, look at what you divide by."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a school there were 30 loans of equipment that weren’t written down. A rule raised 96 alerts and 24 were for those loans, one for each. What is the sensitivity?",
+      "opciones": [
+        "24 out of 96, 25%",
+        "24 out of 30, 80%",
+        "30 out of 96, 31%"
+      ],
+      "explicacion": "24 out of 30: of the problems there were, how many raised an alert. 24 out of 96 is the precision: of the alerts, how many were true. 30 out of 96 answers nothing, because it compares problems with alerts without looking at which ones match. Notice that it could be worked out here because the case says how many loans weren’t written down. In real life, that’s the piece of data that’s usually missing."
+    }
+  }
+}

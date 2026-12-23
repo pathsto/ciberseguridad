@@ -36,7 +36,7 @@ Arrancá la máquina virtual con Debian de la clase 3. Vas a crear cuentas: hace
 
    Las cuentas quedan sin contraseña: no se puede entrar con ellas, solo usarlas con `sudo -u`. Mirá con `id marta`, `id tomas` e `id lucia` qué grupos tiene cada una.
    `adduser` puede mostrar `usermod: no changes`: no es un error.
-2. Poné los permisos de la clase con `sudo chmod` en octal: `/srv/ferreteria` en 751, `stock.txt` en 664, `sueldos.txt` en 600, `precios` en 755, `lista.txt` en 644 y `pedidos` en 770. **Antes de correrlo**, escribí qué esperás que muestre `ls -l /srv/ferreteria` con tu propia cuenta, sin `sudo`. Corrélo y explicá el resultado con `ls -ld /srv/ferreteria` e `id`: ¿qué clase de permisos le toca a tu cuenta? Después comprobá los permisos con `sudo ls -l /srv/ferreteria` y `sudo stat -c '%A %a %U %G %n' /srv/ferreteria /srv/ferreteria/precios/lista.txt`.
+2. Poné los permisos de la clase con `sudo chmod` en octal: `/srv/ferreteria` en 751, `stock.txt` en 664, `sueldos.txt` en 600, `precios` en 755, `lista.txt` en 644 y `pedidos` en 770. **Antes de correrlo**, escribí qué esperás que muestre `ls -l /srv/ferreteria` con tu propia cuenta, sin `sudo`. Correlo y explicá el resultado con `ls -ld /srv/ferreteria` e `id`: ¿qué clase de permisos le toca a tu cuenta? Después comprobá los permisos con `sudo ls -l /srv/ferreteria` y `sudo stat -c '%A %a %U %G %n' /srv/ferreteria /srv/ferreteria/precios/lista.txt`.
 3. **La tabla, antes de probar.** Armá en papel una tabla con una fila por operación y una columna por cuenta, y escribí en cada casilla «sí» o el error que esperás:
    - leer `stock.txt`; agregarle una línea; borrarlo;
    - leer `sueldos.txt`;

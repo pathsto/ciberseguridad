@@ -1,0 +1,32 @@
+{
+  "original": "fda5159c98ab",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A Python program loads three files into an SQLite database, all inside a single `with con`. The first two go in fine. In the third, an exception comes out that nobody catches. What is left in the database?",
+      "opciones": [
+        "What came from the first two files, which had already loaded fine",
+        "Nothing from this load: the exception left the block and everything was undone",
+        "All three files, with NULL for what was missing from the last one"
+      ],
+      "explicacion": "Nothing from this load. `with con` marks a transaction: a group of changes that is saved whole or not saved. If an exception leaves the block, what came from all three files is undone. The first option would be true with one `with con` per file. The third assumes the database fills in by itself what it never received. Today you’ll use a program that loads this way, so that there’s never a half-loaded table."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A plant nursery has a table with `codigo` as its `PRIMARY KEY`. The code `H-12` is already there, with the name “fern”. Someone runs a plain `INSERT` with `H-12` and “ivy”. What happens?",
+      "opciones": [
+        "The database rejects it, and `H-12` is still “fern”",
+        "The row is updated, and `H-12` becomes “ivy”",
+        "Both rows stay, and a query for `H-12` returns the two"
+      ],
+      "explicacion": "It rejects it. A primary key doesn’t allow two rows with the same value. An `INSERT` adds; to change a row you need an `UPDATE`. The third option is what would happen without the key. Today each event’s key comes from the file and the line number, and that lets you run the load twice without duplicating."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a print shop, three people use the account `taller` on the same computer. The log says that `taller` deleted a file at 10:14. What is proven about who it was?",
+      "opciones": [
+        "That it was whoever was on shift at 10:14",
+        "That it was one of those three people, without being able to say which",
+        "That the account `taller` was used; the person isn’t proven"
+      ],
+      "explicacion": "That the account was used. The log names accounts, not people. The second option looks cautious, but it adds something: that nobody else knew the password or used an open session. The first adds even more. The shift can help later, as another source. Today the `actor` column will hold the account just as the line names it, without swapping it for a person."
+    }
+  }
+}

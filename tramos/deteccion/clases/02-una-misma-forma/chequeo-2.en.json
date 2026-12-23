@@ -1,0 +1,32 @@
+{
+  "original": "396859b94df5",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the bicycle workshop’s line: it arrived at `2026-11-12T01:31:02Z`, and it says `2026-11-11 22:31:00` and `resultado=vencido`. The card says `-0300` and doesn’t name `vencido`. What goes in `hora` and `resultado`?",
+      "opciones": [
+        "`2026-11-11T22:31:00Z` and `fallo`",
+        "`2026-11-12T01:31:00Z` and `desconocido`",
+        "`2026-11-12T01:31:02Z` and `desconocido`"
+      ],
+      "explicacion": "You add three hours to 22:31:00: 01:31:00 on the next day, in UTC. `vencido` isn’t on the card: `desconocido`. The first option puts the `Z` on a local time without converting it, and it ends up three hours off; it also decides what `vencido` means. The third uses the arrival time, two seconds later. Here the difference is small, but in a late batch it can be hours. And `origen` is left as NULL, because the line doesn’t bring `desde`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program gathers the shipments of several courier companies in one table. It knows two results: `delivered` and `returned`. One day a shipment arrives with a date, a destination and the result `in custody`, which nobody explained. What should be saved?",
+      "opciones": [
+        "The shipment as delivered, because it doesn’t say it was returned",
+        "Nothing: the shipment is left out until someone knows what it means",
+        "The shipment with an unknown result, and the courier’s phrase next to it"
+      ],
+      "explicacion": "The shipment, with an unknown result and the original phrase. That way you don’t make up how it ended and you don’t lose what is known: that it existed, when, and where it was going. The first option is the most common mistake: it takes as good everything it doesn’t recognize. The second is careful with the result, but hides the whole shipment: whoever looks for it will think it never left. Leaving out the whole line is reserved for when it can’t be read or its time isn’t known."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A line says `2026-11-10T09:12:00`, with no zone, and the card for that source doesn’t give it either. The line arrived at `12:12:01Z`. That source sometimes sends right away and sometimes in batches, hours later. What do you do with the line now?",
+      "opciones": [
+        "I reject it with the reason, and find out the zone for the card",
+        "I convert it with `-03:00`, which is what the arrival shows",
+        "I save it with the arrival time in the `hora` column"
+      ],
+      "explicacion": "You reject it, with the reason, and find out. The arrival is a good clue: if the line was sent right away, the zone is `-03:00`. But this source also sends in batches, and then it could be another. The clue helps you know what to ask, not to save it as a fact. The third option mixes the two times: whoever reads the table will think it happened at 12:12:01. With the zone on the card, you load again and the line goes in."
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "original": "bc688e2b4a82",
+  "titulo": "What the browser asks for to show a page",
+  "objetivos": [
+    "Predict, by reading a page’s files, which requests the browser will make on a first visit.",
+    "Explain each difference between the expected requests, the ones in the Network panel and the ones in the server’s log.",
+    "Predict what is seen, which code arrives and what keeps working when a file is missing.",
+    "Choose GET or POST for an action and say what happens if the request is repeated."
+  ],
+  "saber_antes": [
+    "Recognise the parts of an HTTP request and response and know what a code is, as in class 12 of Computer networks. The first reading recalls it in two sentences.",
+    "Go into a folder from the terminal, run a program and close it with Ctrl-C, as in Computer architecture and operating systems.",
+    "You don’t need to know HTML, CSS or JavaScript: the class explains the tags it uses."
+  ],
+  "entender": [
+    "Why opening a page produces several requests, and why the browser’s list and the server’s may not match.",
+    "What a method promises and what it doesn’t, and why a link shouldn’t change anything on the server."
+  ],
+  "construir": {
+    "que": "Two tables: the expected and observed requests of a page running on your computer, with the reason for each difference, and twelve actions of an application with their method and what happens if they’re repeated.",
+    "comprobar": "Write the list of requests before opening the page. Then look for each address in the log in the site’s files: you have to be able to say which one it’s written in, or that it isn’t in any. `python3 laboratorio.py revisar` compares your tables with your own log. To test whether you’ve understood it, rename the style sheet: if you predicted only a 404 and not that another request disappears too, you still need to look at who names whom."
+  },
+  "bibliografia": {
+    "mdn-http-es": {
+      "para_que": "The Spanish edition. “Arquitectura de los sistemas basados en HTTP” is the section on how the browser puts a page together."
+    },
+    "mdn-http-en": {
+      "para_que": "The same page, in English and more up to date. “Components of HTTP-based systems” is the first reading in the practice."
+    },
+    "mdn-herramientas-en": {
+      "para_que": "In English. How to open the developer tools in each browser and what the Network panel shows."
+    },
+    "python-http-server": {
+      "para_que": "In English. The practice’s server: its options and why it’s no good for publishing a site."
+    },
+    "mdn-cache-es": {
+      "para_que": "The Spanish edition. “Caché heurística” and “Validación”: when the browser uses a copy without asking and what a 304 is."
+    },
+    "mdn-cache-en": {
+      "para_que": "The same page, in English: “Heuristic caching” and “Validation”."
+    },
+    "html-icono": {
+      "para_que": "In English. The part of the HTML standard that lets the browser ask for `/favicon.ico` without anyone writing it."
+    },
+    "mdn-img-es": {
+      "para_que": "The Spanish edition. What `alt` is for and when it’s shown."
+    },
+    "mdn-metodos-en": {
+      "para_que": "In English: the Spanish edition doesn’t have the table. Which methods are safe and which, idempotent."
+    },
+    "mdn-form-en": {
+      "para_que": "In English. A form’s `method` attribute: where the data goes with GET and with POST."
+    },
+    "rfc9110": {
+      "para_que": "In English. The standard. §§9.2.1 and 9.2.2 for safe and idempotent; §15.4.5 for the 304, and §§15.5.6 and 15.6.2 for 405 and 501."
+    },
+    "chrome-carpetas": {
+      "para_que": "In English. What `com.chrome.devtools.json` is, the address Chrome may request with its tools open."
+    },
+    "chrome-red": {
+      "para_que": "In English. How to ask Chrome not to use stored copies."
+    },
+    "firefox-ajustes": {
+      "para_que": "In English. The same, in Firefox."
+    },
+    "safari-red": {
+      "para_que": "In English. The same, in Safari."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The photo that one sees and the other doesn’t (8 min)",
+      "texto": "Fictional case. Sonia made her bakery’s page with a text file, another one for colours, a short program and a photo of the shop. On Monday she opened it on her computer and it looked fine. On Tuesday she renamed the photo on the server, opened the page again and the photo was still there, so she left it. That night her brother opened it for the first time on his phone: he saw everything except the photo, and told her the server wasn’t working properly. Also, next to each order Sonia put a link that says “Delete”; on Wednesday three orders were missing and nobody had touched them. How many things does the browser ask the server for in order to show that page, and how does it know which ones? Why does she see the photo and he doesn’t? How could the orders have been deleted? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "A page is several requests (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What gets requested and what doesn’t (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "When the two lists don’t match (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where did that come from? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Can it be repeated? (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What the method promises (5 min)"
+    },
+    "practica": {
+      "titulo": "What the repairs page asks for (160 min)"
+    },
+    "error": {
+      "titulo": "The guide for maintaining the page (17 min)",
+      "pista": "For each statement, ask yourself which side it looks from: what the browser used, what reached the server or what the method promises. Then look for an observation from the practice that puts it to the test."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

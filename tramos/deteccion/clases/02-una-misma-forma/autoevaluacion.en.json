@@ -1,0 +1,55 @@
+{
+  "original": "943f771e3e96",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A skating rink records entries in local time with no zone. Its card says `+0200`. A line says `2026-03-09 00:20:00`. What goes in `hora`?",
+      "opciones": [
+        "`2026-03-09T02:20:00Z`",
+        "`2026-03-08T22:20:00Z`",
+        "`2026-03-09T00:20:00Z`"
+      ],
+      "explicacion": "22:20 on the previous day. `+0200` means the local clock is two hours **ahead** of UTC, so you subtract. The first option adds, which was right with `-0300`: the sign of the zone says how to go from UTC to local time, and here you’re going the other way. The third only adds the `Z`. To check it, add two hours to your answer: you should get the time in the line."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A greenhouse records the temperature every ten minutes: time, machine and value. The card says this source never reports a result, because a measurement doesn’t turn out well or badly. What goes in `resultado`?",
+      "opciones": [
+        "`desconocido`, because the line doesn’t say how it turned out",
+        "`éxito`, because if there’s a value, the measurement worked",
+        "NULL, because this source doesn’t have that piece of data"
+      ],
+      "explicacion": "NULL. `desconocido` is saved when the line brings a word the card doesn’t explain: there’s something to find out. Here nothing is missing. If you put `desconocido`, the list of results to find out about would fill up with measurements. `éxito` adds a conclusion the source doesn’t give. Elastic Common Schema asks for the same: if a result makes no sense for the event, the field isn’t filled in."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A machine writes to `accesos.log`. Every midnight it saves that file under another name and starts an empty one that is called `accesos.log` again. Your program reads only `accesos.log`, uses file and line number as the `id` and skips the `id`s it already has, without looking at anything else. What happens on the second day?",
+      "opciones": [
+        "The new lines are lost without a warning: they seem already loaded",
+        "The new lines go in, and those from the first day are deleted",
+        "The new lines go in with `repite`, because they share the `id`"
+      ],
+      "explicacion": "They are lost without a warning. Today’s line 1 has the same `id` as yesterday’s line 1, and the program skips it. If there are more lines today than yesterday, only those beyond that number go in. `repite` compares the content of the line, not its `id`. It’s fixed with a name that isn’t reused, for example with the date in it. Comparing also with the saved original lets the program notice and stop."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A normalized table has 19 events: 10 with the result `éxito`, 3 with `fallo`, 2 with `desconocido` and 4 signals, with NULL. How many rows does `SELECT * FROM eventos WHERE resultado <> 'éxito'` return?",
+      "opciones": [
+        "9: all the ones that aren’t `éxito`",
+        "5: those with `fallo` and those with `desconocido`",
+        "3: only those with `fallo`"
+      ],
+      "explicacion": "Five. Comparing NULL with any value gives neither true nor false, and `WHERE` keeps only what is true: the signals don’t come out. The `desconocido` ones do, because it’s a text like any other. Here it’s fine for the signals to stay out, but it could matter to you in another query: to include them you need `OR resultado IS NULL`. The third option forgets that `desconocido` is different from `éxito`."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. After a warehouse’s system is updated, the rejected lines go from 2 to 180 a day. The lines are still the events plus the rejected ones. All 180 have the same reason: “it has 9 fields and should have 8”. What should be done?",
+      "opciones": [
+        "Nothing for now: the count adds up, so no line was lost",
+        "Remove the check on the number, so that the lines go in again",
+        "See which field was added, adjust the card and load again"
+      ],
+      "explicacion": "Look at the lines, adjust the card or the reader and load again. The same reason in 180 lines points to a new format, not to lines cut short. The lines weren’t lost, true, but no query on `eventos` sees them. Without the check, the nine values would be spread over columns meant for eight: if the new field is in the middle, the result could end up in the address column. And the counts would still add up."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A theatre normalizes its box office log. The card says: local time, zone `-0500`; `vendida` (sold) is `éxito` and `anulada` (cancelled) is `fallo`. The table has these events from 4 June: `caja.log:7`, sale of seat F12, `éxito`, arrival 18:02:11Z; `caja.log:8`, sale of seat F13, `desconocido`, at 18:02:25Z; `caja.log:31`, sale of seat F12, `éxito`, `repite` = `caja.log:7`, arrival 23:40:00Z. In `rechazados` there is `caja.log:9`: `2026-06-04T18:02:40Z|2026-06-04 13:02:38 caja-1 venta butaca=F14 resul`. You are asked: “How many seats were sold between 13:00 and 13:05, theatre time?” You know there are no other lines from those minutes and that `caja.log:7` says 13:02:10. Answer with what can be claimed, what can’t and why. Say what you’d look at first in each doubtful case and what would change your answer. Add a sentence about what would have happened if the program saved as `éxito` everything that doesn’t say `anulada`.",
+      "respuesta_modelo": "One can be claimed: F12, at 18:02:10Z. Line 31 doesn’t add another seat: it’s the same seat, with the same time, and it arrived more than five hours later. That it was sent again isn’t proven, but for this question it makes no difference, because seats are being counted and not lines. F13 isn’t known: the source used a word the card doesn’t explain. I’d look at its `original` and find out what that word means; if it’s a sale, that makes two. F14 isn’t known either: the line was cut before the result, and `rechazados` shows the attempt existed. I’d look for the whole line on the box office computer or in another source, such as the payments. Answer: between one and three, with one confirmed. With “everything that doesn’t say cancelled is a success”, F13 would be listed as sold, and nobody would know there was something to find out.",
+      "explicacion": "There are three frequent mistakes. Answering just “one”, without naming the two doubtful ones. Answering “two”, counting line 31 as another sale. And forgetting `rechazados`: whoever queries only `eventos` never learns that F14 existed. Notice too that the repeated line weighs differently depending on the question. For counting seats it makes no difference; for counting attempts to sell you’d have to say “one or two”."
+    }
+  }
+}

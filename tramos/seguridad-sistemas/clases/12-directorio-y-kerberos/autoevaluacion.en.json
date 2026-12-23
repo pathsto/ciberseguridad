@@ -1,0 +1,55 @@
+{
+  "original": "3df44fb2b003",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An aquarium uses Kerberos. In the KDC’s log there’s no request from Lautaro after 9:12. The `peceras` service noted that Lautaro got in at 15:40. A colleague says: “then the `peceras` log is wrong”. What do you answer?",
+      "opciones": [
+        "That they’re right: every entry goes through the KDC",
+        "That both can be true: he used a ticket requested earlier",
+        "That someone deleted lines from the KDC’s log"
+      ],
+      "explicacion": "Both can be true. The KDC notes when it **issues** a ticket; the service, when it receives it. With a ticket from 9:12 that is still valid, he gets in at 15:40 without leaving anything at the KDC. The most likely mistake is the first. Someone may have deleted lines, but that isn’t needed to explain what you see. To know who used a service and when, the log that helps is the service’s."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The clock on a service’s machine fell forty minutes behind. The tolerance is five. The tickets and the keys are fine. What should be expected?",
+      "opciones": [
+        "That everyone gets in, because the tickets are still valid",
+        "That only those who type their password again get in",
+        "That the service refuses requests that have just been made"
+      ],
+      "explicacion": "That it refuses them. Each request carries the time it was made, and for that service it comes from the future: the difference is over the tolerance. The most likely mistake is the first, which looks only at the ticket’s expiry. Typing the password again brings a new ticket and the same clock problem. What gets fixed is the time."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A film archive wants a removal to take full effect within an hour at most. Today tickets last ten hours and aren’t renewed. The services have no list of their own and can’t be modified. Which change achieves it, and at what cost?",
+      "opciones": [
+        "Tickets of under an hour; the password is asked for more often",
+        "Longer passwords; they’re harder to remember",
+        "A second KDC with a copy of the database; it has to be maintained"
+      ],
+      "explicacion": "Shorter tickets. With no list and no changes to the services, the only thing that cuts is the expiry, so it has to arrive within the hour, clock tolerance included. The cost is typing the password more often and depending more on the KDC. A long password doesn’t change how long a ticket lasts. A second KDC helps if the first goes down, and shortens nothing."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a system that isn’t Kerberos, a token says who the person is and expires after 20 minutes. The application checks the signature, the audience and the expiry, and doesn’t ask whoever issued it. What does it have in common with a service ticket?",
+      "opciones": [
+        "That both cancel themselves when the account is closed",
+        "That whoever receives them decides without asking, and so they last until they expire",
+        "That both carry the person’s password inside"
+      ],
+      "explicacion": "Whoever receives them decides without asking. The pieces are different: the token is checked with a signature, and the ticket with a key shared between the service and the KDC. The consequence is the same: closing the account doesn’t change what was already handed out. The most likely mistake is the first. Neither carries the password."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A candle factory has an MIT Kerberos realm. Tickets last six hours, aren’t renewed and the clock tolerance is five minutes. Mora asked for the initial ticket at 8:00 and at 8:10 for the `moldes` one. At 12:00 someone runs `modify_principal -allow_tix mora`. `moldes` looks at the ticket and at a list of its own on every request. `tienda` looks only at the ticket, on every request. Mora never used `tienda`. Nobody does anything else. **(a)** Can Mora get into `moldes` at 13:00? **(b)** And into `tienda`, for the first time, at 13:00? **(c)** Until what time at most, counting the tolerance? **(d)** At 12:05 you’re asked to cut `moldes` and `tienda` right now, without bothering anyone else. What can you do in each one? **(e)** What test would make you change your answer to (b)?",
+      "respuesta_modelo": "(a) Yes: the `moldes` ticket is still valid and she’s still on the list. (b) Yes: with the initial ticket, which is still valid, MIT’s KDC issues her one for `tienda`. The 12:00 command stops a new initial ticket, not that request. (c) Both expire at 14:00, because the `tienda` one can’t outlast the initial one. With the tolerance, whoever receives the ticket might accept it until about 14:05. (d) In `moldes`, take her off the list. In `tienda` there’s no list: what can be done there, such as changing its key and not accepting the old one, forces everyone to ask for another ticket. Without bothering anyone, `tienda` can’t be cut with what there is; you have to say so and choose, for example between waiting until 14:05 or accepting the disruption. (e) Trying it in an identical realm: issue the two tickets, run the command and ask for the one for another service. If it refused, as Active Directory’s KDC can with a certain configuration, the answer would change.",
+      "explicacion": "The key is to separate three moments: asking for an initial ticket, asking for a service’s and using it. The most likely mistake is in (b): it seems that “no new tickets” reaches any of them, and MIT’s KDC looks at that mark on the person only when issuing the initial one. In (c), the mistake is adding six hours from 13:00. In (d), promising that both can be done: sometimes the honest answer is that cutting has a cost and someone has to decide who pays it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. In a poster archive, a program runs with its own account, which can only read the `afiches` folder. Someone suggests it should use an administrator’s account, “so that the KDC records a name we know”. What do you look at to decide?",
+      "opciones": [
+        "Whether the administrator agrees to lend their account",
+        "Whether the KDC can record the names of services",
+        "What someone who took over the program could do with each account"
+      ],
+      "explicacion": "What someone who took over the program could do. With its own account, read one folder; with the administrator’s, everything they can do. It’s the least privilege from class 14 of Introduction to security. The log would also get worse: you’d no longer know whether the person or the program acted. The most likely mistake is the first, because the agreement seems to settle it. It doesn’t change the reach or what can be known afterwards."
+    }
+  }
+}

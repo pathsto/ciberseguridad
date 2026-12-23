@@ -1,0 +1,15 @@
+{
+  "id": "arquitectura-so/desafio-02",
+  "titulo": "Relacionar procesos, hilos y llamadas al sistema en Linux y Windows",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "clases": ["arquitectura-so/04", "arquitectura-so/05", "arquitectura-so/06", "arquitectura-so/07"],
+  "objetivos": [
+    "Reconocer procesos, hilos y padres en listados de Linux y de Windows, y decir qué no se puede saber",
+    "Seguir en una traza cómo dos hilos leen un mismo archivo y predecir qué cambia con dos procesos",
+    "Explicar con un orden de pasos cómo se pierde una suma y por qué la traza no lo muestra",
+    "Proponer un arreglo que no pierda sumas en ningún orden y una prueba que diga hasta dónde llega"
+  ],
+  "minutos": 100
+}

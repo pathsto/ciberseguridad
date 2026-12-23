@@ -1,0 +1,32 @@
+{
+  "original": "2bb4db79b8f4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A print shop describes a tool’s data like this, in JSON Schema: `{\"type\": \"object\", \"properties\": {\"copias\": {\"type\": \"integer\"}, \"color\": {\"type\": \"boolean\"}}}`. `copias` is “copies”, and `boolean` means true or false. A request arrives with `{}`, no data at all. Is it accepted?",
+      "opciones": [
+        "Yes: nothing says those fields are required",
+        "No: `copias` and `color` are in `properties` and didn’t come",
+        "No: an empty object isn’t an object"
+      ],
+      "explicacion": "Yes. `properties` says how each field has to be if it’s there. For it not to be missing it has to be in `required`, and here there isn’t one. The most likely mistake is the second, because naming a field seems to ask for it. The tool would receive a job with no number of copies. `{}` is an object like any other, with no pairs inside."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A club’s `anular_inscripcion` (“cancel enrolment”) tool answers with an error if the course has already started. Which text is most useful to someone who has to decide whether to use it and what to do next?",
+      "opciones": [
+        "“If something goes wrong, it answers with an error and it’s logged.”",
+        "“It doesn’t fail if the enrolment number is spelled properly.”",
+        "“If the course has started, it gives an error and cancels nothing.”"
+      ],
+      "explicacion": "The last one: it says when it doesn’t do the job and how the enrolment is left. The first is true and doesn’t help, because it names no case. It’s the most common mistake: writing that there are errors instead of saying which ones. The second is false: with the number spelled properly it also fails if the course has started."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a T-shirt shop’s contract, the `talle` (“size”) field has `\"type\": \"string\"` and `\"description\": \"S, M or L\"`. There’s no other rule for that field. A request arrives with `\"talle\": \"XXL\"`. What does checking it against the contract say?",
+      "opciones": [
+        "That it’s wrong: XXL isn’t among the three",
+        "That it’s fine: it’s a text",
+        "That it’s wrong: `description` comes before `type`"
+      ],
+      "explicacion": "That it’s fine. The only rule that gets checked is the type, and `XXL` is a text. The list is in the explanation, which is read by whoever makes the request and checked by no program. The most likely mistake is the first: a person reads “S, M or L” as a rule. For it to be one you need `\"enum\": [\"S\", \"M\", \"L\"]`."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un taller de relojes quiere una regla para los relojes que andan lento. Llegaron: «Mi reloj atrasa», «Atrasa diez minutos por día», «Desde que se mojó, atrasa» y «¿Por qué atrasa, si es nuevo?». También llega siempre algún «Mi reloj no arranca». ¿En qué se apoyaría la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En «atrasa»",
+        "En «reloj»",
+        "En «minutos»"
+      ],
+      "correcta": 0,
+      "explicacion": "En «atrasa»: está en las cuatro formas y no está en el mensaje del que no arranca. El error más probable es «reloj», que parece el tema. En un taller de relojes lo dice cualquiera: está en una sola de las cuatro y también en el mensaje que pide otra cosa. «Minutos» aparece una vez. Hay que mirar las dos pruebas: que esté en todas las formas, y que no dispare donde no va."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Dos programas atienden los mismos 40 mensajes. El primero contesta bien 30, mal 6 y deja 4 sin contestar. El segundo contesta bien 28, ninguno mal, y deja 12. Lo que queda sin contestar lo toma una persona el mismo día. Un informe dice solo «30 contra 28». ¿Qué esconde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el segundo tarda más en contestar",
+        "Que el primero hizo seis cosas que no iban",
+        "Que los dos necesitan la misma cantidad de ayuda"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el primero hizo seis cosas que no iban, y nadie las está mirando. Los sin contestar llegan a una persona el mismo día; los mal contestados pasan por resueltos. Si seis errores son aceptables depende de qué hacen, y para discutirlo hay que contarlos aparte. El error más probable es el tercero: 4 y 12 no son la misma ayuda, y además los seis errores también van a necesitar una. Sobre la demora, el caso no dice nada."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una imprenta, una regla manda a «Diseño» todo mensaje que dice «logo». Otra manda a la encargada todo el que dice «reclamo», y eso tiene que pasar siempre. Llega: «Reclamo: el logo salió torcido», y va a Diseño. ¿Qué cambio lo arregla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar la regla de «logo»",
+        "Agregar «torcido» a la regla de «logo»",
+        "Poner la regla de «reclamo» antes que la de «logo»"
+      ],
+      "correcta": 2,
+      "explicacion": "Poner «reclamo» primero. El programa devuelve la primera regla que se cumple, así que gana la que se mira antes. El error más probable es el primero: arregla este mensaje y deja sin atender todos los que hablan de un logo sin reclamar. Agregar «torcido» no cambia nada: el mensaje ya entraba por «logo», y va a seguir yendo a Diseño."
+    }
+  ]
+}
