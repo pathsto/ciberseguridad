@@ -1,5 +1,5 @@
 ---
-original: 2555c9102103
+original: e237c02e267e
 ---
 # The egress list for the agent’s host
 
@@ -176,12 +176,12 @@ One difference from your list: in this configuration, ports and names are separa
 
 On paper and with **no help**. Don’t run anything until the end. Fictional case.
 
-A bell foundry has an `agente` host like the workshop’s, with the same router and a proxy. These are all of the agent’s tasks: read the messages that arrive at `pedidos.campanas.example` and write down the orders there, consult a model at `api.modelo.example`, and save photos at `campanas.nube.example`. `nube.example` is a file service where anyone can open a space, and each space has its name: `SOMETHING.nube.example`. If the foundry’s DNS server doesn’t know a name, it asks outside for it. This is today’s list. The comments say “consult the model,” “write down orders” and “save photos at campanas.nube.example”:
+A bell foundry has an `agente` host like the workshop’s, with the same router and a proxy. These are all of the agent’s tasks: read the messages that arrive at `pedidos.campanas.example` and write down the orders there, consult a model at `api.modelo.example`, and save photos at `campanas.nube.example`. `nube.example` is a file service where anyone can open a space, and each space has its name: `SOMETHING.nube.example`. If the foundry’s DNS server doesn’t know a name, it asks outside for it. This is today’s list. The comments say “consult the model,” “read messages and write down orders” and “save photos at campanas.nube.example”:
 
 ```text
 dns 192.168.50.3
 permite api.modelo.example 443          # consultar el modelo
-permite pedidos.campanas.example 443    # anotar pedidos
+permite pedidos.campanas.example 443    # leer mensajes y anotar pedidos
 permite *.nube.example 443              # guardar fotos en campanas.nube.example
 ```
 

@@ -178,7 +178,7 @@ Una fundición de campanas tiene un equipo `agente` como el del taller, con el m
 ```text
 dns 192.168.50.3
 permite api.modelo.example 443          # consultar el modelo
-permite pedidos.campanas.example 443    # anotar pedidos
+permite pedidos.campanas.example 443    # leer mensajes y anotar pedidos
 permite *.nube.example 443              # guardar fotos en campanas.nube.example
 ```
 
