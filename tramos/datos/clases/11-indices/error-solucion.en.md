@@ -1,5 +1,5 @@
 ---
-original: 1781fc522d6e
+original: 15228f240061
 ---
 # Solution: the index report
 
@@ -9,7 +9,7 @@ The wrong ones are **2**, **5** and **7**. The tests were run in `labs/11-indice
 
 **2. It names an index, but it’s a SCAN.** It goes through the **entire** index: September is spread among the 20,000 passes. It uses it instead of the table because it has the only column needed and is smaller. **Minimal test:** count the steps of `SELECT count(*) FROM pasadas WHERE momento >= '2026-09-01 00:00:00'`. It gave 970,034: more than three for each of the 300,000 rows. If it went to the place, the count would depend only on September’s rows. **What was needed:** reading the first word of the plan, not the name that comes after.
 
-**5. It comes out by time, and nothing guarantees it.** It’s a consequence of the path SQLite chose today. The documentation says that without `ORDER BY` the order is undefined. **Minimal test:** on a copy, delete the index with `DROP INDEX pasadas_pase_momento` and repeat query A from the practice. The 09:49 row from 1 July comes out before the 09:11 one again. If the report needs that order, it has to ask for it. **What was needed:** separating “it came out like this” from “it’s promised”. With `ORDER BY momento`, moreover, the plan stays the same, because the rows already come in that order: keeping it doesn’t give SQLite any extra sorting work.
+**5. It comes out by time, and nothing guarantees it.** It’s a consequence of the path SQLite chose today. The documentation says that without `ORDER BY` the order is undefined. **Minimal test:** with the index in place, put `PRAGMA reverse_unordered_selects = ON;` in front of query A, in the same command. It’s a [SQLite setting](https://www.sqlite.org/pragma.html#pragma_reverse_unordered_selects) for finding programs that rely on an order they didn’t ask for. The plan still uses the index, and the listing comes out backwards: it starts on 20 September. Deleting the index on a copy also works: it shows that the order depended on the path. If the report needs that order, it has to ask for it. **What was needed:** separating “it came out like this” from “it’s promised”. With `ORDER BY momento`, moreover, the plan stays the same, because the rows already come in that order: keeping it doesn’t give SQLite any extra sorting work.
 
 **7. SEARCH doesn’t mean “a small part”.** `paso` is in 291,146 of the 300,000 rows: 97 in every 100. **Minimal test:** count the steps with the index and without it; `resultado.sql` has the four queries. It gave 2,038,036 with the index and 2,064,625 without it: almost the same. In that run, it also took longer. **What was needed:** the count of rows, which is at the start of the report.
 

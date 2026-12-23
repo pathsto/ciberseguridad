@@ -35,6 +35,8 @@ if p sql trabajo/no-existe.db 'SELECT 1' 2> /dev/null; then falla 'aceptó una b
 [[ $(p sql $base "SELECT resultado, count(*) FROM pasadas GROUP BY resultado ORDER BY resultado" | tr '\n' ' ') == 'paso|291146 rechazado|8854 ' ]] || falla 'cambió la cuenta por resultado'
 
 echo '== antes del índice'
+cuatro="SELECT id FROM pasadas WHERE pase = 'P15582' LIMIT 4"
+[[ $(p sql $base "$cuatro" | tr '\n' ' ') == '9324 30725 32068 75196 ' ]] || falla 'LIMIT antes: otras filas'
 [[ $(verbos $base planes.sql) == 'SCAN SCAN SCAN SEARCH SCAN ' ]] || falla "antes: $(p sql $base planes.sql)"
 p sql $base consultas.sql > antes.txt
 [[ $(wc -l < antes.txt | tr -d ' ') == 37 && $(tail -n 1 antes.txt) == 711 ]] || falla 'cambiaron las filas de las cinco consultas'
@@ -50,6 +52,7 @@ p sql $base "$indice"
 p sql $base consultas.sql > despues.txt
 if cmp -s antes.txt despues.txt; then falla 'el orden no cambió: la práctica dice que cambia'; fi
 cmp <(sort antes.txt) <(sort despues.txt) || falla 'no son las mismas filas'
+[[ $(p sql $base "$cuatro" | tr '\n' ' ') == '9324 30725 32068 77281 ' ]] || falla 'LIMIT después: la lectura 3 dice que cambian'
 pasos_despues=$(pasos $base consultas.sql)
 echo "pasos antes:   $pasos_antes"
 echo "pasos después: $pasos_despues"
@@ -89,6 +92,12 @@ sql="SELECT count(*) FROM pasadas WHERE momento >= '2026-09-01 00:00:00'"
 grep -qE 'SCAN .*pasadas_pase_momento' <<< "$(p sql $base "EXPLAIN QUERY PLAN $sql")" || falla 'la cuenta desde septiembre no recorre el índice'
 (( $(pasos $base "$sql") > 300000 )) || falla 'la cuenta desde septiembre no lee todo'
 
+una_pasada="SELECT momento FROM pasadas WHERE pase = 'P15582'"
+alreves="PRAGMA reverse_unordered_selects = ON;"
+[[ $(p sql $base "$alreves $una_pasada" | head -n 1) == '2026-09-20 '* ]] || falla 'el ajuste no da vuelta el listado'
+[[ $(verbos $base "$alreves EXPLAIN QUERY PLAN $una_pasada") == 'SEARCH ' ]] || falla 'el ajuste cambió el plan'
+[[ $(p sql $base "$alreves $una_pasada ORDER BY momento" | head -n 1) == '2026-06-04 '* ]] || falla 'ORDER BY no manda sobre el ajuste'
+
 echo '== el costo'
 p costo | tee costo.txt
 awk '/^sin/ {s = $3} /^con/ {c = $3} END {exit !(c > 1.5 * s)}' costo.txt || falla 'el espacio no crece como dice la clase'
@@ -98,11 +107,13 @@ p semillas
 if p semillas 2> /dev/null; then falla 'pisó semillas.db'; fi
 una="SELECT id, momento, camara FROM aperturas WHERE tarjeta = 'T17' AND momento BETWEEN '2026-03-01 00:00:00' AND '2026-03-15 23:59:59';"
 dia="SELECT id, momento, camara, tarjeta FROM aperturas WHERE momento BETWEEN '2026-03-09 00:00:00' AND '2026-03-09 23:59:59';"
+printf '%s\n' "$una" "$dia" > trabajo/semillas.sql
+sed 's/^/EXPLAIN QUERY PLAN /' trabajo/semillas.sql > trabajo/planes-semillas.sql
 medir() { # medir COLUMNAS PLANES: deja los pasos en «m1» y «m2»
     cp trabajo/semillas.db s.db
     p sql s.db "CREATE INDEX i ON aperturas ($1)"
-    [[ $(verbos s.db "EXPLAIN QUERY PLAN $una EXPLAIN QUERY PLAN $dia") == "$2 " ]] || falla "semillas ($1): otros planes"
-    read -r m1 m2 <<< "$(pasos s.db "$una $dia")"
+    [[ $(verbos s.db trabajo/planes-semillas.sql) == "$2 " ]] || falla "semillas ($1): otros planes"
+    read -r m1 m2 <<< "$(pasos s.db trabajo/semillas.sql)"
     echo "($1): $m1 y $m2 pasos"
 }
 [[ $(p pasos trabajo/semillas.db "$una $dia" | awk 'NR > 1 {print $2}' | tr '\n' ' ') == '176 479 ' ]] || falla 'semillas: otras filas'

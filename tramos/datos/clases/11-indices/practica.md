@@ -50,6 +50,8 @@ sqlite3 trabajo/pasadas.db "SELECT sql FROM sqlite_master"
 sqlite3 trabajo/pasadas.db "SELECT * FROM pasadas LIMIT 3"
 ```
 
+`sqlite_master` es la tabla donde SQLite anota qué tablas e índices hay. `PRIMARY KEY`, la clave primaria, es la columna que identifica cada fila, sin repetidos. `NOT NULL` no admite que falte el valor. `LIMIT 3` corta después de tres filas. En la parte 4 vas a leer «en una sola transacción»: todas las filas se confirman juntas, de una vez.
+
 Las cinco consultas están en `consultas.sql`:
 
 | | Qué pregunta | Condición |
@@ -158,6 +160,13 @@ Recién entonces armá la base con `python3 pasadas.py semillas`. Hacé una copi
 ```sql
 SELECT id, momento, camara FROM aperturas WHERE tarjeta = 'T17' AND momento BETWEEN '2026-03-01 00:00:00' AND '2026-03-15 23:59:59';
 SELECT id, momento, camara, tarjeta FROM aperturas WHERE momento BETWEEN '2026-03-09 00:00:00' AND '2026-03-09 23:59:59';
+```
+
+Para no escribirlas cada vez, guardalas en `trabajo/semillas.sql`. En `trabajo/planes-semillas.sql` poné las mismas dos, cada una con `EXPLAIN QUERY PLAN` delante. Después, en cada copia y con su índice ya creado:
+
+```sh
+python3 pasadas.py sql trabajo/s1.db trabajo/planes-semillas.sql
+python3 pasadas.py pasos trabajo/s1.db trabajo/semillas.sql
 ```
 
 **Para retomar:** guardá tu decisión antes de abrir la solución.

@@ -2,7 +2,7 @@
 
 ## Las mismas filas, quizás en otro orden
 
-Un índice cambia el camino, no la respuesta: con índice o sin él, salen las mismas filas. Si alguna vez no pasa, algo está roto.
+Un índice cambia el camino, no la respuesta: si la consulta devuelve todas las filas que cumplen la condición, salen las mismas con índice o sin él. Si alguna vez no pasa, algo está roto. `LIMIT 2` es distinto, porque corta después de dos filas: si no pediste un orden, el índice puede cambiar cuáles dos salen.
 
 Lo que sí puede cambiar es el **orden**. Esta es la consulta del pase P07 sin el índice de dos columnas y con él:
 

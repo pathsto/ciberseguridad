@@ -1,5 +1,5 @@
 ---
-original: 7de3ae292d26
+original: fb941142f28b
 ---
 # Three hundred thousand rows
 
@@ -52,6 +52,8 @@ Look at what the table is like and at three rows:
 sqlite3 trabajo/pasadas.db "SELECT sql FROM sqlite_master"
 sqlite3 trabajo/pasadas.db "SELECT * FROM pasadas LIMIT 3"
 ```
+
+`sqlite_master` is the table where SQLite records which tables and indexes there are. `PRIMARY KEY` marks the column that identifies each row, with no repeats. `NOT NULL` does not allow the value to be missing. `LIMIT 3` stops after three rows. In part 4 you’ll read “en una sola transacción”, in a single transaction: all the rows are committed together, at once.
 
 The five queries are in `consultas.sql`:
 
@@ -161,6 +163,13 @@ Only then build the database with `python3 pasadas.py semillas`. Make one copy p
 ```sql
 SELECT id, momento, camara FROM aperturas WHERE tarjeta = 'T17' AND momento BETWEEN '2026-03-01 00:00:00' AND '2026-03-15 23:59:59';
 SELECT id, momento, camara, tarjeta FROM aperturas WHERE momento BETWEEN '2026-03-09 00:00:00' AND '2026-03-09 23:59:59';
+```
+
+To avoid typing them each time, save them in `trabajo/semillas.sql`. In `trabajo/planes-semillas.sql` put the same two, each with `EXPLAIN QUERY PLAN` in front. Then, on each copy and with its index already created:
+
+```sh
+python3 pasadas.py sql trabajo/s1.db trabajo/planes-semillas.sql
+python3 pasadas.py pasos trabajo/s1.db trabajo/semillas.sql
 ```
 
 **To pick up again:** save your decision before opening the solution.

@@ -1,11 +1,11 @@
 ---
-original: 828b17262e0d
+original: dbbfd5221e48
 ---
 # What doesn’t change and what it costs
 
 ## The same rows, perhaps in another order
 
-An index changes the path, not the answer: with an index or without one, the same rows come out. If that ever fails, something is broken.
+An index changes the path, not the answer: if the query returns every row that meets the condition, the same ones come out with an index or without one. If that ever fails, something is broken. `LIMIT 2` is different, because it stops after two rows: if you didn’t ask for an order, the index can change which two come out.
 
 What can change is the **order**. This is the query for pass P07 without the two-column index and with it:
 
