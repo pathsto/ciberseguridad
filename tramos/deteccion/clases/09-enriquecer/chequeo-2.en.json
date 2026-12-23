@@ -1,0 +1,32 @@
+{
+  "original": "725ab62e963a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An alert from 9 July says a machine connected to `203.0.113.31`. On the list of suspicious addresses, the only row for that address expired on 30 June. What do you write?",
+      "opciones": [
+        "“Flagged”: having expired doesn’t erase what it did",
+        "“Safe”: if they took it off the list, they have reviewed it",
+        "“Nothing in force”: the list no longer supports the suspicion"
+      ],
+      "explicacion": "“Nothing in force”. What it did in June happened, but the address may have changed hands, and alerting about it fills the queue with false alerts. “Safe” goes too far the other way: an expiry may be set from day one and take effect by itself, without anyone reviewing anything. If the alert has another reason to be looked at, it’s looked at for that one."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The list flags `192.0.2.14`, in force, with the note “shared: hosts hundreds of sites”. A computer at a school connected to that address. Which piece of data helps most to know whether it matters?",
+      "opciones": [
+        "Which site name that computer looked up before connecting",
+        "How many other lists on the internet flag the same address",
+        "Which day the address was written on the list you already have"
+      ],
+      "explicacion": "The name it looked up. The address is the same for hundreds of sites, and the name can separate the one that did harm from the rest. More lists would say the same about the same address, without saying which of its sites the school went to. The day it was written down says how fresh the data is, and doesn’t tell them apart either."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a plant nursery, `lia` had a change planned to the configuration of `riego-norte` from 8:00 to 9:00. At 8:25 there is an alert: `lia` changed the configuration of `riego-sur`. What do you write next to the alert?",
+      "opciones": [
+        "That there is no change planned for that machine",
+        "That it’s explained: the account, the time and the action match",
+        "That someone used `lia`’s account, taking advantage of the change"
+      ],
+      "explicacion": "That there is none planned for `riego-sur`. Three matches are very convincing, and the one that matters is missing: the machine. The third option makes up a story. Lía may have got the wrong machine, the paper may be badly written, or it may have been someone else. You can note that something similar was planned on `riego-norte`, as a lead for asking, not as an answer."
+    }
+  }
+}
