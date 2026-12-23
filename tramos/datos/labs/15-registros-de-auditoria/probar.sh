@@ -15,11 +15,9 @@ fallar() { echo "FALLÓ: $*" >&2; exit 1; }
 tiene() { grep -Fq -- "$2" "$1" || { cat "$1"; fallar "no aparece «$2»"; }; }
 entrar() { bash base.sh entrar "$@" 2>&1; }
 
-if [[ -d guardado/ronda ]]; then
 # Sin base: el registro guardado se resuelve solo con Python.
 if python3 revisar.py guardado/ronda > salida.txt; then fallar 'aceptó respuestas vacías'; fi
 [[ $(grep -c '^falta' salida.txt) == 5 ]] || fallar 'no pidió las cinco respuestas'
-fi
 
 bash preparar.sh
 psql --version
@@ -156,9 +154,14 @@ emp 'ALTER TABLE emp ADD COLUMN documento text'
 if emp 'UPDATE emp SET salary = 7000' > salida.txt; then emp 'SELECT * FROM emp_audit'; fallar 'el ejemplo 41.4 aceptó una columna más'; fi
 tiene salida.txt 'INSERT has more expressions than target columns'
 
-if [[ ! -d guardado/ronda ]]; then echo 'SIN GUARDADO'; exit 0; fi
 # La ronda guardada, con la solución de la clase.
-cat > guardado/ronda/respuestas.txt < solucion-guardada.txt
+cat > guardado/ronda/respuestas.txt <<'R'
+riego_en_la_copia=3
+anotacion_que_dejo_el_riego_de_hoy=8
+rol_de_esa_anotacion=agente
+arbol_que_no_encaja=7
+primera_anotacion_que_no_encaja=15
+R
 python3 revisar.py guardado/ronda || fallar 'la ronda guardada no da lo que dice la solución'
 
 echo 'Pruebas completas.'

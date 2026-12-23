@@ -1,5 +1,5 @@
 ---
-original: fa45c74bf283
+original: 3ba447efdfe1
 ---
 # A reference solution
 
@@ -10,7 +10,7 @@ The output is from PostgreSQL 16, with the lab files. The times will be differen
 1. When: `stamp`. Who: `userid`. What: `operation`, `empname` and `salary`. Where: none.
 2. 6000 is stored, because on an `UPDATE` the example stores `NEW.*`. The 5000 isn’t in the log.
 3. You could take the salary from the previous entry. That assumes there was no unrecorded change between the two and that `empname` always points to the same person. Nothing in the example guarantees it: it isn’t even a key.
-4. There are two good answers. As it stands, `NEW.*` now brings one more column than `emp_audit` has, and each change to `emp` fails until someone touches the log. If they fix it by adding the column to `emp_audit` too, the document number gets copied into every entry. OWASP recommends removing, masking or encrypting it. Choosing column by column avoids both.
+4. There are two good answers. As it stands, `NEW.*` now brings one more column than `emp_audit` has, and in each new connection the changes to `emp` fail until someone fixes the log. If they fix it by adding the column to `emp_audit` too, the document number gets copied into every entry. OWASP recommends removing, masking or encrypting it. Choosing column by column avoids both.
 
 ## 2. Read the log and create it
 
@@ -81,7 +81,27 @@ In attempt 10, creating the temporary table does work. What fails is hanging the
 
 In your round the numbers are different. This is the one saved in `guardado/ronda/`; the method is the same.
 
-@@RONDA@@
+**The complaint is about tree 6, the azalea (`Azalea`).** Today it says 11.
+
+| Entry | Watering | Role | Does it fit? |
+| --- | --- | --- | --- |
+| 12 | 11 to 11, the phone number changed | `app` | yes, with today |
+| 8 | 7 to 11 | `agente` | yes, with entry 12 |
+| 4 | 3 to 7 | `app` | yes, with entry 8 |
+
+It started at 3. Today’s value was left by entry 8, with the role `agente`. Entry 12 is the tree’s last one, but it didn’t touch the watering.
+
+**Tree 7, the pine (`Pino`), doesn’t fit.** Entry 5 left it at 6 and entry 15 found it at 14. Entry 15 is the first that doesn’t fit.
+
+**Tree 1 is missing.** Entry 16 deleted it: it was called Olmo and was watered every 4 days. The phone number can’t be recovered from the log, which only says that there was one.
+
+In `respuestas.txt` you write, in order: `3`, `8`, `agente`, `7` and `15`.
+
+**The copy** says 3 for the azalea and 4 for the elm: it matches. It adds the elm’s phone number, 555-0188.
+
+**A possible report:** “The azalea arrived with a watering every 3 days. `app` moved it to 7 and `agente` to 11, which is what it says today; the copy confirms the 3. The pine went from 6 to 14 without it being recorded: neither `app` nor `agente` can do that, so we have to find out who came in as `duena` or as superuser. I can’t say which person made each change or why. Number 9 is missing: it may have been a change that was undone or an entry that was deleted, and the number alone isn’t enough to know.”
+
+A common mistake is to accuse `app` over the pine, because it made entry 15. That entry found the 14 already there.
 
 ## 5. The karts’ speed limit
 

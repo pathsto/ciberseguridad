@@ -7,7 +7,7 @@ Las salidas son de PostgreSQL 16, con los archivos del laboratorio. Las horas va
 1. Cuándo: `stamp`. Quién: `userid`. Qué: `operation`, `empname` y `salary`. Dónde: ninguna.
 2. Queda 6000, porque en un `UPDATE` el ejemplo guarda `NEW.*`. El 5000 no está en el registro.
 3. Se podría tomar el sueldo de la anotación anterior. Supone que entre las dos no hubo ningún cambio sin anotar y que `empname` señala siempre a la misma persona. Nada en el ejemplo lo garantiza: ni siquiera es una clave.
-4. Hay dos respuestas buenas. Tal como está, `NEW.*` pasa a traer una columna más que `emp_audit`, y cada cambio en `emp` falla hasta que alguien toque el registro. Si para arreglarlo agregan la columna también en `emp_audit`, el número de documento se copia en cada anotación. OWASP recomienda sacarlo, taparlo o cifrarlo. Elegir columna por columna evita las dos cosas.
+4. Hay dos respuestas buenas. Tal como está, `NEW.*` pasa a traer una columna más que `emp_audit`, y en cada conexión nueva los cambios en `emp` fallan hasta que alguien arregle el registro. Si para arreglarlo agregan la columna también en `emp_audit`, el número de documento se copia en cada anotación. OWASP recomienda sacarlo, taparlo o cifrarlo. Elegir columna por columna evita las dos cosas.
 
 ## 2. Leer el registro y crearlo
 
@@ -78,7 +78,27 @@ En el 10, crear la tabla temporal sí funciona. Lo que falla es colgarle la func
 
 En tu ronda los números son otros. Esta es la guardada en `guardado/ronda/`; el método es el mismo.
 
-@@RONDA@@
+**El reclamo es por el árbol 6, la azalea.** Hoy dice 11.
+
+| Anotación | Riego | Rol | ¿Encaja? |
+| --- | --- | --- | --- |
+| 12 | 11 a 11, cambió el teléfono | `app` | sí, con hoy |
+| 8 | 7 a 11 | `agente` | sí, con la 12 |
+| 4 | 3 a 7 | `app` | sí, con la 8 |
+
+Empezó en 3. El valor de hoy lo dejó la 8, con el rol `agente`. La 12 es la última del árbol, pero no tocó el riego.
+
+**No encaja el árbol 7, el pino.** La 5 lo dejó en 6 y la 15 lo encontró en 14. La 15 es la primera que no encaja.
+
+**Falta el árbol 1.** La 16 lo borró: se llamaba Olmo y se regaba cada 4 días. El teléfono no se puede recuperar del registro, que solo dice que había uno.
+
+En `respuestas.txt` van, en orden: `3`, `8`, `agente`, `7` y `15`.
+
+**La copia** dice 3 para la azalea y 4 para el olmo: coincide. Agrega el teléfono del olmo, 555-0188.
+
+**Un informe posible:** «La azalea llegó con riego cada 3 días. `app` la pasó a 7 y `agente` a 11, que es lo de hoy; la copia confirma el 3. El pino pasó de 6 a 14 sin que quedara anotado: ni `app` ni `agente` pueden hacer eso, así que hay que averiguar quién entró como `duena` o como superusuario. No puedo decir qué persona hizo cada cambio ni por qué. Falta el número 9: pudo ser un cambio deshecho o una anotación borrada, y el número solo no alcanza para saberlo».
+
+Un error común es acusar a `app` por el pino, porque hizo la 15. Esa anotación encontró el 14 ya puesto.
 
 ## 5. El tope de los kartings
 
