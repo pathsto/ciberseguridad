@@ -1,0 +1,55 @@
+{
+  "original": "4bf6a2d36051",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a museum, `puerta` (door) is on the `invitados` network and counts visitors. Every minute it opens a connection to `conteo` (count), on `servicios`, TCP 6000, and sends it the number. At night, `conteo` opens a connection to `direccion` (management), on `trabajo`, TCP 25, and sends it a summary. Which “yes” rows does the table need?",
+      "opciones": [
+        "`puerta` → `conteo`, TCP 6000, and `conteo` → `direccion`, TCP 25",
+        "`puerta` → `conteo`, TCP 6000, and `direccion` → `conteo`, TCP 25",
+        "`puerta` → `conteo`, TCP 6000, `conteo` → `puerta` for the replies, and `conteo` → `direccion`, TCP 25"
+      ],
+      "explicacion": "The first. Each row says who starts: `puerta` starts one and `conteo` starts the other. The second option puts the summary the wrong way round, as if `direccion` asked for it; with that row, the night connection isn’t allowed. The third adds a row for the replies, which already come back over the open connection, and lets `conteo` start connections to a network with the public on it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On your test network, the table says `invitados` doesn’t reach `base` (database), TCP 5432, over IPv6. With the rules in place, the request gets no reply. You are going to run **one** more test. Which one lets you say whether the filter stops it?",
+      "opciones": [
+        "The same request over IPv4, with the rules in place",
+        "The same request over IPv6, from `trabajo`, with the rules in place",
+        "The same request, from the same machine, without the rules"
+      ],
+      "explicacion": "The same request without the rules. Only one thing changes: if it works, the difference is the filter; if it doesn’t work either, there is another fault and the row is still untested. Over IPv4 the address, the route and the rule that decides all change. From `trabajo` you learn something useful, that `base` is on and listening, but the path is a different one: it may be missing only the route back to `invitados`. If you can’t remove the rules, that test adds something, and you state that it isn’t enough."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A card reader, on `servicios`, asks for permission to open any connection to `trabajo`. Whoever installs it cites §4.1.3 of SP 800-41: with what goes **out**, people are usually less strict than with what comes in, because people use many applications belonging to others. What do you answer?",
+      "opciones": [
+        "That the citation is correct and enough: from `servicios`, that traffic is outgoing",
+        "That it talks about going out to external applications, and that what it’s for is still missing",
+        "That the guide asks for everything outgoing to be blocked, so the citation is made up"
+      ],
+      "explicacion": "The second. The sentence exists, and its reason is that most organizations let their users reach a wide variety of **external** applications. It isn’t about a services machine getting into the network where people work. And what the guide can’t give is missing: what it needs it for, which machine and which port. The first option holds on to the word “out.” The third exaggerates: the guide asks for what hasn’t been expressly permitted to be blocked, and that includes what goes out; that isn’t forbidding everything."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A plant nursery loaded new rules. From `trabajo`, `riego` (irrigation) doesn’t answer over IPv6. On the router, the request is seen coming in on `trabajo` and isn’t seen going out on `servicios`. On the test network, which is a copy, the rules are removed and it’s the same: it comes in and doesn’t go out. What is ruled out as the **only** cause?",
+      "opciones": [
+        "That the rule for `riego` is badly written",
+        "That the router isn’t forwarding IPv6",
+        "That the router is missing the route to `servicios`"
+      ],
+      "explicacion": "The rule. If it were the only cause, it would work without rules. Since it still doesn’t go out, there is something earlier: forwarding turned off or a missing route give exactly that. It may be that the rule is **also** wrong, and that won’t be known until the first thing is repaired. The most likely mistake is to look only at the captures: “comes in and doesn’t go out” is also what you see with a `drop`. The one that separates them is the test without rules."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A sports center’s table says, over IPv4 and over IPv6: `invitados` → `turnos` (bookings), TCP 8443, yes; `trabajo` → `camaras` (cameras), TCP 5540, yes; `invitados` → `camaras`, TCP 5540, no; `camaras` → `trabajo`, TCP 22, no; everything else, no. `turnos` and `camaras` are on `servicios`. The `forward` rules, in a `table inet` with an **`accept`** policy, are: 1, accept `established,related`; 2, `iifname \"invitados\"` with the `ip daddr` of `camaras`, drop; 3, `iifname \"invitados\" tcp dport 8443`, accept; 4, `iifname \"invitados\"`, drop; 5, `iifname \"trabajo\"`, accept. Say what decides each of these new requests and whether it gets through: **a)** from `invitados` to `camaras`, TCP 5540, over IPv4; **b)** the same, over IPv6; **c)** from `camaras` to a machine on `trabajo`, TCP 22, over IPv4. Then: which row isn’t met, what is allowed beyond the table, what you would change and how you would check the row that wasn’t met, with its control.",
+      "respuesta_modelo": "a) Rule 2 decides and it doesn’t get through. b) Rule 2 talks about `ip`, so an IPv6 packet doesn’t match; nor does it match rule 3, because the port is another one. Rule 4 decides and it doesn’t get through. c) It comes in on `servicios`: it matches none of them, the policy decides, which is `accept`, and it **gets through**. The fourth row isn’t met, over IPv4 or over IPv6. Beyond the table, this is allowed: any request that starts on `servicios`; port 8443 on any machine for `invitados`, not only the one on `turnos`; and everything that starts on `trabajo`, not only TCP 5540 to `camaras`. The changes: a `drop` policy; in rule 3, the destination, with one rule for `ip daddr` and another for `ip6 daddr`; in rule 5, the destination and the port, also in two. With that, rules 2 and 4 aren’t needed. To check the fourth row, on my test network: from `camaras`, TCP 22 to a machine on `trabajo` that has SSH turned on, over IPv4 and over IPv6. The control is the same request with the old rules or without rules: it works. With the new ones it gets no reply. And next to it, that `trabajo` still opens TCP 5540 on `camaras`.",
+      "explicacion": "The most likely mistake is to say that b) gets through, because rule 2 looks only at IPv4. Rule 2 doesn’t see it, but the list goes on and rule 4 drops it: you have to get to the end. The second is to review only the rules that name `invitados` and not ask about `servicios`, which doesn’t appear in any of them. What doesn’t appear is decided by the policy. In the test, if nobody listens on 22, with the old rules it gives “refused” and not “it answers”: it would still show that the request crossed, and it’s easier to read with SSH turned on."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. On a cooperative’s router, `nft list ruleset` shows two `inet` tables. Yours has a chain in `forward` that accepts `trabajo` → `stock`, TCP 7070. The other was loaded by a program for sharing a connection: it also has a chain in `forward`, with a higher priority number, a `drop` policy and a single rule, which accepts `established,related`. Without either of the two tables, `stock` answers. With both, it doesn’t. What explains what you see?",
+      "opciones": [
+        "Your rule never gets looked at: a chain with a `drop` policy drops first",
+        "Your rule accepts the request and then the other chain, in the same place, drops it",
+        "Your rule accepts it and that is final: the problem is that `stock` doesn’t answer"
+      ],
+      "explicacion": "The second. As in class 14 of this stage, the first rule that matches decides, and that holds **within a chain**. If there is another chain in the same place, the accepted packet goes through it too, in order of priority: the lowest number first. A `drop` does end everything. The first option reverses the order: yours has the lowest number and is looked at earlier. The third doesn’t fit the fact that without tables `stock` answers. The row in your table is right and so is your rule: you have to look at **everything** the router has loaded, not only your file."
+    }
+  }
+}

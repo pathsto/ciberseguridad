@@ -1,0 +1,11 @@
+# La tabla de la sociedad de fomento. Escribila antes que las reglas, en la parte 2.
+# Una fila por renglón y ocho columnas separadas con «|». Lo que empieza con # no cuenta.
+#
+# desde:     una red (trabajo, servicios, invitados) o un equipo de red.txt
+# hacia:     lo mismo, o router
+# protocolo: tcp, udp, los dos («udp tcp»), ping o vecinos
+# puerto:    un número; con ping y vecinos, un guion
+# familias:  ipv4, ipv6 o las dos («ipv4 ipv6»)
+# ¿pasa?:    si o no
+#
+# n | desde | hacia | protocolo | puerto | familias | ¿pasa? | por qué

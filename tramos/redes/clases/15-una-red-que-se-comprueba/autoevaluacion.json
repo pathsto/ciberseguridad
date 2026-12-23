@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un museo, `puerta` está en la red `invitados` y cuenta visitas. Cada minuto abre una conexión con `conteo`, en `servicios`, TCP 6000, y le manda el número. A la noche, `conteo` abre una conexión con `direccion`, en `trabajo`, TCP 25, y le manda un resumen. ¿Qué filas del «sí» necesita la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "`puerta` → `conteo`, TCP 6000, y `conteo` → `direccion`, TCP 25",
+        "`puerta` → `conteo`, TCP 6000, y `direccion` → `conteo`, TCP 25",
+        "`puerta` → `conteo`, TCP 6000, `conteo` → `puerta` para las respuestas, y `conteo` → `direccion`, TCP 25"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Cada fila dice quién empieza: `puerta` empieza una y `conteo` empieza la otra. La segunda opción pone el resumen al revés, como si lo pidiera `direccion`; con esa fila, la conexión de la noche no se permite. La tercera agrega una fila para las respuestas, que ya vuelven por la conexión abierta, y deja que `conteo` empiece conexiones hacia una red con público."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En tu red de prueba, la tabla dice que `invitados` no llega a `base`, TCP 5432, por IPv6. Con las reglas puestas, el pedido queda sin respuesta. Vas a hacer **una** prueba más. ¿Cuál te permite decir si lo frena el filtro?",
+      "tipo": "opcion",
+      "opciones": [
+        "El mismo pedido por IPv4, con las reglas puestas",
+        "El mismo pedido por IPv6, desde `trabajo`, con las reglas puestas",
+        "El mismo pedido, desde el mismo equipo, sin las reglas"
+      ],
+      "correcta": 2,
+      "explicacion": "El mismo pedido sin las reglas. Cambia una sola cosa: si anda, la diferencia es el filtro; si tampoco anda, hay otra falla y la fila sigue sin probarse. Por IPv4 cambian la dirección, la ruta y la regla que decide. Desde `trabajo` se aprende algo útil, que `base` está prendida y escucha, pero el camino es otro: puede faltarle solo la ruta de vuelta hacia `invitados`. Si no podés quitar las reglas, esa prueba suma, y queda dicho que no alcanza."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un lector de tarjetas, en `servicios`, pide permiso para abrir cualquier conexión hacia `trabajo`. Quien lo instala cita el §4.1.3 de la SP 800-41: con lo que **sale** se suele ser menos estricto que con lo que entra, porque la gente usa muchas aplicaciones de otros. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la cita es correcta y alcanza: desde `servicios`, ese tráfico es de salida",
+        "Que ahí se habla de salir a aplicaciones externas, y que falta decir para qué",
+        "Que la guía pide bloquear todo lo que sale, así que la cita está inventada"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. La frase existe, y su razón es que la mayoría de las organizaciones deja a sus usuarios llegar a una gran variedad de aplicaciones **externas**. No habla de un equipo de servicios que entra a la red donde se trabaja. Y falta lo que la guía no puede dar: para qué lo necesita, hacia qué equipo y a qué puerto. La primera opción se queda con la palabra «sale». La tercera exagera: la guía pide bloquear lo que no se permitió expresamente, y ahí entra lo que sale; eso no es prohibir todo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un vivero cargó reglas nuevas. Desde `trabajo`, `riego` no contesta por IPv6. En el router, el pedido se ve entrar por `trabajo` y no se ve salir por `servicios`. En la red de prueba, que es una copia, se quitan las reglas y da lo mismo: entra y no sale. ¿Qué queda descartado como **única** causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la regla para `riego` esté mal escrita",
+        "Que el router no esté reenviando IPv6",
+        "Que al router le falte la ruta hacia `servicios`"
+      ],
+      "correcta": 0,
+      "explicacion": "La regla. Si fuera la única causa, sin reglas andaría. Como sigue sin salir, hay algo antes: el reenvío apagado o una ruta que falta dan exactamente eso. Puede ser que **además** la regla esté mal, y no se va a saber hasta reparar lo primero. El error más probable es mirar solo las capturas: «entra y no sale» es también lo que se ve con un `drop`. La que separa es la prueba sin reglas."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La tabla de un polideportivo dice, por IPv4 y por IPv6: `invitados` → `turnos`, TCP 8443, sí; `trabajo` → `camaras`, TCP 5540, sí; `invitados` → `camaras`, TCP 5540, no; `camaras` → `trabajo`, TCP 22, no; todo lo demás, no. `turnos` y `camaras` están en `servicios`. Las reglas de `forward`, en una `table inet` con política **`accept`**, son: 1, aceptar `established,related`; 2, `iifname \"invitados\"` con `ip daddr` de `camaras`, descartar; 3, `iifname \"invitados\" tcp dport 8443`, aceptar; 4, `iifname \"invitados\"`, descartar; 5, `iifname \"trabajo\"`, aceptar. Decí qué decide cada uno de estos pedidos nuevos y si pasa: **a)** de `invitados` a `camaras`, TCP 5540, por IPv4; **b)** lo mismo, por IPv6; **c)** de `camaras` a un equipo de `trabajo`, TCP 22, por IPv4. Después: qué fila no se cumple, qué se permite de más, qué cambiarías y cómo comprobarías la fila que no se cumplía, con su control.",
+      "respuesta_modelo": "a) Decide la 2 y no pasa. b) La 2 habla de `ip`, así que un paquete de IPv6 no coincide; tampoco con la 3, porque el puerto es otro. Decide la 4 y no pasa. c) Entra por `servicios`: no coincide con ninguna, decide la política, que es `accept`, y **pasa**. No se cumple la cuarta fila, por IPv4 ni por IPv6. De más se permite: cualquier pedido que empiece en `servicios`; el 8443 de cualquier equipo para `invitados`, no solo el de `turnos`; y todo lo que empiece en `trabajo`, no solo TCP 5540 a `camaras`. Los cambios: política `drop`; en la 3, el destino, con una regla para `ip daddr` y otra para `ip6 daddr`; en la 5, el destino y el puerto, también en dos. Con eso la 2 y la 4 sobran. Para comprobar la cuarta fila, en mi red de prueba: desde `camaras`, TCP 22 a un equipo de `trabajo` que tenga SSH prendido, por IPv4 y por IPv6. El control es el mismo pedido con las reglas viejas o sin reglas: anda. Con las nuevas queda sin respuesta. Y al lado, que `trabajo` siga abriendo TCP 5540 de `camaras`.",
+      "explicacion": "El error más probable es decir que b) pasa, porque la regla 2 mira solo IPv4. La 2 no lo ve, pero la lista sigue y la 4 lo descarta: hay que llegar hasta el final. El segundo es revisar solo las reglas que nombran a `invitados` y no preguntarse por `servicios`, que no aparece en ninguna. Lo que no aparece lo decide la política. En la prueba, si nadie escucha en el 22, con las reglas viejas da «rechazada» y no «contesta»: igual mostraría que el pedido cruzó, y es más fácil de leer con el SSH prendido."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En el router de una cooperativa, `nft list ruleset` muestra dos tablas `inet`. La tuya tiene una cadena en `forward` que acepta `trabajo` → `stock`, TCP 7070. La otra la cargó un programa para compartir conexión: también tiene una cadena en `forward`, con prioridad más alta en número, política `drop` y una sola regla, que acepta `established,related`. Sin ninguna de las dos tablas, `stock` contesta. Con las dos, no. ¿Qué explica lo que ves?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tu regla no llega a mirarse: una cadena con política `drop` descarta primero",
+        "Tu regla acepta el pedido y después la otra cadena, en el mismo lugar, lo descarta",
+        "Tu regla lo acepta y eso es definitivo: el problema es que `stock` no contesta"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Como en la clase 14 de este tramo, decide la primera regla que coincide, y eso vale **dentro de una cadena**. Si hay otra cadena en el mismo lugar, el paquete aceptado pasa también por ella, en orden de prioridad: primero el número más bajo. Un `drop` sí termina todo. La primera opción invierte el orden: la tuya tiene el número más bajo y se mira antes. La tercera no cierra con el dato de que sin tablas `stock` contesta. La fila de tu tabla está bien y tu regla también: hay que mirar **todo** lo que el router tiene cargado, no solo tu archivo."
+    }
+  ]
+}

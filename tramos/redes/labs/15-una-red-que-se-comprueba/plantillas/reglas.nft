@@ -1,0 +1,12 @@
+# Las reglas del router de la sociedad de fomento. Completalas en la parte 3.
+# Al lado de cada una, en un comentario: qué fila cumple y qué parte del §4.1 la sostiene.
+table inet filtro {
+    chain input {
+        # lo que va dirigido al router
+        type filter hook input priority filter; policy accept;
+    }
+    chain forward {
+        # lo que cruza el router
+        type filter hook forward priority filter; policy accept;
+    }
+}

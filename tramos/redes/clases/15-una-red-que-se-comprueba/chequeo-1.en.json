@@ -1,0 +1,32 @@
+{
+  "original": "ba7292ecd46d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A permissions table has the row “`trabajo` → `archivo`, TCP 9000, yes” (from work to the file server). Someone adds “`archivo` → `trabajo`, TCP, any port, yes,” so that the replies come back. What do you think of the second row?",
+      "opciones": [
+        "It’s needed: without it, `archivo` receives the request and the reply doesn’t come back",
+        "It isn’t needed for the replies and it allows something else: `archivo` starting connections",
+        "It’s fine, but the port is missing: it should say TCP 9000"
+      ],
+      "explicacion": "It isn’t needed and it opens. A row says who **starts**. The replies come back over the connection that was already opened, and a stateful filter recognizes them. The added row lets `archivo` start new connections to any port on `trabajo`. The first option thinks in loose packets and not in connections. The third makes the problem smaller without solving it: 9000 is `archivo`’s port, and the row would still allow a request nobody needs."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A neighborhood library wants to write rows that can be tested. Which of these allows it just as it is written?",
+      "opciones": [
+        "“Guests can’t see private data,” over IPv4 and over IPv6",
+        "“`invitados` → `servicios`, only what is necessary” (guests to services), over IPv4 and over IPv6",
+        "“`invitados` → `prestamos`, TCP 8443, no” (guests to loans), over IPv4 and over IPv6"
+      ],
+      "explicacion": "The third: it says from where, to where, which request and what is expected. It can be done and the result is one or the other. The other two are reasonable intentions and are good for starting the conversation. But two people can test different things and both say they are met. What is “what is necessary”? That is exactly what the table has to answer."
+    },
+    "c1-3": {
+      "enunciado": "Two computers, `caja` (checkout) and `deposito` (storeroom), are on the `trabajo` network. Someone adds to the router’s table the row “`caja` → `deposito`, TCP 22, no.” The router’s rules have a `drop` policy. What happens when `caja` tries it?",
+      "opciones": [
+        "The router doesn’t see it: the request goes directly and may work",
+        "The router drops it because of the policy, since the table says no",
+        "The router lets it through, because the source and the destination are on `trabajo`"
+      ],
+      "explicacion": "The router doesn’t see it. Both are on the same network, so `caja` hands the frames to `deposito` without going through the router. Whether it works depends on whether something listens on 22 and on the filter `deposito` has. The second option assumes the router is in the middle of everything. The third reaches almost the same result for the wrong reason: there was no decision by the router. If they have to be kept apart, they go on different networks, or `deposito` carries its own filter."
+    }
+  }
+}

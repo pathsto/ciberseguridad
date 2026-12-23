@@ -1,0 +1,16 @@
+# Caso ficticio: la carpintería de las lecturas.
+interfaz trabajo   10.51.10.1/24 2001:db8:51:10::1/64
+interfaz servicios 10.51.20.1/24 2001:db8:51:20::1/64
+interfaz invitados 10.51.30.1/24 2001:db8:51:30::1/64
+
+equipo banco    trabajo   10.51.10.20 2001:db8:51:10::20
+equipo sierra   servicios 10.51.20.30 2001:db8:51:20::30   # el panel de la sierra
+equipo nombres  servicios 10.51.20.53 2001:db8:51:20::53   # DNS
+equipo clienta  invitados 10.51.30.60 2001:db8:51:30::60
+
+escucha sierra  tcp *:8080
+escucha sierra  tcp *:22
+escucha nombres udp *:53
+escucha nombres tcp *:53
+escucha router  tcp *:22
+escucha banco   tcp *:22

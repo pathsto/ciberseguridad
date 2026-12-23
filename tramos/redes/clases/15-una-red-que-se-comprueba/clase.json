@@ -1,0 +1,152 @@
+{
+  "id": "redes/15",
+  "titulo": "Una red chica que se puede comprobar",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
+    "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura.",
+    "Leer una dirección con su prefijo, en IPv4 y en IPv6. Lo que hace falta de reglas, de conexiones y de mensajes de vecinos se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué una regla no se puede dar por buena sin una tabla con la que compararla.",
+    "Por qué un pedido que falla no prueba que lo haya frenado el filtro, y qué prueba lo separa de otras causas."
+  ],
+  "construir": {
+    "que": "La tabla de qué puede hablar con qué entre tres redes, un filtro para IPv4 e IPv6 donde cada regla dice qué fila cumple y en qué se apoya, y un dictamen de cuatro bloqueos que parecen iguales.",
+    "comprobar": "Escribí la tabla antes que las reglas. Si una regla no cumple ninguna fila, sobra; si algo pasa y ninguna fila lo permite, falta cerrar. Para cada fila que tiene que fallar, repetí el mismo pedido sin las reglas: si tampoco anda, la falla es otra y la fila sigue sin probarse."
+  },
+  "objetivos": [
+    "Pasar un pedido en palabras a una tabla de permisos en la que cada fila se pueda probar.",
+    "Justificar cada regla con una necesidad de la organización y con lo que dice, o no dice, el §4.1 de la SP 800-41.",
+    "Escribir reglas que cumplan la tabla por IPv4 y por IPv6, y detectar lo que abren de más.",
+    "Distinguir un bloqueo producido por el filtro de otra falla, con una prueba de control y lo que se ve en las dos interfaces del router."
+  ],
+  "requiere": [
+    "arquitectura-so/13"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "nist-firewalls",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.1, que se lee en la parte 1: qué permitir, a quién limitarlo y qué bloquear, también en IPv6. El §2.1.2 explica la tabla de estado."
+    },
+    {
+      "ref": "man-nft",
+      "grupo": "base",
+      "para_que": "En inglés. La política de una cadena, `reject` y por qué un `accept` puede no ser la última palabra. Es la referencia para escribir las reglas de la parte 3."
+    },
+    {
+      "ref": "icmpv6-filtrado-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.4.1: qué mensajes de ICMPv6 tiene que aceptar el propio router."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crea, se usa y se borra un network namespace con nombre, para la parte optativa."
+    },
+    {
+      "ref": "man-veth",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual con el que la parte optativa une cada red con el router."
+    },
+    {
+      "ref": "sa-firewalls",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §8.5.6: por qué se separa una zona para los servicios, y qué gana la red de adentro si uno de ellos cae."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Ya lo probé y no entra» (10 min)",
+      "texto": "Caso ficticio. Una carpintería tiene tres redes unidas por un router: una para el trabajo, otra para los servicios y otra para los invitados. En la de servicios está el panel web de una sierra, y los invitados no tienen que poder abrirlo. Quien configuró el router dice: «Puse una regla que los bloquea. Lo probé con un teléfono en la red de invitados y no entra. Ya está comprobado». ¿Qué muestra esa prueba y qué no? ¿Qué otra cosa podría hacer que el teléfono no entre? ¿Qué más probarías, desde dónde y en qué orden? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Primero la tabla (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién empieza (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "De cada fila, una regla (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que abre de más (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Probar lo que tiene que fallar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Lo frenó la regla? (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/15-una-red-que-se-comprueba",
+      "verifica": "labs/15-una-red-que-se-comprueba/check.sh",
+      "titulo": "De una reunión a una red probada (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación preguntá qué la sostiene: una fila, una regla o una frase de la guía. Si es una prueba, quién mandó la respuesta. Si es una cita, de qué tráfico habla.",
+      "titulo": "La memoria del filtro (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (28 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (21 min)"
+    }
+  ]
+}

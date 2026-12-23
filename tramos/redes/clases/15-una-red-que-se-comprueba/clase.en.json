@@ -1,0 +1,83 @@
+{
+  "original": "fb970ecbf5f7",
+  "titulo": "A small network that can be checked",
+  "objetivos": [
+    "Turn a request in words into a permissions table in which every row can be tested.",
+    "Justify each rule with a need of the organization and with what §4.1 of SP 800-41 says, or doesn’t say.",
+    "Write rules that meet the table over IPv4 and over IPv6, and detect what they open beyond it.",
+    "Tell a block produced by the filter apart from another fault, with a control test and what is seen on the router’s two interfaces."
+  ],
+  "saber_antes": [
+    "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
+    "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
+    "Read an address with its prefix, in IPv4 and in IPv6. What you need about rules, connections and neighbor messages is recalled in the readings."
+  ],
+  "entender": [
+    "Why a rule can’t be taken as right without a table to compare it with.",
+    "Why a request that fails doesn’t prove the filter stopped it, and which test separates that from other causes."
+  ],
+  "construir": {
+    "que": "The table of what can talk to what among three networks, a filter for IPv4 and IPv6 where each rule says which row it meets and what supports it, and a verdict on four blocks that look the same.",
+    "comprobar": "Write the table before the rules. If a rule meets no row, it isn’t needed; if something gets through and no row allows it, something still has to be closed. For each row that has to fail, repeat the same request without the rules: if it doesn’t work either, the fault is a different one and the row is still untested."
+  },
+  "bibliografia": {
+    "nist-firewalls": {
+      "para_que": "In English. §4.1, which you read in part 1: what to allow, whom to limit it to and what to block, on IPv6 too. §2.1.2 explains the state table."
+    },
+    "man-nft": {
+      "para_que": "In English. A chain’s policy, `reject` and why an `accept` may not be the last word. It’s the reference for writing the rules in part 3."
+    },
+    "icmpv6-filtrado-rfc": {
+      "para_que": "In English. §4.4.1: which ICMPv6 messages the router itself has to accept."
+    },
+    "man-netns": {
+      "para_que": "In English. How a named network namespace is created, used and deleted, for the optional part."
+    },
+    "man-veth": {
+      "para_que": "In English. The virtual cable the optional part uses to join each network to the router."
+    },
+    "sa-firewalls": {
+      "para_que": "In English. §8.5.6: why a zone is set apart for services, and what the inside network gains if one of them falls."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“I already tested it and it doesn’t get in” (10 min)",
+      "texto": "Fictional case. A carpentry workshop has three networks joined by a router: one for work, another for services and another for guests. On the services one is the web panel of a saw, and guests must not be able to open it. Whoever configured the router says: “I added a rule that blocks them. I tested it with a phone on the guest network and it doesn’t get in. It’s already checked.” What does that test show and what doesn’t it? What else could keep the phone from getting in? What else would you test, from where and in what order? Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The table first (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who starts (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "From each row, a rule (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What it opens beyond the table (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Testing what has to fail (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Did the rule stop it? (6 min)"
+    },
+    "practica": {
+      "titulo": "From a meeting to a tested network (170 min)"
+    },
+    "error": {
+      "titulo": "The filter’s write-up (20 min)",
+      "pista": "For each statement ask what supports it: a row, a rule or a sentence in the guide. If it’s a test, who sent the reply. If it’s a citation, which traffic it’s about."
+    },
+    "final": {
+      "titulo": "New cases (28 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (21 min)"
+    }
+  }
+}

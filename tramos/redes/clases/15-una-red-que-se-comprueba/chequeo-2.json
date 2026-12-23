@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "La regla `iifname \"trabajo\" ip daddr 10.44.20.7 tcp dport 8443 accept` permite que la oficina abra el sistema de turnos. ¿Cuál es la mejor justificación para escribir al lado?",
+      "tipo": "opcion",
+      "opciones": [
+        "«§4.1 de la SP 800-41: hay que permitir los protocolos necesarios»",
+        "«Fila 3: la oficina da turnos. Un equipo y un puerto, por el §4.1»",
+        "«TCP 8443 es el puerto del sistema de turnos, y sin esta regla no anda»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Junta las dos partes: la necesidad, que sale de la organización, y la forma de limitarla, que sale de la guía. La primera cita bien el §4.1, pero serviría igual para cualquier regla: la guía no sabe quién da turnos. La tercera explica qué hace la regla y no por qué conviene que exista. Una prueba útil: si mañana la oficina deja de dar turnos, ¿qué justificación avisa que la regla sobra?"
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Alguien quiere permitir que `invitados` abra la cartelera, `10.44.20.8`, y escribe `iifname \"invitados\" tcp dport 8080 accept` en `forward`, en una `table inet`. Prueba desde un teléfono y la cartelera abre. ¿Qué más permitió?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 8080 de cualquier equipo de las otras redes, por IPv4 y por IPv6",
+        "El 8080 de la cartelera por IPv6, y nada más: el puerto es de ella",
+        "El 8080 del router, porque la regla no dice hacia dónde va el paquete"
+      ],
+      "correcta": 0,
+      "explicacion": "El 8080 de todos. La regla nombra por dónde entra y a qué puerto va, y no a quién. Un puerto no es de un equipo: cualquiera puede tener un programa en su 8080. La segunda opción se da cuenta de IPv6 y se queda corta. La tercera confunde las cadenas: lo que va al router pasa por `input`, y esta regla está en `forward`. La prueba desde el teléfono salió bien porque solo miró la fila del «sí»."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En `input`, para que solo la oficina administre el router, hay dos versiones. A: `ip saddr 10.44.10.0/24 tcp dport 22 accept`. B: `iifname \"trabajo\" tcp dport 22 accept`. La red `10.44.10.0/24` es la de `trabajo`. ¿Qué diferencia importa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguna: las dos dejan entrar a los mismos equipos, dicho de dos maneras",
+        "A es más segura, porque nombra direcciones y B acepta a cualquiera que se conecte",
+        "A le cree a lo que dice el paquete; B mira por dónde entró"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. La dirección de origen la escribe quien manda, y un paquete con una dirección de `trabajo` puede entrar por la interfaz de `invitados`. La interfaz la pone el router. Además, A habla solo de IPv4: por IPv6, ni la oficina entra. La segunda opción tiene algo cierto: B acepta a cualquiera conectado a la red `trabajo`. Para limitarlo a algunos equipos se usan las dos condiciones juntas, la interfaz y la dirección."
+    }
+  ]
+}
