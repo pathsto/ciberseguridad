@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La historia de un coro tiene tres commits: A sube la cuota, B corrige la dirección y C suma un concierto. Tocan líneas distintas. Deshacés A con `git revert` y lo guardás. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos commits, B y C: A ya no está en la historia ni en el archivo",
+        "Cuatro commits, y el archivo con la cuota vieja, B y C",
+        "Un commit, y el archivo como estaba antes de A, sin B ni C"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuatro commits. `git revert` suma uno con el cambio contrario al de A. La cuota vuelve, y la dirección y el concierto siguen, porque están en otros commits. La tercera opción confunde deshacer un commit con volver a un momento: eso se llevaría todo lo que vino después. La primera supone que deshacer borra."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. `fotos.zip` está en un commit de la semana pasada. Hoy alguien lo anota en `.gitignore`, guarda `.gitignore` y no hace nada más. Mañana cambia `fotos.zip` y corre `git add .`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "`fotos.zip` queda preparado: Git ya lo registraba",
+        "`fotos.zip` no se prepara: `.gitignore` lo saltea",
+        "`fotos.zip` se borra de la carpeta y de la historia"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda preparado. `.gitignore` habla de los archivos que Git todavía no registra, y este ya estaba. Para que deje de registrarlo falta `git rm --cached fotos.zip` y guardar ese cambio. La segunda opción es lo que casi todo el mundo espera, y por eso el archivo entra otra vez sin que nadie lo note, salvo quien mira `git diff --staged` o `git status`. `.gitignore` nunca borra nada."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En el segundo commit de un club hay una lista con los correos de 60 socios. Otra persona ya tiene una copia del repositorio. Hoy sacan el archivo con `git rm --cached` y lo guardan. ¿Quién puede leer la lista?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie: el último commit ya no la tiene",
+        "Solo quien tenga el archivo suelto en su carpeta",
+        "Quien tenga el repositorio, buscando en el segundo commit"
+      ],
+      "correcta": 2,
+      "explicacion": "Quien tenga el repositorio. `git show`, con el número de ese commit y el nombre del archivo, la muestra. El último commit no la tiene, pero los anteriores no cambiaron. A diferencia de una clave, esta lista no se puede cambiar por otra: queda reescribir la historia y ponerse de acuerdo con quien tenga una copia. Aun así, no hay forma de saber si la lista ya salió de ahí."
+    }
+  ]
+}

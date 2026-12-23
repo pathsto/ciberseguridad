@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un script de una rotisería calcula el total de un pedido. El commit A le agregó una función, `con_descuento`. El commit B, posterior, la usa en otra parte del archivo. Deshacés A con `git revert`, y Git no avisa ningún conflicto. ¿Qué sabés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las líneas de A salieron; si el script anda, hay que probarlo",
+        "Que el script anda: si B dependiera de A, habría un conflicto",
+        "Que B también se deshizo, porque usaba lo que agregó A"
+      ],
+      "correcta": 0,
+      "explicacion": "Que las líneas salieron, y nada más. B sigue ahí y llama a una función que ya no existe: el script va a fallar cuando llegue a esa línea. Un conflicto aparece cuando se tocan las mismas líneas o líneas vecinas, no cuando una parte depende de otra. Git compara texto. Por eso, después de deshacer, se vuelve a probar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Corriste `git add .` y, al mirar `git diff --staged`, ves una línea nueva con un token en `ajustes.txt`, un archivo que nunca estuvo en un commit. Todavía no guardaste nada. ¿Qué alcanza para que el token no entre en este commit?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotar `ajustes.txt` en `.gitignore` y hacer el commit",
+        "Correr `git restore --staged ajustes.txt` y volver a mirar",
+        "Hacer el commit y después deshacerlo con `git revert`"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacarlo de la preparación. El archivo vuelve a no estar registrado, y ahí sí conviene anotarlo en `.gitignore` para la próxima. Solo con `.gitignore` no alcanza: el archivo ya está preparado, y esa regla no lo saca. Con la tercera opción el token queda en la historia, en el commit que se deshizo. Este es el momento barato: todavía no hay ningún commit que lo tenga."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En la base de una panadería, el lunes alguien corrió `precios.sql`, un archivo nuevo con un `UPDATE` que sube los precios, y lo guardó en un commit. El martes piden volver a los precios de antes. Deshacen el commit con `git revert` y no hacen nada más. ¿Qué pasa con los precios en la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "Vuelven a los de antes, porque el `UPDATE` quedó deshecho",
+        "Siguen altos hasta que alguien corra otra vez `precios.sql`",
+        "Siguen altos: volvió atrás el archivo, y la base no se tocó"
+      ],
+      "correcta": 2,
+      "explicacion": "Siguen altos. `git revert` cambia archivos del repositorio. El `UPDATE` ya se había hecho en la base, que es otra cosa. Hace falta otro cambio en la base y, como en la clase 6 de Datos y bases de datos, los valores de antes: salen de una copia, no de la instrucción. Correr otra vez `precios.sql` no sirve: el revert lo sacó de la carpeta, y lo que hacía era subirlos. Acá se juntan dos historias, la del archivo y la de los datos, y deshacer una no deshace la otra."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una rama, el primer commit suma `clave.txt` y el segundo lo saca. En `main` nadie guardó nada mientras tanto. Se une la rama con `git merge` y Git contesta `Fast-forward`. ¿Qué tiene `main`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos commits: el archivo no se ve en la carpeta, pero está en la historia",
+        "Un solo commit, con el resultado: como el archivo no quedó, no hay rastro",
+        "Los dos commits, y el archivo otra vez en la carpeta de quien une la rama"
+      ],
+      "correcta": 0,
+      "explicacion": "Los dos commits. `Fast-forward` mueve `main` hasta el último commit de la rama, y con él llegan todos los anteriores. La carpeta queda como en el último, sin el archivo, y eso tranquiliza de más: `git show` del primero lo muestra. La segunda opción describe otra forma de unir, que junta todo en uno y no es la que se usó."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un agente de IA trabajó sobre la página de un consultorio y dejó un commit: «Corregir una falta de ortografía en Contacto». `git show` muestra dos archivos: en uno, «atencion» pasa a «atención»; en el otro, cambia la dirección de correo que recibe los turnos. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo acepto: el mensaje es claro y la corrección está bien hecha",
+        "Averiguo por qué cambió el correo, porque el mensaje no lo dice",
+        "Deshago el commit entero, para que no quede ninguna de las dos"
+      ],
+      "correcta": 1,
+      "explicacion": "Averiguar por el correo. Las líneas dicen lo que se hizo; el mensaje, lo que alguien cuenta. Puede ser un pedido legítimo que nadie anotó, o turnos con datos de pacientes que van a otro lado. La corrección bien hecha no dice nada del otro cambio. Deshacer todo de entrada tampoco averigua nada, y si el correo nuevo era el correcto, rompe algo que andaba. Vale igual si lo hizo una persona."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La cartelera de un centro de jubilados tiene esta historia, de la más vieja a la más nueva: **1)** «Escribir la cartelera»; **2)** «Cambios de abril», que pasa el almuerzo de las 12 a las 13 y corrige el teléfono de la enfermería; **3)** «Sumar el taller de memoria». Piden que el almuerzo vuelva a las 12. Sin mirar la clase, escribí: qué va a mostrar `git diff --staged` después de `git revert --no-commit` del commit 2; qué hacés antes de guardar; qué mensaje ponés; cuántos commits quedan; y qué observación te haría dudar de tu respuesta.",
+      "respuesta_modelo": "Va a mostrar dos cambios contrarios: el almuerzo pasa de 13 a 12 y el teléfono de la enfermería vuelve al equivocado. El taller de memoria no aparece, porque es de otro commit. Antes de guardar vuelvo a escribir el teléfono correcto en el archivo, lo preparo con `git add` y miro otra vez: tiene que quedar solo la línea del almuerzo. También vale `git revert --abort` y cambiar a mano esa sola línea. Mensaje: «Volver el almuerzo a las 12: lo pidieron», con el motivo que me hayan dado. Quedan cuatro commits: no se borra ninguno. Me haría dudar que `git diff --staged` mostrara el taller, que siguiera apareciendo el teléfono después de corregirlo, o que `git show` del commit 2 tuviera otra línea que el mensaje no nombra.",
+      "explicacion": "El error más probable es dar por hecho que vuelve solo el almuerzo, porque es lo único que se pidió. `git revert` deshace el commit entero, y «Cambios de abril» no avisaba que eran dos cosas. El segundo error es corregir el teléfono en el archivo y guardar sin `git add`: lo preparado sigue teniendo el equivocado. Si contestaste que quedan dos o tres commits, volvé a la idea central: deshacer suma. Y si tu mensaje dice solo «Revertir cambios de abril», le falta el motivo."
+    }
+  ]
+}

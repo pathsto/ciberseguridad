@@ -1,5 +1,5 @@
 {
-  "original": "924203dc1563",
+  "original": "55bf117015b4",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -68,6 +68,34 @@
     "git-revert": {
       "titulo": "git-revert, Git manual",
       "por_que": "Class 3. Read: “Description”. It makes clear that git revert records a new commit that undoes another one, without deleting it from the history."
+    },
+    "git-add": {
+      "titulo": "git-add, Git manual",
+      "por_que": "Class 3. Read: the “--patch” option. It explains how to choose, hunk by hunk, what goes into the next commit."
+    },
+    "git-restore": {
+      "titulo": "git-restore, Git manual",
+      "por_que": "Class 3. Read: “Description”. With --staged it takes a file out of the staging area without touching the folder."
+    },
+    "git-gitignore": {
+      "titulo": "gitignore, Git manual",
+      "por_que": "Class 3. Read: “Description” and “Notes”. It says it doesn’t affect files Git already tracks, and how to stop tracking them."
+    },
+    "google-descripciones": {
+      "titulo": "Google Engineering Practices: Writing good CL descriptions",
+      "por_que": "Class 3. Read: the beginning, “First Line”, “Body is Informative” and “Bad CL Descriptions”. It asks for a message that says what changes and why."
+    },
+    "github-datos-sensibles-es": {
+      "titulo": "Removing sensitive data from a repository (in Spanish)",
+      "por_que": "Class 3. Read: the sections before the procedure. It puts changing the secret first and tells what rewriting the history doesn’t solve."
+    },
+    "github-datos-sensibles-en": {
+      "titulo": "Removing sensitive data from a repository",
+      "por_que": "Class 3. Read: the sections before the procedure. It puts changing the secret first and tells what rewriting the history doesn’t solve."
+    },
+    "mdn-theme-color": {
+      "titulo": "theme-color, a value of name in <meta>",
+      "por_que": "Class 3. Read: the definition. It says it is a suggested color, which the browser can use in the page or in its own window."
     },
     "mdn-js-es": {
       "titulo": "JavaScript language overview (in Spanish)",

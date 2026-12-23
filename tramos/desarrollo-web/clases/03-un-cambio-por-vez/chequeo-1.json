@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Cambiaste tres archivos y preparaste uno. Estás por escribir el mensaje del commit y querés ver exactamente qué líneas van a entrar. ¿Qué corrés?",
+      "tipo": "opcion",
+      "opciones": [
+        "`git diff`",
+        "`git diff --staged`",
+        "`git log --oneline`"
+      ],
+      "correcta": 1,
+      "explicacion": "`git diff --staged`: compara lo preparado con el último commit, y eso es lo que va a entrar. `git diff` muestra lo contrario de lo que buscás, las líneas de los otros dos archivos, las que quedan afuera. Es el error más fácil, porque también muestra cambios y nada avisa que son otros. `git log` muestra lo que ya está guardado."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un commit de la página de una biblioteca cambia «Abierto de 9 a 17» por «Abierto de 10 a 17». ¿Qué mensaje le sirve más a quien lo lea dentro de un año?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Cambiar 9 por 10 en la línea del horario»",
+        "«Actualizar la página con los últimos cambios»",
+        "«Abrir a las 10 en invierno: a las 9 no venía nadie»"
+      ],
+      "correcta": 2,
+      "explicacion": "El tercero: dice qué cambia y por qué. El primero es exacto y repite lo que ya muestran las líneas; quien lo lea no va a saber si puede volver atrás. El segundo sirve para cualquier commit, así que no distingue a ninguno. El motivo es lo único que las líneas no pueden contar."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Esto muestra `git diff --staged` sobre los precios de un club. ¿Qué va a guardar el commit?\n\n```text\n Socios: gratis\n-Entrada general: 500\n+Entrada general: 700\n Menores: 200\n```",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la entrada general pasa de 500 a 700, y nada más",
+        "Que la entrada general cambia, y que se suman Socios y Menores",
+        "Que la entrada general pasa de 700 a 500, y nada más"
+      ],
+      "correcta": 0,
+      "explicacion": "De 500 a 700. La línea con `-` sale y la línea con `+` entra. Socios y Menores empiezan con un espacio: ya estaban y siguen igual, Git las muestra para ubicarte. Leer esas líneas como cambios es la confusión más común con archivos largos: mirá siempre el primer carácter."
+    }
+  ]
+}

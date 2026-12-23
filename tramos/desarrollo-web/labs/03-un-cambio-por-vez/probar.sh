@@ -89,6 +89,7 @@ git restore --source="$tres" .
 echo '-- lectura 1'
 m git status
 m git diff
+m git diff turnos.txt
 m git add turnos.txt
 m git status
 m git diff --staged

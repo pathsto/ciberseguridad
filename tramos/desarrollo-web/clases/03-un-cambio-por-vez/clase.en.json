@@ -1,0 +1,108 @@
+{
+  "original": "3346bdc6fdb4",
+  "titulo": "One change at a time, with Git",
+  "objetivos": [
+    "Separate mixed changes into commits with a single reason, even when they’re in the same file.",
+    "Predict what a commit will save and check it with `git diff --staged` before making it.",
+    "Make a change on a branch and merge it into `main`.",
+    "Undo a change with `git revert` without losing the others, and check what’s left.",
+    "Explain what `.gitignore` does with a new file and with one that was already in a commit."
+  ],
+  "saber_antes": [
+    "Open a terminal, move to a folder, run a command and read what it answers, as in the Computer architecture and operating systems stage.",
+    "Edit and save a text file on your computer.",
+    "You don’t need to have used Git or to know HTML: each command is explained the first time, and for the pages it’s enough to read the lines that change."
+  ],
+  "entender": [
+    "Why two changes in the same file can go in two commits, and a single one can touch several files.",
+    "Why undoing a change, or ignoring a file, doesn’t take it out of the history."
+  ],
+  "construir": {
+    "que": "The history of a fictional page with one reason per commit: a correction, a color change and its way back, a change made on a branch and the files that must not go in; and a request carried out on the history someone else saved.",
+    "comprobar": "Before each commit, write down which lines you expect to see in `git diff --staged` and compare. After undoing the color, look in the files for the correction and the change from the branch: they have to still be there. If undoing a commit brings back something nobody asked for, that commit joined two reasons. A file not being in your folder doesn’t prove it isn’t in the history: look for it with `git log` and `git show`."
+  },
+  "bibliografia": {
+    "progit-cambios-es": {
+      "para_que": "The Spanish edition of the same chapter as the English one listed below."
+    },
+    "progit-cambios-en": {
+      "para_que": "“Ignoring Files”, “Viewing Your Staged and Unstaged Changes” and “Removing Files”: what goes into a commit, how to look at it first and how to stop tracking a file. You read it in part 1 of the practice."
+    },
+    "progit-ramas-es": {
+      "para_que": "The Spanish edition of the same chapter as the English one listed below."
+    },
+    "progit-ramas-en": {
+      "para_que": "Creating a branch, merging it and what “Fast-forward” means. It uses `git checkout`, the command that came before `git switch`."
+    },
+    "git-revert": {
+      "para_que": "The “Description”: what it records and how the folder has to be beforehand. You read it in part 1."
+    },
+    "git-add": {
+      "para_que": "The `--patch` option: choosing hunk by hunk what gets staged."
+    },
+    "git-restore": {
+      "para_que": "The `--staged` option: taking something out of the staging area without losing it from the folder."
+    },
+    "git-gitignore": {
+      "para_que": "The “Description” and the “Notes”: why it doesn’t affect files Git already tracks."
+    },
+    "google-cambios-chicos": {
+      "para_que": "“What is Small?”: how far a change that deals with just one thing goes."
+    },
+    "google-descripciones": {
+      "para_que": "What a message someone will read years from now has to say, with bad examples."
+    },
+    "github-datos-sensibles-es": {
+      "para_que": "The Spanish edition of the same guide as the English one listed below."
+    },
+    "github-datos-sensibles-en": {
+      "para_que": "The first sections: why the secret is changed first and what rewriting the history doesn’t fix. You don’t need the commands that follow."
+    },
+    "mdn-label-en": {
+      "para_que": "What happens when you tap a label: it’s the correction in the practice."
+    },
+    "mdn-theme-color": {
+      "para_que": "What the color line in each page suggests to the browser."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Go back to the earlier color” (7 min)",
+      "texto": "Fictional case. On Monday, the person who maintains a club’s page corrected a wrong phone number, tried another color and added an activity. They saved the files over the ones that were there. On Thursday they’re told: “People didn’t like the color, go back to the earlier one. Everything else is perfect”. What can they do with what they have? What should they have saved on Monday, and how, so that Thursday’s request takes a minute? What could break when going back? Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What goes into a commit (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Before saving (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "One reason, not one file (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where to cut (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Undoing isn’t erasing (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What’s still there (5 min)"
+    },
+    "practica": {
+      "titulo": "Separate, merge and undo (115 min)"
+    },
+    "error": {
+      "titulo": "The garden’s notes (20 min)",
+      "pista": "For each note, ask yourself which place it’s about: the folder, what’s staged or the history. And if it names a file, whether Git was already tracking it."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}
