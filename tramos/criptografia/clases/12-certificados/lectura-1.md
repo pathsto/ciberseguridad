@@ -4,11 +4,11 @@
 
 Caso ficticio. Una liga organiza carreras de palomas mensajeras. En cada palomar hay un reloj que anota a qué hora volvió cada una y **firma** la planilla. La mesa de la Liga recibe las planillas de cientos de relojes que nunca vio.
 
-Un recordatorio. Una firma digital usa dos claves que se crean juntas: con la **privada** se firma y con la **pública** se comprueba. La privada queda adentro del reloj. La pública se reparte.
+Un recordatorio de la clase 11. Una firma digital usa dos claves que se crean juntas: con la **privada** se firma y con la **pública** se comprueba. La privada queda adentro del reloj. La pública se reparte.
 
 Una firma que pasa dice que la hizo quien tiene la privada de esa pareja. No dice de quién es la pareja. Para eso está el **certificado**: un documento corto que une un **nombre** (`reloj-07`) con una **clave pública**, y que lleva la firma de alguien que responde por esa unión. Ese alguien es una **autoridad** (*certificate authority*, CA).
 
-La mesa no necesita la lista de todos los relojes. Necesita confiar en una autoridad y saber comprobar qué firmó.
+En la clase 11, la clave salía de una lista que el agente ya tenía. Con cientos de relojes, mantener esa lista en cada mesa es mucho trabajo. Con certificados, la mesa necesita confiar en una autoridad y saber comprobar qué firmó.
 
 ## Una cadena de tres
 

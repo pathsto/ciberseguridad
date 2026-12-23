@@ -1,5 +1,5 @@
 {
-  "original": "831618a31657",
+  "original": "3b55b91350f5",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A radio production company has a recorder's key copied. The authority revokes the certificate and issues it another the same day. To avoid reconfiguring the device, it issues it for the same public key. Everyone looks at the new list. What can whoever copied the key do?",
@@ -35,7 +35,7 @@
         "Anyone can replace the root with one of their own, with its lists",
         "Anyone can delete a line from a list without it showing"
       ],
-      "explicacion": "It being replaced. Whoever puts in their own root can build whatever chain they like below it, with intermediates, devices and lists in order, and everything passes. It's the idea from class 2 of Introduction to security: the reference has to be out of reach of whoever could change what's being checked. Reading the root does no harm, because it's public. Deleting a line from a list makes its signature fail."
+      "explicacion": "It being replaced. Whoever puts in their own root can build whatever chain they like below it, with intermediates, devices and lists in order, and everything passes. It's the idea from class 11: what you check with can't come from whoever presents what's being checked. Reading the root does no harm, because it's public. Deleting a line from a list makes its signature fail."
     },
     "final-5": {
       "enunciado": "Fictional case. A network of bird observatories trusts a root, which signed the intermediate `humedal` with `pathlen:0`. The program that receives the records uses `-crl_check_all`, with today's lists from `humedal` and from the root. Four certificates arrive, with all the ones needed to build the chain: **(a)** `torre-1`, signed by `humedal`, which revoked it yesterday because the device was retired; **(b)** `torre-2`, signed by `torre-3`, which has `CA:FALSE` and isn't revoked; **(c)** `torre-4`, signed by `humedal`, with `CA:TRUE` by mistake; **(d)** `torre-5`, signed by `humedal`, whose key was copied last night and nobody knows yet. Say what the program does with each one and why, which of the results worry you, what you'd do about them and what observation would make you change your mind.",

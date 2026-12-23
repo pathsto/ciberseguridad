@@ -4,9 +4,9 @@
   "version": "0.1.0",
   "estado": "publicada",
   "saber_antes": [
-    "Decir qué muestra y qué no muestra que coincida un hash, y dónde tiene que estar la referencia, como en la clase 2 de Introducción a la seguridad.",
+    "Decir qué afirma una firma que pasa y de dónde tiene que salir la clave con la que se comprueba, como en la clase 11 de este tramo.",
     "Reconocer cuándo un control detecta de verdad y qué es el privilegio mínimo, como en la clase 14 de Introducción a la seguridad.",
-    "No hace falta saber criptografía ni haber usado la terminal: la clase recuerda qué es una firma y explica cada comando. Ayuda, pero no hace falta, la clase 13 de Redes de datos."
+    "No hace falta haber usado OpenSSL: la clase explica cada comando. Ayuda, pero no hace falta, la clase 13 de Redes de datos."
   ],
   "entender": [
     "Por qué una firma bien hecha no alcanza: quien la hizo tenía que tener permiso, y ese límite lo hace valer quien verifica.",
@@ -24,8 +24,8 @@
     "Decidir quién tiene que revocar qué cuando se expone una clave, y qué hace falta para volver a dar confianza."
   ],
   "requiere": [
-    "intro-seguridad/02",
-    "intro-seguridad/14"
+    "intro-seguridad/14",
+    "criptografia/11"
   ],
   "minutos": 310,
   "bibliografia": [

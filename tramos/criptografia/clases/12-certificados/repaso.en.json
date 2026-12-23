@@ -1,5 +1,5 @@
 {
-  "original": "3e7738b25e61",
+  "original": "50452cb1b13e",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A watchmaker's workshop keeps a spreadsheet of who opened each safe and at what time. Nobody has read it for a year. A part goes missing. What place did that spreadsheet have among the workshop's controls?",
@@ -11,13 +11,13 @@
       "explicacion": "It didn't detect yet. As in class 14 of Introduction to security, a record nobody looks at gives no warning. The most likely mistake is the last option: the data exists, and that seems to be enough. It's useful now, to reconstruct what happened. Someone holding back because it gets noted is possible, and nothing in the case shows it. Today you'll see a notice that is published, signed and correct, and that doesn't work either if nobody looks it up."
     },
     "rep-2": {
-      "enunciado": "Fictional case. A publisher emails a file and, in the same message, its hash to check it with. Someone who controls that email can change whatever they like. The recipient does the calculation and it matches. What do they know?",
+      "enunciado": "Fictional case. A choir's program accepts messages signed by `delia` and has that person's public key on a list. A message arrives with the name `delia`, a signature and a public key. The signature passes with that key, which isn't the one on the list. What do you know?",
       "opciones": [
-        "That the file matches the hash that arrived in that message",
-        "That the file is the one the publisher sent",
-        "That nobody opened the file along the way"
+        "That it was signed by whoever has the private key of the one that came with it",
+        "That `delia` signed it, with a newer key",
+        "That someone changed the message after signing it"
       ],
-      "explicacion": "That it matches that hash, and nothing more. Whoever changes the file can recalculate the hash and change both: it's what you saw in class 2 of Introduction to security with lists and files. The reference has to arrive by a route that person doesn't control. A hash doesn't say whether someone read it either. Today the same question comes back: what has to be saved beforehand so that everything else can come from anywhere."
+      "explicacion": "That it was signed by whoever has that key's pair, and nothing more. As in class 11, the name and the attached key were written by whoever put the message together: they may have made both keys themselves. The most likely mistake is the second option, because `delia` may have changed keys, but the message can't prove that by itself. If it had been changed after signing, the signature wouldn't pass. Today you'll see a way to accept a key that isn't on your list: having someone you already trust answer for it."
     },
     "rep-3": {
       "enunciado": "Fictional case. In a plant nursery, the person who does the watering was given a key that also opens the till and the office, because it was the only copy there was. Nothing odd has happened. What should be done?",

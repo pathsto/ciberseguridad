@@ -1,10 +1,10 @@
 {
-  "original": "97ddeb4e37b8",
+  "original": "2b225bc647bc",
   "titulo": "Certificates: who may sign, and how trust is withdrawn",
   "saber_antes": [
-    "Say what a matching hash shows and doesn't show, and where the reference has to be, as in class 2 of Introduction to security.",
+    "Say what a passing signature states and where the key that checks it has to come from, as in class 11 of this stage.",
     "Recognize when a control really detects and what least privilege is, as in class 14 of Introduction to security.",
-    "You don't need to know cryptography or to have used the terminal: the class recalls what a signature is and explains each command. Class 13 of Data networks helps, but isn't needed."
+    "You don't need to have used OpenSSL: the class explains each command. Class 13 of Data networks helps, but isn't needed."
   ],
   "entender": [
     "Why a properly made signature isn't enough: whoever made it had to be allowed to, and that limit is enforced by whoever verifies.",

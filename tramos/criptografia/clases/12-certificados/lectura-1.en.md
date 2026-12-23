@@ -1,5 +1,5 @@
 ---
-original: dabe3ada017d
+original: 6034b28f45ac
 ---
 # Who may sign
 
@@ -7,11 +7,11 @@ original: dabe3ada017d
 
 Fictional case. A league organizes homing pigeon races. In each loft there's a clock that notes what time each bird came back and **signs** the sheet. The League's race desk receives sheets from hundreds of clocks it has never seen.
 
-A reminder. A digital signature uses two keys that are created together: the **private** one signs and the **public** one checks. The private one stays inside the clock. The public one is handed out.
+A reminder from class 11. A digital signature uses two keys that are created together: the **private** one signs and the **public** one checks. The private one stays inside the clock. The public one is handed out.
 
 A signature that passes says it was made by whoever has the private key of that pair. It doesn't say whose pair it is. That's what the **certificate** is for: a short document that ties a **name** (`reloj-07`) to a **public key**, and that carries the signature of someone who answers for that tie. That someone is a **certificate authority** (CA). (`reloj` means clock, and `norte`, north. Names in the lab stay in Spanish.)
 
-The desk doesn't need the list of every clock. It needs to trust one authority and know how to check what it signed.
+In class 11, the key came from a list the agent already had. With hundreds of clocks, keeping that list at every desk is a lot of work. With certificates, the desk needs to trust one authority and know how to check what it signed.
 
 ## A chain of three
 

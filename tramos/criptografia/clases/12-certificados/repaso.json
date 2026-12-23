@@ -14,15 +14,15 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. Una editorial manda por correo un archivo y, en el mismo mensaje, su hash para comprobarlo. Alguien que controla ese correo puede cambiar lo que quiera. Quien lo recibe hace la cuenta y coincide. ¿Qué sabe?",
+      "enunciado": "Caso ficticio. El programa de un coro acepta mensajes firmados por `delia` y tiene su clave pública en una lista. Llega un mensaje con el nombre `delia`, una firma y una clave pública. La firma pasa con esa clave, que no es la de la lista. ¿Qué se sabe?",
       "tipo": "opcion",
       "opciones": [
-        "Que el archivo coincide con el hash que llegó en ese mensaje",
-        "Que el archivo es el que mandó la editorial",
-        "Que nadie abrió el archivo en el camino"
+        "Que lo firmó quien tiene la privada de la clave que vino adjunta",
+        "Que lo firmó `delia`, con una clave más nueva",
+        "Que alguien cambió el mensaje después de firmarlo"
       ],
       "correcta": 0,
-      "explicacion": "Que coincide con ese hash, y nada más. Quien cambia el archivo puede recalcular el hash y cambiar los dos: es lo que viste en la clase 2 de Introducción a la seguridad con las listas y los archivos. La referencia tiene que llegar por un camino que esa persona no controle. Un hash tampoco dice si alguien leyó. Hoy vuelve la misma pregunta: qué tiene que estar guardado de antemano para que lo demás pueda venir de cualquier lado."
+      "explicacion": "Que lo firmó quien tiene la pareja de esa clave, y nada más. Como en la clase 11, el nombre y la clave adjunta los escribió quien armó el mensaje: pudo crear las dos claves. El error más probable es la segunda opción, porque `delia` pudo cambiar de clave, pero el mensaje no puede probarlo por sí mismo. Si lo hubieran cambiado después de firmarlo, la firma no pasaría. Hoy vas a ver un modo de aceptar una clave que no está en tu lista: que responda por ella alguien en quien ya confiás."
     },
     {
       "id": "rep-3",

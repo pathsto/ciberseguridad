@@ -1,5 +1,5 @@
 {
-  "original": "7de57fe80f9e",
+  "original": "329bd347daf1",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
@@ -123,7 +123,19 @@
     },
     "cryptography-mldsa": {
       "titulo": "cryptography: ML-DSA signing",
-      "por_que": "Class 11. Partly read: “Context-based Signing & Verification”. It shows how to tie a signature to a use. The same behavior was checked with OpenSSL. Link only."
+      "por_que": "Class 11. Partly read: “Signing & Verification”, “Context-based Signing & Verification” and the methods of the ML-DSA keys. It shows how to sign, verify and tie a signature to a use. The same behavior was checked with OpenSSL. Link only."
+    },
+    "mldsa-nist": {
+      "titulo": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+      "por_que": "Class 11. Partly read: the abstract, the introduction, §3.4 and §5.2. It says what ML-DSA was designed for, that by default each signature uses a fresh random value, and what the context is."
+    },
+    "entorno-virtual-python-es": {
+      "titulo": "venv: Creation of virtual environments (in Spanish)",
+      "por_que": "Class 11. Partly read: the introduction and how to create and activate an environment on each system. The Spanish edition has parts in English. Link only."
+    },
+    "entorno-virtual-python-en": {
+      "titulo": "venv: Creation of virtual environments",
+      "por_que": "Class 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
     },
     "evidencia-agentes-owasp": {
       "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",

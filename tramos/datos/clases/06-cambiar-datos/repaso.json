@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. La regla de un depósito dice: «avisar si es de noche y la puerta está abierta, o si suena la alarma». Son las tres de la tarde, la puerta está cerrada y suena la alarma. ¿Se avisa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: para avisar tiene que ser de noche, y son las tres de la tarde",
+        "Sí: alcanza con la alarma, porque la hora solo se junta con la puerta",
+        "Depende de la puerta: con la alarma sonando, además tiene que estar abierta"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. Como en la clase 1 de Lógica y matemática discreta, hay que ver qué une cada conector. La coma separa dos motivos: «de noche y puerta abierta» por un lado, «alarma» por el otro. Con uno alcanza. Las otras dos leen «de noche y (puerta abierta o alarma)», que es otra regla: ahí, a las tres de la tarde no se avisaría nunca. Hoy vas a escribir condiciones para elegir filas, y ese paréntesis decide cuáles se tocan."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una función recibe una lista de personas y un nombre, y devuelve el teléfono de la primera que se llama así. La probaron con cinco nombres de una lista donde no se repite ninguno, y anduvo siempre. ¿Qué lista probarías para buscarle una falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una mucho más larga, de cien personas, también sin nombres repetidos",
+        "Una con las mismas cinco personas, pero cargadas en otro orden",
+        "Una donde dos personas distintas se llaman igual y se busca ese nombre"
+      ],
+      "correcta": 2,
+      "explicacion": "La que tiene dos personas con el mismo nombre. Como en la clase 14 de Resolución de problemas y programación, una prueba útil busca un caso donde la idea de base sea falsa. Acá la idea escondida es que un nombre señala a una sola persona. Las otras dos listas cambian el tamaño y el orden, pero respetan esa idea: la función va a seguir andando y no vas a aprender nada nuevo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un script de una cooperativa agrega al final de un archivo la línea `cupo=20`. Otro reemplaza el archivo entero por uno que tiene solo la línea `cupo=20`. Se cortó la luz y nadie sabe si se llegaron a correr. ¿Cuál se puede correr ahora sin mirar el archivo antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "El que reemplaza: corrido una vez o dos, el archivo queda igual",
+        "El que agrega: no borra nada, y eso siempre es más seguro",
+        "Cualquiera: los dos escriben la misma línea, así que dan lo mismo"
+      ],
+      "correcta": 0,
+      "explicacion": "El que reemplaza. Como en la clase 14 de Arquitectura de computadoras y sistemas operativos, lo que importa es si la segunda corrida llega al mismo estado. El que agrega deja dos líneas si ya se había corrido. «No borra nada» es cierto, y aun así puede dejar mal el archivo. Hoy vas a ver lo mismo con los cambios en una tabla."
+    }
+  ]
+}
