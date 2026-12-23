@@ -1,0 +1,32 @@
+{
+  "original": "2e0a9a7bf574",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A town publishes on its website which beaches are closed, for anyone to see. Someone circulated a false list. A resident asks: “Encrypt the list.” What does that request solve?",
+      "opciones": [
+        "The whole problem: without the key, nobody can circulate a false list",
+        "Almost nothing: the list is for everyone, and you can't check who sent it",
+        "Part of it: the method also has to be hidden, so that nobody can copy it"
+      ],
+      "explicacion": "Almost nothing. The list is public, so there's nothing to hide: what's missing is a way to check the origin. The first option is partly reasonable, because some encryption also reveals changes. But everyone who reads the list would need the key, and with the key you can make a false one. The third adds another secret that doesn't help whoever wants to check. It's the most common mistake: asking to “encrypt” when the problem is something else."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A program stores a printer's password like this: `aW1wcmVzb3Jh`. The supplier says: “It's in Base64, it can't be read.” What do you answer?",
+      "opciones": [
+        "That anyone can turn it back: no key is needed at all",
+        "That it's fine, as long as nobody knows it's Base64",
+        "That it needs a hash next to it, and then it's protected"
+      ],
+      "explicacion": "That anyone can turn it back. Base64 is a public rule with no key: that text says `impresora`, Spanish for printer. The second option trusts that nobody will recognize it, and it's one of the first things people try. The third adds something that helps notice changes, and the problem is that it can be read."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A file has **integrity** protection and nothing else. Someone with access to the disk changes a number in it. What do you expect?",
+      "opciones": [
+        "That the disk rejects the change, because the file is protected",
+        "That the file goes back by itself to the version that was protected",
+        "That the change is made, and only gets noticed when it's checked"
+      ],
+      "explicacion": "That it's made and gets noticed when checked. The integrity these tools give lets you detect, not prevent. The first option describes a system permission, which is a different measure. The second describes a backup. If nobody checks, the change goes unnoticed."
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "original": "dfb82e8ffda3",
+  "titulo": "Choose by what needs protecting",
+  "objetivos": [
+    "Separate, in a request, what needs protecting, against whom and who may hold a key.",
+    "Choose between encoding, hash, MAC, authenticated encryption and signature, and say what's left uncovered.",
+    "Explain why a secret algorithm of your own is a bad idea, and what to use instead.",
+    "Run a program of your own that uses `import` from the terminal, and predict its result.",
+    "Check that Base64 is reversed without a key, that anyone can recompute a hash and that another key gives another MAC."
+  ],
+  "saber_antes": [
+    "Write and test a short function in Python, with `return`, as in class 13 of Problem solving and programming. You don't need to have used the terminal or `import`: they're explained in the practice.",
+    "Tell confidentiality, integrity and availability apart, as in class 1 of Introduction to security.",
+    "You don't need to know cryptography or advanced mathematics."
+  ],
+  "entender": [
+    "Why two requests worded the same way can need different tools.",
+    "Why the secret has to be the key and not the method."
+  ],
+  "construir": {
+    "que": "A table of ten requests from a fictional cooperative, with the tool that fits each one and what's left uncovered, and three short Python programs that put three of those answers to the test on your computer.",
+    "comprobar": "Write down beforehand whether you expect `True` or `False` on each line, and run `revisar.py`. One case has to go wrong on purpose: the false shift made by someone who has the key is accepted. If you expected it to be rejected, go back to the question of who may hold the key."
+  },
+  "bibliografia": {
+    "nist-criptografia": {
+      "para_que": "In English. §§4.1 and 4.2: what each mechanism promises. It's the reading for part 1 of the practice. §4.3, for authenticated encryption."
+    },
+    "base64-rfc": {
+      "para_que": "In English. §12: Base64 hides things at a glance, but gives no confidentiality."
+    },
+    "aead-rfc": {
+      "para_que": "In English. §2.2: when it opens something altered, authenticated encryption returns an error and no data."
+    },
+    "kerckhoffs-wiki-es": {
+      "para_que": "In Spanish. The second principle: the design mustn't be the secret."
+    },
+    "kerckhoffs-wiki-en": {
+      "para_que": "In English, and more complete. “Advantage of secret keys”: why it helps for the secret to be a small key."
+    },
+    "almacenamiento-owasp": {
+      "para_que": "In English. “Custom Algorithms” and the start of “Cipher Modes”: don't use algorithms of your own, and prefer authenticated encryption."
+    },
+    "webhooks-owasp": {
+      "para_que": "In English. “Replay Attack Protection”: why a genuine message can be a repeated one."
+    },
+    "python-modulos-es": {
+      "para_que": "In Spanish. The start of §6 and §6.1.2: what `import` does and where Python looks."
+    },
+    "python-modulos-en": {
+      "para_que": "The same page, in English."
+    },
+    "python-base64-es": {
+      "para_que": "In Spanish. `b64encode` and `b64decode`, the two functions in the practice."
+    },
+    "python-base64-en": {
+      "para_que": "The same page, in English."
+    },
+    "python-hashlib-es": {
+      "para_que": "In Spanish. `sha256` and `hexdigest`. It sometimes translates *hash* as “cifrado”, encryption, which is something else."
+    },
+    "python-hashlib-en": {
+      "para_que": "The same page, in English and without that problem."
+    },
+    "python-hmac-es": {
+      "para_que": "In Spanish. `hmac.new` and `compare_digest`, to complete `marca.py`."
+    },
+    "python-hmac-en": {
+      "para_que": "The same page, in English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two requests at the circus school (10 min)",
+      "texto": "Fictional case. A circus school keeps the backup of its students' data on a rented disk, and asks that nobody else read it. It also publishes its price list on its website. Last week another list just like it went around, with an account for payments that isn't the school's, and it asks that this not happen again. A programmer offers a single solution for both requests: “I'll hide everything with a method I invented. Since nobody knows it, nobody can break it.” Does the same thing work for both requests? Does nobody knowing the method add security, take it away or make no difference? Which two things would you ask before choosing a tool? Answer without looking anything up and explain why. Also write down what evidence would change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Three questions before the tool (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What is being asked for (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What each tool promises (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who can make one (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The secret goes in the key (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What encrypting doesn't fix (6 min)"
+    },
+    "practica": {
+      "titulo": "Ten requests and three checks (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for the cooperative (18 min)",
+      "pista": "For each statement, ask yourself who can compute or sign that, and from which moment it protects. Then see whether the sentence claims too much."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

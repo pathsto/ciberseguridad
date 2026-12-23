@@ -1,9 +1,37 @@
 {
-  "original": "3a156606ada0",
+  "original": "467b3abadffb",
   "recursos": {
     "nist-criptografia": {
       "titulo": "SP 800-175B Rev. 1: Guideline for Using Cryptographic Standards in the Federal Government: Cryptographic Mechanisms",
       "por_que": "Classes 1, 3, 11 and 16. Read: the start of §§3.1 and 4.1, §§4.2 and 4.2.1, the start of §§4.2.2 and 4.2.3, and §4.5. It says which service each mechanism provides and why a hash alone does not protect against someone who changes the data and recomputes it. It dates from 2020: for choosing public-key algorithms, class 14 takes precedence."
+    },
+    "base64-rfc": {
+      "titulo": "RFC 4648: The Base16, Base32, and Base64 Data Encodings",
+      "por_que": "Class 1. Read: §12. It says these encodings hide, for example, a password at a glance but give no confidentiality, and that mixing this up has already caused incidents. Link only."
+    },
+    "kerckhoffs-wiki-es": {
+      "titulo": "Principios de Kerckhoffs",
+      "por_que": "Class 1. Read in full. They are six principles from 1883; the second, that the design should not need to be secret, is the one still in use."
+    },
+    "kerckhoffs-wiki-en": {
+      "titulo": "Kerckhoffs's principle",
+      "por_que": "Class 1. Read: “Origins”, “Explanation of the principle” and “Advantage of secret keys”. It explains why a key is easier to guard and change than a whole design, and that public analysis finds weaknesses the author did not see."
+    },
+    "python-modulos-es": {
+      "titulo": "6. Módulos (tutorial de Python)",
+      "por_que": "Class 1. Read: the start of §6 and §6.1.2. It explains what a module is, what import does and why a file of your own with a module's name hides it. Link only."
+    },
+    "python-modulos-en": {
+      "titulo": "6. Modules (Python tutorial)",
+      "por_que": "Class 1. The English edition of the same page. Read: §6.1.2; the start was read in Spanish. Link only."
+    },
+    "python-base64-es": {
+      "titulo": "base64: Base16, Base32, Base64, Base85 Data Encodings",
+      "por_que": "Class 1. Read: the introduction, b64encode, b64decode and “Security Considerations”. They are the two functions in the practice. Link only."
+    },
+    "python-base64-en": {
+      "titulo": "base64: Base16, Base32, Base64, Base85 Data Encodings",
+      "por_que": "Class 1. The English edition. Read: the introduction, b64encode, b64decode and “Security Considerations”. Link only."
     },
     "azar-rfc": {
       "titulo": "RFC 4086: Randomness Requirements for Security",
