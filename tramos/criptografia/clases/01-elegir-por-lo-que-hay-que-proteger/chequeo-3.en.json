@@ -1,0 +1,32 @@
+{
+  "original": "6936e5a3fd58",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A lift company hides its data with a method of its own, and the person who invented it leaves. Another uses a published cipher, and the person who knew the key leaves. What does each have to change?",
+      "opciones": [
+        "Both, only the key: a method can't be rebuilt from memory",
+        "The first, the method in all its programs; the second, the key",
+        "The first, nothing, as the method wasn't published; the second, the cipher"
+      ],
+      "explicacion": "The first, the method; the second, the key. In both, someone who knows the secret left. The difference is what has to change: a key gets replaced, while a method has to be invented again and installed. The first option assumes that whoever wrote it doesn't remember it. The third forgets that this person already knows it, and changes for the second company something that was never secret. In both cases, the data also has to be protected again with the new one."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A photographer has all her photos on a single disk and asks: “Encrypt it, so I don't lose them.” What would help with that?",
+      "opciones": [
+        "Authenticated encryption, which warns of a missing photo and recovers it",
+        "A hash of each photo, which is enough to rebuild it if it's deleted",
+        "Another copy somewhere else, because encrypting doesn't prevent loss"
+      ],
+      "explicacion": "Another copy. What she's asking for is availability, and none of the five gives it. The first option mixes things up: it can reveal a change in what it opens, but it recovers nothing. Nor does the second: you can't get from a hash back to the content. And if she encrypts and loses the key, she loses the photos anyway. Encrypting may help her with another problem: someone taking the disk and seeing them."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A language school writes: “We want nobody to be able to change the grades without it being noticed.” It says nothing else. What do you do first?",
+      "opciones": [
+        "Ask who can write them and who checks them: it depends on that",
+        "Propose a signature, which is the most complete and covers any answer",
+        "Propose a hash, which needs no keys, and change it later if it falls short"
+      ],
+      "explicacion": "Ask. Against an accident, a well-kept hash is enough; against someone who can write to the folder, you need a key; if many people check, a signature. The second option looks prudent, but if whoever changes the grades is the one holding the private key, the signature won't detect it either. The third applies the “fewest keys” rule before knowing whether it meets the request: first it has to meet it."
+    }
+  }
+}

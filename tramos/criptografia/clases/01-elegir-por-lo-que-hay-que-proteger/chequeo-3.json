@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una empresa de ascensores esconde sus datos con un método propio y se va quien lo inventó. Otra usa un cifrado publicado y se va quien conocía la clave. ¿Qué tiene que cambiar cada una?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos, solo la clave: un método no se puede reconstruir de memoria",
+        "La primera, el método en todos sus programas; la segunda, la clave",
+        "La primera, nada, porque el método no se publicó; la segunda, el cifrado"
+      ],
+      "correcta": 1,
+      "explicacion": "La primera, el método; la segunda, la clave. En las dos se fue alguien que conoce el secreto. La diferencia es qué hay que cambiar: una clave se reemplaza, y un método hay que volver a inventarlo e instalarlo. La primera opción supone que quien lo escribió no se lo acuerda. La tercera olvida que esa persona ya lo sabe, y le cambia a la segunda empresa algo que nunca fue secreto. En las dos, además, hay que volver a proteger los datos con lo nuevo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una fotógrafa tiene todas sus fotos en un solo disco y pide: «Cifralo, así no las pierdo». ¿Qué le conviene para eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "El cifrado autenticado, que avisa si falta una foto y la recupera",
+        "Un hash de cada foto, que alcanza para rehacerla si se borra",
+        "Otra copia en otro lugar, porque cifrar no evita que se pierdan"
+      ],
+      "correcta": 2,
+      "explicacion": "Otra copia. Lo que pide es disponibilidad, y ninguna de las cinco la da. La primera opción mezcla: puede hacer notar un cambio en lo que abre, pero no recupera nada. La segunda, tampoco: de un hash no se vuelve al contenido. Si además cifra y pierde la clave, pierde las fotos igual. Cifrar puede servirle para otro problema: que alguien se lleve el disco y las vea."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una escuela de idiomas escribe: «Queremos que nadie cambie las notas sin que se note». No dice nada más. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preguntar quién puede escribirlas y quién las comprueba: de eso depende",
+        "Proponer una firma, que es la más completa y cubre cualquier respuesta",
+        "Proponer un hash, que no pide claves, y cambiarlo más tarde si no alcanza"
+      ],
+      "correcta": 0,
+      "explicacion": "Preguntar. Con un accidente alcanza un hash bien guardado; con alguien que escribe en la carpeta hace falta una clave; si comprueban muchas personas, una firma. La segunda opción parece prudente, pero si quien cambia las notas es quien tiene la clave privada, la firma tampoco lo detecta. La tercera usa la regla de «menos claves» antes de saber si cumple el pedido: primero tiene que cumplir."
+    }
+  ]
+}

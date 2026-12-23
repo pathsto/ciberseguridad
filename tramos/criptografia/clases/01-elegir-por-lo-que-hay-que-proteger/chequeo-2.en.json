@@ -1,0 +1,32 @@
+{
+  "original": "5df6d53ad26f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the drying plant. Dante proposes putting the file's hash next to it. How does the sentence “whoever changes the file can also…” end, and which tool fits?",
+      "opciones": [
+        "“…read the batch's moisture”: it needs authenticated encryption, to hide it",
+        "“…compute the new hash”: it needs a MAC, with a key they don't have",
+        "“…delete the whole file”: it needs a signature, which prevents deletion"
+      ],
+      "explicacion": "Compute the new hash, and a MAC. The hash needs no key, so the carrier leaves the file and the hash matching. With a MAC, Dante and Delia have the key, and the carrier can't compute the right one. Authenticated encryption would also reveal the change, but the first option's reason is a different one: the moisture isn't secret. The third asks the signature for something it doesn't do: none of the five prevents deletion."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The two branches of a card club share a key and send each other results with a MAC. A false result turns up with a correct MAC, and each branch blames the other. What does the MAC show?",
+      "opciones": [
+        "That the branch named as the sender wrote it",
+        "That neither of them changed it on receiving it",
+        "That someone with the key made it, not which one"
+      ],
+      "explicacion": "That someone with the key made it. Both branches can compute that MAC, so it's no use for deciding between them. The first option confuses what the message says with what gets checked. The second doesn't hold either: whoever received it could change it and compute the MAC again. If you need to show which one it was, each branch has to sign with its own private key."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A publisher signs its files and gives the **public** key to a hundred bookshops. One of them posts it on the internet. What does the publisher have to do?",
+      "opciones": [
+        "Nothing: that key is for checking, and it can't be used to sign",
+        "Make another pair: now anyone can sign in the publisher's name",
+        "Give notice that the files already signed are no longer valid"
+      ],
+      "explicacion": "Nothing. The public key is made for anyone to have. The second option would be right if the private one had leaked: it's the most likely confusion, because with a MAC there is a single key for both things. The third doesn't follow from anything: more people being able to check doesn't change what was signed."
+    }
+  }
+}

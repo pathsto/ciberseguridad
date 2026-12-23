@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a la planta de secado. Dante propone poner al lado del archivo su hash. ¿Cómo termina la frase «quien cambia el archivo también puede…» y qué herramienta corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "«…leer la humedad del lote»: hace falta cifrado autenticado, que la esconde",
+        "«…calcular el hash nuevo»: hace falta un MAC, con una clave que no tenga",
+        "«…borrar el archivo entero»: hace falta una firma, que no deja borrarlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Calcular el hash nuevo, y un MAC. El hash no pide clave, así que el transportista deja el archivo y el hash coincidiendo. Con un MAC, la clave la tienen Dante y Delia, y él no puede calcular el que corresponde. El cifrado autenticado también haría notar el cambio, pero la razón de la primera opción es otra: la humedad no es secreta. La tercera le pide a la firma algo que no hace: ninguna de las cinco impide borrar."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Las dos sedes de un club de truco comparten una clave y se mandan los resultados con un MAC. Aparece un resultado falso con el MAC correcto, y cada sede culpa a la otra. ¿Qué muestra el MAC?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo escribió la sede que figura como remitente",
+        "Que ninguna de las dos lo cambió al recibirlo",
+        "Que lo hizo alguien con la clave, sin decir cuál"
+      ],
+      "correcta": 2,
+      "explicacion": "Que lo hizo alguien con la clave. Las dos sedes pueden calcular ese MAC, así que no sirve para decidir entre ellas. La primera opción confunde lo que dice el mensaje con lo que se comprueba. La segunda tampoco: quien lo recibió pudo cambiarlo y calcular el MAC de nuevo. Si hace falta mostrar cuál fue, cada sede tiene que firmar con su propia clave privada."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una editorial firma sus archivos y les da la clave **pública** a cien librerías. Una la publica en internet. ¿Qué tiene que hacer la editorial?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: con esa clave se comprueba, pero no se puede firmar",
+        "Hacer otro par: ahora cualquiera puede firmar en su nombre",
+        "Avisar que los archivos ya firmados dejaron de ser válidos"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. La clave pública está hecha para que la tenga cualquiera. La segunda opción sería la correcta si se hubiera filtrado la privada: es la confusión más probable, porque con un MAC sí hay una sola clave para las dos cosas. La tercera no sigue de nada: que más gente pueda comprobar no cambia lo firmado."
+    }
+  ]
+}

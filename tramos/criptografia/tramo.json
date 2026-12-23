@@ -37,7 +37,8 @@
     {
       "numero": 1,
       "titulo": "Elegir por lo que hay que proteger",
-      "practica": "Idea: primero se dice qué hay que proteger, de quién y quién puede tener una clave; recién después se elige la herramienta. Leer en inglés los §§4.1 y 4.2 de la SP 800-175B del NIST. Clasificar a mano diez pedidos de una cooperativa ficticia (por ejemplo, «que nadie lea la copia» o «que se note si cambió») según la propiedad, contra quién y quién tiene la clave, y elegir entre codificar, hash, MAC, cifrado autenticado y firma. Uno de los pedidos propone un algoritmo propio y secreto: decidir qué se le contesta. Aprender a correr un programa propio desde la terminal y a usar import. Comprobar tres respuestas con la biblioteca estándar de Python: Base64 se revierte sin clave, cualquiera puede recalcular un hash y un MAC no sale igual sin la clave. No depende de otra clase del tramo."
+      "practica": "Idea: primero se dice qué hay que proteger, de quién y quién puede tener una clave; recién después se elige la herramienta. Leer en inglés los §§4.1 y 4.2 de la SP 800-175B del NIST. Clasificar a mano diez pedidos de una cooperativa ficticia (por ejemplo, «que nadie lea la copia» o «que se note si cambió») según la propiedad, contra quién y quién tiene la clave, y elegir entre codificar, hash, MAC, cifrado autenticado y firma. Uno de los pedidos propone un algoritmo propio y secreto: decidir qué se le contesta. Aprender a correr un programa propio desde la terminal y a usar import. Comprobar tres respuestas con la biblioteca estándar de Python: Base64 se revierte sin clave, cualquiera puede recalcular un hash y un MAC no sale igual sin la clave. No depende de otra clase del tramo.",
+      "carpeta": "01-elegir-por-lo-que-hay-que-proteger"
     },
     {
       "numero": 2,
