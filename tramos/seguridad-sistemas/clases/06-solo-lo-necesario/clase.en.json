@@ -1,0 +1,91 @@
+{
+  "original": "35fa6a2fbdb6",
+  "titulo": "A service that can do only what it needs",
+  "saber_antes": [
+    "Work in the terminal of a virtual machine with Debian, use `sudo` and tell a service that's running from one that starts with the machine, as in class 13 of Computer architecture and operating systems. Without a virtual machine, the class comes with saved output.",
+    "Say what an account can do with a file according to its permissions, as in class 9 of that stage.",
+    "Test both sides of a permission, as in class 14 of Introduction to security.",
+    "You don't need to have written a systemd unit file or to know Python: the class explains what's needed."
+  ],
+  "entender": [
+    "Why a service reaches what its account reaches, and not what its program means to do.",
+    "Why a read-only file system doesn't prevent reading, and what to do about what a service has no business seeing."
+  ],
+  "construir": {
+    "que": "The systemd unit file of a small service, with an account of its own, a single capability and restrictions added one at a time, and a table showing what changed with each line.",
+    "comprobar": "Before each line, write down whether the service will answer and what it will no longer be able to do. Then send it a request and run the probe. If your table counts the `pagos` folder as protected because you set `ProtectSystem=strict`, there's a mistake: look for `leer-pagos` in the probe. `sudo bash check.sh` tests both sides with your unit file."
+  },
+  "objetivos": [
+    "Decide whether a service is needed, disable it and check that it isn't running and doesn't come back with the machine.",
+    "Write down what a service needs from its program, before limiting it.",
+    "Move a service from root to an account of its own and give it only the capability it needs.",
+    "Add restrictions one at a time and test at each step what it has to be able to do and what it doesn't.",
+    "Explain what a unit file leaves within reach even if it has a good score."
+  ],
+  "bibliografia": {
+    "systemd-exec-man": {
+      "para_que": "In English. It's the reading for the practice: what each restriction in the unit file does and what it leaves out."
+    },
+    "anssi-linux": {
+      "para_que": "In English. R62, at the start of chapter 7, asks to switch off what nobody justifies; R35, in §6.2, one account per service."
+    },
+    "debian-systemd-es": {
+      "para_que": "The Spanish edition. What a unit file is and how a service is started, stopped and disabled. It uses “activo” (active) for what `systemctl` calls `enabled`."
+    },
+    "debian-systemd-en": {
+      "para_que": "The same section, in English."
+    },
+    "systemctl-man": {
+      "para_que": "In English. The difference between `stop`, `disable` and `mask`, and how to see which units ask for a service."
+    },
+    "systemd-service-man": {
+      "para_que": "In English. `Type=`: why `restart` can come back without an error even if the program fails right away."
+    },
+    "capabilities-man": {
+      "para_que": "In English. Which parts root's power is divided into and what `CAP_NET_BIND_SERVICE` allows."
+    },
+    "systemd-analyze-man": {
+      "para_que": "In English. What the `security` score measures and what it doesn't say about a service."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two services at the nursery (8 min)",
+      "texto": "Fictional case. On a machine at Vivero Quintral, a plant nursery, two programs run in the background, neither with anyone watching. `turnos` shows the watering schedule on a page: it reads a spreadsheet file and notes down each request. It runs as root, the account that can do everything. `etiquetas` used to send labels to a printer that's no longer there. What would you do with each one, and what would you look at first? If a flaw in `turnos` let someone else control it, how far could they get? Answer without looking anything up and explain why. Also note down what test would make you change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Is this service needed? (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Off, really? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "An account of its own and a single permission (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Giving and limiting (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Narrowing what it reaches (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What's still in view (5 min)"
+    },
+    "practica": {
+      "titulo": "The watering schedule service, line by line (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for small services (16 min)",
+      "pista": "For each statement, ask yourself what it's about: giving or limiting, writing or reading, what a command says or what the program does."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your reviewed decision (20 min)"
+    }
+  }
+}

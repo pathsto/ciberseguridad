@@ -1,0 +1,32 @@
+{
+  "original": "a67870dfe4fa",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a planetarium they find a service nobody uses. On Friday they run `sudo systemctl stop proyector-viejo` and check that it's no longer running. On Monday it's running again. On Saturday there was a power cut. What's the simplest explanation?",
+      "opciones": [
+        "It was enabled, and the machine started it when the power came back",
+        "`stop` pauses it for a while and systemd resumes it",
+        "Someone came in over the weekend and started it again"
+      ],
+      "explicacion": "It was still enabled. `stop` stops it now and doesn't touch what happens at the next startup. You can see it with `systemctl is-enabled proyector-viejo`. The second option doesn't describe anything `stop` does: a stopped service stays that way until something starts it. The third is possible, but it assumes a person when the power cut already explains it. What was missing was `disable --now`."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a library, the log of the service `catalogo-anexo` shows no requests in three months. Someone suggests disabling it today. What does that log show?",
+      "opciones": [
+        "That nobody uses it: three months is long enough for a catalog",
+        "Nothing useful: a log is no good for deciding this",
+        "That it didn't note any requests down, and that's a clue"
+      ],
+      "explicacion": "That it didn't note any down. It's a good sign and it has two gaps: there are programs that don't log requests, and there are uses that happen once a year, such as stocktaking. You cover them by looking at whether the program writes them down and by asking. The first option jumps from “it wasn't noted down” to “it didn't happen”. The second throws away a good clue because it isn't enough on its own. Once it's decided, you disable it and write down how to go back."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A service reads a folder of photos and does nothing else. It runs as root. A flaw in the program lets whoever sends it a request choose which file to read. What can that person read?",
+      "opciones": [
+        "Only the photos, because that's what the program was made for",
+        "The files every account can read",
+        "Any file on the machine, including the ones only root reads"
+      ],
+      "explicacion": "Any of them. If you didn't know yet, that's fine: it's what the next reading explains. The kernel looks at which account the process runs as, not at what the program was written for. The first option takes the intention as if it were a limit. The second would be true if the service had an account of its own, with no special permissions. That's the first thing you're going to change."
+    }
+  }
+}

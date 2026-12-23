@@ -1,0 +1,17 @@
+# El filtro del router del taller de mármol. Caso ficticio.
+flush ruleset
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept                                                     # 1
+        iifname "afuera" udp dport 51820 accept                                                 # 2
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept                                                     # 1
+        iifname "wg0" ip saddr 10.72.99.11 ip daddr 10.72.30.11 tcp dport 8443 accept           # 2
+        iifname "wg0" ip saddr 10.72.99.12 ip daddr 10.72.30.12 tcp dport 8443 accept           # 3
+        iifname "wg0" ip saddr 10.72.99.13 ip daddr 10.72.30.13 tcp dport 8080 accept           # 4
+        iifname "afuera" ip daddr 10.72.30.20 tcp dport 22 accept                               # 5
+    }
+}

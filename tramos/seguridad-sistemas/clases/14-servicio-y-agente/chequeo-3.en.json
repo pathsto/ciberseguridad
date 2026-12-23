@@ -1,0 +1,32 @@
+{
+  "original": "65eaff52f450",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A permission expires at 16:00. At 15:20 the person withdraws it, and its `jti` goes on the list. The gate checks signature, audience, actor, scope and expiry, and doesn’t look at the list. At 15:40 a request arrives with that permission. What happens?",
+      "opciones": [
+        "It’s rejected: the permission is already on the list",
+        "It’s rejected: once it’s withdrawn, the signature stops passing",
+        "It’s carried out: nothing it looks at has changed"
+      ],
+      "explicacion": "It’s carried out. The token is the same as before, and the gate doesn’t look at the only place where the withdrawal was noted. The most likely mistake is the first: having the list seems the same as using it. A signature can’t be withdrawn either. Something similar happens in the sail factory in the reading: without looking at the list, an eight-hour permission is good for eight hours. With the list alone, if nobody notices the problem, it is too. That’s why it’s best to have both: twenty minutes and a list."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At 9:05 an agent reads the list of suppliers. At 9:10 its permission is withdrawn, and the gate looks at the list of withdrawn permissions on every request. What did the withdrawal achieve?",
+      "opciones": [
+        "That from then on the gate rejects that permission",
+        "That the agent no longer has the list of suppliers",
+        "That the 9:05 read is recorded as rejected"
+      ],
+      "explicacion": "That it carries out no more requests with that permission. Withdrawing looks forward. The most likely mistake is the second: what the agent read may be in its memory or in a file of its own, and the gate doesn’t reach there. The log isn’t rewritten either: at 9:05 the request was accepted, and that’s how it has to stay. That line is what you use to decide what to do about the data that already got out."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An agent works about ten minutes a day. Its permission is valid all year. It’s changed for one of fifteen minutes, which a person approves for each task. What changes if someone manages to take control of the agent on a Sunday, when it isn’t working?",
+      "opciones": [
+        "Nothing: the agent is the same and has the same credential",
+        "That they find no valid permission",
+        "That the agent has no identity until Monday"
+      ],
+      "explicacion": "That they find no valid permission. With the year-long one, on Sunday they could do the same as on a Monday. The most likely mistake is the first, and there’s some truth in it: the credential is still there, and with it a permission can be requested. But a person has to approve it. The third confuses identity with permission: the agent is still itself, with nothing granted."
+    }
+  }
+}

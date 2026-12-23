@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un equipo eligió una excepción mirando los avisos de octubre. La midió con los avisos de octubre: el ruido bajó a la mitad y no se perdió ningún caso. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en octubre no habría perdido ninguno de los casos conocidos",
+        "Que no va a perder casos mientras la red no cambie",
+        "Que la excepción está mal: siempre se pierde algo"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo primero, y nada más. La cuenta habla de octubre y de los casos que alguien encontró. La segunda opción es el error más tentador: con la red igual, el equipo exceptuado puede hacer mañana algo que en octubre no hizo. La tercera exagera para el otro lado: que no haya pérdida medida no prueba que la excepción esté mal. Lo que falta es medirla con otros días."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. `impresiones` baja todas las mañanas una actualización de `drivers.example`, con permiso, y una regla avisa cada vez. ¿Qué alcance le ponés a la excepción?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todo lo que haga `impresiones`, en esa regla",
+        "`impresiones` hacia `drivers.example`, en esa regla",
+        "Cualquier equipo hacia `drivers.example`, en todas las reglas"
+      ],
+      "correcta": 1,
+      "explicacion": "El equipo, el destino y la regla: es lo más chico que saca ese ruido. La primera opción también lo saca, y además calla a `impresiones` si se conecta a cualquier otro lado. La tercera alcanza a equipos que nunca pidieron nada y a reglas que miran otra cosa. En la cuenta de esa semana las tres pueden dar igual; la diferencia es qué queda sin ver después."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una excepción tiene escrito su motivo, «el proveedor prueba la balanza», y su alcance. No tiene fecha. El proveedor terminó en mayo y hoy es septiembre. ¿Qué habría hecho la fecha?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la excepción se borrara sola en mayo",
+        "Que el proveedor avisara al terminar",
+        "Que alguien volviera a mirar si el motivo sigue"
+      ],
+      "correcta": 2,
+      "explicacion": "Que alguien vuelva a mirar. La fecha es un recordatorio para una persona: no borra nada por su cuenta, salvo que la herramienta tenga esa función y alguien la use. Tampoco le avisa al proveedor. Sin ella, la excepción sigue callando avisos por un motivo que ya no existe, y como no molesta a nadie, nadie la nota."
+    }
+  ]
+}

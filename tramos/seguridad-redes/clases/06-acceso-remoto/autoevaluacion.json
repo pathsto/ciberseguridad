@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una fábrica de velas suma por WireGuard la notebook de Hilda, que necesita solo `stock`, TCP 8443. En el router, alguien escribe en su bloque `AllowedIPs = 10.15.0.9/32, 10.15.30.4/32`. `10.15.0.9` es la dirección de Hilda en el túnel, y `10.15.30.4`, la de `stock`, que está en la red de la fábrica. El filtro acepta todo lo que entra por `wg0`. ¿Qué logró con la segunda dirección?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que Hilda llegue a `stock`, y a ningún otro equipo de la fábrica",
+        "Que Hilda pueda mandar paquetes que dicen venir de `stock`",
+        "Nada: esa dirección no es del túnel y WireGuard la ignora"
+      ],
+      "correcta": 1,
+      "explicacion": "Que pueda usar la dirección de `stock` como propia. En el router, `AllowedIPs` es la lista de orígenes que se le aceptan a esa clave; no es una lista de destinos. El límite a `stock` no lo puso nadie: el filtro acepta todo lo que entra por `wg0`. Y hay un daño más: si el túnel se levanta con `wg-quick`, que arma las rutas con esas listas, el router manda hacia la notebook de Hilda lo que iba para `stock`, y puede dejar de andar para todos. Va solo la primera dirección, y el límite se escribe en el filtro. WireGuard no ignora direcciones: usa las que le pongan."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un vivero, el agente de IA que arma los pedidos corre en una computadora remota y entra por un túnel, con su propia clave. En el filtro tiene una regla: por `wg0`, desde su dirección, a `pedidos`, TCP 443. Un correo con instrucciones escondidas lo convence de borrar pedidos. ¿Qué frena la regla del filtro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que llegue a otros equipos, pero no lo que haga en `pedidos`",
+        "Todo: el agente ya no se comporta como el equipo que se autorizó",
+        "Nada: si el agente obedece a otro, el túnel ya no sabe quién es"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo los otros destinos. La regla deja pasar conexiones a `pedidos`, y borrar un pedido es una de las cosas que se hacen ahí. Lo que puede hacer adentro lo tiene que limitar `pedidos`, por ejemplo con una cuenta que cargue y no borre. El filtro no sabe por qué se abrió una conexión. Y el túnel sigue reconociendo bien al equipo: la clave dice quién es, no con qué intención actúa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un club náutico da de baja una tableta robada con `wg set wg0 peer … remove`. Comprueba con `wg show` que ya no está. A la semana se corta la luz, el router arranca de nuevo y la tableta vuelve a entrar. ¿Qué faltó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar la clave privada del router, que la tableta ya conocía",
+        "Sacar su regla del filtro, que al arrancar volvió a aceptarla",
+        "Sacar su bloque del archivo que se lee al arrancar"
+      ],
+      "correcta": 2,
+      "explicacion": "Sacarla del archivo. La orden cambió la interfaz en uso, y al arrancar se volvió a leer una configuración que todavía la tenía. La tableta nunca tuvo la clave privada del router, solo la pública. La regla del filtro también había que sacarla, pero no explica esto: sin el peer, ningún paquete suyo llega al filtro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una regla de un observatorio marino permite: por `wg0`, desde `10.3.0.0/24`, a `mareas`, TCP 443. Por el túnel entran cinco personas, todas con direcciones de esa red, y solo dos necesitan `mareas`. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada en la regla: la clave de cada persona ya las distingue",
+        "El origen: dos reglas, una por cada dirección que lo necesita",
+        "El `AllowedIPs` de las otras tres, para que no incluya a `mareas`"
+      ],
+      "correcta": 1,
+      "explicacion": "El origen de la regla. WireGuard distingue a las cinco, y une cada una con su dirección; la regla tira esa información al aceptar toda la red. Con dos direcciones, el filtro usa lo que el túnel comprobó. El `AllowedIPs` de cada peer en el router dice qué orígenes puede usar: ahí `mareas` no tendría que estar, y sacarla no cierra nada."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un taller de vitrales tiene en `servicios` (`10.27.30.0/24`) a `bocetos` (`10.27.30.5`, TCP 8443) y a `pagos` (`10.27.30.6`, TCP 8443). Entran por WireGuard, solo con IPv4, Rita (`10.27.0.2`), que necesita `bocetos`, y Omar (`10.27.0.3`), que necesita `pagos`. En el router, el peer de Rita tiene `AllowedIPs = 10.27.0.0/24` y el de Omar, `10.27.0.3/32`. La política de `forward` es descartar y las reglas son: 1, aceptar `established,related`; 2, por `wg0`, desde `10.27.0.2`, a `bocetos`, TCP 8443; 3, por `wg0`, desde `10.27.0.3`, a `pagos`, TCP 8443. A Omar le roban la notebook. Alguien saca su peer de la interfaz y del archivo, y deja las reglas como están. ¿A qué puede llegar Rita antes y después de ese cambio, y por qué? Escribí qué corregirías, en orden, y tres pruebas: dos que tengan que fallar y una que tenga que pasar.",
+      "respuesta_modelo": "Antes: Rita llega a `bocetos` con su dirección. Con `10.27.0.3` no puede mandar nada, porque esa dirección le toca a Omar, que tiene la red más específica: el túnel lo descarta. Después: sin el peer de Omar, `10.27.0.3` queda solo dentro de la `/24` de Rita. El túnel le acepta ese origen y la regla 3 lo deja llegar a `pagos`. La notebook robada no entra, pero la baja le abrió algo a otra persona. Corregiría primero la regla 3: la saco, porque ya nadie la necesita. Después, el peer de Rita: `AllowedIPs = 10.27.0.2/32`, en la interfaz y en el archivo. Tienen que fallar una conexión con la clave de Rita y origen `10.27.0.3` a `pagos`, 8443, y cualquiera con la clave de Omar. Tiene que pasar una conexión nueva de Rita, con `10.27.0.2`, a `bocetos`, 8443. También cambiaría las contraseñas que Omar tenía guardadas ahí.",
+      "explicacion": "El error más probable es contestar que a Rita no le cambia nada, porque nadie tocó su bloque ni su regla. Cambió de quién es una dirección. Lo que lo muestra es seguir un paquete con `10.27.0.3` dos veces: con el peer de Omar en la tabla y sin él. Alcanza con cualquiera de las dos correcciones para cerrar ese camino hoy; hacen falta las dos para que no vuelva a abrirse cuando se sume otra persona. El orden entre ellas puede ser otro. Si contestaste que Rita tendría que cambiar algo en su notebook para hacerlo, es cierto, y puede: es su máquina. También se puede hacer la corrección antes de la baja, y ahí el hueco no llega a existir, pero no conviene demorar la baja por eso."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En el informe de un teatro: «La empresa de las luces entra por SSH a `escenario` con su clave, y el firewall solo le abre el puerto 22. En sus registros hay una sola conexión, así que no tocó la consola de sonido». `escenario` y la consola están en la misma red. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: si hubiera pasado de `escenario` a la consola, el firewall habría registrado otra conexión",
+        "Que está mal: con SSH abierto en `escenario` y la consola en la misma red, es seguro que llegó a las dos",
+        "Que con eso no se sabe: hay que mirar su línea de `authorized_keys` y los registros de `escenario` y de la consola"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no se sabe. Por esa única conexión puede haber viajado una redirección, y el tramo hasta la consola no cruza el firewall. La línea dice si podía; los registros de `escenario` y de la consola, si pasó. La primera opción toma lo que el firewall no ve como si no hubiera pasado. La segunda convierte «podía» en «lo hizo»."
+    }
+  ]
+}

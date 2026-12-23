@@ -1,0 +1,9 @@
+Fábrica de caleidoscopios (caso ficticio). Quién puede pedir la administración del servidor `pedidos`.
+Horas en UTC. La fábrica está tres horas atrás.
+
+equipo      qué puede pedir                       cuándo
+respaldos   /admin/respaldo                       a toda hora; lo hace cada seis horas
+gestion     todo lo que empieza con /admin/       de lunes a viernes, de 11:00 a 20:00
+
+Cualquier otro pedido a la administración es un problema: hay que averiguar qué pasó.
+La copia vieja, /viejo/admin/, también es administración, y nadie tiene permiso para usarla.

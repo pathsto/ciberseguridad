@@ -1,0 +1,7 @@
+-- el programa
+cuenta: root
+ERROR: Permission denied: /srv/anillado/planillas
+(salió con 1)
+-- el registro del kernel
+apparmor="DENIED" operation="open" class="file" profile="anillado-resumen" name="/srv/anillado/planillas/" comm="resumen.py" requested_mask="r" denied_mask="r" fsuid=0 ouid=0
+renglones: 1

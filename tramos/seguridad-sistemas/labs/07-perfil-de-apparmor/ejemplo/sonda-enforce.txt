@@ -1,0 +1,15 @@
+-- lo que necesita
+leer-planillas      sí
+leer-especies       sí
+-- lo que no necesita
+leer-nidos          no   Permission denied
+leer-shadow         no   Permission denied
+leer-passwd         no   Permission denied
+escribir-planillas  no   Permission denied
+cambiar-especies    no   Permission denied
+cambiar-programa    no   Permission denied
+escribir-etc        no   Permission denied
+lanzar-otro         no   Permission denied
+abrir-red           no   Permission denied
+-- para mirar aparte
+leer-usr-lib        sí

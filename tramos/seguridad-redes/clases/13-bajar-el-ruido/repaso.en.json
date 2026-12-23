@@ -1,0 +1,32 @@
+{
+  "original": "000c7b09bf20",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a mosaic factory’s filter, a rule that lets `nomina` (payroll) through to `banco` (bank) has been at zero for three weeks. The counters started on the 4th, and `nomina` connects on the last day of each month. What do you do?",
+      "opciones": [
+        "I remove it: three weeks at zero are enough to know it isn’t used",
+        "I move it to the top of the list, so that it counts again",
+        "I leave it and note that it has to be looked at after the end of the month"
+      ],
+      "explicacion": "Leave it, with a date to look at it. There was no month end in those three weeks, so zero was what you’d expect. The most likely mistake is the first option: a short period shows what happened on those days, not everything that can happen. Moving it doesn’t bring in a connection that doesn’t exist yet. Today you’ll measure a change with just a few days of data, and the same care applies."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a month of logs from a chess club, every night at the same time there’s a connection to a destination no task explains. Does it go on the list of what’s allowed?",
+      "opciones": [
+        "No, not until you know which task needs it",
+        "Yes: if it happens every night, it’s part of the work",
+        "Yes, but only at that time and to that destination"
+      ],
+      "explicacion": "No, not until you know which task needs it. As in class 5, what justifies a permission is a task, not a habit. The second option is the most common mistake: it takes what’s usual as approved. The third sounds prudent because it narrows the permission, but it still allows something nobody has explained."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a flow summary, `10.4.1.9` has 60 lines towards `10.4.2.3`, all to port 5432, with nothing coming back and with 60 different source ports. A report says that host is going through ports. Is it right?",
+      "opciones": [
+        "Yes: 60 different ports in a short time is going through ports",
+        "No: it keeps trying a single service, the one on port 5432",
+        "No: with no lines coming back there was no attempt"
+      ],
+      "explicacion": "No: it keeps trying one. The ports that change are the source ones, which the system picks for each connection, as you saw in class 8. The first option counts the wrong field. The third is wrong the other way round: the outbound lines are the attempts. Notice that the report describes something that didn’t happen. Today you’ll separate that mistake from another one, that of an alert that correctly describes something that was allowed."
+    }
+  }
+}

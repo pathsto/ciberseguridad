@@ -1,0 +1,32 @@
+{
+  "original": "73ca0c5dfd7f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A service listens on port 443. They give it `User=taquilla` and `CapabilityBoundingSet=CAP_NET_BIND_SERVICE`. It no longer starts: the log says it couldn't open the port. What's missing?",
+      "opciones": [
+        "Removing `CapabilityBoundingSet=`, which is blocking the port",
+        "Adding `AmbientCapabilities=CAP_NET_BIND_SERVICE`",
+        "Going back to root: only root opens a port below 1024"
+      ],
+      "explicacion": "It hasn't been given. `CapabilityBoundingSet=` is a ceiling: it says which one it could have, and doesn't give it. On ceasing to be root, the service lost them all. Removing the ceiling changes nothing, because the account `taquilla` still has none. The third option was the old answer: root's power is divided, and that part can be given on its own. The most common mistake is reading the two directives as if they were the same."
+    },
+    "c2-2": {
+      "enunciado": "At the aquarium in the reading, the service reads the sensors, listens on port 8443 and saves nothing. Which two lines from `turnos` are extra?",
+      "opciones": [
+        "`AmbientCapabilities=` and `StateDirectory=`",
+        "`User=` and `NoNewPrivileges=`",
+        "`StateDirectory=` and `CapabilityBoundingSet=`"
+      ],
+      "explicacion": "Those two are extra. 8443 isn't below 1024, so no capability is needed, and the service saves nothing, so it doesn't need a folder. `CapabilityBoundingSet=` stays and is left empty: with the empty value, the ceiling is “none”. `User=` and `NoNewPrivileges=` don't depend on what the service does: without the first it would run as root. Copying someone else's unit file brings permissions nobody asked for, and it isn't noticed because everything works."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A service runs as an account of its own, with no capabilities. On the machine there's a folder of receipts that has nothing to do with it. Its permissions are `drwxr-xr-x`, and the files', `-rw-r--r--`. Can the service read the receipts?",
+      "opciones": [
+        "No: an account of its own only reaches its own things",
+        "No: without capabilities you can't read someone else's file",
+        "Yes: those permissions let any account read"
+      ],
+      "explicacion": "Yes. An account of its own takes away root's powers and nothing more. What's open to every account is still open to this one too. The first option credits the account with a limit it doesn't have. The second misuses capabilities: they're needed to get around a permission, and here the permission is enough. That folder's permissions should be corrected. The next reading shows how to hide it from the service, even if someone opens them up again."
+    }
+  }
+}

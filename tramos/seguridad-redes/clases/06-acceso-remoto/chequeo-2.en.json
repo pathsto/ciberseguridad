@@ -1,0 +1,32 @@
+{
+  "original": "00d82a3acd16",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The configuration on the distributor’s laptop says `AllowedIPs = 10.34.30.13/32`. Does it work as a limit on that laptop?",
+      "opciones": [
+        "No: whoever uses the laptop can change it, and the router won’t know",
+        "Yes: the router reads that line on connecting and drops everything else",
+        "Yes, as long as the laptop’s private key isn’t copied to another machine"
+      ],
+      "explicacion": "No. That line decides what the laptop sends through the tunnel, and it’s on the machine you want to limit. With `0.0.0.0/0` it would send everything, and the router would accept it if the source is its own. Configurations aren’t exchanged: each side uses its own. And there’s no need to copy the key: sitting in front of the laptop is enough. The limit goes on the router."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A rule for a radio station’s tunnel is missing the interface: `ip saddr 10.44.0.8 ip daddr 10.44.30.2 tcp dport 443 accept`. `10.44.0.8` is Tadeo’s laptop, which comes in through `wg0`. What does it let through that it shouldn’t?",
+      "opciones": [
+        "Packets from other peers that write Tadeo’s address",
+        "A packet with that address arriving through another interface",
+        "Tadeo’s connections to other ports on the same server"
+      ],
+      "explicacion": "Whatever arrives through another interface. WireGuard checked the address only on what came out of `wg0`; on the internet interface anyone can write it. The other peers can’t: their packets with Tadeo’s address are dropped in the tunnel. And the port is in the rule. Whether the reply gets back to whoever lied is another matter: the packet has already got through."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A translator has the laptop they use to come in over WireGuard stolen. Someone deletes its `[Peer]` block from `/etc/wireguard/wg0.conf` on the router, and does nothing else. Can the stolen laptop get in?",
+      "opciones": [
+        "No: without its block in the file, the router no longer knows that key",
+        "No, unless it has a connection open from before",
+        "Yes: the running interface keeps the key until someone removes it"
+      ],
+      "explicacion": "Yes. The file is read when the interface is brought up or when someone applies it. Until then, what counts is what’s in use, and the key is still there: it can open new connections. You remove it with `wg set wg0 peer KEY remove` and look with `wg show wg0 allowed-ips`. Both things are needed: if only the interface is changed, the file brings the key back on restart."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un permiso vence a las 16:00. A las 15:20 la persona lo retira, y su `jti` entra en la lista. La puerta comprueba firma, destinatario, actor, alcance y vencimiento, y no mira la lista. A las 15:40 llega un pedido con ese permiso. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza: el permiso ya está en la lista",
+        "Se rechaza: al retirarlo, la firma deja de pasar",
+        "Se cumple: nada de lo que mira cambió"
+      ],
+      "correcta": 2,
+      "explicacion": "Se cumple. El token es el mismo que antes, y la puerta no mira el único lugar donde quedó anotado el retiro. El error más probable es el primero: tener la lista parece lo mismo que usarla. Una firma tampoco se retira. Pasa algo parecido en la fábrica de velas de la lectura: sin mirar la lista, un permiso de ocho horas vale ocho horas. Con la lista sola, si nadie nota el problema, también. Por eso conviene tener las dos: veinte minutos y lista."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. A las 9:05 un agente lee la lista de proveedores. A las 9:10 le retiran el permiso, y la puerta mira la lista de retirados en cada pedido. ¿Qué consiguió el retiro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que desde ahí la puerta rechace ese permiso",
+        "Que el agente ya no tenga la lista de proveedores",
+        "Que la lectura de las 9:05 quede anotada como rechazada"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no le cumpla más pedidos con ese permiso. Retirar mira hacia adelante. El error más probable es el segundo: lo que el agente leyó puede estar en su memoria o en un archivo suyo, y la puerta no llega ahí. El registro tampoco se reescribe: a las 9:05 el pedido se aceptó, y así tiene que quedar. Con ese renglón se decide qué hacer con los datos que ya salieron."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un agente trabaja unos diez minutos por día. Su permiso vale todo el año. Lo cambian por uno de quince minutos, que una persona aprueba en cada tarea. ¿Qué cambia si alguien consigue manejar al agente un domingo, cuando no trabaja?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el agente es el mismo y tiene la misma credencial",
+        "Que no encuentra ningún permiso vigente",
+        "Que el agente deja de tener identidad hasta el lunes"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no encuentra ningún permiso vigente. Con el de todo el año, el domingo podía hacer lo mismo que un lunes. El error más probable es el primero, y tiene algo de cierto: la credencial sigue ahí, y con ella se puede pedir un permiso. Pero lo tiene que aprobar una persona. El tercero confunde identidad con permiso: el agente sigue siendo él, sin nada concedido."
+    }
+  ]
+}
