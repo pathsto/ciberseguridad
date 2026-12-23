@@ -40,7 +40,7 @@ Caso ficticio: una radio comunitaria tiene su programación en una base. Decidí
 
 - El instructivo de la radio dice: «Cada lunes, correr `crear-base` y levantar el servidor». Los lunes, la programación aparece vacía.
 - Alguien agrega un programa desde una consola, la deja abierta y va a mirar la página. No está.
-- Se agrega la columna `conductora` en `esquema.sql`, que usa `IF NOT EXISTS`. `crear-base` contesta «Listo.» y la página muestra ese lugar en blanco.
+- Se agrega la columna `conductora` en `esquema.sql`, que usa `IF NOT EXISTS`, y también en la consulta. `crear-base` contesta «Listo.» y la página da un 500: `no such column: conductora`.
 
 ## Para llevarte
 

@@ -1,5 +1,5 @@
 ---
-original: be8c7071fa60
+original: 4eb2ed79238a
 ---
 # The repairs, stored
 
@@ -94,8 +94,8 @@ You need Python 3.10 or later, a browser and the Internet to install Flask once.
 
 ## 3. The list and the detail (35 min)
 
-1. Open `casos.txt`. **Before going on**, complete “expected” on the six lines. You’ll test case 5 in part 4, and cases 2, 3 and 4 in part 5. From here on, don’t change any “expected”.
-2. In `app.py`, change the list’s function so that it reads from the database. The cooperative asked for this order: **newest date first; if two have the same date, the one with the highest number first.** The order goes in the query. Think about which columns the template uses and ask only for those.
+1. Open `casos.txt`. **Before going on**, complete “expected” on the six lines. You’ll test case 5 in part 4, and cases 2, 3 and 4 in part 5. In case 3, another program changes repair 9 to `cerrado`: 3a is before it commits, and 3b, after. From here on, don’t change any “expected”.
+2. `create_app` is the function that builds the application and returns it; Flask looks for it by that name, and the routes go inside. In `app.py`, change the list’s function so that it reads from the database. The cooperative asked for this order: **newest date first; if two have the same date, the one with the highest number first.** The order goes in the query. Think about which columns the template uses and ask only for those.
 3. Do the same with the detail. The number goes as a parameter. If there’s no repair with that number, answer 404 with your message.
 4. Remove the line `from datos import ARREGLOS`. If something still uses the list, you’ll notice.
 5. In `templates/lista.html`, add a notice for when there are no repairs.
@@ -115,14 +115,14 @@ Without debug mode, Flask doesn’t notice changes in the code. **After touching
 
 ## 4. Creating without deleting (25 min)
 
-1. Your database has five repairs. **Predict** what will happen if you run `crear-base` again, with `esquema.sql` as it is. Run it and read the last line. Was anything lost? Check it on the page, not in the message.
+1. Your database has five repairs. **Predict** what will happen if you run `crear-base` again, with `esquema.sql` as it is. Run it and read the last line. Was anything lost? Start the server and check it on the page, not in the message.
 2. On paper: if `esquema.sql` began with the lines you found in the tutorial, one for `sesiones`, another for `arreglos` and the last for `personas`, what would the command show the second time? And the page? **Don’t try it on `arreglos.db`.**
 3. Decide what your command has to do the second time. There’s more than one good answer. These are the conditions:
    - the first time it creates the three tables, even if `arreglos.db` already exists and is empty: it’s left like that if someone opens the page too early;
    - it never deletes or changes what’s there.
 
-   Write your decision in one sentence, with what it gains and what it doesn’t solve. Then make the change.
-4. Run `crear-base` again, start the server and count the rows in the list. Complete case 5.
+   Write your decision in one sentence, with what it gains and what it doesn’t solve. Then make the change, if your decision needs one: letting it fail also meets the conditions.
+4. Close the server, run `crear-base` again, start the server once more and count the rows in the list. Complete case 5.
 
 **To pick up again:** save `esquema.sql`, `base.py` and your sentence, and close the server.
 

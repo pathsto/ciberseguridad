@@ -1,5 +1,5 @@
 ---
-original: 3e734f235113
+original: 215bdace1f9b
 ---
 # Creating without deleting
 
@@ -43,7 +43,7 @@ Fictional case: a community radio station has its schedule in a database. Decide
 
 - The station’s instructions say: “Every Monday, run `crear-base` and start the server”. On Mondays, the schedule is empty.
 - Someone adds a programme from a console, leaves it open and goes to look at the page. It isn’t there.
-- The column `conductora` (host) is added in `esquema.sql`, which uses `IF NOT EXISTS`. `crear-base` answers “Listo.” (done) and the page shows that place blank.
+- The column `conductora` (host) is added in `esquema.sql`, which uses `IF NOT EXISTS`, and in the query too. `crear-base` answers “Listo.” (done) and the page gives a 500: `no such column: conductora`.
 
 ## To take away
 

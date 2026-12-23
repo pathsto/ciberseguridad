@@ -8,7 +8,7 @@ Las equivocadas son la **3**, la **7** y la **8**.
 
 **7. `IF NOT EXISTS` mira el nombre y nada más.** La tabla `arreglos` ya está, así que esa instrucción no hace nada, y el comando contesta `Listo.`. **Evidencia:** la página de `CREATE TABLE` dice que, si la tabla ya existe, no tiene efecto. **Prueba mínima:** en una copia de la carpeta, agregar una columna en `esquema.sql`, correr `crear-base` y pedir esa columna: `no such column`. **Qué hacía falta:** no confundir «terminó sin error» con «quedó como dice el archivo».
 
-**8. Sin `ORDER BY` no hay ningún orden prometido.** **Evidencia:** la documentación de SQLite dice que queda sin definir. **Prueba mínima:** sacar el `ORDER BY`, reiniciar el servidor y pedir la lista. En la prueba del laboratorio salió 7, 9, 12, 13, 15: por número, y no de la más nueva a la más vieja. Alcanza con que el 15 no quede en el cuarto lugar. Después, volver a ponerlo. **Qué hacía falta:** distinguir lo que pasó una vez de lo que alguien garantiza.
+**8. Sin `ORDER BY` no hay ningún orden prometido.** **Evidencia:** la documentación de SQLite dice que queda sin definir. **Prueba mínima:** sacar el `ORDER BY`, reiniciar el servidor y pedir la lista. En la prueba del laboratorio salió 7, 9, 12, 13, 15: por número, y no de la más nueva a la más vieja. Alcanza con mirar la primera: no es el 13 ni el 12, que tienen la fecha más nueva. Después, volver a ponerlo. **Qué hacía falta:** distinguir lo que pasó una vez de lo que alguien garantiza.
 
 ## Las correctas que se les parecen
 

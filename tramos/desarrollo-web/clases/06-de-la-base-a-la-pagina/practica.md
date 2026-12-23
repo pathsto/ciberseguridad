@@ -91,8 +91,8 @@ Hacen falta Python 3.10 o posterior, un navegador e Internet para instalar Flask
 
 ## 3. La lista y el detalle (35 min)
 
-1. Abrí `casos.txt`. **Antes de seguir**, completá «previsto» en las seis líneas. El caso 5 lo vas a probar en la parte 4, y el 2, el 3 y el 4, en la 5. Desde acá no cambies ningún «previsto».
-2. En `app.py`, cambiá la función de la lista para que lea de la base. La cooperativa pidió este orden: **primero la fecha más nueva; si dos tienen la misma, primero la de número más alto.** El orden va en la consulta. Pensá qué columnas usa la plantilla y pedí solo esas.
+1. Abrí `casos.txt`. **Antes de seguir**, completá «previsto» en las seis líneas. El caso 5 lo vas a probar en la parte 4, y el 2, el 3 y el 4, en la 5. En el 3, otro programa cambia el arreglo 9 a `cerrado`: el 3a es antes de que confirme, y el 3b, después. Desde acá no cambies ningún «previsto».
+2. `create_app` es la función que arma la aplicación y la devuelve; Flask la busca por ese nombre, y las rutas van adentro. En `app.py`, cambiá la función de la lista para que lea de la base. La cooperativa pidió este orden: **primero la fecha más nueva; si dos tienen la misma, primero la de número más alto.** El orden va en la consulta. Pensá qué columnas usa la plantilla y pedí solo esas.
 3. Hacé lo mismo con el detalle. El número va como parámetro. Si no hay ningún arreglo con ese número, contestá 404 con tu mensaje.
 4. Sacá la línea `from datos import ARREGLOS`. Si algo todavía usa la lista, se va a notar.
 5. En `templates/lista.html`, agregá un aviso para cuando no hay arreglos.
@@ -112,14 +112,14 @@ Sin el modo debug, Flask no se entera de los cambios en el código. **Después d
 
 ## 4. Crear sin borrar (25 min)
 
-1. Tu base tiene cinco arreglos. **Predecí** qué va a pasar si corrés `crear-base` otra vez, con `esquema.sql` como está. Corrélo y leé la última línea. ¿Se perdió algo? Comprobalo en la página, no en el mensaje.
+1. Tu base tiene cinco arreglos. **Predecí** qué va a pasar si corrés `crear-base` otra vez, con `esquema.sql` como está. Corrélo y leé la última línea. ¿Se perdió algo? Levantá el servidor y comprobalo en la página, no en el mensaje.
 2. Con papel: si `esquema.sql` empezara con las líneas que encontraste en el tutorial, una para `sesiones`, otra para `arreglos` y la última para `personas`, ¿qué mostraría el comando la segunda vez? ¿Y la página? **No lo pruebes sobre `arreglos.db`.**
 3. Decidí qué tiene que hacer tu comando la segunda vez. Hay más de una respuesta buena. Estas son las condiciones:
    - la primera vez crea las tres tablas, aunque `arreglos.db` ya exista y esté vacío: queda así si alguien abre la página antes de tiempo;
    - nunca borra ni cambia lo que hay.
 
-   Escribí tu decisión en una frase, con lo que gana y lo que no resuelve. Después, el cambio.
-4. Corré `crear-base` otra vez, levantá el servidor y contá las filas de la lista. Completá el caso 5.
+   Escribí tu decisión en una frase, con lo que gana y lo que no resuelve. Después, el cambio, si tu decisión lo necesita: dejar que falle también cumple.
+4. Cerrá el servidor, corré `crear-base` otra vez, volvé a levantarlo y contá las filas de la lista. Completá el caso 5.
 
 **Para retomar:** guardá `esquema.sql`, `base.py` y tu frase, y cerrá el servidor.
 

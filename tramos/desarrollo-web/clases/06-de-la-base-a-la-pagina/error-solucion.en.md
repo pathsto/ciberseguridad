@@ -1,5 +1,5 @@
 ---
-original: 6a3dab3e172d
+original: 37f01b97e3bb
 ---
 # Solution: the database guide
 
@@ -11,7 +11,7 @@ The wrong ones are **3**, **7** and **8**.
 
 **7. `IF NOT EXISTS` looks at the name and nothing else.** The table `arreglos` is already there, so that statement does nothing, and the command answers `Listo.`. **Evidence:** the `CREATE TABLE` page says that, if the table already exists, it has no effect. **Smallest test:** in a copy of the folder, add a column to `esquema.sql`, run `crear-base` and ask for that column: `no such column`. **What was needed:** not confusing “it ended without an error” with “it’s now as the file says”.
 
-**8. Without `ORDER BY` no order is promised.** **Evidence:** SQLite’s documentation says it’s undefined. **Smallest test:** remove the `ORDER BY`, restart the server and request the list. In the lab’s test it came out 7, 9, 12, 13, 15: by number, and not from newest to oldest. It’s enough for 15 not to be in fourth place. Afterwards, put it back. **What was needed:** telling what happened once from what someone guarantees.
+**8. Without `ORDER BY` no order is promised.** **Evidence:** SQLite’s documentation says it’s undefined. **Smallest test:** remove the `ORDER BY`, restart the server and request the list. In the lab’s test it came out 7, 9, 12, 13, 15: by number, and not from newest to oldest. Looking at the first one is enough: it’s neither 13 nor 12, which have the newest date. Afterwards, put it back. **What was needed:** telling what happened once from what someone guarantees.
 
 ## The correct ones that look like them
 
