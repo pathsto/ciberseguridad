@@ -289,7 +289,7 @@ Con el aviso `Truco & retruco`, el sitio `JavaScript:void(0)`, el correo `sol@cl
 | F | No. La sugerencia puede repetir el aviso. Va sin `safe` |
 | G | Sí. `textContent` pone texto, venga de donde venga |
 
-**El problema con un aviso común** se ve en B, donde el texto de la imagen queda en una palabra, y en E, donde el `&` aparece como `&amp;` en cuanto un programa lo muestre. Cualquiera de las dos vale.
+**El problema con un aviso común** se ve en B, donde el texto de la imagen queda en una palabra, y en E, donde el `&` aparece como `&amp;` en cuanto un programa lo muestre. También en F, si la sugerencia repite un título como `Torneo <sub 15>`: el navegador toma `<sub 15>` como una etiqueta y se lee solo `Torneo`. Cualquiera de las tres vale.
 
 **El dictamen.** Es cierto que Jinja escapa lo que no tiene `safe`: F lo tiene, así que «todo» ya es falso. La prueba muestra que A está bien para ese título. No dice nada de los otros lugares. El mismo título en B también se vería sin problemas, porque `<b>hola</b>` no tiene ningún espacio. No se sigue que ningún texto ajeno se ejecute.
 

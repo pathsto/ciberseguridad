@@ -1,5 +1,5 @@
 ---
-original: e5961f8b9fc4
+original: 359cfe33d030
 ---
 # What the browser adds, and what fixes nothing
 
@@ -44,6 +44,8 @@ There is also a header, *Content Security Policy*, that tells the browser which 
 If you ever have to show formatting that another person wrote, such as bold text and lists, escaping is no use: the signs would be read and not the formatting. There you use a tool that cleans HTML, maintained by others, such as DOMPurify. It is not needed in this class: all the texts are shown as text.
 
 ## What each test sees
+
+Flask’s **test client** is a Python object that makes requests to your application and gives you the response, without opening a port or a browser.
 
 | | Flask’s test client | Browser |
 | --- | --- | --- |

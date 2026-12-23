@@ -1,5 +1,5 @@
 ---
-original: b2f1957107a6
+original: 846446925103
 ---
 # Solution: someone else’s text in five places
 
@@ -292,7 +292,7 @@ With the notice `Truco & retruco`, the site `JavaScript:void(0)`, the email `sol
 | F | No. The suggestion can repeat the notice. It goes without `safe` |
 | G | Yes. `textContent` puts in text, wherever it comes from |
 
-**The problem with an ordinary notice** can be seen in B, where the image’s text is left as one word, and in E, where the `&` appears as `&amp;` as soon as a program shows it. Either of the two is valid.
+**The problem with an ordinary notice** can be seen in B, where the image’s text is left as one word, and in E, where the `&` appears as `&amp;` as soon as a program shows it. Also in F, if the suggestion repeats a title such as `Torneo <sub 15>` (under-15 tournament): the browser takes `<sub 15>` as a tag and only `Torneo` is read. Any of the three is valid.
 
 **The verdict.** It is true that Jinja escapes whatever does not have `safe`: F has it, so “everything” is already false. The test shows that A is right for that title. It says nothing about the other places. The same title in B would also look fine, because `<b>hola</b>` has no space in it. It does not follow that no one else’s text runs.
 

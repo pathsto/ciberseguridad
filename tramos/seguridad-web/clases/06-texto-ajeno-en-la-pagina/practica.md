@@ -93,6 +93,8 @@ Cortá el servidor con Ctrl y C. La base se borra, y la próxima vez empieza de 
 **Todavía no arregles nada.** Una prueba que falla antes del arreglo y pasa después muestra que nota la diferencia.
 
 1. Leé `pruebas/test_modelo.py`. `Pagina`, en `apoyo.py`, separa el HTML en elementos: `buscar("h1")` devuelve una lista, y cada elemento tiene `"etiqueta"`, `"atributos"` y `"texto"`. `datos()` devuelve lo que la página deja en `REPARACION`. No ejecuta nada.
+
+   Una `class` agrupa las pruebas de un tema, y `self` guarda lo que comparten. `setUp` corre antes de cada una y arma un taller nuevo. `self.assertEqual(a, b)` falla si no son iguales, y `self.assertIn(a, b)`, si `a` no está en `b`. En `test_salida.py`, `self.ver(titulo="...")` carga una reparación con ese dato y devuelve su página, ya separada en elementos.
 2. Corré las pruebas que vienen:
 
    ```sh

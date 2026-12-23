@@ -1,5 +1,5 @@
 ---
-original: a9ea1142043e
+original: b9978bf7fcfb
 ---
 # Someone else’s text in five places
 
@@ -98,6 +98,8 @@ Stop the server with Ctrl and C. The database is deleted, and the next time it s
 **Do not fix anything yet.** A test that fails before the fix and passes afterwards shows that it notices the difference.
 
 1. Read `pruebas/test_modelo.py`. `Pagina`, in `apoyo.py`, splits the HTML into elements: `buscar("h1")` returns a list, and each element has `"etiqueta"` (tag), `"atributos"` (attributes) and `"texto"` (text). `datos()` returns what the page leaves in `REPARACION`. It runs nothing.
+
+   A `class` groups the tests on one topic, and `self` keeps what they share. `setUp` runs before each one and sets up a new workshop. `self.assertEqual(a, b)` fails if they are not equal, and `self.assertIn(a, b)`, if `a` is not in `b`. In `test_salida.py`, `self.ver(titulo="...")` loads a repair with that data and returns its page, already split into elements.
 2. Run the tests that are included:
 
    ```sh

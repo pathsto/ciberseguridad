@@ -42,6 +42,8 @@ Si alguna vez hay que mostrar formato que escribió otra persona, como negritas 
 
 ## Qué ve cada prueba
 
+El **cliente de prueba** de Flask es un objeto de Python que le hace pedidos a tu aplicación y te da la respuesta, sin abrir un puerto ni un navegador.
+
 | | Cliente de prueba de Flask | Navegador |
 | --- | --- | --- |
 | Qué recibe | El HTML que sale del servidor | Lo mismo |
