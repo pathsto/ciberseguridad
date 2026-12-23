@@ -248,7 +248,7 @@ no       no                sudo bash
 BIEN     coincide con la tarea en estos 10 pedidos. No prueba los que no están en la lista.
 ```
 
-**Salida C.** Los pedidos con la cuenta de Teo. El editor es un script de la prueba que muestra con qué cuenta corre y qué archivo abrió. Después del pedido 1, el programa se volvió a arrancar a mano, porque ahí no corre systemd.
+**Salida C.** Los pedidos con la cuenta de Teo. El editor es un script de la prueba que muestra con qué cuenta corre y qué archivo abrió. Como ahí no corre systemd, el programa se volvió a arrancar a mano, antes de probar el pedido 1.
 
 ```text
 teo$ sudoedit -u turnos /srv/turnos/avisos.txt
@@ -260,11 +260,12 @@ $ ls -l /srv/turnos/avisos.txt
 -rw-r--r-- 1 turnos turnos 47 Dec 23 20:44 /srv/turnos/avisos.txt
 $ wget -qO- http://127.0.0.1:8044/ | tail -n1
 El martes no se riega el vivero sur: hay poda.
+[el programa, vuelto a arrancar a mano]
+$ wget -qO- http://127.0.0.1:8044/ | tail -n1
+El jueves no se riega el vivero sur: hay poda.
 teo$ sudo systemctl restart turnos.service
 System has not been booted with systemd as init system (PID 1). Can't operate.
 Failed to connect to system scope bus via local transport: Host is down
-$ wget -qO- http://127.0.0.1:8044/ | tail -n1
-El jueves no se riega el vivero sur: hay poda.
 teo$ sudo systemctl stop turnos.service
 Sorry, user teo is not allowed to execute '/usr/bin/systemctl stop turnos.service' as root on localhost.
 teo$ sudo systemctl restart ssh.service
