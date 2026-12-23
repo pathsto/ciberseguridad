@@ -91,7 +91,8 @@
     {
       "numero": 10,
       "titulo": "Cifrar para quien tiene la clave privada",
-      "practica": "Idea: con la clave pública del destinatario, un equipo puede cifrar copias que él mismo no puede abrir; eso no dice quién las mandó. Leer en inglés los §§9.1 y 9.7.3 del RFC 9180. Con HPKE de la biblioteca cryptography y una clave híbrida (ML-KEM-768 con X25519), un programa ficticio de respaldos cifra tres archivos teniendo solo la clave pública. Predecir y comprobar qué pasa si intenta abrirlos, si se usa otra clave privada, si cambia el campo info y si un tercero cifra un archivo falso para el mismo destinatario, y explicar ese último resultado con el §9.1. Cerrar con la prueba de recuperación: qué queda si se pierde la clave privada. Para separar los programas, la clase muestra cómo guardar las dos partes de la clave híbrida y volver a armarla. Se apoya en las clases 5 y 9."
+      "practica": "Idea: con la clave pública del destinatario, un equipo puede cifrar copias que él mismo no puede abrir; eso no dice quién las mandó. Leer en inglés los §§9.1 y 9.7.3 del RFC 9180. Con HPKE de la biblioteca cryptography y una clave híbrida (ML-KEM-768 con X25519), un programa ficticio de respaldos cifra tres archivos teniendo solo la clave pública. Predecir y comprobar qué pasa si intenta abrirlos, si se usa otra clave privada, si cambia el campo info y si un tercero cifra un archivo falso para el mismo destinatario, y explicar ese último resultado con el §9.1. Cerrar con la prueba de recuperación: qué queda si se pierde la clave privada. Para separar los programas, la clase muestra cómo guardar las dos partes de la clave híbrida y volver a armarla. Se apoya en las clases 5 y 9.",
+      "carpeta": "10-cifrar-para-el-destinatario"
     },
     {
       "numero": 11,

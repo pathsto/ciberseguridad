@@ -155,7 +155,7 @@
     },
     "claves-nist": {
       "titulo": "SP 800-57 Part 1 Rev. 5: Recommendation for Key Management: Part 1 – General",
-      "por_que": "Classes 8 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it). For class 8, also: §8.2.4 (deriving keys) and table 4 (128 bits as an acceptable strength)."
+      "por_que": "Classes 8, 10 and 13. Read: the start of §5.2 (one key, one use), the start of §5.3.4 (the public key may go on verifying after the private one has stopped signing), §5.5 and part of §5.5.1 (what exposing a key implies), and the start of §8.3.5 (revoking it). For class 8, also: §8.2.4 (deriving keys) and table 4 (128 bits as an acceptable strength). For class 10: appendix B.3.8.1 (backing up a private key that opens something stored)."
     },
     "dh-wiki-es": {
       "titulo": "Diffie–Hellman key exchange (Spanish edition)",
@@ -179,19 +179,23 @@
     },
     "mlkem-nist": {
       "titulo": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
-      "por_que": "Class 9. Partly read: the explanation of implicit rejection in §6.3. It says why an altered ciphertext gives a different secret and not an error. This was checked with OpenSSL. The rest is for implementers and is not needed."
+      "por_que": "Classes 9 and 10. Partly read: the explanation of implicit rejection in §6.3. It says why an altered ciphertext gives a different secret and not an error. This was checked with OpenSSL. The rest is for implementers and is not needed. In class 10, §3.1 is there to go deeper: only its existence and its topic were checked."
     },
     "cryptography-mlkem": {
       "titulo": "cryptography: ML-KEM key encapsulation",
-      "por_que": "Class 9. Read: “Encapsulation & Decapsulation”. It has the example for agreeing on a secret. Published versions include it from version 48. Link only."
+      "por_que": "Classes 9 and 10. Read: “Encapsulation & Decapsulation” and, for class 10, how each key is stored and loaded. It has the example for agreeing on a secret. Published versions include it from version 48. Link only."
     },
     "hpke-rfc": {
       "titulo": "RFC 9180: Hybrid Public Key Encryption",
-      "por_que": "Class 10. Read: §§8.1, 9.1 and 9.7.3. It says which modes prove who sent the message, what happens if the recipient's key is exposed, and that it does not protect against replays. Link only."
+      "por_que": "Class 10. Read: §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 and 9.8. It says which modes prove who sent the message, what happens if the recipient's key is exposed, that it does not protect against replays and that it does not hide the length. Link only."
     },
     "cryptography-hpke": {
       "titulo": "cryptography: HPKE (Hybrid Public Key Encryption)",
       "por_que": "Class 10. Partly read: the example and the lists of supported keys. It shows encryption with a hybrid ML-KEM-768 and X25519 key and the info field. The hybrid key has no method for exporting it: its two parts are stored with private_bytes_raw() and it is put back together. Link only."
+    },
+    "cryptography-x25519": {
+      "titulo": "cryptography: X25519 key exchange",
+      "por_que": "Class 10. Read in part: how the 32 bytes of each key are stored and loaded. It is needed to put the hybrid key back together. Link only."
     },
     "cryptography-mldsa": {
       "titulo": "cryptography: ML-DSA signing",
@@ -203,11 +207,11 @@
     },
     "entorno-virtual-python-es": {
       "titulo": "venv: Creation of virtual environments (in Spanish)",
-      "por_que": "Classes 5 and 11. Partly read: the introduction and how to create and activate an environment on each system. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
+      "por_que": "Classes 5, 10 and 11. Partly read: the introduction and how to create and activate an environment on each system. Most of the Spanish edition is in English. It says what a virtual environment is and that it can be deleted and created again. Link only."
     },
     "entorno-virtual-python-en": {
       "titulo": "venv: Creation of virtual environments",
-      "por_que": "Classes 5 and 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
+      "por_que": "Classes 5, 10 and 11. The same page in English, complete. Partly read: the introduction and how to create and activate an environment. Link only."
     },
     "evidencia-agentes-owasp": {
       "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
@@ -235,7 +239,7 @@
     },
     "claves-owasp": {
       "titulo": "Key Management Cheat Sheet",
-      "por_que": "Classes 8 and 13. Read: “Key Usage” (one key, one use) and from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
+      "por_que": "Classes 8, 10 and 13. Read: “Key Usage” (one key, one use) and from “Storage” to “Key Compromise and Recovery”. It explains that changing the master key does not change the data keys, and that a lost encryption key means lost data."
     },
     "secretos-owasp": {
       "titulo": "Secrets Management Cheat Sheet",

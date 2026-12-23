@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una guardafauna carga fichas en una tablet sin bloqueo. Cada noche, la tablet cifra las fichas del día con la clave pública de la reserva y las sube a un servidor. Las fichas sin cifrar quedan 30 días en la tablet. Se pierde la tablet. ¿Qué fichas puede leer quien la encuentre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las que siguen en la tablet: las de los últimos 30 días",
+        "Ninguna: cada ficha se cifró la misma noche en que se cargó",
+        "Todas, también las viejas: la tablet las cifró, así que las puede abrir"
+      ],
+      "correcta": 0,
+      "explicacion": "Las de los últimos 30 días, que están sin cifrar. El error más probable es el segundo: se cifró una copia, y el original quedó donde estaba. La tercera opción sería cierta con una sola clave para cifrar y abrir. Acá la tablet tiene la pública, que no abre. Para achicar el daño: guardar menos días sin cifrar y poner bloqueo y cifrado de disco."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Alguien fotografía la clave pública de un taller, que estaba pegada en la pared. Con ella el taller recibe copias cifradas. ¿Qué cambia para las copias que ya existen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hay que volver a cifrarlas: la clave quedó a la vista",
+        "Nada: con esa clave no se puede abrir ninguna",
+        "Quedan legibles las que se hicieron con esa misma clave"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. La pública cifra y no abre, así que puede estar a la vista. El error más probable es tratarla como a la clave única de la clase 5, que sí hay que esconder. Lo que esa persona puede hacer es cifrar algo para el taller. Eso no afecta a las copias que ya están, y es el tema de la próxima lectura."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Con el programa del taller, cada copia mide 1136 bytes más que su original. Alguien ve la carpeta de copias y no tiene ninguna clave. ¿Qué puede averiguar de los originales?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin la clave privada, una copia es puro azar",
+        "Cómo empieza cada uno, porque el comienzo no se cifra",
+        "Cuánto mide cada uno, restando 1136"
+      ],
+      "correcta": 2,
+      "explicacion": "Cuánto mide cada uno. HPKE no esconde el largo. A veces eso ya dice algo: un archivo de visitas que crece mucho una semana cuenta que hubo muchas visitas. La primera opción es el error más probable, porque el contenido sí parece azar. Lo que está al comienzo de la copia es el secreto encapsulado, no el archivo."
+    }
+  ]
+}

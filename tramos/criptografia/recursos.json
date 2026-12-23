@@ -425,7 +425,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable).",
+      "por_que": "Clases 8, 10 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable). Para la 10: el apéndice B.3.8.1 (respaldar una clave privada que abre algo guardado).",
       "tipo": "documento",
       "revisado": null
     },
@@ -491,7 +491,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 9. Leído en parte: la explicación del rechazo implícito en el §6.3. Dice por qué un texto cifrado alterado da otro secreto y no un error. Se comprobó con OpenSSL. El resto es para quien implementa y no hace falta.",
+      "por_que": "Clases 9 y 10. Leído en parte: la explicación del rechazo implícito en el §6.3. Dice por qué un texto cifrado alterado da otro secreto y no un error. Se comprobó con OpenSSL. El resto es para quien implementa y no hace falta. En la 10 el §3.1 queda para profundizar: solo se comprobó que existe y de qué trata.",
       "tipo": "documento",
       "revisado": null
     },
@@ -502,7 +502,7 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mlkem/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: «Encapsulation & Decapsulation». Trae el ejemplo para acordar un secreto. Las versiones publicadas lo incluyen desde la 48. Solo enlace.",
+      "por_que": "Clases 9 y 10. Leído: «Encapsulation & Decapsulation» y, para la 10, cómo se guarda y se carga cada clave. Trae el ejemplo para acordar un secreto. Las versiones publicadas lo incluyen desde la 48. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -513,7 +513,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9180.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: los §§8.1, 9.1 y 9.7.3. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe y que no protege de repeticiones. Solo enlace.",
+      "por_que": "Clase 10. Leído: los §§8.1, 9.1, 9.7.3, 9.7.4, 9.7.6 y 9.8. Dice qué modos prueban quién mandó el mensaje, qué pasa si se expone la clave de quien recibe, que no protege de repeticiones y que no oculta el largo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -525,6 +525,17 @@
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 10. Leído en parte: el ejemplo y las listas de claves admitidas. Muestra el cifrado con una clave híbrida ML-KEM-768 y X25519 y el campo info. La clave híbrida no tiene un método para exportarla: se guardan sus dos partes con private_bytes_raw() y se vuelve a armar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cryptography-x25519",
+      "titulo": "cryptography: X25519 key exchange",
+      "autor": "Python Cryptographic Authority",
+      "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/x25519/",
+      "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído en parte: cómo se guardan y se cargan los 32 bytes de cada clave. Hace falta para volver a armar la clave híbrida. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -557,7 +568,7 @@
       "url": "https://docs.python.org/es/3/library/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 5 y 11. Leído en parte: la introducción y cómo se crea y se activa un entorno en cada sistema. La edición en español tiene la mayor parte en inglés. Dice qué es un entorno virtual y que se puede borrar y volver a crear. Solo enlace.",
+      "por_que": "Clases 5, 10 y 11. Leído en parte: la introducción y cómo se crea y se activa un entorno en cada sistema. La edición en español tiene la mayor parte en inglés. Dice qué es un entorno virtual y que se puede borrar y volver a crear. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -568,7 +579,7 @@
       "url": "https://docs.python.org/3/library/venv.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 5 y 11. La misma página en inglés, completa. Leído en parte: la introducción y cómo se crea y se activa un entorno. Solo enlace.",
+      "por_que": "Clases 5, 10 y 11. La misma página en inglés, completa. Leído en parte: la introducción y cómo se crea y se activa un entorno. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -645,7 +656,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
+      "por_que": "Clases 8, 10 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
       "tipo": "documento",
       "revisado": null
     },
