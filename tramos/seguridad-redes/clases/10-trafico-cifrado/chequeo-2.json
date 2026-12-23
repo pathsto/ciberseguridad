@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una línea de TLS dice: origen `piano`, nombre a la vista `entrada.example`, ECH: sí. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "`piano` visitó `entrada.example`: es el nombre que pidió",
+        "Se vio `entrada.example`; qué sitio pidió `piano`, no se sabe",
+        "`piano` oculta a qué sitio entra, y por eso conviene revisarlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Con ECH, el nombre a la vista suele ser el del proveedor que recibe la conexión, y el del sitio va cifrado. La primera opción lee la línea como si no dijera «ECH: sí». La tercera convierte una función del programa en una sospecha: la persona quizá ni sabe que está activada. Si hace falta el nombre, se busca en otro registro, por ejemplo el de un proxy o el del propio programa."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Todos los equipos de una imprenta salen por un proxy. El sensor muestra una conexión de `proxy` hacia `192.0.2.9` a las 11:20. ¿Qué línea dice qué equipo la pidió?",
+      "tipo": "opcion",
+      "opciones": [
+        "El `CONNECT` del registro del proxy, a esa hora y hacia ese sitio",
+        "La línea de TLS de esa conexión, que trae el nombre del sitio",
+        "El flujo de vuelta, de `192.0.2.9` hacia quien hizo el pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "El registro del proxy es el único que junta las dos puntas: quién pidió y hacia dónde. En la línea de TLS el origen es el proxy, y el nombre es el del sitio, no el del equipo. El flujo de vuelta también termina en el proxy. Si dos equipos hubieran pedido el mismo sitio en ese minuto, ni el `CONNECT` alcanzaría solo: habría que mirar también los tamaños y las horas exactas."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En la segunda lectura quedó una afirmación para completar: «`10.11.1.9` abrió la lista de precios de `gases.example`». ¿En qué categoría va, por qué y qué dato falta?",
+      "respuesta_modelo": "Sin evidencia. El proxy recibe el nombre y el puerto, `gases.example:443`. Qué página se pidió viaja cifrado, y ninguna línea habla de precios. Falta la ruta: la tendrían el historial de ese equipo o el registro del sitio.",
+      "explicacion": "Si pusiste compatible, fijate de dónde salió «lista de precios». El nombre del sitio apunta a que se entró ahí, no a una página en particular. Con la misma línea podrías escribir «abrió la página de contacto», y tendría el mismo sustento. Cuando una línea sirve igual para veinte frases distintas, no habla de ninguna de ellas."
+    }
+  ]
+}

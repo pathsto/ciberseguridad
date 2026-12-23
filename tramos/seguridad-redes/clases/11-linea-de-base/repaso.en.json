@@ -1,0 +1,32 @@
+{
+  "original": "dcf01e80c7f9",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a spreadsheet of flows, `10.4.1.9` has 60 lines towards `10.4.2.3`, all to port 5432, with nothing coming back and with 60 different source ports. How many destinations does that host have in the spreadsheet?",
+      "opciones": [
+        "60, one per line",
+        "1, always the same",
+        "61, counting the ports"
+      ],
+      "explicacion": "One: `10.4.2.3`. As in the class on flows, the 60 ports that change are the source ones, which the system picks for each new connection. The host insists on a single service. Today you’re going to count destinations per day, and counting lines instead of addresses would give a huge number that doesn’t say who it talked to."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A shop is three hours behind UTC. A flow starts at `2026-11-05T01:30:00Z`. What day and time was it at the shop?",
+      "opciones": [
+        "4 November, 22:30",
+        "5 November, 04:30",
+        "5 November, 01:30"
+      ],
+      "explicacion": "4 November at 22:30: you subtract three hours and cross midnight. The second option adds instead of subtracting. The third forgets that the `Z` means UTC. Today the days are cut at midnight UTC: what happens late in a shop’s day may fall on the following day, and it’s good to know that before comparing."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The only sensor is on the router. In two weeks of flows there isn’t a single line between `10.4.1.9` and `10.4.1.12`, which are on the same subnet. What do you conclude?",
+      "opciones": [
+        "That those two hosts never talked to each other",
+        "That a rule on the router keeps them apart",
+        "That you can’t tell from there"
+      ],
+      "explicacion": "You can’t tell from there. Two hosts on the same subnet talk without going through the router, so that sensor doesn’t see them. The first option takes a missing line as proof. The second gives the router a decision that isn’t its own. A baseline inherits that limit: it describes the usual for what passed through the sensor, nothing more."
+    }
+  }
+}

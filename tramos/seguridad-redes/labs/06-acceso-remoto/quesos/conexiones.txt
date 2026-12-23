@@ -1,0 +1,8 @@
+# tiene que pasar | quién | origen | destino | protocolo | puerto | nota
+si sabina       10.34.99.2   10.34.30.12 tcp 8080 sabina a camaras
+si distribuidor 10.34.99.3   10.34.30.13 tcp 8443 distribuidor a pedidos
+si refugio      10.34.99.4   10.34.30.12 tcp 8080 refugio a camaras
+si afuera       198.51.100.7 10.34.30.20 tcp 22   el técnico a puente, SSH
+no distribuidor 10.34.99.3   10.34.30.11 tcp 8443 distribuidor a recetas
+no distribuidor 10.34.99.2   10.34.30.12 tcp 8080 distribuidor con la dirección de sabina, a camaras
+no refugio      10.34.50.77  10.34.30.12 tcp 8080 otro equipo del refugio a camaras
