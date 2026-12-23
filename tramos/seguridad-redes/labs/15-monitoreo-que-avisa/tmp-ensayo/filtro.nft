@@ -6,6 +6,5 @@ table inet calesitas {
 		iifname "ofi0" ip saddr 10.16.2.21 ip daddr 10.16.4.10 tcp dport 80 accept comment "motivo: C2 catálogo; dueño: Bruno; revisar: 2027-03-01"
 		iifname "ofi0" ip saddr 10.16.2.22 ip daddr 10.16.4.30 tcp dport 8080 accept comment "motivo: C3 cobros; dueño: Bruno; revisar: 2027-03-01"
 		iifname "agente0" ip saddr 10.16.3.31 ip daddr 10.16.4.10 tcp dport 80 accept comment "motivo: C4 catálogo; dueño: Nadia; revisar: 2027-03-01"
-		iifname "agente0" ip saddr 10.16.3.0/24 ip daddr 10.16.4.0/24 tcp dport { 80, 8080 } accept comment "motivo: instalar el asistente; dueño: Nadia; revisar: 2026-10-30"
 	}
 }
