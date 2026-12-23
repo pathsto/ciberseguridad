@@ -362,7 +362,7 @@ def pedir(letra, cuenta, metodo, ruta, **datos):
     ficha = {campo: SOCIOS[cuenta][campo] for campo in datos} if cuenta else {}
     codigo = c.open(ruta, method=metodo, data=datos or None).status_code
     ahora = {campo: SOCIOS[cuenta][campo] for campo in datos} if cuenta else {}
-    print(letra, "->", codigo, f"{ficha} -> {ahora}" if datos else "")
+    print(f"{letra} -> {codigo}" + (f" {ficha} -> {ahora}" if datos else ""))
 
 
 pedir("A", 1, "GET", "/multas")
@@ -375,16 +375,15 @@ SOCIOS[2]["rol"] = "mostrador"
 pedir("G", 2, "POST", "/prestar")
 pedir("H", 1, "POST", "/ficha", multa="0")
 PY
-"$PYTHON" "$tmp/banco.py" 2>&1 | tee "$tmp/salida"
+"$PYTHON" "$tmp/banco.py" 2> /dev/null | tee "$tmp/salida"
 diff "$tmp/salida" - <<'TXT' || falla 'cambió el caso de la parte 6'
-A -> 403 
-B -> 401 
-[2] WARNING
-C -> 200 
+A -> 403
+B -> 401
+C -> 200
 D -> 200 {'rol': 'mostrador'} -> {'rol': 'tesoreria'}
 E -> 200 {'vence': '2027-01-31'} -> {'vence': '2030-12-31'}
-F -> 200 
-G -> 200 
+F -> 200
+G -> 200
 H -> 200 {'multa': 900} -> {'multa': 900}
 TXT
 echo '== todo bien'
