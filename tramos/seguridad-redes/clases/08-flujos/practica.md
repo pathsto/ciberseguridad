@@ -106,7 +106,7 @@ Sin Linux ni macOS: **salidas B**, después de terminar la parte 2. Si elegiste 
 2. Miralo. Cada renglón es un objeto JSON, un formato de texto con pares de nombre y valor. Este comando pone cada campo en su línea:
 
    ```sh
-   python3 -m json.tool --json-lines datos/conn.log
+   python3 -m json.tool --json-lines < datos/conn.log
    ```
 
 3. Hacé una tabla con un renglón por cada uno de Zeek y, al lado, cuáles de tus flujos junta. Compará `orig_pkts` y `orig_ip_bytes` con la ida, y `resp_pkts` y `resp_ip_bytes` con la vuelta. ¿Están en el mismo orden que los tuyos?
