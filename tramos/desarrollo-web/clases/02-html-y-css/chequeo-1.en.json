@@ -1,0 +1,32 @@
+{
+  "original": "ce1a0c9c1c10",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a rowing club’s page, the title of each section is ordinary text, made larger and bold. It looks very good. Someone suggests marking in the code that those texts are titles, without changing how they look. What is gained?",
+      "opciones": [
+        "Nothing: if the page looks the same, it works the same",
+        "The letters come out at the same size on any kind of screen",
+        "A program can find the titles and jump between them"
+      ],
+      "explicacion": "A program can find them. Whoever sees the page works out that a large text is a title. A screen reader does not work it out: it needs the code to say so, and then it can go from title to title. The first option is the most common mistake, because whoever wrote the page looks at it with their own eyes and does not notice the difference. The second confuses what something is with how it looks: the size is decided by the style sheet and can change on each screen."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On a radio station’s page, “See the schedule” leads to another page. The designer wants it to look like a large green button. Which element do you write it with?",
+      "opciones": [
+        "With `<a href=\"...\">`, and CSS gives it the look of a button",
+        "With `<button>`, because what is wanted is for it to be a button",
+        "With `<div>`, which has no look of its own and is easier to paint"
+      ],
+      "explicacion": "With `<a>`. It leads to another page, and that is a link; looking like a button is a matter of appearance and goes in CSS. The second option chooses by appearance: a `<button>` is for doing something on the page, such as sending a form, and on its own it does not lead anywhere. A `<div>` can be painted, but it does not say what it is, and the keyboard does not get to it. The question that decides is what it does, not what it looks like."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A choir publishes its rehearsals in a `<table>` with three columns: Day, Starts and Ends. The three names are written as `<td>`, in bold. Someone using a screen reader gets to a cell that says “19:30”. What does the program not know?",
+      "opciones": [
+        "Which row of the table that cell is in",
+        "That this piece of data belongs to the “Starts” column",
+        "What text there is inside that cell"
+      ],
+      "explicacion": "Which column it belongs to. For the program, “Starts” is one more cell, in heavy letters: nothing says that it heads the ones below. With `<th scope=\"col\">` it does say so, and it can read “Starts, 19:30”. It has the row and the text, because `<table>`, `<tr>` and `<td>` are used properly. The most common mistake is to assume that bold is enough: it is enough for whoever is looking."
+    }
+  }
+}

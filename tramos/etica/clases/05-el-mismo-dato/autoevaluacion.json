@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una app de reparto le muestra a cada repartidor el domicilio y el teléfono del cliente mientras lleva el pedido. A todos les parece bien. Tres semanas después, el repartidor todavía los puede ver en su historial, y ya no hay ningún reclamo ni pago pendiente. ¿Qué cambió respecto del día de la entrega?",
+      "opciones": [
+        "El dato: un domicilio es más delicado cuando pasa el tiempo",
+        "El destinatario: ahora lo ve alguien que antes no lo veía",
+        "La condición: era para entregar, y la entrega ya terminó"
+      ],
+      "correcta": 2,
+      "explicacion": "El domicilio es el mismo y lo ve la misma persona. Lo que se terminó es el motivo por el que lo veía. Es el criterio del inciso 7 del artículo 4: cuando un dato deja de hacer falta para lo que se pidió, se elimina. Una buena corrección es que deje de verse cuando se cierra el pedido."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una planilla sin nombres tiene barrio y edad, y su grupo más chico es de cuatro filas. Le agregan una columna con la profesión de cada persona, sin tocar nada más, y vuelven a contar por barrio, edad y profesión. ¿Qué puede pasar con el grupo más chico?",
+      "opciones": [
+        "Que siga en cuatro o que sea más chico",
+        "Que siga en cuatro o que sea más grande",
+        "Que siga en cuatro, porque las filas son las mismas"
+      ],
+      "correcta": 0,
+      "explicacion": "Una columna nueva solo puede partir grupos. Si los cuatro tienen la misma profesión, el grupo queda igual; si no, se divide. Y aunque ese no se divida, otro grupo puede partirse y quedar más chico que él. Nunca junta filas que estaban separadas. Por eso, después de agregar una columna hay que volver a contar, aunque no cambie la cantidad de filas."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una peluquería quiere mandarles un descuento por mensaje a sus clientes el día de su cumpleaños. Hoy pide nombre, documento, fecha de nacimiento completa, domicilio y teléfono. Escribí el pedido más chico que alcanza para eso y justificá cada dato que saques o cambies. ¿Qué deja de poder hacer?",
+      "respuesta_modelo": "Pediría el teléfono, para mandar el mensaje, y el día y el mes del cumpleaños, sin el año. El nombre puede quedar si quiere saludar a cada uno por su nombre; para mandar el descuento no hace falta. El documento y el domicilio salen porque nada del envío los usa. Deja de poder calcular la edad de sus clientes, y para el descuento no la necesita.",
+      "explicacion": "Se decide dato por dato, preguntando qué deja de poder hacerse sin él. Lo más fácil de pasar por alto es la fecha: no hay que elegir entre pedirla entera o no pedirla. Sacar también el día y el mes sería pedir menos y no serviría, porque no se sabría cuándo mandar el mensaje."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una planilla sin nombres hay un grupo de cinco filas: cuatro dicen «ansiedad» y una, «asma». Alguien sabe que una compañera está en la planilla y en ese grupo, y no sabe nada más. ¿Qué puede concluir?",
+      "opciones": [
+        "Que tiene ansiedad, sin ninguna duda",
+        "Que lo más probable es que tenga ansiedad",
+        "Nada, porque su fila se confunde con otras cuatro"
+      ],
+      "correcta": 1,
+      "explicacion": "Con lo que sabe, cualquiera de las cinco filas puede ser la de ella, y cuatro dicen ansiedad: cuatro de cinco. No es certeza, porque puede ser la del asma. Tampoco es «nada»: la planilla le dejó una sospecha fuerte. Al revisar los grupos conviene mirar también los que tienen casi todas las filas iguales."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Alguien argumenta: «En esta planilla cada combinación de edad y barrio aparece al menos seis veces. Por lo tanto, se le puede entregar a cualquiera». Suponé que la cuenta está bien hecha. ¿Se sigue la conclusión? Mostralo con un caso y decí qué habría que revisar.",
+      "respuesta_modelo": "No se sigue. Un caso que lo rompe: en uno de los grupos, las seis filas dicen que la persona debe el alquiler, y la planilla la recibe una inmobiliaria. La cuenta sigue siendo cierta y el dato queda a la vista de alguien para quien no se había juntado. Habría que revisar qué dice la columna sensible en cada grupo, quién la recibe, para qué se juntaron los datos y qué se les dijo a las personas.",
+      "explicacion": "Alcanza con un caso en el que la razón sea cierta y la conclusión, falsa. Sirve uno donde un grupo tiene un solo valor, o uno donde la recibe alguien que no corresponde. Que no se siga no prueba que entregarla esté mal: dice que la cuenta sola no lo decide."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Al terminar el año, una maestra anota que un alumno se angustia cuando hay mucho ruido. La escuela quiere pasarle esa nota a la maestra del año siguiente. La familia no lo sabe. Escribí la mejor razón para pasarla y la mejor para no hacerlo todavía. Después decidí, decí qué pieza pesa más y qué hecho te haría cambiar.",
+      "respuesta_modelo": "A favor: la maestra nueva cumple la misma función y con ese dato lo cuida mejor desde el primer día. En contra: la familia no sabe que existe la nota, y una frase escrita puede quedarle como etiqueta. Decido pasarla después de contárselo a la familia. La pieza que más pesa para mí es la condición. Cambiaría si las clases empezaran mañana y hubiera riesgo para el chico: la pasaría ya y avisaría el mismo día. También sería defendible pasarla ahora, porque sirve para lo mismo, o no pasarla y dejar que lo cuente la familia.",
+      "explicacion": "No hay una sola decisión correcta. Tu respuesta está completa si las dos razones usan hechos del caso, si nombra una pieza y si el hecho que te haría cambiar de verdad cambiaría algo. Si una de las dos razones quedó como una caricatura, reescribila como la diría alguien que la cree."
+    },
+    {
+      "id": "final-7",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un hotel les da a los mozos la lista de huéspedes con alergias, para la cena. Una agencia que vende excursiones con almuerzo pide la misma lista y promete borrarla al día siguiente. Los huéspedes solo dieron el dato para comer en el hotel. ¿Cuál es la mejor respuesta?",
+      "opciones": [
+        "Ofrecerles la excursión a los huéspedes: quien se anote le dice su alergia a la agencia",
+        "Dar la lista: también es para una comida, y la agencia la borra en un día",
+        "Dar la lista sin nombres, con el número de habitación y la alergia de cada uno"
+      ],
+      "correcta": 0,
+      "explicacion": "La agencia necesita saber las alergias de quienes van a comer con ella, no las de todos. Si se lo dice cada huésped que se anota, recibe lo que le hace falta y con una condición que la persona aceptó. Borrarla pronto mejora una pieza y deja igual el resto. El número de habitación señala a la persona casi tanto como el nombre."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "original": "f98d3ce8fdf1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. “The program doesn’t receive anyone’s neighborhood. Therefore, it’s wrong equally often in every neighborhood.” What’s going on with this argument?",
+      "opciones": [
+        "The premise is false: every program ends up receiving the neighborhood",
+        "The premise may be true and the conclusion doesn’t follow",
+        "It’s complete: what isn’t received can’t have an influence"
+      ],
+      "explicacion": "The conclusion doesn’t follow. It may be true that it doesn’t receive the neighborhood, and the errors can still fall differently: it’s enough for another signal, such as the type of connection, to change from one neighborhood to another. The most common mistake is the third option, which takes for granted what had to be shown. The first makes up something the case doesn’t say."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A library received 200 complete applications and some incomplete ones. It rejected 40 in total, and 10 of the rejected ones were complete. What share of the complete applications was rejected?",
+      "opciones": [
+        "25%",
+        "20%",
+        "5%"
+      ],
+      "explicacion": "5%: 10 out of 200. The question is about the complete ones, so you divide by all the complete ones. The 25% comes from 10 out of 40, which answers something else: of the rejected ones, how many were complete. The 20% divides all the rejected ones by the complete ones and mixes two groups. Before dividing, look for what comes after “of”."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A report says: “In March there were 30 complaints from the north side and 10 from the south side. The system doesn’t like the north side.” Which part is data from the report, which part is an assumption and what still has to be found out?",
+      "respuesta_modelo": "The data are the 30 and the 10 complaints. That the difference comes from the system is an assumption, and that it has a preference even more so. What’s missing is how many decisions there were on each side and how many of those were wrong.",
+      "explicacion": "A number of complaints doesn’t say how many cases it came from. If there were ten times as many decisions on the north side, 30 complaints are proportionally fewer. It may also be that people complain more on one side. See whether you separated what was counted from the explanation."
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "id": "desarrollo-web/03",
+  "titulo": "Un cambio por vez, con Git",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Abrir una terminal, moverte hasta una carpeta, correr un comando y leer lo que contesta, como en el tramo Arquitectura de computadoras y sistemas operativos.",
+    "Editar y guardar un archivo de texto en tu computadora.",
+    "No hace falta haber usado Git ni saber HTML: cada orden se explica la primera vez, y de las páginas alcanza con leer las líneas que cambian."
+  ],
+  "entender": [
+    "Por qué dos cambios en el mismo archivo pueden ir en dos commits, y uno solo puede tocar varios archivos.",
+    "Por qué deshacer un cambio, o ignorar un archivo, no lo saca de la historia."
+  ],
+  "construir": {
+    "que": "La historia de una página ficticia con un motivo por commit: una corrección, un cambio de color y su vuelta atrás, un cambio hecho en una rama y los archivos que no tienen que entrar; y un pedido cumplido sobre la historia que guardó otra persona.",
+    "comprobar": "Antes de cada commit, anotá qué líneas esperás ver en `git diff --staged` y compará. Después de deshacer el color, buscá en los archivos la corrección y el cambio de la rama: tienen que seguir. Si al deshacer un commit vuelve algo que nadie pidió, ese commit juntaba dos motivos. Que un archivo no esté en tu carpeta no prueba que no esté en la historia: buscalo con `git log` y `git show`."
+  },
+  "objetivos": [
+    "Separar cambios mezclados en commits de un solo motivo, también cuando están en el mismo archivo.",
+    "Predecir qué va a guardar un commit y comprobarlo con `git diff --staged` antes de hacerlo.",
+    "Hacer un cambio en una rama y unirla a `main`.",
+    "Deshacer un cambio con `git revert` sin perder los demás, y comprobar qué quedó.",
+    "Explicar qué hace `.gitignore` con un archivo nuevo y con uno que ya estaba en un commit."
+  ],
+  "requiere": [],
+  "minutos": 230,
+  "bibliografia": [
+    {
+      "ref": "progit-cambios-es",
+      "grupo": "base",
+      "para_que": "«Ignorar Archivos», «Ver los Cambios Preparados y No Preparados» y «Eliminar Archivos»: qué entra en un commit, cómo mirarlo antes y cómo dejar de registrar un archivo. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "progit-cambios-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés del mismo capítulo."
+    },
+    {
+      "ref": "progit-ramas-es",
+      "grupo": "base",
+      "para_que": "Crear una rama, unirla y qué quiere decir «Fast-forward». Usa `git checkout`, la orden anterior a `git switch`."
+    },
+    {
+      "ref": "progit-ramas-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés del mismo capítulo."
+    },
+    {
+      "ref": "git-revert",
+      "grupo": "base",
+      "para_que": "En inglés. La «Description»: qué registra y cómo tiene que estar la carpeta antes. Se lee en la parte 1."
+    },
+    {
+      "ref": "git-add",
+      "grupo": "base",
+      "para_que": "En inglés. La opción `--patch`: elegir bloque por bloque qué se prepara."
+    },
+    {
+      "ref": "git-restore",
+      "grupo": "base",
+      "para_que": "En inglés. La opción `--staged`: sacar algo de la preparación sin perderlo de la carpeta."
+    },
+    {
+      "ref": "git-gitignore",
+      "grupo": "base",
+      "para_que": "En inglés. La «Description» y las «Notes»: por qué no afecta a los archivos que Git ya registra."
+    },
+    {
+      "ref": "google-cambios-chicos",
+      "grupo": "base",
+      "para_que": "En inglés. «What is Small?»: hasta dónde llega un cambio que se ocupa de una sola cosa."
+    },
+    {
+      "ref": "google-descripciones",
+      "grupo": "base",
+      "para_que": "En inglés. Qué tiene que decir un mensaje que alguien va a leer dentro de años, con ejemplos malos."
+    },
+    {
+      "ref": "github-datos-sensibles-es",
+      "grupo": "base",
+      "para_que": "Los primeros apartados: por qué primero se cambia el secreto y qué no arregla reescribir la historia. Las órdenes que siguen no hacen falta."
+    },
+    {
+      "ref": "github-datos-sensibles-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés de la misma guía."
+    },
+    {
+      "ref": "mdn-label-en",
+      "grupo": "base",
+      "para_que": "En inglés. Qué pasa al tocar una etiqueta: es la corrección de la práctica."
+    },
+    {
+      "ref": "mdn-theme-color",
+      "grupo": "base",
+      "para_que": "En inglés. Qué le sugiere al navegador la línea del color que está en cada página."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Volvé al color de antes» (7 min)",
+      "texto": "Caso ficticio. El lunes, quien mantiene la página de un club corrigió un teléfono equivocado, probó otro color y sumó una actividad. Guardó los archivos encima de los que había. El jueves le dicen: «El color no gustó, volvé al de antes. Lo demás está perfecto». ¿Qué puede hacer con lo que tiene? ¿Qué tendría que haber guardado el lunes, y cómo, para que el pedido del jueves lleve un minuto? ¿Qué se podría romper al volver atrás? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué entra en un commit (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Antes de guardar (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un motivo, no un archivo (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Dónde cortar (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Deshacer no es borrar (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué sigue ahí (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-un-cambio-por-vez",
+      "verifica": "labs/03-un-cambio-por-vez/check.sh",
+      "titulo": "Separar, unir y deshacer (115 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate de qué lugar habla: la carpeta, lo preparado o la historia. Y si nombra un archivo, si Git ya lo registraba.",
+      "titulo": "Las notas de la huerta (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
