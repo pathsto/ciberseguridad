@@ -1,0 +1,105 @@
+{
+  "original": "7efe2cfb4f2b",
+  "titulo": "Accounts and permissions in Windows",
+  "objetivos": [
+    "Match each account and each group in a token with its SID, and say whether it counts for allowing, for denying or for both.",
+    "Walk a permission list in order and point to the entry that settles a request, or say that none is enough.",
+    "Predict how a decision changes between the standard token and the elevated one of the same person.",
+    "Write and test a function that applies that rule.",
+    "Choose the smallest change that solves a denied access and check that it doesn’t open too much."
+  ],
+  "saber_antes": [
+    "Predict what an account can read or write in a Linux file, as in class 9 of Computer architecture and operating systems.",
+    "Read a short Python function with a loop, an `if` and a dictionary, as in Problem solving and programming. Sets are explained here.",
+    "You don’t need to have Windows or to have done another class in this stage."
+  ],
+  "entender": [
+    "Why an administrator account gets “Access is denied” on a file that its group can use.",
+    "Why a denial sometimes cuts and sometimes doesn’t, depending on the order of the list and what the program asks for."
+  ],
+  "construir": {
+    "que": "A table of six access decisions with the entry that settled each one, and a Python function that applies the same rule to any token and any list.",
+    "comprobar": "Decide the six requests by hand before running the function and compare. One has to end up denied without any entry denying it. If your function says allowed there, or gives the same with the administrator’s standard token and with one without that group, it’s missing a part of the rule."
+  },
+  "bibliografia": {
+    "windows-accesscheck": {
+      "para_que": "In English, with a Spanish edition. The rule that walks the list. It’s the first reading of the practice, and its figure shows two requests on the same list."
+    },
+    "windows-uac": {
+      "para_que": "In English, with a Spanish edition. “Sign in process” explains the two tokens of an administrator account. It’s the second reading of the practice."
+    },
+    "windows-sid": {
+      "para_que": "In English, with a Spanish edition. Which parts a SID has, why it’s never reused and which ones are the same on every machine."
+    },
+    "windows-tokens": {
+      "para_que": "In English. What a token stores and when it’s built."
+    },
+    "windows-icacls": {
+      "para_que": "In English. The letters of the permissions, the inheritance marks and the commands to add or take out an entry."
+    },
+    "windows-orden-ace": {
+      "para_que": "In English. The order Windows tools use and why the inherited ones go at the end."
+    },
+    "windows-dacl-vacia": {
+      "para_que": "In English, two paragraphs. The difference between an empty list and having no list."
+    },
+    "windows-sid-atributos": {
+      "para_que": "In English. What it means for a SID to be enabled or to serve only for denying."
+    },
+    "windows-uac-tokens": {
+      "para_que": "In English, “Creating the Standard User Token”. It tells with an example why the administration group stays in the standard token only for denying. It’s from the Windows Vista era."
+    },
+    "windows-algoritmo": {
+      "para_que": "In English, §2.5.3.2. The whole walk in pseudocode. It’s where the comparison of a denial with what is still missing comes from."
+    },
+    "windows-permisos-archivo": {
+      "para_que": "In English. What programs ask for when reading and writing, and why denying all writing can also stop reading."
+    },
+    "windows-integridad": {
+      "para_que": "In English. The check Windows does before looking at the list, and which the practice’s function leaves out."
+    },
+    "windows-proteccion-admin": {
+      "para_que": "In English. The new Windows 11 mode, which elevates with a hidden account. It’s for seeing which part of this class changes if it’s turned on."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The owner can’t open the cash file (10 min)",
+      "texto": "Fictional case. A workshop that restores bandoneons, the squeezeboxes used in tango, shares a Windows computer. Nélida, the owner, has an administrator account. They double-click `caja.txt`, the cash file, and Windows answers “Access is denied”. The file’s permission list names Celeste, who keeps the accounts, and the administrators group, with permission for everything. Ramiro, the apprentice, is in two groups: in the list of `encargos.txt`, the file of orders, one is denied changing the file and the other is allowed to read it and change it. Answer without looking anything up: why do you think the cash file doesn’t open for Nélida? What will Ramiro be able to do with the orders? What would you change so that Nélida can read the cash file every day, and what would you test afterwards? Also write down what fact would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "An account is a number and a list decides"
+    },
+    "chequeo-1": {
+      "titulo": "Who asks and which entry decides (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The walk goes on until something cuts it"
+    },
+    "chequeo-2": {
+      "titulo": "What is still missing (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "One person, two tokens"
+    },
+    "chequeo-3": {
+      "titulo": "The smallest fix (5 min)"
+    },
+    "practica": {
+      "titulo": "Decide by hand and then with a function"
+    },
+    "error": {
+      "titulo": "The workshop’s sheet (20 min)",
+      "pista": "For each statement build the smallest case that would make it fail: a token, two entries and a request."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

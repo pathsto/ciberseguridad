@@ -12,6 +12,83 @@
       "revisado": null
     },
     {
+      "id": "ip-manual",
+      "titulo": "ip(7)",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://man7.org/linux/man-pages/man7/ip.7.html",
+      "licencia": "varias, por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Address format» y «Special and reserved addresses». Dice qué son INADDR_ANY (0.0.0.0) y INADDR_LOOPBACK (127.0.0.1), y que con la primera un socket queda en todas las interfaces. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "vecinos-manual",
+      "titulo": "ip-neighbour(8)",
+      "autor": "Proyecto iproute2",
+      "url": "https://man7.org/linux/man-pages/man8/ip-neighbour.8.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: los estados de una entrada. Permite distinguir un vecino confirmado hace poco de uno que nunca contestó. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dnsmasq-manual",
+      "titulo": "dnsmasq(8)",
+      "autor": "Simon Kelley",
+      "url": "https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html",
+      "licencia": "GPL-2.0 o GPL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: --dhcp-leasefile, --dhcp-ignore-names y --dhcp-host. Dice dónde guarda los préstamos y que el nombre lo da el equipo que pide la dirección, salvo que se le haya fijado otro. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-servidor",
+      "titulo": "NIST SP 800-123: Guide to General Server Security",
+      "autor": "Karen Scarfone, Wayne Jansen y Miles Tracy",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: §4.2.1. Explica por qué quitar un servicio que no hace falta protege más que deshabilitarlo, y qué se gana con cada uno que se saca. Es de 2008.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "systemctl-manual",
+      "titulo": "systemctl(1), de Debian 13",
+      "autor": "Proyecto systemd",
+      "url": "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html",
+      "licencia": "LGPL-2.1-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: disable, --now y el aviso sobre las unidades que activan a otra. Dice qué cambia al deshabilitar un servicio y por qué hay que comprobarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nc-manual",
+      "titulo": "nc_openbsd(1), de Debian 13",
+      "autor": "Proyecto OpenBSD y Debian",
+      "url": "https://manpages.debian.org/trixie/netcat-openbsd/nc_openbsd.1.en.html",
+      "licencia": "varias, por archivo (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: las opciones -n, -v, -w y -z. Sirve para probar un puerto TCP propio sin mandar datos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "csf-inventario",
+      "titulo": "El Marco de Seguridad Cibernética (CSF) 2.0 del NIST",
+      "autor": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.29.spa.pdf",
+      "licencia": "Traducción oficial del NIST (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 1. Leído: la categoría ID.AM. Pide inventarios de equipos, de servicios y de los flujos de red autorizados.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "ncsc-movimiento-lateral",
       "titulo": "Preventing lateral movement",
       "autor": "National Cyber Security Centre (Reino Unido)",
@@ -437,6 +514,28 @@
       "licencia": "CC-BY-4.0",
       "idioma": "en",
       "por_que": "Clase 8. Leído: uid, conn_state, history y los campos de bytes. Explica cómo leer un registro de conexiones, que junta la ida y la vuelta; la clase lo entrega guardado y no pide instalar Zeek.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "zeek-conn-campos",
+      "titulo": "Zeek: base/protocols/conn/main.zeek",
+      "autor": "Proyecto Zeek",
+      "url": "https://docs.zeek.org/en/master/scripts/base/protocols/conn/main.zeek.html",
+      "licencia": "CC-BY-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: Conn::Info, con duration, conn_state, history y los campos de paquetes y bytes. Dice qué cuenta cada campo de conn.log y qué deja afuera duration. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "zeek-tiempos",
+      "titulo": "Zeek: base/init-bare.zeek",
+      "autor": "Proyecto Zeek",
+      "url": "https://docs.zeek.org/en/master/scripts/base/init-bare.zeek.html",
+      "licencia": "CC-BY-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: tcp_inactivity_timeout y udp_inactivity_timeout, con sus valores por defecto. Dice después de cuánto silencio cierra Zeek una conexión. La página es muy larga: conviene buscar el nombre. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

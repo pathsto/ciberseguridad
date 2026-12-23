@@ -1,9 +1,37 @@
 {
-  "original": "d6a383c37af2",
+  "original": "d9594b8b901f",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
       "por_que": "Class 1. Read: the options -l, -t, -u, -n and -p. Says how to list listening sockets and which process uses them. Link only."
+    },
+    "ip-manual": {
+      "titulo": "ip(7)",
+      "por_que": "Class 1. Read: “Address format” and “Special and reserved addresses”. Says what INADDR_ANY (0.0.0.0) and INADDR_LOOPBACK (127.0.0.1) are, and that with the first a socket is on every interface. Link only."
+    },
+    "vecinos-manual": {
+      "titulo": "ip-neighbour(8)",
+      "por_que": "Class 1. Read: an entry’s states. Lets you tell a neighbour confirmed recently from one that never answered. Link only."
+    },
+    "dnsmasq-manual": {
+      "titulo": "dnsmasq(8)",
+      "por_que": "Class 1. Read: --dhcp-leasefile, --dhcp-ignore-names and --dhcp-host. Says where it keeps the leases and that the name is given by the host asking for the address, unless another one was set for it. Link only."
+    },
+    "nist-servidor": {
+      "titulo": "NIST SP 800-123: Guide to General Server Security",
+      "por_que": "Class 1. Read: §4.2.1. Explains why removing a service that isn’t needed protects more than disabling it, and what is gained with each one taken out. It dates from 2008."
+    },
+    "systemctl-manual": {
+      "titulo": "systemctl(1), from Debian 13",
+      "por_que": "Class 1. Read: disable, --now and the warning about units that activate another one. Says what changes when a service is disabled and why it has to be checked. Link only."
+    },
+    "nc-manual": {
+      "titulo": "nc_openbsd(1), from Debian 13",
+      "por_que": "Class 1. Read: the options -n, -v, -w and -z. For trying a TCP port of your own without sending data. Link only."
+    },
+    "csf-inventario": {
+      "titulo": "The NIST Cybersecurity Framework (CSF) 2.0, official Spanish translation",
+      "por_que": "Class 1. Read: the category ID.AM. It asks for inventories of hardware, of services and of authorised network flows."
     },
     "ncsc-movimiento-lateral": {
       "titulo": "Preventing lateral movement",
@@ -160,6 +188,14 @@
     "zeek-conn": {
       "titulo": "Zeek: conn.log",
       "por_que": "Class 8. Read: uid, conn_state, history and the byte fields. Explains how to read a connection log, which joins both directions; the class supplies it already saved and does not ask you to install Zeek."
+    },
+    "zeek-conn-campos": {
+      "titulo": "Zeek: base/protocols/conn/main.zeek",
+      "por_que": "Class 8. Read: Conn::Info, with duration, conn_state, history and the packet and byte fields. Says what each field of conn.log counts and what duration leaves out. Link only."
+    },
+    "zeek-tiempos": {
+      "titulo": "Zeek: base/init-bare.zeek",
+      "por_que": "Class 8. Read: tcp_inactivity_timeout and udp_inactivity_timeout, with their default values. Says after how much silence Zeek closes a connection. The page is very long: it is best to search for the name. Link only."
     },
     "zeek-dns": {
       "titulo": "Zeek: dns.log",

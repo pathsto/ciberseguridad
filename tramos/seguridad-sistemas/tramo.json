@@ -73,6 +73,7 @@
     {
       "numero": 8,
       "titulo": "Cuentas y permisos en Windows",
+      "carpeta": "08-cuentas-y-permisos-windows",
       "practica": "Qué se aprende: predecir si un proceso de Windows puede usar un archivo a partir de su token y de la lista de permisos. Leer «How AccessCheck Works» y «How User Account Control works» de Microsoft, en inglés. Con listados de ejemplo, marcados como tales, de whoami /all e icacls, relacionar cada cuenta con su SID, recorrer la lista en orden y decidir seis pedidos, uno de ellos sin ninguna entrada que alcance. Comparar el token común y el de administrador de la misma persona. Después escribir en Python una función que aplique la misma regla y contrastar las seis respuestas. Quien tenga un Windows propio puede repetir una prueba en una carpeta nueva; no hace falta. Resultado: la tabla de decisiones con la entrada que definió cada una. No necesita otra clase del tramo; la compara con los permisos y con sudo."
     },
     {
@@ -98,7 +99,8 @@
     {
       "numero": 13,
       "titulo": "Entrar con otra cuenta: identidad federada",
-      "practica": "Qué se aprende: distinguir el token que dice quién entró del que permite usar un recurso, y decidir si una aplicación tiene que aceptarlos. Leer §3.1.3.7 de OpenID Connect Core 1.0 y §2.3 del RFC 9700, en inglés. En papel, ordenar los mensajes entre la persona, la aplicación y el proveedor. Un programa de la clase hace de proveedor en la propia máquina y emite ocho tokens de prueba: vencido, para otra aplicación, de otro emisor, firmado con otra clave, con el nonce equivocado, uno de acceso usado como si fuera de identidad y dos válidos. Cada token inválido falla por un solo motivo; el de acceso trae el mismo destinatario y se distingue por su tipo, at+jwt, en la cabecera. Decidir cada caso antes de correr nada y después escribir la comprobación en Python: PyJWT mira la firma, el algoritmo (ES384), el emisor, el destinatario y el vencimiento, que se pide como obligatorio; el nonce y el tipo los compara el programa propio. Resultado: la tabla de los ocho casos con el campo que decidió y la comprobación que coincide. No necesita cuentas en ningún proveedor ni otra clase del tramo; explica lo mínimo de HTTP."
+      "practica": "Qué se aprende: distinguir el token que dice quién entró del que permite usar un recurso, y decidir si una aplicación tiene que aceptarlos. Leer §3.1.3.7 de OpenID Connect Core 1.0 y §2.3 del RFC 9700, en inglés. En papel, ordenar los mensajes entre la persona, la aplicación y el proveedor. Un programa de la clase hace de proveedor en la propia máquina y emite ocho tokens de prueba: vencido, para otra aplicación, de otro emisor, firmado con otra clave, con el nonce equivocado, uno de acceso usado como si fuera de identidad y dos válidos. Cada token inválido falla por un solo motivo; el de acceso trae el mismo destinatario y se distingue por su tipo, at+jwt, en la cabecera. Decidir cada caso antes de correr nada y después escribir la comprobación en Python: PyJWT mira la firma, el algoritmo (ES384), el emisor, el destinatario y el vencimiento, que se pide como obligatorio; el nonce y el tipo los compara el programa propio. Resultado: la tabla de los ocho casos con el campo que decidió y la comprobación que coincide. No necesita cuentas en ningún proveedor ni otra clase del tramo; explica lo mínimo de HTTP.",
+      "carpeta": "13-entrar-con-otra-cuenta"
     },
     {
       "numero": 14,

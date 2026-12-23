@@ -1,0 +1,147 @@
+{
+  "id": "seguridad-redes/08",
+  "titulo": "Flujos: quién habló con quién y cuánto",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Reconocer en una captura las direcciones, los puertos y los flags `SYN`, `ACK`, `FIN` y `RST` de una conexión TCP, como en las clases 7 y 8 de Redes de datos.",
+    "Leer un script corto de Python con un bucle y un diccionario, y escribir en un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo. Lo que se necesita sobre el lugar de un sensor y la hora UTC está explicado acá."
+  ],
+  "entender": [
+    "Por qué dos resúmenes con distinta cantidad de renglones pueden contar los mismos paquetes.",
+    "Por qué la forma de una serie de conexiones dice qué pasó, pero no con qué intención."
+  ],
+  "construir": {
+    "que": "Un resumen en flujos de treinta paquetes, hecho a mano y con un silencio elegido por vos, una tabla que lo une con un `conn.log` de Zeek y un parte sobre dos series de conexiones sin respuesta.",
+    "comprobar": "Tus flujos tienen que sumar 30 paquetes y 6.820 bytes, y coincidir con los del script para tu silencio. Después cambiá el silencio: si cambian los totales y no solo los renglones, hay un paquete contado mal."
+  },
+  "objetivos": [
+    "Agrupar a mano los paquetes de una captura en flujos de un solo sentido, con sus horas en UTC, sus paquetes y sus bytes de IP.",
+    "Elegir cuánto silencio cierra un flujo, justificarlo y predecir qué cambia con otro valor.",
+    "Explicar cada diferencia entre dos registros del mismo tráfico por el silencio o por cómo arma cada renglón la herramienta.",
+    "Distinguir por los campos que varían una serie de muchos equipos hacia un servicio de otra de un equipo hacia muchos puertos.",
+    "Separar lo que prueban los flujos de la causa y la intención, y nombrar el dato que falta."
+  ],
+  "minutos": 293,
+  "bibliografia": [
+    {
+      "ref": "flujo-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §2. La definición de flujo y la de sus campos en común. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "flujo-arquitectura-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §5.1.1. Los tres motivos por los que un programa da por terminado un flujo."
+    },
+    {
+      "ref": "zeek-conn",
+      "grupo": "base",
+      "para_que": "En inglés. De ahí sale el renglón que se completa en la segunda lectura. Muestra cómo lo lee una persona, campo por campo."
+    },
+    {
+      "ref": "zeek-conn-campos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué cuenta cada campo de `conn.log`, qué deja afuera `duration` y qué significa cada `conn_state`."
+    },
+    {
+      "ref": "zeek-tiempos",
+      "grupo": "base",
+      "para_que": "En inglés. Buscá `tcp_inactivity_timeout` y `udp_inactivity_timeout`: cuánto silencio espera Zeek si nadie lo cambia."
+    },
+    {
+      "ref": "nist-ids",
+      "grupo": "base",
+      "para_que": "En inglés, §§6.1.1, 6.2.3.1 y 6.2.3.2. Qué se guarda de un flujo, qué se puede detectar con ellos y por qué un cambio sin mala intención también da alarma."
+    }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Doce equipos y un culpable apurado (10 min)",
+      "texto": "Caso ficticio. En un mariposario, un sensor puesto en el router anota quién le habla a quién. Entre las 13:40 y las 13:53, doce equipos intentan llegar al registro de visitas y ninguno recibe respuesta. En los mismos minutos, otro equipo, `10.8.1.37`, intenta llegar a 24 puertos distintos de ese servidor. El encargado dice: «Está claro: 10.8.1.37 atacó el registro y lo tiró abajo». Además, dos programas resumieron la misma captura de esa tarde: uno escribió seis renglones y el otro, diez. «Uno de los dos anda mal», agrega. ¿Qué queda probado y qué no de cada frase? ¿Qué mirarías primero? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "De paquetes a flujos",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué paquetes van juntos (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cuánto silencio cierra un flujo",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Otro silencio, otra herramienta (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué se pierde y qué no dice un flujo",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que se vio y lo que se supone (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Treinta paquetes, unos pocos renglones y dos series",
+      "archivo": "practica.md",
+      "lab": "labs/08-flujos",
+      "verifica": "labs/08-flujos/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El parte del mariposario (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate si habla de lo que vio el sensor o de algo que pasó antes, después o en otro lado."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu parte, corregido (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

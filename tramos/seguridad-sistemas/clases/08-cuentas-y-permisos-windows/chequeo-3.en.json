@@ -1,0 +1,28 @@
+{
+  "original": "a07b979fba04",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the three fixes so that Nélida can read `caja.txt` every day. Which one do you choose?",
+      "opciones": [
+        "Give `F` to `Everyone`: it also solves future requests",
+        "Always open the editor as administrator: the list stays the same",
+        "Give `R` to Nélida’s account on that file"
+      ],
+      "explicacion": "Give `R` to Nélida’s account, or to a group meant for that. It’s the permission the task needs, for whoever needs it, and it works with the standard token. The second option works, and for a single time it’s reasonable. Every day, it puts in the hands of the editor, and of any odd file it opens, the power to change the whole machine. The first opens the cash file to every account. The two tests: Nélida reads it without elevating, and Ramiro still can’t."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In Linux, Tina runs `sudo nano rutas.txt`. In Windows, with UAC in its classic mode, Tina opens the editor as administrator with their administrator account. Which account does each editor run with?",
+      "opciones": [
+        "In Linux, root’s; in Windows, Tina’s",
+        "In both, a separate administration account",
+        "In both, Tina’s with more permissions"
+      ],
+      "explicacion": "Root’s in Linux and Tina’s in Windows. `sudo`, with no other instruction, runs the command as another account. UAC, in the classic mode, gives the program the other token of the same person: the SID doesn’t change and the `Administrators` group starts to serve for allowing too. The second option comes close to what Administrator protection does, the new Windows 11 mode, which uses a hidden account."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The list of `horarios.txt` gives `R` to Omar’s group, and Omar’s token shows the group with `Enabled group`. A viewer answers “Access is denied” all the same. Name two things you’d look at before changing the list.",
+      "respuesta_modelo": "What the viewer asks for: if it also asks to write, `R` isn’t enough and it’s worth trying a program that only reads. And whether there’s another entry that denies reading before the one that gives it, by looking at the whole list in order.",
+      "explicacion": "Others are fine too: that the token is that program’s and not another console’s, that the file is that one and not a copy, or that the access goes through a network folder, which has permissions of its own. What isn’t advisable is adding permissions until it works: if the viewer was asking for too much, you’d give Omar a write access nobody wanted. “The list allows it” and “the program works” are two different statements."
+    }
+  }
+}

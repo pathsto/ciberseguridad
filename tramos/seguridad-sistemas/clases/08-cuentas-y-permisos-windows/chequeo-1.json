@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio, en Windows. Un archivo tiene una lista de dos permisos, en este orden: 1) al grupo Costura se le niega cambiar el archivo; 2) al grupo Vestuario se le permite leerlo y cambiarlo. Omar está en los dos grupos. ¿Qué puede hacer con el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: una negación a uno de sus grupos le cierra el archivo",
+        "Leerlo, pero no cambiarlo",
+        "Leerlo y cambiarlo: el otro grupo se lo permite"
+      ],
+      "correcta": 1,
+      "explicacion": "Leerlo, pero no cambiarlo. Si pide leer, el renglón 1 no niega eso y el 2 se lo da. Si pide cambiar, el 1 lo corta antes de llegar al 2. La primera opción es la más común: toma una negación como si cerrara todo, y solo cierra lo que nombra. La tercera se olvida de que la lista se recorre en orden."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una máquina con Windows, la cuenta `ana` pasa a llamarse `ana.ruiz`. En la lista de `giras.txt` hay una entrada que le permite leer a esa cuenta. ¿Qué pasa con su acceso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo pierde hasta que alguien escriba el nombre nuevo en la lista",
+        "Lo pierde solo si el archivo está en otra carpeta",
+        "Lo conserva, porque la entrada guarda el SID"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo conserva. El nombre es para las personas: la lista y el token guardan el SID, que no cambió. La primera opción sería cierta si Windows comparara nombres. El caso que sí corta el acceso es borrar la cuenta y crear otra, aunque se llame igual, porque la nueva recibe otro SID."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Leo entró a las 9 y dejó abierta una consola. A las 10 lo suman al grupo `Archivo`, que puede leer `actas.txt`. A las 10:05, desde esa consola, Leo recibe «Acceso denegado». ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cierre la sesión, vuelva a entrar y pruebe otra vez",
+        "Darle a su cuenta un permiso directo sobre `actas.txt`",
+        "Pasar la entrada de `Archivo` al primer lugar de la lista"
+      ],
+      "correcta": 0,
+      "explicacion": "Que vuelva a entrar. El token se arma al entrar, y la consola de las 9 tiene una copia sin el grupo nuevo. `whoami /groups` en esa consola lo mostraría. Un permiso directo taparía el síntoma y quedaría de más. El orden no es el problema: aunque la entrada esté primera, se saltea si su SID no está en el token."
+    }
+  ]
+}
