@@ -1,0 +1,9 @@
+[Unit]
+Description=Estación de humedad de Vivero Quintral
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/python3 /opt/vivero-quintral/humedad.py
+
+[Install]
+WantedBy=multi-user.target
