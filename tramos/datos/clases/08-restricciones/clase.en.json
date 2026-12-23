@@ -1,0 +1,94 @@
+{
+  "original": "9675c8df8fb6",
+  "titulo": "Constraints: what the database does not let in",
+  "saber_antes": [
+    "Say which row makes an “if… then…” rule false, and when a relation is a function, as in classes 2 and 6 of Logic and discrete mathematics.",
+    "Run a short Python program from the terminal and read its output. The class explains the parts of databases and SQL that it uses."
+  ],
+  "entender": [
+    "Why a rule written in the database applies to every program that writes to it, and what it can still let through.",
+    "Why a foreign key written in the table may not be enforced, and how to check it."
+  ],
+  "construir": {
+    "que": "The tables for a fictional podiatry clinic, with eight rules turned into constraints, and thirteen test rows with a prediction of what stops each one. Also, a verdict on four new rules: which ones the database can enforce and which it can’t.",
+    "comprobar": "Write each prediction before running the program. For each rule, test a row that should go in and an almost identical one that shouldn’t. If you only test the bad ones, you won’t find out that a rule stops too much. Repeat the foreign key test in a new console: if you did it only once, you don’t know whether they’re enforced in the other connections."
+  },
+  "objetivos": [
+    "Turn a rule written in words into the constraints that enforce it, without stopping valid rows.",
+    "Predict which constraint stops a row, or why it goes in, also when a value is missing.",
+    "Check whether foreign keys are enforced in a connection and look for rows that already break them.",
+    "Decide whether a rule can be written with these constraints and say who takes care of it if not."
+  ],
+  "bibliografia": {
+    "sqlite-create": {
+      "para_que": "In English. §§3.5 to 3.8: what each constraint requires and what happens with `NULL`. You read it in part 1 of the practice."
+    },
+    "sqlite-foraneas": {
+      "para_que": "In English. §2: why foreign keys have to be turned on in each connection and how to ask whether they are."
+    },
+    "sqlite-strict": {
+      "para_que": "In English. §§1 and 2: what `STRICT` changes and which text it still accepts in a number column."
+    },
+    "sqlite-rarezas": {
+      "para_que": "In English. §5: the story of primary keys that allow `NULL`."
+    },
+    "sqlite-null": {
+      "para_que": "In English. The table row about `NULL` in a `UNIQUE` column. Its tests of other engines are old: don’t take them as what they do today."
+    },
+    "sqlite-pragma": {
+      "para_que": "In English. The `foreign_keys` and `foreign_key_check` entries: what each column of the answer means."
+    },
+    "sqlite-codigos": {
+      "para_que": "In English. Entry 19, `SQLITE_CONSTRAINT`: the number that appears at the end of the messages."
+    },
+    "sqlite-fechas": {
+      "para_que": "In English. The `date()` function, which rule 9 of the practice uses to reject a day that doesn’t exist."
+    },
+    "watt-integridad": {
+      "para_que": "In English. From “Domain Integrity” to “Business Rules”: the same ideas without depending on SQLite, and examples of rules that count other rows."
+    },
+    "pg-restricciones": {
+      "para_que": "In English. The same constraints in PostgreSQL, and `EXCLUDE`, which works for rules like the one about overlapping appointments."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Check better” (8 min)",
+      "texto": "Fictional case. A podiatry clinic keeps its appointments in a database. They’re entered by a web page and by an agent that reads patients’ messages. The page’s form checks everything before saving. One Tuesday there are two appointments for the same chair at 10:00 and another for a patient who doesn’t exist. Someone says: “We have to ask the agent to check better”. Where would you put each rule so it doesn’t happen again, and why there? Name a wrong appointment that your solution would still let through. What test would you use to check that it works? Answer without looking anything up and explain your reasoning. Also write down what result would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already know (5 min)"
+    },
+    "lectura": {
+      "titulo": "The database enforces the rule (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who stops it and what it says (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What each one stops and what it lets through (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Neither too much nor too little (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "It has to exist on the other side (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Written isn’t enforced (6 min)"
+    },
+    "practica": {
+      "titulo": "Thirteen rows and eight rules (125 min)"
+    },
+    "error": {
+      "titulo": "The notes on the piano database (18 min)",
+      "pista": "For each note, find in the table the column it talks about and look at its type and its rules. If the note describes a test, look at which connection it was done in."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

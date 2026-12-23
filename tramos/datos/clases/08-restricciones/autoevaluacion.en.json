@@ -1,0 +1,55 @@
+{
+  "original": "96ee16f74dc6",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A chess club lends out clocks. The return column ended up like this, in a `STRICT` table: `devuelto TEXT CHECK (devuelto >= prestado)`, and `prestado` is `NOT NULL`. The rule says a clock may still be out on loan. Someone suggests adding `NOT NULL` to `devuelto` “so the `CHECK` doesn’t let anything odd through”. What changes?",
+      "opciones": [
+        "Nothing: the `CHECK` already stopped loans without a return date",
+        "A loan that’s still open can no longer go in, and the rule allows it",
+        "A return earlier than the loan can no longer go in, and before it could"
+      ],
+      "explicacion": "Open loans get stopped. With `devuelto` as `NULL`, the comparison gives `NULL` and the `CHECK` lets it through: here that’s exactly what’s wanted. The first option assumes that `CHECK` stops the unknown. The third credits `NOT NULL` with something the `CHECK` already did: an earlier return gives false and doesn’t go in with either version. A `NULL` passing a `CHECK` isn’t always a flaw; you have to look at what the rule says."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An agent enters bookings in a campsite’s database. It tried to enter one for customer 480 and the foreign key stopped it. The agent then created a customer 480 called “Cliente” (customer), entered the booking and everything went in. What does this show?",
+      "opciones": [
+        "That foreign keys were off in the agent’s connection",
+        "That a `CHECK` comparing the customer with real people is missing",
+        "That the key requires the customer to exist in the table, not to be someone"
+      ],
+      "explicacion": "The foreign key did its job: it asked for a row 480 to exist, and there was one. Whether it’s a real person can’t be decided by looking at tables. The keys were on, because the first attempt failed. And no `CHECK` can know who exists outside the database. What’s missing is another control: that the agent can’t create customers, or that someone reviews the new ones. As in class 14 of Introduction to security, a layer that detects is added to the one that prevents."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A courier company has this rule: “if a shipment is listed as delivered, it has a signature”. In the table they wrote `CHECK (estado <> 'entregado' OR firma IS NOT NULL)`, where `estado` is the status, `entregado` means delivered and `firma` is the signature. Which of these rows, written as status and signature, does it stop?",
+      "opciones": [
+        "`'entregado'`, `NULL`",
+        "`'en viaje'`, `NULL`",
+        "`'en viaje'`, `'L. Ríos'`"
+      ],
+      "explicacion": "The delivered one without a signature. It’s the only case that breaks an “if… then…”, as in class 2 of Logic and discrete mathematics: the first part holds and the second doesn’t. In the other two the shipment isn’t delivered, the first half of the `OR` is true and the condition holds. The third stands out, because there’s a signature too early, but the rule says nothing about that. If it shouldn’t happen, another rule is needed."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A sports center stores bookings with court (`cancha`), member (`socio`), day and time, and already has `UNIQUE (cancha, dia, hora)`. A rule is added: a member can’t have two courts at the same time. What do you write?",
+      "opciones": [
+        "Nothing in the table: it’s about other rows, and the program has to check that",
+        "`UNIQUE (socio, dia, hora)`, in addition to the existing one",
+        "`UNIQUE (cancha, socio, dia, hora)`, instead of the existing one"
+      ],
+      "explicacion": "Another `UNIQUE`, with what isn’t repeated in this rule: member, day and time. The first option stops at “it’s about other rows”. What constraints can’t do is count or compare in some other way; saying “this is already there” is what `UNIQUE` does. The third is worse than doing nothing: the member with two courts gets through, because the court is different, and two members could also book the same court at the same time."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. You’re reviewing the SQLite database of a freight cooperative, used by three programs. You type `PRAGMA foreign_keys = ON;` and `PRAGMA foreign_key_check;`, and no rows appear. What can you report?",
+      "opciones": [
+        "That all three programs turn them on, because otherwise there would be orphan rows",
+        "That from now on orphan rows can’t get in, because the keys are now on",
+        "That there are no orphan rows right now, and what each program does remains to be seen"
+      ],
+      "explicacion": "Only what was looked at: there are none today. Maybe the programs turn them on, or maybe no one has entered bad data so far. The first option takes the absence of a problem as proof of a control. The second forgets that turning them on applies to your console. To complete the report, each program has to be tested, on a copy, with a row that should fail."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A storage facility rents out units and keeps two SQLite tables, `baulera` (the unit: code and floor) and `contrato` (the contract: unit, customer, start month, end month and phone). Rules: **1)** each unit has a code and it isn’t repeated; **2)** each contract is for a unit that exists; **3)** the phone may be missing; **4)** the end month may be missing, and if it’s there it isn’t earlier than the start month; **5)** the same unit doesn’t have two contracts starting in the same month; **6)** a customer doesn’t rent more than three units at once. Say which constraint meets each one and which one can’t be done. For rule 4, write one row that should go in and one that shouldn’t. Then explain what else is needed for rule 2 to really be enforced, how you’d check it and what would make you change your mind.",
+      "respuesta_modelo": "1) `codigo TEXT PRIMARY KEY` in a `STRICT` table, or with `NOT NULL`. 2) `baulera TEXT NOT NULL REFERENCES baulera (codigo)`: without `NOT NULL`, a contract without a unit would go in. 3) No constraint on whether it’s missing; adding `NOT NULL` would be wrong. 4) `inicio TEXT NOT NULL` and `CHECK (fin >= inicio)`, without `NOT NULL` on `fin` (`inicio` is the start and `fin`, the end). With months written like `'2027-05'`, the row with start `'2027-05'` and end `NULL` goes in, and the one with start `'2027-05'` and end `'2027-03'` doesn’t. 5) `UNIQUE (baulera, inicio)`. 6) It can’t be done with these columns: you have to count the customer’s current contracts. The program takes care of it and it’s reviewed separately. For rule 2, each program has to turn on foreign keys in each connection. I’d check it on a copy, entering from each program a contract for a unit that doesn’t exist: it has to give an error, and a similar one, for a unit that exists, has to go in. I’d also run `foreign_key_check` to look for any that are already there. What would change my mind about a program is that contract going in, or failing because of another constraint: then I wouldn’t know whether the key is on.",
+      "explicacion": "The most likely mistake is in rule 2: writing `REFERENCES` and taking it as enforced. Another is adding `NOT NULL` to `fin` to cover the `CHECK`’s `NULL`, when the rule allows it to be missing. For rule 5 `UNIQUE` is enough and for rule 6 it isn’t, although both are about other rows: the difference is between “it’s already there” and “how many are there”. The test uses two rows because a single one that fails doesn’t say why: if the good one doesn’t go in either, something else is stopping it."
+    }
+  }
+}

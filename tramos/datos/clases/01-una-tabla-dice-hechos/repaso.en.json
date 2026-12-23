@@ -1,0 +1,32 @@
+{
+  "original": "093733143c8f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a chess club they say: “Everyone who has a key to the room has paid the fee.” Thirty keys have been handed out. What is enough to show that the sentence is false?",
+      "opciones": [
+        "One person who paid the fee and has no key",
+        "One person who didn’t pay the fee and has no key",
+        "One person who has a key and didn’t pay the fee"
+      ],
+      "explicacion": "One person with a key who didn’t pay. As in class 3 of Logic, an “every” statement falls with a single counterexample, and that one has to meet the first part and not the second. The other two options talk about someone without a key, and the sentence says nothing about those people, whether they paid or not. The most common mistake is reading it backwards, as if it said that whoever paid has a key. Today you’re going to look for counterexamples made of two rows."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A Bash script has three commands, one per line. The second shows an error and the third finishes fine. The script checks nothing else. What can you say when it ends?",
+      "opciones": [
+        "That the third one ran anyway and the script exits with 0: to know what was missed you have to look at the messages",
+        "That the script stopped at the second one: Bash quits at the first error",
+        "That the third one ran and the script exits with the second one’s code, because an error stays recorded until the end"
+      ],
+      "explicacion": "The third one ran and the script exits with 0. As in class 11 of Architecture, Bash goes on to the next line after a command that failed, and the script’s exit status is that of the last one. The second option assumes an error stops everything: that happens only if you ask for it. The third assumes the error is kept. Reaching the end doesn’t mean everything was done. Today you’re going to see a shell that also carries on after an error."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a shop, someone without authorization changed the price of a product in the system. The system worked the whole time and the prices are public. What was affected?",
+      "opciones": [
+        "Confidentiality",
+        "Integrity",
+        "Availability"
+      ],
+      "explicacion": "Integrity: a piece of data changed without authorization. As in class 1 of Introduction to security, the question is what was lost. It wasn’t confidentiality, because the prices were public, or availability, because the system kept working. The most common mistake is saying confidentiality as soon as someone without permission appears. In this stage you’re going to work with data that has to keep telling the truth."
+    }
+  }
+}

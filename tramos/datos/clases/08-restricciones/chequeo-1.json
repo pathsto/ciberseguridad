@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Una biblioteca anota sus préstamos en una base de datos. Hoy los carga una página web, y mañana se va a sumar otro programa. ¿Cuál de estas medidas impide que quede guardado un préstamo sin fecha de devolución, también cuando lo cargue el programa nuevo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La página web revisa la fecha y no deja enviar el formulario si está vacía",
+        "Cada mañana, una consulta busca los préstamos sin fecha y avisa cuáles son",
+        "La base tiene escrito que la fecha es obligatoria y rechaza la fila si falta"
+      ],
+      "correcta": 2,
+      "explicacion": "La base. Es el único lugar por el que pasan los dos. La página cuida su propia puerta: el programa nuevo no usa ese formulario. La consulta de la mañana encuentra los préstamos de los dos, pero cuando ya están guardados. El error más común es elegir la página, porque hoy alcanza. Conviene tener la revisión ahí también, porque avisa enseguida y con mejores palabras, pero no en lugar de la otra."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "En la tabla `socio`, la columna `numero` es `INTEGER PRIMARY KEY` y la columna `correo` es `UNIQUE`. Al cargar una persona sale `UNIQUE constraint failed: socio.numero`. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El correo ya lo tenía otra persona y la fila no entró",
+        "El número ya lo tenía otra persona y la fila no entró",
+        "La fila entró, pero quedó marcada como repetida"
+      ],
+      "correcta": 1,
+      "explicacion": "Se repitió el número y la fila no entró. El dato que manda es el nombre de la columna, `socio.numero`. SQLite usa la palabra `UNIQUE` para cualquier repetido, también cuando la regla es `PRIMARY KEY`. Quien lee solo `UNIQUE` busca la columna declarada así y termina revisando el correo, que está bien. Cuando sale el error, la tabla queda como estaba: no hay filas a medias ni marcadas."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "La tabla `visita` pide que `minutos` esté entre 30 y 240. Alguien carga una visita de 90 minutos y la base la acepta. ¿Qué queda demostrado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa fila no rompe ninguna de las reglas que tiene escritas la tabla",
+        "Que la visita duró 90 minutos, porque la base revisó el dato",
+        "Que quien la cargó tenía autorización para anotar visitas"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que cumple las reglas escritas. La base comparó 90 con 30 y con 240; no estuvo en la visita. Si duró una hora y alguien anotó 90, la fila es igual de aceptable. Tampoco dice nada de quién la cargó: eso son permisos, otro control. El error más común es leer «la base lo aceptó» como «está bien»."
+    }
+  ]
+}

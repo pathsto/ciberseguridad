@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club guarda en una base de datos la edad de sus 10 socios. A 2 todavía no se la preguntaron y ese lugar está sin completar. Pedís los que tienen menos de 30 años y salen 5. Después pedís los que tienen 30 o más. ¿Cuántos salen?",
+      "tipo": "opcion",
+      "opciones": [
+        "5: son todos los que no salieron en el primer pedido",
+        "3: hay 2 que no salen en ninguno de los dos pedidos",
+        "Ninguno: la base da un error, porque hay edades sin completar"
+      ],
+      "correcta": 1,
+      "explicacion": "Salen 3. De los 2 sin edad no se sabe si tienen menos de 30 ni si tienen 30 o más. Ninguna de las dos condiciones da verdadero, y no salen en ningún pedido: 5 + 3 + 2 = 10. La primera opción es el error más común: supone que lo que no cumple una condición cumple la contraria. La tercera sería una suerte, porque avisaría. La base no da ningún error, y por eso conviene sumar."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Alguien quiere saber si a algún cliente le falta el teléfono. Corre `SELECT nombre FROM clientes WHERE telefono = NULL;` y no sale ninguna fila. ¿Qué sabe ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que todos los clientes tienen un teléfono anotado",
+        "Lo mismo que antes: esa consulta da vacío con cualquier tabla",
+        "Que los teléfonos que faltan están guardados como texto vacío"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo mismo que antes. Comparar con NULL usando `=` da desconocido en todas las filas, tengan teléfono o no, y `WHERE` no deja pasar ninguna. La primera opción lee el vacío como una respuesta. La tercera inventa una causa: puede ser cierta, pero esta consulta no la muestra. Para saberlo hay que preguntar `WHERE telefono IS NULL` y, aparte, `WHERE telefono = ''`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En la tabla `cuotas`, la columna `deuda` dice 0 para Ana y NULL para Beto. Hay que mandar una carta a quienes deben plata. ¿Qué podés decir de los dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ana no debe, según lo anotado; de Beto no se sabe",
+        "Ninguno de los dos debe: 0 y NULL quieren decir «nada»",
+        "De los dos falta el dato: un 0 es lo que queda si nadie completa"
+      ],
+      "correcta": 0,
+      "explicacion": "Ana tiene un valor anotado, y ese valor es 0. En la fila de Beto no hay ningún valor. La segunda opción junta «debe cero pesos» con «no sabemos cuánto debe», y Beto se quedaría sin que nadie lo revise. La tercera duda de más: con esta tabla, donde el dato que falta se guarda como NULL, un 0 es algo que se anotó. Que lo anotado sea cierto es otra cuestión, y la tabla no la resuelve."
+    }
+  ]
+}

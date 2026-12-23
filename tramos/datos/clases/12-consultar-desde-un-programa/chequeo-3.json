@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una lista de libros se pide con `SELECT titulo FROM libros ORDER BY ?`, y el programa pasa `(\"anio\",)`. La tabla tiene una columna `anio`. ¿Qué recibe quien mira la lista?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los títulos en un orden que no depende del año, sin aviso",
+        "Los títulos por año, porque el texto coincide con la columna",
+        "Un error de sintaxis, porque ahí no puede ir un parámetro"
+      ],
+      "correcta": 0,
+      "explicacion": "Los títulos sin ordenar por año, y ningún aviso. El parámetro es el texto `anio`, igual para todas las filas: ordenar por algo que no cambia no pone a ninguna antes. La segunda opción supone que la base compara el valor con los nombres de las columnas; ya había interpretado la consulta cuando lo recibió. La tercera es lo que pasa con `FROM ?`. Acá es peor, porque parece que funciona."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Para probar que una conexión es de solo lectura, alguien corre en ella `INSERT INTO prestamo VALUES (1)` y ve `no such table: prestamo`. ¿Qué prueba eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no puede escribir: el intento falló y no cambió nada",
+        "Que puede escribir: si no, el error hablaría de solo lectura",
+        "Nada sobre escribir: falla igual en una conexión común"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada sobre ese límite. La tabla no existe, y con ese nombre el intento falla en cualquier conexión. La primera opción toma un fracaso cualquiera por la prueba que se buscaba. La segunda va para el otro lado con la misma falta: SQLite no encontró la tabla y no llegó a intentar la escritura. Hace falta una instrucción que en una conexión común funcione, y que en esta dé `attempt to write a readonly database`."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un agente tiene que avisar si un socio, del que recibe el número, tiene préstamos. ¿Qué función conviene darle?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una que reciba una consulta en SQL y la corra en una conexión de solo lectura",
+        "Una que reciba el número y devuelva cuántos préstamos tiene, con la consulta fija",
+        "Una que reciba el número y devuelva la fila del socio y todos sus préstamos"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: recibe un valor, corre una consulta escrita por el programa y devuelve lo que hace falta. La primera deja leer cualquier tabla, y con SQL libre el modo de solo lectura no alcanza como único límite. La tercera también tiene la consulta fija, y es mejor que la primera, pero entrega datos que la tarea no pide, como el correo. Conviene que además use una conexión de solo lectura: si alguien cambia la consulta por error, queda otro freno."
+    }
+  ]
+}

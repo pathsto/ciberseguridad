@@ -1,0 +1,89 @@
+{
+  "original": "1d9f41ee216a",
+  "titulo": "Designing tables: each fact in one place",
+  "objetivos": [
+    "Write down which column determines which from an organization’s rules, and separate what the rows rule out from what only a rule decides.",
+    "Show with specific rows a change left half done, a fact that can’t be entered and another that is lost on deletion.",
+    "Split a spreadsheet into tables up to third normal form, with the key of each one.",
+    "Check that joining the tables gives the same rows, and say what that check doesn’t prove."
+  ],
+  "saber_antes": [
+    "Decide whether a relation is a function, as in class 6 of Logic and discrete mathematics.",
+    "Move between folders and run a command in a terminal, as in class 11 of Computer architecture and operating systems.",
+    "Read a short SQL query. What you need about keys and joins is recalled in the readings."
+  ],
+  "entender": [
+    "Why a fact written in several rows can contradict itself, has nowhere to go or is lost when something else is deleted.",
+    "Why getting the same rows when you join again proves that nothing was lost, and not that the design is good."
+  ],
+  "construir": {
+    "que": "Two spreadsheets from a fictional club split into SQLite tables, each table with its key, and a view that joins them again and returns the same rows.",
+    "comprobar": "Before running anything, write down which column determines which, by which rule, and how many rows you expect. Compare the rows in both directions and the count too: if you look at only one, a repeated or lost row may not show. Then test with other spreadsheets that follow the same rules: a column put in the wrong place can turn out fine with today’s data."
+  },
+  "bibliografia": {
+    "watt-normalizacion": {
+      "para_que": "In English. From “First Normal Form” to “Third Normal Form”: the example you follow in part 1 of the practice."
+    },
+    "watt-dependencias": {
+      "para_que": "In English. The beginning, up to “Rules of Functional Dependencies”: what it means for one column to determine another."
+    },
+    "normalizacion-wiki": {
+      "para_que": "In Spanish. The names of the keys and the normal forms. Some sentences are confusing: check the definitions against Watt’s chapter 12."
+    },
+    "union-sin-perdida": {
+      "para_que": "In English. “Criteria”: what two tables have to share so that joining them gives the same rows."
+    },
+    "sqlite-select": {
+      "para_que": "In English. §3 for `EXCEPT`, which removes repeated rows, and §2.1 for `JOIN` and `LEFT JOIN`."
+    },
+    "sqlite-rarezas": {
+      "para_que": "In English. §5: why a key can be left empty in SQLite and what happens with an `INTEGER PRIMARY KEY` column, as in part 5."
+    },
+    "sqlite-consola": {
+      "para_que": "In English. The commands `.read`, `.mode` and `.headers` and the `-bail` option, which are used in the practice."
+    },
+    "watt-integridad": {
+      "para_que": "In English. “Business Rules”: how a rule of the organization becomes something the database enforces."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The key to Loma (10 min)",
+      "texto": "Fictional case. A birdwatching club writes down its walks in a spreadsheet. There is one row per person and per walk, and each row gives the date, the site, who keeps the gate key for that site, the person’s name and phone number and which task they do. The person who keeps the key to Loma, a site that was used on several walks, changes. Someone corrects the row for the next walk. What does the spreadsheet say now? What else can go wrong with a spreadsheet like this when a site is added or a walk is deleted? Which facts would you store in separate places, and how would you check afterwards that you lost nothing? Answer without looking anything up and explain your reasoning. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "A spreadsheet that contradicts itself (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What determines what (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three questions for splitting a spreadsheet (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which column goes (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Joining again and counting (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The same rows (6 min)"
+    },
+    "practica": {
+      "titulo": "Split a spreadsheet and join it again (180 min)"
+    },
+    "error": {
+      "titulo": "The notes of whoever split the spreadsheet (20 min)",
+      "pista": "For each statement, ask yourself what that fact depends on according to the club’s rules. Then check whether what is taken as confirmed comes from a rule or from today’s rows."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (17 min)"
+    }
+  }
+}

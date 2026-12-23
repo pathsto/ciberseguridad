@@ -1,0 +1,32 @@
+{
+  "original": "fa3504a37cc9",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A music school has a spreadsheet with one row per student and per course and, in each row, the course’s classroom. The only harp student drops out and their row is deleted. A month later, nobody knows which classroom the harp course was in. What change keeps it from happening again?",
+      "opciones": [
+        "Leaving the harp row with an empty student each time a course runs out of people",
+        "Storing each course’s classroom in a separate table, with one row per course",
+        "Making a copy of the spreadsheet before each drop-out, and looking there for anything missing"
+      ],
+      "explicacion": "The table of courses. The classroom is a fact about the course, and it was stored in rows that are about students: it went away with the last one. With one row per course, deleting students doesn’t touch it. Leaving the student empty keeps the classroom, but it forces you to remember at each drop-out and leaves rows that belong to no student, which later get counted as if they did. The copy lets you recover the fact if someone notices it’s missing, and doesn’t keep it from being lost."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a car wash’s shift spreadsheet, each row says which person worked on which day and in which area. In three months, each person always appeared in the same area. Is that enough to store the area only once per person?",
+      "opciones": [
+        "Yes: with three months of rows and no case against it, the area depends on the person",
+        "No: even if a rule fixed it, it’s better to leave it written in each shift so it isn’t lost",
+        "Not yet: you need to know whether the car wash lets someone change areas"
+      ],
+      "explicacion": "The rule is missing. Rows show what happened, and what you need to know is what can happen. If someone can cover another area one day, storing a single one per person leaves no way to write it down. The first option is the most common mistake: taking a long coincidence for a rule. A single case against it would have ruled it out, but not having any doesn’t prove it. The second goes to the other extreme: if the rule said that the area is fixed, repeating it in each shift would only give it a chance to contradict itself."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An employee spreadsheet has these three rows, with employee number, name, area and supervisor (`legajo`, `nombre`, `sector`, `encargado`): (7, Ana, drying, Luz), (9, Ana, vacuuming, Luz) and (7, Ana, vacuuming, Luz). Which of these arrows is already ruled out by the rows?",
+      "opciones": [
+        "`nombre → legajo`",
+        "`sector → encargado`",
+        "`legajo → nombre`"
+      ],
+      "explicacion": "`nombre → legajo`. Ana appears with 7 and with 9: one name with two employee numbers is enough to rule it out. In the other two there is no clash: 7 is always Ana, and each area always has Luz. That doesn’t prove them, it only leaves them standing until you know the rule. The most likely mistake is reading the arrow backwards: two employee numbers sharing a name doesn’t affect `legajo → nombre`."
+    }
+  }
+}

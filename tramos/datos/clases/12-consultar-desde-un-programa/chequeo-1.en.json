@@ -1,0 +1,32 @@
+{
+  "original": "536c00220b3d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A program looks up customers by gluing the surname someone types into the middle of an instruction for the database. In the instruction, texts go between single quotes. With `García` it works and with `D'Angelo` it gives an error. What should be changed?",
+      "opciones": [
+        "Remove the quotes from the surname before gluing it into the instruction",
+        "Send the fixed instruction and the surname separately, as data",
+        "Ask for the surname to be typed without quotes or other odd signs"
+      ],
+      "explicacion": "Send them separately. The error appears because one character of the surname is read as part of the instruction. If the surname travels separately, nobody reads it that way. Removing the quote avoids that error and creates another: `DAngelo` is searched for, which is a different surname. Asking for it to be typed differently moves the problem to the person and depends on their remembering. Both leave the cause where it was: the data is still mixed with the instruction."
+    },
+    "c1-2": {
+      "enunciado": "In a query with a single `?`, someone passes `(\"Vega\")` and sees: `The current statement uses 1, and there are 4 supplied`. What is missing?",
+      "opciones": [
+        "Three more `?` signs, one for each value being passed",
+        "The single quotes around the `?`, because it is a text",
+        "The comma: `(\"Vega\",)` is a tuple with a single value"
+      ],
+      "explicacion": "The comma. Parentheses alone do not make a tuple: `(\"Vega\")` is the text `Vega`, and the module takes each of its four letters as a value. The first option would make the numbers match and break the query, which compares with one surname and not with four letters. The second turns the placeholder into a text with a question mark. The clue is that 4 is the length of the surname."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The search by `apellido = ?` (surname) with `pereyra` returns `[]`. In the database there is a person whose surname is `Pereyra`. Which message should be shown?",
+      "opciones": [
+        "“I did not find the surname pereyra, spelled like that”",
+        "“pereyra is not a customer of this shop”",
+        "“There was an error querying the database”"
+      ],
+      "explicacion": "The first: it says what was checked. Comparing with `=` is exact, and a capital letter changes the text. “Is not a customer” states something the query did not show and that is false here. The third confuses zero rows with a failure: the query ran well and its answer was “none”. Three things had to be kept apart: that it fails, that it does not find and that it does not exist."
+    }
+  }
+}
