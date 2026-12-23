@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una aplicación tiene un control antes de cada pedido, con una lista de rutas, y niega las que no figuran. Se suma `/socios/<int:numero>/carnet`, se la pone en la lista con la acción `ver`, y su función trae al socio y muestra el carnet. Cada socio debería ver solo el suyo. ¿Qué pasa si uno pide el de otro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo ve: el control no sabe de quién es el dato",
+        "Da 403: el control corre antes de cada pedido",
+        "Da 403: `ver` no incluye los datos ajenos"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo ve. La ruta figura y la persona entró, así que el control la deja pasar. Después, la función tenía que preguntar por ese socio y no lo hizo. Que el control corra siempre es cierto, pero solo mira la ruta y la cuenta. Y `ver` es una palabra: quien sabe qué incluye es la función de permisos, y nadie la llamó con ese socio."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una prueba recorre la tabla de permisos y dice, para cada fila: `assertEqual(puede(persona, accion, dato), puede(persona, accion, dato))`. Pasa. ¿Qué demuestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la función contesta lo mismo que dice la tabla",
+        "Que la función contesta dos veces lo mismo",
+        "Que la aplicación le pregunta a la función"
+      ],
+      "correcta": 1,
+      "explicacion": "Que contesta dos veces lo mismo. La tabla no participa: lo esperado sale de la misma función que se prueba. Si `puede` dejara entrar a cualquiera, los dos lados dirían que sí y la prueba pasaría. Lo esperado tiene que venir de otro lado, de la columna escrita a mano. Tampoco dice nada de la aplicación, porque no hizo ningún pedido."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Con el mismo control por lista, alguien le cambia el nombre a la función de una ruta y no toca la lista. La lista usa esos nombres. ¿Qué se va a notar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la ruta quedó abierta para cualquiera",
+        "Nada, porque la dirección no cambió",
+        "Que la ruta da 403 a quienes antes entraban"
+      ],
+      "correcta": 2,
+      "explicacion": "Que da 403. El nombre nuevo no figura, y lo que no figura se niega. Es una falla, porque quien podía entrar ya no puede, pero es de las que se notan. Una prueba de los casos que dicen que sí la encuentra en el momento. Pensar que quedó abierta es razonable si el control funcionara al revés, con una lista de rutas prohibidas."
+    }
+  ]
+}

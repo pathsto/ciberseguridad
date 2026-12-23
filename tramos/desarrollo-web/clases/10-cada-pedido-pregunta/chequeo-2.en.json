@@ -1,0 +1,32 @@
+{
+  "original": "39cc4c35c87e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. On a tournament’s page, the “Enter result” button appears only for the referee. The route that saves the result checks that the person has signed in, and nothing else. A player, who has an account, sends that request with a program. What happens?",
+      "opciones": [
+        "It’s saved: the route doesn’t ask who may",
+        "It gives 403: the button isn’t on their page",
+        "It gives 404: that address doesn’t exist for them"
+      ],
+      "explicacion": "It’s saved. The server receives a complete request, from someone who has signed in, and asks nothing else. It doesn’t know whether there was a button on the page. The other two options credit the button with a decision that nobody wrote on the server. What you had to look at: what the route checks, not what the page shows."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a block of flats, each owner sees their own complaints (`reclamos`). Number 58 is Nora’s. Darío, another owner, sends `POST /reclamos/58/cerrar` to close it. The rule is not to reveal which complaints exist, and nobody other than the management can close them. What’s the best answer to give Darío?",
+      "opciones": [
+        "403, because it understood the request and Darío can’t close it",
+        "404, the same as when asking for one that doesn’t exist",
+        "303 to the sign-in page, so that Darío uses another account"
+      ],
+      "explicacion": "404. Darío can’t view number 58, so saying “you can’t close it” confirms that it exists. The 403 is the tempting answer because the sentence is true: Darío can’t close it either. But the question “may they view it?” comes first. Nora, who sees their own and can’t close it either, does get the 403. The 303 is for someone who hasn’t signed in, and Darío has."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A server answers 404 for someone else’s document and also for one that doesn’t exist. In the first case the page says “This document belongs to another person”; in the second, “We can’t find that document”. Is it hidden that the document exists?",
+      "opciones": [
+        "Yes, because the code is the same",
+        "Yes, as long as nobody looks at the code",
+        "No, because the text tells them apart"
+      ],
+      "explicacion": "No. Whoever reads the page knows which is which. The code is only one part of the response, and both parts have to be the same. Writing the two cases on the same line of the program helps, because there’s a single text. The first option is the most common mistake: looking at the code and not at what arrives."
+    }
+  }
+}

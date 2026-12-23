@@ -1,0 +1,13 @@
+{% extends "marco.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block principal %}
+      <h1>Entrar</h1>
+      {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+      <form method="post" action="/entrar">
+        <label for="usuario">Usuario</label>
+        <input id="usuario" name="usuario" autocomplete="username" required>
+        <label for="clave">Contraseña</label>
+        <input id="clave" name="clave" type="password" autocomplete="current-password" required>
+        <button>Entrar</button>
+      </form>
+{% endblock %}

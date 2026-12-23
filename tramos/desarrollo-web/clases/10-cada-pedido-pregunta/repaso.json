@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una página, un botón borra con JavaScript la fila de un taller de la tabla que se ve. El programa de la página no manda ningún pedido al servidor. Otra persona abre la misma página desde su casa. ¿Qué ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tabla sin esa fila, porque el botón la borró",
+        "La tabla con esa fila, porque el servidor no se enteró",
+        "Un 404 en el lugar de la fila"
+      ],
+      "correcta": 1,
+      "explicacion": "La tabla completa. JavaScript cambió la copia que ya había llegado a un navegador, y nada más. El servidor le arma a cada persona su página con los datos que tiene, y nadie le pidió que los cambiara. Es la idea de la clase 4 de este tramo: lo que cambia en el navegador no queda guardado. Hoy vuelve por el otro lado: sacar algo de la página tampoco cambia lo que el servidor acepta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. La única ruta de una aplicación en Flask es `@app.get(\"/turnos/<int:numero>\")`. Llega `POST /turnos/8`. El turno 8 existe. ¿Quién contesta y con qué código?",
+      "tipo": "opcion",
+      "opciones": [
+        "La función, con 200, porque el turno existe",
+        "La función, con 404, porque no hay nada para guardar",
+        "Flask, con 405, porque la ruta no acepta ese método"
+      ],
+      "correcta": 2,
+      "explicacion": "Flask, con 405. La dirección coincide, el método no, y la función no llega a correr. Es de la clase 5 de este tramo. El error más común es pensar en el turno 8: nadie lo buscó. Hoy importa saber qué se contesta antes de que corra una función, porque vas a escribir un control que actúa en ese momento."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una consulta trae los pedidos de un almacén: `con.execute(\"SELECT * FROM pedidos WHERE cliente_id = \" + cliente)`, y `cliente` llega en la dirección. Alguien la cambia por `con.execute(\"SELECT * FROM pedidos WHERE cliente_id = ?\", (cliente,))`. ¿Qué quedó resuelto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el valor no se lea como parte de la consulta",
+        "Que cada cliente vea solo sus pedidos",
+        "Las dos cosas, porque ahora filtra por cliente"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo primero. Con el `?`, el valor llega aparte y no puede cambiar la consulta, como en la clase 12 de Datos y bases de datos. Lo segundo sigue abierto: `cliente` sale de la dirección, y quien escriba otro número recibe los pedidos de otra persona. La consulta filtra, pero por un dato que elige quien pide. Hoy ese número va a salir de la sesión, y la pregunta «¿puede?» se va a hacer en el servidor."
+    }
+  ]
+}

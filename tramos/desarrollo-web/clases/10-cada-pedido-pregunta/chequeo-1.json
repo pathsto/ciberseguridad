@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la aplicación de un club, cada socio ve sus recibos en direcciones como `/recibos/310`. El servidor comprueba que la persona haya entrado y que su rol sea «socio». Después trae el recibo y lo muestra. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comprobar que ese recibo sea de esa persona",
+        "Comprobar la contraseña otra vez en cada recibo",
+        "Nada: solo los socios pueden abrir recibos"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta la tercera parte de la pregunta: sobre cuál. Con lo que hay, cualquier socio que cambie el número en la dirección ve el recibo de otro. Pedir la contraseña de nuevo confirma quién es, que ya se sabe, y no de quién es el recibo. La última opción es el error más común: la regla «los socios ven recibos» es cierta y está incompleta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una función de permisos dice: si el rol es `invitado`, no; si el rol es `alumno` y la acción es `calificar`, no; en cualquier otro caso, sí. Hoy hay tres roles: `invitado`, `alumno` y `docente`, y contesta bien para los tres. El mes que viene se crea el rol `familia`. ¿Qué pasa con ese rol?",
+      "tipo": "opcion",
+      "opciones": [
+        "No puede nada hasta que alguien lo agregue",
+        "Puede lo mismo que un alumno",
+        "Puede todo, también calificar"
+      ],
+      "correcta": 2,
+      "explicacion": "Puede todo. Ningún «no» lo nombra, y el último renglón dice que sí. Que hoy conteste bien no protege del rol que se crea mañana. Si la función terminara en «en cualquier otro caso, no», `familia` no podría nada hasta que alguien lo decidiera: esa es la primera opción, y es lo que pasa cuando se niega por defecto. Qué había que mirar: qué contesta la función cuando nada coincide."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Las reglas de una huerta dicen: «Quien tiene una parcela ve la suya y anota riegos. Quien coordina ve todas». Al armar la tabla aparece un hueco: ¿quien coordina puede anotar riegos en una parcela ajena? No hay a quién preguntarle hoy. ¿Qué ponés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque quien coordina tiene más responsabilidad",
+        "No, y lo anotás como algo para decidir",
+        "Dejás la celda vacía y la función sin escribir"
+      ],
+      "correcta": 1,
+      "explicacion": "No, y queda anotado. Las reglas no le dan ese permiso, y si resulta que hacía falta, alguien lo va a pedir. Un sí que nadie decidió no se nota. «Más responsabilidad» es una suposición sobre un cargo, no una regla: ver todo y cambiar todo son permisos distintos. Dejar la celda vacía no evita la decisión, porque la función va a contestar algo igual."
+    }
+  ]
+}
