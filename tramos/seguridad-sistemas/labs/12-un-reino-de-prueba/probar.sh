@@ -86,7 +86,9 @@ ver() {
 }
 clave() { sed -n "s/^$1 *//p" trabajo/contrasenas.txt; }
 kinit_con() { local quien=$1; shift; kinit "$@" "$quien" <<< "$(clave "$quien")"; }
-registro() { grep -c 'TGS_REQ\|AS_REQ' trabajo/kdc/registro.log || true; }
+registro() { bash kdc.sh registro | wc -l | tr -d ' '; }
+
+vence() { date -d "$(klist | sed -n 's/^[^ ]* [^ ]*  \([^ ]* [^ ]*\)  krbtgt.*/\1/p')" +%s; }
 
 titulo 'El equipo'
 grep PRETTY_NAME /etc/os-release
@@ -111,7 +113,10 @@ ver '!planillas/' klist
 ver 'kvno = ' kvno planillas/faro.example
 ver 'planillas/faro.example' klist
 ver '!boyas/' klist
-cat trabajo/kdc/registro.log
+ver 'TGS_REQ ISSUE: celia@MAREAS.EXAMPLE for planillas/' bash kdc.sh registro
+[[ $(registro) == $(grep -c '_REQ (' trabajo/kdc/registro.log) ]] || falla 'el resumen saltea pedidos'
+echo 'Un renglón entero del registro:'
+tail -n 1 trabajo/kdc/registro.log
 
 titulo '3. El servicio valida'
 antes=$(registro)
@@ -138,14 +143,14 @@ ver 'krbtgt' klist
 titulo '4. La baja'
 ver '' kadmin.local modify_principal -allow_tix celia
 ver 'DISALLOW_ALL_TIX' kadmin.local get_principal celia
-ver 'revoked' kinit_con celia
 ver '' klist
 ver 'tickets de celia' python3 pedir.py planillas
 ver 'ENTRA' python3 servicio.py planillas
 ver 'tickets de celia' python3 pedir.py boyas
 ver 'ENTRA' python3 servicio.py boyas
+ver 'revoked' kinit_con celia
 ver 'boyas/' klist
-tail -n 6 trabajo/kdc/registro.log
+ver 'AS_REQ CLIENT LOCKED OUT: celia@' bash kdc.sh registro
 
 titulo '4b. Vencer'
 # Mientras tanto, el verificador mide en otros dos reinos.
@@ -163,13 +168,16 @@ sleep 20
 ver 'Pedido' python3 pedir.py boyas
 ver 'ENTRA' python3 servicio.py boyas
 ver 'boyas/' klist
-sleep 65 # vence al minuto y se toleran 30 segundos
+while ver '' python3 pedir.py planillas > /dev/null && (( $(vence) - $(date +%s) > 5 )); do sleep 1; done
+while (( $(date +%s) <= $(vence) + 3 )); do sleep 1; done
+echo "Pasaron 4 segundos del vencimiento. El pedido se armó antes:"
+ver 'ENTRA' python3 servicio.py planillas
 ver 'No se pudo' python3 pedir.py planillas
 ver 'No se pudo' python3 pedir.py boyas
 ver 'xpired' kvno boyas/faro.example
 ver 'revoked' kinit_con celia
 ver '' klist
-ver '' tail -n 5 trabajo/kdc/registro.log
+ver '' bash kdc.sh registro
 
 titulo '5. Cortar antes'
 ver '' kadmin.local modify_principal +allow_tix celia

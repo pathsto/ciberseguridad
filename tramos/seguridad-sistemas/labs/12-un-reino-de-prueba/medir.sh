@@ -5,10 +5,10 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 salida=$(realpath "$1")
-reino=$(mktemp -d)
-trap 'bash "$reino/kdc.sh" apagar > /dev/null 2>&1 || true; rm -rf "$reino"' EXIT
-cp ./*.sh ./*.py "$reino"
-cd "$reino"
+carpeta=$(mktemp -d)
+trap 'bash "$carpeta/kdc.sh" apagar > /dev/null 2>&1 || true; rm -rf "$carpeta"' EXIT
+cp ./*.sh ./*.py "$carpeta"
+cd "$carpeta"
 puerto=
 for candidato in $(seq 7100 7199); do
     if ! (: < "/dev/tcp/127.0.0.1/$candidato") 2> /dev/null; then puerto=$candidato; break; fi
@@ -37,16 +37,16 @@ bien() { local dijo; dijo=$("$@" 2>&1) || falla "$*: $dijo"; }
 como omar; entrar omar; bien probar planillas
 como celia; entrar celia -l 30s; bien probar planillas
 inicio=$SECONDS
-venció=$((inicio + 30 + 30 + 3)) # la duración, la tolerancia del reloj y un margen
+vence=$((inicio + 30 + 30 + 3)) # la duración, la tolerancia del reloj y un margen
 administrar 'modify_principal -allow_tix celia'
 anotar baja-planillas-con-el-ticket-que-tenia 'expired' probar planillas
 anotar baja-boyas-con-el-ticket-inicial 'expired|revoked' probar boyas
-KRB5CCNAME=FILE:$reino/trabajo/tickets/nuevo anotar baja-kinit-nuevo 'revoked' entrar celia
+KRB5CCNAME=FILE:$carpeta/trabajo/tickets/nuevo anotar baja-kinit-nuevo 'revoked' entrar celia
 (( SECONDS < inicio + 25 )) || falla 'tardó tanto que los tickets pudieron vencer'
-while (( SECONDS < venció )); do sleep 1; done
+while (( SECONDS < vence )); do sleep 1; done
 anotar vencido-planillas 'expired' probar planillas
 anotar vencido-boyas 'expired' probar boyas
-KRB5CCNAME=FILE:$reino/trabajo/tickets/nuevo anotar vencido-kinit-nuevo 'revoked' entrar celia
+KRB5CCNAME=FILE:$carpeta/trabajo/tickets/nuevo anotar vencido-kinit-nuevo 'revoked' entrar celia
 como omar; bien probar planillas; bien probar boyas
 
 # La lista del servicio.
@@ -59,9 +59,9 @@ echo celia@MAREAS.EXAMPLE >> trabajo/servicios/planillas/permitidos.txt
 bien probar planillas
 
 # La clave del servicio: primero se agrega la nueva; después se saca la vieja.
-administrar "ktadd -k $reino/trabajo/servicios/planillas/keytab planillas/faro.example"
+administrar "ktadd -k $carpeta/trabajo/servicios/planillas/keytab planillas/faro.example"
 anotar clave-con-la-vieja-celia 'RECHAZADO' probar planillas
-administrar "ktremove -k $reino/trabajo/servicios/planillas/keytab planillas/faro.example old"
+administrar "ktremove -k $carpeta/trabajo/servicios/planillas/keytab planillas/faro.example old"
 anotar clave-sin-la-vieja-celia 'RECHAZADO' probar planillas
 como omar
 anotar clave-sin-la-vieja-omar 'RECHAZADO' probar planillas

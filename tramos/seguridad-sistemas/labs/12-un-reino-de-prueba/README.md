@@ -11,7 +11,7 @@ Necesitás Debian 13, en una máquina virtual propia, e Internet una sola vez, p
 | Archivo | Qué hace |
 | --- | --- |
 | `crear.sh` | Arma el reino en `trabajo/` y arranca el KDC. |
-| `kdc.sh` | `arrancar`, `apagar` o `estado` del KDC de prueba. |
+| `kdc.sh` | `arrancar`, `apagar` o `estado` del KDC de prueba. `registro` resume los pedidos que anotó. |
 | `entorno.sh` | Prepara la terminal para una persona. Se carga con `source entorno.sh celia`. |
 | `pedir.py` | El programa de la persona: arma un pedido de entrada para un servicio. |
 | `servicio.py` | El programa del servicio: lee el pedido y decide, con su clave y su lista. |

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Arranca, apaga o muestra el KDC de prueba. Uso: bash kdc.sh arrancar|apagar|estado
+# Arranca, apaga o muestra el KDC de prueba. «registro» resume los pedidos que anotó. Uso: bash kdc.sh arrancar|apagar|estado|registro
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 PATH=$PATH:/usr/sbin
@@ -32,5 +32,13 @@ case ${1:-} in
         echo 'El KDC está apagado.' ;;
     estado)
         if corre; then echo "El KDC corre y escucha en $direccion."; else echo 'El KDC está apagado.'; fi ;;
-    *) echo 'Uso: bash kdc.sh arrancar|apagar|estado' >&2; exit 2 ;;
+    registro)
+        # Un renglón por pedido, sin los tipos de cifrado ni los números internos.
+        sed -nE '/(AS|TGS)_REQ /{
+            s/^[A-Za-z]+ +[0-9]+ ([0-9:]+) .*\): (AS|TGS)_REQ \([0-9]+ etypes \{[^}]*\}\) [^ ]+: /\1 \2_REQ /
+            s/authtime [0-9]+, etypes \{[^}]*\}, //
+            s/( for [^ ,]+),.*/\1/
+            p
+        }' "$t/kdc/registro.log" ;;
+    *) echo 'Uso: bash kdc.sh arrancar|apagar|estado|registro' >&2; exit 2 ;;
 esac
