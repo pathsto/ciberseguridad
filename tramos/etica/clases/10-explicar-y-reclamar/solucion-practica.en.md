@@ -1,5 +1,5 @@
 ---
-original: 0fb59dd81cc9
+original: 80d2aea0c85a
 ---
 # One possible solution
 
@@ -90,7 +90,7 @@ If you publish it, your notice says it and you don't need the sentence about wha
 >
 > **If you disagree with the answer,** the committee can change it. It meets on Thursdays at 18 at the North store. You can go or leave a note at the checkout.
 
-If yours gives a longer time, that is fine too, as long as the sheet allows it and it doesn't go beyond the five working days the law gives to correct a fact.
+If yours gives the time in other words, that is fine too, as long as it says how long to wait and doesn't promise a shorter time than the sheet.
 
 ## 5. The walk
 

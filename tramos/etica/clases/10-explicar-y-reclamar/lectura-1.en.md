@@ -1,5 +1,5 @@
 ---
-original: 912a4969b42a
+original: b0c52852b9e8
 ---
 # A true total and a false debt
 
@@ -46,4 +46,4 @@ To review a case, in this class we use three questions:
 
 It doesn't mean that the person never has to contribute anything. It means that whoever claims something that harms another person first shows where they got it from.
 
-> **Source:** [Report of the Royal Commission into the Robodebt Scheme, volume 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf), pages iv, xxiv, xxvi and xxix, © Commonwealth of Australia 2023, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translation and our own summary. Vera's case and the three questions are our own.
+> **Source:** [Report of the Royal Commission into the Robodebt Scheme, volume 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf), pages v, xxiv, xxvi and xxix, © Commonwealth of Australia 2023, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translation and our own summary. Vera's case and the three questions are our own.

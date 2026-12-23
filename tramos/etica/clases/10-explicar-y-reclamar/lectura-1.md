@@ -43,4 +43,4 @@ Para revisar un caso, en esta clase usamos tres preguntas:
 
 No quiere decir que la persona nunca tenga que aportar nada. Quiere decir que quien afirma algo que perjudica a otra persona muestra primero de dónde lo sacó.
 
-> **Fuente:** [Report of the Royal Commission into the Robodebt Scheme, volumen 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf), páginas iv, xxiv, xxvi y xxix, en inglés, © Commonwealth of Australia 2023, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción y resumen propios. El caso de Vera y las tres preguntas son propios.
+> **Fuente:** [Report of the Royal Commission into the Robodebt Scheme, volumen 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf), páginas v, xxiv, xxvi y xxix, en inglés, © Commonwealth of Australia 2023, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción y resumen propios. El caso de Vera y las tres preguntas son propios.

@@ -1,5 +1,5 @@
 ---
-original: a763511b42b8
+original: bb983a86951f
 ---
 # Your decision, reviewed
 
@@ -26,7 +26,7 @@ Write out a clean copy of:
 **Validate it with this list.** Tick a point only if you can point to the sentence or row that shows it:
 
 - [ ] The sums add up: the total for the 26 fortnights is the same in both columns.
-- [ ] The notice answers the six questions and has 250 words or fewer.
+- [ ] The notice answers the six questions and has 300 words or fewer.
 - [ ] Everything it offers is in the sheet.
 - [ ] If it holds something back, it says what kind of thing it is and who sees it. It doesn't name another person linked to the purchases.
 - [ ] It lets people give an explanation even if the fact is right.

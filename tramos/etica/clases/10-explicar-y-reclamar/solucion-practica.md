@@ -87,7 +87,7 @@ Si lo publicás, tu aviso lo dice y no hace falta la frase sobre lo que se guard
 >
 > **Si no estás de acuerdo con la respuesta,** la comisión puede cambiarla. Se reúne los jueves a las 18 en el almacén Norte. Podés ir o dejar una nota en la caja.
 
-Si el tuyo dice un plazo más largo, también está bien, siempre que la ficha lo permita y no pase los cinco días hábiles que la ley da para corregir un dato.
+Si el tuyo cuenta el plazo con otras palabras, también está bien, siempre que diga hasta cuándo esperar y no prometa un plazo más corto que el de la ficha.
 
 ## 5. El recorrido
 

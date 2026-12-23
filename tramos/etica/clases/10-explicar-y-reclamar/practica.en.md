@@ -1,5 +1,5 @@
 ---
-original: fae74f8c53cc
+original: dae2013f9f95
 ---
 # The suspended account
 
@@ -22,9 +22,9 @@ The cases, names and phone numbers are fictional. Don't add data about real peop
 
 5. Which two conditions does a decision have to meet to fall under paragraph 1? Which three things can be asked for, at least, in the cases in paragraph 3?
 
-**[Report on Robodebt, volume 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf)**. It is a large PDF and may take a while to open. From “Overview of Robodebt”, read pages **xxiv to xxvi**, the **first paragraph of xxvii** and the **last three of xxix**. In the file they are 30 to 33 and 35. Then, **recommendation 17.1**, on page **xvi** (22 in the file).
+Before you open the next text: the report deals with difficult themes, and its page xxvii mentions a suicide. You don't need that page: skip it.
 
-The report warns that it deals with difficult themes. The rest of page xxvii mentions a suicide; you don't need to read it.
+**[Report on Robodebt, volume 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf)**. It is a large PDF and may take a while to open. From “Overview of Robodebt”, read all of page **xxiv**, the **first two paragraphs of xxv**, on **xxvi** from “Those were respects” to “any behavioural insight at all”, and the **last three paragraphs of xxix**. In the file they are 30, 31, 32 and 35. Then, **recommendation 17.1**, on page **xvi** (22 in the file).
 
 | In the report | What it means |
 |---|---|
@@ -91,7 +91,7 @@ Ciro worked in all of them: in his “without work” row, write “there weren'
 4. With the account suspended you can't buy. The balance isn't lost.
 5. The Members office does the review. It can lift the suspension, correct a purchase that was recorded wrongly or confirm the suspension. The checkout can't do any of that.
 6. Members is open Monday to Friday from 9 to 13, at the North store and on the phone at 555-0142. It also receives notes on paper: they are left at the checkout of either store and reach it the same day.
-7. Members answers through the channel the person chooses: phone, email or an envelope at the checkout. Last month it answered everything within one or two working days.
+7. Members answers through the channel the person chooses: phone, email or an envelope at the checkout. It has committed to answering within two working days, and last month it always did.
 8. The notice goes out by email. There are 300 accounts without an email. When the checkout refuses a purchase, it can print whatever text it is given. Today it prints “Transaction refused”.
 9. While it does the review, Members can authorize the person, within the day, to buy at the checkout by showing their ID. Today it doesn't tell anyone.
 10. The rules say that the account can't be lent. If Members confirms that it was lent, the suspension lasts 30 days.
@@ -114,7 +114,7 @@ Then choose: **would you publish the daily purchase limit?** Write your decision
 
 ## 4. Write the notice (30 min)
 
-Write it in **250 words at most**. The same text is sent by email and printed at the checkout. Where each person's purchases go, put a gap: `[purchases]`.
+Write it in **300 words at most**. The same text is sent by email and printed at the checkout. Where each person's purchases go, put a gap: `[purchases]`.
 
 It has to answer the six questions: what was decided, with which data, how to correct a fact, who reviews it, by when and what happens in the meantime. And say, if you held something back, what kind of thing it is and who sees it.
 
@@ -143,7 +143,7 @@ Don't promise anything the sheet doesn't allow. If you want to offer something n
 
 “It reaches them” is the only thing you can't see in the text: there, note whether it is by email or at the checkout.
 
-3. If something breaks, correct the notice and walk through it again with **all three**. Save that “Version 2” and note what changed. If nothing broke, choose a sentence, delete it and say who it leaves out.
+3. If something breaks, correct the notice and walk through it again with **all three**. Save that “Version 2” and note what changed. If nothing broke, choose a sentence, delete it and say who it leaves out, or which other sentence covers that step.
 4. Uncover the sheet and write what Members should answer each person, and why.
 
 ## 6. Another case, no guide (15 min)

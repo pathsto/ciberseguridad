@@ -19,9 +19,9 @@ Los casos, los nombres y los teléfonos son ficticios. No agregues datos de pers
 
 5. ¿Qué dos condiciones tiene que cumplir una decisión para entrar en el apartado 1? ¿Qué tres cosas se pueden pedir, como mínimo, en los casos del apartado 3?
 
-**[Informe sobre Robodebt, volumen 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf)**, en inglés. Es un PDF grande y puede tardar en abrir. De «Overview of Robodebt», leé las páginas **xxiv a xxvi**, el **primer párrafo de la xxvii** y los **tres últimos de la xxix**. En el archivo son la 30 a la 33 y la 35. Después, la **recomendación 17.1**, en la página **xvi** (22 del archivo).
+Antes de abrir el texto que sigue: el informe trata temas difíciles, y su página xxvii menciona un suicidio. Esa página no hace falta: salteala.
 
-El informe avisa que trata temas difíciles. El resto de la página xxvii menciona un suicidio; no hace falta leerlo.
+**[Informe sobre Robodebt, volumen 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf)**, en inglés. Es un PDF grande y puede tardar en abrir. De «Overview of Robodebt», leé la página **xxiv** entera, los **dos primeros párrafos de la xxv**, en la **xxvi** desde «Those were respects» hasta «any behavioural insight at all», y los **tres últimos párrafos de la xxix**. En el archivo son la 30, 31, 32 y 35. Después, la **recomendación 17.1**, en la página **xvi** (22 del archivo).
 
 | En el informe | Qué quiere decir |
 |---|---|
@@ -88,7 +88,7 @@ Ciro trabajó en todas: en su fila «sin trabajo», poné «no hubo».
 4. Con la cuenta suspendida no se puede comprar. El saldo no se pierde.
 5. Revisa la oficina de Socios. Puede levantar la suspensión, corregir una compra mal anotada o confirmar la suspensión. La caja no puede hacer nada de eso.
 6. Socios atiende de lunes a viernes de 9 a 13, en el almacén Norte y en el teléfono 555-0142. También recibe notas en papel: se dejan en la caja de cualquiera de los dos almacenes y le llegan el mismo día.
-7. Socios contesta por el medio que la persona elija: teléfono, correo o un sobre en la caja. El mes pasado contestó todo en uno o dos días hábiles.
+7. Socios contesta por el medio que la persona elija: teléfono, correo o un sobre en la caja. Se comprometió a contestar en dos días hábiles, y el mes pasado cumplió siempre.
 8. El aviso sale por correo. Hay 300 cuentas sin correo. Cuando la caja rechaza una compra, puede imprimir el texto que le indiquen. Hoy imprime «Operación rechazada».
 9. Mientras revisa, Socios puede autorizar, en el día, que la persona compre en la caja mostrando su documento. Hoy no se lo cuenta a nadie.
 10. El reglamento dice que la cuenta no se presta. Si Socios confirma un préstamo, la suspensión dura 30 días.
@@ -111,7 +111,7 @@ Después elegí: **¿publicarías el límite de compras por día?** Escribí tu 
 
 ## 4. Escribir el aviso (30 min)
 
-Escribilo en **250 palabras como mucho**. El mismo texto se manda por correo y se imprime en la caja. Donde van las compras de cada persona, poné un hueco: `[compras]`.
+Escribilo en **300 palabras como mucho**. El mismo texto se manda por correo y se imprime en la caja. Donde van las compras de cada persona, poné un hueco: `[compras]`.
 
 Tiene que contestar las seis preguntas: qué se decidió, con qué datos, cómo se corrige uno, quién revisa, en qué plazo y qué pasa mientras tanto. Y decir, si guardaste algo, qué clase de cosa es y quién la ve.
 
@@ -140,7 +140,7 @@ No prometas nada que la ficha no permita. Si querés ofrecer algo nuevo, anotalo
 
 «Le llega» es lo único que no se ve en el texto: ahí anotá si es por correo o por la caja.
 
-3. Si algo se corta, corregí el aviso y volvé a recorrerlo con **las tres**. Guardá esa «Versión 2» y anotá qué cambió. Si no se cortó nada, elegí una frase, borrala y contá a quién deja afuera.
+3. Si algo se corta, corregí el aviso y volvé a recorrerlo con **las tres**. Guardá esa «Versión 2» y anotá qué cambió. Si no se cortó nada, elegí una frase, borrala y contá a quién deja afuera, o qué otra frase cubre ese paso.
 4. Destapá la ficha y escribí qué debería contestarle Socios a cada persona, y por qué.
 
 ## 6. Otro caso, sin guía (15 min)

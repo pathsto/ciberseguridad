@@ -1,5 +1,5 @@
 ---
-original: 373063e4f17a
+original: 0abd1e504049
 ---
 # Six questions for a notice
 
@@ -35,8 +35,8 @@ Sometimes the fact is right and the conclusion isn't. Maybe Amparo didn't return
 You'll read them in the practice. This is a summary for thinking about a case, **not legal advice**: what applies to a real situation depends on the country and the facts.
 
 - **Law 25,326**, from Argentina, on personal data. Article 14 lets you ask for your own data held in a public data bank, or in a private one meant to provide reports, after proving who you are. Article 15 asks for it to be given in clear words. Article 16 gives a maximum of five working days to correct a wrong fact. While it is being verified, **the file** has to be blocked or marked as under review: it talks about the data, not about suspending the person.
-- **The same law, Article 20.** A court decision or an administrative act that assesses behavior can't rest only on a profile made by a computer. It doesn't name the decisions of a company.
-- **General Data Protection Regulation**, from the European Union. Article 22 deals with decisions made **solely** by an automated system that affect someone a lot. It has exceptions. In two of them it requires, at least, being able to ask for a person to step in, give your own point of view and contest the decision.
+- **The same law, Article 20.** A court decision or an administrative act (a formal decision by a public body) that assesses behavior can't rest only on a profile made by a computer. It doesn't name the decisions of a company.
+- **General Data Protection Regulation**, from the European Union. Article 22 deals with decisions made **solely** by an automated system that affect someone a lot. It has exceptions. In two of them it requires, at least, being able to ask for a person to step in, give your own point of view and contest the decision, that is, ask for it to be reviewed because you disagree.
 - **Recommendation 17.1** of the report on Robodebt. It is advice for the Australian government: a clear path to ask for a review, an explanation in plain language and rules open to independent experts.
 
 > **Sources:** report on Robodebt, [volume 1](https://web.archive.org/web/20241231202325if_/https://robodebt.royalcommission.gov.au/system/files/2023-07/robodebt_report_volume_1.pdf), pages xvi, xxvi and xxvii, © Commonwealth of Australia 2023, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [Law 25,326](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion), in Spanish, Argentina.gob.ar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); [Regulation (EU) 2016/679](https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32016R0679), EUR-Lex. Changes: translation and our own summary. The six questions and the library case are our own.

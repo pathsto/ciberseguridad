@@ -23,7 +23,7 @@ Dejá en limpio:
 **Validalo con esta lista.** Marcá un punto solo si podés señalar la frase o el renglón que lo muestra:
 
 - [ ] Las cuentas cierran: el total de las 26 quincenas es el mismo en las dos columnas.
-- [ ] El aviso contesta las seis preguntas y tiene 250 palabras o menos.
+- [ ] El aviso contesta las seis preguntas y tiene 300 palabras o menos.
 - [ ] Todo lo que ofrece está en la ficha.
 - [ ] Si guarda algo, dice qué clase de cosa es y quién la ve. No nombra a otra persona ligada a las compras.
 - [ ] Deja contar una explicación aunque el dato esté bien.
