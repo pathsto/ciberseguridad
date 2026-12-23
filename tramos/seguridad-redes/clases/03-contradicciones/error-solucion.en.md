@@ -1,5 +1,5 @@
 ---
-original: 78b9ee63cb82
+original: 2d4ad49ad2e5
 ---
 # Solution: the following week’s report
 
@@ -7,7 +7,7 @@ The wrong ones are **3**, **6** and **8**.
 
 ## The three wrong ones
 
-**3. The way out and the way back are delivered separately.** **Evidence:** packet 3 is addressed to `:6a`. **Minimal test:** read its “To” column. That a response came back shows that the request got outside, and that something passed it on after `:6a`. It doesn’t show that `:01` received it directly. **What was needed:** looking at who each frame goes to, without deducing it from the other one. This is the one that matters most: “there was a response, so it works fine” reassures precisely when there’s a host in the middle.
+**3. The way out and the way back are delivered separately.** **Evidence:** packet 3 is addressed to `:6a`. **Minimal test:** read its “To” column. That a response came back shows that the request got outside, so something passed it on after `:6a`. It may have passed it to `:01`, and that doesn’t change who `mesa` sent it to. **What was needed:** looking at who each frame goes to, without deducing it from the other one. This is the one that matters most: “there was a response, so it works fine” reassures precisely when there’s a host in the middle.
 
 **6. `respaldo` is on the list for that.** **Evidence:** `:03` is the backup router, which also advertises, and the prefix is the expected one. **Minimal test:** look for `:03` on the list and for port 9 in `anuncios solo desde: 1, 9`. The filter did what it had to do. **What was needed:** comparing with the list, not with the idea that there’s only one router.
 

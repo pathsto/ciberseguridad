@@ -1,5 +1,5 @@
 ---
-original: 42b9d4bfccaf
+original: 82b78f5e7b74
 ---
 # The following week’s report
 
@@ -35,7 +35,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 >
 > 1. Packet 2 contradicts the list: `.1` has to be at `:01`.
 > 2. Packets 1 and 7 come from `:01`. That it keeps talking after 2 doesn’t fit with it having been replaced by the card `:6a`.
-> 3. The response in packet 4 was delivered by `:01`, so the request in 3 had also been delivered to `:01`.
+> 3. The response in packet 4 was delivered by `:01`, so `mesa` had also sent the request in 3 to `:01`.
 > 4. The DHCP and advertisement filter was on and packet 2 arrived anyway. That’s to be expected: that filter doesn’t look at ARP.
 > 5. Adding port 7 to the isolated ones would have kept packet 2 from reaching `mesa`, which is on 5.
 > 6. The advertisement in packet 5 doesn’t come from `router`: it contradicts the list, and the filter should have dropped it.

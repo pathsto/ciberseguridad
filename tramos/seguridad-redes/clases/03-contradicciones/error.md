@@ -30,7 +30,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 >
 > 1. El paquete 2 contradice la lista: la `.1` tiene que estar en `:01`.
 > 2. El paquete 1 y el 7 vienen de `:01`. Que siga hablando después del 2 no encaja con que la hayan reemplazado por la placa `:6a`.
-> 3. La respuesta del paquete 4 la entregó `:01`, así que el pedido del 3 también se le había entregado a `:01`.
+> 3. La respuesta del paquete 4 la entregó `:01`, así que `mesa` también le había mandado a `:01` el pedido del 3.
 > 4. El filtro de DHCP y de anuncios estaba puesto y el paquete 2 llegó igual. Es lo esperable: ese filtro no mira ARP.
 > 5. Sumar el puerto 7 a los aislados habría impedido que el paquete 2 llegara a `mesa`, que está en el 5.
 > 6. El anuncio del paquete 5 no viene de `router`: contradice la lista, y el filtro tendría que haberlo descartado.

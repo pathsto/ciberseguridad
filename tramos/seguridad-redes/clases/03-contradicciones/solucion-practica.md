@@ -123,9 +123,11 @@ Cambia en cada corrida, así que no hay una respuesta fija. Lo que más confunde
 
 | | ARP de `:77` | DHCP de `:88` | Anuncio de `:88` |
 | --- | --- | --- | --- |
-| Aislar los tres puertos de escritorio, el 7 y el 8 | Frena hacia los tres; sigue llegando a los puertos sin aislar | Frena | Frena |
+| Aislar los tres puertos de escritorio, el 7 y el 8 | Frena hacia los tres | Frena hacia los tres | Frena hacia los tres |
 | Aceptar DHCP y anuncios del puerto previsto | Nada | Frena | Frena |
 | Vigilar | Avisa | Avisa | Avisa |
+
+Aislar no frena lo que va a los puertos sin aislar. El ARP y el anuncio, que van a todos, siguen llegando a `planos` y a los demás. Una oferta de `:88` también le llegaría a un equipo de esos puertos que pidiera dirección.
 
 **Una elección que sirve:** `dhcp solo desde: 2`, `anuncios solo desde: 1, 9`, `vigilar: si`.
 
@@ -145,7 +147,7 @@ Cuesta mantener al día qué puertos son. No depende de dónde se enchufe el apa
 
 - `aislar: 4, 5, 7, 8, 10`, sin nada más. Frena las tres hacia los escritorios. Si el aparato pasa a un puerto sin aislar, como el 3 o el 6, deja de cubrir. Y `:77` sigue llegando al router y a los servidores.
 - Aislar y además filtrar. Cubre más, y hay dos listas para mantener.
-- Solo `vigilar: si`. No corta nada y no frena nada: vale si alguien puede ir enseguida.
+- Solo `vigilar: si`. No corta nada y no frena nada: vale si alguien puede ir enseguida. La cuenta supone que el programa ve el mensaje. Una oferta para un solo equipo, como la que recibió `catalogo`, puede no verse desde donde vigila.
 
 **Las que no:**
 
@@ -170,7 +172,7 @@ Cuesta mantener al día qué puertos son. No depende de dónde se enchufe el apa
 | | Probado | Dos explicaciones | Dato que las separa |
 | --- | --- | --- | --- |
 | **3** | Desde el puerto 3, `:19` dice tener la `.9` | Placa nueva en `entradas`; otro equipo en su lugar | `ip link` en `entradas` |
-| **4** | Por el puerto del router salió un prefijo de otra red | Alguien cargó mal esa interfaz del router; un cambio de cables o de VLAN juntó las dos redes | La configuración del router y qué cambió el jueves |
+| **4** | Por el puerto del router salió un prefijo de otra red | Alguien cargó mal esa interfaz del router; el router lleva las dos redes por el mismo cable, y el switch, que las separa por configuración (VLAN), quedó mal configurado y las mezcló | La configuración del router y la del switch, y qué cambió el jueves |
 | **7** | En el puerto 8 hay algo que ofrece direcciones con otro router | Un servidor viejo encendido por error; uno puesto a propósito | Qué hay en el puerto 8, su configuración y quién lo encendió |
 
 **Las medidas.** Para el 7, aceptar DHCP solo desde el puerto 2: no cubre un error de `reparto`. Para el 4, el filtro por puerto no sirve, porque viene del lugar previsto. Algunos switches comparan también el prefijo; si el del museo no puede, queda vigilar los anuncios, que avisa y no frena.

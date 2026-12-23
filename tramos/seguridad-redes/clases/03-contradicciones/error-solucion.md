@@ -4,7 +4,7 @@ Las equivocadas son la **3**, la **6** y la **8**.
 
 ## Las tres equivocadas
 
-**3. La ida y la vuelta se entregan por separado.** **Evidencia:** el paquete 3 va dirigido a `:6a`. **Prueba mínima:** leer su columna «Para». Que haya vuelto una respuesta muestra que el pedido llegó afuera, y que algo lo pasó después de `:6a`. No muestra que lo haya recibido `:01` directamente. **Qué hacía falta:** mirar a quién va cada trama, sin deducirlo de la otra. Es la que más importa: «hubo respuesta, así que anda bien» tranquiliza justo cuando hay un equipo en el medio.
+**3. La ida y la vuelta se entregan por separado.** **Evidencia:** el paquete 3 va dirigido a `:6a`. **Prueba mínima:** leer su columna «Para». Que haya vuelto una respuesta muestra que el pedido llegó afuera, así que algo lo pasó después de `:6a`. Pudo pasárselo a `:01`, y eso no cambia a quién se lo mandó `mesa`. **Qué hacía falta:** mirar a quién va cada trama, sin deducirlo de la otra. Es la que más importa: «hubo respuesta, así que anda bien» tranquiliza justo cuando hay un equipo en el medio.
 
 **6. `respaldo` está en la lista para eso.** **Evidencia:** `:03` es el router de reserva, que también anuncia, y el prefijo es el previsto. **Prueba mínima:** buscar `:03` en la lista y el puerto 9 en `anuncios solo desde: 1, 9`. El filtro hizo lo que tenía que hacer. **Qué hacía falta:** comparar con la lista, no con la idea de que el router es uno solo.
 

@@ -160,7 +160,7 @@ Después del lunes no hay más paquetes de `:09`. Alguien escribió este informe
 5. «`boleteria` eligió la oferta del paquete 7.»
 6. «El paquete 7 lo mandó un atacante, que copió la dirección del servidor.»
 
-Entregá:
+Entregá, en notas de un renglón:
 
 - un dictamen de cada punto: **correcto** si estos datos lo muestran, **equivocado** si lo contradicen, **sin sustento** si no lo muestran ni lo contradicen;
 - para los paquetes 3, 4 y 7: qué está probado, dos explicaciones y el dato que las separa;

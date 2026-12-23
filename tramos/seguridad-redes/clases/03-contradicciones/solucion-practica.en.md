@@ -1,5 +1,5 @@
 ---
-original: a0463d9a55f5
+original: 425c9d6b18fe
 ---
 # Solution: three captures from the kite workshop
 
@@ -126,9 +126,11 @@ It changes with every run, so there’s no fixed answer. What confuses people mo
 
 | | ARP from `:77` | DHCP from `:88` | Advertisement from `:88` |
 | --- | --- | --- | --- |
-| Isolating the three desk ports, 7 and 8 | Stops it toward all three; it still reaches the ports that aren’t isolated | Stops | Stops |
+| Isolating the three desk ports, 7 and 8 | Stops it toward all three | Stops it toward all three | Stops it toward all three |
 | Accepting DHCP and advertisements from the expected port | Nothing | Stops | Stops |
 | Monitoring | Warns | Warns | Warns |
+
+Isolating doesn’t stop what goes to the ports that aren’t isolated. The ARP message and the advertisement, which go to everyone, still reach `planos` and the others. An offer from `:88` would also reach a host on those ports that asked for an address.
 
 **A choice that works:** `dhcp solo desde: 2`, `anuncios solo desde: 1, 9`, `vigilar: si`.
 
@@ -148,7 +150,7 @@ It costs keeping the list of ports up to date. It doesn’t depend on where the 
 
 - `aislar: 4, 5, 7, 8, 10`, with nothing else. It stops all three toward the desks. If the device moves to a port that isn’t isolated, such as 3 or 6, it no longer covers it. And `:77` still reaches the router and the servers.
 - Isolating and also filtering. It covers more, and there are two lists to maintain.
-- Only `vigilar: si`. It cuts nothing off and stops nothing: it’s worth it if someone can go right away.
+- Only `vigilar: si`. It cuts nothing off and stops nothing: it’s worth it if someone can go right away. The calculation assumes that the program sees the message. An offer to a single host, like the one `catalogo` received, may not be seen from where it monitors.
 
 **The ones that don’t:**
 
@@ -173,7 +175,7 @@ It costs keeping the list of ports up to date. It doesn’t depend on where the 
 | | Proven | Two explanations | Fact that separates them |
 | --- | --- | --- | --- |
 | **3** | From port 3, `:19` claims to have `.9` | New card in `entradas`; another host in its place | `ip link` on `entradas` |
-| **4** | A prefix from another network came out through the router’s port | Someone configured that router interface wrongly; a change of cables or VLANs joined the two networks | The router’s configuration and what changed on Thursday |
+| **4** | A prefix from another network came out through the router’s port | Someone configured that router interface wrongly; the router carries both networks over the same cable, and the switch, which separates them by configuration (VLANs), was set up wrongly and mixed them | The router’s configuration and the switch’s, and what changed on Thursday |
 | **7** | On port 8 there’s something that offers addresses with another router | An old server turned on by mistake; one put there on purpose | What’s on port 8, its configuration and who turned it on |
 
 **The measures.** For 7, accepting DHCP only from port 2: it doesn’t cover a mistake by `reparto`. For 4, the filter by port is no use, because it comes from the expected place. Some switches also compare the prefix; if the museum’s can’t, that leaves monitoring the advertisements, which warns and doesn’t stop.

@@ -18,7 +18,7 @@ Encontrar el equipo arregla el caso de hoy. Para el próximo hay tres medidas, y
 bridge link set dev eth3 isolated on
 ```
 
-`bridge link set` cambia un puerto, `dev eth3` dice cuál e `isolated on` lo aísla. Un puerto aislado se comunica solo con los que no lo están. En un switch comprado, la opción está en su panel, con el nombre que le puso el fabricante. No hace falta correrlo para esta clase.
+`bridge link set` cambia un puerto, `dev eth3` dice cuál e `isolated on` lo aísla. Un puerto aislado se comunica solo con los que no lo están. En un switch comprado, la opción está en su panel, con el nombre que le puso el fabricante. No hace falta correrlo para esta clase. El comando sale del manual de Debian 13: no se probó en un equipo.
 
 **Aceptar solo del puerto previsto.** Para los anuncios se llama **RA-Guard**; para DHCP, *DHCP snooping*. En su forma más simple se eligen los puertos permitidos y el resto se descarta. Hay que incluir a todos los que corresponden: si hay un router de reserva y nadie anota su puerto, el día que haga falta sus anuncios no van a llegar.
 

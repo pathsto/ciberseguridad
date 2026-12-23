@@ -1,5 +1,5 @@
 ---
-original: 589bcd024d28
+original: c1d8bf486b2e
 ---
 # Three captures from the kite workshop
 
@@ -163,7 +163,7 @@ After Monday there are no more packets from `:09`. Someone wrote this report:
 5. “`boleteria` chose the offer in packet 7.”
 6. “Packet 7 was sent by an attacker, who copied the server’s address.”
 
-Hand in:
+Hand in, as one-line notes:
 
 - a verdict on each point: **correct** if this data shows it, **wrong** if it contradicts it, **unsupported** if it neither shows nor contradicts it;
 - for packets 3, 4 and 7: what is proven, two explanations and the fact that separates them;

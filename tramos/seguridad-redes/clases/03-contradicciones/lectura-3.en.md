@@ -1,5 +1,5 @@
 ---
-original: f9d92a1e7d99
+original: 4c51e5b5a95b
 ---
 # Isolating, accepting from one port only, or monitoring
 
@@ -21,7 +21,7 @@ Finding the host fixes today’s case. For the next one there are three measures
 bridge link set dev eth3 isolated on
 ```
 
-`bridge link set` changes a port, `dev eth3` says which one and `isolated on` isolates it. An isolated port only communicates with ports that aren’t. On a switch you buy, the option is in its control panel, under whatever name the manufacturer gave it. You don’t need to run this for the class.
+`bridge link set` changes a port, `dev eth3` says which one and `isolated on` isolates it. An isolated port only communicates with ports that aren’t. On a switch you buy, the option is in its control panel, under whatever name the manufacturer gave it. You don’t need to run this for the class. The command comes from the Debian 13 manual: it wasn’t tested on a machine.
 
 **Accepting only from the expected port.** For advertisements it’s called **RA-Guard**; for DHCP, *DHCP snooping*. In its simplest form you choose the allowed ports and the rest is dropped. You have to include everyone who belongs: if there’s a backup router and no one writes down its port, the day it’s needed its advertisements won’t arrive.
 
