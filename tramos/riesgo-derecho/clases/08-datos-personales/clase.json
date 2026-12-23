@@ -1,0 +1,193 @@
+{
+  "id": "riesgo-derecho/08",
+  "titulo": "Datos personales: saber qué hay, para qué y hasta cuándo",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "objetivos": [
+    "Completar un registro con una fila por uso: para qué, qué datos, de quién, quién decide, quién más los recibe, en qué país quedan y cuándo se borran",
+    "Encontrar en un registro un dato sin propósito, uno sin fecha de borrado, una copia que nadie anotó y un envío a otro país",
+    "Decidir con dos textos de un mismo artículo si una organización queda exceptuada, y comprobar cuál rige",
+    "Seguir un pedido de borrado hasta cada copia y decidir qué se borra y qué se conserva, con motivo y fecha",
+    "Contestar el pedido sin prometer más de lo que se hizo"
+  ],
+  "saber_antes": [
+    "Distinguir un dato de sus copias, como en la clase 1 de Introducción a la seguridad.",
+    "Saber para qué sirve una copia de seguridad y qué trae de vuelta al restaurarla, como en la clase 3 de ese tramo.",
+    "Completar una tabla a mano o en una planilla. No hace falta saber derecho: la clase trae los artículos que usa."
+  ],
+  "entender": [
+    "Por qué el registro lleva una fila por uso y no una por programa.",
+    "Por qué borrar una ficha no borra todas sus copias, y cuáles agrega un agente.",
+    "Por qué «borren todo» no siempre termina con todo borrado, y qué hay que decir entonces."
+  ],
+  "construir": {
+    "que": "El registro de datos personales de una academia ficticia y la respuesta a una persona que pidió que borraran todo lo suyo.",
+    "comprobar": "Compará tu lista de copias con la de la solución: ninguna puede quedar sin decisión, y cada dato que se conserva necesita un motivo escrito y una fecha. Después buscá en tu respuesta la palabra «todo». Si dice que se borró todo y en tu lista queda algo guardado, la respuesta afirma algo falso."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/03"
+  ],
+  "minutos": 276,
+  "bibliografia": [
+    {
+      "ref": "ley-25326",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 2, 4, 12, 14, 15 y 16: qué es cada cosa, para qué se puede usar un dato, cuándo se destruye y en qué plazo se contesta. Se nombran también el 11, el 21, el 24 y el 25."
+    },
+    {
+      "ref": "decreto-1558",
+      "grupo": "base",
+      "para_que": "En español. Reglamenta la ley anterior. Se usan los artículos 1 y 12 del anexo I: a qué bases alcanza y una excepción más para enviar datos a otro país."
+    },
+    {
+      "ref": "cccn-ar",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 6, 320 y 328: cómo se cuentan los días, quién lleva contabilidad y cuánto se guardan los comprobantes."
+    },
+    {
+      "ref": "rgpd-es",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 5 y 30: los principios y qué tiene que decir el registro. Se nombran también el 3, el 12, el 17, el 35 y el 83. Trae el texto del artículo 30, apartado 5, que regía el 18 de diciembre de 2026."
+    },
+    {
+      "ref": "rgpd-en",
+      "grupo": "base",
+      "para_que": "El mismo reglamento, en la edición oficial en inglés."
+    },
+    {
+      "ref": "rgpd-cambio-30-es",
+      "grupo": "base",
+      "para_que": "En español. Página 20: el texto nuevo del artículo 30, apartado 5. Página 37: cuándo empieza a regir."
+    },
+    {
+      "ref": "rgpd-cambio-30-en",
+      "grupo": "base",
+      "para_que": "El mismo cambio, en inglés, en las mismas páginas."
+    },
+    {
+      "ref": "aepd-agentica",
+      "grupo": "profundizar",
+      "para_que": "Solo en español. Los apartados V.D y V.E, páginas 37 a 39: qué revisar en el registro al sumar un agente y qué pasa con su memoria cuando alguien pide borrar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Borren todo lo mío» · 6 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. A una academia de idiomas le escribe una persona que terminó su curso: «Borren todo lo mío». Sin buscar nada, escribí: 1) en qué lugares buscarías sus datos; 2) si hay algo que no borrarías, y por qué; 3) qué le contestarías, en dos renglones. Guardá tu respuesta: al final vas a volver a ella."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Un dato y sus copias · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Una fila por uso · 7 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cuántas filas son? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Lo que falta en el registro · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué hueco es? · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "articulos",
+      "tipo": "recurso",
+      "titulo": "Dos pedidos, dos plazos · 8 min",
+      "ref": "ley-25326",
+      "para_que": "Leé los artículos 14 y 16 en el texto oficial. De cada uno anotá qué puede pedir una persona, en cuántos días hay que cumplir y si son corridos o hábiles. Después buscá en el 16 las dos situaciones en las que no se borra. Lo vas a usar en la lectura que sigue. La página está solo en español; si no la podés leer, la lectura trae los dos artículos resumidos."
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Del pedido a la respuesta · 8 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se borra o se conserva? · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "registro",
+      "tipo": "practica",
+      "titulo": "El registro de la academia · 50 min",
+      "archivo": "registro.md",
+      "entrega": true,
+      "solucion": "registro-solucion.md"
+    },
+    {
+      "id": "exceptuada",
+      "tipo": "practica",
+      "titulo": "¿Queda exceptuada? · 25 min",
+      "archivo": "exceptuada.md",
+      "entrega": true,
+      "solucion": "exceptuada-solucion.md"
+    },
+    {
+      "id": "pedido",
+      "tipo": "practica",
+      "titulo": "El pedido de Julieta · 50 min",
+      "archivo": "pedido.md",
+      "entrega": true,
+      "solucion": "pedido-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "«Contestale que no tenemos nada» · 25 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota del club de ajedrez · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada · 20 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "original": "a560f8c3eae3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A tailor’s shop writes each customer’s measurements in a notebook, takes a photo of them with the phone and sends it by message to the seamstress. Someone crosses out a page of the notebook and says: “Done, we no longer have their measurements.” Is that true?",
+      "respuesta_modelo": "No. The photo is still on the phone, and the message is on the shop’s phone and on the seamstress’s.",
+      "explicacion": "There is one piece of data and several copies. Crossing out a page changes only one. The most likely mistake is to think of the place where it was first written and forget the places it went through. To find them, follow the route: who wrote it, who received it and with what. If any of those phones makes automatic copies, there are more."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On Monday a library deletes a person’s file. On Wednesday the disk breaks and it restores Sunday’s backup. What happens to that file?",
+      "opciones": [
+        "It is still deleted, because deleting is final",
+        "It appears again, because the backup is earlier",
+        "It is damaged, because the backup and the disk do not match"
+      ],
+      "explicacion": "It comes back. Sunday’s backup holds what was there on Sunday, and the file was there. The most likely mistake is to believe that deleting in one place also deletes from earlier backups. Restoring brings back what was needed and what had already been removed: that is why you have to know what was deleted after the backup."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A hardware shop is finding out whether a supplier deleted a list of customers. Nobody asked the supplier and there is no message on the subject. What can be written?",
+      "opciones": [
+        "That the supplier deleted it, because nobody reported a problem",
+        "That the supplier still has it, because nobody asked for anything",
+        "That it is not on record, and who to ask"
+      ],
+      "explicacion": "It is not on record. The data is missing and you can ask for it. The other two turn a silence into an answer. The most likely mistake is the first one, because it is the reassuring one. In this class, every “it’s already deleted” will need someone to have done it or confirmed it."
+    }
+  }
+}

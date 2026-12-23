@@ -1,0 +1,28 @@
+{
+  "original": "d2fed33b517b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A hardware shop keeps each customer’s email address in a single program. It uses it to say that an order has arrived and to send offers. It wants to write in a table what it does with people’s data and when it deletes it. How many rows does it need?",
+      "opciones": [
+        "One: the data is the same",
+        "One: the program is the same",
+        "Two: the uses are different"
+      ],
+      "explicacion": "Two. The order notice ends when the customer picks up the order; the offers, when the person no longer wants them. With a single row you cannot write when the data is deleted. The most likely mistake is to count programs, because that is what you see on the screen. One program can serve five uses, and one use can go through three programs."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A cinema hires a company to send its emails about new films. The company uses the list the cinema gives it and sends only what the cinema asks for. Who goes in the “Who decides” column?",
+      "opciones": [
+        "The cinema",
+        "The email company",
+        "Both, because both have the list"
+      ],
+      "explicacion": "The cinema: it decides what the list is used for. The company goes in “Who else receives it” and works on the cinema’s behalf. The most likely mistake is the third one, because having the data seems the same as deciding about it. If the company used the list to sell its own products, it would be deciding a use of its own, and that would have to be looked at separately."
+    },
+    "c1-3": {
+      "enunciado": "In the reading there was a row left to complete: collecting the game library’s membership fee. What did you write, and where did you put question marks?",
+      "respuesta_modelo": "Collect the fee · name, amount and date · members · the game library decides · the accountant receives it · country: ? · deleted: ?. The copies are in the spreadsheet, in the sent emails and in what the accountant keeps.",
+      "explicacion": "Two columns have no data: the country and the deletion date. The paragraph does not say where the email service runs or how long the spreadsheet is kept. The most likely mistake is to write “Argentina” because the game library is there: the data may be somewhere else. It is also easy to forget the sent email, which is one copy a month."
+    }
+  }
+}

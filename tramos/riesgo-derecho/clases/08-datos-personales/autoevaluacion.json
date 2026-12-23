@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El registro de una óptica tiene esta fila: «Para qué: por si hacen falta. Datos: nombre y teléfono de quien pregunta un precio. Se borran: al año». ¿Qué hay que arreglar primero?",
+      "opciones": [
+        "La fecha: un año es demasiado",
+        "El propósito: «por si hacen falta» no dice un uso",
+        "Los datos: con el teléfono solo alcanza"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin un uso no se puede saber si un año es mucho ni si sobra el nombre: las otras dos respuestas dependen de esta. El error más probable es discutir la fecha, porque es el único número. Con un uso escrito, como «avisar cuando baja un precio», la fecha y los datos se eligen solos. Si nadie puede nombrarlo, se dejan de pedir."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un camping hace una copia de seguridad todas las noches a las 2 y guarda cada una 14 días. El 3 de marzo al mediodía borra la ficha de una persona. Si nadie restaura nada, ¿qué día se borra la última copia que la incluye?",
+      "opciones": [
+        "El 3 de marzo",
+        "El 16 de marzo",
+        "El 17 de marzo"
+      ],
+      "correcta": 2,
+      "explicacion": "La copia del 3 de marzo se hizo a las 2, antes del borrado: todavía incluye la ficha. 3 más 14 es 17. Si elegiste el 16, tomaste la copia del día 2. El error más probable es el primero: pensar que la ficha desaparece de todos lados cuando se borra de la base. Ese 17 es la fecha que va en la respuesta a la persona."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un vivero de Argentina suma un agente que atiende el teléfono, graba la llamada, la pasa a texto y deja un resumen en la ficha del cliente. El registro no cambió: «Contestar consultas · nombre y teléfono · nadie más los recibe · Argentina · se borran a los 6 meses». ¿Qué revisás y qué le preguntás al proveedor?",
+      "respuesta_modelo": "Reviso los datos: ahora hay voz, texto y resumen. Reviso quién los recibe, el país y los plazos de cada copia. Le pregunto dónde guarda la grabación y el texto, cuánto tiempo, si el agente tiene memoria y cómo se borra a una persona.",
+      "explicacion": "El uso es el mismo y casi todo lo demás pudo cambiar. Tu respuesta sirve si nombra al menos tres copias nuevas (grabación, texto y resumen) y pregunta país y plazo. El error más probable es agregar «lo recibe el proveedor» y dejar los 6 meses para todo: cada copia puede durar distinto. Mientras no conteste, va «sin dato», no «Argentina»."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Supongamos que ya rige el texto nuevo del artículo 30, apartado 5: exceptúa a organizaciones de menos de 1000 personas, salvo para una actividad que probablemente traiga un alto riesgo. Una cadena de gimnasios con 600 empleados hace dos cosas: manda un boletín y trata a gran escala datos de salud de sus socios, uno de los ejemplos de alto riesgo. ¿Para qué tiene que llevar el registro?",
+      "opciones": [
+        "Para nada: son menos de 1000",
+        "Para los datos de salud",
+        "Para las dos cosas: una es de alto riesgo y eso alcanza a toda la cadena"
+      ],
+      "correcta": 1,
+      "explicacion": "El texto nuevo decide actividad por actividad: la excepción cae para los datos de salud y, en principio, sigue para el boletín. El error más probable es el primero: leer el número y parar ahí. El tercero aplica a toda la organización lo que el texto pide para una actividad. Que no sea obligatorio anotar el boletín no quiere decir que no convenga: si alguien pide salir, hay que saber dónde está."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una persona tiene alquilada una sala de ensayo hasta diciembre y escribe: «Sáquenme de los correos de ofertas». Alguien del equipo empieza a borrar su ficha, sus reservas y su teléfono. ¿Qué le decís?",
+      "respuesta_modelo": "Que pare. Pidió salir de las ofertas, un solo uso. Hay que sacarla de esa lista. La ficha y las reservas siguen, porque tiene la sala hasta diciembre.",
+      "explicacion": "El registro tiene una fila por uso, y el pedido toca una. El error más probable es creer que borrar de más siempre es más respetuoso: acá la dejaría sin su reserva. Conviene contestarle qué se hizo: «ya no vas a recibir ofertas; tus reservas siguen igual». Si la lista está copiada en un servicio de envíos, hay que sacarla también de ahí."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una editorial le pidió a un proveedor que borrara los datos de una autora. El proveedor contestó: «Recibido, lo vemos esta semana». Hoy hay que contestarle a la autora. ¿Qué se puede escribir?",
+      "opciones": [
+        "«El proveedor ya borró tus datos»",
+        "«El proveedor se negó a borrar tus datos»",
+        "«Se lo pedimos al proveedor y todavía no lo confirmó»"
+      ],
+      "correcta": 2,
+      "explicacion": "Consta que se pidió y que lo recibieron. No consta que se haya borrado ni que se hayan negado. El error más probable es el primero: tranquiliza y todavía no pasó. Es la misma honestidad que se usa con un árbol de ataque o con un registro: lo que no se sabe se dice. Después hay que volver a preguntar y avisarle a la autora."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. A una escuela de cocina se le rompe la base. Restaura la copia de hace diez días y todo vuelve a funcionar. En esos diez días había borrado, a pedido, a tres personas, y se habían inscripto cinco. ¿Qué dos cosas hay que hacer y con qué datos?",
+      "respuesta_modelo": "Volver a cargar a las cinco, con sus formularios o correos, y volver a borrar a las tres, con la lista de pedidos cumplidos.",
+      "explicacion": "La copia trae el estado de hace diez días: faltan las cinco y sobran las tres. El error más probable es acordarse solo de lo que falta, porque alguien va a reclamar su lugar en el curso. Las tres que volvieron no se notan hasta que reciben un correo. Por eso conviene guardar una nota mínima de cada borrado mientras existan copias anteriores."
+    }
+  ]
+}
