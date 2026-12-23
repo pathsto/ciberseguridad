@@ -1,14 +1,14 @@
 {
-  "original": "f7c36b2e5744",
+  "original": "bbb7fca52909",
   "preguntas": {
     "final-1": {
-      "enunciado": "Fictional case. The contract for `reservar_sala` (“book a room”) has `sala` (“room”), required, and `proyector` (“projector”), optional: if it doesn’t come, the room is booked without a projector. It says nothing about extra fields. `{\"sala\": 2, \"proyetor\": true}` arrives, with the name misspelled. The validator follows JSON Schema. What happens?",
+      "enunciado": "Fictional case. The contract for `reservar_sala` (“book a room”) has `sala` (“room”), required, and `proyector` (“projector”), optional: if it doesn’t come, the room is booked without a projector. The tool uses the fields it knows and doesn’t look at the others. The contract says nothing about extra fields. `{\"sala\": 2, \"proyetor\": true}` arrives, with the name misspelled. The validator follows JSON Schema. What happens?",
       "opciones": [
         "It’s rejected: `proyetor` doesn’t exist in the contract",
         "The room is booked with a projector: it’s clear what was meant",
         "The room is booked without a projector, and nobody gets a warning"
       ],
-      "explicacion": "It’s booked without a projector and in silence. `\"additionalProperties\": false` is missing, so the unknown field is accepted and not used. As the right one was optional, nothing is missing either. The most likely mistake is the first, which assumes a rule that isn’t written. Optional fields are the ones that need that rule most: if they’re misspelled, no other rule notices."
+      "explicacion": "It’s booked without a projector and in silence. `\"additionalProperties\": false` is missing, so the validator accepts the unknown field, and this tool doesn’t look at it. The ones in the practice crashed on an extra field; this one carries on, and the mistake can’t be seen. As the right one was optional, nothing is missing either. The most likely mistake is the first, which assumes a rule that isn’t written. Optional fields are the ones that need that rule most: if they’re misspelled, no other rule notices."
     },
     "final-2": {
       "enunciado": "Fictional case. A model asked to book a cabin for 30 February. The tool booked nothing. Which message lets it correct the request without fear of duplicating the booking?",

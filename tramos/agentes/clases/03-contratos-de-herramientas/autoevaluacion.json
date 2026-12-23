@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. El contrato de `reservar_sala` tiene `sala`, obligatoria, y `proyector`, optativo: si no viene, se reserva sin proyector. No dice nada sobre campos de más. Llega `{\"sala\": 2, \"proyetor\": true}`, con el nombre mal escrito. El validador respeta JSON Schema. ¿Qué pasa?",
+      "enunciado": "Caso ficticio. El contrato de `reservar_sala` tiene `sala`, obligatoria, y `proyector`, optativo: si no viene, se reserva sin proyector. La herramienta usa los campos que conoce y no mira los demás. El contrato no dice nada sobre campos de más. Llega `{\"sala\": 2, \"proyetor\": true}`, con el nombre mal escrito. El validador respeta JSON Schema. ¿Qué pasa?",
       "tipo": "opcion",
       "opciones": [
         "Se rechaza: `proyetor` no existe en el contrato",
@@ -10,7 +10,7 @@
         "Se reserva la sala sin proyector, y nadie recibe un aviso"
       ],
       "correcta": 2,
-      "explicacion": "Se reserva sin proyector y en silencio. Falta `\"additionalProperties\": false`, así que el campo desconocido se acepta y no se usa. Como el correcto era optativo, tampoco falta nada. El error más probable es el primero, que supone una regla que no está escrita. Los campos optativos son los que más necesitan esa regla: si están mal escritos, ninguna otra lo nota."
+      "explicacion": "Se reserva sin proyector y en silencio. Falta `\"additionalProperties\": false`, así que el validador acepta el campo desconocido, y esta herramienta no lo mira. Las de la práctica se cortaban con un campo de más; esta sigue, y el error no se ve. Como el correcto era optativo, tampoco falta nada. El error más probable es el primero, que supone una regla que no está escrita. Los campos optativos son los que más necesitan esa regla: si están mal escritos, ninguna otra lo nota."
     },
     {
       "id": "final-2",

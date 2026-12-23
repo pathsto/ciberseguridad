@@ -1,5 +1,7 @@
 # Tres maneras de estar mal
 
+Las filas de la tabla anterior: con 10 días, el valor no está en la lista (pregunta 6); con `"318"`, `prestamo` no es un entero (5); con `dia`, falta `dias` (3) y `dia` está de más (4). El préstamo 99999 pasa: no hay ningún problema de forma.
+
 ## La forma, los datos y lo que se quería
 
 Un pedido puede fallar en tres lugares distintos:

@@ -57,7 +57,7 @@ El segundo detalle: `"7"` y `7` se leen igual en la pantalla y no son lo mismo. 
 
 ## ¿Y si lo arregla el validador?
 
-Parece amable convertir `"7"` en `7` y seguir. A veces es razonable, si el contrato lo dice. Pero el mismo gesto lleva a convertir `"siete"`, a completar un campo que falta o a cambiar `formatear` por la opción más parecida. Ahí el programa ya no comprueba: adivina.
+Parece amable convertir `"7"` en `7` y seguir. A veces es razonable, si el contrato lo dice. Pero el mismo gesto lleva a convertir `"siete"`, a completar un campo que falta o a cambiar 10 días por 7, que es la opción más parecida. Ahí el programa ya no comprueba: adivina.
 
 En esta clase el validador no cambia nada. Rechaza, dice por qué, y que vuelva a pedir quien pidió.
 

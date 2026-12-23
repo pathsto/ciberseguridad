@@ -1,5 +1,5 @@
 ---
-original: 5722ee250d96
+original: 44b5962b2812
 ---
 # Checking before running
 
@@ -60,7 +60,7 @@ The second detail: `"7"` and `7` read the same on the screen and aren’t the sa
 
 ## What if the validator fixes it?
 
-It seems kind to turn `"7"` into `7` and carry on. Sometimes it’s reasonable, if the contract says so. But the same gesture leads to converting `"seven"`, to filling in a missing field or to changing `formatear` for the most similar option. At that point the program is no longer checking: it’s guessing.
+It seems kind to turn `"7"` into `7` and carry on. Sometimes it’s reasonable, if the contract says so. But the same gesture leads to converting `"seven"`, to filling in a missing field or to changing 10 days to 7, the most similar option. At that point the program is no longer checking: it’s guessing.
 
 In this class the validator changes nothing. It rejects, says why, and whoever asked can ask again.
 

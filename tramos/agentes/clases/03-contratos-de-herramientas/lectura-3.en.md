@@ -1,7 +1,9 @@
 ---
-original: a58f51b383c6
+original: 801a95f6e0db
 ---
 # Three ways of being wrong
+
+The rows of the previous table: with 10 days, the value isn’t on the list (question 6); with `"318"`, `prestamo` isn’t a whole number (5); with `dia`, `dias` is missing (3) and `dia` is extra (4). Loan 99999 passes: there is no problem of shape.
 
 ## The shape, the data and what was wanted
 

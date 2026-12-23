@@ -1,5 +1,5 @@
 ---
-original: b0cee6b647a7
+original: b1f0338b331e
 ---
 # Three tools and ten requests
 
@@ -14,9 +14,11 @@ The practice adds up to 170 minutes in six parts. You can stop at the end of any
 **Choose a route** and note it down:
 
 - **With Python 3.9 or later,** on Linux, macOS or Windows. There’s nothing else to install. We haven’t tried the practice on Windows: if something comes out different, note it down.
-- **Without running anything:** you write the contracts, the validator and the predictions, and use the saved output at the end. Next to each result write “read”, not “ran”. Don’t open that output before writing your prediction.
+- **Without running anything:** you write the contracts, the validator and the predictions, and use the saved output at the end. Next to each result write “read”, not “ran”. Don’t open that output before writing your prediction. Where the practice uses `check.py`, skip the run and the counts: when you finish the practice, compare your contracts and your validator with the solution.
 
 The programs and their output are in Spanish. `buscar_equipo` is “look up a machine”, `crear_tarea` is “create a task” and `enviar_aviso` is “send a notice”. Among the fields, `equipo` is “machine”, `accion` is “action”, `detalle` is “detail”, `tarea` is “task” and `texto` is “text”. The three actions are `revisar` (check), `actualizar` (update) and `reemplazar` (replace). `REVISAR`, in capitals, means “review this one”, and `bien` means “fine”. You can write your texts in English.
+
+In the output of `correr.py`, `pide` is “asks for”, `validador` is “validator” and `ejecución` is “run”. `La forma está bien` means “the shape is fine”; `no se ejecutó`, “it wasn’t run”; `hecho`, “done”; `SE CORTÓ`, “it crashed”; and `la herramienta contestó un error`, “the tool answered with an error”. `Cómo quedó la base` is “how the database was left” and `avisos: ninguno` is “notices: none”. The requests also use `borrar_equipo` (“delete a machine”), `formatear` (“format”) and `urgente` (“urgent”).
 
 ## 1. Prepare and read (30 min)
 
@@ -115,7 +117,7 @@ If you get stuck for more than 15 minutes on a step, leave it, go on to the next
 
 1. Run `python3 correr.py` and complete the last two columns of the table. Which requests did you get wrong? What had you looked at?
 2. Compare the database with the one from part 3. Which task is no longer there?
-3. Request 6 passes the validator and creates nothing. Who stopped it, and what does the message say has to be done?
+3. Request 6 passes the validator and creates nothing. The message says: “There is no machine E-9: they go from E-1 to E-4. No task was created. Confirm the number with whoever asked for it.” Who stopped it, and what does the message say has to be done?
 4. Request 10 passes everything. Read again what the person said. What came out wrong, and why wouldn’t any rule in the contract have seen it?
 5. **The whole loop.** `ciclo.py` uses a **fake model**: a function with the form `modelo(mensajes, herramientas)` that answers from a script already written, with no internet. Read it. **Prediction:** how many messages will there be, who writes each one and what will be left in the database? Run `python3 ciclo.py` and compare. Does this script prove that a real model would correct its request?
 6. **Two requests of yours.** Copy this into a new file, `mios.json`, in the same folder. The first is a well-made notice; the second, an empty one:

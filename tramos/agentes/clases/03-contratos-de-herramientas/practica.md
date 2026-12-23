@@ -11,7 +11,7 @@ La práctica suma 170 minutos en seis partes. Podés cortar al terminar cualquie
 **Elegí una vía** y anotala:
 
 - **Con Python 3.9 o posterior,** en Linux, macOS o Windows. No hay que instalar nada más. No probamos la práctica en Windows: si algo da distinto, anotalo.
-- **Sin correr nada:** escribís los contratos, el validador y las predicciones, y usás las salidas guardadas del final. Junto a cada resultado anotá «leído», no «ejecutado». No abras esas salidas antes de escribir tu predicción.
+- **Sin correr nada:** escribís los contratos, el validador y las predicciones, y usás las salidas guardadas del final. Junto a cada resultado anotá «leído», no «ejecutado». No abras esas salidas antes de escribir tu predicción. Donde la práctica usa `check.py`, salteá la corrida y las cuentas: al terminar la práctica, compará tus contratos y tu validador con la solución.
 
 ## 1. Preparar y leer (30 min)
 
