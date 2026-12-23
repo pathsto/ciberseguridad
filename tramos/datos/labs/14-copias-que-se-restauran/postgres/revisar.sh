@@ -12,7 +12,10 @@ preguntar "$NUEVO" ensayo2 'SELECT 1' > /dev/null || { echo 'No llego a la base 
 
 mal=0
 decir() {
-    if [[ "$2" == "$3" ]]; then echo "bien  $1"; else echo "MAL   $1"; mal=1; fi
+    if [[ "$2" == "$3" ]]; then echo "bien  $1"; return; fi
+    echo "MAL   $1 (con < lo que tenía la original; con >, lo que hay en ensayo2)"
+    diff <(echo "$2") <(echo "$3") | sed -n 's/^[<>]/      &/p'
+    mal=1
 }
 # comparar <qué> <consulta>: tiene que dar lo mismo en las dos.
 comparar() {
@@ -37,7 +40,7 @@ decir 'filas de plantas, como al copiar' "$plantas" \
     "$(preguntar "$NUEVO" ensayo2 'SELECT id, genero, sala FROM plantas ORDER BY id' 2>&1 || true)"
 decir 'filas de floraciones, como al copiar' "$floraciones" \
     "$(preguntar "$NUEVO" ensayo2 'SELECT id, planta, fecha FROM floraciones ORDER BY id' 2>&1 || true)"
-comparar 'restricciones' "SELECT conrelid::regclass, contype, pg_get_constraintdef(oid) FROM pg_constraint
+comparar 'restricciones' "SELECT conrelid::regclass::text, contype::text, pg_get_constraintdef(oid) FROM pg_constraint
     WHERE connamespace = 'public'::regnamespace ORDER BY 1, 2, 3"
 comparar 'columnas obligatorias' "SELECT table_name, column_name, data_type, is_nullable FROM information_schema.columns
     WHERE table_schema = 'public' ORDER BY 1, 2"

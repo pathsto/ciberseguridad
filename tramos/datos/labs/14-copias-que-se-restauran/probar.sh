@@ -153,14 +153,22 @@ igual 'tablas después de fallar' 0 "$(psql -X -At -h "$NUEVO" -d ensayo3 -c "SE
 # El archivo completo de roles choca con el administrador, que ya existe.
 if psql -X -q -v ON_ERROR_STOP=1 -h "$NUEVO" -d postgres < trabajo/roles.sql > salida.txt 2>&1; then fallar 'entraron todos los roles'; fi
 cat salida.txt
+# La primera restauración, la que quedó sin roles, no tiene que pasar.
+psql -X -q -h "$NUEVO" -d postgres -c 'ALTER DATABASE ensayo2 RENAME TO aparte' -c 'ALTER DATABASE ensayo RENAME TO ensayo2'
+if bash check.sh postgres > salida.txt; then fallar 'aceptó la restauración sin roles'; fi
+cat salida.txt
+igual 'avisos sin roles' 3 "$(grep -c MAL salida.txt)"
+psql -X -q -h "$NUEVO" -d postgres -c 'ALTER DATABASE ensayo2 RENAME TO ensayo' -c 'ALTER DATABASE aparte RENAME TO ensayo2'
 # Parar y volver a iniciar conserva los datos.
 bash postgres/servidor.sh parar; bash postgres/servidor.sh iniciar
 bash check.sh postgres > /dev/null || fallar 'se perdió algo al reiniciar'
 . trabajo/pg/entorno
 psql -X -q -h "$NUEVO" -d ensayo2 -c 'REVOKE SELECT ON plantas FROM orq_lectura'
 if bash check.sh postgres > salida.txt; then fallar 'aceptó un permiso de menos'; fi
-igual 'avisos' 'MAL   permisos sobre las tablas' "$(grep MAL salida.txt)"
+cat salida.txt
+igual 'avisos' 'MAL   permisos sobre las tablas' "$(grep MAL salida.txt | cut -d'(' -f1 | sed 's/ $//')"
 psql -X -q -h "$NUEVO" -d ensayo2 -c 'GRANT SELECT ON plantas TO orq_lectura; ALTER TABLE floraciones DROP CONSTRAINT floraciones_planta_fkey'
 if bash check.sh postgres > salida.txt; then fallar 'aceptó una restricción de menos'; fi
-igual 'avisos' 'MAL   restricciones' "$(grep MAL salida.txt)"
+cat salida.txt
+igual 'avisos' 'MAL   restricciones' "$(grep MAL salida.txt | cut -d'(' -f1 | sed 's/ $//')"
 echo 'Pruebas completas.'
