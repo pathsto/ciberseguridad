@@ -1,5 +1,5 @@
 ---
-original: 4b4dff9ebccd
+original: 1f2c246f07e5
 ---
 # Solution: the guide for the monthly review
 
@@ -11,7 +11,7 @@ The wrong ones are **2**, **5** and **8**.
 
 **5. The report comes out all the same and `agenda` is still root.** `daemon-reload` makes systemd read the unit file again; it doesn’t touch the process that already started. **Evidence and smallest test:** output D in the practice. `systemctl show agenda.service -p User` says `agenda`, and `ps -o user= -p "$(systemctl show agenda.service -p MainPID --value)"` says `root` until `systemctl restart agenda.service` is run. **What was needed:** telling what’s written from what’s running. The first half of the sentence is true, and that’s why it’s convincing.
 
-**8. It shows that the rows looked at are as decided, at that moment.** It says nothing about what the script doesn’t look at, or about what changed and was undone in between. **Evidence and smallest test:** your part 5. With everything visible repaired, the report gave zero and zero, and `check.sh` still marked one broken decision. To set it up on purpose, in the virtual machine: `sudo chmod 666 /opt/tornavira/agenda.py`, and `sudo python3 mirar.py` comes out all the same. Change it back with `sudo chmod 644` and the same path. **What was needed:** saying what was looked at before saying what didn’t happen.
+**8. It shows that the rows looked at are as decided, at that moment.** It says nothing about what the script doesn’t look at, or about what changed and was undone in between. **Evidence and smallest test:** your part 5. With everything visible repaired, the report gave zero and zero, and the answer showed a change that was still there and broke a decision. To set it up on purpose, in the virtual machine: `sudo chmod 666 /opt/tornavira/agenda.py`, and `sudo python3 mirar.py` comes out all the same. Change it back with `sudo chmod 644` and the same path. **What was needed:** saying what was looked at before saying what didn’t happen.
 
 ## The correct ones that look like them
 

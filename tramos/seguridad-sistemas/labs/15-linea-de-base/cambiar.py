@@ -70,6 +70,16 @@ def quedo_alguno(actual):
                    for clave, d in parches[n].items() for uno in d["pone"]) for n in libres)
 
 
+def falta_reparar(actual):
+    """Si alguna de las quince decisiones no se cumple. actual es la foto, o None en la máquina."""
+    import revisar                                     # acá, porque revisar usa este archivo
+    from equipo import Foto, Maquina
+    try:
+        return not all(revisar.decisiones(Foto(str(actual)) if actual else Maquina(), not actual).values())
+    except (KeyError, AttributeError):                 # falta algo que tenía que estar
+        return True
+
+
 def guardar(ruta, salen):
     ruta.write_text(base64.b64encode(json.dumps(salen).encode()).decode() + "\n", encoding="utf-8")
 
@@ -115,6 +125,11 @@ def main():
         respuesta = DATOS / "respuesta"
         if os.geteuid() != 0:
             falla("hace falta root: sudo python3 cambiar.py. Sin máquina virtual: python3 cambiar.py --foto")
+        if accion == "libre":                          # lo usa taller.sh crear
+            for c in CAMBIOS.values():
+                if "crea" in c and os.path.lexists(c["crea"]):
+                    falla(f"ya existe {c['crea']} y no es de este laboratorio. No creé nada.")
+            return None
         if not DATOS.exists():
             falla("el equipo del taller no está armado: sudo bash taller.sh crear")
     mostrada = respuesta.with_name("mostrada")
@@ -153,6 +168,8 @@ def main():
         sys.exit(__doc__)
     if respuesta.exists() and not mostrada.exists():
         falla("ya hay cambios hechos y sin contestar. Encontralos, escribí trabajo/hallazgos.txt y pedí la respuesta.")
+    if respuesta.exists() and falta_reparar(actual if foto else None):
+        falla("todavía hay una decisión que no se cumple. Mirá cuál con check.sh y reparala antes de otra ronda.")
     if quedo_alguno(actual if foto else None):
         falla("dejaste un cambio que no rompía nada. Para otra ronda, volvelo atrás en el equipo y en decidido.json: "
               "así los cambios nuevos parten del mismo lugar.")

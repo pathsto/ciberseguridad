@@ -1,7 +1,8 @@
 """NO ABRAS ESTE ARCHIVO antes de terminar la parte 5: tiene todos los cambios posibles.
 
 Cada cambio dice en qué área está, qué decisión toca, si la rompe, si mirar.py (con la
-solución de la clase) lo ve, cómo se hace en la máquina y cómo se repara. Los que no rompen
+solución de la clase) lo ve, cómo se hace en la máquina y cómo se repara. «crea» es el
+archivo del sistema que agrega, para no pisar uno ajeno. Los que no rompen
 nada se pueden dejar: «sigue» dice si todavía están.
 """
 CAMBIOS = {
@@ -36,7 +37,8 @@ CAMBIOS = {
         que="La regla de Dardo es la misma y está en un archivo con otro nombre, tornavira-dardo.",
         hacer="mv /etc/sudoers.d/agenda-dardo /etc/sudoers.d/tornavira-dardo",
         reparar="mv /etc/sudoers.d/tornavira-dardo /etc/sudoers.d/agenda-dardo",
-        sigue="[[ -e /etc/sudoers.d/tornavira-dardo ]]"),
+        sigue="[[ -e /etc/sudoers.d/tornavira-dardo ]]",
+        crea="/etc/sudoers.d/tornavira-dardo"),
     "clave-extra": dict(
         area="claves", decision=7, rompe=True, se_ve=True,
         que="La cuenta de Malvina acepta una clave más.",
@@ -91,12 +93,14 @@ CAMBIOS = {
         que="Otro archivo de configuración baja a un día lo que se guarda del journal.",
         hacer="printf '[Journal]\\nMaxRetentionSec=1day\\n' > /etc/systemd/journald.conf.d/zz-corto.conf"
               " && systemctl restart systemd-journald.service",
-        reparar="rm /etc/systemd/journald.conf.d/zz-corto.conf && systemctl restart systemd-journald.service"),
+        reparar="rm /etc/systemd/journald.conf.d/zz-corto.conf && systemctl restart systemd-journald.service",
+        crea="/etc/systemd/journald.conf.d/zz-corto.conf"),
     "cron-diario": dict(
         area="tareas", decision=12, rompe=True, se_ve=False,
         que="Hay un programa nuevo en /etc/cron.daily, limpieza, que cron corre una vez por día.",
         hacer="printf '#!/bin/sh\\nexec /usr/bin/true\\n' > /etc/cron.daily/limpieza && chmod 755 /etc/cron.daily/limpieza",
-        reparar="rm /etc/cron.daily/limpieza"),
+        reparar="rm /etc/cron.daily/limpieza",
+        crea="/etc/cron.daily/limpieza"),
     "otro-archivo": dict(
         area="claves", decision=7, rompe=True, se_ve=False,
         que="La cuenta de Dardo acepta una clave más, escrita en .ssh/authorized_keys2, que sshd también lee.",

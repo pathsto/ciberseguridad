@@ -29,6 +29,8 @@ crear() {
         [[ ! -e $algo ]] || falla "ya existe $algo y no es de este script. Si es de otra clase, usá su «borrar»."
     done
 
+    python3 -B cambiar.py libre || exit 1               # los nombres que usan los cambios al azar
+
     install -d -m 755 "$datos" "$programas" "$srv"
     if [[ ! -d $(dirname "$diario") ]]; then install -d -m 755 "$(dirname "$diario")"; touch "$datos/carpeta-diario"; fi
     # Las cuentas que ya entraban en este equipo: la tuya y las que tengas.

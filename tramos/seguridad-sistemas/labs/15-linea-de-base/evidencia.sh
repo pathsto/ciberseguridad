@@ -20,6 +20,12 @@ exigir 'sshd lee dos archivos' 'authorizedkeysfile .ssh/authorized_keys .ssh/aut
 restos > /tmp/restos-antes
 
 titulo '1. Armar'
+for ajeno in /etc/cron.daily/limpieza /etc/sudoers.d/tornavira-dardo; do
+    touch "$ajeno"
+    if bash taller.sh crear 2> /tmp/ajeno.txt || ! grep -q "ya existe $ajeno" /tmp/ajeno.txt; then falla "crear no vio $ajeno"; fi
+    [[ ! -e /var/lib/tornavira-15 && -e $ajeno ]] || falla "crear tocó algo con $ajeno puesto"
+    rm "$ajeno"
+done
 mostrar bash taller.sh crear
 if bash taller.sh crear 2> /dev/null; then falla 'crear corrió dos veces'; fi
 mostrar curl -sS --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1:8045/
@@ -126,6 +132,7 @@ mostrar python3 mirar.py
 mkdir -p trabajo; echo 'prueba' > trabajo/hallazgos.txt
 mostrar python3 cambiar.py respuesta
 mostrar bash check.sh equipo
+if python3 cambiar.py --semilla 2 > /tmp/otra.txt 2>&1 || ! grep -q 'todavía hay una decisión' /tmp/otra.txt; then falla 'empezó otra ronda sin reparar'; fi
 python3 cambiar.py respuesta | sed -n 's/^   Una forma de repararlo: //p' | while IFS= read -r arreglo; do bash -c "$arreglo" > /dev/null 2>&1; done
 sleep 1; python3 mirar.py > /tmp/final.txt; exigir 'después de reparar la ronda' 0 $?
 mostrar bash check.sh equipo

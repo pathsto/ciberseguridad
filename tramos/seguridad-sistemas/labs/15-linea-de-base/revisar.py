@@ -21,6 +21,17 @@ AREAS = ["cuentas", "sudo", "claves", "servicios", "tareas", "versiones", "regis
 CON_SUDO = ["cuentas", "sudo", "claves", "tareas", "registros"]     # sin sudo no se ven enteras
 
 
+PROPIAS = "User,NoNewPrivileges,ProtectSystem,UnitFileState,ActiveState,NeedDaemonReload"
+FUENTES = [
+    ("servicios", f"correr systemctl show agenda.service -p {PROPIAS}", "NoNewPrivileges=yes", "NoNewPrivileges=no",
+     "NoNewPrivileges de agenda.service"),
+    ("tareas", "leer /etc/crontab", "17 *", "18 *", "/etc/crontab"),
+    ("tareas", "leer /etc/cron.d/tornavira", "0 6 * * 1", "0 6 * * *", "los archivos de /etc/cron.d"),
+    ("registros", "correr systemd-analyze cat-config systemd/journald.conf", "\nStorage=persistent", "\nStorage=volatile", "Storage"),
+    ("registros", "correr journalctl -u agenda.service -n 1 -o cat", None, "", "si agenda deja registro"),
+]
+
+
 def huella(nombre):
     return partir_clave((AQUI / "claves" / f"{nombre}.pub").read_text(encoding="utf-8").strip())[1]
 
@@ -90,6 +101,16 @@ def revisar_script():
                 print(f"bien     {area}: vio los {vistos} cambios de prueba")
             else:
                 problemas.append(f"{area}: vio {vistos} de {len(del_area)} cambios de prueba. Compará con lo que pide el comentario de la función")
+
+        # Lo que piden los comentarios y no toca ningún cambio: un renglón distinto en cada fuente.
+        for area, clave, antes, despues, que in FUENTES:
+            datos = json.loads(json.dumps(base))
+            assert antes is None or antes in datos["ve"][clave], clave
+            datos["ve"][clave] = despues if antes is None else datos["ve"][clave].replace(antes, despues)
+            ruta.write_text(json.dumps(datos), encoding="utf-8")
+            _, informe, error = correr_script(ruta)
+            if area in listas and (informe is None or informe[area] == inicial[area]):
+                problemas.append(f"{area}: no nota un cambio en {que}")
 
         ruta.write_text(json.dumps(base), encoding="utf-8")
         codigo, informe, error = correr_script(ruta, "--sin-sudo")

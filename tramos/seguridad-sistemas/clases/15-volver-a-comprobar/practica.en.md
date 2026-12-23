@@ -1,5 +1,5 @@
 ---
-original: 1c54109ae495
+original: 1b20703bcfc5
 ---
 # A machine you can check again
 
@@ -165,7 +165,7 @@ The programs and their output are in Spanish. In the report, `igual` is “the s
 6. With whatever breaks nothing, decide: leave it and change that row in `decidido.json`, with the date and the reason in your notes, or change it back. With the photo, `reparar` changes back what your script saw in that area: if you’d rather leave the change, don’t run it.
 7. Run everything again and save it in `trabajo/informe-2.txt`. It has to give zero differences.
 8. **Only now**, ask for the answer with `sudo python3 cambiar.py respuesta`, or `python3 cambiar.py --foto respuesta`. In it, `Rompe la decisión` is “breaks decision” and `No rompe`, “doesn’t break”. Compare with your findings. Which change didn’t your script see? Was your report lying, or was it saying something else?
-9. Repair that one too, the same way as the others. Check the fifteen decisions with `sudo bash check.sh equipo`, or `bash check.sh foto`.
+9. Repair that one too, the same way as the others. Check the fifteen decisions with `sudo bash check.sh equipo`, or `bash check.sh foto`. With the photo, if you had left a change in that area, `reparar` changes it back too: change its row back in `decidido.json`.
 10. Write the row you’d add to the baseline to see it next time: what thing, how it has to be, why and what’s left open. You don’t need to program it.
 
 **To pick up later:** save the three reports and your findings.

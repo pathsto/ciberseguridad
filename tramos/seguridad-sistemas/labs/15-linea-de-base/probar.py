@@ -73,6 +73,11 @@ NO_VALEN = {
     "sin-limites": [('= limites or "sin límites"', '= "sin límites"')],
     "solo-la-cuenta": [('visto[f"{nombre} {huella}"]', 'visto[nombre]')],
     "sin-crontabs": [('("/etc/cron.d", "/var/spool/cron/crontabs")', '("/etc/cron.d",)')],
+    "sin-cron-d": [('("/etc/cron.d", "/var/spool/cron/crontabs")', '("/var/spool/cron/crontabs",)')],
+    "sin-crontab": [('visto = {"/etc/crontab": " | ".join(renglones(e.leer("/etc/crontab")))}', 'visto = {}')],
+    "sin-storage": [('visto = {"Storage": "sin decir", "MaxRetentionSec"', 'visto = {"MaxRetentionSec"')],
+    "registro-siempre-si": [('"sí" if texto.strip() else "no"', '"sí"')],
+    "sin-privilegios": [(SHOW, SHOW + '\n                if renglon.startswith("NoNewPrivileges="):\n                    continue')],
     "primera-gana": [("if campo in visto:", 'if visto.get(campo) == "sin decir":')],
     "solo-agenda": [('if nombre.endswith(".service"):', 'if nombre == "agenda.service":')],
     "sin-terminar": [("def registros(e):", "def registros(e):\n    return None\n\n\ndef otra(e):")],
@@ -163,6 +168,13 @@ def main():
             (bueno / "trabajo/foto.json").write_text(json.dumps(datos), encoding="utf-8")
             codigo, texto = cambiar(bueno)
             exigir(f"no empieza otra ronda con {nombre} puesto", codigo != 0 and "volvelo atrás" in texto, texto)
+        # Ni con una decisión rota después de ver la respuesta.
+        for nombre in [n for n, c in CAMBIOS.items() if c["rompe"]]:
+            datos = json.loads(guardada)
+            otra.aplicar(datos["ve"], parches[nombre])
+            (bueno / "trabajo/foto.json").write_text(json.dumps(datos), encoding="utf-8")
+            codigo, texto = cambiar(bueno)
+            exigir(f"no empieza otra ronda con {nombre} sin reparar", codigo != 0 and "todavía hay una decisión" in texto, texto)
         exigir("cada cambio que no rompe tiene cómo saber si sigue", all(("sigue" in c) == (not c["rompe"]) for c in CAMBIOS.values()))
 
         # Un cambio que no rompe se puede dejar: check foto lo acepta.

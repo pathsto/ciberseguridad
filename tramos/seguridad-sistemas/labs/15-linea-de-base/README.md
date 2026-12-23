@@ -70,10 +70,11 @@ Son comandos de uso general: cuál hace falta, y si hace falta, lo decidís vos.
 - **«decidido.json está mal escrito»**: el mensaje dice el renglón. Suele ser una coma que falta en el renglón anterior, o una que sobra antes de `}`.
 - **`NO PUDE` en `versiones`**: falta la lista de versiones o está vencida. Corré `sudo apt update`.
 - **`DISTINTO` en `sudo`, `cron` o `systemd`, con una versión disponible**: hay una actualización. Instalala con `sudo apt upgrade`.
-- **`NO PUDE` con «no está en la foto»**: pediste algo que la foto no guardó. Escribí el comando igual que en el comentario de la función.
+- **`NO PUDE` con «no está en la foto»**: pediste algo que la foto no guardó. Escribí el comando igual que en el comentario de la función. Si quisiste mirar algo más, la idea sirve: anotala para el último punto de la parte 5 y sacala para correr `check.sh`.
 - **`IndentationError` o `SyntaxError`**: hay un error de escritura en `mirar.py`, en el renglón que dice el mensaje. Lo que va adentro de un `for` o de un `if` lleva cuatro espacios más.
 - **«un cambio no se pudo hacer»**: volvé a la snapshot y probá otra vez.
 - **«ya hay cambios hechos y sin contestar»**: encontralos y pedí la respuesta antes de otra ronda.
+- **«todavía hay una decisión que no se cumple»**: mirá cuál con `sudo bash check.sh equipo`, o `bash check.sh foto`, y reparala antes de otra ronda.
 - **«dejaste un cambio que no rompía nada»**: volvelo atrás en el equipo, o en la foto con `reparar`, y en `decidido.json`.
 - **Querés empezar un archivo de nuevo**: descomprimí otra vez el laboratorio en otra carpeta y copiá el original.
 

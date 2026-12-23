@@ -8,7 +8,7 @@ Las equivocadas son la **2**, la **5** y la **8**.
 
 **5. El informe da todo igual y `agenda` sigue como root.** `daemon-reload` hace que systemd lea de nuevo la unidad; no toca el proceso que ya arrancó. **Evidencia y prueba mínima:** las salidas D de la práctica. `systemctl show agenda.service -p User` dice `agenda`, y `ps -o user= -p "$(systemctl show agenda.service -p MainPID --value)"` dice `root` hasta que se corre `systemctl restart agenda.service`. **Qué hacía falta:** distinguir lo escrito de lo que corre. La primera mitad de la frase es cierta, y por eso convence.
 
-**8. Muestra que las filas miradas están como se decidió, en ese momento.** No habla de lo que el script no mira ni de lo que cambió y volvió atrás en el medio. **Evidencia y prueba mínima:** tu parte 5. Con todo lo visible reparado, el informe dio cero y cero, y `check.sh` todavía marcó una decisión rota. Para armarla a propósito, en la máquina virtual: `sudo chmod 666 /opt/tornavira/agenda.py` y `sudo python3 mirar.py` da todo igual. Volvé atrás con `sudo chmod 644` y la misma ruta. **Qué hacía falta:** decir qué se miró antes de decir qué no pasó.
+**8. Muestra que las filas miradas están como se decidió, en ese momento.** No habla de lo que el script no mira ni de lo que cambió y volvió atrás en el medio. **Evidencia y prueba mínima:** tu parte 5. Con todo lo visible reparado, el informe dio cero y cero, y la respuesta mostró un cambio que seguía puesto y rompía una decisión. Para armarla a propósito, en la máquina virtual: `sudo chmod 666 /opt/tornavira/agenda.py` y `sudo python3 mirar.py` da todo igual. Volvé atrás con `sudo chmod 644` y la misma ruta. **Qué hacía falta:** decir qué se miró antes de decir qué no pasó.
 
 ## Las correctas que se les parecen
 

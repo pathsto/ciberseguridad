@@ -1,5 +1,5 @@
 ---
-original: ddec06014682
+original: fe777847c5ec
 ---
 # A baseline that comes from what was decided
 
@@ -75,10 +75,11 @@ They’re general-purpose commands: which one is needed, and whether one is need
 - **«decidido.json está mal escrito»** (badly written): the message says the line. It’s usually a comma missing on the previous line, or an extra one before `}`.
 - **`NO PUDE` under `versiones`**: the list of versions is missing or has expired. Run `sudo apt update`.
 - **`DISTINTO` for `sudo`, `cron` or `systemd`, with a version available**: there’s an update. Install it with `sudo apt upgrade`.
-- **`NO PUDE` with «no está en la foto»** (it isn’t in the photo): you asked for something the photo didn’t keep. Write the command just as it is in the function’s comment.
+- **`NO PUDE` with «no está en la foto»** (it isn’t in the photo): you asked for something the photo didn’t keep. Write the command just as it is in the function’s comment. If you wanted to look at something extra, the idea is useful: note it down for the last point of part 5 and take it out to run `check.sh`.
 - **`IndentationError` or `SyntaxError`**: there’s a typing mistake in `mirar.py`, on the line the message says. What goes inside a `for` or an `if` takes four more spaces.
 - **«un cambio no se pudo hacer»** (a change couldn’t be made): go back to the snapshot and try again.
 - **«ya hay cambios hechos y sin contestar»** (there are changes already made and not answered): find them and ask for the answer before another round.
+- **«todavía hay una decisión que no se cumple»** (there’s still a decision that isn’t met): see which one with `sudo bash check.sh equipo`, or `bash check.sh foto`, and repair it before another round.
 - **«dejaste un cambio que no rompía nada»** (you left a change that broke nothing): change it back on the machine, or in the photo with `reparar`, and in `decidido.json`.
 - **You want to start a file over**: unpack the lab again in another folder and copy the original.
 

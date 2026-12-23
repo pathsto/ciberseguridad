@@ -160,7 +160,7 @@ La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquie
 6. Con lo que no rompe nada, decidí: dejarlo y cambiar esa fila de `decidido.json`, con la fecha y el motivo en tus notas, o volver atrás. Con la foto, `reparar` vuelve atrás lo que tu script vio en esa área: si preferís dejar el cambio, no la corras.
 7. Corré todo de nuevo y guardalo en `trabajo/informe-2.txt`. Tiene que dar cero diferencias.
 8. **Recién ahora**, pedí la respuesta con `sudo python3 cambiar.py respuesta`, o `python3 cambiar.py --foto respuesta`. Compará con tus hallazgos. ¿Qué cambio no vio tu script? ¿Tu informe mentía, o decía otra cosa?
-9. Reparalo también, igual que los otros. Comprobá las quince decisiones con `sudo bash check.sh equipo`, o `bash check.sh foto`.
+9. Reparalo también, igual que los otros. Comprobá las quince decisiones con `sudo bash check.sh equipo`, o `bash check.sh foto`. Con la foto, si en esa área habías dejado un cambio, `reparar` también lo vuelve atrás: volvé atrás su fila en `decidido.json`.
 10. Escribí la fila que le agregarías a la línea de base para verlo la próxima vez: qué cosa, cómo tiene que estar, por qué y qué queda libre. No hace falta programarla.
 
 **Para retomar:** guardá los tres informes y tus hallazgos.
