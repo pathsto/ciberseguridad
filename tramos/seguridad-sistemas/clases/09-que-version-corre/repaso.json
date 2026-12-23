@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una biblioteca editan el archivo de configuración de un servidor web que está andando. El archivo nuevo está bien escrito. Nadie toca nada más. ¿Con qué configuración contesta el servidor un minuto después?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con la nueva: el archivo del disco ya cambió y está bien escrito",
+        "Con la anterior: es la que cargó, y nadie le pidió que lea otra vez",
+        "Con ninguna: al cambiar el archivo, el servidor deja de contestar"
+      ],
+      "correcta": 1,
+      "explicacion": "Con la anterior. Como en la clase 13 de Arquitectura, lo escrito en el disco y lo que está cargado son dos estados distintos, y cada uno se comprueba aparte. El error más probable es el primero: mirar el archivo y dar por hecho que ya se usa. Hacía falta un `reload` y después una prueba. Hoy vuelve la misma diferencia, pero con el programa entero en lugar de su configuración."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un archivo baja de un sitio junto con un `.txt` que trae su hash. El hash que calculás coincide. Después te enterás de que alguien había tomado el control de ese sitio. ¿Qué te dice la coincidencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el archivo es el del autor: para cambiarlo habría que romper el hash",
+        "Que el archivo tiene un problema: un sitio tomado no puede dar un hash correcto",
+        "Que el archivo es el que describe ese `.txt`, y nada sobre quién lo hizo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que coincide con ese `.txt`. Como en la clase 2 de Introducción a la seguridad, un hash compara contenidos. Quien controla el sitio puede cambiar el archivo, calcular el hash nuevo y cambiar también el `.txt`: no hay nada que romper. La segunda opción exagera: que hayan entrado no prueba que hayan cambiado este archivo. Hoy vas a ver cómo se corta ese problema: la lista de hashes va firmada."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Abrís dos veces el mismo programa de dibujo y en las dos ventanas empezás un dibujo distinto. ¿Cuántos programas y cuántos procesos hay?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un programa y dos procesos",
+        "Dos programas y dos procesos",
+        "Dos programas y un proceso"
+      ],
+      "correcta": 0,
+      "explicacion": "Un programa y dos procesos. Es la clase 4 de Arquitectura: el programa es el archivo del disco, y cada vez que se ejecuta hay un proceso nuevo, con su memoria y su número. Contar dos programas confunde el archivo con lo que está corriendo. Hoy esa diferencia decide si una actualización ya sirve: se cambia el archivo, y los procesos que ya estaban siguen."
+    }
+  ]
+}
