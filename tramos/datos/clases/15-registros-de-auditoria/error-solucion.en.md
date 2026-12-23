@@ -1,5 +1,5 @@
 ---
-original: 195847c1c592
+original: 19795fcbb301
 ---
 # Solution: the notes about the log
 
@@ -7,7 +7,19 @@ The wrong ones are **3**, **4** and **6**. The tests were run with the lab files
 
 ## The three wrong ones
 
-**3. It gives `duena`.** The function has `SECURITY DEFINER` and belongs to `duena`: inside it her permissions apply, and that is what `current_user` says. **Evidence:** in `guardado/variantes.txt`, with the function changed to `current_user`, the `UPDATE` by `app` is recorded as `duena`. **Smallest test:** in a copy of `registro.sql`, change `session_user` to `current_user`, create that log in a new database, come in as `app`, change a watering and look at the `rol` column as `duena`. **What it took:** asking whose permissions apply inside the function. Outside it, with `app` connected, `current_user` does give `app`: that’s why the sentence sounds right.
+**3. It gives `duena`.** The function has `SECURITY DEFINER` and belongs to `duena`: inside it her permissions apply, and that is what `current_user` says. **Evidence:** in `guardado/variantes.txt`, with the function changed to `current_user`, the `UPDATE` by `app` is recorded as `duena`. **Smallest test:** come in with `bash base.sh entrar postgres` and run this. `SET SESSION AUTHORIZATION` changes `session_user` too, as if that role had connected. Expect `duena` inside (`adentro`) and `app` outside (`afuera`).
+
+```sql
+BEGIN;
+SET SESSION AUTHORIZATION duena;
+CREATE FUNCTION quien() RETURNS text LANGUAGE sql SECURITY DEFINER
+AS 'SELECT current_user::text';
+SET SESSION AUTHORIZATION app;
+SELECT quien() AS adentro, current_user AS afuera;
+ROLLBACK;
+```
+
+**What it took:** asking whose permissions apply inside the function. Outside it, with `app` connected, `current_user` does give `app`: that’s why the sentence sounds right.
 
 **4. Number 3 was used up by a change that was undone.** **Evidence:** in `pasos/1-app.sql`, the third change is the one to tree 4, between `BEGIN` and `ROLLBACK`. It was undone together with its entry, and the number isn’t reused. Nobody deleted anything. **Smallest test:** as `app`, an `UPDATE` followed by `ROLLBACK` and then another one that stays. As `duena`, look at the last two numbers: there is a new gap, and nobody has deleted anything. **What it took:** looking for another possible cause before choosing the most serious one. In another log, a gap could be a deletion; the number alone doesn’t say.
 

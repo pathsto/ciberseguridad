@@ -1,5 +1,5 @@
 ---
-original: 6a6889257750
+original: 3985b1778d12
 ---
 # What the log doesn’t tell
 
@@ -35,7 +35,7 @@ There is a better signal. Look at the entries for another tree, at another time:
  19 | agente |     1 |           9 |             4
 ```
 
-Entry 14 left it at 5 and entry 19 found it at 9. Between the two, someone changed it from 5 to 9 and the log doesn’t tell. That much is proven: there was at least one unrecorded change, or someone touched the log. What isn’t proven is who it was, or exactly when, or that they meant harm. The list does get shorter: `app` and `agente` can’t switch the trigger off or touch `cambios`.
+Entry 14 left it at 5 and entry 19 found it at 9. Between the two there is a jump from 5 to 9 that the log doesn’t explain. That much is proven: there was at least one unrecorded change, or someone touched the log. What isn’t proven is who it was, or exactly when, or that they meant harm. The list does get shorter: `app` and `agente` can’t switch the trigger off or touch `cambios`.
 
 It doesn’t work the other way round. Everything fitting doesn’t prove that nothing is missing: whoever can switch the trigger off can change a value and put it back as it was, and whoever can write to `cambios` can make it fit.
 

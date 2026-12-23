@@ -79,6 +79,14 @@ diff guardado/variantes.txt variantes.txt || fallar 'guardado/variantes.txt no e
 
 # Las notas del error plantado que se prueban con una orden.
 nota() { bash base.sh consulta postgres bonsais "BEGIN; SET SESSION AUTHORIZATION app; $1; RESET SESSION AUTHORIZATION; $2; ROLLBACK"; }
+# La prueba mínima de la nota 3, tal como la da la solución.
+[[ $(bash base.sh consulta postgres bonsais "BEGIN;
+SET SESSION AUTHORIZATION duena;
+CREATE FUNCTION quien() RETURNS text LANGUAGE sql SECURITY DEFINER
+AS 'SELECT current_user::text';
+SET SESSION AUTHORIZATION app;
+SELECT quien() AS adentro, current_user AS afuera;
+ROLLBACK;") == 'duena|app' ]] || fallar 'nota 3: tenía que dar duena adentro y app afuera'
 ultima='SELECT operacion, arbol, riego_antes, riego_despues, telefono_cambio FROM cambios ORDER BY id DESC LIMIT 1'
 [[ $(nota 'UPDATE arboles SET riego = 2 WHERE id = 1' "$ultima") == 'UPDATE|1|2|2|f' ]] || fallar 'nota 8: el mismo riego tenía que quedar anotado'
 [[ $(bash base.sh consulta duena bonsais 'SELECT string_agg(id::text, $$ $$ ORDER BY id) FROM cambios') == '1 2 4 5 6' ]] || fallar 'nota 4: tenía que faltar solo el 3'
@@ -133,6 +141,10 @@ for vuelta in 1 2 3 4 5 6; do
     respuesta anotacion_que_dejo_el_riego_de_hoy "$(q "SELECT max(id) FROM cambios WHERE arbol = $R")"
     if bash check.sh > salida.txt; then fallar 'aceptó la última anotación del árbol'; fi
     tiene salida.txt 'MAL   anotacion_que_dejo_el_riego_de_hoy'
+    # La otra punta del salto, la más vieja, tampoco es la que se pide.
+    respuesta primera_anotacion_que_no_encaja "$(q "SELECT max(id) FROM cambios WHERE arbol = (SELECT arbol FROM ($corte) AS c) AND id < (SELECT id FROM ($corte) AS c)")"
+    if bash check.sh > salida.txt; then fallar 'aceptó la más vieja de las dos que no coinciden'; fi
+    tiene salida.txt 'MAL   primera_anotacion_que_no_encaja'
     if ((vuelta < 6)); then rm -r trabajo/ronda; fi
 done
 echo '----- una ronda'

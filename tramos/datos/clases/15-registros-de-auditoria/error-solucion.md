@@ -4,7 +4,19 @@ Las equivocadas son la **3**, la **4** y la **6**. Las pruebas se corrieron con 
 
 ## Las tres equivocadas
 
-**3. Da `duena`.** La función tiene `SECURITY DEFINER` y es de `duena`: adentro valen sus permisos, y `current_user` dice eso. **Evidencia:** en `guardado/variantes.txt`, con la función cambiada a `current_user`, el `UPDATE` de `app` queda a nombre de `duena`. **Prueba mínima:** en una copia de `registro.sql`, cambiar `session_user` por `current_user`, crear ese registro en una base nueva, entrar como `app`, cambiar un riego y mirar la columna `rol` como `duena`. **Qué hacía falta:** preguntarse de quién son los permisos adentro de la función. Afuera, con `app` conectado, `current_user` sí da `app`: por eso la frase suena bien.
+**3. Da `duena`.** La función tiene `SECURITY DEFINER` y es de `duena`: adentro valen sus permisos, y `current_user` dice eso. **Evidencia:** en `guardado/variantes.txt`, con la función cambiada a `current_user`, el `UPDATE` de `app` queda a nombre de `duena`. **Prueba mínima:** entrar con `bash base.sh entrar postgres` y correr esto. `SET SESSION AUTHORIZATION` cambia también `session_user`, como si se hubiera conectado ese rol. Se espera `duena` adentro y `app` afuera.
+
+```sql
+BEGIN;
+SET SESSION AUTHORIZATION duena;
+CREATE FUNCTION quien() RETURNS text LANGUAGE sql SECURITY DEFINER
+AS 'SELECT current_user::text';
+SET SESSION AUTHORIZATION app;
+SELECT quien() AS adentro, current_user AS afuera;
+ROLLBACK;
+```
+
+**Qué hacía falta:** preguntarse de quién son los permisos adentro de la función. Afuera, con `app` conectado, `current_user` sí da `app`: por eso la frase suena bien.
 
 **4. El número 3 se gastó en un cambio deshecho.** **Evidencia:** en `pasos/1-app.sql`, el tercer cambio es el del árbol 4, entre `BEGIN` y `ROLLBACK`. Se deshizo con su anotación, y el número no se reutiliza. Nadie borró nada. **Prueba mínima:** como `app`, un `UPDATE` seguido de `ROLLBACK` y después otro que quede. Como `duena`, mirar los dos últimos números: hay un salto nuevo, sin que nadie haya borrado. **Qué hacía falta:** buscar otra causa posible antes de elegir la más grave. En otro registro, un salto podría ser un borrado; el número solo no lo dice.
 

@@ -74,7 +74,7 @@ Cada prueba se hace **entrando con el rol**, como lo haría el programa.
    bash base.sh entrar agente < pasos/4-intentos.sql
    ```
 
-3. Mirá los mensajes de los intentos 5 y 6. Los dos dicen que no, por razones distintas. ¿Cuál se podría habilitar con un `GRANT` y cuál no?
+3. Mirá los mensajes de los intentos 5 y 6. Los dos dicen que no, por razones distintas. ¿Cuál se podría habilitar dando con `GRANT` un permiso sobre la tabla, y cuál no?
 4. Ahora la dueña. Leé `pasos/5-duena.sql` y anotá qué va a mostrar cada `SELECT`. Las tres pruebas terminan en `ROLLBACK`, así que no queda nada cambiado. Corrélo con `bash base.sh entrar duena < pasos/5-duena.sql` y escribí en una frase qué demuestra cada una.
 5. Alguien prefiere no entrar con cada rol: entra como superusuario y usa `SET ROLE app`, que hace valer los permisos de `app`. Leé `pasos/6-set-role.sql`, predecí qué rol queda anotado y corrélo con `bash base.sh entrar postgres < pasos/6-set-role.sql`. ¿Para qué sirve esa forma de probar y qué deja sin probar?
 6. Escribí qué esperás que diga `bash check.sh` y corrélo. Repite estas pruebas y otras. Las respuestas de la parte 4 todavía no están: es normal que lo diga.
@@ -104,8 +104,8 @@ FROM cambios WHERE arbol = 3 ORDER BY id;
 **Sin máquina virtual:** usá la ronda de `guardado/ronda/`. Son los mismos archivos; `reclamo.txt` dice el árbol. Se abren con un editor de texto o una planilla de cálculo.
 
 1. Reconstruí en papel el riego del árbol del reclamo, desde hoy hacia atrás, como en la primera lectura. Anotá en cada paso si encaja.
-2. ¿Qué anotación dejó el valor de hoy, y con qué rol? Fijate que no siempre es la última del árbol.
-3. Hacé el mismo control con los demás árboles. Hay uno, y solo uno, donde un «antes» no es el «después» de la anotación anterior. ¿Cuál es la primera anotación que no encaja?
+2. ¿Qué anotación cambió el riego al valor de hoy, y con qué rol? Decí en qué columnas lo viste.
+3. Hacé el mismo control con los demás árboles. Hay uno, y solo uno, donde un «antes» no es el «después» de la anotación anterior de ese árbol. ¿Cuál es el árbol, y qué número tiene la anotación con ese «antes»?
 4. Hay un árbol que ya no está. Reconstruí su fila con lo que diga el registro. ¿Qué dato no podés recuperar?
 5. Completá `respuestas.txt`, en la carpeta de la ronda. **Recién ahora** abrí `copia.csv` y compará: el riego del reclamo y la fila del árbol que falta. ¿Coinciden? ¿Qué agrega la copia que el registro no tenía?
 6. Comprobá con `bash check.sh`. Sin máquina virtual, desde la carpeta del laboratorio, `python3 revisar.py guardado/ronda` (en Windows puede ser `py`).
@@ -116,10 +116,10 @@ En `respuestas.txt` vas a encontrar estos campos:
 | Campo | Qué va |
 | --- | --- |
 | `riego_en_la_copia` | el riego del reclamo antes de todos los cambios |
-| `anotacion_que_dejo_el_riego_de_hoy` | número de la anotación que dejó el riego de hoy |
+| `anotacion_que_dejo_el_riego_de_hoy` | número de la anotación que cambió el riego al valor de hoy |
 | `rol_de_esa_anotacion` | el rol de esa anotación |
 | `arbol_que_no_encaja` | el número del árbol que no encaja |
-| `primera_anotacion_que_no_encaja` | número de la primera anotación que no encaja |
+| `primera_anotacion_que_no_encaja` | número de la anotación cuyo «antes» no es el «después» de la anterior: de las dos que no coinciden, la más nueva |
 
 **Para retomar:** guardá la reconstrucción, `respuestas.txt` y tu informe.
 

@@ -1,5 +1,5 @@
 ---
-original: 2ab03369d3f8
+original: ace7122bf1a8
 ---
 # A log you can believe
 
@@ -77,7 +77,7 @@ Each test is done **by coming in as the role**, the way the program would.
    bash base.sh entrar agente < pasos/4-intentos.sql
    ```
 
-3. Look at the messages for attempts 5 and 6. Both say no, for different reasons. Which one could be allowed with a `GRANT` and which one couldn’t?
+3. Look at the messages for attempts 5 and 6. Both say no, for different reasons. Which one could be allowed by using `GRANT` to give a permission on the table, and which one couldn’t?
 4. Now the owner. Read `pasos/5-duena.sql` and write down what each `SELECT` will show. The three tests end in `ROLLBACK`, so nothing stays changed. Run it with `bash base.sh entrar duena < pasos/5-duena.sql` and write in one sentence what each one demonstrates.
 5. Someone would rather not come in as each role: they come in as superuser and use `SET ROLE app`, which makes `app`’s permissions apply. Read `pasos/6-set-role.sql`, predict which role gets recorded and run it with `bash base.sh entrar postgres < pasos/6-set-role.sql`. What is that way of testing good for and what does it leave untested?
 6. Write what you expect `bash check.sh` to say and run it. It repeats these tests and others. The answers for part 4 aren’t there yet: it’s normal for it to say so.
@@ -107,8 +107,8 @@ FROM cambios WHERE arbol = 3 ORDER BY id;
 **Without a virtual machine:** use the round in `guardado/ronda/`. They are the same files; `reclamo.txt` says which tree. You can open them with a text editor or a spreadsheet.
 
 1. Reconstruct on paper the watering of the tree in the complaint, from today backwards, as in the first reading. Note at each step whether it fits.
-2. Which entry left today’s value, and with which role? Bear in mind that it isn’t always the tree’s last one.
-3. Do the same check with the other trees. There is one, and only one, where a “before” isn’t the “after” of the previous entry. Which is the first entry that doesn’t fit?
+2. Which entry changed the watering to today’s value, and with which role? Say which columns showed you.
+3. Do the same check with the other trees. There is one, and only one, where a “before” isn’t the “after” of that tree’s previous entry. Which tree is it, and what is the number of the entry with that “before”?
 4. One tree is no longer there. Reconstruct its row with whatever the log says. Which piece of data can’t you recover?
 5. Fill in `respuestas.txt`, in the round’s folder. **Only now** open `copia.csv` and compare: the watering in the complaint and the row of the missing tree. Do they match? What does the copy add that the log didn’t have?
 6. Check with `bash check.sh`. Without a virtual machine, from the lab folder, `python3 revisar.py guardado/ronda` (on Windows it may be `py`).
@@ -119,10 +119,10 @@ In `respuestas.txt` you’ll find these fields:
 | Field | What to write |
 | --- | --- |
 | `riego_en_la_copia` | the watering in the complaint before all the changes |
-| `anotacion_que_dejo_el_riego_de_hoy` | number of the entry that left today’s watering |
+| `anotacion_que_dejo_el_riego_de_hoy` | number of the entry that changed the watering to today’s value |
 | `rol_de_esa_anotacion` | the role in that entry |
 | `arbol_que_no_encaja` | the number of the tree that doesn’t fit |
-| `primera_anotacion_que_no_encaja` | number of the first entry that doesn’t fit |
+| `primera_anotacion_que_no_encaja` | number of the entry whose “before” isn’t the “after” of the previous one: of the two that don’t match, the newer one |
 
 **To pick up again:** save the reconstruction, `respuestas.txt` and your report.
 

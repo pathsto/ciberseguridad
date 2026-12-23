@@ -1,5 +1,5 @@
 ---
-original: 3ba447efdfe1
+original: 715b292aa145
 ---
 # A reference solution
 
@@ -89,9 +89,9 @@ In your round the numbers are different. This is the one saved in `guardado/rond
 | 8 | 7 to 11 | `agente` | yes, with entry 12 |
 | 4 | 3 to 7 | `app` | yes, with entry 8 |
 
-It started at 3. Today’s value was left by entry 8, with the role `agente`. Entry 12 is the tree’s last one, but it didn’t touch the watering.
+It started at 3. The one that changed the watering to today’s value is entry 8, with the role `agente`: `riego_antes` says 7 and `riego_despues`, 11. Entry 12 is the tree’s last one, but it didn’t touch the watering: both say 11 there.
 
-**Tree 7, the pine (`Pino`), doesn’t fit.** Entry 5 left it at 6 and entry 15 found it at 14. Entry 15 is the first that doesn’t fit.
+**Tree 7, the pine (`Pino`), doesn’t fit.** Entry 5 left it at 6 and entry 15 found it at 14. The one asked for is entry 15: its “before” isn’t the “after” of entry 5.
 
 **Tree 1 is missing.** Entry 16 deleted it: it was called Olmo and was watered every 4 days. The phone number can’t be recovered from the log, which only says that there was one.
 
@@ -99,7 +99,7 @@ In `respuestas.txt` you write, in order: `3`, `8`, `agente`, `7` and `15`.
 
 **The copy** says 3 for the azalea and 4 for the elm: it matches. It adds the elm’s phone number, 555-0188.
 
-**A possible report:** “The azalea arrived with a watering every 3 days. `app` moved it to 7 and `agente` to 11, which is what it says today; the copy confirms the 3. The pine went from 6 to 14 without it being recorded: neither `app` nor `agente` can do that, so we have to find out who came in as `duena` or as superuser. I can’t say which person made each change or why. Number 9 is missing: it may have been a change that was undone or an entry that was deleted, and the number alone isn’t enough to know.”
+**A possible report:** “The azalea arrived with a watering every 3 days. `app` moved it to 7 and `agente` to 11, which is what it says today; the copy confirms the 3. For the pine, one entry ends at 6 and the next starts at 14: a change is missing or someone touched the log. Neither `app` nor `agente` can do that, so we have to find out who came in as `duena` or as superuser. I can’t say which person made each change or why. Number 9 is missing: it may have been a change that was undone or an entry that was deleted, and the number alone isn’t enough to know.”
 
 A common mistake is to accuse `app` over the pine, because it made entry 15. That entry found the 14 already there.
 

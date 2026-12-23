@@ -86,9 +86,9 @@ En tu ronda los números son otros. Esta es la guardada en `guardado/ronda/`; el
 | 8 | 7 a 11 | `agente` | sí, con la 12 |
 | 4 | 3 a 7 | `app` | sí, con la 8 |
 
-Empezó en 3. El valor de hoy lo dejó la 8, con el rol `agente`. La 12 es la última del árbol, pero no tocó el riego.
+Empezó en 3. La que cambió el riego al valor de hoy es la 8, con el rol `agente`: `riego_antes` dice 7 y `riego_despues`, 11. La 12 es la última del árbol, pero no tocó el riego: ahí dicen 11 las dos.
 
-**No encaja el árbol 7, el pino.** La 5 lo dejó en 6 y la 15 lo encontró en 14. La 15 es la primera que no encaja.
+**No encaja el árbol 7, el pino.** La 5 lo dejó en 6 y la 15 lo encontró en 14. La que se pide es la 15: su «antes» no es el «después» de la 5.
 
 **Falta el árbol 1.** La 16 lo borró: se llamaba Olmo y se regaba cada 4 días. El teléfono no se puede recuperar del registro, que solo dice que había uno.
 
@@ -96,7 +96,7 @@ En `respuestas.txt` van, en orden: `3`, `8`, `agente`, `7` y `15`.
 
 **La copia** dice 3 para la azalea y 4 para el olmo: coincide. Agrega el teléfono del olmo, 555-0188.
 
-**Un informe posible:** «La azalea llegó con riego cada 3 días. `app` la pasó a 7 y `agente` a 11, que es lo de hoy; la copia confirma el 3. El pino pasó de 6 a 14 sin que quedara anotado: ni `app` ni `agente` pueden hacer eso, así que hay que averiguar quién entró como `duena` o como superusuario. No puedo decir qué persona hizo cada cambio ni por qué. Falta el número 9: pudo ser un cambio deshecho o una anotación borrada, y el número solo no alcanza para saberlo».
+**Un informe posible:** «La azalea llegó con riego cada 3 días. `app` la pasó a 7 y `agente` a 11, que es lo de hoy; la copia confirma el 3. En el pino, una anotación termina en 6 y la siguiente empieza en 14: falta un cambio o alguien tocó el registro. Ni `app` ni `agente` pueden hacer eso, así que hay que averiguar quién entró como `duena` o como superusuario. No puedo decir qué persona hizo cada cambio ni por qué. Falta el número 9: pudo ser un cambio deshecho o una anotación borrada, y el número solo no alcanza para saberlo».
 
 Un error común es acusar a `app` por el pino, porque hizo la 15. Esa anotación encontró el 14 ya puesto.
 

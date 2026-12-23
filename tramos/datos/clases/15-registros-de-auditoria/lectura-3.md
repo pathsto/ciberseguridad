@@ -32,7 +32,7 @@ Hay una señal mejor. Mirá las anotaciones de otro árbol, en otro momento:
  19 | agente |     1 |           9 |             4
 ```
 
-La 14 lo dejó en 5 y la 19 lo encontró en 9. Entre las dos, alguien lo cambió de 5 a 9 y el registro no lo cuenta. Eso sí queda probado: hubo al menos un cambio sin anotar, o alguien tocó el registro. No queda probado quién fue, ni cuándo exactamente, ni que haya sido con mala intención. Sí se achica la lista: `app` y `agente` no pueden apagar el trigger ni tocar `cambios`.
+La 14 lo dejó en 5 y la 19 lo encontró en 9. Entre las dos hay un salto de 5 a 9 que el registro no explica. Eso sí queda probado: hubo al menos un cambio sin anotar, o alguien tocó el registro. No queda probado quién fue, ni cuándo exactamente, ni que haya sido con mala intención. Sí se achica la lista: `app` y `agente` no pueden apagar el trigger ni tocar `cambios`.
 
 Al revés no vale. Que todo encaje no prueba que no falte nada: quien puede apagar el trigger puede cambiar un valor y volver a dejarlo como estaba, y quien puede escribir en `cambios` puede hacer que encaje.
 
