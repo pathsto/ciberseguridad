@@ -1,0 +1,175 @@
+{
+  "id": "criptografia/15",
+  "titulo": "Errores que pasan las pruebas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una función corta de Python y cambiarle unas líneas, como en Resolución de problemas y programación. Los archivos, los bytes, las excepciones y `assert` se explican acá.",
+    "Decir por qué `random` no sirve para un código secreto, como en la clase 2 de este tramo.",
+    "Abrir una copia cifrada con AES-GCM y decir qué significa `InvalidTag`, como en la clase 5.",
+    "Explicar qué agregan un salt y una función lenta, como en la clase 7. Qué es un nonce y qué se hace con una clave expuesta se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué un programa que cifra y descifra bien puede no proteger nada.",
+    "Qué muestra una prueba que pasa, qué falla no puede ver y cuándo hay que leer el código."
+  ],
+  "construir": {
+    "que": "Un programa ficticio de copias cifradas, corregido, con pruebas que detectan cuatro fallas de uso, y una explicación de cómo se encuentra la quinta.",
+    "comprobar": "Corré tus pruebas antes de corregir: las nuevas tienen que fallar. Después de cada arreglo tiene que pasar una más. El verificador las prueba además contra programas a los que les dejó una sola falla: si tus pruebas pasan con uno de esos, no la detectan."
+  },
+  "objetivos": [
+    "Decir qué muestra que un texto cifrado se recupere y nombrar programas malos que pasarían esa misma prueba.",
+    "Escribir, antes de corregir, una prueba que falle por la causa buscada, con un control que tiene que pasar.",
+    "Reconocer una falla que no se ve en los resultados y decir qué línea la delata.",
+    "Usar casos publicados para probar un programa propio y decir qué no cubren."
+  ],
+  "requiere": [
+    "criptografia/02",
+    "criptografia/05",
+    "criptografia/07"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "fallas-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. La lista de preguntas de «Description» sirve para revisar un programa. Es la primera lectura de la práctica."
+    },
+    {
+      "ref": "wycheproof",
+      "grupo": "base",
+      "para_que": "En inglés. El README dice qué son los casos y cómo se usan. De ahí salen los 81 que pasás por tu programa."
+    },
+    {
+      "ref": "cryptography-aead",
+      "grupo": "base",
+      "para_que": "En inglés. La parte de `AESGCM`: la advertencia sobre repetir el nonce y cuándo aparece `InvalidTag`."
+    },
+    {
+      "ref": "cryptography-kdf",
+      "grupo": "base",
+      "para_que": "En inglés. `Argon2id`: qué recibe la función que convierte una frase en una clave."
+    },
+    {
+      "ref": "contrasenas-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. Los valores mínimos de Argon2id que usa el arreglo de la frase."
+    },
+    {
+      "ref": "gcm-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El apéndice A: qué se pierde en GCM cuando se repite un nonce con la misma clave."
+    },
+    {
+      "ref": "claves-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §5.5: qué se hace, y qué ya no, con una clave que quedó expuesta."
+    },
+    {
+      "ref": "python-random-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. La advertencia sobre seguridad y `seed`, que fija la semilla."
+    },
+    {
+      "ref": "python-random-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "almacenamiento-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otra lista para revisar un programa que guarda datos cifrados, con más detalle sobre los modos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Listo, las pruebas pasan» (10 min)",
+      "texto": "Caso ficticio. Un taller que funde campanas le pidió a un asistente de IA un programa que guarde copias cifradas de su cuaderno de trabajos. El asistente lo entregó con una prueba, que cifra un texto, lo abre y mira que sea el mismo. La prueba pasa. La dueña dice: «Si se abre bien, está cifrado, y si está cifrado, está protegido». ¿Qué mostró esa prueba y qué no? Imaginá dos programas malos, con defectos distintos, que la pasarían igual. Para cada uno, contá qué harías para descubrirlo. Contestá sin buscar y explicá por qué. Anotá también qué te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué separa una prueba (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué mostró? (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Primero, verla fallar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Rechazó por eso? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Hasta dónde llega una prueba (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Probar o leer (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/15-errores-que-pasan",
+      "verifica": "labs/15-errores-que-pasan/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Cinco fallas que la prueba no ve (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué programa malo cumpliría lo mismo. Si habla de una clave o de una frase, preguntate además quién la tiene y cuánto le cuesta probar otra.",
+      "titulo": "La guía para revisar el próximo programa (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (27 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
