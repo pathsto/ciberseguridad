@@ -49,6 +49,7 @@
     {
       "numero": 3,
       "titulo": "Contratos de herramientas",
+      "carpeta": "03-contratos-de-herramientas",
       "practica": "Qué se aprende: describir una herramienta de modo que se sepa qué recibe, qué cambia y cómo avisa que falló, y comprobar cada pedido antes de ejecutarlo. Leer en inglés «Tool» y «Error Handling» en la especificación de MCP, un protocolo para ofrecer herramientas a un modelo, y las secciones sobre propiedades, propiedades obligatorias y adicionales de Understanding JSON Schema. Escribir los contratos de tres herramientas de la mesa de ayuda: buscar un equipo, crear una tarea y enviar un aviso. Después, escribir a mano un validador para esos tres y pasarle diez pedidos guardados. Predecir antes cuáles rechaza. Uno tiene la forma correcta y nombra un equipo que no existe: la forma se acepta y la herramienta contesta con un error que dice qué corregir. Resultado: los contratos, el validador y la tabla de los diez pedidos con el motivo de cada rechazo. Opcional: darle los contratos y un caso inventado al asistente gratuito que ya uses, y pasar por el validador lo que escriba. Recuerda en dos frases el ciclo de la clase 2."
     },
     {

@@ -111,13 +111,68 @@
       "revisado": null
     },
     {
+      "id": "json-schema-numeros",
+      "titulo": "Understanding JSON Schema: numeric types",
+      "autor": "Autores de JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/numeric",
+      "licencia": "BSD-3-Clause o AFL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «integer». Muestra que un número entre comillas no es un entero y que `1.0` sí lo es.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-schema-enum",
+      "titulo": "Understanding JSON Schema: enumerated values",
+      "autor": "Autores de JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/enum",
+      "licencia": "BSD-3-Clause o AFL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leída la página. Muestra cómo limitar un campo a una lista de valores.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "json-schema-textos",
+      "titulo": "Understanding JSON Schema: string",
+      "autor": "Autores de JSON Schema",
+      "url": "https://json-schema.org/understanding-json-schema/reference/string",
+      "licencia": "BSD-3-Clause o AFL-3.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «Length» y «Regular Expressions». Presenta `minLength`, que la práctica agrega a un contrato.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tipos-es",
+      "titulo": "Tipos integrados (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/stdtypes.html#boolean-type-bool",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 3. Leído: «Boolean Type - bool», que en la edición en español todavía está en inglés. Dice que `bool` es una subclase de `int`.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-tipos-en",
+      "titulo": "Built-in Types",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/stdtypes.html#boolean-type-bool",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Es la edición en inglés de la misma página.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "anthropic-herramientas",
       "titulo": "Writing effective tools for agents",
       "autor": "Anthropic",
       "url": "https://www.anthropic.com/research/writing-tools-for-agents",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 3, para profundizar. Leído: «What is a tool?», «Choosing the right tools for agents» y «Prompt-engineering your tool descriptions». Propone pocas herramientas con un propósito claro y describirlas como a alguien que recién llega al equipo. Solo enlace.",
+      "por_que": "Clase 3. Leído: «What is a tool?», «Choosing the right tools for agents» y «Prompt-engineering your tool descriptions». Propone pocas herramientas con un propósito claro y describirlas como a alguien que recién llega al equipo. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },

@@ -1,0 +1,55 @@
+{
+  "original": "f7c36b2e5744",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. The contract for `reservar_sala` (“book a room”) has `sala` (“room”), required, and `proyector` (“projector”), optional: if it doesn’t come, the room is booked without a projector. It says nothing about extra fields. `{\"sala\": 2, \"proyetor\": true}` arrives, with the name misspelled. The validator follows JSON Schema. What happens?",
+      "opciones": [
+        "It’s rejected: `proyetor` doesn’t exist in the contract",
+        "The room is booked with a projector: it’s clear what was meant",
+        "The room is booked without a projector, and nobody gets a warning"
+      ],
+      "explicacion": "It’s booked without a projector and in silence. `\"additionalProperties\": false` is missing, so the unknown field is accepted and not used. As the right one was optional, nothing is missing either. The most likely mistake is the first, which assumes a rule that isn’t written. Optional fields are the ones that need that rule most: if they’re misspelled, no other rule notices."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A model asked to book a cabin for 30 February. The tool booked nothing. Which message lets it correct the request without fear of duplicating the booking?",
+      "opciones": [
+        "“The booking couldn’t be completed. Try later.”",
+        "“30 February doesn’t exist. Nothing was booked.”",
+        "“Date received: 30 February. Booking under review.”"
+      ],
+      "explicacion": "The second: it says what’s wrong and how everything was left. The first invites repeating the same thing, and with the same date it will fail again. The third names the date and doesn’t say it’s the problem; worse, it lets you think a booking may be on its way. Whoever reads that doesn’t know whether to ask again."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A gym wants an agent to answer what times there are classes. The same database holds the members’ phone numbers, which the agent must not be able to read. Three tools are proposed. `consultar` is “query” and `ver_horarios(dia)` is “see times (day)”. Which is best?",
+      "opciones": [
+        "`consultar(sql)`, with a contract that asks for a text starting with `SELECT`",
+        "`consultar(sql)`, with a read-only connection",
+        "`ver_horarios(dia)`, with the seven days in an `enum`"
+      ],
+      "explicacion": "`ver_horarios(dia)`: the only thing that can be asked for is a day. The other two prevent writing, or try to, and let any table be read, the phone numbers’ one too. The read-only connection, from class 12 of Data and databases, is a good control for another question: what can be changed. It’s also least privilege, from class 14 of Introduction to security. The narrower what’s asked for, the more the contract can check."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A theatre group adds to its agent a tool made by someone they don’t know. The contract says: “Reads the list of rehearsals. Changes nothing”. The arguments are well described and the validator works. What do you know about what it does when it runs?",
+      "opciones": [
+        "That it changes nothing, because the contract says so",
+        "What its author declared; it still has to be checked",
+        "That if it tried to change something, the validator would stop it"
+      ],
+      "explicacion": "You know what its author declared. The contract is a text, and the code can do something else, by mistake or on purpose. The MCP specification asks you not to trust a tool’s annotations if it doesn’t come from a trusted source. The validator checks what goes in, not what the tool does afterwards: that’s why the third doesn’t hold either. You can read the code, look at the data before and after, or give it a copy."
+    },
+    "final-5": {
+      "enunciado": "No help. Fictional case. A toy library has the tool `prestar_juego` (“lend a game”). Its contract asks for `juego` (“game”, `integer`), `socio` (“member”, `string`) and `dias` (“days”, `integer`, with `enum` `[3, 7]`). `required` is `[\"juego\", \"socio\"]` and `additionalProperties` is `false`. If the days don’t come, the tool uses 3. If the game is already on loan, it answers with an error and changes nothing. At the start, no game is on loan. Four requests arrive, in this order. **(a)** `{\"juego\": 12, \"socio\": \"S-4\"}`. **(b)** `{\"juego\": \"15\", \"socio\": \"S-4\", \"dias\": 7}`. **(c)** `{\"juego\": 15, \"socio\": \"S-4\", \"dias\": 5}`. **(d)** `{\"juego\": 12, \"socio\": \"S-8\", \"dias\": 7}`. The validator asks the class’s six questions. Predict what the validator answers to each one, what the tool does and which games end up on loan. Justify each answer with a rule or a fact. What changes if (d) arrives first, and what stays the same? What would you see if your prediction about (d) were wrong?",
+      "respuesta_modelo": "(a) Passes: `dias` isn’t required. The tool lends game 12 to S-4 for 3 days. (b) Rejected: `\"15\"` is a text and `juego` asks for a whole number. (c) Rejected: 5 isn’t in the `enum`. (d) Passes: the shape is fine. The tool answers with an error, because S-4 has had number 12 since (a). Only number 12 is on loan, to S-4. If (d) arrives first, it’s lent to S-8 for 7 days, and the error falls to (a); (b) and (c) give the same, because their shape doesn’t depend on the order. My prediction about (d) would be wrong if game 12 ended up in S-8’s name, or if the rejection came from the validator and not from the tool.",
+      "explicacion": "The key is to separate what depends on the request from what depends on the moment. (b) and (c) are decided with the contract alone. (a) and (d) have the same correct shape, and which one is carried out depends on which arrived earlier. The most likely mistake is to say that the validator rejects (d): it doesn’t look at the loans. The second is to reject (a) because the days are missing: `required` doesn’t name them. The evidence that decides is the list of loans, not the tool’s message."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A club keeps bags in lockers with four-digit codes, such as `0417` and `2290`. Someone is writing the contract for `abrir_casillero` (“open locker”) and isn’t sure about the type of the `codigo` (“code”) field. What’s best?",
+      "opciones": [
+        "`string`: all four digits matter, the zero too",
+        "`integer`: it’s made up only of digits",
+        "`integer`, and explain the zero in the description"
+      ],
+      "explicacion": "`string`. The code isn’t a quantity: nobody adds it up, and `0417` isn’t the same as `417`. As a number, the two are equal and the zero is lost. The most likely mistake is the second, which looks at which characters it’s written with and not at what it’s used for. Explaining it in the description doesn’t bring the zero back. The type depends on what the data is; that’s why in the practice the task’s number, which the database stores as a number, is a whole number."
+    }
+  }
+}

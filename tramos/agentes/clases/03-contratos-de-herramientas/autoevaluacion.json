@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El contrato de `reservar_sala` tiene `sala`, obligatoria, y `proyector`, optativo: si no viene, se reserva sin proyector. No dice nada sobre campos de más. Llega `{\"sala\": 2, \"proyetor\": true}`, con el nombre mal escrito. El validador respeta JSON Schema. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza: `proyetor` no existe en el contrato",
+        "Se reserva la sala con proyector: se entiende qué quiso decir",
+        "Se reserva la sala sin proyector, y nadie recibe un aviso"
+      ],
+      "correcta": 2,
+      "explicacion": "Se reserva sin proyector y en silencio. Falta `\"additionalProperties\": false`, así que el campo desconocido se acepta y no se usa. Como el correcto era optativo, tampoco falta nada. El error más probable es el primero, que supone una regla que no está escrita. Los campos optativos son los que más necesitan esa regla: si están mal escritos, ninguna otra lo nota."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un modelo pidió reservar una cabaña para el 30 de febrero. La herramienta no reservó nada. ¿Qué mensaje le permite corregir el pedido sin miedo a duplicar la reserva?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No se pudo completar la reserva. Probá más tarde.»",
+        "«El 30 de febrero no existe. No se reservó nada.»",
+        "«Fecha recibida: 30 de febrero. Reserva en revisión.»"
+      ],
+      "correcta": 1,
+      "explicacion": "El segundo: dice qué está mal y cómo quedó todo. El primero invita a repetir lo mismo, y con la misma fecha va a volver a fallar. El tercero nombra la fecha y no dice que sea el problema; peor, deja pensar que puede haber una reserva en camino. Quien lea eso no sabe si pedir otra vez."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un gimnasio quiere que un agente conteste a qué hora hay clases. En la misma base están los teléfonos de los socios, que el agente no tiene que poder leer. Le proponen tres herramientas. ¿Cuál conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "`consultar(sql)`, con un contrato que pide un texto que empiece con `SELECT`",
+        "`consultar(sql)`, con una conexión de solo lectura",
+        "`ver_horarios(dia)`, con los siete días en un `enum`"
+      ],
+      "correcta": 2,
+      "explicacion": "`ver_horarios(dia)`: lo único que se puede pedir es un día. Las otras dos impiden escribir, o lo intentan, y dejan leer cualquier tabla, también la de los teléfonos. La conexión de solo lectura, de la clase 12 de Datos y bases de datos, es un buen control para otra pregunta: qué se puede cambiar. Es además privilegio mínimo, de la clase 14 de Introducción a la seguridad. Cuanto más estrecho es lo que se pide, más puede comprobar el contrato."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un grupo de teatro suma a su agente una herramienta hecha por alguien que no conoce. El contrato dice: «Lee la lista de ensayos. No cambia nada». Los argumentos están bien descritos y el validador funciona. ¿Qué se sabe de lo que hace al ejecutarse?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no cambia nada, porque el contrato lo dice",
+        "Lo que su autor declaró; falta comprobarlo",
+        "Que si intentara cambiar algo, el validador la frenaría"
+      ],
+      "correcta": 1,
+      "explicacion": "Se sabe lo que su autor declaró. El contrato es un texto, y el código puede hacer otra cosa, por error o a propósito. La especificación de MCP pide no confiar en las anotaciones de una herramienta si no viene de una fuente confiable. El validador revisa lo que entra, no lo que la herramienta hace después: por eso la tercera tampoco vale. Se puede leer el código, mirar los datos antes y después, o darle una copia."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Sin ayuda. Caso ficticio. Una ludoteca tiene la herramienta `prestar_juego`. Su contrato pide `juego` (`integer`), `socio` (`string`) y `dias` (`integer`, con `enum` `[3, 7]`). `required` es `[\"juego\", \"socio\"]` y `additionalProperties` es `false`. Si no vienen los días, la herramienta usa 3. Si el juego ya está prestado, contesta un error y no cambia nada. Al empezar, ningún juego está prestado. Llegan cuatro pedidos, en este orden. **(a)** `{\"juego\": 12, \"socio\": \"S-4\"}`. **(b)** `{\"juego\": \"15\", \"socio\": \"S-4\", \"dias\": 7}`. **(c)** `{\"juego\": 15, \"socio\": \"S-4\", \"dias\": 5}`. **(d)** `{\"juego\": 12, \"socio\": \"S-8\", \"dias\": 7}`. El validador hace las seis preguntas de la clase. Predecí qué contesta el validador en cada uno, qué hace la herramienta y qué juegos quedan prestados. Justificá cada respuesta con una regla o un dato. ¿Qué cambia si (d) llega primero, y qué queda igual? ¿Qué verías si tu predicción sobre (d) estuviera equivocada?",
+      "respuesta_modelo": "(a) Pasa: `dias` no es obligatorio. La herramienta presta el juego 12 a S-4 por 3 días. (b) Se rechaza: `\"15\"` es un texto y `juego` pide un entero. (c) Se rechaza: 5 no está en el `enum`. (d) Pasa: la forma está bien. La herramienta contesta un error, porque el 12 lo tiene S-4 desde (a). Queda prestado solo el 12, a S-4. Si (d) llega primero, se le presta a S-8 por 7 días, y el error le toca a (a); (b) y (c) dan lo mismo, porque su forma no depende del orden. Mi predicción sobre (d) estaría equivocada si el juego 12 quedara a nombre de S-8, o si el rechazo viniera del validador y no de la herramienta.",
+      "explicacion": "La clave es separar lo que depende del pedido de lo que depende del momento. (b) y (c) se deciden con el contrato solo. (a) y (d) tienen la misma forma correcta, y cuál se cumple depende de cuál llegó antes. El error más probable es decir que el validador rechaza (d): no mira los préstamos. El segundo es rechazar (a) porque faltan los días: `required` no los nombra. La evidencia que decide es la lista de préstamos, no el mensaje de la herramienta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un club guarda bolsos en casilleros con códigos de cuatro cifras, como `0417` y `2290`. Alguien escribe el contrato de `abrir_casillero` y duda sobre el tipo del campo `codigo`. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "`string`: las cuatro cifras importan, también el cero",
+        "`integer`: está hecho solo de cifras",
+        "`integer`, y aclarar el cero en la descripción"
+      ],
+      "correcta": 0,
+      "explicacion": "`string`. El código no es una cantidad: nadie lo suma, y `0417` no es lo mismo que `417`. Como número, los dos son iguales y el cero se pierde. El error más probable es el segundo, que mira con qué signos se escribe y no para qué se usa. Aclararlo en la descripción no devuelve el cero. El tipo depende de qué es el dato; por eso en la práctica el número de tarea, que la base guarda como número, sí es un entero."
+    }
+  ]
+}
