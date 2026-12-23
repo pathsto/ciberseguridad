@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Volvé a los decorados: las órdenes traen número y destinatario, y no traen vencimiento. La orden del viernes no llegó y el decorado se movió a mano. El lunes, la orden llega por primera vez. ¿Qué hace el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechaza: el número es anterior al de las órdenes del lunes",
+        "La cumple: la firma pasa, es para él y nunca vio ese número",
+        "La rechaza: la firma del viernes ya no pasa el lunes"
+      ],
+      "correcta": 1,
+      "explicacion": "La cumple. Pasa los controles que tiene: firma, destinatario y número nuevo. Recordar números frena una orden que ya se cumplió, y esta no se cumplió nunca. Lo que falta es un vencimiento dentro de lo firmado, y que el agente lo mire. La tercera opción es el error más común: una firma no se vence sola. La primera supone una regla que el agente no tiene; con ella, además, dos órdenes que llegaran desordenadas darían un rechazo equivocado."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una lavandería quiere que las órdenes a su agente valgan 15 minutos. ¿Dónde va la hora de vencimiento?",
+      "tipo": "opcion",
+      "opciones": [
+        "Adentro del texto que se firma, y el agente la compara con su reloj",
+        "Al lado del texto y la firma, para que se pueda corregir si hay una demora",
+        "En la memoria del agente, que anota a qué hora le llegó cada orden"
+      ],
+      "correcta": 0,
+      "explicacion": "Adentro de lo firmado. Si va al lado, quien guarda una copia de la orden le cambia la hora y la firma sigue pasando, porque esos bytes no estaban firmados. La hora de llegada tampoco sirve: una orden vieja que llega ahora por primera vez parecería recién hecha. Y ponerla adentro no alcanza sola: el agente tiene que mirarla."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. A las 9 Irene firma «cerrar la compuerta 5», que vence a las 18. A las 10 se arrepiente y borra la orden de su computadora. El mensaje ya había salido, y al agente le llega a las 11. ¿Qué hace el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "No la cumple: Irene borró el original, y la firma dejó de pasar",
+        "No la cumple: entre la firma y la llegada pasaron dos horas",
+        "La cumple: nada de lo que hizo Irene a las 10 llegó hasta él"
+      ],
+      "correcta": 2,
+      "explicacion": "La cumple. La firma se comprueba con lo que llegó y con la clave de la lista; lo que Irene tenga o borre en su computadora no participa. Dos horas de demora no son un problema si vence a las 18. Para frenarla, el agente tendría que enterarse: por ejemplo, con otra orden firmada que anule la primera por su número. Un vencimiento más corto también achica esa ventana."
+    }
+  ]
+}

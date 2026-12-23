@@ -1,0 +1,32 @@
+{
+  "original": "93545d8af16f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A gym has two branches, Norte (North) and Sur (South), and keeps its members in a database. To claim unpaid fees, someone searches with this condition: `sede = 'Norte' OR sede = 'Sur' AND debe = 'si'`. `sede` is the branch, and `debe = 'si'` means they owe. There are members who are up to date and members who owe at both branches. Who comes out on the list?",
+      "opciones": [
+        "The ones who owe, from both branches",
+        "Everyone from Norte, and from Sur only the ones who owe",
+        "Everyone from Sur, and from Norte only the ones who owe"
+      ],
+      "explicacion": "Everyone from Norte, whether they owe or not, and the ones from Sur who owe. `AND` is grouped before `OR`, so `debe = 'si'` sticks to `sede = 'Sur'`. People from Norte who are up to date would get a claim. The first option is what was meant and what you read at first glance; for that you need parentheses: `(sede = 'Norte' OR sede = 'Sur') AND debe = 'si'`. The third groups correctly but gives the condition to the wrong branch. To notice, it’s enough to try one row: someone from Norte who doesn’t owe."
+    },
+    "c2-2": {
+      "enunciado": "Go back to your sentence about report 6, which is about access and closed. Why does it get through `NOT (tipo = 'acceso' AND estado = 'abierto')`?",
+      "opciones": [
+        "Because inside the parentheses one of the two parts fails, the AND gives false and NOT flips it",
+        "Because NOT flips each part separately, and once flipped both are met in that report",
+        "Because the report is closed, and NOT always lets through the ones that aren’t open"
+      ],
+      "explicacion": "Inside: it’s about access, true; it’s open, false. AND gives false and NOT turns it into true. The second option is the most common mistake with NOT: if it flipped each part and left the AND, it would ask for it not to be about access, and this report is. What is equivalent is `NOT tipo = 'acceso' OR NOT estado = 'abierto'`: the AND becomes OR. The third is right about this report and gives a wrong reason: number 4 is open and gets through too, because it isn’t about access."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A courier has a table of shipments with a single `destino` (destination) column per shipment, and `estado`, which says `entregado` once it’s delivered. The request is: “I need the shipments to Rosario and to Paraná, but not the ones already delivered”. Which condition answers it?",
+      "opciones": [
+        "`destino = 'Rosario' AND destino = 'Paraná' AND NOT estado = 'entregado'`",
+        "`destino = 'Rosario' OR destino = 'Paraná' AND NOT estado = 'entregado'`",
+        "`NOT estado = 'entregado' AND (destino = 'Rosario' OR destino = 'Paraná')`"
+      ],
+      "explicacion": "The third. A shipment counts if it goes to either of the two cities: it’s `OR`, even though the sentence says “and”. Not being delivered applies to both destinations, so the “or” goes in parentheses. NOT being written first changes nothing. The first translates the “and” word for word and returns no rows: a shipment has a single destination. The second returns extra rows: all the ones to Rosario, including the delivered ones."
+    }
+  }
+}

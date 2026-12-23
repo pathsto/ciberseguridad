@@ -1,0 +1,28 @@
+{
+  "original": "1886a578661c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the stained glass workshop’s four options. Someone got hold of the account that publishes the templates. Which list warns whoever downloads a changed template?",
+      "opciones": [
+        "B, because the compressed file can’t be edited in parts",
+        "C, because that account isn’t enough to edit the other page",
+        "D, because the change and the list are in separate places"
+      ],
+      "explicacion": "C. Whoever has the templates’ account can’t write there, and the manager recorded the hashes before the change. D is the most likely mistake: there are two places, but a single account opens them. In B, it’s enough to build another compressed file with the changed template and the rebuilt list. C also fails if someone gets the manager’s account, or if she updates the list without looking at what changed."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A museum installs a program that every night computes the hashes of its records and stores them on a disk where only that program writes. One morning, the check against that night’s list says OK for everything. The previous afternoon someone had changed a record. Why didn’t it warn?",
+      "opciones": [
+        "Because the list was computed when the record was already changed",
+        "Because whoever changed the record could also write on that disk",
+        "Because SHA-256 doesn’t distinguish small changes in a large file"
+      ],
+      "explicacion": "That night’s list describes the already changed record. The disk was well protected, which is why the second option doesn’t hold: the case says only the program writes. It’s easy to stop at “the list is outside” and skip when it was recorded. Comparing with the previous night’s list would have shown the difference, if the museum keeps more than one. A change of a single character gives another hash, whatever the length of the file."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A cooking school downloads a recipe and compares it with a printed list it received at the start of the year. It gives FAILED. Someone suggests using the recipe anyway, “because they must have updated it”, and writing the new hash on the paper. What do you do and which explanations are still open?",
+      "respuesta_modelo": "I don’t use it yet and I don’t touch the list. I download the recipe again and repeat the check, to rule out an incomplete download. If it still gives FAILED, I ask whoever approves the recipes, by a means other than that same page, whether they changed it and what the new hash is. Still open: an approved correction that didn’t reach the paper, a change without permission or a mistake when recording the list.",
+      "explicacion": "FAILED says they don’t correspond, not why. That it was updated is possible, even probable, but it’s still an assumption. Writing down the new hash without asking is what the museum’s program would do: computing the reference from something nobody knows is right. The question goes by another means because, if someone changed the page, they may also have put an explanation there."
+    }
+  }
+}

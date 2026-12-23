@@ -1,0 +1,32 @@
+{
+  "original": "6c9a3ddc54f7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to Bruno’s query. They wanted the latest report that’s still open. The open ones are 1 (March 2), 3 (March 5) and 4 (March 9), and the query ends with `ORDER BY fecha LIMIT 1`. Do you accept it?",
+      "opciones": [
+        "Yes: it sorts by date and keeps one, which is the latest of the open ones",
+        "No: 1 comes out, the oldest. `DESC` is missing for the newest to be at the top",
+        "No: LIMIT cuts before sorting, so any one report comes out"
+      ],
+      "explicacion": "No. Without `DESC`, `ORDER BY fecha` goes from the oldest to the newest, and the first is report 1. With `ORDER BY fecha DESC LIMIT 1`, 4 comes out. The first option reads the intention instead of the result: “it sorts by date” doesn’t say in which direction. The third swaps the steps: LIMIT is applied at the end, on the rows already sorted. Finding in the table which row should come out, before running it, is enough to discover it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A trade school gives three scholarships according to a score. The five highest are 90, 88, 85, 85 and 80. To choose, they use `ORDER BY puntaje DESC LIMIT 3`, where `puntaje` is the score. What can you be sure of about the list that comes out?",
+      "opciones": [
+        "That it has the 90, the 88 and one of the two 85s, without the query saying which",
+        "That it has the 90, the 88 and the 85 that was loaded into the table first",
+        "That four rows come out, because the two 85s share third place"
+      ],
+      "explicacion": "One of the two 85s, without deciding which. The query sorts by score and theirs is the same: their order is undefined. The second option is the most tempting, because it often looks that way, but nothing promises it. The third credits LIMIT with something it doesn’t do: it counts rows, not places, and never goes over three. The school needs a rule for the tie, and to write it in the ORDER BY, or to say that there are two people for one scholarship."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A winery runs `SELECT tanque FROM lecturas LIMIT 4;` every day, to see the tanks (`tanque`) in its readings table. For two months the same four tanks came out, and today others did. Nobody wrote down what changed in the database. What do you conclude?",
+      "opciones": [
+        "That someone deleted or changed readings: if the data were the same, so would the output be",
+        "That the database is damaged: two months of equal results show what the correct order was",
+        "That it isn’t known yet: without ORDER BY, which rows come out can change even if the data is the same"
+      ],
+      "explicacion": "It isn’t known yet. The data may have changed, or the way of reading it may have: the query doesn’t ask for any order. The first option rules out the second cause without looking at it. The second takes a repetition for a rule. To find out whether the data changed, you have to compare the data, for example all the rows in a fixed order against an earlier copy. And for the daily report, someone has to decide which four tanks matter and ask for them."
+    }
+  }
+}

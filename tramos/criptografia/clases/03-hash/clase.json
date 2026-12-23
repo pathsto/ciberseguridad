@@ -1,0 +1,146 @@
+{
+  "id": "criptografia/03",
+  "titulo": "Hash: qué prueba una huella y qué no",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Comparar archivos con una lista de hashes usando `sha256sum -c` y leer `OK` y `FAILED`, como en la clase 2 de Introducción a la seguridad.",
+    "Seguir un bucle `while` y una función corta de Python con un diccionario, como en Resolución de problemas y programación. La terminal, `import` y los archivos se explican acá.",
+    "No hace falta haber hecho otra clase de este tramo ni saber criptografía."
+  ],
+  "entender": [
+    "Por qué un control que da `OK` puede no decir nada sobre quién cambió un archivo.",
+    "Por qué encontrar dos archivos cualesquiera que coincidan cuesta mucho menos que igualar uno ya dado."
+  ],
+  "construir": {
+    "que": "Un conteo de los intentos que piden dos búsquedas con una huella recortada, y una decisión justificada sobre dónde guardar la lista de hashes de una carpeta compartida.",
+    "comprobar": "Escribí antes cuántos intentos esperás y cuánto van a diferir las dos tareas. Después cambiá una plantilla y rehacé la lista: si tu lugar elegido no da `FAILED` en ese caso, la lista sigue al alcance de quien hizo el cambio."
+  },
+  "objetivos": [
+    "Explicar qué queda probado cuando una huella coincide y qué condición tiene que cumplir la referencia.",
+    "Estimar y contar los intentos que piden dos tareas: encontrar una pareja cualquiera e igualar un archivo dado.",
+    "Mostrar con una prueba que una lista guardada junto a los archivos no detecta un cambio hecho a propósito.",
+    "Decidir dónde guardar una lista de hashes y quién puede actualizarla, y decir qué queda sin cubrir."
+  ],
+  "minutos": 280,
+  "bibliografia": [
+    {
+      "ref": "nist-criptografia",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.1 describe cómo se genera y se verifica un hash; el §4.2.1 dice cuándo no conviene usarlo solo. Son la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "md5-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §2. Qué dejó de prometer MD5, por qué importa en las firmas y qué dato da sobre igualar una huella ya dada."
+    },
+    {
+      "ref": "cumpleanos-wiki-en",
+      "grupo": "base",
+      "para_que": "En inglés, «Understanding the problem» y «Mathematics». De ahí salen el ejemplo del curso de 30 personas y la cuenta de 1,25 por la raíz cuadrada."
+    },
+    {
+      "ref": "cumpleanos-wiki-es",
+      "grupo": "base",
+      "para_que": "En español, «La matemática». La misma cuenta, más breve y sin el ejemplo del curso."
+    },
+    {
+      "ref": "python-hashlib-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El módulo que usan los programas de la práctica: qué otros algoritmos trae y qué avisa sobre los que tienen colisiones conocidas."
+    },
+    {
+      "ref": "python-hashlib-es",
+      "grupo": "profundizar",
+      "para_que": "La misma página en español. A veces traduce hash como «cifrado», que es otra cosa: un hash no se descifra."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres OK y una pieza que no entra (10 min)",
+      "texto": "Caso ficticio. Un taller de vitrales publica en una carpeta compartida las plantillas con las que otros talleres cortan el vidrio. Al lado deja una lista con el SHA-256 de cada plantilla: 64 letras y números que salen del contenido y cambian si el contenido cambia. Un taller baja todo, corre el control y las tres plantillas dan OK. Cuando arma el rosetón, una pieza no entra. Alguien dice: «La plantilla es la nuestra, el control dio bien». ¿Qué prueba ese OK y qué no? Si alguien hubiera querido cambiar una medida sin que se notara, ¿qué tendría que haber tocado? ¿Dónde pondrías la lista? Además, para dictarla por teléfono proponen usar solo los primeros 6 caracteres de cada huella: ¿te parece bien? Contestá sin buscar nada y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Una huella compara, no opina",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué prueba un OK (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dos tareas que parecen la misma",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Una pareja o uno dado (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Dónde poner la referencia",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Elegir la lista que sirve (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Contar intentos y engañar a tu propio control",
+      "archivo": "practica.md",
+      "lab": "labs/03-hash",
+      "verifica": "labs/03-hash/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El instructivo de los vitrales (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate quién pudo escribir la referencia y qué mostró tu propio conteo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
