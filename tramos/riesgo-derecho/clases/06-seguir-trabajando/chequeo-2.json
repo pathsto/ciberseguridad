@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Volvé al taller de heladeras. Red, 1 hora; facturación, 2; agenda, 2; formulario, 1; carga, media. En ese orden y con una sola persona, ¿cuándo se reciben pedidos, con todo cargado?",
+      "opciones": [
+        "A las 4 horas y media",
+        "A las 6 horas",
+        "A las 6 horas y media"
+      ],
+      "correcta": 2,
+      "explicacion": "A las 6 horas y media: 1 + 2 + 2 + 1 + 0,5. No entra en las 5 horas. Las 4 horas y media salen de no contar la facturación: no está en la cadena, pero este orden la pone en el medio y la única persona que arregla se ocupó de eso. Las 6 horas paran la cuenta cuando vuelve el formulario, con los papeles todavía sin cargar."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club recupera tres cosas, y cada una necesita la anterior: red, 1 hora; padrón, 3; carnets, 1. Hoy lo hace una persona. Cada tarea la hace una sola, y entre dos no va más rápido. Si suman a alguien, ¿cuánto antes vuelven los carnets?",
+      "opciones": [
+        "Nada",
+        "1 hora antes",
+        "En la mitad del tiempo"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada: siguen siendo 5 horas. Cada paso espera al anterior, así que la segunda persona no tiene qué hacer mientras tanto. «La mitad» sería cierto si el trabajo se pudiera repartir. «1 hora» supone que red o carnets se hacen al mismo tiempo que el padrón, y las dependencias no lo permiten. Una segunda persona sirve si hay algo fuera de la cadena que le estorba a la primera, o como reemplazo."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una tintorería tolera hasta 6 horas sin tomar prendas. Su sistema vuelve a las 5 horas de la falla. Después hay que cargar los papeles del día, que lleva una hora y media. La encargada dice: «Llegamos con una hora de sobra». Contestale con la cuenta y decile a qué hora de la falla tendría que volver el sistema.",
+      "respuesta_modelo": "No llegan: 5 + 1,5 = 6 horas y media. El sistema tendría que volver a más tardar a las 4 horas y media, o la carga llevar 1 hora.",
+      "explicacion": "La encargada paró el reloj cuando el sistema volvió. El plazo del sistema es más corto que el del servicio, porque atrás viene la carga. Si propusiste otra cosa, comprobá que la suma dé 6 o menos."
+    }
+  ]
+}

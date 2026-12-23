@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "En el archivo de radio hay 20 sistemas. En mayo se copian los 20 y terminan bien 18. En junio, la empresa saca de la lista los dos que fallan y se copian 18, todos bien. ¿Qué segunda medida empeora con ese cambio?",
+      "opciones": [
+        "Cuántas copias terminan sin error por noche",
+        "Cuántos de los 20 sistemas están en la lista",
+        "Qué porcentaje de copias termina bien por semana"
+      ],
+      "correcta": 1,
+      "explicacion": "Los sistemas que están en la lista: bajan de 20 a 18. El porcentaje premiado sube de 90 % a 100 % y no hay ni una copia buena más. Contar las copias sin error da 18 los dos meses: no empeora, aunque ayuda a sospechar, porque el porcentaje subió y ese número quedó quieto. La tercera es la misma medida premiada, contada por semana: también mejora."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una mesa premia el daño evitado, y cada persona anota el daño de los casos que cierra. En dos meses, el daño anotado por caso se duplicó. No hay otros datos. ¿Qué conviene hacer primero?",
+      "opciones": [
+        "Que otra área, sin premio, estime el daño de algunos de esos casos",
+        "Que se devuelva el premio, porque los números están inflados",
+        "Que se premie la cantidad de casos, que nadie puede exagerar"
+      ],
+      "correcta": 0,
+      "explicacion": "Pedir otra estimación, de alguien que no cobre por ella. Con lo que hay no se sabe si los casos fueron más graves o si se anotó de más. La segunda da por probado lo que falta averiguar. La tercera vuelve a una regla que deja afuera los casos importantes, y además la cantidad también se exagera: se puede partir un caso en dos."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "En el caso de los dos equipos de Google, ¿por qué ayuda que el presupuesto de errores sea el mismo número para los dos y que lo mida el sistema de monitoreo?",
+      "respuesta_modelo": "Porque a los dos les pasa a convenir lo mismo: que quede presupuesto. Quien desarrolla no quiere gastarlo, porque se frenan sus cambios. Y como lo mide el monitoreo, ninguno de los dos puede acomodar el número a su favor.",
+      "explicacion": "Son dos cosas distintas. El número común arregla las metas opuestas. Que lo mida otro cuida la anotación. Si contestaste solo una, pensá qué pasaría sin la otra: un número común anotado por uno de los equipos volvería a traer la discusión."
+    }
+  ]
+}

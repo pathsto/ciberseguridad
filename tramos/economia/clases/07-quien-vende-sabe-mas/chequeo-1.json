@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Cuatro personas arreglan calefones en un pueblo. Una trabaja mejor que las demás, y hacerlo así le cuesta más. Los vecinos no pueden distinguirlas ni antes ni después del arreglo, así que a las cuatro les ofrecen lo mismo: lo que vale, en promedio, un arreglo. A la mejor no le alcanza para cubrir lo que gasta. Si nada de esto cambia, ¿qué es lo más probable?",
+      "opciones": [
+        "La mejor sigue, porque con el tiempo su trabajo se nota",
+        "La mejor deja de ofrecer, y el promedio de las que quedan baja",
+        "La mejor deja de ofrecer, y las otras mejoran para reemplazarla"
+      ],
+      "correcta": 1,
+      "explicacion": "Deja de ofrecer, y baja el promedio. Le pagan menos de lo que gasta, y nada le permite mostrar que trabaja mejor. La primera opción es la más tentadora, pero el caso dice que los vecinos no lo distinguen ni después. La tercera tampoco se sigue: si trabajar mejor cuesta más y se paga igual, a las otras no les conviene."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Tres servicios de limpieza de archivos gastan 400, 600 y 800. Para quien compra, cada uno vale un 30 % más de lo que cuesta. No los distingue y ofrece el valor promedio de los que quedan. Quien gastaría más se retira; quien gastaría justo eso se queda. ¿Cómo termina?",
+      "opciones": [
+        "Quedan tres, con una oferta de 780",
+        "Queda uno, con una oferta de 520",
+        "Quedan dos, con una oferta de 650"
+      ],
+      "correcta": 2,
+      "explicacion": "Quedan dos, con 650. La primera oferta es 600 × 1,3 = 780, y el de 800 se va. El promedio de 400 y 600 es 500, y 500 × 1,3 = 650: alcanza para los dos. Si elegiste 780, calculaste bien la oferta y faltó compararla con 800. Si elegiste 520, seguiste una ronda de más: con 650, el de 600 no tiene motivo para irse."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En el taller de encuadernación, alguien dice: «Se fueron los dos más caros. Mejor: ahorramos plata». ¿Qué le contestarías, con un número de la tabla?",
+      "respuesta_modelo": "Pagamos menos, pero también recibimos menos. El trabajo 5 costaba 500 y para nosotros valía 750: había 250 para repartir entre los dos y no los tiene nadie. No se fueron por caros, se fueron porque no pudimos ver que valían más.",
+      "explicacion": "Sirve el 5, con 250 de diferencia, o el 4, con 200 (600 menos 400). Que se pague menos es cierto. Lo que falta es lo que se deja de recibir. Para este taller, los cinco trabajos valían más de lo que costaban, también los caros."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "original": "70f4e62174f3",
+  "titulo": "Keeping going when something is missing: continuity",
+  "saber_antes": [
+    "Test a backup separately before using it and notice whether it is out of date, as in class 3 of Introduction to security and threat modelling.",
+    "Add up hours and minutes and fill in a table by hand or in a spreadsheet. No programming is needed."
+  ],
+  "entender": [
+    "Why downtime and lost work are two different limits, fixed by different things.",
+    "Why the order changes when a service comes back, and why adding people sometimes changes nothing.",
+    "What a tabletop exercise shows, what a test shows and why a plan that adds up correctly can still fail."
+  ],
+  "construir": {
+    "que": "The plan of a fictional school to resume enrolment: two limits, order, hours, phone numbers and notices on a sheet that can be read without any systems.",
+    "comprobar": "Go through the sheet with a card you did not know, such as “the person who fixes it is not there”, and add up the hours from the failure until what was written on paper has been entered. If a line uses something that is not working at that moment, or if the sum goes over the limit, something is missing. A plan that only adds up how long each system takes does not pass this test."
+  },
+  "objetivos": [
+    "Set how long a service can be down and how much work can be lost, starting from the harm",
+    "Calculate when a service comes back according to the dependencies, the order and the entering of what is pending",
+    "Calculate how much is lost on the day of the failure and in the worst case, according to how often backups are made",
+    "Choose improvements that together meet both limits and rule out those that do not change them",
+    "Rehearse a plan with cards, find what it uses that is not working and correct it on a printed sheet"
+  ],
+  "bibliografia": {
+    "nist-80034": {
+      "para_que": "In English only. In §3.2.1, pages 16 and 17, the three terms; in §3.5, pages 27 to 30, tests and exercises. It is the one read in the practice."
+    },
+    "csf-pyme-es": {
+      "para_que": "In Spanish. “Recuperar”, page 8 of the file: what a recovery plan includes and what to look at in backups before using them. It is the one read in the Spanish version of the practice."
+    },
+    "csf-pyme-en": {
+      "para_que": "The same guide, in English. “Recover”, page 8 of the file. It is the one read in the practice."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The flower shop, on a Friday (7 min)",
+      "texto": "Fictional case. A flower shop writes its orders in a program. It is Friday, 11:00, and the program stops working. Tomorrow there are four weddings. Write down: 1) how many hours it can go without the program and what you look at to decide it; 2) the first thing you would do and what you need in order to do it; 3) what happens to the orders that were already entered. Answer without looking anything up. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Two limits that are decided beforehand (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which way the clock runs (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Add up the whole path (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it make it or not? (7 min)"
+    },
+    "lectura-3": {
+      "titulo": "Rehearse the plan and put it on paper (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What is written and what has been checked (6 min)"
+    },
+    "ordenes": {
+      "titulo": "Enrolment has to come back (75 min)"
+    },
+    "reloj": {
+      "titulo": "The clock made of cards (60 min)"
+    },
+    "caso-nuevo": {
+      "titulo": "The calm bookshop (20 min)"
+    },
+    "error": {
+      "titulo": "The kayak plan (20 min)",
+      "pista": "Before accepting a “no more than… ever”, look for the longest stretch between two backups. Before accepting a “showed”, look at what was really done."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your plan, reviewed (20 min)"
+    }
+  }
+}

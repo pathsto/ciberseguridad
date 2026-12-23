@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un coro guarda la lista de sus integrantes. La copia del lunes abre bien. El martes, con permiso, se agregaron dos personas. Hoy, jueves, el archivo se dañó. ¿Qué hacés con la copia?",
+      "opciones": [
+        "Ponerla en lugar del archivo dañado: abre bien",
+        "Abrirla aparte, ver qué cambió desde el lunes y recién ahí reemplazar",
+        "Descartarla: ya no está al día"
+      ],
+      "correcta": 1,
+      "explicacion": "Abrirla aparte y ver qué cambió. Como en la clase 3 de Introducción a la seguridad, una copia puede abrir y estar atrasada: si la ponés así nomás, las dos personas del martes desaparecen sin aviso. Descartarla tampoco sirve: tiene casi todo, y lo que falta se puede volver a agregar."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un cine de barrio proyecta desde un disco que se carga a las 15 por internet. La función es a las 20. A las 18 se corta internet hasta el día siguiente. Las entradas se venden en la puerta, en efectivo. ¿Qué pasa con la función de hoy?",
+      "opciones": [
+        "Se hace igual",
+        "Se hace, pero más tarde",
+        "No se puede hacer"
+      ],
+      "correcta": 0,
+      "explicacion": "Se hace igual. Internet hacía falta a las 15, para cargar el disco, y no a las 20. Como en la clase 1 de este tramo, que algo sea necesario no dice **cuándo** lo es. Si el corte fuera a las 14, la película no se cargaría."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A un vivero se le puede romper el riego automático. Pasa más o menos una vez cada diez años y cuesta 300 horas de trabajo, o sea 30 horas por año en promedio. El vivero aguanta hasta 100 horas perdidas de una vez. ¿Qué conviene escribir?",
+      "opciones": [
+        "Que entra en lo que aguanta, porque 30 es menos que 100",
+        "Que una sola vez pasa lo que aguanta, porque 300 es más que 100",
+        "Que se puede dejar para después, porque pasa cada diez años"
+      ],
+      "correcta": 1,
+      "explicacion": "Que una sola vez pasa el límite. El promedio reparte en diez años un golpe que llega todo junto. Es la comparación de la clase 2 de este tramo: contra un límite «de una vez» va el peor caso, no el promedio. En esta clase vas a usar lo mismo con las copias."
+    }
+  ]
+}

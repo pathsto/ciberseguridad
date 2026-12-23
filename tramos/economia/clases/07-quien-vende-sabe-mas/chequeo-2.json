@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa ofrece un programa de turnos y dice: «Contestamos las consultas en menos de una hora, también los domingos». Su soporte está abierto para quien todavía no compró. ¿Qué pedido distingue mejor a una empresa que hoy cumple de una que no?",
+      "opciones": [
+        "Mandar tres consultas un domingo, a horas que elegís vos",
+        "Una carta firmada por la dirección que confirme esa hora",
+        "El promedio de demora del último año, calculado por la empresa"
+      ],
+      "correcta": 0,
+      "explicacion": "Las tres consultas: una empresa que no cumple no puede contestarlas a tiempo solo con decirlo. La carta y el promedio los puede mandar cualquiera de las dos, y siguen siendo su palabra. El promedio parece mejor porque es un número, pero nadie más vio de dónde sale. Tampoco las tres consultas aseguran el año que viene: muestran ese domingo."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta va a comprar un programa de facturas. La empresa que lo hace muestra un certificado, y la imprenta confirma con quien lo emitió que es verdadero y que revisó «la red interna y las oficinas». ¿Qué sabe la imprenta?",
+      "opciones": [
+        "Que el programa pasó la revisión, porque lo hace esa misma empresa",
+        "Nada, porque el certificado lo trajo la empresa que quiere vender",
+        "Que un tercero revisó la red y las oficinas; del programa, nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Un tercero revisó la red y las oficinas. El error más común es pasar de la empresa al producto: una oficina bien cuidada puede entregar un programa con fallas. La segunda opción se va para el otro lado: lo trajo la empresa, pero la imprenta lo confirmó con quien lo emitió."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Escribí lo que completaste sobre el archivo municipal: en qué lugar va la frase del aviso por correo, qué harías para comprobarla y qué resultado la desmentiría.",
+      "respuesta_modelo": "Va en el primer lugar, la compruebo yo, porque la cuenta de prueba tiene todas las funciones. Entraría desde un equipo que nunca usé y miraría el correo. La desmentiría que no llegue ningún aviso, tampoco en correo no deseado, después de probar con dos equipos.",
+      "explicacion": "Va en «la compruebo yo». Que el club también lo cuente no la pasa al segundo lugar: se elige el primero que corresponde. El resultado que la desmiente tiene que estar escrito antes de probar. Si pusiste solo «que no ande», falta decir qué mirarías."
+    }
+  ]
+}
