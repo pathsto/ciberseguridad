@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un criadero de gusanos de seda, la decisión dice: «Hugo puede reiniciar el servicio `calor` con sudo, y nada más». La comparación muestra que su regla ahora también lo deja pararlo. Hugo dice que lo necesita los domingos. ¿Qué se hace primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver la regla a lo decidido, y aparte discutir si la decisión tiene que cambiar",
+        "Agregar «parar» a la línea de base, porque el pedido es razonable",
+        "Dejar todo así: ya se sabe quién la usa y para qué"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero se vuelve a lo decidido. El pedido puede ser razonable, y entonces se cambia la decisión, por escrito, y después el equipo. El error más probable es el segundo, que hace el camino al revés: la regla cambió sola y la línea de base la sigue. Si se hace siempre así, la línea de base termina describiendo cualquier cosa que haya pasado."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un estudio de grabados compara una vez por mes. Los informes de octubre y noviembre salieron sin diferencias y sin nada pendiente. ¿Qué permite afirmar eso sobre el 20 de octubre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese día el equipo estaba como se decidió, porque estaba bien antes y después",
+        "Que ese día nadie con permiso de root tocó el equipo",
+        "Nada seguro: algo pudo cambiar y volver atrás entre los dos informes"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada seguro. Cada informe habla del momento en que se corrió. Una cuenta creada el 18 y borrada el 25 no aparece en ninguno. El error más probable es el primero: completa lo que no se miró con lo que se miró a los costados. Para saber algo del 20 hay que buscar otra fuente, como el registro de esos días."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una imprenta de mapas, el script y la línea de base están en el mismo equipo que revisan. Alguien consiguió permiso de root durante una noche. A la mañana, el informe sale sin diferencias. ¿Qué conviene hacer antes de creerle?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrlo dos veces más, para ver si contesta siempre lo mismo",
+        "Comparar el script y la lista con una copia guardada en otro lado",
+        "Mirar que el archivo de la línea de base siga siendo de root"
+      ],
+      "correcta": 1,
+      "explicacion": "Compararlos con una copia de afuera. Con root se puede cambiar la lista, el script o los comandos que usa, y entonces la comparación da bien. Correrlo de nuevo repite la misma respuesta. Que el archivo sea de root no dice nada: quien lo habría cambiado era root. Y aun con la copia queda una duda, porque los comandos del equipo también pudieron cambiar."
+    }
+  ]
+}

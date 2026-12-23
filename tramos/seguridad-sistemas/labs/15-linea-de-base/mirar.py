@@ -129,7 +129,7 @@ def registros(e):
     Mirá con:      e.correr("systemd-analyze", "cat-config", "systemd/journald.conf")
                    Junta todos los archivos de configuración. Si algo se repite, vale lo último.
                    e.correr("journalctl", "-u", "agenda.service", "-n", "1", "-o", "cat")
-                   Si no hay nada, muestra "-- No entries --".
+                   Da el último mensaje. Si no hay ninguno, da un texto vacío.
     Qué devuelve:  "Storage": "persistent"
                    "MaxRetentionSec": "90day"
                    "agenda deja registro": "sí"               (o "no")

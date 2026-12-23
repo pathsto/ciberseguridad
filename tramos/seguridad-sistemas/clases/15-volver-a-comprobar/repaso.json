@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una fábrica de lápices, `sudo journalctl -u mezcladora --since yesterday` no muestra ningún mensaje. Alguien escribe en el parte: «Ayer la mezcladora no se usó». ¿Qué miraría primero para saber si esa frase se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si hoy la mezcladora arranca sin errores",
+        "Si ese servicio escribe un mensaje cuando se usa",
+        "Si el servicio está habilitado para arrancar con el equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Si escribe algo cuando se usa. Un silencio dice algo solo cuando se sabe que, de haber pasado, habría quedado escrito. Se comprueba con un día en que se usó seguro. También hay que mirar si los mensajes de ayer se conservan. Que arranque hoy o que esté habilitado no dice nada de ayer."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un molino harinero dan de baja a Tobías. Alguien prueba entrar de nuevo con su cuenta, el equipo lo rechaza, y anota: «cerrado». ¿Qué falta probar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrar otra vez, desde una computadora distinta",
+        "Que la contraseña que tenía era larga",
+        "Lo que ya tenía abierto o entregado antes de la baja"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que ya tenía: una sesión abierta, un ticket vigente. La baja se mira al entrar, y eso ya entró. Repetir el ingreso desde otra computadora vuelve a probar lo mismo: que no entra de nuevo. Se comprueba buscando qué quedó corriendo con esa cuenta y qué permisos suyos siguen vigentes."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un tranvía histórico usa un agente que arma el diagrama de viajes. Su permiso dice leer y escribir en `diagramas`, y leer en `sueldos`. El registro de la puerta, completo, muestra que en tres meses nunca abrió `sueldos`. ¿El permiso está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: puede leer algo que su tarea no necesita",
+        "Sí: el registro muestra que no abusó de él",
+        "Sí, porque en `sueldos` solo puede leer"
+      ],
+      "correcta": 0,
+      "explicacion": "No. Un permiso se mide por lo que deja hacer, no por lo que se hizo. Si mañana el agente lee una instrucción engañosa, `sueldos` está a su alcance. El error más probable es el segundo: tres meses sin usarlo son un motivo para sacarlo, no para dejarlo."
+    }
+  ]
+}

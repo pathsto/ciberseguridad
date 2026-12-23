@@ -1,0 +1,95 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una fábrica de cencerros, un script guarda y compara las reglas de `/etc/pam.d/sshd`. Para que un cambio de lugar no moleste, **ordena los renglones por el abecedario** antes de comparar. Alguien pasa una regla `sufficient` del final al principio del archivo. ¿Qué dice el informe, y está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dice «igual», y está bien: las reglas son las mismas",
+        "Dice «igual», y es un error: en PAM el orden cambia quién entra",
+        "Dice «distinto», porque el archivo ya no es el mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Dice «igual», y es un error. PAM lee las reglas en orden, y una `sufficient` que se cumple puede dar por bueno el ingreso sin llegar a las de abajo. Arriba de todo, saltea las que antes se comprobaban. El error más probable es el primero: los renglones son los mismos, la decisión no. Antes de emparejar dos textos, preguntate si lo que se borra al emparejar cambia lo que hace el programa. Un comentario, no; el orden de PAM, sí."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una destilería de lavanda, la línea de base dice: «`openssh-server`, versión 1:10.0p1-7+deb13u3». Debian publicó un arreglo de seguridad, se instaló, y el informe muestra `DISTINTO`. Lo decidido era tener los arreglos de seguridad al día. ¿Qué se corrige?",
+      "tipo": "opcion",
+      "opciones": [
+        "La fila: tiene que pedir la última versión que ofrece Debian",
+        "El equipo: hay que volver a la versión de la línea de base",
+        "Nada: se anota que esa fila siempre va a dar distinto"
+      ],
+      "correcta": 0,
+      "explicacion": "La fila. Lo decidido era estar al día, y el número que tenía ese día se copió del equipo. El error más probable es el segundo: tratar la línea de base como si mandara sobre la decisión, y sacar un arreglo de seguridad para que el informe dé igual. Con la tercera, el día que la versión sea vieja de verdad nadie lo va a notar, porque esa fila ya no se lee."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una fábrica de escobas, la decisión dice: «Irene puede correr con sudo solo `/home/irene/limpiar.sh`, que borra archivos temporales». La carpeta y el archivo son de Irene. La regla está igual que el primer día, y el script de revisión compara solo la regla. ¿Qué no dice ese «igual»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la regla permite más de un comando",
+        "Si Irene sabe la contraseña que le pide sudo",
+        "Qué hace hoy `limpiar.sh`: Irene puede cambiar lo que corre como root"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué hace hoy el archivo. La regla nombra una ruta, y lo que hay en esa ruta lo puede reescribir Irene: puede correr como root lo que quiera sin que cambie una letra de la regla. Se arregla con el programa en una carpeta donde solo escribe root, y se vigila con otra fila, la de sus permisos. La primera sí la contesta la comparación: si la regla está igual, permite ese comando y ninguno más. La segunda no la mira nadie acá, pero no cambia lo que la regla da."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un taller de dirigibles actualizó `libssl3t64`, la biblioteca que usa su servicio web para cifrar. El informe dice: paquete al día, servicio `active`, unidad igual. El servicio arrancó hace cuatro meses y nadie lo reinició. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el arreglo está instalado; falta ver si el proceso lo usa",
+        "Que el servicio ya usa el arreglo, porque el paquete está al día",
+        "Que la actualización falló, porque el servicio no se reinició"
+      ],
+      "correcta": 0,
+      "explicacion": "Está instalado, y falta mirar el proceso. Un programa que ya corre sigue con la biblioteca que cargó al arrancar. El error más probable es el segundo: «al día» habla del disco. La tercera también se pasa: la actualización pudo salir bien y el proceso seguir con la anterior. Se comprueba en `/proc`, donde la biblioteca vieja figura como borrada, y se resuelve reiniciando."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un taller de mimbre con Windows, un script compara los **nombres** de los miembros del grupo que administra el equipo. En marzo se borró la cuenta `lautaro` y se creó otra con el mismo nombre. En abril, el script muestra `lautaro` en el grupo e informa «igual». ¿Qué tendría que comparar para notar que no es la misma cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El nombre completo que figura en cada cuenta",
+        "El SID de cada miembro, que no se repite al crear una cuenta nueva",
+        "La cantidad de miembros que tiene el grupo"
+      ],
+      "correcta": 1,
+      "explicacion": "El SID, el identificador que Windows le da a cada cuenta. La nueva recibe otro aunque se llame igual. Que esté en el grupo quiere decir que alguien la agregó después de crearla: no heredó el lugar de la anterior. El error más probable es el primero, que cambia un texto que se elige por otro que también se elige. La cantidad es la misma antes y después. En una línea de base, compará por lo que identifica, y mostrá el nombre para que se entienda."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una fábrica de silbatos cambió la contraseña con la que su servicio entra a la base de datos, porque la anterior apareció en un repositorio. Quieren una fila que muestre que la anterior ya no sirve, **sin guardar ningún secreto en la línea de base**. ¿Cuál conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "«La contraseña del servicio es» y la nueva, para poder compararla",
+        "«El servicio contesta»: si anda, es que usa la nueva",
+        "«Entrar con la anterior se rechaza», con la fecha y el resultado de esa prueba"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera anota el resultado de una prueba, no el secreto. La primera deja la contraseña nueva en un archivo que se copia y se comparte, que es como se perdió la anterior. La segunda es el error más probable: el servicio puede andar con la nueva mientras la vieja sigue abierta, porque son dos hechos distintos. La prueba se hace con la contraseña vieja, que ya se sabe expuesta, contra la base propia, y no se escribe en el informe."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. En una fábrica de abanicos, un agente va a correr la revisión todas las noches. Su tarea es dejar el informe en una carpeta y avisar si hay diferencias. ¿Qué permiso le darías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correr solo ese script, y escribir solo en la carpeta de los informes",
+        "Lo anterior, y cambiar la línea de base cuando una diferencia no importe",
+        "Root completo, porque el script necesita leer archivos de root"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que la tarea pide: correr un script que solo mira, que el agente no puede cambiar, y dejar el informe. El error más probable es el segundo, porque suena a ahorrar trabajo. Con ese permiso, una diferencia puede desaparecer sin que nadie la haya decidido, y si el agente lee una instrucción engañosa en un archivo, la línea de base está a su alcance. La tercera confunde lo que necesita el script con lo que necesita quien lo pide: alcanza con una regla para ese único comando."
+    },
+    {
+      "id": "final-8",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una fábrica de yunques tiene un servidor con estas decisiones: entran Ramona y Eliseo, con una clave cada uno; Eliseo solo puede reiniciar el servicio `hornos` con sudo; `hornos` corre con la cuenta `hornos`; los registros se guardan 90 días; la terminal de cada persona es libre. El informe de hoy, con sudo, dice: **(a)** `DISTINTO` terminal de Ramona, de bash a zsh. **(b)** `DISTINTO` regla de Eliseo: observado `ALL`, que permite todo. **(c)** `DISTINTO` `hornos.service User`: observado `root`. **(d)** `DISTINTO` registros: observado 7 días. **(e)** `NO PUDE` versiones: la lista de `apt` está vencida. Para cada una, decí si rompe una decisión y qué hacés. Poné las reparaciones en orden, con tu motivo. Para (b) y (c), escribí una prueba de cada lado. ¿Qué guardás antes de tocar nada, y qué frase del informe final no podrías escribir todavía?",
+      "respuesta_modelo": "(a) No rompe nada: la terminal es libre. Actualizo la línea de base con la fecha, o vuelvo atrás. (b) La rompe: Eliseo tiene permiso de root para todo. Vuelvo la regla a lo decidido. (c) La rompe: corrijo la unidad, `daemon-reload` y `restart`. (d) La rompe: vuelvo a 90 días. (e) No sé si la rompe: actualizo la lista y corro de nuevo. Antes de tocar nada guardo este informe y una copia de los registros afuera del equipo, porque con 7 días se están borrando los que podrían decir quién cambió esto. Orden: primero (d), que es rápido y frena la pérdida; después (b), que da el permiso más amplio; después (c); al final (e) y (a). Pruebas de (b): `sudo -l -U eliseo` ya no muestra `ALL`, y Eliseo todavía puede reiniciar `hornos`. De (c): `ps` muestra el proceso con la cuenta `hornos`, no root, y el servicio contesta. Después corro todo otra vez. No puedo escribir «el equipo está al día» hasta resolver (e).",
+      "explicacion": "Vale empezar por (b) si explicás que cierra el permiso más peligroso, siempre que antes hayas copiado los registros. Lo que no vale es dejarlos para el final: cada día que pasa se borra uno. Los olvidos más comunes son tres. En (c), corregir la unidad y no reiniciar. En (b), probar solo que ya no puede todo, y no que sigue pudiendo reiniciar. Y en (e), contarla como diferencia o como «bien»: todavía no es ninguna de las dos. Que (b) y (c) hayan aparecido juntas no dice quién lo hizo: es algo para buscar en los registros, no para escribir en el informe."
+    }
+  ]
+}

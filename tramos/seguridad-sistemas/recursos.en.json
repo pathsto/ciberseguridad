@@ -109,6 +109,14 @@
       "titulo": "hmac: Keyed-Hashing for Message Authentication",
       "por_que": "Class 3. The same page in English. Partly read: `hmac.digest`. Link only."
     },
+    "python-rutas-es": {
+      "titulo": "os.path: Common pathname manipulations (in Spanish)",
+      "por_que": "Class 15. Partly read: `os.path.exists`. It warns that the answer can be `False` when permission is missing, even though the path exists. Link only."
+    },
+    "python-rutas-en": {
+      "titulo": "os.path: Common pathname manipulations",
+      "por_que": "Class 15. The same page in English. Partly read: `os.path.exists`. Link only."
+    },
     "cryptography-ec": {
       "titulo": "cryptography: Elliptic curve cryptography",
       "por_que": "Class 3. Partly read: “Elliptic Curve Signature Algorithms”. Shows how to sign and verify with ECDSA; the lab uses it with P-384. Link only."
@@ -131,7 +139,7 @@
     },
     "sshd-config-man": {
       "titulo": "sshd_config(5)",
-      "por_que": "Classes 1 and 4. Read: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods and ForceCommand. Shows why turning off a single option can leave passwords open. Link only."
+      "por_que": "Classes 1, 4 and 15. Read: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods, ForceCommand and AuthorizedKeysFile. Shows why turning off a single option can leave passwords open. Link only."
     },
     "openssh-poscuantica": {
       "titulo": "OpenSSH: Post-Quantum Cryptography",
@@ -199,7 +207,7 @@
     },
     "systemctl-man": {
       "titulo": "systemctl(1)",
-      "por_que": "Class 6. Read: stop, enable, disable, mask, cat and list-dependencies. Separates stopping a service from taking it out of startup. Link only."
+      "por_que": "Classes 6 and 15. Read: stop, enable, disable, mask, cat, list-dependencies, show and daemon-reload. Separates stopping a service from taking it out of startup. Link only."
     },
     "systemd-service-man": {
       "titulo": "systemd.service(5)",

@@ -1,0 +1,166 @@
+{
+  "id": "seguridad-sistemas/15",
+  "titulo": "Un equipo que se puede volver a comprobar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Reconocer una regla de sudo, una clave de `authorized_keys` con sus límites, la unidad de un servicio y un mensaje del journal, como en las clases 4, 5, 6 y 11 de este tramo.",
+    "Distinguir la versión instalada de la que está corriendo, como en la clase 9.",
+    "Completar una función corta de Python con `for`, `if` y un diccionario, como en Resolución de problemas y programación. Lo demás del programa está explicado."
+  ],
+  "entender": [
+    "Por qué lo esperado se escribe desde las decisiones y no copiando lo que hay.",
+    "Por qué «no lo pude comprobar» es una respuesta, y qué dice de verdad un informe sin diferencias."
+  ],
+  "construir": {
+    "que": "Una línea de base en un archivo, escrita desde quince decisiones, y un script que compara con ella un Debian 13: cuentas, sudo, claves de SSH, servicios, tareas, versiones y registros.",
+    "comprobar": "Otro programa cambia el equipo al azar y guarda la respuesta. Escribí primero qué encontraste y qué decisión rompe cada cosa; después compará. Corré el script también sin permiso: tiene que decir qué no pudo mirar. Si solo lo probás con el equipo bien, un script que diga siempre «igual» también pasa."
+  },
+  "objetivos": [
+    "Convertir una decisión en una fila que se pueda comparar, con lo que queda libre.",
+    "Escribir un script que solo mira y que distingue igual, distinto y no lo pude comprobar.",
+    "Decidir si una diferencia rompe una decisión, y qué se corrige: el equipo, la línea de base o la decisión.",
+    "Reparar de a una, probar los dos lados y volver a correr todo.",
+    "Decir qué no muestra un informe limpio y qué fila haría falta para verlo."
+  ],
+  "requiere": [
+    "seguridad-sistemas/01",
+    "seguridad-sistemas/02",
+    "seguridad-sistemas/03",
+    "seguridad-sistemas/04",
+    "seguridad-sistemas/05",
+    "seguridad-sistemas/06",
+    "seguridad-sistemas/07",
+    "seguridad-sistemas/08",
+    "seguridad-sistemas/09",
+    "seguridad-sistemas/10",
+    "seguridad-sistemas/11",
+    "seguridad-sistemas/12",
+    "seguridad-sistemas/13",
+    "seguridad-sistemas/14"
+  ],
+  "minutos": 320,
+  "bibliografia": [
+    {
+      "ref": "anssi-linux",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.1 a 3.3 son la primera lectura de la práctica: tres principios de los que salen las filas de una línea de base."
+    },
+    {
+      "ref": "debian-supervision-es",
+      "grupo": "base",
+      "para_que": "El §14.3.4 es la segunda lectura de la práctica: qué detecta comparar archivos y por qué conviene guardar afuera los datos de referencia. Tiene partes en inglés."
+    },
+    {
+      "ref": "debian-supervision-en",
+      "grupo": "base",
+      "para_que": "La edición en inglés de la misma sección, completa."
+    },
+    {
+      "ref": "python-rutas-es",
+      "grupo": "base",
+      "para_que": "`os.path.exists`: puede contestar que algo no existe cuando en realidad faltó permiso."
+    },
+    {
+      "ref": "systemctl-man",
+      "grupo": "base",
+      "para_que": "En inglés. `show`, para leer lo que systemd sabe de una unidad, y `daemon-reload`, que no reinicia nada."
+    },
+    {
+      "ref": "sshd-config-man",
+      "grupo": "base",
+      "para_que": "En inglés. `AuthorizedKeysFile`: qué archivos mira el servidor SSH para aceptar una clave."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«El equipo está como lo dejamos» (8 min)",
+      "texto": "Caso ficticio. Calesitas Tornavira, un taller que arregla calesitas, tiene un equipo con la agenda de trabajos. En junio alguien lo dejó bien: tres personas que entran, un servicio, una copia por noche. Hoy la encargada pregunta: «¿Sigue como lo dejamos?». Un técnico entra con una cuenta común, mira quince minutos y contesta que sí. ¿Con qué tendría que haber comparado lo que vio? ¿Qué tendría que contestar de las partes que su cuenta no puede mirar? Y si todo lo que miró estaba bien, ¿qué puede afirmar y qué no? Contestá sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo esperado sale de una decisión (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Con qué se compara? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Igual, distinto o no lo pude mirar (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que no se miró (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué se hace con una diferencia, y qué no se ve (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Reparar, y qué se puede afirmar (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/15-linea-de-base",
+      "verifica": "labs/15-linea-de-base/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Un equipo que se puede volver a comprobar (200 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué miró el script de verdad, con qué permiso y en qué momento.",
+      "titulo": "La guía para la revisión de todos los meses (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (30 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

@@ -298,6 +298,28 @@
       "revisado": null
     },
     {
+      "id": "python-rutas-es",
+      "titulo": "os.path: Manipulaciones comunes de nombres de ruta",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/os.path.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 15. Leído en parte: `os.path.exists`. Avisa que puede contestar `False` cuando falta permiso, aunque la ruta exista. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-rutas-en",
+      "titulo": "os.path: Common pathname manipulations",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/os.path.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. La misma página en inglés. Leído en parte: `os.path.exists`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "cryptography-ec",
       "titulo": "cryptography: Elliptic curve cryptography",
       "autor": "Python Cryptographic Authority",
@@ -359,7 +381,7 @@
       "url": "https://manpages.debian.org/trixie/openssh-server/sshd_config.5.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1 y 4. Leído: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods y ForceCommand. Muestra por qué apagar una sola opción puede dejar abierta la contraseña. Solo enlace.",
+      "por_que": "Clases 1, 4 y 15. Leído: PasswordAuthentication, KbdInteractiveAuthentication, UsePAM, AuthenticationMethods, ForceCommand y AuthorizedKeysFile. Muestra por qué apagar una sola opción puede dejar abierta la contraseña. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -546,7 +568,7 @@
       "url": "https://manpages.debian.org/trixie/systemd/systemctl.1.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: stop, enable, disable, mask, cat y list-dependencies. Separa parar un servicio de sacarlo del arranque. Solo enlace.",
+      "por_que": "Clases 6 y 15. Leído: stop, enable, disable, mask, cat, list-dependencies, show y daemon-reload. Separa parar un servicio de sacarlo del arranque. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
