@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una ferretería, una regla dice que todo descuento lo aprueba Norma antes de cobrar. Norma no trabaja los domingos ni atiende el teléfono ese día. Todos los domingos hay descuentos sin aprobar, porque quien atiende tiene permitido ofrecerlos. ¿Qué cambio hace que la regla se pueda cumplir un domingo?",
+      "opciones": [
+        "Recordarle la regla a cada persona que atiende los domingos",
+        "Nombrar a alguien que trabaje los domingos para que apruebe",
+        "Revisar los lunes, con Norma, cada descuento que se hizo el domingo"
+      ],
+      "correcta": 1,
+      "explicacion": "Nombrar a alguien que esté. Con la regla como está, el domingo no hay nadie que pueda aprobar antes de cobrar, por más que todo el mundo la conozca. Recordarla no hace aparecer a Norma. Revisar los lunes sirve para enterarse, pero el descuento ya se hizo sin aprobación. El error más común es buscar quién no cumplió antes de preguntar si se podía cumplir."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un cine escribe: «Quien vende la última entrada apaga la computadora de la boletería antes de irse. Si no puede, le avisa a Hernán por teléfono». ¿Cuál de las cinco partes falta?",
+      "opciones": [
+        "Quién lo hace",
+        "Qué dato lo muestra",
+        "Qué hace si no puede"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta el dato. La regla dice quién (quien vende la última entrada), qué (apagar la computadora), cuándo (antes de irse) y qué hacer si no se puede (llamar a Hernán). Pero mañana nadie va a poder decir si se apagó. Serviría, por ejemplo, la hora de apagado que guarda la propia computadora."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un vivero, «el personal revisará periódicamente quién puede entrar a la planilla de clientes». La planilla la administra Abril. Guarda la fecha de cada cambio de permisos, pero no guarda las revisiones en las que no se cambió nada. Escribí la regla con sus cinco partes. ¿Qué no mostraría tu dato?",
+      "respuesta_modelo": "Quién: Abril. Qué hace: mira la lista de quienes pueden entrar, saca a quien no la necesita y anota la fecha y el resultado. Cuándo: el primer lunes de cada mes. Dato: su anotación, y la fecha de los cambios en la planilla. Si no puede: le pide a la encargada que lo haga esa semana. No muestra si Abril miró bien la lista.",
+      "explicacion": "Otra frecuencia u otra persona de reemplazo también valen. Lo que no puede faltar es una anotación: si un mes no hay nada que cambiar, la planilla no guarda nada, y no se podría distinguir una revisión sin cambios de una revisión que no se hizo."
+    }
+  ]
+}

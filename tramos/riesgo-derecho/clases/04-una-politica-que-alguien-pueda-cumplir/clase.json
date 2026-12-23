@@ -1,0 +1,145 @@
+{
+  "id": "riesgo-derecho/04",
+  "titulo": "Una política que alguien pueda cumplir",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Comparar un pedido con un permiso escrito y frenar si dos permisos se contradicen, como en la clase 4 de Introducción a la seguridad y modelado de amenazas.",
+    "Distinguir dos pasos de dos factores y decir cuándo hay que cambiar una contraseña, como en la clase 5 de ese tramo.",
+    "Distinguir una regla escrita en el prompt de un agente de un permiso que el programa no le da, como en la clase 13 de ese tramo.",
+    "Completar una tabla a mano o en una planilla. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué una regla que suena bien puede ser imposible de cumplir, y qué hace la gente cuando eso pasa.",
+    "Qué diferencia hay entre una obligación, un consejo y una excepción.",
+    "Qué muestra un registro sobre el cumplimiento de una regla, y qué no."
+  ],
+  "construir": {
+    "que": "La política de seguridad de una academia ficticia en seis reglas como máximo, con sus consejos y su manera de pedir excepciones.",
+    "comprobar": "Contestá las diez situaciones de la práctica solo con tu texto: cada una tiene que dar una sola respuesta, con la frase señalada, y coincidir con lo que decidió la dirección. Después buscá en otra regla una frase que diga lo contrario. Una política con reglas como «usar con responsabilidad» no pasa: no hay frase para señalar."
+  },
+  "objetivos": [
+    "Escribir una regla que diga quién hace qué, cuándo, qué dato muestra que se cumplió y qué hacer si no se puede.",
+    "Seguir una política durante el día de varias personas y de un agente, y señalar dónde choca y por qué.",
+    "Separar lo obligatorio de lo que es consejo.",
+    "Escribir cómo se pide una excepción, quién la da, cuándo vence y qué no la admite.",
+    "Probar una política con situaciones que deben tener una sola respuesta en el texto."
+  ],
+  "requiere": [
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/13"
+  ],
+  "minutos": 263,
+  "bibliografia": [
+    {
+      "ref": "ncsc-reglas",
+      "grupo": "base",
+      "para_que": "En inglés. La página completa, que es corta: probar cada regla, separar la obligación del consejo y escuchar a quien tiene que cumplirla. Se lee en la práctica."
+    },
+    {
+      "ref": "nist-contrasenas",
+      "grupo": "base",
+      "para_que": "En inglés. En §3.1.1.2, «Password Verifiers», el párrafo sobre el cambio periódico de contraseñas. Se lee en la práctica."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "base",
+      "para_que": "En español. En el apéndice A, GV.PO, página 18: que la política se establezca, se comunique, se aplique y se actualice cuando algo cambia."
+    },
+    {
+      "ref": "csf-en",
+      "grupo": "base",
+      "para_que": "La edición original, en inglés. GV.PO está en la página 17."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El cartel del taller (8 min)",
+      "texto": "Caso ficticio. Un taller mecánico de cinco personas tiene una computadora en el mostrador, con los datos de los clientes. En la pared hay un cartel: «Usar la computadora con responsabilidad. Está prohibido compartir la contraseña». La contraseña la sabe solo la encargada, que llega a las 10. El taller abre a las 8. Escribí qué creés que pasa todos los días entre las 8 y las 10. Después escribí, en una o dos frases, el cartel que pondrías vos. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Las cinco partes de una regla (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué le falta a la regla (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dónde choca una política (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Reconocer el choque (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Obligación, consejo y excepción (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Cuándo vale una excepción (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "De diez reglas a seis (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe sobre la política de la imprenta (15 min)",
+      "pista": "Antes de aceptar que un registro muestra algo, mirá qué guarda y desde cuándo. Antes de aceptar que falta alguien, leé la regla hasta el final."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu política probada (20 min)"
+    }
+  ]
+}

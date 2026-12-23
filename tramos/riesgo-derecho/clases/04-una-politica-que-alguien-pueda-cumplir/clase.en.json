@@ -1,0 +1,80 @@
+{
+  "original": "bb57013a3b74",
+  "titulo": "A policy someone can follow",
+  "saber_antes": [
+    "Compare a request with a written permission and stop if two permissions contradict each other, as in class 4 of Introduction to security and threat modelling.",
+    "Tell two steps from two factors and say when a password has to be changed, as in class 5 of that stage.",
+    "Tell a rule written in an agent’s prompt from a permission the program does not give it, as in class 13 of that stage.",
+    "Fill in a table by hand or in a spreadsheet. No programming or knowledge of law is needed."
+  ],
+  "entender": [
+    "Why a rule that sounds good may be impossible to follow, and what people do when that happens.",
+    "What the difference is between an obligation, a piece of advice and an exception.",
+    "What a record shows about whether a rule was followed, and what it does not."
+  ],
+  "construir": {
+    "que": "The security policy of a fictional school in six rules at most, with its advice and its way of asking for exceptions.",
+    "comprobar": "Answer the ten situations in the practice only with your text: each one has to give a single answer, with the sentence marked, and match what management decided. Then look in another rule for a sentence that says the opposite. A policy with rules such as “use responsibly” does not pass: there is no sentence to point to."
+  },
+  "objetivos": [
+    "Write a rule that says who does what, when, which record shows it was followed and what to do if it cannot be done.",
+    "Follow a policy through the day of several people and an agent, and point out where it clashes and why.",
+    "Separate what is mandatory from what is advice.",
+    "Write how an exception is requested, who grants it, when it expires and what does not allow one.",
+    "Test a policy with situations that must have a single answer in the text."
+  ],
+  "bibliografia": {
+    "ncsc-reglas": {
+      "para_que": "The whole page, which is short: test each rule, separate obligation from advice and listen to those who have to follow it. It is read in the practice."
+    },
+    "nist-contrasenas": {
+      "para_que": "In §3.1.1.2, “Password Verifiers”, the paragraph on periodic password changes. It is read in the practice."
+    },
+    "csf-es": {
+      "para_que": "In Spanish. In Appendix A, GV.PO, page 18: that the policy be established, communicated, enforced and updated when something changes. It is the one read in the Spanish version of the practice."
+    },
+    "csf-en": {
+      "para_que": "The original edition, in English. GV.PO is on page 17. It is the one read in the practice."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The sign at the repair shop (8 min)",
+      "texto": "Fictional case. A car repair shop with five people has a computer on the counter, with the customers’ data. On the wall there is a sign: “Use the computer responsibly. Sharing the password is forbidden”. Only the manager knows the password, and she arrives at 10. The shop opens at 8. Write down what you think happens every day between 8 and 10. Then write, in one or two sentences, the sign you would put up. Answer without looking anything up. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The five parts of a rule (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What the rule is missing (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where a policy clashes (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Recognizing the clash (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Obligation, advice and exception (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "When an exception is valid (6 min)"
+    },
+    "practica": {
+      "titulo": "From ten rules to six (150 min)"
+    },
+    "error": {
+      "titulo": "The report on the print shop’s policy (15 min)",
+      "pista": "Before accepting that a record shows something, look at what it keeps and since when. Before accepting that someone is missing, read the rule to the end."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your tested policy (20 min)"
+    }
+  }
+}
