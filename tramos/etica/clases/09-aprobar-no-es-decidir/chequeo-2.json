@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente ayuda en una fábrica de cerámica. Las tres acciones tienen un botón para deshacerlas. ¿Cuál conviene que espere un permiso?",
+      "opciones": [
+        "Avisar a 900 clientes que la fábrica cierra",
+        "Ordenar por fecha las fotos de una carpeta",
+        "Cambiar el color de una planilla interna"
+      ],
+      "correcta": 0,
+      "explicacion": "Avisar a 900 clientes que la fábrica cierra. Se puede borrar el mensaje o mandar una corrección, pero mucha gente ya lo leyó y pudo cancelar sus compras. Las otras dos se corrigen sin que quede nada roto. El error más probable es mirar si existe el botón y no qué queda después de tocarlo."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente cambió 40 precios y uno quedó mal. Se eligen cuatro por sorteo para revisarlos. ¿En qué parte de los sorteos aparece el precio malo? Si los cuatro están bien, ¿qué se le puede decir al dueño del negocio?",
+      "respuesta_modelo": "En 4 de cada 40, o sea 1 de cada 10. Le diría que los cuatro que miramos están bien y que los otros 36 no se miraron: puede haber errores.",
+      "explicacion": "En 1 de cada 10 sorteos (4 de 40). Al dueño se le dice qué se miró y qué no: cuatro bien, 36 sin mirar. El error más probable es decir «está todo bien». Una muestra limpia es una señal sobre cómo trabaja el agente, no una revisión de cada precio."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Irene tiene dos horas para revisar 30 propuestas de un agente. Bien hecha, cada revisión lleva cinco minutos: no entra. Diez de las 30 se corrigen sin daño si salen mal. ¿Qué arreglo entra en el tiempo y mantiene el freno donde hace falta?",
+      "opciones": [
+        "Dedicarle a cada una de las 30 cuatro minutos en vez de cinco",
+        "Que se hagan solas las que Irene no llegue a contestar",
+        "Mirar dos de esas diez por sorteo, y las otras 20 antes"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar dos de esas diez por sorteo, y las otras 20 antes. Son 22 revisiones de cinco minutos: 110, y hay 120. Con cuatro minutos la cuenta también cierra, pero ya no es la revisión que hacía falta. Si lo que no se contesta se hace solo, las que Irene no llega a mirar pasan sin freno, y pueden ser las más graves."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "original": "c36eefe074e3",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An agent helps in a ceramics factory. All three actions have a button to undo them. Which one had better wait for permission?",
+      "opciones": [
+        "Telling 900 customers that the factory is closing",
+        "Sorting the photos in a folder by date",
+        "Changing the color of an internal spreadsheet"
+      ],
+      "explicacion": "Telling 900 customers that the factory is closing. The message can be deleted or a correction sent, but many people have already read it and may have canceled their purchases. The other two can be corrected without leaving anything broken. The most likely mistake is to check whether the button exists and not what remains after pressing it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An agent changed 40 prices and one came out wrong. Four are chosen by a draw to be reviewed. In what share of the draws does the wrong price turn up? If all four are fine, what can you tell the owner of the store?",
+      "respuesta_modelo": "In 4 out of every 40, that is, 1 in 10. I would tell them that the four we looked at are fine and that the other 36 were not looked at: there may be errors.",
+      "explicacion": "In 1 out of every 10 draws (4 out of 40). You tell the owner what was looked at and what was not: four fine, 36 not looked at. The most likely mistake is to say “everything is fine”. A clean sample is a sign of how the agent is working, not a review of every price."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Irene has two hours to review 30 proposals from an agent. Done properly, each review takes five minutes: it does not fit. Ten of the 30 can be corrected without harm if they turn out wrong. Which fix fits in the time and keeps the brake where it is needed?",
+      "opciones": [
+        "Spending four minutes instead of five on each one of the 30",
+        "Automatically doing the ones Irene does not get to answer",
+        "Looking at two of those ten by a draw, and at the other 20 beforehand"
+      ],
+      "explicacion": "Looking at two of those ten by a draw, and at the other 20 beforehand. That is 22 reviews of five minutes: 110, and there are 120. With four minutes the numbers also work out, but it is no longer the review that was needed. If whatever goes unanswered is done automatically, the ones Irene does not get to go through with no brake, and they may be the most serious ones."
+    }
+  }
+}

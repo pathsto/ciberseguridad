@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente propone 90 fichas por día para un acuario. Pilar tiene tres horas para revisarlas y cada revisión completa lleva seis minutos. Las 90 tienen que pasar por una revisión completa antes de publicarse. ¿Qué cambio lo permite?",
+      "opciones": [
+        "Que el agente proponga 30 por día y el resto espere",
+        "Que Pilar trabaje las tres horas sin distraerse",
+        "Que otra persona firme las 90 después de Pilar"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el agente proponga 30 por día y el resto espere. En 180 minutos entran 30 revisiones de seis. Se tarda más en publicar, y ese es el costo. Sin distraerse, Pilar sigue teniendo dos minutos por ficha. Una segunda firma llega sobre fichas que nadie revisó completas, y el caso no dice que esa persona tenga más tiempo."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente propone transferencias en una cooperativa. Un pago salió a una cuenta equivocada. La pantalla muestra el monto y no el número de cuenta. Para que no se repita, ahora firman dos personas, una después de la otra, en la misma pantalla. ¿Mejoró el control?",
+      "respuesta_modelo": "Para ese error, no. Ninguna de las dos ve el número de cuenta, así que las dos pueden aprobar el mismo pago equivocado. Hay que mostrar el número al lado del que figura en la ficha del proveedor, y recién después ver si hace falta una segunda persona.",
+      "explicacion": "Para ese error, no: falta el mismo dato dos veces. Se arregla mostrando el número de cuenta y con qué compararlo. La segunda firma podría ayudar con otros errores, como un monto raro. El error más probable es contar firmas: además, cada persona puede confiar en que la otra ya miró."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente trabaja para una frutería mayorista. ¿Qué acción es la mejor candidata para hacerse sola y revisarse por muestra?",
+      "opciones": [
+        "Anular la compra de mañana; el proveedor la revende en minutos",
+        "Corregir tildes en una lista que solo usa el personal",
+        "Regalar hoy la fruta que el agente considera pasada"
+      ],
+      "correcta": 1,
+      "explicacion": "Corregir tildes en una lista que solo usa el personal. Si una queda mal, se corrige y no pasó nada. La compra anulada puede no recuperarse, porque el proveedor ya la vendió. La fruta regalada no vuelve, y si el agente se equivocó era fruta para vender. En las dos, lo que decide es lo que queda después de deshacer."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En seis meses, Ulises aprobó las 500 propuestas de un agente que ordena turnos de un taller. No rechazó ninguna. Su jefa dice: «No sirve para nada que revise». Un compañero dice: «Revisa bien: no hubo quejas». ¿Quién tiene razón? ¿Qué harías para saberlo?",
+      "respuesta_modelo": "Con esos datos, ninguna de las dos personas. Cero rechazos y ninguna queja pueden venir de un agente que acierta siempre o de alguien que no mira errores que nadie notó. Miraría qué muestra la pantalla y cuánto tiempo tiene, y le pondría algunas propuestas equivocadas a propósito, avisándole que eso va a pasar algunas veces.",
+      "explicacion": "Ninguna de las dos. El registro dice qué contestó, no si miró. Se averigua qué ve, cuánto tiempo tiene y si puede decir que no, y se prueba con errores puestos a propósito. El error más probable es elegir una de las dos frases porque suena razonable: las dos dan por cierto algo que el registro no muestra."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Quienes aprueban las propuestas de un agente dejaban pasar errores. Ahora el agente agrega una explicación clara de cada una. ¿Qué se puede afirmar antes de medir nada?",
+      "opciones": [
+        "Que ya notan los errores, porque entienden el motivo",
+        "Que las explicaciones no le sirven a quien revisa",
+        "Que falta comprobar si ahora frenan más errores"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falta comprobar si ahora frenan más errores. Una explicación clara puede acompañar una propuesta equivocada y hacerla más convincente: Green cita estudios donde pasó eso. Pero de ahí no sale que nunca sirvan, ni en este lugar ni con estas personas. Como en la clase 3 de Pensamiento crítico, que una conclusión no esté probada no prueba la contraria."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente propone volver a poner en marcha ascensores que se frenaron por una falla. Selva, la técnica, recibe unas seis propuestas por mañana en el celular, mientras maneja de un edificio a otro. Ve el dato completo y «No» funciona. Revisar una lleva cinco minutos. Si no contesta en treinta segundos, el ascensor arranca. ¿Qué falla? Proponé un cambio y decí qué cuesta.",
+      "respuesta_modelo": "Falla el tiempo: necesita cinco minutos y tiene treinta segundos, manejando. Y el «No» casi no sirve, porque el silencio cuenta como un sí. Cambio: si no contesta, el ascensor sigue parado, y ella revisa al llegar a un edificio. Cuesta que haya ascensores parados más tiempo, y eso afecta a quien no puede usar la escalera.",
+      "explicacion": "Falla el tiempo, y también el poder: si callarse aprueba, solo frena quien alcanza a contestar. Que sean pocas propuestas no lo arregla. El cambio principal es que sin respuesta el ascensor siga parado. Tiene un costo, y hay que decirlo: alguien espera más, y para algunas personas eso es no poder salir. El error más probable es mirar solo la cantidad de propuestas, que acá es baja."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente de una inmobiliaria propone probar si el servidor de su proveedor de correo tiene fallas. Nora, de sistemas de la inmobiliaria, ve todos los datos, se toma veinte minutos y puede decir que no. Aprueba. El proveedor no sabe nada. ¿Se puede hacer la prueba?",
+      "respuesta_modelo": "No. Nora revisó bien, pero el servidor es del proveedor y ella no puede dar permiso sobre lo ajeno. Hace falta la autorización escrita del proveedor. Mientras tanto, esa acción no se le da al agente.",
+      "explicacion": "No. Las tres condiciones dicen si una persona puede frenar un error. No dicen si puede autorizar la acción. El servidor es de otra empresa, y para probarlo hace falta su permiso por escrito. El error más probable es sumar las tres condiciones y dar el sí por bueno: son dos preguntas, y acá decide la segunda."
+    }
+  ]
+}
