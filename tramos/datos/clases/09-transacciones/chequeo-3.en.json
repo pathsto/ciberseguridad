@@ -1,0 +1,32 @@
+{
+  "original": "2deb3f3bed06",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A program changes a person’s appointment in a single transaction: it deletes Tuesday’s, records Thursday’s and sends them a message. When is the best time to send the message?",
+      "opciones": [
+        "After `COMMIT` finishes without an error: only then does the new appointment exist",
+        "Before `COMMIT`: if the message fails, it’s still possible to run `ROLLBACK`",
+        "Between the two changes: that way the message is inside the transaction"
+      ],
+      "explicacion": "After `COMMIT`. The database undoes its own changes, not a message that has already gone out. If it’s sent earlier and something fails, the person shows up on Thursday for an appointment that doesn’t exist. The second option takes care of the case where the message fails and neglects the worst one, that the database fails. With the right order one risk remains: that the appointment is changed and the message doesn’t go out. That one can be retried. The third believes that being written in the middle makes it part of the transaction."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program handles every error from the database: if one appears, it runs `ROLLBACK`. It moves 10 points from account 31 to account 58. Account 58 doesn’t exist. No error appears, and `COMMIT` works. What is the program missing?",
+      "opciones": [
+        "Running `BEGIN` first: without it, the database’s errors don’t reach the program",
+        "Handling errors from `COMMIT` too: that’s where it says that 58 doesn’t exist",
+        "Looking at how many rows each `UPDATE` changed: the second one changed zero"
+      ],
+      "explicacion": "Looking at how many rows changed. An `UPDATE` whose `WHERE` matches nothing finishes successfully and changes zero rows. 10 points were subtracted and reached no account. `BEGIN` doesn’t change which things are errors, and `COMMIT` doesn’t check whether each statement found something either. For this program the rule is: if either of them didn’t change exactly one row, `ROLLBACK`."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Every night, a program enters the day’s 40 moves into the database; they have nothing to do with one another. It puts them all in one transaction. Today move 39 runs into a constraint, and the program runs `ROLLBACK`. What would you change?",
+      "opciones": [
+        "The ending: with `COMMIT` instead of `ROLLBACK`, the ones that were fine are saved",
+        "The group: one transaction per move, and at the end a list of the ones that failed",
+        "Nothing: if one fails, the other 39 can’t be trusted either and have to be redone"
+      ],
+      "explicacion": "The group. The changes that go together are the ones that make no sense separately: the subtraction and the addition of one move. Two different moves don’t need each other, and putting them together makes one error take away 38 that were fine. The first option is the most tempting, and it would also save whatever move 39 managed to do, which may be half. The third would be reasonable if they depended on one another, but the case says they don’t."
+    }
+  }
+}

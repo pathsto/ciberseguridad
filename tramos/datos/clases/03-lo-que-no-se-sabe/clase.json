@@ -1,0 +1,140 @@
+{
+  "id": "datos/03",
+  "titulo": "Lo que no se sabe: NULL",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Completar una tabla de verdad con «y», «o» y «no», como en la clase 1 de Lógica y matemática discreta.",
+    "Correr una orden en una terminal y leer su mensaje de error, como en la clase 11 de Arquitectura de computadoras y sistemas operativos.",
+    "De bases de datos no hace falta nada: qué es una tabla y cómo se le pregunta con `SELECT`, `FROM` y `WHERE` se cuenta en la primera lectura."
+  ],
+  "entender": [
+    "Por qué una fila puede quedar afuera de una consulta y también de la contraria, sin que la base avise.",
+    "Por qué una respuesta vacía a veces dice «no hay» y a veces no dice nada, y qué prueba las separa."
+  ],
+  "construir": {
+    "que": "Tres consultas que reparten un listado de accesos según quién los aprobó, con lo que no se sabe en su propio grupo, y una consulta con `NOT IN` corregida, con la frase exacta que permite afirmar.",
+    "comprobar": "Repartí las filas en papel antes de escribir las consultas. Las tres cantidades tienen que sumar el total de la tabla: si dan menos, hay filas que nadie está mirando; si dan más, hay repetidas. Compará también qué filas trae cada una, porque una suma correcta no detecta una fila en el grupo equivocado."
+  },
+  "objetivos": [
+    "Completar la tabla de verdad de AND, OR y NOT con un tercer valor, desconocido, y justificar cada casilla.",
+    "Repartir las filas de una tabla en grupos que sumen el total, sin perder las que tienen un dato que falta.",
+    "Decidir, según la pregunta, si las filas dudosas entran o no en el resultado.",
+    "Explicar por qué una consulta con NOT IN no devuelve nada, corregirla y decir qué permite afirmar."
+  ],
+  "requiere": [],
+  "minutos": 233,
+  "bibliografia": [
+    {
+      "ref": "swc-null",
+      "grupo": "base",
+      "para_que": "En inglés. La página que se lee en la parte 1 de la práctica. De ahí sale la idea de las dos consultas que dejan afuera la misma fila."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "base",
+      "para_que": "En inglés. El §2 dice qué dan AND, OR e IS cuando una parte es NULL. El §8 trae la tabla de IN y NOT IN."
+    },
+    {
+      "ref": "pg-logica",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla de verdad con tres valores en PostgreSQL. Compará tus casillas con ella después de completarlas, no antes."
+    },
+    {
+      "ref": "sqlite-null",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otros lugares donde NULL sorprende, como las columnas que no admiten repetidos. Las pruebas de otros motores son de 2002 y 2003: no digas con ellas qué hacen hoy."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Los extintores que nadie nombró (8 min)",
+      "texto": "Caso ficticio. Un edificio tiene 20 extintores anotados en una base de datos, con una columna que dice si ya pasaron la revisión del año. Quien administra pidió los que dicen «sí»: salieron 12. Después pidió los que dicen algo distinto de «sí»: salieron 3. Su informe dice: «Quedan 3 extintores sin revisar». ¿Qué se puede afirmar con esas dos consultas y qué no? ¿Qué puede haber pasado con los que no salieron? ¿Qué le pedirías a la base después, y qué harías con esos extintores mientras tanto? Contestá sin buscar y explicá tu razonamiento. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una fila que no sale en ninguna respuesta (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Cuántas salen? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres respuestas: sí, no y no se sabe (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Importa el dato que falta? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Buscar en una lista donde falta algo (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Contestó o no contestó? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-lo-que-no-se-sabe",
+      "verifica": "labs/03-lo-que-no-se-sabe/check.sh",
+      "titulo": "Tres consultas que suman el total (125 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación preguntá qué da la condición en una fila sin dato. Si habla de una cantidad, contá las filas en lugar de restar. Si saca una conclusión, fijate qué filas la podrían desmentir.",
+      "titulo": "La nota que quedó sobre los accesos (15 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

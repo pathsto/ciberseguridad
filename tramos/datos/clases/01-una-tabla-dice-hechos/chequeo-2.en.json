@@ -1,0 +1,32 @@
+{
+  "original": "9fc8119a695d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the court bookings: 1) north, Monday, 18:00; 2) north, Monday, 19:00; 3) south, Monday, 18:00; 4) north, Tuesday, 18:00. Which pair of rows rules out the key (court, time)?",
+      "opciones": [
+        "1 and 3",
+        "1 and 4",
+        "1 and 2"
+      ],
+      "explicacion": "1 and 4: both say “north, 18:00”. That they’re on different days doesn’t matter, because the day isn’t in that key. 1 and 3 match in time and not in court. 1 and 2 match in court and not in time. The most common mistake is settling for one matching column: all the key’s columns have to match. Three rows would get in. With (court, day, time) there’s no such pair and all four would get in."
+    },
+    "c2-2": {
+      "enunciado": "With that key, (court, time), the database rejects row 4: north, Tuesday, 18:00, Fede. What conclusion does that message support?",
+      "opciones": [
+        "That Fede hadn’t booked the court on Tuesday: the row is a copy of Monday’s",
+        "That row 4 replaced row 1, because both have the same values in the key",
+        "That the row repeats the key’s values: the booking may be true, and now it’s missing"
+      ],
+      "explicacion": "That it repeats the key’s values. That’s all `UNIQUE constraint failed` says. The first option jumps from “it repeats the key” to “it’s false”, and it’s the hardest mistake to shake off: Tuesday’s booking exists and the table lost it, because the key left out the day. The second assumes a replacement: the row that was already there stayed, and the new one didn’t get in."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a table of shipments you’ve already checked that no combination of (truck, trip) is repeated. Someone asks whether, in those same rows, (truck, trip, driver) can be repeated. What do you answer?",
+      "opciones": [
+        "It can’t: two rows equal in all three would also be equal in the first two",
+        "It can: with one more column there are more values that could match between two rows",
+        "It isn’t known: you have to go through all the rows again with the added column"
+      ],
+      "explicacion": "It can’t. For the combination of three to be repeated, all three have to match, and among them truck and trip, which you already saw never match together. The second option thinks that more columns give more chances of repeating, and it’s the other way round: it’s harder to match in everything. The third is cautious and unnecessary. Keep this idea: in the next reading you’ll see what it costs."
+    }
+  }
+}

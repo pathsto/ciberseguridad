@@ -1,0 +1,32 @@
+{
+  "original": "cc6ea337095e",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The `pedido` table has `cliente INTEGER NOT NULL REFERENCES cliente (numero)`. In the afternoon you turned on foreign keys in your console and tested: an order from a customer that doesn’t exist gives an error. At night, a program opens the same SQLite database, turns nothing on and enters an order like that. What happens?",
+      "opciones": [
+        "It gives an error: the rule is written in the table and your test showed it",
+        "It gives an error: turning them on in the afternoon was saved in the database file",
+        "It goes in: that connection didn’t turn them on, and yours doesn’t count for it"
+      ],
+      "explicacion": "It goes in, if SQLite is configured as usual. Foreign keys are turned on per connection, and the program opened another one. The rule written in the table isn’t enough on its own, and turning it on isn’t saved in the file. The most common mistake is to trust your own test: it showed what happens through your console, not along the program’s path. To find out, you have to test from the program."
+    },
+    "c3-2": {
+      "enunciado": "A school stores enrollments in a table with the columns `alumno` (student), `curso` (course), `pagada` (paid) and `recibo` (receipt). Which of these rules can’t be met with `NOT NULL`, `CHECK`, `UNIQUE` and foreign keys on those columns?",
+      "opciones": [
+        "No one enrolls twice in the same course",
+        "A course has no more than 30 enrollments",
+        "If it’s paid, it has a receipt number"
+      ],
+      "explicacion": "The limit of 30. To decide whether an enrollment goes in you have to count the others, and a `CHECK` looks at a single row. The first one also talks about other rows, which is why it’s misleading: but “that pair is already there” is what `UNIQUE (alumno, curso)` checks. The third looks at two values in the same row: `CHECK (pagada = 0 OR recibo IS NOT NULL)`, if `pagada` stores 0 or 1."
+    },
+    "c3-3": {
+      "enunciado": "You open a database other people use, type `PRAGMA foreign_keys = ON;` and get no error. Then `PRAGMA foreign_key_check;` shows one row. What did you find?",
+      "opciones": [
+        "A row that was already there and points to something that doesn’t exist: turning them on doesn’t check what’s stored",
+        "Confirmation that foreign keys are now on in your connection",
+        "A row the database has just rejected because the keys are now on"
+      ],
+      "explicacion": "An orphan row that got in earlier. Turning the keys on guards what comes next; what’s already stored has to be looked for, and that’s what `foreign_key_check` is for. The second option confuses two commands with similar names: to know whether they’re on, you ask with `PRAGMA foreign_keys;`, which answers 1. The third can’t be: no one tried to enter anything, and a rejected row isn’t kept anywhere."
+    }
+  }
+}

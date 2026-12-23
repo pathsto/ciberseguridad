@@ -1,0 +1,32 @@
+{
+  "original": "444b77567c09",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A program records in a database that 5 books leave one library and enter another: first it subtracts 5 from one, then it adds 5 to the other. They’re two statements, and it tells the database nothing else. It is killed between the two. What’s in the database when you open it again?",
+      "opciones": [
+        "What was there before: since the program didn’t finish, the database discards what it had done",
+        "The subtraction without the addition: to the database they were two requests, and the first was already met",
+        "Nothing that can be read: being cut off in the middle leaves the database file damaged"
+      ],
+      "explicacion": "The subtraction without the addition. If nobody says that two statements go together, each one is saved when it finishes. 5 books are missing and no message says so. The first option is the most common one if you answered before reading: it’s something a database can do, but you have to ask for it with `BEGIN`. The database doesn’t know what a move is. The third confuses wrong data with a broken file: the database opens fine and answers, and that’s why the failure is noticed late."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A program runs `BEGIN`, an `UPDATE` that subtracts 3 at one site and another that adds 3 at the other. Both work. Before it reaches `COMMIT`, someone kills it. The sites had 12 and 8. What’s left?",
+      "opciones": [
+        "12 and 8: without `COMMIT`, neither of the two changes is saved",
+        "9 and 11: both changes had already finished successfully, so they’re saved",
+        "9 and 8: the last change is undone, which is the one left unconfirmed"
+      ],
+      "explicacion": "12 and 8. Inside a transaction, running isn’t saving: until `COMMIT`, everything before it is pending. The second option is the most likely mistake, because without `BEGIN` it would be the right one. The third assumes that statements are undone one at a time; being cut off before `COMMIT` undoes all the ones in the transaction. It’s the “the second `UPDATE`” row of the table of cuts."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A Python program uses the `sqlite3` module just as it comes. It runs an `UPDATE`, shows “Done” and ends, with no errors and without being cut off. When you look at the database, the change isn’t there. What do you check first?",
+      "opciones": [
+        "Whether the program closed too quickly and the database had no time to write",
+        "Whether the `UPDATE` needed a `BEGIN` before it for the database to accept it",
+        "Whether the module opened a transaction on its own and nobody ran `COMMIT`"
+      ],
+      "explicacion": "Whether a transaction was left open. By default, that module opens one before an `UPDATE` and expects the program to commit it. Since it ended without doing so, the change was undone. The first option assumes a race that doesn’t exist: waiting longer changes nothing. The second is the other way round: an `UPDATE` without `BEGIN` works, and here the problem is that there was one that nobody wrote. You check it by reading the tool’s documentation or by repeating the test with a `COMMIT` at the end."
+    }
+  }
+}

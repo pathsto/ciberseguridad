@@ -39,7 +39,9 @@ bash base.sh de-nuevo
 
 echo '== Lo que afirma la clase y no está en las transcripciones'
 python3 - <<'P'
+import os
 import subprocess
+import time
 from sesiones import CIRO, CONDICION, DESCONTAR, ESCRIBIR_CERO, LEER, RESERVAR, Ventana, base, consultar
 
 def igual(obtenido, esperado, que):
@@ -47,6 +49,26 @@ def igual(obtenido, esperado, que):
         raise SystemExit(f"FALLÓ: {que}: {obtenido!r} en lugar de {esperado!r}")
 
 a, b = Ventana("A"), Ventana("B")
+# Sin punto y coma, o con una comilla abierta, la consola pide que sigas; Ctrl+C descarta la orden.
+def seguir(ventana, linea, prompt):
+    ventana.mandar(linea)
+    limite = time.monotonic() + 15
+    while not ventana.texto.endswith("\n" + prompt):
+        if time.monotonic() > limite:
+            raise SystemExit(f"FALLÓ: no salió el prompt {prompt!r}: {ventana.texto!r}")
+        ventana.recibir(0.2)
+    ventana.texto = ""
+
+a.correr("BEGIN;")
+seguir(a, LEER.rstrip(";"), "A*..> ")
+igual("(1 row)" in a.correr(";"), True, "el punto y coma que faltaba")
+seguir(a, "SELECT 'sin cerrar;", "A*..> ")
+seguir(a, ";", "A*..> ")
+os.write(a.terminal, b"\x03")
+a.leer()
+igual(a.estado, "*", "Ctrl+C con una comilla abierta")
+igual("(1 row)" in a.correr(LEER), True, "la consola sigue después de Ctrl+C")
+a.correr("ROLLBACK;")
 # Con Ctrl+C se deja de esperar, y la transacción queda con error hasta el ROLLBACK.
 for linea in ("BEGIN;", DESCONTAR):
     a.correr(linea)
@@ -56,7 +78,6 @@ igual(b.quedo_esperando(), True, "la segunda espera")
 hecho = subprocess.run(["bash", "base.sh", "de-nuevo"], capture_output=True, text=True)
 igual(hecho.returncode, 2, "de-nuevo con una transacción abierta")
 igual("Cerrala con ROLLBACK" in hecho.stderr, True, hecho.stderr)
-import os
 os.write(b.terminal, b"\x03")
 salida = b.leer()
 print(salida)

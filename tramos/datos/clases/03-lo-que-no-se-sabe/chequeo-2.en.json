@@ -1,0 +1,32 @@
+{
+  "original": "611ad50cf7ff",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "In the caterpillar room, the temperature is missing for Wednesday and Saturday. On Wednesday the heater was off and on Saturday, on. Which of those two days comes out with `WHERE grados < 20 OR estufa = 'sí'`?",
+      "opciones": [
+        "Both: with `OR`, missing data doesn’t get in the way",
+        "Neither: both are missing data that the condition uses",
+        "Only Saturday: its second part is already true"
+      ],
+      "explicacion": "Only Saturday. The heater was on, and with one true part the `OR` gives true, whether or not it was cold. On Wednesday the second part is false: if it was cold it would give true and if not, false. It is unknown and doesn’t come out. The first option forgets that `OR` needs **some** true part. The second discards the row as soon as it sees a NULL: it is the mistake of believing that unknown always “spreads.”"
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A table has 8 doors and for 3 nobody wrote down whether they are closed: the `cerrada` (closed) column is NULL. How many rows does `WHERE cerrada = 'sí' OR cerrada <> 'sí'` bring?",
+      "opciones": [
+        "5: in the other 3, both parts give unknown",
+        "8: a door says “sí” or says something else, there are no more cases",
+        "3: the ones that can’t be decided are left alone in the result"
+      ],
+      "explicacion": "It brings 5. With `cerrada` as NULL, each comparison gives unknown, and unknown `OR` unknown gives unknown. The second option reasons about the door, which of course is one way or the other. The database doesn’t reason about the door: it resolves each part with what it has written down and then joins them. The third describes `cerrada IS NULL`. To bring all 8 you need no condition at all."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A school has first-aid kits on each floor. The `control` column says “completo” (complete), “incompleto” (incomplete) or NULL if nobody wrote it down. Today someone is going to visit all the kits for which it is **not on record** that they are complete. Which condition builds their list?",
+      "opciones": [
+        "`control <> 'completo' AND control IS NULL`",
+        "`control <> 'completo' OR control IS NULL`",
+        "`control = 'incompleto' AND control IS NOT NULL`"
+      ],
+      "explicacion": "The second: it brings the ones that say something else and the ones that say nothing. The first asks for both things at once, and no row can meet them: if `control` is NULL, the first part is unknown, and if it isn’t, the second is false. It brings nothing. The third brings only the incomplete ones and leaves out, with no warning, the ones nobody checked. If the question were “which are on record as incomplete,” that one would work: the condition comes from what you want to do with the list."
+    }
+  }
+}

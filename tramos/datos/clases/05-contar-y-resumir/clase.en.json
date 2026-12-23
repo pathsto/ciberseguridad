@@ -1,0 +1,86 @@
+{
+  "original": "6403eabb3e5a",
+  "titulo": "Counting and summarizing by group",
+  "objetivos": [
+    "Say what one row stands for before and after a `GROUP BY` or a join.",
+    "Summarize a log by account and by hour, and check the summary against the total number of source rows.",
+    "Decide whether a condition goes in `WHERE` or in `HAVING`, and whether to count rows, values that are present or distinct values.",
+    "Explain, row by row, why a total changed or stayed the same after joining two tables."
+  ],
+  "saber_antes": [
+    "Follow a counter inside a loop, as in class 12 of the Problem solving and programming stage.",
+    "Count the elements of a union of sets without repeating the ones in both, as in class 4 of Logic and discrete mathematics. The SQL you need is recalled in the readings.",
+    "Open a terminal, move to a folder and run a short Python program, as in class 11 of the Computer architecture and operating systems stage."
+  ],
+  "entender": [
+    "Why a total can change when two tables are joined, and why its not changing doesn’t prove it’s right either.",
+    "Which question each way of counting answers, and which rows it leaves out without warning."
+  ],
+  "construir": {
+    "que": "Six queries that summarize a fictional log of access attempts and the log of a card-operated door, compared with a count by hand, and a verdict on someone else’s report whose totals match.",
+    "comprobar": "Count the failures on paper before writing SQL and compare each summary with the total number of source rows. The lab program repeats the comparison with other data. If you add up after joining the two tables, `tobias` gives you 10 failures and had 5."
+  },
+  "bibliografia": {
+    "swc-resumen": {
+      "para_que": "In English. It’s read in part 1 of the practice, up to the “Averaging with NULL” challenge. The order of the first reading comes from it. It doesn’t explain `HAVING`."
+    },
+    "sqlite-agregados": {
+      "para_que": "In English. §3, entries `count` and `sum`: what each form counts. The end of §1 says what `DISTINCT` does before adding up."
+    },
+    "pg-resumen": {
+      "para_que": "In English. The paragraph that compares `WHERE` with `HAVING`. It’s about another engine, and the explanation holds for SQLite too."
+    },
+    "sqlite-rarezas": {
+      "para_que": "In English. §6: why SQLite accepts an ungrouped column that most other engines reject."
+    },
+    "sqlite-select": {
+      "para_que": "In English. §2.1 for `JOIN` and `LEFT JOIN`, and §2.4 for the order in which rows are filtered and grouped and groups are discarded."
+    },
+    "sqlite-fechas": {
+      "para_que": "In English. The table of `strftime` letters, for grouping by hour."
+    },
+    "sqlite-consola": {
+      "para_que": "In English. How to change the way the console shows results and how to save them to a file."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Fourteen or twenty (8 min)",
+      "texto": "Fictional case. A workshop that restores tower clocks keeps a log of the attempts to get into its system. Each account can open one or more areas: blueprints, customers, parts. The manager asks for a report on this week’s failed attempts. Irene brings one that says “14 failures”. Tobías brings another, separated by area, that says “blueprints 7, customers 2, parts 11: 20 failures”. Both used the same log and the same days, and neither made anything up. Does one of the two numbers have to be wrong? How could 20 come out of the same data? What would you ask each person before choosing a number? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "From loose rows to groups (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What each row of the summary is (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Which rows get counted (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Before, after or neither (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The total that grew (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What’s repeated and what’s lost (6 min)"
+    },
+    "practica": {
+      "titulo": "Access failures, counted (150 min)"
+    },
+    "error": {
+      "titulo": "Delfina’s notes (18 min)",
+      "pista": "For each statement, first complete “here, one row is…”. If it’s about counting, ask yourself which rows are left out. If it’s about distinct values, look for two visits that resemble each other."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

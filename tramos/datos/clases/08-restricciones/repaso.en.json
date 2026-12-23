@@ -1,0 +1,32 @@
+{
+  "original": "fa75ca235cdf",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A gym promises: “if the pass is a day pass, it costs 3000”. You have three receipts. Which one refutes the promise?",
+      "opciones": [
+        "Monthly pass, 3000",
+        "Day pass, 2500",
+        "Monthly pass, 18000"
+      ],
+      "explicacion": "The day pass for 2500. As in class 2 of Logic and discrete mathematics, an “if… then…” breaks in a single case: when the first part holds and the second doesn’t. Monthly passes are outside the promise, whatever they cost. The most common mistake is to pick the monthly pass for 3000, because “that price was for the day pass”: the promise doesn’t say that only the day pass costs that. Today you’ll write rules of this form for a database to check."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A cloakroom writes down who each token belongs to: 12 to Ana, 13 to Bruno, 14 to Ana. Is the relation from token number to person a function?",
+      "opciones": [
+        "Yes: each of those three numbers leads to a single person",
+        "No: Ana appears with two different numbers",
+        "It can’t be known: the list of everyone is missing"
+      ],
+      "explicacion": "Yes. As in class 6 of Logic and discrete mathematics, what matters is that each starting element leads to just one. 12, 13 and 14 each lead to one person. Ana having two tokens is no problem: it would be one in the other direction, from person to number. The full list of people isn’t needed either. If another row appeared with 12 in Bruno’s name, it would stop being a function, and no one would know whose coat that is. That’s what a key will prevent today."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a print shop, every morning someone compares the jobs entered the day before with the paper orders and corrects those with the wrong quantity. What does that measure do about entry mistakes?",
+      "opciones": [
+        "It prevents them: none ever gets stored",
+        "It prevents them on the days someone compares",
+        "It detects them after they’ve got in"
+      ],
+      "explicacion": "It detects them. As in class 14 of Introduction to security, preventing means it doesn’t happen, and detecting means finding out that it did. Here the bad data was stored until the next morning, and in between someone could have used it. The second option confuses doing the check with stopping the mistake: even if it’s done every day, it always comes afterwards. Both measures are useful. Today you’ll see one that stops things before they’re stored, and what still has to be checked afterwards."
+    }
+  }
+}

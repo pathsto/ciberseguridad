@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un teleférico tiene una lista en papel de miles de pasadas. Está ordenada por número de pase y, dentro de cada pase, por fecha y hora. ¿Qué pregunta se contesta yendo a un solo lugar de la lista?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué pases pasaron el martes entre las 10 y las 10 y cuarto",
+        "Por dónde pasó el pase 4821 el martes a la mañana",
+        "Cuál fue la última pasada del martes, de cualquier pase"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Se va al pase 4821, que tiene todas sus pasadas juntas, y adentro se va al martes. En las otras dos la fecha es el único dato, y el martes está repartido por toda la lista: un poco en cada pase. Es fácil pensar que, como la hora está ordenada, sirve para buscar por hora. Está ordenada solo **adentro de cada pase**."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una imprenta tiene la tabla `trabajos` con un índice sobre `(cliente, entrega)`. Alguien escribe `WHERE entrega >= '2026-10-01' AND cliente = 'C-30'` y teme que el índice no sirva, porque puso la entrega primero. ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sirve igual: importa el orden de las columnas en el índice, no en la condición",
+        "Tiene razón: hay que dar vuelta la condición para que empiece por el cliente",
+        "Sirve solo para el cliente: la entrega se compara con un rango y no se aprovecha"
+      ],
+      "correcta": 0,
+      "explicacion": "Sirve igual, y para las dos columnas. «A y B» pide lo mismo que «B y A», y SQLite elige por dónde empezar. Con el cliente fijo, sus entregas están juntas y en orden: va a la primera desde octubre y sigue hasta que cambia el cliente. La tercera opción sería cierta con el rango en la **primera** columna del índice: ahí la que viene después ya no achica la parte que se lee."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En esa misma imprenta, el índice sobre `(cliente, entrega)` ya existe. Hay que contestar rápido otra pregunta: todas las entregas de una semana, de cualquier cliente. ¿Qué índice agregás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: la entrega ya está en el índice que hay",
+        "Uno sobre `(cliente)`, para separar los clientes",
+        "Uno que empiece por `entrega`, aparte del que hay"
+      ],
+      "correcta": 2,
+      "explicacion": "Uno que empiece por `entrega`. En esa lista, las entregas de la semana quedan juntas. La primera opción confunde estar en el índice con estar ordenado: la entrega está, repartida entre todos los clientes. Un índice sobre `(cliente)` repite el comienzo del que ya existe y no ayuda con la fecha. Si vale la pena agregarlo es otra decisión: la próxima lectura muestra qué cuesta."
+    }
+  ]
+}

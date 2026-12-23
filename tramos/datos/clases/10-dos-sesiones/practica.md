@@ -73,14 +73,14 @@ Abrí dos ventanas en esa carpeta. En una máquina sin escritorio, podés pasar 
 
 1. Hacé los trece pasos de tu tabla, uno por vez, en ese orden y en la ventana que toca. Anotá cada respuesta antes de pasar al siguiente.
 2. Al terminar, en cualquiera de las dos: `SELECT * FROM equipos;` y `SELECT * FROM prestamos;`.
-3. Compará con tu predicción y hacé la cuenta de control.
+3. Compará con tu predicción y hacé la cuenta de control. ¿Alcanza esa cuenta para notar la falla? Si no, ¿qué otro dato la muestra?
 4. Corré `bash base.sh de-nuevo` en una tercera ventana, o salí de una consola con `\q` y volvé a entrar. Repetí todo con un solo cambio: en los pasos 5 y 9 escribí `UPDATE equipos SET disponibles = 0 WHERE id = 1;`. Es lo que hace un programa que leyó 1, restó por su cuenta y guarda el resultado. **Antes**, escribí qué va a cambiar en el final. ¿Cuál de las dos fallas es más difícil de notar, y por qué?
 
 **Si algo falla, no sigas con el paso siguiente:**
 
 - Una ventana no responde y no es el paso 9: la otra tiene una transacción abierta sobre esa fila. Cerrala ahí con `ROLLBACK;`. También podés cortar la espera con Ctrl+C.
 - El prompt muestra `A!>`: hubo un error y la transacción ya no acepta nada. Escribí `ROLLBACK;`, corré `de-nuevo` y empezá otra vez desde el paso 1.
-- El prompt termina en `..>`, por ejemplo `A*..>`: falta el punto y coma. Escribilo y apretá Enter.
+- El prompt termina en `..>`, por ejemplo `A*..>`: falta el punto y coma. Escribilo y apretá Enter. Si sigue igual, quedó una comilla sin cerrar: apretá Ctrl+C y escribí la orden otra vez.
 - `de-nuevo` dice que no pudo: hay una transacción abierta. Escribí `ROLLBACK;` en las dos ventanas.
 - `base.sh` no encuentra PostgreSQL o no puede encender la base: leé el mensaje y el final de `trabajo/base.log`. Si no lo resolvés, seguí sin máquina virtual y anotalo.
 
@@ -105,9 +105,9 @@ Abrí dos ventanas en esa carpeta. En una máquina sin escritorio, podés pasar 
 
 1. Escribí un solo `SELECT` que lea `disponibles` del taladro y reserve su fila. Guardalo en `trabajo/2-bloqueo.sql`.
 2. Predecí en qué paso espera ahora B y qué número recibe. Después corré la secuencia: las dos leen con tu `SELECT`; A descuenta, anota y confirma; B decide.
-3. Volvé al principio y probá qué pasa si **solo A** reserva y B lee con un `SELECT` común. Escribí antes qué esperás.
+3. Volvé al principio y probá qué pasa si **solo A** reserva y B lee con un `SELECT` común. Mandá el `UPDATE` de B antes de que A confirme. Escribí antes qué esperás.
 4. Compará las dos correcciones: en qué instrucción espera B en cada una y qué tiene que mirar para saber que no hay taladro.
-5. Anotá qué esperás de `bash check.sh`, y corrélo. Prueba tus dos archivos con dos sesiones de verdad, en una base aparte: con un taladro, con tres, sin ninguno y con la primera que cancela. No te da la respuesta: dice qué se prestó de más o de menos.
+5. Anotá qué esperás de `bash check.sh`, y correlo. Prueba tus dos archivos con dos sesiones de verdad, en una base aparte: con un taladro, con tres, sin ninguno y con la primera que cancela. No te da la respuesta: dice qué se prestó de más o de menos.
 
 **Sin máquina virtual:** compará con `5-bloqueo.txt` y `6-uno-reserva-y-el-otro-no.txt`. `check.sh` necesita PostgreSQL: en su lugar, revisá tus dos instrucciones con esta lista. Eligen solo la fila 1; el `UPDATE` revisa la cantidad y resta desde el valor de la fila; el `SELECT` trae `disponibles` y reserva.
 
@@ -117,7 +117,7 @@ Abrí dos ventanas en esa carpeta. En una máquina sin escritorio, podés pasar 
 
 **Sin ayuda y en papel.** Las reglas del caso son las que ya conocés, pero la decisión no sale de una columna.
 
-La salida 1 tiene un cupo de 3 personas, escrito en la columna `cupo` de la tabla `salidas`. La tabla `anotados` tiene una fila por persona, y ya hay dos: Nora e Iván. Ema y Ciro se anotan a la vez. `count(*)` cuenta filas. Un agente propuso tres maneras de no pasarse, y cada sesión sigue la misma:
+La salida 1 tiene un cupo de 3 personas, escrito en la columna `cupo` de la tabla `salidas`. La tabla `anotados` tiene una fila por persona, y ya hay dos: Nora e Iván. Ema y Ciro se anotan a la vez. `count(*)` cuenta filas. `INSERT ... SELECT ... WHERE` agrega la fila solo si se cumple la condición. Un agente propuso tres maneras de no pasarse, y cada sesión sigue la misma:
 
 > **Propuesta 1.** Todo en una instrucción, como en la primera corrección:
 > `INSERT INTO anotados SELECT 1, 'Ema' WHERE (SELECT count(*) FROM anotados WHERE salida = 1) < 3;`
@@ -139,7 +139,7 @@ Para cada propuesta, entregá:
 
 Terminá con cuál elegirías y qué tendría que cumplir cualquier otro programa que anote gente.
 
-Recién entonces comprobalo: con máquina virtual, en tus dos ventanas; sin ella, con `7-cupo-propuesta-1.txt`, `8-cupo-propuesta-2.txt` y `9-cupo-propuesta-3.txt`.
+Recién entonces comprobalo con `7-cupo-propuesta-1.txt`, `8-cupo-propuesta-2.txt` y `9-cupo-propuesta-3.txt`. Si tenés la máquina virtual y querés, repetí una en tus dos ventanas.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución. Si usaste la base, apagala con `bash base.sh apagar`.
 

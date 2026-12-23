@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa busca clientes pegando el apellido que alguien escribe en el medio de una instrucción para la base. En la instrucción, los textos van entre comillas simples. Con `García` funciona y con `D'Angelo` da error. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrar las comillas del apellido antes de pegarlo en la instrucción",
+        "Mandar la instrucción fija y el apellido por separado, como un dato",
+        "Pedir que el apellido se escriba sin comillas ni otros signos raros"
+      ],
+      "correcta": 1,
+      "explicacion": "Mandarlos por separado. El error aparece porque una letra del apellido se lee como parte de la instrucción. Si el apellido viaja aparte, nadie lo lee así. Borrar la comilla evita ese error y crea otro: se busca `DAngelo`, que es otro apellido. Pedir que se escriba distinto traslada el problema a la persona y depende de que se acuerde. Las dos dejan la causa donde estaba: el dato sigue mezclado con la instrucción."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "En una consulta con un solo `?`, alguien pasa `(\"Vega\")` y ve: `The current statement uses 1, and there are 4 supplied`. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tres signos `?` más, uno por cada valor que se está pasando",
+        "Las comillas simples alrededor del `?`, porque es un texto",
+        "La coma: `(\"Vega\",)` es una tupla con un solo valor"
+      ],
+      "correcta": 2,
+      "explicacion": "La coma. Los paréntesis solos no hacen una tupla: `(\"Vega\")` es el texto `Vega`, y el módulo toma cada una de sus cuatro letras como un valor. La primera opción haría coincidir los números y rompería la consulta, que compara con un apellido y no con cuatro letras. La segunda convierte el marcador en un texto con un signo de pregunta. La pista es que 4 es el largo del apellido."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La búsqueda por `apellido = ?` con `pereyra` devuelve `[]`. En la base hay una persona de apellido `Pereyra`. ¿Qué mensaje conviene mostrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No encontré el apellido pereyra, escrito así»",
+        "«pereyra no es cliente de esta casa»",
+        "«Hubo un error al consultar la base»"
+      ],
+      "correcta": 0,
+      "explicacion": "El primero: dice lo que se comprobó. La comparación con `=` es exacta, y una mayúscula cambia el texto. «No es cliente» afirma algo que la consulta no mostró y que acá es falso. El tercero confunde cero filas con una falla: la consulta se ejecutó bien y su respuesta fue «ninguna». Había que separar tres cosas: que falle, que no encuentre y que no exista."
+    }
+  ]
+}

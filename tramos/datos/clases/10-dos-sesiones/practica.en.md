@@ -1,5 +1,5 @@
 ---
-original: c3fb60bb7c56
+original: ca02bf0f8bd3
 ---
 # The last drill
 
@@ -76,14 +76,14 @@ Open two windows in that folder. On a machine with no desktop, you can go from o
 
 1. Do the thirteen steps of your table, one at a time, in that order and in the window it says. Write down each answer before going to the next one.
 2. When you finish, in either of them: `SELECT * FROM equipos;` and `SELECT * FROM prestamos;`.
-3. Compare with your prediction and do the control count.
+3. Compare with your prediction and do the control count. Is that count enough to notice the failure? If not, what other value shows it?
 4. Run `bash base.sh de-nuevo` in a third window, or leave a console with `\q` and go back in. Repeat everything with a single change: in steps 5 and 9 type `UPDATE equipos SET disponibles = 0 WHERE id = 1;`. It's what a program does when it read 1, subtracted on its own and saves the result. **Before that**, write what is going to change at the end. Which of the two failures is harder to notice, and why?
 
 **If something fails, don't go on to the next step:**
 
 - A window doesn't answer and it isn't step 9: the other one has an open transaction on that row. Close it there with `ROLLBACK;`. You can also cut the wait with Ctrl+C.
 - The prompt shows `A!>`: there was an error and the transaction accepts nothing else. Type `ROLLBACK;`, run `de-nuevo` and start again from step 1.
-- The prompt ends in `..>`, for example `A*..>`: the semicolon is missing. Type it and press Enter.
+- The prompt ends in `..>`, for example `A*..>`: the semicolon is missing. Type it and press Enter. If nothing changes, a quote was left open: press Ctrl+C and type the command again.
 - `de-nuevo` says it couldn't (`No pude`): there is an open transaction. Type `ROLLBACK;` in both windows.
 - `base.sh` can't find PostgreSQL or can't start the database: read the message and the end of `trabajo/base.log`. If you can't solve it, go on without a virtual machine and write that down.
 
@@ -108,7 +108,7 @@ Open two windows in that folder. On a machine with no desktop, you can go from o
 
 1. Write a single `SELECT` that reads `disponibles` for the drill and reserves its row. Save it in `trabajo/2-bloqueo.sql`.
 2. Predict in which step B waits now and which number it gets. Then run the sequence: both read with your `SELECT`; A subtracts, records and commits; B decides.
-3. Go back to the start and try what happens if **only A** reserves and B reads with a plain `SELECT`. Write first what you expect.
+3. Go back to the start and try what happens if **only A** reserves and B reads with a plain `SELECT`. Send B's `UPDATE` before A commits. Write first what you expect.
 4. Compare the two fixes: in which statement B waits in each one and what it has to look at to know there is no drill.
 5. Write what you expect from `bash check.sh`, and run it. It tests your two files with two real sessions, in a separate database: with one drill, with three, with none and with the first session cancelling. It doesn't give you the answer: it says what was lent too much or too little.
 
@@ -120,7 +120,7 @@ Open two windows in that folder. On a machine with no desktop, you can go from o
 
 **No help, and on paper.** The rules of the case are the ones you already know, but the decision doesn't come out of a column.
 
-Trip 1 has a limit of 3 people, written in the column `cupo` of the table `salidas` (trips). The table `anotados` (signed up) has one row per person, and there are already two: Nora and Iván. Ema and Ciro sign up at the same time. `count(*)` counts rows. An agent proposed three ways of not going over, and each session follows the same one:
+Trip 1 has a limit of 3 people, written in the column `cupo` of the table `salidas` (trips). The table `anotados` (signed up) has one row per person, and there are already two: Nora and Iván. Ema and Ciro sign up at the same time. `count(*)` counts rows. `INSERT ... SELECT ... WHERE` adds the row only if the condition is met. An agent proposed three ways of not going over, and each session follows the same one:
 
 > **Proposal 1.** Everything in one statement, as in the first fix:
 > `INSERT INTO anotados SELECT 1, 'Ema' WHERE (SELECT count(*) FROM anotados WHERE salida = 1) < 3;`
@@ -142,7 +142,7 @@ For each proposal, hand in:
 
 Finish with which one you would choose and what any other program that signs people up would have to do.
 
-Only then check it: with a virtual machine, in your two windows; without one, with `7-cupo-propuesta-1.txt`, `8-cupo-propuesta-2.txt` and `9-cupo-propuesta-3.txt`.
+Only then check it with `7-cupo-propuesta-1.txt`, `8-cupo-propuesta-2.txt` and `9-cupo-propuesta-3.txt`. If you have the virtual machine and want to, repeat one in your two windows.
 
 **To pick up again:** save your verdict before opening the solution. If you used the database, stop it with `bash base.sh apagar`.
 

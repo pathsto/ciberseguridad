@@ -42,7 +42,7 @@
       "enunciado": "Caso ficticio. Un sistema de pagos anota cada pago aprobado. Un agente aprueba con `UPDATE pagos SET estado = 'aprobado', por = 'agente' WHERE id = 31 AND estado = 'pendiente'`, y recibe `UPDATE 0`. ¿Qué puede concluir solo con esa respuesta?",
       "opciones": [
         "Que otra sesión aprobó el pago 31 mientras el agente esperaba su turno",
-        "Que en ese momento no había un pago 31 pendiente, y que él no aprobó nada",
+        "Que en ese momento no había un pago 31 pendiente, y que esta instrucción no aprobó nada",
         "Que hubo una falla pasajera, y que conviene repetir hasta que cambie una fila"
       ],
       "correcta": 1,

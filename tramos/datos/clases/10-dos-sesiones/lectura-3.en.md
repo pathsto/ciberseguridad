@@ -1,5 +1,5 @@
 ---
-original: 8137eba317d5
+original: 60a9e8ac4535
 ---
 # Read and reserve
 
@@ -48,7 +48,7 @@ Compare it with the previous reading. Here B waits **when reading**, in step 4. 
 ## Three limits
 
 - **It works if everyone reserves.** A plain `SELECT` waits for no one: it shows the last committed number, even if the row is reserved. If one program reserves and another looks without reserving, the second one decides with a photo.
-- **It reserves the rows it brought, and nothing else.** Anyone who wants another item goes on without waiting. And it doesn't reserve rows that don't exist yet.
+- **It reserves the rows it brought, and nothing else.** Anyone who wants another item goes on without waiting. And it doesn't reserve rows that don't exist yet. When the wait ends, it brings up to date the rows it had already found, but doesn't look for new ones.
 - **It holds others up while it lasts.** The wait has no time limit by default. If someone reserves a row and goes to lunch with the transaction open, those who need it wait. Reserve late and finish soon. And if two sessions reserve several rows in a different order, they can end up waiting for each other: that's a **deadlock**, and PostgreSQL breaks it by cancelling one of the two.
 
 ## How to choose

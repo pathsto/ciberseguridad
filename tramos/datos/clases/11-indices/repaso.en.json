@@ -1,0 +1,32 @@
+{
+  "original": "899be4891e61",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A pile of 40 member cards is unsorted. Someone looks at them one by one, from the top, searching for **every** card with the surname Sosa. They find one in position 12. How many cards do they have to look at in total to be able to say they found them all?",
+      "opciones": [
+        "12: Sosa turned up there and they can stop",
+        "40: any of the remaining ones could be another Sosa",
+        "It depends on how many there are: when they stop finding any, they stop"
+      ],
+      "explicacion": "All 40. As in class 7 of Programming, to sign “there are no more” none can be left unseen. Stopping at 12 is enough if you want a single card and you know there are no repeats. The third option can’t be carried out: in an unsorted pile, ten cards in a row without a Sosa say nothing about the next one. It matters today because a table loaded in order of arrival is that pile."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program is slow. Someone changes two things at once: the order in which it reads the data and the computer it runs on. Now it takes half the time and they say: “It was the order.” What are they missing to claim that?",
+      "opciones": [
+        "Running it several more times on the new computer, to see whether the time repeats",
+        "Nothing: it used to take twice as long, and the difference is too big to be chance",
+        "Running it on one same computer with both orders, changing nothing else"
+      ],
+      "explicacion": "Changing one thing only. As in class 15 of Programming, a test separates two causes if one changes and the other stays still. Repeating on the new computer shows that the time is stable, not where the improvement comes from. The difference being big doesn’t say which of the two changes produced it either. In the practice you’ll compare the same database with an index and without it."
+    },
+    "rep-3": {
+      "enunciado": "A program stores dates as text and sorts the texts letter by letter, from left to right, like a dictionary. With which of these ways of writing them do they also end up in time order?",
+      "opciones": [
+        "`2026-07-14`: year, month and day, always with the same number of digits",
+        "`14-07-2026`: day, month and year, always with the same number of digits",
+        "`2026-7-14`: year, month and day, with no padding zeros"
+      ],
+      "explicacion": "The first. As in class 7 of Programming, sorting depends on what gets compared. Here the year is compared first, then the month and finally the day, and the zeros make each digit line up with its counterpart. With the day in front, 2 August ends up before 14 July. Without zeros, `2026-10-01` ends up before `2026-9-30`, because 1 goes before 9. Today’s database stores moments in the first form, and that’s why they can be put in order."
+    }
+  }
+}

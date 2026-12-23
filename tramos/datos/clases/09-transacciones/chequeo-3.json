@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un programa cambia el turno de una persona en una sola transacción: borra el del martes, anota el del jueves y le manda un mensaje. ¿En qué momento conviene mandar el mensaje?",
+      "tipo": "opcion",
+      "opciones": [
+        "Después de que `COMMIT` termine sin error: recién ahí el turno nuevo existe",
+        "Antes del `COMMIT`: si el mensaje falla, todavía se puede hacer `ROLLBACK`",
+        "Entre los dos cambios: así el mensaje queda dentro de la transacción"
+      ],
+      "correcta": 0,
+      "explicacion": "Después del `COMMIT`. La base deshace sus propios cambios, no un mensaje que ya salió. Si se manda antes y algo falla, la persona va el jueves a un turno que no existe. La segunda opción cuida el caso en que falla el mensaje y descuida el peor, que falle la base. Con el orden correcto queda un riesgo: que el turno esté cambiado y el mensaje no salga. Ese se puede reintentar. La tercera cree que estar escrito en el medio lo vuelve parte de la transacción."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa atiende todos los errores de la base: si aparece uno, hace `ROLLBACK`. Pasa 10 puntos de la cuenta 31 a la 58. La 58 no existe. No aparece ningún error, y el `COMMIT` sale bien. ¿Qué le falta al programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correr `BEGIN` antes: sin él, los errores de la base no llegan al programa",
+        "Atender también los errores del `COMMIT`: ahí avisa que la 58 no existe",
+        "Mirar cuántas filas cambió cada `UPDATE`: el segundo cambió cero"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar cuántas filas cambió. Un `UPDATE` cuyo `WHERE` no coincide con nada termina bien y cambia cero filas. Se restaron 10 puntos y no llegaron a ninguna cuenta. `BEGIN` no cambia qué cosas son un error, y `COMMIT` tampoco revisa si cada instrucción encontró algo. Para este programa la regla es: si alguno de los dos no cambió exactamente una fila, `ROLLBACK`."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Cada noche, un programa pasa a la base los 40 traslados del día, que no tienen relación entre sí. Los mete todos en una transacción. Hoy el traslado 39 choca con una restricción, y el programa hace `ROLLBACK`. ¿Qué cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "El final: con `COMMIT` en lugar de `ROLLBACK` se salvan los que estaban bien",
+        "El grupo: una transacción por traslado, y al final una lista de los que fallaron",
+        "Nada: si uno falla, los otros 39 tampoco son de confianza y hay que rehacerlos"
+      ],
+      "correcta": 1,
+      "explicacion": "El grupo. Van juntos los cambios que no tienen sentido por separado: la resta y la suma de un traslado. Dos traslados distintos no se necesitan, y meterlos juntos hace que un error se lleve 38 que estaban bien. La primera opción es la más tentadora, y guardaría también lo que haya alcanzado a hacer el 39, que puede ser la mitad. La tercera sería razonable si dependieran unos de otros, pero el caso dice que no."
+    }
+  ]
+}

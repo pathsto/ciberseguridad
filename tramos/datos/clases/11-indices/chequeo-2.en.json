@@ -1,0 +1,32 @@
+{
+  "original": "365db3e0ef3c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A cable car has a paper list of thousands of turnstile entries. It’s sorted by ski pass number and, within each pass, by date and time. Which question can be answered by going to a single place in the list?",
+      "opciones": [
+        "Which passes went through on Tuesday between 10 and a quarter past 10",
+        "Where pass 4821 went through on Tuesday morning",
+        "Which was the last entry on Tuesday, for any pass"
+      ],
+      "explicacion": "The second. You go to pass 4821, which has all its entries together, and inside it you go to Tuesday. In the other two the date is the only thing you know, and Tuesday is spread over the whole list: a little in each pass. It’s easy to think that, since the time is sorted, it works for searching by time. It’s sorted only **inside each pass**."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A print shop has the table `trabajos`, of jobs, with an index on `(cliente, entrega)`, customer and delivery date. Someone writes `WHERE entrega >= '2026-10-01' AND cliente = 'C-30'` and fears the index won’t work, because they put the delivery first. What do you tell them?",
+      "opciones": [
+        "It works all the same: the order of the columns in the index matters, not in the condition",
+        "They’re right: the condition has to be turned round so it starts with the customer",
+        "It works only for the customer: the delivery is compared with a range and isn’t put to use"
+      ],
+      "explicacion": "It works all the same, and for both columns. “A and B” asks for the same as “B and A”, and SQLite chooses where to start. With the customer fixed, its deliveries are together and in order: it goes to the first one from October on and continues until the customer changes. The third option would be true with the range on the **first** column of the index: there, the one that comes after no longer narrows the part that gets read."
+    },
+    "c2-3": {
+      "enunciado": "At that same print shop, the index on `(cliente, entrega)` already exists. Another question has to be answered quickly: all the deliveries in one week, for any customer. Which index do you add?",
+      "opciones": [
+        "None: the delivery is already in the existing index",
+        "One on `(cliente)`, to separate the customers",
+        "One that starts with `entrega`, besides the existing one"
+      ],
+      "explicacion": "One that starts with `entrega`. In that list, the week’s deliveries end up together. The first option confuses being in the index with being sorted: the delivery is there, spread among all the customers. An index on `(cliente)` repeats the start of the one that already exists and doesn’t help with the date. Whether it’s worth adding is another decision: the next reading shows what it costs."
+    }
+  }
+}

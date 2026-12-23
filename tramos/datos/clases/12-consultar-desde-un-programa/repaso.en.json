@@ -1,0 +1,32 @@
+{
+  "original": "866d6388a533",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. The table `equipos` (equipment) has three rows: lupa, with 4 available; telescopio, with 0; and brújula, with 2. In SQL, `SELECT` says which columns to bring, `FROM` which table from, and `WHERE` which condition each row meets. What does `SELECT nombre FROM equipos WHERE disponibles >= 1 ORDER BY nombre` bring?",
+      "opciones": [
+        "brújula and lupa, in that order",
+        "lupa and brújula, in that order",
+        "lupa 4 and brújula 2, in that order"
+      ],
+      "explicacion": "Brújula and lupa. `WHERE` keeps the rows with at least 1 and drops the telescope; `ORDER BY nombre` puts them in alphabetical order. The second option follows the order in which the rows were named, which the query does not ask for. The third adds the quantity: `disponibles` (available) is used to filter, but after `SELECT` there is only `nombre` (name). Today a program will ask this kind of question with values typed by someone else."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A plant nursery moves 3 pots from one shop to another with two changes in the database: it subtracts 3 in the first and adds 3 in the second. Each change is saved separately, as soon as it is made. The program stops between the two. What is left in the database?",
+      "opciones": [
+        "The same as before: as the move did not finish, the database discards the subtraction",
+        "Three pots fewer in total: the subtraction was saved and the addition is missing",
+        "The whole move: the database finishes the addition when the program opens again"
+      ],
+      "explicacion": "Three pots are missing. The subtraction was already saved, and nobody told the database that it depended on another change. For them to count together they go in a transaction: a group of changes that is saved whole or not saved at all. The first option describes what would happen **with** an unfinished transaction. The third asks the database to guess a change it never received. Today it is the program that has to mark where that group starts and ends."
+    },
+    "rep-3": {
+      "enunciado": "A function returns the list of results of a search. With a certain text it returns `[]`. The program carries on with `primero = resultados[0]`. What happens in Python?",
+      "opciones": [
+        "`primero` is left empty and the program carries on as if nothing had happened",
+        "`primero` is 0, because the list has zero elements",
+        "The program stops: the list has no first element"
+      ],
+      "explicacion": "It stops with `IndexError`. An empty list is a valid value, but it has no position 0. The other two options suppose that Python makes up a value for what is not there. This limit is always worth testing: first ask whether the list has elements, and decide what to do when it does not. Today many searches will return zero rows without there being any error."
+    }
+  }
+}

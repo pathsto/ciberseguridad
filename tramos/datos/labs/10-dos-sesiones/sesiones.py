@@ -167,8 +167,8 @@ GUIONES = {
     ],
     "6-uno-reserva-y-el-otro-no": [
         ("A", "BEGIN;"), ("A", RESERVAR), ("B", "BEGIN;"), ("B", LEER),
-        ("A", DESCONTAR), ("A", EMA), ("A", "COMMIT;"),
-        ("B", DESCONTAR), ("B", CIRO), ("B", "COMMIT;"), *FINAL,
+        ("A", DESCONTAR), ("A", EMA), ("B", DESCONTAR), ("A", "COMMIT;"),
+        ("B", CIRO), ("B", "COMMIT;"), *FINAL,
     ],
     "7-cupo-propuesta-1": [
         ("A", "BEGIN;"), ("A", ANOTAR.format("Ema")), ("B", "BEGIN;"), ("B", ANOTAR.format("Ciro")),

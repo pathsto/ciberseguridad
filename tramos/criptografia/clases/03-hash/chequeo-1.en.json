@@ -1,0 +1,28 @@
+{
+  "original": "e9e15e850c1d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club keeps three files in a shared folder and, next to them, a list with the hash of each one: a code that comes from the content and changes if the content changes. You download everything, compute the hashes and all three match the list. What has been proven?",
+      "opciones": [
+        "That nobody changed the files since the club published them",
+        "That the files you downloaded correspond to the list you downloaded",
+        "That the files were published by someone authorized by the club"
+      ],
+      "explicacion": "That they correspond to each other. The list is in the same folder as the files: whoever could change one could rebuild the other, and the check would come out the same. The first option is the most tempting, because it’s what you wanted to find out. It would be reasonable if the list had been out of reach of whoever could make the change. The third asks for knowing who it was, and a hash carries no name and no key: anyone who has the file can compute it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A choir downloads sheet music over a connection that often drops. The list of hashes is in the same folder as the scores. Is it useful for noticing a score that came down incomplete?",
+      "opciones": [
+        "No: if it’s in the same folder, it doesn’t detect any change",
+        "Yes, and it also rules out that someone changed it on purpose",
+        "Yes: a drop damages the score, but doesn’t rebuild the list"
+      ],
+      "explicacion": "It is, because the drop changes only one of the two things and the hash stops matching. The first option exaggerates the rule: where the list is matters against someone who can write in the folder, and a dropped connection doesn’t write lists. The second goes the other way: the fact that nothing was cut off says nothing about a person who changed the score and the list too."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. You get a message: “We made this file. So you can check it, its SHA-256 starts with 9f2c and ends with 07ab.” You compute the hash of the attached file and it matches. What has been proven and what hasn’t?",
+      "respuesta_modelo": "It’s proven that the attached file is the one the message describes, at least in what was compared. It’s not proven who made it: anyone who has the file can compute its SHA-256 and write that message.",
+      "explicacion": "SHA-256 has no key, so knowing the hash doesn’t tell the author apart from anyone else who has the file. Besides, the file and the hash arrived together: whoever put together one could have put together the other. The most common mistake is taking a detail that’s hard to make up as proof of identity. That takes other tools, which do use a key."
+    }
+  }
+}

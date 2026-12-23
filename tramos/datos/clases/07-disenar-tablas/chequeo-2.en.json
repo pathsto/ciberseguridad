@@ -1,0 +1,32 @@
+{
+  "original": "64cff469d2d8",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a music school’s spreadsheet, each student’s `instrumentos` (instruments) cell has a list: some play one and others, five. Which fix lets you ask who plays the harp by looking at a single column and with a single value per cell?",
+      "opciones": [
+        "A table with one row per student and per instrument they play",
+        "Five columns, from `instrumento1` to `instrumento5`, with one value in each",
+        "The same cell, with the names always separated by commas and in alphabetical order"
+      ],
+      "explicacion": "One row per student and per instrument. The key becomes the two columns together. The five columns have one value per cell, and that’s why they’re tempting, but the list is still there, laid on its side: the harp can be in any of the five and a sixth instrument doesn’t fit. Sorting the names makes the list tidier and doesn’t remove it: you still have to search inside the text."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The table `cursadas(alumno, curso, nota, aula)`, enrollments with student, course, grade and classroom, has key `alumno, curso`. Each course is always given in the same classroom, and each student has one grade per course. What problem does it have?",
+      "opciones": [
+        "It isn’t in third normal form: `aula` depends on `nota`, which isn’t part of the key",
+        "None: with the student and the course you know the grade and the classroom, so everything depends on the key",
+        "It isn’t in second normal form: `aula` depends only on `curso`, a part of the key"
+      ],
+      "explicacion": "It isn’t in second. To know the classroom, the course is enough; the student adds nothing. It goes to `cursos(curso, aula)`, and `curso` stays in `cursadas`. The second option says something true that isn’t enough: with the whole key you know the classroom, but also with a part, and that’s why it’s written in each student’s row. In the first, two students with an 8 can be in different classrooms: the grade doesn’t tell you the classroom."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The table `cursos(curso, aula, piso)`, with course, classroom and floor, has key `curso`. Several courses are given in one classroom, and each classroom is on a single floor. What do you do?",
+      "opciones": [
+        "Nothing: the key is a single column, so no other column can depend on a part",
+        "Split into `cursos(curso, aula)` and `aulas(aula, piso)`",
+        "Split into `cursos(curso, aula)` and `pisos(curso, piso)`"
+      ],
+      "explicacion": "Split and store the floor by classroom. The path is `curso → aula → piso`: the floor depends on another column that isn’t the key. The first option answers the second question well and forgets the third. The last one splits in two, but the floor is still written down by course: if three courses are given in a classroom, it’s written three times, just as before. The new table’s key is the column that determines, not the usual key."
+    }
+  }
+}

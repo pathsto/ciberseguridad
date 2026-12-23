@@ -45,7 +45,7 @@ Comparalo con la lectura anterior. Acá B espera **al leer**, en el paso 4. Cuan
 ## Tres límites
 
 - **Vale si todos reservan.** Un `SELECT` común no espera a nadie: muestra el último número confirmado, aunque la fila esté reservada. Si un programa reserva y otro mira sin reservar, el segundo decide con una foto.
-- **Reserva las filas que trajo, y nada más.** Quien quiera otro equipo sigue sin esperar. Y no reserva las filas que todavía no existen.
+- **Reserva las filas que trajo, y nada más.** Quien quiera otro equipo sigue sin esperar. Y no reserva las filas que todavía no existen. Al terminar la espera, trae al día las filas que ya había encontrado, pero no busca otras nuevas.
 - **Frena a los demás mientras dura.** La espera no tiene un límite de tiempo por defecto. Si alguien reserva una fila y se va a almorzar con la transacción abierta, los que la necesitan esperan. Se reserva tarde y se termina pronto. Y si dos sesiones reservan varias filas en distinto orden, pueden quedar esperándose una a la otra: eso es un **deadlock**, y PostgreSQL lo corta cancelando una de las dos.
 
 ## Cómo elegir

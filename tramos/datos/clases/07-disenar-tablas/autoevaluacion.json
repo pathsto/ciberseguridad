@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una empresa lleva sus accesos en una planilla con una fila por persona y por sistema: persona, sistema, nivel y quién es responsable del sistema. Cambia la responsable del sistema de archivos, que tiene nueve filas. Se corrigen ocho. Semanas después, un pedido de acceso le llega a la responsable anterior. ¿Qué cambio evita que vuelva a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar el responsable una sola vez por persona, porque el responsable también es una persona",
+        "Buscar la novena fila y corregirla, y revisar que las nueve digan lo mismo",
+        "Guardar el responsable una sola vez por sistema, y sacarlo de las filas de accesos"
+      ],
+      "correcta": 2,
+      "explicacion": "Una vez por sistema: `sistema → responsable`. Así el cambio toca una fila y no puede quedar a medias. Corregir la novena arregla este caso y deja la misma trampa para el próximo cambio. Guardarlo por persona confunde el valor con lo que lo determina: si sé qué persona pide acceso, no sé quién es responsable, porque depende del sistema al que quiere entrar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un equipo de sistemas anota cada incidente con el sistema afectado y quién estaba de guardia. En otra tabla tiene la guardia actual de cada sistema. Hoy, en todos los incidentes, los dos nombres coinciden. Alguien propone borrar la columna del incidente: «es el mismo dato en dos lugares». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que conviene dejarla: quién atendió ese incidente no cambia cuando cambia la guardia",
+        "Que tiene razón: el sistema determina la guardia, y con unir las dos tablas se recupera",
+        "Que conviene dejarla y actualizarla cada vez que cambia la guardia, para que sigan iguales"
+      ],
+      "correcta": 0,
+      "explicacion": "Son dos hechos distintos que hoy tienen el mismo valor. El de la tabla de sistemas cambia con el próximo relevo; el del incidente no puede cambiar, porque ya pasó. Si se borra, después de un relevo la unión dice que atendió quien no estaba. La segunda opción aplica bien la regla al hecho equivocado: el sistema determina la guardia actual, no la de aquel día. La tercera conserva la columna y destruye lo que guardaba."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Una planilla tiene 40 filas, ninguna repetida. Se la parte, se la une otra vez y la unión también da 40. La consulta planilla `EXCEPT` unida devuelve 2 filas. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que son las mismas filas: la cuenta coincide, y esas 2 son una diferencia de orden",
+        "Que faltan 2 filas de la planilla, y en su lugar hay otras 2 que son falsas o están repetidas",
+        "Que las consultas se contradicen: si faltan 2, la unión tendría que dar 38"
+      ],
+      "correcta": 1,
+      "explicacion": "Faltan 2 y hay otras 2 en su lugar. La unión contiene 38 filas de la planilla y llega a 40 con algo más: filas que no estaban o copias de las que sí. Para separarlas, se mira unida `EXCEPT` planilla: si devuelve filas, hay falsas; si no devuelve nada, hay repetidas. La tercera opción supone que una unión solo puede perder. La primera le pide a la cuenta algo que no puede dar, y el orden no cambia lo que devuelve `EXCEPT`."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un centro cultural partió su planilla de reservas en `salas(sala, piso)` y `reservas(sala, dia, persona)`. Comparó, y salieron las mismas filas. Ese mismo día suma una sala nueva, sin reservas. Ahora la unión con `JOIN` no la muestra. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se perdió un dato: el diseño anterior tampoco la habría mostrado, así que hay que volver a partir",
+        "Falta una reserva de prueba para esa sala, así la unión la encuentra y la cuenta cierra",
+        "No se perdió nada: está en `salas`, y esa unión muestra reservas, no salas"
+      ],
+      "correcta": 2,
+      "explicacion": "La sala está guardada en `salas`. La unión tiene una fila por reserva, y no hay ninguna. En la planilla ancha ni siquiera se podía cargar: ahora se puede, y es una ventaja del diseño. Una reserva inventada haría aparecer la sala y agregaría un hecho falso. La comparación con la planilla se hace antes de cargar datos nuevos: después, los dos lados ya no hablan de lo mismo. Para listar también las salas libres se empieza por `salas` y se usa `LEFT JOIN`."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una empresa que mantiene ascensores lleva esta planilla, con una fila por visita: (`ascensor`, `fecha`, `edificio`, `direccion`, `tecnico`, `matricula`, `resultado`). Las reglas: un ascensor recibe como mucho una visita por día; cada ascensor está en un edificio y no se muda; cada edificio tiene una dirección; a cada visita va un solo técnico; cada técnico tiene una matrícula. En los seis meses cargados, a cada ascensor fue siempre el mismo técnico. Sin ayuda: escribí la clave y qué determina a cada columna, las tablas con sus claves, cómo las unirías y cómo comprobarías que no se perdió nada. Alguien propone guardar el técnico en la tabla de ascensores: contestá qué evidencia tiene y qué le falta.",
+      "respuesta_modelo": "La clave es `ascensor, fecha`. `ascensor → edificio`, `edificio → direccion`, `ascensor, fecha → tecnico`, `tecnico → matricula` y `ascensor, fecha → resultado`. Las tablas: `edificios(edificio, direccion)`, con clave `edificio`; `ascensores(ascensor, edificio)`, con clave `ascensor`; `tecnicos(tecnico, matricula)`, con clave `tecnico`; y `visitas(ascensor, fecha, tecnico, resultado)`, con clave `ascensor, fecha`. Empiezo por `visitas` y uno `ascensores` por `ascensor`, `edificios` por `edificio` y `tecnicos` por `tecnico`: en cada paso, lo compartido es la clave de la tabla que sumo. Compruebo que las dos cuentas sean iguales y que las dos consultas con `EXCEPT` no devuelvan nada. Quien propone guardar el técnico en `ascensores` tiene seis meses de coincidencias, y la comparación de hoy le daría bien. Le falta una regla: la que hay dice un técnico por visita, no por ascensor. Con el primer reemplazo, no podría anotar quién fue sin cambiar también las visitas viejas. Cambiaría de idea si la empresa asignara un técnico fijo a cada ascensor por regla.",
+      "explicacion": "Hay dos caminos y conviene no mezclarlos. El edificio depende de una parte de la clave, y la dirección, del edificio. El técnico depende de toda la clave, y la matrícula, del técnico: por eso la matrícula se va, pero el técnico se queda en `visitas`. El error más común es mandar la matrícula a `ascensores` o dejarla en `visitas` porque «depende de la visita»: depende, pero a través del técnico. El otro es creer en la coincidencia de los seis meses. Si pusiste el técnico en `ascensores`, volvé a la pregunta: ¿lo dice una regla o lo dicen las filas de hasta hoy?"
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un club partió su planilla: el contacto de cada sitio está ahora en una sola fila de `sitios`. Alguien sin autorización entra y lo cambia por otro nombre. Todas las recorridas de ese sitio muestran el contacto falso. ¿Qué conclusión es correcta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se afectó la integridad: el diseño evita que el dato se contradiga, no que alguien lo cambie",
+        "Se afectó la disponibilidad: el contacto verdadero ya no está para quien lo necesita",
+        "El diseño nuevo es peor: antes había varias copias, y las otras seguían siendo confiables"
+      ],
+      "correcta": 0,
+      "explicacion": "Integridad. Como en la clase 1 de Introducción a la seguridad, es evitar cambios sin autorización, y acá hubo uno. Partir la planilla saca una fuente de errores, las copias que se contradicen, y no decide quién puede escribir: eso se controla aparte. La segunda opción confunde un dato falso con un sistema que no responde: la tabla contesta, y contesta mal. La tercera toma la repetición por una defensa, pero dos copias distintas no dicen cuál es la buena, y nadie las había puesto ahí para compararlas."
+    }
+  ]
+}

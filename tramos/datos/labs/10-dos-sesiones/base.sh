@@ -47,7 +47,7 @@ case "${1:-}" in
         export PGAPPNAME=$ventana
         # %x muestra * con una transacción abierta y ! si quedó con un error.
         exec "$programas/psql" -X -h "$(carpeta)" -p 5432 -P pager=off \
-            -v "PROMPT1=$ventana%x> " -v "PROMPT2=$ventana%x.. " "$@"
+            -v "PROMPT1=$ventana%x> " -v "PROMPT2=$ventana%x..> " "$@"
         ;;
     de-nuevo)
         encendida || avisar 'La base está apagada. Corré primero: bash base.sh arrancar'

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la sala de crías, el miércoles y el sábado falta la temperatura. El miércoles la estufa estaba apagada y el sábado, prendida. ¿Cuál de esos dos días sale con `WHERE grados < 20 OR estufa = 'sí'`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos: con `OR`, un dato que falta no molesta",
+        "Ninguno: a los dos les falta un dato que usa la condición",
+        "Solo el sábado: su segunda parte ya es verdadera"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo el sábado. La estufa estaba prendida, y con una parte verdadera el `OR` da verdadero, haya hecho frío o no. El miércoles la segunda parte es falsa: si hizo frío daría verdadero y si no, falso. Es desconocido y no sale. La primera opción olvida que el `OR` necesita **alguna** parte verdadera. La segunda descarta la fila apenas ve un NULL: es el error de creer que desconocido «contagia» siempre."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una tabla tiene 8 puertas y en 3 no se anotó si están cerradas: la columna `cerrada` es NULL. ¿Cuántas filas trae `WHERE cerrada = 'sí' OR cerrada <> 'sí'`?",
+      "tipo": "opcion",
+      "opciones": [
+        "5: en las otras 3, las dos partes dan desconocido",
+        "8: una puerta dice «sí» o dice otra cosa, no hay más casos",
+        "3: las que no se pueden decidir quedan solas en el resultado"
+      ],
+      "correcta": 0,
+      "explicacion": "Trae 5. Con `cerrada` en NULL, cada comparación da desconocido, y desconocido `OR` desconocido da desconocido. La segunda opción razona sobre la puerta, que por supuesto está de una de las dos maneras. La base no razona sobre la puerta: resuelve cada parte con lo que tiene anotado y después las junta. La tercera describe `cerrada IS NULL`. Para traer las 8 no hace falta ninguna condición."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una escuela tiene botiquines en cada piso. La columna `control` dice «completo», «incompleto» o NULL si nadie lo anotó. Hoy alguien va a recorrer todos los botiquines de los que **no conste** que están completos. ¿Qué condición le arma la lista?",
+      "tipo": "opcion",
+      "opciones": [
+        "`control <> 'completo' AND control IS NULL`",
+        "`control <> 'completo' OR control IS NULL`",
+        "`control = 'incompleto' AND control IS NOT NULL`"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: trae los que dicen otra cosa y los que no dicen nada. La primera pide las dos cosas a la vez, y ninguna fila puede cumplirlas: si `control` es NULL, la primera parte es desconocida, y si no lo es, la segunda es falsa. No trae nada. La tercera trae solo los incompletos y deja afuera, sin aviso, los que nadie controló. Si la pregunta fuera «cuáles consta que están incompletos», esa sí serviría: la condición sale de lo que se quiere hacer con la lista."
+    }
+  ]
+}

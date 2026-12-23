@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una función anota una venta y descuenta el stock, las dos cosas dentro de un `with con`. El descuento lanza `IntegrityError`. Un `try` **dentro** del mismo bloque atrapa la excepción y escribe «sin stock». ¿Qué queda guardado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: `with con` deshace todo cuando adentro hubo un error",
+        "La venta, sin el descuento: el bloque terminó sin excepción",
+        "Nada: el programa se corta antes de llegar a guardar"
+      ],
+      "correcta": 1,
+      "explicacion": "La venta sola. `with con` mira cómo termina el bloque. El `except` atrapó la excepción antes del borde, así que para `with` todo salió bien y hace `COMMIT`. La primera opción es lo que se espera al leer rápido: vale cuando la excepción sale del bloque. La tercera no puede ser: el programa siguió y escribió «sin stock». El mensaje en pantalla es el mismo en la versión buena y en la mala; hay que mirar la base."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una base de SQLite, `turnos.paciente_id` es clave foránea de `pacientes`. El programa del mostrador rechaza un turno para el paciente 500, que no existe. Un script de carga, que abre el mismo archivo, lo guarda sin error. ¿Cuál es la causa más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "El script no activó las claves foráneas en su conexión",
+        "El script no cerró su conexión después de guardar el turno",
+        "El script pasó el 500 sin usar un `?`, y así saltea la regla"
+      ],
+      "correcta": 0,
+      "explicacion": "No las activó. En SQLite, declarar la clave foránea no alcanza: se controla en cada conexión que corre `PRAGMA foreign_keys = ON`. Cerrar o no la conexión no cambia qué reglas se revisan. El `?` tampoco: es una manera de entregar valores, y la restricción mira el valor final, venga como venga. Por eso conviene que todos los programas abran la base con la misma función."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una base sin claves foráneas, un programa corre `UPDATE salas SET lugares = lugares - 1 WHERE id = ?` con una sala que no existe, dentro de un `with con`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sale una excepción, y `with con` deshace la transacción",
+        "SQLite crea la sala que falta, con un lugar menos que cero",
+        "No cambia ninguna fila, no hay error y el bloque se guarda"
+      ],
+      "correcta": 2,
+      "explicacion": "No cambia nada y no avisa. Para SQL, un `UPDATE` que encuentra cero filas se cumplió. La primera opción espera una excepción que nadie lanza: si el programa necesita que haya exactamente una fila, tiene que mirar `cursor.rowcount` y lanzarla él. La segunda confunde `UPDATE` con `INSERT`: uno cambia filas que existen, el otro las agrega."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a los turnos de la cancha: 1) norte, lunes, 18:00; 2) norte, lunes, 19:00; 3) sur, lunes, 18:00; 4) norte, martes, 18:00. ¿Qué par de filas descarta la clave (cancha, hora)?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 1 y la 3",
+        "La 1 y la 4",
+        "La 1 y la 2"
+      ],
+      "correcta": 1,
+      "explicacion": "La 1 y la 4: las dos dicen «norte, 18:00». Que sean de días distintos no importa, porque el día no está en esa clave. La 1 y la 3 coinciden en la hora y no en la cancha. La 1 y la 2 coinciden en la cancha y no en la hora. El error más común es conformarse con que coincida una columna: tienen que coincidir todas las de la clave. Entrarían tres filas. Con (cancha, día, hora) no hay ningún par y entrarían las cuatro."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Con esa clave, (cancha, hora), la base rechaza la fila 4: norte, martes, 18:00, Fede. ¿Qué conclusión sostiene ese aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que Fede no tenía reservada la cancha el martes: su fila es una copia de la del lunes",
+        "Que la fila 4 reemplazó a la 1, porque las dos tienen los mismos valores en la clave",
+        "Que esa fila repite los valores de la clave: el turno puede ser verdadero, y ahora falta"
+      ],
+      "correcta": 2,
+      "explicacion": "Que repite los valores de la clave. Es lo único que dice `UNIQUE constraint failed`. La primera opción pasa de «repite la clave» a «es falsa», y es el error que más cuesta: el turno del martes existe y la tabla lo perdió, porque la clave se olvidó del día. La segunda supone un reemplazo: quedó la fila que ya estaba, y la nueva no entró."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una tabla de envíos ya comprobaste que ninguna combinación de (camión, viaje) se repite. Alguien pregunta si, en esas mismas filas, puede repetirse (camión, viaje, chofer). ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "No puede: dos filas iguales en las tres también serían iguales en las dos primeras",
+        "Puede: con una columna más hay más valores que podrían coincidir entre dos filas",
+        "No se sabe: hay que volver a revisar todas las filas con la columna que se agregó"
+      ],
+      "correcta": 0,
+      "explicacion": "No puede. Para que se repita la combinación de tres tienen que coincidir las tres, y entre ellas camión y viaje, que ya viste que nunca coinciden juntas. La segunda opción piensa que más columnas dan más oportunidades de repetirse, y es al revés: es más difícil coincidir en todo. La tercera es prudente y no hace falta. Guardá esta idea: en la próxima lectura vas a ver qué precio tiene."
+    }
+  ]
+}

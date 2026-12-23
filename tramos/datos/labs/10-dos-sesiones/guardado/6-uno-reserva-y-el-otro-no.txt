@@ -22,11 +22,13 @@ UPDATE 1
 --- paso 6, ventana A
 A*> INSERT INTO prestamos VALUES (1, 'Ema');
 INSERT 0 1
---- paso 7, ventana A
+--- paso 7, ventana B
+B*> UPDATE equipos SET disponibles = disponibles - 1 WHERE id = 1;
+(no responde: queda esperando)
+--- paso 8, ventana A
 A*> COMMIT;
 COMMIT
---- paso 8, ventana B
-B*> UPDATE equipos SET disponibles = disponibles - 1 WHERE id = 1;
+--- paso 8, ventana B: ahora responde
 UPDATE 1
 --- paso 9, ventana B
 B*> INSERT INTO prestamos VALUES (1, 'Ciro');

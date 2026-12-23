@@ -8,7 +8,7 @@ Las equivocadas son la **4**, la **6** y la **9**. Las pruebas se corrieron con 
 
 **6. Quien esperó recibe el número actualizado.** **Evidencia:** en `5-bloqueo.txt`, B pregunta cuando lo confirmado es 1 y, al terminar la espera, recibe 0. **Prueba mínima:** esos mismos siete primeros pasos. **Qué hacía falta:** notar que la respuesta sale cuando termina la espera, con la fila ya actualizada. Leer de nuevo no rompe nada, pero no agrega nada: la fila está reservada y nadie más puede cambiarla.
 
-**9. Esperar no es volver a decidir.** El `UPDATE` de B espera, sí. Cuando le toca, descuenta sin preguntar si queda alguno, porque B ya había decidido con su `SELECT` común. **Evidencia:** `6-uno-reserva-y-el-otro-no.txt` termina con dos préstamos y `disponibles` en -1. **Prueba mínima:** esa secuencia, con el `SELECT` común en B antes de que A confirme. **Qué hacía falta:** preguntarse en qué paso decide B, no en qué paso espera.
+**9. Esperar no es volver a decidir.** El `UPDATE` de B espera, sí. Cuando le toca, descuenta sin preguntar si queda alguno, porque B ya había decidido con su `SELECT` común. **Evidencia:** en `6-uno-reserva-y-el-otro-no.txt`, B espera en el paso 7, recibe `UPDATE 1` en el 8 y todo termina con dos préstamos y `disponibles` en -1. **Prueba mínima:** esa secuencia, con el `SELECT` común y el `UPDATE` de B antes de que A confirme. **Qué hacía falta:** preguntarse en qué paso decide B, no en qué paso espera.
 
 ## Las correctas que se les parecen
 

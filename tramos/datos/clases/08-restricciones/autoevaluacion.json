@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un club de ajedrez presta relojes. La columna de devolución quedó así, en una tabla `STRICT`: `devuelto TEXT CHECK (devuelto >= prestado)`, y `prestado` es `NOT NULL`. La regla dice que un reloj puede estar sin devolver. Alguien propone agregarle `NOT NULL` a `devuelto` «para que el `CHECK` no deje pasar nada raro». ¿Qué cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el `CHECK` ya frenaba los préstamos sin fecha de devolución",
+        "Deja de entrar un préstamo que sigue abierto, y la regla lo permite",
+        "Deja de entrar una devolución anterior al préstamo, que antes pasaba"
+      ],
+      "correcta": 1,
+      "explicacion": "Se frenan los préstamos abiertos. Con `devuelto` en `NULL`, la comparación da `NULL` y el `CHECK` la deja pasar: acá eso es justo lo que se quiere. La primera opción supone que `CHECK` frena lo desconocido. La tercera atribuye al `NOT NULL` algo que ya hacía el `CHECK`: una devolución anterior da falso y no entra en ninguna de las dos versiones. Que `NULL` pase un `CHECK` no es siempre una falla; hay que mirar qué dice la regla."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente carga reservas en la base de un camping. Intentó cargar una para el cliente 480 y la clave foránea la frenó. El agente creó entonces un cliente 480 llamado «Cliente», cargó la reserva y entró todo. ¿Qué muestra esto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las claves foráneas estaban desactivadas en la conexión del agente",
+        "Que falta un `CHECK` que compare al cliente con las personas reales",
+        "Que la clave pide que el cliente exista en la tabla, no que sea alguien"
+      ],
+      "correcta": 2,
+      "explicacion": "La clave foránea hizo lo suyo: pidió que hubiera una fila 480, y la hubo. Que sea una persona de verdad no se decide mirando tablas. Estaban activadas, porque el primer intento falló. Y ningún `CHECK` puede saber quién existe fuera de la base. Lo que falta es otro control: que el agente no pueda crear clientes, o que alguien revise los nuevos. Como en la clase 14 de Introducción a la seguridad, a la capa que previene se le suma una que detecta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una mensajería tiene esta regla: «si un envío figura entregado, tiene firma». En la tabla escribieron `CHECK (estado <> 'entregado' OR firma IS NOT NULL)`. ¿Cuál de estas filas, escritas como estado y firma, frena?",
+      "tipo": "opcion",
+      "opciones": [
+        "`'entregado'`, `NULL`",
+        "`'en viaje'`, `NULL`",
+        "`'en viaje'`, `'L. Ríos'`"
+      ],
+      "correcta": 0,
+      "explicacion": "La entregada sin firma. Es el único caso que rompe un «si… entonces…», como en la clase 2 de Lógica y matemática discreta: la primera parte se cumple y la segunda no. En las otras dos el envío no está entregado, la primera mitad del `OR` es verdadera y la condición se cumple. La tercera llama la atención, porque hay una firma antes de tiempo, pero la regla no dice nada de eso. Si no debería pasar, hace falta otra regla."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un polideportivo guarda reservas con cancha, socio, día y hora, y ya tiene `UNIQUE (cancha, dia, hora)`. Se agrega una regla: un socio no puede tener dos canchas a la misma hora. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada en la tabla: habla de otras filas, y eso lo tiene que revisar el programa",
+        "`UNIQUE (socio, dia, hora)`, además de la que ya está",
+        "`UNIQUE (cancha, socio, dia, hora)`, en lugar de la que ya está"
+      ],
+      "correcta": 1,
+      "explicacion": "Otra `UNIQUE`, con lo que no se repite en esta regla: socio, día y hora. La primera opción se queda con «habla de otras filas». Lo que las restricciones no saben hacer es contar o comparar de otra manera; decir «esto ya está» es lo que hace `UNIQUE`. La tercera es peor que no hacer nada: el socio con dos canchas pasa, porque la cancha es distinta, y además dos socios podrían reservar la misma cancha a la misma hora."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Revisás la base de SQLite de una cooperativa de fletes, que usan tres programas. Escribís `PRAGMA foreign_keys = ON;` y `PRAGMA foreign_key_check;`, y no aparece ninguna fila. ¿Qué podés informar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los tres programas las activan, porque si no habría filas huérfanas",
+        "Que desde ahora no pueden entrar filas huérfanas, porque quedaron activadas",
+        "Que en este momento no hay filas huérfanas, y falta ver qué hace cada programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo lo que se miró: hoy no hay. Puede ser que los programas las activen, o que hasta ahora nadie haya cargado un dato malo. La primera opción toma la ausencia de un problema como prueba de un control. La segunda olvida que la activación vale para tu consola. Para completar el informe hay que probar cada programa, en una copia, con una fila que tenga que fallar."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un depósito alquila bauleras y guarda dos tablas de SQLite, `baulera` (código y piso) y `contrato` (baulera, cliente, mes de inicio, mes de fin y teléfono). Reglas: **1)** cada baulera tiene un código y no se repite; **2)** cada contrato es de una baulera que existe; **3)** el teléfono puede faltar; **4)** el mes de fin puede faltar, y si está no es anterior al de inicio; **5)** una misma baulera no tiene dos contratos que empiecen el mismo mes; **6)** un cliente no alquila más de tres bauleras a la vez. Decí con qué restricción cumplís cada una y cuál no se puede. Para la 4, escribí una fila que tiene que entrar y una que no. Después explicá qué más hace falta para que la 2 se cumpla de verdad, cómo lo comprobarías y qué te haría cambiar de idea.",
+      "respuesta_modelo": "1) `codigo TEXT PRIMARY KEY` en una tabla `STRICT`, o con `NOT NULL`. 2) `baulera TEXT NOT NULL REFERENCES baulera (codigo)`: sin `NOT NULL` entraría un contrato sin baulera. 3) Ninguna restricción sobre si falta; agregar `NOT NULL` estaría mal. 4) `inicio TEXT NOT NULL` y `CHECK (fin >= inicio)`, sin `NOT NULL` en `fin`. Con los meses escritos como `'2027-05'`, entra la que tiene inicio `'2027-05'` y fin `NULL`, y no entra la que tiene inicio `'2027-05'` y fin `'2027-03'`. 5) `UNIQUE (baulera, inicio)`. 6) No se puede con estas columnas: hay que contar los contratos vigentes del cliente. La cuida el programa y se revisa aparte. Para la 2, cada programa tiene que activar las claves foráneas en cada conexión. Lo comprobaría en una copia, cargando desde cada programa un contrato de una baulera que no existe: tiene que dar error, y uno parecido, de una baulera que existe, tiene que entrar. También correría `foreign_key_check` para buscar los que ya estén. Me haría cambiar de idea sobre un programa que ese contrato entrara, o que fallara por otra restricción: ahí no sabría si la clave está activada.",
+      "explicacion": "El error más probable está en la 2: escribir `REFERENCES` y darla por cumplida. Otro es agregar `NOT NULL` a `fin` para tapar el `NULL` del `CHECK`, cuando la regla permite que falte. En la 5 alcanza con `UNIQUE` y en la 6 no, aunque las dos hablan de otras filas: la diferencia es entre «ya está» y «cuántas hay». La prueba lleva dos filas porque una sola que falla no dice por qué: si la buena tampoco entra, lo que la frena es otra cosa."
+    }
+  ]
+}
