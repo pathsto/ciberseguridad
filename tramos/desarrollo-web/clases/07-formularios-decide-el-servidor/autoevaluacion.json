@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una biblioteca presta libros por hasta 5 días. En la página, `dias` tiene `type=\"number\" min=\"1\" max=\"5\" required`. En el servidor, la función solo revisa que `dias` no esté vacío. En la tabla dice `dias INTEGER NOT NULL CHECK (dias BETWEEN 1 AND 30)`. Un programa manda `dias=12`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Queda guardado un préstamo de 12 días",
+        "Lo frena el `max` del campo",
+        "Lo frena el `CHECK` de la tabla"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda guardado. El `max` lo aplica el navegador, y ese programa no abrió la página. El servidor pregunta si hay algo, y hay. La tabla acepta hasta 30, así que 12 le parece bien. Hay tres reglas sobre el mismo dato y cada una dice otra cosa; la de 5 días está solo en la página. Que haya un `CHECK` tranquiliza, pero hay que leer qué compara. La regla de 5 va en la función del servidor."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un formulario de sugerencias rechaza las que tienen `;`, `--` o un apóstrofo, «para cuidar la base». El programa guarda con `INSERT INTO sugerencias (texto) VALUES (?)`, con el texto aparte, y la página las muestra con `{{ texto }}`. Se quejaron dos vecinas, porque no pueden escribir «D'Elía». ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reemplazo el apóstrofo por un espacio antes de guardar",
+        "Saco esa regla y dejo un máximo de largo",
+        "Dejo la regla y aviso qué signos no se pueden usar"
+      ],
+      "correcta": 1,
+      "explicacion": "Saco la regla y dejo un máximo. La base ya está cuidada por el `?`: el texto llega como un dato, con los signos que tenga, como en la clase 12 de Datos y bases de datos. La página está cuidada porque la plantilla escapa. La regla no agrega protección y rechaza apellidos de verdad. Reemplazar el apóstrofo guarda un nombre que nadie escribió. Avisar es más amable, y la gente sigue sin poder escribir su apellido. Un texto libre sí necesita un límite de largo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un club, la tabla tiene `apodo TEXT NOT NULL CHECK (length(apodo) <= 20)`. El servidor dice: `if len(apodo.strip()) > 20:` contestar 422 con el motivo; si no, `guardar(apodo)`. Llega un apodo de 20 letras con tres espacios al final. ¿Qué contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "303, y queda guardado sin los espacios",
+        "422, porque tiene 23 caracteres",
+        "500, y no queda guardado"
+      ],
+      "correcta": 2,
+      "explicacion": "500. La regla cuenta el texto sin espacios, 20, y lo deja pasar. Pero se guarda `apodo`, que sigue teniendo 23, y el `CHECK` lo frena. El servidor no esperaba ese error. Revisó un valor y guardó otro. Las otras dos respuestas suponen que se usó el mismo en los dos lugares: el limpio en la primera, el original en la segunda. Con `apodo = apodo.strip()` al principio, se guarda y contesta 303."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una huerta, `POST /pedidos` guarda una fila y contesta 303 a `/pedidos`; si algo no cumple, contesta 422 y no guarda. Ninguna otra dirección guarda. Este es el registro completo de una tarde, que empezó con la tabla vacía:\n\n```text\n\"GET /pedidos/nuevo HTTP/1.1\" 200 -\n\"POST /pedidos HTTP/1.1\" 422 -\n\"POST /pedidos HTTP/1.1\" 303 -\n\"GET /pedidos HTTP/1.1\" 200 -\n\"GET /pedidos HTTP/1.1\" 200 -\n\"GET /pedidos/nuevo HTTP/1.1\" 200 -\n\"POST /pedidos HTTP/1.1\" 303 -\n\"GET /pedidos HTTP/1.1\" 200 -\n```\n\n¿Cuántas filas hay?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos",
+        "Tres",
+        "Una"
+      ],
+      "correcta": 0,
+      "explicacion": "Dos: una por cada `POST` con 303. El del 422 no guardó. Los `GET` repetidos son recargas y tampoco guardan. No es una sola, aunque los dos pedidos puedan ser de la misma persona y decir lo mismo: el 303 evita que una recarga repita el `POST`, y acá hubo dos `POST`. Si contaste tres, sumaste todos los `POST` sin mirar qué contestó cada uno."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un refugio de animales, el servidor lee la edad con `edad = request.form[\"edad\"]` y después la pasa por sus reglas, que contestan 422 con el motivo «Escribí la edad en años». Un programa manda el formulario sin el campo `edad`. ¿Qué recibe?",
+      "tipo": "opcion",
+      "opciones": [
+        "422, con el motivo de la edad",
+        "400, con una página de Flask",
+        "500, porque el programa del refugio se frenó"
+      ],
+      "correcta": 1,
+      "explicacion": "400, con la página de Flask. Los corchetes exigen que el campo esté; si no está, Flask corta la función ahí y contesta por su cuenta. Las reglas no llegan a correr, así que su motivo no aparece. No es un 500: Flask trata ese caso como un problema de lo que se mandó. Con `request.form.get(\"edad\", \"\")` el campo ausente se vuelve un texto vacío, la regla lo mira y sale el 422 con el motivo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un comedor toma pedidos con un formulario. `turno` es Mediodía o Noche. `raciones` va de 1 a 6. `nota` es opcional y tiene hasta 120 caracteres. Los tres campos llegan limpios, en un diccionario `datos`; si uno no vino, vale `\"\"`. Escribí la función `revisar(datos)`, que devuelve los motivos por campo. Después proponé los cinco envíos que probarías primero y qué esperás de cada uno. Por último: alguien probó solo envíos que tienen que fallar, y todos fallaron. ¿Qué error de la función podría no haber visto?",
+      "respuesta_modelo": "```python\ndef revisar(datos):\n    errores = {}\n    if datos[\"turno\"] not in (\"Mediodía\", \"Noche\"):\n        errores[\"turno\"] = \"Elegí Mediodía o Noche.\"\n    if datos[\"raciones\"] not in (\"1\", \"2\", \"3\", \"4\", \"5\", \"6\"):\n        errores[\"raciones\"] = \"Pedí de 1 a 6 raciones.\"\n    if len(datos[\"nota\"]) > 120:\n        errores[\"nota\"] = \"Usá 120 caracteres o menos.\"\n    return errores\n```\n\nEnvíos: 1) Noche, 6 raciones, sin nota: ningún error; prueba un borde y que la nota sea opcional. 2) Noche, 7 raciones: error en `raciones`. 3) «Merienda», 2 raciones: error en `turno`. 4) Todo bien y una nota de 121 caracteres: error en `nota`. 5) Los tres vacíos: errores en `turno` y en `raciones`, los dos juntos, y ninguno en `nota`. Quien probó solo envíos que fallan no vería una función que rechaza todo. Pasaría, por ejemplo, si `raciones` se comparara con números y no con textos, o si la nota se tratara como obligatoria.",
+      "explicacion": "También vale comprobar `raciones` de otra manera, si «dos», «0», «7» y el vacío quedan afuera sin que la función se frene: `int(datos[\"raciones\"])` a secas se frena con «dos». Los envíos pueden ser otros. Fijate que haya al menos uno que tenga que pasar, uno justo en el borde y otro apenas del otro lado, y uno con dos errores a la vez. Lo que más se olvida es la nota: opcional no quiere decir sin reglas, y tampoco lleva un motivo cuando está vacía. Una regla que dice que no a todo pasa todas las pruebas de rechazo."
+    }
+  ]
+}

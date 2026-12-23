@@ -1,5 +1,5 @@
 {
-  "original": "352f3ef713ff",
+  "original": "2f12a5ee5b72",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -223,7 +223,7 @@
     },
     "flask-inicio": {
       "titulo": "Flask: Quickstart",
-      "por_que": "Classes 5 and 9. Read: “HTML Escaping”, “Routing”, “Rendering Templates”, “Redirects and Errors” and “Sessions”. It is the basis of the server. Flask’s own session is signed but readable, and cannot be withdrawn from the server; that is why class 9 builds its own."
+      "por_que": "Classes 5, 7 and 9. Read: “HTML Escaping”, “Routing”, “Rendering Templates”, “The Request Object”, “Redirects and Errors” and “Sessions”. It is the basis of the server. Flask’s own session is signed but readable, and cannot be withdrawn from the server; that is why class 9 builds its own."
     },
     "flask-instalar": {
       "titulo": "Flask: Installation",
@@ -264,6 +264,26 @@
     "owasp-validacion": {
       "titulo": "Input Validation Cheat Sheet",
       "por_que": "Class 7. Read: “Input Validation Strategies” and “Allowlist vs Denylist”. It separates the form of a value from its meaning and explains why banning the apostrophe rejects real surnames."
+    },
+    "mdn-redirecciones-en": {
+      "titulo": "Redirections in HTTP",
+      "por_que": "Class 7. Read: “Temporary redirections” and “Temporary responses to unsafe requests”. It explains why the answer after saving is a 303: that way, reloading does not repeat the submission. There is no Spanish edition."
+    },
+    "mdn-422-en": {
+      "titulo": "422 Unprocessable Content",
+      "por_que": "Class 7. Read: the whole page. The server understood the request and cannot do what it asks. There is no Spanish edition."
+    },
+    "mdn-aria-invalid-en": {
+      "titulo": "ARIA: aria-invalid attribute",
+      "por_que": "Class 7. Read: the beginning and “Description”. It marks a field that was not accepted, for people who use a screen reader."
+    },
+    "mdn-maxlength-en": {
+      "titulo": "maxlength HTML attribute",
+      "por_que": "Class 7. Read: the whole page. What the browser counts, and that the rule only applies to what the person changes."
+    },
+    "w3c-avisos-formulario": {
+      "titulo": "User Notification (Web Accessibility Tutorials: Forms)",
+      "por_que": "Class 7, to go deeper. Read: the whole page. It shows how to list the errors at the top and repeat them next to each field."
     },
     "rfc9110": {
       "titulo": "RFC 9110: HTTP Semantics",

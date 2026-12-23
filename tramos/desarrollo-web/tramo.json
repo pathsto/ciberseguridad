@@ -74,6 +74,7 @@
     {
       "numero": 7,
       "titulo": "Formularios: el que decide es el servidor",
+      "carpeta": "07-formularios-decide-el-servidor",
       "practica": "Qué se aprende: aceptar un dato solo después de comprobarlo en el servidor y, si no sirve, decir qué corregir sin perder lo escrito. Leer «El método POST» en la guía de MDN sobre el envío de formularios, el comienzo de su página de validación, y «Input Validation Strategies» en la hoja de OWASP, en inglés. Escribir las reglas de cada campo y una función que devuelva los errores, separada de la ruta. Preparar diez envíos, entre ellos uno vacío, uno con solo espacios, uno de más largo que el permitido, un sector que no está en la lista, un detalle con un apellido con apóstrofo y un campo que falta. Predecir cuáles entran y mandarlos de dos modos: con el navegador, si la página lo deja, y con un programa propio en Python que no pasa por ella. Comparar cuántas filas hay antes y después. Un envío válido responde 303 y recargar no lo repite; uno que no cumple una regla responde 422, muestra el motivo al lado del campo y conserva lo escrito. El 422 es una elección de esta aplicación; otras responden 400. El programa no sigue la redirección, para poder ver el 303. Resultado: la función, la tabla de los diez envíos y qué frenó cada uno: el navegador, el servidor o la base. Se apoya en la clase 6."
     },
     {

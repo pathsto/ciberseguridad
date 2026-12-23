@@ -1,0 +1,32 @@
+{
+  "original": "9fd62ab68629",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. It’s the route at the end of the reading: it saves, then checks and, if there are errors, leads with a 303 to the new form. A program sends it a time slot that doesn’t meet the rules and looks **only** at the code. What will it note down?",
+      "opciones": [
+        "That it went well, and there’s also a row that doesn’t meet the rules",
+        "That it was rejected, and there’s no row",
+        "That the server failed, and there’s no row"
+      ],
+      "explicacion": "That it went well. A 303 is what that application should answer on saving, and here it uses it for errors too: without looking at the page you can’t tell them apart. And the row was left, because `guardar` comes before `revisar`. It’s no use to a person either: the new form appears empty and with no reason. It’s fixed by checking first and returning the form with 422, the reasons and what was typed."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A cinema answers 303 after each booking. Someone makes a booking, sees the list of their bookings and reloads it four times. How many bookings are added in total?",
+      "opciones": [
+        "Five: one and another for each reload",
+        "One",
+        "None until they close the page"
+      ],
+      "explicacion": "One. After the 303, the last thing the browser requested was a `GET` for the list, and that’s what each reload repeats. With a 200 in response to the `POST`, each accepted reload would have repeated the booking. Mind what this doesn’t cover: going back and pressing “Book” again is a new `POST`, and there would be two."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A swimming pool’s application answers 400 when a form doesn’t meet a rule, always, with the reasons next to each field and without saving anything. Someone asks for it to be changed to 422 “because 400 is wrong”. What do you answer?",
+      "opciones": [
+        "That they’re right: 400 is only for addresses that don’t exist",
+        "That the number doesn’t matter, and 200 would do as well",
+        "That 400 is correct too; what matters is that it’s always the same"
+      ],
+      "explicacion": "That 400 is correct too. Both say the problem is in what was sent; 422 is more precise, and choosing it is each application’s decision. The one for an address that doesn’t exist is 404. And 200 does matter: it would tell a program that it went well. Changing it has a cost, because whoever already uses that application may be expecting the 400."
+    }
+  }
+}

@@ -612,7 +612,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/quickstart/",
       "licencia": "BSD-3-Clause",
       "idioma": "en",
-      "por_que": "Clases 5 y 9. Leído: «HTML Escaping», «Routing», «Rendering Templates», «Redirects and Errors» y «Sessions». Es la base del servidor. La sesión que trae Flask va firmada pero se puede leer y no se retira desde el servidor; por eso la clase 9 arma la suya.",
+      "por_que": "Clases 5, 7 y 9. Leído: «HTML Escaping», «Routing», «Rendering Templates», «The Request Object», «Redirects and Errors» y «Sessions». Es la base del servidor. La sesión que trae Flask va firmada pero se puede leer y no se retira desde el servidor; por eso la clase 9 arma la suya.",
       "tipo": "documento",
       "revisado": null
     },
@@ -723,6 +723,61 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
       "por_que": "Clase 7. Leído: «Input Validation Strategies» y «Allowlist vs Denylist». Separa la forma de un dato de su sentido y explica por qué prohibir el apóstrofo rechaza apellidos reales.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-redirecciones-en",
+      "titulo": "Redirections in HTTP",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: «Temporary redirections» y «Temporary responses to unsafe requests». Explica por qué después de guardar se contesta 303: así, recargar no repite el envío. No hay edición en español.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-422-en",
+      "titulo": "422 Unprocessable Content",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/422",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: la página completa. El servidor entendió el pedido y no puede hacer lo que pide. No hay edición en español.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-aria-invalid-en",
+      "titulo": "ARIA: aria-invalid attribute",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el comienzo y «Description». Marca un campo que no se aceptó, para quien usa un lector de pantalla.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-maxlength-en",
+      "titulo": "maxlength HTML attribute",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/maxlength",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: la página completa. Qué cuenta el navegador y que la regla solo se aplica a lo que cambia la persona.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "w3c-avisos-formulario",
+      "titulo": "User Notification (Web Accessibility Tutorials: Forms)",
+      "autor": "W3C, Web Accessibility Initiative",
+      "url": "https://www.w3.org/WAI/tutorials/forms/notifications/",
+      "licencia": "W3C (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7, para profundizar. Leído: la página completa. Muestra cómo listar los errores arriba y repetirlos al lado de cada campo.",
       "tipo": "documento",
       "revisado": null
     },

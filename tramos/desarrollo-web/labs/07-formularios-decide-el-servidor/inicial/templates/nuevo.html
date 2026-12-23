@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Pedir un arreglo</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+  </head>
+  <body>
+    <main>
+      <h1>Pedir un arreglo</h1>
+      <form method="post" action="/arreglos">
+        <p>
+          <label for="titulo">Qué hay que arreglar</label>
+          <input id="titulo" name="titulo" type="text" required maxlength="80" value="{{ datos.titulo }}"
+            {% if errores.titulo %}aria-invalid="true" aria-describedby="error-titulo"{% endif %}>
+          {% if errores.titulo %}<strong class="error" id="error-titulo">{{ errores.titulo }}</strong>{% endif %}
+        </p>
+        <p>
+          <label for="detalle">Detalle</label>
+          <textarea id="detalle" name="detalle" rows="4" required maxlength="500"></textarea>
+        </p>
+        <p>
+          <label for="sector">Sector</label>
+          <select id="sector" name="sector" required>
+            <option value="">Elegí un sector</option>
+            {% for sector in sectores %}
+            <option value="{{ sector }}">{{ sector }}</option>
+            {% endfor %}
+          </select>
+        </p>
+        <p><button type="submit">Guardar</button></p>
+      </form>
+    </main>
+  </body>
+</html>

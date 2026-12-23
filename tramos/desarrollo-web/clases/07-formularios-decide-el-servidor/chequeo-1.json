@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La página de un club deja elegir entre cuatro talleres, en una lista desplegable. Un día aparece guardada una inscripción a «Buceo», que nunca fue uno de los cuatro. La página ofrece solo los cuatro, y nadie escribió a mano en la base. ¿Qué tuvo que pasar para que quedara guardada?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el navegador fallara y mandara una opción que no estaba",
+        "Que el servidor guardara lo que le llegó sin compararlo con la lista",
+        "Que alguien usara la clave de quien administra el servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el servidor la guardara sin comparar. La lista desplegable limita lo que se elige en esa página, y al servidor le puede escribir cualquier programa, con cualquier texto. No sabemos quién lo mandó ni con qué, y no hace falta saberlo: todos los caminos pasan por la función que guarda. No tuvo que fallar ningún navegador, y nadie necesitó una clave para mandar un formulario. El error más común es buscar el problema en la página, que estaba bien."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un museo guarda sus visitas sin revisar nada en el servidor. La tabla tiene `nombre TEXT NOT NULL` y ninguna otra regla. Un programa manda una visita **sin** el campo `nombre`, y el servidor lo lee con `request.form.get(\"nombre\")`. ¿Qué recibe el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un 500, y no queda ninguna fila",
+        "Un 200, y queda una fila con el nombre vacío",
+        "Un 422, con el motivo"
+      ],
+      "correcta": 0,
+      "explicacion": "Un 500, sin fila. `get` da `None`, la base lo recibe como `NULL` y `NOT NULL` lo rechaza. El programa del museo no esperaba ese error y Flask contesta que falló el servidor. La fila con el nombre vacío habría quedado si el campo hubiera llegado como `nombre=`: un texto vacío no es `NULL`. Y un 422 no aparece solo: alguien tiene que escribir la comprobación y elegir ese código."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En el mismo museo, el campo `nombre` de la página tiene `required`. Alguien aprieta tres veces la barra espaciadora en ese campo y toca «Reservar». ¿Quién lo frena?",
+      "tipo": "opcion",
+      "opciones": [
+        "El navegador, por el `required`",
+        "La base, por el `NOT NULL`",
+        "Nadie: queda guardado"
+      ],
+      "correcta": 2,
+      "explicacion": "Nadie. Para `required`, el campo no está vacío: tiene tres caracteres. El servidor no mira nada. Para `NOT NULL`, tres espacios son un valor. Cada barrera hizo bien lo suyo y ninguna preguntaba si había un nombre. Si contestaste el navegador, es lo que todos esperamos de «obligatorio»: por eso esa pregunta hay que hacerla en el servidor, después de sacar los espacios."
+    }
+  ]
+}
