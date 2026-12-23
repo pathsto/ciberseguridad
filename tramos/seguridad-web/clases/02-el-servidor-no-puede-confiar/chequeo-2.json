@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Escribís una prueba para una regla que todavía no existe: «un código postal vacío no se guarda». La corrés y pasa. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribís la regla, porque la prueba ya está lista para cuidarla",
+        "Buscás por qué pasa antes de tocar la aplicación",
+        "Borrás la prueba, porque la aplicación ya cumple sin la regla"
+      ],
+      "correcta": 1,
+      "explicacion": "Buscás por qué. Sin la regla, algo tendría que guardarse, y la prueba dice que no. Puede ser que el pedido no llegue, por ejemplo porque falta entrar con una cuenta, o que otra parte lo frene. Si escribís la regla ahora, la prueba va a seguir pasando y no vas a saber si la mira. Borrarla da por bueno lo que todavía no revisaste. Un envío válido, que sí se tiene que guardar, ayuda a encontrar la causa."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Antes del arreglo, una prueba muestra esto: `ERROR: test_edad ... NameError: name 'VALIDOS' is not defined`. En el archivo, el diccionario se llama `VALIDO`. Alguien anota: «ya la vi fallar, sigo con el arreglo». ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: antes del arreglo cualquier falla sirve igual",
+        "Que primero haga el arreglo, y que el nombre se corrige después",
+        "Que la prueba se cortó antes de comparar, y falta verla fallar por la regla"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falta verla fallar por la regla. `NameError` es un nombre mal escrito: el pedido no se llegó a mandar. Eso no muestra que la prueba note la falla. Hay que corregir el nombre y volver a correrla, todavía sin el arreglo, hasta que diga `FAIL` y muestre un dato que se guardó y no debía. Si primero se hace el arreglo, esa comprobación ya no se puede ver sin deshacerlo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Una prueba manda un envío con el correo sin `@` **y** la edad en `-5`. El servidor contesta 400 y no guarda. Alguien concluye: «las dos reglas funcionan». ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar cada cambio por separado, sobre un envío que por lo demás es válido",
+        "Repetir la misma prueba varias veces, por si el resultado cambia",
+        "Nada: si hay dos datos mal y se rechaza, las dos reglas trabajaron"
+      ],
+      "correcta": 0,
+      "explicacion": "Mandarlos por separado. Con una sola de las dos reglas la respuesta sería la misma, así que el resultado no distingue. Repetir la prueba da otra vez el mismo resultado, con la misma duda. Con un cambio por vez, si se rechaza, se sabe qué dato lo causó. Y conviene partir de un envío que entra: si la base ya estuviera mal, todo se rechazaría."
+    }
+  ]
+}

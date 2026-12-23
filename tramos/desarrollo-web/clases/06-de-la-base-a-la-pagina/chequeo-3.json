@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. `esquema.sql` de un comedor dice `CREATE TABLE IF NOT EXISTS viandas (id INTEGER PRIMARY KEY, dia TEXT)`. La tabla ya tiene 200 filas. Alguien agrega `, turno TEXT` en ese archivo y corre el comando que crea la base. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tabla de antes, sin `turno`, con sus 200 filas",
+        "La tabla con `turno`, y las 200 filas con ese lugar vacío",
+        "La tabla con `turno`, sin filas"
+      ],
+      "correcta": 0,
+      "explicacion": "La de antes, igual. `IF NOT EXISTS` pregunta si hay una tabla con ese nombre; como la hay, no hace nada más. No compara columnas ni avisa. La segunda opción es lo que se quería, y hace falta otra instrucción para lograrlo. La tercera sería el resultado de borrar y volver a crear. Que el comando termine sin error no dice que la tabla sea como el archivo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Desde una consola, Teo cambia el horario de una clase de cerámica y deja la consola abierta, sin confirmar. Recarga la página, que consulta la base en cada pedido, y ve el horario viejo. ¿Qué tiene que hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reiniciar el servidor, para que vuelva a leer la base",
+        "Confirmar el cambio en la consola y recargar",
+        "Cerrar la consola, que guarda lo pendiente"
+      ],
+      "correcta": 1,
+      "explicacion": "Confirmar y recargar. Hasta el commit, el cambio existe solo para la conexión de Teo. La página ya lee la base en cada pedido, así que reiniciar no agrega nada: volvería a leer lo mismo. Cerrar la consola sin confirmar hace lo contrario de guardar: el cambio se descarta. Qué había que mirar: si el dato ya era visible para otra conexión."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Vera reinicia el servidor de una biblioteca y la página muestra los mismos 340 libros. Escribe: «Los datos están a salvo: probamos el reinicio». ¿Qué parte sostiene esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hay una copia de la que se puede volver",
+        "Que los 340 libros seguirían si se rompe el disco",
+        "Que esos libros no dependían de la memoria del servidor"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que no dependían de la memoria. El reinicio tira lo que el programa tenía cargado, y los libros volvieron: estaban en otro lado. Ese otro lado puede ser un único archivo en un único disco. Si se rompe, o si alguien lo borra, el reinicio no ayuda. Para decir «a salvo» hace falta una copia y haberla restaurado alguna vez."
+    }
+  ]
+}

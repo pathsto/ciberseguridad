@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo dedica 20 horas por mes a renovar permisos a mano. Un programa las bajaría a 14, con el mantenimiento incluido. Armarlo lleva 48 horas. ¿Cuántos meses de uso hacen falta para recuperar esas 48 horas?",
+      "opciones": [
+        "Entre 2 y 3 meses",
+        "Entre 3 y 4 meses",
+        "8 meses"
+      ],
+      "correcta": 2,
+      "explicacion": "8 meses. Lo que se recupera cada mes es la diferencia con seguir igual: 20 menos 14, 6 horas. 48 dividido 6 da 8. La primera opción divide por 20, como si el programa hiciera desaparecer todo el trabajo. La segunda divide por 14, que es lo que se sigue gastando."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una oficina dedica 20 horas por mes a copiar datos. Dentro de 4 meses empieza a funcionar un sistema, ya contratado, que elimina ese trabajo. Un programa propio, que lleva 48 horas armar, lo bajaría a 5 horas por mes durante esos 4 meses. ¿Qué saldo deja armarlo?",
+      "opciones": [
+        "132 horas a favor",
+        "12 horas a favor",
+        "28 horas en contra"
+      ],
+      "correcta": 1,
+      "explicacion": "12 a favor: ahorra 15 por mes durante 4 meses, 60, menos 48. La primera opción cuenta 12 meses, pero desde el quinto el trabajo desaparece aunque nadie arme nada. La tercera multiplica 4 por las 5 horas que quedan, no por las 15 que se ahorran. Con un saldo tan chico, basta que armarlo lleve unas horas más para que no convenga."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En la compañía de títeres, alguien escribe: «En 12 meses, seguir igual usa 120 horas y el formulario, 84. Son 36 menos. Como además ahorra 72, el formulario deja 108 a favor». ¿Qué está bien y qué está mal?",
+      "respuesta_modelo": "Está bien la diferencia: 120 menos 84 son 36. Está mal sumarle los 72, porque ese ahorro ya está adentro: es la razón por la que 12 meses de uso bajan de 120 a 48. El saldo es 36.",
+      "explicacion": "Hay dos caminos y los dos dan 36: restar los totales, o tomar los 72 de ahorro y descontar los 36 de armarlo. Mezclarlos cuenta el ahorro dos veces. Una señal: ningún cambio puede dejar a favor más horas que las que ahorra, y 108 es más que 72."
+    }
+  ]
+}

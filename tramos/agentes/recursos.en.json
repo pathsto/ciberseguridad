@@ -1,9 +1,9 @@
 {
-  "original": "000efa5f9395",
+  "original": "10a5b83556ca",
   "recursos": {
     "anthropic-agentes": {
       "titulo": "Building effective agents",
-      "por_que": "Classes 1, 2 and 9. Read: from “What are agents?” to the summary. Class 1 uses “When (and when not) to use agents”, “Workflow: Routing”, “Agents” and “Summary”; class 2, from “Agents”, that each step should be checked against what the environment returns. Recommends starting with the simplest option, tells a fixed workflow from an agent and names stopping conditions. It is from 2024 and warns that the tooling it mentions has changed. Link only."
+      "por_que": "Classes 1, 2 and 9. Read: from “What are agents?” to the summary. Class 1 uses “When (and when not) to use agents”, “Workflow: Routing”, “Agents” and “Summary”; class 2, from “Agents”, that each step should be checked against what the environment returns; class 9, also from “Agents”, stopping conditions and that autonomy brings higher costs and errors that compound. Recommends starting with the simplest option, tells a fixed workflow from an agent and names stopping conditions. It is from 2024 and warns that the tooling it mentions has changed. Link only."
     },
     "ms-intro-agentes-es": {
       "titulo": "AI Agents for Beginners, lesson 1: Introduction to AI Agents (automatic Spanish translation)",
@@ -99,15 +99,19 @@
     },
     "doce-factores-9": {
       "titulo": "12-Factor Agents, factor 9: Compact Errors into Context Window",
-      "por_que": "Classes 8 and 9. Read. Counts consecutive errors and, at a cap, stops or hands over to a person."
+      "por_que": "Class 8 and, to go deeper, class 9. Both read the whole page: class 8 uses that the error goes back into the context and that it is handed over to a person; class 9, that the counter goes back to zero when something works. Counts consecutive errors and, at a cap, stops or hands over to a person."
     },
     "owasp-agentes": {
       "titulo": "AI Agent Security Cheat Sheet",
-      "por_que": "Classes 5, 6, 7, 15 and 16. Read: sections 1, 3, 4, 6, 7 and 9. Class 5 uses section 3, “Memory & Context Security”, with its six recommendations; class 6, section 1: rejecting an unknown tool, returning the reason and the limits of a check made beforehand. Says that a “confirmed” flag is not enough: the confirmation has to be for that exact call, not expired and not already used."
+      "por_que": "Classes 5, 6, 7, 15 and 16. Read: sections 1, 3, 4, 6, 7 and 9. Class 5 uses section 3, “Memory & Context Security”, with its six recommendations; class 6, section 1: rejecting an unknown tool, returning the reason and the limits of a check made beforehand; class 7, “Human-in-the-Loop Controls” and “High-Impact Action Integrity Controls”. Says that a “confirmed” flag is not enough: the confirmation has to be for that exact call, not expired and not already used."
+    },
+    "estudio-permisos": {
+      "titulo": "Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?",
+      "por_que": "Class 7. Read: the abstract, §§7.2, 8.3, 8.6, 9.2 and 9.6 and table 4. Measures how many out-of-scope actions 113 people approve while supervising a simulated agent. It is a single study, of one simulated day with no real consequences."
     },
     "owasp-exceso": {
       "titulo": "LLM03:2026 Excessive Agency",
-      "por_que": "Classes 6 and 9. Read: definition, risk examples and the nine measures. Separates excess tools, permissions and autonomy, and asks that the model not be the one deciding authorization."
+      "por_que": "Classes 6 and 9 and, to go deeper, class 7. Read: definition, risk examples and the nine measures. Class 6 uses measures 1 to 7; class 7, measures 6 and 7; class 9, measure 9, “Rate limiting”, and that measures 8 and 9 do not prevent the problem but limit the damage. Separates excess tools, permissions and autonomy, and asks that the model not be the one deciding authorization."
     },
     "rfc-9110-idempotencia": {
       "titulo": "RFC 9110: HTTP Semantics, §9.2.2, Idempotent Methods",
@@ -115,11 +119,15 @@
     },
     "aws-reintentos": {
       "titulo": "Timeouts, retries, and backoff with jitter",
-      "por_que": "Class 8, to go deeper. Read: timeouts, retries and jitter. Explains why an action with effects should not be repeated unless it is idempotent, and how retries in several layers multiply. Link only."
+      "por_que": "Class 8. Read: timeouts, retries and jitter. Explains why an action with effects should not be repeated unless it is idempotent, and how retries in several layers multiply. Link only."
     },
     "sqlite-unique": {
       "titulo": "CREATE TABLE, §3.6, UNIQUE constraints",
       "por_que": "Class 8. Read: the beginning of §3.6. It is the constraint that stops the key of a step from being stored twice."
+    },
+    "mdn-idempotency-key": {
+      "titulo": "Idempotency-Key header",
+      "por_que": "Class 8. Read the page. Says what falls to the client and what to the server when a request carries a key, and that the service may let it expire. It warns that the header is experimental and not standard."
     },
     "python-monotonic-es": {
       "titulo": "time.monotonic (in Spanish)",
@@ -127,7 +135,7 @@
     },
     "python-monotonic-en": {
       "titulo": "time.monotonic",
-      "por_que": "Class 9. The English edition of the same entry; the reading was done in the Spanish edition."
+      "por_que": "Class 9. The English edition of the same entry. It was read in both editions."
     },
     "owasp-registros": {
       "titulo": "Logging Cheat Sheet",

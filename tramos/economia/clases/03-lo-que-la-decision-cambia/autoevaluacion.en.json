@@ -1,0 +1,52 @@
+{
+  "original": "a6292374c2ae",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio station bought a server for 4,000. Today someone will buy it for 900. The station can use it for a project, or sell it and rent an equivalent one for 700 for the whole time it’s needed. At the end, its own server would be worth nothing. Everything else is the same. How much does it cost to use its own in this project?",
+      "opciones": [
+        "Nothing, because it’s already paid for",
+        "900, what it stops receiving",
+        "4,000, what it paid for it"
+      ],
+      "explicacion": "900. If it uses it, it doesn’t sell it. That’s why it’s better to rent: it sells for 900, pays 700 and has 200 left. The 4,000 is sunk. “It’s already paid for” is about that 4,000 and forgets what the equipment is worth today."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A project has already spent 12,000 and the estimate is that 4,000 is left. Switching costs 3,500 plus 800 for cancelling, at fixed prices. The last two times, what was left ended up costing a quarter more than estimated. Which part of the past do you use and which don’t you? From what cost of what’s left would it be better to switch?",
+      "respuesta_modelo": "I don’t use the 12,000: it doesn’t change with any option. I do use the fact that both times went over by a quarter, because it’s about what’s left. Switching costs 4,300, so it’s better to switch if what’s left goes above 4,300. With 4,000 it would be better to finish; with a quarter more, 5,000, to switch.",
+      "explicacion": "The past isn’t added in, but it teaches. The tie is at 4,300, only 300 above the estimate. Two times are too few to be sure it will happen again. They’re enough not to take the 4,000 as settled and to ask for a fixed price before deciding. Either choice is fine if your answer says what cost you expect and compares it with 4,300."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An antivirus is sold in packs of 10 machines, at 90 per year. An office renews every year for its 31 machines. Before renewing, it retires one. How much less does it pay?",
+      "opciones": [
+        "About 12",
+        "Nothing",
+        "90"
+      ],
+      "explicacion": "90: with 31, 4 packs are needed, 360, and with 30, 3 are enough, 270. “About 12” is the average, 360 divided by 31. “Nothing” would be right if it went from 30 to 29. Removing one is also worked out by subtracting totals."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An accounting firm is deciding whether to stay with its backup program or move to another. It wrote down four things: a) 1,500 it paid last year for the current one; b) 40 per month for the current one until June, which the contract charges anyway; c) 25 hours of Noa’s time to make the change; d) a discount of 100 on the current one if it stays. Which ones go into the calculation? What else would you ask about any of them?",
+      "respuesta_modelo": "c and d go in. c, only if it switches; d, only if it stays. a has already been paid and b is paid in both cases. About c I’d ask what Noa would do in those 25 hours: if there’s nothing to give up, they cost nothing.",
+      "explicacion": "Two stay out for different reasons: a is past and b is future, but neither changes. The most common mistake is counting b because it hasn’t been paid yet. Noa’s hours go in even if the salary is the same, as long as there’s something that would be left undone."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A project has already cost 3,000. Finishing it costs 1,000 and it works 4 out of 5 times. If it doesn’t work, the ready-made system has to be bought anyway, for 1,600. That system can also be bought now, without finishing. Which option costs less on average? What can go wrong if you choose it?",
+      "respuesta_modelo": "Finishing: 1,000 plus a fifth of 1,600, 320. That’s 1,320 on average, against 1,600. The 3,000 doesn’t go in. It can go wrong: 1 out of 5 times 2,600 is paid.",
+      "explicacion": "It’s 1,320 against 1,600. The 1,000 is always paid and the 1,600, only if it fails. If you added the 3,000 to finishing, you got 4,320 and chose the wrong way round. The average doesn’t decide by itself: anyone who can’t pay 2,600 may prefer the certain 1,600, and it’s worth writing it down that way."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Finishing a project costs 2,000 and switching, 2,600. 6,000 has already been spent. In the report someone adds that 6,000 to both options. What happens to the decision?",
+      "opciones": [
+        "Nothing: it’s still better to finish, by 600",
+        "It flips: now it’s better to switch",
+        "You can’t tell until the 6,000 is taken out"
+      ],
+      "explicacion": "Nothing: 8,000 against 8,600, the same difference of 600. What’s sunk does harm when it’s charged to only one option. It’s still better to take it out, because it makes the totals bigger and makes 600 look small. The third option repeats the rule without looking at what the number does."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. In a meeting someone says: “If we switch, we throw away the 5,000 we’ve already put in”. Finishing costs 3,000 and switching, 2,200 with everything included. Answer in two or three sentences, with numbers and without telling them they’re wrong.",
+      "respuesta_modelo": "“The 5,000 has already gone out, and it doesn’t come back if we finish either. What we choose today is whether we put in 3,000 more or 2,200. By switching we spend 800 less and get the same thing”.",
+      "explicacion": "A good answer says three things: that the 5,000 is lost in both cases, which two numbers are left and how far apart they are. If yours only names the fallacy, add the numbers: with them the other person can check the calculation."
+    }
+  }
+}
