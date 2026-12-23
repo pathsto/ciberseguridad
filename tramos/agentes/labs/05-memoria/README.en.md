@@ -1,5 +1,5 @@
 ---
-original: 13215565d3af
+original: c4ad47a4bbec
 ---
 # Memory: what is kept and who can change it
 
@@ -28,7 +28,7 @@ Each line of the checker starts with `bien` (fine) or `FALLA` (fails). It uses i
 | `Todavía no hay base` (there's no database yet) or `no such table` | Run `python3 correr.py empezar` first |
 | `IndentationError` | The lines of the steps start with four spaces, inside the function. Those inside a `for`, with eight |
 | `probably unsupported type` or `type 'dict' is not supported` | `json.dumps` is missing around the request or the result |
-| `string indices must be integers` | `json.loads` is missing when reading the request |
+| `'str' object is not a mapping` or `string indices must be integers` | `json.loads` is missing when reading the request |
 | `list index out of range` in `fake_model` | The list has too many steps. Look at `pasos` with `estado.py` and start again with `correr.py empezar` |
 | The database doesn't change and there's no error | `con.commit()` is missing |
 | `database is locked` | Another connection was left open with an unsaved change. Close the other Python windows |

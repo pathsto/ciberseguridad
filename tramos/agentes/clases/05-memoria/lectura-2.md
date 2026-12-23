@@ -42,7 +42,7 @@ El orden importa. En nuestro programa, cada vuelta hace esto:
 
 Si se corta **después del 3**, al volver sigue por el paso que faltaba.
 
-Si se corta **entre el 2 y el 3**, el paso se hizo y no quedó anotado. Al volver, el programa no tiene cómo saberlo, y el paso se puede repetir. Anotar no arregla ese hueco: lo hace chico. En este laboratorio la tarea y el paso están en la misma base, y se podrían guardar en una sola transacción. Con un aviso que ya salió hacia otro sistema, eso no alcanza. Resolverlo es otro tema; acá importa que sepas que el hueco existe y dónde está.
+Si se corta **entre el 2 y el 3**, el paso se hizo y no quedó anotado. Al volver, el programa solo mira `pasos`: no se entera, y el paso se puede repetir. Anotar no arregla ese hueco: lo hace chico. En este laboratorio la tarea y el paso están en la misma base, y se podrían guardar en una sola transacción. Con un aviso que ya salió hacia otro sistema, eso no alcanza. Resolverlo es otro tema; acá importa que sepas que el hueco existe y dónde está.
 
 ## Lo que un paso anotado no dice
 

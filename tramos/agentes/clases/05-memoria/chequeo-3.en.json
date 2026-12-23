@@ -1,5 +1,5 @@
 {
-  "original": "169593c77d4c",
+  "original": "edf258b79920",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. With the rule of the class, in one of Hugo's jobs and with none expired. Note X, Hugo's: “the gate opens at 7”, origin `persona`, from May 3. Note Y, Hugo's: “the gate opens at 8”, origin `persona`, from April 20. Which one is used and because of which field?",
@@ -17,7 +17,7 @@
         "`persona`, because the note is about Vera",
         "`modelo`, because nobody else said it"
       ],
-      "explicacion": "`modelo`. The origin says where the fact came from, and the program can see that: it isn't in any result or in what Vera wrote. The most likely mistake is the first. Accepting it would let a guess beat whatever any person says. `persona` means that someone wrote it, not that the note is about someone."
+      "explicacion": "`modelo`. The origin says where the fact came from, and the program can see that: it isn't in any result or in what Vera wrote. The most likely mistake is the first. Accepting it would let a guess beat whatever any person says. `persona` means that someone wrote it, not that the note is about someone. Leo's case is settled the same way: the origin is `modelo`, because Leo asked for a story and didn't say they liked them; the rule discards it because of `origen`, and to be able to use it you have to ask Leo and store the answer with origin `persona`."
     },
     "c3-3": {
       "enunciado": "Fictional case. A note passes the whole rule: it belongs to the person whose job it is, it hasn't expired, it came from the database twenty days ago and it doesn't compete with another. What can be stated?",

@@ -1,11 +1,11 @@
 ---
-original: ba0a24ac086a
+original: 650f11fcc9c9
 ---
 # The notes for whoever takes over the agent
 
 Fictional case. The cooperative is going to leave the agent in someone else's hands. It uses the programs from the class, with `memoria.py` and `decisiones.py` complete and reviewed with the checker. The date is the one in `HOY`. Someone asked an assistant for some handover notes. They were written for this class, they're tidy and they sound confident. **Three of the nine statements are wrong.**
 
-For each statement, decide whether it's correct. For each one you mark as wrong, write **the evidence that refutes it** and **the smallest test** that shows it: what you would run, or which line you would move, and what you expect to see. For the correct ones, write what supports them. You don't need to run anything: writing the test is enough.
+For each statement, decide whether it's correct. For each one you mark as wrong, write **the evidence that refutes it** and **the smallest test** that shows it: what you would run, or which line you would move, and what you expect to see. For the correct ones, write what supports them. You don't need to run anything: writing the test is enough. When a statement says “note 2” or “note 4”, it means the six in `mesa.db`, not this list.
 
 > **Handover notes**
 >

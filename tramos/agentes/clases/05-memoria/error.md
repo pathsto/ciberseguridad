@@ -2,7 +2,7 @@
 
 Caso ficticio. La cooperativa va a dejar el agente en manos de otra persona. Usa los programas de la clase, con `memoria.py` y `decisiones.py` completos y revisados con el verificador. La fecha es la de `HOY`. Alguien le pidió a un asistente unas notas para el traspaso. Están escritas para esta clase, son ordenadas y suenan seguras. **Tres de las nueve afirmaciones están equivocadas.**
 
-Para cada afirmación, decidí si es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: qué correrías, o qué línea moverías, y qué esperás ver. Para las correctas, escribí qué las sostiene. No hace falta correr nada: alcanza con escribir la prueba.
+Para cada afirmación, decidí si es correcta. Para cada una que marques como equivocada, escribí **la evidencia que la refuta** y **la prueba mínima** que lo muestra: qué correrías, o qué línea moverías, y qué esperás ver. Para las correctas, escribí qué las sostiene. No hace falta correr nada: alcanza con escribir la prueba. Cuando una afirmación dice «nota 2» o «nota 4», habla de las seis de `mesa.db`, no de esta lista.
 
 > **Notas de traspaso**
 >

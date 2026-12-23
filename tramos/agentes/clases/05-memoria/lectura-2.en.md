@@ -1,5 +1,5 @@
 ---
-original: 0232dab744c6
+original: 8f980d4b92f6
 ---
 # Reopening a half-finished job
 
@@ -45,7 +45,7 @@ Order matters. In our program, each turn does this:
 
 If it stops **after 3**, on returning it carries on with the step that was missing.
 
-If it stops **between 2 and 3**, the step was done and wasn't recorded. On returning, the program has no way of knowing, and the step can be repeated. Recording doesn't fix that gap: it makes it small. In this lab the task and the step are in the same database, and they could be saved in a single transaction. With a notice that has already gone out to another system, that isn't enough. Solving it is another topic; what matters here is that you know the gap exists and where it is.
+If it stops **between 2 and 3**, the step was done and wasn't recorded. On returning, the program only looks at `pasos`: it doesn't find out, and the step can be repeated. Recording doesn't fix that gap: it makes it small. In this lab the task and the step are in the same database, and they could be saved in a single transaction. With a notice that has already gone out to another system, that isn't enough. Solving it is another topic; what matters here is that you know the gap exists and where it is.
 
 ## What a recorded step doesn't say
 

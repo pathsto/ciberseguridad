@@ -25,7 +25,7 @@ Cada renglón del verificador empieza con `bien` o con `FALLA`. Usa su propia ba
 | `Todavía no hay base` o `no such table` | Corré antes `python3 correr.py empezar` |
 | `IndentationError` | Las líneas de los pasos van con cuatro espacios al comienzo, adentro de la función. Las que van dentro de un `for`, con ocho |
 | `probably unsupported type` o `type 'dict' is not supported` | Falta `json.dumps` alrededor del pedido o del resultado |
-| `string indices must be integers` | Falta `json.loads` al leer el pedido |
+| `'str' object is not a mapping` o `string indices must be integers` | Falta `json.loads` al leer el pedido |
 | `list index out of range` en `fake_model` | La lista tiene pasos de más. Mirá `pasos` con `estado.py` y empezá de nuevo con `correr.py empezar` |
 | La base no cambia y no hay ningún error | Falta `con.commit()` |
 | `database is locked` | Quedó otra conexión abierta con un cambio sin guardar. Cerrá las otras ventanas de Python |
