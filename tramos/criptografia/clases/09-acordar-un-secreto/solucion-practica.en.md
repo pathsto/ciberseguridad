@@ -1,5 +1,5 @@
 ---
-original: 030b938cdb62
+original: 0431f6898263
 ---
 # A reference solution
 
@@ -100,12 +100,12 @@ def misma_clave(dictada, recibida):
 **Verdict:**
 
 1. **Wrong.** The fingerprints end differently (B), so the buoy used another key. The sheet says “the beginning matches” (E): only one part was looked at.
-2. **Wrong.** It's the most tempting one. The buoy didn't encapsulate for the main office's key (B), so the main office couldn't get that secret. Yet 40 readings opened for it (D). The explanation is that someone opened them in the middle and encrypted them again with another secret. If you put “unsupported” because a message opening proves nothing, the principle is right, and with B more can be said.
+2. **Wrong.** It's the most tempting one. The buoy didn't encapsulate for the main office's key (B), so the main office couldn't open what the buoy sent. Yet 40 readings opened for it, and the 4 that were compared carry the same data (D). For that, someone had to open them in the middle and encrypt them again with another secret. Their opening wasn't enough to know it: 40 made-up readings would open too. What shows it is that the data matches.
 3. **Unsupported.** It could have been that company, someone who got into its equipment or another signal that arrived before the main office's. The records show that there was someone in the middle, not who.
 4. **Wrong.** The buoy uses the first key it receives (A). An ML-KEM-1024 key gets replaced just the same.
 5. **Correct.** The full fingerprints differ (B): the comparison would have failed.
 
-**The 40 readings** have to be treated as read and as possibly changed: whoever opened them could have written something else before encrypting them again. Changing the key now doesn't fix them.
+**The 40 readings** have to be treated as read. The 36 nobody compared, also as possibly changed: whoever opened them could have written something else before encrypting them again. Changing the key now doesn't fix them.
 
 **Two changes to start with:**
 

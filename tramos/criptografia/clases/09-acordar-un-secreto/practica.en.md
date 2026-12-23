@@ -1,5 +1,5 @@
 ---
-original: ac4098fa52e7
+original: 8b7129b14ef6
 ---
 # Agree on a secret, recover it and catch the relay
 
@@ -72,7 +72,7 @@ And these are the checker's:
 1. Which numbers travel in view and which are never sent?
 2. What would someone who only listens have to find out to calculate the secret?
 3. What can someone who gets in the middle do, and what is the exchange missing to prevent it?
-4. The Spanish edition of the page says p has to have “200 or more digits.” The English page asks for at least 600, or 2048 bits, which is more or less the same. Another page, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), says under “Integers modulo p” that in December 2019 a case with a 240-digit prime was solved. Which of the two sizes wouldn't you use, and what fact do you justify it with?
+4. The Spanish edition of the page says p has to have “200 or more digits.” The English page asks for at least 600, or 2048 bits, which is more or less the same. Another page, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), says under “Integers modulo p” that in December 2019 a case with a 240-digit prime was solved. Which of the two sizes wouldn't you use, and what fact do you justify it with? The pages may change: if one of them now says something else, answer with the sizes given here, which are those of December 23, 2026.
 
 **The calculation (25 min).** With pencil and paper; an ordinary calculator will do. Use p = 37 and g = 2.
 
@@ -155,6 +155,7 @@ Without Python: **output A**.
    | `bytearray(encapsulado)` | Makes a copy of the bytes that can be modified |
    | `copia[lugar] ^= 1` | Changes one bit of the byte in that place |
    | `try:` and `except ValueError:` | Tries the first; if that error appears, runs the second instead of stopping |
+   | `nonce = os.urandom(12)` | Chooses 12 random bytes. Authenticated encryption needs a different value for each message with the same key; it can travel in plain view |
 
    Find what the base does, what the boat does and what `alterar` receives. Who creates the secret? How many public keys are there?
 2. Run the exchange without touching anything:
@@ -227,7 +228,7 @@ An oyster farm put out buoys that measure the water temperature. When it switche
 | A | How the key reaches buoy 6 | Through the antenna, with no signature or certificate. The buoy uses the first one it receives |
 | B | The fingerprint of the key buoy 6 used and that of the main office's key. Amparo looked at both screens, on the same day and with no key having changed | On the buoy it starts with `7c1e 90ab` and ends with `42d5 f003`. At the main office it starts with `7c1e 90ab` and ends with `42d5 f0e3` |
 | C | Buoy 6's log | It sent 40 readings. None gave an error |
-| D | The main office's log | It received 40 readings from buoy 6. All 40 opened |
+| D | The main office's log | It received 40 readings from buoy 6. All 40 opened. Amparo compared 4 with the buoy's memory: the time and the temperature match, to two decimals |
 | E | The installation sheet | “Buoy 6: fingerprint verified, the beginning matches” |
 
 This is the installation report:

@@ -25,7 +25,7 @@ El barco, la base y la repetidora son inventados, y los tres están adentro de t
 1. ¿Qué números viajan a la vista y cuáles no se mandan nunca?
 2. ¿Qué tendría que averiguar alguien que solo escucha para calcular el secreto?
 3. ¿Qué puede hacer quien se mete en el medio, y qué le falta al intercambio para impedirlo?
-4. La página en español dice que p tiene que tener «200 o más dígitos». La página en inglés pide al menos 600, o 2048 bits, que es más o menos lo mismo. Otra página, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), en inglés, cuenta en «Integers modulo p» que en diciembre de 2019 se resolvió un caso con un primo de 240 dígitos. ¿Cuál de los dos tamaños no usarías, y con qué dato lo justificás?
+4. La página en español dice que p tiene que tener «200 o más dígitos». La página en inglés pide al menos 600, o 2048 bits, que es más o menos lo mismo. Otra página, [Discrete logarithm records](https://en.wikipedia.org/wiki/Discrete_logarithm_records), en inglés, cuenta en «Integers modulo p» que en diciembre de 2019 se resolvió un caso con un primo de 240 dígitos. ¿Cuál de los dos tamaños no usarías, y con qué dato lo justificás? Las páginas pueden cambiar: si alguna ya dice otra cosa, contestá con los tamaños de esta consigna, que son los del 23 de diciembre de 2026.
 
 **La cuenta (25 min).** Con lápiz y papel; una calculadora común sirve. Usá p = 37 y g = 2.
 
@@ -108,6 +108,7 @@ Sin Python: **salidas A**.
    | `bytearray(encapsulado)` | Hace una copia de los bytes que se puede modificar |
    | `copia[lugar] ^= 1` | Cambia un bit del byte que está en ese lugar |
    | `try:` y `except ValueError:` | Intenta lo primero; si aparece ese error, corre lo segundo en lugar de cortarse |
+   | `nonce = os.urandom(12)` | Elige 12 bytes al azar. El cifrado autenticado pide un valor distinto para cada mensaje con la misma clave; puede ir a la vista |
 
    Buscá qué hace la base, qué hace el barco y qué recibe `alterar`. ¿Quién crea el secreto? ¿Cuántas claves públicas hay?
 2. Corré el intercambio sin tocar nada:
@@ -180,7 +181,7 @@ Una granja de ostras puso boyas que miden la temperatura del agua. Al encenderse
 | A | Cómo llega la clave a la boya 6 | Por la antena, sin firma ni certificado. La boya usa la primera que le llega |
 | B | La huella de la clave que usó la boya 6 y la de la clave de la central. Amparo miró las dos pantallas, el mismo día y sin que ninguna clave hubiera cambiado | En la boya empieza con `7c1e 90ab` y termina con `42d5 f003`. En la central empieza con `7c1e 90ab` y termina con `42d5 f0e3` |
 | C | El registro de la boya 6 | Mandó 40 mediciones. Ninguna dio error |
-| D | El registro de la central | Recibió 40 mediciones de la boya 6. Las 40 abrieron |
+| D | El registro de la central | Recibió 40 mediciones de la boya 6. Las 40 abrieron. Amparo comparó 4 con la memoria de la boya: coinciden la hora y la temperatura, con dos decimales |
 | E | La planilla de instalación | «Boya 6: huella verificada, coincide el comienzo» |
 
 Este es el informe de la instalación:

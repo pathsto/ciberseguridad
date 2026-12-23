@@ -97,12 +97,12 @@ También vale `recibida ** mi_numero % P`, que da lo mismo y tarda más.
 **Dictamen:**
 
 1. **Equivocado.** Las huellas terminan distinto (B), así que la boya usó otra clave. La planilla dice «coincide el comienzo» (E): se miró solo una parte.
-2. **Equivocado.** Es la más tentadora. La boya no encapsuló para la clave de la central (B), así que la central no podía obtener ese secreto. Sin embargo, le abrieron 40 mediciones (D). La explicación es que alguien las abrió en el medio y las cifró de nuevo con otro secreto. Si pusiste «sin sustento» porque que un mensaje abra no prueba nada, el principio es correcto, y con B se puede decir más.
+2. **Equivocado.** Es la más tentadora. La boya no encapsuló para la clave de la central (B), así que la central no podía abrir lo que mandó la boya. Sin embargo, le abrieron 40 mediciones, y las 4 que se compararon traen los mismos datos (D). Para eso, alguien tuvo que abrirlas en el medio y cifrarlas de nuevo con otro secreto. Que abrieran no alcanzaba para saberlo: también abrirían 40 mediciones inventadas. Lo que lo muestra es que los datos coincidan.
 3. **Sin sustento.** Pudo ser esa empresa, alguien que entró en sus equipos u otra señal que llegó antes que la de la central. Las constancias muestran que hubo un intermediario, no quién.
 4. **Equivocado.** La boya usa la primera clave que le llega (A). Una clave de ML-KEM-1024 se sustituye igual.
 5. **Correcto.** Las huellas completas difieren (B): la comparación habría fallado.
 
-**Las 40 mediciones** hay que tratarlas como leídas y como posiblemente cambiadas: quien las abrió pudo escribir otra cosa antes de cifrarlas de nuevo. No se arreglan cambiando la clave ahora.
+**Las 40 mediciones** hay que tratarlas como leídas. Las 36 que nadie comparó, además, como posiblemente cambiadas: quien las abrió pudo escribir otra cosa antes de cifrarlas de nuevo. No se arreglan cambiando la clave ahora.
 
 **Dos cambios para empezar:**
 
