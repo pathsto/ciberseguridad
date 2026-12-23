@@ -1,0 +1,32 @@
+{
+  "original": "3feb4e2c1abe",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A library has been sending its policy in `Content-Security-Policy-Report-Only` for a month. In the console there are no warnings for its own scripts. There is one for the `<script>` in a comment. Someone concludes: “That’s it, it stopped it”. What do you answer?",
+      "opciones": [
+        "No: that script ran; the enforced policy still has to be sent",
+        "Yes: the warning shows that the browser blocked it",
+        "Not yet: first that script has to be adapted too"
+      ],
+      "explicacion": "It ran. In report-only, the browser notes what it would have blocked and carries on. The month was useful for something else: knowing that their own scripts already comply. That is why it can be enforced. The third option confuses the two groups: adapting the comment’s script would be giving it permission. To tell the modes apart you have to look at the header’s name, not at the messages."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A site’s policy is `script-src 'nonce-…'; object-src 'none'; base-uri 'none'`, enforced. The menu stopped opening. Its code is in `/static/menu.js`, on the same site, and the tag is `<script src=\"/static/menu.js\"></script>`. What should be changed?",
+      "opciones": [
+        "The policy: add `'unsafe-inline'`, so that it accepts the site’s own scripts",
+        "The file: move its content to a block inside the page",
+        "The tag: add that response’s nonce to it"
+      ],
+      "explicacion": "The tag. This policy asks every script for the nonce, wherever it comes from. Moving the content into the page changes nothing: without a nonce, the block is stopped too. `'unsafe-inline'` is about code written in the page and not about files. Besides, browsers ignore it when there is a nonce. Thinking that what comes from the same server simply gets through is the likeliest mistake: `'self'` says that, and it is not here."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. With the policy in report-only, a plant nursery’s console shows three warnings: an `onclick` on its “Add” button, a `<script>` in the footer of its template and an `onerror` in a customer’s opinion. What has to be adapted before enforcing it?",
+      "opciones": [
+        "All three, so that the console has no warnings left",
+        "The button and the footer; the opinion’s warning has to stay",
+        "Only the footer: the code in an attribute cannot be adapted"
+      ],
+      "explicacion": "The button and the footer. The footer carries the nonce in its tag. The button’s code goes to a script with `addEventListener`, because an attribute cannot carry it: it is adapted, but in another way. The opinion’s `onerror` is what you want to stop. If the goal were an empty console, you would end up approving someone else’s code. That warning is also a clue: it says that opinions come out without escaping."
+    }
+  }
+}
