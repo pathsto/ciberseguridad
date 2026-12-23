@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una unidad tiene `LoadCredential=clave-mapa:/etc/mapas/clave`. Una cuenta común corre `systemctl cat mapas`, que muestra la unidad. ¿Qué averigua de la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "La clave, porque la unidad la lee cualquiera",
+        "El nombre y la ruta del archivo",
+        "Nada: esa línea la ve solo root"
+      ],
+      "correcta": 1,
+      "explicacion": "El nombre y la ruta. La unidad la lee cualquiera, y en la unidad hay una ruta, no la clave. La primera opción vale para `Environment=`, donde el valor está en la línea. La tercera supone un cuidado que no hay. Que se vea la ruta no alcanza para leer el archivo: eso lo deciden sus permisos, y hay que probarlo con otra cuenta."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un servicio recibe la clave con `LoadCredential=`. Alguien la busca con una cuenta común en los argumentos, el entorno, la unidad y lo que contesta systemd, y no la encuentra. En el registro aparece entera. ¿Qué hay que corregir?",
+      "tipo": "opcion",
+      "opciones": [
+        "La entrega: hay que cifrarla con `LoadCredentialEncrypted=`",
+        "Los permisos del archivo de la clave",
+        "El programa, o la opción con la que arranca, que la anota"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que hace el programa. La entrega funcionó: la clave llegó solo al servicio, y el servicio la escribió en el registro. Cifrar el archivo la cuida en el disco, y al programa le llega igual, sin cifrar. Los permisos tampoco tienen que ver con esta copia. Después de corregirlo queda otra tarea: lo que ya se anotó sigue anotado."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un club cambia el contenido de `/etc/cancha/clave` por una clave nueva. La unidad usa `LoadCredential=` y el servicio sigue corriendo. ¿Con qué clave hace el próximo pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con la anterior, hasta que se reinicie",
+        "Con la nueva, porque la carpeta de la credencial muestra ese archivo",
+        "Con ninguna: systemd le quita la credencial cuando el archivo cambia"
+      ],
+      "correcta": 0,
+      "explicacion": "Con la anterior. systemd copió el contenido al arrancar el servicio, y esa copia no cambia mientras corre. La segunda opción imagina un enlace donde hay una copia. La tercera inventa una vigilancia que no existe. Si te pareció que alcanzaba con cambiar el archivo, guardalo: la próxima lectura pone los pasos en orden, y este es el que más se olvida."
+    }
+  ]
+}

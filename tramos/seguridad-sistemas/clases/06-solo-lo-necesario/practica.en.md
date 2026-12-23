@@ -1,5 +1,5 @@
 ---
-original: 6378d305efdb
+original: 50b6a48b7464
 ---
 # The watering schedule service, line by line
 
@@ -114,12 +114,14 @@ sudo install -m 644 trabajo/turnos.service /etc/systemd/system/turnos.service
 sudo systemctl daemon-reload
 sudo systemctl restart turnos
 systemctl status turnos --no-pager
-curl -i http://127.0.0.1/
+curl -i --retry 5 --retry-delay 1 --retry-connrefused http://127.0.0.1/
 sudo bash sonda.sh | tee trabajo/paso-1.txt
 diff trabajo/paso-0.txt trabajo/paso-1.txt
 ```
 
 `install -m 644` copies the file with those permissions. `daemon-reload` asks systemd to read the unit files again. On each round add one to the numbers in the last two commands: `diff` shows only what changed. Lines with `<` are from before and those with `>`, from now.
+
+The `--retry` options make `curl` keep trying for a few seconds, because `restart` finishes before `turnos` opens the port. The last answer is the one that counts. In the steps where the service has to fail, that is expected too: if it didn't start, `curl` warns that it is retrying and ends by saying it couldn't connect (`Failed to connect`); if it started and answers with a 500 error, it shows the same answer several times.
 
 With saved output, write the line in your file, note down the prediction and compare `ejemplo/paso-0.txt` with `ejemplo/paso-1.txt`, and so on. **Output C** shows what the service answers in the first three steps.
 
@@ -325,7 +327,7 @@ Dec 23 20:34:58 32c027f95a82 systemd[1]: turnos.service: Main process exited, co
 Dec 23 20:34:58 32c027f95a82 systemd[1]: turnos.service: Failed with result 'exit-code'.
 ```
 
-Step 2, with `AmbientCapabilities=`. First the request, which says it couldn't be served and the reason is in the log; then the log:
+Step 2, with `AmbientCapabilities=`. First the request, sent only once and without `--retry`, which says it couldn't be served and the reason is in the log; then the log:
 
 ```text
 $ curl -i http://127.0.0.1/

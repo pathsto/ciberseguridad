@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un equipo con Linux, tres personas entran cada una con su cuenta y las tres pueden usar `sudo`. Un archivo de root cambió a las 10:14. De estos datos, anotados por el sistema en el momento del cambio, ¿cuál acerca más a quién lo hizo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cuenta con la que corría el proceso que hizo el cambio",
+        "La cuenta dueña del archivo que cambió",
+        "La cuenta con la que se había iniciado la sesión"
+      ],
+      "correcta": 2,
+      "explicacion": "La cuenta con la que se inició la sesión. Es la única de las tres que distingue entre las personas. El proceso corría como root para cualquiera que usara `sudo`, y ese es el error más común: leer la cuenta que ejecuta como si fuera quien lo pidió. La cuenta dueña dice de quién es el archivo, no quién lo tocó. Aun así, el dato nombra una cuenta: si dos personas la comparten, no alcanza."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un evento sobre `/etc/hosts` dice `auid=unset uid=root ses=unset ppid=1 comm=python3`. ¿Qué conviene investigar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quién borró el auid de ese evento",
+        "Qué servicio lo hizo y quién lo configuró",
+        "En qué sesión de `sudo` corrió ese `python3`"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué servicio lo hizo y quién lo configuró. `auid=unset` y `ses=unset` muestran que ese `python3` no nació de una sesión, y `ppid=1`, que depende de systemd: no había auid para anotar. La primera opción toma un dato normal como si fuera una señal de borrado. La tercera busca una sesión que no hubo: un `sudo` pedido desde una sesión habría conservado su auid y su ses."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Tomás entra por SSH con su cuenta y después escribe `su - renata`, con la contraseña de Renata. Desde ahí borra un archivo vigilado. ¿Qué dice el evento?",
+      "tipo": "opcion",
+      "opciones": [
+        "`auid=renata uid=renata`",
+        "`auid=renata uid=tomas`",
+        "`auid=tomas uid=renata`"
+      ],
+      "correcta": 2,
+      "explicacion": "`auid=tomas uid=renata`. `su` cambia la cuenta con la que se actúa, y el auid queda como estaba al entrar. La primera opción supone que `su` abre un ingreso nuevo; `pam_loginuid` no va ahí para que eso no pase. La segunda da vuelta los dos números: el uid es la cuenta que actúa."
+    }
+  ]
+}

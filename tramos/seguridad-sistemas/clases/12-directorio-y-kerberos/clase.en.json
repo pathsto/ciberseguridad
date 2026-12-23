@@ -1,0 +1,106 @@
+{
+  "original": "9bcdbc55c04e",
+  "titulo": "One identity for many machines: directory and Kerberos",
+  "saber_antes": [
+    "Work in the terminal of a virtual machine with Debian, install a package and edit a file, as in Computer architecture and operating systems. Without a virtual machine, the class brings saved output.",
+    "Tell authentication factors apart and recognise when two accesses depend on the same account, as in class 5 of Introduction to security.",
+    "Separate who someone is from what they can do, and cut a permission down to what’s needed, as in class 14 of Introduction to security.",
+    "You don’t need to know Kerberos, LDAP or Active Directory."
+  ],
+  "entender": [
+    "Why bringing identity together in a single place helps with removing access and also concentrates the risk.",
+    "Why a removal done properly can leave access open for hours, and who decides when it closes."
+  ],
+  "construir": {
+    "que": "A test Kerberos realm on your virtual machine, the sequence of requests drawn out and a table of what is cut at once and what only on expiry when someone’s access is removed.",
+    "comprobar": "Write the prediction for each line before trying it. Then do the removal and test separately a new `kinit`, the service ticket they already had and the request for another service. `bash check.sh` measures the same in another realm and compares it with your table. If you test only the new `kinit`, the removal looks complete and it isn’t."
+  },
+  "objetivos": [
+    "Explain what is gained and what is risked by deciding identity in a single place.",
+    "Put in order the requests between the person, the KDC and the service, and say which ones don’t go through the KDC.",
+    "Check that a service validates a ticket with its own key, without receiving the password.",
+    "Predict and measure what is cut at once and what only on expiry when someone’s access is removed.",
+    "Relate each piece of the realm to its Active Directory counterpart and say what can’t be taken as the same."
+  ],
+  "bibliografia": {
+    "kerberos-rfc": {
+      "para_que": "In English. §1.1 is the first reading in the practice: the whole exchange. §1.4 says that a ticket doesn’t authorise by itself; §1.6, what it all depends on; §3.3.3, until when what you ask for is valid."
+    },
+    "mit-kadmin": {
+      "para_que": "In English. What it says about `-allow_tix`, and how a key is added to and taken out of a service’s keytab."
+    },
+    "mit-tickets": {
+      "para_que": "In English. `kinit` and `klist` with their output, and what a renewable ticket is."
+    },
+    "mit-kvno": {
+      "para_que": "In English. The program you use to ask for a service ticket."
+    },
+    "mit-kdc": {
+      "para_que": "In English. How a realm is created: what `crear.sh` does for you."
+    },
+    "mit-krb5-conf": {
+      "para_que": "In English. The clock tolerance and its effect on expiry."
+    },
+    "mit-keytab": {
+      "para_que": "In English. What the file with a service’s key stores."
+    },
+    "windows-kerberos": {
+      "para_que": "In English. “How Kerberos authentication works” is the second reading in the practice: the same pieces, with Active Directory’s names."
+    },
+    "windows-kile": {
+      "para_que": "In English. A KDC that can look at the account again before issuing a service ticket."
+    },
+    "windows-spn": {
+      "para_que": "In English. What an SPN is, the name of a service in Active Directory."
+    },
+    "debian-ldap-es": {
+      "para_que": "In Spanish. The beginning of §11.7: what an LDAP directory is for. You don’t need to install it."
+    },
+    "debian-ldap-en": {
+      "para_que": "The same section, in English."
+    },
+    "windows-adds": {
+      "para_que": "In English. What Active Directory’s directory stores and how it’s copied between controllers."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Celia’s last morning (8 min)",
+      "texto": "Fictional case. In a tide station there are eight computers and a single machine that checks the passwords for all of them. At 9, Celia types hers and starts working on the measurements spreadsheet. At 10 she leaves the job and Omar closes her account on the central machine. At 11, Celia’s computer is still on, with her session. Can she go on using the spreadsheet? Can she open another of the station’s programs, one she hadn’t used? And sign in again from another computer? Answer the three separately, without looking anything up, and explain who decides in each case. Another thing: if the central machine is turned off at 12, what stops working? Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "One list for every machine (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What does the central removal see? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two tickets and several keys (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who checks what? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Who looks at what changed (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is it cut or does it go on? (5 min)"
+    },
+    "practica": {
+      "titulo": "A realm for two services (180 min)"
+    },
+    "error": {
+      "titulo": "The removal sheet (16 min)",
+      "pista": "For each statement, ask yourself where the data it talks about is and who looks at it: the KDC, the service or the person’s computer."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

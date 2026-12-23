@@ -1,0 +1,2 @@
+alert http 10.15.0.0/16 any -> 10.15.2.10 any (msg:"Prueba del sensor"; flow:established,to_server; http.uri; content:"/prueba-del-sensor"; startswith; sid:1001500; rev:1;)
+alert http 10.15.3.0/24 any -> 10.15.2.10 any (msg:"El agente pide los sueldos"; flow:established,to_server; http.uri; content:"/sueldos"; startswith; sid:1001501; rev:1;)

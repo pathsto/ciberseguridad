@@ -1,0 +1,32 @@
+{
+  "original": "36841a9c5776",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Bruna’s account on a Linux machine was expired at 10:00, with a past date. She had been working there since 9:00, in an open terminal. What should be expected?",
+      "opciones": [
+        "That the terminal closes by itself at 10:00",
+        "That the terminal stays open and she can’t sign in again",
+        "That she can sign in again with an SSH key"
+      ],
+      "explicacion": "The terminal stays and a new sign-in is refused. An account’s expiry is a piece of data that is looked at **on signing in**, and she already had. The most likely mistake is the first, because “expired” sounds like everything is cut. The third confuses two things: locking only the password lets a key through; on a Debian with its usual configuration, the expiry date is also looked at when signing in with a key. Today you’ll see the same limit in another system."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a costume store, the same account opens the email, the inventory and the calendar. What changes if someone gets hold of that password and there’s no other control?",
+      "opciones": [
+        "It’s enough for all three: they depend on the same account",
+        "It’s enough only for the first one they use it on",
+        "Nothing: each program has its own permission"
+      ],
+      "explicacion": "It’s enough for all three. It’s the shared dependency from class 5 of Introduction to security: a single factor opens everything that rests on it. The most likely mistake is the third. Each program’s permissions limit what that account can do, not who is using it. Today’s reading starts there: bringing identity together helps, and it also concentrates the risk."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program was able to check that the person using it is Ulises. Ulises asks to delete someone else’s file. Is that check enough to do it?",
+      "opciones": [
+        "Yes: it already knows it’s him",
+        "Yes, if it checked two factors",
+        "No: it still has to look at whether he has that permission"
+      ],
+      "explicacion": "It still has to look at the permission. Knowing who someone is and deciding what they can do are two steps, as in class 14 of Introduction to security. The most likely mistake is the second: one more factor gives more certainty about **who** it is, and doesn’t answer the other question. Today you’ll see them as separate lines in a program’s output."
+    }
+  }
+}

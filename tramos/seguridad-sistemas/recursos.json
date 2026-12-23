@@ -513,7 +513,7 @@
       "url": "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 6, 7 y 10. Leído: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter y «Credentials». Es la referencia de cada restricción y distingue solo lectura de inaccesible. Solo enlace.",
+      "por_que": "Clases 6, 7 y 10. Leído: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter, Environment y «Credentials». Es la referencia de cada restricción y distingue solo lectura de inaccesible. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -975,7 +975,29 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: §§2.7, 5.1 y 9.2. Ordena la vida de un secreto: crearlo, rotarlo, retirarlo y vencerlo.",
+      "por_que": "Clase 10. Leído: §§2.4.1, 2.7, 5.1 y 9.2. Ordena la vida de un secreto: crearlo, rotarlo, retirarlo y vencerlo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "journalctl-man",
+      "titulo": "journalctl(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clases 10 y 11. Leído: «Description», las opciones -b, -t, -n, -o y --output-fields, y la búsqueda por campos. Es el programa que consulta el journal, y dice qué grupos pueden leer el registro de todo el sistema. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "github-datos-sensibles",
+      "titulo": "Removing sensitive data from a repository",
+      "autor": "GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: qué hacer primero, los efectos de reescribir el historial y qué copias quedan afuera. Explica por qué se rota antes de limpiar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1009,6 +1031,17 @@
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 11. Leído: las opciones de búsqueda por clave, cuenta y hora. Es el programa que consulta el registro de auditoría. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pam-loginuid-man",
+      "titulo": "pam_loginuid(8)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/libpam-runtime/pam_loginuid.8.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: completa. Dice dónde se escribe el auid y por qué ese módulo no va en sudo ni en su. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1063,7 +1096,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4120.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §§1.1 y 1.6. Cuenta el intercambio de tickets y de qué depende: claves cuidadas, relojes parecidos y contraseñas que no se adivinen. Solo enlace.",
+      "por_que": "Clase 12. Leído: §§1.1, 1.4, 1.6, 3.3.3, 3.3.3.1 y 5.2.7.2. Cuenta el intercambio de tickets y de qué depende: claves cuidadas, relojes parecidos y contraseñas que no se adivinen. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1108,6 +1141,94 @@
       "licencia": "CC-BY-SA-3.0",
       "idioma": "en",
       "por_que": "Clase 12. Leído completo. Pide el ticket de un servicio y, con la clave de ese servicio, comprueba que lo puede abrir.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mit-krb5-conf",
+      "titulo": "krb5.conf",
+      "autor": "MIT Kerberos",
+      "url": "https://web.mit.edu/kerberos/krb5-latest/doc/admin/conf_files/krb5_conf.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: clockskew, dns_canonicalize_hostname, dns_lookup_kdc y ticket_lifetime. Dice que un ticket vencido se acepta todavía durante la tolerancia del reloj.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mit-keytab",
+      "titulo": "keytab",
+      "autor": "MIT Kerberos",
+      "url": "https://web.mit.edu/kerberos/krb5-latest/doc/basic/keytab_def.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído completo. Define el archivo donde un servicio guarda su clave y qué tiene cada renglón.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-kerberos",
+      "titulo": "Kerberos authentication overview in Windows Server",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído completo. Cuenta el mismo intercambio con los nombres de Active Directory: el KDC corre en cada controlador de dominio y usa la base de AD DS.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-kile",
+      "titulo": "[MS-KILE] §3.3.5.7.1, Check Account Policy for Every Session Ticket Request",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-kile/e19be8b8-9130-40a4-9cd1-92d0cbd46a51",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: §3.3.5.7.1. Muestra que un KDC de Active Directory, según su configuración y la edad del ticket inicial, vuelve a mirar la cuenta antes de entregar otro ticket. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-spn",
+      "titulo": "Service principal names",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/ad/service-principal-names",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído completo. Define el nombre con el que Active Directory identifica un servicio y lo une a una cuenta.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows-adds",
+      "titulo": "Active Directory Domain Services overview",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído completo. Dice qué guarda el directorio y que cada controlador de dominio tiene una copia.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-ldap-es",
+      "titulo": "El manual del Administrador de Debian, §11.7, «Directorio LDAP» (edición para Debian 11)",
+      "autor": "Raphaël Hertzog y Roland Mas",
+      "url": "https://debian-handbook.info/browse/es-ES/stable/sect.ldap-directory.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "es",
+      "por_que": "Clase 12. Leído: la introducción del §11.7. Explica para qué sirve un directorio: administrar en un solo lugar las cuentas y sus permisos.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-ldap-en",
+      "titulo": "The Debian Administrator’s Handbook, §11.7, “LDAP Directory” (Debian 11 edition)",
+      "autor": "Raphaël Hertzog y Roland Mas",
+      "url": "https://debian-handbook.info/browse/stable/sect.ldap-directory.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: la introducción del §11.7, la misma sección en inglés.",
       "tipo": "documento",
       "revisado": null
     },
