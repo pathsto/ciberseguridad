@@ -1,0 +1,23 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «El tren tardó cuatro horas en recorrer 320 kilómetros. Por lo tanto, a las dos horas de salir iba a 80 por hora.» ¿Qué da por supuesto sin decirlo?",
+      "opciones": [
+        "Que el tren llegó a la hora prevista",
+        "Que fue siempre a la misma velocidad",
+        "Que el recorrido se midió bien"
+      ],
+      "correcta": 1,
+      "explicacion": "Que fue siempre a la misma velocidad. 320 dividido 4 da 80, y es un promedio: pudo ir a 120 un rato y estar parado otro. Que se midió bien también hace falta, pero para el dato, que el caso ya te da por cierto. Lo que une el dato con la conclusión es la velocidad pareja. Hoy vas a ver el mismo salto con lo que gana una persona."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. «Le mandamos una carta a Rufino y no contestó. Por lo tanto, está de acuerdo con lo que decía.» Inventá un caso donde lo primero sea cierto y lo segundo sea falso.",
+      "respuesta_modelo": "Rufino se mudó hace un año y la carta quedó en la casa vieja. O la leyó, no estuvo de acuerdo y no encontró dónde contestar.",
+      "explicacion": "Si existe un caso así, la conclusión no se sigue. El silencio muestra que no hay respuesta, no por qué falta. Tu caso puede ser otro: sirve si la carta se mandó, nadie contestó y Rufino no está de acuerdo."
+    }
+  ]
+}
