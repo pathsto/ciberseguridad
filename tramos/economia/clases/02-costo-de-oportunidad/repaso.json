@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un coro tiene cuatro canciones nuevas: 1, 2, 3 y 4. Esta semana va a ensayar exactamente dos, y no importa cuál va primero. Escribí todas las posibilidades. ¿Cómo sabés que no falta ninguna?",
+      "respuesta_modelo": "Son seis: 1-2, 1-3, 1-4, 2-3, 2-4 y 3-4. No falta ninguna porque dejé quieta la 1 y recorrí las que siguen, después la 2 con las que siguen, y después la 3.",
+      "explicacion": "Son seis. Lo que cuida que no falte ninguna es el orden: se deja quieta una y se la junta solo con las que vienen después. Si te dio doce, contaste 1-2 y 2-1 como si fueran distintas, y acá el orden no importa. Hoy vas a armar una lista así, un poco más larga."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "«Si un programa se paga, usarlo tiene un costo. Este programa no se paga. Por lo tanto, usarlo no tiene costo». ¿Qué le pasa a este argumento?",
+      "opciones": [
+        "Está bien armado: si no se paga, el costo desaparece",
+        "La primera frase es falsa: hay programas pagos sin ningún costo",
+        "No se sigue: la primera frase no dice qué pasa cuando no se paga"
+      ],
+      "correcta": 2,
+      "explicacion": "La conclusión no se sigue. La primera frase habla solo de los programas que se pagan. Sobre los que no se pagan no dice nada, así que pueden tener otros costos. La primera opción es el error más común: leer «si se paga, cuesta» como si dijera «cuesta solo si se paga». La segunda no puede ser: si un programa se paga, ese pago ya es un costo."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un arreglo sale bien 1 de cada 4 veces. Si sale bien, ahorra 80 horas; si no, no ahorra nada. ¿Cuánto ahorra en promedio, si se repite muchas veces?",
+      "opciones": [
+        "20 horas",
+        "40 horas",
+        "80 horas"
+      ],
+      "correcta": 0,
+      "explicacion": "20 horas: de cada 4 veces, una ahorra 80 y tres, 0. 80 dividido 4 da 20. 40 es el promedio entre 80 y 0, como si las dos cosas pasaran igual de seguido. 80 es lo que ahorra cuando sale bien, no en promedio."
+    }
+  ]
+}

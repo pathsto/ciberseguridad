@@ -1,0 +1,140 @@
+{
+  "id": "economia/01",
+  "titulo": "Quién decide un gasto y qué mira cada área",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Aplicar una regla con «si», «y» y «o», y no leerla al revés, como en las clases 1 y 2 de Lógica.",
+    "Sumar, multiplicar y contar días en un calendario. No hace falta saber de contabilidad ni usar una hoja de cálculo."
+  ],
+  "entender": [
+    "Por qué dos áreas pueden ver el mismo gasto de forma opuesta, y las dos con razón.",
+    "Por qué una compra puede tardar semanas aunque se trabaje en ella pocos días, y por qué apurar un paso no siempre adelanta el final."
+  ],
+  "construir": {
+    "que": "Una tabla con seis pedidos de gasto de una cooperativa ficticia, con quién pide, usa, paga, mantiene y aprueba cada uno, y el recorrido de una compra día por día.",
+    "comprobar": "Releé la regla que cita cada fila: su condición tiene que cumplirse con los datos del pedido. En el recorrido, los días de trabajo más los de espera tienen que dar el total entre la primera y la última fecha, contando las dos. Si te falta un día, restaste las fechas y no sumaste uno."
+  },
+  "objetivos": [
+    "Identificar en un pedido de gasto quién lo pide, lo usa, lo paga, lo mantiene y lo aprueba.",
+    "Separar cinco puntos de vista sobre el mismo gasto y decir cuál falta.",
+    "Decidir a quién le toca aprobar y citar la regla que lo decide, también cuando hay compras partidas o excepciones.",
+    "Dibujar el recorrido de una compra y separar los días de trabajo de los de espera.",
+    "Predecir si un cambio en un paso adelanta la última fecha."
+  ],
+  "requiere": [
+    "logica/02"
+  ],
+  "minutos": 260,
+  "bibliografia": [
+    {
+      "ref": "green-book-2026",
+      "grupo": "base",
+      "para_que": "En inglés. «The Five Case Model» y la tabla 2: cinco puntos de vista sobre la misma propuesta. Está escrito para el gasto público británico."
+    },
+    {
+      "ref": "raci-es",
+      "grupo": "base",
+      "para_que": "La sección «Roles RACI»: quién hace, quién responde, a quién se consulta y a quién se le avisa. La página avisa que le faltan referencias."
+    },
+    {
+      "ref": "raci-en",
+      "grupo": "base",
+      "para_que": "En inglés, «RACI model»: el mismo modelo, con la aclaración de que quien responde también puede llamarse «approver»."
+    },
+    {
+      "ref": "gitlab-dri",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo una empresa real escribe quién decide y a quién consulta. Compará su forma de decidir con las reglas de la cooperativa."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El pedido de la profesora (8 min)",
+      "texto": "Caso ficticio. En una escuela de música, la profesora de piano pide un programa que les recuerda las clases a las familias por mensaje. Cuesta 40 por mes. Escribe: «Lo necesito yo, así que lo decido yo. Que la escuela lo pague y listo». ¿Quiénes más tienen algo que ver con este gasto? Hacé una lista y, al lado de cada persona, qué querría saber antes de decir que sí. Después escribí quién tendría que decidir y por qué. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cinco preguntas sobre el mismo gasto (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién mira qué (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La regla que decide (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "A quién le toca (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Días de trabajo y días de espera (7 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Dónde está quieto (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Seis pedidos y un recorrido (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El programa de inscripciones (18 min)",
+      "pista": "Aplicá las reglas antes de leer el resumen: ¿cuántas compras son, quién las aprueba y cuántos días hubo de cada tipo?"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

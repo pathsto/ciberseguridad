@@ -77,16 +77,19 @@
     {
       "numero": 8,
       "titulo": "Qué cambia en un trabajo cuando entra un agente",
+      "carpeta": "08-que-cambia-en-un-trabajo",
       "practica": "Qué se aprende: separar qué tareas puede hacer un agente de qué se decide hacer con ese tiempo, y no pasar de «esta tarea se puede automatizar» a «este puesto desaparece». Leer en inglés el resumen y la sección 10 del estudio 140 de la OIT, y la página de «Canaries in the Coal Mine?», del Stanford Digital Economy Lab. Con la semana ficticia de una mesa de ayuda, doce tareas con sus minutos, decidir cuáles hace el agente, en cuáles ayuda y en cuáles no entra. Sumar el tiempo que libera y restarle el de revisar lo que hizo. Con esas mismas horas armar dos semanas distintas: una con menos personal y otra con el trabajo pendiente al día. Marcar quién tomó cada decisión, quién gana, quién pierde y cómo aprendería alguien nuevo si las tareas fáciles ya no están. Escribir qué permite afirmar cada estudio y qué no: uno mide exposición, no despidos; el otro describe una diferencia en empleo joven en Estados Unidos y no la presenta como causa probada. Resultado: la tabla con las sumas, que se comprueban con el total de la semana, y las dos decisiones con su mejor razón. No necesita otra clase del tramo."
     },
     {
       "numero": 9,
       "titulo": "Una persona que aprueba no siempre decide",
+      "carpeta": "09-aprobar-no-es-decidir",
       "practica": "Qué se aprende: reconocer cuándo una revisión humana puede frenar un error y cuándo es solo una firma. Leer el artículo 14, apartado 4, del Reglamento de IA europeo y, en inglés, el §4.1 del artículo de Ben Green sobre supervisión humana y la discusión del de Madeleine Clare Elish. En un registro ficticio, una persona aprobó 240 propuestas de un agente en un turno de seis horas. Calcular cuánto tuvo para cada una, compararlo con los cuatro minutos que lleva revisarlas bien según la ficha y ver cuántas horas harían falta. Marcar las aprobaciones hechas sin el dato necesario, sin tiempo o sin poder decir que no. Rediseñar el control: qué acciones esperan un permiso, cuáles se pueden deshacer y se revisan por muestra, y cuáles no se le dan al agente. Contrastar dos posturas: la revisión humana es una garantía que hay que exigir, o tranquiliza sin proteger. Resultado: el rediseño, que se comprueba con el mismo registro: las horas entran en el turno y los tres errores graves pasan por alguien con información, tiempo y permiso para frenarlos. No necesita otra clase del tramo."
     },
     {
       "numero": 10,
       "titulo": "Explicar una decisión y permitir el reclamo",
+      "carpeta": "10-explicar-y-reclamar",
       "practica": "Qué se aprende: avisar una decisión automática de modo que la persona afectada pueda entenderla, corregir un dato y conseguir que alguien la revise. Leer los artículos 14 a 16 y 20 de la Ley 25.326, el artículo 22 del Reglamento General de Protección de Datos y, en inglés, el resumen inicial («Overview») y la recomendación 17.1 del informe de la comisión australiana sobre Robodebt. Rehacer con números inventados el error de ese caso: quien ganó 1300 por quincena en 13 de 26 quincenas aparece con 650 en todas, también en las que no trabajó. Señalar quién tuvo que probar qué. Después, reescribir un aviso ficticio, «Suspendimos tu cuenta por actividad inusual»: qué se decidió, con qué datos, cómo se corrige uno, quién revisa, en qué plazo y qué pasa mientras tanto. Decidir qué no conviene contar porque ayudaría a quien ataca y qué se dice en su lugar. Resultado: el aviso, probado con tres personas inventadas: una con un dato equivocado, una sin acceso a internet y una a la que la suspensión le corresponde. Se comprueba siguiendo solo lo que dice el aviso: las tres llegan a alguien que puede cambiar la decisión. No necesita otra clase del tramo."
     },
     {
@@ -97,6 +100,7 @@
     {
       "numero": 12,
       "titulo": "Autorizar una prueba: quién puede dar permiso y hasta dónde",
+      "carpeta": "12-autorizar-una-prueba",
       "practica": "Qué se aprende: distinguir quién puede autorizar cada parte de una prueba de seguridad y reconocer lo que ese permiso no resuelve. Comparar un pedido con el alcance escrito ya se ve en la clase 4 de Introducción a la seguridad; acá se mira quién firma y a quién más alcanza. Leer el deber de autorización de EthicsfIRST, el principio 2.8 del código de ACM y, en inglés, «Dealing with Third Parties» y «Permission to Test» del PTES. Encargo ficticio: un comercio pide revisar su tienda, alojada en un proveedor y conectada a un servicio de pagos, y quiere que un agente haga parte del trabajo. Clasificar diez acciones con la primera respuesta que corresponda: prohibida, si la autorización la excluye; falta el permiso de otra parte, si no está excluida pero toca algo que quien firma no puede autorizar: tampoco se hace hasta tenerlo; permitida pero con un daño que hay que evitar, o permitida. Completar la autorización: dueño de cada sistema, exclusiones, fechas, datos que aparezcan, a quién avisar, cuándo frenar y qué no puede ampliar el agente por su cuenta. Después el agente encuentra una entrada al sistema de otro cliente: decidir qué se hace. Resultado: la autorización, que se comprueba con las diez acciones: otra lectura del mismo texto tiene que dar la misma respuesta. Todo es en papel: no se prueba ningún sistema. No necesita otra clase del tramo."
     },
     {

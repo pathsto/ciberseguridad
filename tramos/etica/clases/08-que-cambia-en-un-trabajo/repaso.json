@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «El lunes pusieron una cafetera nueva y desde entonces hay menos cola. Por lo tanto, la cafetera hizo bajar la cola». ¿Qué le pasa a este argumento?",
+      "opciones": [
+        "Está completo: una cosa pasó después de la otra",
+        "Falta descartar otra causa, como que haya venido menos gente",
+        "La conclusión es falsa: una cafetera no cambia una cola"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta descartar otra causa. Las dos cosas pueden ser ciertas y no estar relacionadas: quizás esa semana vino menos gente. El error más común es la primera opción, que toma «después» por «a causa de». La tercera se pasa para el otro lado: la cafetera podría haber influido, solo que esto no lo muestra."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. «La puerta nueva se abre sola. Por lo tanto, ya no hace falta nadie en la entrada». ¿Qué premisa usa sin decirla?",
+      "opciones": [
+        "Que quien estaba en la entrada solo abría la puerta",
+        "Que la puerta nueva es mejor que la anterior",
+        "Que por la entrada pasa menos gente que antes"
+      ],
+      "correcta": 0,
+      "explicacion": "Que solo abría la puerta. Si además orientaba a la gente o recibía paquetes, la conclusión se cae aunque la puerta ande perfecto. Las otras dos pueden ser ciertas o falsas sin que cambie nada. Para encontrar una premisa que falta, imaginá que es falsa y mirá si el argumento se cae."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club terminó cuatro de las cinco tareas de una mudanza y dice que ya hizo el 80 %. Las cuatro llevaron una hora cada una. La que falta lleva doce horas. ¿Qué parte del tiempo de trabajo está hecha?",
+      "respuesta_modelo": "El 25 %: 4 horas de 16.",
+      "explicacion": "El 80 % es correcto si se cuentan tareas. En horas son 4 de 16. Los dos números contestan preguntas distintas, y para saber cuánto falta sirve el segundo. Si te dio 33 %, dividiste 4 por las 12 que faltan y no por el total."
+    }
+  ]
+}
