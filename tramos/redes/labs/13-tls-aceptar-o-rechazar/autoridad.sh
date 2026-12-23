@@ -25,7 +25,7 @@ FIN
 # nueva_autoridad ARCHIVO NOMBRE
 # Un par de claves y un certificado que se firma a sí mismo: es el punto de partida.
 nueva_autoridad() {
-    openssl req -x509 -config "$carpeta/autoridad.cnf" -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc \
+    openssl req -x509 -config "$carpeta/autoridad.cnf" -newkey ec -pkeyopt ec_paramgen_curve:P-384 -noenc \
         -keyout "$carpeta/$1.key" -out "$carpeta/$1.crt" \
         -subj "/CN=$2" -days 3650 2> "$carpeta/registro.txt" ||
         { cat "$carpeta/registro.txt" >&2; exit 1; }

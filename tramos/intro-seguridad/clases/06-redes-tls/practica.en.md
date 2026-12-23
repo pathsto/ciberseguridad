@@ -1,5 +1,5 @@
 ---
-original: 396010e9ca40
+original: a4fb112bcfc8
 ---
 Help allowed: No help. First by hand, from memory and in your own words. After that, use only the class materials.
 
@@ -25,7 +25,7 @@ Split the sheet in two. On the left put row, source port, destination, payload b
 
 Each group of two characters represents one byte in hexadecimal. It uses the digits 0 to 9 and the letters a to f. Count groups, not characters.
 
-**With tools you already have.** From the stage folder, go into `labs/06-redes-tls`. Read its README (in Spanish) and run `sh preparar.sh` in a clean local copy. In Wireshark (packet viewer), without starting a capture, go to View → Name Resolution and uncheck the options for resolving network, transport and MAC addresses. Then open the file `trabajo/mesa.pcap` through File → Open. If you do not have the viewer, use `trabajo/mesa.txt`. Do not open `extremos.txt` yet.
+**With tools you already have.** From the stage folder, go into `labs/06-redes-tls`. Read its README (in Spanish) and run `sh preparar.sh` in a clean local copy. The program creates a test certificate for the TLS mode. For signing we use P-384 for now. It is not post-quantum: it will have to be replaced. In Wireshark (packet viewer), without starting a capture, go to View → Name Resolution and uncheck the options for resolving network, transport and MAC addresses. Then open the file `trabajo/mesa.pcap` through File → Open. If you do not have the viewer, use `trabajo/mesa.txt`. Do not open `extremos.txt` yet.
 
 In Wireshark only, expand IP and TCP in each row. Read the addresses, the ports and the TCP data length (`tcp.len`), not the total length. In these fabricated packets the payload starts after 40 bytes of headers, hexadecimal offset 0028. You can select the data to find them in the bytes pane. Do not rely on the viewer labeling the application protocol.
 

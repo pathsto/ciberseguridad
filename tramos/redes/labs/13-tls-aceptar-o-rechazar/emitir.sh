@@ -46,7 +46,7 @@ FIN
 # 1. El servidor crea su par de claves y un pedido de firma. La clave privada no se manda.
 # 2. La autoridad firma con su propia clave privada. El nombre lo fija ella, en reglas.cnf.
 {
-    openssl req -new -config "$trabajo/reglas.cnf" -newkey ec -pkeyopt ec_paramgen_curve:P-256 -noenc \
+    openssl req -new -config "$trabajo/reglas.cnf" -newkey ec -pkeyopt ec_paramgen_curve:P-384 -noenc \
         -keyout "$trabajo/nueva.key" -out "$trabajo/pedido.csr" -subj "/CN=servidor de prueba" &&
     openssl ca -batch -notext -config "$trabajo/reglas.cnf" \
         -cert "$carpeta/$autoridad.crt" -keyfile "$carpeta/$autoridad.key" \
