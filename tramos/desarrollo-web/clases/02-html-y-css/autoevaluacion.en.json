@@ -1,0 +1,55 @@
+{
+  "original": "d7da88924552",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A chess club’s form has `<label for=\"mail\">Email</label>` and `<input name=\"mail\">`. Clicking “Email” does nothing. Which change fixes it?",
+      "opciones": [
+        "Adding `name=\"mail\"` to the label",
+        "Adding `id=\"mail\"` to the field",
+        "Changing the label’s `for` to `name`"
+      ],
+      "explicacion": "Adding the `id` to the field. `for` looks for an `id`, and that field only has a `name`. The fact that both say `mail` is misleading: `name` is the name the data travels under, and nobody uses it to tie the label. The other two options put `name` on the label, where it ties nothing. To check it, click the word and see whether the field becomes active."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a river bus timetable, the cancelled departures are in red and the rest in black. Below the table it says: “In red, the cancelled ones”. Which change lets anyone know which ones they are?",
+      "opciones": [
+        "Writing “Cancelled” in the row",
+        "Using a stronger red and larger letters",
+        "Putting the explanation above the table"
+      ],
+      "explicacion": "Writing it in the row. The explanation gives you the code, and to use it you have to be able to tell the red apart: people who cannot, people who print in greys and people who listen to the page still do not know which departure was cancelled. Moving it above does not change that. A stronger red helps some people and is still the only sign. The colour can stay, going along with the word."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A plant nursery’s page has the `viewport` in place and a media query that switches to two columns from 60rem. At 320 pixels you have to scroll sideways. The only rule that fixes a width is `.aviso { width: 500px; }` (*aviso*: notice). What do you change?",
+      "opciones": [
+        "The media query, so that it starts at 20rem",
+        "The `viewport`, so that it says `width=500`",
+        "The notice’s `width`, to `max-width: 500px`"
+      ],
+      "explicacion": "The notice’s `width`. A fixed width of 500 does not fit in 320; with `max-width`, the box measures up to 500 and gets narrower if there is no room. The media query plays no part: at 320 it is not met, and starting it at 20rem would put two columns on the narrowest screen. Changing the `viewport` to 500 would make the phone lay the page out wider than its screen and shrink it. You had to look for the thing that cannot get narrower."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a questionnaire, the HTML has the “Previous” button first and then “Next”. The style sheet swaps them around: “Next” appears on the left. Nobody used `tabindex`. With `Tab`, which one receives the focus first?",
+      "opciones": [
+        "“Next”, because it is on the left",
+        "Neither, until the mouse is used",
+        "“Previous”, because it comes first in the HTML"
+      ],
+      "explicacion": "“Previous”. The path follows the order of the HTML, and the style sheet changed only where they appear. The first option is what someone looking at the screen expects, and that is why it is confusing: the focus jumps from right to left. `<button>` elements receive the focus without anyone doing anything. If the correct order is the one you see, it is changed in the HTML."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community library’s form has the book title with `required`. The server saves whatever it receives, without checking it, in a column `titulo TEXT NOT NULL` (*titulo*: title), with no other rules. A program sends it the form without opening the page, with the title as an empty text, `''`. What happens?",
+      "opciones": [
+        "It does not arrive: `required` prevents an empty title from being sent",
+        "A book with an empty title is saved",
+        "The database rejects it, because the column is `NOT NULL`"
+      ],
+      "explicacion": "It is saved. `required` is applied by the browser, and that program did not open the page. `NOT NULL` rejects a missing value, and an empty text is a value: that is the difference seen in class 8 of Data and databases. Each barrier did its own job and neither was asking about this. The server has to check it, and a rule can be added in the database, such as `CHECK (titulo <> '')`."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A program using `html.parser` checks a museum’s page and says: “8 links, 0 without text”. All eight say “click here”. One of them leads to a page that no longer exists. The person who maintains it concludes: “the links are fine”. Answer: is the program’s result true? Which part of the conclusion does not follow? Propose a manual test that shows each problem, and a new rule that the program can count. What would that rule let through?",
+      "explicacion": "Another rule that can be counted is also valid, such as a list of forbidden texts, if you say what it lets through. The most common mistake is to call the result false: the program correctly answered a smaller question than the one attributed to it. The second thing people forget is that the new rule also has a limit. If you proposed that the program request each address, that is valid: `html.parser` is no longer enough, and a page answering does not say it is the right one.",
+      "respuesta_modelo": "The result is true: all eight have text, and that is what it counted. It does not follow that they are fine, because it never looked at whether the text says where each one leads or whether the destination page exists. Tests: read only the list of the eight texts, without the rest of the page, and see that they cannot be told apart; open all eight and see that one fails. A rule that can be counted: no two links with the same text and a different `href`. It would report these. It would let through eight different texts that say nothing, such as “click 1” and “click 2”, and also the broken link, because for that you have to request the page."
+    }
+  }
+}

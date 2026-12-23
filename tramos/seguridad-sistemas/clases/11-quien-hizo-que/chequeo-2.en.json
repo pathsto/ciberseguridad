@@ -1,0 +1,28 @@
+{
+  "original": "bcc61e0de580",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the kite club’s two cards. A: `SYSLOG_IDENTIFIER=respaldo _COMM=respaldo _EXE=/usr/local/bin/respaldo _UID=0`. B: `SYSLOG_IDENTIFIER=respaldo _COMM=python3 _EXE=/usr/bin/python3 _UID=1004`. Both say “copia terminada” (backup finished). What can be stated?",
+      "opciones": [
+        "The club’s program didn’t send B; it did send A, and that doesn’t prove the backup works",
+        "The club’s program sent both A and B, because both identify themselves as `respaldo`",
+        "A proves that the backup finished well; B is an attack"
+      ],
+      "explicacion": "The club’s program didn’t send B: `_COMM`, `_EXE` and `_UID` show another process, from account 1004. `-t respaldo` brings both and `_COMM=respaldo`, only A. A comes from the right program, but the journal doesn’t check what a message says: whether the backup works is tested by restoring it. The second option trusts the name each one claims to have. The third adds two conclusions too many: B may be a test script."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. You want a search that doesn’t bring the messages other programs send under the name `cron`. The real program is `/usr/sbin/cron` and runs as root. Which is the strictest?",
+      "opciones": [
+        "`journalctl -t cron`",
+        "`journalctl _EXE=/usr/sbin/cron`",
+        "`journalctl _COMM=cron`"
+      ],
+      "explicacion": "`_EXE=/usr/sbin/cron`. The journal adds it and it names the program’s exact file. `-t cron` compares with the name each message claims to have. `_COMM=cron` is better, but it lets through a program of someone’s own that they called `cron`. The cost of the strictest one: it may leave out a legitimate message if the journal didn’t get to fill in `_EXE`."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A journal line says `sudo[2041]: gaston : TTY=pts/0 ; USER=root ; COMMAND=/usr/bin/id`. Someone is about to write to Gastón to ask for an explanation. Which two fields would you look at first, and which result would make you stop?",
+      "respuesta_modelo": "`_EXE` (or `_COMM`) and `_AUDIT_LOGINUID`. I’d stop if the program isn’t `/usr/bin/sudo`, for example if it says `logger`, or if the auid belongs to another account: in those cases the line doesn’t show that Gastón used `sudo`.",
+      "explicacion": "The name `sudo` and the text are chosen by whoever sends the message. The two useful fields start with an underscore: one says which program wrote and the other, which account signed in. `_UID` is valid too: on Debian 13, `sudo`’s lines arrive with the account of whoever asked, not with 0. If everything matches, it’s proven that Gastón’s account was used, and still not that it was Gastón."
+    }
+  }
+}

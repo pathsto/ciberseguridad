@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Ayer Rita le escribió a un asistente que calza 38. Hoy abre una conversación nueva y le pide zapatillas. El programa le manda al modelo solo lo que Rita escribió hoy. ¿Qué haría falta para que el modelo cuente con el 38?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa se lo vuelva a mandar con el pedido de hoy",
+        "Que Rita entre con la misma cuenta que ayer",
+        "Nada: lo aprendió ayer, cuando lo leyó"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el programa se lo mande. Como en Cómo funcionan los modelos de IA, el modelo contesta a partir del texto que recibe en cada llamada. El error más probable es el tercero: leer un mensaje no cambia al modelo. La misma cuenta le sirve al programa para encontrar lo de Rita, si lo guardó, pero después igual lo tiene que mandar. Hoy vas a escribir la parte que guarda y vuelve a mandar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa de Python agrega un turno con `INSERT`, muestra «Turno guardado» y cierra la conexión. Usa `sqlite3` en su modo por defecto, y nadie escribió `commit`. Otro programa abre la misma base. ¿Qué encuentra?",
+      "tipo": "opcion",
+      "opciones": [
+        "El turno, porque el `INSERT` no dio error",
+        "Que el turno no está",
+        "El turno, pero marcado como pendiente"
+      ],
+      "correcta": 1,
+      "explicacion": "No está. Como en la clase 12 de Datos y bases de datos, el módulo abre una transacción antes del `INSERT`, y al cerrar sin `COMMIT` ese cambio se pierde. El cartel es un texto que el programa muestra igual. El error más probable es el primero: que una instrucción no falle no quiere decir que haya quedado guardada. No hay filas «pendientes» que otro programa pueda ver."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un taller anota en una tabla cada arreglo que termina, con un `id` que va creciendo. Para mostrarlos en el orden en que se hicieron usa `SELECT trabajo FROM arreglos`, y hasta hoy siempre salieron bien. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlo así, porque ya se vio que respeta el orden",
+        "Volver a cargar la tabla cada vez que se la lee",
+        "Pedir el orden en la consulta, con `ORDER BY id`"
+      ],
+      "correcta": 2,
+      "explicacion": "Pedir el orden. Como en la clase 2 de Datos y bases de datos, sin `ORDER BY` la base no promete ninguno: que haya salido bien muestra qué pasó, no qué está asegurado. Volver a cargar la tabla no cambia eso. Hoy el orden va a importar, porque vas a rearmar una conversación con las filas de una tabla."
+    }
+  ]
+}

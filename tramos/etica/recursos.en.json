@@ -1,5 +1,5 @@
 {
-  "original": "c6b4f6fafbdd",
+  "original": "be0eec57f57b",
   "recursos": {
     "menlo": {
       "titulo": "The Menlo Report: Ethical Principles Guiding Information and Communication Technology Research",
@@ -35,15 +35,23 @@
     },
     "ley-25326": {
       "titulo": "Argentina’s Law 25,326 on the Protection of Personal Data, updated text (in Spanish)",
-      "por_que": "Classes 4, 5 and 10. Read: Articles 4 to 7, 10, 14 to 16 and 20. It says what must be explained, when consent is not required, what data may be used for and what can be demanded. Article 20 is about court decisions and administrative acts, not about any company."
+      "por_que": "Classes 4, 5 and 10. Read: Articles 2, 4 to 8, 10, 11, 14 to 16, 20 and 27. It says what must be explained, when consent is not required, what data may be used for and what can be demanded. Article 20 is about court decisions and administrative acts, not about any company."
     },
     "rgpd-es": {
       "titulo": "Regulation (EU) 2016/679, General Data Protection Regulation (in Spanish)",
-      "por_que": "Classes 4 and 10. Read: recital 43 and Article 22, paragraphs 1 to 3. The first explains why a yes may not be free when one side has much more power; the second, what can be asked for when a decision is only automatic. It applies in the European Union."
+      "por_que": "Classes 4 and 10. Read: recitals 32, 42 and 43, Article 7 and Article 22, paragraphs 1 to 3. Recital 43 explains why a yes may not be free when one side has much more power; Article 22, what can be asked for when a decision is only automatic. It applies in the European Union."
     },
     "rgpd-en": {
       "titulo": "Regulation (EU) 2016/679, General Data Protection Regulation",
-      "por_que": "Classes 4 and 10. Read: recital 43 and Article 22. It is the official English edition of the same two parts read in Spanish in the BOE."
+      "por_que": "Classes 4 and 10. Read: recitals 32, 42 and 43 and Articles 7 and 22. It is the official English edition of the same parts read in Spanish in the BOE."
+    },
+    "cepd-consentimiento-es": {
+      "titulo": "Guidelines 05/2020 on consent under Regulation 2016/679 (in Spanish)",
+      "por_que": "Class 4. Read: paragraphs 21 to 23, 87, 88 and 122. It says when permission given by a company’s staff can be valid, why asking many times makes people stop reading and why it is unfair to ask for permission when the reason for using the data is a different one. They are guidelines for applying the European regulation."
+    },
+    "cepd-consentimiento-en": {
+      "titulo": "Guidelines 05/2020 on consent under Regulation 2016/679",
+      "por_que": "Class 4. Read: paragraphs 21 to 23, 87, 88 and 122. It is the English edition of the same guidelines."
     },
     "integridad-contextual": {
       "titulo": "Contextual integrity",
@@ -51,7 +59,7 @@
     },
     "aepd-k-anonimidad": {
       "titulo": "K-anonymity as a privacy measure (in Spanish)",
-      "por_que": "Class 5. Read: sections I and II and the beginning of section III. It explains how to count how many people share the same data and which columns point to someone even without their name. Link only."
+      "por_que": "Class 5. Read: the whole note. Section III explains how to count how many people share the same data and which columns point to someone even without their name; section V, what that count does not protect. Link only."
     },
     "sweeney": {
       "titulo": "Simple Demographics Often Identify People Uniquely",
@@ -140,6 +148,14 @@
     "cert-problemas": {
       "titulo": "CERT Guide to Coordinated Vulnerability Disclosure: Troubleshooting",
       "por_que": "Class 13. Read: the cards from “Finder does not have the resources…” to “Vulnerability becomes public prior to vendor intended date”, among them “Vendor stops responding”. It gives options for each obstacle, also when someone is already using the flaw. Link only."
+    },
+    "nist-sesgo": {
+      "titulo": "Towards a Standard for Identifying and Managing Bias in Artificial Intelligence, NIST SP 1270",
+      "por_que": "Class 6. Read: “Statistical and Computational” (page 9) and the beginning of §3.2.1 (page 20). It explains that a system can keep getting things wrong in the same direction without any intention, and what happens when one thing is measured in place of another. Link only."
+    },
+    "propublica-respuesta": {
+      "titulo": "Technical Response to Northpointe",
+      "por_que": "Class 6. Read: the first criticisms and their replies. It quotes the objections of the company that made COMPAS and answers them. It is written by one of the parties. Link only."
     }
   }
 }

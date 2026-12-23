@@ -502,7 +502,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-94.pdf",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clases 7, 8 y 10 a 14. Leído: final del §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3, 4.3.4 y 6.1.3 a 6.2.3.3. Es la fuente principal del monitoreo: ubicación de sensores, firmas, línea de base, ajuste y límites. Es de 2007: los conceptos sirven, los ejemplos de productos no.",
+      "por_que": "Clases 7, 8 y 10 a 15. Leído: final del §2.2, §§2.3.1, 2.3.2, 3.2.3, 3.3.2.2, 4.2.2, 4.3.2, 4.3.3, 4.3.4 y 6.1.3 a 6.2.3.3. Es la fuente principal del monitoreo: ubicación de sensores, firmas, línea de base, ajuste y límites. Es de 2007: los conceptos sirven, los ejemplos de productos no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -546,7 +546,7 @@
       "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
       "licencia": "BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3 y 7. Leído: las opciones `-r`, `-e`, `-n` y `-#`, y los contadores que se muestran al terminar. Dice qué significa «dropped by kernel», un aviso de que la captura está incompleta. Solo enlace.",
+      "por_que": "Clases 3, 7 y 15. Leído: las opciones `-r`, `-e`, `-n`, `-#`, `-U`, `-Z` y `-w`, y los contadores que se muestran al terminar. Dice qué significa «dropped by kernel», un aviso de que la captura está incompleta. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -788,7 +788,7 @@
       "url": "https://docs.suricata.io/en/suricata-7.0.10/command-line-options.html",
       "licencia": "CC-BY-NC-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: -r, -S, -l, -k, -T y --simulate-ips. Permite probar una regla sobre un archivo, sin escuchar una red. Solo enlace.",
+      "por_que": "Clases 12 y 15. Leído: -r, -S, -l, -k, -T y --simulate-ips. Permite probar una regla sobre un archivo, sin escuchar una red. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -922,6 +922,17 @@
       "idioma": "en",
       "por_que": "Clases 5 y 14. Leído: la descripción y las medidas. Explica por qué un texto de afuera puede terminar tratado como una orden, también si llega en el campo de una alerta.",
       "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "suricata-estadisticas",
+      "titulo": "Suricata 7.0.10: Statistics",
+      "autor": "Open Information Security Foundation",
+      "url": "https://docs.suricata.io/en/suricata-7.0.10/performance/statistics.html",
+      "licencia": "CC-BY-NC-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: §§11.6.1.1 y 11.6.2. Dice qué cuentan los paquetes perdidos por el kernel, por qué ese número no es toda la historia y qué más hace subir los huecos en una conexión. Solo enlace.",
+      "tipo": "documento",
       "revisado": null
     },
     {

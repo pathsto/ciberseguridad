@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa le arma al modelo un solo texto con marcas: `[instrucciones]`, `[persona]` y `[documento]`. El documento es ajeno y trae escrita una orden. ¿Las marcas impiden que el modelo la siga?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el modelo solo obedece lo que está bajo `[instrucciones]`",
+        "No: son texto que el modelo aprendió a seguir, no una barrera",
+        "Sí, siempre que el documento vaya al final"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo impiden. Como en Cómo funcionan los modelos de IA, las marcas son parte del texto. Entrenarlo para seguirlas hace más probable que distinga quién habla, y no lo asegura. El error más común es el primero, porque a la vista parecen secciones separadas. Cambiar el orden tampoco crea una barrera. Hoy vas a poner el control en otro lado."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una base PostgreSQL crean la tabla `pagos`. Al rol `agente`, que no es su dueño ni superusuario, nadie le dio ni le prohibió nada sobre ella. El agente intenta leerla. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La lee, porque nadie se lo prohibió",
+        "La lee, y no la puede cambiar",
+        "El servidor lo rechaza"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo rechaza. En Datos y bases de datos viste que sobre una tabla nueva actúan su dueño y los superusuarios; los demás necesitan que se lo den. Nadie tuvo que acordarse de prohibirlo. El segundo error supone que leer viene de regalo, y es un permiso aparte. Hoy vas a escribir un programa que se comporta igual con lo que nadie previó."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, ¿qué dan `\"E-\" in \"E-2\"` y `\"E-\" in [\"E-2\"]`, en ese orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "`True` y `False`",
+        "`True` y `True`",
+        "`False` y `False`"
+      ],
+      "correcta": 0,
+      "explicacion": "`True` y `False`. En un string, `in` busca un substring: `E-` está adentro de `E-2`. En una lista, pregunta si alguno de sus elementos es igual, y ninguno lo es. Confundirlos hace que un control acepte pedazos de un nombre. Hoy los valores permitidos van en listas, y esta es la razón."
+    }
+  ]
+}

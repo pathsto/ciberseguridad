@@ -41,16 +41,19 @@
     {
       "numero": 1,
       "titulo": "Qué pide el navegador para mostrar una página",
+      "carpeta": "01-que-pide-el-navegador",
       "practica": "Qué se aprende: ver una página como una serie de pedidos HTTP y decir, por el método, cuáles se pueden repetir sin cambiar nada. Leer «Arquitectura de los sistemas basados en HTTP» en las generalidades de HTTP de MDN y «Safe, idempotent, and cacheable request methods» en su página de métodos, esta parte en inglés. Servir una carpeta con una página, una hoja de estilos, un script y una imagen con python -m http.server, atado a 127.0.0.1. Antes de abrirla, leer el HTML y anotar qué pedidos se esperan; después compararlos con el panel Red del navegador y con el registro del servidor, y explicar las diferencias entre las dos listas, como un pedido de /favicon.ico que nadie escribió o un archivo que el navegador ya tenía guardado. Cambiar el nombre de un archivo y predecir qué se ve, qué código llega y qué sigue andando. Terminar con doce acciones escritas, como «ver el arreglo 7» o «cargar un arreglo nuevo»: decidir si a cada una le toca GET o POST y qué pasa si se repite. Resultado: la tabla de pedidos previstos y observados, y la de métodos. No necesita otra clase del tramo; recuerda en dos frases la forma de un pedido, de Redes de datos 12."
     },
     {
       "numero": 2,
       "titulo": "HTML dice qué es cada cosa; CSS, cómo se ve",
+      "carpeta": "02-html-y-css",
       "practica": "Qué se aprende: escribir una página que se entiende sin estilos y se usa con el teclado, y cambiar su aspecto sin tocar su significado. Leer «HTML para estructurar el contenido» en «Estructurar documentos» de MDN, y «Consultas de medios» y «La etiqueta meta viewport» en «Diseño web adaptable». La aplicación del tramo registra los arreglos que se piden en una cooperativa de vivienda ficticia. Escribir a mano dos páginas suyas: la lista de arreglos y el formulario para cargar uno, con encabezados, tabla, etiquetas y botón. Escribir después una hoja de estilos corta. Probar cuatro cosas: sin la hoja de estilos se entiende; con el teclado se llega a todo y se ve dónde está el foco; al tocar cada etiqueta se activa su campo; con 320 píxeles de ancho no hay que desplazarse de costado. Un programa en Python con html.parser revisa lo que se puede contar, como un campo sin etiqueta. Anotar un error que el programa no ve y la prueba a mano sí. Resultado: las dos páginas, la hoja de estilos y la tabla de pruebas. No necesita otra clase del tramo."
     },
     {
       "numero": 3,
       "titulo": "Un cambio por vez, con Git",
+      "carpeta": "03-un-cambio-por-vez",
       "practica": "Qué se aprende: guardar cada cambio por separado, con su motivo, para poder leerlo y deshacerlo sin perder los demás. Leer «Ver los Cambios Preparados y No Preparados» e «Ignorar Archivos» en Pro Git §2.2 y la «Description» de git revert, en inglés. Un script crea un repositorio en la propia computadora con las páginas de la aplicación y tres cambios mezclados: una corrección, un cambio de color y un archivo de contactos inventados que no tiene que entrar. Separarlos en commits, mirar git diff --staged antes de cada uno y anotar qué se espera ver. Hacer un cuarto cambio en una rama y unirla. Después, deshacer solo el cambio de color con git revert y comprobar que la corrección sigue y que la historia muestra las dos cosas. Por último, ver qué pasa al sumar a .gitignore un archivo que ya estaba en un commit y explicar por qué sigue en la historia. Resultado: la historia, con un motivo por commit, y las comprobaciones. No necesita cuenta en ningún sitio ni otra clase del tramo; explica cada comando que usa."
     },
     {

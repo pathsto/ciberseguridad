@@ -1,0 +1,32 @@
+{
+  "original": "0922858e2c33",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A museum's agent handles a request with four tools, one per turn, and closes with a final answer. How many messages are left in the list, counting the person's?",
+      "opciones": [
+        "Ten",
+        "Six",
+        "Nine"
+      ],
+      "explicacion": "Ten: the person's, four requests, four results and the final answer. Six comes from forgetting the results; nine, from forgetting the first or the last one. In the case from the reading, message 3 has the role `herramienta` and `id` `\"1\"`; the model was called twice, it received 1 and 3 messages, and the notice went out between 2 and 3."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a list there are two requests in a row for `ver_clima`, to see the weather, one for Salta with `id` `\"p1\"` and another for Ushuaia with `id` `\"p2\"`. Then two results arrive: 24 degrees, with `id` `\"p2\"`, and 9 degrees, with `id` `\"p1\"`. Which temperature belongs to Salta?",
+      "opciones": [
+        "24 degrees: it's the first result, and Salta was the first request",
+        "9 degrees: it's the one with the `id` of the request for Salta",
+        "24 degrees: Salta is warmer than Ushuaia"
+      ],
+      "explicacion": "9 degrees. The `id` links each result to its request, even if they arrive in another order. That's what it's for. The first option trusts the order, which in this case is swapped. The third corrects the data with what one knows about the weather: if the result looks odd to you, you check the tool, you don't switch requests."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A library's program correctly runs `prestar_libro`, to lend a book, and the database records the loan. But it forgets to add the result to the list. What happens on the next turn?",
+      "opciones": [
+        "The loan is undone, because nobody confirmed it",
+        "The model sees the loan, because it's already in the database",
+        "The model receives nothing about how its request turned out"
+      ],
+      "explicacion": "It receives nothing about how it turned out. The loan is made, and the list it gets ends in its own request. It could ask for it again, or take for granted something it doesn't know. The database undoes nothing because of what is in a Python list. And the model doesn't look at the database: it only has the messages."
+    }
+  }
+}

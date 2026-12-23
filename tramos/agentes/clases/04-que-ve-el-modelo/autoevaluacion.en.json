@@ -1,0 +1,55 @@
+{
+  "original": "ee2d1970548b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A moving company's agent has this history. 1: “Take the piano from 12 Olmos to 40 Lago”. 2: “Which day?”. 3: “Tuesday”. 4: “Is there a lift at 12 Olmos?”. 5: “There's no lift at Olmos: it's two floors”. 6: “Thursday is better, and make it 44 Lago”. Many messages about the insurance will follow. Which list of pinned messages takes up the least and keeps everything that still holds for organizing the move?",
+      "opciones": [
+        "1, 3 and 5",
+        "1, 5 and 6",
+        "1, 3, 5 and 6"
+      ],
+      "explicacion": "1, 5 and 6. Message 1 brings the task and where the piano leaves from; 6 corrects the day and the destination. Message 5 says what the house it leaves is like, and nothing changed that. The first list leaves an old day and an old address. The third loses nothing, and adds 3, a Tuesday that no longer holds: it takes up more and adds a contradiction."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A radio station's agent worked well all week. Yesterday someone added a 900-word instruction sheet to the pinned messages; the cap is 1,000. Today the agent answers as if it hadn't read the latest messages. The function puts in what is pinned, then the last message, and goes on backwards while there is room. What explains the change best?",
+      "opciones": [
+        "The instruction sheet contradicts what the latest messages say",
+        "The cap is no longer respected, because pinned messages go in uncounted",
+        "The instruction sheet almost filled the cap, and the latest were left without room"
+      ],
+      "explicacion": "What is pinned took the room from the latest: 100 words are left for the last message and whatever fits behind it. The function does what it says and the cap is respected, because pinned messages count too. The first can happen in another case, but nothing in this one says there is a contradiction. It's quick to check: look at which message numbers went in yesterday and today."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A print shop is going to replace a long chat with a summary. The next step is to order the paper. Which one should be sent?",
+      "opciones": [
+        "“It's 300 posters in A3, 150-gram paper, for Friday. Still to find out: whether they are glossy”",
+        "“We talked in detail about the size, the quantity, the type of paper and the date. The customer was satisfied”",
+        "“The customer wants posters for their play. They hesitated a lot over the size and in the end decided”"
+      ],
+      "explicacion": "The first: it brings the facts the next step uses and says which one is missing. The second is the most common mistake in a summary: it tells what was talked about, not what was said. The third tells the story of the chat and brings neither the quantity nor the paper. To choose, don't look at which is better written: make a list of what the next step needs and look for it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On Monday, a library's agent looked in the database and noted in the chat: “There are 4 copies of that book left”. On Thursday, in the same chat, someone asks how many there are now. Monday's message is pinned and the check finds it. What should be done?",
+      "opciones": [
+        "Answer 4, because the fact came from the database and the model didn't invent it",
+        "Look in the database again, because the fact was from Monday",
+        "Answer 4 and make clear that the check confirmed the number"
+      ],
+      "explicacion": "Look again. The fact came from a good place, and it was true on Monday. As in Data and databases, the database says how things are now; an old copy says how they were. The check only confirms that the “4” is written there. Pinning is for what was said once and still holds, not for what changes on its own and can be looked up again."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. No help. A swimming school builds each context like this: **all** the messages with the role `persona` always go in, and the room left over is for the latest, message by message, stopping at the first that doesn't fit. The cap is 60. The conversation: 1, `reglas`, 12 words. 2, `persona`, 15: asks to move their daughter to another group and gives her age. 3, `modelo`, 11: asks for `ver_grupos`, which lists the groups. 4, `herramienta`, 14: the groups with places. 5, `modelo`, 10: asks what time suits. 6, `persona`, 9: in the afternoon. Which messages go in and how much do they take up? What two problems does that context have? Propose a change in the way of choosing and say what goes in with it. Which fact would make you change your proposal?",
+      "respuesta_modelo": "The person's are 2 and 6: 24 words. Going backwards, 5 goes in and takes the count to 34, and 4 takes it to 48. 3 would take it to 59 and goes in too. 1 would take it to 71: it doesn't fit. Messages 2, 3, 4, 5 and 6 go, with 59 words. One problem shows now: the rules are missing. The other doesn't show yet: nothing joins 3 and 4, and with a cap of 58 the result would be left without its request. A possible change: pin 1 and 2, and treat 3 and 4 as a single block. What is pinned plus 6 adds up to 36; with 5 it's 46; the block, of 25, doesn't fit. Messages 1, 2, 5 and 6 go, with 46. The list of groups is left out, so it would have to be requested again, or the cap raised to 71, which is enough for everything. I would change the proposal if the rules could be written in fewer words, or if the next step needed that list.",
+      "explicacion": "The most likely mistake is to accept the context because the request and its result both went in. They went in because a sum happened to work out. That's why it's worth testing with a slightly lower cap too. The other mistake is to look for a fix that loses nothing: with 60 words not everything fits. Your proposal can be different if it says what goes in, how much it takes up and what it leaves out."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An agent was told that a customer is allergic to latex, and it offered latex gloves. It may be that the fact didn't reach the model, or that it reached it and it didn't use it. What lets you tell which?",
+      "opciones": [
+        "Asking the agent whether it knew about the allergy at that moment",
+        "Seeing whether the fact is in the conversation the program keeps",
+        "Seeing which messages went into the call that gave that answer"
+      ],
+      "explicacion": "The messages that went into that call. If the one about the allergy isn't there, it didn't reach it; if it is, it reached it and wasn't used. The most likely mistake is the second: the saved conversation has everything, and doesn't say what travelled. Asking the agent gives another text, written with the context of now. That's why it's best for the program to note, on each call, which message numbers it sent. And in a case like this, also for the program to check the allergy before offering anything."
+    }
+  }
+}

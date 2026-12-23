@@ -1,0 +1,141 @@
+{
+  "id": "agentes/04",
+  "titulo": "Qué ve el modelo en cada vuelta",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con listas, diccionarios, `for` e `if`, como en Resolución de problemas y programación. `continue`, `break` y `raise` se recuerdan acá.",
+    "Saber que un modelo de lenguaje recibe un texto en cada pedido y que su ventana de contexto se mide en tokens, como en Cómo funcionan los modelos de IA. El repaso lo recuerda.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa."
+  ],
+  "entender": [
+    "Por qué un dato que está en la conversación puede no haberle llegado al modelo.",
+    "Qué pierde cada forma de recortar: quedarse con lo último, resumir lo viejo o fijar lo que tiene que estar siempre.",
+    "Qué dice un control sobre el contexto y qué no dice sobre lo que va a hacer el modelo."
+  ],
+  "construir": {
+    "que": "Una función en Python que arma lo que se le manda al modelo sin pasarse de un tope: conserva siempre lo que marcaste como fijo, no separa un pedido de su resultado y completa con lo más nuevo. Corre en tu computadora, sin clave ni internet.",
+    "comprobar": "Escribí antes qué pierde cada una de las tres formas y compará con las corridas. Después probá la lista de fijos `[1, 2, 4, 8]`: los cuatro controles tienen que dar bien y, aun así, el día que le llega al modelo tiene que ser el viejo. Si solo contás los «bien», ese contexto parece correcto."
+  },
+  "objetivos": [
+    "Decir qué recibe el modelo en una llamada a partir de la conversación guardada, el tope y la forma de recortar.",
+    "Predecir qué se pierde al quedarse con lo último, al resumir y al fijar mensajes, y compararlo con la corrida.",
+    "Escribir en Python la función que arma el contexto con lo fijo, los pares completos y lo más nuevo.",
+    "Señalar qué comprueba un control sobre el contexto y mostrar con una corrida algo que no comprueba."
+  ],
+  "requiere": [],
+  "minutos": 271,
+  "bibliografia": [
+    {
+      "ref": "ms-contexto-es",
+      "grupo": "base",
+      "para_que": "En castellano, con traducción automática. Es la lectura de la práctica: «Gestión del Contexto» y «Fallos Comunes de Contexto»."
+    },
+    {
+      "ref": "ms-contexto-en",
+      "grupo": "base",
+      "para_que": "En inglés. El original de la misma página, que manda si la traducción no se entiende."
+    },
+    {
+      "ref": "perdido-en-el-medio",
+      "grupo": "base",
+      "para_que": "En inglés. El resumen cuenta que varios modelos de 2023 aprovechaban peor un dato ubicado en el medio de un texto largo."
+    },
+    {
+      "ref": "anthropic-contexto",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Compaction» explica cómo resumen una conversación larga en un agente real y advierte qué se arriesga al resumir de más."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En un centro cultural, Julián prepara una muestra con un asistente hecho con un modelo de lenguaje. En el segundo mensaje escribe: «La sala tiene que quedar libre a las 19, porque hay otra actividad». Siguen sesenta mensajes sobre los cuadros, las luces y los carteles; en uno cambia el orden de dos cuadros. Al final pide: «Armame el horario del día». El programa solo puede mandarle al modelo una parte de la charla: lo que ocupan unos diez mensajes. ¿Cuáles mandarías y por qué? ¿Qué se perdería si mandaras los últimos diez? ¿Y si mandaras un resumen? Por último, ¿cómo te darías cuenta, antes de ver el horario, de que faltó algo? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Diez mensajes de sesenta (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que no se manda, no está (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué viajó (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres formas de recortar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué se pierde (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Mirar lo que se mandó (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un control (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-que-ve-el-modelo",
+      "verifica": "labs/04-que-ve-el-modelo/check.sh",
+      "titulo": "Veinte mensajes y un tope (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá en qué función pasa eso y qué mira esa línea. Después pensá qué fijos o qué tope darían otra cosa.",
+      "titulo": "Las notas sobre la función que arma el contexto (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

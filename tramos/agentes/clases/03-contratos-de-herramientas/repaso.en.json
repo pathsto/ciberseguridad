@@ -1,0 +1,32 @@
+{
+  "original": "462295aa1942",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Two programs record rehearsals in the same table of a choir. One checks that the length is positive; nobody gave the other that check, and a rehearsal of minus twenty minutes appeared. A third program may be added tomorrow. Where is the best place for the rule?",
+      "opciones": [
+        "In instructions for whoever writes the next program",
+        "In the definition of the table",
+        "In the second program, which is the one that failed"
+      ],
+      "explicacion": "In the table, with a constraint such as `CHECK`, from class 8 of Data and databases. It’s checked on every write, wherever it comes from. The most likely mistake is to fix the second program: it covers today’s case and leaves the third one’s open. Instructions inform and stop no one. Today the same difference appears between what is explained to a model and what a program checks."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A language model, with no other connection, is asked to book a table at a club. It answers: “Done, table 4 is booked for 8 pm”. What do you know from that?",
+      "opciones": [
+        "That the model wrote that sentence",
+        "That table 4 was free at that time",
+        "That the booking exists, though it may be for another time"
+      ],
+      "explicacion": "Only that it wrote that sentence. A language model returns text, and it can write something false with confidence, as you saw in How AI models work. With no connection to the bookings it couldn’t book anything. The other two answers take part of the sentence as true because it sounds specific. For something to change, a program has to do it; today you’ll see how the model asks it to and what gets checked first."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program records how many tickets each person buys with `INSERT INTO ventas (persona, cantidad) VALUES (?, ?)`, and passes the values separately. `ventas` is “sales” and `cantidad` is “quantity”. Someone types `-3` as the quantity. The table has no constraints. What happens?",
+      "opciones": [
+        "It gives an error: the `?` reject dangerous values",
+        "It’s saved as text, so that it doesn’t change the query",
+        "It’s saved: the `?` don’t check whether the value makes sense"
+      ],
+      "explicacion": "-3 is saved. The `?`, from class 12 of Data and databases, make the value travel separately and not be read as part of the query. That says nothing about whether the value is any good. The most likely mistake is the first, which asks the parameters for a job they don’t do. They’re two different precautions, and both are needed. Today’s is checking that what arrives is what was agreed."
+    }
+  }
+}

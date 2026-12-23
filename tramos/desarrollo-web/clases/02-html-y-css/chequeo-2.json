@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un formulario para alquilar canoas tiene esto: `<label for=\"tel\">Teléfono</label> <input id=\"tel\" name=\"telefono\">` y, más abajo, `<label for=\"tel\">Teléfono de un familiar</label> <input id=\"tel\" name=\"familiar\">`. ¿Qué pasa al tocar la segunda etiqueta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se activa el segundo campo, que es el que está al lado",
+        "Se activa el primer campo, el primero que tiene ese `id`",
+        "No pasa nada: el navegador descarta los `id` repetidos"
+      ],
+      "correcta": 1,
+      "explicacion": "Se activa el primero. La etiqueta busca un elemento con ese `id` y se queda con el primero que encuentra. La primera opción supone que la cercanía une, y no une: por eso el error no se nota mirando. El segundo campo queda sin etiqueta, aunque tenga un texto al lado. Se arregla con otro `id`, por ejemplo `tel-familiar`, y el mismo valor en su `for`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un formulario para donar libros, el campo «Barrio» tiene su etiqueta unida y al tocarla se activa. Al servidor le llegan todos los datos menos el barrio, que la persona escribió. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el campo tiene `name`",
+        "Si el `for` coincide con el `id`",
+        "Si el campo tiene `required`"
+      ],
+      "correcta": 0,
+      "explicacion": "Si tiene `name`: con ese nombre viaja el dato, y sin él el navegador no lo envía. El `for` y el `id` están bien, porque la etiqueta activa el campo; sirven para la página y no para el envío. `required` avisaría si estuviera vacío, y no lo estaba. Los tres nombres suelen llevar el mismo valor, y por eso es fácil creer que uno reemplaza a otro."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Quien prueba un formulario con el teclado pasa por todos los campos y, después del último, el foco sale de la página. El botón «Inscribirme» se ve y nunca recibió el foco. En su computadora, `Tab` llega a los botones de otras páginas. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el botón tenga el mismo color que el fondo",
+        "Que al `<button>` le falte el atributo `type`",
+        "Que sea un `<div>` pintado como un botón"
+      ],
+      "correcta": 2,
+      "explicacion": "Que sea un `<div>`. Un `<button>` recibe el foco solo; un `<div>`, no, aunque se vea igual. El dato de las otras páginas descarta un ajuste de la computadora. Sin `type`, un `<button>` adentro de un formulario lo envía, y el foco le llega igual. El color no cambia adónde llega `Tab`, y el enunciado dice que el botón se ve."
+    }
+  ]
+}

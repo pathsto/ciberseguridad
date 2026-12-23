@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una radio barrial, la clave de un servicio va en `Environment=`. Alguien pone el archivo de la unidad con permisos `-rw-------`, a nombre de root. ¿Quién puede averiguar la clave ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo root, porque nadie más abre el archivo",
+        "root y la cuenta del servicio",
+        "Cualquier cuenta que le pregunte a systemd por ese servicio"
+      ],
+      "correcta": 2,
+      "explicacion": "Cualquier cuenta. `systemctl show` contesta con la configuración que systemd ya leyó, y no hace falta abrir el archivo. La primera opción mira un solo lugar, el que se corrigió. La segunda suma a la cuenta del servicio, que en efecto la tiene en su entorno, y se olvida de la misma puerta. Para no cometer este error, seguí el dato: quién lo leyó y a quién se lo cuenta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Querés saber si las demás cuentas de un equipo pueden ver una clave que va en los argumentos de un programa. ¿Qué prueba lo muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`sudo ps -ww -o args= -p` con el número del proceso",
+        "`sudo -u visita ps -ww -o args= -p` con el número del proceso",
+        "`ls -l` sobre el archivo del programa"
+      ],
+      "correcta": 1,
+      "explicacion": "La que se hace con otra cuenta. `sudo ps` corre como root, que ve casi todo: encontrarla así no dice nada de los demás. `ls -l` muestra quién puede abrir el programa, no con qué argumentos arrancó. El error más común es probar con la cuenta que uno tiene a mano. La cuenta de la prueba tiene que ser la que te preocupa."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una biblioteca saca la clave de la unidad y la pone en un archivo que lee solo root. El servicio corre con su propia cuenta. ¿Qué problema nuevo aparece?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servicio tampoco puede leer el archivo",
+        "Ninguno: el servicio lo lee porque lo arranca systemd, que corre como root",
+        "El archivo queda a la vista en `systemctl show`"
+      ],
+      "correcta": 0,
+      "explicacion": "El servicio se queda afuera. Si no lo sabías, está bien: es lo que resuelve la próxima lectura. El kernel mira con qué cuenta corre el programa, y no es root. La segunda opción confunde quién lo arranca con quién lo ejecuta. La tercera es a medias cierta: systemd puede mostrar la ruta de un archivo, no lo que tiene adentro. Falta alguien que lea el archivo como root y le pase el contenido solo a ese servicio."
+    }
+  ]
+}

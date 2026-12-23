@@ -1,0 +1,55 @@
+{
+  "original": "896202c5d3a0",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A dolls’ hospital receives photos and a sentence. Today a person reads the sentence and chooses between “hair”, “eyes” and “joint”. It wants to automate this. Someone gathered 100 sentences with the correct answer and wrote rules while looking at them: they get 97 right. What is missing to know whether the rules are enough?",
+      "opciones": [
+        "Testing them with sentences that weren’t looked at while writing them",
+        "Writing three more rules, one for each error left",
+        "Comparing the 97 with what a model would answer"
+      ],
+      "explicacion": "Testing them with other sentences. The rules were written looking at those 100, so the 97 says how well they fit them. The most likely mistake is the second one: it gets to 100 out of 100 and gives no information about the next sentence. Comparing with a model can come later, if the rules aren’t enough, and it would also have to be done with new sentences."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a bell factory, a request comes in with the bell’s code and the answer has to say how long until it’s finished. A program looks up the code, subtracts two dates and answers. Someone proposes replacing it with an agent “because it uses a tool and has to decide”. What fact would support the change?",
+      "opciones": [
+        "That ten times more requests arrive per day",
+        "That in each case different things have to be found out",
+        "That people prefer to receive a friendlier answer"
+      ],
+      "explicacion": "That each case forces you to find out different things, depending on what turns up along the way. Then the path can’t be written down. The most likely mistake is the first one: more requests is a reason for something cheaper and faster, and that’s the program. A friendlier answer is achieved by changing the text, or at most with one call."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A choir uses a model that reads messages and answers “coming” or “absent” for the rehearsal. If it gets it wrong, the conductor corrects it in the spreadsheet. Now they want that same answer to send, by itself, the final dismissal to anyone who missed three times; whoever is dismissed loses their place and another person comes in. What changes?",
+      "opciones": [
+        "Nothing: the model still reads the same messages",
+        "An agent is needed, because now absences have to be counted",
+        "The dismissal has to be decided by a person"
+      ],
+      "explicacion": "A person decides the dismissal. Reading the message is still for one call, and counting three absences is for a program. What changed is what happens if there’s a mistake: before, it was corrected in the spreadsheet, and now someone loses a place that another person has already taken. The most likely mistake is the first one: looking only at the model’s task and not at what is done with its answer."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A model has to summarize a member’s whole conversation with a library: it’s months of messages. The program sends everything in each call, and recently the summary has stopped mentioning the first messages. Nobody changed the model or the prompt. What would you look at first?",
+      "opciones": [
+        "Whether the model forgot what it read in earlier calls",
+        "Whether what is sent still fits in the context window",
+        "Whether an agent is needed to reread the old messages"
+      ],
+      "explicacion": "Whether it fits in the context window, the maximum number of tokens, the pieces of text a model works with, that it can receive at once. The conversation has been growing, and if it goes over, something is left out: the program or the service cuts it. It’s class 13 of How AI models work. The most likely mistake is the first one: between one call and the next the model doesn’t keep the conversation, it only has what it is sent. An agent is the most complicated solution, and first you have to know what the problem is."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A network of vegetable gardens wants to automate four jobs. **(a)** Leave a note in each garden’s record that it’s due for watering today, according to a calendar already entered; an extra note gets deleted. **(b)** Read what each garden writes about its plants and choose one of five known pests; nobody found words that are repeated, reading is enough and the team corrects the record if it’s wrong. **(c)** Find out why a garden has run out of water: a sensor is looked at and, depending on what it shows, what to look at next is chosen; the last eight cases followed eight paths, and it all ends in a repair request that can be cancelled. **(d)** Answer whether a garden can sell at the neighbouring town’s fair: the subject has never been discussed. Say who resolves each one and what fact decides it. Then choose one, write a case with its correct result **before** automating anything, and say what fact would make you change that decision.",
+      "respuesta_modelo": "(a) Rules: a date that is already entered decides it. (b) One call to a model: there are no fixed words, reading is enough and it gets corrected. (c) An agent: each sensor decides the next one, the paths aren’t repeated and the request can be cancelled. (d) A person: nobody has decided it, so the fact doesn’t exist. A case for (c): “the tank is full and the pump doesn’t turn on; it has to end in a repair request for the pump”. I’d change the decision on (c) if, after gathering more cases, almost all of them followed two or three paths: then I’d write a program.",
+      "explicacion": "The reference answer is rules, one call, an agent and a person. The two most likely mix-ups are these. In (b), choosing rules because there are only five pests: that there are few answers doesn’t make the messages alike. In (d), choosing an agent “so that it finds out”: there’s nowhere to look. Your fact for changing the decision works if it can be found out and if it touches one of the questions: words that are repeated, paths that are repeated, a new policy or a mistake that can no longer be undone. “That there’s a better model” isn’t enough, because it doesn’t say what would change in the job."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A magazine tests a model with 20 letters from readers. An email sums up: “It answered 15 well. It answered the other 5 all the same, and stated as true things the magazine never said”. The answers are published by themselves. What change would you ask for before going on?",
+      "opciones": [
+        "Moving to an agent, so that it makes several attempts",
+        "Keeping it as a draft for someone to read before publishing",
+        "Asking it in the prompt to answer only when it’s sure"
+      ],
+      "explicacion": "Keeping it as a draft. What is published has already been read by someone, and 5 out of 20 state false things. With a draft, the mistake is corrected before it goes out. The most likely mistake is the third one: asking for that may help, but a model can sound sure and be making things up, so it guarantees nothing. An agent with more attempts would go on publishing with nobody looking."
+    }
+  }
+}

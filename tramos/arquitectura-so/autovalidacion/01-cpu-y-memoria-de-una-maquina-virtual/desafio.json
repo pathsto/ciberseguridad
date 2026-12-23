@@ -1,0 +1,16 @@
+{
+  "id": "arquitectura-so/desafio-01",
+  "titulo": "Explicar cómo usa la máquina virtual la CPU y la memoria",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "clases": ["arquitectura-so/01", "arquitectura-so/02", "arquitectura-so/03"],
+  "objetivos": [
+    "Seguir instrucción por instrucción un programa que corre dentro de una máquina virtual",
+    "Llevar cada dirección del programa a la memoria real y decir quién interviene si algo falta",
+    "Contar los hits y misses de la caché y predecir cómo crecen con más datos",
+    "Mover un dato para que la caché sirva, y explicar por qué cambiar un frame no lo logra",
+    "Repartir la CPU y la memoria del host entre dos máquinas virtuales, con las cuentas a la vista"
+  ],
+  "minutos": 110
+}
