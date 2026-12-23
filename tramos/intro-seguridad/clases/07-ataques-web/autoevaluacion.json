@@ -10,14 +10,14 @@
         "A Lía por participar en el ensayo"
       ],
       "correcta": 1,
-      "explicacion": "A Ana. Producción puede cambiar horarios. Asignar la sala o participar del ensayo no autoriza esa edición. Repaso previsto: clase 10."
+      "explicacion": "A Ana. Producción puede cambiar horarios. Asignar la sala o participar del ensayo no autoriza esa edición."
     },
     {
       "id": "final-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un observatorio recibe dos avisos de igual longitud. Un resumen registra la hora y el tamaño de cada uno, sin el contenido. Una operadora sostiene que son el mismo aviso duplicado. ¿Qué aceptarías y qué comparación podría refutarla?",
       "respuesta_modelo": "Constan los horarios y la igualdad de tamaño, no de contenido. Un byte distinto en la misma posición de los dos payloads refutaría que sean idénticos.",
-      "explicacion": "Aceptá la coincidencia de tamaño, no la de contenido. Con igual cantidad de bytes pueden cambiar tanto los valores como su orden. Repaso previsto: clase 11."
+      "explicacion": "Aceptá la coincidencia de tamaño, no la de contenido. Con igual cantidad de bytes pueden cambiar tanto los valores como su orden."
     },
     {
       "id": "final-3",
@@ -29,28 +29,28 @@
         "Fijar un perfil y reservar el dato al grupo"
       ],
       "correcta": 0,
-      "explicacion": "Fijar la consulta y usar un parámetro para el idioma previene SQL injection por ese valor. El formato y el perfil resuelven problemas distintos. Repaso previsto: clase 13."
+      "explicacion": "Fijar la consulta y usar un parámetro para el idioma previene SQL injection por ese valor. El formato y el perfil resuelven problemas distintos."
     },
     {
       "id": "final-4",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una clínica envió un informe por un canal TLS 1.3 verificado al portal previsto. El portal registró una lectura por un perfil de guardia. El reglamento solo permite leer al equipo de turno de ese paciente. Antes de decidir si hubo acceso indebido, ¿priorizarías revisar el canal o la asignación de guardia? Justificá qué cruzarías y qué aporta TLS.",
       "respuesta_modelo": "Priorizaría la asignación. Identificaría al lector y cotejaría su asignación al paciente a esa hora. TLS protege el trayecto, no acredita esa asignación.",
-      "explicacion": "Contrastá identidad, paciente y turno. El perfil genérico no demuestra la relación y un canal protegido tampoco otorga permisos. Repaso previsto: clase 10."
+      "explicacion": "Contrastá identidad, paciente y turno. El perfil genérico no demuestra la relación y un canal protegido tampoco otorga permisos."
     },
     {
       "id": "final-5",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En un torneo, el navegador de una árbitra ejecutó código no previsto procedente del apodo de un equipo. El comité propone cambiar quién puede inscribir equipos. ¿Qué riesgo muestra el incidente y por qué esa medida no basta? Si el apodo debe aparecer como texto de un párrafo, ¿qué cambiarías primero?",
       "respuesta_modelo": "Es compatible con XSS al publicar el apodo. Restringir las inscripciones no decide cómo se presenta el texto. Exigiría codificación para texto HTML al componer el párrafo.",
-      "explicacion": "Atendé primero la salida del apodo como texto HTML para prevenir XSS. Incluso los apodos aportados por equipos autorizados necesitan ese tratamiento. Repaso previsto: clase 09."
+      "explicacion": "Atendé primero la salida del apodo como texto HTML para prevenir XSS. Incluso los apodos aportados por equipos autorizados necesitan ese tratamiento."
     },
     {
       "id": "final-6",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una radio informa que negó una modificación de la grilla. Su único respaldo es una norma que prohíbe modificarla fuera de turno. ¿Qué afirmarías hoy y qué evidencia te haría revisar el informe?",
       "respuesta_modelo": "Solo consta la prohibición. Pediría el registro de la decisión para esa solicitud y su resultado. Si se aplicó el cambio, retiraría la afirmación de rechazo.",
-      "explicacion": "Hay una regla, no un resultado acreditado. Hace falta el desenlace de esa solicitud, que también podría contradecir el informe. Repaso previsto: clase 14."
+      "explicacion": "Hay una regla, no un resultado acreditado. Hace falta el desenlace de esa solicitud, que también podría contradecir el informe."
     }
   ]
 }

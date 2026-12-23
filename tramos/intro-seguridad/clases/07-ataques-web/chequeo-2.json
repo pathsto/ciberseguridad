@@ -10,21 +10,21 @@
         "El tipo de presentación"
       ],
       "correcta": 0,
-      "explicacion": "El lugar de residencia cambia. El recuento y el tipo de informe forman parte del trabajo ya fijado. Repaso previsto: clase 10."
+      "explicacion": "El lugar de residencia cambia. El recuento y el tipo de informe forman parte del trabajo ya fijado."
     },
     {
       "id": "c2-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una librería tiene dos consultas parametrizadas. Una cuenta ejemplares de una editorial y otra suma sus ventas. El informe dice que, por recibir el mismo nombre, ambas dan la misma instrucción a la base. ¿Qué corregirías y con qué dato?",
       "respuesta_modelo": "El nombre puede coincidir, pero una consulta cuenta ejemplares y la otra suma ventas. Compararía las operaciones fijadas en cada plantilla.",
-      "explicacion": "Coincide el valor, no el trabajo. La plantilla determina si la base cuenta o suma; el nombre de la editorial no elige entre esas operaciones. En la ferretería, el largo admitido tampoco acredita que el nombre se entregue como parámetro. Repaso previsto: clase 11."
+      "explicacion": "Coincide el valor, no el trabajo. La plantilla determina si la base cuenta o suma; el nombre de la editorial no elige entre esas operaciones. En la ferretería, el largo admitido tampoco acredita que el nombre se entregue como parámetro."
     },
     {
       "id": "c2-3",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un archivo documenta una consulta parametrizada de recibos privados. ¿Alcanza para permitir que un visitante lea un recibo? Justificá.",
       "respuesta_modelo": "No. Falta establecer si el visitante tiene permiso de lectura para ese recibo.",
-      "explicacion": "No alcanza: mantener un valor separado de una instrucción no decide quién puede recibir el resultado. Repaso previsto: clase 10."
+      "explicacion": "No alcanza: mantener un valor separado de una instrucción no decide quién puede recibir el resultado."
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "original": "97a16320a07d",
+  "original": "e74c7472f498",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A publisher uses HTTPS to send manuscripts to a portal that receives the full text. Which person is kept from reading the text directly thanks to the properly verified channel?",
@@ -8,17 +8,17 @@
         "Whoever looks at the stored original",
         "Whoever prepares the copy at the destination"
       ],
-      "explicacion": "The protection separates the observer on the path from the endpoints. Whoever has access to the original or prepares a readable copy already has another way in. The observer on the link can still see the name of the portal's site. Planned review: class 10."
+      "explicacion": "The protection separates the observer on the path from the endpoints. Whoever has access to the original or prepares a readable copy already has another way in. The observer on the link can usually still see the name of the portal's site."
     },
     "c3-2": {
       "enunciado": "Fictional case. The cooperative can send the thumbnails to the printing machine or to the archive machine. Proof of a TLS connection, issued by the intake server at the time of the transmission, turns up. What data about that connection would you look for to tell the two destinations apart?",
       "respuesta_modelo": "I would look for the verified identity of the destination server of that connection and compare it with the names assigned to printing and archive.",
-      "explicacion": "The time and the origin may match. To tell the machines apart you need a piece of data from the other end that distinguishes them. If both share the same identity, I would also ask for the reception log for the thumbnail. Planned review: class 10."
+      "explicacion": "The time and the origin may match. To tell the machines apart you need a piece of data from the other end that distinguishes them. If both share the same identity, I would also ask for the reception log for the thumbnail."
     },
     "c3-3": {
       "enunciado": "Fictional case. A club signs a purchase on a site whose name was verified correctly. What evidence would you look for before paying a new seller in advance?",
       "respuesta_modelo": "Independent proof that the seller delivers on their orders.",
-      "explicacion": "Checking the site's name is not an assessment of commercial reliability. Planned review: class 08."
+      "explicacion": "Checking the site's name is not an assessment of commercial reliability."
     }
   }
 }

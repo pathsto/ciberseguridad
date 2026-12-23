@@ -1,24 +1,24 @@
 {
-  "original": "e74a59242dc1",
+  "original": "72e131b7a533",
   "preguntas": {
     "c1-1": {
-      "enunciado": "Fictional case. A delivery rider guesses which dish an office ordered by comparing earlier deliveries. His list contains only times and addresses. How would you classify the dish in his report?",
+      "enunciado": "Fictional case. A delivery rider correctly guesses which dish an office ordered by comparing earlier deliveries. His list contains only times and addresses. How would you classify the dish in his report?",
       "opciones": [
         "A note from the restaurant",
         "A piece of data from the list",
         "A personal conclusion"
       ],
-      "explicacion": "Guessing right is not the same as observing. The dish is not in the available fields and was deduced by comparing deliveries. Planned review: class 08."
+      "explicacion": "Guessing right is not the same as observing. The dish is not in the available fields and was deduced by comparing deliveries."
     },
     "c1-2": {
       "enunciado": "Fictional case. A raffle system shows the chosen number on a receipt issued at the destination. Who can attest to that value, and what human reading is still to be proven?",
       "respuesta_modelo": "The system that issued the receipt. There is no evidence that anyone looked up the number.",
-      "explicacion": "Automatic generation does not show that anyone looked at the receipt. Planned review: class 09."
+      "explicacion": "Automatic generation does not show that anyone looked at the receipt."
     },
     "c1-3": {
       "enunciado": "Fictional case. A radio station's summary of transmissions keeps only the day. What is missing to decide whether the operator had access to the song title when logging the transmission?",
       "respuesta_modelo": "Knowing what data the operator received before putting the summary together.",
-      "explicacion": "Ask for the log of what the operator received before putting the summary together. The summary may have left out the title even if the operator could see it. Planned review: class 09."
+      "explicacion": "Ask for the log of what the operator received before putting the summary together. The summary may have left out the title even if the operator could see it."
     }
   }
 }
