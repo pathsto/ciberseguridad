@@ -89,7 +89,7 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 - `objetivos`: de uno a cinco, con verbos observables, como en las clases. Cada objetivo tiene al menos una prueba automática o un criterio de la rúbrica que lo mida.
 - `red: false` es lo normal: el entorno corre con `--network none`. Si un desafío necesita red, la consigna dice por qué y la red queda entre contenedores del propio desafío, nunca hacia internet.
 - `pruebas`: el `id` de cada prueba de `verificar.sh` y los objetivos que mide. El CI lo usa para controlar que no hacer nada falla al menos una prueba por objetivo.
-- `semillas_ci`: cuántas instancias distintas prueba el CI en cada cambio, más las de `pruebas/semillas-de-regresion.txt`, si existe.
+- `semillas_ci`: cuántas instancias distintas prueba el CI cada vez que corre el desafío, más las de `pruebas/semillas-de-regresion.txt`, si existe.
 
 ### La instancia
 
@@ -114,7 +114,7 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 
 ### Los controles que corre el CI
 
-En cada pull request y en cada cambio en main, para cada desafío y para `semillas_ci` semillas distintas, más las de `pruebas/semillas-de-regresion.txt` si existe, el workflow [Desafíos](.github/workflows/desafios.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh):
+En cada pull request, para cada desafío que cambió, y en cada cambio en main, para todos, con `semillas_ci` semillas distintas, más las de `pruebas/semillas-de-regresion.txt` si existe, el workflow [Desafíos](.github/workflows/desafios.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh). Un pull request que toca `.github/`, `desafiar.sh` u otro archivo que un desafío podría usar también los corre todos:
 
 | Control | Tiene que dar |
 |---|---|
@@ -127,7 +127,7 @@ En cada pull request y en cada cambio en main, para cada desafío y para `semill
 | Todo lo anterior con un usuario común, sin red y con tiempo límite, en Linux y en Docker | Igual que arriba |
 | Generar con la misma semilla en Docker y en Bash local | Las mismas respuestas |
 
-Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos para que "nadie lea nada", restaurar todo desde la copia más vieja o escribir todas las opciones en el archivo de respuestas. Cada desafío trae al menos dos. Una trampa resuelve todo bien salvo su atajo, para que se vea qué prueba la frena, y su atajo tiene que cambiar algo en cualquier instancia. Cuando alguien encuentra un atajo nuevo que pasa, se agrega como trampa y se corrigen las pruebas. Si un control falla solo con algunas semillas, se corrige la causa y la semilla se suma a `pruebas/semillas-de-regresion.txt`: el CI la prueba siempre.
+Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos para que "nadie lea nada", restaurar todo desde la copia más vieja o escribir todas las opciones en el archivo de respuestas. Cada desafío trae al menos dos. Una trampa resuelve todo bien salvo su atajo, para que se vea qué prueba la frena, y su atajo tiene que cambiar algo en cualquier instancia. Cuando alguien encuentra un atajo nuevo que pasa, se agrega como trampa y se corrigen las pruebas. Si un control falla solo con algunas semillas, se corrige la causa y la semilla se suma a `pruebas/semillas-de-regresion.txt`: el CI la prueba cada vez que corre el desafío.
 
 ### La solución
 

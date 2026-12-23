@@ -37,7 +37,11 @@ npm run traducir -- ../ciberseguridad    # qué falta traducir o quedó viejo, c
 npm run dev -w site                      # el sitio en http://localhost:4321
 ```
 
-Un laboratorio se prueba de punta a punta igual que en el CI, con un usuario común (no root): `.github/probar-lab.sh tramos/intro-seguridad/labs/01-que-se-protege linux`, o `docker` en lugar de `linux` si tiene `Dockerfile`, para correrlo en Docker y sin red. Un desafío se genera y se verifica con `bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller`. En cada pull request, GitHub Actions corre los laboratorios y los desafíos, y el CI de la app valida el `main` de este repo. Cuando un push a `main` los pasa, el workflow «Avisar al sitio» le pide a Cloudflare que rearme pathsto.org.
+Un laboratorio se prueba de punta a punta igual que en el CI, con un usuario común (no root): `.github/probar-lab.sh tramos/intro-seguridad/labs/01-que-se-protege linux`, o `docker` en lugar de `linux` si tiene `Dockerfile`, para correrlo en Docker y sin red. Un desafío se genera y se verifica con `bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller`. El CI de la app valida el `main` de este repo.
+
+En cada pull request, GitHub Actions corre solo los laboratorios y desafíos que cambiaron, más los laboratorios que leen una clase que cambió. Corre todos si el cambio toca `.github/`, `desafiar.sh` u otro archivo que cualquiera podría usar, o si no puede comparar con la base. En cada push a `main` corre siempre todos y, cuando pasan, el workflow «Avisar al sitio» le pide a Cloudflare que rearme pathsto.org. La lista elegida y el motivo están en el resumen de cada corrida; la regla, en [`.github/elegir-pruebas.sh`](.github/elegir-pruebas.sh).
+
+On each pull request, GitHub Actions runs only the labs and challenges that changed, plus the labs that read a class that changed. It runs all of them if the change touches `.github/`, `desafiar.sh` or another file any of them could use, or if it cannot compare with the base. Every push to `main` always runs all of them and, when they pass, the "Avisar al sitio" workflow asks Cloudflare to rebuild pathsto.org. The chosen list and the reason are in the summary of each run; the rule is in [`.github/elegir-pruebas.sh`](.github/elegir-pruebas.sh).
 
 ## Cómo contribuir · Contributing
 

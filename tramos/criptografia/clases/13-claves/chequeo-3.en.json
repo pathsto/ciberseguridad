@@ -1,0 +1,32 @@
+{
+  "original": "60e7d2819391",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The data key for a museum's donor file leaked, together with its box. The museum gives it another data key, encrypts the file again and destroys the leaked key. What's left unsolved?",
+      "opciones": [
+        "The names that were in the file that day: whoever took the copy can read them",
+        "The other files: they have to be encrypted again with other keys",
+        "Nothing, if the leaked key was destroyed on all of the museum's machines"
+      ],
+      "explicacion": "What was copied can be read. That person has the old box and their own copy of the key: destroying the museum's doesn't touch theirs. Encrypting again looks after the file from today on. The other files have other data keys, and nothing that was copied leads to them. What's missing isn't cryptography: telling those people and deciding what to do."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. For a month, an agent sorted a real estate agency's files with the master key in its configuration. The errand ended and its configuration was deleted. What's missing so that the files can no longer be opened with that key?",
+      "opciones": [
+        "Nothing: without the configuration, the agent no longer has the key",
+        "Changing keys: it may be in its logs, its messages or a copy",
+        "Asking the agent to confirm that it deleted it"
+      ],
+      "explicacion": "Changing keys. The master key spent a month in a place the agency doesn't fully control, and deleting a file doesn't show that there aren't other copies. Since the agent could also read the folder, the data keys are included. The agent confirming it isn't proof: it may not know where the key ended up. If it had asked for the operations, no longer serving it would have been enough."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A sailing club gives its agent a service window that has the key. The window opens any file it's asked for and writes nothing down. What's protected?",
+      "opciones": [
+        "The files and the key: the agent has no way to decrypt",
+        "The files that aren't in the agent's errand",
+        "The key, and not the files"
+      ],
+      "explicacion": "The key, nothing else. The agent can't decrypt on its own, but it doesn't need to: it asks and receives. If a text tricks it into asking for another file, the window opens it, and nobody finds out. To look after the files, the window needs rules about what it opens for each errand, and a log so you can go back over it later."
+    }
+  }
+}

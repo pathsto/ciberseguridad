@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Un push nuevo a un pull request cancela su corrida anterior. En main cada corrida
+# tiene su propio grupo: no se cancela ninguna.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   buscar:
     name: Lista de desafíos
@@ -21,27 +27,17 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # El commit de unión y sus padres, para comparar con la base del pull request.
+          fetch-depth: 2
 
       - name: Buscar desafíos
         id: buscar
-        run: |
-          shopt -s nullglob
-          pruebas='[]'
-          for desafio in tramos/*/desafios/*/; do
-            desafio=${desafio%/}
-            [[ -f "$desafio/desafio.json" ]] || { echo "::error::$desafio no tiene desafio.json"; exit 1; }
-            modos=(linux)
-            if [[ -f "$desafio/entorno/Dockerfile" ]]; then modos+=(docker); fi
-            for modo in "${modos[@]}"; do
-              pruebas=$(jq -c --arg d "$desafio" --arg m "$modo" '. + [{desafio: $d, modo: $m}]' <<< "$pruebas")
-            done
-          done
-          echo "pruebas=$pruebas" | tee -a "$GITHUB_OUTPUT"
+        run: .github/elegir-pruebas.sh desafios
 
   desafio:
     name: ${{ matrix.prueba.desafio }} (${{ matrix.prueba.modo }})
     needs: buscar
-    # Sin desafíos se saltea y el workflow termina bien.
+    # Sin desafíos para correr se saltea y el workflow termina bien.
     if: ${{ needs.buscar.outputs.pruebas != '' && needs.buscar.outputs.pruebas != '[]' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20

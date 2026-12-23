@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una escribanía publica en su página una clave pública para que le manden documentos cifrados. Los abre con su clave privada, que no tiene nadie más. Llega un documento que dice ser de una clienta y abre sin ningún error. ¿Qué sabe la escribanía?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo mandó la clienta: con el documento de otra persona habría dado error",
+        "Que lo mandó la clienta, o alguien que le copió la clave a ella",
+        "Que lo cifraron para la escribanía, y que pudo hacerlo cualquiera"
+      ],
+      "correcta": 2,
+      "explicacion": "Que lo cifraron para ella, y que pudo ser cualquiera. Para cifrar alcanza con la clave que está en la página. El error más probable es la primera opción: «abre bien» suena a «es de quien dice». La segunda confunde cifrar con firmar: la clienta no usó ninguna clave suya, así que no había nada que copiarle. Para saber quién fue hace falta algo que solo la clienta pueda hacer, como firmarlo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un observatorio cifra sus placas con HPKE y pone en el info `placas/v1/` y el número. Alguien pone la copia de la placa 15 en el lugar de la 12. El programa busca la 12 y arma el info con ese número. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No abre: esa copia se hizo con el info de la 15",
+        "Abre y muestra la 15 como si fuera la 12",
+        "Abre, y el info que trae adentro muestra que es la 15"
+      ],
+      "correcta": 0,
+      "explicacion": "No abre. Al cifrar se usó el 15 y al abrir, el 12: no son los mismos bytes. La segunda opción pasaría si el info no llevara el número. La tercera es la confusión más común: el info no viaja adentro de la copia, lo arma quien abre. Por eso importa que salga de lo que se busca y no de lo que dice el archivo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una bodega recibe copias cifradas con HPKE de su máquina de embotellar. Apareció una inventada que abre bien. Quien la hizo conoce la clave pública y sabe cómo se arma el info. ¿Qué cambio permitiría rechazar la próxima?",
+      "tipo": "opcion",
+      "opciones": [
+        "Poner en el info el nombre de la máquina que manda",
+        "Que la máquina firme cada copia, y la bodega compruebe la firma",
+        "Crear un par de claves nuevo y volver a publicar la clave pública"
+      ],
+      "correcta": 1,
+      "explicacion": "La firma. Hace falta algo que solo pueda hacer la máquina, y que la bodega compruebe con una clave que guardó por su cuenta. El nombre en el info lo puede escribir cualquiera que sepa cómo se arma. Con un par nuevo pasa lo mismo que antes: la clave pública nueva también se ve. El error más probable es el primero, porque el info «dice» quién manda; decirlo no lo prueba."
+    }
+  ]
+}
