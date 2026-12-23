@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cooperativa tiene 5 bolsas de semillas de zapallo. La sesión A corre `UPDATE semillas SET bolsas = bolsas - 3 WHERE id = 7 AND bolsas >= 3` y no confirma. La B corre lo mismo, pero con 2 en lugar de 3 en los dos lugares, y espera. A confirma. ¿Qué responde B y cuántas bolsas quedan?",
+      "opciones": [
+        "`UPDATE 0` y quedan 2: la fila cambió mientras B esperaba",
+        "`UPDATE 1` y quedan 0: con las 2 que hay, su condición se cumple",
+        "`UPDATE 1` y quedan 3: B hace la resta sobre las 5 que había al pedir"
+      ],
+      "correcta": 1,
+      "explicacion": "`UPDATE 1`, y quedan 0. Al terminar la espera, B revisa su condición con el número actualizado: quedan 2 y pide 2. Después resta desde ese 2. La primera opción cree que esperar siempre termina en cero: solo pasa si la condición dejó de cumplirse. La tercera perdería el descuento de A. Eso ocurre cuando el programa hace la resta por su cuenta y escribe el resultado, no cuando la hace la base sobre la fila."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una pileta, el programa lee que quedan 4 armarios, calcula 3 y corre `UPDATE pileta SET armarios = 3`. Dos cajas lo hacen a la vez, y las dos leen 4. Al final dice 3 y hay dos armarios entregados. La tabla tiene la regla `CHECK (armarios >= 0)`. ¿Qué cambio, por sí solo, deja bien el número en este caso?",
+      "opciones": [
+        "Escribir `SET armarios = armarios - 1`, para que la base reste desde la fila",
+        "Hacer más estricta la regla, con `CHECK (armarios >= 1)`, para que avise antes",
+        "Poner `BEGIN` antes de leer y `COMMIT` después de escribir, en las dos cajas"
+      ],
+      "correcta": 0,
+      "explicacion": "Restar en la base. El segundo `UPDATE` espera al primero y resta desde 3: queda 2, que es lo correcto con dos entregados. Acá sobran armarios, así que alcanza. Si quedara uno solo, haría falta además la condición. La regla mira cada número por separado, y 3 es un número válido con cualquiera de las dos versiones. `BEGIN` y `COMMIT` no impiden que las dos cajas lean 4: cada una guarda su 3."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un hospital, cada guardia tiene que tener al menos una persona disponible. Hoy hay dos: Vera y Raúl, cada uno en su fila. Los dos piden salir a la vez. Cada sesión cuenta los disponibles, ve 2, y pone **su propia fila** en «no disponible». ¿Qué pasa?",
+      "opciones": [
+        "La segunda espera a la primera, y al seguir cuenta de nuevo y ve 1",
+        "La segunda responde `UPDATE 0`, porque la cantidad ya cambió",
+        "Las dos confirman sin esperar, y la guardia se queda sin nadie"
+      ],
+      "correcta": 2,
+      "explicacion": "Se queda sin nadie. Cada sesión cambia una fila distinta, así que ninguna espera a la otra, y las dos decidieron con un 2 que ya no valía. Las otras opciones suponen un lugar en común que acá no existe. Para que pasen de a una, las dos tienen que reservar la misma fila antes de contar, por ejemplo la de la guardia. Se parece al cupo de la cueva: la regla habla de un grupo de filas, no de una."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un sistema de pagos anota cada pago aprobado. Un agente aprueba con `UPDATE pagos SET estado = 'aprobado', por = 'agente' WHERE id = 31 AND estado = 'pendiente'`, y recibe `UPDATE 0`. ¿Qué puede concluir solo con esa respuesta?",
+      "opciones": [
+        "Que otra sesión aprobó el pago 31 mientras el agente esperaba su turno",
+        "Que en ese momento no había un pago 31 pendiente, y que él no aprobó nada",
+        "Que hubo una falla pasajera, y que conviene repetir hasta que cambie una fila"
+      ],
+      "correcta": 1,
+      "explicacion": "Que ninguna fila cumplía la condición. Hay varias causas posibles: lo aprobó otro, lo rechazaron, ya estaba aprobado desde ayer o ese número no existe. La primera opción elige una sin evidencia. Para saber cuál es, hay que leer la fila 31. La tercera trata al cero como un error: repetir la misma instrucción no cambia el estado del pago."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca junta la tabla de reservas con la de lectores con un INNER JOIN, para avisarles. Tiene 12 reservas y salen 11 filas. Nadie más está usando la base. ¿Qué mirás primero?",
+      "opciones": [
+        "Si otra sesión borró una reserva entre las dos consultas",
+        "Si hace falta `FOR UPDATE` para que las dos tablas no cambien",
+        "Si alguna reserva quedó sin lector, con un LEFT JOIN desde reservas"
+      ],
+      "correcta": 2,
+      "explicacion": "Las reservas sin pareja. Un INNER JOIN deja afuera a la que no encuentra lector, como en la clase 4 de este tramo, y el LEFT JOIN desde reservas la muestra. Las otras dos opciones buscan un problema de sesiones, y el enunciado dice que no hay otra. Que un número no cierre puede venir de los datos, de la consulta o de dos cambios a la vez: hay que mirar cuál es posible antes de elegir el arreglo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro guarda cada butaca en una fila, con `estado` en 'libre' o 'vendida'. La página le muestra a la persona las butacas libres; ella elige una, tarda hasta diez minutos en decidirse y aprieta «comprar». Un programador propone leer con `FOR UPDATE` cuando se muestra la butaca y confirmar al comprar. Decí qué gana y qué cuesta esa propuesta. Después proponé otra: qué instrucción correría al apretar «comprar», qué miraría en la respuesta y qué le diría a la persona. Predecí qué responde cada sesión si dos compran la butaca 14 a la vez, y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "La propuesta evita vender dos veces, si todos los que venden también reservan. El costo es alto: la butaca queda reservada hasta diez minutos por alguien que quizás no compra, y los demás esperan sin saber por qué. Yo mostraría las butacas con un `SELECT` común, sabiendo que es una foto. Al apretar «comprar»: `BEGIN; UPDATE butacas SET estado = 'vendida' WHERE id = 14 AND estado = 'libre';`. Si responde `UPDATE 1`, anoto la venta y confirmo. Si responde `UPDATE 0`, cancelo y le digo que esa butaca ya no está disponible y que elija otra. Con dos compras a la vez, la segunda espera un momento; cuando la primera confirma, revisa el estado, ve 'vendida' y responde `UPDATE 0`. Si la primera cancela, responde `UPDATE 1`. Prueba: dos sesiones sobre la 14, y al final una sola venta. Cambiaría de idea si la persona necesitara tener la butaca guardada mientras paga. Ahí guardaría en la fila hasta qué hora está apartada, con un cambio corto y confirmado, y no con una transacción abierta.",
+      "explicacion": "Las dos ideas impiden la doble venta; lo que cambia es cuánto tiempo frenan a los demás. PostgreSQL recomienda no dejar transacciones abiertas mientras se espera a una persona. El error más común es corregir la venta y olvidar la respuesta: con `UPDATE 0` no hay ningún error, y un programa que no lo mira manda la entrada igual. El otro es prometer que la butaca que se ve libre va a seguir libre. Una pantalla es una foto."
+    }
+  ]
+}

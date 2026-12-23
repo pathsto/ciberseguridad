@@ -1,0 +1,40 @@
+--- paso 1, ventana A
+A> BEGIN;
+BEGIN
+--- paso 2, ventana A
+A*> SELECT persona FROM anotados WHERE salida = 1 FOR UPDATE;
+ persona
+---------
+ Nora
+ Iván
+(2 rows)
+--- paso 3, ventana B
+B> BEGIN;
+BEGIN
+--- paso 4, ventana B
+B*> SELECT persona FROM anotados WHERE salida = 1 FOR UPDATE;
+(no responde: queda esperando)
+--- paso 5, ventana A
+A*> INSERT INTO anotados VALUES (1, 'Ema');
+INSERT 0 1
+--- paso 6, ventana A
+A*> COMMIT;
+COMMIT
+--- paso 6, ventana B: ahora responde
+ persona
+---------
+ Nora
+ Iván
+(2 rows)
+--- paso 7, ventana B
+B*> INSERT INTO anotados VALUES (1, 'Ciro');
+INSERT 0 1
+--- paso 8, ventana B
+B*> COMMIT;
+COMMIT
+--- paso 9, ventana A
+A> SELECT count(*) FROM anotados WHERE salida = 1;
+ count
+-------
+     4
+(1 row)

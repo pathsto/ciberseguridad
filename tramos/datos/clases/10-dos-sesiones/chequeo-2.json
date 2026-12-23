@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos personas atienden una boletería, cada una en su computadora. El programa mira si quedan entradas y, si quedan, vende una. Queda la última y las dos la piden casi en el mismo instante. ¿Qué cambio asegura que se venda una sola vez?",
+      "opciones": [
+        "Que el programa vuelva a mirar si queda una justo antes de descontarla",
+        "Que la base la descuente solo si todavía queda, en una misma instrucción",
+        "Que cada venta guarde la hora exacta, para saber cuál de las dos fue primera"
+      ],
+      "correcta": 1,
+      "explicacion": "Que mirar y descontar sean una sola instrucción. La base atiende un cambio por vez en esa fila, y el segundo revisa la condición con el número ya actualizado. Volver a mirar achica el hueco, pero sigue habiendo dos órdenes y las dos personas pueden mirar antes de que alguna descuente. La hora sirve para decidir después a quién devolverle la plata: la entrada ya se vendió dos veces."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Volvé a los cascos: hay 6, A pidió 4 y no confirmó, y B espera con su `UPDATE ... AND disponibles >= 4`. A escribe `ROLLBACK`. ¿Qué responde el `UPDATE` de B?",
+      "opciones": [
+        "`UPDATE 0`: la fila que quería cambiar estaba ocupada cuando la pidió",
+        "Un error, porque la transacción que estaba esperando se canceló",
+        "`UPDATE 1`: el cambio de A no quedó, y 6 alcanza para llevarse 4"
+      ],
+      "correcta": 2,
+      "explicacion": "`UPDATE 1`. Al cancelar A, la fila sigue en 6 y la condición se cumple. Esperar no es perder: B recibe su respuesta cuando se sabe cómo terminó A. La primera opción cree que el primero en llegar gana siempre, también si se arrepiente. La segunda le pasa a B la cancelación de A, y cada transacción termina por su cuenta."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente presta libros con este programa: `BEGIN`; un `UPDATE` que descuenta si queda alguno; un `INSERT` que anota el préstamo; `COMMIT`. No mira ninguna respuesta y solo se detiene si hay un error. No quedan ejemplares. ¿Qué queda guardado?",
+      "opciones": [
+        "Un préstamo de un libro que no hay, y el número de ejemplares en 0",
+        "Nada: como el `UPDATE` no encontró ejemplares, el `COMMIT` cancela todo",
+        "Nada: el `UPDATE` da un error y el agente se detiene antes del `INSERT`"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda un préstamo de más. El `UPDATE` responde `UPDATE 0`, que no es un error, y el programa sigue. Las otras dos opciones esperan que la base frene sola: cuidó el número, pero no sabe que el `INSERT` dependía de él. La decisión le toca al programa: si cambió cero filas, `ROLLBACK`."
+    }
+  ]
+}

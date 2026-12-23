@@ -1,0 +1,32 @@
+{
+  "original": "bbb33eca741a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A plant nursery has 8 pots left. Window A opens a transaction, takes 3 off and hasn't committed yet. Window B asks how many there are with a plain `SELECT`. What happens?",
+      "opciones": [
+        "B waits until A commits or cancels, and only then sees the number",
+        "B sees 5, because A's `UPDATE` has already been done in the table",
+        "B sees 8, without waiting and with no warning of a change in progress"
+      ],
+      "explicacion": "B sees 8. A plain `SELECT` shows what is committed when it starts, and A's subtraction isn't. The first option is the most tempting: there are waits, but they appear when two sessions want to change the same row, not when one of them only reads it. In the second, 5 is what A sees, since it does see its own changes."
+    },
+    "c1-2": {
+      "enunciado": "A program does `BEGIN`, reads that one ticket is left, takes two seconds to put the receipt together, and then subtracts and commits. Someone says: “since it's all in one transaction, nobody can take that ticket in those two seconds”. Is that so, in PostgreSQL's default mode?",
+      "opciones": [
+        "No: reading the ticket doesn't stop another session from taking it and committing in between",
+        "Yes: a transaction is done whole or not at all, so nothing can get in the middle",
+        "Yes, as long as the program ends in `COMMIT` and not in `ROLLBACK`"
+      ],
+      "explicacion": "It isn't so. The `SELECT` took a photo and reserved nothing. In those two seconds, another session can subtract and commit. The second option joins two different things: that the changes are all saved or none is, and that others can't change what you read. `BEGIN` gives the first. The third talks about how the transaction ends, and the problem is in what happens while it's still open."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A toy library has 10 games. A report opens a transaction, reads “4 left on the shelf” and, with another `SELECT`, counts 7 loans. It adds up to 11. Between the two readings, another session lent a game and committed. What happened?",
+      "opciones": [
+        "The report joined two moments: each `SELECT` took its own photo",
+        "The second `SELECT` counted a loan that wasn't committed yet",
+        "The other session lent a game too many, and that loan has to be undone"
+      ],
+      "explicacion": "It joined two moments. When it read the shelf there were 4 games and 6 loans; when it counted the loans there were already 3 and 7. Each number was true at its instant, and together they describe none. The second option can't be: a `SELECT` never sees what another session hasn't committed. The third blames a correct loan. If you repeat the report with no changes in between, the sum gives 10."
+    }
+  }
+}

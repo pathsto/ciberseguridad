@@ -1,0 +1,47 @@
+--- paso 1, ventana A
+A> BEGIN;
+BEGIN
+--- paso 2, ventana A
+A*> SELECT cupo FROM salidas WHERE id = 1 FOR UPDATE;
+ cupo
+------
+    3
+(1 row)
+--- paso 3, ventana A
+A*> SELECT count(*) FROM anotados WHERE salida = 1;
+ count
+-------
+     2
+(1 row)
+--- paso 4, ventana B
+B> BEGIN;
+BEGIN
+--- paso 5, ventana B
+B*> SELECT cupo FROM salidas WHERE id = 1 FOR UPDATE;
+(no responde: queda esperando)
+--- paso 6, ventana A
+A*> INSERT INTO anotados VALUES (1, 'Ema');
+INSERT 0 1
+--- paso 7, ventana A
+A*> COMMIT;
+COMMIT
+--- paso 7, ventana B: ahora responde
+ cupo
+------
+    3
+(1 row)
+--- paso 8, ventana B
+B*> SELECT count(*) FROM anotados WHERE salida = 1;
+ count
+-------
+     3
+(1 row)
+--- paso 9, ventana B
+B*> ROLLBACK;
+ROLLBACK
+--- paso 10, ventana A
+A> SELECT count(*) FROM anotados WHERE salida = 1;
+ count
+-------
+     3
+(1 row)

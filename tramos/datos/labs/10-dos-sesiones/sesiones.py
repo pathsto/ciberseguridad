@@ -149,8 +149,8 @@ GUIONES = {
     ],
     "2-numero-calculado": [
         ("A", "BEGIN;"), ("A", LEER), ("B", "BEGIN;"), ("B", LEER),
-        ("A", ESCRIBIR_CERO), ("A", EMA), ("A", "COMMIT;"),
-        ("B", ESCRIBIR_CERO), ("B", CIRO), ("B", "COMMIT;"), *FINAL,
+        ("A", ESCRIBIR_CERO), ("A", LEER), ("B", LEER), ("A", EMA),
+        ("B", ESCRIBIR_CERO), ("A", "COMMIT;"), ("B", LEER), ("B", CIRO), ("B", "COMMIT;"), *FINAL,
     ],
     "3-condicion": [
         ("A", "BEGIN;"), ("A", LEER), ("B", "BEGIN;"), ("B", LEER),

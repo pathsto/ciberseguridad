@@ -1,0 +1,47 @@
+--- paso 1, ventana A
+A> BEGIN;
+BEGIN
+--- paso 2, ventana A
+A*> SELECT disponibles FROM equipos WHERE id = 1;
+ disponibles
+-------------
+           1
+(1 row)
+--- paso 3, ventana B
+B> BEGIN;
+BEGIN
+--- paso 4, ventana B
+B*> SELECT disponibles FROM equipos WHERE id = 1;
+ disponibles
+-------------
+           1
+(1 row)
+--- paso 5, ventana A
+A*> UPDATE equipos SET disponibles = disponibles - 1 WHERE id = 1 AND disponibles > 0;
+UPDATE 1
+--- paso 6, ventana B
+B*> UPDATE equipos SET disponibles = disponibles - 1 WHERE id = 1 AND disponibles > 0;
+(no responde: queda esperando)
+--- paso 7, ventana A
+A*> INSERT INTO prestamos VALUES (1, 'Ema');
+INSERT 0 1
+--- paso 8, ventana A
+A*> COMMIT;
+COMMIT
+--- paso 8, ventana B: ahora responde
+UPDATE 0
+--- paso 9, ventana B
+B*> ROLLBACK;
+ROLLBACK
+--- paso 10, ventana A
+A> SELECT disponibles FROM equipos WHERE id = 1;
+ disponibles
+-------------
+           0
+(1 row)
+--- paso 11, ventana A
+A> SELECT * FROM prestamos;
+ equipo | persona
+--------+---------
+      1 | Ema
+(1 row)

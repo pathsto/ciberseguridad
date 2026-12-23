@@ -1,0 +1,24 @@
+--- paso 1, ventana A
+A> BEGIN;
+BEGIN
+--- paso 2, ventana A
+A*> INSERT INTO anotados SELECT 1, 'Ema' WHERE (SELECT count(*) FROM anotados WHERE salida = 1) < 3;
+INSERT 0 1
+--- paso 3, ventana B
+B> BEGIN;
+BEGIN
+--- paso 4, ventana B
+B*> INSERT INTO anotados SELECT 1, 'Ciro' WHERE (SELECT count(*) FROM anotados WHERE salida = 1) < 3;
+INSERT 0 1
+--- paso 5, ventana A
+A*> COMMIT;
+COMMIT
+--- paso 6, ventana B
+B*> COMMIT;
+COMMIT
+--- paso 7, ventana A
+A> SELECT count(*) FROM anotados WHERE salida = 1;
+ count
+-------
+     4
+(1 row)

@@ -1,0 +1,32 @@
+{
+  "original": "93b54b68dc52",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Two people work at a ticket office, each at their own computer. The program checks whether tickets are left and, if so, sells one. The last one is left and both ask for it at almost the same instant. Which change makes sure it's sold only once?",
+      "opciones": [
+        "Having the program check again whether one is left right before subtracting it",
+        "Having the database subtract it only if it's still there, in one same statement",
+        "Having each sale store the exact time, to know which of the two came first"
+      ],
+      "explicacion": "Making the check and the subtraction one single statement. The database handles one change at a time on that row, and the second one checks the condition with the updated number. Checking again narrows the gap, but there are still two commands, and both people can look before either subtracts. The time helps to decide later who gets their money back: the ticket has already been sold twice."
+    },
+    "c2-2": {
+      "enunciado": "Back to the helmets: there are 6, A asked for 4 and hasn't committed, and B is waiting with its `UPDATE ... AND disponibles >= 4`. A types `ROLLBACK`. What does B's `UPDATE` answer?",
+      "opciones": [
+        "`UPDATE 0`: the row it wanted to change was busy when it asked for it",
+        "An error, because the transaction it was waiting for was cancelled",
+        "`UPDATE 1`: A's change didn't stay, and 6 is enough to take 4"
+      ],
+      "explicacion": "`UPDATE 1`. When A cancels, the row is still at 6 and the condition is met. Waiting isn't losing: B gets its answer once it's known how A ended. The first option believes that whoever arrives first always wins, even if they change their mind. The second passes A's cancellation on to B, and each transaction ends on its own."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent lends books with this program: `BEGIN`; an `UPDATE` that subtracts if any is left; an `INSERT` that records the loan; `COMMIT`. It looks at no answer and only stops if there's an error. No copies are left. What ends up saved?",
+      "opciones": [
+        "A loan of a book that isn't there, and the number of copies at 0",
+        "Nothing: since the `UPDATE` found no copies, the `COMMIT` cancels everything",
+        "Nothing: the `UPDATE` gives an error and the agent stops before the `INSERT`"
+      ],
+      "explicacion": "One loan too many ends up saved. The `UPDATE` answers `UPDATE 0`, which isn't an error, and the program goes on. The other two options expect the database to stop on its own: it looked after the number, but doesn't know the `INSERT` depended on it. The decision belongs to the program: if it changed zero rows, `ROLLBACK`."
+    }
+  }
+}
