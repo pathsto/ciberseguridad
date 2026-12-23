@@ -263,25 +263,25 @@ espera 0 'pruebas escritas de otra forma, sin subTest' 'Todo coincide.'
 cp pruebas_resuelto.py pruebas.py
 
 echo '== Arreglos con una falla: se ven'
-con 4 'lo que no tiene regla pasa' 'una ruta GET sin regla: «sin entrar» pasó' '    if regla == PUBLICA:' '    if regla is None or regla == PUBLICA:'
-con 4 'lo que no tiene regla pasa si entró alguien' 'una ruta POST sin regla: «cliente» pasó' 'if regla is None or rol not in regla:' 'if regla is not None and rol not in regla:'
+con 6 'lo que no tiene regla pasa' 'una ruta GET sin regla: «sin entrar» pasó' '    if regla == PUBLICA:' '    if regla is None or regla == PUBLICA:'
+con 5 'lo que no tiene regla pasa si entró alguien' 'una ruta POST sin regla: «cliente» pasó' 'if regla is None or rol not in regla:' 'if regla is not None and rol not in regla:'
 con 3 'el rol sale de la sesión' 'un rol retirado, con la sesión abierta: con la misma sesión siguió pasando' '    rol = cuenta_actual()["rol"]' '    rol = session.get("rol") if cuenta_actual() else None'
-con 3 'una lista de campos prohibidos' 'una columna nueva: «cliente» cambió una columna que nadie habilitó' "$niega" \
+con 1 'una lista de campos prohibidos' 'una columna nueva: «cliente» cambió una columna que nadie habilitó' "$niega" \
     '    prohibidos = {"cliente": {"estado", "costo", "tecnico_id", "cuenta_id", "rol"}, "tecnico": {"titulo", "detalle", "costo", "tecnico_id", "cuenta_id", "rol"}}
-    if set(cambios) & prohibidos.get(cuenta_actual()["rol"], {"tecnico_id", "cuenta_id"}):
+    if set(cambios) & prohibidos.get(cuenta_actual()["rol"], {"tecnico_id", "cuenta_id", "rol"}):
         abort(403)
     return cambios'
-con 2 'mira solo el primer campo' 'un campo permitido junto con otro que no' "$niega" \
+con 1 'mira solo el primer campo' 'un campo permitido junto con otro que no' "$niega" \
     '    if not set(list(cambios)[:1]) <= EDITABLES[tabla].get(cuenta_actual()["rol"], set()):
         abort(403)
     return cambios'
-con 3 'asignar protegida solo adentro de su función' 'ruta asignar, decidida antes de llegar a su función: a «cliente» lo frena la función' \
+con 1 'asignar protegida solo adentro de su función' 'ruta asignar, decidida antes de llegar a su función: a «cliente» lo frena la función' \
     '    "asignar": {"coordinacion"},' '    "asignar": TODOS,' 'def asignar(numero):
 ' 'def asignar(numero):
     if cuenta_actual()["rol"] != "coordinacion":
         abort(403)
 '
-con 4 'costos olvidada en las reglas' 'ruta costos: «coordinacion» tiene que pasar' '    "costos": {"coordinacion"},
+con 6 'costos olvidada en las reglas' 'ruta costos: «coordinacion» tiene que pasar' '    "costos": {"coordinacion"},
 ' ''
 
 echo '== Pruebas que no prueban: se ven'

@@ -1,0 +1,162 @@
+{
+  "id": "seguridad-web/04",
+  "titulo": "Qué puede hacer cada rol, y en qué campos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un pedido y una respuesta HTTP: método, ruta, cuerpo, cookies y código de estado, como en la clase 12 de Redes de datos.",
+    "Leer y completar un programa corto en Python, con funciones, diccionarios, `if` y `for`, como en Resolución de problemas y programación y en la clase 12 de Datos y bases de datos.",
+    "Distinguir autenticación de autorización y decir qué es el privilegio mínimo, como en las clases 5 y 14 de Introducción a la seguridad. El repaso los recuerda.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Flask, las rutas y las pruebas se explican acá, y también la diferencia entre el permiso sobre una función y sobre un dato."
+  ],
+  "entender": [
+    "Por qué esconder un botón no cierra una ruta, y por qué arreglar una ruta no cierra la próxima.",
+    "Qué diferencia hay entre el permiso sobre una función, sobre un dato y sobre un campo.",
+    "Por qué una prueba que copia las reglas de la aplicación no encuentra un error en esas reglas."
+  ],
+  "construir": {
+    "que": "Una comprobación común que niega toda ruta sin regla, una lista de campos editables por rol y una matriz de permisos que se prueba celda por celda.",
+    "comprobar": "Corré las pruebas antes de tocar la aplicación: tienen que fallar solo las celdas que la copia deja abiertas. Después del arreglo pasan todas, también las que dicen que sí. El caso que descubre un trabajo mal hecho es una ruta nueva sin regla: si alguna cuenta la abre, tu comprobación deja pasar lo que nadie anotó."
+  },
+  "objetivos": [
+    "Escribir una matriz de roles y rutas a partir de las reglas de un taller, sin mirar el código.",
+    "Comprobar cada celda de la matriz con un pedido, las que tienen que pasar y las que no.",
+    "Reunir la decisión en una comprobación común que niega toda ruta sin regla.",
+    "Limitar por rol qué campos se guardan de un formulario, con una lista de permitidos.",
+    "Explicar por qué un rol retirado tiene que dejar de valer en el pedido siguiente, y probarlo."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "autorizacion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Deny by Default» y «Validate the Permissions on Every Request» son la lectura de la parte 1: qué hacer con lo que nadie previó y dónde se comprueba."
+    },
+    {
+      "ref": "asignacion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Solutions», también en la parte 1: por qué una lista de campos permitidos y no una de prohibidos."
+    },
+    {
+      "ref": "autorizacion-owasp-es",
+      "grupo": "base",
+      "para_que": "En castellano. Lista corta para repasar tu arreglo: negar por defecto, comprobar cada solicitud y un único componente para decidir."
+    },
+    {
+      "ref": "acceso-top10",
+      "grupo": "base",
+      "para_que": "En inglés. «Description» reúne las formas comunes de esta falla; el escenario 3 es el de un control que vive en la página."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. V8.1 a V8.3: permisos por función, por dato y por campo, y que un cambio de permiso valga enseguida."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. «Accessing and Modifying the Session»: cómo una prueba deja una sesión abierta sin pasar por el ingreso. Usa pytest; acá se usa unittest."
+    },
+    {
+      "ref": "flask-api",
+      "grupo": "base",
+      "para_que": "En inglés. `before_request` y `request.endpoint`, las dos piezas de la comprobación común."
+    },
+    {
+      "ref": "subtest-python",
+      "grupo": "base",
+      "para_que": "En inglés. `subTest`: que una celda que falla no esconda a las demás."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un club de barrio tiene una aplicación con tres clases de cuentas: socio, profesor y administración. El menú muestra «Dar de baja a un socio» solo a administración. Un viernes aparece dado de baja un socio, y el registro dice que lo hizo una cuenta de profesor. El mismo día, una socia figura con la cuota en 0; el formulario donde ella corrige su teléfono no muestra la cuota. ¿Cómo pudo pasar cada cosa? ¿Dónde pondrías la comprobación en cada caso? El mes que viene alguien va a agregar una página nueva: ¿cómo harías para que no quede abierta si se olvida de pensarlo? Por último, ¿qué probarías para saber que tu arreglo funciona y que cada quien puede seguir haciendo lo suyo? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final.",
+      "titulo": "La baja y la cuota del club (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Esconder un botón no cierra una ruta (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "La función y el dato (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un solo lugar, y lo que falta se niega (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que nadie anotó (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El permiso llega hasta el campo (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué campos, y quién (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-cada-rol-y-cada-campo",
+      "verifica": "labs/04-cada-rol-y-cada-campo/check.sh",
+      "titulo": "La matriz completa, celda por celda (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate quién toma la decisión y con qué dato: la pantalla, la sesión, la tabla de reglas o la base. Si habla de una prueba, preguntate con qué otra cosa se compara.",
+      "titulo": "Las notas de quien cerró las rutas (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

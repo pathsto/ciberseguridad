@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una aplicación, la función que corre antes de cada pedido hace esto: si la ruta no tiene regla, anota un aviso en el registro y deja seguir. Alguien agrega `/respaldo` y se olvida de la regla. ¿Qué pasa cuando la pide una cuenta cualquiera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contesta que no existe, porque sin regla la ruta no queda registrada",
+        "Contesta el respaldo, y en el registro queda un aviso",
+        "Contesta `403`, porque la función corre antes que la ruta"
+      ],
+      "correcta": 1,
+      "explicacion": "Contesta el respaldo. Correr antes da la oportunidad de cortar, y esta función no corta: avisa. El aviso sirve si alguien lo lee, y llega después de que los datos salieron. La ruta existe aunque no tenga regla: la registra Flask, y la tabla de reglas es otra cosa. Para negar por defecto, el caso «no hay regla» tiene que terminar en un rechazo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Las pruebas de un archivo municipal arman su matriz así: importan de la aplicación la tabla de reglas y comprueban que cada rol pueda justo lo que esa tabla dice. En la tabla, por error, `prensa` puede borrar documentos. ¿Qué dicen las pruebas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasan todas: comparan la tabla con una aplicación que obedece a la misma tabla",
+        "Falla la celda de `prensa`, porque borrar es una acción delicada",
+        "Falla la celda de `prensa`, porque la prueba recorre todos los roles"
+      ],
+      "correcta": 0,
+      "explicacion": "Pasan todas. La tabla dice que `prensa` puede, la aplicación la deja y la prueba lo espera. Recorrer todos los roles no ayuda si lo esperado sale del mismo lugar que el error. Y ninguna prueba sabe qué es delicado: eso lo sabe el archivo. Para encontrarlo, lo esperado se escribe aparte, a partir de lo que dice la gente que decide."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una aplicación guarda el rol en la sesión al entrar, en una cookie firmada, y decide con ese dato. Las sesiones duran un mes. A Leo le sacan el rol de editor en la base. Su sesión sigue abierta. ¿Qué arregla el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Firmar la cookie con una clave más larga, para que Leo no pueda cambiar su rol",
+        "Quitarle de la pantalla los botones de edición en cuanto cambia el rol",
+        "Leer el rol de la base en cada pedido y decidir con ese"
+      ],
+      "correcta": 2,
+      "explicacion": "Leerlo de la base. Leo no cambió nada: la cookie dice lo que era cierto cuando entró, y la firma solo asegura que nadie la tocó. Una clave más larga protege mejor un dato viejo. Los botones no deciden. Hay otras salidas que también sirven, como cortar sus sesiones al cambiarle el rol. Tienen algo en común: el pedido siguiente ya no pasa."
+    }
+  ]
+}
