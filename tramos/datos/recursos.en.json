@@ -1,0 +1,233 @@
+{
+  "original": "23971eb8aa50",
+  "recursos": {
+    "watt-relacional": {
+      "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
+      "por_que": "Class 1. Read: “Fundamental Concepts in the Relational Data Model” up to “Records”. Defines relation, row, column and domain with a small example. The page says CC BY with no version number: it can be adapted with attribution. It gets Codd’s initials wrong; they are E. F."
+    },
+    "watt-integridad": {
+      "titulo": "Database Design, 2nd edition, ch. 9: Integrity Rules and Constraints",
+      "por_que": "Classes 1 and 8. Read: from “Domain Integrity” to “Business Rules”. Explains why a primary key cannot be NULL, what an orphan row is and how a rule of the organization becomes a constraint. The Microsoft Access part is not needed."
+    },
+    "watt-dependencias": {
+      "titulo": "Database Design, 2nd edition, ch. 11: Functional Dependencies",
+      "por_que": "Class 7. Read: from the start to the axiom of augmentation. Shows what it means for one column to determine another. Looking at the data can rule out a dependency but not prove it: the organization’s rule decides that."
+    },
+    "watt-normalizacion": {
+      "titulo": "Database Design, 2nd edition, ch. 12: Normalization",
+      "por_que": "Class 7. Read: from “What Is Normalization?” to “Process for 3NF”. Takes a grade report to third normal form and names the problems at each step. Boyce-Codd form is left out of the class."
+    },
+    "normalizacion-wiki": {
+      "titulo": "Database normalization (in Spanish)",
+      "por_que": "Class 7, in Spanish. Read: from “Objetivo” to “Tercera Forma Normal (3FN)”. Useful for the Spanish names of keys and normal forms. Some sentences are confusing and some examples weak: check the definitions against Watt’s chapter 12."
+    },
+    "swc-select": {
+      "titulo": "Databases and SQL: Selecting Data",
+      "por_que": "Classes 1 and 2. Read: the introduction to the example database and the .tables, .schema and .mode commands. Shows how to open a database in SQLite and see its tables."
+    },
+    "swc-filtros": {
+      "titulo": "Databases and SQL: Filtering",
+      "por_que": "Class 2. Read: everything up to the first exercises. Builds queries one condition at a time and shows the mistake of mixing AND and OR without parentheses."
+    },
+    "swc-null": {
+      "titulo": "Databases and SQL: Missing Data",
+      "por_que": "Class 3. Read: all of it. A row with no date appears neither in “before” nor in “after”: the control count in the practice comes from there."
+    },
+    "swc-resumen": {
+      "titulo": "Databases and SQL: Aggregation",
+      "por_que": "Class 5. Read: up to the exercises, including the one on averaging with NULL. Explains GROUP BY and warns about a column that is not grouped. It says count(column) and count(*) give the same result and then notes the NULL exception: the class starts from that exception."
+    },
+    "swc-join": {
+      "titulo": "Databases and SQL: Combining Data",
+      "por_que": "Class 4. Read: up to the exercises. Starts from every possible combination and then filters the matching ones. It does not teach LEFT JOIN: that part is taken from the SQLite documentation."
+    },
+    "swc-cambios": {
+      "titulo": "Databases and SQL: Creating and Modifying Data",
+      "por_que": "Class 6. Read: from INSERT to referential integrity. Warns what happens when WHERE is missing and why deleting a person can leave measurements with no owner."
+    },
+    "swc-programa": {
+      "titulo": "Databases and SQL: Programming with Databases - Python",
+      "por_que": "Class 12. Read: the first program and its explanation. Introduces the connection, the cursor and closing them, with an example that can be completed."
+    },
+    "sqlite-licencia": {
+      "titulo": "SQLite Is Public Domain",
+      "por_que": "For whoever writes the classes. Read: the beginning. States that SQLite’s code and documentation are in the public domain: they can be translated and adapted."
+    },
+    "sqlite-consola": {
+      "titulo": "Command Line Shell For SQLite",
+      "por_que": "Classes 1, 9 and 14. Read: §2 (list of commands), §7.5 and §9. Explains how to import a CSV and dump a database to text. The shell carries on after an error unless .bail is turned on, which matters in class 9."
+    },
+    "sqlite-select": {
+      "titulo": "SQLite: SELECT",
+      "por_que": "Classes 2 and 4. Read: the start of §4, and §2.1. States that without ORDER BY the order of the rows is undefined, and that LEFT JOIN adds, with NULL, the rows on the left that found no match."
+    },
+    "sqlite-expresiones": {
+      "titulo": "SQLite: SQL Language Expressions",
+      "por_que": "Class 3. Read: §8, “The IN and NOT IN operators”. Has the table that explains what NOT IN gives when the list contains NULL."
+    },
+    "sqlite-null": {
+      "titulo": "NULL Handling in SQLite Versus Other Database Engines",
+      "por_que": "Classes 3 and 8. Read: the text and the first table. Shows that NULL does not behave the same in UNIQUE and in DISTINCT. The tests are from 2002, with changes from 2003: useful for SQLite, not for claiming what another engine does today."
+    },
+    "sqlite-rarezas": {
+      "titulo": "Quirks, Caveats, and Gotchas In SQLite",
+      "por_que": "Classes 5 and 8. Read: §5 and §6. Warns that SQLite accepts an ungrouped column in a summary and that some primary keys allow NULL. These are differences from PostgreSQL that the classes have to state."
+    },
+    "sqlite-fechas": {
+      "titulo": "SQLite: Date And Time Functions",
+      "por_que": "Class 5. Read: §4, the examples. Useful for grouping events by hour and for turning Unix seconds into a date."
+    },
+    "sqlite-update": {
+      "titulo": "SQLite: UPDATE",
+      "por_que": "Class 6. Read: the effect of WHERE. States that without WHERE every row is modified."
+    },
+    "sqlite-delete": {
+      "titulo": "SQLite: DELETE",
+      "por_que": "Class 6. Read: the effect of WHERE and the paragraph on deleting the whole table. States that without WHERE every row is deleted."
+    },
+    "sqlite-returning": {
+      "titulo": "SQLite: RETURNING",
+      "por_que": "Class 6. Read: the start of §2. In INSERT and UPDATE it returns the new values, and in DELETE the old ones. It does not report what a trigger or a foreign key changes."
+    },
+    "sqlite-create": {
+      "titulo": "SQLite: CREATE TABLE",
+      "por_que": "Class 8. Read: §§3.7 and 3.8 and the paragraph on NULL in primary keys. Says when a CHECK is verified and that it cannot contain a subquery."
+    },
+    "sqlite-foraneas": {
+      "titulo": "SQLite Foreign Key Support",
+      "por_que": "Class 8. Read: §2. Foreign keys come turned off and have to be turned on for each connection: declaring them is not enough."
+    },
+    "sqlite-strict": {
+      "titulo": "SQLite: STRICT Tables",
+      "por_que": "Class 8. Read: §§1 and 2. Explains why an ordinary INTEGER column accepts text and what STRICT changes. Needs SQLite 3.37 or newer."
+    },
+    "sqlite-transacciones": {
+      "titulo": "SQLite: Transaction",
+      "por_que": "Classes 9 and 10. Read: §§2, 2.3 and 3. Explains automatic transactions and the ones opened with BEGIN, and that only one writes at a time."
+    },
+    "sqlite-conflicto": {
+      "titulo": "SQLite: The ON CONFLICT Clause",
+      "por_que": "Class 9. Read: ROLLBACK, ABORT and FAIL. By default, a constraint that fails undoes only that statement: the earlier changes stay and the transaction remains open."
+    },
+    "sqlite-aislamiento": {
+      "titulo": "Isolation In SQLite",
+      "por_que": "Class 10. Read: “Isolation Between Database Connections”. Useful for comparison: SQLite takes writes one at a time and PostgreSQL lets several sessions move forward."
+    },
+    "sqlite-planes": {
+      "titulo": "SQLite: Query Planning",
+      "por_que": "Class 11. Read: §§1.1 to 1.6. Follows with drawings a search with no index, with one, and with a two-column one, and says that an index never changes the answer."
+    },
+    "sqlite-explain": {
+      "titulo": "SQLite: EXPLAIN QUERY PLAN",
+      "por_que": "Class 11. Read: §§1 and 1.1. Tells SCAN from SEARCH. It warns that the output format changes between versions: the practice compares those two words, not the exact text."
+    },
+    "sqlite-sin-permisos": {
+      "titulo": "SQL Features That SQLite Does Not Implement",
+      "por_que": "Class 13. Read: “GRANT and REVOKE”. SQLite has no roles: only the permissions of the file apply. That is why this part needs PostgreSQL."
+    },
+    "sqlite-corrupcion": {
+      "titulo": "How To Corrupt An SQLite Database File",
+      "por_que": "Class 14. Read: §§1.2 to 1.4. Explains why copying the file in the middle of a write can give a damaged copy, and which ways of copying are safe."
+    },
+    "sqlite-vacuum": {
+      "titulo": "SQLite: VACUUM",
+      "por_que": "Class 14. Read: §2.1. VACUUM INTO takes a consistent copy of a database in use. If it is interrupted halfway, the copy may be incomplete."
+    },
+    "python-sqlite-es": {
+      "titulo": "sqlite3: Python interface for SQLite databases (in Spanish)",
+      "por_que": "Class 12, in Spanish. Read: the sections on the command-line interface, placeholders, the connection as a context manager, SQLite URIs and transaction control. It also gives a SQLite shell from Python 3.12, for anyone who cannot install another. Some paragraphs are still in English."
+    },
+    "python-sqlite-en": {
+      "titulo": "sqlite3: DB-API 2.0 interface for SQLite databases",
+      "por_que": "Classes 12 and 14. Read: the parameters of connect() and the iterdump() and backup() methods. It is the English edition of the same guide. backup() can copy a database in use if the SQLite version has no VACUUM INTO."
+    },
+    "pg-licencia": {
+      "titulo": "PostgreSQL License",
+      "por_que": "For whoever writes the classes. Read: all of it. Allows copying and modifying the program and the documentation as long as the copyright notice is kept."
+    },
+    "pg-transacciones": {
+      "titulo": "PostgreSQL 17, §3.4: Transactions",
+      "por_que": "Class 9. Read: all of it. Explains all or nothing with a transfer between accounts. It notes that an error puts the transaction in an aborted state: this differs from SQLite."
+    },
+    "pg-aislamiento": {
+      "titulo": "PostgreSQL 17, §13.2: Transaction Isolation",
+      "por_que": "Class 10. Read: the introduction and the first paragraphs of §13.2.1. Says what each session sees at the default level and what the second one does when it wants to change the same row. The other levels are left for going deeper."
+    },
+    "pg-bloqueos": {
+      "titulo": "PostgreSQL 17, §13.3: Explicit Locking",
+      "por_que": "Class 10. Read: FOR UPDATE in §13.3.2, and §13.3.4. Explains which session waits and how two transactions can block each other. The practice does not cause a deadlock."
+    },
+    "pg-indices": {
+      "titulo": "PostgreSQL 17, §11.1: Indexes, Introduction",
+      "por_que": "Class 11. Read: all of it. Compares an index with the one in a book and says what it costs to maintain when the table changes."
+    },
+    "pg-atributos": {
+      "titulo": "PostgreSQL 17, §21.2: Role Attributes",
+      "por_que": "Class 13. Read: up to “connection limit”. A superuser bypasses every permission check: that is why testing with one shows nothing."
+    },
+    "pg-permisos": {
+      "titulo": "PostgreSQL 17, §5.8: Privileges",
+      "por_que": "Class 13. Read: from the start to the privileges PUBLIC receives by default. Explains what the owner can do, what each privilege allows, and that they can be given by column."
+    },
+    "pg-esquemas": {
+      "titulo": "PostgreSQL 17, §5.10: Schemas",
+      "por_que": "Classes 13 and 15. Read: §§5.10.2 to 5.10.6. Explains the USAGE privilege and why, since version 15, not just anyone can create objects in public."
+    },
+    "pg-vistas": {
+      "titulo": "PostgreSQL 17, §39.5: Rules and Privileges",
+      "por_que": "Class 13. Read: up to the use of security_barrier. Shows how a view hides a column and warns that hiding rows takes something more: the practice hides only a column."
+    },
+    "pg-dump": {
+      "titulo": "PostgreSQL 17, §25.1: SQL Dump",
+      "por_que": "Class 14. Read: §§25.1.1 and 25.1.2. States that pg_dump does not save roles, that they have to be created before restoring, and that psql carries on after an error unless told to stop."
+    },
+    "pg-trigger": {
+      "titulo": "PostgreSQL 17, §41.10: Trigger Functions",
+      "por_que": "Class 15. Read: Examples 41.4, 41.5 and 41.7. Example 41.4 is the basis of the practice, but on update it stores only the new value: the class adds the old one."
+    },
+    "pg-create-trigger": {
+      "titulo": "PostgreSQL 17: CREATE TRIGGER",
+      "por_que": "Class 15. Read: which events a trigger accepts. A per-row trigger does not record a TRUNCATE: use a per-statement one or do not grant that privilege."
+    },
+    "pg-definer": {
+      "titulo": "PostgreSQL 17: CREATE FUNCTION",
+      "por_que": "Class 15. Read: “Writing SECURITY DEFINER Functions Safely”. Lets the trigger write to the log without giving that permission to the application, and says what has to be set so the function cannot be misused."
+    },
+    "pg-sesion": {
+      "titulo": "PostgreSQL 17, §9.27: System Information Functions",
+      "por_que": "Class 15. Read: current_user and session_user, with their note. Inside a SECURITY DEFINER function, current_user is the function’s owner: to know which role connected, store session_user."
+    },
+    "pg-logs": {
+      "titulo": "PostgreSQL 17, §19.8: Error Reporting and Logging",
+      "por_que": "Class 15. Read: log_statement and its note. Shows what the server can record that a trigger does not see, and warns that sensitive data and passwords may appear there."
+    },
+    "owasp-parametros": {
+      "titulo": "OWASP Query Parameterization Cheat Sheet",
+      "por_que": "Class 12. Read: the introduction and the first example. Says what parameters are for and warns that the separation has to be done by the server."
+    },
+    "owasp-acceso-datos": {
+      "titulo": "Secure Database Access (in Spanish)",
+      "por_que": "Classes 12 and 13, in Spanish. Read: all of it. A short list for reviewing queries, permissions and credentials. Introduction to security already uses it: here it serves as a checklist for something you built."
+    },
+    "owasp-base-datos": {
+      "titulo": "OWASP Database Security Cheat Sheet",
+      "por_que": "Classes 13 and 16. Read: up to “Database Configuration and Hardening”. Asks for accounts with the minimum and for the application not to own the database. It does not replace testing each permission."
+    },
+    "owasp-registro": {
+      "titulo": "OWASP Logging Cheat Sheet",
+      "por_que": "Class 15. Read: “Event attributes”, “Data to exclude”, and from “Operation” to “Accountability”. Asks to record when, where, who and what, to leave out sensitive data, and to protect the log from changes."
+    },
+    "owasp-registro-es": {
+      "titulo": "Implement Security Logging and Monitoring (in Spanish)",
+      "por_que": "Class 15, in Spanish. Read: all of it. A short list for reviewing a log: who reads it, who can change it and what is not stored."
+    },
+    "copias-sib-es": {
+      "titulo": "Back up and recover from information loss (in Spanish)",
+      "por_que": "Class 14, in Spanish. Read: “Recuperación de la práctica” and “Otras consideraciones”. Says that what matters is being able to restore, not having made a copy. It is about files, not databases."
+    },
+    "copias-321": {
+      "titulo": "Data Backup Options",
+      "por_que": "Class 14. Read: the first page. Presents the 3-2-1 rule: three copies, two media and one off site. It dates from 2012 and is copyrighted by Carnegie Mellon: link only."
+    }
+  }
+}
