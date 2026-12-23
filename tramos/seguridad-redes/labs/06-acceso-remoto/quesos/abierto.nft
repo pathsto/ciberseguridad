@@ -1,0 +1,15 @@
+# El primer filtro de la quesería: lo que viene por el túnel pasa. Caso ficticio.
+flush ruleset
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept                                                     # 1
+        iifname "afuera" udp dport 51820 accept                                                 # 2
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept                                                     # 1
+        iifname "wg0" accept                                                                    # 2
+        iifname "afuera" ip daddr 10.34.30.20 tcp dport 22 accept                               # 3
+    }
+}
