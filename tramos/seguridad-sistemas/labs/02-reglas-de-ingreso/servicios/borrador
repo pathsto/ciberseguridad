@@ -1,0 +1,4 @@
+# Borrador para la computadora del horno. No lo copies a ningún servicio de verdad.
+auth     required       pam_faillock.so preauth deny=3 unlock_time=600
+auth     sufficient     pam_unix.so
+account  required       pam_unix.so
