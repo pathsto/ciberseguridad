@@ -1,55 +1,72 @@
-# El taller de reparaciones
+---
+original: 947e7ecce6b5
+---
+# The repair workshop
 
-Caso ficticio. Un taller usa una aplicación web chica: quien es cliente carga una reparación, el personal técnico la toma, coordinación la asigna y un agente simulado la resume. Sirve para hacer su modelo de amenazas. Las personas y los datos son inventados.
+Fictional case. A workshop uses a small web application: clients log a repair, technicians take it, coordination assigns it and a simulated agent summarises it. It’s for making its threat model. The people and the data are invented.
 
-Necesitás Python 3.10 o posterior, en Linux, macOS o Windows, e Internet una sola vez, para instalar [Flask](https://flask.palletsprojects.com/en/stable/). Todo pasa en tu computadora. Si preferís no instalar nada, leé los programas y usá las salidas guardadas al final de la práctica.
+You need Python 3.10 or later, on Linux, macOS or Windows, and the internet once only, to install [Flask](https://flask.palletsprojects.com/en/stable/). Everything happens on your computer. If you’d rather not install anything, read the programs and use the saved outputs at the end of the practice.
 
-## Los archivos
+## The files
 
-| Archivo | Qué tiene |
+| File | What it has |
 | --- | --- |
-| `app.py` | La aplicación y sus rutas. Es lo primero que vas a leer. |
-| `informes.py` | Trabajos de la oficina que se sumaron después. |
-| `agente.py` | El agente simulado: junta datos en un resumen, con reglas fijas y sin ningún modelo. |
-| `apoyo.py` | Lo que usan las rutas: la base, la sesión, los permisos y el registro. |
-| `base.sql` | Las cinco tablas. |
-| `plantillas/` | Las páginas. |
-| `pedir.py` | Le hace pedidos a la aplicación sin abrir ningún puerto y muestra qué cambió. |
-| `rutas.py` | Lista las rutas que la aplicación atiende y revisa tus requisitos. |
-| `requisitos.txt` | Donde escribís los tuyos. |
+| `app.py` | The application and its routes. It’s the first thing you’ll read. |
+| `informes.py` | Office jobs that were added later. |
+| `agente.py` | The simulated agent: it puts data together in a summary, with fixed rules and no model. |
+| `apoyo.py` | What the routes use: the database, the session, the permissions and the log. |
+| `base.sql` | The five tables. |
+| `plantillas/` | The pages. |
+| `pedir.py` | Makes requests to the application without opening any port and shows what changed. |
+| `rutas.py` | Lists the routes the application handles and reviews your requirements. |
+| `requisitos.txt` | Where you write yours. |
 
-`check.sh` corre `rutas.py requisitos.txt`. `probar.sh` es para quien mantiene la clase y resuelve la práctica: no lo abras antes de terminar.
+`check.sh` runs `rutas.py requisitos.txt`. `probar.sh` is for whoever maintains the class and solves the practice: don’t open it before you finish.
 
-## Lo que ofrece la aplicación
+## What the application offers
 
-| Ruta | Para qué |
+| Route | What for |
 | --- | --- |
-| `/entrar` | Entrar con nombre y contraseña |
-| `/salir` | Cerrar la sesión |
-| `/recuperar` | Pedir un enlace para cambiar la contraseña |
-| `/restablecer/<token>` | Elegir otra contraseña con ese enlace |
-| `/` | La lista de reparaciones |
-| `/reparaciones/nueva` | Cargar una reparación |
-| `/reparaciones/<int:numero>` | Ver una reparación y sus comentarios |
-| `/reparaciones/<int:numero>/comentar` | Sumar un comentario |
-| `/reparaciones/<int:numero>/tomar` | Quedarse con una reparación que nadie tomó |
-| `/reparaciones/<int:numero>/asignar` | Decidir quién repara y cuánto cuesta |
-| `/reparaciones/<int:numero>/estado` | Marcar si está en curso o lista |
-| `/reparaciones/<int:numero>/resumir` | Pedirle un resumen al agente |
+| `/entrar` | Sign in with a name and password |
+| `/salir` | Close the session |
+| `/recuperar` | Ask for a link to change the password |
+| `/restablecer/<token>` | Choose another password with that link |
+| `/` | The list of repairs |
+| `/reparaciones/nueva` | Log a repair |
+| `/reparaciones/<int:numero>` | See a repair and its comments |
+| `/reparaciones/<int:numero>/comentar` | Add a comment |
+| `/reparaciones/<int:numero>/tomar` | Take a repair nobody has taken |
+| `/reparaciones/<int:numero>/asignar` | Decide who repairs it and how much it costs |
+| `/reparaciones/<int:numero>/estado` | Mark whether it’s in progress or ready |
+| `/reparaciones/<int:numero>/resumir` | Ask the agent for a summary |
 
-## Las personas
+## The people
 
-| Nombre | Rol en el código | Quién es |
+| Name | Role in the code | Who they are |
 | --- | --- | --- |
-| `ana`, `beto` | `cliente` | Cargan reparaciones |
-| `tere`, `nico` | `tecnico` | Reparan |
-| `cora` | `coordinacion` | Asigna y pone el costo |
+| `ana`, `beto` | `cliente` | They log repairs |
+| `tere`, `nico` | `tecnico` | They repair |
+| `cora` | `coordinacion` | Assigns and sets the cost |
 
-La contraseña de `ana` es `taller-practica-ana`, y así las demás. Son de práctica y están a la vista: no uses una así en nada tuyo.
+`ana`’s password is `taller-practica-ana`, and the others follow the same pattern. They are for practice and in plain sight: don’t use one like that for anything of yours.
 
-## Instalarlo
+## Words in the programs
 
-**En Linux o macOS**, desde esta carpeta, un comando por renglón:
+The code and its messages are in Spanish. These are the ones you need:
+
+| Word | Meaning |
+| --- | --- |
+| `cuentas`, `reparaciones`, `comentarios`, `sesiones`, `restablecimientos` | accounts, repairs, comments, sessions, password resets |
+| `titulo`, `detalle`, `estado`, `costo` | title, detail, status, cost |
+| `nueva`, `en curso`, `lista` | new, in progress, ready |
+| `antes`, `despues` | before, after: what runs around each request |
+| `exigir_rol`, `buscar`, `visibles` | require a role, find, the ones they can see |
+| `nadie` | nobody: someone who has not signed in |
+| `pidio`, `hizo` | who asked, who did it |
+
+## Installing it
+
+**On Linux or macOS**, from this folder, one command per line:
 
 ```sh
 python3 -m venv trabajo/entorno
@@ -57,7 +74,7 @@ source trabajo/entorno/bin/activate
 python -m pip install "Flask==3.1.*"
 ```
 
-**En Windows**, con PowerShell:
+**On Windows**, with PowerShell:
 
 ```powershell
 py -m venv trabajo\entorno
@@ -65,27 +82,27 @@ trabajo\entorno\Scripts\Activate.ps1
 python -m pip install "Flask==3.1.*"
 ```
 
-En cada terminal nueva hay que volver a activar el entorno con el segundo comando.
+In each new terminal you have to activate the environment again with the second command.
 
-## Verlo en el navegador (optativo)
+## Seeing it in the browser (optional)
 
-`python app.py` levanta la aplicación en `http://127.0.0.1:8018`. Esa dirección es tu propia computadora: otra no puede conectarse. Para cortarla, `Ctrl+C`. La práctica no lo necesita: `pedir.py` no usa el navegador ni abre un puerto.
+`python app.py` starts the application at `http://127.0.0.1:8018`. That address is your own computer: another one can’t connect. To stop it, `Ctrl+C`. The practice doesn’t need it: `pedir.py` uses no browser and opens no port.
 
-La base queda en `trabajo/taller.db`. Los enlaces para cambiar la contraseña no se mandan por correo: se escriben en `trabajo/mensajes.txt`. Para empezar de cero, cortá la aplicación y borrá `trabajo/taller.db`.
+The database is kept in `trabajo/taller.db`. The links to change the password aren’t sent by email: they are written to `trabajo/mensajes.txt`. To start from scratch, stop the application and delete `trabajo/taller.db`.
 
-## Si algo falla
+## If something fails
 
-- **`python3` o `py` no se encuentra**: falta Python. Se descarga de [python.org](https://www.python.org/downloads/).
-- **En Debian o Ubuntu, el primer comando dice que `ensurepip` no está disponible**: instalá el paquete con `sudo apt install python3-venv`, borrá `trabajo/entorno` y repetí.
-- **`pip` dice `externally-managed-environment`**: el entorno no está activado. Repetí el segundo comando.
-- **PowerShell no deja correr `Activate.ps1`**: no hace falta activarlo. Usá `trabajo\entorno\Scripts\python` en lugar de `python` en todos los comandos.
-- **`pip` dice `No matching distribution found`**: mirá `python --version`; hace falta 3.10 o posterior. Si la versión alcanza, puede que no haya Internet: seguí por la vía sin instalar.
-- **«No encuentro Flask»**: el entorno no está activado, o falta instalar.
-- **En Git Bash, en Windows, la ruta sale cambiada**: esa terminal traduce lo que empieza con `/`. Usá PowerShell.
-- **`Address already in use`** al correr `app.py`: ya la tenés abierta en otra terminal.
-- **`NameError` o `IndentationError` después de editar `informes.py`**: revisá que el nombre esté en el renglón `from apoyo import …` y que lo de adentro de la función vaya con cuatro espacios.
-- **Querés un archivo como vino**: volvé a descomprimir el .zip en otra carpeta y copialo.
+- **`python3` or `py` is not found**: Python is missing. Download it from [python.org](https://www.python.org/downloads/).
+- **On Debian or Ubuntu, the first command says `ensurepip` is not available**: install the package with `sudo apt install python3-venv`, delete `trabajo/entorno` and repeat.
+- **`pip` says `externally-managed-environment`**: the environment isn’t activated. Repeat the second command.
+- **PowerShell won’t run `Activate.ps1`**: you don’t have to activate it. Use `trabajo\entorno\Scripts\python` instead of `python` in every command.
+- **`pip` says `No matching distribution found`**: look at `python --version`; you need 3.10 or later. If the version is enough, there may be no internet: carry on with the path without installing.
+- **“No encuentro Flask”**: the environment isn’t activated, or Flask still has to be installed.
+- **In Git Bash, on Windows, the route comes out changed**: that terminal translates whatever starts with `/`. Use PowerShell.
+- **`Address already in use`** when running `app.py`: you already have it open in another terminal.
+- **`NameError` or `IndentationError` after editing `informes.py`**: check that the name is in the line `from apoyo import …` and that what goes inside the function has four spaces.
+- **You want a file as it came**: unzip the .zip again in another folder and copy it.
 
-## Mantenimiento
+## Maintenance
 
-`bash probar.sh` hace la práctica de punta a punta en una carpeta temporal, que borra al salir, con la última Flask 3.1 y, si encuentra Python 3.10, también con Flask 3.1.0. `PYTHON=/ruta/a/python bash probar.sh` usa un Python que ya tenga Flask y no instala nada. También comprueba que la tabla de rutas de este README siga siendo la que necesita la práctica.
+`bash probar.sh` does the practice from end to end in a temporary folder, which it deletes when it exits, with the latest Flask 3.1 and, if it finds Python 3.10, with Flask 3.1.0 too. `PYTHON=/path/to/python bash probar.sh` uses a Python that already has Flask and installs nothing. It also checks that the table of routes in this README is still the one the practice needs.

@@ -1,5 +1,5 @@
 {
-  "original": "1f1ac5ac8f86",
+  "original": "a9aa9ec8344e",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -8,6 +8,18 @@
     "asvs-owasp": {
       "titulo": "OWASP Application Security Verification Standard (ASVS) 5.0",
       "por_que": "Classes 1, 3 to 5, 7 to 9 and 11 to 16. Read: V8.1 to V8.3, and parts of V1.2, V3.4, V3.5, V5.2 to V5.4, V6.3, V6.4, V7.2 to V7.4, V13.2 to V13.4, V15.1 to V15.3 and V16.2 to V16.5. It is a numbered list of requirements that can be checked; use it to compare with your own list, not to copy it whole."
+    },
+    "proceso-owasp": {
+      "titulo": "Threat Modeling Process",
+      "por_que": "Class 1. Read: “Data Flow Diagrams” and “Trust Levels”. It defines the trust boundary as the place where the level of trust changes, and shows a complete model with the example of a library."
+    },
+    "modelado-owasp-es": {
+      "titulo": "Threat Modeling in practice (OWASP Developer Guide, in Spanish)",
+      "por_que": "Class 1. Read in full. In Spanish: what the model is for, when to redo it and the possible responses to each threat, with advice for doing it as a group. This card opens the Spanish edition."
+    },
+    "flask-rutas": {
+      "titulo": "Quickstart: Routing (Flask)",
+      "por_que": "Class 1. Read: “Routing” and “HTTP Methods”. It explains how a route joins an address to a function, what its variable parts are and which methods it accepts. Link only."
     },
     "validacion-owasp": {
       "titulo": "Input Validation Cheat Sheet",
@@ -19,7 +31,7 @@
     },
     "flask-pruebas": {
       "titulo": "Testing Flask Applications",
-      "por_que": "Classes 2 to 4, 6 to 11, 13, 15 and 16. Read: “Sending Requests with the Test Client”, “Form Data” and “Accessing and Modifying the Session”. It shows how to send requests to the application without opening a port. Its examples use pytest; the practices use unittest. Link only."
+      "por_que": "Classes 1 to 4, 6 to 11, 13, 15 and 16. Read: “Sending Requests with the Test Client”, “Form Data” and “Accessing and Modifying the Session”. It shows how to send requests to the application without opening a port. Its examples use pytest; the practices use unittest. Link only."
     },
     "idor-owasp": {
       "titulo": "Insecure Direct Object Reference Prevention Cheat Sheet",

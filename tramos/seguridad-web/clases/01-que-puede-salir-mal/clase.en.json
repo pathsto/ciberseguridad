@@ -1,0 +1,84 @@
+{
+  "original": "823be9892674",
+  "titulo": "What can go wrong in this application",
+  "saber_antes": [
+    "Draw a data flow diagram with its boundaries and ask it the STRIDE questions, as in classes 10 and 11 of Introduction to security. The first reading recalls both ideas.",
+    "Read a short Python function with parameters, `if` and `return`, as in Problem solving and programming. Anything specific to Flask is explained.",
+    "Recognise the method and the code of an HTTP response, as in class 12 of Data networks. The second reading recalls the ones used here."
+  ],
+  "entender": [
+    "What a requirement has to say so that someone else can test it.",
+    "Why each route having a requirement doesn’t mean the application meets them."
+  ],
+  "construir": {
+    "que": "The threat model of a small application: a table with every route it handles, a diagram with its trust boundaries, twelve or more requirements that can be tested, the first three in order and one accepted risk with its reason.",
+    "comprobar": "Count the routes by hand before running `python rutas.py`: if you’re missing any, find out why you didn’t see it. Run `python rutas.py requisitos.txt` until it says “Completo” and then request `/exportar` with Ana’s account. If Ana gets other people’s data while the table is complete, you’ve seen the script’s limit: it looks at your list, not at the application."
+  },
+  "objetivos": [
+    "List an application’s routes from its code and point out which ones weren’t noted down.",
+    "Identify, for each route, who uses it, what data it touches, which boundaries it crosses and where the permission is checked.",
+    "Write requirements with who, action, data and a result that would change if the rule were missing.",
+    "Put the requirements in order and justify which are tested first.",
+    "Write down an accepted risk with its reason and with what would change the decision."
+  ],
+  "bibliografia": {
+    "amenazas-owasp": {
+      "para_que": "In English. “System Modeling” and “Threat Identification” are the first reading in the practice. “Response and Mitigations” has the four responses and asks you to record why a risk is accepted."
+    },
+    "asvs-owasp": {
+      "para_que": "In English. V8.1 is the second reading in the practice: which permission rules have to be written down, by function, by data and by field."
+    },
+    "proceso-owasp": {
+      "para_que": "In English. “Data Flow Diagrams” is where the meaning of a trust boundary comes from."
+    },
+    "flask-rutas": {
+      "para_que": "In English. “Routing” and “HTTP Methods”: how a route is registered, what the part between `<` and `>` is and how two methods are accepted."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. The test client that `pedir.py` uses to send requests without opening a port."
+    },
+    "modelado-owasp-es": {
+      "para_que": "In Spanish. Threat modelling as a whole, with the four questions and advice for doing it as a group."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Make sure it’s secure” (8 min)",
+      "texto": "Fictional case. A repair workshop has a web application. Clients log what broke and leave their email address; technicians take the repairs; coordination assigns them and sets the cost; an agent summarises them. You’re asked to review it and all you’re told is “make sure it’s secure”. Write three things that must not be able to happen. Write them so that someone else, without asking you anything, can test each one and answer yes or no. And another thing: how would you make sure you don’t forget any page? Answer without looking anything up. Also note what evidence would change your mind. Save your answer: you’ll revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "From a threat to a sentence that can be tested (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Can it be tested? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "One route at a time, reading the code (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where the rule is (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which ones first, and which one is accepted (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Ordering and accepting (5 min)"
+    },
+    "practica": {
+      "titulo": "The workshop, route by route (200 min)"
+    },
+    "error": {
+      "titulo": "The report on the workshop (16 min)",
+      "pista": "For each statement, separate what is observed from what is concluded, and ask yourself whether there is another path to the same data."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

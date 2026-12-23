@@ -23,6 +23,39 @@
       "revisado": null
     },
     {
+      "id": "proceso-owasp",
+      "titulo": "Threat Modeling Process",
+      "autor": "OWASP",
+      "url": "https://community.owasp.org/Threat_Modeling_Process",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Data Flow Diagrams» y «Trust Levels». Define el límite de confianza como el lugar donde cambia el nivel de confianza, y muestra un modelo completo con el ejemplo de una biblioteca.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "modelado-owasp-es",
+      "titulo": "Modelado de amenazas en la práctica",
+      "autor": "OWASP Developer Guide",
+      "url": "https://devguide.owasp.org/es/04-design/01-threat-modeling/01-threat-modeling/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Clase 1. Leída entera. En español: para qué sirve el modelo, cuándo rehacerlo y las respuestas posibles a cada amenaza, con consejos para hacerlo en grupo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-rutas",
+      "titulo": "Quickstart: Routing (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/quickstart/#routing",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Routing» y «HTTP Methods». Explica cómo una ruta une una dirección con una función, qué son sus partes variables y qué métodos acepta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "validacion-owasp",
       "titulo": "Input Validation Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
@@ -51,7 +84,7 @@
       "url": "https://flask.palletsprojects.com/en/stable/testing/",
       "licencia": "BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 2 a 4, 6 a 11, 13, 15 y 16. Leído: «Sending Requests with the Test Client», «Form Data» y «Accessing and Modifying the Session». Muestra cómo mandar pedidos a la aplicación sin abrir un puerto. Los ejemplos usan pytest; las prácticas usan unittest. Solo enlace.",
+      "por_que": "Clases 1 a 4, 6 a 11, 13, 15 y 16. Leído: «Sending Requests with the Test Client», «Form Data» y «Accessing and Modifying the Session». Muestra cómo mandar pedidos a la aplicación sin abrir un puerto. Los ejemplos usan pytest; las prácticas usan unittest. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
