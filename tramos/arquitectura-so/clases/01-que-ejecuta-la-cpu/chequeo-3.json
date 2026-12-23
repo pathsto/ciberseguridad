@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c3-1",
-      "enunciado": "En una computadora que guarda los programas y los datos en la misma memoria, una celda contiene el número 600. ¿Qué es ese 600?",
+      "enunciado": "En una computadora sencilla que guarda los programas y los datos en la misma memoria, sin ninguna protección que los separe, una celda contiene el número 600. ¿Qué es ese 600?",
       "tipo": "opcion",
       "opciones": [
         "Depende de cómo llegue la CPU a esa celda: si una instrucción la nombra es un dato, y si la señala el contador de programa es una orden.",
@@ -10,7 +10,7 @@
         "Depende del número: 600 es un código de operación válido (BRA 00), así que es una orden; un 450, que no es ninguna instrucción, sería un dato."
       ],
       "correcta": 0,
-      "explicacion": "Depende de cómo llegue la CPU a esa celda. Si una instrucción como LDA la nombra, el 600 es un dato. Si el contador de programa la señala, la CPU la busca y la ejecuta: en la computadora del hombrecito, 600 es BRA 00. La memoria no guarda qué es cada número. La opción de la zona supone que la máquina separa por sí sola los datos del programa: en una memoria compartida no hay ninguna marca que lo impida, y el contador de programa puede llegar a cualquier buzón. La opción del número confunde que algo pueda ejecutarse con que se ejecute: el mismo 600 es un dato cuando LDA lo carga, aunque sea un código válido, y solo es una orden si el contador de programa llega a él."
+      "explicacion": "Depende de cómo llegue la CPU a esa celda. Si una instrucción como LDA la nombra, el 600 es un dato. Si el contador de programa la señala, la CPU la busca y la ejecuta: en la computadora del hombrecito, 600 es BRA 00. La memoria no guarda qué es cada número. La opción de la zona supone que la máquina separa por sí sola los datos del programa: sin una protección como el bit NX, no hay ninguna marca que lo impida, y el contador de programa puede llegar a cualquier buzón. La opción del número confunde que algo pueda ejecutarse con que se ejecute: el mismo 600 es un dato cuando LDA lo carga, aunque sea un código válido, y solo es una orden si el contador de programa llega a él."
     },
     {
       "id": "c3-2",

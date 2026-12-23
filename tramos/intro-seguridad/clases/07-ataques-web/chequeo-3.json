@@ -10,21 +10,21 @@
         "La composición de la página final"
       ],
       "correcta": 2,
-      "explicacion": "La composición de la página. Ahí importa la codificación para texto HTML, no cómo se admitió o guardó el mensaje. Repaso previsto: clase 11."
+      "explicacion": "La composición de la página. Ahí importa la codificación para texto HTML, no cómo se admitió o guardó el mensaje."
     },
     {
       "id": "c3-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una revista documentó cómo trata un título como texto en un párrafo. Ahora quiere usarlo en otro lugar, como un segmento de la ruta de una dirección web. ¿Qué mantendrías y qué volverías a decidir?",
       "respuesta_modelo": "Mantendría la exigencia de separar datos de instrucciones. Elegiría una codificación adecuada para ese segmento de la URL.",
-      "explicacion": "El título sigue siendo un dato. En una dirección web (URL) hay que codificarlo para el segmento de la ruta: por ejemplo, un espacio se representa como %20. La codificación para texto HTML no resuelve cómo se interpreta una ruta. Repaso previsto: clase 13."
+      "explicacion": "El título sigue siendo un dato. En una dirección web (URL) hay que codificarlo para el segmento de la ruta: por ejemplo, un espacio se representa como %20. La codificación para texto HTML no resuelve cómo se interpreta una ruta."
     },
     {
       "id": "c3-3",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un boletín impreso contiene una frase que nadie esperaba. ¿Eso acredita XSS? Indicá qué hecho falta establecer.",
       "respuesta_modelo": "No. Falta evidencia de ejecución de código no deseado en el navegador asociado a esa publicación.",
-      "explicacion": "No: la frase prueba presencia de texto en el papel, no ejecución en el navegador. Repaso previsto: clase 09."
+      "explicacion": "No: la frase prueba presencia de texto en el papel, no ejecución en el navegador."
     }
   ]
 }

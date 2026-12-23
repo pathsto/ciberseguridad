@@ -1,5 +1,5 @@
 {
-  "original": "33cef0174163",
+  "original": "4f1c694fb242",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A museum shows a visitor's message as ordinary text in a paragraph. What part of the design would you review to justify that treatment?",
@@ -8,17 +8,17 @@
         "The writing to the database",
         "The composition of the final page"
       ],
-      "explicacion": "The composition of the page. That is where encoding for HTML text matters, not how the message was accepted or stored. Planned review: class 11."
+      "explicacion": "The composition of the page. That is where encoding for HTML text matters, not how the message was accepted or stored."
     },
     "c3-2": {
       "enunciado": "Fictional case. A magazine documented how it treats a title as text in a paragraph. Now it wants to use the title somewhere else, as a segment of the path of a web address. What would you keep, and what would you decide again?",
       "respuesta_modelo": "I would keep the requirement to separate data from instructions. I would choose an encoding suited to that segment of the URL.",
-      "explicacion": "The title is still data. In a web address (URL) it has to be encoded for the path segment: for example, a space is represented as %20. Encoding for HTML text does not settle how a path is interpreted. Planned review: class 13."
+      "explicacion": "The title is still data. In a web address (URL) it has to be encoded for the path segment: for example, a space is represented as %20. Encoding for HTML text does not settle how a path is interpreted."
     },
     "c3-3": {
       "enunciado": "Fictional case. A printed newsletter contains a sentence nobody expected. Does that show XSS? State what fact is still to be established.",
       "respuesta_modelo": "No. There is no evidence yet of unwanted code running in the browser associated with that publication.",
-      "explicacion": "No: the sentence proves that text is present on paper, not that something ran in the browser. Planned review: class 09."
+      "explicacion": "No: the sentence proves that text is present on paper, not that something ran in the browser."
     }
   }
 }

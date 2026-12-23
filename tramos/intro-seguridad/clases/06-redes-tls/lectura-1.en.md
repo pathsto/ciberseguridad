@@ -7,7 +7,7 @@ original: 2a1e1be0ac96
 
 **Fictional case.** Something new is added to the print shop's complaint. The customer had ticked “blue cover”. Those two words appear in a copy the shop kept. On the network manager's sheet there are six lines of numbers. He insists he never saw the form.
 
-Draw two possible routes for those two words. In one, the manager reads the order; in the other, he guesses the kind of job without reading it. Circle the point where you would look for a difference. Keep both drawings without settling the complaint yet.
+Draw two possible routes for those two words. In one, the manager reads the order; in the other, he correctly guesses the kind of job without reading it. Circle the point where you would look for a difference. Keep both drawings without settling the complaint yet.
 
 ## A test with two witnesses (8 min)
 

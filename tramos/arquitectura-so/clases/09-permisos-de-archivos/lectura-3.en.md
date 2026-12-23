@@ -1,9 +1,9 @@
 ---
-original: af0eb9ad6169
+original: c9ad0202850d
 ---
 # The log that doesn’t get created
 
-In class 7, the trace of `agenda`, the appointment program at Sofía’s practice, ended with an `EACCES` that was left pending. This block gives you four tools and three facts so you can decide for yourself what happened and how to fix it.
+In class 7, the trace of `agenda`, the appointment program at Sofía’s medical office, included an `EACCES`, when opening its log, that was left pending. This block gives you four tools and three facts so you can decide for yourself what happened and how to fix it.
 
 ## Four tools
 
@@ -22,7 +22,7 @@ In class 7, the trace of `agenda`, the appointment program at Sofía’s practic
 
 ## A case to decide
 
-Fictional case, the one from class 7. Sofía runs `agenda` with her account. The last line of the trace was this:
+Fictional case, the one from class 7. Sofía runs `agenda` with her account. The line that was left pending is this one:
 
 ```text
 openat(AT_FDCWD, "/var/log/agenda.log", O_WRONLY|O_CREAT|O_APPEND, 0644) = -1 EACCES (Permission denied)

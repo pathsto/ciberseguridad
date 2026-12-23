@@ -1,5 +1,5 @@
 ---
-original: 767e37ece2b6
+original: 2410319dbc97
 ---
 # What the program can’t do on its own
 
@@ -19,7 +19,7 @@ tuercas 25
 
 If any program could give orders to the disk, it could read it whole, other people’s files too, and no permission would be of any use. That’s why the CPU has at least two modes of operation:
 
-- In **user mode** the programs run. What they can do is limited: if an instruction tries, for example, to give an input and output order to a device, the CPU raises an exception and the operating system will probably end the process.
+- In **user mode** the programs run. What they can do is limited: if an instruction tries, for example, to send an I/O command to a device, the CPU raises an exception and the operating system will probably end the process.
 - In **kernel mode** the operating system runs: the **kernel**. There anything goes: giving orders to devices and running the restricted instructions.
 
 Windows works the same way. Its documentation says that applications run in user mode and the core components of the system, in kernel mode; that each application gets its own virtual address space and its own handle table, as you saw in class 6; and that a process in user mode can’t use the virtual addresses reserved for the operating system.
@@ -84,6 +84,6 @@ close(2)                                = 0
 5. **`read(3, "", 262144) = 0`.** `cat` reads again, and the kernel returns 0: there was nothing left. That’s how a program knows it reached the end of the file.
 6. **`close(3) = 0`.** `cat` tells the kernel it’s done with the file. The 0 says it went well.
 
-In all six calls, `cat` didn’t touch the disk: it asked the kernel, waited for its answer and went on according to the number it got.
+In those five calls, `cat` didn’t touch the disk: it asked the kernel, waited for its answer and went on according to the number it got.
 
 > **Sources.** The two modes, the trap and return-from-trap instructions, the trap table, the call number and the checking of arguments are summarized from §6.2, “Problem #1: Restricted Operations,” in chapter 6 of [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf), by Remzi and Andrea Arpaci-Dusseau, which we only link to (it has no open license). The Windows part is adapted from [User mode and kernel mode](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode), by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: trimming. That the system call is the interface between a program and the kernel, and what the wrapper function does, comes from [syscalls(2)](https://man7.org/linux/man-pages/man2/syscalls.2.html), “Description” section; that on x86-64 the instruction is `syscall`, from [syscall(2)](https://man7.org/linux/man-pages/man2/syscall.2.html), “Architecture calling conventions” section; that the `open` function uses the `openat` call, from [open(2)](https://man7.org/linux/man-pages/man2/open.2.html), “C library/kernel differences” subsection; that the program loader looks for libraries in `/etc/ld.so.cache` and loads them before running the program, from [ld.so(8)](https://man7.org/linux/man-pages/man8/ld.so.8.html), “Description” section; how to read a line of the trace, from [strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html), “Description” section. We only link to the man pages and summarize them in our own words. The case, the trace (from a test of our own) and the diagram are our own.

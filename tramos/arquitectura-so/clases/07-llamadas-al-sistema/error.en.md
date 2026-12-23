@@ -1,5 +1,5 @@
 ---
-original: ee5b3dd8c996
+original: b31a943986ec
 ---
 # The explanation of `leer`’s trace
 
@@ -36,9 +36,9 @@ They asked for an explanation and got this one, orderly and confident. **It has 
 2. The third `read` returns 4 because only 4 bytes were left: it isn’t an error, and after that read the offset is at 24.
 3. The fourth `read` returns 0 because the kernel couldn’t read any more: if it had reached the end of the file, it would have returned -1 with `ENOENT`.
 4. Each `write(1, ...)` writes to standard output, which the process already had open when it started, the bytes the previous `read` brought.
-5. Each line of the trace is a system call: the CPU switches to kernel mode, the kernel handles the request and the CPU goes back to user mode with the result.
+5. Each line of the trace that has an `=` is a system call: the CPU switches to kernel mode, the kernel handles the request and the CPU goes back to user mode with the result.
 6. Whoever wrote `leer` didn’t put in any trap instruction: `open`, `read`, `write` and `close` are C library functions, and they are the ones that run it.
-7. With `stok.txt`, the kernel returns -1 with `ENOENT`, and the text `open: No such file or directory` is written by `leer` with `perror`, from the error stored in `errno`.
+7. With `stok.txt`, the kernel reports the error `ENOENT`, `open` returns -1, and the text `open: No such file or directory` is written by `leer` with `perror`, from the error stored in `errno`.
 8. With `stok.txt`, `leer` goes on with file descriptor -1, and the next `read` fails because of an invalid file descriptor; that’s why the program ends with an error.
 9. With 5 bytes per read, `stock.txt` would need 5 calls to `read`: 24 divided by 5, rounded up, gives 5, and the last one brings the 4 bytes that are left.
 

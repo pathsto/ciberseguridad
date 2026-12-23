@@ -16,7 +16,7 @@ These cards are our own and describe two published examples. They are not transc
 
 For each card set up three rows: introduction, claim and action. In each one record the available fact, a conclusion that would be hasty and what you would need to support it. Write “not on record” if information is missing. In particular, keep what the email says happened apart from what actually happened. Do not invent results, senders or destinations.
 
-> **F:** [FTC, How To Recognize and Avoid Phishing Scams](https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams), billing example, original English edition; the class card links its official Spanish translation, [Cómo reconocer y evitar las estafas de phishing](https://consumidor.ftc.gov/articulos/como-reconocer-y-evitar-las-estafas-de-phishing). Link only; our own observations, without reproducing the email.
+> **F:** [FTC, How To Recognize and Avoid Phishing Scams](https://consumer.ftc.gov/articles/how-recognize-avoid-phishing-scams), billing example, original English edition; the class card links its official Spanish translation, [Cómo reconocer y evitar las estafas de phishing](https://consumidor.ftc.gov/articulos/como-reconocer-y-evitar-las-estafas-de-phishing). Link only; our own observations, without reproducing the email.
 >
 > **N:** [INCIBE, Ciberseguridad en el sector de los administradores de fincas](https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_administradores_fincas.pdf) (Cybersecurity for property managers), in Spanish, p. 26, illustration 15. Link only; our own observations, without reproducing the email.
 

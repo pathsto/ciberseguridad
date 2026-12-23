@@ -56,7 +56,7 @@
     },
     "apertura": {
       "titulo": "A full disk (4 min)",
-      "para_que": "Watch the segment with English subtitles. Write down three things: which command shows that the disk is full, which command finds what is filling it and how it walks the disk, and what `df` shows after the file is removed. At the end of the class you’ll see a case where that last step doesn’t turn out the same.\nText alternative, if you can’t watch the video: a person from Red Hat sees the error “No space left on device.” `df -hP` confirms that a file system is at 100 %. `du /` walks every directory from the root and adds up what each one takes; sorting the result with `sort -rn` shows that the biggest thing is in `/var/log`. There, `ls -l` shows a 36 GB file, `biglog`. After removing it, a new run of `df -hP` shows usage dropping from 100 % to 10 %."
+      "para_que": "Watch the segment with English subtitles. Write down three things: which command shows that the disk is full, which command finds what is filling it and how it walks the disk, and what `df` shows after the file is removed. At the end of the class you’ll see a case where that last step doesn’t turn out the same.\nText alternative, if you can’t watch the video: a person from Red Hat sees the error “No space left on device.” `df -hP` confirms that a file system is at 100%. `du /` walks every directory from the root and adds up what each one takes; sorting the result with `sort -rn` shows that the biggest thing is in `/var/log`. There, `ls -l` shows a 36 GB file, `biglog`. After removing it, a new run of `df -hP` shows usage dropping from 100% to 10%."
     },
     "lectura": {
       "titulo": "Names and numbers (11 min)"

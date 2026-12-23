@@ -20,12 +20,12 @@
       ]
     },
     "rep-3": {
-      "enunciado": "Fictional case, with the `process-run.py` simulator from class 4, inputs and outputs of 3 ticks (`-L 3`) and the default rules. One process reads a file from the disk (`i`) and another computes for 4 ticks (`c4`). How many ticks does it all take if the one that reads starts, and how many if the one that computes starts?",
-      "explicacion": "6 and 9. With `-P i:c4 -L 3`, the one that reads issues its read in tick 1 and stays blocked in ticks 2, 3 and 4; meanwhile, the other computes in ticks 2 to 5, and in tick 6 the first one finishes its input and output: 6 ticks, with the CPU always busy. With `-P c4:i -L 3`, the one that computes uses ticks 1 to 4, the other issues its read in tick 5 and the CPU sits unused in ticks 6, 7 and 8: 9 ticks. The work is the same, but the order matters: what changes is whether someone uses the CPU while another waits. In this class you’ll see that this read is a system call, `read`, and that the process waits inside it.",
+      "enunciado": "Fictional case, with the `process-run.py` simulator from class 4, I/O operations of 3 ticks (`-L 3`) and the default rules. One process reads a file from the disk (`i`) and another computes for 4 ticks (`c4`). How many ticks does it all take if the one that reads goes first, and how many if the one that computes goes first?",
+      "explicacion": "6 and 9. With `-P i:c4 -L 3`, the one that reads issues its read in tick 1 and stays blocked in ticks 2, 3 and 4; meanwhile, the other computes in ticks 2 to 5, and in tick 6 the first one finishes its I/O: 6 ticks, with the CPU always busy. With `-P c4:i -L 3`, the one that computes uses ticks 1 to 4, the other issues its read in tick 5 and the CPU sits unused in ticks 6, 7 and 8: 9 ticks. The work is the same, but the order matters: what changes is whether someone uses the CPU while another waits. In this class you’ll see that this read is a system call, `read`, and that the process waits inside it.",
       "opciones": [
         "6 in both orders: the total work is the same and the CPU splits it the same way",
-        "6 if the one that reads starts and 9 if the one that computes starts: the wait for the read overlaps with the computing",
-        "9 if the one that reads starts and 6 if the one that computes starts: it’s better to finish the longest first"
+        "6 if the one that reads goes first and 9 if the one that computes goes first: the wait for the read overlaps with the computing",
+        "9 if the one that reads goes first and 6 if the one that computes goes first: it’s better to finish the longest first"
       ]
     }
   }
