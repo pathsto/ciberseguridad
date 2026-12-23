@@ -11,7 +11,7 @@ from itertools import product
 from pathlib import Path
 
 LUGARES = ["base", "media", "taller", "cima"]
-FECHAS = ["2025-06-30", "2025-12-31", "2026-01-01", "2026-03-10"]
+FECHAS = ["2024-06-30", "2025-12-31", "2026-01-01", "2026-03-10"]
 # Un bit por combinación: dice si esa fila corresponde al pedido.
 CORRESPONDE = {1: 0xfc0fc0000000, 2: 0xffffffffffc0, 4: 0x000eb0eb0eb0}
 COLUMNAS = "nombre, lugar, expuesto, actualizado, criticidad"
@@ -38,7 +38,9 @@ def base_grande():
         filas.append((n, f"equipo-{n}", lugar, expuesto, fecha, criticidad))
     base = sqlite3.connect(":memory:")
     # Sin clave y cargada al revés: el orden de carga no ayuda a quien no lo pide.
-    base.execute(f"CREATE TABLE equipos (id INTEGER, {COLUMNAS})")
+    # Los mismos tipos que funicular.sql: SQLite los usa al comparar.
+    base.execute("CREATE TABLE equipos (id INTEGER, nombre TEXT, lugar TEXT, "
+                 "expuesto TEXT, actualizado TEXT, criticidad INTEGER)")
     base.executemany("INSERT INTO equipos VALUES (?, ?, ?, ?, ?, ?)", sorted(filas, reverse=True))
     return base
 

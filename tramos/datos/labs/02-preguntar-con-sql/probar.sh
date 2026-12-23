@@ -87,6 +87,7 @@ aceptar 4 "-- Un comentario
 SELECT id, nombre FROM equipos
 WHERE (criticidad = 3 OR expuesto = 'si' AND actualizado < '2026-01-01')
   AND NOT lugar = 'cima';"
+aceptar 4 "SELECT id, nombre FROM equipos WHERE (criticidad = '3' OR expuesto = 'si' AND actualizado < 2026) AND NOT lugar = 'cima';"
 bash check.sh
 
 rechazar 1 'con los doce equipos: filas de más' "SELECT id, nombre FROM equipos WHERE lugar = 'taller' OR lugar = 'cima' AND expuesto = 'si';"
@@ -102,6 +103,7 @@ rechazar 3 'las tres más viejas' "SELECT id, nombre FROM equipos WHERE expuesto
 rechazar 3 'bien con los doce equipos y mal con la tabla grande: las fechas están bien' "SELECT id, nombre FROM equipos WHERE expuesto = 'si' ORDER BY actualizado LIMIT 3;"
 rechazar 4 'bien con los doce equipos y mal con la tabla grande: filas de más: 8. Por ejemplo, id 4, lugar cima' "SELECT id, nombre FROM equipos WHERE criticidad = 3 OR expuesto = 'si' AND actualizado < '2026-01-01' AND NOT lugar = 'cima';"
 rechazar 4 'filas de más' "SELECT id, nombre FROM equipos WHERE NOT lugar = 'cima' AND (criticidad = 3 OR expuesto = 'si' AND actualizado <= '2026-01-01');"
+rechazar 4 'bien con los doce equipos y mal con la tabla grande: filas que faltan: 6' "SELECT id, nombre FROM equipos WHERE (criticidad = 3 OR expuesto = 'si' AND actualizado LIKE '2025%') AND NOT lugar = 'cima';"
 
 rm trabajo/p1.sql
 estado=0

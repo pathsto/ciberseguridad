@@ -1,5 +1,5 @@
 ---
-original: be37a529aca9
+original: 98f969575778
 ---
 # Bruno’s notes
 
@@ -13,7 +13,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 2. `NOT (lugar = 'taller' OR criticidad = 3)` asks for the same thing as `NOT lugar = 'taller' OR NOT criticidad = 3`.
 > 3. `criticidad = 3 AND (lugar = 'base' OR lugar = 'media')` asks for the same thing as `criticidad = 3 AND lugar = 'base' OR criticidad = 3 AND lugar = 'media'`.
 > 4. In this table, `NOT expuesto = 'si'` returns the same rows as `expuesto = 'no'`, because there are no other values in that column.
-> 5. If a condition returns exactly the expected rows among the twelve devices, it’s the condition that was asked for and it can be saved to use again.
+> 5. `lugar = 'cima'` asks for the same thing as `lugar = 'cima' AND expuesto = 'si'`, because both return devices 9 and 10.
 > 6. `NOT criticidad < 2` returns the same rows as `criticidad >= 2`.
 > 7. `ORDER BY criticidad DESC LIMIT 4` returns today the four devices with criticality 3, although it doesn’t promise in what order they come out among themselves.
 > 8. With `LIMIT 3` instead of 4, that same query still says which ones come out, because criticality already put them in order before the cut.

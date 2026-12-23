@@ -34,7 +34,7 @@
         "Ninguno, porque una ciudad no puede cumplir las dos condiciones"
       ],
       "correcta": 0,
-      "explicacion": "Todos. Un proveedor de La Plata no es de Berisso, y con esa parte alcanza para pasar; con uno de Berisso ocurre lo mismo. La condición no filtra nada, y como no da error es fácil no verlo. La segunda opción es lo que uno quiso decir: para eso va `AND`, o `NOT (ciudad = 'La Plata' OR ciudad = 'Berisso')`. El «ni» del castellano pide que se cumplan las dos negaciones. La tercera sería el resultado de `ciudad = 'La Plata' AND ciudad = 'Berisso'`. Probá siempre con una fila que debería quedar afuera."
+      "explicacion": "Todos. Un proveedor de La Plata no es de Berisso, y con esa parte alcanza para pasar; con uno de Berisso ocurre lo mismo. La condición no filtra nada, y como no da error es fácil no verlo. La segunda opción es lo que uno quiso decir: para eso va `AND`, o `NOT (ciudad = 'La Plata' OR ciudad = 'Berisso')`. El «ni» del castellano pide que se cumplan las dos negaciones: es la equivalencia de la clase 11 de Programación. La tercera sería el resultado de `ciudad = 'La Plata' AND ciudad = 'Berisso'`. Probá siempre con una fila que debería quedar afuera."
     },
     {
       "id": "final-4",
@@ -57,15 +57,15 @@
     },
     {
       "id": "final-6",
-      "enunciado": "Caso ficticio. Una colonia de vacaciones guarda su base de SQLite en el archivo `colonia.db`. `ls -l` muestra `-rw-r-----`, y la cuenta de Leo está en el grupo del archivo. Para que no vea los teléfonos, le pasan una consulta que muestra solo `nombre` y `turno`. ¿Leo puede ver los teléfonos?",
+      "enunciado": "Caso ficticio. Una colonia de vacaciones guarda su base de SQLite en el archivo `colonia.db`. La tabla `chicos` tiene `nombre`, `turno` y `telefono`. Le mandan a Leo una copia del archivo y, para que no vea los teléfonos, una consulta que muestra solo `nombre` y `turno`. ¿Leo puede ver los teléfonos?",
       "tipo": "opcion",
       "opciones": [
         "No: SELECT muestra solo las columnas pedidas, y el teléfono no está entre ellas",
-        "Sí: puede leer el archivo, así que puede abrir la base y pedir la columna que quiera",
-        "No: con `r` puede correr la consulta que le dieron, pero no escribir otra"
+        "Sí: tiene el archivo, así que puede abrir la base y pedir la columna que quiera",
+        "No: con el archivo puede correr la consulta que le dieron, pero no escribir otra"
       ],
       "correcta": 1,
-      "explicacion": "Sí. Como en la clase 9 de Arquitectura, la segunda terna es la del grupo, y `r--` lo deja leer el archivo. La base entera está ahí adentro: Leo puede abrirla y escribir `SELECT telefono`. La primera opción confunde elegir qué se muestra con decidir quién puede verlo: SELECT contesta una pregunta, no pone un límite. La tercera inventa un permiso: `r` habla del archivo, no de qué consultas se escriben. Con `r` sí es cierto que no puede cambiar ese archivo. Para que no vea los teléfonos, no tiene que poder leer una base que los tenga."
+      "explicacion": "Sí. SQLite guarda la base entera en un archivo, y Leo lo tiene: puede abrirlo y escribir `SELECT telefono FROM chicos;`. La primera opción confunde elegir qué se muestra con decidir quién puede verlo: SELECT contesta una pregunta, no pone un límite. La tercera inventa una regla: quien puede abrir la base puede escribir otras consultas. Para que no vea los teléfonos, hay que darle una base que no los tenga."
     }
   ]
 }

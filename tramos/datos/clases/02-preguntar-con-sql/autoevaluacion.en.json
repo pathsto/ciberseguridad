@@ -1,5 +1,5 @@
 {
-  "original": "7dae76736d7e",
+  "original": "4289f83bad26",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A bookbinding workshop keeps its system’s accounts in the `cuentas` table, with `id`, `persona` (person), `rol` (role: `admin`, `operador`, operator, or `lectura`, read-only) and `activa` (active, `si` or `no`):\n\n- 1, `nadia`, `admin`, `si`\n- 2, `ciro`, `operador`, `no`\n- 3, `elsa`, `admin`, `no`\n- 4, `hugo`, `lectura`, `no`\n\nThe request was “the deactivated accounts that were admin or operator”. 1, 2 and 3 came out. Which condition was written?",
@@ -26,7 +26,7 @@
         "The ones from the other three cities, which is what was asked for",
         "None, because a city can’t meet both conditions"
       ],
-      "explicacion": "All of them. A supplier from La Plata isn’t from Berisso, and that part is enough to get through; the same happens with one from Berisso. The condition filters nothing, and since it gives no error it’s easy to miss. The second option is what was meant: for that you use `AND`, or `NOT (ciudad = 'La Plata' OR ciudad = 'Berisso')`. The “or” after “aren’t” asks for both negations to be met. The third would be the result of `ciudad = 'La Plata' AND ciudad = 'Berisso'`. Always try a row that should be left out."
+      "explicacion": "All of them. A supplier from La Plata isn’t from Berisso, and that part is enough to get through; the same happens with one from Berisso. The condition filters nothing, and since it gives no error it’s easy to miss. The second option is what was meant: for that you use `AND`, or `NOT (ciudad = 'La Plata' OR ciudad = 'Berisso')`. The “or” after “aren’t” asks for both negations to be met: it’s the equivalence from class 11 of Programming. The third would be the result of `ciudad = 'La Plata' AND ciudad = 'Berisso'`. Always try a row that should be left out."
     },
     "final-4": {
       "enunciado": "Fictional case. A veterinary clinic has a report that says “Last 5 logins to the system”. It comes from `SELECT persona, hora FROM ingresos LIMIT 5;`: person and time, from the logins table. Logins are loaded all day long. What does that query support?",
@@ -43,13 +43,13 @@
       "explicacion": "There are two mistakes, and one hides the other. The parentheses fix which rows get through and leave only one, so the wrong order can’t be seen. The most common mistake is to correct one, see that the output matches what you expected and stop looking. The row that uncovers it has to meet the condition and have another date: Olga’s or Pía’s, after the 10th, and other than the 18th. One of Ramón’s won’t do, because it doesn’t get through the filter. If there were more than three valid downloads, the missing DESC would be worse: LIMIT would leave out the newest ones. Check the boundary too: “after April 10” leaves out the one from the 10th. And if two could have the same date, you’d need a rule for the tie."
     },
     "final-6": {
-      "enunciado": "Fictional case. A summer camp keeps its SQLite database in the file `colonia.db`. `ls -l` shows `-rw-r-----`, and Leo’s account is in the file’s group. So that Leo doesn’t see the phone numbers, they’re given a query that shows only `nombre` (name) and `turno` (shift). Can Leo see the phone numbers?",
+      "enunciado": "Fictional case. A summer camp keeps its SQLite database in the file `colonia.db`. The `chicos` (children) table has `nombre` (name), `turno` (shift) and `telefono` (phone number). Leo is sent a copy of the file and, so that Leo doesn’t see the phone numbers, a query that shows only `nombre` and `turno`. Can Leo see the phone numbers?",
       "opciones": [
         "No: SELECT shows only the columns asked for, and the phone isn’t among them",
-        "Yes: Leo can read the file, and so can open the database and ask for any column",
-        "No: with `r` Leo can run the query they were given, but not write another one"
+        "Yes: Leo has the file, and so can open the database and ask for any column",
+        "No: with the file Leo can run the query they were given, but not write another one"
       ],
-      "explicacion": "Yes. As in class 9 of Architecture, the second group of three is the group’s, and `r--` lets Leo read the file. The whole database is in there: Leo can open it and write `SELECT telefono`, the phone column. The first option confuses choosing what’s shown with deciding who can see it: SELECT answers a question, it doesn’t set a limit. The third makes up a permission: `r` is about the file, not about which queries are written. With `r`, it’s true that Leo can’t change that file. For Leo not to see the phone numbers, they mustn’t be able to read a database that has them."
+      "explicacion": "Yes. SQLite keeps the whole database in one file, and Leo has it: Leo can open it and write `SELECT telefono FROM chicos;`. The first option confuses choosing what’s shown with deciding who can see it: SELECT answers a question, it doesn’t set a limit. The third makes up a rule: whoever can open the database can write other queries. For Leo not to see the phone numbers, they need to be given a database that doesn’t have them."
     }
   }
 }
