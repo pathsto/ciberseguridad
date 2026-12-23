@@ -1,0 +1,32 @@
+{
+  "original": "6bd99c2fd172",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "With the nursery’s rule (three failures), before a successful sign-in there are five failure rows inside the window: four with an empty `repite` and one with a value in `repite`. None is tied with the sign-in. How is the case left?",
+      "opciones": [
+        "Doubtful, because there’s a repeated line",
+        "Doubtful, because it isn’t known whether there were four or five",
+        "Alert, because there are four certain failures"
+      ],
+      "explicacion": "Alert. The four certain ones are already more than three, and the repeated one changes nothing. It’s true that it isn’t known whether there were four or five, but the rule doesn’t ask that. The mistake is marking as doubtful everything that has a repeated line. The doubt matters when the result depends on it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At 10:05 you run a rule and it gives no alert. At 10:50 a late line arrives, from 9:58, and now it does. What should be written down about 10:05?",
+      "opciones": [
+        "With what had arrived by 10:05, there was no alert",
+        "At 10:05 nothing had happened to raise an alert",
+        "At 10:05 the rule had an error, which is now fixed"
+      ],
+      "explicacion": "What was known at 10:05. The event is from 9:58, so it had already happened: the line was missing. And the rule is the same, nothing was fixed. Writing down the time you looked avoids two arguments later: why nobody acted earlier and whether the rule works."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A rule asks for five failures and a successful sign-in within ten minutes. Someone tries a password every four minutes and gets it right on the sixth. What happens?",
+      "opciones": [
+        "Alert: there are five failures in a row and then a success",
+        "No alert: only two of the five failures are in its window",
+        "It’s left doubtful: the failures are very far apart"
+      ],
+      "explicacion": "No alert. If the right one comes at minute 20, the failures were at minutes 0, 4, 8, 12 and 16. The window goes from 10 to 20 and minutes 12 and 16 are left inside. Doubtful is for when the log isn’t enough, and here everything is clear: the case doesn’t meet the time limit. That’s what this rule doesn’t see, and it has to be written down next to it."
+    }
+  }
+}

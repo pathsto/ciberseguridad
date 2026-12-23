@@ -1,0 +1,32 @@
+{
+  "original": "b25f70d998d6",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a gym’s table there are five failed sign-ins for the account `recepcion`. One has `repite` with the `id` of another of the five. How many failed attempts were there?",
+      "opciones": [
+        "Four: the repeated line is a copy and doesn’t count",
+        "Five: there are five lines, and each line is an attempt",
+        "Four or five: the table can’t settle it"
+      ],
+      "explicacion": "Four or five. `repite` says that two lines are the same, not why. It could have been sent again or be a second attempt in the same second. The other two options choose one of the two stories with no fact to support it. The range is the answer. What would narrow it down is another source that saw the same attempts, or knowing whether that machine sent a batch again."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. After a change in the reader, a load finishes with no errors: 300 lines, 0 events and 300 rejected. The program catches any exception with `except Exception` and always records the reason “badly formed line”. Yesterday, the same file gave 296 events. What is most likely?",
+      "opciones": [
+        "That the change has an error, and the `except` hides it",
+        "That all 300 lines arrived cut short from the machine",
+        "That the load is fine, because 0 plus 300 is 300"
+      ],
+      "explicacion": "An error in the reader. It’s the same file that could be read yesterday, and what changed was the program. `except Exception` treats a line cut short and a misspelled variable name the same way. Had it caught only its own exception, the program would have stopped and shown the line with the error. The third option shows the limit of that count: it says no line was lost, not that they were understood."
+    },
+    "c3-3": {
+      "enunciado": "The load passes all three counts: lines equal to events plus rejected ones, nothing new when you run it again, and ten events that lead to their line. Which of these errors can still be there?",
+      "opciones": [
+        "The file had a blank line and it wasn’t saved anywhere",
+        "The `hora` column holds the arrival time",
+        "Each load saves again the lines that were already there"
+      ],
+      "explicacion": "The wrong time. The event exists, it’s there only once and its `original` is the right one: all three counts add up. To find it you have to compare columns with a line you already interpreted by hand. The first option makes the first count fail, because a blank line is also a line. The third is found by the second count."
+    }
+  }
+}

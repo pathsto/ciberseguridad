@@ -1,0 +1,40 @@
+# Tres documentos separados por ---. Completá los ____ y agregá la excepción donde dice.
+title: Exportación de la lista de socios poco después de usar sudo
+status: experimental
+description: ____
+correlation:
+    type: temporal_ordered
+    rules:
+        - sudo_con_exito
+        - exporta_socios
+    group-by:
+        - ____
+    timespan: ____
+falsepositives:
+    - ____
+level: medium
+---
+title: Uso de sudo con éxito
+name: sudo_con_exito
+logsource:
+    product: amancay
+    service: ingresos
+detection:
+    seleccion:
+        accion: sudo
+        resultado: éxito
+    condition: seleccion
+---
+title: Exportación de la lista de socios
+name: exporta_socios
+logsource:
+    product: amancay
+    service: ____
+detection:
+    seleccion:
+        accion: exportar
+        objeto: ____
+        resultado: éxito
+        repite: null
+    # acá va la excepción del servicio de copias, y qué hacer si no hay actor
+    condition: seleccion

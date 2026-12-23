@@ -1,0 +1,55 @@
+{
+  "original": "f64a67749567",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A chain of launderettes looks for refunds made in a place not shown to be the head office. The rule says `WHERE accion = 'devolver' AND sede <> 'central'`. Today there were 10 refunds: 6 with `central`, 3 with `norte` and 1 with no branch (`NULL`). How many does it raise an alert for, and how many should it?",
+      "opciones": [
+        "It raises 3 and should raise 4",
+        "It raises 4, which is what it should do",
+        "It raises 3, which is what it should do"
+      ],
+      "explicacion": "It raises the 3 from `norte`. The one with no branch gives unknown and is left out, and it should have been in: nothing shows it’s the head office. Whoever picks the second one knows what was wanted and assumes the query does it. Whoever picks the third accepts what the query does and forgets the request. You fix it with `sede IS NOT 'central'` in SQLite, or with `(sede <> 'central' OR sede IS NULL)`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A rule raises an alert if an account changes its email and, up to 10 minutes later, **the same account** requests a new password. It has three tests. 1: `eva` changes the email and requests the password after 3 minutes; alert. 2: `eva` requests it after 20 minutes; no alert. 3: `eva` requests the password without anyone having changed an email; no alert. Which broken version passes all three?",
+      "opciones": [
+        "The one that doesn’t check the time limit",
+        "The one that doesn’t check that it’s the same account",
+        "The one that doesn’t ask for an email change"
+      ],
+      "explicacion": "The one that doesn’t check the account. Only `eva` appears in the three tests, so it makes no difference whether it’s checked. A fourth is missing: `eva` changes the email and `hugo` requests a password after 3 minutes; no alert. The one that doesn’t check the time limit fails on 2 and the one that doesn’t ask for the change, on 3. To find the missing one, look for the piece of data that never changed across your cases."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A rule that passed all its tests raised no alert from Monday to Wednesday. The source it reads from sends one signal an hour: all of Monday’s and Wednesday’s arrived, and none of Tuesday’s. What do you write in the report?",
+      "opciones": [
+        "On all three days, the rule found nothing it looks for",
+        "Nothing can be said about any of the three days",
+        "On Monday and Wednesday it found nothing; for Tuesday there’s no data"
+      ],
+      "explicacion": "You have to separate the days. On Monday and Wednesday the source was sending, and the rule found nothing it looks for. Nothing is known about Tuesday: it stayed silent because it had nothing to look at. The first one joins two different silences. The second throws away two days that are useful. The rule having passed its tests says how it treats an event that reaches it, not whether events reach it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A Sigma piece has `seleccion`, with `accion: exportar` (export), and `excepcion`, with `actor: robot`. The condition is `seleccion and not excepcion`. An export with no actor arrives. With the piece alone, without knowing which system it will run on, what can be said?",
+      "opciones": [
+        "That it raises an alert: with no actor, it isn’t `robot`",
+        "That it stays silent: with no actor, the exception can’t be compared",
+        "That it depends on how that system treats the empty value"
+      ],
+      "explicacion": "It depends on the system. The specification warns about it for empty values and for `null`. The first is what you understand when you read it; the second, what happens in SQL if the converter writes `NOT actor = 'robot'`. So as not to leave it to chance, you add a group with `actor: null` and name it in the condition: `seleccion and (sin_actor or not excepcion)`."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A rule joins a sign-in with a file download up to 10 minutes later. It passes its tests. With real logs it never raises an alert, not even for a download someone made on purpose, four minutes after signing in. In the table, that sign-in appears at 09:00 and the download, at 12:04. What do you check first?",
+      "opciones": [
+        "The time zone each source was stored in",
+        "The time limit, which should go up from 10 to 200 minutes",
+        "The exception, which discards whoever ran the test"
+      ],
+      "explicacion": "The time zone. Between the two times there are three hours and four minutes, and four minutes are known to have passed. A difference of exactly three hours is the one between UTC and local time at `-03:00`: one source was stored one way and the other, the other way. It’s the care from class 9 of Network security. Raising the time limit would trigger alerts for almost anything. The exception may have some other problem, but it doesn’t explain those two times. The tests pass because they load both times in the same zone."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A community radio station wants to know if someone changes the broadcast password and turns off the recording in the following 15 minutes, from the same host. Shutdowns known to be by `tecnica` (technical staff) don’t count. An agent delivers a rule and says: “Tested: I loaded a password change and a shutdown by `lola` after 5 minutes, and it raised an alert. I tried a shutdown by `tecnica` three hours later, on another host, and it raised none. I used `NOT actor = 'tecnica'`. With this the rule is covered.” Write what those two tests show, what they don’t, which fault can already be pointed out and which tests you’d add.",
+      "respuesta_modelo": "The first shows that it raises an alert in an ordinary case. The second shows that it stayed silent, and not why: it changes the actor, the time limit and the host at once. One fault can already be pointed out: with `NOT actor = 'tecnica'`, a shutdown with no actor gives unknown and the rule stays silent, even though it isn’t known to be `tecnica`. I’d add, each one changing only one thing from the first: `tecnica` after 5 minutes (no alert); another host (no alert); exactly 15 minutes, after deciding whether it’s included, and one second more (no alert); a shutdown before the change (no alert); and no actor (alert). Then I’d break the rule one condition at a time, to see that some test fails.",
+      "explicacion": "“Covered” promises more than there is. Check that your answer separates the second test into its three changes, that it finds the empty value fault by reading the rule, without waiting to run it, and that your tests touch the edge and the order. If you noticed that “the following 15 minutes” doesn’t make clear whether exactly 15 counts, even better: that’s a question for whoever made the request."
+    }
+  }
+}

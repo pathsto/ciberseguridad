@@ -31,7 +31,7 @@
     "Errores de uso y pruebas que tienen que fallar"
   ],
   "horas": 80,
-  "proyecto": "Un canal de copias para una organización ficticia, con datos inventados y en tu computadora. Un agente (alcanza con un script que haga su papel) corre en un servidor que podría caer en manos de otro. Tiene que cifrar cada copia para la organización sin poder abrirla y firmar un registro con el hash de la copia cifrada, el número, la fecha y el destinatario. Como no puede abrirlas, para restaurar una la organización la abre en su equipo y le pasa los datos junto con una orden. El agente los escribe solo si la orden está firmada por una persona, dirigida a él, vigente, no usada y con el hash de esos datos. Usá una biblioteca mantenida y no escribas algoritmos propios. Incluí el inventario de claves: quién tiene cada una, para qué, cómo se reemplaza y qué se hace si se expone. Mostrá el cambio de la clave que firma las órdenes: con la nueva funciona, y una orden firmada con la retirada se rechaza. Escribí también cómo se comprobarían los registros de las copias viejas si cambiara la clave del agente. Publicá en un repositorio el diseño, el código, la tabla de pruebas con su resultado y lo que tu canal no protege, sin claves privadas ni datos reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos: corré la tabla completa en una carpeta limpia y revisá que cada rechazo ocurra por el motivo que escribiste. Si querés, pedile a tu asistente: «Leé este diseño y esta tabla. Nombrá un caso que tendría que rechazarse y no está en la tabla, y decime con qué dato del diseño lo justificás. Si no encontrás ninguno, decilo. No me pidas claves». Comprobá vos lo que proponga.",
+  "proyecto": "Un canal de copias para una organización ficticia, con datos inventados y en tu computadora. Un agente (alcanza con un script que haga su papel) corre en un servidor que podría caer en manos de otro. Tiene que cifrar cada copia para la organización sin poder abrirla y firmar un registro con el hash de la copia cifrada, el número, la fecha y el destinatario. Como no puede abrirlas, para restaurar una la organización la abre en su equipo y le pasa los datos junto con una orden. El agente los escribe solo si la orden está firmada por una persona, dirigida a él, vigente, no usada y con el hash de esos datos. Usá una biblioteca mantenida y no escribas algoritmos propios. Incluí el inventario de claves: quién tiene cada una, para qué, cómo se reemplaza y qué se hace si se expone. Mostrá el cambio de la clave que firma las órdenes: con la nueva funciona, y una orden firmada con la retirada se rechaza. Escribí también cómo se comprobarían los registros de las copias viejas si cambiara la clave del agente. Publicá en un repositorio el diseño, el código, la tabla de pruebas con su resultado y lo que tu canal no protege, sin claves privadas ni datos reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos, con la lista de abajo: corré la tabla completa en una carpeta limpia y revisá que cada rechazo ocurra por el motivo que escribiste.",
   "evaluacion_sin_ia": "Sin ayuda, en tu computadora, con las herramientas ya instaladas y con la documentación de la biblioteca: leer un programa corto que cifra, firma o guarda contraseñas y tiene más de una falla, decir qué promesa rompe cada una y escribir, antes de corregir, qué prueba tendría que fallar. Después, en voz alta o por escrito, elegir herramientas para un caso nuevo, explicar qué queda sin proteger, predecir el efecto de repetir un nonce o exponer una clave, y contestar preguntas de dos tramos anteriores. Te corregís vos: corrés cada prueba antes y después del arreglo y comparás el resultado con lo que escribiste.",
   "clases": [
     {
@@ -152,5 +152,34 @@
       "titulo": "Cambiar una clave expuesta y un algoritmo viejo sin perder los datos",
       "clases": [13, 14, 15]
     }
-  ]
+  ],
+  "evaluacion": {
+    "carpeta": "evaluacion",
+    "examinador": "examinador.md",
+    "casos": {
+      "archivo": "casos.md",
+      "pares": [
+        { "caso": "A", "variante": "A2" },
+        { "caso": "B", "variante": "B2" }
+      ]
+    },
+    "lista": "lista.md",
+    "esenciales": [1, 2, 3, 4, 5, 6],
+    "verdadero_falso": {
+      "archivo": "verdadero-falso.json",
+      "por_criterio": 4,
+      "aprueba": 26,
+      "minimo_por_criterio": 2,
+      "criterios": [
+        { "prefijo": "vf-ele", "nombre": "Elegir la herramienta y el azar", "clases": [1, 2] },
+        { "prefijo": "vf-huy", "nombre": "Hash y MAC", "clases": [3, 4] },
+        { "prefijo": "vf-cif", "nombre": "Cifrado autenticado y nonces", "clases": [5, 6] },
+        { "prefijo": "vf-con", "nombre": "Contraseñas y claves derivadas", "clases": [7, 8] },
+        { "prefijo": "vf-acu", "nombre": "Acordar un secreto y cifrar con clave pública", "clases": [9, 10] },
+        { "prefijo": "vf-fir", "nombre": "Firmas y certificados", "clases": [11, 12] },
+        { "prefijo": "vf-cla", "nombre": "Manejo de claves y cambio de algoritmos", "clases": [13, 14] },
+        { "prefijo": "vf-pru", "nombre": "Probar y revisar un diseño", "clases": [15, 16] }
+      ]
+    }
+  }
 }

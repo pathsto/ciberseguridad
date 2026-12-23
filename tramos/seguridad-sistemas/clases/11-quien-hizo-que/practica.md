@@ -160,7 +160,7 @@ No abras las salidas guardadas antes de escribir tu predicción.
 
 ## 4. El mensaje falso y la copia afuera (25 min)
 
-1. `journalctl -t sudo` trajo mensajes que hablan de Bruno. Predecí cuáles de ellos trae esta otra búsqueda y corréla:
+1. `journalctl -t sudo` trajo mensajes que hablan de Bruno. Predecí cuáles de ellos trae esta otra búsqueda y correla:
 
    ```sh
    sudo journalctl -b _COMM=sudo

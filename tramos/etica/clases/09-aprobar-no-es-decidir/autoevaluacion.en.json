@@ -1,0 +1,52 @@
+{
+  "original": "36292e14bb4e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An agent proposes 90 information cards a day for an aquarium. Pilar has three hours to review them and each complete review takes six minutes. All 90 have to go through a complete review before being published. Which change makes that possible?",
+      "opciones": [
+        "Having the agent propose 30 a day and the rest wait",
+        "Having Pilar work the three hours without distractions",
+        "Having another person sign the 90 after Pilar"
+      ],
+      "explicacion": "Having the agent propose 30 a day and the rest wait. In 180 minutes, 30 six-minute reviews fit. Publishing takes longer, and that is the cost. Without distractions, Pilar still has two minutes per card. A second signature lands on cards that nobody reviewed completely, and the case does not say that this person has more time."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An agent proposes transfers in a cooperative. One payment went to the wrong account. The screen shows the amount and not the account number. So that it does not happen again, two people now sign, one after the other, on the same screen. Is the control better?",
+      "respuesta_modelo": "For that error, no. Neither of them sees the account number, so both can approve the same wrong payment. The number has to be shown next to the one in the supplier’s record, and only then is it worth seeing whether a second person is needed.",
+      "explicacion": "For that error, no: the same fact is missing twice. It is fixed by showing the account number and something to compare it with. The second signature might help with other errors, such as an odd amount. The most likely mistake is counting signatures: besides, each person may trust that the other one already looked."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An agent works for a wholesale fruit seller. Which action is the best candidate to be done automatically and reviewed by sample?",
+      "opciones": [
+        "Canceling tomorrow’s purchase; the supplier resells it in minutes",
+        "Correcting accent marks in a list that only the staff use",
+        "Giving away today the fruit the agent considers overripe"
+      ],
+      "explicacion": "Correcting accent marks in a list that only the staff use. If one comes out wrong, it is corrected and nothing happened. The canceled purchase may not be recoverable, because the supplier has already sold it. The fruit that is given away does not come back, and if the agent was wrong it was fruit that could be sold. In both, what decides is what remains after undoing."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In six months, Ulises approved all 500 proposals from an agent that schedules a workshop’s appointments. He did not reject any. His boss says: “His reviewing is useless.” A colleague says: “He reviews well: there were no complaints.” Who is right? What would you do to find out?",
+      "respuesta_modelo": "With those facts, neither of them. Zero rejections and no complaints can come from an agent that is always right or from someone who does not look at errors that nobody noticed. I would look at what the screen shows and how much time he has, and plant some proposals that are wrong on purpose, telling him that this will happen a few times.",
+      "explicacion": "Neither of them. The log says what he answered, not whether he looked. You find out what he sees, how much time he has and whether he can say no, and you test it with errors planted on purpose. The most likely mistake is to choose one of the two sentences because it sounds reasonable: both take for certain something the log does not show."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. The people who approve an agent’s proposals were letting errors through. Now the agent adds a clear explanation of each one. What can be stated before measuring anything?",
+      "opciones": [
+        "That they now notice the errors, because they understand the reason",
+        "That explanations are no use to the person who reviews",
+        "That it still has to be checked whether they now stop more errors"
+      ],
+      "explicacion": "That it still has to be checked whether they now stop more errors. A clear explanation can come with a wrong proposal and make it more convincing: Green cites studies where that happened. But it does not follow that they are never useful, or that they are not in this place and with these people. As in class 3 of Critical thinking, a conclusion not being proven does not prove the opposite one."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An agent proposes restarting elevators that stopped because of a failure. Selva, the technician, receives about six proposals each morning on her phone, while she drives from one building to another. She sees the complete facts and “No” works. Reviewing one takes five minutes. If she does not answer within thirty seconds, the elevator starts. What fails? Propose a change and say what it costs.",
+      "respuesta_modelo": "Time fails: she needs five minutes and has thirty seconds, while driving. And “No” is almost useless, because silence counts as a yes. Change: if she does not answer, the elevator stays stopped, and she reviews it when she arrives at a building. The cost is that some elevators are stopped for longer, and that affects people who cannot use the stairs.",
+      "explicacion": "Time fails, and so does power: if silence approves, only someone who manages to answer can stop it. There being few proposals does not fix it. The main change is that with no answer the elevator stays stopped. It has a cost, and it has to be said: someone waits longer, and for some people that means not being able to go out. The most likely mistake is to look only at the number of proposals, which is low here."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. An agent at a real estate agency proposes testing whether its email provider’s server has flaws. Nora, from the agency’s systems team, sees all the facts, takes twenty minutes and can say no. She approves. The provider knows nothing about it. Can the test be done?",
+      "respuesta_modelo": "No. Nora reviewed it properly, but the server belongs to the provider and she cannot give permission over what is not hers. The provider’s written authorization is needed. Meanwhile, that action is not given to the agent.",
+      "explicacion": "No. The three conditions say whether a person can stop an error. They do not say whether that person can authorize the action. The server belongs to another company, and testing it requires its permission in writing. The most likely mistake is to add up the three conditions and take the yes as good: they are two questions, and here the second one decides."
+    }
+  }
+}

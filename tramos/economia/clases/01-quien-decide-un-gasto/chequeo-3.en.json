@@ -1,0 +1,28 @@
+{
+  "original": "0cee3347b75a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A request started on April 28 and ended on May 6. Someone worked on it on April 28, May 2 and May 6. April has 30 days. How many days of work and how many of waiting were there?",
+      "opciones": [
+        "3 of work and 5 of waiting",
+        "3 of work and 6 of waiting",
+        "3 of work and 9 of waiting"
+      ],
+      "explicacion": "3 and 6. There are three days in April, the 28th, 29th and 30th, and six in May: 9 in total, counting the first and the last. 9 − 3 = 6. Whoever puts 5 subtracted the dates and didn't add one day. Whoever puts 9 took the total as the waiting."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a museum, the committee approves only on the 20th of each month. A request reached it on the 17th and was approved on the 20th. If it had arrived on the 12th, and nothing else changed, when would it have been approved?",
+      "opciones": [
+        "On the 15th, five days earlier",
+        "On the 17th, three days earlier",
+        "On the 20th, the same day"
+      ],
+      "explicacion": "On the 20th. The meeting has a fixed day, so the five days gained before are spent waiting there. Moving everything after it five days back only works when what follows can also move earlier."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In the route of a purchase, the request sat still for 10 days in the Warehouse. Someone writes: “The Warehouse is slow”. Which part does the route support, which doesn't it, and what would you ask?",
+      "respuesta_modelo": "It supports that the request was in the Warehouse for 10 days without anyone touching it. It doesn't support that the Warehouse is slow. I would ask what other tasks it had those days and whether it knew the request was there.",
+      "explicacion": "The waiting says where, not why. There may have been a stocktake, someone on leave or an email that never arrived. If your question is a different one, it works if its answer helps tell those reasons apart."
+    }
+  }
+}

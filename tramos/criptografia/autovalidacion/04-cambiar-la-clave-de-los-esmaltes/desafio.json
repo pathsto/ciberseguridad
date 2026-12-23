@@ -1,0 +1,19 @@
+{
+  "id": "criptografia/desafio-04",
+  "titulo": "Cambiar una clave expuesta y un algoritmo viejo sin perder los datos",
+  "version": "1.0.0",
+  "validacion": "agente",
+  "clases": [
+    "criptografia/13",
+    "criptografia/14",
+    "criptografia/15"
+  ],
+  "objetivos": [
+    "Decidir qué claves quedaron expuestas, qué se cambia por cada una y qué ya no se recupera.",
+    "Decidir qué algoritmos se reemplazan, cuáles se planifican y cuáles se dejan, con el dato que lo decide.",
+    "Corregir un programa que cambia de clave maestra para que no pierda ningún dato.",
+    "Escribir pruebas que fallen con el programa malo y pasen con el bueno."
+  ],
+  "minutos": 150,
+  "estado": "publicada"
+}

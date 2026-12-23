@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente ayuda en una fábrica de cerámica. Las tres acciones tienen un botón para deshacerlas. ¿Cuál conviene que espere un permiso?",
+      "opciones": [
+        "Avisar a 900 clientes que la fábrica cierra",
+        "Ordenar por fecha las fotos de una carpeta",
+        "Cambiar el color de una planilla interna"
+      ],
+      "correcta": 0,
+      "explicacion": "Avisar a 900 clientes que la fábrica cierra. Se puede borrar el mensaje o mandar una corrección, pero mucha gente ya lo leyó y pudo cancelar sus compras. Las otras dos se corrigen sin que quede nada roto. El error más probable es mirar si existe el botón y no qué queda después de tocarlo."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un agente cambió 40 precios y uno quedó mal. Se eligen cuatro por sorteo para revisarlos. ¿En qué parte de los sorteos aparece el precio malo? Si los cuatro están bien, ¿qué se le puede decir al dueño del negocio?",
+      "respuesta_modelo": "En 4 de cada 40, o sea 1 de cada 10. Le diría que los cuatro que miramos están bien y que los otros 36 no se miraron: puede haber errores.",
+      "explicacion": "En 1 de cada 10 sorteos (4 de 40). Al dueño se le dice qué se miró y qué no: cuatro bien, 36 sin mirar. El error más probable es decir «está todo bien». Una muestra limpia es una señal sobre cómo trabaja el agente, no una revisión de cada precio."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una biblioteca usa un agente. Celeste tiene 60 minutos por día para revisarlo y cada revisión bien hecha lleva 3. Su plan: de los 80 libros que el agente cambia de estante en el catálogo, mira una muestra de 8. Las 10 cartas por deudas esperan su permiso. Las 4 bajas de libros también esperan: el reciclador se los lleva esa misma tarde. ¿Entra en los 60 minutos? Si no entra, ¿qué cambiarías, y por qué eso y no otra cosa?",
+      "respuesta_modelo": "No entra: 8 + 10 + 4 = 22 revisiones, y 22 × 3 = 66 minutos. Bajaría la muestra de 8 a 6: quedan 20 revisiones, 60 minutos justos, sin margen. Achico ahí porque un libro mal ubicado en el catálogo se corrige; uno reciclado, no.",
+      "explicacion": "No entra. La muestra lleva 24 minutos, las cartas 30 y las bajas 12: son 66. Achicar la muestra de 8 a 6 la baja a 18 minutos y deja 60 justos, sin margen. Se achica ahí porque un libro mal ubicado se corrige; uno reciclado, no. Otro cambio también vale si la cuenta cierra y dice qué riesgo acepta. El error más probable es hacer cada revisión en menos de 3 minutos: ya no sería la misma revisión."
+    }
+  ]
+}

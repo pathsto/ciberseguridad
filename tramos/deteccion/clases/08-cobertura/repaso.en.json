@@ -1,0 +1,32 @@
+{
+  "original": "bbe04d6c91fa",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A circus school has one table with its 8 rooms and another with each room’s inspections. You need a list of the 8 rooms that says which ones had any inspection. The Trapeze room had three; the Net room, none. You join the two tables with `JOIN` and nothing else. What’s wrong with the list?",
+      "opciones": [
+        "Trapeze comes out once and Net comes out with NULL",
+        "Trapeze comes out three times and Net doesn’t come out",
+        "Trapeze comes out three times and Net comes out with zero"
+      ],
+      "explicacion": "Trapeze comes out three times, once per inspection, and Net is lost because it has no match. As in classes 4 and 5 of Data and databases, `JOIN` gives one row per match. NULL would appear with `LEFT JOIN`, which keeps Net, but Trapeze would still be tripled. A zero comes out only if you count after a `LEFT JOIN`. Today the room that gets lost will be a machine that sends no logs."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. You search yesterday’s network logs to see whether the `boleteria` computer connected to a site. No connection appears. What do you need to know to be able to write “none was recorded yesterday”?",
+      "opciones": [
+        "Whether anyone was working on `boleteria` at that time",
+        "Whether the site was up and running for the whole day",
+        "Whether the logs from `boleteria` arrived yesterday, with no gaps"
+      ],
+      "explicacion": "Whether the logs arrived complete. An empty log and one that didn’t arrive look the same in a search. The other two help you imagine what may have happened, but they don’t say whether you would have seen it. It’s the same idea as with where a sensor sits in Network security: what wasn’t seen only counts if it could be seen. Today that question comes first."
+    },
+    "rep-3": {
+      "enunciado": "A table has seven logins from Tuesday: `ana` at 9, `ana` at 9, `ana` at 10, `beto` at 9, `beto` at 11, `beto` at 11 and `beto` at 12. What does `COUNT(DISTINCT hora)` give you if you group by account? (`hora` is the hour.)",
+      "opciones": [
+        "`ana` 2 and `beto` 3",
+        "`ana` 3 and `beto` 4",
+        "4 in a single row"
+      ],
+      "explicacion": "`ana` 2 and `beto` 3: in how many different hours each account logged in. 3 and 4 is what `COUNT(*)` would give, which counts rows. 4 is the number of different hours in the whole table, without grouping. As in class 5 of Data and databases, before counting you have to say what is being counted. Today the difference between rows and hours decides whether a machine is complete."
+    }
+  }
+}

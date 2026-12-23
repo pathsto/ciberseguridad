@@ -1,5 +1,5 @@
 ---
-original: 10626f580c95
+original: 7ade4f38cc26
 ---
 # The same task in three places
 

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un club de remo anotó cinco formas de copiar su lista de socios. Probó las cinco en su único servidor y la regla avisó en dos. El registro llega completo. ¿Qué frase dice lo que se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Se ven dos de las cinco formas que anotamos»",
+        "«Está cubierto: hay regla, dato y prueba en el servidor»",
+        "«Las otras tres formas no se pueden detectar»"
+      ],
+      "correcta": 0,
+      "explicacion": "Dos de las cinco anotadas. La segunda frase describe bien el estado `probada` y esconde lo que se probó y no avisó: hay que decir las dos cuentas. La tercera va demasiado lejos. Que esta regla no las vea no dice que ninguna pueda verlas. Y «que anotamos» importa: puede haber una sexta que a nadie se le ocurrió."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un vivero, alguien puede cambiar el riego usando una pantalla táctil que queda abierta todo el día. La pantalla no guarda quién la toca, y ninguna otra fuente lo guarda. ¿Qué trabajo achica este hueco?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una regla más estricta sobre los cambios de riego",
+        "Que la pantalla pida ingresar y deje registro de quién entró",
+        "Repetir las pruebas de la regla actual en esa pantalla"
+      ],
+      "correcta": 1,
+      "explicacion": "Que exista el dato. Es la última fila de la tabla: si ninguna fuente guarda el rastro, primero hay que conseguirlo, o cerrar esa posibilidad. Una regla más estricta lee los mismos registros y no puede encontrar un nombre que no está. Repetir pruebas confirma otra vez que no se sabe quién fue. Lo mismo pasa con la sesión abierta de la cooperativa: conviene que se bloquee sola, o registrar la actividad, no solo el ingreso."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En la planilla de una imprenta dice: «Hueco 4: no vemos si alguien copia diseños desde `prensa`. Aceptado». ¿Qué le falta para que otra persona pueda usar esa nota dentro de tres meses? Escribila como la dejarías vos.",
+      "respuesta_modelo": "Falta por qué se acepta y cuándo se revisa. También ayuda decir la causa. Por ejemplo: «No nos enteraríamos si alguien copia diseños desde prensa, porque ese equipo no manda sus registros. Se deja así porque los diseños que pasan por ahí ya están publicados, y las horas de este mes van a facturación. Se revisa el 1 de marzo, o antes si prensa empieza a recibir diseños sin publicar».",
+      "explicacion": "Tu motivo puede ser otro: el caso no da ninguno. Lo que tiene que estar es qué no se va a ver, un motivo que alguien pueda discutir y una fecha. Decir qué haría adelantar la revisión también suma. «Aceptado» solo cuenta que alguien lo decidió; no permite saber si sigue teniendo sentido."
+    }
+  ]
+}

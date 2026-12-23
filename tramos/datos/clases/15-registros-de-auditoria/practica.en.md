@@ -1,5 +1,5 @@
 ---
-original: ace7122bf1a8
+original: 2586b022ed23
 ---
 # A log you can believe
 

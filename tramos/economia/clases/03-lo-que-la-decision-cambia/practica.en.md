@@ -1,5 +1,5 @@
 ---
-original: 92bc905bd7d9
+original: b6e07a07958d
 ---
 **Help allowed:** no help. Use paper or a spreadsheet, a calculator and this class’s readings. In part 1 you open two pages and you can use a dictionary. Write each prediction before doing the calculation.
 
