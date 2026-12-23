@@ -32,7 +32,7 @@ def cargar(conexion):
 
 
 def sidreria(carpeta):
-    """El caso de la parte 7: la base de hoy y tres copias."""
+    """El caso de la parte 4: la base de hoy y tres copias."""
     carpeta.mkdir()
     trasiego_tanque = "UPDATE tanques SET litros = litros - 800 WHERE id = 1"
     trasiego_barricas = "UPDATE barricas SET litros = litros + 100 WHERE id <= 8"
