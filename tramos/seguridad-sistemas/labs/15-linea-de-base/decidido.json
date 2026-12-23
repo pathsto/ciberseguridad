@@ -1,0 +1,28 @@
+{
+  "cuentas": {
+    "root": "UID 0, terminal /bin/bash, contraseña bloqueada, no vence",
+    "estudiante": "UID común, terminal /bin/bash, contraseña bloqueada, no vence",
+    "irupe": "UID común, terminal /bin/bash, contraseña bloqueada, no vence",
+    "teo": "UID común, terminal /bin/bash, contraseña usable, no vence",
+    "rocio": "UID común, terminal /bin/bash, contraseña bloqueada, no vence",
+    "bruno": "UID común, terminal /bin/bash, contraseña bloqueada, vence 2026-06-01"
+  },
+  "sudo": {
+    "grupo sudo": "estudiante",
+    "/etc/sudoers": "Defaults env_reset | Defaults mail_badpass | Defaults secure_path=\"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\" | Defaults use_pty | root ALL=(ALL:ALL) ALL | %sudo ALL=(ALL:ALL) ALL | @includedir /etc/sudoers.d",
+    "/etc/sudoers.d/turnos-teo": "teo ALL=(root) /usr/bin/systemctl restart turnos.service"
+  },
+  "claves": {},
+  "servicios": {},
+  "tareas": {
+    "/etc/crontab": "COMPLETAR",
+    "/etc/cron.d/e2scrub_all": "COMPLETAR"
+  },
+  "versiones": {
+    "paquetes retenidos": "ninguno",
+    "cron": "al día",
+    "sudo": "al día",
+    "systemd": "al día"
+  },
+  "registros": {}
+}

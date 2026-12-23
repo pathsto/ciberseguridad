@@ -1,0 +1,11 @@
+[Unit]
+Description=Turnos de riego de Vivero Quintral
+
+[Service]
+User=turnos
+NoNewPrivileges=yes
+ProtectSystem=strict
+ExecStart=/usr/bin/python3 /opt/vivero-quintral/turnos.py
+
+[Install]
+WantedBy=multi-user.target

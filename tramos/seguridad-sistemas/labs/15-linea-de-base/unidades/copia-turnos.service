@@ -1,0 +1,10 @@
+[Unit]
+Description=Copia de la planilla de Vivero Quintral
+
+[Service]
+Type=oneshot
+User=turnos
+NoNewPrivileges=yes
+ProtectSystem=strict
+StateDirectory=copias-turnos
+ExecStart=/usr/bin/cp /srv/vivero-quintral/turnos.csv /var/lib/copias-turnos/noche.csv

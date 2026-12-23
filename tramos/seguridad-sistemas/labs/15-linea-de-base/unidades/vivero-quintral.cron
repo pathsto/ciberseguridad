@@ -1,0 +1,2 @@
+# Vivero Quintral: los lunes a las 6, aparta la copia de la semana.
+0 6 * * 1 turnos /usr/bin/cp /srv/vivero-quintral/turnos.csv /var/lib/copias-turnos/semana.csv
