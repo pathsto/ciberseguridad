@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un tambo cifra el registro de cada ordeñe. Elige para cada uno un nonce al azar de 24 bits, que son unos 16,8 millones de valores. Va a cifrar 10.000 registros con la misma clave. ¿Qué hay que esperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguno se repita: lo raro sería que no pase",
+        "Que recién se repita cerca del registro 8 millones",
+        "Que no se repita: 10.000 es muy poco al lado de 16,8 millones"
+      ],
+      "correcta": 0,
+      "explicacion": "Que alguno se repita. Con 10.000 registros hay unos 50 millones de parejas, casi tres veces la cantidad de nonces posibles. La primera repetición se espera cerca del 5.100. Quien elige los 8 millones piensa en acertarle a un nonce dado, y acá sirve cualquier pareja. La tabla de la lectura, con 32 bits: la raíz es 65.536, la primera repetición se espera cerca de 82.000, y con 10.000 avisos hay 49.995.000 / 4.294.967.296, algo más de 1 en 100."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Alguien corre una sola vez un programa que elige nonces de 16 bits al azar, y la primera repetición aparece en el mensaje 610. La cuenta decía 320. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "El generador falla: tendría que haber repetido cerca del 320",
+        "No alcanza para dudar: 320 es un promedio de muchas corridas",
+        "El nonce tiene más de 16 bits, porque tardó casi el doble"
+      ],
+      "correcta": 1,
+      "explicacion": "No alcanza para dudar. La cuenta da un promedio, y una corrida suelta puede quedar lejos. Pasar de 600 sin repetir ocurre unas 6 veces de cada 100. Para sospechar del generador o del largo del nonce harían falta muchas corridas y un promedio que se aparte. El error es tratar al 320 como si fuera un plazo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Ocho balanzas de un mercado cifran con AES-GCM y comparten la clave. Cada una elige sus nonces de 12 bytes al azar. ¿A qué se aplica el límite de 2^32 usos de la norma?",
+      "tipo": "opcion",
+      "opciones": [
+        "A cada balanza, porque cada una elige sus nonces por separado",
+        "A la suma de lo que cifran las ocho con esa clave",
+        "A lo que descifra el equipo que recibe los mensajes"
+      ],
+      "correcta": 1,
+      "explicacion": "A la suma de las ocho. Un nonce de una balanza puede coincidir con uno de otra, y con la misma clave es la misma repetición. Por eso cuentan todas las parejas. Elegir por separado no las aísla; lo que las separa es una clave para cada una, y ahí cada clave tiene su límite. Descifrar no gasta nonces."
+    }
+  ]
+}

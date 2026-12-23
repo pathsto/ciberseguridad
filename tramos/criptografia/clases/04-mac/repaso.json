@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una editorial manda un contrato por correo y, en el mismo mensaje, su hash SHA-256. Quien lo recibe calcula el hash del contrato y coincide. Alguien que pudiera cambiar el mensaje en el camino, ¿habría podido lograr ese mismo resultado con otro contrato?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: para que coincida hace falta el contrato original",
+        "Sí: cambia el contrato, calcula su hash y reemplaza los dos",
+        "No: SHA-256 no se puede calcular sin permiso de la editorial"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. Un hash se calcula con los datos y nada más, así que quien cambia el contrato puede calcular el hash nuevo. El control compara dos cosas que viajaron juntas y cambiaron juntas. Como en la clase 2 de Introducción a la seguridad, coincidir muestra que los contenidos son iguales, no quién los hizo. El error más probable es el primero: es cierto que otro contrato da otro hash, pero nadie obliga a dejar el viejo. Hoy vas a ver un código que quien está en el camino no puede rehacer."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Seguí este programa sin correrlo:\n\n```python\ndef anotar(numero, vistos):\n    if numero in vistos:\n        return \"ya estaba\"\n    vistos.append(numero)\n    return \"nuevo\"\n\nlista = []\nfor n in [7, 9, 7]:\n    print(anotar(n, lista))\n```\n\n¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`nuevo`, `nuevo`, `nuevo`",
+        "`nuevo`, `ya estaba`, `ya estaba`",
+        "`nuevo`, `nuevo`, `ya estaba`"
+      ],
+      "correcta": 2,
+      "explicacion": "`nuevo`, `nuevo`, `ya estaba`. La lista se crea una sola vez, afuera de la función, y `append` le agrega cada número. Cuando llega el segundo 7, la lista es `[7, 9]` y el 7 ya está. Darían los tres `nuevo` si la lista se creara vacía en cada llamada. Una lista que recuerda de una llamada a la otra es lo que vas a usar hoy para reconocer un mensaje repetido."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una cancha de bochas, tres personas entran al sistema con la misma cuenta, `mostrador`. El registro dice que `mostrador` borró una reserva a las 18:20. ¿Qué muestra ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la borró alguien que pudo usar esa cuenta",
+        "Que la borró quien estaba de turno a las 18:20",
+        "Que la borraron las tres, porque comparten la cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Que la borró alguien que pudo usar esa cuenta: una de las tres personas u otra que haya conseguido la contraseña. El registro nombra una cuenta, no a una persona. Para decir que fue quien estaba de turno hace falta otra evidencia. Es el criterio de la clase 2 de Introducción a la seguridad: tener acceso no alcanza para atribuir. Hoy vuelve con una clave compartida en lugar de una cuenta."
+    }
+  ]
+}

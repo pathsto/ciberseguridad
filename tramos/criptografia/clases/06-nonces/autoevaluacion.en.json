@@ -1,0 +1,55 @@
+{
+  "original": "3b5ba7d89be7",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An illuminated sign sends its status encrypted with AES-GCM, always with the same key. It has nowhere to save anything: when it switches off it loses everything except the program and the key. It switches off every night. How should it choose the nonce?",
+      "opciones": [
+        "A counter that starts at 1 each time it's switched on",
+        "12 random bytes, requested from the system for each message",
+        "The seconds that have passed since it was switched on"
+      ],
+      "explicacion": "At random. It's the only one of the three that doesn't need to remember anything from the night before. The counter and the seconds since switching on go back to the same values every morning, with the same key. The seconds look like a time, but they're another counter that starts from zero. What's left is watching the limit of uses of the key, which for a sign is very far away."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A choir keeps its recordings encrypted on a disk. The key and the nonce counter are on another machine, which is still working fine. The disk breaks and they restore a copy of last month's recordings. Will any nonce repeat because of that?",
+      "opciones": [
+        "Yes: every restored copy makes nonces go back",
+        "Yes, when they open the old recordings with their nonces",
+        "No: the counter is on the other machine and didn't go back"
+      ],
+      "explicacion": "No. What causes repeats is **the counter** going back, and that one wasn't touched. The next recording will use the number that follows. Opening the old ones doesn't repeat either: decrypting with a known nonce is normal, and the problem is encrypting something else with it. The first option turns a warning into a rule. The question is what was inside the copy."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Two messages encrypted with AES-CTR used the same key and the same nonce. Whoever recorded them knows neither of the two texts. They combine the ciphertexts and see that the first eight bytes give zero. What can they state?",
+      "opciones": [
+        "That both texts are the same in their first eight bytes",
+        "That both texts start with eight blank spaces",
+        "Nothing yet: without knowing one of the texts there's no information"
+      ],
+      "explicacion": "That the texts match in those eight bytes. The sequence cancelled out and what remained was the two texts combined: zero means equal. It doesn't say which ones they are. Spaces are one possibility among many. The last option is the most likely error: without a known text you can't read it directly, but knowing where they match is already information, and it helps to try likely beginnings."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. This is the order of a program that sends measurements:\n\n1. it reads the number from `contador.txt`;\n2. it saves the number plus one and waits for confirmation;\n3. it encrypts the measurement with the number it read;\n4. it sends it.\n\nThe file said 12. The power goes out between steps 2 and 3. What happens when it comes back?",
+      "opciones": [
+        "The next measurement goes out with 12, and the nonce repeats",
+        "The next measurement goes out with 13, and nobody used 12",
+        "Whoever receives it can't open 13, because 12 is missing"
+      ],
+      "explicacion": "It goes out with 13 and 12 is left unused. The file already said 13 when the power went out, and nothing had been encrypted with 12. That measurement was lost, which is another problem: the nonce doesn't bring it back. Whoever receives it opens 13 without trouble, because the nonce travels with it. If step 2 were at the end, a power cut before saving would make 12 repeat."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Three boats from a fishing club send their position to the shore with AES-GCM. The key is the same for all three, and it's changed every Monday. The nonce has the boat number and a counter that's saved before being used. So that the numbers don't grow too much, the counter goes back to 1 every midnight. The club says it's fine because the key is changed often. Explain whether any nonce repeats with the same key and give an example, two situations in which it does **not** repeat even though it seems to, how you'd fix it, which test you'd write before fixing it and what you'd do with this week's key.",
+      "respuesta_modelo": "It repeats. On Tuesday and on Wednesday, boat 2 sends its first message with boat 2 and counter 1, and the key is the same all week. They're two different positions with the same pair of key and nonce. It doesn't repeat between boats, because the boat number is different even if all three are at 1. Nor between weeks: on Monday there's another key, and going back to 1 then isn't a problem. I fix it by not going back to 1 at midnight: the counter goes back to 1 only when the key changes. There's more than enough room in 8 bytes. It also works to add the date to the nonce, if the boat has it right, or to change the key every night. The test, before touching anything: simulate three days of one boat with the same key, write down all the nonces and look for repeats. Today they appear, and afterwards there must be none. I change this week's key now, without waiting for Monday, because there have already been repeats: the positions with the same nonce are taken as exposed, and a message that opens with that key no longer proves that a boat sent it. Finding out that the key also changes every night would make me change my mind.",
+      "explicacion": "What decides is comparing two rhythms: how often the counter starts again and how often the key changes. If the counter goes back sooner, it repeats. The most likely error is settling for the key being changed often, which is true and isn't enough. Another is concluding that the three boats clash with each other: the boat number prevents it. And another, fixing the counter and waiting for Monday with a key that has already been misused."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A moving company finds two problems in its AES-GCM messages. **One:** a machine uses random 12-byte nonces, sends a thousand messages a day and hasn't changed the key for three years. **Two:** yesterday they copied the disk of one server onto another, with its key and its counter, and both are sending. There's time to deal with one today. Which?",
+      "opciones": [
+        "One: a three-year-old key is the most exposed thing",
+        "Two: nonces are being repeated right now",
+        "Either: both of them can repeat a nonce"
+      ],
+      "explicacion": "Two. As in class 3 of Introduction to security, risk brings together how likely something is and how much harm it does. The harm from repeating is the same in both. The probability isn't: a thousand a day for three years is about a million messages, some four thousand times fewer than 2^32. In two, the servers have been using the same numbers with the same key since yesterday. “Both of them can” is true and doesn't help to decide. Reviewing how often the key of one is changed is left for later."
+    }
+  }
+}

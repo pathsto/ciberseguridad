@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un servidor Linux, `ls -l` muestra `-rw-r----- 1 nora recepcion 812 turnos.txt`. La cuenta `visita` no está en el grupo `recepcion`. ¿Qué prueba muestra que `visita` no puede leer ese archivo?",
+      "opciones": [
+        "`sudo cat turnos.txt`, y ver si el sistema deja abrirlo",
+        "`sudo -u visita cat turnos.txt`, y ver que da «Permission denied»",
+        "`cat turnos.txt` desde la cuenta de Nora, y ver que lo muestra"
+      ],
+      "correcta": 1,
+      "explicacion": "La que corre como `visita`. `sudo cat` corre como root, y root no pasa por los permisos de lectura: lo abre igual. La de Nora muestra qué puede la dueña, que es otra pregunta. Como en la clase 9 de Arquitectura, el kernel decide según la cuenta con la que corre el proceso: para saber qué puede una cuenta hay que correr con esa cuenta. Hoy vas a hacer lo mismo con una base de datos."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente de IA ordena las fotos de un club. En sus instrucciones dice «no borres ninguna». La cuenta que usa puede borrar cualquier archivo de la carpeta. ¿Qué tiene hoy el club contra un borrado?",
+      "opciones": [
+        "Una prevención: la instrucción está escrita y el agente la recibe siempre",
+        "Una detección: si falta una foto, alguien lo va a notar tarde o temprano",
+        "Un pedido: nada muestra todavía que el agente no pueda borrar"
+      ],
+      "correcta": 2,
+      "explicacion": "Un pedido. Puede ayudar, pero el agente puede equivocarse o recibir otra instrucción, y la cuenta lo deja. Como en la clase 14 de Introducción a la seguridad, un control cuenta si consta que hoy funciona y se puede volver a comprobar. La segunda opción cuenta con que alguien lo note, y nadie quedó encargado de mirar. Para prevenir de verdad, la cuenta del agente no tendría que poder borrar, y habría que probarlo."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una consulta une 12 accesos con sus responsables por medio de un `INNER JOIN`. Da 9 filas y ningún error. ¿Qué podés afirmar?",
+      "opciones": [
+        "Que al menos 3 accesos no encontraron pareja",
+        "Que 3 accesos se borraron de su tabla",
+        "Que no tenés permiso para ver 3 accesos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que al menos 3 quedaron sin pareja. Nueve filas pueden mostrar a lo sumo nueve accesos distintos, y son menos si alguno se repite. Los otros siguen en su tabla: un `INNER JOIN` saca del resultado, sin avisar, lo que no encuentra pareja. Eso es de la clase 4 de este tramo. La tercera opción confunde dos cosas que hoy vas a separar: cuando a un rol le falta el permiso para leer una tabla, PostgreSQL no entrega un resultado más corto, sino un error."
+    }
+  ]
+}

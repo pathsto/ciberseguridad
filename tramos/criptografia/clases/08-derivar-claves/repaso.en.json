@@ -1,0 +1,32 @@
+{
+  "original": "c8dba344e66e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A plant nursery stores passwords with Argon2id and one salt per account. Someone takes a copy of the table and tries passwords from a list that starts with the most used ones. A customer's password is among the first thousand on that list. Is that password safe?",
+      "opciones": [
+        "Yes: with Argon2id, each try costs time to whoever has the copy",
+        "No: it's one of the first to be tried, even if each try is slow",
+        "Yes: its own salt makes anything computed beforehand useless"
+      ],
+      "explicacion": "No. Whoever has the copy starts with the most used ones, and nobody limits their tries. What the other two options say about Argon2id and the salt is true, and it isn't enough: at 50 tries per second, as in the example in class 7, a thousand passwords are finished in 20 seconds. The slow function multiplies the work; if there are few tries, it's still little. Today you'll see what happens when a key comes out of a secret like that."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a sports center, the lighting technician signs in with the administration account, which also sees the members' data. They only need to read the switch-on schedule. A new account is created for them. Which test shows that the permission ended up exactly the right size?",
+      "opciones": [
+        "Signing in with the new account and seeing that the schedule opens",
+        "Asking the technician whether they could do their work",
+        "Seeing that the schedule opens and that the members' data is rejected"
+      ],
+      "explicacion": "Both halves are needed: that what's necessary opens and that the rest is rejected. It's the idea of least privilege from class 14 of Introduction to security. The other two options test only the first half, and the administration account passes them too. The most common mistake is being satisfied when something works. In today's practice you'll need both."
+    },
+    "rep-3": {
+      "enunciado": "In Python, this program builds the label for a museum piece (`pieza`) in a room (`sala`):\n\n```python\ndef etiqueta(pieza, sala):\n    return \"museo/\" + pieza\n\nprint(etiqueta(\"vasija\", \"3\") == etiqueta(\"vasija\", \"7\"))\n```\n\nWhat does it show?",
+      "opciones": [
+        "`True`",
+        "`False`",
+        "An error, because `sala` isn't used"
+      ],
+      "explicacion": "It shows `True`. The function takes `sala` and never uses it, so both calls return `museo/vasija`. Python doesn't warn you: taking an input and not using it is valid. The most likely mistake is to answer `False` because the inputs are different. What matters is what the function does with them. Today you'll fix a function with the same problem."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un vivero de cactus recibe avisos de riego. El MAC cubre el cuerpo, y el número de aviso viaja en un campo aparte que el MAC no cubre. El vivero anota los números y rechaza los que ya vio. Alguien copia un aviso y no tiene la clave. ¿Puede hacer que se riegue otra vez?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: manda el mismo cuerpo y el mismo MAC con otro número",
+        "No: el vivero anota los números y ese ya está anotado",
+        "No: si cambia el número, el MAC deja de pasar"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. El número está fuera de lo que cubre el MAC, así que cambiarlo no lo afecta: el cuerpo es el mismo y pasa. Para el vivero es un aviso nuevo. La segunda opción sería cierta si nadie pudiera cambiar el número. La tercera, si el número estuviera adentro del cuerpo. Se arregla poniéndolo ahí, donde un cambio se nota."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un receptor acepta avisos con hasta 5 minutos de diferencia y guarda los números en la memoria del programa. A las 14:00 acepta el aviso 55, que lleva hora 14:00. A las 14:02 el programa se reinicia y la memoria queda vacía. A las 14:03 llega una copia exacta del 55. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechaza por la hora: es un aviso viejo",
+        "La rechaza por el número: el 55 ya se aceptó",
+        "La acepta: está dentro del margen y no recuerda el número"
+      ],
+      "correcta": 2,
+      "explicacion": "La acepta. El MAC pasa, tiene tres minutos y el receptor olvidó el 55. La hora sola no alcanza: a las 14:03 todavía está dentro del margen, y a las 14:06 ya no. El número sí se había aceptado, pero estaba anotado en un lugar que se borró. Se arregla guardando los números donde sobrevivan a un reinicio."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un receptor reconoce los repetidos anotando el MAC de cada aviso aceptado. La sucursal no recibe respuesta del aviso 80 y lo manda otra vez, con el mismo número y la hora actual. ¿Qué hace el receptor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo reconoce como repetido: lleva el mismo número",
+        "Lo acepta como nuevo: cambió la hora y, con ella, el MAC",
+        "Lo rechaza porque el MAC no pasa: la hora es otra"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo acepta como nuevo. La hora está dentro de lo autenticado, así que el reintento tiene otros bytes y otro MAC, que pasa porque lo calculó la sucursal con la clave. El receptor compara MAC y no encuentra ese. La primera opción describe lo que debería pasar: el número es el mismo, pero nadie lo mira. Lo que identifica al aviso es el número; el MAC identifica a esos bytes."
+    }
+  ]
+}

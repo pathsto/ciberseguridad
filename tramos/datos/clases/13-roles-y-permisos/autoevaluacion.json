@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un palomar guarda sus palomas mensajeras en `palomas` y sus sueltas en `sueltas`. Alguien entra como `visitante` y anota: `SELECT * FROM sueltas` da `42501`; `DELETE FROM palomas WHERE anillo = 0` da `00000` y `DELETE 0`; `SELECT * FROM paloma` da `42P01`. ¿Qué permiso habría que revisar primero?",
+      "opciones": [
+        "El de leer `sueltas`: es el único intento rechazado por un permiso",
+        "El de borrar en `palomas`: la base aceptó la instrucción",
+        "El de leer `palomas`: el tercer intento muestra que no lo tiene"
+      ],
+      "correcta": 1,
+      "explicacion": "El de borrar. `DELETE 0` quiere decir que no había ninguna paloma con anillo 0, no que esté prohibido: con otro número, borra. El `42501` de `sueltas` puede ser justo lo que se buscaba para un visitante. El tercer intento tiene mal escrito el nombre y no dice nada sobre leer `palomas`; el segundo sugiere que puede, porque para buscar por `anillo` hay que leer esa columna. El resultado más tranquilo de los tres es el que esconde el problema."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club guarda a sus socios en `socios.db`, un archivo de SQLite. Un agente corre en la misma máquina con su propia cuenta de Linux. Tiene que poder leer los nombres y no los domicilios. ¿Qué opción lo consigue?",
+      "opciones": [
+        "Crear en `socios.db` una vista sin domicilios y decirle al agente que consulte solo la vista",
+        "Sacarle a la cuenta del agente la escritura sobre `socios.db` y dejarle la lectura",
+        "Darle otro archivo, sin la columna del domicilio, y ningún permiso sobre `socios.db`"
+      ],
+      "correcta": 2,
+      "explicacion": "Darle otro archivo. SQLite no tiene roles: solo valen los permisos del archivo, y quien puede leerlo lo lee entero. Con la vista, el agente abre el mismo archivo y puede consultar la tabla; decirle que no lo haga es un pedido. Sin escritura no cambia nada, y sigue leyendo los domicilios. Es la clase 9 de Arquitectura: `r` vale para todo el archivo, no para una parte. La otra salida es pasar la base a un servidor con roles. El archivo aparte trae un trabajo nuevo: mantenerlo al día."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un depósito, un cartel electrónico lee la tabla `avisos` y marca cada uno con `UPDATE avisos SET mostrado = true WHERE id = 12`. No tiene que poder cambiar la columna `texto`. ¿Qué permiso corresponde?",
+      "opciones": [
+        "`GRANT SELECT, UPDATE (mostrado) ON avisos TO cartel;`",
+        "`GRANT UPDATE (mostrado) ON avisos TO cartel;`",
+        "`GRANT SELECT, UPDATE ON avisos TO cartel;`"
+      ],
+      "correcta": 0,
+      "explicacion": "`SELECT` sobre la tabla y `UPDATE` solo sobre `mostrado`. `UPDATE`, igual que `INSERT`, se puede dar por columna. La segunda opción parece la más ajustada y no alcanza: el cartel no podría leer los avisos, ni encontrar el 12. La tercera funciona, y deja reescribir el texto de cualquier aviso. Probá las dos cosas: que `mostrado` ande y que `texto` dé `42501`."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un museo pasó a una tabla los permisos dados, `permisos` (`rol`, `tabla`), sin repetidos, y anotó en `usos` (`rol`, `tabla`, `dia`) cada vez que un rol usó una tabla en los últimos 30 días. Quiere la lista de permisos que nadie usó, para revisar si sobran. ¿Qué consulta la da y qué dice?",
+      "opciones": [
+        "`INNER JOIN` de las dos por rol y tabla: los que no salen se pueden sacar",
+        "`LEFT JOIN` desde `permisos` por rol y tabla, y quedarse con los que no tienen uso: hay que averiguar si hacen falta",
+        "`LEFT JOIN` desde `usos` por rol y tabla, y quedarse con los que no tienen permiso: esos son los que sobran"
+      ],
+      "correcta": 1,
+      "explicacion": "El `LEFT JOIN` desde `permisos`. Lo que puede faltar es el uso, así que tiene que salir entera la lista de permisos, como en la clase 4. El `INNER JOIN` muestra solo los usados, y para saber cuáles faltan habría que comparar a mano. El que empieza por `usos` contesta otra cosa: usos sin un permiso anotado, por ejemplo los de un superusuario. Y ojo con la conclusión: un informe que corre una vez por año no aparece en 30 días, y sacarle el permiso lo rompe."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de filatelia, que colecciona estampillas, tiene las tablas `estampillas` (`id`, `pais`, `anio`, `precio`) y `ofertas` (`id`, `estampilla`, `socio`, `estado`). Un agente contesta qué estampillas hay, sin decir el precio, y anota ofertas, que siempre nacen con `estado` en «pendiente», el valor por defecto. También lee las ofertas. Quien lo configuró corrió:\n\n```sql\nCREATE VIEW catalogo AS SELECT id, pais, anio FROM estampillas;\nGRANT SELECT ON catalogo TO agente;\nGRANT SELECT, INSERT ON ofertas TO agente;\n```\n\nEntró como `agente` y anotó dos pruebas: `SELECT precio FROM catalogo` da `42703`, y `UPDATE ofertas SET estado = 'aceptada' WHERE id = 1` da `42501`. Concluye: «no ve precios y no puede aceptar ofertas». Decí, para cada mitad de la conclusión, si es cierta y si esas pruebas la sostienen. Corregí los permisos si hace falta. Escribí los intentos que faltan, con el rol y el código que esperás, y algo que ni así quedaría probado.",
+      "respuesta_modelo": "«No ve precios» es cierto con estos permisos: solo se le dio la vista, que no tiene la columna. La prueba no lo sostiene: `42703` dice que la vista no tiene `precio`, y no dice nada de la tabla. Falta `SELECT precio FROM estampillas` como `agente`, y espero `42501`. «No puede aceptar ofertas» es falso. No puede cambiar una que ya está, y eso el `42501` lo muestra. Pero `INSERT` se dio sobre toda la tabla: puede anotar una oferta que nazca aceptada. Lo mostraría `INSERT INTO ofertas (estampilla, socio, estado) VALUES (1, 5, 'aceptada')` como `agente`, dentro de una transacción que se deshace y con una estampilla y un socio que existan: hoy da `00000`. Corrección: `REVOKE INSERT ON ofertas FROM agente;` y `GRANT INSERT (estampilla, socio) ON ofertas TO agente;`. Después, ese intento tiene que dar `42501`, y el mismo sin `estado`, `00000`, para saber que el agente sigue pudiendo trabajar. No queda probado que las ofertas que anota sean ciertas, ni que nadie más use su contraseña, ni qué pasa si mañana le dan otro permiso.",
+      "explicacion": "Hay una prueba floja con una conclusión cierta y una prueba buena con una conclusión que va más lejos. Conviene separar las dos preguntas: qué permisos hay y qué muestra cada intento. El error más común es dar por buena la segunda mitad, porque el código es el correcto: contesta por `UPDATE`, y a «aceptada» también se llega con `INSERT`. El otro es correr solo el `GRANT` por columnas: sin el `REVOKE`, el permiso sobre toda la tabla sigue. Usar solo intentos que fallan tampoco alcanza: un agente sin ningún permiso los pasaría todos."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un gimnasio tiene la tabla `clientes` y la vista `nombres`, las dos creadas por `duenia`. La vista es `SELECT numero, nombre FROM clientes`. Al rol `cartelera` le dieron `GRANT ALL ON nombres` y nada sobre `clientes`. Ninguna otra tabla hace referencia a `clientes`. ¿Puede `cartelera` borrar a un cliente?",
+      "opciones": [
+        "No: borrar en `clientes` le daría `42501`, porque no tiene nada sobre la tabla",
+        "No: una vista es una consulta guardada, y por una consulta solo se lee",
+        "Sí: borrando en la vista, que actúa sobre la tabla con los permisos de `duenia`"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. `DELETE FROM nombres WHERE numero = 8` borra la fila de `clientes`. En PostgreSQL se puede escribir a través de una vista simple, y ese cambio se revisa con los permisos del dueño de la vista. La primera opción dice algo cierto del camino directo y no mira el otro. Alcanzaba con `GRANT SELECT`. Para mostrarlo, entrá como `cartelera` e intentá borrar en la vista: tiene que dar `42501`."
+    }
+  ]
+}

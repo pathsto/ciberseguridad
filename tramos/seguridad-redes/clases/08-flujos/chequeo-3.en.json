@@ -1,0 +1,28 @@
+{
+  "original": "4f879110a03b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. For each exchange between two computers, a log keeps only who they were, when it started and ended, how many packets there were and how many bytes they took up. One line says that the till’s computer sent 6 MB to a server, in 40 seconds. What has been proven?",
+      "opciones": [
+        "That a 6 MB file was copied to the server",
+        "That packets adding up to 6 MB went that way",
+        "That whoever works the till sent 6 MB to the server"
+      ],
+      "explicacion": "That packets adding up to 6 MB went in that direction. The first option is the most tempting: it may have been a file, but also many small ones, repeated data or anything else, and the log doesn’t say whether something was saved. The third swaps a computer for a person. A program may have sent them without anyone touching the keyboard. To claim either of the two you need another log, for example the server’s."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A half-hour log has 40 outbound lines and none coming back:\n\n```text\nsource              1 distinct\nsource port        40 distinct\ndestination         1 distinct\ndestination port    1 distinct\n```\n\nWhat shape does it have?",
+      "opciones": [
+        "One host insists on the same service",
+        "One host goes through many ports of another",
+        "Many hosts look for the same service"
+      ],
+      "explicacion": "One host insists on a service: one source, one destination and one destination port. The 40 source ports are misleading, and they lead to the second option. They’re the ones the system picks for each new connection, not ports someone is looking for. The third would need many values in the source. It may be a badly configured program that retries; the log doesn’t say."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a report you read: “At 3:00 UTC, `10.5.1.40` tried to reach 30 ports on `10.5.2.8` and there were no replies. It’s an attack.” Which part is supported by flows, which isn’t and what piece of data would you ask for?",
+      "respuesta_modelo": "What’s supported is that attempts towards 30 ports left that address and that the sensor saw no replies. What isn’t supported is that it’s an attack: it may also be a planned inventory or a program that tests which services there are. I’d ask whose 10.5.1.40 is, which program opened those connections and whether someone had that task authorized at that time.",
+      "explicacion": "The number of ports describes what happened, not what for. The opposite leap doesn’t work either: that an innocent explanation is possible doesn’t prove it. While you find out, the case stays open. If you asked for another piece of data, check that its answer could change your conclusion: more lines like these wouldn’t."
+    }
+  }
+}

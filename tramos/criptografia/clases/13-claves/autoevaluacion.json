@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En marzo, una persona que dejó un museo de radios se llevó la clave de datos del archivo «compradores». Su sistema cambia la clave maestra solo, cada tres meses. En junio, el responsable dice: «Ya está, hubo un cambio después de marzo». ¿Qué mirás para saber si la clave de esa persona abre el archivo de hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la fecha del último cambio de maestra es posterior a marzo",
+        "Si la maestra que se usaba en marzo ya fue destruida",
+        "Si «compradores» se volvió a cifrar con otra clave de datos después de marzo"
+      ],
+      "correcta": 2,
+      "explicacion": "Si el archivo tiene otra clave de datos. Es lo único que cambia lo que puede hacer la clave que se llevó. El cambio automático renueva la maestra y rehace las fichas; la clave de datos sigue siendo la de marzo, aunque pasen diez cambios. Destruir la maestra vieja tampoco la afecta, porque esa persona no la necesita. Y aunque se haya vuelto a cifrar, si se llevó también la caja, lo de marzo lo puede leer."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un coro tiene sus grabaciones en cajas con ficha, y la maestra en otro equipo. Para no perder nada, cada noche un programa copia todo, la carpeta y la maestra, a un mismo disco externo sin cifrar. Roban el disco. ¿Qué puede leer quien lo robó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: en el disco, las grabaciones siguen cifradas",
+        "Todas las grabaciones",
+        "Las grabaciones de la última noche, y no las anteriores"
+      ],
+      "correcta": 1,
+      "explicacion": "Todas. En el disco estaban las cajas, las fichas y la maestra: el camino completo. Separar la maestra servía mientras estuviera separada, y la copia de respaldo las volvió a juntar. No es un argumento contra tener copias: sin copia de la maestra, un equipo roto deja todo ilegible. La copia de la maestra va a otro lugar que la de las cajas. Ahora hay que cambiar la maestra y también todas las claves de datos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un agente arma el informe mensual de una fábrica de sombreros. Le pide cada factura a una ventanilla, que abre solo las del mes y anota todo. El informe lleva un solo dato, el total vendido, y las facturas tienen nombres y direcciones. ¿Qué cambio reduce más lo que puede salir por el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la ventanilla sume las facturas y le entregue el total",
+        "Que la ventanilla le entregue la clave de datos de cada factura del mes, y no la factura",
+        "Que la ventanilla anote también la hora y el motivo de cada pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "Que entregue el total. El agente no puede repetir un nombre que nunca leyó, y un texto escondido en una factura tampoco le llega. Entregar claves de datos es peor que lo que hay: con ellas abre las mismas facturas, después también, y sin registro. Un registro más completo ayuda a revisar lo que pasó, y no cambia lo que el agente ve. La pregunta útil no es solo si tiene la clave: es qué necesita para el encargo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un archivo de mapas cambia su maestra. Para controlar que las cajas no se tocaron, compara sus hashes con una lista guardada en la misma carpeta, donde pueden escribir varias personas. Coinciden todos. ¿Qué muestra ese control?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie modificó las cajas durante el cambio",
+        "Que las cajas y la lista se corresponden ahora",
+        "Que las fichas nuevas abren con la maestra nueva"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hoy se corresponden. Como en la clase 3 de este tramo, un hash solo detecta un cambio si la referencia está fuera del alcance de quien lo hizo: acá, quien modifica una caja puede rehacer también la lista. Para lo que se busca, la lista tendría que estar en otro lado. Y sobre las fichas no dice nada, porque no las mira: eso se comprueba abriendo un archivo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una revista de crucigramas guarda las soluciones de los números que todavía no salieron. Cada una tiene su clave de datos, envuelta con la maestra. El **martes**, alguien copia la carpeta completa, con cajas y fichas, y ninguna clave. Las fichas dicen `m1`. El **jueves**, por calendario, la revista pasa a la maestra `m2` y rehace todas las fichas. No borra `m1`, porque «ya no se usa». El **sábado**, la misma persona consigue `m1`. ¿Qué puede leer, y cómo llega? ¿Habría cambiado algo si `m1` y todas sus copias se hubieran destruido el jueves? ¿Qué harías el sábado, en qué orden, y qué no se arregla? Decí también qué prueba te haría cambiar de idea.",
+      "respuesta_modelo": "Puede leer todas las soluciones que copió el martes. Con `m1` abre las fichas del martes, saca las claves de datos y con ellas abre las cajas. Y si puede ver la carpeta de hoy, abre también las cajas de hoy que ya existían el martes: rehacer las fichas no les cambió la clave de datos. No llega a lo que se guardó por primera vez después del cambio, porque esa clave de datos nunca estuvo envuelta con `m1`. Si `m1` y todas sus copias se hubieran destruido el jueves, el sábado no habría habido nada que conseguir, y la copia del martes seguiría cerrada. El sábado: dejo de usar `m1` para cualquier cosa; doy una clave de datos nueva a cada archivo que existía el martes y lo vuelvo a cifrar; compruebo que todos abren y destruyo `m1` y las claves de datos viejas. No se arregla lo que se copió el martes: doy por leídas esas soluciones y, si se puede, cambio los crucigramas que no salieron. Prueba: con `m1` y la carpeta del martes, intento abrir las cajas de hoy; antes abren y después se tienen que rechazar. Me haría cambiar de idea saber que lo del martes no incluía las fichas: sin ellas, `m1` no abre nada de lo copiado.",
+      "explicacion": "La clave está en juntar dos copias de días distintos. El martes la carpeta no alcanzaba, y el sábado `m1` parece vieja y sin uso; juntas abren todo. Un error fácil es mirar solo las fichas de hoy, que dicen `m2`, y concluir que `m1` no abre nada. Otro es contestar con una maestra `m3`: rehace fichas y deja las mismas claves de datos. «Ya no se usa» no quiere decir «ya no abre»: una maestra retirada vale mientras exista alguna ficha vieja, también en manos de otro. Por eso retirar una clave incluye destruirla, después de decidir qué pasa con las copias de respaldo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Se confirma que alguien copió la clave de datos del archivo de recetas de una pastelería. Es la única clave que lo abre, y el archivo hace falta. ¿Cuál de estos planes seguís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrar la clave de inmediato, para que no se use nunca más",
+        "Seguir con ella hasta el próximo cambio programado, y anotarlo",
+        "Abrirlo con ella, revisar que el contenido esté bien, volver a cifrarlo con otra y después borrarla"
+      ],
+      "correcta": 2,
+      "explicacion": "Abrirlo, revisar, volver a cifrar y borrar. Una clave expuesta no se usa más para proteger nada nuevo, pero puede hacer falta, con cuidado, para abrir lo que ya estaba cifrado. Revisar el contenido no es un detalle: quien copió la clave pudo haber cifrado un archivo falso que abre igual. Borrarla enseguida deja la receta ilegible para la pastelería, y no le quita nada a quien ya tiene su copia. Esperar al cambio programado la deja sirviendo todo ese tiempo."
+    }
+  ]
+}

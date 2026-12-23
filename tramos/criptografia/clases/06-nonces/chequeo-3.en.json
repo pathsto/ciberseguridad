@@ -1,0 +1,32 @@
+{
+  "original": "7225e7af0703",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A water dispenser keeps a counter in a file. For each message: it reads the number, encrypts and sends, and then saves the next one. The power goes out when message 85 has already gone out and the file still says 85. What happens when it comes back?",
+      "opciones": [
+        "The next message goes out with 86, because 85 was already sent",
+        "The next message goes out with 85, and that nonce repeats",
+        "The next message goes out with 85, and whoever receives it rejects it"
+      ],
+      "explicacion": "It goes out with 85 and repeats. The program only knows what the file says, and the file says 85. The message having gone out wasn't recorded anywhere. The last option gets the number right and asks AES-GCM for something it doesn't do: for whoever opens them, both messages are correct. By saving 86 before sending, the power cut would leave a gap at most."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A printing shop has a machine that encrypts with AES-GCM. The nonce carries the machine number, 1, and a counter that's saved before being used. They buy a second one and copy the whole disk onto it, including the key. Which change, before switching it on, prevents repeats?",
+      "opciones": [
+        "Giving the copy machine number 2",
+        "Making both save the counter before sending",
+        "Telling whoever receives them that there are now two machines"
+      ],
+      "explicacion": "Giving it number 2. Three things travelled in the copy: the key, the counter and the machine number. With all three the same, the copy repeats from the first message. With another number, the first part of the nonce is different and the counters can match. A new key would also work. They were already saving beforehand, and that takes care of power cuts, not of this. It's the same case as station 4 in the reading."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A plant nursery goes over its logs and finds two messages from last week, with different texts, encrypted with AES-GCM with the same key and the same nonce. What should be done with that key?",
+      "opciones": [
+        "Carry on with it, skipping the repeated nonce for good",
+        "Carry on with it, but choosing nonces at random from today",
+        "Stop using it and put in a new one, as well as fixing the cause"
+      ],
+      "explicacion": "Stop using it. Secrecy was lost in those two messages, but trust in the tag was lost for the whole key: whoever recorded them could forge others that open. Skipping the number or switching to random prevents the next repeat and doesn't fix the one that already happened. Both things are needed: a new key, and fixing what made it repeat."
+    }
+  }
+}

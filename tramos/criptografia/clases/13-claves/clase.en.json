@@ -1,0 +1,88 @@
+{
+  "original": "0d3d619f835b",
+  "titulo": "Keys: where they live, who uses them and how they are changed",
+  "objetivos": [
+    "Explain which keys open a file stored with envelope encryption, and what someone who copies each part can read.",
+    "Change a master key without encrypting the files again, and check it with hashes and by opening them.",
+    "Decide which keys have to be changed according to what was copied, and say what can no longer be recovered.",
+    "Compare two ways of giving an agent work, with the key or by asking for the operation, and say what's exposed in each one."
+  ],
+  "saber_antes": [
+    "Use authenticated encryption with AES-GCM: what associated data is and what an `InvalidTag` says, as in class 5 of this stage.",
+    "Read a short Python function, complete it and use a dictionary, as in Problem solving and programming. The terminal, `import`, bytes and whatever else the program uses are explained here.",
+    "Know that a hash lets you compare contents, as in class 2 of Introduction to security.",
+    "Know that several keys are derived from one secret, and what whoever has the secret can calculate, as in class 8 of this stage."
+  ],
+  "entender": [
+    "Why encryption moves the problem to the key, and what has to be decided before using it.",
+    "Why the master key can be changed without touching the files, and why that same fact limits what the change fixes.",
+    "Why what someone already copied isn't recovered by changing keys."
+  ],
+  "construir": {
+    "que": "A fictional store in Python where each file has its own data key, wrapped with a master key, and that lets you change either one.",
+    "comprobar": "After changing the master key, the hashes of the encrypted files have to be the same and all of them have to open. After changing a data key, the one that was copied has to be rejected with today's file. If you only test that everything opens, a program that didn't change any key passes too."
+  },
+  "bibliografia": {
+    "claves-nist": {
+      "para_que": "In English. §5.5 is the reading for part 1: what you stop doing with an exposed key and what goes into a recovery plan. The period for a master key comes from §§5.3 and 5.3.6."
+    },
+    "claves-owasp": {
+      "para_que": "In English. “Cryptoperiods and Rotation” is the other reading for part 1. “Storage” and “Escrow and Backup” explain where keys are stored and why a copy is needed."
+    },
+    "almacenamiento-owasp": {
+      "para_que": "In English. “Key Management”: when to change a key, what the identifier is for and how the data key and the master key are stored apart."
+    },
+    "cryptography-aead": {
+      "para_que": "In English. The part on `AESGCM`, which is used to encrypt the files and also the keys."
+    },
+    "entorno-virtual-python-es": {
+      "para_que": "In Spanish, with parts in English. What a virtual environment is and how it's created on each system."
+    },
+    "entorno-virtual-python-en": {
+      "para_que": "The same page, complete and in English."
+    },
+    "secretos-owasp": {
+      "para_que": "In English. Items 7.3 and 7.4: not storing a key next to what it encrypts and leaving the operations to a service. It's useful for going from this class's service window to a real system."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“We change the key and that's it” (8 min)",
+      "texto": "Fictional case. A cooperative that looks for truffles keeps 400 encrypted files. Each one says where a truffle ground is, the place where they grow, and how much it yielded. They all use the same key, and ten people have it. One of them leaves angry, and nobody knows whether they took copies. Someone says: “We change the key and that's it.” What would have to be done with the 400 files? What does that change protect against and what doesn't it? Propose another way of handing out the keys, so that next time it's easier. They also want an agent to add up the month's harvests: would you give it the key? Answer without looking anything up and explain why. Also write down which test would change your mind. Keep your answer: you'll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "One key for each file, and another for the keys (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What each thing opens (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Changing the master key without touching the files (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What changed and what didn't (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "When a key is exposed, and when an agent uses it (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What's exposed (6 min)"
+    },
+    "practica": {
+      "titulo": "A store that survives a key change (180 min)"
+    },
+    "error": {
+      "titulo": "The cooperative's instructions (17 min)",
+      "pista": "For each statement, follow the path: which key opens which thing, and who has a copy of each one today. If it's about the agent, tell the key apart from the text."
+    },
+    "final": {
+      "titulo": "New cases (26 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

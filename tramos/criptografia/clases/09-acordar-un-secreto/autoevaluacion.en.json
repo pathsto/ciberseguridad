@@ -1,0 +1,55 @@
+{
+  "original": "98ba39a28a1e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A photography lab found out that someone was replacing the Diffie–Hellman public keys on the way and reading everything. A vendor proposes moving to ML-KEM-1024. Does that stop the replacement?",
+      "opciones": [
+        "Yes: it's post-quantum, and whoever is in the middle can't break it",
+        "No: the public key can be replaced just the same, and it still has to be checked",
+        "Yes: since only one party publishes, there are no longer two keys to change"
+      ],
+      "explicacion": "It doesn't stop it. Whoever was replacing the keys wasn't breaking anything: they were sending their own. With ML-KEM they can do the same with the only key that gets published. Changing the algorithm may be a good idea for another reason, the risk of a quantum computer. For this problem you have to check whose key it is: compare the fingerprint over another channel or use a certificate."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A cooperative and a cold-storage plant use p = 13 and g = 2. The cooperative keeps 5 and the plant sends 11. On the way, someone who keeps 4 replaces that 11 with their own public key. What secret does the cooperative calculate?",
+      "opciones": [
+        "7",
+        "3",
+        "9"
+      ],
+      "explicacion": "It calculates 9. What reaches the cooperative is 2⁴ mod 13 = 3, and it does 3⁵ = 243, which leaves remainder 9. 3 is what arrived, not the secret. 7 is the one it would have had with the plant: 11⁵ mod 13. The cooperative gets no sign. It did its calculation properly with a key that wasn't the one it thought. Whoever is in the middle reaches the same 9 with 6⁴, because the cooperative sent 6."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A network of weather balloons uses ML-KEM-768. This afternoon, the first messages from three balloons were rejected. `decapsulate` gave no error in any of them. There was a storm. What can be claimed?",
+      "opciones": [
+        "That something didn't match, and the cause is still to be found",
+        "That someone replaced the main office's public key",
+        "That it was the storm, because there was no error"
+      ],
+      "explicacion": "Only that something didn't match. An encapsulated secret with a damaged bit gives another secret without an error, and one altered on purpose does the same. The message could have been damaged too. The second option is one possible cause among several; besides, someone who replaces keys in order to read usually makes sure the messages open. The third misuses the lack of an error: with ML-KEM it distinguishes nothing. The exchange has to be repeated and the rejections noted down."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A book distributor uses a printing house's public key, checked by phone last year. Today an email arrives from the printing house: “We've changed the key. Here's the new one, with its full fingerprint. If in doubt, call the number below.” What's the best thing to do?",
+      "opciones": [
+        "Use the new key if the fingerprint matches the one in the email in full",
+        "Call the number they already had saved and compare the fingerprint",
+        "Call the number in the email and compare the full fingerprint"
+      ],
+      "explicacion": "Call the number they already had. The key, the fingerprint and the phone number in the email come from the same place: if the email is fake, all three are. In class 8 of Introduction to security, an independent channel started from a reference that the message itself didn't choose. It's the same here. Last year's check doesn't help, because it was for another key."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A clinic sends medical records that have to stay secret for thirty years. It agrees on the keys with Diffie–Hellman, with 2048-bit numbers, and compares the fingerprints in person. What risk is left uncovered?",
+      "opciones": [
+        "That someone records it today and opens it in a few years",
+        "That someone tries every possible value today",
+        "That someone replaces the keys without it being noticed"
+      ],
+      "explicacion": "That it's recorded today and opened later. Diffie–Hellman doesn't withstand a powerful enough quantum computer, and thirty years is a long time to bet that none will exist. Changing the algorithm later on doesn't protect what has already been recorded. Replacement is covered by the fingerprints compared in person. Trying every value isn't feasible with that size."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A publisher has an agent, a program that works on its own, which sends manuscripts to a printing house. The agent downloads the printing house's ML-KEM-768 public key from a shared folder many people write to. In the same folder there's a file with the fingerprint. The agent compares the two, encapsulates, sends a test message and, if it gets an answer that opens, notes: “Printing house verified.” Explain what the agent really checked, how someone with access to the folder could read the manuscripts without anyone noticing, what you'd change, which test you'd write before touching anything and what would remain unsolved.",
+      "respuesta_modelo": "It checked two things: that the key and the fingerprint in the folder correspond to each other, and that on the other side there's someone with the same secret. Neither says it's the printing house. Someone who writes to the folder and can get in the middle puts in their own public key and that key's fingerprint. The agent encapsulates for that person, who opens everything, reads it, agrees on another secret with the printing house using the true key and passes the manuscripts on. The test answer opens too. I'd change it like this: the printing house's full fingerprint is obtained once over another channel, for example by calling a number the publisher already had, and it's stored in the agent's configuration, where the people who use the folder can't write. If the key doesn't match, the agent doesn't encapsulate and gives a warning. The test, before touching anything: put another key with its fingerprint in the folder; today the agent notes “Printing house verified” and it has to refuse. And with the true key it has to keep working. It remains unsolved that the printing house doesn't know who is sending, because anyone can encapsulate with its public key; what to do when the printing house changes the key; and the manuscripts already sent, which have to be taken as read if the key in the folder wasn't the true one. I'd change my mind if I knew that only the printing house writes to that folder and that the agent checks it.",
+      "explicacion": "The key point is that the agent made two checks that come out right and neither looks at where the key comes from. The most likely mistake is fixing it with a longer fingerprint or another algorithm, and leaving it in the same folder. Another is settling for the test message: opening shows that they share a secret. It also works for the key to come with a signature that the agent checks with something that doesn't come from the folder. Compare your test with this question: does it fail today? If it passes before the fix, it shows nothing."
+    }
+  }
+}

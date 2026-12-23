@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente de IA carga pedidos en la base de datos de una cooperativa. No tiene que poder borrarlos. ¿Qué prueba lo muestra mejor?",
+      "opciones": [
+        "Pedirle al agente que borre un pedido y guardar su respuesta, donde dice que no puede hacerlo",
+        "Entrar a la base con la cuenta del agente, borrar un pedido que no existe y ver que no se borró nada",
+        "Entrar a la base con la cuenta del agente, mandar un borrado y ver que la base lo rechaza por falta de permiso"
+      ],
+      "correcta": 2,
+      "explicacion": "La que entra con su cuenta y recibe un rechazo por falta de permiso: en PostgreSQL, el código `42501`. La primera muestra qué contestó el agente, no qué le dejaría hacer la base; mañana puede contestar otra cosa. La segunda usa la cuenta correcta y mira lo que no corresponde: si la base respondió «cero filas borradas», aceptó la instrucción, así que el permiso está. Si elegiste esa, fijate en la diferencia entre no encontrar qué borrar y no poder borrar."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un rol `bot` manda `INSERT INTO turnos (sala, hora) VALUES (4, 30)` y PostgreSQL contesta con el código `23514`: la tabla tiene la regla de que la hora vaya de 0 a 23. ¿Qué sabés del permiso de `bot` para agregar esas dos columnas?",
+      "opciones": [
+        "Que lo tiene: la fila llegó hasta la regla, que se revisa después",
+        "Que no lo tiene: si lo tuviera, la fila estaría en la tabla",
+        "Que no se sabe: un error no muestra nada sobre los permisos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo tiene. PostgreSQL mira primero el permiso y después las reglas de la tabla. Si faltara, el código sería `42501` y la regla ni se habría revisado. La segunda opción mezcla dos preguntas: si el rol puede agregar y si esa fila cumple las reglas. La tercera vale para otros errores, como `42P01`, donde la tabla ni siquiera se encontró."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Alguien preparó una lista para el rol `informes`: 12 intentos que tienen que andar y 5 que tienen que fallar. La corrió entera con `sudo -u postgres psql`, y los 17 anduvieron. ¿Qué se puede concluir sobre `informes`?",
+      "opciones": [
+        "Que tiene los 12 permisos que necesita y 5 de más",
+        "Nada: `postgres` es superusuario y se saltea los permisos",
+        "Que tiene los 12 que necesita; de los otros 5 no se sabe"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada, de ninguno de los 17. Los 12 que anduvieron tampoco sirven: con un superusuario andan aunque `informes` no tenga ni uno. Por eso la tercera opción, que parece prudente, también concluye de más. La primera ve fallar la prueba y culpa a los permisos. Antes de leer el resultado, mirá con qué rol se entró."
+    }
+  ]
+}

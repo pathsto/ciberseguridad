@@ -1,0 +1,169 @@
+{
+  "id": "criptografia/09",
+  "titulo": "Acordar un secreto a la vista de todos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Calcular restos y potencias módulo un número, como en las clases 9 y 10 de Lógica y matemática discreta. La primera lectura lo recuerda con un ejemplo.",
+    "Leer una función corta de Python y completarla, como en Resolución de problemas y programación. La terminal, `import`, los bytes y las excepciones se explican acá.",
+    "Saber que cifrar una conexión no alcanza si no se comprobó quién está del otro lado, como en la clase 6 de Introducción a la seguridad. Qué son HKDF y el cifrado autenticado se recuerda en la segunda lectura."
+  ],
+  "entender": [
+    "Por qué dos partes pueden terminar con el mismo secreto aunque todo lo que se dijeron estuviera a la vista.",
+    "Por qué ese secreto no dice con quién se acordó, y qué hay que comprobar por otro lado."
+  ],
+  "construir": {
+    "que": "Un programa ficticio en el que una repetidora sustituye las dos claves públicas en el camino, y un control que lo descubre comparando huellas.",
+    "comprobar": "Corré el programa con la sustitución: la repetidora tiene los dos secretos y el control tiene que decir que las claves no son las mismas. Sacá la sustitución y volvé a correrlo: ahora tiene que decir que sí. Si contesta lo mismo en los dos casos, no está comparando nada."
+  },
+  "objetivos": [
+    "Calcular a mano un intercambio de Diffie-Hellman con números chicos y recuperar el secreto con lo que está a la vista.",
+    "Explicar qué muestra y qué no muestra probar todos los valores sobre el tamaño que hace falta.",
+    "Acordar un secreto con ML-KEM-768 y predecir qué obtiene cada parte si se altera lo que viaja.",
+    "Completar un programa que sustituye las claves públicas en el camino y descubrirlo comparando las huellas.",
+    "Decidir qué comprobó cada parte de un intercambio y qué le falta saber sobre la otra."
+  ],
+  "requiere": [
+    "intro-seguridad/06",
+    "criptografia/08"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "dh-wiki-es",
+      "grupo": "base",
+      "para_que": "En español. «Versión básica» y «Ataques»: es la lectura de la parte 1 de la práctica. Los «200 o más dígitos» que pide quedaron viejos."
+    },
+    {
+      "ref": "dh-wiki-en",
+      "grupo": "base",
+      "para_que": "En inglés. «Cryptographic explanation» y el comienzo de «Security and practical considerations»: la misma cuenta, un tamaño más actual y qué hace quien se mete en el medio."
+    },
+    {
+      "ref": "logaritmo-discreto-records",
+      "grupo": "base",
+      "para_que": "En inglés. El comienzo de «Integers modulo p»: el récord de 2019, con un primo de 240 cifras."
+    },
+    {
+      "ref": "mlkem-nist",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla 3, con las medidas, y la explicación del rechazo implícito en el §6.3. El resto es para quien lo programa por dentro."
+    },
+    {
+      "ref": "cryptography-mlkem",
+      "grupo": "base",
+      "para_que": "En inglés. El ejemplo de «Encapsulation & Decapsulation»: las tres llamadas que usa `encapsular.py`."
+    },
+    {
+      "ref": "hkdf-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2: para qué sirve el texto que se le pasa a HKDF."
+    },
+    {
+      "ref": "huellas-eff-es",
+      "grupo": "base",
+      "para_que": "En español. Por qué la huella se compara por otro canal y se mira cada carácter."
+    },
+    {
+      "ref": "huellas-eff-en",
+      "grupo": "base",
+      "para_que": "La misma guía en inglés, que es la original."
+    },
+    {
+      "ref": "poscuantica-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción y «Key Establishment»: por qué dejar Diffie-Hellman y por qué hay que autenticar aparte a la otra parte."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La radio del barco (10 min)",
+      "texto": "Caso ficticio. Un barco de avistaje de ballenas quiere avisarle a su base dónde vio animales sin que se enteren las lanchas. La única radio que tienen la escucha cualquiera, y pasa por una repetidora ajena que vuelve a emitir cada mensaje. Nunca acordaron una clave. Alguien dice: «Si todo lo que decimos se escucha, no podemos acordar nada secreto sin vernos». ¿Es cierto? Pensá en dos personas distintas: una que solo escucha y otra que maneja la repetidora y puede cambiar lo que repite. ¿Qué podría hacer cada una? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos números a la vista y dos guardados (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué puede calcular cada quien (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La misma función con otro mecanismo (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Hay error o hay otro secreto? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un secreto, ¿con quién? (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién está del otro lado (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/09-secreto-a-la-vista",
+      "verifica": "labs/09-secreto-a-la-vista/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Acordar un secreto, recuperarlo y descubrir a la repetidora (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué publica cada parte y qué puede hacer quien maneja la repetidora. Después, qué muestra de verdad un control que da bien.",
+      "titulo": "La guía de la radio (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (27 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

@@ -540,6 +540,17 @@
       "revisado": null
     },
     {
+      "id": "sqlite-wal",
+      "titulo": "Write-Ahead Logging",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/wal.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: §§1, 2.1 y 4. En este modo los cambios confirmados pueden estar un tiempo en el archivo -wal. Dice que ese archivo es parte de la base y que, si se copia sin él, se pueden perder transacciones confirmadas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "python-sqlite-es",
       "titulo": "sqlite3: interfaz de Python para bases SQLite",
       "autor": "Python Software Foundation",
@@ -705,6 +716,61 @@
       "revisado": null
     },
     {
+      "id": "pg-crear-vista",
+      "titulo": "PostgreSQL 17: CREATE VIEW",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/sql-createview.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: security_invoker, las notas y «Updatable Views». Dice con qué permisos se lee la tabla de abajo, por defecto los del dueño de la vista, y cuándo se puede escribir a través de una vista.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-errores",
+      "titulo": "PostgreSQL 17, apéndice A: PostgreSQL Error Codes",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/errcodes-appendix.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: la introducción y las filas 00000, 23503, 23514, 42501, 42703 y 42P01. Pide mirar el código y no el texto, que puede cambiar de versión o de idioma.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-peer",
+      "titulo": "PostgreSQL 17, §20.9: Peer Authentication",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/auth-peer.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: completo. El método compara el usuario del sistema operativo con el rol pedido, solo en conexiones locales. Debian lo deja puesto para el socket.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-set-role",
+      "titulo": "PostgreSQL 17: SET ROLE",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/sql-set-role.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: descripción y notas. Los permisos pasan a ser los del otro rol, pero session_user sigue siendo el que entró: no prueba que el otro pueda conectarse.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-psql",
+      "titulo": "PostgreSQL 17: psql",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/app-psql.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clases 13 y 14. Leído: las opciones -1, -U, -X, -w y -v, «Exit Status» y las variables ON_ERROR_STOP y SQLSTATE. Dice que psql termina con 0 si llegó al final y con 3 si un error lo cortó con ON_ERROR_STOP. Es una referencia larga: sirve para buscar una opción, no para leerla entera.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "pg-dump",
       "titulo": "PostgreSQL 17, §25.1: SQL Dump",
       "autor": "The PostgreSQL Global Development Group",
@@ -712,6 +778,28 @@
       "licencia": "PostgreSQL License",
       "idioma": "en",
       "por_que": "Clase 14. Leído: §§25.1.1 y 25.1.2. Dice que pg_dump no guarda los roles, que hay que crearlos antes de restaurar y que psql sigue después de un error si no se le pide que pare.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-dump-opciones",
+      "titulo": "PostgreSQL 17: pg_dump",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/app-pgdump.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: --create, --no-owner, --no-privileges y las notas. Los permisos de la base misma, como quién puede conectarse, van en la copia solo con --create.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-dump-roles",
+      "titulo": "PostgreSQL 17: pg_dumpall",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/app-pg-dumpall.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: --roles-only, --no-role-passwords y las notas. Copia los roles con sus contraseñas guardadas, y avisa que el administrador va a dar «role already exists» al restaurar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -855,6 +943,17 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
       "por_que": "Clase 14, en español. Leído: «Recuperación de la práctica» y «Otras consideraciones». Dice que lo que importa es poder restaurar, no haber copiado. Habla de archivos, no de bases de datos.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-contingencia",
+      "titulo": "Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1",
+      "autor": "Marianne Swanson, Pauline Bowen, Amy Wohl Phillips, Dean Gallup y David Lynes, NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: el §3.2.1, donde define RTO y RPO. Es de 2010 y está escrita para organismos federales de Estados Unidos; las dos definiciones siguen en uso. Dice que no tiene derechos de autor y agradece la atribución.",
       "tipo": "documento",
       "revisado": null
     },

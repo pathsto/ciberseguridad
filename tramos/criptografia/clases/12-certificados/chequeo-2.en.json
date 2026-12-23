@@ -1,0 +1,32 @@
+{
+  "original": "3f01ac9c7cb2",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An organization gives each device a signed credential that's good for a year. On Tuesday a device is stolen. That same day, the organization notes it on a list of cancelled credentials and publishes it. On Wednesday, the thief shows the credential at a checkpoint. What happens?",
+      "opciones": [
+        "The checkpoint rejects it: since Tuesday, the signature has stopped passing",
+        "The checkpoint rejects it: a cancelled credential stops working everywhere",
+        "The checkpoint accepts it, unless it has looked at the new list"
+      ],
+      "explicacion": "It accepts it, unless it has looked at the new list. The credential is the same as before: the same data, the same signature, a date that hasn't passed. What changed is somewhere else, on a list. The most likely mistake is the second option: “cancelled” sounds like something that happens to the credential, and it's something whoever checks it has to know."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At an ice rink, a program verifies certificates with `-crl_check`. One morning it rejects all of them with the error `unable to get certificate CRL`. Which conclusion is the firmest?",
+      "opciones": [
+        "That the authority revoked all the certificates",
+        "That the program doesn't have the list it needs to look at",
+        "That the certificates don't reach the root"
+      ],
+      "explicacion": "That it's missing the list. The error is about what the program didn't find, not about the certificates: they may all be in good standing. A revoked one would say `certificate revoked`, and that takes having the list. The fix is to get it. Removing `-crl_check` would make the error disappear, and the check too."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An authority publishes one list a month. A museum downloads each list as soon as it comes out and always looks at it. It worries that, if a key is stolen, the notice will arrive weeks later. Which change helps it?",
+      "opciones": [
+        "The authority publishing more often and the museum looking for each new list",
+        "The museum checking the signature on the list it has twice",
+        "The authority putting each device's name on the list"
+      ],
+      "explicacion": "Publishing more often, and looking for each new list. The museum already looks at the list and already downloads it as soon as it comes out: what takes time is the gap between one and the next. Checking the signature again gives the same, because the old list is genuine. And with the name or with the serial number, a theft from today isn't on a list from three weeks ago."
+    }
+  }
+}

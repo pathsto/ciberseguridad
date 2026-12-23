@@ -1,0 +1,32 @@
+{
+  "original": "4f122c73843d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "What remainder does 5⁴ leave when divided by 13? Do it without a calculator, taking the remainder at each step.",
+      "opciones": [
+        "7",
+        "1",
+        "12"
+      ],
+      "explicacion": "It's 1. 5² = 25 leaves remainder 12, and 5⁴ = 5² · 5² leaves the same remainder as 12 · 12 = 144, which is 13 · 11 + 1. 12 is stopping halfway, at 5². 7 comes from multiplying 5 by 4 instead of raising it: 20 leaves remainder 7. As in class 10 of Logic and discrete mathematics, in a product you can swap each number for its remainder at any step. Today you'll do that calculation several times."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a campsite, someone opens the booking page over `https://`. The browser warns that it can't verify the certificate, and that person chooses to go on anyway. The connection opens with TLS. What can't they claim?",
+      "opciones": [
+        "That what they send travels encrypted to the other end",
+        "That someone who only watches the wifi doesn't read the form",
+        "That the campsite's server is on the other side"
+      ],
+      "explicacion": "That the campsite is on the other side. The connection encrypts, so someone who only watches the wifi doesn't read the form. But encrypting doesn't say who is at the other end. In class 6 of Introduction to security, TLS protection rested on verifying the server's identity for the expected name, and that's exactly what failed. Today you'll see why those two things are separate."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A bakery draws one key per branch from a secret, with HKDF. Branch 4's key leaks. The manager derives it again with the same secret, the same salt and the same info. What did they achieve?",
+      "opciones": [
+        "Another key, because HKDF gives a new result every time",
+        "The same key that leaked: nothing changed",
+        "Another key, which protects only what they encrypt from today on"
+      ],
+      "explicacion": "The same one. HKDF adds no randomness: with the same data it always gives the same result. The first option is the most common mistake. The third describes what would happen if they changed the info and encrypted again; what already got out has to be taken as read. Today that same fact works in your favor: each party derives separately, and if they agreed on the same secret they arrive at the same key."
+    }
+  }
+}

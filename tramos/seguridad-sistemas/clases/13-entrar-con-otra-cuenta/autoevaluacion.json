@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un refugio de murciélagos tiene una API que entrega la ubicación de las cuevas. Cada pedido tiene que traer un token de acceso. Un programa le manda el token de identidad de Ema: auténtico, vigente y con `aud` igual al nombre de la API. ¿Qué tiene que hacer la API?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aceptarlo: Ema es socia y el token es auténtico",
+        "Rechazarlo: ese token dice quién entró, no qué se puede pedir",
+        "Aceptarlo si la ubicación pedida no es secreta"
+      ],
+      "correcta": 1,
+      "explicacion": "Rechazarlo. Es el error de la clase dado vuelta: acá la que decide es la API, y necesita un permiso. El RFC 9068 le manda mirar que el tipo sea `at+jwt` y rechazar cualquier otro. El error más probable es el primero, porque el token dice la verdad sobre Ema. La tercera opción cambia de pregunta: qué tan delicado es el dato no convierte una identidad en un permiso."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Desde esta mañana, a un archivo de mapas le fallan todos los ingresos por la firma. Los campos se ven bien. El proveedor avisó ayer que hoy empezaba a firmar con una clave nueva. ¿Qué arreglo corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer los campos sin mirar la firma hasta que se resuelva",
+        "Usar la clave pública que venga adentro de cada token",
+        "Cargar la clave nueva desde la dirección ya configurada"
+      ],
+      "correcta": 2,
+      "explicacion": "Cargar la clave nueva desde la dirección configurada, que ya se sabía que era del proveedor. La segunda opción también haría pasar los ingresos, y ahí está la trampa: pasaría además cualquier token hecho por otra persona que adjunte su clave. La primera deja entrar a quien sepa escribir los campos. Que un control falle por un cambio real no es un motivo para sacarlo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. A las 10:00 el proveedor le da a un voluntario un token de acceso que vence a las 10:30. A las 10:05 le cierran la cuenta. La API comprueba firma, tipo, emisor, destinatario, vencimiento y permisos, sin consultar al proveedor. Llega un pedido con ese token a las 10:12. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La API lo cumple: nada de lo que mira cambió",
+        "La API lo rechaza: la firma dejó de pasar a las 10:05",
+        "La API lo rechaza: el proveedor le avisa al cerrar la cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo cumple. El token es el mismo que a las 10:00, y cerrar la cuenta no cambia ni un byte. Una firma no se retira. El error más probable es el tercero: supone un aviso que el enunciado no nombra. Para cortar antes de las 10:30 hace falta algo más, como consultar al proveedor o llevar una lista de tokens retirados. Un vencimiento más corto achica el rato."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una aplicación de un coro muestra el calendario de ensayos. Pide un token de acceso que permite leer el calendario, cambiarlo y ver los teléfonos de todo el coro. ¿Qué cambio reduce más lo que podría hacer quien copie ese token **mientras está vigente**?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que venza en diez minutos y no en una hora",
+        "Que permita solo leer el calendario",
+        "Que lo firme una clave más larga"
+      ],
+      "correcta": 1,
+      "explicacion": "Que permita solo leer el calendario. Es el privilegio mínimo de la clase 14 de Introducción a la seguridad, y también lo que pide el §2.3 del RFC 9700. El vencimiento corto es bueno y contesta otra pregunta: durante cuánto tiempo, no qué. En esos diez minutos se copian todos los teléfonos. Una clave más larga dificulta fabricar tokens, y acá el token es auténtico."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club de observación de aves tiene la aplicación `avistajes`. Espera al emisor `https://cuentas.example/aves`, confía solo en sí misma como destinataria, y en este intento mandó el nonce `k7`. Son las 15:00. Le llegan cuatro tokens; los cuatro tienen la firma en orden y el emisor correcto. **(a)** `aud` `avistajes`, vence 15:20, nonce `k7`, sin `typ`. **(b)** `aud` `[\"avistajes\", \"tienda\"]`, vence 15:20, nonce `k7`, `typ` `JWT`. **(c)** `aud` `avistajes`, vence 15:20, nonce `k2`, `typ` `JWT`. **(d)** `aud` `avistajes`, vence 15:20, nonce `k7`, `typ` `at+JWT`. Decí qué corresponde hacer con cada uno y qué campo decide. Después decí cuál aceptaría por error una función que usa PyJWT con el destinatario `avistajes`, exige el vencimiento y compara bien el nonce y el tipo. ¿Qué dato te haría cambiar de idea sobre ese?",
+      "respuesta_modelo": "(a) Se acepta: el tipo es opcional y todo lo demás coincide. (b) Se rechaza por `aud`: la lista nombra a `tienda`, y `avistajes` no confía en ella. (c) Se rechaza por el nonce: responde a otro intento, aunque pueda ser de la misma persona. (d) Se rechaza por el tipo: es un token de acceso, y las mayúsculas no cambian nada. La función aceptaría (b) por error, porque PyJWT se conforma con que `avistajes` esté en la lista. Hay que comparar la lista completa. Cambiaría de idea sobre (b) si la configuración dijera que `avistajes` confía en `tienda` como destinataria.",
+      "explicacion": "La clave es decidir cada uno por un campo y no por cómo se ve. El error más probable es rechazar (a) porque le falta algo: `typ` puede no estar. El segundo es aceptar (b) porque el nombre propio aparece: OpenID Connect pide además que no haya otros destinatarios en los que no se confía. En (c), que la persona sea la misma no alcanza: el nonce une el token con este intento. Y en (d), `at+JWT` y `at+jwt` son el mismo tipo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una biblioteca de partituras acepta cuentas de dos conservatorios, cada uno con su emisor. Llega un token del primero con `sub` `512`, y otro del segundo, también con `sub` `512`. Los dos pasan todas las comprobaciones. ¿Cuántas fichas corresponden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una: el sujeto es el mismo",
+        "Una, si además coincide el nombre",
+        "Dos: cambia el emisor"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos. Cada emisor reparte sus `sub` por su cuenta, y el 512 de uno no tiene nada que ver con el 512 del otro. Lo que identifica a una persona es el par `iss` y `sub`. El error más probable es el primero, porque `sub` parece un número único en el mundo. El nombre no lo arregla: dos personas pueden llamarse igual, y una puede cambiarlo."
+    }
+  ]
+}

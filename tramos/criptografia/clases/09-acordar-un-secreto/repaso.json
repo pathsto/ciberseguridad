@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "¿Qué resto deja 5⁴ al dividir por 13? Hacelo sin calculadora, tomando el resto en cada paso.",
+      "tipo": "opcion",
+      "opciones": [
+        "7",
+        "1",
+        "12"
+      ],
+      "correcta": 1,
+      "explicacion": "Es 1. 5² = 25 deja resto 12, y 5⁴ = 5² · 5² deja el mismo resto que 12 · 12 = 144, que es 13 · 11 + 1. El 12 es quedarse a mitad de camino, en 5². El 7 sale de multiplicar 5 por 4 en lugar de elevar: 20 deja resto 7. Como en la clase 10 de Lógica y matemática discreta, en un producto se puede cambiar cada número por su resto en cualquier paso. Hoy hacés esa cuenta varias veces."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un camping, alguien abre la página de reservas por `https://`. El navegador avisa que no puede comprobar el certificado, y esa persona elige seguir igual. La conexión se abre con TLS. ¿Qué no puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo que manda viaja cifrado hasta el otro extremo",
+        "Que alguien que solo mira el wifi no lee el formulario",
+        "Que del otro lado está el servidor del camping"
+      ],
+      "correcta": 2,
+      "explicacion": "Que del otro lado está el camping. La conexión cifra, así que quien solo mira el wifi no lee el formulario. Pero cifrar no dice quién está en la otra punta. En la clase 6 de Introducción a la seguridad, la protección de TLS se apoyaba en verificar la identidad del servidor para el nombre esperado, y eso es justo lo que falló. Hoy vas a ver por qué esas dos cosas van separadas."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una panadería saca de un secreto una clave por sucursal, con HKDF. Se filtra la clave de la sucursal 4. La encargada la vuelve a derivar con el mismo secreto, el mismo salt y el mismo info. ¿Qué consiguió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Otra clave, porque HKDF da un resultado nuevo cada vez",
+        "La misma clave que se filtró: no cambió nada",
+        "Otra clave, que protege solo lo que cifre desde hoy"
+      ],
+      "correcta": 1,
+      "explicacion": "La misma. HKDF no agrega azar: con los mismos datos da siempre el mismo resultado. La primera opción es el error más común. La tercera describe lo que pasaría si cambiara el info y volviera a cifrar; lo que ya salió hay que darlo por leído. Hoy eso mismo juega a favor: las dos partes derivan por separado, y si acordaron el mismo secreto llegan a la misma clave."
+    }
+  ]
+}

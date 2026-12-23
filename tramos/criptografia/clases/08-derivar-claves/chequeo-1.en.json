@@ -1,0 +1,32 @@
+{
+  "original": "6fa02f26dcad",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An archive encrypts each document with a different key. All of them are computed with a function made for that, from a secret of 32 random bytes and the name of the document. The program and the names are public. The key to **one** document leaks. What can whoever has it open?",
+      "opciones": [
+        "All of them: they have the program and the names, and with that they compute the others",
+        "That document: to compute the others they're missing the secret",
+        "That document and, with patience, the others: they undo the calculation and reach the secret"
+      ],
+      "explicacion": "Only that one. The other keys come from the secret, and the secret isn't in the leaked key: the calculation goes one way only. The first option forgets that the program and the names aren't enough. The third is the most reasonable one if you didn't know these functions: with just any calculation it could happen. The ones made for deriving keys have to prevent it, and with a secret of 32 random bytes you won't get there by trying either. If you chose another one before reading, that's fine: that's what the question was for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A team encrypts a single file with AES-GCM. Someone objects: “the same key encrypts and also detects changes. That's two uses, so it breaks NIST's rule.” What do you answer?",
+      "opciones": [
+        "That they're right: you need one key to encrypt and another to detect changes",
+        "That the rule doesn't apply, because there's only one file",
+        "That it's a single operation giving both things, and the rule allows it"
+      ],
+      "explicacion": "It's a single operation. §5.2 clarifies that one key can give several services if the same process gives them, and its example is authenticated encryption. The first option applies the rule without looking at that clarification. The second ends up leaving the key as it is, for a wrong reason: with a single file you can also break the rule, for example if the same key were also used for another process."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A herbarium derives five keys from one secret. The salt and the infos are written in the program, which is public. **The secret** leaked. The person in charge changes the info of the most delicate collection and encrypts it again with the new key. Is it protected?",
+      "opciones": [
+        "No: with the secret and the new info that key can be computed too",
+        "Yes: the new info gives a key that didn't leak",
+        "Yes, as long as the salt doesn't change as well"
+      ],
+      "explicacion": "No. Whoever has the secret does the same calculation as the person in charge, and the info is in plain view. A new secret is needed, and all five have to be encrypted again. The second option would be good if a derived key had leaked: there the new info is enough for whatever is encrypted from then on. The first thing to ask is what leaked. The salt doesn't come into this: it's in the program."
+    }
+  }
+}

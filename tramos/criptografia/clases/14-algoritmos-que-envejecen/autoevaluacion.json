@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una revista de crucigramas le manda a la imprenta las soluciones de cada número, cifradas. La clave se acuerda con Diffie-Hellman. La revista sale a los diez días, con las soluciones adentro. Según la regla de la clase, ¿qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reemplazar ya: es clave pública anterior a la poscuántica y oculta algo",
+        "Planificar, con fecha y responsable: el secreto dura diez días",
+        "Dejar anotado: a los diez días las soluciones son públicas"
+      ],
+      "correcta": 1,
+      "explicacion": "Planificar. Diffie-Hellman es clave pública anterior a la poscuántica, y lo que protege no tiene que seguir secreto después de 2030. El error más probable es la primera opción: mira que cifra y no mira cuánto dura. La tercera usa bien la duración y se olvida de la otra mitad: el algoritmo está en la lista de los que hay que dejar, así que lleva fecha y responsable aunque no haya apuro."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un archivo de historia oral manda entrevistas que tienen que seguir reservadas hasta 2050. La clave de la conexión se acuerda con `X25519MLKEM768`. El certificado del servidor está firmado con ECDSA P-384. ¿Qué dice la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos cosas se reemplazan ya, porque las entrevistas duran hasta 2050",
+        "Las dos se dejan anotadas: una es poscuántica y P-384 es más fuerte que P-256",
+        "La clave se deja anotada y el certificado se planifica"
+      ],
+      "correcta": 2,
+      "explicacion": "La clave se deja anotada y el certificado se planifica. Lo que oculta las entrevistas es la clave acordada, y ya es poscuántica. El certificado dice con quién se habla: no guarda un secreto que se pueda abrir después. P-384 sirve por ahora, pero es una curva elíptica y tiene las mismas fechas que P-256 en el calendario del NIST. El error más probable es el primero: aplicar la fecha de las entrevistas a todo lo que hay en la conexión."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una fábrica de instrumentos de Rosario usa RSA para firmar los manuales que publica. Alguien dice: «En 2036 los programas van a rechazar esas firmas, porque el NIST prohíbe RSA». Con el calendario del IR 8547, ¿qué se le contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la fecha rige las normas del NIST; un programa rechaza según cómo esté hecho",
+        "Que tiene razón: prohibido quiere decir que el algoritmo deja de funcionar",
+        "Que no pasa nada: como la fábrica no es de Estados Unidos, RSA le sirve igual"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El calendario dice qué se permite en las normas del NIST. No apaga ningún algoritmo. Puede que muchos programas lo dejen de aceptar, antes o después de esa fecha, y eso lo decide quien los hace: hay que mirarlo en cada uno. La tercera opción acierta en que la norma no obliga a la fábrica y saca una conclusión de más. El riesgo no depende del país: si alguien llega a romper RSA, puede fabricar esas firmas en cualquier lado."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un taller de relojes recibe órdenes de trabajo firmadas. Ya cerró la versión vieja: solo acepta la 2, con ML-DSA. Hoy llega una orden en versión 2, con la firma en orden, idéntica a una que se cumplió ayer. ¿Qué se puede concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien rompió la versión 2, porque la orden de ayer volvió a pasar",
+        "Que hay que cumplirla: con la versión vieja cerrada, una firma que pasa alcanza",
+        "Que puede ser una repetición: ni la versión ni la firma dicen si es nueva"
+      ],
+      "correcta": 2,
+      "explicacion": "Que puede ser una repetición. Cambiar de algoritmo mejora una sola cosa: cuánto cuesta fabricar una firma. Lo que una firma no decía antes sigue sin decirlo, como viste en la clase 11: que la orden sea nueva se controla con un número dentro de lo firmado y una memoria de lo ya cumplido. La primera opción supone un ataque donde alcanza con copiar un mensaje. La segunda le pide al cambio algo que no da."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Es enero de 2027. Un teatro de sombras tiene cuatro usos en su inventario: **(a)** los guiones de obras sin estrenar viajan a una traductora, con la clave acordada con X25519; la próxima se estrena en 2033 y hasta ese día el guion es secreto; **(b)** esos mismos guiones se guardan en un disco, cifrados con AES-256-GCM, con la clave en un sobre cerrado; **(c)** las entradas digitales se firman con Ed25519 y valen para una sola función; **(d)** las reservas de grupos escolares viajan cifradas y nadie sabe con qué. Un proveedor escribe: «Hay que cambiar AES-256 ya mismo. La NSA confirmó que las curvas están rotas. Y no se preocupen: nuestro sistema nuevo firma las entradas con ML-DSA y sigue aceptando las viejas, así que las viejas quedan protegidas». Decidí qué hacer con cada uso y por qué, contestá las tres afirmaciones del proveedor, decí qué va primero y qué dato te haría cambiar de idea.",
+      "respuesta_modelo": "(a) Reemplazar ya: X25519 es clave pública anterior a la poscuántica y el guion tiene que seguir secreto hasta 2033. Lo que ya viajó queda expuesto y lo anoto. (b) Dejar anotado: no hay clave pública. (c) Planificar, con fecha y responsable: es clave pública anterior a la poscuántica y no oculta nada. OWASP desaconseja Ed25519 usado solo; no nos obliga. (d) Averiguar con qué se cifra y hasta cuándo importan esos datos. Al proveedor: AES-256 no es lo que hay que reemplazar. La NSA pide anotar dónde se usan ciertas curvas y no explica el motivo; que estén rotas lo dedujo otra persona. Y aceptar las entradas viejas no las protege: mientras el sistema acepte Ed25519, quien pueda fabricar esas firmas hace entradas falsas. Hay que poner una fecha para dejar de aceptarlas; como cada una vale para una función, puede ser después de la última función vendida con la firma vieja. Primero va (a). Cambiaría de idea si la obra se estrenara antes de 2030, porque (a) pasaría a planificarse, o si se publicara cómo falsificar una firma Ed25519, porque (c) pasaría a ser urgente por ese motivo.",
+      "explicacion": "La clave es usar la duración del secreto y la clase de algoritmo, no el tono del proveedor. El error más probable es darle a (b) la urgencia de (a), porque son los mismos guiones: en el disco no hay clave pública. El segundo es decidir (d) sin datos. De las tres afirmaciones, la última es la que más engaña: sumar la firma nueva suena a mejora, y no cambia nada mientras se siga aceptando la vieja. Si pusiste otras fechas, están bien si dicen de qué dependen."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una consultora le manda a una clienta informes que tienen que seguir secretos hasta 2042. La versión 1 del formato protege la clave con RSA; la 2, con ML-KEM. La clienta ya sacó la 1 de sus versiones permitidas. Una empleada de la consultora, con el programa sin actualizar, manda un informe en versión 1 y el programa de la clienta lo rechaza. ¿Qué pasó con el secreto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quedó expuesto: el informe ya viajó con RSA y pudo quedar grabado",
+        "Está a salvo: el rechazo impidió que se usara la versión vieja",
+        "Está a salvo, si la empleada lo vuelve a mandar en la versión 2"
+      ],
+      "correcta": 0,
+      "explicacion": "Quedó expuesto. El rechazo ocurre cuando el informe ya cruzó la red. No quiere decir que alguien lo haya copiado, sino que ya no se puede descartar. Mandarlo de nuevo en la versión 2 hace que la clienta lo reciba, y no borra el primer envío. El error más probable es el segundo: con firmas, rechazar en quien recibe frena la falsa, y parece que acá también. Con un secreto, el control tiene que estar antes de mandar."
+    }
+  ]
+}

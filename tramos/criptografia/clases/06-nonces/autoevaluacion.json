@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un cartel luminoso manda su estado cifrado con AES-GCM, siempre con la misma clave. No tiene dónde guardar nada: al apagarse pierde todo menos el programa y la clave. Se apaga todas las noches. ¿Cómo conviene que elija el nonce?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un contador que empieza en 1 cada vez que se enciende",
+        "12 bytes al azar, pedidos al sistema para cada mensaje",
+        "Los segundos que pasaron desde que se encendió"
+      ],
+      "correcta": 1,
+      "explicacion": "Al azar. Es la única de las tres que no necesita recordar nada de la noche anterior. El contador y los segundos desde el encendido vuelven a los mismos valores cada mañana, con la misma clave. Los segundos parecen una hora, pero son otro contador que empieza de cero. Queda vigilar el límite de usos de la clave, que para un cartel está muy lejos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un coro guarda sus grabaciones cifradas en un disco. La clave y el contador de nonces están en otro equipo, que sigue andando bien. El disco se rompe y restauran una copia de las grabaciones del mes pasado. ¿Se va a repetir algún nonce por eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: toda copia restaurada hace volver atrás los nonces",
+        "Sí, cuando abran las grabaciones viejas con sus nonces",
+        "No: el contador está en el otro equipo y no volvió atrás"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Lo que hace repetir es que vuelva atrás **el contador**, y ese no se tocó. La próxima grabación va a usar el número que sigue. Abrir las viejas tampoco repite: descifrar con un nonce conocido es lo normal, y el problema es cifrar otra cosa con él. La primera opción convierte una advertencia en una regla. La pregunta es qué había adentro de la copia."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Dos mensajes cifrados con AES-CTR usaron la misma clave y el mismo nonce. Quien los grabó no conoce ninguno de los dos textos. Combina los cifrados y ve que los primeros ocho bytes dan cero. ¿Qué puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los dos textos son iguales en sus primeros ocho bytes",
+        "Que los dos textos empiezan con ocho espacios en blanco",
+        "Nada todavía: sin conocer uno de los textos no hay información"
+      ],
+      "correcta": 0,
+      "explicacion": "Que los textos coinciden en esos ocho bytes. La secuencia se canceló y quedaron los dos textos combinados: cero quiere decir iguales. No dice cuáles son. Los espacios son una posibilidad entre muchas. La última opción es el error más probable: sin un texto conocido no se lee directamente, pero saber dónde coinciden ya es información, y sirve para probar con principios probables."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Este es el orden de un programa que manda mediciones:\n\n1. lee el número de `contador.txt`;\n2. guarda el número más uno y espera la confirmación;\n3. cifra la medición con el número leído;\n4. la manda.\n\nEl archivo decía 12. La luz se corta entre los pasos 2 y 3. ¿Qué pasa cuando vuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "La próxima medición sale con 12, y el nonce se repite",
+        "La próxima medición sale con 13, y nadie usó el 12",
+        "Quien recibe no puede abrir la 13, porque le falta la 12"
+      ],
+      "correcta": 1,
+      "explicacion": "Sale con 13 y el 12 queda sin usar. El archivo ya decía 13 cuando se cortó la luz, y no se había cifrado nada con 12. Esa medición se perdió, que es otro problema: el nonce no la recupera. Quien recibe abre la 13 sin inconvenientes, porque el nonce viaja con ella. Si el paso 2 estuviera al final, un corte antes de guardar haría repetir el 12."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Tres lanchas de un club de pesca mandan su posición a la costa con AES-GCM. La clave es la misma para las tres, y se cambia todos los lunes. El nonce tiene el número de lancha y un contador que se guarda antes de usarlo. Para que los números no crezcan demasiado, el contador vuelve a 1 cada medianoche. El club dice que está bien porque la clave se cambia seguido. Explicá si se repite algún nonce con la misma clave y dá un ejemplo, dos situaciones en las que **no** se repite aunque lo parezca, cómo lo corregirías, qué prueba escribirías antes de corregir y qué harías con la clave de esta semana.",
+      "respuesta_modelo": "Se repite. El martes y el miércoles, la lancha 2 manda su primer aviso con lancha 2 y contador 1, y la clave es la misma toda la semana. Son dos posiciones distintas con la misma pareja de clave y nonce. No se repite entre lanchas, porque el número de lancha es distinto aunque las tres vayan por el 1. Tampoco entre semanas: el lunes hay otra clave, y ahí volver a 1 no es un problema. Lo corrijo sin volver a 1 a medianoche: el contador vuelve a 1 solo cuando cambia la clave. En 8 bytes hay lugar de sobra. También sirve agregar la fecha al nonce, si la lancha la tiene bien, o cambiar la clave cada noche. La prueba, antes de tocar nada: simular tres días de una lancha con la misma clave, anotar todos los nonces y buscar repetidos. Hoy aparecen, y después no tiene que haber ninguno. La clave de esta semana la cambio ahora, sin esperar al lunes, porque ya hubo repeticiones: las posiciones con el mismo nonce se dan por expuestas, y un aviso que abre con esa clave ya no prueba que lo mandó una lancha. Me haría cambiar de idea descubrir que la clave también cambia cada noche.",
+      "explicacion": "Lo que decide es comparar dos ritmos: cada cuánto vuelve a empezar el contador y cada cuánto cambia la clave. Si el contador vuelve antes, se repite. El error más probable es quedarse con que la clave se cambia seguido, que es cierto y no alcanza. Otro es concluir que las tres lanchas chocan entre sí: el número de lancha lo evita. Y otro, corregir el contador y esperar al lunes con una clave que ya se usó mal."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una empresa de mudanzas encuentra dos problemas en sus mensajes con AES-GCM. **Uno:** un equipo usa nonces de 12 bytes al azar, manda mil mensajes por día y hace tres años que no cambia la clave. **Dos:** ayer copiaron el disco de un servidor a otro, con su clave y su contador, y los dos están mandando. Hay tiempo para atender uno hoy. ¿Cuál?",
+      "tipo": "opcion",
+      "opciones": [
+        "El uno: una clave de tres años es lo más expuesto",
+        "El dos: se están repitiendo nonces en este momento",
+        "Cualquiera: los dos pueden repetir un nonce"
+      ],
+      "correcta": 1,
+      "explicacion": "El dos. Como en la clase 3 de Introducción a la seguridad, el riesgo junta qué tan probable es algo y cuánto daño hace. El daño de repetir es el mismo en los dos. La probabilidad, no: mil por día durante tres años son cerca de un millón de mensajes, unas cuatro mil veces menos que 2^32. En el dos, los servidores usan los mismos números con la misma clave desde ayer. «Los dos pueden» es cierto y no ayuda a decidir. Revisar cada cuánto se cambia la clave del uno queda para después."
+    }
+  ]
+}

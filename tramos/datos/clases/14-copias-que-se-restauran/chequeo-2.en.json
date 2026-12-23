@@ -1,0 +1,32 @@
+{
+  "original": "f2a6baefbd32",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A library copies its database every night. For a year, the backup program has ended with the message “finished, no errors”. What does that show?",
+      "opciones": [
+        "That they could go back to any of those nights if the server breaks",
+        "That the database was healthy all year: a damaged one couldn't have been copied",
+        "That the program reached the end; whether the copies work isn't known yet"
+      ],
+      "explicacion": "That it reached the end. To know whether a copy works you have to restore it and look at what's there. The first option is what's expected of those copies, but nobody tested it: they may be mixed, empty or need something only the old server has. The second makes the program say something it didn't check: copying a damaged file can also end well."
+    },
+    "c2-2": {
+      "enunciado": "Go back to the club's table. A query with the administrator role, in the restored database, returned rows. What does that say about the club's permissions?",
+      "opciones": [
+        "Almost nothing: the administrator skips that list; you have to try with each role",
+        "That they travelled, because without permissions the query would have given an error",
+        "That they were lost, because now the administrator can read the table"
+      ],
+      "explicacion": "Almost nothing. PostgreSQL's administrator, the superuser, doesn't go through the permission checks: it reads the table whether the list is complete, empty or wrong. It could in the original too. To know what travelled you have to connect with each role and try what it has to be able to do and what it doesn't."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You restored a plant nursery's database. The `clientes` (customers) table has 500 rows in the original and 500 in the restored one, and nobody used it in between. What do you compare now to know whether the rows travelled properly?",
+      "opciones": [
+        "The size of the two files: if the rows are the same, they take up the same",
+        "The contents of the two tables, ordered by the key, row against row",
+        "The count again, but made with the role the application uses"
+      ],
+      "explicacion": "The contents, in the same order. 500 and 500 says the total matches, not that they're the same rows or have the same values. The size misleads both ways: a freshly restored database usually takes up less, because it doesn't have the gaps that deletions leave. Counting with another role tests a permission, which is another of the three comparisons."
+    }
+  }
+}
