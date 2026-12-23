@@ -1,7 +1,9 @@
 ---
-original: 6877218d3316
+original: ed3b993eb32c
 ---
 # A role is not a job
+
+*You can do this class in three sessions: up to “Your progress on the map” (120 min), the two review parts (105 min) and from “The Lomo Ancho ad” to the end (95 min).*
 
 ## Two lists of the same trade (10 min)
 
@@ -16,7 +18,7 @@ original: 6877218d3316
 | What each one includes | A description and lists of tasks, knowledge and skills | Mission, tasks, deliverables, skills, knowledge and alternative titles |
 | What is being prepared | 2.3.0, open for public comment since December 16, 2026 | ECSF 2.0, still a draft |
 
-*Checked on December 22, 2026.*
+*Checked on December 22, 2026.* NIST's versions page gives 2025 for 2.2.0. The change log and the latest updates say 2026, and 2.1.0 is from December 2025. We use 2026.
 
 The five NICE categories, with the number of roles in each:
 

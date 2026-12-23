@@ -6,13 +6,13 @@
 
 **Caso ficticio.** Lomo Ancho reparte libros a librerías de cuatro provincias. El dueño te muestra el aviso que quiere publicar y te cuenta por qué lo escribió así:
 
-> Buscamos **Guardián Digital 360**. Va a mantener al día los servidores y las cuentas. Si pasa algo raro, lo atiende. Una vez por mes le explica al depósito cómo reconocer un mensaje falso.
+> Buscamos **Guardián Digital 360**. Este año abrimos otro depósito: va a decidir cómo se protegen los sistemas de ahí antes de comprarlos. Después los instala y los mantiene al día. También maneja la plata y los contratos de seguridad de la empresa, y las decisiones grandes las tomo yo.
 >
 > Cada tres meses revisa que todo lo que instaló esté bien y firma el informe independiente que nos pide el banco.
 >
 > También queremos que pruebe la página de la empresa de correo con la que mandamos los libros, a ver si tiene fallas. Ellos no saben nada; mejor, así es una sorpresa.
 >
-> Le puse ese nombre porque «administrador» suena a poco. Mi cuñado dice que está mal: que el marco europeo tiene doce perfiles y que entonces hay que tomar doce personas. Mi hija dice que son cuatro trabajos y que nadie puede hacer cuatro.
+> Le puse ese nombre porque «administrador» suena a poco. Mi cuñado dice que está mal: que el marco europeo tiene doce perfiles y que entonces hay que tomar doce personas. Mi hija dice que son cinco trabajos y que nadie puede hacer cinco.
 >
 > No sé quién puede firmar ese informe si no es quien conoce los servidores. En la oficina hay una contadora que nunca tocó un servidor, y el banco dijo que acepta a alguien de afuera.
 

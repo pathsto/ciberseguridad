@@ -8,7 +8,7 @@
 
 **1. Predecí (2 min).** ¿Cuántos de los ocho van a tener un rol claro en las dos listas?
 
-**2. Buscá los roles (20 min).** Para cada encargo, elegí el rol de cada lista que más se acerca. Escribí la parte de la descripción o la tarea que lo decide. Valen «en parte», «más de uno» y «ninguno de la hoja», con su razón.
+**2. Buscá los roles (20 min).** Para cada encargo, elegí el rol de cada lista que más se acerca. Anotá en pocas palabras, o con el código T, qué parte lo decide. Valen «en parte», «más de uno» y «ninguno de la hoja», con su razón.
 
 | | Encargo |
 |---|---|

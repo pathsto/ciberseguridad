@@ -1,5 +1,5 @@
 ---
-original: a34c283a5a1b
+original: 3933dfef7d84
 ---
 **Help allowed:** None. Use the third reading and the rule about records from classes 10 to 12.
 
@@ -55,7 +55,7 @@ Trust boundaries: between the public and the page (F1, F2) and between the peopl
 | 6 | E2 | Repudiation | A person denies having marked a return and nobody can show who did it | Not on record | Is it noted which account marked it? |
 | 7 | P2 | Elevation of privilege | Someone who is no longer a volunteer logs in with their account and sees the list | Not on record (B8) | Who closes the accounts? |
 
-**3. Attack tree.** Root: *have, without permission, the full loan list with its phone numbers*.
+**3. Attack tree.** Root: *get, without permission, the phone numbers of the people who have tools on loan*.
 
 | Node | Type | State and record |
 |---|---|---|

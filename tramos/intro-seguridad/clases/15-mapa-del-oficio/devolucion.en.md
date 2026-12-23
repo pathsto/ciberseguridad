@@ -1,5 +1,5 @@
 ---
-original: b599180dad83
+original: b1a878c2b937
 ---
 **Help allowed:** None. Use the third reading and your observations from the previous part.
 
@@ -22,7 +22,7 @@ Now the model is yours and the observations come from other people. Choose an op
 2. **Review (35 min).** One half of each of the other projects, about 17 minutes each. Five observations at most, the ones that change a decision most, and one thing that is right. You only read: do not test anything.
 3. **Answer (20 min).** Fill in the answer table further down with what you received.
 
-If they have no draft of their own, they read yours and you do part 1 of the other option. If one of the two does not make it, do the missing half yourself, another day, and note that you did that review. If both fall through, switch to the other option.
+If they have no draft of their own, they read yours and you do part 1 of the other option. If one of the two does not make it, do the missing half yourself, another day, and note that you did that review and that you are still missing one peer: yours does not replace it. If both fall through, switch to the other option.
 
 ### Without peers
 
@@ -33,8 +33,9 @@ If they have no draft of their own, they read yours and you do part 1 of the oth
 > **Row 7:** no changes. Someone who is no longer a volunteer logs in with their account and sees the list. Not on record (B8).
 > **Row 8, new:** F11, Information disclosure. Someone at the messaging company sees the phone numbers. Not on record.
 > **Tree:** leaf 2.2 and branch 2 change to “Not on record”. Branch 3, new: get the phone numbers at the messaging company. Not on record. Root: not on record.
-> **Controls:** C1, physical key for Front Desk. C3, close accounts. C4, new: recover a test loan from the backup.
-> **First:** C1.
+> **Controls:** C1, physical key for Front Desk. C3, close accounts. C4, new: recover a test loan from the backup. C2 moved to a note, as a request.
+> **First:** C1, because it is on record that a username and password are enough today (1.2).
+> **Report:** the copied loan was removed; the column names stayed.
 
 These are the comments:
 
@@ -57,7 +58,7 @@ Before answering, note how many you expect to accept. Then fill in the table. **
 
 Two pairs disagree. Find them and apply the four steps from the reading: does a record settle it, or do both hold up?
 
-**2. Review yourself (20 min).** Take your draft. If you have none, use your work on La Hornalla (classes 10 to 12). If you did not keep that either, use Nahir's second version. Do only one of the two reviews, the one you find harder, and write three observations with their four parts. If you can, let a day go by between writing it and reviewing it.
+**2. Review yourself (20 min).** Take your draft. If you have none, use your work on La Hornalla (classes 10 to 12). If you did not keep that either, use Nahir's second version: it still has things to improve that the eight observations do not name. Do only one of the two reviews, the one you find harder, and write three observations with their four parts. If you can, let a day go by between writing it and reviewing it.
 
 **What this option does not replace.** You learn to review and to answer, but nobody else read your model. The project for this stage asks for two peers: note in your report that this step is pending. It can be read by someone who does not study security, if they know how the system works.
 

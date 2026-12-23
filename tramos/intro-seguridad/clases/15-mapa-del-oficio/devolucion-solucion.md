@@ -13,7 +13,7 @@
 | **O5** | No acepto | Revisar no necesita contraseñas ni da permiso para probar | «B3 ya dice que alcanza con la contraseña. Si hay que probarlo, lo hace la coordinadora» |
 | **O6** | Decide quien escribió el modelo | Las dos se sostienen: ver abajo | Lo que elija, con la razón escrita |
 | **O7** | No acepto; vale como sugerencia | Es un gusto. No dice qué se entiende mal | Lo dejo. Lo cambiaría si alguien confundiera las piezas |
-| **O8** | Ya está, si elijo C1 | La raíz y 1.2 | Anoto la razón |
+| **O8** | Ya está, si elijo C1 | La raíz y 1.2 | Sumo a la razón que la raíz habla de los teléfonos |
 
 ## Los dos desacuerdos
 
@@ -25,6 +25,12 @@
 - *C4 primero:* «Se hace en una tarde y sin la lista no podemos prestar. La llave hay que comprarla». Si elegís esta, fijate que estás suponiendo el tiempo y que no se puede prestar: anotalo como algo para preguntar.
 
 «Las dos a la vez» esquiva la pregunta: si hay una sola tarde, hay que saber cuál va.
+
+**Si revisaste la segunda versión de Nahir.** Tres observaciones posibles, todas de la Revisión 2:
+
+- *Controles.* Ni C1, ni C3, ni C4 tocan la fila 8 ni la rama 3. Los teléfonos siguen saliendo hacia la empresa y no se dice qué se va a hacer. *Falta aclarar:* si se propone un control o se anota como pendiente.
+- *Hoja 2.1.* No consta quién llega al disco del local, y ninguna pregunta lo pide. *Falta aclarar:* quién tiene acceso.
+- *C3.* No dice quién cierra la cuenta ni en cuánto tiempo. Mientras tanto, la fila 7 sigue abierta. *Falta aclarar:* las dos cosas.
 
 ## Vía con pares
 

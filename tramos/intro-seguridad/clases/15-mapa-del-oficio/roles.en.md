@@ -1,17 +1,17 @@
 ---
-original: 83c0b8c397c0
+original: cdbaa20ac6e4
 ---
 **Help allowed:** None. Use the first reading and the role sheet on this page.
 
-# The jobs at Grafo Sur
+# Eight pieces of work at Grafo Sur
 
-## Eight pieces of work and two lists (35 min)
+## Two lists for the same work (35 min)
 
 **Fictional case.** Grafo Sur is a pencil factory with sixty employees. The general manager wants to know what security work is being done and what it is called, and hands you eight pieces of work.
 
 **1. Predict (2 min).** How many of the eight will have a clear role in both lists?
 
-**2. Look for the roles (20 min).** For each piece of work, choose the closest role in each list. Write the part of the description or the task that decides it. “In part”, “more than one” and “none on the sheet” are valid, with a reason.
+**2. Look for the roles (20 min).** For each piece of work, choose the closest role in each list. Note in a few words, or with the T code, which part decides it. “In part”, “more than one” and “none on the sheet” are valid, with a reason.
 
 | | Piece of work |
 |---|---|

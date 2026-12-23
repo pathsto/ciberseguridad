@@ -1,5 +1,5 @@
 ---
-original: 3a2cec475e95
+original: b806917e0c30
 ---
 # Reference: what to answer
 
@@ -16,18 +16,24 @@ original: 3a2cec475e95
 | **O5** | I do not accept | Reviewing does not need passwords or give permission to test | “B3 already says the password is enough. If it has to be tested, the coordinator does it” |
 | **O6** | Whoever wrote the model decides | Both hold up: see below | Whatever I choose, with the reason written down |
 | **O7** | I do not accept; it is fine as a suggestion | It is a matter of taste. It does not say what is misunderstood | I leave it. I would change it if someone mixed up the pieces |
-| **O8** | Already there, if I choose C1 | The root and 1.2 | I note the reason |
+| **O8** | Already there, if I choose C1 | The root and 1.2 | I add to the reason that the root is about the phone numbers |
 
 ## The two disagreements
 
 **O2 and O4: a record settles it.** B7 says nobody has recovered a loan. O2 brings nothing else. It does not matter who wrote it or how many people think the same.
 
-**O6 and O8: both hold up.** They talk about different harms. C1 slows down one path to the phone numbers. C4 finds out whether the list can be recovered. No record says which harm weighs more. Two good answers:
+**O6 and O8: both hold up.** They talk about different harms. C1 stops one path to the phone numbers. C4 finds out whether the list can be recovered. No record says which harm weighs more. Two good answers:
 
 - *C1 first:* “The root we are worried about is the phone numbers. C4 goes next, because it does not touch that root”.
 - *C4 first:* “It can be done in an afternoon, and without the list we cannot lend. The key has to be bought”. If you choose this one, notice that you are assuming the time and that lending would stop: note it as something to ask.
 
 “Both at once” dodges the question: if there is only one afternoon, you have to know which one goes.
+
+**If you reviewed Nahir's second version.** Three possible observations, all from Review 2:
+
+- *Controls.* None of C1, C3 or C4 touches row 8 or branch 3. The phone numbers still go out to the company and nothing says what will be done. *Needs clarifying:* whether a control is proposed or it is noted as pending.
+- *Leaf 2.1.* It is not on record who can get to the disk on the premises, and no question asks. *Needs clarifying:* who has access.
+- *C3.* It does not say who closes the account or how soon. Meanwhile, row 7 stays open. *Needs clarifying:* both things.
 
 ## With peers
 

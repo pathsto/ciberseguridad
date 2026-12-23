@@ -1,5 +1,7 @@
 # Un rol no es un puesto
 
+*Podés hacer la clase en tres sesiones: hasta «Tu recorrido en el mapa» (120 min), las dos partes de revisión (105 min) y desde «El aviso de Lomo Ancho» hasta el final (95 min).*
+
 ## Dos listas del mismo oficio (10 min)
 
 «Trabajar en seguridad» puede querer decir cosas muy distintas: dar una charla, configurar un servidor, firmar una auditoría. Para poder hablar de eso con las mismas palabras existen listas públicas de roles. Vas a usar dos:
@@ -13,7 +15,7 @@
 | Qué trae cada uno | Descripción y listas de tareas, conocimientos y habilidades | Misión, tareas, resultados que entrega, habilidades, conocimientos y otros títulos |
 | Qué se está preparando | La 2.3.0, en consulta pública desde el 16 de diciembre de 2026 | ECSF 2.0, todavía en borrador |
 
-*Consultado el 22 de diciembre de 2026.*
+*Consultado el 22 de diciembre de 2026.* La página de versiones del NIST pone 2025 en la 2.2.0. El historial y las novedades dicen 2026, y la 2.1.0 es de diciembre de 2025. Usamos 2026.
 
 Las cinco categorías de NICE, con la cantidad de roles de cada una:
 

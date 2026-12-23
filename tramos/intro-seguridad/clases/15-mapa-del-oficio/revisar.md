@@ -52,7 +52,7 @@ Límites de confianza: entre el público y la página (F1, F2) y entre las perso
 | 6 | E2 | Repudiation | Una persona niega haber marcado una devolución y nadie puede mostrar quién fue | No consta | ¿Queda anotado qué cuenta la marcó? |
 | 7 | P2 | Elevation of privilege | Alguien que dejó de ser voluntario entra con su cuenta y ve la lista | No consta (B8) | ¿Quién cierra las cuentas? |
 
-**3. Árbol de ataque.** Raíz: *tener, sin permiso, la lista completa de préstamos con sus teléfonos*.
+**3. Árbol de ataque.** Raíz: *conseguir, sin permiso, los teléfonos de quienes tienen herramientas prestadas*.
 
 | Nodo | Tipo | Estado y constancia |
 |---|---|---|
