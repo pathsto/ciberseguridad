@@ -1,14 +1,14 @@
 {
-  "original": "05305a92e70a",
+  "original": "aa94496b2f00",
   "preguntas": {
     "rep-1": {
-      "enunciado": "Fictional case. On Wednesday a toy library's disk breaks. A copy made on Monday is put in its place, and the loans program starts without errors. What does the program know about Tuesday's loans?",
+      "enunciado": "Fictional case. A rowing club keeps its rota encrypted with AES-GCM, without associated data and always with the same key. Someone replaces today's file with last week's, whole, with its nonce and its tag. What happens when the club opens it?",
       "opciones": [
-        "Nothing: as far as it's concerned, Tuesday hasn't happened yet",
-        "That they're missing, because the copy is older than the last loan",
-        "The same as before, because the copy opened without errors"
+        "It opens, and shows last week's rota",
+        "It's rejected, because the tag belongs to another date",
+        "It's rejected, because whoever changed it doesn't have the key"
       ],
-      "explicacion": "Nothing. The copy brought back the service, which is the availability from class 1 of Introduction to security, but it also took the data back to Monday. The program has no way of noticing: the files are whole. Something opening without errors doesn't say it's up to date. Today you'll see what happens when one of those pieces of data is a counter."
+      "explicacion": "It opens. The tag checks that someone with the key encrypted those bytes and that they haven't changed. That's true: they're last week's, intact. The date wasn't part of the calculation, and copying a whole file doesn't need the key. As you saw in class 5, the fact that it opens doesn't say it's the latest one saved. Today you'll see what happens when the thing that's out of date is a counter."
     },
     "rep-2": {
       "enunciado": "Fictional case. At a karting track this rule holds: “if two cars carry the same number, there was a mistake in the entry sheet”. Today no two cars had the same number. What can be concluded about the entry sheet?",

@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio. El miércoles se rompe el disco de una ludoteca. Ponen en su lugar una copia hecha el lunes, y el programa de préstamos arranca sin errores. ¿Qué sabe el programa sobre los préstamos del martes?",
+      "enunciado": "Caso ficticio. Un club de remo guarda la lista de turnos cifrada con AES-GCM, sin datos asociados y siempre con la misma clave. Alguien reemplaza el archivo de hoy por el de la semana pasada, entero, con su nonce y su tag. ¿Qué pasa cuando el club lo abre?",
       "tipo": "opcion",
       "opciones": [
-        "Nada: para él, el martes todavía no pasó",
-        "Que faltan, porque la copia es más vieja que el último préstamo",
-        "Lo mismo que antes, porque la copia abrió sin errores"
+        "Abre, y muestra los turnos de la semana pasada",
+        "Se rechaza, porque el tag corresponde a otra fecha",
+        "Se rechaza, porque quien lo cambió no tiene la clave"
       ],
       "correcta": 0,
-      "explicacion": "Nada. La copia devolvió el servicio, que es la disponibilidad de la clase 1 de Introducción a la seguridad, pero también devolvió los datos al lunes. El programa no tiene cómo notarlo: los archivos están enteros. Que algo abra sin errores no dice que esté al día. Hoy vas a ver qué pasa cuando uno de esos datos es un contador."
+      "explicacion": "Abre. El tag comprueba que esos bytes los cifró alguien con la clave y que no cambiaron. Eso es cierto: son los de la semana pasada, intactos. La fecha no entró en el cálculo, y para copiar un archivo entero no hace falta la clave. Como viste en la clase 5, que abra no dice que sea lo último que se guardó. Hoy vas a ver qué pasa cuando lo que quedó viejo es un contador."
     },
     {
       "id": "rep-2",

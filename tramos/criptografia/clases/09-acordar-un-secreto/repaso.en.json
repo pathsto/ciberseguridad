@@ -1,5 +1,5 @@
 {
-  "original": "2dd3ac375559",
+  "original": "4f122c73843d",
   "preguntas": {
     "rep-1": {
       "enunciado": "What remainder does 5⁴ leave when divided by 13? Do it without a calculator, taking the remainder at each step.",
@@ -20,13 +20,13 @@
       "explicacion": "That the campsite is on the other side. The connection encrypts, so someone who only watches the wifi doesn't read the form. But encrypting doesn't say who is at the other end. In class 6 of Introduction to security, TLS protection rested on verifying the server's identity for the expected name, and that's exactly what failed. Today you'll see why those two things are separate."
     },
     "rep-3": {
-      "enunciado": "What does this program show?\n\n```python\ndef buscar(lista, valor):\n    for lugar in range(len(lista)):\n        if lista[lugar] == valor:\n            return lugar\n\nprint(buscar([7, 3, 9, 3], 3))\n```",
+      "enunciado": "Fictional case. A bakery draws one key per branch from a secret, with HKDF. Branch 4's key leaks. The manager derives it again with the same secret, the same salt and the same info. What did they achieve?",
       "opciones": [
-        "`1`",
-        "`3`",
-        "`2`"
+        "Another key, because HKDF gives a new result every time",
+        "The same key that leaked: nothing changed",
+        "Another key, which protects only what they encrypt from today on"
       ],
-      "explicacion": "It shows `1`. Places are counted from 0, and the first 3 is in place 1. `return` ends the function right there, so it never reaches the second 3, which is in place 3. The `2` comes from counting from one. In the practice, a program searches the same way: it tries values in order and stops at the first one that works."
+      "explicacion": "The same one. HKDF adds no randomness: with the same data it always gives the same result. The first option is the most common mistake. The third describes what would happen if they changed the info and encrypted again; what already got out has to be taken as read. Today that same fact works in your favor: each party derives separately, and if they agreed on the same secret they arrive at the same key."
     }
   }
 }

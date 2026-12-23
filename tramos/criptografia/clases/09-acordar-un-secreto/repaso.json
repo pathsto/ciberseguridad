@@ -26,15 +26,15 @@
     },
     {
       "id": "rep-3",
-      "enunciado": "¿Qué muestra este programa?\n\n```python\ndef buscar(lista, valor):\n    for lugar in range(len(lista)):\n        if lista[lugar] == valor:\n            return lugar\n\nprint(buscar([7, 3, 9, 3], 3))\n```",
+      "enunciado": "Caso ficticio. Una panadería saca de un secreto una clave por sucursal, con HKDF. Se filtra la clave de la sucursal 4. La encargada la vuelve a derivar con el mismo secreto, el mismo salt y el mismo info. ¿Qué consiguió?",
       "tipo": "opcion",
       "opciones": [
-        "`1`",
-        "`3`",
-        "`2`"
+        "Otra clave, porque HKDF da un resultado nuevo cada vez",
+        "La misma clave que se filtró: no cambió nada",
+        "Otra clave, que protege solo lo que cifre desde hoy"
       ],
-      "correcta": 0,
-      "explicacion": "Muestra `1`. Los lugares se cuentan desde 0, y el primer 3 está en el lugar 1. `return` termina la función ahí mismo, así que nunca llega al segundo 3, que está en el lugar 3. El `2` sale de contar desde uno. En la práctica, un programa busca de la misma forma: prueba valores en orden y corta en el primero que sirve."
+      "correcta": 1,
+      "explicacion": "La misma. HKDF no agrega azar: con los mismos datos da siempre el mismo resultado. La primera opción es el error más común. La tercera describe lo que pasaría si cambiara el info y volviera a cifrar; lo que ya salió hay que darlo por leído. Hoy eso mismo juega a favor: las dos partes derivan por separado, y si acordaron el mismo secreto llegan a la misma clave."
     }
   ]
 }

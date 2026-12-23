@@ -38,7 +38,7 @@ The **terminal** is a window where you type a command, press Enter and read the 
    | `.hex()` | Writes those bytes as 64 hexadecimal digits |
    | `.decode()` | From bytes to text |
 
-5. Run `python3 primer_mac.py`. `coincide` means it matches. `dio` is what your program got and `esperado`, the expected value. Does it?
+5. Run `python3 primer_mac.py`. `dio` is what your program got and `esperado`, the expected value. `coincide` means they match. Do they?
 6. Code of your own can always give the same answer and be wrong. That’s why you compare it with a result published by someone else. Open [§4.3 of RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html#section-4.3), case 2. An RFC is a public document with rules that let programs understand each other.
 7. Add that case to `primer_mac.py`, below the line that says `Agregá acá el caso 2` (add case 2 here). The RFC gives the key and the message in two ways, in hexadecimal and as text in quotes: use the text, with the `b` in front. The message is split over two lines, and so is the HMAC-SHA-256 result: join them. Copy the shape of case 1, with its parentheses and commas.
 8. Run it. Both have to match. If one doesn’t, look for the difference in what you copied: a space counts.
