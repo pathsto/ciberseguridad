@@ -1,0 +1,28 @@
+{
+  "original": "41ea26329db1",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "At the orchestra, M costs 1,000 pesos plus maintenance, and N costs 1,600 with everything included. It’s 20 months and each hour is worth 10 pesos. With how many hours of maintenance per month do they tie?",
+      "opciones": [
+        "3 hours",
+        "5 hours",
+        "8 hours"
+      ],
+      "explicacion": "3 hours. Between 1,000 and 1,600 there are 600, and each monthly hour adds 10 times 20 months, 200. 600 divided by 200 is 3. With 3 hours, M costs 1,600, the same as N. 8 comes from dividing 1,600 and forgetting the 1,000 that M costs anyway. 5 comes from dividing those 1,000 instead of the difference."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A library paid 400 pesos in March and 300 in September. An invented price index stands at 100 in March and 150 in September. How much did it spend in total, in September pesos?",
+      "opciones": [
+        "600 pesos",
+        "700 pesos",
+        "900 pesos"
+      ],
+      "explicacion": "900 September pesos. The 400 from March are multiplied by 150 and divided by 100: 600. The 300 are already in September pesos. 600 is the total in March pesos, because September’s 300 are equivalent to 200. 700 adds pesos from two dates and doesn’t match either."
+    },
+    "c3-3": {
+      "enunciado": "For the orchestra, someone writes: “N is better, it’s cheaper”. M needs 4 hours of maintenance per month. Rewrite the sentence with “as long as” and the period. Then say what you’d do if the 4 hours were an estimate that could be anywhere between 2 and 5.",
+      "respuesta_modelo": "Over 20 months N is better, as long as M needs more than 3 hours of maintenance per month. Today we estimate 4. As it could be 2, and with 2 M would be better, I’d measure those hours before deciding.",
+      "explicacion": "With 4 hours, M costs 1,800 against 1,600. The range from 2 to 5 contains the switching value, 3: both decisions fit within what you don’t know. If the range were from 4 to 6, the doubt about the hours wouldn’t change anything and you could choose without measuring further."
+    }
+  }
+}

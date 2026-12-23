@@ -1,0 +1,79 @@
+{
+  "original": "4213cea753b9",
+  "titulo": "Treating a risk and knowing who can accept it",
+  "saber_antes": [
+    "Tell apart reducing, avoiding, sharing and accepting a risk, and know that something may be left after a measure, as in class 3 of Introduction to security and threat modelling.",
+    "Read in a written permission what it covers, until when and who signs it, as in class 4 of that stage.",
+    "Add up and fill in a table on paper. No programming or knowledge of law is needed."
+  ],
+  "entender": [
+    "Why a measure can make something happen fewer times and leave the next blow just as hard.",
+    "What makes an acceptance valid, and why knowing a lot about a system does not give the authority to sign it.",
+    "Why several small risks with the same cause can be one big one."
+  ],
+  "construir": {
+    "que": "The corrected risk register of a fictional school: eight rows with what is left, six acceptances reviewed, one written in full and the rows that are reopened when a supplier changes.",
+    "comprobar": "Take each corrected acceptance and look in the authority chart for the line that allows it: area, hours and term. Then ask, for each pair of rows, whether a single occurrence can bring both; if the answer is yes and they are not added up, there is a mistake. A register where every signature is within the limit one by one can still be wrong."
+  },
+  "objetivos": [
+    "Say whether a measure changes the cause, the event or the consequence of a scenario.",
+    "Write what is left with two numbers: how often it happens and how many hours it costs each time.",
+    "Decide with an authority chart whether an acceptance is valid and point to the rule that shows it.",
+    "Add up the risks that share the cause and write a single complete acceptance for them.",
+    "Choose which rows are reopened when news arrives and which are not."
+  ],
+  "bibliografia": {
+    "incibe-riesgos": {
+      "para_que": "In Spanish. §2.3, page 7: what can be done with a risk. §4.2.4, pages 21 and 22: what is left and what accepting it is for."
+    },
+    "ncsc-riesgo-basico": {
+      "para_que": "In English. Step 8: the same options, what insurance does not cover and why to look for relationships between risks. It replaces INCIBE’s guide if you read better in English."
+    },
+    "csf-es": {
+      "para_que": "In Spanish. In Appendix A, GV.RM, page 17: the risk that is tolerated is written down and communicated. ID.RA-06 and ID.RA-07, page 20: tracking what was decided and recording changes."
+    },
+    "csf-en": {
+      "para_que": "The original edition, in English. GV.RM is on page 16 and ID.RA, on page 19."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“We already talked about it” (8 min)",
+      "texto": "Fictional case. At a seniors’ centre, a single person knows the password for the list of members. Whoever fixes the computers warned that it was a problem and later reported: “We already talked about it and the risk is accepted”. Nobody wrote anything down. A month later that person falls ill and the membership fee cannot be collected. Answer without looking anything up: who should have decided, and why that person? What would a paper have to say for that decision to be of use? When should it have been looked at again? Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What a measure changes and what is left (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Fewer times or fewer hours (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who can accept and what they sign (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Is that signature valid? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Adding up what comes together and looking again (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Adding up and reopening (6 min)"
+    },
+    "practica": {
+      "titulo": "The register that was already signed (140 min)"
+    },
+    "error": {
+      "titulo": "The library notes (15 min)",
+      "pista": "For each note, first look for the cause of the row and then for what its paper says. A note can have the area and the hours right and fail on something else."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your register, reviewed (20 min)"
+    }
+  }
+}

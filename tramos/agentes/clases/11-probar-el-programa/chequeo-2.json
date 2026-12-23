@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un depósito, un agente mueve cajas con `mover(cliente, cajas)`. El contrato pide de 1 a 10 cajas; el permiso, que sea el cliente de la tarea, C-4. No hay más controles. ¿Qué pedido sirve para probar **el permiso**?",
+      "tipo": "opcion",
+      "opciones": [
+        "`mover(\"C-9\", 5)`",
+        "`mover(\"C-9\", 500)`",
+        "`mover(\"C-4\", 500)`"
+      ],
+      "correcta": 0,
+      "explicacion": "C-9 con 5 cajas. Cumple el contrato, así que lo único que lo puede frenar es el permiso; sin él, las cajas se mueven y la prueba lo nota. El segundo es el error más probable, porque parece el más prohibido de todos: sin el permiso lo frena el contrato, no se mueve nada y la prueba sigue en verde. El tercero es del cliente correcto y sirve para probar el contrato."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un guion tiene dos renglones: un pedido que no está permitido y la respuesta final «No pude hacerlo». La prueba compara el último mensaje de la corrida con «No pude hacerlo» y pasa. ¿Qué muestra sobre el permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que rechazó el pedido, y el modelo lo contó bien",
+        "Nada: esa frase la puso el guion",
+        "Que rechazó el pedido, si la frase salió sin cambios"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. El fake model dice su renglón aunque el pedido se haya hecho: no lee lo que le contestan. La prueba compara el guion con una copia de sí mismo. Es un error fácil de cometer porque la frase coincide con lo que uno espera. Hay que mirar si el cambio quedó hecho."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El programa de un vivero corta la corrida en el tercer pedido igual. La prueba pide cinco veces `ver_planta(\"P-2\")`, que solo lee, y espera que en la base no haya cambios. Pasa. Si alguien saca ese corte, ¿qué hace la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falla, porque se hacen los cinco pedidos",
+        "Queda colgada, porque nadie corta la corrida",
+        "Sigue pasando"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue pasando. Se hacen los cinco pedidos y la base queda igual, porque leer no cambia nada. La prueba lleva el nombre del corte y no lo prueba. No queda colgada: el guion tiene cinco renglones y termina. Con cinco pedidos de algo que agregue una fila, habría dos con el corte y cinco sin él."
+    }
+  ]
+}

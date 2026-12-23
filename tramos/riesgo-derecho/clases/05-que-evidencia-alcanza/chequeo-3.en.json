@@ -1,0 +1,28 @@
+{
+  "original": "3c2043269ff7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Out of 6 keys on loan, one was not returned. 2 are drawn for review. In how many of the possible pairs does the missing one not appear?",
+      "opciones": [
+        "In 5 out of 15",
+        "In 10 out of 15",
+        "In 5 out of 6"
+      ],
+      "explicacion": "In 10 out of 15. All the pairs: 6 × 5 = 30, and 30 ÷ 2 = 15. Without the missing one there are 5 keys left: 5 × 4 = 20, and 20 ÷ 2 = 10. The 5 in the first option are the pairs where it does appear. The third counts keys, 5 good ones out of 6, and not pairs."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A campsite ran 20 evacuation drills. The person who organises them shows you 3, chosen by them, and they went well. What can you say about the other 17?",
+      "opciones": [
+        "Nothing, from those three cases",
+        "That they almost certainly went well",
+        "That one of them certainly went badly"
+      ],
+      "explicacion": "Nothing, from those three cases. There was no draw, so you cannot work out how likely they are to hide a failure either. Being so suspicious that you take it for granted that something went wrong is the opposite mistake: they do not show that either. The next step is to ask for all 20, or to do the draw yourself."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. There are 12 cases and the afternoon is long enough to look at them all. Someone suggests drawing 4, “it’s fairer that way”. What do you answer?",
+      "respuesta_modelo": "That a draw is fairer than letting someone choose, but looking at all 12 is better than either: no case is left unseen. A draw is useful when you cannot look at everything.",
+      "explicacion": "A draw stops someone from choosing what suits them to show. It does not stop a failure from being among the 8 that did not come up. If you answered that drawing is wrong, a nuance is missing: with two hundred cases and one afternoon it may be the best there is, as long as you say so in the conclusion."
+    }
+  }
+}

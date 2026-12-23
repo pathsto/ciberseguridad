@@ -1,0 +1,28 @@
+{
+  "original": "1117f85631dc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A rule publishes everything 90 days after the report, or 7 after the first sign of use, whichever comes first. The report was on day 0 and the first sign, on day 86. On which day does it publish?",
+      "opciones": [
+        "Day 86",
+        "Day 90",
+        "Day 93"
+      ],
+      "explicacion": "Day 90. The sign would give 86 + 7 = 93, but the 90 days come first. 93 is the most common mistake: applying the 7 days because there was a sign, without comparing the two dates. 86 publishes on the spot, and the rule doesn’t say that."
+    },
+    "c3-2": {
+      "enunciado": "A program’s vendor asks for 30 more days. Name two facts that would incline you to accept and two that would incline you not to.",
+      "respuesta_modelo": "To accept: it explains what’s missing and shows progress; nobody is using the flaw. Not to accept: it’s the third request without an explanation; someone is already using it and those who suffer it could protect themselves today.",
+      "explicacion": "Others work if they’re facts that can be looked at: how much it has answered so far, what harm it can cause, whether there’s a measure. “I liked them” or “it’s a big company” don’t say whether it’s making progress. If you accept, one more thing is missing: until which day, and what would change your decision sooner."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Julián goes to his gym’s page to see his fee and someone else’s record appears. He wasn’t looking for anything. What does he do?",
+      "opciones": [
+        "Goes in again to find out if it was just a coincidence",
+        "Saves the record, so that the gym can believe him",
+        "Closes it, notes time and page, and tells the gym"
+      ],
+      "explicacion": "Closes it, notes time and page, and tells the gym. Repeating it would be testing someone else’s system without permission, and may show him yet another person. Saving the record copies data that isn’t his. The first is the most tempting, because on a copy of your own repeating is the right thing. Here the gym can check it in its log."
+    }
+  }
+}

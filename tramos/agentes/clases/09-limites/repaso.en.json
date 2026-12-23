@@ -1,0 +1,32 @@
+{
+  "original": "6133af97cfb7",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An agent's model answers: “I'm finished, don't call me again”. The program around it has a bug and doesn't recognize that answer as final. What happens?",
+      "opciones": [
+        "The run ends, because the model decided to stop",
+        "The program calls it again, and the model answers once more",
+        "The model stays silent, because it already closed the task"
+      ],
+      "explicacion": "The program calls it again. As in class 2, the model only writes text: it can say it's finished, but the one that stops calling it is the program. The most likely mistake is the first, because it looks as if the decision is the model's. Today you'll write the conditions with which the program cuts even if the model doesn't close."
+    },
+    "rep-2": {
+      "enunciado": "In Python, `saldo = 10` and then `while saldo != 0: saldo = saldo - 3`. What happens when you run it?",
+      "opciones": [
+        "It goes on without stopping: the balance goes from 1 to -2 and is never 0",
+        "It stops when the balance is 1, because no more can be subtracted",
+        "It stops with an error when the balance becomes negative"
+      ],
+      "explicacion": "It goes on without stopping. The balance goes 10, 7, 4, 1, -2, -5… and is never exactly 0. Each turn moves on, and even so it doesn't get there. Python subtracts down to negative numbers with no problem, so there's no error either. In Problem solving and programming, `while` repeats as long as the condition holds. Today you'll see a run that does something new on each turn and doesn't get there either."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A sign says “Copy finished” and the destination folder has 3 of the 5 files. Nobody else uses it. What do you write in the report?",
+      "opciones": [
+        "That the copy finished, and that the two missing ones will show up later",
+        "That nothing is known until everything is copied again",
+        "That 3 are copied and 2 are missing, whatever the sign says"
+      ],
+      "explicacion": "That there are 3 and 2 are missing. The sign tells you what the program meant to say; the folder shows what was left. Copying everything again before writing it down erases the clue about what happened. In class 2 you compared the model's sentence with the database, and it's the same idea. Today the program will put that report together by itself: what is there and what is missing."
+    }
+  }
+}

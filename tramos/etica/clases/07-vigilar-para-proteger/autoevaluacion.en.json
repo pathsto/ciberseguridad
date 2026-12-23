@@ -1,0 +1,52 @@
+{
+  "original": "358e64072521",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a dog day care, the connection is slow in the afternoon. They want to know which device is using it up, so they can fix it. Which measure is enough and watches less?",
+      "opciones": [
+        "Measuring how much the whole building uses, hour by hour and day by day",
+        "Measuring how much each device uses, without storing which pages it opens",
+        "Storing which pages each device opens, for a week"
+      ],
+      "explicacion": "Measuring how much each device uses, without storing which pages it opens. It answers exactly the question. Storing the pages adds data that is not needed to know which one is using it up, even if it is for a week. Measuring the building’s total watches even less, but it does not say which device it is: it is not enough."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A taxi cooperative uses the cars’ location to send the nearest one. It keeps two years of routes, off shift too, and any of the members can see them. Make it smaller without losing the purpose and say what is lost.",
+      "respuesta_modelo": "I would keep only the current location, of the cars on shift, visible to whoever hands out the trips. I would not store routes and I would switch everything off outside shifts. People are told beforehand and they complain to someone who is not the one who looks. What is lost is being able to see an old route if there is a complaint. If there are complaints like that, I would write that other purpose with a short time limit.",
+      "explicacion": "To send the nearest car, it is enough to know where each car on shift is at that moment. Off shift is not needed, and neither are old routes. Whoever hands out the trips sees it. What is lost is being able to reconstruct a route if someone complains. If that really happens, it is another purpose: it is written, with its time limit and its notice. The most likely mistake is to cut the two years down to one and leave everything else."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a laboratory that tests water, someone changed two results. Now the system stores who changes a result, when and what the value was. People were told, the head of quality sees it and it is deleted after a year, when the report stops being valid. A technician asks for the name to be removed: “Data has to be minimised.” What do you answer?",
+      "opciones": [
+        "They are right: the name is always the first thing to be removed",
+        "The name stays: without it nobody knows whom to ask",
+        "The name stays, and it is worth recording who looks up each result too"
+      ],
+      "explicacion": "The name stays: without it nobody knows whom to ask about a change. Minimising is not always removing the name, but removing what does not serve the purpose, and here it does. The log only looks at changes, so it does not need to add who looks things up. And an error in a water result can reach whoever drinks it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A cleaning company went through the six things named in the Bărbulescu judgment and publishes: “Our measure complies with the law.” The company is not in Europe. What can be stated and what is missing?",
+      "respuesta_modelo": "It can be stated that they went through notice, extent, reason, alternatives, consequences and safeguards, if they show what they answered. It cannot be stated that they comply with the law, because that court decides about European countries. What is missing is finding out which rule applies where they work. We do not know whether they break it either.",
+      "explicacion": "It can be stated that they checked six useful things. Not that they comply with the law: those criteria are from a European court, and what is missing is looking at which rule applies where they work. Nor can it be stated that they break it. The most likely mistake is to take a good list for a permit. As in class 14 of Critical thinking, it matters which question each source is good for."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A publishing house stored what time each person enters the building, because strangers had got in with a copied key. Today it was learned that the strangers got in through a broken window, which has now been repaired. The key was never copied. What happens to the entry log?",
+      "opciones": [
+        "It stays the same, because it is true that strangers got in",
+        "It stays, because it is also useful for checking working hours",
+        "It has lost its reason: it is switched off or another one is written"
+      ],
+      "explicacion": "It has lost the fact that supported it: it has to be switched off or another reason has to be written. It was made because of a copied key that never existed. It is useful for checking working hours, yes, but that is another purpose, and nobody wrote it down or told people. It is true that strangers got in, but it was through the window, and the log at the door would not have shown it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a home for older people, painkillers are going missing. The director proposes cameras in the bedrooms. The head nurse says that no camera is ever justified. Write each one’s best reason and propose something.",
+      "respuesta_modelo": "The director: painkillers are missing, someone may go without theirs, and we have to know what is happening. The head nurse: in the bedroom, residents are recorded in their private moments, and the painkillers are not there. I propose starting with the cupboard: fewer keys and a sheet of what is taken out. If they keep going missing, a camera that points only at that door, with a short time limit and telling people beforehand.",
+      "explicacion": "Each has part of it. Painkillers are missing and that can leave someone in pain: there is a reason. But the painkillers are in a cupboard, not in the beds, and in the bedroom residents are recorded getting dressed. “Never” is also too much: it depends on where it points and on whether something else was tried. You start with the key and a sheet for the cupboard. If that is not enough, a camera that points only at that door, with a time limit, notice and a way to complain. The most likely mistake is to choose a side without looking at where what is missing is kept."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a workshop, someone proposes searching bags on the way out. Someone says: “Anyone who objects is hiding something. Since Rita objects, she is hiding something.” Which case breaks the argument? Which question from this class was left unanswered?",
+      "respuesta_modelo": "It is broken by someone who objects without having done anything, for example because they carry a medicine and do not want it known. What was left unanswered is what is being looked for and which fact supports it: we do not know whether anything went missing at the workshop.",
+      "explicacion": "Rita may object because she carries intimate things or because nobody explained what the search is for. She objects and is not hiding anything stolen: the first sentence is false. The first question was left unanswered: what is being looked for and which fact supports it. The most likely mistake is to defend Rita by saying that she is honest. There is no need: whoever proposes watching is the one who has to give the reason."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "original": "1f15656a51c7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "At the museum, which figure is worth finding out before deciding?",
+      "opciones": [
+        "The requests that go wrong: 8% to 12%, with the threshold at 18%",
+        "The maintenance: 2 to 9 hours per month, with the threshold at 7",
+        "The requests per month: 95 to 105, with the threshold at 60"
+      ],
+      "explicacion": "The maintenance: it may be 5 and be worth it, or 9 and not. Mistakes add more hours in the estimate, 5 against 3, and that’s why they draw attention. But their worst reasonable value, 12%, is still far from 18%: knowing it better doesn’t change what’s done. The same goes for the requests."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A task takes 14 hours per month. A program that’s built in 48 hours replaces it, but asks for 4 hours per month of maintenance, plus whatever goes into correcting mistakes. It’s going to be used for 12 months. Up to how many hours of corrections per month is it recovered in time?",
+      "opciones": [
+        "4",
+        "6",
+        "10"
+      ],
+      "explicacion": "6. To recover 48 in 12 months you have to save 4 per month. 14 minus 4 of maintenance minus 4 of saving leaves 6. Check it: 14 minus 4 minus 6 is 4, and 48 divided by 4 is 12. With 10 the saving is zero and it’s never recovered: that’s the other edge. 4 is the saving you need, not the corrections."
+    },
+    "c3-3": {
+      "enunciado": "Someone writes: “I found that with 25% going wrong it’s recovered in exactly 12 months. As we estimate 15%, we can rest easy”. How would you check the 25%? What’s missing before they can say “we can rest easy”?",
+      "respuesta_modelo": "I’d put 25% into the sheet: it has to give exactly 12 months. What’s missing is where the 15% comes from and between which values it may be. If it can reach 30%, there’s no reason to rest easy. I’d also try what happens if another figure gets worse at the same time.",
+      "explicacion": "The threshold says where the edge is, not how likely you are to get there. The distance between 15 and 25 may be a lot or a little depending on how it was estimated. A measurement over hundreds of cases and a number mentioned in a meeting don’t give the same peace of mind."
+    }
+  }
+}

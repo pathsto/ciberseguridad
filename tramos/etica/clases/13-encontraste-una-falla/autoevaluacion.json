@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Delfina avisó de una falla en un programa de inventarios. El fabricante contestó el día 3, acordaron el día 50 y desde entonces manda novedades cada semana. Es el día 41, no hay señales de uso y no se conoce ninguna medida para mientras tanto. Un colega le dice: «Ya pasó más de un mes: publicá una advertencia». ¿Qué corresponde hoy?",
+      "opciones": [
+        "Publicarla: las personas tienen derecho a enterarse",
+        "Esperar al 50: avanza y nadie podría hacer nada hoy",
+        "Pedir un coordinador: un mes es demasiado tiempo"
+      ],
+      "correcta": 1,
+      "explicacion": "Esperar al 50: avanza y nadie podría hacer nada hoy. La fecha acordada no llegó, el fabricante contesta y la advertencia no traería una medida. La primera tiene una razón seria, el derecho a enterarse, pero en este caso el mensaje daría una pista sin dar una protección. El coordinador sirve cuando algo está trabado, y acá no lo está. Si mañana aparece una señal de uso, la respuesta cambia."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Este aviso está por salir: «En su programa de peluquerías, versión 2, se pueden ver las citas de otros clientes. Seguro que pasa en todas las versiones. Lo confirmé entrando a la agenda de una peluquería de mi barrio. Contéstenme». Nombrá tres problemas y decí cómo se arregla cada uno.",
+      "respuesta_modelo": "No dice cómo repetirlo: agregar los pasos en una copia propia con clientes inventados. «Seguro que en todas» no está probado: poner «lo vi en la 2, no probé otras». Entró a la agenda de una peluquería: eso no se hacía. Tiene que frenar, no copiar nada, y contarlo sin ocultarlo.",
+      "explicacion": "También sirve decir que falta un contacto o una medida. El más grave es el tercero y no se arregla cambiando una frase: probó un sistema ajeno sin permiso. Borrarlo del aviso escondería algo que esa peluquería necesita saber para entender su registro. El error más común es corregir solo el tono."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo tiene una regla de 60 días, sin excepciones, y la dice en cada aviso. El fabricante de un programa de radios escolares pide 5 días más: el arreglo está listo y lo está probando. Nadie usa la falla. ¿Cuál es la mejor razón **a favor** de no moverse de los 60?",
+      "opciones": [
+        "Que el fabricante, si pide tiempo, no piensa arreglarla",
+        "Que publicar los pasos antes del arreglo no trae riesgos",
+        "Que nadie tiene que decidir qué excusa vale y cuál no"
+      ],
+      "correcta": 2,
+      "explicacion": "Que nadie tiene que decidir qué excusa vale y cuál no. La fuerza de una fecha fija es que todos la conocen y vale igual para todos. Las otras dos son falsas con los datos del caso: el arreglo está listo, y publicar los pasos cinco días antes sí expone a las radios. Se puede reconocer la mejor razón de una postura y elegir la otra."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Aviso, día 0. Fecha acordada, día 70. Primera señal de uso, día 58; ese mismo día se conoce una medida que funciona. Arreglo, día 70. Con la regla de 90 días, o 7 desde la primera señal, ¿qué día se publica todo? ¿Qué harías el día 58 decidiendo caso por caso? ¿A quién protege cada manera?",
+      "respuesta_modelo": "La regla publica el día 65: 58 + 7, cinco días antes del arreglo. Caso por caso, el 58 publico una advertencia con versión, riesgo y medida, sin los pasos, y le aviso al fabricante. Eso protege ese día a quienes la lean. La regla les da a todos los detalles el 65 y no depende de que yo evalúe bien.",
+      "explicacion": "La cuenta tiene una respuesta: el 65. Si pusiste 70 o 90, compará las tres fechas. La elección admite otra si dice a quién deja expuesto: por ejemplo, publicar todo el 58 porque los pasos ayudan a cada uno a revisar su registro. Lo que no se sostiene es esperar al 70 en silencio: hay gente a la que ya le está pasando y hay algo para decirle."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un fabricante escribe: «Nadie nos denunció un ataque con esta falla. Por lo tanto, nadie la usó y no hace falta contarla cuando salga el arreglo». ¿Qué le contestás?",
+      "opciones": [
+        "Que no tener denuncias no muestra que nadie la usó",
+        "Que es seguro que alguien la usó y no lo denunció",
+        "Que tiene razón, mientras no aparezca una denuncia"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no tener denuncias no muestra que nadie la usó. Quizás alguien la usó y no se notó, o no se supo a quién contarle. La segunda opción se equivoca al revés: tampoco hay datos para asegurar que pasó. Además, contar la falla con el arreglo sirve por otra razón: sin saber que apura, mucha gente deja la actualización para después."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Gema encontró en su propio equipo una falla de un timbre con cámara. Avisó hace 100 días y escribió cuatro veces por dos vías. Nunca contestó nadie. Hay miles en uso, y desconectar el timbre de internet evita el problema. Nadie la usa, que se sepa. Alguien le propone: «Cobrales por el silencio y listo». Escribí qué le contestás, dos caminos que puede tomar y cuál elegís.",
+      "respuesta_modelo": "Que no: pedir plata para callar puede ser una extorsión y deja a la gente sin saber. Un camino es un coordinador que intente llegar al fabricante. Otro es publicar una advertencia: qué modelo, qué puede pasar y que lo desconecten de internet, con copia al fabricante unos días antes. Elijo la advertencia porque ya pasaron 100 días y hay una medida, y le escribo a la vez al coordinador.",
+      "explicacion": "Podés elegir el coordinador primero si ponés una fecha para volver a decidir. También se puede defender publicar todo, si decís qué ganan con los pasos quienes tienen el timbre. Fijate en que el silencio no se resuelve esperando más: después de cuatro intentos, otro «esperar» sin fecha deja a la gente sin enterarse. El cobro no es un tercer camino."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Tamara prueba la página de una feria con una autorización firmada por quien la maneja: «Solo la página de la feria, hasta el viernes». El jueves, un enlace de esa página la lleva a la de un banco y ve en pantalla el resumen de cuenta de otra persona. ¿Qué hace, a quién avisa y para qué le sirve la autorización ahí?",
+      "respuesta_modelo": "Frena, no guarda el resumen ni prueba de nuevo. Anota la hora, el enlace y cómo llegó. Avisa al banco, que puede arreglarlo, y a quien firmó, porque el enlace está en su página. La autorización cubre la página de la feria; sobre la del banco no permite nada.",
+      "explicacion": "Acá se juntan dos cosas: tenía permiso para probar algo y apareció algo de otro. El permiso vale para lo que nombra, y la página del banco no figura. El error más probable es pensar que, como está trabajando con autorización, puede confirmar un poco más. Tampoco alcanza con contárselo solo a la feria: quien puede arreglarlo es el banco."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una aplicación le pide a un banco que transfiera 500 pesos a Lucas. Espera diez segundos, no llega ninguna respuesta y deja de esperar. ¿Qué sabe la aplicación sobre la transferencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se hizo, porque el banco la habría confirmado",
+        "Que puede haberse hecho o no: falta averiguarlo",
+        "Que se hizo, porque el pedido ya había salido"
+      ],
+      "correcta": 1,
+      "explicacion": "Que puede haberse hecho o no. Dejar de esperar es algo que hizo la aplicación, y no cambia lo que hizo el banco. El error más probable es el primero: tomar el silencio como un «no». Pero la confirmación pudo perderse en el camino de vuelta. El tercero comete el error contrario: que el pedido saliera no prueba que llegara."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente pide reservar una mesa en un restaurante. El restaurante contesta: «Para el martes no abrimos». El programa vuelve a mandar el mismo pedido tres veces. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: insistir no hace daño si no se reservó",
+        "Esperar más entre un intento y el siguiente",
+        "No repetirlo: el pedido tiene que ser otro"
+      ],
+      "correcta": 2,
+      "explicacion": "No repetirlo. La respuesta dice que no se hizo y por qué: con el mismo pedido va a dar lo mismo. Hace falta otro día u otro restaurante. Esperar más sirve cuando la falla se va sola, y el martes no va a abrir porque esperes. Insistir no duplicó nada, pero gasta intentos y demora el arreglo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una herramienta de un depósito mueve cajas. Contesta «error interno», y su documentación no explica qué quiere decir. El programa le había pedido mover la caja 12 al estante de abajo de donde esté. ¿Cómo conviene tratar ese error?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como un timeout: la caja pudo haberse movido",
+        "Como «ocupada»: esperar y pedirlo otra vez",
+        "Como un rechazo: el pedido está mal escrito"
+      ],
+      "correcta": 0,
+      "explicacion": "Como un timeout. Hubo una respuesta, pero no dice si la caja se movió, y nadie promete que no. Si se movió y se repite, baja dos estantes. El error más probable es el segundo: la palabra «error» suena a «no se hizo». «Ocupada» permitía repetir porque la mesa prometía no haber hecho nada, y acá falta esa promesa."
+    }
+  ]
+}

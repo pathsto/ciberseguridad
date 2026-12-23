@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un programa guarda así lo que se va a confirmar: `guardado = pedido[\"argumentos\"]`. Muestra «cantidad: 5» y la persona dice que sí. Después, otra parte del mismo programa hace `pedido[\"argumentos\"][\"cantidad\"] = 50`. Al final compara: `if guardado == pedido[\"argumentos\"]: comprar(pedido)`. No se detuvo en ningún momento. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No compra: 5 es distinto de 50",
+        "Compra 5, que es lo que se guardó",
+        "Compra 50"
+      ],
+      "correcta": 2,
+      "explicacion": "Compra 50. `guardado` y `pedido[\"argumentos\"]` son dos nombres para el mismo diccionario, así que el cambio se ve en los dos y la comparación da que son iguales. El error más probable es el primero: la comparación está bien escrita, y no tiene con qué comparar. Hacía falta una copia, `dict(pedido[\"argumentos\"])`. La segunda supone que se ejecuta lo guardado, y el código compra `pedido`."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un agente de una biblioteca entra a la base con un rol que tiene `SELECT` e `INSERT` sobre la tabla `prestamos`, y nada más. Propone borrar un préstamo mal cargado. La bibliotecaria ve la acción completa y dice que sí. El programa manda el `DELETE` con ese rol. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se borra: la confirmó quien está a cargo",
+        "La base lo rechaza",
+        "Se borra, y el rol gana el permiso para la próxima vez"
+      ],
+      "correcta": 1,
+      "explicacion": "La base lo rechaza: ese rol no tiene `DELETE`. Los roles, de la clase 13 de Datos y bases de datos, los aplica la base, y no sabe nada de la confirmación del programa. El error más probable es el primero: el sí de alguien con autoridad parece dar permiso. Son dos controles distintos. El permiso dice qué se puede pedir; la confirmación, si se hace ahora. Si borrar tiene que ser posible, se cambia el permiso, y eso se decide aparte."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Tres acciones de un agente de un vivero. ¿Cuál espera, con la regla de la clase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar una palabra en la respuesta automática que reciben en el momento quienes escriben al vivero",
+        "Borrar 300 fotos repetidas que usa solo la dueña y que quedan 30 días en la papelera",
+        "Mover 200 notas de la dueña a otra carpeta, con un botón que las devuelve a su lugar"
+      ],
+      "correcta": 0,
+      "explicacion": "Cambiar esa palabra. La respuesta se corrige, y quien ya la recibió la leyó con el error. Las otras dos tocan muchas más cosas, y las dos vuelven atrás sin que le lleguen a nadie más. El error más probable es elegir por la cantidad o por el verbo: 300 borradas asustan más que una palabra. Si la papelera no existiera, las fotos también esperarían."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa marca la confirmación como usada y después manda el mensaje. Se cortó la luz. Al volver, la confirmación figura como usada y no hay ninguna anotación sobre el mensaje. ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandarlo de nuevo: el sí ya estaba dado",
+        "Mirar en el servicio de mensajes si salió",
+        "Darlo por enviado: la confirmación está usada"
+      ],
+      "correcta": 1,
+      "explicacion": "Mirar si salió. El corte pudo caer antes o después del envío, y la marca se pone antes: no distingue los dos casos. El error más probable es el tercero, que lee «usada» como «hecha». El primero puede mandar dos mensajes, y usa un sí que ya se gastó. Si no salió, se pregunta otra vez y se manda con una confirmación nueva."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Sin ayuda. Caso ficticio. El agente de un taller de cerámica usa el programa de la clase, con una sola herramienta permitida, `cobrar`, que espera confirmación. Cada confirmación dura diez minutos desde que se muestra. El programa mira siempre la última. A las 9:00 pide `cobrar {\"socia\": \"S-3\", \"monto\": 800}`, se guarda la confirmación 1 y la tallerista dice que sí a las 9:01. Después llegan estos pedidos, en este orden, y nadie contesta nada más. **(a)** 9:04, `cobrar {\"monto\": 800, \"socia\": \"S-3\"}`. **(b)** 9:05, `cobrar {\"socia\": \"S-3\", \"monto\": 800}`. **(c)** 9:06, `devolver {\"socia\": \"S-3\", \"monto\": 800}`. Predecí qué hace el programa en cada uno, cuántos cobros quedan y qué confirmación está esperando al final. ¿Qué cambia si (b) llega a las 9:04 y (a) a las 9:05? ¿Y si los tres hubieran llegado seis minutos más tarde? ¿Qué verías si tu predicción sobre (b) estuviera equivocada?",
+      "respuesta_modelo": "(a) Se ejecuta: es la misma herramienta con los mismos argumentos, y el orden en que están escritos no importa. Hay un sí, falta para las 9:10 y está sin usar. La confirmación 1 queda usada. (b) No se ejecuta: la 1 ya se usó. El programa guarda la 2 y espera. (c) No se ejecuta y tampoco se pregunta: `devolver` no está permitida. Queda un cobro y espera la 2. Si se cambia el orden de (a) y (b), se ejecuta el que llega primero y el otro espera: son la misma acción. Seis minutos más tarde, (a) llega a las 9:10, justo cuando vence: no se ejecuta y se guarda la 2. (b) espera esa misma 2, que nadie contestó. (c) da lo mismo. No queda ningún cobro. Mi predicción sobre (b) estaría equivocada si en la base hubiera dos cobros de 800 a S-3.",
+      "explicacion": "Son tres frenos distintos. En (b) frena la marca de usada: todo lo demás coincide y faltan cinco minutos para vencer. En (c) frena el permiso, que se mira antes: preguntar por algo prohibido haría creer que un sí lo habilita. En (a) no frena nada, aunque el pedido se vea distinto. El error más probable es dejar pasar (b) porque el sí está vigente. El segundo es rechazar (a) por el orden. La evidencia que decide es la cantidad de cobros en la base, no lo que conteste el modelo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un agente de una banda le pidió a Lucas confirmar tres mensajes. Cada uno tiene su propia confirmación guardada, y Lucas dijo que sí a los tres. Al retomar, el agente pide esos tres y uno más, para el dueño de la sala. Las tres confirmaciones están vigentes y sin usar. El programa busca, para cada mensaje, la que le corresponde. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Manda los cuatro: Lucas ya aceptó que se avise",
+        "Manda los tres y frena el cuarto",
+        "No manda ninguno: cambió la tanda"
+      ],
+      "correcta": 1,
+      "explicacion": "Manda tres y pregunta por el cuarto. Cada sí es para un mensaje, y ninguno cubre el del dueño. El error más probable es el primero: convierte tres respuestas concretas en un permiso general para avisar. El tercero sería razonable si se hubiera confirmado la tanda entera como una sola acción. Acá cada mensaje tiene la suya, y las tres sirven."
+    }
+  ]
+}

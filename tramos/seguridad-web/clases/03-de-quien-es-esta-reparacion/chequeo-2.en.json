@@ -1,0 +1,32 @@
+{
+  "original": "fff0d420c013",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A recipe book searches like this: `WHERE persona_id = ? AND dulce = 1 OR vegana = 1`; `dulce` means sweet and `vegana`, vegan. The session is Olga’s. Which recipes does it bring?",
+      "opciones": [
+        "Olga’s that are sweet or vegan",
+        "Olga’s sweet ones and anyone’s vegan ones",
+        "Anyone’s that are sweet or vegan"
+      ],
+      "explicacion": "Olga’s sweet ones and anyone’s vegan ones. `AND` is resolved before `OR`, so the account is attached only to “sweet”. The most likely mistake is the first: it’s read the way it was meant to be written. For it to say that, it needs parentheses: `persona_id = ? AND (dulce = 1 OR vegana = 1)`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a correspondence chess club, each person sees only their own games. The home page says “unfinished games: 41” and counts the whole club’s, with no names. Nobody decided that this total was public. What should be done?",
+      "opciones": [
+        "Leave it: a number with no names says nothing about anyone",
+        "Remove the page: it shows as much as opening the games",
+        "Decide whether that total is public and, if not, count only your own"
+      ],
+      "explicacion": "Decide it, and if it isn’t public count your own. The total changes when someone else starts or finishes a game: it tells something. It isn’t the same as opening the game, so the second exaggerates. The most likely mistake is the first, which looks at whether there are names and not at where the number comes from. It may be something the club wants to show, and then it’s written down as a rule."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A route runs `UPDATE fichas SET nota = ? WHERE numero = ? AND cuenta_id = ?` with the account from the session, and always answers “saved”. You send the number of someone else’s record. What happens?",
+      "opciones": [
+        "No record changes, and the response says it did",
+        "Someone else’s record changes, because it exists",
+        "The database gives an error, because it didn’t find that record"
+      ],
+      "explicacion": "Nothing changes and the response lies. The query protects the data: no row meets both conditions. But changing zero rows isn’t an error for the database, so the third, which is the most likely mistake, doesn’t happen. You have to look at whether there was something to change and answer accordingly. Otherwise, whoever mistypes the number of a record of their own doesn’t find out either."
+    }
+  }
+}

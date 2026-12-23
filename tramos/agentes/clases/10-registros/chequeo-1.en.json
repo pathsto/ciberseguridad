@@ -1,0 +1,32 @@
+{
+  "original": "d364a4e53cb4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An automatic assistant answered Ciro: “I cancelled your Tuesday class”. A week later, Ciro and the school argue about whether it cancelled it or not. What is most useful for finding out?",
+      "opciones": [
+        "Asking the assistant to tell again what it did that day",
+        "What the program recorded as it did each thing, compared with the calendar",
+        "The sentence kept word for word, with the date and time it was sent"
+      ],
+      "explicacion": "What the program recorded, compared with the calendar. The program is the one that cancels or doesn't, and the calendar shows how things ended up. The most likely mistake is the third: a sentence with a date and a time proves that it was said, and when; not that the class was cancelled. Asking again gives one more sentence."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A pottery workshop's agent can pay for clay orders. Its program writes a single line per action, when the tool has already answered. One day the computer goes off just after a payment goes out. What does the log say when it's turned back on?",
+      "opciones": [
+        "That the payment was attempted and failed",
+        "Nothing about that payment, and the payment may have gone out",
+        "Nothing about that payment, so it didn't go out"
+      ],
+      "explicacion": "Nothing, and the payment may have gone out. The line is written after the tool answers, and the program didn't get that far. The most likely mistake is the third, which takes silence for a “no”. With a line before running, there would have been a decision without a result, and someone would know they have to look at the account."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Until Sunday, a street market's agent refused discounts. Since Monday it offers them. The log has run, step, time, tool, arguments and result. Someone suspects that the model's instructions changed. Which field would be needed to see in the log whether they were different?",
+      "opciones": [
+        "How long each tool took",
+        "The reason for each result",
+        "A fingerprint of the instructions"
+      ],
+      "explicacion": "A fingerprint of the instructions, or their version. If Sunday's and Monday's are different, the instructions changed. If they are the same, you have to look elsewhere, for example at the version of the model. The reason for a result explains what happened with a tool, not what the model read before asking for it."
+    }
+  }
+}

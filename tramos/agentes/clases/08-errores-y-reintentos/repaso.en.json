@@ -1,0 +1,32 @@
+{
+  "original": "ed030085f41c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. You `ping` the printer in another office and no answer arrives in the time you waited. What can you state from that alone?",
+      "opciones": [
+        "That the printer didn't receive the request",
+        "That in that time no answer reached you",
+        "That the printer is switched off"
+      ],
+      "explicacion": "Only that no answer reached you in time. As in class 4 of Data networks, the silence is the same whether the request was lost, the answer was lost or the machine is off. The most likely mistake is to pick the most common cause. Today the silence will come from a tool that, meanwhile, may have done its job."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a club's database, `carnet` (card number) is `INTEGER UNIQUE`. The row `Ana, 40` is already there. A program does an `INSERT` of `Bruno, 40`. What does the table look like afterwards?",
+      "opciones": [
+        "With Bruno instead of Ana, because it's the latest data",
+        "With both rows, and a warning to review them",
+        "With Ana alone, and the program gets an error"
+      ],
+      "explicacion": "Ana alone is left. As in class 8 of Data and databases, `UNIQUE` rejects the row that repeats a value: the database doesn't store it and answers with an error. It doesn't replace the earlier one: you have to ask for something else for that. Today that error will mean something good: “this was already there”."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program has `try: precio = int(leer(\"precio.txt\"))` and then `except Exception: print(\"falta el archivo\")`, “the file is missing”. The file exists and inside it says `gratis` (free). What does it show?",
+      "opciones": [
+        "“falta el archivo”, even though the file is there",
+        "The error from `int`, because it isn't about a missing file",
+        "Nothing, and `precio` is left at 0"
+      ],
+      "explicacion": "It shows “falta el archivo”. `except Exception` also catches the `ValueError` from `int(\"gratis\")`, and the text doesn't tell them apart. In class 12 of Data and databases only the expected exception was caught, so that the others could be seen. Today you'll find a program that catches everything and always reacts the same way, and you'll see what that costs."
+    }
+  }
+}
