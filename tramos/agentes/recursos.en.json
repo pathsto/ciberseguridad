@@ -1,5 +1,5 @@
 {
-  "original": "8396a73cb508",
+  "original": "c5ed5088ce90",
   "recursos": {
     "anthropic-agentes": {
       "titulo": "Building effective agents",
@@ -95,11 +95,15 @@
     },
     "aws-reintentos": {
       "titulo": "Timeouts, retries, and backoff with jitter",
-      "por_que": "Class 8, to go deeper. Read: timeouts, retries and jitter. Explains why an action with effects should not be repeated unless it is idempotent, and how retries in several layers multiply. Link only."
+      "por_que": "Class 8. Read: timeouts, retries and jitter. Explains why an action with effects should not be repeated unless it is idempotent, and how retries in several layers multiply. Link only."
     },
     "sqlite-unique": {
       "titulo": "CREATE TABLE, §3.6, UNIQUE constraints",
       "por_que": "Class 8. Read: the beginning of §3.6. It is the constraint that stops the key of a step from being stored twice."
+    },
+    "mdn-idempotency-key": {
+      "titulo": "Idempotency-Key header",
+      "por_que": "Class 8. Read the page. Says what falls to the client and what to the server when a request carries a key, and that the service may let it expire. It warns that the header is experimental and not standard."
     },
     "python-monotonic-es": {
       "titulo": "time.monotonic (in Spanish)",

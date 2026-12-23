@@ -1,0 +1,55 @@
+{
+  "original": "af683c2defc2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A tennis court's agent calls `abonar(socio, monto, clave)`: pay(member, amount, key). The first time there is a timeout. The program repeats with the same key and receives “repeated key: a payment with that key already exists”. The documentation says that this message only comes out if the earlier payment was made. What should the program conclude?",
+      "opciones": [
+        "That the payment failed and has to be handed over",
+        "That the payment was made, only once",
+        "That there are two payments and one has to be canceled"
+      ],
+      "explicacion": "That it was made once. The message arrives as an error, but its content is good news: the first attempt had paid after all, and the second added nothing. It's the same as with the desk's `IntegrityError`. Handing it over as a failure would lead someone to pay again. For there to be two payments, the key would have to have been a different one."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A radio station's agent passes messages to the host. The program repeats each delivery up to three times with the same key. If they run out, it answers “it failed” to the model, and the model asks for the delivery again as a new step. The audience hears the same message twice. Which fix goes to the cause?",
+      "opciones": [
+        "Not telling the model “it failed” while it isn't known whether the message arrived",
+        "Raising the program's attempts from three to ten",
+        "Asking the model, in the prompt, not to repeat messages"
+      ],
+      "explicacion": "Not saying “it failed” when it isn't known. That false fact makes the model ask for a new step, with another key, and that's where the duplicate appears. The program has to find out what happened or hand over. With ten attempts, the same problem appears a little later. The prompt may help, but the model may not follow it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a doctor's office, the program sends the request for a lab test, and only when it receives the answer does it store in its database the key it used. In the tests with a timeout, it repeats well and doesn't duplicate. Which test shows the problem?",
+      "opciones": [
+        "Sending two different lab tests in a row and counting how many are left",
+        "Making the lab reject the request and looking at the reason",
+        "Cutting the program off after sending and before receiving, and resuming"
+      ],
+      "explicacion": "Cutting it off between the sending and the answer. The key was only in memory: on resuming, the program creates another and the lab takes a second request. As long as the program stays open it remembers it, and that's why the tests with a timeout come out well. The other two tests are worth doing, but neither depends on when the key is stored."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A school's agent answers: “Done, I signed Julia up for swimming”. In the messages there is a request for `inscribir` (sign up) and its result is `{\"error\": \"timeout\"}`. What can you state?",
+      "opciones": [
+        "That Julia isn't signed up, because the result is an error",
+        "That Julia is signed up, because the model received the result and confirmed it",
+        "That nobody has checked: Julia has to be looked up in the swimming list"
+      ],
+      "explicacion": "That nobody has checked. The model writes text and doesn't look at the list: its “done” adds no fact. The result doesn't say no either: it says that no answer arrived. Julia may or may not be signed up, and the list shows it. The most likely mistake is the first: you already know to distrust the model, and the program seems to say “no”."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. A swimming pool's agent can use `abrir_canilla(minutos)`, open the tap (minutes): the tap opens and closes by itself when the minutes are up. It doesn't accept keys. If it's open and another request arrives, it adds the minutes. There is a meter, `litros_hoy()` (liters today), which updates instantly; the tap pours 10 liters per minute and nobody else uses it. Before the request, the meter read 200. The program asks for 5 minutes and there is a timeout. A request that the tap didn't take within 30 seconds is discarded. What does the program do, which meter readings do you expect and when do you look at them? What does it do with each one? Propose a change to the tool so that repeating isn't a problem, and a test that checks it.",
+      "respuesta_modelo": "It doesn't repeat blindly: that would add minutes. It asks about the state with the meter. It has to look at it after the 30 seconds, when the request has already been taken or discarded. If it reads more than 200, the tap opened: don't repeat. While it's still open the reading goes up, and after 5 and a half minutes at most it reads 250. If once the 30 seconds and a little more have gone by it's still at 200, the request was discarded and can be repeated. One possible change: have it accept one key per step, store it and, if it arrives again, give the same answer without adding minutes. Another: have the request say how things must end up, for example “reach 250 liters today”, which leaves the same when repeated. Test: with the meter at 200, send the same 5-minute request twice with the same key, wait and see 250 and not 300. Then two requests with different keys: it has to read 100 liters more, because they are two legitimate fillings.",
+      "explicacion": "The most common mistake is to look at the meter right away, see 200 and repeat: the request could still get in. The fact that settles it is the 30-second period. Another mistake is to expect exactly 250: after two minutes it reads about 220, and that also proves it opened. In the test, the second pair of requests matters as much as the first. A tool that ignores everything repeated passes the first and fails the second."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A library's agent looks up the catalog with `buscar_libro(titulo)`, find a book (title), which only reads. There is a timeout. A colleague says: “After a timeout you don't know whether it was done, so it has to be handed over to a person”. What do you answer?",
+      "opciones": [
+        "That it can be repeated, with a wait and a cap: reading twice changes nothing",
+        "That she's right: that's the rule for any timeout",
+        "That it needs one key per step before repeating"
+      ],
+      "explicacion": "That it can be repeated. It isn't known whether it was done, but here it doesn't matter: searching again adds and changes nothing. The rule being recalled holds for actions that leave a different effect if repeated. A key isn't needed either, for the same reason. The cap is: the catalog may be down."
+    }
+  }
+}

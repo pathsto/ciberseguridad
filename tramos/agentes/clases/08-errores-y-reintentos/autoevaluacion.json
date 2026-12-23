@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un agente de una cancha de tenis pide `abonar(socio, monto, clave)`. La primera vez hay timeout. El programa repite con la misma clave y recibe «clave repetida: ya existe un pago con esa clave». La documentación dice que ese aviso sale solo si el pago anterior quedó hecho. ¿Qué tiene que concluir el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el pago falló y hay que derivarlo",
+        "Que el pago está hecho, una sola vez",
+        "Que hay dos pagos y hay que anular uno"
+      ],
+      "correcta": 1,
+      "explicacion": "Que está hecho una vez. El aviso llega como error, pero su contenido es una buena noticia: el primer intento sí había pagado, y el segundo no agregó nada. Es lo mismo que pasaba con el `IntegrityError` de la mesa. Derivarlo como falla haría que alguien pague de nuevo. Para que haya dos pagos, la clave tendría que haber sido otra."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El agente de una radio pasa mensajes a la conductora. El programa repite hasta tres veces cada envío con la misma clave. Si se acaban, le contesta al modelo «falló», y el modelo pide el envío de nuevo como un paso nuevo. Los oyentes escuchan el mismo mensaje dos veces. ¿Qué arreglo ataca la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No decirle «falló» al modelo mientras no se sepa si el mensaje llegó",
+        "Subir de tres a diez los intentos del programa",
+        "Pedirle al modelo, en el prompt, que no repita mensajes"
+      ],
+      "correcta": 0,
+      "explicacion": "No decirle «falló» cuando no se sabe. Ese dato falso hace que el modelo pida un paso nuevo, con otra clave, y ahí aparece el duplicado. El programa tiene que averiguar qué pasó o derivar. Con diez intentos, el mismo problema aparece un poco más tarde. El prompt puede ayudar, pero el modelo puede no seguirlo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un consultorio, el programa manda el pedido de un estudio, y recién cuando recibe la respuesta guarda en su base la clave que usó. En las pruebas con timeout, repite bien y no duplica. ¿Qué prueba muestra el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar dos estudios distintos seguidos y contar cuántos quedan",
+        "Hacer que el laboratorio rechace el pedido y mirar el motivo",
+        "Cortar el programa después de mandar y antes de recibir, y retomar"
+      ],
+      "correcta": 2,
+      "explicacion": "Cortarlo entre el envío y la respuesta. La clave estaba solo en la memoria: al retomar, el programa crea otra y el laboratorio toma un segundo pedido. Mientras el programa siga abierto, la recuerda, y por eso las pruebas con timeout salen bien. Las otras dos pruebas valen la pena, pero ninguna depende de cuándo se guarda la clave."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un agente de una escuela contesta: «Listo, inscribí a Julia en natación». En los mensajes hay un pedido de `inscribir` y su resultado es `{\"error\": \"timeout\"}`. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que Julia no está inscripta, porque el resultado es un error",
+        "Que Julia está inscripta, porque el modelo recibió el resultado y lo confirmó",
+        "Que nadie lo comprobó: hay que buscar a Julia en la lista de natación"
+      ],
+      "correcta": 2,
+      "explicacion": "Que nadie lo comprobó. El modelo escribe texto y no mira la lista: su «listo» no agrega ningún dato. El resultado tampoco dice que no: dice que no llegó respuesta. Julia puede estar inscripta o no, y se ve en la lista. El error más probable es el primero: ya sabés desconfiar del modelo, y el programa parece decir «no»."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. El agente de una pileta puede usar `abrir_canilla(minutos)`: la canilla se abre y se cierra sola al cumplirse los minutos. No acepta claves. Si está abierta y llega otro pedido, suma los minutos. Hay un medidor, `litros_hoy()`, que se actualiza al instante; la canilla echa 10 litros por minuto y nadie más la usa. Antes del pedido, el medidor marcaba 200. El programa pide 5 minutos y hay timeout. Un pedido que la canilla no tomó en 30 segundos se descarta. ¿Qué hace el programa, qué valores del medidor esperás y cuándo los mirás? ¿Qué hace con cada uno? Proponé un cambio en la herramienta para que repetir no sea un problema, y una prueba que lo compruebe.",
+      "respuesta_modelo": "No repite a ciegas: sumaría minutos. Pregunta por el estado con el medidor. Tiene que mirarlo después de los 30 segundos, cuando el pedido ya fue tomado o descartado. Si marca más de 200, la canilla se abrió: no repite. Mientras sigue abierta va subiendo, y a los 5 minutos y medio, como mucho, marca 250. Si pasados los 30 segundos y un poco más sigue en 200, el pedido se descartó y se puede repetir. Un cambio posible: que acepte una clave por paso, la guarde y, si llega otra vez, conteste lo mismo sin sumar minutos. Otro: que el pedido diga cómo tiene que quedar, por ejemplo «llegar a 250 litros hoy», que repetido deja lo mismo. Prueba: con el medidor en 200, mandar dos veces el mismo pedido de 5 minutos con la misma clave, esperar y ver 250 y no 300. Después, dos pedidos con claves distintas: tiene que marcar 100 litros más, porque son dos riegos legítimos.",
+      "explicacion": "El error más común es mirar el medidor enseguida, ver 200 y repetir: el pedido todavía podía entrar. El dato que lo resuelve es el plazo de 30 segundos. Otro error es esperar exactamente 250: a los dos minutos marca unos 220, y también prueba que se abrió. En la prueba, el segundo par de pedidos importa tanto como el primero. Una herramienta que ignora todo lo repetido pasa la primera y falla la segunda."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un agente de una biblioteca consulta el catálogo con `buscar_libro(titulo)`, que solo lee. Hay timeout. Una colega dice: «Tras un timeout no se sabe si se hizo, así que hay que derivarlo a una persona». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se puede repetir, con espera y tope: leer dos veces no cambia nada",
+        "Que tiene razón: es la regla para cualquier timeout",
+        "Que hay que agregarle una clave por paso antes de repetir"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se puede repetir. No se sabe si se hizo, pero acá no importa: buscar otra vez no agrega ni cambia nada. La regla que ella recuerda vale para acciones que dejan un efecto distinto si se repiten. Una clave tampoco hace falta, por el mismo motivo. El tope sí: el catálogo puede estar caído."
+    }
+  ]
+}
