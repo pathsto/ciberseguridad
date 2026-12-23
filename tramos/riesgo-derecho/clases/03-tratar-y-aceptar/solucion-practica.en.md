@@ -1,5 +1,5 @@
 ---
-original: ebf1d6a6508e
+original: 4ec69d5e961c
 ---
 # One solution to compare with
 
@@ -36,9 +36,9 @@ The measures you chose may be different. What has to match is marked in each par
 | --- | --- | --- |
 | A1 | **Valid** | Rule 1: it belongs to Enrolment, 12 hours, less than six months. It has everything rule 6 asks for |
 | A2 | **Not valid** | Rule 1: Tomás accepts up to 40 and 60 are left. The area is his; the amount is not |
-| A3 | **Not valid** | Rule 6: “for as long as this service is used” is not a date. The rest is fine |
+| A3 | **Not valid** | Rule 6: “for as long as this mail service is used” is not a date. Rule 1 is also a valid answer: without a date, nothing ensures that it ends within the six months. The area and the hours are fine |
 | A4 | **Not valid** | Rule 5: it does not say what is done so that it does not happen or what is done for the students. It treats as solved with money a harm that money does not fix |
-| A5 | **Not valid** | Rules 3 and 4: a single absence of Darío’s brings all three. 110 + 120 + 100 = **330**, more than 300. Not even Elvira can accept it |
+| A5 | **Not valid** | Rules 3 and 4 (2 with 4 is also valid): a single absence of Darío’s brings all three. 110 + 120 + 100 = **330**, more than 300. Not even Elvira can accept it |
 | A6 | **Valid** | Rule 2: 45 hours and less than a year. Bruno could not sign it: it is over 40 |
 
 A5 is the hardest to see. The rows belong to three different areas and each one describes a different harm. The cause is written in three ways: “is the only one”, “nobody but” and “is the one person who knows”.
@@ -56,7 +56,7 @@ A5 is the hardest to see. The rows belong to three different areas and each one 
 | **Until when** | 30 November 2027 |
 | **Looked at earlier if…** | Raúl leaves the school or changes jobs, or the platform changes |
 
-M1 mainly changes the **cause**: Darío is no longer the only one. “Consequence” is also valid if you explained that he is away all the same and fewer hours are lost.
+M1 and M2 mainly change the **cause**: Darío is no longer the only one who can do the tasks. They also change the **consequence**, which is why the hours go down and the times do not: he is still away once a year, and someone else does part of the work. If you wrote only one of the two, with its reason, that is valid. M3 changes the consequence: Nora starts from a copy and finishes sooner.
 
 **Other measures that are valid**, if the sum is written down:
 
@@ -82,10 +82,10 @@ M1 mainly changes the **cause**: Darío is no longer the only one. “Consequenc
 3. For example: in R4, Darío asks what the new period will be and asks that nobody delete messages with papers until then. In R8, Bruno checks the list of rooms by hand and renews the ones for the next course. On 15 January, with the new terms, each row is estimated and signed again.
 4. Who can read the messages under the new owner, or where they are kept. The mail has student data. It does not reopen a row: it is a new scenario.
 
-**What has to match:** R4 and R8, and no other, unless a measure of your own uses the automatic notices or the deleted messages. If you reopened R1 “just in case”, look for the line in the message that touches something in that row. There is none.
+**What has to match:** R4 and R8, and no other, unless a measure of your own uses the automatic notices or the deleted messages, or an acceptance of yours names this change among what forces an earlier look. If you reopened R1 “just in case”, look for the line in the message that touches something in that row. There is none.
 
 ## 7. The radio station
 
 - **Row 2 is valid:** 28 hours, in his area, and it does not share its cause with any other. **Rows 1 and 3 are not valid separately:** a single power cut brings both, 25 + 20 = **45**, more than 30. The committee has to sign, a single acceptance for 45 hours. Rows 1 and 2 end the same way, with the station off the air, and are not added up: they are different causes.
 - **The battery changes the event** in 1 and 3: the power goes out all the same and the equipment keeps going. In 2 it changes nothing. Rows 1 and 3 are reopened, even though it is good news, because the measure is new and changes what is left.
-- **It is still possible** to have a power cut of more than four hours, or for the battery to fail. A long cut costs much the same as before. How many cuts last more than four hours, the case does not say: that is the piece of data to look for before signing again.
+- **It is still possible** to have a power cut of more than four hours, or for the battery to fail. In row 1, a long cut may cost much the same as before. In row 3 it depends on whether someone finishes saving the recording while the battery lasts. How many cuts last more than four hours, the case does not say: that is the piece of data to look for before signing again.

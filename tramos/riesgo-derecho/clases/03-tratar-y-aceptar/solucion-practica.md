@@ -33,9 +33,9 @@ Las medidas que elegiste pueden ser otras. Lo que tiene que coincidir está marc
 | --- | --- | --- |
 | A1 | **Vale** | Regla 1: es de Inscripciones, 12 horas, menos de seis meses. Tiene todo lo que pide la 6 |
 | A2 | **No vale** | Regla 1: Tomás acepta hasta 40 y quedan 60. El área es la suya; el monto, no |
-| A3 | **No vale** | Regla 6: «mientras se use este servicio» no es una fecha. Lo demás está bien |
+| A3 | **No vale** | Regla 6: «mientras se use este servicio» no es una fecha. También vale la regla 1: sin fecha, nada asegura que termine dentro de los seis meses. El área y las horas están bien |
 | A4 | **No vale** | Regla 5: no dice qué se hace para que no pase ni qué se hace por los estudiantes. Da por resuelto con plata un daño que la plata no arregla |
-| A5 | **No vale** | Reglas 3 y 4: una misma ausencia de Darío trae las tres. 110 + 120 + 100 = **330**, más de 300. No la puede aceptar ni Elvira |
+| A5 | **No vale** | Reglas 3 y 4 (también vale la 2 con la 4): una misma ausencia de Darío trae las tres. 110 + 120 + 100 = **330**, más de 300. No la puede aceptar ni Elvira |
 | A6 | **Vale** | Regla 2: 45 horas y menos de un año. Bruno no podría firmarla: pasa de 40 |
 
 A5 es la más difícil de ver. Las filas son de tres áreas distintas y cada una describe un daño distinto. La causa está escrita de tres maneras: «es el único», «nadie más que» y «solo lo sabe».
@@ -53,7 +53,7 @@ A5 es la más difícil de ver. Las filas son de tres áreas distintas y cada una
 | **Hasta cuándo** | 30 de noviembre de 2027 |
 | **Se mira antes si…** | Raúl deja la academia o cambia de tarea, o cambia la plataforma |
 
-M1 cambia sobre todo la **causa**: Darío deja de ser el único. También vale «consecuencia», si explicaste que él falta igual y se pierden menos horas.
+M1 y M2 cambian sobre todo la **causa**: Darío deja de ser el único que puede hacer las tareas. También cambian la **consecuencia**, y por eso bajan las horas y no las veces: él falta igual una vez por año, y otra persona hace una parte del trabajo. Si anotaste una sola de las dos con su razón, vale. M3 cambia la consecuencia: Nora arranca con una copia y termina antes.
 
 **Otras medidas que valen**, si la suma está escrita:
 
@@ -79,10 +79,10 @@ M1 cambia sobre todo la **causa**: Darío deja de ser el único. También vale �
 3. Por ejemplo: en R4, Darío pregunta cuál va a ser el plazo nuevo y pide que hasta entonces nadie borre mensajes con papeles. En R8, Bruno revisa a mano la lista de salas y renueva las del curso siguiente. El 15 de enero, con las condiciones nuevas, cada fila se vuelve a estimar y a firmar.
 4. Quién puede leer los mensajes con el dueño nuevo, o dónde se guardan. El correo tiene datos de estudiantes. No reabre una fila: es un escenario nuevo.
 
-**Lo que tiene que coincidir:** R4 y R8, y ninguna otra, salvo que una medida tuya use los avisos automáticos o los mensajes borrados. Si reabriste R1 «por las dudas», buscá la línea del mensaje que toca algo de esa fila. No hay.
+**Lo que tiene que coincidir:** R4 y R8, y ninguna otra, salvo que una medida tuya use los avisos automáticos o los mensajes borrados, o que una aceptación tuya nombre este cambio entre lo que obliga a mirarla antes. Si reabriste R1 «por las dudas», buscá la línea del mensaje que toca algo de esa fila. No hay.
 
 ## 7. La radio
 
 - **Vale la 2:** 28 horas, de su área, y su causa no la comparte con ninguna. **La 1 y la 3 no valen por separado:** un mismo corte de luz trae las dos, 25 + 20 = **45**, más de 30. Tiene que firmar la comisión, una sola aceptación por 45 horas. La 1 y la 2 terminan igual, con la radio sin transmitir, y no se suman: son causas distintas.
 - **La batería cambia el hecho** en la 1 y en la 3: la luz se corta igual y los equipos siguen. En la 2 no cambia nada. Se reabren la 1 y la 3, aunque sea una buena noticia, porque la medida es nueva y cambia lo que queda.
-- **Sigue siendo posible** un corte de más de cuatro horas, o que la batería falle. El corte largo cuesta parecido a antes. Cuántos cortes pasan de cuatro horas, el caso no lo dice: es el dato que hay que buscar para volver a firmar.
+- **Sigue siendo posible** un corte de más de cuatro horas, o que la batería falle. En la 1, un corte largo puede costar parecido a antes. En la 3 depende de si alguien termina de guardar la grabación mientras dura la batería. Cuántos cortes pasan de cuatro horas, el caso no lo dice: es el dato que hay que buscar para volver a firmar.

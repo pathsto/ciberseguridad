@@ -1,5 +1,5 @@
 ---
-original: 6bb782e21e44
+original: fe1cdc13f568
 ---
 # What a measure changes and what is left
 
@@ -45,7 +45,7 @@ Taking a measure is **reducing** the risk. There are three more ways out:
 
 ## Two traps
 
-**A promised measure lowers nothing.** If the copy starts in March, today 50 hours are left. What is left is counted with what already works.
+**A promised measure lowers nothing.** If the copy starts in March, today 50 hours are left. What is left is counted with what already works. In the meantime, the row appears in the register as **in treatment**, with who is doing it and by when.
 
 **Insurance does not make things right for people.** If what leaks is someone’s health record, the payment helps the organization. What that person did not want to tell is already known.
 

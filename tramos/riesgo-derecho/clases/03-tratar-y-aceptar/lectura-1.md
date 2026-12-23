@@ -42,7 +42,7 @@ Tomar una medida es **reducir** el riesgo. Hay tres salidas más:
 
 ## Dos trampas
 
-**Una medida prometida no baja nada.** Si la copia empieza en marzo, hoy quedan 50 horas. Lo que queda se cuenta con lo que ya funciona.
+**Una medida prometida no baja nada.** Si la copia empieza en marzo, hoy quedan 50 horas. Lo que queda se cuenta con lo que ya funciona. Mientras tanto, en el registro la fila figura **en tratamiento**, con quién lo hace y para cuándo.
 
 **Un seguro no arregla a las personas.** Si lo que se filtra es la ficha de salud de alguien, el pago le sirve a la organización. Lo que esa persona no quería contar ya se supo.
 
