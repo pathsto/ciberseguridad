@@ -1,5 +1,5 @@
 ---
-original: 935d0cf0466e
+original: 22a464f6a50b
 ---
 # Six questions and a week with gaps
 
@@ -29,7 +29,7 @@ The logs are from the week of Monday 9 to Sunday 15 November 2026. All times are
 | `ingresos` (sign-ins) | `archivos`, `bibliobus`, `catalogo`, `puesto-1`, `puesto-2` | Monday 9 | Each sign-in, with its account, and each use of `sudo`, which runs a command with administrator permissions | Which files are opened after signing in |
 | `flujos` (flows) | `router` | Monday 9 | Each connection going out to the internet: to which address and port | Which machine it came from, and what happens inside the library |
 | `base` (database) | `catalogo` | Wednesday 11 | Each change in the database tables: which account and which record | Queries that only read |
-| `agente` (agent) | `agentes` | Monday 9 | Each action by `asistente-catalogo`: what it did, on what and at whose request | What people do |
+| `agente` (agent) | `agentes` | Monday 9 | Each file `asistente-catalogo` reads: which one and at whose request | The changes it makes in the database, or what people do |
 
 `archivos` holds the shared documents and `catalogo`, the book database. `bibliobus` is the computer on the bus.
 
@@ -112,13 +112,13 @@ The database has three tables:
    ```
 
    Five rows have to come out, one after another. If you get 53, the first `____` isn’t looking at since when each source is expected.
-4. **Look for the quiet hours.** On `archivos`, the `copias` service signs in every hour. Change only the `HAVING` to see the hours of `archivos` that **have a signal and have no events**. How many are there?
+4. **Look for the quiet hours.** On `archivos`, the `copias` service signs in every hour. Copy the file, `cp trabajo/huecos.sql trabajo/tranquilas.sql`, and work on the copy. Change only the `HAVING` to see the hours of `archivos` that **have a signal and have no events**. How many are there?
 5. Put the five hours from step 3 side by side with those from step 4. If there were no signals, what would you see in each case?
 6. In `trabajo/respuestas.txt`, fill in the lines `nunca` (never), `sin-datos` (no data) and `tranquilas` (quiet). The start of the file shows the format. “Desde” is the first hour of the problem and “hasta”, the first one that no longer has it.
 
 Without Linux or macOS: **output A**.
 
-**To pick up again:** save `respuestas.txt` and your `huecos.sql`. This is a good place to stop.
+**To pick up again:** save `respuestas.txt`, `huecos.sql` and `tranquilas.sql`. This is a good place to stop.
 
 ## 4. What arrived late and what arrived twice (25 min)
 
@@ -130,7 +130,7 @@ Without Linux or macOS: **output A**.
    ```
 
 2. One of the pairs stands out. Write a query that shows **which event hours** have lines with a delay of more than two hours, and when the first and the last arrived. You can start from `demora.sql`: group by `substr(hora, 1, 13)`, leave out the repeated ones and add to the `WHERE` that the delay is greater than 2.
-3. **Go back to Friday.** Imagine you search for gaps on Friday 13 at 18:30. In `huecos.sql`, take out the `HAVING` from step 4 and go back to the one from step 3. Then add the condition `AND h.hora < '2026-11-13T18'` to the `JOIN` with `horas`, and `AND v.hora_llegada <= '2026-11-13T18:30:00Z'` to the `LEFT JOIN`. **Predict** which new rows appear, and run it. What would you have answered that day about `puesto-2`?
+3. **Go back to Friday.** Imagine you search for gaps on Friday 13 at 18:30. In `huecos.sql`, add the condition `AND h.hora < '2026-11-13T18'` to the `JOIN` with `horas`, and `AND v.hora_llegada <= '2026-11-13T18:30:00Z'` to the `LEFT JOIN`. **Predict** which new rows appear, and run it. What would you have answered that day about `puesto-2`? When you finish, take those two conditions out of `huecos.sql`: in part 6 you’ll use it with another week.
 4. **Look for what’s repeated.** Count the rows with `repite IS NOT NULL` by source, machine and hour. Then look at that whole hour:
 
    ```sh

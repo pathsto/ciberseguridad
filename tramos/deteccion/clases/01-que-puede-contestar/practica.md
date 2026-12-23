@@ -26,7 +26,7 @@ Los registros son de la semana del lunes 9 al domingo 15 de noviembre de 2026. T
 | `ingresos` | `archivos`, `bibliobus`, `catalogo`, `puesto-1`, `puesto-2` | lunes 9 | Cada ingreso, con su cuenta, y cada uso de `sudo`, que ejecuta un comando con permisos de administrador | Qué archivos se abren después de entrar |
 | `flujos` | `router` | lunes 9 | Cada conexión que sale a internet: a qué dirección y puerto | Desde qué equipo salió, y lo que pasa dentro de la biblioteca |
 | `base` | `catalogo` | miércoles 11 | Cada cambio en las tablas de la base: qué cuenta y qué ficha | Las consultas que solo leen |
-| `agente` | `agentes` | lunes 9 | Cada acción de `asistente-catalogo`: qué hizo, sobre qué y a pedido de quién | Lo que hacen las personas |
+| `agente` | `agentes` | lunes 9 | Cada archivo que lee `asistente-catalogo`: cuál y a pedido de quién | Los cambios que hace en la base, ni lo que hacen las personas |
 
 `archivos` guarda los documentos compartidos y `catalogo`, la base de libros. `bibliobus` es la computadora del ómnibus.
 
@@ -109,13 +109,13 @@ La base tiene tres tablas:
    ```
 
    Tienen que salir cinco filas, seguidas. Si salen 53, el primer `____` no está mirando desde cuándo se espera cada fuente.
-4. **Buscá las horas tranquilas.** En `archivos`, el servicio `copias` entra todas las horas. Cambiá solo el `HAVING` para ver las horas de `archivos` que **tienen señal y no tienen eventos**. ¿Cuántas son?
+4. **Buscá las horas tranquilas.** En `archivos`, el servicio `copias` entra todas las horas. Copiá el archivo, `cp trabajo/huecos.sql trabajo/tranquilas.sql`, y trabajá en la copia. Cambiá solo el `HAVING` para ver las horas de `archivos` que **tienen señal y no tienen eventos**. ¿Cuántas son?
 5. Poné lado a lado las cinco horas del paso 3 y las del paso 4. Si no hubiera señales, ¿qué verías en cada caso?
 6. Anotá en `trabajo/respuestas.txt` los renglones `nunca`, `sin-datos` y `tranquilas`. El comienzo del archivo muestra el formato. «Desde» es la primera hora del problema y «hasta», la primera que ya no lo tiene.
 
 Sin Linux ni macOS: **salidas A**.
 
-**Para retomar:** guardá `respuestas.txt` y tu `huecos.sql`. Este es un buen lugar para cortar.
+**Para retomar:** guardá `respuestas.txt`, `huecos.sql` y `tranquilas.sql`. Este es un buen lugar para cortar.
 
 ## 4. Lo que llegó tarde y lo que llegó dos veces (25 min)
 
@@ -127,7 +127,7 @@ Sin Linux ni macOS: **salidas A**.
    ```
 
 2. Una de las parejas se destaca. Escribí una consulta que muestre **qué horas del hecho** tienen líneas con más de dos horas de demora, y cuándo llegaron la primera y la última. Podés partir de `demora.sql`: agrupá por `substr(hora, 1, 13)`, dejá afuera las repetidas y agregá en el `WHERE` que la demora sea mayor que 2.
-3. **Volvé al viernes.** Imaginá que hacés la búsqueda de huecos el viernes 13 a las 18:30. En `huecos.sql`, sacá el `HAVING` del paso 4 y volvé al del paso 3. Después agregá al `JOIN` de `horas` la condición `AND h.hora < '2026-11-13T18'`, y al `LEFT JOIN`, `AND v.hora_llegada <= '2026-11-13T18:30:00Z'`. **Predecí** qué filas nuevas aparecen, y correla. ¿Qué habrías contestado ese día sobre `puesto-2`?
+3. **Volvé al viernes.** Imaginá que hacés la búsqueda de huecos el viernes 13 a las 18:30. En `huecos.sql`, agregá al `JOIN` de `horas` la condición `AND h.hora < '2026-11-13T18'`, y al `LEFT JOIN`, `AND v.hora_llegada <= '2026-11-13T18:30:00Z'`. **Predecí** qué filas nuevas aparecen, y correla. ¿Qué habrías contestado ese día sobre `puesto-2`? Al terminar, sacá esas dos condiciones de `huecos.sql`: en la parte 6 lo vas a usar con otra semana.
 4. **Buscá lo repetido.** Contá las filas con `repite IS NOT NULL` por fuente, equipo y hora. Después mirá esa hora completa:
 
    ```sh
