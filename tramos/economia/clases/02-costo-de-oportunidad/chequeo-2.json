@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "En el club de astronomía, ¿cuál es la combinación de dos trabajos que entra en 10 horas y cuánto ahorra? Si el club la elige, ¿cuál es su costo de oportunidad?",
+      "respuesta_modelo": "Q y R: 5 más 5 son 10 horas, y 52 más 50 son 102 por año. Su costo de oportunidad es 66, lo que ahorraba P, la mejor alternativa que queda.",
+      "explicacion": "Q y R ahorran 102 y dejan afuera a P, que ahorraba 66. El trabajo que gana en las dos reglas rápidas no está en la mejor combinación. Si no recordás los números, sirve la idea: dos trabajos que rinden un poco menos llenan las horas que P dejaba vacías."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una escuela de cerámica tiene 15 horas y tres trabajos que se hacen enteros. M lleva 10 horas y ahorra 130 por año; N lleva 8 y ahorra 96; O lleva 7 y ahorra 80. ¿Qué conviene hacer?",
+      "opciones": [
+        "N y O",
+        "M",
+        "M y O"
+      ],
+      "correcta": 0,
+      "explicacion": "N y O: 15 horas y 176 por año. M sola ahorra 130 y deja 5 horas sin uso. Si elegiste M, seguiste una regla rápida: es la que más ahorra y también la que más rinde por hora. M y O ahorrarían 210, pero llevan 17 horas y no entran: conviene sumar las horas antes que el ahorro."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Alguien arma la lista de combinaciones y encuentra que F y G juntos ya se pasan del tope de horas. Falta mirar F, G y H juntos. H es el que más ahorra de todos. ¿Qué hace?",
+      "opciones": [
+        "La suma igual, porque H puede compensar con su ahorro",
+        "La tacha sin sumarla, porque lleva más horas que F y G",
+        "La tacha, y también tacha todas las que tienen a H"
+      ],
+      "correcta": 1,
+      "explicacion": "La tacha sin sumarla. Si F y G no entran, con H llevan todavía más horas. El ahorro de H no agranda el tope, así que la primera opción mezcla las dos columnas. La tercera tacha de más: H sola, o H con uno solo de los otros, puede entrar."
+    }
+  ]
+}
