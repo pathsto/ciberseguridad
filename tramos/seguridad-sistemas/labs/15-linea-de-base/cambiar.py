@@ -50,6 +50,8 @@ def aplicar(ve, parche, al_reves=False):
         else:
             existe = d["antes_existia"] if al_reves else d["despues_existe"]
             ve[clave] = "".join(r + "\n" for r in renglones) if existe or renglones else None
+        if clave.startswith("permisos"):               # un dato, no un archivo: sin salto de renglón
+            ve[clave] = "".join(renglones) or None
 
 
 def orden(texto):

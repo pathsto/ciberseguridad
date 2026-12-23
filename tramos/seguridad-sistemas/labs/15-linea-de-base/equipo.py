@@ -47,10 +47,11 @@ class Maquina:
             raise NoPude(f"{ruta}: {error.strerror}") from None
 
     def listar(self, carpeta):
-        """Los nombres de los archivos comunes de una carpeta. No cuenta subcarpetas ni enlaces."""
+        """Los nombres de los archivos comunes de una carpeta. No cuenta subcarpetas, enlaces ni nombres que
+        empiezan con punto: sudo, cron y systemd tampoco los usan."""
         try:
             with os.scandir(carpeta) as entradas:
-                return sorted(e.name for e in entradas if e.is_file(follow_symlinks=False))
+                return sorted(e.name for e in entradas if e.is_file(follow_symlinks=False) and not e.name.startswith("."))
         except (FileNotFoundError, NotADirectoryError):
             return []
         except OSError as error:
@@ -114,9 +115,20 @@ class Foto:
         clave = " ".join(str(p) for p in pedido)
         if self.comun and clave in self.datos["sin_sudo"]:
             raise NoPude(self.datos["sin_sudo"][clave])
+        if clave not in self.datos["ve"] and pedido[:3] == ("correr", "systemctl", "show") and "-p" in pedido:
+            return self._propiedades(*pedido[3:])
         if clave not in self.datos["ve"]:
-            raise NoPude(f"{clave}: no está en la foto")
+            raise NoPude(f"{clave}: no está en la foto. Pedilo como en el comentario de la función")
         return self.datos["ve"][clave]
+
+    def _propiedades(self, unidad, _, pedidas):
+        """systemctl show con otras propiedades, o en otro orden, si la foto las tiene."""
+        for clave, texto in self.datos["ve"].items():
+            if clave.startswith(f"correr systemctl show {unidad} -p "):
+                hay = [r for r in texto.splitlines() if r.split("=")[0] in pedidas.split(",")]
+                if len(hay) == len(pedidas.split(",")):
+                    return "".join(r + "\n" for r in hay)
+        raise NoPude(f"systemctl show {unidad} -p {pedidas}: no está en la foto")
 
     def leer(self, ruta):
         return self._buscar("leer", ruta)

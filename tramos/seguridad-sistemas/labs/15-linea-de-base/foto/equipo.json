@@ -1,0 +1,77 @@
+{
+ "ve": {
+  "ahora": "2026-12-23T22:02:13+00:00",
+  "correr apt-cache policy sudo cron systemd": "sudo:\n  Installed: 1.9.16p2-3+deb13u9\n  Candidate: 1.9.16p2-3+deb13u9\n  Version table:\n *** 1.9.16p2-3+deb13u9 500\n        500 http://deb.debian.org/debian-security trixie-security/main amd64 Packages\n        100 /var/lib/dpkg/status\n     1.9.16p2-3+deb13u5 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\ncron:\n  Installed: 3.0pl1-197\n  Candidate: 3.0pl1-197\n  Version table:\n *** 3.0pl1-197 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\n        100 /var/lib/dpkg/status\nsystemd:\n  Installed: 257.13-1~deb13u1\n  Candidate: 257.13-1~deb13u1\n  Version table:\n *** 257.13-1~deb13u1 500\n        500 http://deb.debian.org/debian trixie/main amd64 Packages\n        100 /var/lib/dpkg/status\n",
+  "correr apt-mark showhold": "",
+  "correr journalctl -u agenda.service -n 1 -o cat": "127.0.0.1 - - [23/Dec/2026 22:02:10] \"GET / HTTP/1.1\" 200 -\n",
+  "correr systemctl cat copia-agenda.timer": "# /etc/systemd/system/copia-agenda.timer\n[Unit]\nDescription=Copia de todas las noches de Calesitas Tornavira\n\n[Timer]\nOnCalendar=*-*-* 02:30:00\n\n[Install]\nWantedBy=timers.target\n",
+  "correr systemctl show agenda.service -p User,NoNewPrivileges,ProtectSystem,UnitFileState,ActiveState,NeedDaemonReload": "User=agenda\nProtectSystem=strict\nNoNewPrivileges=yes\nActiveState=active\nUnitFileState=enabled\nNeedDaemonReload=no\n",
+  "correr systemctl show copia-agenda.service -p User,NoNewPrivileges,ProtectSystem,UnitFileState,ActiveState,NeedDaemonReload": "User=agenda\nProtectSystem=strict\nNoNewPrivileges=yes\nActiveState=inactive\nUnitFileState=static\nNeedDaemonReload=no\n",
+  "correr systemctl show copia-agenda.timer -p UnitFileState,ActiveState": "ActiveState=active\nUnitFileState=enabled\n",
+  "correr systemd-analyze cat-config systemd/journald.conf": "# /etc/systemd/journald.conf\n#  This file is part of systemd.\n#\n#  systemd is free software; you can redistribute it and/or modify it under the\n#  terms of the GNU Lesser General Public License as published by the Free\n#  Software Foundation; either version 2.1 of the License, or (at your option)\n#  any later version.\n#\n# Entries in this file show the compile time defaults. Local configuration\n# should be created by either modifying this file (or a copy of it placed in\n# /etc/ if the original file is shipped in /usr/), or by creating \"drop-ins\" in\n# the /etc/systemd/journald.conf.d/ directory. The latter is generally\n# recommended. Defaults can be restored by simply deleting the main\n# configuration file and all drop-ins located in /etc/.\n#\n# Use 'systemd-analyze cat-config systemd/journald.conf' to display the full config.\n#\n# See journald.conf(5) for details.\n\n[Journal]\n#Storage=auto\n#Compress=yes\n#Seal=yes\n#SplitMode=uid\n#SyncIntervalSec=5m\n#RateLimitIntervalSec=30s\n#RateLimitBurst=10000\n#SystemMaxUse=\n#SystemKeepFree=\n#SystemMaxFileSize=\n#SystemMaxFiles=100\n#RuntimeMaxUse=\n#RuntimeKeepFree=\n#RuntimeMaxFileSize=\n#RuntimeMaxFiles=100\n#MaxRetentionSec=0\n#MaxFileSec=1month\n#ForwardToSyslog=no\n#ForwardToKMsg=no\n#ForwardToConsole=no\n#ForwardToWall=yes\n#TTYPath=/dev/console\n#MaxLevelStore=debug\n#MaxLevelSyslog=debug\n#MaxLevelKMsg=notice\n#MaxLevelConsole=info\n#MaxLevelWall=emerg\n#MaxLevelSocket=debug\n#LineMax=48K\n#ReadKMsg=yes\n#Audit=yes\n\n# /usr/lib/systemd/journald.conf.d/syslog.conf\n# Undo upstream commit 46b131574fdd7d77 for now. For details see\n#  http://lists.freedesktop.org/archives/systemd-devel/2014-November/025550.html\n\n[Journal]\nForwardToSyslog=yes\n\n# /etc/systemd/journald.conf.d/tornavira.conf\n# Calesitas Tornavira\n[Journal]\nStorage=persistent\nMaxRetentionSec=90day\n",
+  "indice_vence": "Wed, 30 Dec 2026 21:58:00 UTC",
+  "leer //.ssh/authorized_keys": null,
+  "leer /bin/.ssh/authorized_keys": null,
+  "leer /dev/.ssh/authorized_keys": null,
+  "leer /etc/cron.d/e2scrub_all": "30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/libexec/e2fsprogs/e2scrub_all_cron\n10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r\n",
+  "leer /etc/cron.d/tornavira": "# Calesitas Tornavira: los lunes a las 6, aparta la copia de la semana.\n0 6 * * 1 agenda /usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/semana.csv\n",
+  "leer /etc/crontab": "# /etc/crontab: system-wide crontab\n# Unlike any other crontab you don't have to run the `crontab'\n# command to install the new version when you edit this file\n# and files in /etc/cron.d. These files also have username fields,\n# that none of the other crontabs do.\n\nSHELL=/bin/sh\nPATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\n\n# Example of job definition:\n# .---------------- minute (0 - 59)\n# |  .------------- hour (0 - 23)\n# |  |  .---------- day of month (1 - 31)\n# |  |  |  .------- month (1 - 12) OR jan,feb,mar,apr ...\n# |  |  |  |  .---- day of week (0 - 6) (Sunday=0 or 7) OR sun,mon,tue,wed,thu,fri,sat\n# |  |  |  |  |\n# *  *  *  *  * user-name command to be executed\n17 *\t* * *\troot\tcd / && run-parts --report /etc/cron.hourly\n25 6\t* * *\troot\ttest -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; }\n47 6\t* * 7\troot\ttest -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; }\n52 6\t1 * *\troot\ttest -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }\n#\n",
+  "leer /etc/group": "root:x:0:\ndaemon:x:1:\nbin:x:2:\nsys:x:3:\nadm:x:4:\ntty:x:5:\ndisk:x:6:\nlp:x:7:\nmail:x:8:\nnews:x:9:\nuucp:x:10:\nman:x:12:\nproxy:x:13:\nkmem:x:15:\ndialout:x:20:\nfax:x:21:\nvoice:x:22:\ncdrom:x:24:\nfloppy:x:25:\ntape:x:26:\nsudo:x:27:estudiante\naudio:x:29:\ndip:x:30:\nwww-data:x:33:\nbackup:x:34:\noperator:x:37:\nlist:x:38:\nirc:x:39:\nsrc:x:40:\nshadow:x:42:\nutmp:x:43:\nvideo:x:44:\nsasl:x:45:\nplugdev:x:46:\nstaff:x:50:\ngames:x:60:\nusers:x:100:\nnogroup:x:65534:\nsystemd-journal:x:999:\nsystemd-network:x:998:\ncrontab:x:997:\n_ssh:x:101:\nestudiante:x:1000:\nmalvina:x:1001:\ndardo:x:1002:\nselva:x:1003:\nelvio:x:1004:\nagenda:x:995:\n",
+  "leer /etc/passwd": "root:x:0:0:root:/root:/bin/bash\ndaemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin\nbin:x:2:2:bin:/bin:/usr/sbin/nologin\nsys:x:3:3:sys:/dev:/usr/sbin/nologin\nsync:x:4:65534:sync:/bin:/bin/sync\ngames:x:5:60:games:/usr/games:/usr/sbin/nologin\nman:x:6:12:man:/var/cache/man:/usr/sbin/nologin\nlp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin\nmail:x:8:8:mail:/var/mail:/usr/sbin/nologin\nnews:x:9:9:news:/var/spool/news:/usr/sbin/nologin\nuucp:x:10:10:uucp:/var/spool/uucp:/usr/sbin/nologin\nproxy:x:13:13:proxy:/bin:/usr/sbin/nologin\nwww-data:x:33:33:www-data:/var/www:/usr/sbin/nologin\nbackup:x:34:34:backup:/var/backups:/usr/sbin/nologin\nlist:x:38:38:Mailing List Manager:/var/list:/usr/sbin/nologin\nirc:x:39:39:ircd:/run/ircd:/usr/sbin/nologin\n_apt:x:42:65534::/nonexistent:/usr/sbin/nologin\nnobody:x:65534:65534:nobody:/nonexistent:/usr/sbin/nologin\nsystemd-network:x:998:998:systemd Network Management:/:/usr/sbin/nologin\nsshd:x:996:65534:sshd user:/run/sshd:/usr/sbin/nologin\nestudiante:x:1000:1000::/home/estudiante:/bin/bash\nmalvina:x:1001:1001:Malvina Roca:/home/malvina:/bin/bash\ndardo:x:1002:1002:Dardo Luna:/home/dardo:/bin/bash\nselva:x:1003:1003:Selva Ibarra:/home/selva:/bin/bash\nelvio:x:1004:1004:Elvio Paz:/home/elvio:/bin/bash\nagenda:x:995:995:Servicio de la agenda:/nonexistent:/usr/sbin/nologin\n",
+  "leer /etc/shadow": "root:*:20805:0:99999:7:::\ndaemon:*:20805:0:99999:7:::\nbin:*:20805:0:99999:7:::\nsys:*:20805:0:99999:7:::\nsync:*:20805:0:99999:7:::\ngames:*:20805:0:99999:7:::\nman:*:20805:0:99999:7:::\nlp:*:20805:0:99999:7:::\nmail:*:20805:0:99999:7:::\nnews:*:20805:0:99999:7:::\nuucp:*:20805:0:99999:7:::\nproxy:*:20805:0:99999:7:::\nwww-data:*:20805:0:99999:7:::\nbackup:*:20805:0:99999:7:::\nlist:*:20805:0:99999:7:::\nirc:*:20805:0:99999:7:::\n_apt:*:20805:0:99999:7:::\nnobody:*:20805:0:99999:7:::\nsystemd-network:!*:20810:::::1:\nsshd:!*:20810::::::\nestudiante:!:20810:0:99999:7:::\nmalvina:!:20810:0:99999:7:::\ndardo:$y$(recortado):20810:0:99999:7:::\nselva:!:20810:0:99999:7:::\nelvio:!:20810:0:99999:7::20605:\nagenda:!:20810::::::\n",
+  "leer /etc/sudoers": "#\n# This file MUST be edited with the 'visudo' command as root.\n#\n# Please consider adding local content in /etc/sudoers.d/ instead of\n# directly modifying this file.\n#\n# See the man page for details on how to write a sudoers file.\n#\nDefaults\tenv_reset\nDefaults\tmail_badpass\nDefaults\tsecure_path=\"/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin\"\n\n# This fixes CVE-2005-4890 and possibly breaks some versions of kdesu\n# (#1011624, https://bugs.kde.org/show_bug.cgi?id=452532)\nDefaults\tuse_pty\n\n# This preserves proxy settings from user environments of root\n# equivalent users (group sudo)\n#Defaults:%sudo env_keep += \"http_proxy https_proxy ftp_proxy all_proxy no_proxy\"\n\n# This allows running arbitrary commands, but so does ALL, and it means\n# different sudoers have their choice of editor respected.\n#Defaults:%sudo env_keep += \"EDITOR\"\n\n# Completely harmless preservation of a user preference.\n#Defaults:%sudo env_keep += \"GREP_COLOR\"\n\n# While you shouldn't normally run git as root, you need to with etckeeper\n#Defaults:%sudo env_keep += \"GIT_AUTHOR_* GIT_COMMITTER_*\"\n\n# Per-user preferences; root won't have sensible values for them.\n#Defaults:%sudo env_keep += \"EMAIL DEBEMAIL DEBFULLNAME\"\n\n# \"sudo scp\" or \"sudo rsync\" should be able to use your SSH agent.\n#Defaults:%sudo env_keep += \"SSH_AGENT_PID SSH_AUTH_SOCK\"\n\n# Ditto for GPG agent\n#Defaults:%sudo env_keep += \"GPG_AGENT_INFO\"\n\n# Host alias specification\n\n# User alias specification\n\n# Cmnd alias specification\n\n# User privilege specification\nroot\tALL=(ALL:ALL) ALL\n\n# Allow members of group sudo to execute any command\n%sudo\tALL=(ALL:ALL) ALL\n\n# See sudoers(5) for more information on \"@include\" directives:\n\n@includedir /etc/sudoers.d\n",
+  "leer /etc/sudoers.d/README": "#\n# The default /etc/sudoers file created on installation of the\n# sudo  package now includes the directive:\n# \n# \t@includedir /etc/sudoers.d\n# \n# This will cause sudo to read and parse any files in the /etc/sudoers.d \n# directory that do not end in '~' or contain a '.' character, if it\n# exists. It is not an error if the directory does not exist.\n# \n# Note also, that because sudoers contents can vary widely, no attempt is \n# made to add this directive to existing sudoers files on upgrade.  Feel free\n# to add the above directive to the end of your /etc/sudoers file to enable \n# this functionality for existing installations if you wish!\n# Sudo versions older than 1.9.1 will only support the old syntax\n# #includedir. That means that the sudo versions in Debian bullseye (11)\n# and later will happily accept both @includedir and #includedir.\n#\n# Finally, please note that using the visudo command is the recommended way\n# to update sudoers content, since it protects against many failure modes.\n# See the man page for visudo and sudoers for more information.\n#\n",
+  "leer /etc/sudoers.d/agenda-dardo": "# Calesitas Tornavira\ndardo ALL=(root) /usr/bin/systemctl restart agenda.service\n",
+  "leer /home/dardo/.ssh/authorized_keys": "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBPRfyqsw7ScKF0B9YEGCeFgBY6rd9gSXFw+p8ivYWLO+VJsyd3zfi8TVcoFThdxstYZpEvJiYR3F06XCHvPEkSG8ttV12bg+nuToKpjGrA7R9+OS306qW6h1hrw0/qg1Fg== dardo@taller\necdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBDBMSrvEvYPA+cZfXk8IAzSKpeMX8WMxW4FgUJV9BNSM/EHX0G7JzQeZ2Pz73SzEqnH3FtiFJXAFU0uOhvv09RJLS9oCd5+XL0TaNE/jYd4Tlb/MJ7N9o6Dr6H6K2wNJsg== dardo@notebook-anterior\n",
+  "leer /home/dardo/.ssh/authorized_keys2": null,
+  "leer /home/elvio/.ssh/authorized_keys": null,
+  "leer /home/estudiante/.ssh/authorized_keys": null,
+  "leer /home/malvina/.ssh/authorized_keys": "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBEh5+ZphbtKhx5T5NIBmRCdMjFK/2mAdK9Q4uQHSPA7eFKM3nZCg+vycirnSMfs3r/9ZWwE5tsGuzG2i61IdMw9fRKYAmY7t+jjlIat+nqZBTYE5zItjzdHczkhLIzSwRg== malvina@notebook\n",
+  "leer /home/malvina/.ssh/authorized_keys2": null,
+  "leer /home/selva/.ssh/authorized_keys": "restrict,command=\"/usr/local/bin/ver-agenda\" ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBN+cTPUuvHStRC7PJa/rx5w9pk5Zy0MprXi8X9z4caoO7agKbQl8I0hdgPxGmgNND5c21QJ4sjebhe9OHqHAU1oh5Ps3VrtbssPXORX4qHd1N2MgSKK37Sisq5WjzGMYFQ== selva@mostrador\n",
+  "leer /home/selva/.ssh/authorized_keys2": null,
+  "leer /nonexistent/.ssh/authorized_keys": null,
+  "leer /root/.ssh/authorized_keys": null,
+  "leer /run/ircd/.ssh/authorized_keys": null,
+  "leer /run/sshd/.ssh/authorized_keys": null,
+  "leer /usr/games/.ssh/authorized_keys": null,
+  "leer /usr/sbin/.ssh/authorized_keys": null,
+  "leer /var/backups/.ssh/authorized_keys": null,
+  "leer /var/cache/man/.ssh/authorized_keys": null,
+  "leer /var/lib/tornavira-15/cuentas-previas": "root\ndaemon\nbin\nsys\nsync\ngames\nman\nlp\nmail\nnews\nuucp\nproxy\nwww-data\nbackup\nlist\nirc\n_apt\nnobody\nsystemd-network\nsshd\nestudiante\n",
+  "leer /var/lib/tornavira-15/grupo-sudo": "estudiante\n",
+  "leer /var/list/.ssh/authorized_keys": null,
+  "leer /var/mail/.ssh/authorized_keys": null,
+  "leer /var/spool/lpd/.ssh/authorized_keys": null,
+  "leer /var/spool/news/.ssh/authorized_keys": null,
+  "leer /var/spool/uucp/.ssh/authorized_keys": null,
+  "leer /var/www/.ssh/authorized_keys": null,
+  "listar /etc/cron.d": [
+   "e2scrub_all",
+   "tornavira"
+  ],
+  "listar /etc/cron.daily": [
+   "apt-compat",
+   "dpkg"
+  ],
+  "listar /etc/sudoers.d": [
+   "README",
+   "agenda-dardo"
+  ],
+  "listar /etc/systemd/system": [
+   "agenda.service",
+   "copia-agenda.service",
+   "copia-agenda.timer"
+  ],
+  "listar /var/spool/cron/crontabs": [],
+  "permisos /opt/tornavira": "755 root root",
+  "permisos /opt/tornavira/agenda.py": "644 root root"
+ },
+ "sin_sudo": {
+  "correr journalctl -u agenda.service -n 1 -o cat": "journalctl -u agenda.service -n 1 -o cat: No journal files were opened due to insufficient permissions.",
+  "leer /etc/shadow": "/etc/shadow: Permission denied",
+  "leer /etc/sudoers": "/etc/sudoers: Permission denied",
+  "leer /root/.ssh/authorized_keys": "/root/.ssh/authorized_keys: Permission denied",
+  "listar /var/spool/cron/crontabs": "/var/spool/cron/crontabs: Permission denied"
+ }
+}

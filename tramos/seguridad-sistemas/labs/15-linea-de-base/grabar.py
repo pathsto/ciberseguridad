@@ -54,7 +54,7 @@ def grabar():
 def diferencias(antes, despues):
     parche = {}
     for clave in sorted(set(antes) | set(despues)):
-        if clave == "ahora":
+        if clave == "ahora" or "journalctl" in clave:     # cambian solos
             continue
         a, b = antes.get(clave), despues.get(clave)
         if clave in antes and clave in despues and a == b:

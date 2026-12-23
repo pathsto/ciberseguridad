@@ -37,6 +37,8 @@ python3 mirar.py > /tmp/primera.txt; exigir 'primera corrida' 1 $?
 cat /tmp/primera.txt
 exigir 'una diferencia de antes' 1 "$(distintas /tmp/primera.txt)"
 titulo 'Lo mismo, sin sudo'
+# Con un mensaje propio en el journal, como en una cuenta que ya se usó.
+runuser -u estudiante -- logger 'mensaje de prueba'; sleep 1; journalctl --flush; ls /var/log/journal/*
 runuser -u estudiante -- python3 -B mirar.py > /tmp/comun.txt; exigir 'sin sudo' 2 $?
 cat /tmp/comun.txt
 titulo 'Con journalctl -q, sin sudo'

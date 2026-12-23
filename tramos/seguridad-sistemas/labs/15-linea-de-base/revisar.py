@@ -160,17 +160,20 @@ def decisiones(e, en_vivo):
     diario = e.correr("systemd-analyze", "cat-config", "systemd/journald.conf")
     # Las tareas propias: los crontab de las cuentas del caso, y los archivos de cron que no trae ningún paquete.
     cron_propio = renglones(e.leer("/etc/cron.d/tornavira"))
+    crontabs, diarias = set(e.listar("/var/spool/cron/crontabs")), e.listar("/etc/cron.daily")
+    llaves = {n: claves_de(e, n) for n in ("malvina", "dardo", "selva", "elvio")}
+    dueños = [e.permisos("/opt/tornavira/agenda.py"), e.permisos("/opt/tornavira")]
 
     cumple = {
         1: "malvina" in abiertas & con_terminal and "malvina" not in usable,
         2: {"dardo", "selva"} <= abiertas & con_terminal and "dardo" in usable and "selva" not in usable,
         3: "elvio" in passwd and "elvio" not in usable and dia <= hoy,
-        4: abiertas <= previas | {"malvina", "dardo", "selva"} and [n for n, c in passwd.items() if c[2] == "0"] == ["root"],
+        4: abiertas <= previas | {"malvina", "dardo", "selva", "elvio"} and [n for n, c in passwd.items() if c[2] == "0"] == ["root"],
         5: reglas_de_dardo(e) == ["dardo ALL=(root) /usr/bin/systemctl restart agenda.service"],
         6: set(grupos["sudo"].split(",")) - {""} == administran,
-        7: claves_de(e, "malvina") == [("", huella("malvina"))] and claves_de(e, "dardo") == [("", huella("dardo"))]
-           and [h for _, h in claves_de(e, "selva")] == [huella("selva")] and not claves_de(e, "elvio"),
-        8: [limites for limites, _ in claves_de(e, "selva")] == ['restrict,command="/usr/local/bin/ver-agenda"'],
+        7: llaves["malvina"] == [("", huella("malvina"))] and llaves["dardo"] == [("", huella("dardo"))]
+           and [h for _, h in llaves["selva"]] == [huella("selva")] and not llaves["elvio"],
+        8: [limites for limites, _ in llaves["selva"]] == ['restrict,command="/usr/local/bin/ver-agenda"'],
         9: agenda == {"User": "agenda", "NoNewPrivileges": "yes", "ProtectSystem": "strict", "UnitFileState": "enabled",
                       "ActiveState": "active", "NeedDaemonReload": "no"},
         10: not unidades & {"avisos.service"} and {"agenda.service", "copia-agenda.service", "copia-agenda.timer"} <= unidades,
@@ -178,11 +181,11 @@ def decisiones(e, en_vivo):
             and copia["ActiveState"] != "failed" and len(horas) == 1
             and re.fullmatch(r"OnCalendar=\*-\*-\* 0[1-4]:[0-5]\d(:[0-5]\d)?", horas[0]) is not None,
         12: cron_propio == ["0 6 * * 1 agenda /usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/semana.csv"]
-            and not set(e.listar("/var/spool/cron/crontabs")) & {"malvina", "dardo", "selva", "elvio", "agenda"}
-            and "limpieza" not in e.listar("/etc/cron.daily"),
+            and not crontabs & {"malvina", "dardo", "selva", "elvio", "agenda"}
+            and "limpieza" not in diarias,
         13: not {"sudo", "cron", "systemd"} & set(e.correr("apt-mark", "showhold").split()),
         14: ultimo(diario, "Storage") == "persistent" and ultimo(diario, "MaxRetentionSec") == "90day",
-        15: e.permisos("/opt/tornavira/agenda.py") == "644 root root" and e.permisos("/opt/tornavira") == "755 root root",
+        15: dueños == ["644 root root", "755 root root"],
     }
     if en_vivo and cumple[9]:
         # Lo que dice la unidad y lo que corre pueden ser distintos: se mira el proceso.

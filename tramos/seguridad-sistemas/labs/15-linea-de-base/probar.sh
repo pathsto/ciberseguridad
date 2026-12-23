@@ -11,7 +11,7 @@ if [[ $(id -u) != 0 ]]; then
         if $orden > /dev/null 2>&1; then echo "$orden corrió sin root" >&2; exit 1; fi
     done
 fi
-if [[ -f probar.py && -f ../../clases/15-volver-a-comprobar/solucion-practica.md ]]; then
+if [[ -f ../../clases/15-volver-a-comprobar/solucion-practica.md ]]; then
     python3 -B probar.py
 else
     echo 'Sin probar acá: la solución está en la carpeta de la clase, que no entra en la imagen.'

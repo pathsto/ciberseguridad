@@ -29,7 +29,8 @@ crear() {
         [[ ! -e $algo ]] || falla "ya existe $algo y no es de este script. Si es de otra clase, usá su «borrar»."
     done
 
-    install -d -m 755 "$datos" "$programas" "$srv" "$(dirname "$diario")"
+    install -d -m 755 "$datos" "$programas" "$srv"
+    if [[ ! -d $(dirname "$diario") ]]; then install -d -m 755 "$(dirname "$diario")"; touch "$datos/carpeta-diario"; fi
     # Las cuentas que ya entraban en este equipo: la tuya y las que tengas.
     getent passwd | cut -d: -f1 > "$datos/cuentas-previas"
     getent group sudo | cut -d: -f4 > "$datos/grupo-sudo"
@@ -88,6 +89,7 @@ borrar() {
         if getent passwd "$c" > /dev/null; then userdel -r "$c" 2> /dev/null || falla "no pude borrar $c: cerrá sus sesiones y repetí."; fi
     done
     if getent passwd agenda > /dev/null; then userdel agenda; fi
+    if [[ -e $datos/carpeta-diario ]]; then rmdir --ignore-fail-on-non-empty "$(dirname "$diario")"; fi
     rm -rf "$datos"
     echo 'Listo. Tus archivos siguen en esta carpeta.'
 }

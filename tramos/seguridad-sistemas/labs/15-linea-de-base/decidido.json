@@ -15,8 +15,8 @@
   "claves": {},
   "servicios": {},
   "tareas": {
-    "/etc/crontab": "COMPLETAR",
-    "/etc/cron.d/e2scrub_all": "COMPLETAR"
+    "/etc/crontab": "SHELL=/bin/sh | PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin | 17 * * * * root cd / && run-parts --report /etc/cron.hourly | 25 6 * * * root test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.daily; } | 47 6 * * 7 root test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.weekly; } | 52 6 1 * * root test -x /usr/sbin/anacron || { cd / && run-parts --report /etc/cron.monthly; }",
+    "/etc/cron.d/e2scrub_all": "30 3 * * 0 root test -e /run/systemd/system || SERVICE_MODE=1 /usr/libexec/e2fsprogs/e2scrub_all_cron | 10 3 * * * root test -e /run/systemd/system || SERVICE_MODE=1 /sbin/e2scrub_all -A -r"
   },
   "versiones": {
     "paquetes retenidos": "ninguno",

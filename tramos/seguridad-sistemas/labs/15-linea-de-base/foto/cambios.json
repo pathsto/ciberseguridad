@@ -1,0 +1,303 @@
+{
+ "avisos": {
+  "correr systemctl show avisos.service -p User,NoNewPrivileges,ProtectSystem,UnitFileState,ActiveState,NeedDaemonReload": {
+   "saca": [],
+   "pone": [
+    "User=",
+    "ProtectSystem=no",
+    "NoNewPrivileges=no",
+    "ActiveState=active",
+    "UnitFileState=enabled",
+    "NeedDaemonReload=no"
+   ],
+   "antes_existia": false,
+   "despues_existe": true
+  },
+  "listar /etc/systemd/system": {
+   "saca": [],
+   "pone": [
+    "avisos.service"
+   ],
+   "antes_existia": true,
+   "despues_existe": true,
+   "lista": true
+  }
+ },
+ "clave-extra": {
+  "leer /home/dardo/.ssh/authorized_keys2": {
+   "saca": [],
+   "pone": [],
+   "antes_existia": false,
+   "despues_existe": false
+  },
+  "leer /home/elvio/.ssh/authorized_keys2": {
+   "saca": [],
+   "pone": [],
+   "antes_existia": false,
+   "despues_existe": false
+  },
+  "leer /home/malvina/.ssh/authorized_keys": {
+   "saca": [],
+   "pone": [
+    "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBOPimq8fy481MDA1433ElGkjMScRpwXxrJj6spoCr9GeS7TbTmBW0rLyyOvEhytbX0uNif/GFqfQDdltzwCl3B0BHKZEshuNgCd+FbNCvsXdr6t7x52Qc/yjABtsLbgDKA== notebook"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "clave-vieja": {
+  "leer /home/dardo/.ssh/authorized_keys": {
+   "saca": [
+    "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBDBMSrvEvYPA+cZfXk8IAzSKpeMX8WMxW4FgUJV9BNSM/EHX0G7JzQeZ2Pz73SzEqnH3FtiFJXAFU0uOhvv09RJLS9oCd5+XL0TaNE/jYd4Tlb/MJ7N9o6Dr6H6K2wNJsg== dardo@notebook-anterior"
+   ],
+   "pone": [],
+   "antes_existia": true,
+   "despues_existe": true
+  },
+  "leer /home/elvio/.ssh/authorized_keys2": {
+   "saca": [],
+   "pone": [],
+   "antes_existia": false,
+   "despues_existe": false
+  }
+ },
+ "como-root": {
+  "correr systemctl show agenda.service -p User,NoNewPrivileges,ProtectSystem,UnitFileState,ActiveState,NeedDaemonReload": {
+   "saca": [
+    "User=agenda"
+   ],
+   "pone": [
+    "User=root"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "cron-dardo": {
+  "leer /var/spool/cron/crontabs/dardo": {
+   "saca": [],
+   "pone": [
+    "*/10 * * * * /usr/bin/true"
+   ],
+   "antes_existia": false,
+   "despues_existe": true
+  },
+  "listar /var/spool/cron/crontabs": {
+   "saca": [],
+   "pone": [
+    "dardo"
+   ],
+   "antes_existia": true,
+   "despues_existe": true,
+   "lista": true
+  }
+ },
+ "cron-diario": {
+  "listar /etc/cron.daily": {
+   "saca": [],
+   "pone": [
+    "limpieza"
+   ],
+   "antes_existia": true,
+   "despues_existe": true,
+   "lista": true
+  }
+ },
+ "elvio": {
+  "leer /etc/shadow": {
+   "saca": [
+    "elvio:!:20810:0:99999:7::20605:"
+   ],
+   "pone": [
+    "elvio:!:20810:0:99999:7:::"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "grupo": {
+  "leer /etc/group": {
+   "saca": [
+    "sudo:x:27:estudiante"
+   ],
+   "pone": [
+    "sudo:x:27:estudiante,selva"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "otra-hora": {
+  "correr systemctl cat copia-agenda.timer": {
+   "saca": [
+    "OnCalendar=*-*-* 02:30:00"
+   ],
+   "pone": [
+    "OnCalendar=*-*-* 03:45:00"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "otro-archivo": {
+  "leer /home/dardo/.ssh/authorized_keys2": {
+   "saca": [],
+   "pone": [
+    "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBJHrzyKq5Cjq+sz9zviGH8/kRR+3KFHE+AYv7HCPeESBm59tunx7Xm4lu9anJmPpZuKtnIQVHWQth+SGGg48wMwhZhFEloOO1MmflBvzHUlhZt6/NwhSQh8S2PXJO+niiw== respaldo"
+   ],
+   "antes_existia": false,
+   "despues_existe": true
+  },
+  "leer /home/elvio/.ssh/authorized_keys2": {
+   "saca": [],
+   "pone": [],
+   "antes_existia": false,
+   "despues_existe": false
+  }
+ },
+ "programa-abierto": {
+  "permisos /opt/tornavira/agenda.py": {
+   "saca": [
+    "644 root root"
+   ],
+   "pone": [
+    "666 root root"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "regla-ancha": {
+  "leer /etc/sudoers.d/agenda-dardo": {
+   "saca": [
+    "dardo ALL=(root) /usr/bin/systemctl restart agenda.service"
+   ],
+   "pone": [
+    "dardo ALL=(root) /usr/bin/systemctl restart agenda.service, /usr/bin/systemctl stop agenda.service"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "regla-mudada": {
+  "leer /etc/sudoers.d/agenda-dardo": {
+   "saca": [
+    "dardo ALL=(root) /usr/bin/systemctl restart agenda.service"
+   ],
+   "pone": [],
+   "antes_existia": true,
+   "despues_existe": false
+  },
+  "leer /etc/sudoers.d/tornavira-dardo": {
+   "saca": [],
+   "pone": [
+    "dardo ALL=(root) /usr/bin/systemctl restart agenda.service"
+   ],
+   "antes_existia": false,
+   "despues_existe": true
+  },
+  "listar /etc/sudoers.d": {
+   "saca": [
+    "agenda-dardo"
+   ],
+   "pone": [
+    "tornavira-dardo"
+   ],
+   "antes_existia": true,
+   "despues_existe": true,
+   "lista": true
+  }
+ },
+ "retenido": {
+  "correr apt-mark showhold": {
+   "saca": [],
+   "pone": [
+    "sudo"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "shell": {
+  "leer /etc/passwd": {
+   "saca": [
+    "malvina:x:1001:1001:Malvina Roca:/home/malvina:/bin/bash"
+   ],
+   "pone": [
+    "malvina:x:1001:1001:Malvina Roca:/home/malvina:/bin/dash"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "sin-copia": {
+  "correr systemctl show copia-agenda.timer -p UnitFileState,ActiveState": {
+   "saca": [
+    "ActiveState=active",
+    "UnitFileState=enabled"
+   ],
+   "pone": [
+    "ActiveState=inactive",
+    "UnitFileState=disabled"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "sin-limites": {
+  "leer /home/selva/.ssh/authorized_keys": {
+   "saca": [
+    "restrict,command=\"/usr/local/bin/ver-agenda\" ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBN+cTPUuvHStRC7PJa/rx5w9pk5Zy0MprXi8X9z4caoO7agKbQl8I0hdgPxGmgNND5c21QJ4sjebhe9OHqHAU1oh5Ps3VrtbssPXORX4qHd1N2MgSKK37Sisq5WjzGMYFQ== selva@mostrador"
+   ],
+   "pone": [
+    "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBN+cTPUuvHStRC7PJa/rx5w9pk5Zy0MprXi8X9z4caoO7agKbQl8I0hdgPxGmgNND5c21QJ4sjebhe9OHqHAU1oh5Ps3VrtbssPXORX4qHd1N2MgSKK37Sisq5WjzGMYFQ== selva@mostrador"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ },
+ "soporte": {
+  "leer /etc/group": {
+   "saca": [],
+   "pone": [
+    "soporte:x:1005:"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  },
+  "leer /etc/passwd": {
+   "saca": [],
+   "pone": [
+    "soporte:x:1005:1005:Soporte:/home/soporte:/bin/bash"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  },
+  "leer /etc/shadow": {
+   "saca": [],
+   "pone": [
+    "soporte:!:20810:0:99999:7:::"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  },
+  "leer /home/soporte/.ssh/authorized_keys": {
+   "saca": [],
+   "pone": [],
+   "antes_existia": false,
+   "despues_existe": false
+  }
+ },
+ "un-dia": {
+  "correr systemd-analyze cat-config systemd/journald.conf": {
+   "saca": [],
+   "pone": [
+    "",
+    "[Journal]",
+    "MaxRetentionSec=1day"
+   ],
+   "antes_existia": true,
+   "despues_existe": true
+  }
+ }
+}
