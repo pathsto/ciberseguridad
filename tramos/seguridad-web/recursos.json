@@ -276,6 +276,72 @@
       "revisado": null
     },
     {
+      "id": "marcos-mdn",
+      "titulo": "Content-Security-Policy: frame-ancestors directive",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/frame-ancestors",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leída entera. Dice quién puede mostrar una página en un marco, que default-src no la reemplaza y que no vale en una etiqueta <meta>.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "referrer-mdn",
+      "titulo": "Referrer-Policy header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: los valores, el efecto sobre la cabecera Origin y los ejemplos. La versión en castellano todavía da como predeterminado un valor que cambió.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "hsts-mdn-es",
+      "titulo": "Strict-Transport-Security",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "es",
+      "por_que": "Clase 7. Leída entera. Explica en castellano qué recuerda el navegador, por cuánto tiempo, y que ignora la cabecera si llega por HTTP.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "hsts-mdn-en",
+      "titulo": "Strict-Transport-Security header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 7. Leída entera. Es más completa que la versión en castellano: direcciones IP, subdominios, certificados vencidos y cómo se desactiva.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "hsts-owasp",
+      "titulo": "HTTP Strict Transport Security Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Strict_Transport_Security_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: «Threats» y «Examples». Propone un plazo corto al empezar y avisa qué consecuencias tiene preload.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "flask-api",
+      "titulo": "API (Flask)",
+      "autor": "Pallets",
+      "url": "https://flask.palletsprojects.com/en/stable/api/",
+      "licencia": "BSD-3-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: after_request en Flask y en Blueprint, y handle_exception. Dice a qué respuestas llega cada una. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "ingreso-owasp",
       "titulo": "Authentication Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",
