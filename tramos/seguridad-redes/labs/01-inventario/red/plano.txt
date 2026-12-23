@@ -1,0 +1,9 @@
+# Plano de la red del criadero. Red inventada para la clase.
+# Última actualización: 14 de marzo de 2026. Solo el galpón: 192.168.60.0/24.
+# equipo | dirección | MAC | dueño | para qué está
+router   | 192.168.60.1  | 02:00:00:60:00:01 | Irma  | une el galpón con la oficina, reparte direcciones y contesta nombres
+sondas   | 192.168.60.10 | 02:00:00:60:00:10 | Hugo  | junta las lecturas de oxígeno de los estanques
+archivos | 192.168.60.20 | 02:00:00:60:00:20 | Irma  | guarda las planillas
+balanza  | 192.168.60.30 | 02:00:00:60:00:30 | Celia | pesa los lotes
+sensor-1 | 192.168.60.41 | 02:00:00:60:00:41 | Hugo  | mide el oxígeno del estanque 1
+sensor-2 | 192.168.60.42 | 02:00:00:60:00:42 | Hugo  | mide el oxígeno del estanque 2

@@ -1,0 +1,32 @@
+{
+  "original": "e225ae20dfc4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An aquarium has twelve hosts in a single network. So that a host taken over by someone else does less damage, it’s divided into four networks, joined by a router that lets everything through. Which hosts can the host that was taken over open a connection to now?",
+      "opciones": [
+        "The same ones as before dividing it",
+        "Only the ones left in its network",
+        "Fewer: the router stops some of it"
+      ],
+      "explicacion": "The same ones. Dividing creates a place where traffic could be stopped, and here nobody stops anything: the router lets everything through. The most likely mistake is the second, which counts networks instead of counting hosts reached. The third assumes that a router stops something just by being there. A router joins networks: what stops traffic is its rules, and the ones that let through only what’s necessary are missing."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In an ice cream shop, `totem` (kiosk) and `caja` (till) are in the same subnet. The rule “forbid everything from `totem` to `caja`” is added on the router. What happens if `totem` tries to open a connection to `caja`?",
+      "opciones": [
+        "The rule stops it, because it names both hosts",
+        "The rule stops it only if it comes first in the list",
+        "The rule doesn’t see it: that traffic doesn’t go through the router"
+      ],
+      "explicacion": "The rule doesn’t see it. Between two hosts in the same subnet, traffic goes through the switch. The order of the rules, which does matter for what crosses the router, decides nothing here. The misleading part is that the rule is well written and names the right things, so when you read it, it seems to protect. To stop that connection you have to separate them into two subnets, isolate their ports on the switch or use `caja`’s firewall."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Three hosts are in three different subnets. The router allows `kiosco -> pedidos 443` and `pedidos -> stock 5432`, and nothing else. What can be said about `stock` if someone takes over `kiosco`?",
+      "opciones": [
+        "It’s out of reach: no rule goes from `kiosco` to `stock`",
+        "It’s within reach through `pedidos`, if `pedidos` falls too",
+        "It’s already compromised: a path of rules leads to it"
+      ],
+      "explicacion": "It’s within reach through `pedidos` (orders). The first option looks only at direct connections, which is the most common mistake when reviewing rules one by one. The third goes further than the data: a path says where someone could try to get, not that it has already happened. For that `pedidos` would have to fall, and then `stock`. The count assumes it can happen in order to know what’s at stake."
+    }
+  }
+}

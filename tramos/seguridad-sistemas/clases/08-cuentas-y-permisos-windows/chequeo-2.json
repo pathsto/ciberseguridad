@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé al ejercicio de `repuestos.txt`: 1) permite `R` a Ramiro; 2) heredada, niega `RD`, `WD` y `AD` a `Aprendices`; 3) heredada, permite `M` a `Taller`. ¿Qué pasa si Ramiro pide leer, y si pide leer y cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer: permitido por la 1. Leer y cambiar: permitido por la 3",
+        "Leer: negado por la 2. Leer y cambiar: negado por la 2",
+        "Leer: permitido por la 1. Leer y cambiar: negado por la 2"
+      ],
+      "correcta": 2,
+      "explicacion": "Permitido por la 1 y negado por la 2. En el primer pedido, la 1 da `RD` y no falta nada: el recorrido termina. En el segundo, después de la 1 faltan `WD` y `AD`, y la 2 los niega. La primera opción se saltea esa negación. La segunda es la más común: busca la negación primero, en lugar de seguir el orden."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un programa dejó mal dos archivos: `socios.txt` quedó sin lista de permisos y `cuotas.txt`, con una lista vacía. ¿Cuál es urgente, si lo que preocupa es que alguien lea lo que no debe?",
+      "tipo": "opcion",
+      "opciones": [
+        "`socios.txt`: sin lista, se le permite todo a cualquiera",
+        "`cuotas.txt`: nada en su lista prohíbe leerlo",
+        "Los dos por igual: ninguno tiene reglas"
+      ],
+      "correcta": 0,
+      "explicacion": "`socios.txt`. Sin lista no hay control. En `cuotas.txt` el recorrido termina enseguida, falta todo y se niega: molesta a quien lo necesita, pero no lo expone. Las otras dos opciones piensan que lo que no está prohibido se puede. En una lista de Windows es al revés: lo que nadie concede, se niega."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En Linux, `partes.txt` es `-rw-r--rw-`, del grupo `banda`. En Windows, la lista de otro `partes.txt` es: 1) `Banda:(R)`; 2) `Everyone:(W)`, donde `W` incluye `WD` y `AD`. Inés está en el grupo y no es la dueña. ¿En cuál de los dos puede cambiar el archivo, y por qué no da lo mismo?",
+      "respuesta_modelo": "En Windows sí y en Linux no. En Linux le toca una sola clase, la del grupo, que es `r--`. En Windows se recorren las dos entradas: la 1 no le da `WD` ni `AD`, la 2 sí, porque `Everyone` también está en su token, y nada los niega antes.",
+      "explicacion": "Los renglones parecen decir lo mismo, y la regla que los lee es otra. Linux elige una clase y se queda con ella. Windows junta lo que conceden todas las entradas de tu token hasta completar el pedido. El error más probable es contestar que en los dos puede, o que en ninguno, por mirar solo las letras. Para conseguir en Windows lo que hace Linux, haría falta negarle `WD` y `AD` a `Banda` antes de la 2."
+    }
+  ]
+}
