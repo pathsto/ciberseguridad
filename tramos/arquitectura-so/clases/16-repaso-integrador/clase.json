@@ -1,0 +1,169 @@
+{
+  "id": "arquitectura-so/16",
+  "titulo": "Repaso integrador: de qué unidad es el problema y qué prueba lo decide",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Reconocer lo que se vio en las clases 1 a 15 de este tramo: la caché y la memoria, los procesos y sus hilos, los permisos de una ruta, los contenedores y un script que se puede correr dos veces.",
+    "Correr en una carpeta los scripts del servidor con el imitador de la clase 15, o leer su salida en papel."
+  ],
+  "entender": [
+    "Por qué el mismo síntoma puede venir de dos unidades distintas, y qué hace que una prueba sirva para separarlas.",
+    "Por qué reparar lo primero que se encuentra puede dejar otra causa a la vista, o una falla que todavía no se nota."
+  ],
+  "construir": {
+    "que": "Un diagnóstico escrito de un servidor que publica un dato viejo, con su reparación y un script corregido; una instancia propia rota al azar, resuelta en voz alta y con reloj; y la carpeta de tu proyecto lista para publicar, sin datos de nadie, con su informe de verificación.",
+    "comprobar": "Volvé a correr el script corregido desde otra carpeta, con un día que no existe y con el archivo sin permiso de escritura: no tiene que decir «publicado» si no publicó. En el ensayo, compará la causa que diste con el número que guardó `romper.sh`. Si no coincide, repetilo otro día con otra instancia."
+  },
+  "objetivos": [
+    "Decidir de qué unidad es un problema a partir de un síntoma, y nombrar el dato que lo decide.",
+    "Diagnosticar y reparar, sin ayuda y sin conexión, un sistema que tiene más de una falla, y comprobar el resultado.",
+    "Explicar una decisión propia, predecir el efecto de un cambio y comprobarlo, en voz alta o con tu forma de comunicarte, y con tiempo limitado.",
+    "Preparar un proyecto para que otra persona lo revise, con la evidencia de cada resultado y sin claves, direcciones ni nombres reales."
+  ],
+  "requiere": [
+    "arquitectura-so/15"
+  ],
+  "minutos": 331,
+  "bibliografia": [
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés. §39.16, «Permission Bits And Access Control Lists», páginas 22 a 24 del capítulo 39. Es la lectura del tramo 1 de la práctica."
+    },
+    {
+      "ref": "sre-diagnostico",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se arma y se prueba una hipótesis sobre un sistema que falla. De ahí sale la idea de la prueba que separa, en la lectura 2."
+    },
+    {
+      "ref": "github-datos-sensibles",
+      "grupo": "base",
+      "para_que": "En inglés, con versión en español. Por qué una clave publicada se anula antes de limpiar la historia. Lo usa la lectura 3."
+    },
+    {
+      "ref": "rfc-ejemplos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué direcciones y qué nombres de dominio están reservados para usar en ejemplos."
+    },
+    {
+      "ref": "paginas-man-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. De esa lista, path_resolution(7): la `x` de cada carpeta del camino y la clase de permisos que se mira."
+    },
+    {
+      "ref": "paginas-man",
+      "grupo": "base",
+      "para_que": "En inglés. De esa lista, free(1), para leer `available`, y systemd-detect-virt(1), que usa `romper.sh`."
+    },
+    {
+      "ref": "paginas-man-procesos",
+      "grupo": "base",
+      "para_que": "En inglés. De esa lista, ps(1), para separar procesos de hilos con PID, LWP y NLWP."
+    },
+    {
+      "ref": "paginas-man-contenedores",
+      "grupo": "base",
+      "para_que": "En inglés. De esa lista, pid_namespaces(7): qué procesos se ven desde un contenedor. Es de la solución del error plantado."
+    },
+    {
+      "ref": "nginx-documentacion",
+      "grupo": "base",
+      "para_que": "En inglés. En la guía para principiantes, qué hace el proceso maestro y qué hacen los workers."
+    },
+    {
+      "ref": "shellcheck",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Un programa libre que lee un script y avisa de errores comunes. Pasale el `riego.sh` original y fijate cuáles de sus problemas no puede ver."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Es la memoria, reiniciala» (10 min)",
+      "texto": "Caso ficticio. Un club de ajedrez tiene un servidor en una máquina virtual que publica los horarios de los partidos. Ayer andaba. Hoy la página no abre, y en 40 minutos llegan los jugadores. No hay internet ni asistente. «Es la memoria, reiniciala», dice alguien. ¿Qué mirarías primero, qué después y qué en tercer lugar, y por qué en ese orden? ¿Qué harías antes de tocar nada? ¿Cómo sabrías que quedó reparado? Contestá sin buscar. Anotá también qué resultado te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "¿De qué es el problema? (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué mirar primero (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una prueba que separe, un cambio por vez (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Antes de tocar (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que mostrás y lo que sacás antes (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se publica (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Un repaso, un diagnóstico y un ensayo (210 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, separá lo que muestra la salida de lo que Bruno deduce. Después buscá, en las mismas salidas, una línea que no podría estar ahí si la deducción fuera cierta.",
+      "titulo": "El parte del camping (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

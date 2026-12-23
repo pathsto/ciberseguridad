@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un programa que hace cuentas sin parar corre con 4 hilos en una máquina virtual con 1 CPU virtual. La computadora real tiene 8 núcleos, casi libres. Para que termine antes, alguien lo cambia a 8 hilos. ¿Qué esperás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tarde más o menos lo mismo: los hilos se turnan en una sola CPU virtual",
+        "Que tarde cerca de la mitad: hay 8 núcleos y ahora hay 8 hilos",
+        "Que falle: no puede haber más hilos que CPU virtuales"
+      ],
+      "correcta": 0,
+      "explicacion": "Más o menos lo mismo. Adentro hay una CPU, y en cada momento corre un hilo solo. Los núcleos de la computadora real no se ven desde la máquina virtual. La segunda opción mezcla las dos máquinas: valdría si tuviera más CPU virtuales. La tercera tampoco: ya había 4 hilos con una CPU, y se turnaban. Si el programa pasara el tiempo esperando al disco, sumar hilos podría ayudar; acá hace cuentas. Es de las clases 3 a 5."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Dos procesos distintos escriben en pantalla la dirección de su variable `saldo`, y las dos dicen `0x5581c0de2010`. ¿Qué se sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que comparten la variable: si uno la cambia, el otro lo ve",
+        "Que uno pisó la memoria del otro, y el resultado no es confiable",
+        "Que cada uno tiene la suya: es la misma dirección virtual en dos espacios"
+      ],
+      "correcta": 2,
+      "explicacion": "Cada uno tiene la suya. Un programa ve direcciones virtuales, y cada proceso tiene su espacio de direcciones con su propia tabla. El mismo número puede llevar a lugares distintos de la memoria real. Para que la compartan tendrían que haberlo pedido, con memoria compartida, y la dirección sola no lo muestra. La prueba: cambiarla en uno y mirarla en el otro. Es de las clases 2 y 4."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un par revisa tu proyecto y quiere saber si la lista que entrega el servidor es la correcta. ¿Qué evidencia le sirve más?",
+      "tipo": "opcion",
+      "opciones": [
+        "La última línea de tu script, `listo`, con el código 0 y la fecha en que lo corriste",
+        "El pedido con su salida, el archivo original y la comparación entre los dos",
+        "La salida de `is-active` y la de `is-enabled`, con el nombre de la máquina"
+      ],
+      "correcta": 1,
+      "explicacion": "La comparación. La pregunta es por el contenido, y es la única que lo muestra. `listo` con 0 vale lo que el script comprueba: en el ensayo viste dos roturas que terminan así con una lista equivocada. `is-active` e `is-enabled` hablan del servicio, no de qué entrega, y el nombre de la máquina es un dato que conviene sacar. Es de las clases 13 a 16."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Hace dos días publicaste un script con el token de un servicio de mapas, una clave que permite usarlo a tu nombre. Hoy subiste una versión sin él. El repositorio figura con cero visitas. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reescribir la historia del repositorio, para que ninguna versión anterior muestre el token",
+        "Nada más: la versión actual está limpia y el contador muestra que nadie llegó a verlo",
+        "Anular el token en el servicio de mapas y pedir uno nuevo"
+      ],
+      "correcta": 2,
+      "explicacion": "Anularlo. La versión de hace dos días sigue en la historia, así que hay que suponer que alguien lo tiene. Anulado, ya no sirve, lo haya visto quien lo haya visto. Reescribir la historia puede venir después, y no alcanza a las copias que ya se hicieron. El contador es una evidencia débil: no hay por qué suponer que cuenta cada copia ni cada programa que recorre repositorios buscando claves."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio comunitaria pasó su página a una máquina nueva con un pendrive. nginx publica `/srv/radio/publico`. Cada lunes, Teo corre `grilla.sh`, que escribe la programación en `/srv/radio/datos/grilla.txt`, dice `listo` y sale con 0. En la máquina nueva, la página sigue mostrando la programación del día de la mudanza. En la vieja, `ls -l /srv/radio/publico` mostraba `lrwxrwxrwx 1 teo teo 19 Oct  5 09:00 grilla.txt -> ../datos/grilla.txt`. En la nueva muestra `-rw-r--r-- 1 teo teo 214 Nov  9 17:30 grilla.txt`. `datos/grilla.txt` tiene la programación de hoy. Un compañero propone recargar nginx y, si no alcanza, `chmod 777` a las dos carpetas. Decí de qué unidad es el problema, cuál es la causa y qué línea la prueba. Explicá por qué `grilla.sh` dice `listo`. Predecí qué pasa con cada una de las dos propuestas. Escribí la reparación, cómo la comprobás y qué cambiarías para enterarte la próxima vez. Agregá qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Es de archivos y scripts: el servidor hace lo que tiene escrito. En la máquina vieja, `publico/grilla.txt` era un enlace simbólico a `../datos/grilla.txt`. En la nueva es un archivo común: el listado empieza con `-`, y no con `l`, y ya no muestra la flecha. La mudanza dejó una copia del contenido en lugar del enlace. Desde entonces hay dos archivos: el script escribe uno y nginx publica el otro. `grilla.sh` dice `listo` porque hizo bien lo suyo, escribir en `datos`; no comprueba qué se publica. Recargar nginx no cambia nada: va a leer el mismo archivo viejo. El 777 tampoco, porque nadie recibió un `Permission denied`, y deja que cualquier cuenta de la máquina cambie la página. Reparación, con la cuenta de Teo: guardar una copia del archivo de `publico`, borrarlo y crear el enlace, con `ln -s ../datos/grilla.txt /srv/radio/publico/grilla.txt`. Compruebo con `ls -l` que sea un enlace y comparo lo que entrega `curl` con `datos/grilla.txt`. Después vuelvo a correr `grilla.sh` con un cambio y miro que se vea. Para enterarme, agrego al final de `grilla.sh` un pedido a la página y una comparación con lo que escribió: si no coinciden, un mensaje y un código distinto de 0. Me haría cambiar de idea que el archivo de `publico` y el de `datos` tuvieran el mismo contenido y la página mostrara otra cosa: ahí buscaría qué sitio contesta.",
+      "explicacion": "El criterio es encontrar la línea que decide, el tipo de archivo, y no quedarse en «la página está vieja». El error más común es recargar: suena a «escrito y no cargado», de la clase 13, pero la recarga es para la configuración, y acá cambió el contenido. También vale que `grilla.sh` escriba directamente en `publico`, o que copie el archivo ahí al terminar, siempre que se compruebe la página. No se puede afirmar cómo se perdió el enlace: algunas formas de copiar siguen los enlaces, y algunos sistemas de archivos de pendrive no los guardan. Con lo que hay, es una hipótesis. Al crear el enlace, conviene comprobar también que la cuenta de nginx pueda pasar por `datos` y leer el archivo: en la vieja podía, en la nueva no está dicho, y el síntoma sería un 403."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una feria, el servidor de precios corre en una máquina virtual. La snapshot es de ayer a la noche. Hoy cargaron 40 precios nuevos, y a la tarde alguien rompió la configuración. Proponen volver a la snapshot. ¿Qué hay que saber antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los 40 precios de hoy se pierden, salvo que se copien antes afuera",
+        "Que la snapshot guarda los programas y la configuración, pero no los datos",
+        "Que al volver se conserva lo de hoy y se deshace solo el cambio que falló"
+      ],
+      "correcta": 0,
+      "explicacion": "Que los precios se pierden. Una snapshot es el estado de todo el disco en un momento, y volver a ella deja la máquina como estaba ayer. No distingue los datos de la configuración, como supone la segunda, ni sabe cuál de los cambios de hoy fue el malo, como supone la tercera. Se copia la lista afuera, se vuelve y se pone de nuevo; o se corrige solo el archivo roto. Es de las clases 3 y 15."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. En una carpeta de Eloy, que deja pasar a todas las cuentas, un script no podía escribir `menu.txt` porque era de root. Eloy lo borra y corre el script, que usa `>`, con `umask 077`. El script sale con 0. nginx trabaja con la cuenta `www-data`, que no tiene nada en común con Eloy. ¿Qué muestra la página?",
+      "tipo": "opcion",
+      "opciones": [
+        "El menú nuevo: el script salió con 0 y el archivo ya es de Eloy",
+        "Un 403: el archivo nuevo quedó en 600 y `www-data` no lo puede leer",
+        "Un 404: al borrar el archivo, nginx perdió la referencia al nombre"
+      ],
+      "correcta": 1,
+      "explicacion": "Un 403. Un archivo que no existe se crea con permisos nuevos: `>` pide 666 y `umask 077` le saca todo al grupo y a los demás, así que queda en 600. La primera opción toma el 0 como prueba de lo que ve otra cuenta: Eloy sí lo puede leer. La tercera supone que nginx recuerda el archivo anterior; en cada pedido busca el nombre otra vez, y el nombre está. Se arregla con `chmod 644 menu.txt` y se evita poniéndolo en el script. Es de las clases 9 y 13."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "original": "81ecef38e45b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A program that does sums without a pause runs with 4 threads on a virtual machine with 1 virtual CPU. The real computer has 8 cores, almost idle. To make it finish sooner, someone changes it to 8 threads. What do you expect?",
+      "opciones": [
+        "That it takes about the same: the threads take turns on a single virtual CPU",
+        "That it takes about half as long: there are 8 cores and now there are 8 threads",
+        "That it fails: there can’t be more threads than virtual CPUs"
+      ],
+      "explicacion": "About the same. Inside there’s one CPU, and at any moment only one thread runs. The real computer’s cores can’t be seen from the virtual machine. The second option mixes up the two machines: it would hold if it had more virtual CPUs. The third doesn’t hold either: there were already 4 threads with one CPU, and they took turns. If the program spent its time waiting for the disk, adding threads could help; here it does sums. It’s from classes 3 to 5."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Two different processes print the address of their variable `saldo`, and both say `0x5581c0de2010`. What follows from that?",
+      "opciones": [
+        "That they share the variable: if one changes it, the other sees it",
+        "That one overwrote the other’s memory, and the result can’t be trusted",
+        "That each one has its own: it’s the same virtual address in two spaces"
+      ],
+      "explicacion": "Each one has its own. A program sees virtual addresses, and each process has its own address space with its own table. The same number can lead to different places in real memory. To share it they’d have had to ask for that, with shared memory, and the address alone doesn’t show it. The test: change it in one and look at it in the other. It’s from classes 2 and 4."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A peer is reviewing your project and wants to know whether the list the server delivers is the right one. Which evidence is most use to them?",
+      "opciones": [
+        "Your script’s last line, `listo`, with the code 0 and the date you ran it",
+        "The request with its output, the original file and the comparison between the two",
+        "The output of `is-active` and of `is-enabled`, with the machine’s name"
+      ],
+      "explicacion": "The comparison. The question is about the content, and it’s the only one that shows it. `listo` (ready) with 0 is worth what the script checks: in the rehearsal you saw two faults that end that way with a wrong list. `is-active` and `is-enabled` talk about the service, not about what it delivers, and the machine’s name is a piece of data worth taking out. It’s from classes 13 to 16."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Two days ago you published a script with the token of a map service, a key that lets anyone use it in your name. Today you uploaded a version without it. The repository shows zero visits. What do you do first?",
+      "opciones": [
+        "Rewrite the repository’s history, so that no earlier version shows the token",
+        "Nothing else: the current version is clean and the counter shows that nobody got to see it",
+        "Revoke the token at the map service and ask for a new one"
+      ],
+      "explicacion": "Revoke it. The version from two days ago is still in the history, so you have to assume that someone has it. Once revoked, it’s no use any more, whoever may have seen it. Rewriting the history can come later, and it doesn’t reach the copies already made. The counter is weak evidence: there’s no reason to assume it counts every copy, or every program that goes through repositories looking for keys."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community radio station moved its page to a new machine with a USB stick. nginx publishes `/srv/radio/publico`. Every Monday, Teo runs `grilla.sh`, which writes the schedule to `/srv/radio/datos/grilla.txt`, says `listo` (ready) and exits with 0. On the new machine, the page still shows the schedule from the day of the move. On the old one, `ls -l /srv/radio/publico` showed `lrwxrwxrwx 1 teo teo 19 Oct  5 09:00 grilla.txt -> ../datos/grilla.txt`. On the new one it shows `-rw-r--r-- 1 teo teo 214 Nov  9 17:30 grilla.txt`. `datos/grilla.txt` has today’s schedule. A colleague suggests reloading nginx and, if that isn’t enough, `chmod 777` on both folders. Say which unit the problem belongs to, what the cause is and which line proves it. Explain why `grilla.sh` says `listo`. Predict what happens with each of the two suggestions. Write the repair, how you check it and what you’d change so that you find out next time. Add what evidence would make you change your mind.",
+      "respuesta_modelo": "It belongs to files and scripts: the server is doing what it has in writing. On the old machine, `publico/grilla.txt` was a symbolic link to `../datos/grilla.txt`. On the new one it’s an ordinary file: the listing starts with `-`, not with `l`, and no longer shows the arrow. The move left a copy of the content in place of the link. Since then there are two files: the script writes one and nginx publishes the other. `grilla.sh` says `listo` because it did its own job well, writing to `datos`; it doesn’t check what gets published. Reloading nginx changes nothing: it’ll read the same old file. Neither does the 777, because nobody got a `Permission denied`, and it lets any account on the machine change the page. Repair, with Teo’s account: keep a copy of the file in `publico`, delete it and create the link, with `ln -s ../datos/grilla.txt /srv/radio/publico/grilla.txt`. I check with `ls -l` that it’s a link and compare what `curl` delivers with `datos/grilla.txt`. Then I run `grilla.sh` again with a change and see that it shows. So that I find out, I add at the end of `grilla.sh` a request to the page and a comparison with what it wrote: if they don’t match, a message and a code other than 0. I’d change my mind if the file in `publico` and the one in `datos` had the same content and the page showed something else: then I’d look for which site is answering.",
+      "explicacion": "The criterion is finding the line that decides, the type of file, and not stopping at “the page is old.” The most common mistake is reloading: it sounds like “written and not loaded,” from class 13, but a reload is for the configuration, and here the content changed. It’s also valid for `grilla.sh` to write directly to `publico`, or to copy the file there when it finishes, as long as the page gets checked. You can’t state how the link was lost: some ways of copying follow links, and some file systems on USB sticks don’t store them. With what there is, it’s a hypothesis. When creating the link, it’s also worth checking that nginx’s account can pass through `datos` and read the file: on the old one it could, on the new one nothing says so, and the symptom would be a 403."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a market, the price server runs on a virtual machine. The snapshot is from last night. Today they entered 40 new prices, and in the afternoon someone broke the configuration. They suggest going back to the snapshot. What do you have to know first?",
+      "opciones": [
+        "That today’s 40 prices are lost, unless they’re copied out first",
+        "That the snapshot keeps the programs and the configuration, but not the data",
+        "That going back keeps today’s work and undoes only the change that failed"
+      ],
+      "explicacion": "That the prices are lost. A snapshot is the state of the whole disk at one moment, and going back to it leaves the machine as it was yesterday. It doesn’t tell the data from the configuration, as the second option assumes, nor does it know which of today’s changes was the bad one, as the third assumes. You copy the list out, go back and put it in place again; or you correct only the broken file. It’s from classes 3 and 15."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. In a folder of Eloy’s, which lets every account through, a script couldn’t write `menu.txt` because it was root’s. Eloy deletes it and runs the script, which uses `>`, with `umask 077`. The script exits with 0. nginx works with the account `www-data`, which has nothing in common with Eloy. What does the page show?",
+      "opciones": [
+        "The new menu: the script exited with 0 and the file is Eloy’s now",
+        "A 403: the new file ended up as 600 and `www-data` can’t read it",
+        "A 404: when the file was deleted, nginx lost its reference to the name"
+      ],
+      "explicacion": "A 403. A file that doesn’t exist is created with new permissions: `>` asks for 666 and `umask 077` takes everything away from the group and the others, so it ends up as 600. The first option takes the 0 as proof of what another account sees: Eloy can indeed read it. The third assumes nginx remembers the earlier file; on each request it looks for the name again, and the name is there. It’s fixed with `chmod 644 menu.txt`, and avoided by putting that in the script. It’s from classes 9 and 13."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una escuela de música quiere saber si sus scripts de instalación alcanzan para montar otro servidor igual. Tiene lugar para una sola prueba. ¿Cuál elige?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correrlos en una máquina recién instalada, haciendo solo lo que dice la hoja",
+        "Correrlos en un clon de la máquina actual y mirar que todos salgan con 0",
+        "Correrlos dos veces en la máquina actual y comparar el estado de antes y el de después"
+      ],
+      "correcta": 0,
+      "explicacion": "La recién instalada. Es la única que no trae nada de la primera, y por eso muestra lo que falta en la hoja. El clon es una copia del disco: tiene también lo que alguien hizo a mano y no anotó. Correrlos dos veces comprueba que se pueden repetir, que es otra pregunta. Es de la clase 15."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una biblioteca cambió el horario de su página. Recargan el servicio, piden el archivo y llega un `200 OK`. ¿Qué falta para afirmar que se publica el horario nuevo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reiniciar la máquina, porque una recarga no toma los archivos que cambiaron",
+        "Pedirlo otra vez unos minutos después, para ver si el código sigue siendo 200",
+        "Comparar lo que llegó con el archivo que se quiso publicar"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparar el contenido. El 200 dice que alguien contestó y que encontró un archivo con ese nombre. Puede ser el horario viejo, o el de otro sitio en el mismo puerto. Repetir el pedido da otro 200 con la misma duda. Reiniciar no hace falta para un archivo que se publica tal cual: un servidor como nginx lo lee del disco en cada pedido. Es de las clases 13 a 15."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una carpeta de `eva`, con `rwx` para ella y sin sticky bit (la marca que deja borrar solo a los dueños), hay un archivo de root con permisos `r--r--r--`. ¿Puede `eva` borrarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: es de root, y solo root puede borrar sus archivos",
+        "Sí: borrar cambia la carpeta, y la carpeta la deja",
+        "No, hasta que alguien le agregue la `w` al archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. Borrar es quitar un nombre de la carpeta: hacen falta `w` y `x` en ella, y `eva` las tiene. Las otras dos opciones miran los permisos del archivo, que deciden quién lee y escribe su contenido. `rm` puede preguntar antes, porque el archivo es de solo lectura; es una precaución de `rm`, no una negativa del kernel. Es de las clases 8 y 9."
+    }
+  ]
+}

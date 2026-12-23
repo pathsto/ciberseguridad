@@ -1,0 +1,74 @@
+{
+  "original": "7849c9a3681e",
+  "titulo": "Integrative review: which unit the problem belongs to and which test decides it",
+  "objetivos": [
+    "Decide which unit a problem belongs to from a symptom, and name the piece of data that decides it.",
+    "Diagnose and repair, without help and without a connection, a system with more than one fault, and check the result.",
+    "Explain a decision of your own, predict the effect of a change and check it, out loud or in your own way of communicating, and in limited time.",
+    "Prepare a project for someone else to review, with the evidence for each result and without real keys, addresses or names."
+  ],
+  "saber_antes": [
+    "Recognize what you saw in classes 1 to 15 of this stage: the cache and memory, processes and their threads, the permissions along a path, containers and a script that can be run twice.",
+    "Run the server’s scripts in a folder with class 15’s imitator, or read their output on paper."
+  ],
+  "entender": [
+    "Why the same symptom can come from two different units, and what makes a test any use for telling them apart.",
+    "Why repairing the first thing you find can leave another cause in view, or a fault that doesn’t show yet."
+  ],
+  "construir": {
+    "que": "A written diagnosis of a server that publishes out-of-date data, with its repair and a corrected script; an instance of your own broken at random, solved out loud and against the clock; and your project’s folder ready to publish, without anyone’s data, with its verification report.",
+    "comprobar": "Run the corrected script again from another folder, with a day that doesn’t exist and with the file not writable: it mustn’t say “publicado” (published) if it didn’t publish. In the rehearsal, compare the cause you gave with the number `romper.sh` saved. If they don’t match, repeat it another day with another instance."
+  },
+  "bibliografia": {
+    "ostep": {
+      "para_que": "In English. §39.16, “Permission Bits And Access Control Lists,” pages 22 to 24 of chapter 39. It’s the reading for part 1 of the practice."
+    },
+    "sre-diagnostico": {
+      "para_que": "In English. How to put together and test a hypothesis about a system that’s failing. Reading 2’s idea of the test that separates comes from there."
+    },
+    "github-datos-sensibles": {
+      "para_que": "In English, with a Spanish version. Why a published key gets revoked before cleaning the history. Reading 3 uses it."
+    },
+    "rfc-ejemplos": {
+      "para_que": "In English. Which addresses and which domain names are reserved for use in examples."
+    },
+    "paginas-man-permisos": {
+      "para_que": "In English. From that list, path_resolution(7): the `x` of every folder along the path and which class of permissions gets looked at."
+    },
+    "paginas-man": {
+      "para_que": "In English. From that list, free(1), to read `available`, and systemd-detect-virt(1), which `romper.sh` uses."
+    },
+    "paginas-man-procesos": {
+      "para_que": "In English. From that list, ps(1), to tell processes from threads with PID, LWP and NLWP."
+    },
+    "paginas-man-contenedores": {
+      "para_que": "In English. From that list, pid_namespaces(7): which processes can be seen from a container. It’s for the solution to the planted error."
+    },
+    "nginx-documentacion": {
+      "para_que": "In English. In the beginner’s guide, what the master process does and what the workers do."
+    },
+    "shellcheck": {
+      "para_que": "In English. A free program that reads a script and warns about common mistakes. Run the original `riego.sh` through it and look at which of its problems it can’t see."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It’s the memory, restart it” (10 min)",
+      "texto": "Fictional case. A chess club has a server on a virtual machine that publishes the times of the matches. Yesterday it worked. Today the page won’t open, and the players arrive in 40 minutes. There’s no internet and no assistant. “It’s the memory, restart it,” someone says. What would you look at first, what second and what third, and why in that order? What would you do before touching anything? How would you know it was repaired? Answer without looking anything up. Also write down what result would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": { "titulo": "What you bring from earlier classes (6 min)" },
+    "lectura": { "titulo": "What kind of problem is it? (9 min)" },
+    "chequeo-1": { "titulo": "What to look at first (6 min)" },
+    "lectura-2": { "titulo": "A test that separates, one change at a time (9 min)" },
+    "chequeo-2": { "titulo": "Before touching anything (6 min)" },
+    "lectura-3": { "titulo": "What you show and what you take out first (9 min)" },
+    "chequeo-3": { "titulo": "What gets published (6 min)" },
+    "practica": { "titulo": "A review, a diagnosis and a rehearsal (210 min)" },
+    "error": {
+      "titulo": "The campsite handover (20 min)",
+      "pista": "For each statement, separate what the output shows from what Bruno deduces. Then look, in the same outputs, for a line that couldn’t be there if the deduction were true."
+    },
+    "final": { "titulo": "New cases (25 min)" },
+    "entrega": { "titulo": "Your revised decision (15 min)" }
+  }
+}

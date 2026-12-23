@@ -1,5 +1,5 @@
 {
-  "original": "434464c48bcc",
+  "original": "b824fcaad4fc",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -344,6 +344,18 @@
     "psscriptanalyzer": {
       "titulo": "PSScriptAnalyzer",
       "por_que": "A free analyzer for PowerShell scripts: it checks the code against a set of rules and warns about possible problems without running it. It’s used without an account."
+    },
+    "sre-diagnostico": {
+      "titulo": "Effective Troubleshooting, a chapter of Site Reliability Engineering (2017)",
+      "por_que": "How to diagnose a system that’s failing: propose causes, test them one at a time, bear in mind that a test can change what it measures and write down what was done. You can read it without an account."
+    },
+    "github-datos-sensibles": {
+      "titulo": "Removing sensitive data from a repository",
+      "por_que": "What to do if a key reached a repository: revoke it or change it first, and where it can remain even if the history is cleaned. There’s a Spanish version."
+    },
+    "rfc-ejemplos": {
+      "titulo": "RFC 5737 (IPv4 addresses for documentation) and RFC 2606 (reserved domain names)",
+      "por_que": "Which addresses and which names you can write in an example without naming anyone’s network or site. RFC 2606 is at https://www.rfc-editor.org/rfc/rfc2606.html."
     }
   }
 }

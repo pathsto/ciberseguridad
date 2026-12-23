@@ -1,0 +1,32 @@
+{
+  "original": "bd81e6ee3eec",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The server with a planetarium’s programme stopped answering. It isn’t urgent: the show is in the evening. Someone suggests restarting it right now. What do you do first?",
+      "opciones": [
+        "I restart it: if it comes back, the problem was a passing one and there’s no need to look further",
+        "I copy the messages and the current state, write down two causes and test what separates them",
+        "I run the installation scripts again, since they leave everything as it was meant to be"
+      ],
+      "explicacion": "Copy and separate. There’s time, and what you can see now is lost with either of the other two. If the restart brings it back, you don’t know what happened or whether it’ll happen tomorrow; and if the written configuration is broken, a service that was still running may not start again. The scripts are the most tempting, because they’re your own and can be repeated. But they change several things at once and can hide the cause. With people waiting, restarting may be the right thing, always after copying the state."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At 10, `ls -l` showed that a folder’s permissions were fine. At 11, a colleague “tidied up a bit.” At 12, the page gives a 403. What can you say about the permissions?",
+      "opciones": [
+        "That they aren’t the cause: the 10 o’clock listing shows they’re fine",
+        "That they’re the cause: the colleague touched the folder and then the 403 appeared",
+        "That they have to be looked at again: the listing is from before the change"
+      ],
+      "explicacion": "Look again. The listing holds for 10 o’clock, and at 11 something changed. It doesn’t rule out the permissions, as the first option says, nor does it convict them: one thing happening before another makes it a suspect, not the culprit. The colleague may have moved a file without touching any permission. An `ls -l` from now, next to the one from 10, shows it in a minute."
+    },
+    "c2-3": {
+      "enunciado": "In a rehearsal they ask you why your script stops if a step fails. Which answer shows that you understand it?",
+      "opciones": [
+        "“If it went on, 3 would load the old site and say `listo`. To see it, remove the stop and make 2 fail”",
+        "“It’s a good practice that all the Bash guides recommend, and it leaves the script tidier and safer that way”",
+        "“Because if it doesn’t stop there can be problems in the following steps, and then it’s hard to know what happened”"
+      ],
+      "explicacion": "The first one says what would happen with the other option and how to check it, on a server that was already working: it can be wrong. (`listo` is “ready.”) The second names an authority and not a reason. The third is true and heads in the right direction, but it doesn’t say what problem or at which step. Whoever is asking will go on with “which one, for example?”, and that’s where the answer that counts begins."
+    }
+  }
+}

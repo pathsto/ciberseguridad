@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Vas a publicar tu servidor. En la carpeta de trabajo tenés cuatro scripts, la hoja, notas sueltas, capturas y dos fotos del estado. ¿Cómo armás lo que se publica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Copio la carpeta entera y borro lo que tenga datos míos",
+        "Creo una carpeta vacía y copio los archivos que elegí",
+        "Copio la carpeta entera y le pongo un aviso en el `README.md`"
+      ],
+      "correcta": 1,
+      "explicacion": "Una carpeta vacía con lo elegido. Lo que no copiaste no se puede escapar. Borrar sobre una copia completa depende de acordarte de todo, y es fácil no ver un archivo oculto como `.git`, que guarda las versiones anteriores. Es posible hacerlo bien así; es más difícil de revisar. El aviso no saca nada."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Un script de búsqueda recorre tu carpeta y dice que no encontró claves, correos ni direcciones. ¿Está lista para publicar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: buscó en todos los archivos y no hay nada para sacar",
+        "No: un buscador así nunca sirve, y conviene no usarlo",
+        "Todavía no: falta leer los archivos por lo que no se le pidió buscar"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta leerlos. El script encuentra los patrones que le diste. Un apellido, el nombre de un negocio real o una clave corta en una línea sin la palabra «clave» pasan sin ruido, igual que una imagen. Eso no lo vuelve inútil, como dice la segunda: en segundos encuentra lo que a la vista se le escapa. Hace una parte, y el informe tiene que decir cuál."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Probaste los scripts en una carpeta, con el imitador. No tenés máquina virtual. ¿Qué escribís en el informe de verificación?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Corrido en una carpeta con un imitador. Falta correrlo en Debian 13 con nginx»",
+        "«Funciona en Debian 13», porque los scripts están escritos para ese sistema",
+        "Nada sobre dónde se probó, para que los pares no lo descarten antes de leerlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que hiciste y lo que falta. La segunda convierte una intención en un resultado, y un par que lo corra en Debian la puede refutar en diez minutos. Callarlo es peor: quien lee va a suponer que se probó donde corresponde. El proyecto pide además comprobar la instalación en una máquina virtual propia: esa fila queda pendiente, a la vista, hasta que la corras."
+    }
+  ]
+}
