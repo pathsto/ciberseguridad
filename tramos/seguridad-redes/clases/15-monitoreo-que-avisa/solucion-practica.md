@@ -117,14 +117,14 @@ El método es el mismo en todas: leer «se espera», comparar con el cliente y s
 | --- | --- | --- |
 | 1 | **No se sostiene** | La última pasada es de las 11:06 y son las 14:30. Faltan las de las 12, las 13 y las 14. La `FALLA` la escribe el mismo script que no aparece |
 | 2 | Se sostiene | El registro del servidor tiene el pedido de las 12:05:01, con un 200 |
-| 3 | **No se sostiene** | La prueba sale de `corte`. De `ventas` no hay ninguna prueba, así que ese `bien` no habla de esa zona. Puede ser cierto, pero no por esa razón |
+| 3 | **No se sostiene** | La prueba sale de `corte`, con una sola regla y a las 11:05. No muestra que lo de `ventas` llegue al sensor, ni que cada regla avise, ni qué pasó a otras horas. Puede ser cierto, pero no por esa razón |
 | 4 | Se sostiene | A las 13 se descartaron 4.190 paquetes: el pedido pudo estar entre esos |
 | 5 | **No se sostiene** | Hay alertas de las 12, las 13 y las 14: el sensor captura y Suricata escribe |
 
 - **Dónde se corta la prueba de las 12:** en el **aviso**. La encierran `ronda-12/eve.json`, que tiene la alerta de las 12:05:01, y `avisos.txt`, que no tiene la ronda 12.
 - **Una sola cosa a mano:** correr el script con la captura y el `eve.json` de la ronda 12. Si escribe `PRUEBA  corte: bien`, el script anda y falla quien lo arranca cada hora. Si da un error, el mensaje dice por qué.
 - **La pérdida de las 13:** 4.190 de 52.400 es un 8 %, muy por encima del 1 %. No explica la falta de avisos, porque la prueba de las 13 está. Igual hay que atenderla: mirar qué pasó a esa hora, y si se repite, capturar menos o en un equipo con más capacidad.
-- **Dos cambios:** que alguien, o un programa en otro equipo, revise que la última pasada tenga menos de dos horas; y una prueba también desde `ventas`. El primero se prueba salteando una pasada a propósito. El segundo, sacando a `ventas` de lo que mira el sensor por un rato, y esperando una `FALLA`.
+- **Dos cambios:** que alguien, o un programa en otro equipo, revise que la última pasada tenga menos de dos horas; y una prueba también desde `ventas`. El primero se prueba salteando una pasada a propósito. El segundo, salteando la prueba de `ventas` en una ronda y esperando una `FALLA` de esa zona.
 - **No se puede saber** por qué dejó de correr el script, qué había en los 4.190 paquetes ni si hubo alertas reales entre las 11:06 y las 14:30 que nadie leyó. Lo último se averigua ya: están en los `eve.json`.
 
-Si tu primer impulso fue reiniciar el sensor, mirá el orden: se probó arreglar el paso que andaba. Si marcaste la 4 como equivocada, fijate que no dice que el pedido existió.
+Si tu primer impulso fue reiniciar el sensor, mirá el orden: habrías tocado un paso que andaba. Si marcaste la 4 como equivocada, fijate que no dice que el pedido existió.

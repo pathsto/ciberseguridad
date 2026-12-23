@@ -1,5 +1,5 @@
 {
-  "original": "000000000000",
+  "original": "f1c917339040",
   "preguntas": {
     "c2-1": {
       "enunciado": "At the thimble factory, the test from `ventas` is in the capture and Suricata, run by hand, gives an alert with `ronda=42`. The `eve.json` the script reads ends at `ronda=41`. At which step was it cut?",
@@ -18,6 +18,15 @@
         "“The request was among the 150 that were lost”"
       ],
       "explicacion": "The second says what is known. 150 out of 50,150 is 0.3%, a low loss for the sensor, but nobody knows what was in those packets. The first uses a good percentage to deny a fact, and it’s the most likely mistake. The third claims the opposite with the same lack of evidence. The server’s log could settle it."
+    },
+    "c2-3": {
+      "enunciado": "At the thimble factory they fix everything and, in round 43, both tests give `bien` (fine). In that same round, `eve.json` has an alert for a request to `/precios` (prices), and the list of notices doesn’t. What do you look at first?",
+      "opciones": [
+        "The rule that looks for `/precios`, in case it’s badly written",
+        "The packets the kernel dropped in that round",
+        "Which alerts the script has to pass to the list"
+      ],
+      "explicacion": "What the script passes on. The alert is in `eve.json`: the capture, the rule and the log did their part. The cut is at the notice. Since the tests arrived, the script runs, and what may be missing is that alert’s number in its configuration. The first is the most likely mistake: if the rule were wrong, there would be no alert."
     }
   }
 }

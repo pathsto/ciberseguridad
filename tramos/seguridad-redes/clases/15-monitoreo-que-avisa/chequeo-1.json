@@ -23,6 +23,18 @@
       ],
       "correcta": 2,
       "explicacion": "La captura. El servidor recibió el pedido, así que el filtro lo dejó pasar. El paso siguiente es el sensor. Ir directo a la regla saltea ese paso: si el pedido no está en la captura, la regla no tuvo nada que comparar y cambiarla no arregla nada."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un taller de piñatas, un equipo pide a las 12:00 una página que tiene permitida y no recibe respuesta. La captura de la interfaz de su zona muestra el intento. El servidor atendió otros pedidos a esa hora y no tiene ese. ¿En qué paso se cortó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Filtro: el intento llegó al router y no al servidor",
+        "Regla: tuvo el intento en la captura y no dio alerta",
+        "Sensor: guardó un intento, pero sin la respuesta"
+      ],
+      "correcta": 0,
+      "explicacion": "En el filtro. La interfaz de la zona está antes del filtro, por eso la captura muestra algo que después no llegó. El servidor funcionaba, así que no era eso. La segunda opción es el error más probable: la regla busca una página, y un intento sin respuesta nunca llega a pedirla. El sensor guardó lo que hubo."
     }
   ]
 }

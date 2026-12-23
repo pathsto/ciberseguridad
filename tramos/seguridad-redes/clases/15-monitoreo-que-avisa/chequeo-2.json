@@ -23,6 +23,18 @@
       ],
       "correcta": 1,
       "explicacion": "La segunda dice lo que se sabe. 150 de 50.150 es un 0,3 %, una pérdida baja para el sensor, pero nadie sabe qué había en esos paquetes. La primera usa un porcentaje bueno para negar un hecho, y es el error más probable. La tercera afirma lo contrario con la misma falta de evidencia. El registro del servidor podría resolverlo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "En la fábrica de dedales arreglan todo y, en la ronda 43, las dos pruebas dan `bien`. En esa misma ronda, `eve.json` tiene una alerta por un pedido a `/precios`, y la lista de avisos no. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla que busca `/precios`, por si está mal escrita",
+        "Los paquetes que perdió el kernel en esa ronda",
+        "Qué alertas tiene que pasar el script a la lista"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué pasa el script. La alerta está en `eve.json`: la captura, la regla y el registro hicieron su parte. El corte está en el aviso. Como las pruebas llegaron, el script corre, y lo que puede faltar es el número de esa alerta en su configuración. La primera es el error más probable: si la regla estuviera mal, no habría alerta."
     }
   ]
 }
