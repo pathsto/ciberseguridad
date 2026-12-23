@@ -1,5 +1,5 @@
 ---
-original: 0c66333bb417
+original: b71abf119e09
 ---
 # Which alerts tell the same story (8 min)
 
@@ -51,7 +51,7 @@ The address is useful as a clue. It doesn’t replace the identity.
 
 ## What the rule doesn’t know
 
-The cases of B1, B5 and B6 belong to the same identity and the same morning. The rule separates them, and it may be worth reading them together. It can also join too much: with `salon`, two different people end up in the same case. That’s why the case says the account is shared.
+The cases of B1, B5 and B6 belong to the same identity and the same morning. The rule separates them, and it may be worth reading them together. It can also join too much: with `salon`, two different people end up in the same case. That’s why the case says the account is shared. It can also separate too much: B7 and B8 may be the same thing. That mistake is preferred because it shows, since both cases have the same machine and almost the same time. If they were joined, it would look as if something were known that nobody knows.
 
 Grouping doesn’t prove that a single person did it all. It only says where to start looking.
 

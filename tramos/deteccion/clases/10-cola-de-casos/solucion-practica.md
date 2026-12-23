@@ -37,7 +37,7 @@ Donde es más fácil dudar:
 - **A07** llegó después que A05 y pasó antes: 08:15 y 08:18. Van juntas.
 - **A08 y A15** están a 30 minutos justos. Van juntas.
 - **A05 y A14** son de `rocio` en `movil-1`, a 31 minutos. Van separadas.
-- **A10 y A11** no tienen identidad. Son dos casos, aunque compartan el equipo.
+- **A10 y A11** no tienen identidad. Son dos casos, aunque compartan el equipo, la dirección y casi la hora. Eso sugiere que salieron del mismo equipo, no quién actuó. Se anota «ver también» en los dos.
 - **A12** es de `irene`, en otro equipo.
 
 Conviene que quien lea A12 sepa de A01: es la misma identidad, y el antivirus se apagó en la computadora mientras se cambiaban permisos en el servidor. No alcanza para un solo caso porque la regla pide el mismo equipo. Se anota «ver también» en los dos.
@@ -57,6 +57,7 @@ origen     desde  hasta  alertas  quién y dónde
 ```
 
 - **Junta de más:** el grupo de `10.4.1.21` mezcla tres casos. Los permisos los cambió la cuenta de Irene y las deudas las borró `mostrador`. Leído como un solo asunto, parece que Irene dio permisos y borró deudas. Nada lo muestra.
+- `10.4.1.57` también reúne dos casos tuyos, A10 y A11. Ahí no se sabe si junta de más, porque falta quién actuó.
 - **Separa de más:** el caso de A07 y A05 quedó partido, porque el primer intento vino de `10.4.1.22` y el ingreso siguiente, de `10.4.1.31`.
 
 Una dirección señala desde qué equipo se actuó, si no cambió de manos. No señala quién fue.
@@ -112,7 +113,7 @@ n.º  caso  puntaje  alertas  identidad               equipo        importancia 
 - **El de más alertas** es A20, con doce. Está bien que no suba por eso: es una sola regla que avisa doce veces de lo mismo.
 - A36 lleva «hoy» por una razón concreta: a las 22:00 se pisa la última copia completa.
 
-Si pusiste otros pesos y tus cinco son otros, no está mal. Fijate que A16 vaya primero: tiene el valor más alto en los tres factores, así que ningún peso lo baja.
+Si pusiste otros pesos y tus cinco son otros, no está mal. Si un dato que falta te cuenta 2 o 3, fijate que A16 vaya primero: tiene el valor más alto en los tres factores, así que ningún peso lo baja. Si te cuenta más de 3, un caso con un hueco puede pasarlo. También es válido: decidiste mirar primero lo que no se sabe, y conviene que tu criterio lo diga.
 
 ## Parte 6
 
@@ -180,4 +181,4 @@ No alcanza para decir que el orden es «el correcto». Solo probé cambios de a 
 
 3. Con evidencia 2, T4 tiene 16 y hay cuatro casos con 14: T1, T5, T6 y T7. Por el desempate quedan T4, T1 y T5. **Entra T1 y sale T6.**
 4. La importancia de `luces`: un solo dato decide dos casos. Si es baja, T5 y T6 suman 2 + 2 + 4 = 8 y pasan al final. Los tres primeros quedan T4, T1 y T7.
-5. T1 y T4. Son de `leo`, en el mismo equipo, y T4 quedó afuera por un minuto. Leerlos juntos puede mostrar qué cambió entre las 10:20 y las 10:41. No prueba que sean el mismo asunto, ni que haya sido Leo y no alguien con su cuenta.
+5. Hay dos pares que valen, y alcanza con uno bien explicado. **T1 y T4:** son de `leo`, en el mismo equipo, y T4 quedó afuera por un minuto. Leerlos juntos puede mostrar qué cambió entre las 10:20 y las 10:41. No prueba que sean el mismo asunto, ni que haya sido Leo y no alguien con su cuenta. **T5 y T6:** son del mismo equipo nuevo, a cinco minutos. La regla los separa porque no se sabe quién actuó en ninguno de los dos. Leerlos juntos puede mostrar algo en común. No prueba que haya sido la misma persona o el mismo programa.

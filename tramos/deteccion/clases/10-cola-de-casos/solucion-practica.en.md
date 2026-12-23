@@ -1,5 +1,5 @@
 ---
-original: 63ecbca1178c
+original: 47a48ee7ab46
 ---
 # Reference solution
 
@@ -40,7 +40,7 @@ Where it’s easiest to hesitate:
 - **A07** arrived after A05 and happened before it: 08:15 and 08:18. They go together.
 - **A08 and A15** are exactly 30 minutes apart. They go together.
 - **A05 and A14** are from `rocio` on `movil-1`, 31 minutes apart. They go separately.
-- **A10 and A11** have no identity. They’re two cases, even though they share the machine.
+- **A10 and A11** have no identity. They’re two cases, even though they share the machine, the address and almost the time. That suggests they came from the same machine, not who acted. You write “see also” on both.
 - **A12** is from `irene`, on another machine.
 
 It helps whoever reads A12 to know about A01: it’s the same identity, and the antivirus was switched off on the computer while permissions were being changed on the server. That isn’t enough for a single case because the rule asks for the same machine. You write “see also” on both.
@@ -60,6 +60,7 @@ origen     desde  hasta  alertas  quién y dónde
 ```
 
 - **It joins too much:** the `10.4.1.21` group mixes three cases. Irene’s account changed the permissions and `mostrador` deleted the debts. Read as a single matter, it looks as if Irene granted permissions and deleted debts. Nothing shows that.
+- `10.4.1.57` also brings together two of your cases, A10 and A11. There it isn’t known whether it joins too much, because who acted is missing.
 - **It separates too much:** the case of A07 and A05 got split, because the first attempt came from `10.4.1.22` and the sign-in after it, from `10.4.1.31`.
 
 An address points to the machine someone acted from, if it hasn’t changed hands. It doesn’t point to who it was.
@@ -115,7 +116,7 @@ n.º  caso  puntaje  alertas  identidad               equipo        importancia 
 - **The one with the most alerts** is A20, with twelve. It’s right that this doesn’t move it up: it’s a single rule raising twelve alerts about the same thing.
 - A36 has “today” for a specific reason: at 22:00 the last complete copy gets overwritten.
 
-If you chose other weights and your five are different, that isn’t wrong. Check that A16 goes first: it has the highest value in all three factors, so no weight moves it down.
+If you chose other weights and your five are different, that isn’t wrong. If a missing value counts as 2 or 3 for you, check that A16 goes first: it has the highest value in all three factors, so no weight moves it down. If it counts as more than 3, a case with a gap can pass it. That’s valid too: you decided to look first at what isn’t known, and your criterion should say so.
 
 ## Part 6
 
@@ -183,4 +184,4 @@ This isn’t enough to say the order is “the right one”. I only tried change
 
 3. With evidence 2, T4 has 16 and there are four cases with 14: T1, T5, T6 and T7. The tie-break leaves T4, T1 and T5. **T1 enters and T6 leaves.**
 4. The importance of `luces`: a single value decides two cases. If it’s low, T5 and T6 add up to 2 + 2 + 4 = 8 and drop to the end. The first three are then T4, T1 and T7.
-5. T1 and T4. They’re from `leo`, on the same machine, and T4 was left out by one minute. Reading them together may show what changed between 10:20 and 10:41. It doesn’t prove they’re the same matter, or that it was Leo and not someone using that account.
+5. Two pairs are valid, and one of them, well explained, is enough. **T1 and T4:** they’re from `leo`, on the same machine, and T4 was left out by one minute. Reading them together may show what changed between 10:20 and 10:41. It doesn’t prove they’re the same matter, or that it was Leo and not someone using that account. **T5 and T6:** they’re from the same new machine, five minutes apart. The rule separates them because it isn’t known who acted in either one. Reading them together may show something in common. It doesn’t prove it was the same person or the same program.

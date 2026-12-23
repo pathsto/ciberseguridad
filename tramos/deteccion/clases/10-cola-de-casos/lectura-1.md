@@ -48,7 +48,7 @@ La dirección sirve como pista. No reemplaza a la identidad.
 
 ## Lo que la regla no sabe
 
-Los casos de B1, B5 y B6 son de la misma identidad y de la misma mañana. La regla los separa, y puede que convenga leerlos juntos. También puede juntar de más: con `salon`, dos personas distintas quedan en un mismo caso. Por eso el caso dice que la cuenta es compartida.
+Los casos de B1, B5 y B6 son de la misma identidad y de la misma mañana. La regla los separa, y puede que convenga leerlos juntos. También puede juntar de más: con `salon`, dos personas distintas quedan en un mismo caso. Por eso el caso dice que la cuenta es compartida. También separa de más: B7 y B8 pueden ser lo mismo. Se prefiere ese error porque se nota, ya que los dos casos muestran el mismo equipo y casi la misma hora. Si se juntaran, parecería que se sabe algo que nadie sabe.
 
 Juntar no prueba que todo lo haya hecho una sola persona. Solo dice por dónde empezar a mirar.
 

@@ -89,7 +89,7 @@ A cada alerta ya se le sumó su contexto: quién actuó, la importancia del equi
 2. Completá los huecos 1 y 2:
    - **Hueco 1:** la alerta tiene identidad. Un dato vacío es `""`. Para Python, `"" == ""` es verdadero: sin esta condición, dos alertas sin identidad irían juntas.
    - **Hueco 2:** entre `caso[-1]`, que es la última alerta del caso, y `a` no pasó más que `PLAZO`. La función `minutos(una, otra)` ya está hecha.
-3. **Predecí** si van a salir más o menos de 20 casos con las 60 alertas. Después:
+3. **Predecí** cuántos casos van a salir con las 60 alertas, y por qué. Después:
 
    ```sh
    bash check.sh casos

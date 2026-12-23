@@ -6,6 +6,7 @@ import platform
 import re
 import subprocess
 import sys
+from itertools import product
 from pathlib import Path
 
 LAB, CLASE = Path(sys.argv[1]), Path(sys.argv[2])
@@ -188,6 +189,7 @@ variantes = (
     (True, "la solución", LISTO, BIEN),
     (True, "un dato que falta en el medio", LISTO.replace(FALTA, FALTA.replace("3", "2", 1)), "Bien: el mismo orden"),
     (True, "un dato que falta, 1.5", LISTO.replace(FALTA, FALTA.replace("3", "1.5", 1)), "Bien: el mismo orden"),
+    (True, "un dato que falta, 5", LISTO.replace(FALTA, FALTA.replace("3", "5", 1)), "Bien: el mismo orden"),
     (True, "desempate solo por id", LISTO.replace('caso["desde"], caso["id"])', 'caso["id"])'), "Bien: el mismo orden"),
     (True, "todos los pesos iguales", pesos(1, 1, 1), "Bien: el mismo orden"),
     (True, "pesos con decimales", pesos(1.5, 0.5, 4), "Bien: el mismo orden"),
@@ -213,6 +215,15 @@ for bien, motivo, texto, dice in variantes:
         falla(f"la variante «{motivo}» no cambió nada")
     programa.write_text(texto, encoding="utf-8")
     check("cola", bien, dice, motivo)
+# «Si un dato que falta te cuenta 2 o 3, A16 va primero» con cualquier peso; con más de 3, puede no ir.
+for vale in (2, 3, 5):
+    programa.write_text(LISTO.replace(FALTA, FALTA.replace("3", str(vale), 1)), encoding="utf-8")
+    modulo, primeros = ver.cargar(), set()
+    for tres in product(range(1, 6), repeat=3):
+        modulo.PESOS.update(zip(apoyo.FACTORES, tres))
+        primeros.add(modulo.cola(ALERTAS)[0]["id"])
+    if (primeros == {"A16"}) != (vale <= 3):
+        falla(f"si lo que falta vale {vale}, van primeros {primeros}")
 programa.write_text(LISTO, encoding="utf-8")
 codigo, salida = correr("bash", "check.sh")
 if codigo or BIEN not in salida:

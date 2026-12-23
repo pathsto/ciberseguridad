@@ -1,5 +1,5 @@
 ---
-original: 0a629e196565
+original: 2124578eaf6b
 ---
 # Sixty alerts and five places
 
@@ -105,7 +105,7 @@ The lab’s files are in Spanish. These are the words you’ll see most:
 2. Fill in gaps (`hueco`) 1 and 2:
    - **Gap 1:** the alert has an identity. An empty value is `""`. For Python, `"" == ""` is true: without this condition, two alerts with no identity would go together.
    - **Gap 2:** between `caso[-1]`, which is the last alert in the case, and `a`, no more than `PLAZO` (the time limit) went by. The function `minutos(una, otra)` is already written.
-3. **Predict** whether the 60 alerts will give more or fewer than 20 cases. Then:
+3. **Predict** how many cases the 60 alerts will give, and why. Then:
 
    ```sh
    bash check.sh casos
