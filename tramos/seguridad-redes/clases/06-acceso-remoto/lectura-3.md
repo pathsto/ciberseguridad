@@ -10,7 +10,7 @@ Necesita mirar `camaras`, TCP 8080, que no se abre a internet. SSH lo resuelve c
 ssh -N -L 127.0.0.1:18080:10.34.30.12:8080 visitas@203.0.113.34
 ```
 
-- `visitas@203.0.113.34` es la cuenta y la dirección donde se llega a `puente`.
+- `visitas@203.0.113.34` es la cuenta y la dirección donde se llega a `puente`. Es la del router, que le pasa a `puente` lo que llega al puerto 22.
 - `-N` pide no ejecutar nada en `puente`: solo redirigir.
 - `-L` tiene cuatro partes. Las dos primeras dicen dónde escucha **su** computadora: en `127.0.0.1`, que es ella misma, puerto 18080. Las otras dos, a dónde se conecta **`puente`** cuando alguien use ese puerto: `10.34.30.12`, 8080.
 

@@ -19,7 +19,7 @@ bash preparar.sh
 
 The second command shows the ones you’ll use. The third sets up `trabajo/` (work) with four files to complete. `tunel.py` reads files and **calculates, it doesn’t observe:** it opens no connections and doesn’t use WireGuard, `nft` or SSH. Next to each result write “calculated by a program”.
 
-The files and the output are in Spanish. `pasa` means it gets through and `no pasa` that it doesn’t; `bien` is right and `MAL`, wrong; `se descarta` means it’s dropped, `el túnel` is the tunnel, `el filtro`, the filter, `regla`, rule, `política`, policy, and `falta`, missing.
+The files and the output are in Spanish. `pasa` means it gets through and `no pasa` that it doesn’t; `bien` is right and `MAL`, wrong; `se descarta` means it’s dropped, `el túnel` is the tunnel, `el filtro`, the filter, `regla`, rule, `política`, policy, and `falta`, missing. In part 5, `el servidor lo acepta` means the server accepts it, and `el servidor lo rechaza`, that it refuses it.
 
 **Only on what is yours.** The networks, the keys and the people in this practice are made up. Don’t try any of this against other people’s machines, and don’t use these keys on a real one.
 

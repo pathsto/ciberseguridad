@@ -12,7 +12,7 @@ iifname "wg0" ip saddr 10.34.99.4 ip daddr 10.34.30.12 tcp dport 8080 accept    
 iifname "afuera" ip daddr 10.34.30.20 tcp dport 22 accept                       # 5
 ```
 
-La regla 2 se lee: lo que entra por `wg0`, viene de Sabina (`saddr`, origen), va a `camaras` (`daddr`, destino) y pide el puerto TCP 8080 (`dport`), pasa. Tiene cuatro condiciones y cada una cierra algo:
+La interfaz `afuera` es la que da a internet. La regla 2 se lee: lo que entra por `wg0`, viene de Sabina (`saddr`, origen), va a `camaras` (`daddr`, destino) y pide el puerto TCP 8080 (`dport`), pasa. Tiene cuatro condiciones y cada una cierra algo:
 
 | Si le sacás | Pasa también |
 | --- | --- |

@@ -13,7 +13,7 @@
     "rep-2": {
       "enunciado": "Fictional case. In an `inet` table with policy `accept`, a rule says `ip daddr 192.168.40.7 tcp dport 5432 drop`. From another network, over IPv4, that port doesn’t open. The machine also has an IPv6 address. What is known about access over IPv6?",
       "opciones": [
-        "That the filter leaves it open: that rule doesn’t see IPv6",
+        "That it’s still open in the filter: that rule doesn’t see IPv6 and the policy accepts",
         "That it’s closed: an `inet` table applies each rule to both families",
         "That it’s closed: port 5432 is the same in both families"
       ],

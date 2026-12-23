@@ -1,5 +1,5 @@
 ---
-original: abb1eb4b2d92
+original: 706563ffea50
 ---
 # One connection inside another
 
@@ -13,7 +13,7 @@ They need to look at `camaras`, TCP 8080, which isn’t open to the internet. SS
 ssh -N -L 127.0.0.1:18080:10.34.30.12:8080 visitas@203.0.113.34
 ```
 
-- `visitas@203.0.113.34` is the account (`visitas`, visitors) and the address where `puente` is reached.
+- `visitas@203.0.113.34` is the account (`visitas`, visitors) and the address where `puente` is reached. It’s the router’s, which passes on to `puente` whatever arrives at port 22.
 - `-N` asks it not to run anything on `puente`: only forward.
 - `-L` has four parts. The first two say where **their** computer listens: on `127.0.0.1`, which is itself, port 18080. The other two, where **`puente`** connects when someone uses that port: `10.34.30.12`, 8080.
 

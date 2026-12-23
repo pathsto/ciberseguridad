@@ -1,5 +1,5 @@
 ---
-original: 3a56f0d787e5
+original: 936c14e056d5
 ---
 # Solution: the street organ workshop
 
@@ -64,7 +64,7 @@ iifname "wg0" ip6 saddr 2001:db8:61:99::13 ip6 daddr 2001:db8:61:30::13 tcp dpor
 
 ## 4. The removal
 
-**First** I’d cut off the key on the running interface: it’s the only thing that stops whoever has the laptop right now. Then the file and the rule. These have to keep working: `irma` to `dibujos`, `camioneta` to `piezas`, `piezas` to the printer and the suppliers to `puente`.
+**First** I’d cut off the key on the running interface: it stops new connections and also the ones already open. Starting by loading the filter without his rules is also valid: it stops new ones, and the open ones carry on until you remove the key. Then whatever is left, including the file. These have to keep working: `irma` to `dibujos`, `camioneta` to `piezas`, `piezas` to the printer and the suppliers to `puente`.
 
 In `wg0.conf`, `bruno`’s whole block is deleted: `[Peer]`, `PublicKey` and `AllowedIPs`. In the filter, his two rules. With `sin-bruno`, 20 of 20.
 
@@ -139,4 +139,4 @@ Doing 2 first is also valid: it cuts off the tablet sooner, and opens `gerardo`�
 
 For a change on the interface to last, it also goes in the file. For `gerardo`, on the interface: `sudo wg set wg0 peer 'GERARDO/clave/inventada/para/la/clase/////0=' allowed-ips 10.72.99.11/32`.
 
-**What would change my mind** is `wg show` being from another router or from before the change, or `sshd_config` forbidding port forwarding for that account. **It can’t be known** whether anyone has used the tablet since yesterday, whether `gerardo` knows he has the whole network, or what the company got into over SSH. For the first, `sudo wg show wg0 latest-handshakes` would say when that key last completed a handshake with the router.
+**What would change my mind** is `wg show` being from another router or from before the change, or `sshd_config` forbidding port forwarding for that account. **It can’t be known** whether anyone has used the tablet since yesterday, whether `gerardo` knows he has the whole network, or what the company got into over SSH. For the first, `sudo wg show wg0 latest-handshakes` would say when that key last completed a handshake with the router. Look at it before step 2: once the peer is removed, that information goes with it.

@@ -61,7 +61,7 @@ iifname "wg0" ip6 saddr 2001:db8:61:99::13 ip6 daddr 2001:db8:61:30::13 tcp dpor
 
 ## 4. La baja
 
-**Primero** cortaría la clave en la interfaz en uso: es lo único que detiene a quien tenga la notebook ahora mismo. Después, el archivo y la regla. Tienen que seguir `irma` a `dibujos`, `camioneta` a `piezas`, `piezas` a la impresora y los proveedores a `puente`.
+**Primero** cortaría la clave en la interfaz en uso: frena las conexiones nuevas y también las que ya estén abiertas. Empezar por cargar el filtro sin sus reglas también vale: frena las nuevas, y las abiertas siguen hasta que saques la clave. Después, lo que falte, con el archivo. Tienen que seguir `irma` a `dibujos`, `camioneta` a `piezas`, `piezas` a la impresora y los proveedores a `puente`.
 
 En `wg0.conf` se borra el bloque entero de `bruno`: `[Peer]`, `PublicKey` y `AllowedIPs`. En el filtro, sus dos reglas. Con `sin-bruno`, 20 de 20.
 
@@ -136,4 +136,4 @@ Hacer primero el 2 también vale: corta antes a la tableta, y abre por unos minu
 
 Para que un cambio en la interfaz dure, va también en el archivo. Para `gerardo`, en la interfaz: `sudo wg set wg0 peer 'GERARDO/clave/inventada/para/la/clase/////0=' allowed-ips 10.72.99.11/32`.
 
-**Me haría cambiar de idea** que `wg show` fuera de otro router o de antes del cambio, o que `sshd_config` prohibiera las redirecciones para esa cuenta. **No se puede saber** si alguien usó la tableta desde ayer, si `gerardo` sabe que tiene la red entera ni a qué entró la empresa por SSH. Para lo primero, `sudo wg show wg0 latest-handshakes` diría cuándo fue la última vez que esa clave completó un saludo con el router.
+**Me haría cambiar de idea** que `wg show` fuera de otro router o de antes del cambio, o que `sshd_config` prohibiera las redirecciones para esa cuenta. **No se puede saber** si alguien usó la tableta desde ayer, si `gerardo` sabe que tiene la red entera ni a qué entró la empresa por SSH. Para lo primero, `sudo wg show wg0 latest-handshakes` diría cuándo fue la última vez que esa clave completó un saludo con el router. Hay que mirarlo antes del paso 2: al sacar el peer, ese dato se va con él.
