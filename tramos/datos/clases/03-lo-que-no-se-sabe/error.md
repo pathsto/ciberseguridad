@@ -11,7 +11,7 @@ Para cada una que marques, escribí **la evidencia que la refuta** y **la prueba
 > 1. Vera aprobó 5 accesos, otra persona aprobó 6 y de 4 no se sabe. Suman 15, el total de la tabla.
 > 2. `aprobo = NULL` no trae ninguna fila. De ahí no se puede sacar que todos los accesos tengan anotado quién los aprobó.
 > 3. `NOT (aprobo = 'Vera')` trae 10 filas: todas menos las 5 de Vera.
-> 4. En la consulta de la incubadora hacen falta los paréntesis. Sin ellos se agregan accesos a otros lugares.
+> 4. En `lugar = 'incubadora' AND (aprobo <> 'Vera' OR aprobo IS NULL)` hacen falta los paréntesis. Si se sacan, se agregan accesos a otros lugares.
 > 5. En las 4 filas donde no se sabe quién aprobó, `lugar = 'incubadora' AND aprobo = 'Vera'` da desconocido.
 > 6. `aprobo IN ('Vera', NULL)` trae 5 filas, las mismas que si se saca el NULL de la lista.
 > 7. `aprobo NOT IN ('Vera', NULL)` no trae ninguna, aunque hay 6 accesos que aprobó otra persona.

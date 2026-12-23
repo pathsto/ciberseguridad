@@ -25,9 +25,10 @@ Las órdenes que empiezan con punto son de la consola y van sin punto y coma. La
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá la orden y el mensaje.
 
-- Si aparece `...>`, a la consulta le falta el punto y coma. Escribilo y apretá Enter.
+- Si aparece `...>`, a la consulta le falta el punto y coma. Escribilo y apretá Enter. Si sigue apareciendo, falta cerrar una comilla: escribí `';`, apretá Enter y empezá la consulta de nuevo.
 - Si dice `unable to open database`, no estás en la carpeta del laboratorio o falta `bash preparar.sh`.
 - Si dice `no such table`, abriste otra base. Salí con `.quit` y revisá el nombre.
+- Si dice `no such column`, revisá el nombre de la columna y que los textos estén entre comillas simples, como `'Vera'`.
 - Si no podés instalar la consola y tenés Python 3.12 o más nuevo, cada consulta se puede correr así: `python3 -m sqlite3 trabajo/ejemplo.db "SELECT * FROM mediciones;"`. Muestra `None` donde la consola muestra `-null-`.
 - Si `preparar.sh` dice que ya hay una carpeta `trabajo/`, cambiale el nombre: ahí están tus consultas.
 
@@ -37,7 +38,7 @@ Leé [Missing Data](https://swcarpentry.github.io/sql-novice-survey/05-null.html
 
 1. Para cada idea, copiá las palabras en inglés que la sostienen o que la contradicen. **Dos de las cinco no se sostienen:**
    - a) `WHERE` se queda solo con las filas donde la condición es verdadera.
-   - b) `dated != NULL` trae las filas que tienen fecha.
+   - b) `dated != NULL` trae las filas que tienen fecha (`!=` es otra manera de escribir `<>`).
    - c) Las funciones que combinan varios valores, como el promedio, dejan afuera los NULL.
    - d) NULL es otra forma de escribir un texto vacío.
    - e) Que las filas dudosas entren o no en el resultado hay que decidirlo en cada caso.
@@ -135,7 +136,7 @@ Caso ficticio. Un taller de luthería compartido anota quién autorizó cada lla
 
 Entregá:
 
-- un dictamen de cada punto: qué sostienen los datos y qué no, con la consulta que lo muestra;
+- un dictamen de cada punto: qué sostienen los datos y qué no, con la consulta que lo muestra y las filas enteras que trae;
 - las consultas corregidas, sus cuentas y tu cuenta de control;
 - por qué la suma del informe no avisó nada;
 - qué harías con las llaves donde no se sabe quién autorizó, y qué se pierde si se hace lo que propone el punto 6;

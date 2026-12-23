@@ -1,5 +1,5 @@
 ---
-original: b9a231df3557
+original: 4029fa23e4e6
 ---
 # The note left about the accesses
 
@@ -14,7 +14,7 @@ For each one you mark, write **the evidence that refutes it** and **the smallest
 > 1. Vera approved 5 accesses, someone else approved 6 and for 4 it is not known. They add up to 15, the total of the table.
 > 2. `aprobo = NULL` brings no row. You can’t take from that that every access has its approver written down.
 > 3. `NOT (aprobo = 'Vera')` brings 10 rows: all except Vera’s 5.
-> 4. In the incubator query the parentheses are needed. Without them, accesses to other places are added.
+> 4. In `lugar = 'incubadora' AND (aprobo <> 'Vera' OR aprobo IS NULL)` the parentheses are needed. If they are taken out, accesses to other places are added.
 > 5. In the 4 rows where the approver is not known, `lugar = 'incubadora' AND aprobo = 'Vera'` gives unknown.
 > 6. `aprobo IN ('Vera', NULL)` brings 5 rows, the same ones as if the NULL is taken out of the list.
 > 7. `aprobo NOT IN ('Vera', NULL)` brings none, even though there are 6 accesses that someone else approved.

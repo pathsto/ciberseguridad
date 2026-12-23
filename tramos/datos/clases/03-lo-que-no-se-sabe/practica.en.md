@@ -1,5 +1,5 @@
 ---
-original: 7af5d5322d3a
+original: ea1efdaf76da
 ---
 # Three queries that add up to the total
 
@@ -28,9 +28,10 @@ The commands that start with a dot belong to the console and take no semicolon. 
 
 **If something fails, don’t go on to the next step.** Write down the command and the message.
 
-- If `...>` appears, the query is missing its semicolon. Type it and press Enter.
+- If `...>` appears, the query is missing its semicolon. Type it and press Enter. If it keeps appearing, a quote was never closed: type `';`, press Enter and start the query again.
 - If it says `unable to open database`, you are not in the lab folder or `bash preparar.sh` hasn’t been run.
 - If it says `no such table`, you opened another database. Leave with `.quit` and check the name.
+- If it says `no such column`, check the column’s name and that texts are in single quotes, like `'Vera'`.
 - If you can’t install the console and you have Python 3.12 or later, each query can be run like this: `python3 -m sqlite3 trabajo/ejemplo.db "SELECT * FROM mediciones;"`. It shows `None` where the console shows `-null-`.
 - If `preparar.sh` says there is already a `trabajo/` folder, rename it: your queries are there.
 
@@ -42,7 +43,7 @@ Read [Missing Data](https://swcarpentry.github.io/sql-novice-survey/05-null.html
 
 1. For each idea, copy the words that support it or contradict it. **Two of the five don’t hold up:**
    - a) `WHERE` keeps only the rows where the condition is true.
-   - b) `dated != NULL` brings the rows that have a date.
+   - b) `dated != NULL` brings the rows that have a date (`!=` is another way of writing `<>`).
    - c) The functions that combine several values, such as the average, leave out the NULLs.
    - d) NULL is another way of writing an empty text.
    - e) Whether the doubtful rows go into the result or not has to be decided in each case.
@@ -140,7 +141,7 @@ Fictional case. A shared instrument-making workshop writes down who authorized e
 
 Hand in:
 
-- a verdict on each point: what the data support and what they don’t, with the query that shows it;
+- a verdict on each point: what the data support and what they don’t, with the query that shows it and the whole rows it brings;
 - the corrected queries, their counts and your control count;
 - why the report’s sum gave no warning;
 - what you would do with the keys where it is not known who authorized them, and what is lost if point 6 is done;

@@ -64,6 +64,7 @@ mala vera tres 'todavía no tiene' '-- nada'
 mala vera tres 'mostrá la columna id' "SELECT persona FROM accesos WHERE aprobo = 'Vera';"
 mala vera tres 'anda con esta base' 'SELECT id FROM accesos WHERE id IN (1, 4, 6, 9, 12);'
 mala vera tres 'SQLite no pudo' "SELECT id FROM accesos WHER aprobo = 'Vera';"
+mala vera tres 'SQLite no pudo correr la consulta: no such column' 'SELECT id FROM accesos WHERE aprobo = Vera;'
 mala vera tres 'el archivo lleva solo' $'.mode column\nSELECT id FROM accesos;'
 mala vera tres 'SQLite no pudo' 'DELETE FROM accesos;'
 buena vera tres "SELECT * FROM accesos WHERE aprobo = 'Vera';"
@@ -81,6 +82,7 @@ mala revisar revisar 'devuelve 1 fila; faltan 2 y sobran 0' "$a lugar = 'incubad
 mala revisar revisar 'devuelve 5 filas; faltan 0 y sobran 2' "$a lugar = 'incubadora' AND aprobo <> 'Vera' OR aprobo IS NULL;"
 buena revisar revisar "$a lugar = 'incubadora' AND (aprobo <> 'Vera' OR aprobo IS NULL);"
 buena revisar revisar "$a lugar = 'incubadora' AND aprobo IS NOT 'Vera';"
+buena revisar revisar "$a lugar = 'incubadora' AND aprobo <> 'Vera' OR lugar = 'incubadora' AND aprobo IS NULL;"
 n='SELECT nombre FROM equipo WHERE nombre'
 mala sin-aprobar sin-aprobar 'devuelve 0 filas' "$n NOT IN (SELECT aprobo FROM accesos) OR nombre IS NULL;"
 mala sin-aprobar sin-aprobar 'anda con esta base' "$n IN ('Ramiro', 'Delfina');"
