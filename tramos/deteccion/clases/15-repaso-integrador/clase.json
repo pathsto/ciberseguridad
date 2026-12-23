@@ -1,0 +1,156 @@
+{
+  "id": "deteccion/15",
+  "titulo": "Repaso integrador: de los registros a una decisión",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Unir dos tablas en SQL por nombre y por fechas, sin perder ni repetir filas, como en la clase 3, «Quién está detrás de cada nombre».",
+    "Leer una regla escrita en SQL y sus pruebas, y decir qué hace con el borde de un plazo y con un dato vacío, como en las clases 4 y 6.",
+    "Armar casos, comparar explicaciones, corregir la hora de un reloj y escribir una nota se recuerda acá en pocas líneas. Si ya hiciste las clases 10, 12 y 13, mejor."
+  ],
+  "entender": [
+    "Por qué un hueco que no se revisó al principio se convierte en una frase falsa al final.",
+    "Por qué una regla puede pasar todas sus pruebas y callar justo el caso que importa.",
+    "Qué parte de una decisión sale de los hechos, cuál se deduce y cuál falta."
+  ],
+  "construir": {
+    "que": "La revisión completa de una semana de registros inventados: huecos, unión, cola de casos, un caso investigado con su línea de tiempo, la nota con la decisión y una regla corregida con la prueba que mostró su falla. Otro día, lo mismo con otra semana.",
+    "comprobar": "`check.sh` compara tu trabajo con la respuesta que se guardó al armar la semana. `check.sh regla` corre todas las pruebas sobre tu arreglo y mira que tu prueba falle con la regla como vino. La nota y los motivos no los revisa ningún programa: se comparan con la solución."
+  },
+  "objetivos": [
+    "Recorrer una semana de registros, de las fuentes a la nota, decidiendo qué paso toca.",
+    "Escribir como hueco lo que los registros no permiten saber, en las preguntas y en la nota.",
+    "Encontrar, a partir de una línea de tiempo, la regla que tenía que avisar y calló.",
+    "Corregir una regla con una prueba que falle antes y con todas las demás después.",
+    "Decidir si un caso se escala, con un criterio escrito antes y con la evidencia citada."
+  ],
+  "requiere": [
+    "deteccion/03",
+    "deteccion/04",
+    "deteccion/06"
+  ],
+  "minutos": 352,
+  "bibliografia": [
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés. DE.AE con todas sus partes, en la tabla 3: es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "csf-deteccion-es",
+      "grupo": "base",
+      "para_que": "En español. El texto de DE.AE y sus partes, sin las recomendaciones de la guía."
+    },
+    {
+      "ref": "ncsc-practicas",
+      "grupo": "base",
+      "para_que": "En inglés, «Use-case lifecycle» y «Testing use-cases». Por qué se prueba una regla y por qué se la vuelve a revisar."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo se comparan los datos vacíos, si una unión pierde filas y no ves por qué."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Una búsqueda vacía (8 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un museo de relojes revisa sus registros porque alguien bajó la lista de donantes el viernes. El informe termina así: «Fue Bruno: la cuenta es suya. Tenía un permiso para esa lista. No se conectó con ningún sitio después. La regla que vigila esa lista no avisó, así que no fue grave». Sabés que el permiso de Bruno era para el lunes, y que del viernes faltan tres horas de registros de red. ¿Qué cambiarías de cada frase? ¿Y qué harías con la regla que no avisó? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que cada paso le deja al siguiente",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de seguir (4 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La regla que se quedó callada",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Dónde está la falla (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué se puede firmar",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué va en la nota (4 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La semana número 15",
+      "archivo": "practica.md",
+      "solucion": "solucion-practica.md",
+      "lab": "labs/15-repaso-integrador",
+      "verifica": "labs/15-repaso-integrador/check.sh",
+      "entrega": true
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del jueves (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, separá lo que dice el registro de la causa o la persona que se le agrega."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "otra",
+      "tipo": "practica",
+      "titulo": "Otra semana, otro día",
+      "archivo": "otra.md",
+      "solucion": "otra-solucion.md",
+      "lab": "labs/15-repaso-integrador",
+      "verifica": "labs/15-repaso-integrador/check.sh",
+      "entrega": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión que se puede revisar",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "original": "5f5776c1de68",
+  "titulo": "Integrated review: from the logs to a decision",
+  "objetivos": [
+    "Go through a week of logs, from the sources to the note, deciding which step comes next.",
+    "Write down as a gap what the logs don’t let you know, in the questions and in the note.",
+    "Find, from a timeline, the rule that should have raised an alert and stayed silent.",
+    "Fix a rule with a test that fails before and with all the others afterwards.",
+    "Decide whether a case is escalated, with a criterion written beforehand and with the evidence cited."
+  ],
+  "saber_antes": [
+    "Join two tables in SQL by name and by dates, without losing or repeating rows, as in class 3, “Who is behind each name”.",
+    "Read a rule written in SQL and its tests, and say what it does with the edge of a period and with an empty value, as in classes 4 and 6.",
+    "Building cases, comparing explanations, correcting a clock’s time and writing a note are recalled here in a few lines. If you’ve already done classes 10, 12 and 13, all the better."
+  ],
+  "entender": [
+    "Why a gap that wasn’t checked at the start turns into a false sentence at the end.",
+    "Why a rule can pass all its tests and stay silent about the very case that matters.",
+    "Which part of a decision comes from the facts, which is deduced and which is missing."
+  ],
+  "construir": {
+    "que": "The complete review of a week of made-up logs: gaps, join, queue of cases, one investigated case with its timeline, the note with the decision and a fixed rule with the test that showed its failure. On another day, the same with another week.",
+    "comprobar": "`check.sh` compares your work with the answer that was saved when the week was built. `check.sh regla` runs all the tests on your fix and checks that your test fails with the rule as it came. The note and the reasons aren’t reviewed by any program: you compare them with the solution."
+  },
+  "bibliografia": {
+    "nist-incidentes": {
+      "para_que": "DE.AE with all its parts, in table 3: it’s the reading for part 1 of the practice."
+    },
+    "csf-deteccion-es": {
+      "para_que": "In Spanish. The text of DE.AE and its parts, without the guide’s recommendations."
+    },
+    "ncsc-practicas": {
+      "para_que": "“Use-case lifecycle” and “Testing use-cases”. Why a rule gets tested and why it gets reviewed again."
+    },
+    "sqlite-expresiones": {
+      "para_que": "How empty values are compared, if a join loses rows and you can’t see why."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "An empty search (8 min)",
+      "texto": "Fictional case. A clock museum is reviewing its logs because someone downloaded the donor list on Friday. The report ends like this: “It was Bruno: the account is his. He had a permission for that list. It didn’t connect to any site afterwards. The rule that watches that list raised no alert, so it wasn’t serious”. You know that Bruno’s permission was for Monday, and that three hours of Friday’s network logs are missing. What would you change in each sentence? And what would you do with the rule that raised no alert? Answer without looking anything up and explain why. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What each step leaves for the next"
+    },
+    "chequeo-1": {
+      "titulo": "Before going on (4 min)"
+    },
+    "lectura-2": {
+      "titulo": "The rule that stayed silent"
+    },
+    "chequeo-2": {
+      "titulo": "Where the failure is (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What you can put your name to"
+    },
+    "chequeo-3": {
+      "titulo": "What goes in the note (4 min)"
+    },
+    "practica": {
+      "titulo": "Week number 15"
+    },
+    "error": {
+      "titulo": "Thursday’s report (20 min)",
+      "pista": "In each statement, separate what the log says from the cause or the person that gets added to it."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "otra": {
+      "titulo": "Another week, another day"
+    },
+    "entrega": {
+      "titulo": "A decision that can be reviewed"
+    }
+  }
+}

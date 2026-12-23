@@ -1,0 +1,32 @@
+{
+  "original": "b37d54172423",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A bird observatory has a computer that sends a signal every hour. For the last three days there are 72 signal rows. Can you go on to search for events?",
+      "opciones": [
+        "Yes: three days are 72 hours, and all 72 are there",
+        "Yes, if there were also events on all three days",
+        "Not yet: you still have to see that they’re from 72 distinct hours"
+      ],
+      "explicacion": "Not yet. A signal can be repeated and hide an hour that’s missing: 72 rows can be 70 hours. The first one counts rows. The second isn’t enough either: having events on Tuesday says nothing about five o’clock on Tuesday afternoon. You pay for the mistake at the end, when an empty search is read as “it didn’t happen”."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Written criterion: alerts with the same account or the same address, less than 30 minutes apart, go together. There are three. At 10:05, the account `faro` from 10.9.0.4. At 10:09, a connection from 10.9.0.4, with no account. At 16:20, the account `faro` from 10.9.0.8. How many cases are there?",
+      "opciones": [
+        "One: all three lead to `faro`",
+        "Two: the first two together and the third apart",
+        "Three: the second is missing the account, and without that data it can’t be joined"
+      ],
+      "explicacion": "Two. The first and the second share the address and are four minutes apart. The third shares the account with the first and is six hours away. “One” uses the account and forgets the time. “Three” treats a missing piece of data as if it were different: the connection is missing the account, and it does carry the address. When you investigate, you can look at the third as background without mixing it in."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a print shop, a folder disappeared between 13:00 and 14:00. One explanation is that the automatic cleanup deleted it. You search for that cleanup in its log, from 13:00 to 14:00, and nothing comes up. That log is missing its signals from 13:00 to 14:00. What happens to the explanation?",
+      "opciones": [
+        "It still stands: for that hour the log can’t answer",
+        "It falls: the search covered the exact hour and came back empty",
+        "It becomes the most likely one: the gap shows that something failed"
+      ],
+      "explicacion": "It still stands. A search with no results rules something out only if the source was complete for those hours, and here the one that matters is exactly the one missing. The second reads the gap as a “no”. The third reads it as evidence in favor: missing signals don’t say what deleted the folder. You write down the gap and search in another source."
+    }
+  }
+}

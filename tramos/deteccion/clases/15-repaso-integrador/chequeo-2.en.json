@@ -1,0 +1,32 @@
+{
+  "original": "b78b7072ea3a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a plant nursery, a rule has to raise an alert every time someone copies the customer list. While investigating something else you find a copy it raised no alert for, with the log complete. The rule has eight tests and they all pass. What do you do first?",
+      "opciones": [
+        "Run the eight tests again, in case the failure shows up",
+        "Write a test with that copy and see that it fails",
+        "Widen the rule so that it raises alerts for more things, and then test it"
+      ],
+      "explicacion": "Write the failing test. If all eight pass and the rule stayed silent, none of them resembles that copy: repeating them will give the same, because they’re the same cases and the same query. Widening the rule before knowing the cause may cover up this case, and raise too many alerts in others. With the test in front of you, you know when it’s fixed, and it stays on watch so that it doesn’t come back."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Back at the guitar workshop: the card says 900 seconds and the query, 90. You change the 90 to 900 and add the 400-second test. Which of these tests adds the most?",
+      "opciones": [
+        "A download after 500 seconds, which has to raise an alert",
+        "A download after 50 seconds, which has to raise an alert",
+        "A download after 901 seconds, which must not raise an alert"
+      ],
+      "explicacion": "The 901 one. The other two fall on the same side as tests that are already there: 20 and 400 seconds. Neither would notice that someone put 9000 instead of 900. A fix that is silent less often may start raising too many alerts, and you watch for that with similar cases that have to stay silent, close to the edge."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At 04:10 someone deleted a file on `horno-1`. A rule’s card says it should have raised an alert. The event isn’t in the table: it’s known from the backup. The signals from `horno-1` for 3 to 6 are missing. What gets fixed?",
+      "opciones": [
+        "The query, because its card says it should have raised an alert",
+        "The sending of logs from `horno-1`",
+        "The card, which promises something the rule doesn’t do"
+      ],
+      "explicacion": "The sending. The rule can’t read what didn’t arrive, and the missing signals show that nothing was arriving at that time. A corrected query would have stayed silent too. That the card says it should have raised an alert isn’t enough to blame the query: first you look at whether the event is there."
+    }
+  }
+}

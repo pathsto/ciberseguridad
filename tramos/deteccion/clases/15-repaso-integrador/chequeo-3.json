@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un club de remo guarda los horarios de sus botes. La cuenta `proa` cambió el del sábado desde `muelle`, a las 9:30. Hay un permiso para `proa`, desde `muelle`, de 9 a 11, para cambiar los horarios del domingo. ¿Qué va en la nota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambio autorizado: la cuenta, el equipo y la hora coinciden con el permiso",
+        "Cambio sin permiso que lo cubra, y se consulta por el del domingo",
+        "Cambio hecho por error: quien usó `proa` quería cambiar el domingo"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. El permiso es para otro día de la agenda: no cubre lo que pasó. Que coincida en casi todo es una buena pregunta para hacer. La primera cuenta coincidencias en lugar de pedirlas todas. La tercera puede ser cierta y nada lo muestra: es una intención, y los registros no la guardan."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Ya con las horas corregidas: `norte` registra un apagado a las 08:00:10, con margen de 3 segundos, y `sur` un corte de red a las 08:00:15, con margen de 2. ¿Se puede escribir «primero el apagado, después el corte»?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la distancia es igual a la suma de los márgenes",
+        "Sí: con la hora ya corregida, 10 es antes que 15",
+        "Sí: 5 segundos es más que cualquiera de los dos márgenes"
+      ],
+      "correcta": 0,
+      "explicacion": "No. El apagado pudo ser a las 08:00:13 y el corte también: los márgenes se tocan. Corregir saca el error conocido, y el margen es lo que queda sin conocer. Comparar con cada margen por separado olvida que los dos relojes pueden estar corridos a la vez, uno para cada lado. Se anotan los dos hechos y se dice que el orden es dudoso."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un vivero, la cuenta `acelga` baja la lista de clientes a las 11:02 desde `mostrador`. A las 11:03, `mostrador` abre una conexión a `hojas.example` y salen 40 000 bytes. Los dos registros están completos. ¿Qué frase va en la nota como hecho?",
+      "tipo": "opcion",
+      "opciones": [
+        "La lista de clientes salió hacia `hojas.example` a las 11:03",
+        "Quien trabaja con la cuenta `acelga` se conectó a `hojas.example`",
+        "`mostrador` mandó 40 000 bytes a `hojas.example` a las 11:03"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: el registro de red dice desde dónde, hacia dónde, cuándo y cuánto. La primera agrega el contenido, y ese registro no lo guarda. La segunda agrega quién: la conexión trae un equipo, sin cuenta, y además una cuenta no es una persona. Las dos pueden ir en la nota como deducciones, con su motivo."
+    }
+  ]
+}

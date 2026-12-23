@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un vivero, una regla tiene que avisar cada vez que alguien copia la lista de clientes. Investigando otra cosa encontrás una copia por la que no avisó, con el registro completo. La regla tiene ocho pruebas y pasan todas. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correr otra vez las ocho pruebas, por si la falla aparece",
+        "Escribir una prueba con esa copia y ver que falle",
+        "Ampliar la regla para que avise por más cosas, y después probarla"
+      ],
+      "correcta": 1,
+      "explicacion": "Escribir la prueba que falla. Si las ocho pasan y la regla calló, ninguna se parece a esa copia: repetirlas va a dar lo mismo, porque son los mismos casos y la misma consulta. Ampliar la regla antes de conocer la causa puede tapar este caso, y avisar de más en otros. Con la prueba adelante sabés cuándo quedó arreglado, y queda vigilando para que no vuelva."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Sigue el taller de guitarras: la ficha dice 900 segundos y la consulta, 90. Cambiás el 90 por 900 y agregás la prueba de los 400 segundos. ¿Cuál de estas pruebas agrega más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una bajada a los 500 segundos, que tiene que avisar",
+        "Una bajada a los 50 segundos, que tiene que avisar",
+        "Una bajada a los 901 segundos, que no tiene que avisar"
+      ],
+      "correcta": 2,
+      "explicacion": "La de 901. Las otras dos quedan del mismo lado que pruebas que ya están: 20 y 400 segundos. Ninguna notaría que alguien puso 9000 en lugar de 900. Un arreglo que calla menos puede empezar a avisar de más, y eso se vigila con casos parecidos que tienen que quedar callados, cerca del borde."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. A las 04:10 alguien borró un archivo en `horno-1`. La ficha de una regla dice que tenía que avisar. El evento no está en la tabla: se sabe por la copia de seguridad. De `horno-1` faltan las señales de 3 a 6. ¿Qué se arregla?",
+      "tipo": "opcion",
+      "opciones": [
+        "La consulta, porque su ficha dice que tenía que avisar",
+        "El envío de registros de `horno-1`",
+        "La ficha, que promete algo que la regla no hace"
+      ],
+      "correcta": 1,
+      "explicacion": "El envío. La regla no puede leer lo que no llegó, y las señales que faltan muestran que a esa hora no llegaba nada. Una consulta corregida también habría callado. Que la ficha diga que tenía que avisar no alcanza para culpar a la consulta: primero se mira si el evento está."
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+-- Una fila por cada evento que no es señal, con dos columnas: id e identidad.
+-- Si no se sabe quién es, la fila sale igual, con identidad en NULL.
