@@ -83,11 +83,19 @@ Van adentro de la clase `Crear`, debajo del control:
 
 Si elegiste rechazar el costo cambiado, tu segunda prueba se parece a las otras tres.
 
-`antes.txt` es largo, porque trae cada comparación. Estos son los renglones que importan, sacados con `grep -E "^(FAIL|ERROR|AssertionError|Ran|OK)" antes.txt`:
+`antes.txt` es largo, porque trae cada comparación. Estos son los renglones que importan, sacados con `grep -E "^(FAIL|ERROR|AssertionError|Ran|OK)" antes.txt` y sin el tiempo:
 
 ```text
 FAIL: test_el_costo_lo_calcula_el_servidor (test_crear.Crear.test_el_costo_lo_calcula_el_servidor)
 AssertionError: Lists differ: [1] != [30000]
+FAIL: test_un_tipo_fuera_de_la_lista_no_se_guarda (test_crear.Crear.test_un_tipo_fuera_de_la_lista_no_se_guarda)
+AssertionError: Lists differ: [{'id': 3, 'cliente_id': 1, 'tecnico_id': [127 chars]da'}] != []
+FAIL: test_una_fecha_pasada_no_se_guarda (test_crear.Crear.test_una_fecha_pasada_no_se_guarda)
+AssertionError: Lists differ: [{'id': 3, 'cliente_id': 1, 'tecnico_id': [124 chars]da'}] != []
+FAIL: test_una_reparacion_sin_titulo_no_se_guarda (test_crear.Crear.test_una_reparacion_sin_titulo_no_se_guarda)
+AssertionError: Lists differ: [{'id': 3, 'cliente_id': 1, 'tecnico_id': [118 chars]da'}] != []
+Ran 7 tests
+FAILED (failures=4)
 ```
 
 Se corren siete: tus cuatro, el control y las dos del modelo. Fallan cuatro, y pasan el control y el modelo. Las cuatro se cortan en la línea que mira la base, y por eso no llegan a comparar el código. Es el motivo que se esperaba: había una fila donde no tenía que haber ninguna, o un costo de 1.
@@ -192,9 +200,18 @@ FAIL: test_un_tipo_fuera_de_la_lista_no_se_guarda (test_crear.Crear.test_un_tipo
 
 Si solo borrás las dos líneas del `if`, `COSTOS[tipo]` se corta con `KeyError` y la prueba dice `ERROR`. También se nota, pero por otro motivo: no se guardó un tipo inventado, se rompió la aplicación.
 
-El verificador:
+El verificador, desde «Tus pruebas»:
 
 ```text
+== Tus pruebas
+bien  con tu aplicación pasan las 9
+bien  si la aplicación guarda un tipo fuera de la lista, falla al menos una
+bien  si la aplicación guarda el costo que llega, falla al menos una
+bien  si la aplicación guarda una fecha pasada, falla al menos una
+bien  si la aplicación guarda sin título, falla al menos una
+bien  si la aplicación rechaza un apóstrofo, falla al menos una
+bien  si la aplicación rechaza una tilde, falla al menos una
+bien  si la aplicación rechaza un emoji, falla al menos una
 Todo bien.
 ```
 

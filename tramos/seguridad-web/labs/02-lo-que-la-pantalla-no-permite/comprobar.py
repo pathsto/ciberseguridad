@@ -159,8 +159,10 @@ def textos(datos):
 # que fallar. Los primeros cuatro guardan lo que llegó; los otros tres rechazan de más.
 HUECOS = {
     "tipo": ("guarda un tipo fuera de la lista", lambda d: d.get("tipo") not in COSTOS),
+    # Solo con un tipo que existe: si no, este cambio también dejaría pasar un tipo inventado.
     "costo": ("guarda el costo que llega",
-              lambda d: "costo" in d and d["costo"] != str(COSTOS.get(d.get("tipo")))),
+              lambda d: d.get("tipo") in COSTOS and "costo" in d
+              and d["costo"] != str(COSTOS[d["tipo"]])),
     "fecha": ("guarda una fecha pasada", lambda d: pasada(d.get("fecha", ""))),
     "titulo": ("guarda sin título", lambda d: not (d.get("titulo") or "").strip()),
     "apostrofo": ("rechaza un apóstrofo", lambda d: any(c in textos(d) for c in "'’")),

@@ -1,5 +1,5 @@
 ---
-original: 37ac54802e04
+original: fc9d64e6864a
 ---
 # Solution: four submissions the screen does not offer
 
@@ -86,11 +86,19 @@ They go inside the `Crear` class, below the control:
 
 If you chose to reject the changed cost, your second test looks like the other three.
 
-`antes.txt` is long, because it brings each comparison. These are the lines that matter, taken out with `grep -E "^(FAIL|ERROR|AssertionError|Ran|OK)" antes.txt`:
+`antes.txt` is long, because it brings each comparison. These are the lines that matter, taken out with `grep -E "^(FAIL|ERROR|AssertionError|Ran|OK)" antes.txt` and without the time:
 
 ```text
 FAIL: test_el_costo_lo_calcula_el_servidor (test_crear.Crear.test_el_costo_lo_calcula_el_servidor)
 AssertionError: Lists differ: [1] != [30000]
+FAIL: test_un_tipo_fuera_de_la_lista_no_se_guarda (test_crear.Crear.test_un_tipo_fuera_de_la_lista_no_se_guarda)
+AssertionError: Lists differ: [{'id': 3, 'cliente_id': 1, 'tecnico_id': [127 chars]da'}] != []
+FAIL: test_una_fecha_pasada_no_se_guarda (test_crear.Crear.test_una_fecha_pasada_no_se_guarda)
+AssertionError: Lists differ: [{'id': 3, 'cliente_id': 1, 'tecnico_id': [124 chars]da'}] != []
+FAIL: test_una_reparacion_sin_titulo_no_se_guarda (test_crear.Crear.test_una_reparacion_sin_titulo_no_se_guarda)
+AssertionError: Lists differ: [{'id': 3, 'cliente_id': 1, 'tecnico_id': [118 chars]da'}] != []
+Ran 7 tests
+FAILED (failures=4)
 ```
 
 Seven run: your four, the control and the two from the model. Four fail, and the control and the model pass. All four stop on the line that looks at the database, and that is why they never compare the code. It is the expected reason: there was a row where there should have been none, or a cost of 1.
@@ -195,9 +203,18 @@ FAIL: test_un_tipo_fuera_de_la_lista_no_se_guarda (test_crear.Crear.test_un_tipo
 
 If you only delete the two lines of the `if`, `COSTOS[tipo]` stops with `KeyError` and the test says `ERROR`. It gets noticed too, but for another reason: an invented type was not saved, the application broke.
 
-The checker:
+The checker, from “Tus pruebas” (your tests) on:
 
 ```text
+== Tus pruebas
+bien  con tu aplicación pasan las 9
+bien  si la aplicación guarda un tipo fuera de la lista, falla al menos una
+bien  si la aplicación guarda el costo que llega, falla al menos una
+bien  si la aplicación guarda una fecha pasada, falla al menos una
+bien  si la aplicación guarda sin título, falla al menos una
+bien  si la aplicación rechaza un apóstrofo, falla al menos una
+bien  si la aplicación rechaza una tilde, falla al menos una
+bien  si la aplicación rechaza un emoji, falla al menos una
 Todo bien.
 ```
 

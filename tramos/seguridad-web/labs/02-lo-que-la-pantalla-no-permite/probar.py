@@ -8,6 +8,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from importlib.metadata import version
 from pathlib import Path
@@ -226,7 +227,16 @@ def verificar(carpeta):
 
 codigo, texto = verificar(buena)
 print("\n--- check.sh con la solución\n" + texto)
+mostrar("check.sh, desde tus pruebas", texto[texto.index("== Tus pruebas"):])
 pedir(codigo == 0 and texto.endswith("Todo bien.\n"), "acepta la solución")
+
+
+
+def verificar_varias(carpetas):
+    """Cada verificación usa su carpeta y no abre puertos: se pueden correr a la vez."""
+    with ThreadPoolExecutor(4) as grupo:
+        return list(grupo.map(verificar, carpetas))
+
 
 TODAS = pruebas(CUATRO, SUMADAS)
 con_422 = cambiar(ARREGLO, "errores), 400", "errores), 422")
@@ -247,8 +257,8 @@ ACEPTA = {
     "strptime": (con_strptime, TODAS),
     "corchetes, que en Flask dan 400": (con_corchetes, TODAS),
 }
-for i, (nombre, (arreglo, prueba)) in enumerate(ACEPTA.items()):
-    codigo, texto = verificar(armar(f"acepta{i}", arreglo, prueba))
+vistas = verificar_varias([armar(f"acepta{i}", *partes) for i, partes in enumerate(ACEPTA.values())])
+for nombre, (codigo, texto) in zip(ACEPTA, vistas):
     pedir(codigo == 0, f"acepta: {nombre}" + ("" if codigo == 0 else "\n" + texto))
 
 SOLO_ASCII = cambiar(ARREGLO, "if not 1 <= len(apellido) <= 60:", "if not (apellido.isascii() and 1 <= len(apellido) <= 60):")
@@ -274,8 +284,8 @@ MAL_APP = {
     "exige el campo costo": cambiar(ARREGLO, "    if errores:\n        return None, errores\n",
                                    "    if \"costo\" not in datos:\n        errores.append(\"Falta el costo.\")\n    if errores:\n        return None, errores\n"),
 }
-for i, (nombre, arreglo) in enumerate(MAL_APP.items()):
-    codigo, texto = verificar(armar(f"app{i}", arreglo, TODAS))
+vistas = verificar_varias([armar(f"app{i}", arreglo, TODAS) for i, arreglo in enumerate(MAL_APP.values())])
+for nombre, (codigo, texto) in zip(MAL_APP, vistas):
     falla = "FALLA" in texto.split("== Tus pruebas")[0]
     pedir(codigo == 1 and falla, f"rechaza la aplicación: {nombre}" + ("" if codigo == 1 and falla else "\n" + texto))
 
@@ -300,8 +310,9 @@ MAL_PRUEBAS = {
     "prueba que falla con el arreglo": (cambiar(TODAS, "[30000])", "[1])"), 1),
     "archivo con un error": ("import nada_que_exista\n", 1),
 }
-for i, (nombre, (prueba, cuantas)) in enumerate(MAL_PRUEBAS.items()):
-    codigo, texto = verificar(armar(f"pruebas{i}", ARREGLO, prueba))
+vistas = verificar_varias([armar(f"pruebas{i}", ARREGLO, prueba)
+                          for i, (prueba, _) in enumerate(MAL_PRUEBAS.values())])
+for (nombre, (_, cuantas)), (codigo, texto) in zip(MAL_PRUEBAS.items(), vistas):
     bien = codigo == 1 and texto.endswith(f"Para revisar: {cuantas}.\n") and "FALLA" not in texto.split("== Tus pruebas")[0]
     pedir(bien, f"rechaza las pruebas: {nombre}" + ("" if bien else "\n" + texto))
 
