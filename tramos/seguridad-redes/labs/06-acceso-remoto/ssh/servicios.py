@@ -11,17 +11,27 @@ import sys
 SERVICIOS = {"dibujos": ("127.0.30.11", 8443), "cuentas": ("127.0.30.12", 8443), "piezas": ("127.0.30.13", 8080)}
 
 
+def leer(conexion):
+    try:
+        return conexion.recv(100)
+    except ConnectionError:
+        return b""
+
+
 def servir():
     lista = selectors.DefaultSelector()
     for nombre, lugar in SERVICIOS.items():
         lista.register(socket.create_server(lugar), selectors.EVENT_READ, nombre)
     print("listo", flush=True)
-    abiertas = []       # se dejan abiertas para poder verlas con ss
     while True:
         for clave, _ in lista.select():
-            conexion, _ = clave.fileobj.accept()
-            conexion.sendall(f"hola, soy {clave.data}\n".encode())
-            abiertas = abiertas[-20:] + [conexion]
+            if clave.data:
+                conexion, _ = clave.fileobj.accept()
+                conexion.sendall(f"hola, soy {clave.data}\n".encode())
+                lista.register(conexion, selectors.EVENT_READ)      # queda abierta, para poder verla con ss
+            elif not leer(clave.fileobj):                           # la otra punta terminó
+                lista.unregister(clave.fileobj)
+                clave.fileobj.close()
 
 
 def pedir(equipo, puerto):

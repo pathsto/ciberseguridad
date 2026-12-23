@@ -16,7 +16,7 @@ con_sshd=
 if [[ "$(uname -s)" == Linux ]] && PATH="$PATH:/usr/sbin" command -v sshd > /dev/null; then
     con_sshd=si
     # Uno después del otro: usan las mismas direcciones y puertos.
-    { bash ssh/ensayo.sh > ensayo 2>&1 && bash ssh/ensayo.sh comparar > comparar 2>&1; } & ensayo=$!
+    { timeout 60 bash ssh/ensayo.sh > ensayo 2>&1 && timeout 120 bash ssh/ensayo.sh comparar > comparar 2>&1; } & ensayo=$!
 fi
 
 echo '== los números de la clase'
