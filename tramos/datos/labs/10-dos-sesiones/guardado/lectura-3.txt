@@ -1,0 +1,29 @@
+--- paso 1, ventana A
+A> BEGIN;
+BEGIN
+--- paso 2, ventana A
+A*> SELECT disponibles FROM equipos WHERE id = 3 FOR UPDATE;
+ disponibles
+-------------
+           3
+(1 row)
+--- paso 3, ventana B
+B> BEGIN;
+BEGIN
+--- paso 4, ventana B
+B*> SELECT disponibles FROM equipos WHERE id = 3 FOR UPDATE;
+(no responde: queda esperando)
+--- paso 5, ventana A
+A*> UPDATE equipos SET disponibles = disponibles - 1 WHERE id = 3;
+UPDATE 1
+--- paso 6, ventana A
+A*> COMMIT;
+COMMIT
+--- paso 6, ventana B: ahora responde
+ disponibles
+-------------
+           2
+(1 row)
+--- paso 7, ventana B
+B*> ROLLBACK;
+ROLLBACK

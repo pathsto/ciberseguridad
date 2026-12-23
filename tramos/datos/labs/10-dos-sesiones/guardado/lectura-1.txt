@@ -1,0 +1,39 @@
+--- paso 1, ventana A
+A> BEGIN;
+BEGIN
+--- paso 2, ventana A
+A*> SELECT disponibles FROM equipos WHERE id = 3;
+ disponibles
+-------------
+           3
+(1 row)
+--- paso 3, ventana A
+A*> UPDATE equipos SET disponibles = disponibles - 1 WHERE id = 3;
+UPDATE 1
+--- paso 4, ventana A
+A*> SELECT disponibles FROM equipos WHERE id = 3;
+ disponibles
+-------------
+           2
+(1 row)
+--- paso 5, ventana B
+B> BEGIN;
+BEGIN
+--- paso 6, ventana B
+B*> SELECT disponibles FROM equipos WHERE id = 3;
+ disponibles
+-------------
+           3
+(1 row)
+--- paso 7, ventana A
+A*> COMMIT;
+COMMIT
+--- paso 8, ventana B
+B*> SELECT disponibles FROM equipos WHERE id = 3;
+ disponibles
+-------------
+           2
+(1 row)
+--- paso 9, ventana B
+B*> COMMIT;
+COMMIT

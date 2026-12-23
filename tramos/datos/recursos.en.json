@@ -1,5 +1,5 @@
 {
-  "original": "05e12aac5614",
+  "original": "de9dd3dc8ca8",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -232,6 +232,10 @@
     "pg-bloqueos": {
       "titulo": "PostgreSQL 17, §13.3: Explicit Locking",
       "por_que": "Class 10. Read: FOR UPDATE in §13.3.2, and §13.3.4. Explains which session waits and how two transactions can block each other. The practice does not cause a deadlock."
+    },
+    "pg-update": {
+      "titulo": "PostgreSQL 17: UPDATE",
+      "por_que": "Class 10. Read: “Outputs”. The number an UPDATE answers with is how many rows it changed, and zero isn’t considered an error: that’s why the program has to look at it."
     },
     "pg-indices": {
       "titulo": "PostgreSQL 17, §11.1: Indexes, Introduction",
