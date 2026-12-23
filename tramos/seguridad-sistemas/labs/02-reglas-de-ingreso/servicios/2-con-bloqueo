@@ -1,4 +1,3 @@
-# Servicio de práctica. Ningún programa del sistema lo usa.
 auth     required       pam_faillock.so preauth deny=3 unlock_time=600
 auth     sufficient     pam_unix.so
 auth     [default=die]  pam_faillock.so authfail deny=3 unlock_time=600

@@ -115,7 +115,7 @@ echo "fallos anotados después de acct_mgmt solo: $(anotados)"
 liberar
 
 titulo '5. Las dos primeras al revés'
-{ sed -n 1p servicios/2-con-bloqueo; sed -n 3p servicios/2-con-bloqueo; sed -n 2p servicios/2-con-bloqueo; sed -n '4,$p' servicios/2-con-bloqueo; } | sudo tee $servicio
+{ sed -n 2p servicios/2-con-bloqueo; sed -n 1p servicios/2-con-bloqueo; sed -n '3,$p' servicios/2-con-bloqueo; } | sudo tee $servicio
 probar "$mala" ''
 probar "$mala" '' > /dev/null
 probar "$mala" '' > /dev/null
