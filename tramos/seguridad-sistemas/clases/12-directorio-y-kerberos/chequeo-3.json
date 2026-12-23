@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Iara entró a las 9 al sistema de una editorial de mapas, y el sistema le dio un pase digital que vale hasta las 17. Los programas leen el pase y su hora; no le preguntan nada al sistema ni guardan otra lista. A las 10 cierran la cuenta de Iara. A las 11 abre uno de esos programas con el pase. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No entra: al cerrar la cuenta, el pase deja de valer",
+        "Entra: el programa mira el pase, y el pase no cambió",
+        "No entra: el programa le vuelve a pedir la contraseña"
+      ],
+      "correcta": 1,
+      "explicacion": "Entra. El que decide a las 11 es el programa, y el dato que mira es la hora del pase. Cerrar la cuenta cambió otro dato, en otro lugar. El error más probable es el primero: supone un aviso que el enunciado no nombra. Para cortar antes de las 17, el programa tendría que mirar algo más, como una lista propia."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un ticket inicial vence a las 18:00 y no se renueva. A las 17:50 Omar pide con él un ticket para `boyas`. En ese reino, los tickets de servicio duran como mucho ocho horas. ¿Cuándo vence el de `boyas`?",
+      "tipo": "opcion",
+      "opciones": [
+        "A las 1:50, ocho horas después de pedirlo",
+        "A las 17:55: los pedidos tardíos duran cinco minutos",
+        "A las 18:00, igual que el inicial"
+      ],
+      "correcta": 2,
+      "explicacion": "A las 18:00. El ticket de un servicio no vence después que el inicial con el que se pidió. El error más probable es el primero, porque ocho horas es el máximo, no una promesa: gana lo que llegue antes. Los cinco minutos son otra cosa, la tolerancia habitual entre relojes."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. A las 10 hay que cortarle a **una** persona, ya mismo, el acceso a `planillas`. Nadie más tiene que notarlo. `planillas` mira su lista en cada pedido. ¿Qué cambio sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar a esa persona de la lista de `planillas`",
+        "Cambiar la clave de `planillas` y no aceptar la vieja",
+        "Prohibir en el KDC que se le entreguen tickets nuevos"
+      ],
+      "correcta": 0,
+      "explicacion": "Sacarla de la lista: el servicio la mira en cada pedido y alcanza solo a esa persona. Cambiar la clave también la corta, y con ella a todos los que tenían un ticket de `planillas`. Prohibir tickets nuevos hace falta igual, para lo demás, pero no toca el que ya tiene. En una baja de verdad se hacen las dos: la lista para cortar ahora y el KDC para que no vuelva a entrar."
+    }
+  ]
+}

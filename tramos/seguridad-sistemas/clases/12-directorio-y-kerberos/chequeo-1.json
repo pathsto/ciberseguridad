@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una imprenta pasó sus doce computadoras a una identidad central. Dan de baja a Julián ahí. Una semana después entra en una de las computadoras. La baja central está bien hecha. ¿Qué conviene mirar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la computadora tarda días en enterarse de la baja",
+        "Si en esa computadora quedó una cuenta local suya",
+        "Si Julián consiguió la contraseña de otra persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Si quedó una cuenta local. Ese equipo la decide solo, sin preguntarle a nadie, y la baja central no la ve. Es también lo más rápido de comprobar: está en la lista de cuentas de esa máquina. Las otras dos pueden pasar, pero la tercera se vería como un ingreso de otra persona, y la primera pide una demora de una semana que nada en el caso indica."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La estación pasa a tener una sola contraseña por persona, que se comprueba en un solo equipo central. ¿Cuál de estas consecuencias es un riesgo **nuevo**?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien elija una contraseña fácil de adivinar",
+        "Que alguien se vaya y su cuenta quede sin cerrar",
+        "Que quien controle ese equipo pueda pasar por cualquiera"
+      ],
+      "correcta": 2,
+      "explicacion": "Que quien controle ese equipo pueda pasar por cualquiera. Antes, tomar una computadora daba las cuentas de esa computadora. Las otras dos ya existían, y ahora son más fáciles de atender: hay una regla de contraseñas y un lugar donde cerrar. El error más probable es la segunda, porque es el problema con el que empieza la lectura. Juntar la identidad lo achica, no lo crea."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un equipo consulta el directorio y ve que Omar existe y está en el grupo `campo`. ¿Qué le falta para dejarlo entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comprobar que quien está en el teclado es Omar",
+        "Nada: el directorio ya dijo que existe",
+        "Copiar la cuenta de Omar en ese equipo"
+      ],
+      "correcta": 0,
+      "explicacion": "Comprobar que sea él. El directorio dice quién existe y en qué grupos está; la autenticación dice si la persona que tenés enfrente es esa. El error más probable es el segundo: que un nombre esté en una guía no prueba quién llama. Copiar la cuenta sería volver al problema del principio."
+    }
+  ]
+}

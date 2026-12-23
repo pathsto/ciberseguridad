@@ -1,0 +1,32 @@
+{
+  "original": "85f857b595fc",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A print shop moved its twelve computers to a central identity. Julián’s access is removed there. A week later he signs in on one of the computers. The central removal was done properly. What’s worth looking at first?",
+      "opciones": [
+        "Whether the computer takes days to find out about the removal",
+        "Whether a local account of his was left on that computer",
+        "Whether Julián got hold of someone else’s password"
+      ],
+      "explicacion": "Whether a local account was left. That machine decides it alone, without asking anyone, and the central removal doesn’t see it. It’s also the quickest to check: it’s in that machine’s list of accounts. The other two can happen, but the third would look like someone else signing in, and the first needs a week’s delay that nothing in the case points to."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The station moves to a single password per person, checked on a single central machine. Which of these consequences is a **new** risk?",
+      "opciones": [
+        "That someone chooses a password that’s easy to guess",
+        "That someone leaves and their account isn’t closed",
+        "That whoever controls that machine can pass for anyone"
+      ],
+      "explicacion": "That whoever controls that machine can pass for anyone. Before, taking over one computer gave you that computer’s accounts. The other two already existed, and now they’re easier to deal with: there’s one rule for passwords and one place to close things. The most likely mistake is the second, because it’s the problem the reading starts with. Bringing identity together makes it smaller; it doesn’t create it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A machine queries the directory and sees that Omar exists and is in the `campo` group. What’s missing before it lets him in?",
+      "opciones": [
+        "Checking that the person at the keyboard is Omar",
+        "Nothing: the directory already said he exists",
+        "Copying Omar’s account onto that machine"
+      ],
+      "explicacion": "Checking that it’s him. The directory says who exists and which groups they’re in; authentication says whether the person in front of you is that one. The most likely mistake is the second: a name being in a phone book doesn’t prove who is calling. Copying the account would be going back to the problem at the start."
+    }
+  }
+}

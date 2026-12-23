@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un acuario usa Kerberos. En el registro del KDC no hay ningún pedido de Lautaro después de las 9:12. El servicio `peceras` anotó que Lautaro entró a las 15:40. Un compañero dice: «entonces el registro de `peceras` está mal». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: cada entrada pasa por el KDC",
+        "Que las dos cosas pueden ser ciertas: usó un ticket pedido antes",
+        "Que alguien borró renglones del registro del KDC"
+      ],
+      "correcta": 1,
+      "explicacion": "Pueden ser ciertas las dos. El KDC anota cuando **entrega** un ticket; el servicio, cuando lo recibe. Con un ticket de las 9:12 todavía vigente se entra a las 15:40 sin dejar nada en el KDC. El error más probable es el primero. Que alguien haya borrado renglones es posible, pero no hace falta para explicar lo que se ve. Para saber quién usó un servicio y cuándo, el registro que sirve es el del servicio."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El reloj del equipo de un servicio quedó atrasado cuarenta minutos. La tolerancia es de cinco. Los tickets y las claves están bien. ¿Qué es lo esperable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que entren todos, porque los tickets siguen vigentes",
+        "Que solo entren quienes escriban de nuevo la contraseña",
+        "Que el servicio rechace pedidos recién hechos"
+      ],
+      "correcta": 2,
+      "explicacion": "Que los rechace. Cada pedido trae la hora en que se armó, y para ese servicio viene del futuro: la diferencia supera la tolerancia. El error más probable es el primero, que mira solo el vencimiento del ticket. Escribir otra vez la contraseña trae un ticket nuevo y el mismo problema de reloj. Lo que se arregla es la hora."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un archivo de películas quiere que una baja termine de hacer efecto en una hora como mucho. Hoy los tickets duran diez horas y no se renuevan. Los servicios no tienen lista propia ni se pueden modificar. ¿Qué cambio lo logra, y con qué costo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tickets de menos de una hora; se pide la contraseña más seguido",
+        "Contraseñas más largas; cuestan más de recordar",
+        "Un segundo KDC con una copia de la base; hay que mantenerlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Tickets más cortos. Sin lista ni cambios en los servicios, lo único que corta es el vencimiento, así que tiene que llegar antes de la hora, con la tolerancia del reloj incluida. El costo es escribir la contraseña más seguido y depender más del KDC. Una contraseña larga no cambia lo que dura un ticket. Un segundo KDC ayuda si el primero se cae, y no acorta nada."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un sistema que no es Kerberos, un token dice quién es la persona y vence a los 20 minutos. La aplicación comprueba la firma, el destinatario y el vencimiento, y no consulta a quien lo emitió. ¿Qué tiene en común con el ticket de un servicio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los dos se anulan solos al cerrar la cuenta",
+        "Que quien los recibe decide sin preguntar, y por eso siguen hasta vencer",
+        "Que los dos llevan adentro la contraseña de la persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Quien los recibe decide sin preguntar. Las piezas son distintas: el token se comprueba con una firma y el ticket con una clave compartida entre el servicio y el KDC. La consecuencia es la misma: cerrar la cuenta no cambia lo que ya se entregó. El error más probable es el primero. Ninguno de los dos lleva la contraseña."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una fábrica de velas tiene un reino de MIT Kerberos. Los tickets duran seis horas, no se renuevan y la tolerancia del reloj es de cinco minutos. Mora pidió el ticket inicial a las 8:00 y a las 8:10 el de `moldes`. A las 12:00 alguien corre `modify_principal -allow_tix mora`. `moldes` mira el ticket y una lista propia en cada pedido. `tienda` mira solo el ticket, en cada pedido. Mora nunca usó `tienda`. Nadie hace nada más. **(a)** ¿Puede entrar Mora a `moldes` a las 13:00? **(b)** ¿Y a `tienda`, por primera vez, a las 13:00? **(c)** ¿Hasta qué hora como mucho, contando la tolerancia? **(d)** A las 12:05 te piden cortar `moldes` y `tienda` ya, sin molestar a nadie más. ¿Qué podés hacer en cada uno? **(e)** ¿Qué prueba te haría cambiar tu respuesta a (b)?",
+      "respuesta_modelo": "(a) Sí: el ticket de `moldes` sigue vigente y ella sigue en la lista. (b) Sí: con el ticket inicial, que está vigente, el KDC de MIT le entrega uno para `tienda`. La orden de las 12:00 frena un ticket inicial nuevo, no ese pedido. (c) Los dos vencen a las 14:00, porque el de `tienda` no puede pasar al inicial. Con la tolerancia, quien recibe el ticket lo podría aceptar hasta cerca de las 14:05. (d) En `moldes`, sacarla de la lista. En `tienda` no hay lista: lo que se puede hacer ahí, como cambiarle la clave y no aceptar la vieja, obliga a todos a pedir otro ticket. Sin molestar a nadie, `tienda` no se puede cortar con lo que hay; hay que decirlo y elegir, por ejemplo entre esperar hasta las 14:05 o aceptar la molestia. (e) Probarlo en un reino igual: entregar los dos tickets, correr la orden y pedir el de otro servicio. Si lo negara, como puede hacer el KDC de Active Directory con cierta configuración, cambiaría la respuesta.",
+      "explicacion": "La clave es separar tres momentos: pedir un ticket inicial, pedir el de un servicio y usarlo. El error más probable está en (b): parece que «sin tickets nuevos» alcanza a cualquiera, y el KDC de MIT mira esa marca de la persona solo al entregar el inicial. En (c), el error es sumar seis horas desde las 13:00. En (d), prometer que las dos cosas se pueden: a veces la respuesta honesta es que el corte tiene un costo y hay que decidir quién lo paga."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un archivo de afiches, un programa corre con su propia cuenta, que solo puede leer la carpeta `afiches`. Alguien propone que use la cuenta de una administradora, «así el KDC anota un nombre conocido». ¿Qué mirás para decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la administradora está de acuerdo en prestar su cuenta",
+        "Si el KDC puede anotar los nombres de los servicios",
+        "Qué podría hacer quien tome el programa con cada cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué podría hacer quien tome el programa. Con la cuenta propia, leer una carpeta; con la de la administradora, todo lo que puede ella. Es el privilegio mínimo de la clase 14 de Introducción a la seguridad. Además, el registro empeoraría: ya no se sabría si actuó la persona o el programa. El error más probable es el primero, porque el acuerdo parece resolverlo. No cambia el alcance ni lo que se puede saber después."
+    }
+  ]
+}
