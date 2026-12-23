@@ -32,7 +32,7 @@ Set-Cookie: __Host-sesion=<identificador>; Secure; HttpOnly; Path=/; SameSite=La
 
 `__Host-` es un **prefijo** del nombre. Sin `Domain`, la cookie vuelve solo al host que la puso. Y como otro subdominio no puede poner una con ese nombre para el tuyo, el servidor sabe algo más cuando la recibe.
 
-Dos aclaraciones. `SameSite` ayuda contra los pedidos que arma otra página, y no reemplaza a la defensa completa, que es otro tema. Y ninguno de los cuatro corta una sesión: son límites, y el corte sigue estando en la tabla.
+Dos aclaraciones. `SameSite` ayuda contra los pedidos que arma otra página, y no reemplaza a la defensa completa, que es otro tema. Existe también `Strict`, el que OWASP prefiere: no manda la cookie ni al seguir un enlace de otro sitio. El taller usa `Lax`, para que quien abre un enlace desde su correo no tenga que ingresar de nuevo. Y ninguno de los cuatro corta una sesión: son límites, y el corte sigue estando en la tabla.
 
 ## Una configuración para producción y otra, a la vista, para tu máquina
 

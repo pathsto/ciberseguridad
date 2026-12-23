@@ -1,5 +1,5 @@
 ---
-original: 54d25b5f3519
+original: fd2ec17742df
 ---
 # When it ends, and what the browser is asked to do
 
@@ -35,7 +35,7 @@ Set-Cookie: __Host-sesion=<identificador>; Secure; HttpOnly; Path=/; SameSite=La
 
 `__Host-` is a **prefix** of the name. Without `Domain`, the cookie goes back only to the host that set it. And since another subdomain cannot set one with that name for yours, the server knows something more when it receives it.
 
-Two clarifications. `SameSite` helps against requests put together by another page, and does not replace the full defence, which is another topic. And none of the four cuts off a session: they are limits, and the cut-off is still in the table.
+Two clarifications. `SameSite` helps against requests put together by another page, and does not replace the full defence, which is another topic. There is also `Strict`, the one OWASP prefers: it does not send the cookie even when following a link from another site. The workshop uses `Lax`, so that whoever opens a link from their email does not have to sign in again. And none of the four cuts off a session: they are limits, and the cut-off is still in the table.
 
 ## One configuration for production and another, in plain sight, for your machine
 
