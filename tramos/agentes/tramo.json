@@ -87,6 +87,7 @@
     {
       "numero": 9,
       "titulo": "Límites: cuándo se corta y cómo termina",
+      "carpeta": "09-limites",
       "practica": "Qué se aprende: poner topes que el modelo no puede cambiar y terminar diciendo la verdad sobre lo que quedó hecho. Leer en inglés «Agents» en Building effective agents, sobre las condiciones para parar, y «Rate limiting» en LLM03:2026 Excessive Agency. Con cinco guiones de fake model, predecir cuáles no terminan nunca: uno repite la misma llamada, otro alterna entre dos, otro avanza sin llegar, y dos son legítimos, una tarea larga y una consulta que hay que repetir porque el dato cambia. Escribir topes de vueltas, de llamadas iguales, de tiempo y de costo, con un reloj simulado, y un aviso de detención que se mira antes de cada acción. Ajustarlos hasta que corten los tres primeros y dejen terminar los otros dos. Cada corrida termina en uno de cuatro estados: cumplida, derivada, cortada por un tope o detenida, con lo que se hizo y lo que falta. Es cumplida solo si la base muestra lo pedido, no porque el modelo lo diga. Resultado: la tabla de topes con su motivo y las cinco corridas. Un tope no deshace lo ya hecho. Recuerda en una frase el ciclo de la clase 2."
     },
     {
