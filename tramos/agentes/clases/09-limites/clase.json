@@ -1,0 +1,147 @@
+{
+  "id": "agentes/09",
+  "titulo": "Límites: cuándo se corta y cómo termina",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `while`, `if` y diccionarios, como en Resolución de problemas y programación. Lo que puede ser nuevo se explica acá.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. De SQL alcanza con saber que una tabla tiene filas.",
+    "Ayuda, pero no hace falta: haber hecho la clase 2 de este tramo, «El ciclo: el modelo pide, el programa hace». Acá se recuerda en una frase."
+  ],
+  "entender": [
+    "Por qué el programa no puede saber si una corrida va a terminar, y qué puede contar para no dejarla seguir para siempre.",
+    "De dónde sale el número de un tope y qué pasa si es muy bajo o muy alto.",
+    "Por qué cortar no deshace nada, y qué hay que decirle a la persona cuando una corrida no terminó."
+  ],
+  "construir": {
+    "que": "Un programa en Python que rodea a un fake model, corta por vueltas, llamadas iguales, tiempo o costo, se detiene si alguien lo pide y dice qué quedó hecho y qué falta. Corre en tu computadora, sin clave ni internet.",
+    "comprobar": "Corré los cinco guiones: tres tienen que terminar cortados y dos, cumplidos. Después corré el que dice «Listo» sin haber hecho nada: no puede figurar como cumplido. Si solo probás los que no terminan, un tope de una vuelta parece perfecto."
+  },
+  "objetivos": [
+    "Distinguir en un guion si una corrida no termina o si es larga y legítima.",
+    "Escribir topes de vueltas, llamadas iguales, tiempo y costo, y un aviso de detención que se mira antes de cada acción.",
+    "Elegir el número de cada tope a partir de lo que necesita el trabajo legítimo, y escribir el motivo.",
+    "Asignar a cada corrida un estado que salga de la base, con lo hecho y lo que falta.",
+    "Redactar el mensaje para una persona cuando una corrida se corta o se detiene."
+  ],
+  "requiere": [],
+  "minutos": 280,
+  "bibliografia": [
+    {
+      "ref": "anthropic-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Agents» es la primera lectura de la práctica: condiciones para parar, y qué riesgos trae la autonomía. Es de 2024."
+    },
+    {
+      "ref": "owasp-exceso",
+      "grupo": "base",
+      "para_que": "En inglés. «Rate limiting», la medida 9, es la segunda lectura de la práctica: umbrales, y qué hacer cuando se pasan."
+    },
+    {
+      "ref": "python-monotonic-es",
+      "grupo": "base",
+      "para_que": "En castellano. Un reloj que no retrocede, para medir cuánto lleva una corrida."
+    },
+    {
+      "ref": "python-monotonic-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma entrada."
+    },
+    {
+      "ref": "doce-factores-9",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otro contador: errores seguidos, que vuelve a cero cuando algo sale bien. Sirve para comparar qué corridas frena y cuáles no."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. A la noche, Nora le pide a un asistente: «Buscame un pasaje a Mendoza por menos de 40.000 y reservalo. Después reservá el hotel». A la mañana, el asistente sigue andando. Hizo 900 consultas a la misma página y todavía no contestó nada. ¿Está trabado o está haciendo lo que le pidieron? ¿Qué mirarías para saberlo? ¿Qué límites le habrías puesto antes de irte a dormir, y con qué número? Después cambiá el final: el asistente se cortó solo a las 3 de la mañana y dejó escrito «Error: límite alcanzado». ¿Qué no sabe Nora con ese mensaje? ¿Qué tendría que decir? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Los pasajes de Nora (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un bucle que no se corta solo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Trabada o trabajando (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué número y dónde se mira (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Elegir y mirar a tiempo (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cómo termina y qué se dice (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué quedó y qué falta (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/09-limites",
+      "verifica": "labs/09-limites/check.sh",
+      "titulo": "Cortar sin mentir (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate en qué momento mira el programa y qué otro tope podría actuar antes. Después buscá la opción de `correr.py` que la pone a prueba.",
+      "titulo": "Las notas para quien ajuste los topes (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

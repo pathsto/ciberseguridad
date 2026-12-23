@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El agente de una florería tiene que cargar cinco ramos. Carga tres y llega a su tope de vueltas. ¿Qué mensaje conviene mostrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No se pudo completar el pedido por un problema del sistema. Probá de nuevo en un rato.»",
+        "«Cargué los ramos 1, 2 y 3. Faltan el 4 y el 5. Paré por mi tope de vueltas.»",
+        "«Se alcanzó el tope de vueltas y se cancelaron los cinco ramos.»"
+      ],
+      "correcta": 1,
+      "explicacion": "El que dice qué quedó, qué falta y por qué. El primero suena prudente y empuja a pedir todo otra vez: los tres primeros podrían quedar dos veces. El tercero es falso, porque un tope no deshace lo hecho. Para el club de la lectura sirve lo mismo: a quiénes inscribió, a quiénes no, y que se pidan solo los que faltan."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Le piden a un agente reservar dos salas. El modelo cierra con «Reservé las dos salas». En la base hay una sola reserva nueva. No se llegó a ningún tope y nadie pidió detener. Con los estados de la clase, ¿cómo termina?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cumplida",
+        "Cortada",
+        "Derivada"
+      ],
+      "correcta": 2,
+      "explicacion": "Derivada: el modelo cerró y falta algo, así que sigue una persona. «Cumplida» sale de creerle a la frase. «Cortada» es para cuando un tope frenó la corrida antes de que el modelo cerrara, y acá cerró."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un agente tiene que entregar diez entradas, una por correo. Se corta después de la sexta. Alguien sube el tope y manda el mismo pedido entero. El programa no mira qué se entregó antes, y el modelo hace los mismos pedidos desde el principio. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Salen dieciséis correos en total: seis entradas van dos veces",
+        "Salen los cuatro que faltaban, y nada más",
+        "Salen diez correos en total, porque el corte anuló los primeros"
+      ],
+      "correcta": 0,
+      "explicacion": "Dieciséis: seis de la primera corrida y diez de la segunda. Subir el tope arregla el corte, no lo que ya se había hecho. El error más probable es el segundo: suena a «continuar», pero nadie le dijo al programa por dónde iba. Había que pedir solo las cuatro que faltaban, o que el programa mirara lo entregado."
+    }
+  ]
+}

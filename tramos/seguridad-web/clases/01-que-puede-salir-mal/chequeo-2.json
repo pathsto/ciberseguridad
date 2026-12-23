@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Estás anotando las rutas del sitio de un vivero. Esta función muestra un pedido de plantas: `return render_template(\"pedido.html\", pedido=buscar(numero))`. No hay ningún control a la vista. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leo `buscar` y lo que corre antes de cada pedido, y recién ahí completo la fila",
+        "Anoto que cualquiera ve cualquier pedido: el control tendría que estar en la función",
+        "Le pregunto a quien usa el sitio si alguna vez vio un pedido ajeno"
+      ],
+      "correcta": 0,
+      "explicacion": "Leer `buscar`. La regla puede estar en la consulta que trae el dato, o en un control común a todas las rutas. El error más probable es el segundo: que no se vea en este fragmento no prueba que falte. El tercero tampoco alcanza: que nadie lo haya visto no muestra una regla."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un sitio de recetas, cada persona puede editar las suyas. La marca «sin gluten» la pone solo quien revisa. Alguien edita **su propia** receta y manda también esa marca. ¿Qué clase de regla tiene que frenarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por función: no tendría que poder usar esa ruta",
+        "Por dato: la receta no es suya",
+        "Por campo: puede editar la receta, pero no esa parte"
+      ],
+      "correcta": 2,
+      "explicacion": "Por campo. Puede usar la ruta y la receta es suya: las otras dos reglas lo dejan pasar, y está bien que lo hagan. Lo que no le toca es la marca. El error más probable es quedarse en la segunda, porque es la que más se nombra: comprobar de quién es el dato no dice qué partes puede cambiar."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El README de una aplicación nombra nueve rutas. El programa dice que atiende once. ¿Qué se puede afirmar de las otras dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien las escondió para entrar después",
+        "Que se pueden pedir, y que el README no las cuenta",
+        "Que son internas: sin un enlace, nadie llega"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se pueden pedir y que el README no las cuenta. Para saber qué hacen y quién debería usarlas hay que leer su código. El error más probable es el tercero: la aplicación contesta a quien mande el pedido, haya o no un enlace. El primero supone una intención que ningún dato muestra; un README viejo alcanza para explicarlo."
+    }
+  ]
+}

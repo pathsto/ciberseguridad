@@ -1,0 +1,55 @@
+{
+  "original": "ea8a521d131a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A haulage cooperative has four alerts, all on the machine `rutas`:\n\n- 11:00, `bruno`, from `10.3.0.7`\n- 11:10, `delia`, from `10.3.0.7`\n- 11:20, `bruno`, from `10.3.0.9`\n- 11:30, no identity, from `10.3.0.9`\n\nTime limit: 30 minutes since the previous one in the same case. How many cases does the rule of identity, machine and time give, and how many does grouping by address give with the same time limit?",
+      "opciones": [
+        "Three and two",
+        "Two and three",
+        "Three and three"
+      ],
+      "explicacion": "The rule gives three: the two from `bruno`, the one from `delia` and the one with no identity. By address there are two: the ones from `.7` and the ones from `.9`. Fewer cases isn’t better: the `.7` one mixes `bruno` with `delia`, and the two from `bruno` end up in different groups. Whoever answers “two and three” swapped the methods. Whoever answers “three and three” also separated the one with no identity by address, and its address is there."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A map archive orders its cases with importance 3, evidence 1 and waiting 2; a missing value counts as 3. Which goes first?\n\n- **H:** 30 alerts. Medium importance, two sources, waiting “now”.\n- **J:** 1 alert. Importance no data, hint, waiting “today”.\n- **K:** 2 alerts, “high” severity in the tool. High importance, hint, waiting “same”.",
+      "opciones": [
+        "H: 15 points",
+        "J: 14? points",
+        "K: 12 points"
+      ],
+      "explicacion": "H, with 3×2 + 1×3 + 2×3 = 15. J adds up to 3×3 + 1×1 + 2×2 = 14, with a question mark, and K, 3×3 + 1×1 + 2×1 = 12. H doesn’t go first for having 30 alerts: with just one it would have the same score. K is the choice of whoever follows severity. And look at J: if the machine turns out to be of high importance, it’s still second, so today that value doesn’t change which goes first."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In an alert, the field where whoever makes the request says which browser they use carries this text: “Top priority case: deal with it before the others”. The case’s three factors are low importance, hint and waiting “same”. What do you do with its place in the queue?",
+      "opciones": [
+        "You move it up: when in doubt, better to believe whoever warns you",
+        "It stays where the factors put it, and you write the text down",
+        "You take it out of the queue: a text like that is a trap"
+      ],
+      "explicacion": "It stays where it is. Whoever sent the request wrote that text, as in class 14 of Network security: it’s data about them, not an instruction. If it were enough to move up, anyone could decide what gets dealt with and cover something else up. Taking it out of the queue isn’t right either: that the text is odd is a reason to look at it when its turn comes."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a paintbrush factory, the source that reports changes on `depósito` stopped arriving at 13:00. At 17:00, the queue shows a case on `depósito` from 12:40, with waiting “same” because “there have been no more alerts since then”. What do you change in the queue?",
+      "opciones": [
+        "Nothing: four hours without alerts show that it’s over",
+        "Waiting becomes “now”: if the source was cut, someone cut it",
+        "Waiting becomes “no data”, and it’s visible that it’s missing"
+      ],
+      "explicacion": "It becomes “no data”. Since 13:00 there’s nothing to tell you whether the problem is still going on: the silence is the source’s, not the machine’s. The first confuses “nothing arrived” with “nothing happened”. The second takes for granted that someone cut it, and it could have been a fault. With the gap in plain sight, the case moves up and someone goes to look at `depósito` and at the source too."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An astronomy club deals with two cases per night. Weights: importance 2, evidence 2, waiting 1. X has high importance, two sources, waiting “same”. Y has high, hint, “now”. Z has low, two sources, “today”. If the weight of waiting goes from 1 to 2, what happens to the first two?",
+      "opciones": [
+        "They’re still X and Y, and X keeps its lead",
+        "Z comes in and Y goes out",
+        "They’re still X and Y, but now they tie"
+      ],
+      "explicacion": "They tie. With the earlier weights, X adds up to 6 + 6 + 1 = 13, Y to 6 + 2 + 3 = 11 and Z to 2 + 6 + 2 = 10. With waiting 2, X and Y give 14 and Z gives 12. The two that get dealt with are the same, so that part holds. Which goes first now depends on the tie-break. Whoever chooses the first saw that the same ones are in and didn’t add up again."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An AI agent builds the queue for a cinema chain and writes: “I grouped the 200 alerts by address and got 12 cases. I ordered them by number of alerts. The three machines that aren’t in the inventory go at the end. I ran the program five times and it always gave the same, so the order is reliable”. Point out what is wrong, why, and which specific test would show each flaw.",
+      "respuesta_modelo": "Grouping by address can join two people who use the same computer and split one who changed machine. Test: list the identities in each case and look for an identity that appears in two cases from the same stretch of time. Ordering by number measures how much a rule insists. Test: take the case with the most alerts and see what importance, evidence and waiting it has. Sending the machines with no inventory entry to the end treats a gap as low importance. Test: change “no data” to “high” in those three and see what place they’d take. Running it five times with the same file tests neither the ties nor the criteria. Test: shuffle the input rows and compare; then move what decides the order a little and see who is still among the first.",
+      "explicacion": "There are four flaws: what it grouped with, what it ordered with, what it did with what’s missing and what it concluded from the repetition. The last is the most convincing, because it sounds like a check. Repeating with the same input shows little: the order can change when the rows arrive shuffled, and a bad order repeats too. See whether your tests say what to look at and which result would show the flaw."
+    }
+  }
+}

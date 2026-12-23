@@ -1,0 +1,10 @@
+[Unit]
+Description=Copia de la agenda de Calesitas Tornavira
+
+[Service]
+Type=oneshot
+User=agenda
+NoNewPrivileges=yes
+ProtectSystem=strict
+StateDirectory=copias-agenda
+ExecStart=/usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/noche.csv

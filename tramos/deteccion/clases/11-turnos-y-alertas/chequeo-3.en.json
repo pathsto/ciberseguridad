@@ -1,0 +1,32 @@
+{
+  "original": "3c20e178de83",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A chalk factory sent all its rules to the working-hours queue. When the month is run again, no shift has interruptions and the four real cases keep an alert. What still has to be looked at to accept the change?",
+      "opciones": [
+        "How much later each case would be seen, and whether it could wait",
+        "Whether the average number of interruptions is zero as well",
+        "Whether the rules still have the same severity as before"
+      ],
+      "explicacion": "The delay. With everything in working hours the load is zero and no alert is lost: two of the three checks always pass. The one that can fail is the third, for example with an intruder early on a Saturday. The average is zero if every shift is zero, so it adds nothing. And the severity doesn’t say when it’s seen."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A call centre starts giving a prize to whoever closes the most alerts per hour. After a month, the mean closing time drops from 12 to 3 minutes. What can be stated from that figure?",
+      "opciones": [
+        "That alerts are dealt with four times better",
+        "That people are closing alerts without looking",
+        "That they’re closed faster, and whether anyone looked is still unknown"
+      ],
+      "explicacion": "Only that they’re closed faster. The instructions may have improved, or there may be fewer hard alerts, or they may be closed without looking. The number is the same in all three cases. The second option is a reasonable suspicion, given the prize, and isn’t proven yet: you’d have to pick some closed alerts at random and look at them again."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A team chose a new threshold by looking at April’s alerts, and when April is run again no real case is lost. What does that say about May?",
+      "opciones": [
+        "That none will be lost either, if the rules don’t change",
+        "Little: the threshold was chosen so that April came out well",
+        "Nothing useful, and they should go back to the old threshold"
+      ],
+      "explicacion": "Little. It’s a necessary condition: if it failed in April, it was no good. But getting it right with the data used to choose was to be expected. In May there may be a case that falls just under the threshold. The first option promises what wasn’t tested. The third throws away a change that so far has shown no failures. What it calls for is a review date and repeating the count with May."
+    }
+  }
+}

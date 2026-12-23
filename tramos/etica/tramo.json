@@ -95,6 +95,7 @@
     {
       "numero": 11,
       "titulo": "Quién responde cuando actúa un agente",
+      "carpeta": "11-quien-responde",
       "practica": "Qué se aprende: repartir la responsabilidad entre personas y organizaciones cuando un agente hace daño, sin dejarla en «lo decidió el agente» ni cargársela a quien estaba más cerca. Leer en inglés los párrafos 14 a 32 de la decisión Moffatt contra Air Canada y los §§3.1 y 3.3 de «Accountability in an Algorithmic Society». Caso ficticio: un agente borró copias de respaldo al seguir un pedido ambiguo. Con su registro, armar la línea de tiempo y anotar de quien pidió, quien dio los permisos, quien aprobó, quien lo provee y la organización qué sabía, qué podía hacer y qué le tocaba. Contestar por separado qué lo causó, quién tenía que prevenirlo, quién repara y a quién le corresponde rendir cuentas. Reescribir tres frases que esconden a alguien. Después cambia un dato, el proveedor había avisado de la falla, y se revisa el reparto. Comparar dos posturas: responde sobre todo quien puso el agente a trabajar, o se reparte según lo que cada parte podía controlar. Resultado: el reparto con el hecho que apoya cada parte; se comprueba que alguien repara y que nadie carga con lo que no podía saber ni frenar. La decisión real es de un tribunal de reclamos menores de Canadá: no fija una regla general. Recuerda de la clase 9 cuándo una aprobación es solo una firma."
     },
     {
@@ -106,6 +107,7 @@
     {
       "numero": 13,
       "titulo": "Encontraste una falla: a quién avisar y cuándo publicar",
+      "carpeta": "13-encontraste-una-falla",
       "practica": "Qué se aprende: avisar de una falla de modo que se pueda arreglar y decidir qué se publica, cuándo y con cuánto detalle. Leer «Política reporte de vulnerabilidades» de INCIBE-CERT y, en inglés, «Methods of Disclosure» de OWASP, «Disclosure Decisions» y «Vendor stops responding» de la guía de CERT/CC y la política de plazos de Project Zero. Caso ficticio: alguien encuentra una falla en su propia copia de un programa para bibliotecas. En una cronología de ocho hechos en 120 días (aviso, silencio, un pedido de más tiempo, señales de que alguien ya la usa, arreglo), decidir en cada uno: esperar, insistir, pedir ayuda a un coordinador, publicar una advertencia sin detalles o publicar todo. La política de INCIBE-CERT no permite compartir la falla con terceros: es la regla de ese organismo; las otras fuentes admiten publicar en ciertas condiciones, y la clase las compara. Aplicar después un plazo fijo y una decisión caso por caso, y marcar dónde difieren y a quién protege cada una. Escribir el primer aviso: qué se vio, en qué versión, cómo repetirlo en una copia propia, qué no se probó y cómo responder, sin exigir nada a cambio. Variante: la falla aparece sin buscarla en un sistema ajeno. Se frena, no se copian datos y se avisa. Resultado: la cronología decidida y el aviso, que se comprueba con una lista de datos. No se prueba ningún sistema ajeno. Recuerda en una frase qué cubre una autorización, de la clase 12."
     },
     {
