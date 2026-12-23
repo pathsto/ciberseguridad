@@ -1,0 +1,225 @@
+{
+  "original": "cb269bd59303",
+  "recursos": {
+    "ss-inventario": {
+      "titulo": "ss(8)",
+      "por_que": "Class 1. Read: the options -l, -t, -u, -n and -p. Says how to list listening sockets and which process uses them. Link only."
+    },
+    "ncsc-movimiento-lateral": {
+      "titulo": "Preventing lateral movement",
+      "por_que": "Classes 1 and 2. Read: points 4, 6 and 7. Explains how an intruder moves from one compromised host to another and why it helps to separate networks and monitor them. The licence is the one given in the site’s terms, except for third-party material."
+    },
+    "nist-zero-trust": {
+      "titulo": "NIST SP 800-207: Zero Trust Architecture",
+      "por_que": "Classes 2 and 6. Read: §2.1, points 1 to 5. Supports the central idea of both classes: being on a network is not enough to be trusted, and access is granted to each resource separately."
+    },
+    "cisa-segmentacion": {
+      "titulo": "Layering Network Security Through Segmentation",
+      "por_que": "Class 2. Read in full. Sums up in a few pages why a network is separated and what changes for someone who got into one part. Link only: the document does not state a licence."
+    },
+    "sa-vlan": {
+      "titulo": "Computer Networks: A Systems Approach, §3.2 Switched Ethernet",
+      "por_que": "Class 2. Read: §3.2.5. Explains how a VLAN separates networks that use the same switches. Link only: the book asks to talk before making derivative works."
+    },
+    "ra-ajenos-rfc": {
+      "titulo": "RFC 6104: Rogue IPv6 Router Advertisement Problem Statement",
+      "por_que": "Class 3. Read: §§2, 3 and 5.3 to 5.6. Tells router advertisements caused by a mistake from those sent by an attacker and compares ways to stop them. Link only."
+    },
+    "arp-conflicto-rfc": {
+      "titulo": "RFC 5227: IPv4 Address Conflict Detection",
+      "por_que": "Class 3. Read: §2.4. Describes what a host does when another one announces its same IP address; it helps to recognize a conflict that is not an attack. Link only."
+    },
+    "dhcp-seguridad-rfc": {
+      "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
+      "por_que": "Class 3. Read: §7. Acknowledges that DHCP does not authenticate and that an unauthorized server can hand out a false configuration. Link only."
+    },
+    "arpwatch-avisos": {
+      "titulo": "arpwatch(8)",
+      "por_que": "Class 3. Read: the report and syslog messages. Shows how a program reports that an IP address changed its MAC address. Link only."
+    },
+    "bridge-aislado": {
+      "titulo": "bridge(8)",
+      "por_que": "Classes 2 and 3. Read: the isolated option. An isolated port on a Linux bridge can only communicate with ports that are not isolated. Link only."
+    },
+    "nist-firewall-politica": {
+      "titulo": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+      "por_que": "Classes 4 and 5. Read: §§2.1.4 and 2.1.5, on proxies, and §§5.2.2, 5.2.3 and 5.5, on rules, logs and review. Gives criteria for each rule to be specific, carry a comment and be reviewed."
+    },
+    "nft-contadores": {
+      "titulo": "nft(8)",
+      "por_que": "Class 4. Read: the --check option, “LOG STATEMENT” and “COUNTER STATEMENT”. Says how to check a rule set without applying it, count packets and log the ones a rule decides."
+    },
+    "origen-falso-rfc": {
+      "titulo": "RFC 2827: Network Ingress Filtering",
+      "por_que": "Class 4. Read: §3. Explains why it is worth rejecting, and logging, a packet whose source address cannot come from that interface. Link only."
+    },
+    "mud-rfc": {
+      "titulo": "RFC 8520: Manufacturer Usage Description Specification",
+      "por_que": "Class 5. Read: §§1 and 1.1. Proposes describing what a limited-purpose device needs to communicate with, so that only that is allowed. Link only."
+    },
+    "connect-rfc": {
+      "titulo": "RFC 9110: HTTP Semantics",
+      "por_que": "Class 5. Read: §9.3.6. Defines CONNECT and asks for it to be limited to known ports or a list of destinations. Link only."
+    },
+    "tinyproxy-filtro": {
+      "titulo": "tinyproxy.conf(5)",
+      "por_que": "Class 5, optional part. Read: Allow, ConnectPort, Filter, FilterURLs and FilterDefaultDeny. Without ConnectPort all ports are allowed, and without FilterDefaultDeny the filter lets through whatever is not on the list. Link only."
+    },
+    "nist-dns-81r3": {
+      "titulo": "NIST SP 800-81 Rev. 3: Secure Domain Name System (DNS) Deployment Guide",
+      "por_que": "Classes 5 and 10. Read: §§2.1.3, 4.2.1, 4.2.2 and 4.2.4. Explains what DNS logs add to an investigation, why they have to be matched with DHCP, and how to restrict DNS going out to other servers. Link only."
+    },
+    "wireguard-claves": {
+      "titulo": "WireGuard: Conceptual Overview",
+      "por_que": "Class 6. Read: “Simple Network Interface” and “Cryptokey Routing”. Explains how a public key is tied to the addresses it may use inside the tunnel. Link only: the page does not show an open licence."
+    },
+    "wireguard-articulo": {
+      "titulo": "WireGuard: Next Generation Kernel Network Tunnel",
+      "por_que": "Class 6. Read: §5.1. Explains why the server does not reply to those it does not know, which helps when diagnosing a tunnel that does not come up. Link only."
+    },
+    "wg-manual": {
+      "titulo": "wg(8)",
+      "por_que": "Class 6. Read: AllowedIPs. Confirms that it limits the source addresses accepted from a peer and decides which one each packet is sent to. Link only."
+    },
+    "nist-acceso-remoto": {
+      "titulo": "NIST SP 800-46 Rev. 2: Guide to Enterprise Telework, Remote Access, and BYOD Security",
+      "por_que": "Classes 6 and 8. Read: §§2.2.1, 3.2 and 3.3.3. Says how far a tunnel protects, where it should end and why being able to examine the traffic there matters."
+    },
+    "debian-vpn-es": {
+      "titulo": "The Debian Administrator’s Handbook, §10.3 Virtual Private Network (in Spanish)",
+      "por_que": "Class 6. Read: §10.3, in Spanish. Useful for placing what a VPN solves. It covers OpenVPN, SSH and IPsec, not WireGuard, and corresponds to Debian 11."
+    },
+    "sshd-claves": {
+      "titulo": "sshd(8)",
+      "por_que": "Class 7. Read: “AUTHORIZED_KEYS FILE FORMAT”. Defines restrict, from, expiry-time, command, permitopen and permitlisten, which limit what a key allows. Link only."
+    },
+    "sshd-config": {
+      "titulo": "sshd_config(5)",
+      "por_que": "Class 7. Read: AllowTcpForwarding, DisableForwarding and PermitOpen. Warns that forbidding forwarding is not enough if the person still has a shell. Link only."
+    },
+    "ssh-config-salto": {
+      "titulo": "ssh_config(5)",
+      "por_que": "Class 7. Read: ProxyJump, StrictHostKeyChecking and ForwardAgent. Says how to go through a jump host and what risk forwarding the key agent carries. Link only."
+    },
+    "ssh-arquitectura-rfc": {
+      "titulo": "RFC 4251: The Secure Shell (SSH) Protocol Architecture",
+      "por_que": "Class 7. Read: §§4.1 and 9.5.2. Explains what is lost if the server’s key is not checked and why forwarding can bypass a firewall. Link only."
+    },
+    "debian-ssh-es": {
+      "titulo": "The Debian Administrator’s Handbook, §9.2 Remote Login (in Spanish)",
+      "por_que": "Class 7. Read: §9.2.1, in Spanish. Shows the use of keys and port forwarding. It corresponds to Debian 11: check the options against the current manuals."
+    },
+    "nist-ids": {
+      "titulo": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems (IDPS)",
+      "por_que": "Classes 8, 9 and 11 to 15. Read: end of §2.2, §§2.3.1, 2.3.2, 3.2.3, 4.2.2, 4.3.2, 4.3.3 and 6.1.3 to 6.2.3.2. It is the main source for monitoring: sensor placement, signatures, baselines, tuning and limits. It dates from 2007: the concepts hold, the product examples do not."
+    },
+    "ncsc-registros": {
+      "titulo": "Introduction to logging for security purposes",
+      "por_que": "Classes 8 and 10. Read: the questions a log should answer, retention, time and protection. Starts from the questions before choosing what to keep. The licence is the one given in the site’s terms, except for third-party material."
+    },
+    "tiempo-rfc": {
+      "titulo": "RFC 3339: Date and Time on the Internet: Timestamps",
+      "por_que": "Class 8. Read: §4. Explains UTC, the offset from local time and why a time without that offset is ambiguous. Link only."
+    },
+    "privacidad-rfc": {
+      "titulo": "RFC 6973: Privacy Considerations for Internet Protocols",
+      "por_que": "Class 8. Read: §§5.2.3 and 6.1. Gives reasons to keep the minimum and not use the data for another purpose. Link only."
+    },
+    "tcpdump-perdidos": {
+      "titulo": "tcpdump(1)",
+      "por_que": "Class 8. Read: the counters shown when it ends. Says what “dropped by kernel” means, a sign that the capture is incomplete. Link only."
+    },
+    "flujo-rfc": {
+      "titulo": "RFC 7011: Specification of the IP Flow Information Export (IPFIX) Protocol",
+      "por_que": "Class 9. Read: the definitions of “Flow” and “Observation Point” in §2. Gives the definition of a flow the class uses. Link only."
+    },
+    "flujo-arquitectura-rfc": {
+      "titulo": "RFC 5470: Architecture for IP Flow Information Export",
+      "por_que": "Class 9. Read: §§3, 5.1.1 and 5.2. Explains when a flow is considered finished and how the observation point matters. Link only."
+    },
+    "zeek-conn": {
+      "titulo": "Zeek: conn.log",
+      "por_que": "Class 9. Read: uid, conn_state and history. Explains how to read a connection log; the class supplies it already saved and does not ask you to install Zeek."
+    },
+    "zeek-dns": {
+      "titulo": "Zeek: dns.log",
+      "por_que": "Class 10. Read in full. Shows what a query and response record keeps, and how to join it with its connection."
+    },
+    "dns-privacidad-rfc": {
+      "titulo": "RFC 9076: DNS Privacy Considerations",
+      "por_que": "Class 10. Read: §§4.2 and 6.1.4. Explains what a query reveals about who makes it and what the DNS server still sees even if it travels encrypted. Link only."
+    },
+    "cifrado-efectos-rfc": {
+      "titulo": "RFC 8404: Effects of Pervasive Encryption on Operators",
+      "por_que": "Class 11. Read: §§4.1.1 and 6.2 to 6.4. Lists what network operators stop seeing when traffic is encrypted and which data remain. Link only."
+    },
+    "ech-9849": {
+      "titulo": "RFC 9849: TLS Encrypted Client Hello",
+      "por_que": "Class 11. Read: §§1, 8.2 and 10.7. Explains what ECH hides and why a sensor cannot always count on the site’s name. Link only."
+    },
+    "zeek-ssl": {
+      "titulo": "Zeek: ssl.log",
+      "por_que": "Class 11. Read in full. Shows what is recorded about a TLS connection and why the certificate is missing in TLS 1.3."
+    },
+    "sommer-paxson": {
+      "titulo": "Outside the Closed World: On Using Machine Learning for Network Intrusion Detection",
+      "por_que": "Class 12. Read: §§III.C and III.D. Explains the distance between finding something different and being able to call it an attack. Link only."
+    },
+    "nist-atipicos": {
+      "titulo": "NIST/SEMATECH e-Handbook, §7.1.6: What are outliers in the data?",
+      "por_que": "Class 12. Read in full. Shows with an example how the median and quartiles help find distant values, and asks you to investigate them before discarding them."
+    },
+    "python-statistics-es": {
+      "titulo": "statistics — Mathematical statistics functions (documentation in Spanish)",
+      "por_que": "Class 12. Read: median() and quantiles(). The Spanish page is only partly translated. These are the functions for redoing the baseline calculations. Link only."
+    },
+    "suricata-regla": {
+      "titulo": "Suricata 7.0.10: Rules Format",
+      "por_que": "Class 13. Read: §8.1. Describes a rule’s action, addresses, direction and options. It is the version included in Debian 13. Link only: the licence does not allow commercial use."
+    },
+    "suricata-flow": {
+      "titulo": "Suricata 7.0.10: Flow Keywords",
+      "por_que": "Class 13. Read: §8.10.2. Explains how to limit a rule to established connections and to one direction. Link only."
+    },
+    "suricata-opciones": {
+      "titulo": "Suricata 7.0.10: Command Line Options",
+      "por_que": "Class 13. Read: -r, -S, -l, -k and -T. Makes it possible to test a rule on a file, without listening to a network. Link only."
+    },
+    "suricata-eve": {
+      "titulo": "Suricata 7.0.10: Eve JSON Format",
+      "por_que": "Classes 13 and 15. Read: the common fields, flow_id and the alert event. Makes it possible to go from an alert to the other records of the same connection. Link only."
+    },
+    "indicadores-rfc": {
+      "titulo": "RFC 9424: Indicators of Compromise (IoCs) and Their Role in Attack Defence",
+      "por_que": "Classes 13 and 14. Read: §§3.1 and 5.2.1 to 5.2.3. Compares indicators that change easily with more stable ones and discusses precision and legitimate uses. Link only."
+    },
+    "suricata-umbrales": {
+      "titulo": "Suricata 7.0.10: Thresholding Keywords",
+      "por_que": "Class 14. Read: §8.37. Tells threshold, limit, both and detection_filter apart; each reduces alerts in a different way. Link only."
+    },
+    "suricata-excepciones": {
+      "titulo": "Suricata 7.0.10: Global-Thresholds",
+      "por_que": "Class 14. Read: §12.2.1.3. Shows how to silence a rule for a single host instead of turning it off for everyone. Link only."
+    },
+    "alarmas-soc": {
+      "titulo": "99% False Positives: A Qualitative Study of SOC Analysts’ Perspectives on Security Alarms",
+      "por_que": "Classes 14 and 15. Read: end of §6 and §§7.1 to 7.3 and 8.1. Based on interviews with analysts, separates a wrong alert from a correct one about something allowed and says what an alert needs to be useful. Link only."
+    },
+    "sre-avisos": {
+      "titulo": "Site Reliability Engineering, ch. 6: Monitoring Distributed Systems",
+      "por_que": "Class 15. Read in full. Asks that every notice that interrupts a person have a possible action. It deals with service failures, not attacks: the class takes only that criterion. Link only."
+    },
+    "owasp-inyeccion-2026": {
+      "titulo": "LLM01:2026 Prompt Injection",
+      "por_que": "Classes 5 and 15. Read: the description and the measures. Explains why text from outside may end up treated as an order, including when it arrives in a field of an alert."
+    },
+    "suricata-perdidas": {
+      "titulo": "Suricata 7.0.10: Performance Analysis",
+      "por_que": "Class 16. Read: §11.11.2. Says which counter shows lost packets and why a high loss reduces the alerts. Link only."
+    },
+    "zeek-perdidas": {
+      "titulo": "Zeek: capture_loss.log and reporter.log",
+      "por_que": "Classes 8 and 16. Read in full. Shows that the sensor itself can record that part of the traffic is missing."
+    }
+  }
+}
