@@ -1,5 +1,5 @@
 ---
-original: b6f48c46894c
+original: 87ecd3689020
 ---
 # Reference solution: the watering schedule service, line by line
 
@@ -48,7 +48,7 @@ Compare criteria, not words. The output is from a run on Debian 13; on your mach
 - **Step 3.** `consultas.txt`, which belonged to root, went over to `turnos`: systemd handed over the folder with what was inside.
 - **Step 4.** The ceiling alone doesn't stop `subir-a-root`: a program with setuid still changes the account to root, though with a single capability. And being root is enough for the files that belong to root. That's why step 5 is needed.
 - **Step 6.** `leer-pagos` and `leer-passwd` are still `sí`: read-only doesn't stop reading. `escribir-etc` already gave `no` because of the permissions, and now the read-only part stops it first.
-- **What it still reads.** `/etc/passwd`, and any file in `/etc` with an `r` in the last group of permissions: for example `/etc/hostname` and `/etc/os-release`. It can also write in `/dev/shm`, which the read-only part leaves out.
+- **What it still reads.** `/etc/passwd`, and any file in `/etc` with an `r` in the last group of permissions: for example `/etc/hostname` and `/etc/debian_version`. It can also write in `/dev/shm`, which the read-only part leaves out.
 - **The hyphen trap.** Without a hyphen, the service doesn't start: `status=226/NAMESPACE`. With one, it starts, answers, and `pagos` is still in view.
 - **`pagos`.** Correcting the permissions closes it to every account that doesn't use it. Your line closes it to one service, even if someone opens it up again tomorrow. Neither replaces the other.
 

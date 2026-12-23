@@ -15,7 +15,7 @@ No abras las salidas guardadas antes de escribir tu predicción.
 
 **Si algo falla** y la consigna no lo anticipa, no sigas con el paso siguiente. Anotá el comando y el mensaje, y mirá «Si algo falla» en el README. En cualquier momento, `sudo bash vivero.sh borrar` saca lo que creó el laboratorio y podés empezar de nuevo.
 
-## 1. Leer y preparar (30 min)
+## 1. Leer y preparar (35 min)
 
 1. En [systemd.exec(5)](https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html), en inglés, buscá con la búsqueda del navegador y leé la entrada de cada una: `DynamicUser=`, `CapabilityBoundingSet=`, `NoNewPrivileges=`, `ProtectSystem=` e `InaccessiblePaths=`. Es una página muy larga: no la leas entera. Anotá con tus palabras:
    - qué restricciones trae puestas `DynamicUser=`;
@@ -47,7 +47,7 @@ No abras las salidas guardadas antes de escribir tu predicción.
 
 **Para retomar:** guardá tus notas de la lectura.
 
-## 2. ¿Hace falta? (20 min)
+## 2. ¿Hace falta? (15 min)
 
 Caso ficticio. `servicios.csv` es la lista de Irupé, con los servicios propios del equipo y para qué está cada uno.
 
@@ -84,6 +84,8 @@ Caso ficticio. `servicios.csv` es la lista de Irupé, con los servicios propios 
    ps -o user,pid,args -C python3
    sudo cat /var/lib/turnos/consultas.txt
    ```
+
+   Con salidas guardadas: **salida G**.
 
 3. Leé `sonda.py`. Intenta doce cosas y muestra `sí` o `no`, con el motivo; el README dice qué es cada renglón. Las tres primeras son lo que `turnos` necesita. Las seis del medio, lo que no. Las tres últimas son para mirar aparte. El laboratorio puso tres cosas para la prueba:
    - `/srv/vivero-quintral/comun`, una carpeta donde puede escribir cualquiera;
@@ -135,7 +137,7 @@ Llevá esta tabla. La tercera y la cuarta columna van **antes** de correr:
    ```
 
 2. **Pasos 1 y 2.** Acá se espera que el servicio deje de andar. No lo arregles de otra forma: buscá en `sudo journalctl -u turnos -n 20` qué renglón dice qué le falta, y anotá si `restart` te avisó. En el paso 1 hay un motivo a la vista y otro que aparece recién en el 2.
-3. **Paso 3.** Tiene que volver a contestar. Mirá `ls -l /var/lib/turnos`: ¿de quién es ahora el archivo que había creado root?
+3. **Paso 3.** Tiene que volver a contestar. Mirá `ls -l /var/lib/turnos`: ¿de quién es ahora el archivo que había creado root? Con salidas guardadas: **salida G**.
 4. **Pasos 4 y 5.** El servicio contesta igual que antes. ¿Cómo sabés que la línea hizo algo? Escribí con qué cambio de la sonda lo demostrás. ¿Por qué el paso 4 solo no frena `subir-a-root`?
 
 **Para retomar:** guardá la tabla, `trabajo/turnos.service` y las sondas. Si reiniciaste la máquina virtual, `turnos` arranca con la última unidad que copiaste.
@@ -151,8 +153,15 @@ Seguí con el mismo método y la misma tabla:
 | 8 | `InaccessiblePaths=/srv/vivero-quintral/pagos` |
 
 1. **Paso 6.** Antes de correrlo, escribí qué esperás de `escribir-comun`, de `leer-pagos` y de `leer-passwd`. Después mirá también el motivo que acompaña a cada `no`. ¿Cuál cambió de motivo sin cambiar de respuesta?
-2. **Pasos 7 y 8.** Para cada uno, anotá los dos lados: qué dejó de poder y con qué comprobaste que sigue haciendo su trabajo.
-3. **Lo que todavía lee.** El solo lectura frena escribir. Con la unidad del paso 8, ¿qué archivos comunes sigue leyendo? La sonda muestra uno. Buscá otros dos en `/etc` que pueda abrir cualquier cuenta, con `ls -l /etc`, y escribí por qué esperás que `turnos` los lea.
+2. **Pasos 7 y 8.** Para cada uno, anotá los dos lados: qué dejó de poder y con qué comprobaste que sigue haciendo su trabajo. Con salidas guardadas, el lado que anda está en la **salida G**.
+3. **Lo que todavía lee.** El solo lectura frena escribir. Con la unidad del paso 8, ¿qué archivos comunes sigue leyendo? La sonda muestra uno. Buscá otros dos en `/etc` que pueda abrir cualquier cuenta, con `ls -l /etc`, y escribí por qué esperás que `turnos` los lea. Con salidas guardadas, elegilos de estos tres renglones de `ls -l /etc`:
+
+   ```text
+   -rw-r--r-- 1 root root       5 Nov  8 20:20 debian_version
+   -rw-r----- 1 root shadow   432 Dec 23 20:53 gshadow
+   -rw-r--r-- 1 root root      13 Dec 23 20:53 hostname
+   ```
+
 4. **La trampa del guion.** Sin tocar tu archivo: si hubieras escrito `/srv/vivero-quintral/pago`, sin la `s`, ¿qué pasaría al arrancar? ¿Y con `-/srv/vivero-quintral/pago`? Escribí las dos respuestas y leé la **salida D**. Es una salida guardada también para quien tiene máquina virtual.
 5. Corregir los permisos de `pagos` también corresponde, y lo tiene que decidir quien la usa. ¿Qué problema arregla eso y cuál arregla tu línea?
 
@@ -201,7 +210,7 @@ Lo que se sabe del servicio:
 
 ## Salidas guardadas
 
-Son de una corrida del laboratorio en Debian 13, con systemd 257, dentro de un contenedor. Por eso hay pocos servicios del sistema y el equipo se llama `32c027f95a82`. En una máquina virtual vas a ver más servicios y otros números y fechas.
+Las salidas A a F son de una corrida del laboratorio en Debian 13, con systemd 257, dentro de un contenedor. Por eso hay pocos servicios del sistema y el equipo se llama `32c027f95a82`. En una máquina virtual vas a ver más servicios y otros números y fechas.
 
 ### Salida A: los servicios
 
@@ -422,3 +431,29 @@ La misma, con `ReadWritePaths=/srv/vivero-quintral/comun`:
 → Overall exposure level for turnos.service: 6.2 MEDIUM :-|
 escribir-comun    sí
 ```
+
+### Salida G: el servicio, por fuera de la sonda
+
+Es de otra corrida, igual a la primera. Como llegó, `turnos` contesta 200 con la planilla. Corre como root y el archivo es de root:
+
+```text
+$ ps -o user,pid,args -C python3
+USER         PID COMMAND
+root         243 /usr/bin/python3 /opt/vivero-quintral/turnos.py
+$ ls -l /var/lib/turnos
+total 4
+-rw-r--r-- 1 root root 40 Dec 23 20:53 consultas.txt
+$ cat /var/lib/turnos/consultas.txt
+2026-12-23T20:53:36
+2026-12-23T20:53:37
+```
+
+Después del paso 3:
+
+```text
+$ ls -l /var/lib/turnos
+total 4
+-rw-r--r-- 1 turnos turnos 80 Dec 23 20:53 consultas.txt
+```
+
+En cada uno de los pasos 4 a 9, el mismo pedido devolvió 200.

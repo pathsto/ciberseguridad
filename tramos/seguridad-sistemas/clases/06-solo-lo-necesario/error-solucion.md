@@ -8,7 +8,7 @@ Las equivocadas son la **2**, la **6** y la **7**.
 
 **6. `restart` puede volver antes de que el programa falle.** Con el tipo de servicio por defecto, systemd lo da por arrancado apenas lanza el proceso. **Evidencia y prueba mínima:** el paso 1 de la práctica: `restart` no mostró nada y el servicio no contestaba. Se ve con `systemctl status` y con un pedido. **Qué hacía falta:** mirar si corre y hacerle un pedido. Y para que la unidad nueva valga, `daemon-reload` antes.
 
-**7. Escribir y leer se frenan por separado.** Con `ProtectSystem=strict`, la carpeta no se puede cambiar y se puede leer. **Evidencia y prueba mínima:** la sonda del paso 6: `escribir-comun` da `no` y `leer-pagos`, `sí`, con todo el árbol en solo lectura. O, en la misma carpeta: `escribir-etc` da `no` y `leer-passwd`, `sí`. **Qué hacía falta:** una prueba para cada cosa, y tapar con `InaccessiblePaths=` lo que no tiene que leer.
+**7. Escribir y leer se frenan por separado.** Con `ProtectSystem=strict`, la carpeta no se puede cambiar y se puede leer. **Evidencia y prueba mínima:** la sonda del paso 6, en la misma carpeta: `escribir-etc` da `no` y `leer-passwd`, `sí`. **Qué hacía falta:** una prueba para cada cosa, y tapar con `InaccessiblePaths=` lo que no tiene que leer.
 
 ## Las correctas que se les parecen
 

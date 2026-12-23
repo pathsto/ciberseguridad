@@ -45,7 +45,7 @@ Compará criterios, no palabras. Las salidas son de una corrida en Debian 13; en
 - **Paso 3.** `consultas.txt`, que era de root, pasó a `turnos`: systemd entregó la carpeta con lo que tenía adentro.
 - **Paso 4.** El techo solo no frena `subir-a-root`: un programa con setuid todavía cambia la cuenta a root, aunque con una sola capability. Y ser root alcanza para los archivos que son de root. Por eso hace falta el paso 5.
 - **Paso 6.** `leer-pagos` y `leer-passwd` siguen en `sí`: el solo lectura no frena leer. `escribir-etc` ya daba `no` por los permisos y ahora lo frena antes el solo lectura.
-- **Lo que todavía lee.** `/etc/passwd`, y cualquier archivo de `/etc` con `r` en el último grupo de permisos: por ejemplo `/etc/hostname` y `/etc/os-release`. También puede escribir en `/dev/shm`, que el solo lectura deja afuera.
+- **Lo que todavía lee.** `/etc/passwd`, y cualquier archivo de `/etc` con `r` en el último grupo de permisos: por ejemplo `/etc/hostname` y `/etc/debian_version`. También puede escribir en `/dev/shm`, que el solo lectura deja afuera.
 - **La trampa del guion.** Sin guion, el servicio no arranca: `status=226/NAMESPACE`. Con guion, arranca, contesta y `pagos` sigue a la vista.
 - **`pagos`.** Corregir los permisos la cierra para todas las cuentas que no la usan. Tu línea la cierra para un servicio, aunque mañana alguien la vuelva a abrir. No se reemplazan.
 

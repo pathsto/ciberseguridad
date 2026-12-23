@@ -1,5 +1,5 @@
 ---
-original: ba9888a12f66
+original: 6378d305efdb
 ---
 # The watering schedule service, line by line
 
@@ -18,7 +18,7 @@ Don't open the saved output before writing your prediction.
 
 **If something fails** and the instructions don't warn you about it, don't go on to the next step. Note down the command and the message, and look at “If something fails” in the README. At any point, `sudo bash vivero.sh borrar` removes what the lab created and you can start over.
 
-## 1. Read and get ready (30 min)
+## 1. Read and get ready (35 min)
 
 1. In [systemd.exec(5)](https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html), use your browser's search and read the entry for each of these: `DynamicUser=`, `CapabilityBoundingSet=`, `NoNewPrivileges=`, `ProtectSystem=` and `InaccessiblePaths=`. It's a very long page: don't read all of it. Note down in your own words:
    - which restrictions come with `DynamicUser=`;
@@ -50,7 +50,7 @@ Don't open the saved output before writing your prediction.
 
 **To pick up again:** save your notes from the reading.
 
-## 2. Is it needed? (20 min)
+## 2. Is it needed? (15 min)
 
 Fictional case. `servicios.csv` is Irupé's list, with the machine's in-house services and what each one is for.
 
@@ -87,6 +87,8 @@ Fictional case. `servicios.csv` is Irupé's list, with the machine's in-house se
    ps -o user,pid,args -C python3
    sudo cat /var/lib/turnos/consultas.txt
    ```
+
+   With saved output: **output G**.
 
 3. Read `sonda.py`, the probe. It tries twelve things and shows `sí` (yes) or `no`, with the reason; the README says what each line is. The first three are what `turnos` needs. The six in the middle, what it doesn't. The last three are to be looked at separately. The lab put three things there for the test:
    - `/srv/vivero-quintral/comun`, a folder where anyone can write;
@@ -138,7 +140,7 @@ Keep this table. The third and fourth columns go in **before** running:
    ```
 
 2. **Steps 1 and 2.** Here the service is expected to stop working. Don't fix it any other way: look in `sudo journalctl -u turnos -n 20` for the line that says what it's missing, and note down whether `restart` told you. In step 1 there's one reason in view and another that only appears in step 2.
-3. **Step 3.** It has to answer again. Look at `ls -l /var/lib/turnos`: who owns the file root had created now?
+3. **Step 3.** It has to answer again. Look at `ls -l /var/lib/turnos`: who owns the file root had created now? With saved output: **output G**.
 4. **Steps 4 and 5.** The service answers the same as before. How do you know the line did something? Write down which change in the probe shows it. Why doesn't step 4 alone stop `subir-a-root`?
 
 **To pick up again:** save the table, `trabajo/turnos.service` and the probe output. If you restarted the virtual machine, `turnos` starts with the last unit file you copied.
@@ -154,8 +156,15 @@ Go on with the same method and the same table:
 | 8 | `InaccessiblePaths=/srv/vivero-quintral/pagos` |
 
 1. **Step 6.** Before running it, write down what you expect from `escribir-comun`, `leer-pagos` and `leer-passwd`. Then also look at the reason next to each `no`. Which one changed its reason without changing its answer?
-2. **Steps 7 and 8.** For each one, note down both sides: what it can no longer do and how you checked that it still does its job.
-3. **What it still reads.** Read-only stops writing. With the unit file from step 8, which common files does it still read? The probe shows one. Look for another two in `/etc` that any account can open, with `ls -l /etc`, and write down why you expect `turnos` to read them.
+2. **Steps 7 and 8.** For each one, note down both sides: what it can no longer do and how you checked that it still does its job. With saved output, the side that works is in **output G**.
+3. **What it still reads.** Read-only stops writing. With the unit file from step 8, which common files does it still read? The probe shows one. Look for another two in `/etc` that any account can open, with `ls -l /etc`, and write down why you expect `turnos` to read them. With saved output, choose them from these three lines of `ls -l /etc`:
+
+   ```text
+   -rw-r--r-- 1 root root       5 Nov  8 20:20 debian_version
+   -rw-r----- 1 root shadow   432 Dec 23 20:53 gshadow
+   -rw-r--r-- 1 root root      13 Dec 23 20:53 hostname
+   ```
+
 4. **The hyphen trap.** Without touching your file: if you had written `/srv/vivero-quintral/pago`, without the `s`, what would happen on starting? And with `-/srv/vivero-quintral/pago`? Write both answers and read **output D**. It's saved output for those with a virtual machine too.
 5. Correcting the permissions of `pagos` is also the right thing to do, and whoever uses it has to decide. Which problem does that fix and which one does your line fix?
 
@@ -204,7 +213,7 @@ What's known about the service:
 
 ## Saved output
 
-They come from a run of the lab on Debian 13, with systemd 257, inside a container. That is why there are few system services and the machine is called `32c027f95a82`. In a virtual machine you will see more services, and other numbers and dates. The nursery's programs write their messages in Spanish.
+Outputs A to F come from a run of the lab on Debian 13, with systemd 257, inside a container. That is why there are few system services and the machine is called `32c027f95a82`. In a virtual machine you will see more services, and other numbers and dates. The nursery's programs write their messages in Spanish.
 
 ### Output A: the services
 
@@ -425,3 +434,29 @@ The same unit file, with `ReadWritePaths=/srv/vivero-quintral/comun`:
 → Overall exposure level for turnos.service: 6.2 MEDIUM :-|
 escribir-comun    sí
 ```
+
+### Output G: the service, outside the probe
+
+It comes from another run, the same as the first. As it came, `turnos` answers 200 with the schedule. It runs as root and the file belongs to root:
+
+```text
+$ ps -o user,pid,args -C python3
+USER         PID COMMAND
+root         243 /usr/bin/python3 /opt/vivero-quintral/turnos.py
+$ ls -l /var/lib/turnos
+total 4
+-rw-r--r-- 1 root root 40 Dec 23 20:53 consultas.txt
+$ cat /var/lib/turnos/consultas.txt
+2026-12-23T20:53:36
+2026-12-23T20:53:37
+```
+
+After step 3:
+
+```text
+$ ls -l /var/lib/turnos
+total 4
+-rw-r--r-- 1 turnos turnos 80 Dec 23 20:53 consultas.txt
+```
+
+In each of steps 4 to 9, the same request returned 200.

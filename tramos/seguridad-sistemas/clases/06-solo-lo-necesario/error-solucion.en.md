@@ -1,5 +1,5 @@
 ---
-original: e26a71270fc6
+original: 77f551d2f1b7
 ---
 # Solution: the guide for small services
 
@@ -11,7 +11,7 @@ The wrong ones are **2**, **6** and **7**.
 
 **6. `restart` can come back before the program fails.** With the default type of service, systemd considers it started as soon as it launches the process. **Evidence and minimum test:** step 1 of the practice: `restart` showed nothing and the service didn't answer. You see it with `systemctl status` and with a request. **What was needed:** to look at whether it's running and send it a request. And for the new unit file to apply, `daemon-reload` first.
 
-**7. Writing and reading are stopped separately.** With `ProtectSystem=strict`, the folder can't be changed and can be read. **Evidence and minimum test:** the probe from step 6: `escribir-comun` gives `no` and `leer-pagos`, `sí`, with the whole tree read-only. Or, in the same folder: `escribir-etc` gives `no` and `leer-passwd`, `sí`. **What was needed:** one test for each thing, and hiding with `InaccessiblePaths=` what it has no business reading.
+**7. Writing and reading are stopped separately.** With `ProtectSystem=strict`, the folder can't be changed and can be read. **Evidence and minimum test:** the probe from step 6, in the same folder: `escribir-etc` gives `no` and `leer-passwd`, `sí`. **What was needed:** one test for each thing, and hiding with `InaccessiblePaths=` what it has no business reading.
 
 ## The correct ones that look like them
 

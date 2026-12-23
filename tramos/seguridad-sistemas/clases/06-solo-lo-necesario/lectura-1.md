@@ -53,7 +53,7 @@ El paso 3 no alcanza solo. Un registro sin pedidos muestra que el programa no an
 - `disable` lo saca del arranque. Si está corriendo, sigue.
 - `disable --now` hace las dos.
 
-Un servicio desactivado todavía puede arrancar si se lo pide una persona u otra unidad, como un temporizador. `systemctl mask` lo impide también en esos casos, hasta que se deshace con `unmask`. Sirve sobre todo con unidades que trae un paquete.
+Un servicio desactivado todavía puede arrancar si se lo pide una persona u otra unidad, como un temporizador (*timer*), que arranca un servicio a una hora fija o cada cierto tiempo. `systemctl mask` lo impide también en esos casos, hasta que se deshace con `unmask`. Sirve sobre todo con unidades que trae un paquete.
 
 `turnos`, en cambio, hace falta todos los días. Ahí empieza la segunda pregunta: cuánto le dejamos hacer.
 

@@ -1,5 +1,5 @@
 ---
-original: 6e07a22c6649
+original: a4f68e94b74c
 ---
 # Is this service needed?
 
@@ -56,7 +56,7 @@ Step 3 isn't enough on its own. A log with no requests shows that the program di
 - `disable` takes it out of startup. If it's running, it carries on.
 - `disable --now` does both.
 
-A disabled service can still start if a person or another unit, such as a timer, asks for it. `systemctl mask` prevents it in those cases too, until it's undone with `unmask`. It's mostly useful with units that come from a package.
+A disabled service can still start if a person asks for it, or if another unit does. A timer, for example, starts a service at a set time or every so often. `systemctl mask` prevents it in those cases too, until it's undone with `unmask`. It's mostly useful with units that come from a package.
 
 `turnos`, on the other hand, is needed every day. That's where the second question begins: how much we let it do.
 
