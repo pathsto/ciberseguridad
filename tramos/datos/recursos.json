@@ -381,7 +381,7 @@
       "url": "https://docs.python.org/3/library/sqlite3.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 12 y 14. Leído: los parámetros de connect() y los métodos iterdump() y backup(). Es la edición en inglés de la misma guía. backup() sirve para copiar una base en uso si la versión de SQLite no tiene VACUUM INTO.",
+      "por_que": "Clases 9, 12 y 14. Leído: los parámetros de connect(), el atributo isolation_level y los métodos iterdump() y backup(). Es la edición en inglés de la misma guía. backup() sirve para copiar una base en uso si la versión de SQLite no tiene VACUUM INTO. Clase 9: por defecto, el módulo abre una transacción antes de un UPDATE aunque no se escriba BEGIN. Para ver qué pasa sin ella hace falta `isolation_level=None`.",
       "tipo": "documento",
       "revisado": null
     },

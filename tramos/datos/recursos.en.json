@@ -1,5 +1,5 @@
 {
-  "original": "23971eb8aa50",
+  "original": "ebeeaf239ea5",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -139,7 +139,7 @@
     },
     "python-sqlite-en": {
       "titulo": "sqlite3: DB-API 2.0 interface for SQLite databases",
-      "por_que": "Classes 12 and 14. Read: the parameters of connect() and the iterdump() and backup() methods. It is the English edition of the same guide. backup() can copy a database in use if the SQLite version has no VACUUM INTO."
+      "por_que": "Classes 9, 12 and 14. Read: the parameters of connect(), the isolation_level attribute, and the iterdump() and backup() methods. It is the English edition of the same guide. backup() can copy a database in use if the SQLite version has no VACUUM INTO. Class 9: by default the module opens a transaction before an UPDATE even if BEGIN is not written. To see what happens without one, use `isolation_level=None`."
     },
     "pg-licencia": {
       "titulo": "PostgreSQL License",
