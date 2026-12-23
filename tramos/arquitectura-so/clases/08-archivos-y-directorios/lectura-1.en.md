@@ -42,7 +42,7 @@ $ ls -ai pedidos
 10812063 ..
 ```
 
-Its `.` is 10812066, the same number `pedidos` has in the list of `ferreteria`; its `..` is 10812063, that of `ferreteria`. There are no two copies of anything: they are two entries that point to inodes that already existed.
+Its `.` is 10812066, the same number `pedidos` has in the list of `ferreteria`; its `..` is 10812063, that of `ferreteria`. Nothing is duplicated: they are two entries that point to inodes that already existed.
 
 Since a directory can contain other directories, everything forms a **tree**, which starts at the **root directory**, written `/`. A program doesn’t write a directory the way it writes a file: the file system changes it when something inside is created, removed or renamed.
 

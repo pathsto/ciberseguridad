@@ -73,7 +73,7 @@ unlinkat(AT_FDCWD, "/srv/ferreteria/pedidos/proveedor.txt", 0) = 0
 
 The file’s group is `marta`, so for Tomás the others’ permissions count: `---`. He can’t read it or write it. But `pedidos` gives him `rwx` through the group, and removing changes `pedidos`, not `proveedor.txt`. (Without `-f`, and if it’s run from a terminal, `rm` asks before removing a file without write permission; that’s a question from `rm`, not a kernel check.)
 
-That’s why the `t` on `/tmp` exists, which is `drwxrwxrwt`: every account can create files there, but that last letter, the **sticky bit**, makes it so that a file in that folder can only be removed or renamed by its owner, the folder’s owner or root.
+That’s why `/tmp`, which is `drwxrwxrwt`, has the `t`: every account can create files there, but that last letter, the **sticky bit**, makes it so that a file in that folder can only be removed or renamed by its owner, the folder’s owner or root.
 
 ## Now you complete it
 

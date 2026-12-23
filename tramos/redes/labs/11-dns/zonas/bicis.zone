@@ -1,0 +1,6 @@
+; La cooperativa. El TTL del SOA sale de $TTL; MINIMUM es su último número.
+$TTL 600
+bicis.test.              IN SOA ns.bicis.test. admin.bicis.test. ( 1 3600 600 86400 120 )
+bicis.test.       86400  IN NS  ns.bicis.test.
+ns.bicis.test.    86400  IN A   203.0.113.53
+turnos.bicis.test.  300  IN A   203.0.113.20

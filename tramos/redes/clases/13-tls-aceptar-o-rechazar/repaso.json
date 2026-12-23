@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `curl` sale con 0 y muestra `503 Service Unavailable`, mandado por el servidor de una farmacia. ¿Qué parte del camino entre vos y ese servidor revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La ruta: un 503 aparece cuando los paquetes de ida se pierden",
+        "Ninguna: el pedido llegó y volvió una respuesta entera",
+        "El puerto: un 503 quiere decir que ahí no escucha nadie"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguna. Como en la clase 12, un código HTTP es una respuesta: hubo nombre, conexión, pedido y vuelta. El 503 dice que quien contestó no puede atender ahora, así que lo que sigue es su registro. Si los paquetes se perdieran, `curl` no tendría ningún código para mostrar: saldría con 28. Si en el puerto no escuchara nadie, habría un rechazo y un 7. Hoy vas a ver una falla que está en el medio: la conexión se abre y el pedido no llega a mandarse."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Cambiás un archivo de configuración de un servidor web y `nginx -t` dice que está bien. La página sigue mostrando lo de antes. ¿Cuál es la explicación más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "`nginx -t` revisa el archivo viejo: hay que borrarlo para que use el nuevo",
+        "El disco todavía no guardó el archivo: hay que esperar y volver a mirar",
+        "El programa sigue con la configuración que leyó antes: falta recargarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta recargarlo. Como en la clase 13 de Arquitectura, que un cambio esté escrito en el disco no quiere decir que esté en uso. `nginx -t` revisa los archivos que hay ahora y no toca el servidor que está andando. Tampoco es una demora del disco: el archivo nuevo ya se puede leer, y por eso la revisión lo encontró. Hoy vuelve la misma diferencia con otro archivo que un servidor lee al abrir."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una captura de un pedido web, querés saber a qué equipo iba el paquete y a qué programa de ese equipo. ¿Dónde mirás?",
+      "tipo": "opcion",
+      "opciones": [
+        "El equipo, en la cabecera de IP; el programa, por el puerto de la de TCP",
+        "El equipo y el programa, los dos en la cabecera de Ethernet",
+        "El equipo, en la cabecera de TCP; el programa, en los datos de HTTP"
+      ],
+      "correcta": 0,
+      "explicacion": "El equipo está en la dirección de destino de la cabecera de IP; el puerto de destino, en la de TCP, dice a qué programa se le entrega. Como en la clase 1 de este tramo, cada cabecera va delante de lo que lleva. La de Ethernet solo sirve para el tramo local: si hay un router en el camino, su destino es el router. Hoy importa porque TLS cifra lo que va adentro de TCP, y esas cabeceras quedan afuera."
+    }
+  ]
+}

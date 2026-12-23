@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Una oficina comparte una sola dirección pública entre veinte computadoras. Nadie escribió ninguna regla para filtrar. De internet llega al router un paquete que no contesta a nada. ¿Por qué no termina en una de las veinte?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el router compara de dónde viene y descarta lo que no reconoce como seguro",
+        "Porque el paquete trae la dirección del router, y nada dice a cuál de las veinte le toca",
+        "Porque las veinte tienen direcciones privadas, y con eso ningún paquete de afuera puede entrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Porque no hay nada que diga a cuál. El paquete está dirigido a la dirección pública, que es la del router. Sin una entrada en la tabla ni una regla fija, el router lo toma como propio. La primera opción imagina una decisión de seguridad que nadie tomó. La tercera tiene algo cierto, porque desde internet no hay camino hacia una dirección privada, pero va demasiado lejos: las respuestas entran todo el tiempo, y un equipo del mismo cable de afuera puede escribir la dirección privada y entregarle el paquete al router. Que algo no llegue porque no se sabe a quién darlo no es lo mismo que prohibirlo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Un router tiene estas dos entradas, para el mismo servidor `198.51.100.20:443`: `10.0.0.5:40000` se ve afuera como `192.0.2.9:40000`, y `10.0.0.8:40000` se ve como `192.0.2.9:1025`. Llega un paquete de `198.51.100.20:443` a `192.0.2.9:1025`. ¿Con qué destino sale hacia adentro?",
+      "tipo": "opcion",
+      "opciones": [
+        "`10.0.0.8:1025`",
+        "`10.0.0.5:40000`",
+        "`10.0.0.8:40000`"
+      ],
+      "correcta": 2,
+      "explicacion": "`10.0.0.8:40000`. El 1025 lleva a la segunda entrada, y a la vuelta se deshace el cambio completo: dirección y puerto. Si solo se cambiara la dirección, el paquete llegaría al equipo correcto en un puerto que su programa no usó. La segunda opción se guía por el 40000, que los dos equipos usaron: por eso justamente el router tuvo que cambiar uno."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un sitio avisa que ayer a las 15:04 recibió pedidos raros desde `203.0.113.5:1024`. Esa es la dirección pública de tu red, que comparten doce equipos. ¿Qué hace falta para saber cuál fue?",
+      "tipo": "opcion",
+      "opciones": [
+        "El registro de traducciones del router de ese momento: solo ahí está la correspondencia",
+        "Revisar en qué equipo hay un programa que use el puerto 1024: el router conserva el puerto",
+        "Nada, no se puede: al traducir se pierde el dato, y ni el router puede recuperarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "El registro del router, con la hora. El par `203.0.113.5:1024` se le asignó a un equipo durante esa conversación, y después pudo ser de otro. La segunda opción supone que el puerto de afuera es el de adentro: a veces coincide, y no hay manera de saberlo mirando desde afuera. La tercera acierta en que el paquete ya no lo dice, pero el router sí lo sabía en ese momento. El problema práctico es si alguien lo guardó: la tabla en uso se borra sola cuando las entradas vencen."
+    }
+  ]
+}

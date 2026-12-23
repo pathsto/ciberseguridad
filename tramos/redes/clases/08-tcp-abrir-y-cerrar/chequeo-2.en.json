@@ -1,0 +1,32 @@
+{
+  "original": "fc605ed6cfdf",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program tries to connect to a server on another network. In five seconds it receives nothing, neither an acceptance nor a refusal, and gives up. Nothing else is known. What can be stated?",
+      "opciones": [
+        "That the attempt may have reached the server and the answer got lost on the way back",
+        "That the server is off or disconnected: one that was on would have answered something, even if only a refusal",
+        "That the server’s program is closed, because an open one would have accepted the connection"
+      ],
+      "explicacion": "That it may have arrived. The silence says that nothing came back in that time, and coming back needs a route from the server. If it’s missing, both the acceptance and the refusal get lost. The other two options are possible causes, but the silence doesn’t prove them: a host that’s on and a program that’s open give the same thing if the way back is cut. To tell them apart you have to look on the other side."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On a network **with no filters**, `connect` to `192.168.70.5`, port 6000, gives “refused” at once. What’s ruled out?",
+      "opciones": [
+        "That the program on port 6000 is closed",
+        "That the route there or the route back is missing",
+        "That another program is running on that host, on another port"
+      ],
+      "explicacion": "That a route is missing. The SYN arrived and the RST came back: both directions worked. What still stands is the first option: nobody’s listening on that port, or it’s listening on another of the host’s addresses. About the other ports the refusal says nothing. With a filter in the middle everything would change, because the RST could be the filter’s: that’s why the question makes it clear."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A client is waiting in `SYN-SENT`. On the server, which is Linux, `ss -tan` shows the port in `LISTEN` and no connection from that client. Someone concludes: “the SYN isn’t arriving”. Which test settles it?",
+      "opciones": [
+        "Repeating `ss` every second on the server: if the SYN were arriving, it would show up at some point",
+        "Connecting from the server itself to its own port: if it works, the client’s SYN isn’t arriving",
+        "A capture on the server’s interface: it shows the SYN even if the kernel discards it afterwards"
+      ],
+      "explicacion": "The capture. If the server has no route to answer, Linux discards the attempt without storing it, and `ss` won’t show it once or a thousand times. That’s why repeating `ss` doesn’t separate the two cases. Connecting from inside proves the program is open and uses neither of the two routes in doubt. A test settles something if its result changes depending on the cause."
+    }
+  }
+}

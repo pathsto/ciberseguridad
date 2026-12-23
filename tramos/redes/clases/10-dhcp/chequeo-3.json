@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En la lavandería, el servidor DHCP presta por 12 horas y está apagado desde las 10:00. `planchado` recibió su dirección a las 08:00. Son las 15:00. ¿Qué le pasó y qué le espera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Perdió la dirección a las 14:00, cuando pidió renovar y no le contestaron",
+        "Pidió renovar a las 14:00 sin respuesta, y puede usar la dirección hasta las 20:00",
+        "Nada: mientras no se desenchufe, no vuelve a hablar con el servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Recibió el préstamo a las 08:00, así que T1 fue a las 14:00 y vence a las 20:00. Desde T1 insiste, y mientras tanto sigue usando la dirección. Por eso `planchado` anda y eso no prueba nada sobre el servidor. La primera opción confunde T1 con el vencimiento. La tercera deja afuera la renovación: si nadie arregla el servidor, `planchado` también se queda sin red a la noche."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. A las 09:00, `mostrador` recibió un router equivocado, con un préstamo de 8 horas. A las 11:00 corregís el dato en el servidor. A las 11:05, `mostrador` sigue sin salida. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deshacer el cambio: si fuera la causa, `mostrador` ya tendría salida",
+        "Esperar a las 17:00, porque los datos se actualizan cuando vence el préstamo",
+        "Hacer que `mostrador` vuelva a pedir y recién ahí mirar si sale"
+      ],
+      "correcta": 2,
+      "explicacion": "Hay que hacerlo pedir de nuevo. El servidor no sale a avisar: `mostrador` conserva lo que recibió a las 09:00. Si nadie lo toca, va a pedir renovar a las 13:00, y ahí le llega el dato nuevo. La primera opción es la más dañina: descarta un arreglo bueno porque se lo miró demasiado pronto. La segunda acierta en que hay que esperar algo, y elige el momento equivocado: antes del vencimiento está la renovación."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una computadora muestra la dirección `169.254.80.12`. En esa red, el servidor DHCP reparte direcciones `10.7.0.x`. Alguien concluye: «el servidor DHCP está apagado». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se la puso la propia computadora; falta ver por qué no obtuvo otra",
+        "Que el servidor anda, pero le entregó una dirección de un rango que no es el suyo",
+        "Que tiene razón: esa dirección aparece solo cuando no hay ningún servidor en la red"
+      ],
+      "correcta": 0,
+      "explicacion": "Dice que no obtuvo su configuración, no la causa. El servidor puede estar apagado, puede no tener direcciones libres o puede no haber recibido el pedido, por ejemplo por un cable. La segunda opción busca un error en el servidor, pero `169.254.x.x` no la reparte nadie: se la pone el propio equipo. La tercera convierte una causa posible en la única. El paso que sigue es ver si el DISCOVER llega al servidor."
+    }
+  ]
+}

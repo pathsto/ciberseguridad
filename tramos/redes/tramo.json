@@ -77,22 +77,26 @@
     {
       "numero": 8,
       "titulo": "TCP: abrir y cerrar una conexión",
-      "practica": "Seguir la apertura y el cierre en Computer Networks: A Systems Approach en inglés, §5.2.3. Capturar en la red propia una conexión aceptada, una rechazada y una sin respuesta porque falta la ruta de vuelta, como en la clase 4, y nombrar qué ve el programa en cada caso y qué estado muestra ss."
+      "practica": "Seguir la apertura y el cierre en Computer Networks: A Systems Approach en inglés, §5.2.3. Capturar en la red propia una conexión aceptada, una rechazada y una sin respuesta porque falta la ruta de vuelta, como en la clase 4, y nombrar qué ve el programa en cada caso y qué estado muestra ss.",
+      "carpeta": "08-tcp-abrir-y-cerrar"
     },
     {
       "numero": 9,
       "titulo": "TCP: pérdidas, esperas y ritmo",
-      "practica": "Leer en inglés los §§2 y 5 del RFC 6298 para saber cuándo se vuelve a enviar un segmento y buscar en la documentación del kernel qué valores usa Linux. Agregar a la red propia, por separado, demora y pérdida con netem y una semilla fija, predecir si cada una pesa más en una transferencia chica o en una grande y señalar en la captura qué la demoró."
+      "practica": "Leer en inglés los §§2 y 5 del RFC 6298 para saber cuándo se vuelve a enviar un segmento y buscar en la documentación del kernel qué valores usa Linux. Agregar a la red propia, por separado, demora y pérdida con netem y una semilla fija, predecir si cada una pesa más en una transferencia chica o en una grande y señalar en la captura qué la demoró.",
+      "carpeta": "09-tcp-perdidas-esperas-ritmo"
     },
     {
       "numero": 10,
       "titulo": "Cómo recibe su configuración un equipo: DHCP",
-      "practica": "Ubicar los cuatro mensajes del §3.1 del RFC 2131 en inglés. Levantar un servidor DHCP dentro de la red aislada, seguir el intercambio en una captura y encontrar qué dato entregado deja a un equipo con dirección pero sin salida."
+      "practica": "Ubicar los cuatro mensajes del §3.1 del RFC 2131 en inglés. Levantar un servidor DHCP dentro de la red aislada, seguir el intercambio en una captura y encontrar qué dato entregado deja a un equipo con dirección pero sin salida.",
+      "carpeta": "10-dhcp"
     },
     {
       "numero": 11,
       "titulo": "DNS: del nombre a la dirección",
-      "practica": "Seguir una resolución en Computer Networks: A Systems Approach en inglés, §9.3.1. Con tres servidores BIND propios que un script deja armados (una raíz de prueba, .test y un dominio), recorrer la delegación con dig. Con dnsmasq delante, predecir cuánto dura una respuesta vieja en caché y distinguir un nombre que no existe de un servidor que no contesta."
+      "practica": "Seguir una resolución en Computer Networks: A Systems Approach en inglés, §9.3.1. Con tres servidores BIND propios que un script deja armados (una raíz de prueba, .test y un dominio), recorrer la delegación con dig. Con dnsmasq delante, predecir cuánto dura una respuesta vieja en caché y distinguir un nombre que no existe de un servidor que no contesta.",
+      "carpeta": "11-dns-del-nombre-a-la-direccion"
     },
     {
       "numero": 12,
@@ -103,12 +107,14 @@
     {
       "numero": 13,
       "titulo": "TLS: por qué un cliente acepta o rechaza a un servidor",
-      "practica": "Recordar lo mínimo de TLS (qué cifra, qué queda a la vista y qué une un certificado) y ubicar en el §2 del RFC 9846 en inglés qué mensajes del handshake viajan cifrados. Con una autoridad de prueba propia, creada con un script que se lee antes de correrlo, predecir cómo responde el cliente ante un nombre que no coincide, un certificado vencido y una autoridad desconocida, y comprobarlo sin desactivar la verificación."
+      "practica": "Recordar lo mínimo de TLS (qué cifra, qué queda a la vista y qué une un certificado) y ubicar en el §2 del RFC 9846 en inglés qué mensajes del handshake viajan cifrados. Con una autoridad de prueba propia, creada con un script que se lee antes de correrlo, predecir cómo responde el cliente ante un nombre que no coincide, un certificado vencido y una autoridad desconocida, y comprobarlo sin desactivar la verificación.",
+      "carpeta": "13-tls-aceptar-o-rechazar"
     },
     {
       "numero": 14,
       "titulo": "NAT y filtrado con estado",
-      "practica": "Seguir la traducción de direcciones y puertos en el §2.2 del RFC 3022 en inglés y reconocerla en dos capturas, antes y después del router, con una regla de NAT ya escrita. En el router propio, escribir reglas que acepten solo lo previsto, predecir qué regla decide cada paquete y comprobar que lo que se cierra en IPv4 no quede abierto en IPv6 y que IPv6 siga encontrando a sus vecinos."
+      "practica": "Seguir la traducción de direcciones y puertos en el §2.2 del RFC 3022 en inglés y reconocerla en dos capturas, antes y después del router, con una regla de NAT ya escrita. En el router propio, escribir reglas que acepten solo lo previsto, predecir qué regla decide cada paquete y comprobar que lo que se cierra en IPv4 no quede abierto en IPv6 y que IPv6 siga encontrando a sus vecinos.",
+      "carpeta": "14-nat-y-filtrado-con-estado"
     },
     {
       "numero": 15,

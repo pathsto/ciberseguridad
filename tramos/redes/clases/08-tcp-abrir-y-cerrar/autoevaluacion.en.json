@@ -1,0 +1,55 @@
+{
+  "original": "a77ab19b7dc5",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A parking meter opens a connection with `seq 7000`, sends 20 bytes and closes: its FIN goes out with `seq 7021`. Which `ack` tells it that everything arrived on the other side, the close included?",
+      "opciones": [
+        "7020",
+        "7021",
+        "7022"
+      ],
+      "explicacion": "7022. The SYN took up 7000; the data, 7001 to 7020; the FIN, 7021. Acknowledging the FIN means asking for the next one. With `ack 7021`, the other side has the 20 bytes and is still expecting the FIN: it’s what it would answer just before receiving it. With 7020 even the last byte is missing. The short sum: 7000 + 1 + 20 + 1."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A nursery’s program queries a server: `connect` finishes at once and then `recv` times out, every time. On the server, `ss -tanp` shows that connection in `ESTAB`, with `Recv-Q` 40 and no program next to it. The `LISTEN` does have its program. What do you investigate?",
+      "opciones": [
+        "The way back: the request arrived and the answer gets lost on its way to the nursery",
+        "Why the server’s program doesn’t call `accept`: the connection and the request are waiting for it",
+        "Why the client sent 40 bytes without closing: the server is waiting for the FIN to answer"
+      ],
+      "explicacion": "The missing `accept`. The connection is open, the 40 bytes arrived and nobody read them. With no program next to it, that connection is still in the kernel’s queue. The way back works: otherwise the SYN+ACK wouldn’t have arrived and `connect` wouldn’t have finished. The third option assumes the program is already reading and decides to wait, but it hasn’t even received the connection yet. `Recv-Q` and the program column are the two clues."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. There are no filters. On `planta`, nobody’s listening on port 7000. From `taller`, `connect` to that port gives “refused”. From `oficina`, which is on another network, it times out. What explains the difference?",
+      "opciones": [
+        "The path between `oficina` and `planta` fails, one way or the other: the refusal gets lost",
+        "That `planta` refuses the hosts it knows and doesn’t answer those on other networks",
+        "That from `oficina` the port is open and the program takes longer than the client waits"
+      ],
+      "explicacion": "The path with `oficina`. The RST that `taller` receives proves that `planta` is on and answers. `oficina` should get another one just like it, and it doesn’t arrive: its SYN got lost or the RST did. Which of the two isn’t known: a capture on `planta` says so. The second option describes a filter, and the question rules those out. The third can’t be: there’s only one such port and nobody’s listening there, wherever you look from."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A museum’s server closes each connection as soon as it answers. It attends to about ten a second, and `ss` shows about 600 in `TIME-WAIT`, a number that doesn’t go up all day. Someone asks for the program to be reviewed because it “leaks connections”. What do you answer?",
+      "opciones": [
+        "That they’re right: if it closed every connection properly, none would be left in `ss`’s list",
+        "That the problem is the visitors: if they closed, the server wouldn’t have to wait",
+        "That it’s what you’d expect: ten a second, a minute each, and the number isn’t growing"
+      ],
+      "explicacion": "It’s what you’d expect. On Linux each `TIME-WAIT` lasts about 60 seconds: 10 × 60 = 600. The number holding steady means they go away at the same rate as they come. The first option confuses this state with `CLOSE-WAIT`, which does belong to a program that didn’t close. The second has some truth in it, because the wait would stay on their side, but there’s no problem to solve. Before looking for a fault, it’s worth asking what number a healthy system would give."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a cinema, the ticket reader opens a connection to the server at 14:00 and leaves it open all day. At 16:10 the server loses power; at 16:15 it comes back on and its program starts by itself. Between 16:10 and 16:30 nobody scanned a ticket. At 16:20, someone looks on the reader with `ss`: the connection is in `ESTAB`. “Nothing was cut off”, they write down. Predict what `ss` shows on the server at 16:20 and what happens at 16:30, when the reader sends a ticket’s code. Explain why the reader didn’t find out earlier, what its program should do and what risk there is in repeating the send. What evidence would make you change your mind?",
+      "explicacion": "`ESTAB` isn’t a measurement of the network: it’s what one end remembers. The note takes one side’s memory as proof about both. It’s the same rule that explains the closed port: a segment for a connection that doesn’t exist is answered with an RST. The other common mistake is to answer that the reader sees a timeout. It would if the server were still off, but at 16:30 it was already on and could answer. And the risk in repeating is the one from class 7: TCP doesn’t solve it, because its acknowledgements are about bytes that reached the kernel, not tickets processed.",
+      "respuesta_modelo": "At 16:20, the server shows its `LISTEN` and no connection with the reader: it lost its memory when it went off. The reader is still in `ESTAB` because that state is what **its own** kernel remembers, and nobody told it: with the power cut, the server couldn’t send a FIN or an RST. At 16:30, the reader sends the data. For the server it’s a segment from a connection that doesn’t exist, and it answers with an RST. On the reader, `send` may finish fine and the next operation fails with `Connection reset by peer`. The program has to close that socket, open another connection and send again. Here that code didn’t reach the server’s program. But, in general, a cut after sending doesn’t say whether the request was processed: each ticket should carry an identifier, so that repeating it doesn’t count it twice. I’d change my mind if the server showed, at 16:20, an `ESTAB` connection with the reader’s same port: then the server hadn’t restarted. Also if at 16:30 the reader saw silence instead of a reset: the RST didn’t come back, and the path has to be looked at."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A program sends notices over UDP to `192.0.2.40`, on another network, with a connected socket, and then it’s moved to TCP. The destination host is unplugged. Whoever wrote it says: “with UDP, `connect` worked, so with TCP it’ll work”. What happens with TCP’s `connect`?",
+      "opciones": [
+        "It finishes fine: it notes the destination on the host itself, and the problem only appears when sending",
+        "It doesn’t finish fine: it needs the other kernel to answer, so time runs out or a notice arrives",
+        "It gives “refused”: as there’s no program on that host, an RST comes back"
+      ],
+      "explicacion": "It doesn’t finish fine. In class 7, `connect` in UDP only noted the destination, without sending anything. In TCP it sends a SYN and waits for a SYN+ACK, and an unplugged host doesn’t send one. Time runs out, or a router gives notice that it couldn’t deliver the packet. The first option describes UDP. The third needs someone to answer with the RST: the kernel of a host that’s on sends it, not the absence of a host."
+    }
+  }
+}

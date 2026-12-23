@@ -1,0 +1,32 @@
+{
+  "original": "b26a490c70e5",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a swimming pool, the program at the entrance sends “1 came in” over UDP to the one that counts people. It waits one second, doesn’t receive “noted” and sends it again. What does it know for certain at that moment?",
+      "opciones": [
+        "That its message didn’t arrive: if it had, the other program would have answered",
+        "That in that second it received nothing: the message may have arrived and the reply been lost",
+        "That the other program is closed: an open one answers or sends a rejection"
+      ],
+      "explicacion": "Only that it received nothing in that time. The message may have been lost, the reply may have been lost, or it may be late. From the entrance, the three cases look the same: that’s the idea of class 7 of this stage. The first option takes silence as proof of a cause. So does the third, and besides, a rejection may not arrive. Today you’ll see what TCP does with the same doubt: it also resends without knowing, but it numbers the bytes, and so the copy does no harm."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A notary’s office sends packets to a server in another city. A router on the path discards one because it has no row for that network, and sends an ICMP notice. Who does it send it to? And what can be concluded if no notice shows up at the notary’s office?",
+      "opciones": [
+        "To whoever sent the packet. With no notice, you can’t tell: one may have been discarded",
+        "To whoever sent the packet. With no notice, you know that no router discarded it",
+        "To the server, so that it asks for it again. With no notice, the server is at fault"
+      ],
+      "explicacion": "To whoever sent the packet: that’s the source address the router reads in the header. And a missing notice proves nothing, because the notice can also be lost, be filtered or not have been sent. It’s the idea of class 5 of this stage. The second option gets the recipient right and takes silence as good news. The third notifies a machine that doesn’t even know the packet existed. Today you’ll see how TCP manages without counting on that notice."
+    },
+    "rep-3": {
+      "enunciado": "In a TCP packet over IPv4, the IHL says 5, the total length is 1040 and the length of the TCP header says 8. How many bytes of data does it carry?",
+      "opciones": [
+        "1027: from the total length you subtract the 5 and the 8 the two fields say",
+        "1020: the total length already leaves out the TCP header, and the IP one is missing",
+        "988: both headers are counted in groups of 4 bytes and measure 20 and 32"
+      ],
+      "explicacion": "988: 1040 − 20 − 32. Both fields count groups of 4 bytes: 5 × 4 = 20 and 8 × 4 = 32. The first option takes them as bytes. The second forgets that IP’s total length counts everything from its own header onwards, including the TCP one. It’s the sum from class 1 of this stage. It matters today because what TCP numbers and acknowledges is those 988 bytes, not the whole packet."
+    }
+  }
+}

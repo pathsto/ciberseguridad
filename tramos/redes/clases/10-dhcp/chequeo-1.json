@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. `caja` y `recepcion` están en el mismo switch. En `caja` se captura todo lo que llega mientras `recepcion` pide su configuración. Se ven un DISCOVER y, enseguida después, un REQUEST, y ninguna respuesta. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ningún servidor contestó: si hubiera un OFFER, la captura lo mostraría",
+        "Que algún servidor hizo una oferta, aunque desde `caja` no se la haya visto",
+        "Que `recepcion` ya tiene su dirección, porque llegó hasta el tercer mensaje"
+      ],
+      "correcta": 1,
+      "explicacion": "Hubo una oferta. Que después del DISCOVER venga un REQUEST lo muestra: el cliente pide una dirección que alguien le ofreció. La respuesta iba para `recepcion`, y el switch se la entregó solo a ella. El error más probable es la primera opción: tomar «no lo veo desde acá» por «no pasó». La tercera se adelanta: falta el ACK, y desde `caja` tampoco se lo vería. Para saberlo hay que capturar en `recepcion` o leer el registro del servidor."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Un cliente recibe un OFFER con la dirección `10.40.0.114`. ¿Puede empezar a usarla ya, sin mandar nada más?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: es una oferta. Tiene que pedirla y esperar que el servidor la confirme",
+        "Sí: el servidor ya la separó para él, y los otros dos mensajes son un aviso",
+        "Sí, si la usa solo adentro de su red, porque el ACK habilita la salida"
+      ],
+      "correcta": 0,
+      "explicacion": "No. El servidor no está obligado a guardar una dirección que solo ofreció: puede terminar en otro equipo. La pide con el REQUEST y es suya con el ACK. La segunda opción confunde ofrecer con entregar. La tercera inventa dos permisos: el ACK confirma la dirección y los demás datos, no «habilita» la salida. Dos equipos con la misma dirección ya son un problema adentro de la red."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Dos servidores DHCP le contestan al mismo cliente, cada uno con su OFFER. El cliente elige uno. ¿Cómo se entera el otro de que no fue elegido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por el REQUEST, que va a todos y lleva escrito a qué servidor se eligió",
+        "No se entera: su dirección queda ocupada hasta que se cumpla el plazo que ofreció",
+        "Se lo dice el servidor elegido, que le manda una copia del ACK"
+      ],
+      "correcta": 0,
+      "explicacion": "Por el REQUEST. Va a `255.255.255.255`, así que lo reciben los dos, y nombra al elegido. Si fuera solo al elegido, el otro no sabría si el cliente aceptó, se arrepintió o se apagó. La segunda opción describe lo que podría pasar sin ese aviso, y exagera: una oferta no ocupa la dirección por todo el plazo. La tercera le da a un servidor un trabajo que no tiene: nada los obliga a conocerse."
+    }
+  ]
+}

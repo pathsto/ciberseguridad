@@ -3,7 +3,7 @@ original: b911bf66f50a
 ---
 # The disk that won’t empty
 
-In the opening, removing the big file was enough for `df` to drop from 100 % to 10 %. This block gives you four tools to look at a full disk and a case where removing wasn’t enough, for you to decide.
+In the opening, removing the big file was enough for `df` to drop from 100% to 10%. This block gives you four tools to look at a full disk and a case where removing wasn’t enough, for you to decide.
 
 ## Four tools
 

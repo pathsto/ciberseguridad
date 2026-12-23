@@ -1,0 +1,32 @@
+{
+  "original": "621ce98ac855",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A newsstand sends thousands of very short messages a day. It can choose between two links. One takes 200 ms for the round trip and loses nothing. The other takes 20 ms and loses 2 out of every 100 messages, which are sent again. What will it notice?",
+      "opciones": [
+        "With the first, all take longer. With the second, almost all fly and a few get stuck",
+        "With the first, all take longer. With the second, all take a bit longer than normal",
+        "With both it notices the same: such a short message doesn’t suffer delay or loss"
+      ],
+      "explicacion": "Every message pays for the delay. Only those that lose something pay for the loss, and that price is high: in a short transfer there usually aren’t other segments behind the lost one to give it away, so you have to wait. With the classic rules, the whole timeout; Linux usually waits less, but it waits. The second option spreads the loss among all of them, which is what an average does and not what each message goes through. The third forgets that even a tiny message needs its round trip."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A plant nursery uploads thousands of photos to a server and it takes hours. No message is lost. In each reply, the server says that it has room for 6 messages at a time. The sender sends 6, waits for the replies and goes on. Which change can speed up the upload?",
+      "opciones": [
+        "Paying for a link that loses less: in such a long upload, each loss weighs a lot",
+        "Getting the server to accept more at a time: more memory or a program that reads faster",
+        "Waiting less before resending a message, so that messages go out more often"
+      ],
+      "explicacion": "Having the server accept more at a time. There are always 6 in flight, and 6 is what it announces: that’s the limit. In TCP, that announcement is the receive window. The first option fixes something that isn’t failing: nothing was lost. The third mixes up two things: the timeout decides when something is **resent**, and here nothing is. Shortening the round trip would help too: with 6 per round trip, each shorter one yields more. If you answered it before reading, compare the reason you gave."
+    },
+    "c3-3": {
+      "enunciado": "Two identical transfers, following the rules of RFC 5681, have 40 segments in flight and each one loses one. A finds out from three duplicate ACKs. B, because the timeout expired. Which congestion window do they go on with?",
+      "opciones": [
+        "Both with 20: what counts is that there was a loss, not how it was detected",
+        "A with 40 and B with 20: if duplicates arrived, the network works and it doesn’t slow",
+        "A with 20 and B from 1: the expired timeout is taken as a worse sign"
+      ],
+      "explicacion": "20 and 1. If duplicates arrive, other segments are getting through: it drops to half. If the timeout expired, nothing useful arrived in all that time, and it starts again from one segment. The first option ignores that difference. The second is right that the network is still working, but a loss is always taken as a sign of a full network. On Linux, with CUBIC, A would drop to about 28."
+    }
+  }
+}

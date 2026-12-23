@@ -1,0 +1,32 @@
+{
+  "original": "58aa62939f86",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `curl` exits with 0 and shows `503 Service Unavailable`, sent by a pharmacy’s server. Which part of the path between you and that server do you check first?",
+      "opciones": [
+        "The route: a 503 shows up when the outgoing packets get lost",
+        "None of it: the request arrived and a whole response came back",
+        "The port: a 503 means that nobody is listening there"
+      ],
+      "explicacion": "None of it. As in class 12, an HTTP code is a response: there was a name, a connection, a request and a way back. The 503 says that whoever answered can’t serve you right now, so the next stop is its log. If packets were getting lost, `curl` would have no code to show: it would exit with 28. If nobody were listening on the port, there’d be a refusal and a 7. Today you’ll see a failure that sits in between: the connection opens and the request never gets sent."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. You change a web server’s configuration file and `nginx -t` says it’s fine. The page keeps showing what it showed before. What’s the most likely explanation?",
+      "opciones": [
+        "`nginx -t` checks the old file: you have to delete it so that the new one is used",
+        "The disk hasn’t saved the file yet: you have to wait and look again",
+        "The program is still using the configuration it read before: it needs a reload"
+      ],
+      "explicacion": "It needs a reload. As in class 13 of Architecture, a change being written on disk doesn’t mean it’s in use. `nginx -t` checks the files that are there now and doesn’t touch the running server. It isn’t a delay in the disk either: the new file can already be read, and that’s why the check found it. Today the same difference comes back with another file that a server reads when it opens."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a capture of a web request, you want to know which host the packet was going to and which program on that host. Where do you look?",
+      "opciones": [
+        "The host, in the IP header; the program, by the port in the TCP one",
+        "The host and the program, both in the Ethernet header",
+        "The host, in the TCP header; the program, in the HTTP data"
+      ],
+      "explicacion": "The host is in the destination address of the IP header; the destination port, in the TCP one, says which program it’s delivered to. As in class 1 of this stage, each header goes in front of what it carries. The Ethernet one only works for the local hop: if there’s a router on the way, its destination is the router. It matters today because TLS encrypts what goes inside TCP, and those headers stay outside."
+    }
+  }
+}

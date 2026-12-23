@@ -1,0 +1,29 @@
+# Las reglas de la parte 3. No se cargaron en ningún equipo.
+table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "fuera" ip daddr 203.0.113.5 tcp dport 443 dnat to 192.168.30.80
+    }
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "fuera" masquerade
+    }
+}
+
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept
+        iifname "dentro" tcp dport 22 accept
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state invalid drop
+        iifname "dentro" ip saddr 192.168.30.21 tcp dport 443 accept
+        iifname "dentro" ip saddr 192.168.30.21 drop
+        ct state established,related accept
+        iifname "dentro" tcp dport 443 accept
+        iifname "fuera" tcp dport 443 accept
+        iifname "dentro" udp dport 53 accept
+    }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "5c251775d6f4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. When someone visits a site, the name server they use stores the address for as long as the site’s administrator says: today, 4 hours. The site is moving. At 17:00 the administrator changes the address and, at that same moment, lowers that time to 1 minute. Until what time may there be someone still going to the old address, if everyone respects that time?",
+      "opciones": [
+        "Until 17:00: from the change on, every query receives the new address",
+        "Until 17:01: the time that counts is the one that’s set now, 1 minute",
+        "Until 21:00: whoever stored it just before did so with the 4-hour limit"
+      ],
+      "explicacion": "Until 21:00. The limit travels with the copy: whoever stored it at 16:59 did so with 4 hours, and no one tells them there was a change. The second option is the most common mistake in a real move: the new minute only helps those who ask from 17:00 on, and they already receive the new address. The first assumes the server corrects other people’s copies. To reach 17:00 with short copies, the limit had to be lowered at 13:00 or earlier."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. `radio.test` has TTL 600. Resolver A queried it at 10:00:00 and B, at 10:08:00. At 10:09:00 the address changes. Both receive queries all the time and respect the TTL. From what time does each one give the new address?",
+      "opciones": [
+        "A from 10:10:00 and B from 10:18:00",
+        "A and B from 10:19:00, both at once",
+        "A and B from 10:09:00, both at once"
+      ],
+      "explicacion": "Each counts 600 seconds from **its own** query: 10:10:00 and 10:18:00. The second option counts from the change. That calculation is for something else: it’s the worst case, when you don’t know when each one asked, and here you do. The third assumes a notification that doesn’t exist. Between 10:10 and 10:18, the two resolvers give different answers and neither is failing."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You ask your resolver for `radio.test` and it answers with TTL 140. Twenty seconds later you repeat and it gives 120. The authoritative server always gives 300. What is the resolver telling you?",
+      "opciones": [
+        "That someone is lowering the TTL in the zone, bit by bit, to get ready for a change",
+        "That it’s answering with a copy, and that in 120 seconds it will have to ask again",
+        "That the address it gives is no longer valid, because its TTL doesn’t match the zone’s"
+      ],
+      "explicacion": "It’s a copy on its way to expiring: the number goes down at the same pace as the clock. The first option doesn’t fit with the authoritative server, which still says 300. The third concludes too much: that it’s a copy doesn’t say it’s wrong. If the record didn’t change, the copy and the original say the same. To find out you have to compare the addresses, not the TTLs."
+    }
+  }
+}

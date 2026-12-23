@@ -1,0 +1,32 @@
+{
+  "original": "70cbfe1cf8bc",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. The `test.` zone has an NS that says `ns.coro.test.` handles `coro.test.` (*coro*, choir), with its glue record. A resolver asks a `test.` server for `ensayos.coro.test` (*ensayos*, rehearsals), type `A`. The name isn’t in any record of that zone. What does it answer?",
+      "opciones": [
+        "That the name doesn’t exist: it searched its zone and has no record with that name",
+        "Which server to ask, and its address: it delegated whatever is under `coro.test.`",
+        "The address of `ensayos.coro.test`: it asks `ns.coro.test.` for it before answering"
+      ],
+      "explicacion": "It answers with a referral. The NS marks that whatever is under `coro.test.` is known by someone else, so this server can’t say whether `ensayos` exists. The first option is the most likely mistake: not having a record of its own isn’t the same as knowing the name doesn’t exist, and only whoever has the zone knows that. The third describes a resolver, which looks things up for others. An authoritative server answers with what it has."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In the `test.` zone there is `coro.test. NS ns.coro.test.` and no one entered that server’s address. The server works fine. A resolver that starts with an empty cache looks for `ensayos.coro.test`. What happens?",
+      "opciones": [
+        "It asks the root for the address of `ns.coro.test.`, and with that it finishes the walk",
+        "It takes longer the first time, because it has to find the address, and then works normally",
+        "It can’t go on: the address of `ns.coro.test.` is in the zone that this same server handles"
+      ],
+      "explicacion": "It can’t go on. To know where `ns.coro.test.` is, you have to ask whoever handles `coro.test.`, which is `ns.coro.test.`. The root doesn’t know either: it answers that you should ask `test.`, and `test.` gives the NS without an address again. That’s why it isn’t a delay, as the second option says: the second time the same thing happens. It’s fixed with the glue record, or with an NS that names a server outside `coro.test.`."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A resolver has just walked through the root, `test.` and `coro.test.` to find `ensayos.coro.test`. Ten seconds later it’s asked for `entradas.coro.test` (*entradas*, tickets), which it never looked up. The TTLs are one hour. How many servers does it ask?",
+      "opciones": [
+        "One: it already knows who handles `coro.test.` and only needs this record",
+        "Three: it’s a new name, and every walk has to start again from the root",
+        "None: it stored the whole `coro.test.` zone when it looked up the first name"
+      ],
+      "explicacion": "One. It also stored the referrals, so it starts from the `coro.test.` server. The second option forgets that referrals have a TTL and are stored like any other data: that’s why the root receives far fewer queries than you might imagine. The third exaggerates the other way: the resolver receives the answer to what it asked, not a copy of the zone, and it knows nothing about `entradas`."
+    }
+  }
+}

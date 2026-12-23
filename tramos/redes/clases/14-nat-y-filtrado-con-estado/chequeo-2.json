@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Un router tiene estas reglas en `forward`, con política `drop`: 1, aceptar `established,related`; 2, aceptar lo que entra por afuera a TCP 8443; 3, descartar lo que viene de `198.51.100.50`. Desde `198.51.100.50` se sigue abriendo el 8443. ¿Qué cambio lo corta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Poner la 3 antes de la 2, para que coincida primero",
+        "Cambiar la política a `accept`, para que la 3 tenga efecto",
+        "Copiar la 3 en la cadena `input`, que es por donde entran los paquetes"
+      ],
+      "correcta": 0,
+      "explicacion": "Poner la 3 antes. El paquete coincide con la 2, que decide, y la 3 no se llega a mirar. Que una regla sea más específica no le da prioridad: eso vale para las rutas. Cambiar la política no la adelanta, y abre todo lo demás. La tercera opción confunde el nombre: `input` ve lo que va dirigido al router, no todo lo que entra por un cable. Si `198.51.100.50` ya tenía una conexión abierta, la regla 1 la mantiene; para cortarla también, la 3 tendría que ir primera."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Para que vuelvan las respuestas de las páginas, alguien escribe en `forward`: «aceptar lo que entra por afuera y sale del puerto TCP 443». Las páginas abren. ¿Qué más entra por esa regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: el puerto 443 de origen lo tienen solo los servidores web",
+        "Conexiones nuevas hacia cualquier puerto de adentro, de quien use el 443 como origen",
+        "Conexiones nuevas, pero solo hacia los servidores web que haya adentro"
+      ],
+      "correcta": 1,
+      "explicacion": "Conexiones nuevas hacia cualquier puerto. El puerto de origen lo elige quien manda, así que no prueba que el paquete sea una respuesta. La regla no mira el destino ni si hubo un pedido. La tercera opción confunde origen con destino: el 443 de la regla es el de quien manda. Con estado se pide lo que de verdad se quería: `ct state established,related accept` deja volver solo lo que contesta a algo que empezó adentro."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Un equipo de adentro le manda una consulta UDP a `198.51.100.9:53`, y una regla de `forward` la descarta. Un segundo después llega de `198.51.100.9:53` un paquete UDP hacia ese equipo. ¿Con qué estado lo ve el filtro?",
+      "tipo": "opcion",
+      "opciones": [
+        "`established`: es la respuesta a una consulta que el router vio pasar",
+        "`related`: tiene que ver con la consulta, aunque no haya salido",
+        "`new`: la consulta descartada no quedó anotada, así que esto no contesta a nada"
+      ],
+      "correcta": 2,
+      "explicacion": "`new`. Una conversación queda anotada cuando se la deja pasar. La consulta se descartó, así que para la tabla nunca existió. Verla llegar no alcanza. `related` es para un paquete ligado a una conversación conocida, como un aviso de ICMP, y acá no hay ninguna. Con política `drop`, y sin una regla que acepte UDP nuevo desde afuera, este paquete se descarta. Pensar «es la respuesta» es mirar los puertos en lugar de la tabla."
+    }
+  ]
+}

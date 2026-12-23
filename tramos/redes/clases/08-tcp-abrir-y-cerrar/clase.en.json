@@ -1,0 +1,124 @@
+{
+  "original": "8bec3afe1a60",
+  "titulo": "TCP: opening and closing a connection",
+  "objetivos": [
+    "Follow a connection’s sequence numbers by hand, from the opening to the close, counting the SYN and the FIN.",
+    "Tell apart an accepted connection, a refused one and one with no answer, and say what each proves about the way there, the way back and the program.",
+    "Predict which state `ss` shows at each end on opening and on closing, and check it.",
+    "Explain who ends up in `TIME-WAIT`, what it’s for and why it can stop a server from starting.",
+    "Find a `CLOSE-WAIT` that won’t go away and fix the program that causes it."
+  ],
+  "saber_antes": [
+    "Write a short client and server in Python with sockets, and say what a port identifies, as in class 7 of this stage.",
+    "Follow a packet’s way there and way back separately, with each host’s routing table, as in class 4.",
+    "See with `ss` which address and port a program is listening on, as in class 13 of Computer Architecture and Operating Systems."
+  ],
+  "entender": [
+    "What an accepted connection, a refused one and one that doesn’t answer prove, and what they don’t.",
+    "Why the same attempt can look different at each end, and why the state a host shows is only what that host remembers.",
+    "Why a connection in `TIME-WAIT` is normal and many in `CLOSE-WAIT` point to a fault in the program."
+  ],
+  "construir": {
+    "que": "The complete table of a connection, segment by segment, and the same connection opened and closed by hand in two Python consoles, with the state of each end at every step. Also, a server that left connections unclosed, fixed.",
+    "comprobar": "Add up how many numbers each side took up and compare with the last `ack` it received: if you get one too few, the SYN or the FIN is left uncounted. In the server, the cases that expose a half-done fix are the clients that ask for nothing: one stays silent and another leaves. If either connection isn’t closed, a `close` is missing on that path."
+  },
+  "bibliografia": {
+    "sa-tcp": {
+      "para_que": "In English. §5.2.2 for the fields and §5.2.3 for the opening, the close and the state diagram. It’s the reading for part 1."
+    },
+    "tcp-rfc": {
+      "para_que": "In English. §3.4 for what takes up a number, §3.5.2 for when an RST is the answer and §3.6 for the close."
+    },
+    "man-ss": {
+      "para_que": "In English. The options `-t`, `-a`, `-n`, `-p` and `-o`, and the names of the states."
+    },
+    "man-listen": {
+      "para_que": "In English. The notes: the queue holds connections that are already open and waiting for an `accept`."
+    },
+    "man-tcpdump": {
+      "para_que": "In English. “TCP Packets”, for the letters of the flags, the relative numbers and `-S`."
+    },
+    "kernel-tcp": {
+      "para_que": "In English. `tcp_syn_retries`, for how long Linux insists before giving up, `tcp_fin_timeout` and `rp_filter`."
+    },
+    "icmp-rfc": {
+      "para_que": "In English. “Destination Unreachable”, for the notice from a router that has no route."
+    },
+    "kernel-tcp-entrada": {
+      "para_que": "In English. C code, for anyone who wants to see that an attempt with no route back is discarded without being stored."
+    },
+    "kernel-tcp-ipv4": {
+      "para_que": "In English. C code: what the kernel does with an ICMP notice depending on the connection’s state."
+    },
+    "kernel-tcp-constantes": {
+      "para_que": "In English. C code: the value of `TCP_TIMEWAIT_LEN`, the 60 seconds in part 4."
+    },
+    "kernel-tcp-diag": {
+      "para_que": "In English. C code: what `Recv-Q` counts on a listening socket and on a connection, for parts 3 and 4."
+    },
+    "kernel-tcp-bind": {
+      "para_que": "In English. C code: when a `TIME-WAIT` prevents a port from being used again, the test in step 5 of part 4."
+    },
+    "sockets-es": {
+      "para_que": "In Spanish. “Usando un socket”, for what receiving zero bytes means. The English edition is the next entry."
+    },
+    "sockets-en": {
+      "para_que": "In English. The same guide."
+    },
+    "reuseaddr-python-es": {
+      "para_que": "In Spanish, with parts in English. The last example: `Address already in use` and `SO_REUSEADDR`."
+    },
+    "reuseaddr-python-en": {
+      "para_que": "In English. The same example."
+    },
+    "man-netns": {
+      "para_que": "In English. Only for the optional lab: what a network namespace separates."
+    },
+    "man-veth": {
+      "para_que": "In English. Only for the optional lab: the virtual cable between two hosts."
+    },
+    "tcp-rfc-llegada": {
+      "para_que": "In English. §3.10.7: what TCP does with each segment that arrives, state by state. For looking up a row of your tables, not for reading it whole."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three mornings at the radio station (10 min)",
+      "texto": "Fictional case. At a community radio station, a program in the studio connects to another in the record library, which is on another computer, to find out whether a record is available. On Monday “connection refused” appears instantly. On Tuesday, the program waits five seconds and gives up without having received anything. On Wednesday it connects instantly, asks for the record and the answer never arrives. For each morning: was the library’s computer on? Was the program open? Did the connection request arrive? Answer “yes”, “no” or “can’t be known”, without looking anything up, and explain why. Which of the three gives you the most information? Also write down what you’d look at in the library to settle the doubt. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Both sides come to an agreement (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Numbers and queues (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Accepted, refused or no answer (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What each ending proves (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Closing takes steps too (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who’s waiting for whom (6 min)"
+    },
+    "practica": {
+      "titulo": "Opening, closing and being left waiting (200 min)"
+    },
+    "error": {
+      "titulo": "The guide for the next shift (18 min)",
+      "pista": "For each statement about a state, ask yourself which host shows it and what has to happen to leave it. For each one about a silence, look for another cause that looks the same."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

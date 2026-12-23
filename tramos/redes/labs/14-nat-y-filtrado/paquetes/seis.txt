@@ -1,0 +1,9 @@
+# El mismo intento por IPv4 y por IPv6, y después lo que IPv6 necesita.
+fuera tcp 198.51.100.44:39000 > 203.0.113.5:22 S
+fuera tcp [2001:db8:99::44]:39000 > [2001:db8:f::5]:22 S
+fuera tcp 203.0.113.77:39300 > 192.168.30.20:5432 S   # llega por el cable de afuera
+fuera tcp [2001:db8:99::44]:39300 > [2001:db8:30::20]:5432 S
+dentro icmpv6 fe80::20 > ff02::1:ff00:1 nd-neighbor-solicit
+dentro tcp [2001:db8:30::20]:51000 > [2001:db8:99::7]:443 S
+fuera tcp [2001:db8:99::7]:443 > [2001:db8:30::20]:51000 S.
+fuera icmpv6 2001:db8:77::1 > 2001:db8:30::20 packet-too-big sobre tcp [2001:db8:30::20]:51000 > [2001:db8:99::7]:443 .

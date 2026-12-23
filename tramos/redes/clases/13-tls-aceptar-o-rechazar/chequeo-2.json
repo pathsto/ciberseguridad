@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un cliente pide `pagos.feria.test`. El servidor presenta un certificado vigente, firmado por una autoridad de la lista del cliente, para `puestos.feria.test`. DNS da la misma dirección para los dos nombres. ¿Qué hace el cliente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Acepta: la autoridad es conocida y las fechas están bien",
+        "Acepta: los dos nombres llevan a la misma dirección",
+        "Rechaza: el nombre que pidió no está en el certificado"
+      ],
+      "correcta": 2,
+      "explicacion": "Rechaza. Tienen que pasar las tres comprobaciones, y falla el nombre. La segunda opción es la más tentadora, porque el servidor puede ser el correcto. Pero el cliente no usa lo que dice DNS para decidir: si lo usara, quien pudiera alterar esa respuesta podría hacer pasar un nombre por otro. El arreglo es que el certificado incluya también `pagos.feria.test`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Un certificado trae un solo nombre: `*.feria.test`. ¿Cuál de estos pedidos cubre?",
+      "tipo": "opcion",
+      "opciones": [
+        "`Puestos.Feria.test`",
+        "`feria.test`",
+        "`norte.puestos.feria.test`"
+      ],
+      "correcta": 0,
+      "explicacion": "`Puestos.Feria.test`. El comodín cubre una sola parte, la primera, y las mayúsculas no cuentan. En `feria.test` no hay ninguna parte en el lugar del asterisco: es fácil pasarlo por alto al pedir un certificado, y por eso conviene incluir los dos nombres. En `norte.puestos.feria.test` hay dos partes donde el asterisco cubre una."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un cliente informa «el nombre no coincide». Emiten otro certificado con el nombre correcto y **las mismas fechas** que el anterior, y el servidor ya lo presenta. Ahora el cliente dice «venció». ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El cambio de nombre dejó sin efecto las fechas, y hay que firmarlo de nuevo",
+        "Ya estaba vencido, y el cliente había informado solo la primera falla",
+        "El reloj del cliente se atrasó entre una prueba y la otra"
+      ],
+      "correcta": 1,
+      "explicacion": "Ya estaba vencido. Las fechas no cambiaron, así que la falla estaba desde antes, tapada por la otra. Un certificado no pierde sus fechas por tener otro nombre: cada uno es un documento nuevo, con todo firmado junto. Y un reloj atrasado daría lo contrario: algo vencido podría parecer vigente. Para no arreglar de a una, se miran las tres comprobaciones antes de emitir. En la tabla de la lectura, las respuestas son: acepta; nombre y autoridad; fecha."
+    }
+  ]
+}

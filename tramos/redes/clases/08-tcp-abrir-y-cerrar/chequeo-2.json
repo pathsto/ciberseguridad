@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa intenta conectarse a un servidor que está en otra red. En cinco segundos no recibe nada, ni una aceptación ni un rechazo, y se rinde. No se sabe nada más. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el intento pudo llegar al servidor y perderse la contestación en el camino de vuelta",
+        "Que el servidor está apagado o desconectado: uno encendido habría contestado algo, aunque fuera un rechazo",
+        "Que el programa del servidor está cerrado, porque uno abierto habría aceptado la conexión"
+      ],
+      "correcta": 0,
+      "explicacion": "Que pudo llegar. El silencio dice que en ese plazo no volvió nada, y para volver hace falta una ruta desde el servidor. Si falta, se pierde tanto la aceptación como el rechazo. Las otras dos opciones son causas posibles, pero el silencio no las prueba: un equipo encendido y un programa abierto dan lo mismo si la vuelta está cortada. Para separarlas hay que mirar del otro lado."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una red **sin filtros**, `connect` a `192.168.70.5`, puerto 6000, da «rechazada» enseguida. ¿Qué queda descartado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa del puerto 6000 esté cerrado",
+        "Que falte la ruta de ida o la de vuelta",
+        "Que en ese equipo ande otro programa, en otro puerto"
+      ],
+      "correcta": 1,
+      "explicacion": "Que falte una ruta. El SYN llegó y el RST volvió: anduvieron las dos direcciones. Lo que queda en pie es la primera opción: nadie escucha en ese puerto, o escucha en otra dirección del equipo. Sobre los otros puertos el rechazo no dice nada. Con un filtro en el medio cambiaría todo, porque el RST podría ser suyo: por eso el enunciado lo aclara."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un cliente espera en `SYN-SENT`. En el servidor, que es Linux, `ss -tan` muestra el puerto en `LISTEN` y ninguna conexión de ese cliente. Alguien concluye: «el SYN no llega». ¿Qué prueba lo decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir `ss` cada segundo en el servidor: si el SYN llegara, en algún momento aparecería",
+        "Conectarse desde el mismo servidor a su propio puerto: si anda, el SYN del cliente no llega",
+        "Una captura en la interfaz del servidor: muestra el SYN aunque el kernel lo descarte después"
+      ],
+      "correcta": 2,
+      "explicacion": "La captura. Si el servidor no tiene ruta para contestar, Linux descarta el intento sin guardarlo, y `ss` no lo muestra ni una vez ni mil. Por eso repetir `ss` no separa los dos casos. Conectarse desde adentro prueba que el programa está abierto y no usa ninguna de las dos rutas en duda. Una prueba decide si su resultado cambia según cuál sea la causa."
+    }
+  ]
+}

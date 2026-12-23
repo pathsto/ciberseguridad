@@ -1,0 +1,32 @@
+{
+  "original": "5f321b06e296",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "A router has these rules in `forward`, with policy `drop`: 1, accept `established,related`; 2, accept what comes in from outside to TCP 8443; 3, drop what comes from `198.51.100.50`. From `198.51.100.50`, 8443 can still be opened. Which change cuts it off?",
+      "opciones": [
+        "Putting rule 3 before rule 2, so that it matches first",
+        "Changing the policy to `accept`, so that rule 3 takes effect",
+        "Copying rule 3 into the `input` chain, which is where packets come in"
+      ],
+      "explicacion": "Putting rule 3 first. The packet matches rule 2, which decides, and rule 3 is never looked at. A rule being more specific doesn’t give it priority: that applies to routes. Changing the policy doesn’t move it up, and opens everything else. The third option is confused by the name: `input` sees what is addressed to the router, not everything that comes in on a cable. If `198.51.100.50` already had an open connection, rule 1 keeps it going; to cut that off too, rule 3 would have to go first of all."
+    },
+    "c2-2": {
+      "enunciado": "So that replies from pages can come back, someone writes in `forward`: “accept what comes in from outside from source port TCP 443.” Pages open. What else gets in through that rule?",
+      "opciones": [
+        "Nothing else: only web servers have source port 443",
+        "New connections to any port inside, from whoever uses 443 as the source",
+        "New connections, but only to the web servers there are inside"
+      ],
+      "explicacion": "New connections to any port. The source port is chosen by whoever sends, so it doesn’t prove that the packet is a reply. The rule doesn’t look at the destination or at whether there was a request. The third option confuses source with destination: the rule’s 443 is the sender’s. With state you ask for what was really wanted: `ct state established,related accept` lets back in only what replies to something that started inside."
+    },
+    "c2-3": {
+      "enunciado": "A machine inside sends a UDP query to `198.51.100.9:53`, and a `forward` rule drops it. A second later a UDP packet arrives from `198.51.100.9:53` for that machine. With which state does the filter see it?",
+      "opciones": [
+        "`established`: it’s the reply to a query the router saw go by",
+        "`related`: it has to do with the query, even though it didn’t go out",
+        "`new`: the dropped query wasn’t written down, so this isn’t a reply to anything"
+      ],
+      "explicacion": "`new`. A conversation is written down when it’s allowed through. The query was dropped, so for the table it never existed. Seeing it arrive isn’t enough. `related` is for a packet tied to a known conversation, such as an ICMP notice, and here there is none. With policy `drop`, and without a rule that accepts new UDP from outside, this packet is dropped. Thinking “it’s the reply” is looking at the ports instead of the table."
+    }
+  }
+}

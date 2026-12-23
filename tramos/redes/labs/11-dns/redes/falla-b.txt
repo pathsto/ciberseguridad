@@ -1,0 +1,21 @@
+# Caso ficticio: la cooperativa de bicicletas, falla B de la parte 2.
+# «raíz» es lo único que el resolver sabe de antemano.
+raíz 192.0.2.53
+
+servidor ns-raiz 192.0.2.53
+  zona .                     soa 3600 minimum 900
+  test.              86400   NS    ns.test.
+  ns.test.           86400   A     198.51.100.53
+
+servidor ns-test 198.51.100.53
+  zona test.                 soa 3600 minimum 900
+  test.              86400   NS    ns.test.
+  ns.test.           86400   A     198.51.100.53
+  bicis.test.        86400   NS    ns.bicis.test.
+  ns.bicis.test.     86400   A     198.51.100.53
+
+servidor ns-bicis 203.0.113.53
+  zona bicis.test.           soa 600 minimum 120
+  bicis.test.        86400   NS    ns.bicis.test.
+  ns.bicis.test.     86400   A     203.0.113.53
+  turnos.bicis.test. 300     A     203.0.113.20

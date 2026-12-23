@@ -1,0 +1,32 @@
+{
+  "original": "2eaba755bd66",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The domain `museo.test` has an SOA with TTL 3600 and `MINIMUM` 300. At 9:58 someone tries `visitas.museo.test` (*visitas*, visits), which doesn’t exist. At 10:00 it’s created, with TTL 7200. From what time can that person see it, with the same resolver?",
+      "opciones": [
+        "From 10:03, five minutes after they tried",
+        "From 10:58, one hour after they tried",
+        "From 11:58, two hours after they tried"
+      ],
+      "explicacion": "From 10:03. The resolver stored a “no”, and that limit comes from the SOA: the smaller of 3600 and 300. The second option uses the other number. The third uses the TTL of the new record, which the resolver never saw: when it stored the “no”, that record didn’t exist. Notice too when the count starts: from the attempt, not from when the name was created."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Your resolver gives SERVFAIL for three names in `museo.test` that no one had queried before, and answers fine for those in other domains. What do you look at first?",
+      "opciones": [
+        "Whether your resolver is on and whether there’s a path to it from your machine",
+        "Whether the three records are among the ones in the `museo.test` zone",
+        "Whether the `museo.test` servers answer when you ask them directly"
+      ],
+      "explicacion": "That zone’s servers, and how they’re delegated. SERVFAIL means the resolver couldn’t get the answer. The first option is ruled out: the resolver itself sent the SERVFAIL, and it also answers for other names. The second confuses SERVFAIL with NXDOMAIN: if the servers answered and the records were missing, the result would be “doesn’t exist”. That all three fail together also points to something they share, not to each record."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A program asks for the `AAAA` of `sala.museo.test` (*sala*, room). The answer arrives with no error and no records, with the zone’s SOA. What can be stated?",
+      "opciones": [
+        "That `sala.museo.test` doesn’t exist, because the answer came back empty",
+        "That it exists and has no `AAAA`; it may have an IPv4 address",
+        "That it exists and has an IPv4 address, and that’s why it has no `AAAA`"
+      ],
+      "explicacion": "It’s a NODATA: the name exists and there are no records of the type requested. If it didn’t exist, the answer would carry NXDOMAIN, which is a code. The third option adds something no one said: the name may exist without any address, for example because it only has another type of record or because there are names under it. To find out whether there’s IPv4, you ask for the `A`."
+    }
+  }
+}

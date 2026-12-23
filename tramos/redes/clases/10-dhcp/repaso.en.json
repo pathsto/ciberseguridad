@@ -1,0 +1,32 @@
+{
+  "original": "a8575b3ea0d0",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Two computers on the same network, `norte` and `sur`, want to reach `203.0.113.9`. On `norte`, the network unreachable error shows up at once. On `sur`, the error shows up several seconds later, and a capture shows that it asked with ARP for `10.6.0.77` and no one answered. What is the difference between their routing tables?",
+      "opciones": [
+        "None: the error depends on how busy the network is at that moment",
+        "`norte` has no row for that destination; `sur` has one, towards a neighbor that doesn’t show up",
+        "`sur` has no row for that destination, and that’s why it asks on its network who has it"
+      ],
+      "explicacion": "`norte` is missing the row, and that’s why the error is immediate: there’s no one to hand the packet to. `sur` does have one, which tells it to hand it to `10.6.0.77`. For that it needs its physical address, it asks with ARP and no one answers. It’s the rule from class 4 of this stage: having a row doesn’t prove that it works. The third option swaps the two cases: with no row, nothing is asked. Today you’ll see where that row can come from when no one wrote it by hand."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a workshop, five computers and a router are connected to a switch. On the other side of the router there’s another network with three machines. One computer sends a frame to `ff:ff:ff:ff:ff:ff`. How many machines does it reach?",
+      "opciones": [
+        "Eight: the other four computers, the router and the three machines on the other network",
+        "One: the switch keeps it and delivers it to the router, which decides who it’s for",
+        "Five: the other four computers and the router, which doesn’t pass it to the other network"
+      ],
+      "explicacion": "Five. As in class 3 of this stage, the switch sends a broadcast out of every port except the one it came in on. The router receives it, because it’s one more machine on that network, and it ends there: a frame doesn’t cross from one network to another. The first option imagines that “everyone” means every machine there is. The second gives the switch a judgment it doesn’t have. Today a machine will use this to ask for help without knowing who to ask."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program sends a request over UDP to a server on its network and, after a few seconds, has received nothing. What can it state?",
+      "opciones": [
+        "That no reply reached it, without knowing at which point it broke",
+        "That the request didn’t arrive: if it had, UDP would have confirmed the delivery",
+        "That the server is off: a server that is on always answers something"
+      ],
+      "explicacion": "Only that it received nothing in that time. As in class 7 of this stage, UDP doesn’t confirm delivery, so the silence is the same in every case. The second option asks UDP for something it doesn’t promise. The third forgets that a server can receive a request and decide not to answer it. Today you’ll come across one like that: a server that is on, receives the request and has nothing to offer."
+    }
+  }
+}

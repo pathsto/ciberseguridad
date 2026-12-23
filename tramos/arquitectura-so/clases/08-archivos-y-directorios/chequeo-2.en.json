@@ -1,5 +1,5 @@
 {
-  "original": "b290bff6b3c9",
+  "original": "d2647cea745c",
   "preguntas": {
     "c2-1": {
       "enunciado": "The case to complete: `ferreteria` had 4 links, `pedidos` 3 and `precios` 2. The owner creates `pedidos/febrero` and `pedidos/marzo` and then removes `precios` entirely, with the symbolic link `atajo` inside. How many links do `ferreteria`, `pedidos` and `pedidos/lista.txt` have now?",
@@ -20,13 +20,13 @@
       "explicacion": "`duro` is another entry pointing to the inode, and `mv` within the same folder only changes one directory entry: the inode is the same, so `duro` still opens the report. `blando` is a file whose content is the path `informe.txt`; when it’s opened, the kernel looks up that name, doesn’t find it and returns `ENOENT`: it’s dangling. Whoever says both fail thinks a hard link stores a name. And `mv` doesn’t know which symbolic links point to a file: there is no list of them."
     },
     "c2-3": {
-      "enunciado": "Fictional case. The owner has `stock.txt` in her home folder and a USB drive mounted on `/media/usb`, which is another file system. She wants a name on the drive that leads to that same file, without copying it. She runs `ln ~/ferreteria/stock.txt /media/usb/stock.txt` and it fails. Why, and what alternative does she have?",
+      "enunciado": "Fictional case. The owner has `stock.txt` in her home folder and a USB drive formatted as ext4 and mounted on `/media/usb`, which is another file system. She wants a name on the drive that leads to that same file, without copying it. She runs `ln ~/ferreteria/stock.txt /media/usb/stock.txt` and it fails. Why, and what alternative does she have?",
       "opciones": [
         "Because `ln` without options only works within a single folder; `ln` with a relative path would work",
         "Because a hard link is an inode number, and numbers are only valid within one file system; she can use `ln -s`",
         "Because the drive has no inodes; she has to copy the file with `cp`, there’s no other way to name it"
       ],
-      "explicacion": "A hard link is a directory entry that stores an inode number, and the same number can exist in another file system for another file: that’s why `link` fails with `EXDEV` if the old name and the new one are on different file systems. A symbolic link stores a path, so it can cross from one file system to another: `ln -s ~/ferreteria/stock.txt /media/usb/stock.txt`. But careful: if the drive is taken to another machine, that path leads nowhere. A hard link can be in another folder, as long as it’s on the same file system. And not being able to link to the drive says nothing about whether it has inodes: it says they belong to another file system."
+      "explicacion": "A hard link is a directory entry that stores an inode number, and the same number can exist in another file system for another file: that’s why `link` fails with `EXDEV` if the old name and the new one are on different file systems. A symbolic link stores a path, so it can cross from one file system to another: `ln -s ~/ferreteria/stock.txt /media/usb/stock.txt`. But careful: if the drive is taken to another machine, that path leads nowhere. A hard link can be in another folder, as long as it’s on the same file system. And not being able to link to the drive says nothing about whether it has inodes: it says they belong to another file system. On a FAT or exFAT drive, `ln -s` would fail too, because Linux can’t create symbolic links there: copying would be the only option left."
     }
   }
 }

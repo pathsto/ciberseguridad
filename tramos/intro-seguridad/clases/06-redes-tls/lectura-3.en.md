@@ -1,5 +1,5 @@
 ---
-original: f87db9f61316
+original: b9ac648a2513
 ---
 # The limit of the channel (8 min)
 
@@ -7,7 +7,7 @@ original: f87db9f61316
 
 TLS stands for Transport Layer Security. Think of a well-configured TLS 1.3 session, with the server's identity verified for the expected name, no exposed keys and both machines healthy. Once the channel is established, application data travel encrypted: someone who only watches the path does not get the text by reading those bytes. There is also integrity protection: a modification of the protected data is detected instead of being accepted as valid. That does not ensure the message arrives. A cut is still a cut.
 
-On the Web, HTTPS uses that protection for HTTP communication, the exchange of requests and responses. If the browser asks for a page, the requested path and the fields of a form sent over that channel go inside. In our TCP model, the IP addresses and the ports remain visible. Someone spying on the network also sees the name of the site. In the EFF example, if you go to “https://ssd.eff.org/en/module/what-encryption”, that person sees only “https://ssd.eff.org”. The timing of the transmissions and their sizes can also leave clues. The length of a protected record is not a direct measure of the text: it can include, among other things, padding. Do not assume that an address alone identifies a page.
+On the Web, HTTPS uses that protection for HTTP communication, the exchange of requests and responses. If the browser asks for a page, the requested path and the fields of a form sent over that channel go inside. In our TCP model, the IP addresses and the ports remain visible. Someone spying on the network can usually also see the name of the site. A TLS extension, Encrypted Client Hello ([RFC 9849](https://www.rfc-editor.org/rfc/rfc9849.html)), can hide it if both the browser and the site use it; do not assume it is on. In the EFF example, if you go to “https://ssd.eff.org/en/module/what-encryption”, that person sees only “https://ssd.eff.org”. The timing of the transmissions and their sizes can also leave clues. The length of a protected record is not a direct measure of the text: it can include, among other things, padding. Do not assume that an address alone identifies a page.
 
 At the endpoint where TLS terminates, the program can receive the original data. If it then forwards them, that other stretch has to be studied. If it stores them, you need to find out how it stores them. And verifying the server's identity does not assess the honesty of the business, nor does it identify the person sitting in front of the browser.
 

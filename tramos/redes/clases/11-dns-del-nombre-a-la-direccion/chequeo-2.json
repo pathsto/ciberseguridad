@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Cuando alguien entra a un sitio, el servidor de nombres que usa se guarda la dirección por el tiempo que indica quien administra el sitio: hoy, 4 horas. El sitio se muda. A las 17:00 quien lo administra cambia la dirección y, en ese mismo momento, baja ese tiempo a 1 minuto. ¿Hasta qué hora puede haber alguien que siga yendo a la dirección vieja, si todos respetan ese tiempo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hasta las 17:00: desde el cambio, toda consulta recibe la dirección nueva",
+        "Hasta las 17:01: el tiempo que vale es el que está puesto ahora, 1 minuto",
+        "Hasta las 21:00: quien la guardó justo antes lo hizo con el plazo de 4 horas"
+      ],
+      "correcta": 2,
+      "explicacion": "Hasta las 21:00. El plazo viaja con la copia: quien la guardó a las 16:59 lo hizo con 4 horas, y nadie le avisa que hubo un cambio. La segunda opción es el error más común en una mudanza real: el minuto nuevo solo les sirve a los que preguntan desde las 17:00, y esos ya reciben la dirección nueva. La primera supone que el servidor corrige las copias de los demás. Para llegar a las 17:00 con copias cortas había que bajar el plazo a las 13:00 o antes."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. `radio.test` tiene TTL 600. El resolver A lo consultó a las 10:00:00 y el B, a las 10:08:00. A las 10:09:00 cambia la dirección. Los dos reciben consultas todo el tiempo y respetan el TTL. ¿Desde qué hora da cada uno la dirección nueva?",
+      "tipo": "opcion",
+      "opciones": [
+        "A desde las 10:10:00 y B desde las 10:18:00",
+        "A y B desde las 10:19:00, los dos a la vez",
+        "A y B desde las 10:09:00, los dos a la vez"
+      ],
+      "correcta": 0,
+      "explicacion": "Cada uno cuenta 600 segundos desde **su** consulta: 10:10:00 y 10:18:00. La segunda opción cuenta desde el cambio. Esa cuenta sirve para otra cosa: es el peor caso, cuando no sabés cuándo preguntó cada uno, y acá lo sabés. La tercera supone un aviso que no existe. Entre las 10:10 y las 10:18, los dos resolvers dan respuestas distintas y ninguno falla."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Le preguntás a tu resolver por `radio.test` y contesta con TTL 140. A los veinte segundos repetís y da 120. El servidor con autoridad da siempre 300. ¿Qué te está diciendo el resolver?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien está bajando el TTL en la zona, de a poco, para preparar un cambio",
+        "Que contesta con una copia, y que en 120 segundos va a tener que consultar otra vez",
+        "Que la dirección que da ya no es la que vale, porque su TTL no coincide con el de la zona"
+      ],
+      "correcta": 1,
+      "explicacion": "Es una copia que se va venciendo: el número baja al mismo ritmo que el reloj. La primera opción no cierra con el servidor con autoridad, que sigue diciendo 300. La tercera saca de más: que sea una copia no dice que esté equivocada. Si el registro no cambió, la copia y el original dicen lo mismo. Para saberlo hay que comparar las direcciones, no los TTL."
+    }
+  ]
+}
