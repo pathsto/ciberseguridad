@@ -1,0 +1,88 @@
+{
+  "original": "2dc7a78db1c3",
+  "titulo": "Choosing where to place a sensor and which logs to keep",
+  "objetivos": [
+    "Follow the same connection in four captures and say what changes at each place.",
+    "Decide which questions each place answers and choose the two sensors that answer the most together.",
+    "Name the traffic that none of the chosen sensors sees.",
+    "Correct a clock with a packet seen at two places, put events in order in UTC and find lost packets.",
+    "Write what gets kept, for how long, what for and who reads it, without content that no question needs."
+  ],
+  "saber_antes": [
+    "Say what NAT changes in a packet on the way out and in one on the way back, as in class 14 of Data networks.",
+    "Explain why traffic between two hosts on the same subnet doesn’t pass through the router, as in classes 3 and 4 of Data networks.",
+    "Recognize `SYN`, `ACK`, `FIN` and `RST` in a capture, as in class 8 of Data networks.",
+    "Run a Python program from the terminal. You don’t need to have done another class in this stage: what you need about tunnels and about UTC is explained here."
+  ],
+  "entender": [
+    "Why a sensor that doesn’t show something may be in the wrong place, losing packets or on the wrong time, and how to tell each case apart.",
+    "Why the second sensor is chosen for what it adds, and why keeping more doesn’t replace looking somewhere else."
+  ],
+  "construir": {
+    "que": "A table that crosses four places with six questions, the pair of sensors that answers the most, a corrected timeline and a plan of what gets kept, for how long, what for and who reads it.",
+    "comprobar": "Back each “yes” in the table with a packet number and run `check.sh`. Then look for the error that’s easiest to miss: for each “it doesn’t appear”, say whether it doesn’t pass through there, can’t be read, got lost or is at another time. If you don’t know which, you can’t write “it didn’t happen” yet."
+  },
+  "bibliografia": {
+    "nist-ids": {
+      "para_que": "In English. §4.2.2, pages 4-4 to 4-7: where a sensor goes and the ways it receives traffic. It’s the reading for part 1. §4.3.3.4 says what happens with encrypted traffic and under heavy load."
+    },
+    "ncsc-registros": {
+      "para_que": "In English. Steps A, B and C: starting from the questions, deciding how long to keep records and who reads them, and logging in UTC."
+    },
+    "tiempo-rfc": {
+      "para_que": "In English, §§4.2 to 4.4. How to write a time with its offset from UTC, and the problem with one that has no zone."
+    },
+    "tcpdump-perdidos": {
+      "para_que": "In English. Search for “dropped by kernel”: what each of the three numbers `tcpdump` shows at the end counts."
+    },
+    "privacidad-rfc": {
+      "para_que": "In English, §§5.2.3 and 6.1. What it means to use data for another purpose and why it’s better to keep the minimum."
+    },
+    "wireguard-claves": {
+      "para_que": "In English. “Simple Network Interface”: what WireGuard does with a packet before sending it. That section is enough here."
+    },
+    "zeek-perdidas": {
+      "para_que": "In English, one page. How a sensor estimates, from the packets it does have, how many it’s missing."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Everything goes through there” (8 min)",
+      "texto": "Fictional case. A salt works bags salt and ships it out in trucks. In the office there are three computers: the one that puts the loads together, the one that weighs the bags and one where an AI agent reads the orders. A router joins them to the internet and to the head office, which is reached through an encrypted tunnel. Someone proposes: “Let’s put a sensor on the cable that goes out to the internet: everything goes through there. We’ll keep the full packets for a year, just in case. If something doesn’t show up there, it didn’t happen.” Which part do you believe and which part don’t you? What wouldn’t be seen from that place? What would you keep, and what for? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What passes through each place (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Can you see it from there? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The questions come first (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What adds and what’s too much (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "How far to trust a record (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "It isn’t there. Why? (5 min)"
+    },
+    "practica": {
+      "titulo": "Four captures and six questions (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever takes over (18 min)",
+      "pista": "For each statement, ask yourself which record supports it: whether that packet passes through there, whether the data can be read there and which clock wrote down the time."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revised (20 min)"
+    }
+  }
+}

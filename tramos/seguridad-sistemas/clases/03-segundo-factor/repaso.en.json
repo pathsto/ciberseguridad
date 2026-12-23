@@ -1,0 +1,32 @@
+{
+  "original": "c9098189ef5c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. To get into its email account, a pottery workshop asks for a password and then for the name of the first pet. Which change adds a second factor?",
+      "opciones": [
+        "Also asking for the name of the second pet",
+        "Asking for a password twice as long as the current one",
+        "Asking for something that shows the person has a certain device"
+      ],
+      "explicacion": "Asking for something that shows they have a device. It’s what you saw in class 5 of Introduction to security: the password and the pet are two things you know, that is, a single kind of proof. Another fact, or a longer one, is still the same kind. The most likely mistake is counting screens instead of kinds of proof. Today you’ll look at what exactly that second factor proves."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On a radio station’s Linux server, the file with the second-factor secrets has the permissions `-rw-r--r--`. The folders it’s in let everyone through. Who can read it?",
+      "opciones": [
+        "Any account on that server",
+        "Only the account that owns the file",
+        "The owner’s account and those in its group, and nobody else"
+      ],
+      "explicacion": "Any account on the server. The last `r` is the one for others, as in class 9 of Computer architecture. The most likely mistake is to see that only the owner has `w` and think they’re also the only one who can read. Today it matters for a specific reason: whoever reads that file can compute everyone’s codes."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program expects a name and keeps only its SHA-256 hash. It receives a different hash. What does the program know?",
+      "opciones": [
+        "That the name that arrived is not much like the one it expected",
+        "That the name that arrived isn’t the one it expected",
+        "That someone changed the name on purpose along the way"
+      ],
+      "explicacion": "That it isn’t the expected name, and nothing more. As in class 2 of Introduction to security, a hash compares contents: two texts that differ by one letter give hashes that look nothing alike, so it doesn’t say how much changed. Nor does it say who or why. Today the name of a site is going to arrive like this, as a hash."
+    }
+  }
+}

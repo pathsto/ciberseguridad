@@ -1,0 +1,32 @@
+{
+  "original": "b6cae3e89a06",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Someone gets into a server running Debian 13, with the SSH configuration it comes with, using a key stored on their computer. They leave the job and someone runs `sudo passwd -l` on their account, touching nothing else. Can they still get in?",
+      "opciones": [
+        "No: the key asks for the account's password to open",
+        "No: that command closes the whole account",
+        "Yes: the key doesn't use the account's password"
+      ],
+      "explicacion": "Yes. `passwd -l` locks the password, and the key is another way in. The second option is the most common mistake, made by whoever sees the `L` and takes the removal as done. The first mixes up two things: a key can be protected with a passphrase, but that passphrase lives on the person's computer and the server never sees it. What's missing is expiring the account."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. `sudo passwd -S olga` shows `P` in the second column. `sudo chage -l olga` says `Account expires : Mar 10, 2025`. Today is a date in 2026. Can Olga get in with her password?",
+      "opciones": [
+        "No: the password is good and the account has already expired",
+        "Yes: the `P` says the password works",
+        "Yes, but the system will ask her to change it"
+      ],
+      "explicacion": "She can't. The password answers who she is, and the expired account doesn't let her through. It's the opposite of the `L` with a key: here the password looks fine and the door is closed. The second option looks at a single command. The third describes what happens when the password expires, `Password expires`, which is another line."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An intern works up to and including Friday 15 January, from 9 to 5. Their account is created with an expiry, so as not to depend on anyone remembering. Which date goes in `chage -E`?",
+      "opciones": [
+        "14 January, the last full day before leaving",
+        "15 January, their last day of work",
+        "16 January, the first day without access"
+      ],
+      "explicacion": "The 16th. The date is the first day on which the account can no longer be used. With the 15th, on Friday morning they don't get in. That's the most likely mistake, because “expires on the 15th” sounds like “works until the 15th”. With the 14th they lose two days. It's worth trying it once with a test account, as in the practice, and not trusting how it sounds."
+    }
+  }
+}

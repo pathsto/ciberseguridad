@@ -1,0 +1,32 @@
+{
+  "original": "6645d88ec119",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A service has been running for two months. Today you update its package, and the new version, which fixes a flaw, is installed without errors. Nobody restarted anything, by hand or automatically. What happens with the flaw?",
+      "opciones": [
+        "It’s gone: the service has used the new program since it was installed",
+        "It’s still in the service: it’s running the program it loaded two months ago",
+        "It’s still in the whole machine: the installation doesn’t count until you reboot"
+      ],
+      "explicacion": "It’s still in the service. A process keeps the file it opened when it started, and changing the file on disk doesn’t change the process. The most likely mistake is the first, because the installer is telling the truth: the new version is installed. That’s another question. The third goes too far: programs that start from now on already use the new one, and for this service it’s enough to restart that service. Many packages restart their own service when they’re updated; here the case says that didn’t happen, and on your machine you check it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On Friday an encryption library was updated. On Monday, the web server has gone two months without a restart and its `/proc/PID/exe` shows `/usr/sbin/nginx`, with nothing else. What do you look at to find out whether it uses the new library?",
+      "opciones": [
+        "`/proc/PID/maps`: if the library shows `(deleted)`, it uses the old one",
+        "The version of the nginx package: if it’s the latest, it uses the new library",
+        "Nothing else: with no `(deleted)` in `exe`, everything it uses is today’s"
+      ],
+      "explicacion": "`/proc/PID/maps`. `exe` is about the program, and the program didn’t change. The library is another file, from another package, and it shows in `maps`. The second option looks at the wrong package: nginx can be up to date and have the library from two months ago in its memory. The third is Tadeo’s conclusion in the reading: right about the program, and stretched to everything."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A process doesn’t show `(deleted)` in either `exe` or `maps`. The machine hasn’t been updated for a year. What can be stated?",
+      "opciones": [
+        "That it’s up to date: otherwise, some file would show as deleted",
+        "That `/proc` is failing: a machine like that has to show deleted files",
+        "That it uses the files on disk now, whatever their version"
+      ],
+      "explicacion": "That it uses what’s on disk. `(deleted)` appears when the file was replaced or deleted, and here nobody replaced anything. The answer to the third question is fine, and the one to the second may be bad: you still have to see whether that version has the fix. The first option is the most dangerous mistake, because it ends in “all in order” with a program from a year ago."
+    }
+  }
+}

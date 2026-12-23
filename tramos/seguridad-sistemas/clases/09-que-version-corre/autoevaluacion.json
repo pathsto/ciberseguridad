@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un observatorio usa Debian 12 (`bookworm`). Tiene un paquete en `5.4.1-1+deb12u1`. La tabla de arreglos del rastreador dice `bookworm: 5.4.1-1+deb12u2`, `trixie: 5.8.1-1+deb13u1` y `(unstable): 5.8.3-1`. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasar a `5.8.3-1`, que es la versión con el arreglo más nueva",
+        "Nada: la 5.4.1 ya figura en la tabla de arreglos",
+        "Actualizar a `5.4.1-1+deb12u2` o a una posterior de Debian 12"
+      ],
+      "correcta": 2,
+      "explicacion": "Actualizar dentro de Debian 12. Vale la fila de `bookworm`, y `deb12u1` es anterior a `deb12u2`: falta el arreglo. La primera opción toma un paquete de otra versión de Debian, hecho para funcionar con otras bibliotecas. Trae el arreglo y puede romper el equipo; no hace falta. La segunda compara solo la primera mitad del número, que es igual en las dos: el arreglo está en la revisión."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una biblioteca musical, el servicio `partituras` está escrito en Python. Actualizan su archivo `partituras.py`. El proceso arrancó antes. `/proc/PID/exe` muestra `/usr/bin/python3.13`, sin `(deleted)`. ¿Qué dice eso de `partituras.py`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ya corre el nuevo: si no, se vería `(deleted)`",
+        "Nada: `exe` habla del intérprete, no del archivo `.py`",
+        "Que corre el viejo: en Python nunca se ve `(deleted)`"
+      ],
+      "correcta": 1,
+      "explicacion": "No dice nada del `.py`. El programa que el kernel puso a correr es Python, y ese no cambió. Con esa salida no se puede saber qué versión de `partituras.py` se cargó. Acá lo que decide es otra evidencia: el proceso arrancó antes del cambio, y un servicio común no vuelve a leer su código solo. Se resuelve comparando la hora de arranque con la del archivo, o reiniciando. La tercera opción llega a una conclusión probable por una razón falsa: si se actualizara Python, `exe` sí mostraría `(deleted)`."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un teatro agrega el repositorio de una empresa de iluminación, con su clave. `apt` baja el paquete `luces` y todas las firmas y los hashes están en orden. ¿Qué quedó comprobado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo publicó quien tiene la clave de esa empresa y que llegó sin cambios",
+        "Que Debian lo revisó, porque `apt` aceptó instalarlo en un equipo con Debian",
+        "Que se puede instalar sin riesgo, porque la cadena está completa"
+      ],
+      "correcta": 0,
+      "explicacion": "Que viene de quien tiene esa clave. La cadena es la misma y empieza en otra clave, la que el teatro agregó. Debian no tuvo nada que ver con ese paquete. «Sin riesgo» tampoco lo dice nadie: una firma no revisa lo que hace el programa, que además se instala con permisos de administración. La decisión de confiar se tomó antes, al sumar la clave."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. El programa `mareas` corre en un puerto. Alguien lo actualiza así: `mv mareas mareas.anterior` y después `mv mareas.nueva mareas`. No reinicia nada. `/proc/PID/exe` muestra `/srv/puerto/mareas.anterior`, sin `(deleted)`. ¿Qué está corriendo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El anterior: el archivo cambió de nombre y el proceso lo sigue usando",
+        "El nuevo: sin `(deleted)`, el proceso usa el archivo que está en su lugar",
+        "Ninguno de los dos: el proceso perdió su archivo al moverlo"
+      ],
+      "correcta": 0,
+      "explicacion": "El anterior. El proceso está atado al archivo, y `mv` le cambió el nombre sin borrarlo. Por eso `/proc` muestra el nombre nuevo del archivo viejo, y no dice `(deleted)`: no está borrado. Buscar solo esa palabra habría dado «todo bien». Lo que hay que comparar es si el archivo que usa el proceso es el que ahora se llama `mareas`."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un acuario, un servicio controla las bombas en un equipo con Debian 13. Sale un CVE. El rastreador dice `trixie: 3.1.4-2+deb13u6` y `(unstable): (unfixed)`. En el equipo, `dpkg-query` muestra el paquete `bombas` en `1:7.0+really3.1.4-2+deb13u6`, con fuente `acuario-control 3.1.4-2+deb13u6`. `apt-cache policy` lo encuentra en el repositorio de seguridad de Debian. El servicio arrancó hace 40 días y la actualización se instaló ayer. `/proc/PID/exe` muestra `/usr/sbin/bombas (deleted)`. Un informe dice: «riesgo resuelto: el paquete está en la versión corregida». Contestá las tres preguntas con su evidencia, decí qué corregirías en el informe, qué harías y qué salida esperás después. Agregá qué no podés afirmar con estos datos.",
+      "respuesta_modelo": "Origen: esa versión la ofrece el repositorio de seguridad de Debian, según `apt-cache policy`; que los hashes y la firma estén en orden lo comprueba `apt` al bajarla. Arreglo: sí. Vale la fila de `trixie`, y se compara la versión de la fuente, `3.1.4-2+deb13u6`, que es igual a la del arreglo. El `1:7.0+really` es la numeración del paquete instalado y no se compara con el rastreador. Lo de `(unstable)` no le toca. Proceso: no. `(deleted)` muestra que corre el programa anterior, y es lógico porque arrancó 39 días antes de la actualización. El informe contesta la segunda pregunta y saca una conclusión sobre la tercera. Lo corregiría así: «el paquete instalado trae el arreglo; el servicio todavía corre la versión anterior». Reiniciaría el servicio en un momento acordado, porque mueve bombas, y volvería a mirar: espero un PID nuevo, `exe` en `/usr/sbin/bombas` sin `(deleted)`, y nada con `(deleted)` entre las bibliotecas de `maps`. No puedo afirmar si alguien aprovechó el fallo en esos días, ni que no haya otros fallos, ni que los archivos instalados no se hayan tocado después.",
+      "explicacion": "Hay que separar las tres preguntas y no dejar que una conteste por las otras. El error más probable es dar por bueno el informe: su frase es cierta y su conclusión no. El segundo es comparar `1:7.0+really3.1.4…` con la versión del rastreador, que habla de la fuente; acá el resultado saldría igual de casualidad, porque la época pesa más que todo, y en otro caso escondería un arreglo que falta. El tercero es asustarse por `(unfixed)`, que es de otra rama. Cambiaría de idea sobre el proceso si `exe` apareciera sin `(deleted)` y el arranque fuera posterior a la actualización."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un informe de un club de remo dice: «Actualizamos `sudo` anoche. No reiniciamos la máquina, así que el arreglo todavía no vale». `sudo` arranca con cada orden y termina cuando la orden termina. A la mañana no quedaba ningún `sudo` corriendo. ¿Qué corregirías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: un arreglo de seguridad vale recién cuando se reinicia la máquina",
+        "Que cada `sudo` nuevo ya usa el instalado: no hay uno viejo en uso",
+        "Que falta reiniciar el servicio `sudo` con `systemctl restart`"
+      ],
+      "correcta": 1,
+      "explicacion": "Que los nuevos ya usan lo instalado. La tercera pregunta importa para lo que estaba corriendo antes de actualizar. Un programa que arranca, trabaja y termina abre el archivo de ahora la próxima vez. La primera opción repite una regla que vale para el kernel. La tercera supone un servicio que no existe: `sudo` no queda esperando en segundo plano. Si anoche hubiera quedado abierta una sesión larga dentro de un `sudo`, esa sí habría seguido con el programa viejo."
+    }
+  ]
+}

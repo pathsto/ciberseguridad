@@ -1,0 +1,32 @@
+{
+  "original": "bf62cf7fcfcb",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A system’s front door goes through a list of rules from top to bottom. The first says: “if the password is right, let them in and look no further”. The second says: “if the account is locked because of too many failures, don’t let them in”. An account is locked and its right password arrives. What happens?",
+      "opciones": [
+        "They don’t get in: the account is locked",
+        "They get in: the second rule is never looked at",
+        "They don’t get in: when two rules contradict each other, the stricter one wins"
+      ],
+      "explicacion": "They get in. The first rule stops the list, and the second isn’t consulted. The most likely mistake is the third: PAM doesn’t gather all the rules to compare them, it follows them in order. What you have to look at is where the rule that stops is. The first one behaves like a `sufficient`."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In these rules, the module on line 1 answered no and the one on line 2, yes.\n\n```text\n1  auth  required  pam_a.so\n2  auth  required  pam_b.so\n```\n\nWhat does PAM do?",
+      "opciones": [
+        "It consults both and rejects",
+        "It rejects after line 1, without consulting line 2",
+        "It consults both and accepts, because the last one said yes"
+      ],
+      "explicacion": "It consults both and rejects. `required` notes the rejection and carries on. The most likely mistake is the second option, which describes `requisite`. The result is the same; what changes is that line 2 is consulted, and if that rule asks for something, the person will see it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A list has a single rule, `auth sufficient pam_a.so`, and the module answered no. What does PAM do?",
+      "opciones": [
+        "It accepts, because a no from a `sufficient` is passed over",
+        "It asks the module again",
+        "It rejects: it reached the end and no rule said yes"
+      ],
+      "explicacion": "It rejects. The no from a `sufficient` doesn’t note a rejection, and it doesn’t count as a yes either. To accept, some rule has to have said yes. The most likely mistake is the first option: passing over a no isn’t the same as accepting. The end of the list decided."
+    }
+  }
+}

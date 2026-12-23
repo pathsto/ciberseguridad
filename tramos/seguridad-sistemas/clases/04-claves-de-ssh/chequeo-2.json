@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un invernadero le da a un sensor una clave con `command=\"bash /srv/guardar.sh\"` y ninguna otra opción. Roban el sensor. ¿Qué puede hacer quien tenga la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correr `guardar.sh` y reenviar puertos a través del servidor",
+        "Correr `guardar.sh` y nada más",
+        "Correr cualquier comando, si lo pide después de `guardar.sh`"
+      ],
+      "correcta": 0,
+      "explicacion": "Correr `guardar.sh` y reenviar puertos. `command` decide qué se ejecuta, y un reenvío no ejecuta nada: pide un pasillo. La página `sshd(8)` lo advierte en la misma opción. El error más probable es la segunda, porque el comando fijo parece cerrar todo. La tercera no pasa: lo que pide el cliente se ignora entero. Falta `restrict`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un servidor, el renglón de un robot de limpieza dice `restrict` y la clave, sin nada más. Quien lo configuró quería que solo pudiera avisar que terminó. ¿Qué queda abierto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abrir una terminal como la de una persona",
+        "Usar el servidor de paso hacia otro puerto",
+        "Correr un comando suelto, como borrar un archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "Correr un comando suelto. `restrict` niega la terminal y los reenvíos, que son las otras dos opciones. No dice nada sobre qué se ejecuta: `ssh servidor 'rm datos.csv'` no necesita terminal. Hace falta `command` con el aviso y nada más. Si dudaste, fijate qué necesita cada intento: una terminal, un pasillo o un comando."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una clave tiene `expiry-time=\"20270301\"`, y el servidor usa la hora de su zona. ¿Hasta cuándo se puede entrar con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hasta que termine el 1 de marzo de 2027, en esa zona",
+        "Hasta que empiece el 1 de marzo de 2027, en esa zona",
+        "Hasta que empiece el 1 de marzo de 2027, en hora UTC"
+      ],
+      "correcta": 1,
+      "explicacion": "Hasta que empiece ese día, en la zona del servidor. Una fecha sin hora son las 00:00, así que el 1 de marzo ya no entra. El error más probable es la primera opción, porque en la vida diaria «vence el 1» suele incluir el 1. Para que valga todo ese día, se escribe la hora: `202703012359`. Con una `Z` al final, se cuenta en UTC."
+    }
+  ]
+}

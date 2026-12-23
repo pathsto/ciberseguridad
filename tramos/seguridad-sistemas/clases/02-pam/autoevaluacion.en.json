@@ -1,0 +1,55 @@
+{
+  "original": "5effa534d980",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. The modules are invented. The one on line 1 answered yes; the one on line 2, no; the one on line 3, yes.\n\n```text\n1  auth  requisite   pam_a.so\n2  auth  sufficient  pam_b.so\n3  auth  required    pam_c.so\n```\n\nWhat does PAM do and what decided it?",
+      "opciones": [
+        "It accepts, and the end of the list decided it",
+        "It rejects, and line 2 decided it",
+        "It accepts, and line 1 decided it, because it’s the one that stops"
+      ],
+      "explicacion": "It accepts on reaching the end: some rules said yes and none noted a rejection. The no from line 2 is passed over, because it’s `sufficient`. The most likely mistake is the second option. As for the third: `requisite` stops when it fails, not when it goes well."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a seed library, `pamtester` answers that the password is right and then stops with a notice: the password has to be changed because it expired. The account has no expiration date. What’s the right thing to do?",
+      "opciones": [
+        "Move the account’s expiration date",
+        "Release the account with `faillock --reset`",
+        "Have the person choose a new password"
+      ],
+      "explicacion": "Have them change the password. They’re two different dates: the account’s says until when that person can get in, and the password’s, until when that password is good for. The `account` rule looks at both. The most likely mistake is the first option, because the notice talks about expiring. Releasing changes nothing: there were no failures."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a map library, `pam_lista.so` is an invented module that says yes when the account is on a list.\n\n```text\n1  auth     required    pam_lista.so\n2  auth     sufficient  pam_unix.so\n3  account  required    pam_unix.so\n```\n\nIt was tested that someone on the list gets in with their password and that someone missing from the list doesn’t. Which test shows a problem?",
+      "opciones": [
+        "Someone on the list, with an expired account: they’ll get in",
+        "Someone on the list, with a wrong password: they’ll get in",
+        "Someone who isn’t on the list, with a wrong password: they’ll get in"
+      ],
+      "explicacion": "The wrong password from someone on the list. Line 1 says yes. The no from line 2 is passed over. The list ends with a yes and no rejection: they get in. The most likely mistake is to believe that `pam_unix.so` blocks because it’s the one that looks at the password: as `sufficient`, it can only accept. The expired account is stopped by line 3. Whoever isn’t on the list was already rejected by line 1. It’s fixed with `required` on line 2."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A service has the six lines from the practice, with `deny=3` and `unlock_time=600`. An account failed at 2:04, at 2:09 and at 2:12. Its owner types the right password at 2:20 and again at 2:23. What happens?",
+      "opciones": [
+        "They get in both times",
+        "They don’t get in at 2:20 and they do at 2:23",
+        "They don’t get in either time"
+      ],
+      "explicacion": "They don’t get in at 2:20 and they do at 2:23. The ten minutes are counted from the last failure, the one at 2:12: it’s released once 2:22 has passed. The most likely mistake is to count from the first, which would give 2:14. The attempt at 2:20 doesn’t make the wait longer: with the account locked, no more failures are noted."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A ski resort has a Debian server. Renata stopped working there and their password was locked with `usermod --lock`. Nothing else. The next day they got in with their SSH key. On that server, SSH checks the key by itself and then asks PAM only about `account`; the file for the `sshd` service has `account required pam_unix.so` there. On top of that, a copy of last week’s `/etc/shadow` turns up in a folder that any account can enter, with permissions `-rw-r--r--`. Answer: (a) which rule was consulted when Renata got in and why it said yes; (b) what change keeps them out and which two tests you’d check it with; (c) whether locking after three failures protects the other accounts from someone who has read the copy, and what you’d do; (d) what observation would make you change your mind about (a).",
+      "respuesta_modelo": "(a) The `account` rule was consulted. `pam_unix.so` looks at the dates there, and the account had no expiration: it said yes. Locking puts a sign in front of the hash and only affects `auth`, which wasn’t consulted because they got in with a key. (b) Setting an expiration date that has already passed, with `usermod --expiredate 1`, and withdrawing their key. Tests: that Renata, with their key, is kept out, and that someone else who still works there gets in as before. I’d also close any session of theirs that’s still open. (c) No. Whoever read the copy tries passwords on their own machine, where nobody counts the failures. The salt and the slow method delay them. I’d delete the copy, find out how it got there, have the passwords of every account changed and look at who could have read it. (d) That the account had an expiration date earlier than that sign-in, or that the `sshd` file didn’t have that `account` line.",
+      "explicacion": "The key is to ask what was consulted, not what was changed. The most likely mistake in (a) is to look for a fault in the password lock: it worked, and nobody went that way. In (c), the mistake is to think the counter applies anywhere: it lives on the server. The last `r` in the permissions lets any account read, as in class 9 of Computer architecture. Another answer to (b) is fine if it closes every route and also tests someone who has to keep getting in."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a railway museum, someone got hold of an employee’s password with a fake page and signed in on the first try. The account is current. Which control could have stopped them?",
+      "opciones": [
+        "Locking the account after three failures",
+        "Storing the hashes with a slower method",
+        "Also asking for something that shows they have a certain device"
+      ],
+      "explicacion": "A second factor, as in class 5 of Introduction to security. Whoever has the right password doesn’t fail, so there’s nothing to count, and they don’t need to guess from the hash. The most likely mistake is the first: locking stops someone who’s trying, not someone who already knows. “Could” matters: there are also fake pages that ask for the second factor."
+    }
+  }
+}

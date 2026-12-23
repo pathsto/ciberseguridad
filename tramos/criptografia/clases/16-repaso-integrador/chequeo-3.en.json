@@ -1,0 +1,32 @@
+{
+  "original": "f1a2ced854cd",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In your table, the “repeated order” row expects a rejection for being **repeated**. You run the test and it's rejected for being **expired**. What do you conclude?",
+      "opciones": [
+        "That the program detects repeated orders, because it rejected this one",
+        "That I still don't know, and I try again with a current order",
+        "That the reason in the table was wrong, and I write “expired”"
+      ],
+      "explicacion": "That you still don't know. The order changed in two ways: it was repeated and it also expired before the second attempt. The date stopped it, and a program that doesn't look at the numbers would give the same result. You have to repeat the test with an order that is still current both times. Changing the table so it matches erases the question that row was asking."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A sundial museum sends an agent the day's opening hours, which are also on the door. They're signed, with the date and recipient inside, and the agent checks everything. Someone proposes encrypting them with HPKE. What do you answer?",
+      "opciones": [
+        "Worth doing: that way nobody can change the hours along the way",
+        "Worth doing: that way the agent knows who sent them",
+        "Not needed: they're public, and nothing else changes"
+      ],
+      "explicacion": "Not needed. The first question decides it: who mustn't read it? Nobody. The signature already covers changes and origin, and HPKE in Base mode doesn't say who sent it. Your answer may name two other things left uncovered: someone deleting the message, the office signing the wrong hours, or someone controlling the computer that signs. None of them gets better with encryption."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A studio that designs gardens signs its plans. It changes the key because its planned period is over. Nobody suspects it was copied. The old plans have to be checkable for ten more years. What does it do with the previous **public** key?",
+      "opciones": [
+        "It keeps it apart and removes it from the list that authorizes plans",
+        "It leaves it where it was, because a public key isn't a secret",
+        "It deletes it everywhere, so nobody signs with it"
+      ],
+      "explicacion": "It keeps it for the old and removes it from the new. They're two different jobs. It's true that it isn't a secret, but being on the list is a permission, and that permission is over. Deleting it leaves ten years of plans uncheckable, and prevents nothing: you don't sign with the public key. What gets destroyed is the private one."
+    }
+  }
+}
