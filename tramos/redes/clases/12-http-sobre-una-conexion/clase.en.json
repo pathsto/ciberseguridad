@@ -18,7 +18,7 @@
   ],
   "construir": {
     "que": "Three HTTP requests written byte by byte, a connection with several responses separated by hand and a table of eight failures that says how far each request got, who answered and what’s ruled out. Without Linux, the same from the saved output.",
-    "comprobar": "Before cutting, work out at which byte the second response starts: `HTTP/1.1` has to appear there, and one byte earlier it mustn’t. If in your table two failures with the same exit code have the same explanation, or you say that a 502 shows that the other server is off, there’s a mistake: look for the connection time or the line of the log that contradicts it."
+    "comprobar": "Before cutting, work out at which byte each response starts: `HTTP/1.1` has to appear there, and one byte earlier it mustn’t. If in your table two failures with the same exit code have the same explanation, or you say that a 502 shows that the other server is off, there’s a mistake: look for the connection time or the line of the log that contradicts it."
   },
   "bibliografia": {
     "mdn-mensajes-es": {
