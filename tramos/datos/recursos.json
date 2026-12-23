@@ -249,7 +249,29 @@
       "url": "https://www.sqlite.org/lang_datefunc.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: §4, los ejemplos. Sirve para agrupar eventos por hora y para pasar de segundos Unix a fecha.",
+      "por_que": "Clase 5. Leído: la tabla de letras de strftime() del §1 y los ejemplos del §4. Sirve para agrupar eventos por hora y para pasar de segundos Unix a fecha.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-agregados",
+      "titulo": "SQLite: Built-in Aggregate Functions",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_aggfunc.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: el final del §1 y las entradas count(), avg() y sum() del §3. Distingue count(*), que cuenta filas, de count(X), que saltea los NULL, y dice que DISTINCT descarta los valores repetidos antes de agregar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-resumen",
+      "titulo": "PostgreSQL 17, §2.7: Aggregate Functions",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/tutorial-agg.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: completo. Explica GROUP BY y HAVING con una tabla chica y dice cuál es la diferencia con WHERE: uno elige filas antes de agrupar y el otro, grupos después.",
       "tipo": "documento",
       "revisado": null
     },

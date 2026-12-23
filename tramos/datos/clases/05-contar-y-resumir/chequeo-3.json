@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un club tiene una lista de reservas de cancha, con las horas de cada una, y otra lista con las personas anotadas en cada reserva. Hay reservas con varias personas y reservas sin nadie anotado. Alguien copia, al lado de cada persona, las horas de su reserva, y suma toda esa columna. ¿Qué se sabe del resultado, comparado con el total de horas reservadas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es el mismo: las horas se copiaron de la lista de reservas sin cambiarlas",
+        "Es mayor: las horas de una reserva se suman una vez por persona",
+        "Puede ser mayor, menor o igual: unas horas se repiten y otras no están"
+      ],
+      "correcta": 2,
+      "explicacion": "Las reservas con varias personas se suman varias veces y las que no tienen a nadie, ninguna. Lo que sobra y lo que falta tiran para lados opuestos, así que sin los datos no se sabe cuál gana. La segunda opción es la más tentadora porque ve la mitad del problema: se olvida de las reservas sin nadie. La primera mira si cada número está bien copiado, y el problema es cuántas veces aparece. Copiar las horas al lado de cada persona es lo que hace una unión: la fila deja de ser una reserva y pasa a ser una persona en una reserva."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una biblioteca une `libros` con `temas`, con una fila por cada tema de cada libro. Un libro puede tener varios y todos tienen al menos uno. El resumen dice: historia 40, viajes 25, cocina 10. La tabla `libros` tiene 60 filas. ¿Qué está bien concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los tres números están inflados y hay que corregirlos hasta que sumen 60",
+        "Hay 40 libros de historia, pero la suma de los tres no dice cuántos libros hay",
+        "Hay 75 libros en la biblioteca, y a la tabla `libros` le faltan cargar 15"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada número contesta bien su pregunta: cuántos libros tienen ese tema. Suman 75 porque un libro con dos temas está en dos grupos. El error más probable es la primera opción: ver que no suman 60 y «arreglar» algo que no está mal. La tercera toma cada fila de la unión como un libro. Antes de comparar con el total de origen, hay que saber si los grupos se pueden superponer."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una feria quiere, por puesto, cuántas quejas tuvo, y que los puestos sin quejas salgan con 0. Hace `puestos LEFT JOIN quejas` y agrupa por puesto. `quejas.id` nunca es `NULL` en su tabla. ¿Qué hay que contar?",
+      "tipo": "opcion",
+      "opciones": [
+        "`COUNT(*)`",
+        "`COUNT(quejas.id)`",
+        "`COUNT(puestos.id)`"
+      ],
+      "correcta": 1,
+      "explicacion": "`LEFT JOIN` conserva el puesto sin quejas en una fila, con `NULL` en las columnas de `quejas`. `COUNT(quejas.id)` no cuenta ese `NULL` y da 0. `COUNT(*)` es el error más probable: cuenta esa fila y le pone 1 a un puesto que no tuvo ninguna queja. `COUNT(puestos.id)` tiene el mismo defecto, porque el puesto siempre está. Para no equivocarte, preguntá qué columna queda vacía cuando no hay nada que contar."
+    }
+  ]
+}

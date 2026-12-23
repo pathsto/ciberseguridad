@@ -91,7 +91,15 @@
     },
     "sqlite-fechas": {
       "titulo": "SQLite: Date And Time Functions",
-      "por_que": "Class 5. Read: §4, the examples. Useful for grouping events by hour and for turning Unix seconds into a date."
+      "por_que": "Class 5. Read: the table of strftime() letters in §1 and the examples in §4. Useful for grouping events by hour and for turning Unix seconds into a date."
+    },
+    "sqlite-agregados": {
+      "titulo": "SQLite: Built-in Aggregate Functions",
+      "por_que": "Class 5. Read: the end of §1 and the entries for count(), avg() and sum() in §3. It distinguishes count(*), which counts rows, from count(X), which skips NULLs, and says that DISTINCT discards repeated values before aggregating."
+    },
+    "pg-resumen": {
+      "titulo": "PostgreSQL 17, §2.7: Aggregate Functions",
+      "por_que": "Class 5. Read: in full. It explains GROUP BY and HAVING with a small table and says how HAVING differs from WHERE: one chooses rows before grouping and the other, groups afterwards."
     },
     "sqlite-update": {
       "titulo": "SQLite: UPDATE",
