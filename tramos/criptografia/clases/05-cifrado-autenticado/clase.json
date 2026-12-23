@@ -1,0 +1,157 @@
+{
+  "id": "criptografia/05",
+  "titulo": "Cifrado autenticado: que no se lea ni se cambie sin que se note",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una función corta de Python y cambiarle una línea, y usar un diccionario, como en Resolución de problemas y programación. La terminal, `import`, los bytes y las excepciones se explican acá.",
+    "Distinguir confidencialidad, integridad y disponibilidad, como en la clase 1 de Introducción a la seguridad.",
+    "Saber que un hash permite comparar contenidos, como en la clase 2 de Introducción a la seguridad. Qué es un MAC se recuerda en la segunda lectura."
+  ],
+  "entender": [
+    "Por qué un texto cifrado puede cambiarse sin la clave y sin que nadie lo note.",
+    "Por qué un registro auténtico puede estar en el lugar equivocado, y quién tiene que comprobarlo."
+  ],
+  "construir": {
+    "que": "Una libreta de pagos ficticia, cifrada con AES-GCM, que rechaza un registro alterado y también uno que es de otra persona.",
+    "comprobar": "Corré la prueba que intercambia dos registros antes de corregir: los dos abren. Después de corregir, los dos se tienen que rechazar y los propios tienen que seguir abriendo. Si el intercambio todavía abre, mirá de dónde saca tu programa el nombre: si lo toma del registro, no comprobó nada."
+  },
+  "objetivos": [
+    "Predecir qué texto aparece al descifrar cuando alguien cambia un byte cifrado con AES-CTR, y explicar por qué no hay aviso.",
+    "Comprobar que AES-GCM rechaza un cambio, y decir qué se puede concluir de ese rechazo y qué no.",
+    "Corregir un programa para que rechace un registro que pertenece a otra persona, con datos asociados.",
+    "Decidir de dónde tienen que salir los datos asociados al abrir, y qué queda sin proteger."
+  ],
+  "requiere": [
+    "intro-seguridad/02"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "aead-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2.1 y 2.2: qué entra al cifrar, qué sale al descifrar y para qué están los datos asociados. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "gcm-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El apéndice A explica por qué en el modo contador se pueden cambiar bits a propósito, y el B, qué asegura cada resultado de GCM. Lleva algo de matemática que acá no hace falta."
+    },
+    {
+      "ref": "cryptography-aead",
+      "grupo": "base",
+      "para_que": "En inglés. La parte de `AESGCM`: cómo se cifra y se abre, y cuándo aparece `InvalidTag`."
+    },
+    {
+      "ref": "cryptography-simetrico",
+      "grupo": "base",
+      "para_que": "En inglés. El comienzo y `CTR`: por qué cifrar solo no alcanza para casi ningún uso."
+    },
+    {
+      "ref": "python-venv-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. Qué es un entorno virtual y cómo se crea en cada sistema."
+    },
+    {
+      "ref": "python-venv-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y completa."
+    },
+    {
+      "ref": "almacenamiento-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Cipher Modes»: por qué se prefiere un modo autenticado y qué hacer si no hay uno disponible."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La carpeta de la comparsa (10 min)",
+      "texto": "Caso ficticio. Una comparsa de esquila guarda en una carpeta compartida cuánto le paga a cada persona. Cada pago está cifrado, y la clave la tiene solo la oficina. En la carpeta puede escribir mucha gente. Alguien dice: «Quedate tranquilo: si no lo pueden leer, tampoco lo pueden cambiar a su favor». ¿Es cierto? Pensá dos intentos de una persona que no tiene la clave: tocar una parte del pago cifrado de otra persona, y cambiar de lugar los pagos cifrados de dos personas, sin tocarlos por dentro. ¿Qué pasaría en cada uno cuando la oficina los descifre? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cifrar no avisa (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Cambiar sin leer (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cifrar y comprobar a la vez (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Abre o se rechaza? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que se lee y no puede cambiar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La etiqueta y el lugar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/05-cifrado-autenticado",
+      "verifica": "labs/05-cifrado-autenticado/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Cambiar un pago sin la clave, y hacer que se note (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué puede hacer una persona que escribe en la carpeta y no tiene la clave. Después, qué entró en el cálculo del tag y qué quedó afuera.",
+      "titulo": "La guía para la próxima temporada (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (27 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

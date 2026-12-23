@@ -57,7 +57,8 @@
     {
       "numero": 5,
       "titulo": "Cifrado autenticado: que no se lea ni se cambie sin que se note",
-      "practica": "Idea: cifrar no alcanza para detectar cambios; el cifrado autenticado hace las dos cosas y no entrega nada si algo no coincide. Leer en inglés los §§2.1 y 2.2 del RFC 5116. Con la biblioteca cryptography, versión 48.0.1 o posterior, instalada en un entorno virtual con los comandos que da y explica la clase, cifrar un pago ficticio con AES-CTR, cambiar un byte del texto cifrado y predecir qué monto aparece al descifrar. Repetirlo con AES-GCM y ver que se rechaza. Después, intercambiar los registros cifrados de dos personas ficticias: encontrar por qué los dos abren y corregirlo poniendo a quién pertenece cada uno en los datos asociados (associated data). AES-CTR solo aparece como demostración. Se apoya en la clase 4: qué comprueba un MAC."
+      "practica": "Idea: cifrar no alcanza para detectar cambios; el cifrado autenticado hace las dos cosas y no entrega nada si algo no coincide. Leer en inglés los §§2.1 y 2.2 del RFC 5116. Con la biblioteca cryptography, versión 48.0.1 o posterior, instalada en un entorno virtual con los comandos que da y explica la clase, cifrar un pago ficticio con AES-CTR, cambiar un byte del texto cifrado y predecir qué monto aparece al descifrar. Repetirlo con AES-GCM y ver que se rechaza. Después, intercambiar los registros cifrados de dos personas ficticias: encontrar por qué los dos abren y corregirlo poniendo a quién pertenece cada uno en los datos asociados (associated data). AES-CTR solo aparece como demostración. Se apoya en la clase 4: qué comprueba un MAC.",
+      "carpeta": "05-cifrado-autenticado"
     },
     {
       "numero": 6,
