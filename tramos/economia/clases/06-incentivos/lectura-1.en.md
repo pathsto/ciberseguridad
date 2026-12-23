@@ -32,7 +32,7 @@ In economics this is called a **principal–agent** relationship. Since in this 
 
 The problem appears when two things come together:
 
-- something different from what whoever delegates wants suits whoever acts, for example because doing it well takes more effort;
+- what suits whoever acts is different from what whoever delegates wants, for example because doing it well takes more effort;
 - whoever delegates can’t see that difference, or can’t verify it.
 
 So whoever delegates looks for a number they can see and rewards that number. That reward, or that punishment, is an **incentive**: something that makes one behaviour pay off more than another. Being congratulated, having a contract renewed or having your name come first in a table are incentives too.

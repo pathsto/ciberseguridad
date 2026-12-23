@@ -1,5 +1,5 @@
 ---
-original: 05a0b72e2daa
+original: 0684eaf92c99
 ---
 # The bonus report
 
@@ -32,6 +32,6 @@ Someone wrote this report. **Three of the nine statements are wrong:** the fact 
 > 6. With 160 hours, it wasn’t possible to reach 40 closures without the open serious ones increasing.
 > 7. If the bonus also required not ending the month with more serious ones open than at the start, April wouldn’t have earned it.
 > 8. If the bonus also required a lower average duration, it would push towards closing more serious ones.
-> 9. For a new team, with the same bonus, the minor ones would also add more closures per hour.
+> 9. For another team that takes the same time on each flaw, with the same bonus, the minor ones would also add more closures per hour.
 
 For each statement, decide whether it holds. For each wrong one, write **the evidence that refutes it** (the line or the row you used) and **the shortest calculation** that shows it, with the result you expect before doing it. For the others, write down what supports them.

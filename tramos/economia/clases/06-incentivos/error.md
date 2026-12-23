@@ -29,6 +29,6 @@ Alguien escribió este informe. **Tres de las nueve afirmaciones están equivoca
 > 6. Con 160 horas, no se podía llegar a 40 cierres sin que aumentaran las graves abiertas.
 > 7. Si el premio pidiera además no terminar el mes con más graves abiertas que al empezar, abril no lo habría cobrado.
 > 8. Si el premio pidiera además una duración promedio más baja, empujaría a cerrar más graves.
-> 9. A un equipo nuevo, con el mismo premio, las leves también le sumarían más cierres por hora.
+> 9. A otro equipo que tarde lo mismo en cada falla, con el mismo premio, las leves también le sumarían más cierres por hora.
 
 Para cada afirmación, decidí si se sostiene. Para cada una equivocada, escribí **la evidencia que la refuta** (la línea o la fila que usaste) y **la cuenta más corta** que lo muestra, con el resultado que esperás antes de hacerla. Para las otras, anotá qué las sostiene.

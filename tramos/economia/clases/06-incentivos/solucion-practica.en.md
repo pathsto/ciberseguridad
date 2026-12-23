@@ -1,5 +1,5 @@
 ---
-original: ab72520b4009
+original: 41f6e0eac31f
 ---
 # A reference solution
 
@@ -71,7 +71,7 @@ The corrected rule may be gamed in another way. You don’t have to close them a
 
 **What could have been predicted from the measure.**
 
-- **The urgent ones at the end.** Nerea’s bonus counts an ordinary one the same as an urgent one (line 2), and in the 4 hours an urgent one takes, four ordinary ones get prepared. It suits anyone who wants to reach 8 to start with the ordinary ones, and that’s what happened (line 6).
+- **The urgent ones at the end.** Nerea’s bonus counts an ordinary one the same as an urgent one (line 2). The cheapest way to reach 8 is the seven ordinary ones and a single urgent one: 11 hours. Doing the urgent one earlier adds nothing, and in the 4 hours it takes, four ordinary ones get prepared. Under that rule it pays to start with the ordinary ones, and that’s what happened (line 6).
 - **Approving three and rejecting the rest.** Three installations are 30 minutes. The fourth would take the downtime to 40 and Fabio would lose the bonus (lines 1 and 3).
 - **The two rules clash.** Eight installed are 80 minutes of downtime. They can’t both get the bonus.
 

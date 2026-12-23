@@ -68,7 +68,7 @@ La regla corregida puede tener otra trampa. No hace falta taparlas todas hoy: al
 
 **Lo que se podía prever por la medida.**
 
-- **Lo urgente al final.** El premio de Nerea cuenta igual una común que una urgente (línea 2), y en las 4 horas de una urgente se preparan cuatro comunes. A quien quiere llegar a 8 le conviene empezar por las comunes, y eso pasó (línea 6).
+- **Lo urgente al final.** El premio de Nerea cuenta igual una común que una urgente (línea 2). La forma más barata de llegar a 8 son las siete comunes y una sola urgente: 11 horas. Hacer antes la urgente no suma nada, y en las 4 horas que lleva se preparan cuatro comunes. Con esa regla conviene empezar por las comunes, y eso pasó (línea 6).
 - **Aprobar tres y rechazar el resto.** Tres instalaciones son 30 minutos. La cuarta llevaría el corte a 40 y Fabio perdería el premio (líneas 1 y 3).
 - **Las dos reglas chocan.** Ocho instaladas son 80 minutos de corte. No pueden cobrar los dos.
 
