@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa de Linux usa un socket UDP **sin conectar**. Manda un mensaje a `127.0.0.1`, a un puerto donde nadie escucha, y espera tres segundos. ¿Qué ve el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un error de conexión rechazada al esperar la respuesta: el kernel sabe que no hay nadie",
+        "Un error al mandar: el envío no termina bien si no hay un socket que reciba del otro lado",
+        "Timeout: el kernel recibe el aviso, pero no se lo pasa a un socket sin conectar"
+      ],
+      "correcta": 2,
+      "explicacion": "Timeout. El aviso *Port Unreachable* existe, y el kernel lo recibe, pero en Linux solo se lo pasa al programa si el socket está conectado o si pidió esos avisos con una opción. La primera opción describe lo que vería un socket conectado, y es lo que muchos esperan de los dos. La segunda pide algo que UDP no hace: el envío no espera a nadie. En otro sistema el resultado puede ser distinto: por eso el enunciado dice cuál es."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un cliente UDP conectado mandó un pedido a las 10:00:00 y no tuvo respuesta. A las 10:00:05 mandó otro igual y vio «rechazado». Quien atiende dice: «entonces el pedido no se hizo». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el rechazo habla de un envío: el primero pudo haberse hecho antes de que se cerrara el servidor",
+        "Que tiene razón: el rechazo alcanza a todos los mensajes que ese socket mandó a ese puerto",
+        "Que se hizo seguro: si el primero no se hubiera entregado, habría visto un rechazo enseguida"
+      ],
+      "correcta": 0,
+      "explicacion": "Que sigue en duda. El rechazo dice que un envío no se entregó, y lo más probable es que sea el segundo. Con el primero hubo silencio, y ese silencio admite que se haya hecho y se perdiera la respuesta. La segunda opción estira el aviso a mensajes de los que no habla. La tercera también promete de más: el aviso del primero pudo perderse o filtrarse, así que su falta no prueba la entrega. Para salir de la duda hay que mirar el registro del servidor."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. ¿Qué hace `s.connect((\"192.0.2.20\", 9000))` en un socket UDP recién creado, antes de cualquier otra operación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Manda un mensaje vacío para saber si hay alguien, y falla si nadie contesta en el plazo",
+        "Anota el destino en tu propio sistema: el otro equipo todavía no se enteró de nada",
+        "Reserva el puerto 9000 en el otro equipo, para que nadie más pueda usarlo mientras tanto"
+      ],
+      "correcta": 1,
+      "explicacion": "Anota el destino, y nada más. Por eso termina bien aunque el otro equipo esté apagado: que `connect` no falle no prueba nada sobre él. Las otras dos opciones le dan a la palabra «conectar» el sentido que tiene en TCP, donde sí hay un intercambio, o uno más fuerte todavía. En UDP, el primer mensaje que puede dar una noticia es el que mandás vos."
+    }
+  ]
+}

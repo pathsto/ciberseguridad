@@ -1,0 +1,18 @@
+# Caso ficticio: la clínica veterinaria. El enlace entre r1 y r2 admite 1400 bytes.
+equipo recepcion
+  interfaz 192.168.50.20/24
+  ruta 0.0.0.0/0 via 192.168.50.1
+
+router r1
+  interfaz 192.168.50.1/24
+  interfaz 10.5.0.1/30 mtu 1400
+  ruta 192.168.60.0/24 via 10.5.0.2
+
+router r2
+  interfaz 10.5.0.2/30 mtu 1400
+  interfaz 192.168.60.1/24
+  ruta 192.168.50.0/24 via 10.5.0.1
+
+equipo placas
+  interfaz 192.168.60.30/24
+  ruta 0.0.0.0/0 via 192.168.60.1

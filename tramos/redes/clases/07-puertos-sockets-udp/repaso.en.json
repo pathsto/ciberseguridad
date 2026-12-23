@@ -1,0 +1,32 @@
+{
+  "original": "5122674f8d01",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A gym’s computer gets a UDP message in a 60-byte frame. The Ethernet header is 14 bytes long; the IPv4 one is 20 and says total length 35; the UDP one is 8. How many bytes does the system hand to the program?",
+      "opciones": [
+        "7: the total length, minus the IPv4 header and the UDP one",
+        "15: the total length, minus the IPv4 header",
+        "18: the frame’s 60, minus the three headers"
+      ],
+      "explicacion": "7. As in class 1 of this stage, the data ends where the total length says, and that includes the IPv4 header: 35 − 20 − 8 = 7. The second option leaves in the 8 bytes of the UDP header, which the system reads and the program doesn’t. The third counts to the end of the frame: 60 − 14 − 35 = 11 of those bytes are Ethernet padding. Today you’re going to write the program that receives those 7 bytes, and see what the system uses the header it keeps for."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. `avisar.py` catches all its exceptions, writes “no se pudo avisar” (couldn’t notify) and finishes normally. A Bash script does `if python3 avisar.py; then echo \"aviso enviado\"; fi` (notice sent). The notice fails. What do you see?",
+      "opciones": [
+        "Only “no se pudo avisar”: Bash reads the text the program wrote and takes the error branch",
+        "“no se pudo avisar” and “aviso enviado”: the program failed at its job, but exited with status 0",
+        "Nothing: a caught exception stops both programs before they get to write anything"
+      ],
+      "explicacion": "Both sentences. `if` looks at the exit status, not the text, and a Python program that reaches the end exits with 0. For Bash to find out, the program has to exit with another status, for example with `sys.exit(1)`. The first option assumes Bash interprets the message. The third confuses catching an exception with letting it escape. Today your client has to tell “I got an answer” from “I don’t know what happened”, and it’ll say so with that status."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program opens a file, writes half the data and the process is cut off. It’s started again. What’s left of the variables it had in memory?",
+      "opciones": [
+        "The ones it had already used: the kernel gives them back to the new process if it’s the same program",
+        "All of them: the program is the same file, and its variables are stored with it on the disk",
+        "None: it’s another process, with its own memory; only what was written outside remains"
+      ],
+      "explicacion": "None. A program is a file; a process is an execution, with its own memory, and when it ends that memory is lost. What remains is whatever reached a file. The other two options confuse the program with the process: starting the same file again recovers nothing. Today you’re going to write a server that remembers orders in a variable, and it’s good to know from the start when it forgets them."
+    }
+  }
+}

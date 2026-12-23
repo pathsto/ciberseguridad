@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un programa manda por la red un mensaje de dos letras. Lo que le llega al otro equipo mide 60 bytes: primero las cabeceras, después las dos letras y al final, ceros. ¿Cómo sabe el equipo que recibe cuántos de esos bytes son el mensaje?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el mensaje termina en el primer cero: las letras nunca se escriben con un cero",
+        "Porque una de las cabeceras dice cuánto mide lo que se mandó, sin contar lo agregado",
+        "Porque el mensaje llega hasta el último byte: los ceros también los mandó el programa"
+      ],
+      "correcta": 1,
+      "explicacion": "Porque lo dice una cabecera. La longitud total de IPv4 cuenta la cabecera IP y lo que lleva adentro, y no cuenta el relleno que se agregó para llegar al mínimo de Ethernet. La primera opción es la más tentadora, y acertaría en este caso por casualidad: un mensaje puede tener ceros propios, y ahí cortaría de más. La tercera toma el final de la trama como final del mensaje. Si la elegiste antes de leer, es el error que esta clase quiere sacar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Volvé a la trama 4: 60 bytes, IHL 5, longitud total `0028`, protocolo TCP y `50` en la posición 46. La nota dice «TCP mandó 6 bytes vacíos». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que mandó 0 bytes de datos: 40 − 20 − 20 = 0, y los 6 del final son relleno de Ethernet",
+        "Que mandó 6 bytes de datos: los datos empiezan en la 54, y de ahí hasta la 60 hay 6",
+        "Que mandó 20 bytes de datos: 40 de longitud total menos los 20 de la cabecera IP"
+      ],
+      "correcta": 0,
+      "explicacion": "0 bytes de datos. `0028` es 40: 20 de IP y 20 de TCP, y el paquete termina justo ahí, en 14 + 40 = 54. Las medidas son 14, 20, 20, 0 y 6. La segunda opción encuentra bien dónde empezarían los datos y no se fija dónde termina el paquete. La tercera resta una sola cabecera. Un paquete de TCP sin datos es normal: sirve, por ejemplo, para avisar que algo llegó."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una trama guardada tiene 96 bytes. La captura se pidió con un máximo de 96 bytes por trama. Su cabecera IPv4 dice IHL 5 y longitud total 1040. ¿Qué anotás sobre los datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que terminan en la 96, donde termina lo guardado: el campo está mal, porque no puede superar a la trama",
+        "Que el paquete lleva 944 bytes de relleno, que la captura no muestra porque son todos ceros",
+        "Que están incompletos: el paquete llega hasta la 1054, y desde la 96 no hay nada guardado que mirar"
+      ],
+      "correcta": 2,
+      "explicacion": "Que están incompletos. 14 + 1040 = 1054, y hay 96 bytes: faltan 958. El máximo de 96 bytes por trama explica por qué. La primera opción le cree a lo que se guardó antes que a lo que dice el paquete, y presenta un pedazo como si fuera todo. La segunda usa la palabra «relleno» para algo distinto: el relleno se agrega a paquetes cortos y no entra en la longitud total. Lo honesto es decir hasta dónde se pudo mirar."
+    }
+  ]
+}

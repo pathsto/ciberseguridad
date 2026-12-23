@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un servidor, `ss -ltn` muestra que un programa escucha en `127.0.0.1:8080`. Desde ahí mismo, `curl http://127.0.0.1:8080/` contesta. Otra computadora de la red local prueba con la dirección del servidor y el puerto 8080. ¿Qué esperás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se conecte con ese programa: esa dirección solo acepta lo que sale del mismo servidor",
+        "Que contesta igual: el puerto 8080 es del servidor entero, sin importar por qué dirección se llega",
+        "Que contesta si las dos están en la misma red, porque `127.0.0.1` nombra a la red local"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no se conecte. Como en la clase 13 de Arquitectura, un puerto va junto a una dirección, y `127.0.0.1` es la de la propia máquina: solo acepta conexiones hechas desde ella. La segunda opción se olvida de la dirección y mira solo el puerto. La tercera confunde la propia máquina con la red a la que está conectada. Para aceptar conexiones de otras, el programa tendría que escuchar en una dirección a la que esas máquinas lleguen, o en `0.0.0.0`."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa reserva un lugar de 4096 bytes en la memoria y pide leer un archivo ahí. En `strace` se ve `read(3, ..., 4096) = 120`. ¿Cuántos bytes de ese lugar puede tratar como contenido del archivo leído en esa llamada?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los 4096: pidió esa cantidad, y el kernel completa con el archivo todo el lugar que le dieron",
+        "Los 120 primeros: es lo que devolvió la llamada, y del resto del lugar no dice nada",
+        "Los que haya hasta el primer cero: un cero en la memoria marca dónde termina lo leído"
+      ],
+      "correcta": 1,
+      "explicacion": "Los 120 primeros. Como en la clase 7 de Arquitectura, 4096 es el máximo que se pidió y 120 es lo que se leyó. Lo que haya en los otros 3976 bytes no salió de esa lectura. La primera opción confunde lo pedido con lo recibido. La tercera inventa una marca: un archivo puede tener ceros adentro, y lo que sobra puede no ser cero. Lo que decide es la cantidad que informa quien hizo la lectura, no la pinta de los bytes."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En la memoria de un programa, en la dirección 20 está guardado el número 35, y en la dirección 35 está guardado el número 7. Una instrucción dice «sumá lo que hay en la dirección 20». ¿Cuánto suma?",
+      "tipo": "opcion",
+      "opciones": [
+        "20: es el número que está escrito en la instrucción",
+        "7: va a la 20, encuentra 35 y sigue hasta esa dirección",
+        "35: es el valor guardado en la dirección que se nombra"
+      ],
+      "correcta": 2,
+      "explicacion": "35. Como en la clase 1 de Arquitectura, la dirección dice dónde mirar y el valor es lo que hay ahí. La primera opción suma la dirección. La segunda da un paso de más: nada en la instrucción dice que el 35 sea otra dirección. Hoy vas a leer bytes por su posición, y la confusión es la misma: que en la posición 14 haya un 69 no tiene nada que ver con la posición 69."
+    }
+  ]
+}

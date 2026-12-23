@@ -12,6 +12,83 @@
       "revisado": null
     },
     {
+      "id": "udp-cabecera-rfc",
+      "titulo": "RFC 768: User Datagram Protocol",
+      "autor": "J. Postel",
+      "url": "https://www.rfc-editor.org/rfc/rfc768.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído completo: son tres páginas. Trae los cuatro campos de la cabecera de UDP, 8 bytes en total, y dice que la longitud cuenta la cabecera y los datos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ip-sobre-ethernet-rfc",
+      "titulo": "RFC 894: A Standard for the Transmission of IP Datagrams over Ethernet Networks",
+      "autor": "C. Hornig",
+      "url": "https://www.rfc-editor.org/rfc/rfc894.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Frame Format». Dice que un paquete corto se rellena con ceros y que el relleno no entra en la longitud total de IP. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mac-ejemplos-rfc",
+      "titulo": "RFC 9542: IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "autor": "D. Eastlake 3rd, J. Abley y Y. Li",
+      "url": "https://www.rfc-editor.org/rfc/rfc9542.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: §2.1.4. Reserva las direcciones Ethernet para ejemplos, que son las que usan las tramas del laboratorio. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "tipos-ethernet",
+      "titulo": "IANA IEEE 802 Numbers",
+      "autor": "IANA",
+      "url": "https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml",
+      "licencia": "CC0-1.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: las filas 0800, 0806, 8100 y 86DD de la tabla de tipos. Dice qué protocolo anuncia cada valor del campo tipo de Ethernet.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "wireshark-ethernet",
+      "titulo": "Ethernet (IEEE 802.3)",
+      "autor": "Colaboradores de la wiki de Wireshark",
+      "url": "https://wiki.wireshark.org/Ethernet",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Allowed Packet Lengths» y los campos de la trama. Explica por qué la trama más corta de una captura suele medir 60 bytes y no 64, y avisa que un relleno sin limpiar es un problema de seguridad. Solo enlace: la página no muestra una licencia.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "wireshark-trama-corta",
+      "titulo": "TCP ACK shows only 54 bytes in Wireshark",
+      "autor": "Matt Davis y SYN-bit, Ask Wireshark",
+      "url": "https://ask.wireshark.org/question/11194/tcp-ack-shows-only-54-bytes-in-wireshark/",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído completo. Una pregunta y su respuesta: la trama que manda el propio equipo se copia antes de que la placa agregue el relleno. Es una explicación de la comunidad, no documentación oficial.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "etherleak-nvd",
+      "titulo": "CVE-2003-0001",
+      "autor": "NIST, National Vulnerability Database",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2003-0001",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: la descripción. Varios controladores de placas Ethernet no rellenaban con ceros, y en las tramas salían datos de paquetes anteriores o de la memoria del kernel.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sa-rendimiento",
       "titulo": "Computer Networks: A Systems Approach, §1.5 Performance",
       "autor": "Larry Peterson y Bruce Davie",
@@ -29,7 +106,7 @@
       "url": "https://book.systemsapproach.org/internetworking/ethernet.html",
       "licencia": "CC-BY-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §§3.2.1 y 3.2.4, y el §3.2.5 hasta el formato de la cabecera. Explica cómo un switch aprende dónde está cada equipo, qué hace con lo que no conoce y cómo una VLAN separa redes sobre los mismos equipos: eso último es solo una mención, el tramo no practica VLAN.",
+      "por_que": "Clase 3. Leído: §§3.2.1, 3.2.2 y 3.2.4, y el §3.2.5 hasta el formato de la cabecera. Explica cómo un switch aprende dónde está cada equipo, qué hace con lo que no conoce y cómo una VLAN separa redes sobre los mismos equipos: eso último es solo una mención, el tramo no practica VLAN.",
       "tipo": "documento",
       "revisado": null
     },
@@ -51,7 +128,7 @@
       "url": "https://book.systemsapproach.org/scaling/ipv6.html",
       "licencia": "CC-BY-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: §§4.2.1 y 4.2.2. Cuenta por qué se amplió el espacio de direcciones y cómo se escriben y reparten las de IPv6.",
+      "por_que": "Ninguna clase la pide: queda para leer aparte. Leído: §§4.2.1 y 4.2.2. Cuenta por qué se amplió el espacio de direcciones y cómo se escriben y reparten las de IPv6.",
       "tipo": "documento",
       "revisado": null
     },
@@ -84,7 +161,7 @@
       "url": "https://book.systemsapproach.org/congestion/tcpcc.html",
       "licencia": "CC-BY-4.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: §§6.3.1, 6.3.2 y 6.3.4 y el comienzo del §6.3.3. Explica por qué TCP empieza de a poco y baja el ritmo cuando pierde un paquete. La regla de las tres confirmaciones repetidas es la clásica: Linux detecta las pérdidas por tiempo, con RACK, y su control de congestión por omisión es CUBIC.",
+      "por_que": "Clase 9. Leído: §§6.3.1, 6.3.2 y 6.3.4 y el comienzo del §6.3.3. Explica por qué TCP empieza de a poco y baja el ritmo cuando pierde un paquete. La regla de las tres confirmaciones repetidas es la clásica: Linux detecta las pérdidas por tiempo, con RACK, y su control de congestión por defecto es CUBIC.",
       "tipo": "documento",
       "revisado": null
     },
@@ -128,7 +205,7 @@
       "url": "https://docs.python.org/es/3/howto/ipaddress.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 2. Leído: desde «Interfaces de host» hasta el final. Sirve para contrastar una cuenta de prefijos hecha a mano: red, máscara, cantidad de direcciones y pertenencia.",
+      "por_que": "Clase 2. Leído: desde «Definiendo redes» hasta el final. Sirve para contrastar una cuenta de prefijos hecha a mano: red, máscara, cantidad de direcciones y pertenencia.",
       "tipo": "documento",
       "revisado": null
     },
@@ -139,7 +216,7 @@
       "url": "https://docs.python.org/3/howto/ipaddress.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 2. Leído: «Defining Networks». Es la edición en inglés de la misma guía y explica por qué el módulo rechaza una red que tiene bits de equipo.",
+      "por_que": "Clase 2. Leído: desde «Defining Networks» hasta «Inspecting Address/Network/Interface Objects». Es la edición en inglés de la misma guía y explica por qué el módulo rechaza una red que tiene bits de equipo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -150,7 +227,7 @@
       "url": "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml",
       "licencia": "CC0-1.0",
       "idioma": "en",
-      "por_que": "Clases 2 y 14. Leído: la explicación de las columnas y el comienzo de la tabla. Dice qué bloques son privados, locales o reservados y si pueden circular fuera de una organización.",
+      "por_que": "Clases 1, 2 y 14. Leído: la explicación de las columnas y el comienzo de la tabla. Dice qué bloques son privados, locales o reservados y si pueden circular fuera de una organización.",
       "tipo": "documento",
       "revisado": null
     },
@@ -166,6 +243,39 @@
       "revisado": null
     },
     {
+      "id": "equipos-rfc",
+      "titulo": "RFC 1122: Requirements for Internet Hosts - Communication Layers",
+      "autor": "R. Braden (editor)",
+      "url": "https://www.rfc-editor.org/rfc/rfc1122.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clases 2 y 7. Leído: §§3.2.1.3 y 3.3.1.1, para la clase 2: dice cómo decide un equipo, con su propia máscara, si entrega un paquete directo o a un router, y qué direcciones no se le dan a ninguno. Leído: §§4.1.3.1, 4.1.3.3 y 4.1.3.4, para la clase 7: fija qué debería hacer un equipo si nadie escucha en un puerto UDP y qué hace con un checksum incorrecto. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "filtro-origen-kernel",
+      "titulo": "The Linux Kernel documentation: IP Sysctl, rp_filter",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://docs.kernel.org/networking/ip-sysctl.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: la entrada rp_filter. Dice cuándo Linux descarta un paquete porque no tiene una ruta hacia su origen. Viene apagado en el kernel y algunas distribuciones lo prenden.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "enlace-31-rfc",
+      "titulo": "RFC 3021: Using 31-Bit Prefixes on IPv4 Point-to-Point Links",
+      "autor": "A. Retana y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc3021.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: §§2.1 y 2.2. Explica la excepción de /31: en un enlace entre dos equipos, las dos direcciones son de ellos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "arp-rfc",
       "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
       "autor": "David C. Plummer",
@@ -177,13 +287,24 @@
       "revisado": null
     },
     {
+      "id": "suplantacion-rfc",
+      "titulo": "RFC 6959: Source Address Validation Improvement (SAVI) Threat Scope",
+      "autor": "D. McPherson, F. Baker y J. Halpern",
+      "url": "https://www.rfc-editor.org/rfc/rfc6959.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§3.2.1 y 4. Dice qué puede comparar un switch (la IP, la dirección Ethernet y el puerto) para descartar una dirección que no corresponde, también en los mensajes de ARP. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "cidr-rfc",
       "titulo": "RFC 4632: Classless Inter-domain Routing (CIDR)",
       "autor": "V. Fuller y T. Li",
       "url": "https://www.rfc-editor.org/rfc/rfc4632.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: §5.1. Fija la regla del prefijo más largo y la ruta 0.0.0.0/0 como ruta por omisión. Solo enlace.",
+      "por_que": "Clase 4. Leído: §5.1. Fija la regla del prefijo más largo y la ruta 0.0.0.0/0 como ruta por defecto. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -194,7 +315,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc792.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 5. Leído: «Destination Unreachable Message» y «Time Exceeded Message». Dice qué códigos manda un router y cuáles manda el equipo de destino. Solo enlace.",
+      "por_que": "Clases 4, 5 y 7. Leído: «Destination Unreachable Message» y «Time Exceeded Message». Dice qué códigos manda un router y cuáles manda el equipo de destino. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -205,7 +326,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4291.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: §§2.2 a 2.4. Trae las reglas para abreviar una dirección y los prefijos que indican de qué tipo es. Solo enlace.",
+      "por_que": "Clase 6. Leído: §§2.1 a 2.4, 2.5.6, 2.7.1 y el apéndice A. Trae las reglas para abreviar una dirección, los prefijos que indican de qué tipo es, la link-local de cada interfaz y la cuenta con la MAC. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -216,7 +337,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4861.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: §3, los mensajes y su funcionamiento. Sirve para comparar cómo encuentra un equipo a su vecino en IPv6 y con ARP. Solo enlace.",
+      "por_que": "Clases 3 y 6. Leído: §§3, 4.2, 6.3.4 y 11.1: los mensajes, qué trae el anuncio de un router y qué no se puede comprobar de quien lo manda. Sirve para comparar cómo encuentra un equipo a su vecino en IPv6 y con ARP. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -227,7 +348,172 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4862.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: §4 completo, sin el §4.1. Ordena los pasos con los que un equipo arma su dirección y comprueba que nadie más la use. Solo enlace.",
+      "por_que": "Clase 6. Leído: §4 completo, sin el §4.1, y el §5.5.3. Ordena los pasos con los que un equipo arma su dirección y comprueba que nadie más la use. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-texto-rfc",
+      "titulo": "RFC 5952: A Recommendation for IPv6 Address Text Representation",
+      "autor": "S. Kawamura y M. Kawashima",
+      "url": "https://www.rfc-editor.org/rfc/rfc5952.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §4. Fija una sola forma para escribir una dirección y pide que los programas acepten también las otras. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-documentacion-rfc",
+      "titulo": "RFC 3849: IPv6 Address Prefix Reserved for Documentation",
+      "autor": "G. Huston y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc3849.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: completo. Reserva 2001:db8::/32 para ejemplos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-alcance-rfc",
+      "titulo": "RFC 4007: IPv6 Scoped Address Architecture",
+      "autor": "S. Deering y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc4007.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §6. Explica por qué una link-local no alcanza para decir de qué equipo se habla y hace falta la interfaz. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-zona-rfc",
+      "titulo": "RFC 9844: Entering IPv6 Zone Identifiers in User Interfaces",
+      "autor": "B. Carpenter y R. Hinden",
+      "url": "https://www.rfc-editor.org/rfc/rfc9844.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §§1 a 3. Trae ejemplos del % en Linux y en Windows y dice que ese dato vale solo en el equipo que lo usa. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-final-estable-rfc",
+      "titulo": "RFC 8064: Recommendation on Stable IPv6 Interface Identifiers",
+      "autor": "F. Gont y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc8064.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §§1 a 3. Es la recomendación vigente: por defecto, no poner una dirección física estable en la dirección IPv6. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-final-opaca-rfc",
+      "titulo": "RFC 7217: A Method for Generating Semantically Opaque Interface Identifiers with IPv6 Stateless Address Autoconfiguration (SLAAC)",
+      "autor": "F. Gont",
+      "url": "https://www.rfc-editor.org/rfc/rfc7217.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: el resumen y el §5. Define la parte final que sale de un hash: estable en cada red y distinta entre redes. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-temporales-rfc",
+      "titulo": "RFC 8981: Temporary Address Extensions for Stateless Address Autoconfiguration in IPv6",
+      "autor": "F. Gont y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc8981.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §§1 y 2. Dice para qué se suma una dirección temporal a la estable y qué no evita. Reemplaza al RFC 4941. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-anuncio-dns-rfc",
+      "titulo": "RFC 8106: IPv6 Router Advertisement Options for DNS Configuration",
+      "autor": "J. Jeong y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc8106.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §1. Un anuncio también puede decir a qué servidor preguntarle los nombres. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-sin-nat-rfc",
+      "titulo": "RFC 4864: Local Network Protection for IPv6",
+      "autor": "G. Van de Velde y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc4864.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §§2.2 y 4.2. Separa traducir direcciones de filtrar conexiones y muestra que un filtro da la misma protección sin traducir. Es de 2007 y es informativo: no fija una norma. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dns-aaaa-rfc",
+      "titulo": "RFC 3596: DNS Extensions to Support IP Version 6",
+      "autor": "S. Thomson y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc3596.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: §§1 y 2. Define el registro AAAA y aclara que se lo puede consultar por IPv4 o por IPv6. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-kernel",
+      "titulo": "The Linux Kernel documentation: IP Sysctl (variables de IPv6)",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://docs.kernel.org/networking/ip-sysctl.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: accept_ra, addr_gen_mode, use_tempaddr y conf/all/forwarding. Dice con qué arma Linux la parte final si nadie cambia el ajuste, y que un equipo que reenvía ignora los anuncios. Es la misma página que kernel-tcp, por otra parte.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "kernel-red",
+      "titulo": "The Linux Kernel documentation: /proc/sys/net",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://docs.kernel.org/admin-guide/sysctl/net.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: devconf_inherit_init_net. Explica por qué un network namespace nuevo puede armar sus direcciones IPv6 de otra manera que la máquina.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-nm",
+      "titulo": "nm-settings-nmcli(5)",
+      "autor": "Proyecto NetworkManager, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/network-manager/nm-settings-nmcli.5.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: addr-gen-mode e ip6-privacy, en los ajustes de ipv6. Dice con qué arma la parte final si nadie elige otra cosa.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-radvd",
+      "titulo": "radvd.conf(5)",
+      "autor": "Proyecto radvd, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/radvd/radvd.conf.5.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: las opciones de interfaz y de prefijo, con AdvSourceLLAddress, y los ejemplos. Es la configuración del programa que manda los anuncios en el laboratorio. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-resolv",
+      "titulo": "resolv.conf(5)",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://man7.org/linux/man-pages/man5/resolv.conf.5.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: nameserver. La lista de servidores de nombres lleva direcciones, y pueden ser de IPv4 o de IPv6. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -260,7 +546,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9293.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 8 y 16. Leído: §3.5.2. Dice en qué casos un equipo contesta con RST. Si contesta así a un SYN, el programa ve una conexión rechazada; en una conexión ya abierta, ve un corte. Solo enlace.",
+      "por_que": "Clases 1, 8, 12 y 16. Leído: §§3.1 y 3.5.2. Dice dónde está el campo con el largo de la cabecera y en qué casos un equipo contesta con RST. Si contesta así a un SYN, el programa ve una conexión rechazada; en una conexión ya abierta, ve un corte. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -315,7 +601,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc6761.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 11 y 15. Leído: §6.2. Reserva los nombres terminados en .test, que son los que usan los laboratorios para no consultar dominios ajenos. Recomienda que un servidor DNS con caché conteste que no existen salvo que se lo configure. Solo enlace.",
+      "por_que": "Clases 11, 12 y 15. Leído: §6.2. Reserva los nombres terminados en .test, que son los que usan los laboratorios para no consultar dominios ajenos. Recomienda que un servidor DNS con caché conteste que no existen salvo que se lo configure. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -326,7 +612,7 @@
       "url": "https://www.debian.org/doc/manuals/debian-reference/ch05.es.html",
       "licencia": "GPL-2.0-or-later (solo enlace)",
       "idioma": "es",
-      "por_que": "Clases 4 y 11. Leído: §§5.1.1, 5.5.1 y 5.5.2. Explica en qué orden busca un nombre el sistema y con qué comando se mira cada parte de la red sin cambiarla.",
+      "por_que": "Clases 4, 5 y 11. Leído: §§5.1.1, 5.5.1 y 5.5.2. Explica en qué orden busca un nombre el sistema y con qué comando se mira cada parte de la red sin cambiarla.",
       "tipo": "documento",
       "revisado": null
     },
@@ -381,7 +667,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §§9.2.1 y 9.2.2 y el comienzo del §15. Dice qué informa la primera cifra del código de estado y cuándo se puede repetir un pedido que se cortó. Solo enlace.",
+      "por_que": "Clase 12. Leído: §§3.7, 6.6.1, 7.2, 7.6.3, 8.6, 9.2.1 y 9.2.2, el comienzo del §15 y los códigos 400, 404, 408, 500, 502, 503 y 504. Dice qué informa la primera cifra del código de estado, qué es un intermediario y cuándo se puede repetir un pedido que se cortó. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -392,7 +678,29 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9112.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §2.1 y las reglas del §6.3 para saber dónde termina un mensaje. Hace falta para separar dos respuestas que viajan por la misma conexión. Solo enlace.",
+      "por_que": "Clase 12. Leído: §§2.1, 2.2, 3.2, 6, 7.1, 8 y 9.1 a 9.6. Trae las reglas ordenadas para saber dónde termina un mensaje, los chunks y cuándo está incompleto. Hace falta para separar dos respuestas que viajan por la misma conexión. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "curl-manual",
+      "titulo": "Manual de curl",
+      "autor": "Daniel Stenberg y colaboradores",
+      "url": "https://curl.se/docs/manpage.html",
+      "licencia": "curl (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: la lista de códigos de salida y las opciones --resolve, --max-time, --noproxy, --show-error, --show-headers y --write-out (time_connect, num_connects). El 28 vale para cualquier timeout: hay que mirar si hubo conexión y qué dice el texto del error. Describe la versión más nueva. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nginx-upstream",
+      "titulo": "Código fuente de nginx 1.26.3: ngx_http_upstream.c",
+      "autor": "nginx",
+      "url": "https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http_upstream.c",
+      "licencia": "BSD-2-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: los lugares donde falla la conexión con el otro servidor y la función ngx_http_upstream_next. Muestra que un intermediario real contesta 502 cuando no logra conectarse y 504 cuando se agota el tiempo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -458,7 +766,7 @@
       "url": "https://man7.org/linux/man-pages/man4/veth.4.html",
       "licencia": "GPL-2.0-or-later (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 3 y 4. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
+      "por_que": "Clases 3, 4 y 5. Leído: la descripción completa. Explica el cable virtual que une dos equipos simulados.",
       "tipo": "documento",
       "revisado": null
     },
@@ -469,7 +777,7 @@
       "url": "https://www.tcpdump.org/manpages/tcpdump.1.html",
       "licencia": "BSD de 4 cláusulas (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 1, 3 y 8. Leído: las opciones -r, -w, -n, -e, -x y -xx y el comienzo de «TCP Packets». Sirve para leer una captura guardada, ver sus bytes (-xx incluye la cabecera de Ethernet) y entender cada campo de una línea de TCP.",
+      "por_que": "Clases 1, 3 y 8. Leído: las opciones -r, -w, -n, -e, -p, -x y -xx y el comienzo de «TCP Packets». Sirve para leer una captura guardada, ver sus bytes (-xx incluye la cabecera de Ethernet) y entender cada campo de una línea de TCP.",
       "tipo": "documento",
       "revisado": null
     },
@@ -485,13 +793,46 @@
       "revisado": null
     },
     {
+      "id": "man-arp",
+      "titulo": "arp(7)",
+      "autor": "Proyecto man-pages de Linux",
+      "url": "https://man7.org/linux/man-pages/man7/arp.7.html",
+      "licencia": "Linux-man-pages-1-para (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: la descripción y las interfaces de /proc. Dice cuánto dura una entrada de la tabla de vecinos en Linux, que una entrada dudosa se confirma primero con ese equipo y después por broadcast, y cuántas veces se pregunta.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-ip-link",
+      "titulo": "ip-link(8)",
+      "autor": "Proyecto iproute2",
+      "url": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clases 3 y 6. Leído: address, netns, los tipos bridge (stp_state, mcast_snooping) y veth, master, fdb_flush y addrgenmode. Son las órdenes con las que los laboratorios arman switches y cables, vacían lo que el switch aprendió en un puerto y eligen cómo se forma la parte final de una dirección IPv6.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-arpwatch",
+      "titulo": "arpwatch(8)",
+      "autor": "Laboratorio Nacional Lawrence Berkeley, manual de Debian",
+      "url": "https://manpages.debian.org/trixie/arpwatch/arpwatch.8.en.html",
+      "licencia": "BSD-4-Clause (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: la descripción y los mensajes de aviso. Vigila qué dirección Ethernet usa cada IP y avisa cuando cambia, sin decir por qué.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "man-rutas",
       "titulo": "ip-route(8)",
       "autor": "Proyecto iproute2",
       "url": "https://man7.org/linux/man-pages/man8/ip-route.8.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: la elección por prefijo y «ip route get». Ese comando muestra qué ruta usaría el kernel, para comparar con la predicción.",
+      "por_que": "Clases 4 y 5. Leído: la elección por prefijo y «ip route get». Ese comando muestra qué ruta usaría el kernel, para comparar con la predicción.",
       "tipo": "documento",
       "revisado": null
     },
@@ -546,7 +887,7 @@
       "url": "https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html",
       "licencia": "GPL-2.0 o GPL-3.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 6, 10, 11 y 15. Leído: las opciones --no-daemon, --address, --log-dhcp, --dhcp-leasefile y --enable-ra, y los modos de IPv6 de --dhcp-range. Entrega DHCP y anuncia el prefijo de IPv6 en la red aislada; para que el equipo arme su dirección hay que pedir el modo slaac. No delega zonas: sirve para reenviar y guardar en caché, no para hacer de raíz.",
+      "por_que": "Clases 10, 11 y 15. Leído: las opciones --no-daemon, --address, --log-dhcp, --dhcp-leasefile y --enable-ra, y los modos de IPv6 de --dhcp-range. Entrega DHCP y anuncia el prefijo de IPv6 en la red aislada; para que el equipo arme su dirección hay que pedir el modo slaac. No delega zonas: sirve para reenviar y guardar en caché, no para hacer de raíz.",
       "tipo": "documento",
       "revisado": null
     },
@@ -590,7 +931,7 @@
       "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído: la política de una cadena, «Conntrack expressions», «Reject statement» y «NAT statements». Es la referencia para escribir las reglas del router propio. El programa es GPL-2.0, pero su documentación es CC BY-SA 4.0: se puede adaptar.",
+      "por_que": "Clases 5, 14 y 15. Leído: la política de una cadena, «Conntrack expressions», «Reject statement» y «NAT statements». Es la referencia para escribir las reglas del router propio. El programa es GPL-2.0, pero su documentación es CC BY-SA 4.0: se puede adaptar.",
       "tipo": "documento",
       "revisado": null
     },
@@ -628,6 +969,116 @@
       "revisado": null
     },
     {
+      "id": "sa-rpc",
+      "titulo": "Computer Networks: A Systems Approach, §5.3 Remote Procedure Call",
+      "autor": "Larry Peterson y Bruce Davie",
+      "url": "https://book.systemsapproach.org/e2e/rpc.html",
+      "licencia": "CC-BY-4.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: §5.3.1. Explica cómo unir una respuesta con su pedido, qué es «a lo sumo una vez» y por qué una operación que se puede repetir no necesita esa garantía.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "udp-rfc",
+      "titulo": "RFC 768: User Datagram Protocol",
+      "autor": "J. Postel",
+      "url": "https://www.rfc-editor.org/rfc/rfc768.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: completo. Define en tres páginas los campos de la cabecera y dice que ni la entrega ni la protección contra copias están garantizadas. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "udp-uso-rfc",
+      "titulo": "RFC 8085: UDP Usage Guidelines",
+      "autor": "L. Eggert, G. Fairhurst y G. Shepherd",
+      "url": "https://www.rfc-editor.org/rfc/rfc8085.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: §§3.3 y 5.2. Dice qué tiene que resolver un programa que usa UDP y por qué no tiene que depender de los avisos de ICMP. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-udp",
+      "titulo": "udp(7)",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://man7.org/linux/man-pages/man7/udp.7.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el manejo de errores y ECONNREFUSED. Dice que los errores se pasan aunque el socket no esté conectado. El código del kernel 6.12 y la prueba de la clase muestran que no, salvo que se active IP_RECVERR. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-connect",
+      "titulo": "connect(2)",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://man7.org/linux/man-pages/man2/connect.2.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: la descripción. Dice qué hace connect en un socket de datagramas: fija el destino y el único origen del que se recibe. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-iptables",
+      "titulo": "iptables-extensions(8)",
+      "autor": "Proyecto Netfilter",
+      "url": "https://manpages.debian.org/trixie/iptables/iptables-extensions.8.en.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: REJECT en IPv4. Dice que un filtrado puede contestar con un aviso de ICMP, y que por defecto es el de puerto inalcanzable. La clase no escribe reglas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "kernel-udp",
+      "titulo": "Linux 6.12, net/ipv4/udp.c",
+      "autor": "Colaboradores del kernel de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/udp.c",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: la función __udp4_lib_err. Muestra cuándo un aviso de ICMP se convierte en un error para el programa: si el socket está conectado o si activó IP_RECVERR.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "winsock-recvfrom",
+      "titulo": "recvfrom function (winsock.h)",
+      "autor": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/api/winsock/nf-winsock-recvfrom",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el error WSAECONNRESET. Dice que en un socket UDP indica que un envío anterior produjo un aviso de puerto inalcanzable. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "socket-python-es",
+      "titulo": "socket: interfaz de red de bajo nivel",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/socket.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 7. Leído: bind, connect, sendto, recvfrom, settimeout y la excepción socket.timeout. Es la referencia de lo que usan los programas de la clase. Una parte sigue en inglés.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "socket-python-en",
+      "titulo": "socket — Low-level networking interface",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/socket.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: las mismas partes. Es la edición en inglés de la misma referencia.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "mtu-camino-rfc",
       "titulo": "RFC 1191: Path MTU Discovery",
       "autor": "J. Mogul y S. Deering",
@@ -639,13 +1090,90 @@
       "revisado": null
     },
     {
+      "id": "routers-ipv4-rfc",
+      "titulo": "RFC 1812: Requirements for IP Version 4 Routers",
+      "autor": "F. Baker (editor)",
+      "url": "https://www.rfc-editor.org/rfc/rfc1812.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §§4.3.2.7, 4.3.2.8, 5.2.7.1, 5.2.7.3 y 5.3.1. Dice cuándo un router avisa que falta la red y cuándo el equipo, cómo descuenta el TTL y en qué casos no manda avisos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mtu-problemas-rfc",
+      "titulo": "RFC 2923: TCP Problems with Path MTU Discovery",
+      "autor": "K. Lahey",
+      "url": "https://www.rfc-editor.org/rfc/rfc2923.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §§2.1 y 3. Describe el agujero negro: la conexión se abre, lo chico pasa y lo grande no, casi siempre porque un filtro descarta todo ICMP. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mtu-ipv6-rfc",
+      "titulo": "RFC 8201: Path MTU Discovery for IP version 6",
+      "autor": "J. McCann y otros",
+      "url": "https://www.rfc-editor.org/rfc/rfc8201.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §1. Explica cómo se descubre el MTU en IPv6 y qué pasa si se bloquean los avisos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ipv6-rfc",
+      "titulo": "RFC 8200: Internet Protocol, Version 6 (IPv6) Specification",
+      "autor": "S. Deering y R. Hinden",
+      "url": "https://www.rfc-editor.org/rfc/rfc8200.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: §3, el comienzo del §4.5 y §5. Muestra la cabecera de 40 bytes y el Hop Limit, y dice que solo el equipo que crea el paquete lo puede partir. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-ping",
+      "titulo": "ping(8)",
+      "autor": "Proyecto iputils",
+      "url": "https://man7.org/linux/man-pages/man8/ping.8.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: las opciones -s, -M, -t, -W y «ICMP PACKET DETAILS». Dice que -s cuenta solo los datos y qué hace cada valor de -M con DF. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ping-codigo",
+      "titulo": "iputils: ping/ping.c, versión 20250605",
+      "autor": "Proyecto iputils",
+      "url": "https://github.com/iputils/iputils/blob/20250605/ping/ping.c",
+      "licencia": "BSD de 3 cláusulas (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: los textos con que muestra cada aviso de ICMP y el error local por tamaño. Sirve para reconocer en pantalla quién habla.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "man-traceroute",
+      "titulo": "traceroute(8)",
+      "autor": "Dmitry Butskoy",
+      "url": "https://man7.org/linux/man-pages/man8/traceroute.8.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la descripción y las opciones -I, -T, -q, -w y --mtu. Explica cómo usa el TTL, qué quiere decir un asterisco y las marcas !H, !N y !F.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "icmpv6-rfc",
       "titulo": "RFC 4443: Internet Control Message Protocol (ICMPv6) for the IPv6 Specification",
       "autor": "A. Conta y otros",
       "url": "https://www.rfc-editor.org/rfc/rfc4443.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 6 y 14. Leído: §3.2, «Packet Too Big Message». En IPv6 el router no parte los paquetes grandes: avisa con este mensaje. Solo enlace.",
+      "por_que": "Clases 5 y 14. Leído: §3.2, «Packet Too Big Message». En IPv6 el router no parte los paquetes grandes: avisa con este mensaje. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -656,7 +1184,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4890.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído: §§4.3.1 y 4.4.1. Dice qué mensajes ICMPv6 no se pueden descartar, al reenviar y en el propio router. Si se descartan los de vecinos, se corta todo IPv6. Solo enlace.",
+      "por_que": "Clases 5, 14 y 15. Leído: §§4.3.1 y 4.4.1. Dice qué mensajes ICMPv6 no se pueden descartar, al reenviar y en el propio router. Si se descartan los de vecinos, se corta todo IPv6. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -667,7 +1195,7 @@
       "url": "https://docs.kernel.org/networking/ip-sysctl.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 4, 8 y 9. Leído: ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts y tcp_recovery. Dice cómo se habilita el reenvío y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
+      "por_que": "Clases 3, 4, 5, 8 y 9. Leído: arp_evict_nocarrier, ip_forward, conf/all/forwarding y forwarding de IPv6, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts y tcp_recovery. Dice cómo se habilita el reenvío, que en IPv6 es otro ajuste y hace que el equipo ignore los anuncios de otros routers salvo que accept_ra sea 2, si se olvidan los vecinos cuando una interfaz pierde el enlace, con qué TTL salen los paquetes, qué límite tienen los avisos de ICMP y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
       "tipo": "documento",
       "revisado": null
     },
@@ -678,7 +1206,7 @@
       "url": "https://man7.org/linux/man-pages/man8/bridge.8.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: «bridge fdb» y «bridge fdb show». Muestra la tabla del switch: en qué puerto aprendió cada dirección. No es la tabla de vecinos, que es de cada equipo.",
+      "por_que": "Clase 3. Leído: «bridge fdb», «bridge fdb show» y «bridge fdb flush». Muestra la tabla del switch: en qué puerto aprendió cada dirección. No es la tabla de vecinos, que es de cada equipo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -689,7 +1217,7 @@
       "url": "https://manpages.debian.org/trixie/dhcpcd-base/dhcpcd.8.en.html",
       "licencia": "BSD-2-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: la descripción y las opciones --nohook, --oneshot, --ipv4only y --timeout. Es el cliente DHCP. Por omisión escribe en resolv.conf: con --nohook resolv.conf no lo toca.",
+      "por_que": "Clase 10. Leído: la descripción y las opciones --nohook, --oneshot, --ipv4only y --timeout. Es el cliente DHCP. Por defecto escribe en resolv.conf: con --nohook resolv.conf no lo toca.",
       "tipo": "documento",
       "revisado": null
     },

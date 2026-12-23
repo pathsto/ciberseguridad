@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. A la computadora de un gimnasio le llega un mensaje por UDP en una trama de 60 bytes. La cabecera de Ethernet mide 14; la de IPv4 mide 20 y dice longitud total 35; la de UDP mide 8. ¿Cuántos bytes le entrega el sistema al programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "7: la longitud total, menos la cabecera de IPv4 y la de UDP",
+        "15: la longitud total, menos la cabecera de IPv4",
+        "18: los 60 de la trama, menos las tres cabeceras"
+      ],
+      "correcta": 0,
+      "explicacion": "7. Como en la clase 1 de este tramo, los datos terminan donde dice la longitud total, que incluye la cabecera IPv4: 35 − 20 − 8 = 7. La segunda opción deja adentro los 8 bytes de la cabecera de UDP, que lee el sistema y no el programa. La tercera cuenta hasta el final de la trama: 60 − 14 − 35 = 11 de esos bytes son relleno de Ethernet. Hoy vas a escribir el programa que recibe esos 7 bytes, y a ver para qué usa el sistema la cabecera que se guarda."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `avisar.py` atrapa todas sus excepciones, escribe «no se pudo avisar» y termina normalmente. Un script de Bash hace `if python3 avisar.py; then echo \"aviso enviado\"; fi`. El aviso falla. ¿Qué se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo «no se pudo avisar»: Bash lee el texto que escribió el programa y toma la rama del error",
+        "«no se pudo avisar» y «aviso enviado»: el programa falló en lo suyo, pero salió con código 0",
+        "Nada: una excepción atrapada corta los dos programas antes de que lleguen a escribir algo"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos frases. `if` mira el código de salida, no el texto, y un programa de Python que llega al final sale con 0. Para que Bash se entere, el programa tiene que salir con otro código, por ejemplo con `sys.exit(1)`. La primera opción supone que Bash interpreta el mensaje. La tercera confunde atrapar una excepción con dejarla escapar. Hoy tu cliente tiene que distinguir «recibí respuesta» de «no sé qué pasó», y lo va a decir con ese código."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa abre un archivo, escribe la mitad de los datos y el proceso se corta. Se lo arranca de nuevo. ¿Qué queda de las variables que tenía en memoria?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las que ya había usado: el kernel se las devuelve al proceso nuevo si es el mismo programa",
+        "Todas: el programa es el mismo archivo, y sus variables se guardan junto con él en el disco",
+        "Ninguna: es otro proceso, con su propia memoria; solo queda lo que se escribió afuera"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguna. Un programa es un archivo; un proceso es una ejecución, con memoria propia, y al terminar esa memoria se pierde. Queda lo que haya llegado a un archivo. Las otras dos opciones confunden el programa con el proceso: arrancar otra vez el mismo archivo no recupera nada. Hoy vas a escribir un servidor que recuerda pedidos en una variable, y conviene saber de entrada cuándo los olvida."
+    }
+  ]
+}

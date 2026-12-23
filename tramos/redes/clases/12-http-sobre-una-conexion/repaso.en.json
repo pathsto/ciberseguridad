@@ -1,0 +1,32 @@
+{
+  "original": "4ea0a4d618e0",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Someone runs `curl http://127.0.0.1:8080/lista.txt > lista.txt`. There was no connection: the error shows on the screen, and `lista.txt` is left empty. Why isn’t the error in the file?",
+      "opciones": [
+        "Because `>` stores the normal output, and `curl` writes its errors to standard error",
+        "Because `>` stores only what goes well: if the command fails, Bash deletes what it wrote",
+        "Because `curl` reports the error when it finishes, and by then the file is already closed"
+      ],
+      "explicacion": "Because they’re two different outputs. `>` redirects only the normal output, and `curl` writes the content of the page there. It sends its errors to standard error, which keeps reaching the screen. The file is left empty because Bash creates it before `curl` starts, and no content arrived afterwards. Bash doesn’t delete anything when a command fails, and the file stays open until the command finishes. Today it matters when you save what a request gave: an empty file isn’t an empty response, and to keep the error too you have to redirect it as well, with `2>`."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A script runs `curl http://127.0.0.1:8080/lista.txt`, then `echo \"listo\"` and then `echo $?`. `curl` couldn’t connect. Which number does the last line show?",
+      "opciones": [
+        "The code `curl` failed with, because `$?` keeps the script’s last error",
+        "A 0: `$?` holds the code of the previous command, which is `echo \"listo\"`",
+        "None: when a command fails, `$?` stays empty until another one goes well"
+      ],
+      "explicacion": "A 0. `$?` keeps the code of the last command that finished, whether it failed or not, and that was the `echo`. To keep `curl`’s, you have to read it right away, for example with `resultado=$?`. The first option assumes that Bash remembers old errors, and it doesn’t. Every command that finishes leaves a code, so it’s never empty. Today you’re going to read `curl`’s code immediately after each request, because each number tells of a different failure."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On Linux, a program with a connected UDP socket asks two sensors for the temperature, each on its own machine. With the first it sees “refused” at once. With the second, a timeout after two seconds. What does it know about each one?",
+      "opciones": [
+        "About both, that their program is closed: neither answered the question",
+        "About the first, that its machine is off; about the second, that it got the question and is slow",
+        "About the first, that a refusal notice came back; about the second, that nothing arrived in that time"
+      ],
+      "explicacion": "A notice came back, or nothing arrived. As in class 7 of this stage, a refusal is something that someone sent: most often that machine’s system, because nobody is using the port, although a filter can send it too. A timeout doesn’t tell you the cause: the question or the answer may have been lost, or the program may be stuck. The first option treats two different results as the same. The second has it backwards: a machine that’s off doesn’t send notices, and silence doesn’t tell you whether the question arrived. Today you’re going to separate the same thing with TCP connections, where `curl` gives each case a number."
+    }
+  }
+}

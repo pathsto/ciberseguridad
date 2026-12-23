@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Un switch de cuatro puertos tiene en su tabla solo a `caja`, en el puerto 2. Por el puerto 4 entra una trama de `balanza` para `caja`. ¿Qué hace el switch?",
+      "tipo": "opcion",
+      "opciones": [
+        "La manda por el 2, y anota que a `balanza` se llega por el 4",
+        "La manda por el 2, y deja la tabla igual: el destino ya estaba",
+        "La manda por el 1, el 2 y el 3: a `balanza` todavía no la conoce"
+      ],
+      "correcta": 0,
+      "explicacion": "Sale por el 2 y `balanza` queda anotada en el 4. Son dos pasos con dos direcciones: con el origen aprende, con el destino decide. La segunda opción hace solo el segundo paso, y así la tabla no crecería nunca. La tercera usa el origen para decidir por dónde sale: que `balanza` sea nueva no cambia nada, porque a quien hay que encontrar es a `caja`, y a `caja` la tiene."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "En el mismo switch, en el puerto 3 hay un cartel luminoso, `cartel`, que recibe textos y nunca manda nada. `balanza` le manda cien tramas seguidas. ¿Por dónde salen?",
+      "tipo": "opcion",
+      "opciones": [
+        "La primera, por todos los puertos menos el de entrada; las otras, solo por el 3, porque el switch ya vio dónde estaba",
+        "Ninguna sale: el switch las descarta hasta conocer el puerto de `cartel`",
+        "Las cien salen por todos los puertos menos el de entrada, porque el switch nunca recibió nada de `cartel`"
+      ],
+      "correcta": 2,
+      "explicacion": "Las cien salen por todos lados. El switch aprende cuando **recibe** una trama con ese origen, y `cartel` no manda ninguna. La primera opción es el error más común: imaginar que el switch aprende de la entrega. Mandó copias por tres puertos y nadie le avisó cuál sirvió. La segunda contradice la regla: si no conoce el destino, no lo descarta, lo manda por todos lados para que llegue."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "En el puerto 1 del switch principal hay enchufado un switch chico, con `mesa-a` y `mesa-b`. El principal tiene a las dos en el puerto 1. Por ese puerto le llega una trama de `mesa-a` para `mesa-b`. ¿Qué hace el principal?",
+      "tipo": "opcion",
+      "opciones": [
+        "La devuelve por el 1, porque ahí es donde tiene anotada a `mesa-b`",
+        "No la manda por ningún puerto: el destino está del mismo lado por el que entró",
+        "La manda por todos los demás puertos, porque no puede usar el que dice la tabla"
+      ],
+      "correcta": 1,
+      "explicacion": "No la manda. Las dos están detrás del puerto 1, así que del otro lado del switch no hay nadie que la espere. La primera opción sigue la tabla al pie de la letra y le entregaría a `mesa-b` una segunda copia. La tercera confunde este caso con un destino desconocido: acá el switch sabe dónde está, y por eso mismo no hace nada. De paso, fijate en que dos direcciones en un puerto no es un error."
+    }
+  ]
+}

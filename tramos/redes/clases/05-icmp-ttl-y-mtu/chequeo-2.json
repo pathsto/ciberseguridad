@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "El enlace más angosto de un camino IPv4 tiene MTU 1420. Mandás un `ping` con 1400 bytes de datos y DF. ¿Pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: 1400 es menos que 1420, y al paquete todavía le sobran 20 bytes",
+        "No: con las cabeceras de IP y de ICMP mide 1428, ocho más que el MTU",
+        "No: con las cabeceras de Ethernet, IP e ICMP mide 1442, que es más que el MTU"
+      ],
+      "correcta": 1,
+      "explicacion": "No pasa: 1400 + 8 + 20 = 1428, y el enlace admite 1420. La primera opción compara los datos con el MTU, que es el error más común: el MTU incluye las cabeceras de IP y de ICMP. La tercera llega al «no» con una cuenta equivocada: la cabecera de Ethernet no se cuenta. Acá da lo mismo, pero con 1392 de datos esa cuenta da 1434 y diría que no, cuando el paquete mide justo 1420 y pasa."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Dos paquetes de 1450 bytes llegan a un router, y el enlace que sigue admite 1400. Uno es IPv4 **sin** DF. El otro es IPv6. ¿Qué hace el router?",
+      "tipo": "opcion",
+      "opciones": [
+        "Parte los dos: ninguno lleva la marca que se lo prohíbe",
+        "Descarta los dos y avisa: ninguno entra en el enlace que sigue",
+        "Parte el de IPv4; descarta el de IPv6 y le avisa a quien lo mandó"
+      ],
+      "correcta": 2,
+      "explicacion": "Parte uno y descarta el otro. En IPv4, sin DF, el router puede partir. En IPv6 el router no parte nunca, y por eso no hay una marca que lo prohíba: la primera opción lee esa ausencia como un permiso. La segunda sería cierta si el de IPv4 llevara DF. Lo que hay que mirar es la versión primero y la marca después."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Un equipo manda paquetes de 1500 con DF. El primer router del camino avisa que no entran y que el MTU es 1400. El equipo empieza a mandar de 1400. Dos routers más adelante hay un enlace de 1300. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llega otro aviso, de otro router, con MTU 1300, y el equipo vuelve a achicar",
+        "Llegan bien: el número del aviso es el menor de todo el camino hasta el destino",
+        "Llegan partidos: después de un primer aviso, los routers que siguen pueden partir"
+      ],
+      "correcta": 0,
+      "explicacion": "Llega otro aviso. El número que pone cada router es el MTU de **su** enlace que sigue. No conoce los de más adelante. Por eso el tamaño se puede ajustar en varios pasos, y cada paso necesita que su aviso llegue. La segunda opción le pide al primer router un dato que no tiene. La tercera olvida que los paquetes siguen llevando DF: mientras lo lleven, nadie en el medio los parte."
+    }
+  ]
+}

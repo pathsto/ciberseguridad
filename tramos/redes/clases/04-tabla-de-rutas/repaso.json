@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una máquina virtual con Linux, alguien crea un network namespace nuevo y corre ahí adentro `curl http://127.0.0.1:8080/`. En la máquina, afuera del namespace, hay un servidor que contesta en `127.0.0.1:8080`. ¿Qué pasa con ese pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contesta el servidor: `127.0.0.1` nombra siempre a la máquina entera, y el kernel es uno solo para todos",
+        "No llega al servidor: el namespace tiene su propia red, y su `127.0.0.1` no es el de afuera",
+        "Contesta el servidor si se corre con `sudo`: un namespace limita permisos, y root los tiene todos"
+      ],
+      "correcta": 1,
+      "explicacion": "No llega. Como en la clase 10 de Arquitectura, un network namespace es una copia aparte de la red: tiene sus interfaces, sus puertos y sus rutas. Su `127.0.0.1` es otro, y ahí no hay ningún servidor. La primera opción parte de algo cierto, el kernel compartido, pero la red es justo lo que el namespace separa. La tercera confunde permisos con vista: root adentro del namespace ve la misma red vacía. Hoy eso sirve para simular varios equipos en una sola máquina: cada uno con su propia tabla de rutas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una panadería, `mostrador` tiene la dirección `192.168.3.20` y su router es `192.168.3.1`. El servidor de pedidos, `192.168.8.5`, está en otra red, detrás de ese router. Una captura muestra que `mostrador` pregunta por ARP quién tiene `192.168.8.5`, y nadie contesta. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor: si no contesta la pregunta, está apagado o tiene otra dirección",
+        "El router: tendría que haber pasado la pregunta a la red del servidor",
+        "El prefijo de `mostrador`: busca al servidor como si estuviera en su propia red"
+      ],
+      "correcta": 2,
+      "explicacion": "El prefijo de `mostrador`. Como en la clase 3 de este tramo, un equipo pregunta por la IP del destino solo si cree que está en su red; si no, pregunta por la de su router. Con `/16` en lugar de `/24`, `192.168.8.5` le parece de su red. La primera opción toma el silencio como prueba, pero el servidor nunca oyó la pregunta. La segunda le pide al router algo que no hace: un broadcast de ARP no cruza a otra red. Hoy vas a ver dónde queda escrita esa decisión: en la tabla de rutas, la fila de la red conectada sale de la dirección con su prefijo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un servidor web escucha en `127.0.0.1:8080` y contesta bien si se le pide desde la misma máquina. Desde otra computadora de la misma red, el pedido a la dirección de la máquina, puerto 8080, se rechaza enseguida. No hay ningún filtro. ¿Qué explica el rechazo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa acepta solo conexiones dirigidas a `127.0.0.1`, y el pedido llegó a otra dirección",
+        "La otra computadora no sabe cómo llegar a la máquina, así que el pedido se perdió en el camino",
+        "El puerto 8080 está reservado para uso local, y desde afuera hay que pedir por el puerto 80"
+      ],
+      "correcta": 0,
+      "explicacion": "El programa escucha solo en `127.0.0.1`. Como en la clase 13 de Arquitectura, un puerto va junto a una dirección: para aceptar pedidos de otras computadoras tendría que escuchar en la dirección de la red o en todas. La segunda opción no cuadra con el dato del enunciado: si el pedido se hubiera perdido, no habría un rechazo inmediato, habría una espera. La tercera inventa una regla: el 8080 es un número como otro. Hoy vas a separar justo eso: cuándo el paquete no llegó y cuándo llegó y la respuesta es otra."
+    }
+  ]
+}

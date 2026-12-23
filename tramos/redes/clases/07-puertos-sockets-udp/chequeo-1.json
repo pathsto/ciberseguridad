@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Dos cajas de un quiosco le mandan mensajes UDP al mismo servidor, desde la misma computadora y al mismo tiempo. ¿Cómo sabe el servidor a cuál contestarle?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por el orden: contesta primero a la que escribió primero, y cada caja toma la que le toca",
+        "Por el puerto de origen de cada mensaje: cada caja usa su socket, con su propio número",
+        "Por la dirección IP de origen: cada programa que manda un mensaje tiene una distinta"
+      ],
+      "correcta": 1,
+      "explicacion": "Por el puerto de origen, que viaja en cada mensaje junto con la dirección. La dirección es la misma, porque las dos cajas están en la misma computadora: es un dato del equipo, no del programa. El orden no sirve: el kernel entrega cada respuesta en el socket al que va dirigida, no al que esperaba primero. Había que mirar qué dato es distinto entre las dos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un inventario se lee: «en 192.0.2.10 hay un DNS, porque algo contesta en el puerto 53 de UDP». ¿Qué le corregirías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el 53 está reservado, así que el sistema solo se lo da a un programa de DNS",
+        "Que el 53 es de TCP: en UDP los números no están asignados a ningún servicio",
+        "Que el puerto no prueba qué programa es: hay que ver si contesta una consulta de DNS"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falta comprobarlo. El 53 es el puerto habitual de DNS, y sirve como primera hipótesis, pero cualquier programa con permiso puede pedirlo. El kernel no revisa qué protocolo habla. La primera opción toma una costumbre publicada por una regla del sistema. La segunda es falsa: DNS usa el 53 en UDP y también en TCP. Una respuesta a una consulta de DNS sí muestra que ahí se habla ese protocolo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un datagrama UDP lleva el texto `mesa 4`, que ocupa 6 bytes. ¿Qué valor tiene el campo Length y cuántos bytes ocupan juntos la cabecera y los datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Length vale 14 y ocupan 14: el campo cuenta los 8 bytes de la cabecera y los 6 de datos",
+        "Length vale 6 y ocupan 14: el campo cuenta los datos, y la cabecera se suma aparte",
+        "Length vale 8 y ocupan 14: el campo dice cuánto mide la cabecera, igual que en IPv4"
+      ],
+      "correcta": 0,
+      "explicacion": "14 y 14. El campo cuenta la cabecera y los datos. Son cuatro campos de dos bytes, 8, más los 6 del texto. El error más común es la segunda opción: «largo» hace pensar en el mensaje. La tercera mezcla dos cabeceras: IPv4 tiene un campo para el largo de su cabecera, porque puede variar; la de UDP mide siempre 8 bytes y no lo necesita."
+    }
+  ]
+}

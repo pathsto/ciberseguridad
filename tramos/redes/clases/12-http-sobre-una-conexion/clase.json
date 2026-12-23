@@ -1,0 +1,172 @@
+{
+  "id": "redes/12",
+  "titulo": "HTTP sobre una conexión",
+  "version": "0.2.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Hacer un pedido con `curl` y leer con `ss` en qué dirección y puerto acepta conexiones un programa, como en la clase 13 de Arquitectura de computadoras y sistemas operativos.",
+    "Leer un código de salida con `$?` y redirigir la salida de un comando a un archivo, como en la clase 11 de ese tramo.",
+    "Correr un programa corto de Python desde la terminal. No hace falta escribirlo. Qué es una conexión TCP y qué hace DNS se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué una conexión no dice dónde termina cada mensaje, y con qué datos lo dice HTTP.",
+    "Qué tuvo que andar para que llegue un código de error, y por qué un 502 habla de una conexión que no es la tuya."
+  ],
+  "construir": {
+    "que": "Tres pedidos HTTP escritos byte por byte, una conexión con varias respuestas separada a mano y una tabla de ocho fallas que dice hasta dónde llegó cada pedido, quién contestó y qué queda descartado. Sin Linux, lo mismo a partir de las salidas guardadas.",
+    "comprobar": "Antes de cortar, calculá en qué byte empieza cada respuesta: ahí tiene que aparecer `HTTP/1.1`, y un byte antes, no. Si en tu tabla dos fallas con el mismo código de salida tienen la misma explicación, o decís que un 502 muestra que el otro servidor está apagado, hay un error: buscá el tiempo de conexión o la línea del registro que lo contradice."
+  },
+  "objetivos": [
+    "Escribir a mano un pedido HTTP/1.1 completo y predecir qué contesta el servidor si le falta una parte.",
+    "Separar los mensajes que comparten una conexión, con la línea vacía, `Content-Length` o los chunks, y decir si el último está completo.",
+    "Distinguir una falla del nombre, de la conexión y del servidor, con la observación que descarta las otras.",
+    "Explicar quién escribió un 502 o un 504 y qué parte del recorrido no describe."
+  ],
+  "requiere": [
+    "redes/07"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "mdn-mensajes-es",
+      "grupo": "base",
+      "para_que": "En español. La forma de un pedido y de una respuesta, para escribir uno a mano. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "mdn-mensajes-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y más al día: trae ejemplos completos de un pedido y de una respuesta con su cuerpo."
+    },
+    {
+      "ref": "mdn-http-en",
+      "grupo": "base",
+      "para_que": "En inglés. «HTTP and connections»: por qué HTTP necesita una conexión confiable y qué cambió al reutilizarla."
+    },
+    {
+      "ref": "http11-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §6.3 es la lista ordenada de reglas para saber dónde termina un mensaje; el §7.1, los chunks; el §8, cuándo está incompleto, y el §9, la conexión que se reutiliza."
+    },
+    {
+      "ref": "http-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §15 para la primera cifra del código, los §§15.6.3 y 15.6.5 para el 502 y el 504, y el §3.7 para qué es un intermediario."
+    },
+    {
+      "ref": "curl-manual",
+      "grupo": "base",
+      "para_que": "En inglés. La lista de códigos de salida, `--resolve` para dar la dirección de un nombre y `time_connect` para saber si hubo conexión."
+    },
+    {
+      "ref": "tcp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.5.2, primer caso: por qué un equipo rechaza una conexión a un puerto en el que no hay nadie."
+    },
+    {
+      "ref": "nombres-de-prueba-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §6.2 reserva los nombres terminados en `.test`, que usa toda la práctica."
+    },
+    {
+      "ref": "nginx-upstream",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. La función `ngx_http_upstream_next` muestra qué fallas del otro servidor terminan en 502 y cuáles en 504 en un intermediario real."
+    },
+    {
+      "ref": "mdn-http-es",
+      "grupo": "profundizar",
+      "para_que": "En español. Las generalidades de HTTP, para ver el resto del protocolo: qué se controla con cabeceras y qué hacen los intermediarios."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El programa que tarda cinco segundos (10 min)",
+      "texto": "Caso ficticio. El sobrino de Marta escribió un programa que le pide la lista de precios al servidor de la ferretería y lee hasta que la conexión se cierra. La lista tiene tres renglones, pero el programa tarda siempre cinco segundos de más. Para apurarlo, lo cambia: ahora deja de leer si pasa una décima de segundo sin que llegue nada. Es más rápido, y algunas veces muestra un solo renglón. Al día siguiente la pantalla dice «502 Bad Gateway», y Marta reinicia el router porque «no hay Internet». ¿Por qué podía tardar cinco segundos? ¿Por qué ahora aparece a veces la lista cortada? ¿Qué dice ese 502 de la conexión del local? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dónde termina un mensaje (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Una fila de bytes (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuando el largo no se sabe al empezar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Terminó o se cortó? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "¿Falló el nombre, la conexión o el servidor? (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice cada falla (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/12-http-sobre-una-conexion",
+      "verifica": "labs/12-http-sobre-una-conexion/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Un pedido a mano y ocho fallas (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué dato la sostiene: algo que dice el mensaje, algo que se vio pasar o algo que se supone. Después fijate de cuál de las conexiones habla.",
+      "titulo": "La guía para el programa de precios (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (27 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
