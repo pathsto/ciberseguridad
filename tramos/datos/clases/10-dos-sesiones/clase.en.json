@@ -1,0 +1,57 @@
+{
+  "original": "023e381c4d9c",
+  "titulo": "Two sessions at once",
+  "objetivos": [
+    "Predict, step by step, what each of two sessions sees and which one waits, in PostgreSQL's default mode.",
+    "Fix a double loan with the condition inside the `UPDATE` and decide by the number of rows changed.",
+    "Fix it with `SELECT ... FOR UPDATE` and explain what happens if one of the sessions doesn't reserve.",
+    "Identify the row both sessions go through, or show that there isn't one."
+  ],
+  "saber_antes": [
+    "Explain why two threads adding to the same variable can lose an addition, as in class 5 of Computer architecture and operating systems.",
+    "Type commands in a terminal and move between folders. What you need about tables, `SELECT`, `UPDATE` and transactions is recalled in the first reading.",
+    "To run the practice, a Linux virtual machine of your own, like the one from class 3 of Computer architecture and operating systems. If you don't have it, you do it with the saved transcripts."
+  ],
+  "entender": [
+    "Why a number you read can stop being valid before you use it, even though your transaction is still open.",
+    "What makes two sessions go one at a time, and why neither waits without a row in common."
+  ],
+  "construir": {
+    "que": "Two fixes so the last item is lent only once, tested with two sessions at once: one with the condition inside the `UPDATE` and another that reads and reserves the row. Also, the verdict on three proposals for not going over a limit of places.",
+    "comprobar": "Run `check.sh`: it opens two real sessions and tests your fixes with one item, with three, with none and with the first session cancelling. Then look at both tables: available plus loans has to give what there was, and available can't be negative. If you only check that there were no errors, or only one of those two numbers, a loan too many can go unnoticed."
+  },
+  "bibliografia": {
+    "pg-aislamiento": {
+      "para_que": "In English. §13.2.1 is the one you follow in part 1 of the practice: what each `SELECT` sees and what the second session that wants to change the same row does."
+    },
+    "pg-bloqueos": {
+      "para_que": "In English. From §13.3.2, what `FOR UPDATE` reserves and whom it makes wait; from §13.3.4, what a deadlock is and why it's a bad idea to leave a transaction open."
+    },
+    "pg-update": {
+      "para_que": "In English. Under “Outputs”, what the number in `UPDATE 0` counts and why it isn't an error."
+    },
+    "sqlite-aislamiento": {
+      "para_que": "In English. How SQLite solves it: only one connection writes at a time. It helps you see that the wait depends on the engine."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The last seat on the minibus (8 min)",
+      "texto": "Fictional case. A town has a minibus that takes people to the station. Two people sell the tickets by phone, each from home, with the same shared spreadsheet. The program shows how many seats are left; if there is one, whoever is on the phone confirms the sale and the program subtracts one. On Friday one seat was left. The next morning two people got on with a ticket for that seat. Nobody made a mistake reading or typing, and the program showed no error. How could it have happened? Write, step by step, an order in which it would. Then say what you would change so it doesn't happen again and how you would check that the change works. Answer without looking anything up and explain your reasoning. Save your answer: you'll review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (5 min)" },
+    "lectura": { "titulo": "What each session sees (8 min)" },
+    "chequeo-1": { "titulo": "A photo and a reservation (5 min)" },
+    "lectura-2": { "titulo": "Let the condition travel with the change (9 min)" },
+    "chequeo-2": { "titulo": "What the second one answers (6 min)" },
+    "lectura-3": { "titulo": "Read and reserve (8 min)" },
+    "chequeo-3": { "titulo": "Whom a reservation holds up (5 min)" },
+    "practica": { "titulo": "The last drill (150 min)" },
+    "error": {
+      "titulo": "The desk notes (20 min)",
+      "pista": "For each statement, mark at what moment each window decides and which number it has at that moment. Then see whether anything forces it to check it again."
+    },
+    "final": { "titulo": "New cases (22 min)" },
+    "entrega": { "titulo": "Your revised decision (15 min)" }
+  }
+}

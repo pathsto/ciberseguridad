@@ -1,0 +1,26 @@
+--- paso 1, ventana A
+A> BEGIN;
+BEGIN
+--- paso 2, ventana A
+A*> UPDATE equipos SET disponibles = disponibles - 4 WHERE id = 2 AND disponibles >= 4;
+UPDATE 1
+--- paso 3, ventana B
+B> BEGIN;
+BEGIN
+--- paso 4, ventana B
+B*> UPDATE equipos SET disponibles = disponibles - 4 WHERE id = 2 AND disponibles >= 4;
+(no responde: queda esperando)
+--- paso 5, ventana A
+A*> COMMIT;
+COMMIT
+--- paso 5, ventana B: ahora responde
+UPDATE 0
+--- paso 6, ventana B
+B*> SELECT disponibles FROM equipos WHERE id = 2;
+ disponibles
+-------------
+           2
+(1 row)
+--- paso 7, ventana B
+B*> ROLLBACK;
+ROLLBACK

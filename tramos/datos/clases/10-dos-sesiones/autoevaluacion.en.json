@@ -1,0 +1,55 @@
+{
+  "original": "382fc425b805",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A cooperative has 5 bags of pumpkin seeds. Session A runs `UPDATE semillas SET bolsas = bolsas - 3 WHERE id = 7 AND bolsas >= 3` and doesn't commit. B runs the same, but with 2 instead of 3 in both places, and waits. A commits. What does B answer and how many bags are left?",
+      "opciones": [
+        "`UPDATE 0` and 2 are left: the row changed while B was waiting",
+        "`UPDATE 1` and 0 are left: with the 2 there are, its condition is met",
+        "`UPDATE 1` and 3 are left: B subtracts from the 5 there were when it asked"
+      ],
+      "explicacion": "`UPDATE 1`, and 0 are left. When the wait ends, B checks its condition with the updated number: 2 are left and it asks for 2. Then it subtracts from that 2. The first option believes that waiting always ends in zero: that happens only if the condition is no longer met. The third would lose A's subtraction. That happens when the program does the subtraction on its own and writes the result, not when the database does it on the row."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a swimming pool, the program reads that 4 lockers are left, works out 3 and runs `UPDATE pileta SET armarios = 3`. Two desks do it at the same time, and both read 4. At the end it says 3 and two lockers have been handed out. The table has the rule `CHECK (armarios >= 0)`. Which change, on its own, gets the number right in this case?",
+      "opciones": [
+        "Writing `SET armarios = armarios - 1`, so the database subtracts from the row",
+        "Making the rule stricter, with `CHECK (armarios >= 1)`, so it warns earlier",
+        "Putting `BEGIN` before reading and `COMMIT` after writing, at both desks"
+      ],
+      "explicacion": "Subtracting in the database. The second `UPDATE` waits for the first and subtracts from 3: 2 are left, which is right with two handed out. Here there are lockers to spare, so it's enough. If only one were left, the condition would be needed too. The rule looks at each number separately, and 3 is a valid number with either of the two versions. `BEGIN` and `COMMIT` don't stop both desks from reading 4: each one saves its 3."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a hospital, each shift has to have at least one person available. Today there are two: Vera and Raúl, each in their own row. Both ask to leave at the same time. Each session counts the people available, sees 2, and sets **its own row** to “not available”. What happens?",
+      "opciones": [
+        "The second waits for the first, and when it goes on it counts again and sees 1",
+        "The second answers `UPDATE 0`, because the number has already changed",
+        "Both commit without waiting, and the shift is left with nobody"
+      ],
+      "explicacion": "It's left with nobody. Each session changes a different row, so neither waits for the other, and both decided with a 2 that no longer held. The other options assume a common place that doesn't exist here. For them to go one at a time, both have to reserve the same row before counting, for example the shift's. It's like the places for the cave: the rule is about a group of rows, not about one."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A payment system records each approved payment. An agent approves with `UPDATE pagos SET estado = 'aprobado', por = 'agente' WHERE id = 31 AND estado = 'pendiente'`, and gets `UPDATE 0`. What can it conclude from that answer alone?",
+      "opciones": [
+        "That another session approved payment 31 while the agent waited its turn",
+        "That at that moment there was no pending payment 31, and that this statement approved nothing",
+        "That there was a passing failure, and that it should repeat until a row changes"
+      ],
+      "explicacion": "That no row met the condition. There are several possible causes: someone else approved it, it was rejected, it had been approved since yesterday or that number doesn't exist. The first option picks one with no evidence. To know which it is, you have to read row 31. The third treats zero as an error: repeating the same statement doesn't change the state of the payment."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A library joins the bookings table with the readers table with an INNER JOIN, to notify them. It has 12 bookings and 11 rows come out. Nobody else is using the database. What do you look at first?",
+      "opciones": [
+        "Whether another session deleted a booking between the two queries",
+        "Whether `FOR UPDATE` is needed so the two tables don't change",
+        "Whether a booking was left with no reader, with a LEFT JOIN from bookings"
+      ],
+      "explicacion": "The bookings with no match. An INNER JOIN leaves out the one that finds no reader, as in class 4 of this stage, and the LEFT JOIN from bookings shows it. The other two options look for a problem between sessions, and the question says there is no other one. A number that doesn't balance can come from the data, from the query or from two changes at once: you have to see which is possible before choosing the fix."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A theatre keeps each seat in a row, with `estado` set to 'libre' (free) or 'vendida' (sold). The page shows the person the free seats; they choose one, take up to ten minutes to decide and press “buy”. A programmer proposes reading with `FOR UPDATE` when the seat is shown and committing on purchase. Say what that proposal gains and what it costs. Then propose another: which statement you would run when they press “buy”, what you would look at in the answer and what you would tell the person. Predict what each session answers if two people buy seat 14 at once, and what evidence would change your mind.",
+      "respuesta_modelo": "The proposal avoids selling twice, if everyone who sells also reserves. The cost is high: the seat stays reserved for up to ten minutes by someone who may not buy, and the others wait without knowing why. I would show the seats with a plain `SELECT`, knowing it's a photo. On pressing “buy”: `BEGIN; UPDATE butacas SET estado = 'vendida' WHERE id = 14 AND estado = 'libre';`. If it answers `UPDATE 1`, I record the sale and commit. If it answers `UPDATE 0`, I cancel and tell them that seat is no longer available and to choose another. With two purchases at once, the second waits a moment; when the first commits, it checks the state, sees 'vendida' and answers `UPDATE 0`. If the first cancels, it answers `UPDATE 1`. Test: two sessions on seat 14, and a single sale at the end. I would change my mind if the person needed the seat held while they pay. In that case I would store in the row until what time it's held, with a short, committed change, and not with an open transaction.",
+      "explicacion": "Both ideas prevent the double sale; what changes is how long they hold others up. PostgreSQL recommends not leaving transactions open while waiting for a person. The most common mistake is to fix the sale and forget the answer: with `UPDATE 0` there's no error, and a program that doesn't look at it sends the ticket anyway. The other is promising that the seat you see as free will stay free. A screen is a photo."
+    }
+  }
+}

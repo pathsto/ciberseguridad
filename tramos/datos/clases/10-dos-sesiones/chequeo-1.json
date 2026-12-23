@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un vivero quedan 8 macetas. La ventana A abre una transacción, descuenta 3 y todavía no confirma. La ventana B pregunta cuántas hay con un `SELECT` común. ¿Qué pasa?",
+      "opciones": [
+        "B espera hasta que A confirme o cancele, y recién ahí ve el número",
+        "B ve 5, porque el `UPDATE` de A ya se hizo en la tabla",
+        "B ve 8, sin esperar y sin ningún aviso de que hay un cambio en curso"
+      ],
+      "correcta": 2,
+      "explicacion": "B ve 8. Un `SELECT` común muestra lo confirmado cuando empieza, y el descuento de A no está confirmado. La primera opción es la más tentadora: hay esperas, pero aparecen cuando dos sesiones quieren cambiar la misma fila, no cuando una solo la lee. En la segunda, 5 es lo que ve A, que sí ve sus propios cambios."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Un programa hace `BEGIN`, lee que queda una entrada, tarda dos segundos en armar el recibo, y entonces descuenta y confirma. Alguien dice: «como está todo en una transacción, nadie puede llevarse esa entrada en esos dos segundos». ¿Es así, con el modo por defecto de PostgreSQL?",
+      "opciones": [
+        "No: leer la entrada no impide que otra sesión la descuente y confirme en el medio",
+        "Sí: una transacción se hace entera o no se hace, así que nada puede meterse",
+        "Sí, siempre que el programa termine en `COMMIT` y no en `ROLLBACK`"
+      ],
+      "correcta": 0,
+      "explicacion": "No es así. El `SELECT` sacó una foto y no reservó nada. En esos dos segundos, otra sesión puede descontar y confirmar. La segunda opción junta dos cosas distintas: que los cambios se guarden todos o ninguno, y que los demás no puedan cambiar lo que leíste. `BEGIN` da lo primero. La tercera habla de cómo termina la transacción, y el problema está en lo que pasa mientras sigue abierta."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una ludoteca tiene 10 juegos. Un informe abre una transacción, lee «quedan 4 en el estante» y, con otro `SELECT`, cuenta 7 préstamos. Suma 11. Entre las dos lecturas, otra sesión prestó un juego y confirmó. ¿Qué pasó?",
+      "opciones": [
+        "El informe juntó dos momentos: cada `SELECT` sacó su propia foto",
+        "El segundo `SELECT` contó un préstamo que todavía no estaba confirmado",
+        "La otra sesión prestó un juego de más, y hay que anular ese préstamo"
+      ],
+      "correcta": 0,
+      "explicacion": "Juntó dos momentos. Cuando leyó el estante había 4 juegos y 6 préstamos; cuando contó los préstamos ya había 3 y 7. Cada número fue verdadero en su instante, y juntos no describen ninguno. La segunda opción no puede ser: un `SELECT` nunca ve lo que otra sesión no confirmó. La tercera culpa a un préstamo correcto. Si repetís el informe sin cambios en el medio, la suma da 10."
+    }
+  ]
+}

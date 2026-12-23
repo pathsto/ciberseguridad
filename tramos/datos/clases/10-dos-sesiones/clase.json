@@ -1,0 +1,139 @@
+{
+  "id": "datos/10",
+  "titulo": "Dos sesiones a la vez",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Explicar por qué dos hilos que suman en la misma variable pueden perder una suma, como en la clase 5 de Arquitectura de computadoras y sistemas operativos.",
+    "Escribir comandos en una terminal y moverte entre carpetas. Lo que hace falta de tablas, `SELECT`, `UPDATE` y transacciones se recuerda en la primera lectura.",
+    "Para correr la práctica, una máquina virtual Linux propia, como la de la clase 3 de Arquitectura de computadoras y sistemas operativos. Si no la tenés, la hacés con las transcripciones guardadas."
+  ],
+  "entender": [
+    "Por qué un número que leíste puede dejar de valer antes de que lo uses, aunque tu transacción siga abierta.",
+    "Qué hace que dos sesiones pasen de a una, y por qué sin una fila en común ninguna espera."
+  ],
+  "construir": {
+    "que": "Dos correcciones para que el último equipo se preste una sola vez, probadas con dos sesiones a la vez: una con la condición adentro del `UPDATE` y otra que lee y reserva la fila. Además, el dictamen de tres propuestas para no pasarse de un cupo.",
+    "comprobar": "Corré `check.sh`: abre dos sesiones de verdad y prueba tus correcciones con un equipo, con tres, sin ninguno y con la primera que cancela. Después mirá las dos tablas: disponibles más préstamos tiene que dar lo que había, y disponibles no puede ser negativo. Si mirás solo que no hubo errores, o solo uno de esos dos números, un préstamo de más puede no notarse."
+  },
+  "objetivos": [
+    "Predecir, paso por paso, qué ve cada una de dos sesiones y cuál espera, con el modo por defecto de PostgreSQL.",
+    "Corregir un préstamo doble con la condición adentro del `UPDATE` y decidir según la cantidad de filas cambiadas.",
+    "Corregirlo con `SELECT ... FOR UPDATE` y explicar qué pasa si una de las sesiones no reserva.",
+    "Identificar la fila por la que pasan las dos sesiones, o mostrar que no hay ninguna."
+  ],
+  "minutos": 261,
+  "bibliografia": [
+    {
+      "ref": "pg-aislamiento",
+      "grupo": "base",
+      "para_que": "En inglés. El §13.2.1 es el que se sigue en la parte 1 de la práctica: qué ve cada `SELECT` y qué hace la segunda sesión que quiere cambiar la misma fila."
+    },
+    {
+      "ref": "pg-bloqueos",
+      "grupo": "base",
+      "para_que": "En inglés. Del §13.3.2, qué reserva `FOR UPDATE` y a quién hace esperar; del §13.3.4, qué es un deadlock y por qué no conviene dejar una transacción abierta."
+    },
+    {
+      "ref": "pg-update",
+      "grupo": "base",
+      "para_que": "En inglés. En «Outputs», qué cuenta el número de `UPDATE 0` y por qué no es un error."
+    },
+    {
+      "ref": "sqlite-aislamiento",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo lo resuelve SQLite: una sola conexión escribe por vez. Sirve para ver que la espera depende del motor."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El último lugar en la combi (8 min)",
+      "texto": "Caso ficticio. Un pueblo tiene una combi que lleva gente a la estación. Dos personas venden los pasajes por teléfono, cada una en su casa, con la misma planilla compartida. El programa muestra cuántos lugares quedan; si queda alguno, quien atiende confirma la venta y el programa resta uno. El viernes quedaba un lugar. A la mañana siguiente subieron dos personas con pasaje para ese lugar. Nadie se equivocó al leer ni al escribir, y el programa no mostró ningún error. ¿Cómo pudo pasar? Escribí, paso por paso, un orden en el que ocurra. Después decí qué cambiarías para que no se repita y cómo comprobarías que el cambio funciona. Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué ve cada sesión (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Una foto y una reserva (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Que la condición viaje con el cambio (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué responde la segunda (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Leer y reservar (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "A quién frena una reserva (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/10-dos-sesiones",
+      "verifica": "labs/10-dos-sesiones/check.sh",
+      "titulo": "El último taladro (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, marcá en qué momento decide cada ventana y qué número tiene en ese momento. Después fijate si algo la obliga a revisarlo.",
+      "titulo": "Las notas del mostrador (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

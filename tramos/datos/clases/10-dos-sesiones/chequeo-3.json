@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa reserva la fila de una habitación con `SELECT ... FOR UPDATE`. Otro, más viejo, mira la misma fila con un `SELECT` común, y si dice «libre» la ocupa con un `UPDATE` sin condición. ¿Qué puede pasar?",
+      "opciones": [
+        "Que el viejo vea «libre», espere en el `UPDATE` y después ocupe igual",
+        "Que el viejo espere al leer, igual que si también usara `FOR UPDATE`",
+        "Que el `UPDATE` del viejo dé un error, porque la fila está reservada"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede ocuparla dos veces. El `SELECT` común no espera y muestra «libre», lo último confirmado. Su `UPDATE` sí espera al otro programa, pero no vuelve a preguntar nada: cuando le toca, cambia la fila. La segunda opción supone que la reserva también frena a los que solo leen. La tercera confunde esperar con fallar. Se arregla reservando en los dos programas, o poniendo la condición en el `UPDATE` del viejo."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un taller de reparaciones, el programa reserva la fila del repuesto con `FOR UPDATE`, le muestra el precio al cliente y espera a que conteste. El cliente sale a hablar por teléfono. ¿Qué les pasa a los demás?",
+      "opciones": [
+        "Nadie puede leer ni cambiar ningún repuesto hasta que el cliente vuelva",
+        "Quien quiera cambiar ese repuesto espera; los otros repuestos siguen libres",
+        "Nada: PostgreSQL suelta la reserva a los pocos segundos si no hay actividad"
+      ],
+      "correcta": 1,
+      "explicacion": "Esperan los que quieren cambiar o reservar esa fila, y pueden esperar mucho. La reserva es de las filas leídas, no de la tabla, y un `SELECT` común sigue andando: por eso la primera opción exagera. La tercera cuenta con un límite que por defecto no existe. Conviene mostrar el precio sin reservar nada y reservar recién cuando el cliente acepta, revisando de nuevo que el repuesto siga ahí."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un gimnasio guarda en una fila por socio cuántas clases le quedan. Al entrar, el molinete tiene que descontar una si queda alguna. Hay dos molinetes. ¿Qué opción no descuenta de más y tampoco hace esperar a los otros socios?",
+      "opciones": [
+        "Leer todas las filas de la tabla con `FOR UPDATE`, elegir la del socio y descontar",
+        "Leer la fila con `SELECT`, y descontar si queda, todo entre `BEGIN` y `COMMIT`",
+        "Descontar con la condición en el `UPDATE` de esa fila, y abrir si cambió una"
+      ],
+      "correcta": 2,
+      "explicacion": "El `UPDATE` con la condición. La decisión entra entera en «queda alguna», así que no hace falta leer antes, y solo toca la fila de ese socio. La primera opción tampoco descuenta de más, pero reserva a todos: cada persona que entra frena a las demás. La segunda deja un hueco entre mirar y descontar, y `BEGIN` no lo cierra. Antes de elegir, fijate si la decisión entra en una condición y cuántas filas hace falta tocar."
+    }
+  ]
+}
