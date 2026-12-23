@@ -143,7 +143,7 @@ def preparar(numero, carpeta):
 
 def leer(renglon):
     """Devuelve la letra y lo que respondiste, o None si no se entiende."""
-    letra, *resto = re.split(r"[\s,;:]+", renglon.strip().strip(",;:"))
+    letra, *resto = re.split(r"[\s,;:.)+]+", renglon.strip().strip(",;:.)+"))
     dichas = {PALABRAS.get(palabra.lower()) for palabra in resto if palabra.lower() not in ("y", "and")}
     if letra.upper() not in tuple("ABCDEF") or not dichas or None in dichas or ("acepta" in dichas and len(dichas) > 1):
         return None

@@ -70,7 +70,7 @@ def escuchar(puerto, quien, contexto):
 def main():
     opciones = argparse.ArgumentParser(description="Servidores HTTPS de práctica, solo en 127.0.0.1")
     opciones.add_argument("--puerto", type=int, default=8130, help="puerto base (8130)")
-    opciones.add_argument("--minutos", type=float, default=90, help="se cierra solo después (90)")
+    opciones.add_argument("--minutos", type=float, default=240, help="se cierra solo después (240)")
     elegido = opciones.parse_args()
     base = elegido.puerto
     if not 1024 <= base <= 65530:

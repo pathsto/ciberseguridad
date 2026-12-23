@@ -101,7 +101,7 @@ pedir 1 'error 64' 0 127.0.0.1
 pedir 0 'ACEPTADO' 3 reservas.remo.test --confia ajena.crt
 pedir 1 'error 20' 0 reservas.remo.test --confia ajena.crt
 echo '-- curl'
-for lugar in 0 1 2 3; do
+for lugar in 0 1 2 3 4; do
     dio=0
     curl -sS --noproxy '*' --max-time 5 --cacert "$TLS13/club.crt" --resolve "reservas.remo.test:$((base + lugar)):127.0.0.1" \
         "https://reservas.remo.test:$((base + lugar))/reservas" > "$tmp/caso" 2>&1 || dio=$?
@@ -129,6 +129,14 @@ cerrar
 abrir
 pedir 0 'ACEPTADO' 4 reservas.remo.test
 pedir 0 'ACEPTADO' 4 turnos.remo.test
+echo '-- lectura 2: el caso resuelto, con dos fallas, y después con una sola arreglada'
+for autoridad in ajena club; do
+    bash emitir.sh doble fotos.remo.test "$autoridad" 20240501000000Z 20240731235959Z
+    openssl x509 -in "$TLS13/doble.crt" -noout -subject -issuer -dates -ext subjectAltName
+    cerrar
+    abrir
+    if [[ $autoridad == ajena ]]; then pedir 1 'error 20' 4 fotos.remo.test; else pedir 1 'error 10' 4 fotos.remo.test; fi
+done
 echo '-- lectura 3: un certificado que todavía no empezó'
 bash emitir.sh doble reservas.remo.test club 20900101000000Z 20910101000000Z
 cerrar
@@ -141,6 +149,11 @@ if bash emitir.sh club reservas.remo.test club 2> "$tmp/caso"; then falla 'emiti
 tiene "$tmp/caso" 'son las autoridades'
 if env -u TLS13 python3 -B servidor.py 2> "$tmp/caso"; then falla 'el servidor abrió sin certificados'; fi
 tiene "$tmp/caso" 'Falta la variable TLS13'
+mkdir "$tmp/otro"
+printf '#!/bin/sh\necho LibreSSL 3.3.6\n' > "$tmp/otro/openssl"
+chmod +x "$tmp/otro/openssl"
+if PATH="$tmp/otro:$PATH" bash autoridad.sh 2> "$tmp/caso"; then falla 'autoridad.sh siguió con otro openssl'; fi
+tiene "$tmp/caso" 'Hace falta OpenSSL 3'
 
 echo '== parte 5: rondas'
 export TRABAJO=$tmp/ronda
@@ -155,6 +168,10 @@ for numero in 13 7 2026; do
     # Otra manera de escribir lo mismo vale: en inglés, con comas, sin orden.
     awk '{ printf "%s", tolower($1); for (i = NF; i > 1; i--) printf "%s %s", (i < NF ? "," : ":"), $i; print "" }' "$tmp/buenas" |
         sed 's/acepta/Accepts/; s/nombre/name/; s/fecha/date/; s/autoridad/authority/' | sort -r > "$tmp/ronda/respuestas.txt"
+    cat "$tmp/ronda/respuestas.txt"
+    bash check.sh
+    # También con paréntesis, con el signo más y con punto final.
+    awk '{ printf "%s) %s", $1, $2; for (i = 3; i <= NF; i++) printf "+%s", $i; print "." }' "$tmp/buenas" > "$tmp/ronda/respuestas.txt"
     cat "$tmp/ronda/respuestas.txt"
     bash check.sh
     # Decir una sola falla donde hay dos, no.

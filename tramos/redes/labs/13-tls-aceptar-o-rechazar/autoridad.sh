@@ -4,6 +4,8 @@
 # Uso: bash autoridad.sh
 set -euo pipefail
 cd "$(dirname "$0")"
+[[ $(openssl version) == 'OpenSSL '[3-9]* ]] ||
+    { echo "Hace falta OpenSSL 3 o posterior, y este es: $(openssl version)" >&2; exit 1; }
 umask 077 # lo que se crea acá lo puede leer solo tu usuario
 
 carpeta=$(mktemp -d "${TMPDIR:-/tmp}/tls13-XXXXXX")
