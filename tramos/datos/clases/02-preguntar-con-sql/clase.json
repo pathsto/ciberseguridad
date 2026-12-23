@@ -1,0 +1,142 @@
+{
+  "id": "datos/02",
+  "titulo": "Preguntar con SQL: elegir filas y columnas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Completar una tabla de verdad con «y», «o» y «no», como en la clase 1 del tramo Lógica y matemática discreta.",
+    "Combinar comparaciones con `and`, `or` y `not` en un programa corto, como en la clase 11 del tramo Resolución de problemas y programación.",
+    "Moverte entre carpetas y correr un comando en una terminal, como en el tramo Arquitectura de computadoras y sistemas operativos. No hace falta haber usado una base de datos."
+  ],
+  "entender": [
+    "Por qué una consulta que no da error puede contestar otra pregunta, y cómo se descubre fila por fila.",
+    "Por qué una consulta que acierta con las filas de hoy puede fallar con las de mañana."
+  ],
+  "construir": {
+    "que": "Seis predicciones hechas a mano sobre una tabla de doce filas y contrastadas con SQLite, una consulta ajena corregida y cuatro consultas propias escritas a partir de pedidos en castellano.",
+    "comprobar": "Antes de correr cada consulta, escribí qué filas esperás. Las cuatro propias se prueban con los doce equipos y con una tabla de 96 filas que tiene todas las combinaciones. Si te falta un paréntesis en el último pedido, con los doce equipos puede dar bien igual: la tabla grande lo muestra."
+  },
+  "objetivos": [
+    "Predecir a mano qué filas y qué columnas devuelve una consulta con WHERE, AND, OR, NOT, ORDER BY y LIMIT.",
+    "Encontrar qué filas trae de más una consulta a la que le faltan paréntesis, y corregirla.",
+    "Escribir una consulta a partir de un pedido en castellano y comprobarla con filas que podrían hacerla fallar.",
+    "Explicar por qué LIMIT sin ORDER BY no promete qué filas trae, y decidir cómo ordenar los empates."
+  ],
+  "requiere": ["logica/01", "programacion/11"],
+  "minutos": 274,
+  "bibliografia": [
+    {
+      "ref": "swc-select",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se abre una base en SQLite y las tablas de la expedición que usa la primera parte de la práctica."
+    },
+    {
+      "ref": "swc-filtros",
+      "grupo": "base",
+      "para_que": "En inglés. Los ejemplos de WHERE, AND y OR que seguís en la práctica, con el caso de los paréntesis que faltan."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés. §2.3 para qué filas pasan WHERE; §4 y §5 para lo que ORDER BY y LIMIT prometen y lo que dejan sin definir."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "base",
+      "para_que": "En inglés. §2, la tabla que dice qué operador se agrupa primero, y §14, qué cuenta como verdadero en una condición."
+    },
+    {
+      "ref": "sqlite-planes",
+      "grupo": "profundizar",
+      "para_que": "En inglés. §1.7: cómo SQLite puede contestar leyendo solo un índice. Ayuda a entender por qué cambiaron las tres filas de la parte 5."
+    }
+  ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«No dio error, así que está bien» (8 min)",
+      "texto": "Caso ficticio. El funicular de un cerro tiene doce equipos anotados en una tabla. Para cada uno dice si está expuesto, o sea, si se puede llegar a él desde internet, y su criticidad, de 1 a 3. Irene pide: «Pasame los expuestos que sean de criticidad 1 o 2, así los revisamos primero». Bruno le escribe a la base esta condición: `expuesto = 'si' AND criticidad = 1 OR criticidad = 2`. AND quiere decir «y»; OR, «o». Salen seis equipos y ningún error. Bruno contesta: «No dio error y salieron seis: está bien». ¿Alcanza con eso? ¿Qué mirarías en la lista para decidirlo? Segunda situación: Bruno le pide a la base «tres equipos», sin decir cuáles, y anota los que salen. Un mes después hace el mismo pedido y salen otros. ¿Eso prueba que alguien cambió la tabla? Contestá las dos sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una condición para cada fila (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué sale y qué no (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Y, o, no y los paréntesis (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Del pedido a la condición (7 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El orden se pide (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Cuáles son «los primeros» (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-preguntar-con-sql",
+      "verifica": "labs/02-preguntar-con-sql/check.sh",
+      "titulo": "Doce equipos a la vista (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Donde la nota dice que dos condiciones dan lo mismo, buscá una fila en la que no coincidan, esté o no entre las doce. Donde dice cuáles salen, preguntate qué queda sin decidir.",
+      "titulo": "Las notas de Bruno (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

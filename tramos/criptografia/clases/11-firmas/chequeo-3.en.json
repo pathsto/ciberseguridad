@@ -1,0 +1,32 @@
+{
+  "original": "a09414b279bd",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Go back to the scenery: the orders carry a number and an addressee, and no expiry. Friday’s order didn’t arrive and the scenery was moved by hand. On Monday, the order arrives for the first time. What does the agent do?",
+      "opciones": [
+        "It rejects it: the number is lower than those of Monday’s orders",
+        "It carries it out: the signature passes, it’s for the agent and the number is new",
+        "It rejects it: Friday’s signature no longer passes on Monday"
+      ],
+      "explicacion": "It carries it out. It passes the checks the agent has: signature, addressee and new number. Remembering numbers stops an order that was already carried out, and this one never was. What’s missing is an expiry inside what’s signed, and the agent looking at it. The third option is the most common mistake: a signature doesn’t expire by itself. The first one assumes a rule the agent doesn’t have; with it, moreover, two orders that arrived out of sequence would lead to a wrong rejection."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A laundry wants the orders to its agent to be good for 15 minutes. Where does the expiry time go?",
+      "opciones": [
+        "Inside the text that’s signed, and the agent compares it with its clock",
+        "Next to the text and the signature, so it can be corrected if there’s a delay",
+        "In the memory of the agent, which notes what time each order arrived"
+      ],
+      "explicacion": "Inside what’s signed. If it goes next to it, whoever keeps a copy of the order changes the time and the signature still passes, because those bytes weren’t signed. The arrival time doesn’t work either: an old order arriving now for the first time would look freshly made. And putting it inside isn’t enough on its own: the agent has to look at it."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At 9 Irene signs “close gate 5”, which expires at 18. At 10 she changes her mind and deletes the order from her computer. The message had already gone out, and it reaches the agent at 11. What does the agent do?",
+      "opciones": [
+        "It doesn’t carry it out: Irene deleted the original, and the signature stopped passing",
+        "It doesn’t carry it out: two hours went by between the signing and the arrival",
+        "It carries it out: nothing Irene did at 10 reached the agent"
+      ],
+      "explicacion": "It carries it out. The signature is verified with what arrived and with the key on the list; what Irene has or deletes on her computer plays no part. A two-hour delay isn’t a problem if it expires at 18. To stop it, the agent would have to find out: for example, through another signed order cancelling the first one by its number. A shorter expiry also narrows that window."
+    }
+  }
+}

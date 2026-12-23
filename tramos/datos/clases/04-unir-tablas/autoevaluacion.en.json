@@ -1,0 +1,55 @@
+{
+  "original": "0aae8150cd77",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A cultural centre has four bookings, for rooms A, A, B and C. The rooms table has four rows: A, B, B (loaded twice by mistake) and D. How many rows do the INNER JOIN and the LEFT JOIN that starts from bookings give, joined by room name?",
+      "opciones": [
+        "3 and 4: three bookings find their room, and the one for C is added with `NULL`",
+        "4 and 4: there are four bookings, and each comes out once in both results",
+        "4 and 5: the booking for B contributes two rows, and the one for C comes out only in the LEFT JOIN"
+      ],
+      "explicacion": "4 and 5. The arrows are one for each booking of A, two for the one of B and none for the one of C: four. The LEFT JOIN adds the one for C, which was left unmatched: five. The first option counts bookings with a room, not pairs. The second sees that the INNER JOIN gives 4, the same as the bookings, and believes they’re all there: the one for C is missing and the one for B is there twice. The control count shows it: 4 with a room plus 1 without a room gives 5, and there are 4 bookings."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A cooperative has an inventory with all its computers and a table with the ones that sent their antivirus report today. It wants to know which computers **in the inventory** sent nothing. In both tables the computer is identified by the same code. Which query works?",
+      "opciones": [
+        "LEFT JOIN from the inventory to the reports, and keep the rows without a report",
+        "LEFT JOIN from the reports to the inventory, and keep the rows without inventory",
+        "INNER JOIN of the two, and compare how many rows it gives with how many the inventory has"
+      ],
+      "explicacion": "From the inventory. What may be missing is the report, so the list of computers has to come out whole. The second answers another question, also a useful one: which machines sent a report and aren’t in the inventory. The third gives at most a number, not the names, and not even the number is safe if one of them sent two reports. Watch the conclusion: a computer not having sent a report doesn’t prove it has no antivirus. It may be switched off."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A help desk has 30 tickets, numbered 1 to 30, and 30 employees, with staff numbers 1 to 30. Each ticket stores who filed it in the `legajo` (staff number) column. Someone joins with `ON r.id = e.legajo`. 30 tickets find a match and none is left out: 30 + 0 = 30. What does that count show?",
+      "opciones": [
+        "That each ticket ended up with the employee who filed it, because nothing is missing or extra",
+        "That no ticket is missing or repeated; it doesn’t say whether the employee is the one who filed it",
+        "That the count was done wrong: with a mistaken condition it couldn’t balance"
+      ],
+      "explicacion": "That all 30 are there, once each, and nothing more. The condition compares the ticket number with the staff number, two numbers that have nothing to do with each other: ticket 5 ends up under employee 5, whether or not they filed it. It balances because both run from 1 to 30. It should say `r.legajo = e.legajo`. The first option asks the count for something it doesn’t measure. The third believes a meaningless condition is always noticeable. To find this you have to read the condition out loud and check two or three rows against the original tickets."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A swimming school wants the list of **all** its students and, next to each, the March payment if they made it. It writes `FROM alumnos AS a LEFT JOIN pagos AS p ON p.alumno = a.id WHERE p.mes = 'marzo'` (`alumnos` are the students, `pagos` the payments and `mes` the month). Students are missing from the list. Which change fixes it?",
+      "opciones": [
+        "Move the month condition into the join: `ON p.alumno = a.id AND p.mes = 'marzo'`, with no `WHERE`",
+        "Start from the other table: `FROM pagos AS p LEFT JOIN alumnos AS a`, with the same `WHERE`",
+        "Add the empty ones to the filter: `WHERE p.mes = 'marzo' OR p.mes IS NULL`, without touching the join"
+      ],
+      "explicacion": "Move the condition into `ON`. That way only the March payments count as a match, and a student who has none still comes out, with `NULL`. In `WHERE` the condition is applied after joining and removes anyone who didn’t pay for March. The second keeps the payments table whole: students without payments never appear. The third looks good and works for someone who paid for no month at all, but it loses someone who paid only for February: that student found a match, so there is no `NULL`, and the month isn’t March."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A museum writes down the keys it hands out and to which staff number (`legajo`). The handovers are: 1, Storeroom, staff number 7; 2, Workshop, staff number 8; 3, Archive, staff number 8; 4, Rooftop, staff number 12. The staff table, which nobody declared with a key, has: 7 Elsa, 8 Raúl, 8 Rocío, 9 Vera and 10 Nora. Someone joins by staff number with INNER JOIN and says: “more rows come out than there are handovers, so none is missing”. Without running anything, say how many rows the INNER JOIN, the LEFT JOIN from handovers and the LEFT JOIN from staff give, and why. Answer whether they are right, do the control count and say who has the Workshop key, what you would correct and what evidence would change your mind.",
+      "respuesta_modelo": "INNER JOIN: 5 rows. Handover 1 finds Elsa; 2 and 3 each find Raúl and Rocío; 4 finds nobody. LEFT JOIN from handovers: 6, the 5 plus number 4. LEFT JOIN from staff: 7, the 5 plus Vera and Nora. They aren’t right: the Rooftop is missing. Extra rows don’t mean that none is missing, because the repeated ones cover for the lost one. Control count: 5 with a person + 1 without a person = 6, and there are 4 handovers. It goes over by two, one for each handover to staff number 8. With these tables you can’t know who has the Workshop key: 8 points to two people. I wouldn’t use `DISTINCT`, because the rows are different and because the problem is in the data. I would find out the correct staff number of Raúl and of Rocío, correct it in the staff table, make the staff number impossible to repeat and look for who number 12 is. Finding two staff rows that don’t share the 8, or a signed receipt saying who took each key, would change my mind.",
+      "explicacion": "The total of 5 against 4 tempts you to think that the only odd thing is that something is extra. There are two faults at once: one handover lost and two repeated. That’s why the count uses the ones that found a match and the ones that didn’t, and not just the total of the INNER JOIN. The other common mistake is to choose Raúl because Raúl is listed first: the order of the rows says nothing. The repetition here doesn’t come from having chosen the wrong column, because the staff number is the right one, but from someone having loaded it twice."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A library joins loans with readers by surname. Today the control count balances and no loan comes out twice. Someone concludes: “then there aren’t two readers with the same surname”. Does it follow?",
+      "opciones": [
+        "Yes: if there were two readers with the same surname, some loan would come out twice",
+        "No: there may be two with the same surname and neither has a loan today",
+        "No: the control count only finds lost loans, not the ones that are repeated"
+      ],
+      "explicacion": "It doesn’t follow. If the surname is unique, no loan is repeated; but none being repeated doesn’t prove it’s unique. It’s an implication read backwards, as in class 2 of Logic. Two readers called Sosa without loans get no arrows and go unnoticed until one of them borrows a book. The first option assumes they all have loans. The third reaches “no” for a false reason: if a loan is repeated, the sum goes over and the count shows it. To know whether the surname is unique you have to look at the readers table, and for it to stay that way you need a rule."
+    }
+  }
+}

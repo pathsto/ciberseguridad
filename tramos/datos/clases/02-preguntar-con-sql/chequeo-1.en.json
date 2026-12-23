@@ -1,0 +1,32 @@
+{
+  "original": "893e4d5ecd1a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A museum’s `llaves` (keys) table has four rows, with the columns `id`, `puerta` (door), `persona` (person) and `dias`, the days left to return the key:\n\n- 1, `deposito`, `lena`, 30\n- 2, `patio`, `raul`, 7\n- 3, `deposito`, `raul`, 6\n- 4, `archivo`, `lena`, 7\n\nWhat does `SELECT persona FROM llaves WHERE dias < 7;` show?",
+      "opciones": [
+        "`raul`, once: only row 3 has less than 7",
+        "`raul`, `raul` and `lena`: rows 2, 3 and 4 have up to 7",
+        "The whole of row 3, with its door and its days"
+      ],
+      "explicacion": "`raul`, once. The condition is evaluated on each row: 30 < 7, no; 7 < 7, no; 6 < 7, yes; 7 < 7, no. Only row 3 gets through, and what SELECT asks for is shown from it: the person. The second option is the most likely mistake: it treats `<` as `<=`. You decide the boundary by looking at the exact value, 7. The third filters correctly and forgets that SELECT chooses the columns; to see them all you’d need `SELECT *`."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A `prestamos` (loans) table has 40 rows, one per loan. `SELECT socio FROM prestamos WHERE devuelto = 'no';` asks for the member on each loan that hasn’t been returned, and shows three lines: `iris`, `teo`, `iris`. What does that output say?",
+      "opciones": [
+        "That the table has a row repeated by mistake and it should be deleted",
+        "That there are three loans not returned, and two of them are Iris’s",
+        "That there are three members with loans not returned, one per line"
+      ],
+      "explicacion": "Three loans not returned, two of them Iris’s. Each line of the output comes from a row that got through the condition, and here a row is a loan. The name is repeated because only that column is shown: with the loan’s `id` next to it you’d see two different facts. The first option is dangerous: it suggests deleting good data after looking at a single column. The third counts members, but the rows aren’t members. Before counting lines, say what each one represents."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a radio station’s `equipos` table, the `piso` (floor) column holds text: `alto` (upper) or `bajo` (lower). Someone writes `SELECT nombre FROM equipos WHERE piso = alto;`. SQLite answers `no such column: alto`. What happened?",
+      "opciones": [
+        "There’s no device on the upper floor, and that’s why it can’t find the value",
+        "`piso` has to be shown in SELECT: you can’t filter by a column that isn’t shown",
+        "Without single quotes, `alto` is read as the name of a column and not as text"
+      ],
+      "explicacion": "The quotes are missing: `piso = 'alto'`. Without them, SQLite understands that it has to compare two columns, `piso` and `alto`, and the second doesn’t exist. The first option confuses two different answers: if there were no devices on that floor, the query written correctly wouldn’t give an error, but no rows. The second makes up a rule: the condition looks at the whole row, whatever is shown."
+    }
+  }
+}

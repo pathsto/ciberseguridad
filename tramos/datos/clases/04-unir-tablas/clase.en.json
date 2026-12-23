@@ -1,0 +1,80 @@
+{
+  "original": "79015fd7b785",
+  "titulo": "Joining tables without losing or repeating rows",
+  "objetivos": [
+    "Predict how many rows an INNER JOIN and a LEFT JOIN give starting from each table, and explain the difference.",
+    "Write the query that shows the rows of one table that found no match in the other.",
+    "Identify which rows repeat because the column used for the join isn’t unique.",
+    "Check a join with a control count and point out what it leaves unproven."
+  ],
+  "saber_antes": [
+    "Follow a loop inside another and say how many times a condition is met, as in class 12 of Problem solving and programming.",
+    "Decide whether a relation between two sets is a function and name the element that prevents it, as in class 6 of Logic and discrete mathematics.",
+    "Type commands in a terminal and move between folders. What you need about tables, keys, `SELECT` and `NULL` is recalled in the first reading."
+  ],
+  "entender": [
+    "Why a join can lose rows without warning, and which query shows the missing ones.",
+    "Why a row comes out repeated, and what a count that balances does and doesn’t say."
+  ],
+  "construir": {
+    "que": "Five queries that answer who has each item, which loans have no member and which members have no loans, with the number of rows of each predicted on paper and a control count. Also, the verdict on an access report made with a join.",
+    "comprobar": "Run `check.sh`: it tests your queries with your tables and with others that change on each run. Then add up the loans that found a member and the ones that didn’t: they have to give all the loans. If you only compare the total of the INNER JOIN with the number of loans, a repeated loan can cover for a missing one."
+  },
+  "bibliografia": {
+    "swc-join": {
+      "para_que": "In English. From every combination to the ones that meet the condition: it’s the one you follow in part 1 of the practice. It doesn’t teach LEFT JOIN."
+    },
+    "sqlite-select": {
+      "para_que": "In English. §§2.1 to 2.3, where it says which rows a LEFT JOIN adds and why putting a condition in `ON` isn’t the same as putting it in `WHERE`; §2.6 for `DISTINCT`."
+    },
+    "pg-join": {
+      "para_que": "In English. The same problem in another engine: a city that disappears from the INNER JOIN and comes back with a LEFT JOIN."
+    },
+    "sqlite-consola": {
+      "para_que": "In English. The options the practice uses to run each query: `-readonly`, `-box` and `-nullvalue`."
+    },
+    "join-wiki": {
+      "para_que": "In Spanish. The other kinds of join, with two small tables and the result of each. The drawings with circles don’t show the repeated rows: for that, go back to the arrows."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Forty loans, two spreadsheets (8 min)",
+      "texto": "Fictional case. A group of amateur astronomers lends telescopes to its members. It has two lists: one with 40 loans, where each one gives the member’s number, and another with the members and their names. Two people put them together separately, to see next to each loan the name of whoever took it. One ends up with a spreadsheet of 37 rows. The other, with one of 43. Nobody deleted or added loans. How can it come to 37? How can it come to 43? Write at least one possible cause for each and what you would look at in the lists to confirm it. Answer without looking anything up and explain your reasoning. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Two tables and a condition (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "How many arrows there are (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Losing nobody (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which table to start from (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Repeating nobody (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What a count says (6 min)"
+    },
+    "practica": {
+      "titulo": "Predict, join and control (135 min)"
+    },
+    "error": {
+      "titulo": "The group’s notes (20 min)",
+      "pista": "For each statement, ask yourself which table comes out whole in that query and which pair each row stands for. Then see whether the conclusion talks about that or about something else."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

@@ -370,7 +370,40 @@
       "url": "https://cryptography.io/en/stable/hazmat/primitives/asymmetric/mldsa/",
       "licencia": "Apache-2.0 o BSD-3-Clause (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. Leído en parte: «Context-based Signing & Verification». Muestra cómo atar una firma a un uso. El mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
+      "por_que": "Clase 11. Leído en parte: «Signing & Verification», «Context-based Signing & Verification» y los métodos de las claves de ML-DSA. Muestra cómo firmar, comprobar y atar una firma a un uso. El mismo comportamiento se comprobó con OpenSSL. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mldsa-nist",
+      "titulo": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
+      "autor": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/fips/nist.fips.204.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído en parte: el resumen, la introducción, el §3.4 y el §5.2. Dice para qué se pensó ML-DSA, que por defecto cada firma usa un dato nuevo al azar y qué es el contexto.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "entorno-virtual-python-es",
+      "titulo": "venv: Creación de entornos virtuales",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/venv.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 11. Leído en parte: la introducción y cómo se crea y se activa un entorno en cada sistema. La edición en español tiene partes en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "entorno-virtual-python-en",
+      "titulo": "venv: Creation of virtual environments",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/venv.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 11. La misma página en inglés, completa. Leído en parte: la introducción y cómo se crea y se activa un entorno. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

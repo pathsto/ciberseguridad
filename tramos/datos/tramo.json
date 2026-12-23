@@ -41,7 +41,8 @@
     {
       "numero": 2,
       "titulo": "Preguntar con SQL: elegir filas y columnas",
-      "practica": "Seguir los ejemplos de «Filtering» en Databases and SQL de Software Carpentry en inglés. Con una tabla de doce filas a la vista, escribir a mano qué filas devuelve cada una de seis consultas con WHERE, AND, OR, NOT, ORDER BY y LIMIT, y recién después correrlas en SQLite. Corregir una consulta que trae filas de más porque le faltan paréntesis y explicar por qué LIMIT sin ORDER BY no promete qué filas trae."
+      "practica": "Seguir los ejemplos de «Filtering» en Databases and SQL de Software Carpentry en inglés. Con una tabla de doce filas a la vista, escribir a mano qué filas devuelve cada una de seis consultas con WHERE, AND, OR, NOT, ORDER BY y LIMIT, y recién después correrlas en SQLite. Corregir una consulta que trae filas de más porque le faltan paréntesis y explicar por qué LIMIT sin ORDER BY no promete qué filas trae.",
+      "carpeta": "02-preguntar-con-sql"
     },
     {
       "numero": 3,
@@ -51,7 +52,8 @@
     {
       "numero": 4,
       "titulo": "Unir tablas sin perder ni repetir filas",
-      "practica": "Seguir «Combining Data» en Databases and SQL de Software Carpentry en inglés. Con dos tablas chicas, unir con flechas cada préstamo con su socio y predecir cuántas filas da INNER JOIN y cuántas LEFT JOIN, empezando por cada tabla. Correrlas y explicar cada diferencia: préstamos sin socio, socios sin préstamos y filas repetidas porque la columna usada para unir no era única. Cerrar con una cuenta de control: si cada préstamo tiene como mucho un socio, los que encontraron socio más los que quedaron sin socio son todos los préstamos."
+      "practica": "Seguir «Combining Data» en Databases and SQL de Software Carpentry en inglés. Con dos tablas chicas, unir con flechas cada préstamo con su socio y predecir cuántas filas da INNER JOIN y cuántas LEFT JOIN, empezando por cada tabla. Correrlas y explicar cada diferencia: préstamos sin socio, socios sin préstamos y filas repetidas porque la columna usada para unir no era única. Cerrar con una cuenta de control: si cada préstamo tiene como mucho un socio, los que encontraron socio más los que quedaron sin socio son todos los préstamos.",
+      "carpeta": "04-unir-tablas"
     },
     {
       "numero": 5,
@@ -61,7 +63,8 @@
     {
       "numero": 6,
       "titulo": "Cambiar datos y saber qué cambió",
-      "practica": "Consultar en la documentación de SQLite en inglés qué hacen UPDATE y DELETE cuando falta WHERE, y qué devuelve RETURNING. Sobre una copia de una base ficticia, cumplir cinco pedidos de alta, cambio y baja. Antes de cada cambio o baja, escribir un SELECT con la misma condición y anotar cuántas filas se van a tocar; después, comparar esa cuenta con las filas que devolvió RETURNING y con la base original. Terminar con un UPDATE sin WHERE en otra copia y decir qué comprobación previa lo habría frenado."
+      "practica": "Consultar en la documentación de SQLite en inglés qué hacen UPDATE y DELETE cuando falta WHERE, y qué devuelve RETURNING. Sobre una copia de una base ficticia, cumplir cinco pedidos de alta, cambio y baja. Antes de cada cambio o baja, escribir un SELECT con la misma condición y anotar cuántas filas se van a tocar; después, comparar esa cuenta con las filas que devolvió RETURNING y con la base original. Terminar con un UPDATE sin WHERE en otra copia y decir qué comprobación previa lo habría frenado.",
+      "carpeta": "06-cambiar-datos"
     },
     {
       "numero": 7,

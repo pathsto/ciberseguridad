@@ -1,5 +1,5 @@
 {
-  "original": "ebeeaf239ea5",
+  "original": "717e0411fc84",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -40,6 +40,14 @@
     "swc-join": {
       "titulo": "Databases and SQL: Combining Data",
       "por_que": "Class 4. Read: up to the exercises. Starts from every possible combination and then filters the matching ones. It does not teach LEFT JOIN: that part is taken from the SQLite documentation."
+    },
+    "pg-join": {
+      "titulo": "PostgreSQL 17, §2.6: Joins Between Tables",
+      "por_que": "Class 4. Read: complete. A city with no match disappears from the INNER JOIN and comes back with a LEFT OUTER JOIN. It says each row on the left appears at least once."
+    },
+    "join-wiki": {
+      "titulo": "The SQL JOIN clause (in Spanish)",
+      "por_que": "Class 4, in Spanish. Read: from the sample tables to the cross join. Shows each kind of join with two small tables and its result. The diagrams with circles hide repeated rows, and one example uses a column that isn’t in its tables (IDEmpleado)."
     },
     "swc-cambios": {
       "titulo": "Databases and SQL: Creating and Modifying Data",
@@ -85,9 +93,17 @@
       "titulo": "SQLite: DELETE",
       "por_que": "Class 6. Read: the effect of WHERE and the paragraph on deleting the whole table. States that without WHERE every row is deleted."
     },
+    "sqlite-insert": {
+      "titulo": "SQLite: INSERT",
+      "por_que": "Class 6. Read: the first form in §1, with VALUES. Says that a column that is not named gets its default value, or NULL if it has none."
+    },
+    "sqlite-attach": {
+      "titulo": "SQLite: ATTACH DATABASE",
+      "por_que": "Class 6. Read: §1 and the start of §2. It lets you open two databases at once and name the table in each: that is how a copy is compared with the original."
+    },
     "sqlite-returning": {
       "titulo": "SQLite: RETURNING",
-      "por_que": "Class 6. Read: the start of §2. In INSERT and UPDATE it returns the new values, and in DELETE the old ones. It does not report what a trigger or a foreign key changes."
+      "por_que": "Class 6. Read: §§1, 2 and 2.1 and the limitations in §3. In INSERT and UPDATE it returns the new values, and in DELETE the old ones. It does not report what a trigger or a foreign key changes, and it does not promise an order."
     },
     "sqlite-create": {
       "titulo": "SQLite: CREATE TABLE",
