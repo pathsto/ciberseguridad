@@ -8,7 +8,7 @@ Para evaluar una tarea, anotá quién la hace, qué información necesita, en qu
 
 **Taller ficticio.** Inés quiere un resumen en pantalla de los mensajes de una carpeta de pedidos. Su asistente de inteligencia artificial está autorizado a leer esa carpeta y a enviar correo. La ficha no menciona otras acciones.
 
-Un correo podría contener instrucciones que el asistente confunda con un pedido de Inés. Esto se llama **inyección indirecta de instrucciones**: el pedido llega dentro del material que se procesa. No hace falta probarla. Registrá la conexión como un activo: quién la autorizó, qué puede leer, qué acciones puede ejecutar y cuáles requieren confirmación. No le atribuyas permisos que no figuran.
+Un correo podría contener instrucciones que el asistente confunda con un pedido de Inés. Esto se llama ***indirect prompt injection***: el pedido llega dentro del material que se procesa. No hace falta probarla. Registrá la conexión como un activo: quién la autorizó, qué puede leer, qué acciones puede ejecutar y cuáles requieren confirmación. No le atribuyas permisos que no figuran.
 
 > **Fuente:** adaptación de [LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/), de OWASP GenAI Security Project, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: traducción parcial y simplificación del escenario 1 para el taller; preguntas propias. © 2025 OWASP Foundation, Inc., sin garantía de servicio ni exactitud.
 

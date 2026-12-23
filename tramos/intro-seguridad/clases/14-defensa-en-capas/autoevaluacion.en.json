@@ -1,0 +1,47 @@
+{
+  "original": "381225f4ea15",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A real estate agency's system asks for a password and a code that arrives by email. That email opens with the same password and nothing else. Someone gets the password. How many layers are left to stop them?",
+      "opciones": [
+        "None: with the password they also read the code.",
+        "One: they still need the code that arrives by email.",
+        "Two: the password and the code are different steps."
+      ],
+      "explicacion": "None: with the password they also read the code. They are two steps and a single cause. To count layers you have to say against what. If someone guessed the code without having the password, the password would still stop them. It is fixed with a code that goes somewhere else, or with another password for the email."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A laundry has lockers. The customer receives a single-use code by message and picks up her clothes. The laundry keeps phone number and locker number. It does not keep names or addresses: that is on record in the form, and the list was looked at. On Wednesday someone tried to use a code that had already been used and it did not open. There is no record of who can see the list. An agent proposed: (1) someone opens a locker with a code already used; (2) someone takes the customers' addresses from the list; (3) someone looks at the list and collects the phone numbers. What do you do with each one?",
+      "respuesta_modelo": "1 stays, with a control: the used code did not open on Wednesday. 2 does not apply: the list has no addresses. 3 stays open: the phone numbers are there and there is no record of who sees them.",
+      "explicacion": "1 stays, with a control: the used code did not open on Wednesday. 2 does not apply: the list has no addresses. 3 stays open: the phone numbers are there and there is no record of who sees them. The most likely mistake is to remove 1 too, because the control worked. It stays on the list so you know what to test again if the system changes. 2 and 3 look alike: what separates them is which data the list keeps."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At night, the alarm in a plant nursery goes off when the temperature drops too low. It was tested and it goes off. At that hour nobody is there, and it does not notify anywhere else. In July some plants were lost. There is money for a single improvement. Which one do you choose?",
+      "opciones": [
+        "A second alarm, the same as the first, at the other end of the nursery.",
+        "Having the warning reach someone who lives nearby and knows what to do.",
+        "A log that keeps each night's temperature, so that it can be reviewed."
+      ],
+      "explicacion": "Having the warning reach someone who lives nearby and knows what to do. The alarm detects, but nobody receives the warning or acts. Two alarms nobody hears fail for the same reason. The log helps to understand what happened and comes too late for the plants. Afterwards it has to be tested: one night, with the person at home."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a theater, the program that sells tickets uses the same account that manages everything: prices, salaries and sales. To sell, it needs to read the prices and the free seats, and note each sale. Someone proposes giving it an account that only reads. What do you answer, which permission would you give it, and with which two tests would you check it?",
+      "respuesta_modelo": "That only reading is not enough: it could not note the sale. I would give it an account that reads prices and seats, and notes sales. It cannot see salaries or change prices. First test: with that account, try to read a salary; it has to fail. Second: sell a test ticket; it has to be noted.",
+      "explicacion": "That only reading is not enough: it could not note the sale. I would give it an account that reads prices and seats, and notes sales. It cannot see salaries or change prices. First test: with that account, try to read a salary; it has to fail. Second: sell a test ticket; it has to be noted. The most likely mistake is to test only that what is forbidden fails. If selling does not work either, someone will go back to the account that can do everything. The new account does not prevent a false sale: it narrows what is lost if the program fails."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. You work in a bookstore. Payments are handled by an outside company, which says its controls work. A coworker wants to try to get into that company to check. What do you do?",
+      "opciones": [
+        "I help her, because a control nobody has tested does not count.",
+        "I tell her to try only once and not to copy anything.",
+        "I ask the company for its tests, and I do not try anything."
+      ],
+      "explicacion": "I ask the company for its tests, and I do not try anything. A control having to be checked does not give permission to test it on someone else's system. That takes written authorization from someone who can give it. Meanwhile, you note that control as stated and not checked. A single time is also access without permission."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. The manager of a warehouse gets about 200 warnings a day on her cell phone, almost all for doors left open for a minute. Last week, one warned about a forced door and she saw it three days later. The boss proposes adding a camera that sends more warnings to that same cell phone. Which layers are there today, what fails and what would you do?",
+      "respuesta_modelo": "There is a detection that gives warnings and that in practice is not looked at in time. Nothing for responding is on record. More warnings to the same cell phone fall from the same cause: one person who cannot keep up. I would stop warning about one-minute doors, send forced doors separately and write down who goes and what they do. I would test it with a pretend forced door, and measure how long someone takes to answer.",
+      "explicacion": "There is a detection that gives warnings and that in practice is not looked at in time. Nothing for responding is on record. More warnings to the same cell phone fall from the same cause: one person who cannot keep up. I would stop warning about one-minute doors, send forced doors separately and write down who goes and what they do. I would test it with a pretend forced door, and measure how long someone takes to answer. The most likely mistake is to say that detection is missing. The warning arrived; what failed was someone reading it and knowing what to do. It is not the manager's fault either: nobody can read 200 warnings a day properly. The camera may be useful afterwards, to see what happened."
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un agente revisó un gimnasio y anotó: «Alguien se lleva las huellas digitales guardadas en el molinete». ¿Qué constancia muestra que esa amenaza no corresponde?",
+      "opciones": [
+        "El encargado nunca escuchó que haya pasado algo así.",
+        "El molinete lee tarjetas y no tiene lector de huellas.",
+        "No consta dónde guarda los datos ese molinete."
+      ],
+      "correcta": 1,
+      "explicacion": "El molinete lee tarjetas y no tiene lector de huellas. El dato que nombra la amenaza no existe ahí. Que nadie lo haya escuchado no muestra que no pueda pasar. Que no conste dónde se guardan los datos es una pregunta abierta: si hubiera huellas, la amenaza quedaría."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "abierta",
+      "enunciado": "Volvé al cineclub Butaca. ¿Qué veredicto le diste a cada una de las cuatro amenazas y con qué constancia? ¿Qué agregaste?",
+      "respuesta_modelo": "La 1 queda abierta: no consta quién puede borrar (e). La 2 no corresponde: el público no tiene cuentas (a). La 3 queda, con control: se probó sin cuenta y no abrió (c). La 4 queda abierta: tres personas comparten la contraseña del correo (d), y nada dice quién manda cada aviso. Agregué que alguien reserve toda la sala con nombres inventados, porque se reserva solo con nombre y mail (a) y no consta que la página los compruebe.",
+      "explicacion": "La 1 queda abierta: no consta quién puede borrar (e). La 2 no corresponde: el público no tiene cuentas (a). La 3 queda, con control: se probó sin cuenta y no abrió (c). La 4 queda abierta: tres personas comparten la contraseña del correo (d), y nada dice quién manda cada aviso. Agregué que alguien reserve toda la sala con nombres inventados, porque se reserva solo con nombre y mail (a) y no consta que la página los compruebe. El error más probable es sacar la 3 junto con la 2. La 3 tiene un control para ese hecho; si mañana la planilla se comparte con un link, vuelve. La 2 habla de algo que no existe. Si para la 1 elegiste responder, una copia probada de la planilla sirve; para detectar, comparar la cantidad de reservas de un día al otro. Tu agregado puede ser otro si nombra algo que está en las constancias, como que un voluntario niegue haber mandado un aviso."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En tu lista de una biblioteca anotaste «alguien lee las fichas de papel del mostrador». Consta que están ahí, a la vista. La lista que hizo un agente no lo nombra. ¿Qué hacés con tu fila?",
+      "opciones": [
+        "La saco, porque el agente revisó más sistemas que yo.",
+        "La dejo, porque lo mío pesa más que lo de un agente.",
+        "La dejo, porque consta que las fichas están a la vista."
+      ],
+      "correcta": 2,
+      "explicacion": "La dejo, porque consta que las fichas están a la vista. Decide la constancia, no quién hizo la lista. La segunda llega al mismo lugar por una mala razón: con ese criterio también dejarías una fila tuya equivocada."
+    }
+  ]
+}

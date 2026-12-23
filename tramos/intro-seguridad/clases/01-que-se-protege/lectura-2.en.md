@@ -1,5 +1,5 @@
 ---
-original: b9d5803ae983
+original: 47229d125236
 ---
 # Permissions and risks: what access does the task require? (7 min)
 

@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club dice que su agente no puede borrar reservas «porque se lo pedimos y nunca lo hizo». ¿Qué constancia le pedirías y por qué la suya no alcanza?",
+      "respuesta_modelo": "Un intento de borrar una reserva inventada, en una copia, que el programa haya rechazado. Que se lo hayan pedido no lo impide, y que nunca haya pasado dice qué hizo hasta hoy, no qué puede hacer.",
+      "explicacion": "Un intento de borrar una reserva inventada, en una copia, que el programa haya rechazado. Que se lo hayan pedido no lo impide, y que nunca haya pasado dice qué hizo hasta hoy, no qué puede hacer. El error más probable es tomar el tiempo sin problemas como una prueba. Hay que buscar algo que frene la acción aunque el agente la intente."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un estudio contable puso una llave física en su correo. El contador sigue dejando los balances en una carpeta que abre cualquiera que tenga el link. Preocupa que alguien lea los balances sin permiso. ¿Se terminó el trabajo?",
+      "respuesta_modelo": "No. La carpeta es otro camino hacia lo mismo y la llave no lo toca. Falta saber quién tiene el link. Pedir cuenta y permiso en la carpeta corta ese camino sin esperar el dato.",
+      "explicacion": "No. La carpeta es otro camino hacia lo mismo y la llave no lo toca. Falta saber quién tiene el link. Pedir cuenta y permiso en la carpeta corta ese camino sin esperar el dato. El error más probable es mirar la medida más fuerte y no los caminos que quedan. Alcanza con uno entero para llegar."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una heladera comunitaria, cada persona anota en una planilla compartida qué comida retira. Cualquiera puede cambiar la planilla. Una organizadora dice: «Si alguien niega haber retirado algo, lo vemos ahí». ¿Qué le contestás?",
+      "respuesta_modelo": "Que la planilla ayuda en parte: muestra lo que dice hoy. Como cualquiera puede escribir un nombre, cambiar una fila o borrarla, no alcanza para mostrar quién retiró qué. Falta saber quién hizo cada anotación y que no se pueda cambiar sin que se note.",
+      "explicacion": "Que la planilla ayuda en parte: muestra lo que dice hoy. Como cualquiera puede escribir un nombre, cambiar una fila o borrarla, no alcanza para mostrar quién retiró qué. Falta saber quién hizo cada anotación y que no se pueda cambiar sin que se note. El error más probable es mirar que la lista existe y no quién puede cambiarla. Que alguien lo niegue tampoco prueba que mienta."
+    }
+  ]
+}

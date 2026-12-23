@@ -87,14 +87,14 @@
     {
       "id": "vf-cia-08",
       "tipo": "opcion",
-      "enunciado": "Un asistente de IA autorizado a leer una carpeta y a enviar correo procesa un mensaje que trae instrucciones adentro. Como ese pedido no lo escribió quien usa el asistente, no cuenta como inyección indirecta de instrucciones.",
+      "enunciado": "Un asistente de IA autorizado a leer una carpeta y a enviar correo procesa un mensaje que trae instrucciones adentro. Como ese pedido no lo escribió quien usa el asistente, no cuenta como indirect prompt injection.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Es justamente la inyección indirecta: el pedido no viene de quien usa el asistente, sino del material que procesa. Por eso la conexión se registra como un activo, con lo que puede leer y hacer. Clase 1."
+      "explicacion": "Es justamente indirect prompt injection: el pedido no viene de quien usa el asistente, sino del material que procesa. Por eso la conexión se registra como un activo, con lo que puede leer y hacer. Clase 1."
     },
     {
       "id": "vf-adv-01",
