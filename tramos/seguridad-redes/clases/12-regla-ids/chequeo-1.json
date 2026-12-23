@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la regla `alert http 10.13.1.0/24 any -> 10.13.2.8 any (…)`, el primer `any` y el segundo dicen cosas distintas. ¿Qué permite el segundo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el pedido salga de cualquier puerto del mostrador",
+        "Que el servidor atienda HTTP en cualquier puerto",
+        "Que el pedido vaya a cualquier servidor de esa red"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada lado de la flecha tiene una dirección y un puerto, en ese orden. El segundo `any` está después de `10.13.2.8`: es el puerto de destino. La primera opción describe el otro `any`. La tercera confunde el puerto con la dirección, que está fija en un solo servidor. Leé siempre de a pares: dirección y puerto, flecha, dirección y puerto."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Alguien quiere saber si un equipo del mostrador reemplaza un turno con el método `PUT`. Escribe esta parte: `content:\"PUT\"; http.method;`. ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `http.method` va antes del `content` al que se aplica",
+        "Que está bien: las dos opciones están y el orden no importa",
+        "Que sobra `http.method`, porque la regla ya dice `http`"
+      ],
+      "correcta": 0,
+      "explicacion": "`http.method` elige el lugar para los `content` que vienen **después**. Escrito así, el texto se busca sin ese lugar elegido, y la regla pregunta otra cosa. La segunda es el error más común, porque en otros lenguajes el orden de las opciones da igual. La tercera confunde el protocolo con la parte del pedido: sin `http.method`, «PUT» podría estar en la ruta o en el cuerpo."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Llega un aviso con el texto «Alguien borra un turno», de `10.13.1.5` a `10.13.2.8`. El encargado dice: «Ya sabemos quién fue y qué borró». ¿Qué se sabe y qué falta?",
+      "respuesta_modelo": "Se sabe que desde la dirección 10.13.1.5 salió un pedido con el método DELETE hacia turnos, en una conexión establecida. No se sabe quién usaba ese equipo, ni si fue una persona o un programa, ni si el turno se borró: el servidor pudo contestar que no. Para lo último miraría la respuesta o el registro del servidor.",
+      "explicacion": "La regla mira el pedido, así que el aviso habla del pedido. «Lo borró» necesita la respuesta o el estado del servidor, y «fue tal persona» necesita saber quién estaba en ese equipo. Está bien cualquier respuesta que separe esas tres cosas: se pidió, se hizo y quién lo hizo."
+    }
+  ]
+}

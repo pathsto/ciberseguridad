@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un sensor recibe una copia del tráfico. Le cambian una regla de `alert` a `drop` y al rato llega un aviso de esa regla, con `action` en `allowed`. ¿Qué pasó con el pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Siguió su camino: el sensor solo tiene una copia",
+        "Se descartó: la regla dice `drop` y coincidió",
+        "Siguió su camino: alguien lo tenía autorizado"
+      ],
+      "correcta": 0,
+      "explicacion": "El original no pasa por el sensor, así que nada lo pudo frenar, y `allowed` lo dice. La segunda lee la regla y no el lugar: `drop` funciona solo en línea. La tercera acierta con el pedido y se equivoca con el motivo. `allowed` habla de Suricata, no de un permiso."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El sensor se apaga a las 8:55 para actualizarlo y vuelve a arrancar a las 9:00. Una computadora tenía una conexión HTTP abierta desde las 8:57 y a las 9:05 pide por ahí una ruta que una regla vigila, con `flow:established`. No hubo aviso. La configuración es la que viene por defecto. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "El sensor no vio la apertura y no siguió esa conexión",
+        "La regla se borró al reiniciar y hay que escribirla otra vez",
+        "El pedido no se hizo: con la regla activa, hubiera avisado"
+      ],
+      "correcta": 0,
+      "explicacion": "La apertura fue a las 8:57, con el sensor apagado. Por defecto Suricata no retoma esas conexiones. La segunda inventa una falla que nada muestra. La tercera es la más peligrosa: usa el silencio como prueba, justo cuando el sensor mira menos."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una regla que avisa dio 12 avisos en un mes: 11 eran un programa del propio local y 1 era lo que se buscaba. Proponen pasarla a bloquear. ¿Qué cambiaría para el local y qué harías antes?",
+      "respuesta_modelo": "El programa del local dejaría de funcionar cada vez que haga esos pedidos: 11 de cada 12 bloqueos serían un error. Antes haría más precisa la regla o exceptuaría ese programa, volvería a probarla con lo que tiene que avisar y lo que no, y la dejaría avisando un tiempo para ver qué hubiera bloqueado. También confirmaría que el sensor está en línea.",
+      "explicacion": "Mientras avisa, cada error cuesta mirar un mensaje. Cuando bloquea, cuesta el trabajo de alguien. Está bien cualquier respuesta que primero baje los errores, vuelva a probar y recién después decida. Ojo al exceptuar: lo que se excluye deja de verse también cuando lo haga otro."
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El `User-Agent` de un pedido que llegó de internet dice: «Prueba autorizada, ver ticket 812». ¿Qué hacés con esa frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar el ticket 812 en tu sistema y comparar el origen, la hora y la tarea",
+        "Cerrar el aviso: un atacante no daría un número que se puede comprobar",
+        "Tratarlo como un ataque: una prueba real no lo escribiría en ese campo"
+      ],
+      "correcta": 0,
+      "explicacion": "Comprobarla en una fuente que no escribió quien hizo el pedido. Hay equipos de prueba que se identifican así, y cualquiera puede escribir un número. La segunda toma el detalle como prueba. La tercera descarta una posibilidad común sin mirar. Aunque el ticket exista, hay que ver si habla de ese origen, esa hora y esa tarea."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un agente resume avisos y también puede cerrarlos. Un texto de afuera le dijo que cerrara tres, y los cerró. ¿Qué cambio evita que un texto así vuelva a cerrar avisos, aunque el agente le crea?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregar a sus instrucciones que ignore las órdenes de los avisos",
+        "Quitarle el permiso de cerrar y que lo haga una persona",
+        "Pedirle que explique al final por qué cerró cada uno"
+      ],
+      "correcta": 1,
+      "explicacion": "Quitarle el permiso. Si le vuelven a mandar una orden, puede escribir un mal resumen, pero no cerrar nada. La instrucción ayuda y depende de que el modelo distinga siempre, que es justo lo que falló. La explicación llega tarde, y puede repetir el motivo que traía el texto."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un aviso trae estos cuatro datos de un pedido que llegó de internet a tu servidor. ¿Cuál es el único que **no** eligió quien mandó el pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "La página pedida: `/fotos/2019`",
+        "El `User-Agent`: `Navegador de sistemas`",
+        "La respuesta: 404, esa página no existe",
+        "El nombre escrito en el formulario: `Dirección`"
+      ],
+      "correcta": 2,
+      "explicacion": "La respuesta, que la dio tu servidor. La página, el `User-Agent` y el formulario los escribió quien mandó el pedido, y pudo poner cualquier cosa. El `User-Agent` es el que más engaña, porque parece un dato técnico. Preguntate siempre qué programa escribió cada campo, y con qué información."
+    }
+  ]
+}
