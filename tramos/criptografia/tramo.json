@@ -67,7 +67,8 @@
     {
       "numero": 6,
       "titulo": "Nonces: una sola vez con cada clave",
-      "practica": "Idea: un nonce puede ser público, pero no puede repetirse con la misma clave. Leer en inglés el §3.1 y el §5.1.1 del RFC 5116 y el §8.3 de la SP 800-38D del NIST. Cifrar con AES-CTR dos mensajes propios con la misma clave y el mismo nonce, y recuperar uno a partir del otro y de los dos textos cifrados. Después, con nonces de 16 bits al azar, predecir y contar cuántos mensajes pasan hasta la primera repetición. Por último, revisar tres diseños en papel (al azar, contador guardado en un archivo y contador en dos equipos con la misma clave) y decir en cuáles una copia restaurada o un reinicio repite un nonce. Los dos experimentos son demostraciones con datos inventados. Se apoya en la clase 5 y usa la cuenta de coincidencias de la clase 3."
+      "practica": "Idea: un nonce puede ser público, pero no puede repetirse con la misma clave. Leer en inglés el §3.1 y el §5.1.1 del RFC 5116 y el §8.3 de la SP 800-38D del NIST. Cifrar con AES-CTR dos mensajes propios con la misma clave y el mismo nonce, y recuperar uno a partir del otro y de los dos textos cifrados. Después, con nonces de 16 bits al azar, predecir y contar cuántos mensajes pasan hasta la primera repetición. Por último, revisar tres diseños en papel (al azar, contador guardado en un archivo y contador en dos equipos con la misma clave) y decir en cuáles una copia restaurada o un reinicio repite un nonce. Los dos experimentos son demostraciones con datos inventados. Se apoya en la clase 5 y usa la cuenta de coincidencias de la clase 3.",
+      "carpeta": "06-nonces"
     },
     {
       "numero": 7,
