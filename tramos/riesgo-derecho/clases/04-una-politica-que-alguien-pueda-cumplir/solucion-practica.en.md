@@ -1,5 +1,5 @@
 ---
-original: 44b63308ac76
+original: 0c4681c27b77
 ---
 # One solution to compare with
 
@@ -33,7 +33,7 @@ Rule **10** touches every moment: there is no way to ask for an exception and ev
 
 **What has to match:** 1 against 2; Darío absent on Saturday for 4; 6 against the agent and the assistant; 8, which the teachers can never follow; and 9, where you cannot tell. There may be more rules noted at one moment, if the line shows it. In d, “something is missing” is valid too, because there are no school phones.
 
-**How many could be followed as they stood?** On their own, 3 and 5 are not impossible. Rule 3 costs more than it gives. Rule 5 clashes every time answering needs a piece of data.
+**How many could be followed as they stood?** There is no single number: it depends on whether you look at them alone or together. What matters is what makes them clash. Rule 1 falls with rule 2, and rule 4 falls on Saturday. Rule 3 costs more than it gives. Rule 5 clashes every time answering needs a piece of data.
 
 ## 3. A reference policy
 
@@ -48,18 +48,18 @@ Rule **10** touches every moment: there is no way to ask for an exception and ev
 > *Who:* the owner of the account. *What they do:* change it for one they have not used before. *When:* the same day Darío tells them, or they suspect that someone else knows it. It is not changed by the calendar. *Record:* the date of the notice in the Support mailbox and that of the change in the identity system. *Does not show:* whether the new password is used elsewhere, or a suspicion nobody mentioned. *If they cannot:* they call the landline and ask for the account to be blocked until they change it.
 >
 > **3. Share students’ data only with those who need it.**
-> *Who:* Enrolment and Administration. *What they do:* keep the data only on the platform and in the folder. They share a group’s list, without asking for approval, only with the school account of whoever teaches that group. They answer each student about their own data, and only at the address they enrolled with. Tomás configures the agent with that same limit. *When:* every time the group changes or an enquiry arrives. *Record:* the folder keeps which account it was shared with; the agent, each answer. *Does not show:* whether someone copied the list afterwards. *If they cannot:* they wait for the system to come back and call the landline. They do not send it any other way.
+> *Who:* Enrolment and Administration. *What they do:* keep the data only on the platform and in the folder. They share a group’s list, without asking for approval, only with the school account of whoever teaches that group. They answer each student about their own data, and only at the address they enrolled with. Tomás configures the agent with that same limit. *When:* every time the group changes or an enquiry arrives. *Record:* the folder keeps which account it was shared with; the agent, each answer. *Does not show:* whether someone copied the list afterwards, or which address a person replied to. *If they cannot:* they wait for the system to come back and call the landline. They do not send it any other way.
 >
 > **4. Use only the AI tools the school signed up for.**
-> *Who:* everyone who works at the school. *What they do:* use the exercise assistant to prepare exercises, without entering students’ data. Enquiries are answered by the agent. *When:* whenever they use AI for work. *Record:* the assistant keeps the text that was entered. *Does not show:* whether someone used another tool on their own. *If they cannot:* if they need another one, they ask for an exception before using it.
+> *Who:* everyone who works at the school. *What they do:* use the exercise assistant to prepare exercises, without entering students’ data. The agent is used only to answer enquiries and propose refunds. *When:* whenever they use AI for work. *Record:* the assistant keeps the text that was entered. *Does not show:* whether someone used another tool on their own. *If they cannot:* if they need another one, they ask for an exception before using it.
 >
 > **5. Approve every refund.**
-> *Who:* Nora, Raúl or Celia, with their own account. *What they do:* review the refund the agent proposed and approve or reject it. *When:* before it is paid, and within two working days. *Record:* the platform keeps who approved it. *Does not show:* how carefully they looked at it. *If they cannot:* the refund stays pending. Nobody from another area approves it.
+> *Who:* Nora, Raúl or Celia, with their own account. *What they do:* review the refund the agent proposed and approve or reject it. *When:* before it is paid, and within two working days. *Record:* the platform keeps who approved it. *Does not show:* how carefully they looked at it, or whether the deadline was met. *If they cannot:* the refund stays pending. Nobody from another area approves it.
 >
 > **6. Report a problem.**
 > *Who:* anyone who lost a device, opened something that seemed strange or saw data where it did not belong. *What they do:* call the landline; outside working hours, they leave a message. Whoever answers writes it down in the Support mailbox. *When:* as soon as they notice. *Record:* the day and time of the call. *Does not show:* what nobody reported. *If they cannot:* they ask someone else at the school to call. Reporting is not sanctioned, not even if the person made a mistake.
 >
-> **Exceptions.** They are requested from Elvira by email: which rule, why, until when and what is done in the meantime. Elvira answers by email and writes them down in a list. They last 30 days at most; without a date they are not valid. When they expire, the rule comes back, and to carry on you have to ask for another. If Elvira asks for one, Nora decides. **These do not allow exceptions:** logging in with the password alone, sending students’ data to a personal email address or to a link anyone can open, entering it into the exercise assistant, and paying a refund without Administration’s approval.
+> **Exceptions.** They are requested from Elvira by email: which rule, why, until when and what is done in the meantime. Elvira answers by email and writes them down in a list. They last 30 days at most; without a date they are not valid. When they expire, the rule comes back, and to carry on you have to ask for another. If Elvira asks for one, Nora decides. **These do not allow exceptions:** logging in with the password alone, sending a group’s list to a personal email address or to a link anyone can open, entering students’ data into the exercise assistant, and paying a refund without Administration’s approval.
 >
 > **Advice**
 >
@@ -84,7 +84,7 @@ Rule **10** touches every moment: there is no way to ask for an exception and ev
 
 **What has to match:** no more than six rules; a way to log in without a personal phone; no everyday Saturday task depends on Darío; no password change by the calendar; the two tools allowed, with their limits; a way to report that does not require logging in to a system; and exceptions with a date.
 
-**Where something else is valid:** five rules, if you merged two. Another maximum length for an exception, if it is a date and not “for now”. Someone else granting them, if they can decide and do not grant them to themselves. Keeping old rule 5, if you gave it a deadline that can be met. A record that shows only part of it is also valid, if you said so: rule 4 is the clearest case.
+**Where something else is valid:** five rules, if you merged two. Another maximum length for an exception, if it is a date and not “for now”. Someone else granting them, if they can decide and do not grant them to themselves. Keeping old rule 5, if you gave it a deadline that can be met. A record that shows only part of it is also valid, if you said so: rule 4 is the clearest case. There are six keys for 22 people: if more than six choose one, more have to be obtained before the rule comes into force.
 
 ## 4. The ten situations
 
@@ -92,7 +92,7 @@ Rule **10** touches every moment: there is no way to ask for an exception and ev
 | --- | --- | --- |
 | 1 | Yes | Rule 1: “a security key that Darío gives them” |
 | 2 | Yes | Rule 3: “without asking for approval, only with the school account of whoever teaches that group” |
-| 3 | No | Exceptions: “sending students’ data to a personal email address” does not allow them. Even though it is the same list as in 2 |
+| 3 | No | Exceptions: “sending a group’s list to a personal email address” does not allow them. Even though it is the same list as in 2 |
 | 4 | Yes | Rule 4: “use the exercise assistant to prepare exercises” |
 | 5 | No | Rule 4: “without entering students’ data”. It does not matter that Celia can see that list on the platform |
 | 6 | No | Rule 5: “before it is paid”, and nobody from Administration works on Sundays. It stays pending |

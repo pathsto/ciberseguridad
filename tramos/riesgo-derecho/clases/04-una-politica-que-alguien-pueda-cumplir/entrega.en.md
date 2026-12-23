@@ -10,7 +10,7 @@ Copy your answer to the opening question without changing it. Then answer:
 - What I wrote about what happens between 8 and 10 is a clash from this class…, because the rule needs…
 - My sign said… Of the five parts, it lacked…
 - Now I would write this rule… If the case does not say something I need, I note who I would ask.
-- A decision I changed, and the evidence that changed it (a moment of the day, a situation that gave two answers or a record that did not show what I thought). If I did not change any, what held it up.
+- A decision I changed, and the evidence that changed it (a moment of the day, a situation that gave two answers or a record that did not show what I thought). If I did not change any, what supported it.
 
 ## Present your work (8 min)
 

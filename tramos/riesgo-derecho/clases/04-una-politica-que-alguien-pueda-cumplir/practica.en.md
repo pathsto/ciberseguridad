@@ -1,9 +1,9 @@
 ---
-original: e32a13e53d72
+original: ec7e4486d6be
 ---
 # From ten rules to six
 
-The practice adds up to 150 minutes in six parts. You can stop at the end of any of them: “To pick it up again” says what to save. If you do it over two days, the best place to stop is after part 2.
+The practice adds up to 165 minutes in six parts. You can stop at the end of any of them: “To pick it up again” says what to save. If you do it over two days, the best place to stop is after part 2.
 
 **Help allowed: documentation** in part 1: the linked texts, the readings and a dictionary. In parts 2 to 6, **no help**: only your notes, the readings and what the instructions show. Paper is enough. Everything is free and needs no account.
 
@@ -29,7 +29,7 @@ The cases are fictional. Do not add names or data of real people or organization
 
 **To pick it up again:** save your answers.
 
-## 2. Walk through the day with the policy (30 min)
+## 2. Walk through the day with the policy (35 min)
 
 **The school’s fact sheet.** Fictional case. This is everything that is known:
 
@@ -92,7 +92,7 @@ When you finish, see whether each of the ten rules has appeared. If one is missi
 
 **To pick it up again:** save the table.
 
-## 3. Write the new policy (45 min)
+## 3. Write the new policy (55 min)
 
 You took the clashes to management and Elvira decided this:
 
@@ -100,7 +100,7 @@ You took the clashes to management and Elvira decided this:
 - **Data.** Students’ data is kept on the platform and in the folder. A group’s list is shared only with the school account of whoever teaches that group, and no approval is needed for that. It never goes to a personal email address or to a link that anyone can open: that does not allow exceptions. Each student gets answers about their own data, and only at the address they enrolled with.
 - **AI.** The two tools the school signed up for are used, each for its own purpose. Another one, only with a written exception. Students’ data is not entered into the exercise assistant, and that does not allow exceptions either.
 - **Refunds.** They are always approved by a person from Administration.
-- **Reports.** Anyone has to be able to report a problem even if they cannot log in to any system. Reporting is not sanctioned, not even if the person made a mistake.
+- **Reports.** Anyone who notices something that may be a security problem has to report it right away, even if they are not sure. They have to be able to do it even if they cannot log in to any system. Reporting is not sanctioned, not even if the person made a mistake.
 - **Saturdays.** Whatever is needed to log in and teach on a Saturday is solved that day, without Elvira or Darío.
 
 She decided nothing about passwords: use what you read in part 1.

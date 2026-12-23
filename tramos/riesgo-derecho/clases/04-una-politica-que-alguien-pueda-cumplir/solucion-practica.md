@@ -30,7 +30,7 @@ La **10** toca todos los momentos: no hay manera de pedir una excepción y todo 
 
 **Lo que tiene que coincidir:** 1 con 2; Darío ausente el sábado para la 4; la 6 contra el agente y el asistente; la 8, que los docentes nunca pueden cumplir; y la 9, que no se nota. Puede haber más reglas anotadas en un momento, si la línea lo muestra. En d también vale «falta algo», porque no hay teléfonos de la academia.
 
-**¿Cuántas se podían cumplir tal como están?** Solas, la 3 y la 5 no son imposibles. La 3 cuesta más de lo que da. La 5 choca cada vez que contestar necesita un dato.
+**¿Cuántas se podían cumplir tal como están?** No hay un número único: depende de si las mirás solas o juntas. Lo que importa es qué las hace chocar. La 1 cae con la 2, y la 4 cae el sábado. La 3 cuesta más de lo que da. La 5 choca cada vez que contestar necesita un dato.
 
 ## 3. Una política de referencia
 
@@ -45,18 +45,18 @@ La **10** toca todos los momentos: no hay manera de pedir una excepción y todo 
 > *Quién:* la dueña o el dueño de la cuenta. *Qué hace:* la cambia por otra que no usó antes. *Cuándo:* el mismo día en que Darío le avisa, o en que sospecha que otra persona la conoce. No se cambia por calendario. *Dato:* la fecha del aviso en la casilla de Soporte y la del cambio en el sistema de identidad. *No muestra:* si la contraseña nueva se usa en otro lado, ni una sospecha que nadie contó. *Si no puede:* llama al teléfono fijo y pide que bloqueen la cuenta hasta cambiarla.
 >
 > **3. Compartir datos de estudiantes solo con quien los necesita.**
-> *Quién:* Inscripciones y Administración. *Qué hace:* guarda los datos solo en la plataforma y en la carpeta. Comparte la lista de un grupo, sin pedir aprobación, únicamente con la cuenta de la academia de quien le da clase. Contesta a cada estudiante sobre sus propios datos, solo a la dirección con la que se inscribió. Tomás configura al agente con ese mismo límite. *Cuándo:* cada vez que cambia el grupo o llega una consulta. *Dato:* la carpeta guarda con qué cuenta se compartió; el agente, cada respuesta. *No muestra:* si alguien copió la lista después. *Si no puede:* espera a que vuelva el sistema y avisa al teléfono fijo. No la manda por otro lado.
+> *Quién:* Inscripciones y Administración. *Qué hace:* guarda los datos solo en la plataforma y en la carpeta. Comparte la lista de un grupo, sin pedir aprobación, únicamente con la cuenta de la academia de quien le da clase. Contesta a cada estudiante sobre sus propios datos, solo a la dirección con la que se inscribió. Tomás configura al agente con ese mismo límite. *Cuándo:* cada vez que cambia el grupo o llega una consulta. *Dato:* la carpeta guarda con qué cuenta se compartió; el agente, cada respuesta. *No muestra:* si alguien copió la lista después, ni a qué dirección contestó una persona. *Si no puede:* espera a que vuelva el sistema y avisa al teléfono fijo. No la manda por otro lado.
 >
 > **4. Usar solo las herramientas de IA contratadas.**
-> *Quién:* todas las personas que trabajan en la academia. *Qué hace:* usa el asistente de ejercicios para preparar ejercicios, sin cargar datos de estudiantes. Las consultas las contesta el agente. *Cuándo:* siempre que use IA para el trabajo. *Dato:* el asistente guarda el texto que se cargó. *No muestra:* si alguien usó otra herramienta por su cuenta. *Si no puede:* si necesita otra, pide una excepción antes de usarla.
+> *Quién:* todas las personas que trabajan en la academia. *Qué hace:* usa el asistente de ejercicios para preparar ejercicios, sin cargar datos de estudiantes. El agente se usa solo para contestar consultas y proponer devoluciones. *Cuándo:* siempre que use IA para el trabajo. *Dato:* el asistente guarda el texto que se cargó. *No muestra:* si alguien usó otra herramienta por su cuenta. *Si no puede:* si necesita otra, pide una excepción antes de usarla.
 >
 > **5. Aprobar cada devolución.**
-> *Quién:* Nora, Raúl o Celia, con su propia cuenta. *Qué hace:* revisa la devolución que propuso el agente y la aprueba o la rechaza. *Cuándo:* antes de que se pague, y dentro de los dos días hábiles. *Dato:* la plataforma guarda quién aprobó. *No muestra:* con cuánta atención la miró. *Si no puede:* la devolución queda pendiente. Nadie de otra área la aprueba.
+> *Quién:* Nora, Raúl o Celia, con su propia cuenta. *Qué hace:* revisa la devolución que propuso el agente y la aprueba o la rechaza. *Cuándo:* antes de que se pague, y dentro de los dos días hábiles. *Dato:* la plataforma guarda quién aprobó. *No muestra:* con cuánta atención la miró, ni si se cumplió el plazo. *Si no puede:* la devolución queda pendiente. Nadie de otra área la aprueba.
 >
 > **6. Avisar de un problema.**
 > *Quién:* cualquier persona que perdió un equipo, abrió algo que le pareció raro o vio datos donde no iban. *Qué hace:* llama al teléfono fijo; fuera de horario, deja un mensaje. Quien atiende lo anota en la casilla de Soporte. *Cuándo:* apenas lo nota. *Dato:* el día y la hora de la llamada. *No muestra:* lo que nadie avisó. *Si no puede:* le pide a otra persona de la academia que llame. Avisar no se sanciona, tampoco si la persona se equivocó.
 >
-> **Excepciones.** Se piden por correo a Elvira: qué regla, por qué, hasta cuándo y qué se hace mientras tanto. Elvira contesta por correo y las anota en una lista. Duran 30 días como mucho; sin fecha no valen. Al vencer, vuelve la regla, y para seguir hay que pedir otra. Si la pide Elvira, decide Nora. **No admiten excepciones:** entrar con la contraseña sola, mandar datos de estudiantes a un correo personal o a un enlace que abre cualquiera, cargarlos en el asistente de ejercicios, y pagar una devolución sin aprobación de Administración.
+> **Excepciones.** Se piden por correo a Elvira: qué regla, por qué, hasta cuándo y qué se hace mientras tanto. Elvira contesta por correo y las anota en una lista. Duran 30 días como mucho; sin fecha no valen. Al vencer, vuelve la regla, y para seguir hay que pedir otra. Si la pide Elvira, decide Nora. **No admiten excepciones:** entrar con la contraseña sola, mandar la lista de un grupo a un correo personal o a un enlace que abre cualquiera, cargar datos de estudiantes en el asistente de ejercicios, y pagar una devolución sin aprobación de Administración.
 >
 > **Consejos**
 >
@@ -81,7 +81,7 @@ La **10** toca todos los momentos: no hay manera de pedir una excepción y todo 
 
 **Lo que tiene que coincidir:** no más de seis reglas; una manera de entrar sin teléfono personal; nada habitual del sábado depende de Darío; ningún cambio de contraseña por calendario; las dos herramientas permitidas y sus límites; un aviso que no pide entrar a un sistema; y excepciones con fecha.
 
-**Donde vale otra cosa:** cinco reglas, si juntaste dos. Otro plazo de excepción, si es una fecha y no «por ahora». Otra persona que las dé, si puede decidir y no se la da a sí misma. Guardar la regla 5 vieja, si le pusiste un plazo que se pueda cumplir. Un dato que solo muestra una parte también vale, si lo dijiste: la regla 4 es el caso más claro.
+**Donde vale otra cosa:** cinco reglas, si juntaste dos. Otro plazo de excepción, si es una fecha y no «por ahora». Otra persona que las dé, si puede decidir y no se la da a sí misma. Guardar la regla 5 vieja, si le pusiste un plazo que se pueda cumplir. Un dato que solo muestra una parte también vale, si lo dijiste: la regla 4 es el caso más claro. Hay seis llaves para 22 personas: si las eligen más de seis, hay que conseguir otras antes de que la regla empiece a regir.
 
 ## 4. Las diez situaciones
 
@@ -89,7 +89,7 @@ La **10** toca todos los momentos: no hay manera de pedir una excepción y todo 
 | --- | --- | --- |
 | 1 | Sí | Regla 1: «una llave física que le entrega Darío» |
 | 2 | Sí | Regla 3: «sin pedir aprobación, únicamente con la cuenta de la academia de quien le da clase» |
-| 3 | No | Excepciones: «mandar datos de estudiantes a un correo personal» no las admite. Aunque sea la misma lista que en la 2 |
+| 3 | No | Excepciones: «mandar la lista de un grupo a un correo personal» no las admite. Aunque sea la misma lista que en la 2 |
 | 4 | Sí | Regla 4: «usa el asistente de ejercicios para preparar ejercicios» |
 | 5 | No | Regla 4: «sin cargar datos de estudiantes». No importa que Celia pueda ver esa lista en la plataforma |
 | 6 | No | Regla 5: «antes de que se pague», y el domingo no trabaja nadie de Administración. Queda pendiente |

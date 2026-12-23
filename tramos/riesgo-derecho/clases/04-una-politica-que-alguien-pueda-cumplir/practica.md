@@ -1,6 +1,6 @@
 # De diez reglas a seis
 
-La práctica suma 150 minutos en seis partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos días, el mejor corte es después de la parte 2.
+La práctica suma 165 minutos en seis partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos días, el mejor corte es después de la parte 2.
 
 **Ayuda permitida: documentación** en la parte 1: los textos enlazados, las lecturas y un diccionario. En las partes 2 a 6, **sin ayuda**: solo tus notas, las lecturas y lo que muestra la consigna. Alcanza con papel. Todo es gratis y sin cuenta.
 
@@ -26,7 +26,7 @@ Los casos son ficticios. No agregues nombres ni datos de personas u organizacion
 
 **Para retomar:** guardá las respuestas.
 
-## 2. Recorrer el día con la política (30 min)
+## 2. Recorrer el día con la política (35 min)
 
 **Ficha de la academia.** Caso ficticio. Esto es todo lo que se sabe:
 
@@ -89,7 +89,7 @@ Al terminar, fijate si apareció cada una de las diez reglas. Si falta alguna, b
 
 **Para retomar:** guardá la tabla.
 
-## 3. Escribir la política nueva (45 min)
+## 3. Escribir la política nueva (55 min)
 
 Llevaste los choques a la dirección y Elvira decidió esto:
 
@@ -97,7 +97,7 @@ Llevaste los choques a la dirección y Elvira decidió esto:
 - **Datos.** Los de estudiantes se guardan en la plataforma y en la carpeta. La lista de un grupo se comparte solo con la cuenta de la academia de quien le da clase, y para eso no hace falta pedir aprobación. Nunca va a un correo personal ni a un enlace que abre cualquiera: eso no admite excepciones. A cada estudiante se le contesta sobre sus propios datos, y solo a la dirección con la que se inscribió.
 - **IA.** Se usan las dos herramientas contratadas, cada una para lo suyo. Otra, solo con una excepción escrita. Al asistente de ejercicios no se le cargan datos de estudiantes, y eso tampoco admite excepciones.
 - **Devoluciones.** Las aprueba siempre una persona de Administración.
-- **Avisos.** Cualquiera tiene que poder avisar de un problema aunque no pueda entrar a ningún sistema. Avisar no se sanciona, tampoco si la persona se equivocó.
+- **Avisos.** Quien nota algo que puede ser un problema de seguridad tiene que avisar enseguida, aunque tenga dudas. Tiene que poder hacerlo aunque no pueda entrar a ningún sistema. Avisar no se sanciona, tampoco si la persona se equivocó.
 - **Sábados.** Lo que hace falta para entrar y dar clase un sábado se resuelve ese día, sin Elvira ni Darío.
 
 Sobre las contraseñas no decidió nada: usá lo que leíste en la parte 1.

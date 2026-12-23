@@ -6,7 +6,7 @@ Una **política** (*policy*) es el conjunto de reglas que una organización se p
 
 Una política puede leerse muy bien y no servir para nada. «Se cuidarán los datos con el mayor compromiso» no le dice a nadie qué hacer hoy a las 9. Tampoco permite saber, a fin de mes, si se hizo.
 
-El National Cyber Security Centre (NCSC), el organismo público británico de ciberseguridad, describe dos maneras de equivocarse. Si las reglas entran en demasiado detalle, pronto se vuelven pesadas y viejas. Si son vagas, la gente queda sola frente a un riesgo que no sabe manejar. En los dos casos se pierden las ganas de ocuparse del tema.
+El National Cyber Security Centre (NCSC), el organismo público británico de ciberseguridad, describe dos maneras de equivocarse. Si las reglas entran en demasiado detalle, pronto se vuelven pesadas y viejas. Si son vagas, la gente queda sola frente a un riesgo que no sabe manejar. En los dos casos se pueden perder las ganas de ocuparse del tema.
 
 ## Un caso resuelto
 

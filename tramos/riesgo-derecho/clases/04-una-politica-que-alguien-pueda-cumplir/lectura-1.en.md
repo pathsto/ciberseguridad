@@ -1,5 +1,5 @@
 ---
-original: 6f55728bd6ed
+original: dd62e909c7f3
 ---
 # The five parts of a rule
 
@@ -9,7 +9,7 @@ A **policy** is the set of rules an organization gives itself in order to work. 
 
 A policy can read very well and be of no use at all. “Data will be looked after with the utmost commitment” does not tell anyone what to do today at 9. Nor does it let you know, at the end of the month, whether it was done.
 
-The National Cyber Security Centre (NCSC), the UK’s public cyber security body, describes two ways of getting it wrong. If the rules go into too much detail, they soon become unwieldy and outdated. If they are vague, people are left alone with a risk they do not know how to handle. Either way, people lose the will to deal with the subject.
+The National Cyber Security Centre (NCSC), the UK’s public cyber security body, describes two ways of getting it wrong. If the rules go into too much detail, they soon become unwieldy and outdated. If they are vague, people are left alone with a risk they do not know how to handle. Either way, people may lose the will to deal with the subject.
 
 ## A worked case
 
