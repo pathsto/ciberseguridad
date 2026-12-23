@@ -1,0 +1,103 @@
+{
+  "original": "344087714e49",
+  "titulo": "From the database to the page",
+  "objetivos": [
+    "Open one connection per HTTP request, with foreign keys turned on, and close it at the end.",
+    "Write a list’s query with an explicit order, and a detail’s with parameters and its 404.",
+    "Tell a database with no rows from a database with no tables, and decide what is shown.",
+    "Check with five cases that the data are still there after a restart and after creating the database again.",
+    "Explain what the command that creates the database does the second time it’s run, and what it doesn’t solve."
+  ],
+  "saber_antes": [
+    "Write SQL queries with WHERE and ORDER BY, and pass values with `?` from Python, as in classes 2 and 12 of Data and databases.",
+    "Know what a foreign key is and what committing a transaction means, as in classes 8 and 9 of Data and databases. The class recalls it in one sentence.",
+    "Recognise the method, the path and the code of an HTTP request, as in class 12 of Computer networks.",
+    "You don’t need to have used Flask: the first reading explains what is used, and the practice brings an application that already works."
+  ],
+  "entender": [
+    "Why what’s in a list in the program is lost on restarting and what’s in the database isn’t, and what a restart doesn’t prove.",
+    "What has to happen the second time someone runs the command that creates the database."
+  ],
+  "construir": {
+    "que": "The two pages of a small Flask application, the list and the detail of the repairs, with the data stored in a SQLite database: one connection per request, queries with an order and with parameters, and a command that creates the tables without deleting what’s there. And a table of five cases, with what you expected and what you observed.",
+    "comprobar": "Write what you expect in each case before testing it. Then change a piece of data from another program, restart the server and run the command that creates the database again: the rows have to still be there. `python ../laboratorio.py revisar` repeats everything with other repairs, in new databases. To test that you understood it, explain why an uncommitted change isn’t seen: if your answer is “you have to restart”, something is missing."
+  },
+  "bibliografia": {
+    "flask-base": {
+      "para_que": "In English: there is no Spanish edition. “Connect to the Database” and “Create the Tables” are the practice’s reading."
+    },
+    "flask-contexto": {
+      "para_que": "In English. “Storing Data”: what `g` is, how long it lasts and how what was left there is closed."
+    },
+    "sqlite-claves": {
+      "para_que": "In English. §2: foreign keys are turned on in each connection."
+    },
+    "sqlite-select": {
+      "para_que": "In English. §4: without `ORDER BY`, the order of the rows is undefined."
+    },
+    "sqlite-create": {
+      "para_que": "In English. What `IF NOT EXISTS` does when the table is already there."
+    },
+    "sqlite-isolation": {
+      "para_que": "In English. When a connection sees what another one changed."
+    },
+    "python-sqlite-es": {
+      "para_que": "In Spanish, with untranslated parts. `connect`, `fetchone`, `fetchall` and placeholders."
+    },
+    "python-sqlite-en": {
+      "para_que": "The same page, in English."
+    },
+    "jinja-plantillas": {
+      "para_que": "In English. What `{% else %}` shows in a `for` that had no elements."
+    },
+    "python-venv-es": {
+      "para_que": "In Spanish, with some untranslated paragraphs. §12.2: creating and activating a virtual environment on each system."
+    },
+    "python-venv-en": {
+      "para_que": "The same page, in English."
+    },
+    "flask-sqlite": {
+      "para_que": "In English. Another way of writing the same thing, with a function that shortens the queries."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The workshop’s appointments (8 min)",
+      "texto": "Fictional case. A bicycle workshop writes its appointments on a page, which keeps them in a list in the program itself. On Thursday they load eight. That night the computer is restarted, and on Friday none are left. Someone changes the program so that it stores the appointments in a database. It works: they restart on Saturday and on Sunday, and the appointments are still there. On Monday, whoever opens the workshop follows the instructions: “Step 1: create the database. Step 2: start the server”. Step 1 answers “Done.” and there’s no error at all, but the page is empty. Why were Thursday’s appointments lost? Did the same thing happen on Monday? What would you look at to find out? What would you ask of whoever makes the program or the instructions? Answer without looking anything up and explain why. Also note which test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What’s still there when the program closes (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where are the data? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "From the query to the page (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Rows, gaps and order (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Creating without deleting (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The second time (5 min)"
+    },
+    "practica": {
+      "titulo": "The repairs, stored (175 min)"
+    },
+    "error": {
+      "titulo": "The database guide (17 min)",
+      "pista": "For each statement, ask yourself who guarantees it: the file, the connection, the query or the function. Then look in the practice for a case that puts it to the test."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}
