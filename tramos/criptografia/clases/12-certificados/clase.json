@@ -1,0 +1,159 @@
+{
+  "id": "criptografia/12",
+  "titulo": "Certificados: quién puede firmar y cómo se retira la confianza",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir qué afirma una firma que pasa y de dónde tiene que salir la clave con la que se comprueba, como en la clase 11 de este tramo.",
+    "Reconocer cuándo un control detecta de verdad y qué es el privilegio mínimo, como en la clase 14 de Introducción a la seguridad.",
+    "No hace falta haber usado OpenSSL: la clase explica cada comando. Ayuda, pero no hace falta, la clase 13 de Redes de datos."
+  ],
+  "entender": [
+    "Por qué una firma bien hecha no alcanza: quien la hizo tenía que tener permiso, y ese límite lo hace valer quien verifica.",
+    "Por qué un certificado revocado sigue pasando donde nadie mira la lista, o donde miran una vieja."
+  ],
+  "construir": {
+    "que": "Una cadena de certificados propia, con raíz, intermedia y final, y un programa corto que decide si acepta un certificado mirando la cadena, los límites y las listas de revocación.",
+    "comprobar": "Antes de correr nada, escribí qué va a contestar `openssl verify` en cada caso. Después corré `bash check.sh`: tu programa tiene que aceptar los certificados en regla y rechazar el revocado, el firmado por quien no podía y los casos en que falta una lista. Si solo probás uno en regla, un programa que acepte todo también pasa."
+  },
+  "objetivos": [
+    "Decir quién puede firmar certificados en una cadena y qué límite lo impide en cada caso.",
+    "Predecir y comprobar qué responde `openssl verify` si falta la intermedia, si firma un certificado final y si una autoridad emite con los límites equivocados.",
+    "Predecir y comprobar qué pasa con un certificado revocado según qué lista tiene quien verifica y si la mira.",
+    "Completar un programa que rechace certificados revocados, también cuando la revocada es la intermedia o falta una lista.",
+    "Decidir quién tiene que revocar qué cuando se expone una clave, y qué hace falta para volver a dar confianza."
+  ],
+  "requiere": [
+    "intro-seguridad/14",
+    "criptografia/11"
+  ],
+  "minutos": 310,
+  "bibliografia": [
+    {
+      "ref": "x509-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.3 y 4.2.1.9 son las dos lecturas de la parte 2: cómo se revoca y quién puede firmar. Los §§4.2.1.3 y 5.3.1 dicen para qué se usa una clave y qué motivos hay."
+    },
+    {
+      "ref": "man-verify",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace cada opción de `openssl verify` y cómo se lee un error, en «Diagnostics»."
+    },
+    {
+      "ref": "man-verificacion",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se arma la cadena y qué cambia entre `-crl_check` y `-crl_check_all`."
+    },
+    {
+      "ref": "transicion-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.1.1, con la tabla 2: hasta cuándo permite el NIST las firmas como P-384."
+    },
+    {
+      "ref": "comunicado-nist",
+      "grupo": "base",
+      "para_que": "En inglés. Media página: por qué P-384 va por ahora y qué anunció el NIST sobre los plazos."
+    },
+    {
+      "ref": "openssl-cambios",
+      "grupo": "base",
+      "para_que": "En inglés. En «Changes between 3.4 and 3.5.0»: desde cuándo OpenSSL trae ML-DSA."
+    },
+    {
+      "ref": "revocar-letsencrypt",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Un caso real: en qué casos pide revocar una autoridad que da certificados para sitios web, y que solo algunos navegadores miran las listas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El reloj robado (8 min)",
+      "texto": "Caso ficticio. Una liga de palomas mensajeras le da a cada reloj un certificado que vale un año: un documento que une el nombre del reloj con su clave y que lleva la firma de la Liga. Los relojes firman las planillas de llegada, y las mesas de cada pueblo las aceptan si el certificado está en orden. El martes roban un reloj con su clave adentro. La Liga anula su certificado ese mismo día, y lo anota en una lista que publica. El domingo hay carrera. El ladrón presenta planillas firmadas con ese reloj en tres mesas: una nunca mira la lista, otra la bajó el lunes y la tercera no consiguió bajar ninguna. ¿Qué pasa en cada mesa? ¿Qué tendría que pasar? Y otra cosa: con el reloj robado, ¿podría firmarle un certificado a un reloj propio? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién puede firmar (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Tenía permiso? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Retirar la confianza (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Se entera quien verifica? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué se retira, y desde dónde (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Quién revoca a quién? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/12-certificados",
+      "verifica": "labs/12-certificados/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Una cadena propia, y cómo se corta (195 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué archivo cambia, quién lo tiene en la mano y sobre qué certificado actúa cada límite.",
+      "titulo": "La guía para sumar la zona sur (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

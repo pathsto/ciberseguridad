@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un programa deriva una clave, cifra un informe y se cierra sin guardar la clave en ningún lado. El secreto, el salt y el info siguen donde estaban. Una semana después hay que leer el informe. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se perdió: esa clave existió solo mientras el programa corría",
+        "Se calcula una clave nueva, y hay que cifrarlo otra vez",
+        "Se calcula de nuevo la misma clave, y abre"
+      ],
+      "correcta": 2,
+      "explicacion": "Se calcula la misma y abre. HKDF no usa nada al azar: los mismos datos dan la misma clave, en cualquier momento. La primera opción sería cierta con una clave generada al azar que nadie guardó. La segunda confunde derivar con generar. Esa repetición es la que permite guardar un solo secreto en lugar de muchas claves."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un teatro deriva una clave por escena. El info se arma pegando los números, sin nada en el medio: `\"obra\" + obra + escena`. ¿Qué dos escenas comparten clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "La obra 1, escena 12, y la obra 11, escena 2",
+        "Ninguna, porque no hay dos escenas iguales",
+        "La obra 2, escena 1, y la obra 1, escena 2"
+      ],
+      "correcta": 0,
+      "explicacion": "La obra 1, escena 12, y la obra 11, escena 2: las dos dan `obra112`. HKDF no ve una obra y una escena, ve una fila de caracteres. La tercera opción da `obra21` y `obra12`, que son distintas. La segunda mira lo que el info quiere decir y no lo que dice. Con un separador y el nombre de cada dato, como `obra=1;escena=12`, no se confunden."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Alguien publica por error el programa de un vivero. Adentro están el salt y los info. El secreto, 32 bytes al azar, está en otro lado y no se filtró. ¿Qué claves hay que cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Todas: sin el salt oculto, las claves derivadas quedan a la vista",
+        "Ninguna por esto: el salt y los info pueden ser públicos",
+        "Las que ya se usaron: hay que elegir otro salt y volver a cifrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguna. La fuerza está en el secreto, que no salió. El error más común es tratar el salt como otra contraseña. Su trabajo no es esconderse: es un valor al azar que refuerza el cálculo. Antes de contestar así en un caso real hay que mirar lo que el enunciado da por cierto: que en el programa no estaba también el secreto."
+    }
+  ]
+}

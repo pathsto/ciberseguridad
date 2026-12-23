@@ -1,0 +1,55 @@
+{
+  "original": "610865e95953",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An archive of old maps derives one key per collection and gives a university the one for the nautical maps. The university uses **that key** as a secret and derives another, so that a scholarship student can open only the plates that the university encrypts again. The student's key leaks. What can be opened with it?",
+      "opciones": [
+        "The student's plates",
+        "The plates and the whole nautical collection",
+        "All the archive's collections"
+      ],
+      "explicacion": "Only the plates. The student's key came from the university's, which came from the archive's secret. The calculation goes one way at each step: you can't climb from below. The other two options climb one or two steps. Going down does work: if the university's key leaked, the nautical collection and the plates would fall; with the archive's secret, everything."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A bookbinding workshop went from a single key to one derived for each customer. It encrypted and opened a thousand files, and all of them opened. Which test would show that the separation works?",
+      "opciones": [
+        "Repeating it with bigger files and more customers",
+        "Checking that each key has 32 bytes and looks random",
+        "Opening each customer's file with another customer's key and seeing that it's rejected"
+      ],
+      "explicacion": "Opening with the wrong key and seeing the rejection. With the single key from before, the thousand openings came out fine too: that test gives the same with separation or without it. The second option doesn't tell them apart either, because one key repeated for everyone also has 32 bytes and looks random. A test is useful if it can come out differently when something is wrong."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A winery derives the key for its delivery notes with the info `bodega/v1/remitos`. That derived key leaks, and it's known that someone already had a copy of the encrypted file. The winery moves to `v2`, encrypts the notes again and goes on adding new ones. The secret didn't leak. What can that person read?",
+      "opciones": [
+        "Nothing: on moving to `v2`, the `v1` key stopped working",
+        "The notes they had already taken, and none of the new ones",
+        "All of them: with the `v1` key and the new info they compute the `v2` one"
+      ],
+      "explicacion": "The old ones. Their copy is encrypted with `v1`, and changing the info doesn't touch a file that's on another computer. Not the new ones: the `v2` key comes from the secret, not from the `v1` one. The first option treats the key like a lock that's changed from a distance. The third assumes that you can go from one derived key to another. Changing a key protects what's to come; what already got out has to be treated as read."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A crossword publisher uses an AI agent to summarize its readers' letters, which are encrypted. Each folder has its own derived key. Someone suggests giving the agent the secret: “after all, it's only going to derive that folder's key.” The agent reads texts written by strangers. What do you do?",
+      "opciones": [
+        "Give it the secret, with the instruction to use only that info",
+        "Give it only the derived key for the letters folder",
+        "Give it the encrypted secret, and also the key that opens it"
+      ],
+      "explicacion": "Only that folder's key. It's the permission its task needs, as in class 14 of Introduction to security. If a letter carries hidden instructions and the agent follows them, or if what it has at hand leaks, one folder is lost. With the secret, all of them are lost. An instruction asks, it doesn't prevent: the agent could derive any other key. And an encrypted secret next to the key that opens it is a secret handed over."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A diving school keeps two encrypted files: `socios` (members) and `fichas médicas` (medical records). The owner chose a password, and the program gets two keys from it with HKDF: a salt of 32 random bytes and a different info for each file. The program, the salt and the two encrypted files are on a shared computer. The accountant gets **only the `socios` key**. The owner says: “The keys are separated. Even if the accountant wanted to, they can't open the records.” Explain what she's right about and what she isn't, what the accountant could do step by step, what you'd change, which test you'd use to check it and what would remain unprotected.",
+      "respuesta_modelo": "She's right that the keys are different, and that you can't go directly from one to the other. She's wrong that this is enough, because the secret is a password. The accountant can try passwords: for each candidate they compute the `socios` key and compare it with the one they were given. When it matches, they have the password, and with it and the info for the records they compute the other key. HKDF is fast, so each attempt costs them very little. In fact they don't even need their key: with the encrypted file they can also check each candidate, and anyone who uses the shared computer can do that. I replace the password with a secret of 32 random bytes, kept where only the owner can reach it, derive the two keys with HKDF and encrypt both files again. If it has to be a password, I put it through Argon2id first and then separate with HKDF: each attempt costs more, and a common password is found all the same. As a test, on a copy with made-up data I set a password from a short list and run the search: today it finds it. With the random secret, trying the list gives nothing. Besides, the `socios` key has to go on opening `socios` and has to be rejected on the records. What would remain unprotected: whatever has already been copied with the old keys, the secret if someone gets into the owner's computer, and what the accountant does with the data they can read.",
+      "explicacion": "The separation between derived keys holds as long as the secret can't be found. With a password, the key that was handed over serves to check each candidate. An easy mistake is to answer that everything is fine because the infos are different: that's true and it isn't enough. Another is to blame the salt for being in plain view; hiding isn't what's expected of it. It's also incomplete to test only that the records reject the `socios` key: they reject it today too, and the problem is still there."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A railway museum derives the key for each file from a secret kept on a single disk. The disk broke and there was no other copy of the secret. The encrypted files are intact, and the salt and the infos are in the program. What did the museum lose?",
+      "opciones": [
+        "Nothing: the keys are computed again with the salt and the infos",
+        "Confidentiality: without the secret, the files are left unprotected",
+        "Availability: the files are there, and nobody can open them"
+      ],
+      "explicacion": "Availability. In class 1 of Introduction to security you told it apart from confidentiality: here nobody read anything, and whoever had to read can't. The first option rightly remembers that the keys are computed again, and forgets that the secret is needed for that. The second has it backwards: without the secret, the files are closed to everyone. Deriving leaves a single thing to look after, and also a single thing to lose: it needs a copy kept somewhere else and well protected."
+    }
+  }
+}

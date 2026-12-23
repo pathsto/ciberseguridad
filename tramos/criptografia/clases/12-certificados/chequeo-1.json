@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una mesa confía en una raíz. Le llega el certificado de un reloj, firmado por la intermedia `norte`. El reloj no trajo el certificado de `norte`, y la mesa no lo tiene. ¿Qué hace una mesa que verifica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza: no puede llegar del reloj a la raíz",
+        "Lo acepta: la raíz ya había autorizado a `norte`",
+        "Lo rechaza: el certificado del reloj está mal firmado"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo rechaza porque le falta un escalón. La raíz autorizó a `norte`, pero esa constancia es justo el certificado que falta: sin él, la mesa no tiene la clave de `norte` para comprobar la firma. Por lo mismo no puede decir que esté mal firmado, que es el error más probable. Se arregla mandando el certificado de `norte`, sin tocar el del reloj."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un equipo de una encuadernadora tiene un certificado con `CA:FALSE` y su clave privada. Con ella firma un certificado para el equipo de un amigo. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No puede: con `CA:FALSE`, esa clave no logra hacer la firma",
+        "Lo firma, y vale: la cadena llega hasta la raíz",
+        "Lo firma, y quien verifique los límites lo rechaza"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo firma, y lo rechaza quien mire los límites. `CA:FALSE` es un texto dentro del certificado, no una traba en la clave: hacer la firma siempre es posible. La segunda opción se queda en la mitad de la comprobación. Las firmas llegan a la raíz, y además cada uno de los que firmaron tenía que ser una autoridad."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La red de sensores de un invernadero tiene una intermedia. Un técnico quiere que uno de los sensores pueda firmar a otros, así que abre el archivo de su certificado y cambia `CA:FALSE` por `CA:TRUE`. ¿Qué consigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el sensor sea una autoridad, si la mesa no lo compara con el original",
+        "Que la firma de la intermedia deje de pasar",
+        "Que el sensor firme a otros, pero solo una vez"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la firma no pase. Los límites están dentro de lo que firmó la intermedia: con un cambio, el certificado deja de valer entero. No hace falta tener el original para notarlo, y por eso la primera opción falla. Para tener ese permiso, la intermedia tendría que emitir otro certificado."
+    }
+  ]
+}

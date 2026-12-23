@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En la empresa de globos, la clave de `valle` pudo quedar en otras manos. Se decide retirar a `valle`. ¿Qué hace falta para que los programas, que usan `-crl_check`, rechacen lo que firme quien la tenga?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `valle` publique una lista con sus 40 equipos",
+        "Que la raíz publique una lista con `valle`, y que los programas miren toda la cadena",
+        "Que la raíz publique una lista con `valle`: los programas ya miran listas"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos cosas: que la raíz lo revoque y que los programas pasen a `-crl_check_all`, con la lista de la raíz. `-crl_check` mira solo el certificado final, así que la tercera opción deja todo como estaba. Es el error más probable. La primera anula los 40 conocidos, y quien tenga la clave firma el 41, o una lista vacía. Los 40 equipos de `valle` necesitan certificados de una intermedia nueva. Los de `costa` siguen igual."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El viernes roban la clave de una cámara que firma fotos, y su certificado se revoca. El lunes llega una foto firmada con esa clave, con fecha del jueves. Nadie la había recibido antes. ¿Qué muestra la fecha?",
+      "tipo": "opcion",
+      "opciones": [
+        "Poco: la escribió quien tenía la clave, y pudo ser después del robo",
+        "Que es de antes del robo, porque la fecha está dentro de lo firmado",
+        "Que es falsa, porque el certificado ya estaba revocado"
+      ],
+      "correcta": 0,
+      "explicacion": "Poco. Que la fecha esté firmada dice que la puso quien tenía la clave, no que sea verdadera: el ladrón puede escribir «jueves». El error más probable es la segunda opción. La tercera se pasa para el otro lado: la foto puede ser auténtica y haber llegado tarde. Lo que ayudaría es algo que no dependa de la cámara, como alguien que la haya recibido el jueves."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un informe dice: «Nuestros certificados usan P-384, así que ya estamos preparados para las computadoras cuánticas». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es cierto: P-384 es más grande que P-256",
+        "Que no, y que hay que sacar los certificados y comprobar firmas a mano",
+        "Que no: sirve por ahora, y hay que planificar el paso a otro como ML-DSA"
+      ],
+      "correcta": 2,
+      "explicacion": "Que sirve por ahora y hay que planificar el reemplazo. P-384 es una curva elíptica, y una computadora cuántica grande podría romperla: ser más grande que P-256 no cambia eso. ML-DSA se pensó para resistir. La segunda opción confunde el algoritmo con el certificado: la cadena, los límites y las listas funcionan igual con otro algoritmo."
+    }
+  ]
+}

@@ -348,7 +348,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 7. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de la clase se miraron el 23 de diciembre de 2026.",
+      "por_que": "Clases 7 y 8. Leído: desde la introducción hasta «PBKDF2». Trae el salt, el costo, cómo subirlo cuando la persona vuelve a entrar y valores mínimos de Argon2id y scrypt. Los valores cambian: los de las clases se miraron el 23 de diciembre de 2026. La 8 usa los mínimos de Argon2id.",
       "tipo": "documento",
       "revisado": null
     },
@@ -425,7 +425,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-57pt1r5.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla).",
+      "por_que": "Clases 8 y 13. Leído: el comienzo del §5.2 (una clave, un uso), el comienzo del §5.3.4 (la clave pública puede seguir verificando después de que la privada dejó de firmar), el §5.5 y parte del §5.5.1 (qué implica exponer una clave) y el comienzo del §8.3.5 (retirarla). Para la 8, además: el §8.2.4 (derivar claves) y la tabla 4 (128 bits como fuerza aceptable).",
       "tipo": "documento",
       "revisado": null
     },
@@ -448,6 +448,17 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
       "por_que": "Clase 9. Leído: «General overview», el comienzo de «Cryptographic explanation» y el comienzo de «Security and practical considerations». Es la página en inglés para la misma demostración.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "logaritmo-discreto-records",
+      "titulo": "Discrete logarithm records",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Discrete_logarithm_records",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la introducción y el comienzo de «Integers modulo p». Dice que en diciembre de 2019 se resolvió un logaritmo discreto con un primo de 240 cifras. Sirve para ver que las «200 o más» que pide la página en español sobre Diffie-Hellman quedaron cortas.",
       "tipo": "documento",
       "revisado": null
     },
@@ -579,7 +590,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc5280.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: el comienzo del §3.3 y del §4.2.1.9. Dice qué certificados pueden firmar a otros y cómo funciona una lista de revocación. Redes 13 usa otras secciones del mismo documento. Solo enlace.",
+      "por_que": "Clase 12. Leído: los §§3.3 y 4.2.1.9, los usos keyCertSign y cRLSign del §4.2.1.3 y los motivos del §5.3.1. Dice qué certificados pueden firmar a otros y cómo funciona una lista de revocación. Redes 13 usa otras secciones del mismo documento. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -590,7 +601,7 @@
       "url": "https://docs.openssl.org/3.5/man1/openssl-verify/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído en parte: la descripción y las opciones de listas de revocación. A diferencia del cliente de Redes 13, intenta mostrar todas las fallas de la cadena. Solo enlace.",
+      "por_que": "Clase 12. Leído en parte: la descripción, -trusted, -untrusted, las opciones de listas de revocación y «Diagnostics». A diferencia del cliente de Redes 13, intenta mostrar todas las fallas de la cadena. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -601,7 +612,18 @@
       "url": "https://docs.openssl.org/3.5/man1/openssl-verification-options/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído en parte: -crl_check, -crl_check_all, -partial_chain y -untrusted. Dice que con -crl_check da error si no encuentra una lista válida; se comprobó. Solo enlace.",
+      "por_que": "Clase 12. Leído en parte: cómo se arma la cadena, -crl_check, -crl_check_all, -partial_chain, -trusted y -untrusted. Dice que con -crl_check da error si no encuentra una lista válida; se comprobó. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "openssl-cambios",
+      "titulo": "OpenSSL CHANGES",
+      "autor": "The OpenSSL Project",
+      "url": "https://github.com/openssl/openssl/blob/master/CHANGES.md",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído en parte: «Changes between 3.4 and 3.5.0». Dice desde cuándo OpenSSL trae ML-DSA y explica por qué la clase usa P-384 por ahora. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -623,7 +645,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
+      "por_que": "Clases 8 y 13. Leído: «Key Usage» (una clave, un uso) y desde «Storage» hasta «Key Compromise and Recovery». Explica que cambiar la clave maestra no cambia las claves de datos y que una clave de cifrado perdida deja los datos perdidos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -645,7 +667,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: las definiciones de «deprecated» y «disallowed» y las tablas 2 y 4 con su texto. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
+      "por_que": "Clases 12 y 14. Leído: las definiciones de «deprecated» y «disallowed» y las tablas 2 y 4 con su texto. Es de octubre de 2026: desaconseja después de 2030 y prohíbe en sus normas después de 2035 las firmas y los intercambios vulnerables a la computación cuántica. El NIST anunció después que va a publicar un calendario más exigente.",
       "tipo": "documento",
       "revisado": null
     },
@@ -656,7 +678,7 @@
       "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. Hay que volver a mirarlo antes de publicar.",
+      "por_que": "Clases 12 y 14. Leído completo: es del 3 de diciembre de 2026. Pide acelerar el paso a la criptografía poscuántica y anuncia que pronto va a publicar plazos más exigentes, sin dar fechas. No dice que alguna curva esté rota. Hay que volver a mirarlo antes de publicar.",
       "tipo": "documento",
       "revisado": null
     },
