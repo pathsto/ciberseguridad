@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En la tabla `cuentas` de una cooperativa, tu `SELECT` mostró 3 cuentas para desactivar. Escribiste el `UPDATE`, y `RETURNING` devolvió 240 filas con `activa` en 0. Tenés una copia de hace un rato. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corro `UPDATE cuentas SET activa = 1;` para deshacerlo y empiezo de nuevo",
+        "Sigo con el pedido que viene: las 3 cuentas que importaban quedaron bien",
+        "Paro, no corro nada más y miro en la copia cuáles estaban activas antes"
+      ],
+      "correcta": 2,
+      "explicacion": "Parar y mirar la copia. La primera opción parece deshacer el cambio y hace otro: activa también las cuentas que ya estaban desactivadas, quizás por un buen motivo. El valor de cada fila antes del cambio está solo en la copia. La segunda mira las filas del pedido y olvida las otras 237. Si en ese rato hubo cambios buenos, tampoco alcanza con reemplazar la base por la copia: hay que devolver su valor solo a las cuentas dañadas."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Tres personas revisan sus cambios de maneras distintas. ¿Cuál tiene la posibilidad de frenar un `UPDATE` sin `WHERE` **antes** de que toque la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "La que arma el `UPDATE` sobre su `SELECT`, con el mismo `WHERE`, y lo relee sin el `;`",
+        "La que agrega `RETURNING *` a cada `UPDATE` y cuenta las filas que devuelve",
+        "La que compara la tabla con una copia de la original después de cada cambio"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Trabaja cuando el cambio todavía no corrió. Las otras dos descubren el error, y eso vale mucho, pero cuando ya pasó: `RETURNING` llega con las filas cambiadas, y la comparación, después. Ninguna reemplaza a la otra. La que frena puede fallar por un descuido, y las que avisan son las que muestran que falló."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En la base de un teatro, una regla dice que al borrar una obra se borran también sus funciones, que están en otra tabla. Borrás una obra: el `SELECT` mostró 1 fila y `RETURNING` devolvió 1. ¿Cómo sabés cuántas funciones se fueron con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con lo que devolvió `RETURNING`: si hubiera salido algo más, lo mostraría",
+        "Comparando la tabla de funciones con la de una copia hecha antes",
+        "Comparando la tabla de obras con la de una copia hecha antes"
+      ],
+      "correcta": 1,
+      "explicacion": "Comparando la tabla de funciones. `RETURNING` informa solo las filas que tocó tu instrucción, y tu instrucción hablaba de obras. Lo que la base hizo por su cuenta en otra tabla no aparece ahí. Comparar la tabla de obras muestra la obra que falta, que ya conocías. El 1 y el 1 coinciden y son ciertos: contestan sobre una tabla sola. Antes de borrar, conviene mirar también qué filas de otras tablas nombran a la que se va."
+    }
+  ]
+}

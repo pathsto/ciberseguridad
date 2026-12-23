@@ -1,0 +1,165 @@
+{
+  "id": "datos/06",
+  "titulo": "Cambiar datos y saber qué cambió",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decidir si una condición con «y», «o» y «no» se cumple, y qué cambian los paréntesis, como en la clase 1 de Lógica y matemática discreta.",
+    "Abrir una terminal, moverte hasta una carpeta y correr un comando, como en el tramo Arquitectura de computadoras y sistemas operativos.",
+    "No hace falta haber cambiado datos en una base: qué son una fila, `SELECT`, `WHERE` y NULL se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué las filas que se tocaron y las que quedaron distintas pueden no ser las mismas, y qué comprobación contesta cada pregunta.",
+    "Por qué dos números que coinciden no prueban que se haya cambiado lo que se pidió."
+  ],
+  "construir": {
+    "que": "Una copia de la base de una compañía de títeres ficticia con cinco pedidos cumplidos, las cuentas de cada uno, y un dictamen con la corrección de tres cambios que hizo otra persona.",
+    "comprobar": "Antes de cada cambio, anotá qué filas esperás tocar, con su `id`. Compará esa lista con lo que devuelve RETURNING y con la base original. Si los números coinciden y los `id` no, hay un error que la cuenta sola no muestra. Que una fila tocada no aparezca en la comparación no siempre es una falla: fijate si ya tenía ese valor."
+  },
+  "objetivos": [
+    "Escribir un SELECT que muestre las filas que un UPDATE o un DELETE va a tocar, y armar el cambio con la misma condición.",
+    "Comparar las filas previstas, las que devolvió RETURNING y las que quedaron distintas de una copia, y explicar cada diferencia.",
+    "Predecir qué hace un UPDATE o un DELETE sin WHERE, y decir qué comprobación lo frena antes y cuáles avisan después.",
+    "Detectar un cambio equivocado aunque las cantidades coincidan, y corregirlo desde la copia."
+  ],
+  "requiere": [],
+  "minutos": 239,
+  "bibliografia": [
+    {
+      "ref": "sqlite-update",
+      "grupo": "base",
+      "para_que": "En inglés. El primer párrafo del §2: qué filas toca un UPDATE con WHERE y sin él. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "sqlite-delete",
+      "grupo": "base",
+      "para_que": "En inglés. El texto del §1: qué filas borra, y qué pasa cuando la condición da NULL. Se lee en la parte 1."
+    },
+    {
+      "ref": "sqlite-returning",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2 y 3: si muestra los valores de antes o los de después, en qué orden y qué cambios no informa. Se lee en la parte 1."
+    },
+    {
+      "ref": "sqlite-insert",
+      "grupo": "base",
+      "para_que": "En inglés. La primera forma, con VALUES: qué guarda en las columnas que no se nombran."
+    },
+    {
+      "ref": "sqlite-attach",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo abrir dos bases a la vez y nombrar la tabla de cada una, para comparar con la copia."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés. «Compound Select Statements»: qué devuelve EXCEPT y cómo trata los NULL."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla de operadores del §2: AND se resuelve antes que OR. Sirve para el pedido 4."
+    },
+    {
+      "ref": "swc-cambios",
+      "grupo": "base",
+      "para_que": "En inglés. INSERT, UPDATE y DELETE con otro ejemplo, y qué pasa si se borra una fila que otra tabla nombra."
+    },
+    {
+      "ref": "sqlite-transacciones",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Para después de la clase, el §2: cómo se abre una transacción y cómo se deshace un cambio antes de confirmarlo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«No dio ningún error» (8 min)",
+      "texto": "Caso ficticio. Una biblioteca de barrio guarda sus 900 libros en una tabla. Piden: «Los de poesía que están en el estante 4 pasan al 9». Quien carga los datos escribe la instrucción, la corre y avisa: «Listo, no dio ningún error». ¿Qué sabés con eso y qué no? ¿Qué podría haber quedado mal? ¿Qué habrías mirado o guardado antes de cambiar algo, y qué mirarías después? Contestá sin buscar y explicá tu razonamiento. Anotá también qué observación te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Mirar primero, cambiar después (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué filas son (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres preguntas y tres respuestas (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Coincide, ¿y entonces? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que falta cuando falta WHERE (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Antes o después (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-cambiar-datos",
+      "verifica": "labs/06-cambiar-datos/check.sh",
+      "titulo": "Cinco pedidos sobre una copia (120 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate de qué momento habla el dato que usa: antes del cambio, después, o una consulta hecha más tarde. Y si hay una condición, qué contesta para una fila donde el valor no se sabe.",
+      "titulo": "Las notas de la utilería (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
