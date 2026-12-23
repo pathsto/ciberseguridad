@@ -1,0 +1,90 @@
+{
+  "original": "207886469175",
+  "titulo": "Coverage: what could happen without you finding out",
+  "objetivos": [
+    "Decide, for a hypothesis on a machine, which of four states applies and on what evidence.",
+    "Write a query that builds that table from the logs, the rules and the tests, without entering states by hand.",
+    "Say on how many machines and with how many ways of doing the same thing a rule raised an alert.",
+    "Explain which job closes a gap according to its cause.",
+    "Choose which gaps to close with few hours and leave in writing which ones are accepted, why and when they’ll be reviewed."
+  ],
+  "saber_antes": [
+    "Write an SQL query that joins two tables, groups and counts, and know what it does with a missing value (NULL), as in classes 3 to 5 of Data and databases.",
+    "Use the terminal to go into a folder and run a program, and edit a text file.",
+    "You don’t need to have done another class in this stage. What a hypothesis, a rule, a test and the hourly signal are is explained here."
+  ],
+  "entender": [
+    "Why six rules for ten hypotheses say almost nothing about what you’d see.",
+    "Why a coverage table that doesn’t change when a machine stops sending logs is counting something else."
+  ],
+  "construir": {
+    "que": "An SQL query that builds a coverage table, with one row per hypothesis and machine, and a written decision on which two gaps to close in ten hours and which ones are accepted.",
+    "comprobar": "Your table has to match another one made without SQL. Then remove one machine’s logs: its rows have to move to “no data” on their own. If they don’t change, the query counts rules and not coverage."
+  },
+  "bibliografia": {
+    "stp-cobertura": {
+      "para_que": "It’s the reading for part 1 of the practice: why a rule associated with a technique isn’t enough."
+    },
+    "stp-formas": {
+      "para_que": "Up to “Understanding Coverage Gaps”. The ways, the 2 of 8 count and some of the causes of a gap come from here."
+    },
+    "ncsc-practicas": {
+      "para_que": "“Use-case lifecycle” and “Testing use-cases”. Why a rule gets tested, what never having raised an alert doesn’t tell you and why the list is protected."
+    },
+    "ncsc-registros": {
+      "para_que": "Step D. It asks for an alert when a log stops arriving or, if that isn’t possible, for checking that a test event arrives."
+    },
+    "attack-cuentas": {
+      "para_que": "The description. It’s the technique that resembles hypothesis H01 in the practice."
+    },
+    "attack-terminos": {
+      "para_que": "“Disclaimers”. MITRE itself says that covering full categories of techniques doesn’t guarantee a complete defence."
+    },
+    "stp-telemetria": {
+      "para_que": "“Coverage”. Another way of measuring: how much a source sees, before any rule is written."
+    },
+    "attack-deteccion": {
+      "para_que": "AN1543 and AN1544. Which different logs the same technique calls for on Windows and on Linux."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Sixty per cent (10 min)",
+      "texto": "Fictional case. The Amancay Mobile Library (Biblioteca Rodante Amancay) lends books at one main site and from three bookmobiles. It wrote down ten things that could happen on its nine machines and that it would like to detect; for example, someone using an account that isn’t theirs. A rule is a query that raises an alert when it finds something like that in the logs. The quarterly report says: “We have 6 rules for 10 things: 60% coverage. What worries us most, other people’s accounts being used, is covered”. What does that 60% tell you and what doesn’t it tell you? If tomorrow someone uses another person’s account on a bookmobile’s computer, what would you need to know to be able to say that you’d find out? Name at least three things. Answer without looking anything up and explain why. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Three things you need to find out"
+    },
+    "chequeo-1": {
+      "titulo": "Which state applies (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Which way gets past, and which gap to close"
+    },
+    "chequeo-2": {
+      "titulo": "Ways, causes and a note (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "A table that builds itself"
+    },
+    "chequeo-3": {
+      "titulo": "Extra rows and questions in order (5 min)"
+    },
+    "practica": {
+      "titulo": "From six rules to fifty-five rows"
+    },
+    "error": {
+      "titulo": "The quarterly report (20 min)",
+      "pista": "For each claim, ask yourself what it counts: rows, hours, machines, ways or rules."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your table, and what you accept not seeing (20 min)"
+    }
+  }
+}

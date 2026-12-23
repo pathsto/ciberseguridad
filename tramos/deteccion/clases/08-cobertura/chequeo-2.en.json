@@ -1,0 +1,28 @@
+{
+  "original": "0c3633f72e8e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A rowing club wrote down five ways of copying its list of members. It tested all five on its only server and the rule raised an alert on two. The log arrives complete. Which sentence says what is known?",
+      "opciones": [
+        "“We see two of the five ways we wrote down”",
+        "“It’s covered: there is a rule, data and a test on the server”",
+        "“The other three ways can’t be detected”"
+      ],
+      "explicacion": "Two of the five written down. The second sentence describes the `tested` state well and hides what was tested and raised no alert: you have to give both counts. The third goes too far. That this rule doesn’t see them doesn’t say that none can. And “we wrote down” matters: there may be a sixth that nobody thought of."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a plant nursery, someone can change the watering using a touch screen that stays unlocked all day. The screen doesn’t record who touches it, and no other source does. Which job narrows this gap?",
+      "opciones": [
+        "A stricter rule over the watering changes",
+        "Having the screen ask for a login and record who it was",
+        "Repeating the current rule’s tests on that screen"
+      ],
+      "explicacion": "Making the data exist. It’s the last row of the table: if no source keeps the trace, first you have to get it, or close off that possibility. A stricter rule reads the same logs and can’t find a name that isn’t there. Repeating tests confirms once more that nobody knows who it was. The same goes for the cooperative’s open session: it’s better for it to lock itself, or to record the activity and not only the login."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A print shop’s spreadsheet says: “Gap 4: we can’t see whether someone copies designs from `prensa`. Accepted”. What is it missing for someone else to be able to use that note in three months’ time? Write it as you would leave it.",
+      "respuesta_modelo": "It’s missing why it’s accepted and when it will be reviewed. Giving the cause helps too. For example: “We wouldn’t find out if someone copied designs from prensa, because that machine doesn’t send its logs. We’re leaving it like this because the designs that go through it are already published, and this month’s hours go to billing. To be reviewed on 1 March, or earlier if prensa starts receiving unpublished designs”.",
+      "explicacion": "Your reason may be different: the case doesn’t give any. What has to be there is what won’t be seen, a reason someone can argue with and a date. Saying what would bring the review forward helps too. “Accepted” only tells you that someone decided it; it doesn’t let you know whether it still makes sense."
+    }
+  }
+}
