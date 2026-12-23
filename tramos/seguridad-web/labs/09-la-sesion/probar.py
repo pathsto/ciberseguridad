@@ -227,7 +227,7 @@ def verificar(carpeta):
 
 def verificar_varias(carpetas):
     """Cada verificación usa su carpeta y no abre puertos: se pueden correr a la vez."""
-    with ThreadPoolExecutor(4) as grupo:
+    with ThreadPoolExecutor(3) as grupo:
         return list(grupo.map(verificar, carpetas))
 
 

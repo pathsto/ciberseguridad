@@ -9,7 +9,8 @@ from taller.base import conectar, crear
 
 CLAVES = {"ana": "clave de prueba de Ana", "bruno": "clave de prueba de Bruno"}
 CLAVE_NUEVA = "otra clave de prueba"
-HASHES = {nombre: generate_password_hash(clave) for nombre, clave in CLAVES.items()}
+# Un hash rápido, solo para que las pruebas no tarden: estas contraseñas están a la vista.
+HASHES = {nombre: generate_password_hash(clave, "pbkdf2:sha256:1000") for nombre, clave in CLAVES.items()}
 
 MINUTO = 60
 HORA = 60 * MINUTO

@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SIN_USO = 30 * 60
@@ -300,8 +301,7 @@ def interno(modo, salida):
 # --- Parte externa ---
 
 def pedir(copia, modo):
-    salida = copia.parent / "resultado.json"
-    salida.unlink(missing_ok=True)
+    salida = copia.parent / f"{modo.replace(':', '-')}.json"  # uno por modo: corren a la vez
     try:
         proceso = subprocess.run(
             [sys.executable, "-I", str(Path(__file__).resolve()), "--interno", modo, str(salida)],
@@ -360,8 +360,9 @@ def main(carpeta):
             decir(True, f"con tu aplicación pasan las {entera['cuantas']}")
             if entera["salteadas"]:
                 print(f"aviso {entera['salteadas']} están marcadas para saltearse o para fallar")
-            for hueco, texto in HUECOS.items():
-                rota, motivo = pedir(copia, "pruebas:" + hueco)
+            with ThreadPoolExecutor(4) as grupo:
+                vistas = list(grupo.map(lambda hueco: pedir(copia, "pruebas:" + hueco), HUECOS))
+            for texto, (rota, motivo) in zip(HUECOS.values(), vistas):
                 if rota is None:
                     decir(False, f"si la aplicación {texto}: no se pudieron correr\n{motivo}")
                 else:
