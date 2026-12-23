@@ -1,0 +1,28 @@
+{
+  "original": "5c0dc5db4944",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A program flags the public bicycles that seem to have worn brakes. A flagged one is swapped for another on the spot. One with worn brakes that isn’t flagged stays on the street. You want to know whether the program protects one neighborhood less well than another. Which proportion do you compare first?",
+      "opciones": [
+        "Of the flagged ones, how many had worn brakes",
+        "Of the ones that were fine, how many were flagged by mistake",
+        "Of the ones with worn brakes, how many were flagged"
+      ],
+      "explicacion": "Of the ones with worn brakes, how many were flagged. The serious thing is a worn one going undetected, and this proportion says what share of them the program finds in each neighborhood. How many stay on the street also depends on how many there were. Flagging too much costs little here, because there’s a replacement on the spot. The first one matters to whoever does the swaps and wants to know how far to believe the flag. None is the right one in general: what happens after the error decides."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program flags by mistake three times as many good accounts in one neighborhood as in another. The team shows that the program doesn’t receive the neighborhood. What follows from that?",
+      "opciones": [
+        "That someone still has to find which signal or data produces the difference",
+        "That the difference doesn’t count, because nobody was after it",
+        "That the team is lying: without the neighborhood there’d be no difference"
+      ],
+      "explicacion": "That the cause still has to be found. The program may not receive the neighborhood and still use something that changes from one to another, such as the type of connection. The second option goes from “without intention” to “without a problem”: it reaches whoever had their account flagged by mistake all the same. The third makes the opposite mistake and sees a lie where a signal is enough."
+    },
+    "c3-3": {
+      "enunciado": "A program that reviews applications rejects by mistake more paper applications than online ones. It’s a fictional case. Write two possible causes that aren’t an intention and, for one of them, the piece of data that would test it.",
+      "respuesta_modelo": "It may be that paper applications are scanned and misread, or that the program was built with few examples on paper. For the first, I’d look at how many of the ones rejected by mistake have a misread word and compare that with the accepted ones.",
+      "explicacion": "Many causes are valid. Look at three things: that it’s written as possible, that it explains why it falls more on paper and that the data could prove you wrong. If no result would make you rule it out, it isn’t a test yet."
+    }
+  }
+}
