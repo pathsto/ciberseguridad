@@ -1,0 +1,20 @@
+{
+  "id": "seguridad-sistemas/desafio-03",
+  "titulo": "Reconstruir quién actuó y decidir qué acceso retirar",
+  "version": "1.0.0",
+  "validacion": "agente",
+  "clases": [
+    "seguridad-sistemas/11",
+    "seguridad-sistemas/12",
+    "seguridad-sistemas/13",
+    "seguridad-sistemas/14"
+  ],
+  "objetivos": [
+    "Reconstruir un cambio con registros de varias fuentes y separar la cuenta, la sesión y la persona.",
+    "Distinguir lo que un registro prueba, lo que desmiente y lo que no alcanza a decir.",
+    "Decidir qué accesos siguen sirviendo después de una baja, hasta cuándo y cómo se corta cada uno.",
+    "Corregir un programa que acepta o rechaza permisos prestados y probarlo con casos que lo hagan fallar."
+  ],
+  "minutos": 180,
+  "estado": "publicada"
+}

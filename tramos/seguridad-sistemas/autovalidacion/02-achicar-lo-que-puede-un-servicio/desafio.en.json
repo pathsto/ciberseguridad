@@ -1,0 +1,10 @@
+{
+  "original": "ece1baad1af5",
+  "titulo": "Shrink what a service can do and check that it still works",
+  "objetivos": [
+    "Write a systemd unit that gives a service what it needs and nothing it does not.",
+    "Say what stopped a request: an AppArmor profile, a permission, an entry in a Windows list or a token.",
+    "Decide, with evidence from each machine, whether a security fix is already running.",
+    "Change an exposed key without cutting off whoever uses it, and test both sides of everything you changed."
+  ]
+}
