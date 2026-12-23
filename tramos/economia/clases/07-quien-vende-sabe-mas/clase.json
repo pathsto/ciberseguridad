@@ -1,0 +1,158 @@
+{
+  "id": "economia/07",
+  "titulo": "Cuando quien vende sabe más que quien compra",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Calcular un promedio y un porcentaje con calculadora. No hace falta haber hecho otra clase de este tramo.",
+    "Calcular cuánto se pierde en promedio cuando algo pasa 1 de cada tantas veces, como en la clase 7 de Probabilidad y estadística. Aparece en una pregunta del final."
+  ],
+  "entender": [
+    "Por qué quienes trabajan mejor pueden irse de un mercado cuando nadie puede distinguirlos, y por qué no siempre pasa.",
+    "Por qué una prueba informa solo si le costaría darla a quien no cumple.",
+    "Por qué lo que un proveedor oculta antes de firmar y lo que podría dejar de hacer después se piden de forma distinta."
+  ],
+  "construir": {
+    "que": "Las rondas de un mercado ficticio de once auditorías, hechas a mano, y tres afirmaciones de un proveedor inventado convertidas en pedidos de evidencia, cada uno con el resultado que lo descartaría.",
+    "comprobar": "Con el último precio nadie más se retira: ningún costo que quedó es mayor que la oferta. Para saber si tu método detecta un error, probalo con cinco trabajos que cuestan 100, 200, 300, 400 y 500 y valen un 50 % más: tienen que quedar tres, con una oferta de 300. Si te quedan cuatro, no recalculaste el promedio. Después leé solo el resultado de cada pedido: tiene que poder decirse si pasó o no pasó."
+  },
+  "objetivos": [
+    "Simular ronda por ronda un mercado donde quien compra ofrece el promedio, y decir quiénes quedan.",
+    "Clasificar lo que dice un proveedor: lo compruebo yo, lo muestra un tercero o solo es su palabra.",
+    "Distinguir lo que un proveedor oculta antes de firmar de lo que podría dejar de hacer después.",
+    "Escribir un pedido de evidencia que diga qué resultado descarta al proveedor.",
+    "Reconocer de qué habla una evidencia: de la empresa o del producto, de una fecha o de otra."
+  ],
+  "minutos": 266,
+  "bibliografia": [
+    {
+      "ref": "core-limones-es",
+      "grupo": "base",
+      "para_que": "En español. Es la lectura de la parte 1 de la práctica: por qué los mejores autos usados dejan de venderse cuando nadie los distingue."
+    },
+    {
+      "ref": "core-limones-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    },
+    {
+      "ref": "secure-by-demand",
+      "grupo": "base",
+      "para_que": "En inglés. Qué preguntarle a quien fabrica un programa, qué evidencia pedirle y cuál juntar por tu cuenta."
+    },
+    {
+      "ref": "ncsc-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. «Using penetration testing effectively»: de qué depende la calidad de una prueba de penetración y de qué día habla su resultado."
+    },
+    {
+      "ref": "senalizacion-es",
+      "grupo": "base",
+      "para_que": "En español. Qué es una señal y el ejemplo del título de estudios."
+    },
+    {
+      "ref": "senalizacion-en",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: una señal informa más cuando le cuesta mucho a quien no tiene lo que dice tener."
+    },
+    {
+      "ref": "core-agencia-es",
+      "grupo": "profundizar",
+      "para_que": "En español. Por qué ningún contrato puede escribir todo lo que alguien tiene que hacer después de firmarlo."
+    },
+    {
+      "ref": "core-agencia-en",
+      "grupo": "profundizar",
+      "para_que": "La misma sección, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Dos empresas dicen lo mismo (8 min)",
+      "texto": "Caso ficticio. Una clínica veterinaria busca quien cuide sus copias de seguridad. Dos empresas mandan una propuesta. Las dos dicen: «Tus datos, siempre a salvo». Una cobra 600 por mes y la otra, 900. ¿Qué sabe cada empresa que la clínica no sabe? ¿Qué le pedirías a cada una antes de elegir? ¿Qué respuesta te haría descartarla? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que sabe quien vende",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Quién se va y quién queda (7 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una prueba que cueste dar",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué muestra cada evidencia (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Antes y después de firmar",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Un pedido que se pueda perder (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Once auditorías y diez frases",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del museo (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la línea que la sostiene y preguntate de qué habla esa línea. Las cuentas, hacelas de nuevo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tus tres pedidos (17 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
