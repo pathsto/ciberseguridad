@@ -45,7 +45,7 @@ Antes del chequeo, escribí qué prueba el `ping` desde `r2` y qué no. Pista: f
 
 ## Para llevarte
 
-- De las filas que incluyen al destino, se usa la del prefijo más largo. La ruta por omisión las incluye a todas y pierde contra todas.
+- De las filas que incluyen al destino, se usa la del prefijo más largo. La ruta por defecto las incluye a todas y pierde contra todas.
 - Cada equipo decide un solo tramo, con su tabla. Que la tabla esté bien no alcanza si el router no reenvía.
 - La vuelta se decide aparte de la ida, con otro destino y desde el otro extremo.
 - Un `ping` sin respuesta no dice cuál de las dos falta. Lo dice una observación en el destino.

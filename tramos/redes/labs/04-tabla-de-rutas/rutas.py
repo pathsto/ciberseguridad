@@ -171,8 +171,8 @@ def orden_preparar():
         f"ruta {base}.{b + 2}.0/24 via 10.9.0.2",
         f"ruta {base}.{b + 2}.{corte}/26 via 10.9.0.10",
     ]
-    con_omision = azar.random() < 0.5
-    if con_omision:
+    con_defecto = azar.random() < 0.5
+    if con_defecto:
         filas.append("ruta 0.0.0.0/0 via 10.9.0.10")
     azar.shuffle(filas)
     destinos = [

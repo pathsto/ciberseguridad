@@ -12,7 +12,7 @@ Las equivocadas son la **3**, la **5** y la **8**. Las pruebas con `rutas.py` se
 
 ## Las correctas que se les parecen
 
-- **1 y 2** son dos correctas sobre la misma regla. La 2 no la contradice: la ruta por omisión tiene largo cero, y por eso queda para el final.
+- **1 y 2** son dos correctas sobre la misma regla. La 2 no la contradice: la ruta por defecto tiene largo cero, y por eso queda para el final.
 - **4** es correcta y se parece a la 5. La diferencia es la evidencia: una respuesta recibida prueba los dos viajes, y un pedido recibido prueba uno. Además se limita a esas dos direcciones, porque una fila más larga puede tratar distinto a otra del mismo taller.
 - **6** es correcta: quitar una fila no toca a las demás. Los vecinos de la caja entran en `192.168.10.0/24`, que sigue ahí.
 - **7** es correcta: contestar un `ping` a su propia dirección no es reenviar. El «puede» importa: tiene que haber una fila para la respuesta, y acá está la conectada.

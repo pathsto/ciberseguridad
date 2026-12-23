@@ -1,5 +1,5 @@
 ---
-original: 88aa118ab65e
+original: 655d1d21d79a
 ---
 # Each machine decides a single stretch
 

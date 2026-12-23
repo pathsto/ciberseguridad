@@ -34,7 +34,7 @@
         "Que la vuelta hacia la caja anda, porque `r2` es el primer salto de cualquier respuesta"
       ],
       "correcta": 1,
-      "explicacion": "Prueba que el plotter está encendido y contesta a una dirección de su red. A `192.168.20.1` le contesta con la fila conectada, `192.168.20.0/24`. Para contestarle a la caja necesita otra fila, casi siempre la ruta por omisión, y ese `ping` no la usó. La primera opción es la del relato, y saca del paso al único equipo que falta revisar. La tercera da por hecho lo que hay que probar: `r2` es el primer salto solo si la tabla del plotter lo dice. La prueba que falta es una captura en el plotter mientras la caja hace `ping`."
+      "explicacion": "Prueba que el plotter está encendido y contesta a una dirección de su red. A `192.168.20.1` le contesta con la fila conectada, `192.168.20.0/24`. Para contestarle a la caja necesita otra fila, casi siempre la ruta por defecto, y ese `ping` no la usó. La primera opción es la del relato, y saca del paso al único equipo que falta revisar. La tercera da por hecho lo que hay que probar: `r2` es el primer salto solo si la tabla del plotter lo dice. La prueba que falta es una captura en el plotter mientras la caja hace `ping`."
     }
   ]
 }

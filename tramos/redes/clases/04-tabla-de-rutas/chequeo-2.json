@@ -17,7 +17,7 @@
       "enunciado": "Caso ficticio. Un equipo une dos redes, con una interfaz en cada una. Las tablas de los tres equipos están completas para la ida y para la vuelta. Desde la red A, el `ping` a la interfaz de ese equipo contesta; el `ping` a un equipo de la red B, no. Una captura muestra que los pedidos entran al equipo del medio y no salen por la otra interfaz. No hay filtros. ¿Qué revisás primero?",
       "tipo": "opcion",
       "opciones": [
-        "La ruta por omisión del equipo de la red A: si los pedidos no salen a la otra red, es que falta",
+        "La ruta por defecto del equipo de la red A: si los pedidos no salen a la otra red, es que falta",
         "La tabla del equipo de la red B: si no puede contestar, el `ping` desde la red A queda en silencio",
         "El ajuste `net.ipv4.ip_forward` del equipo del medio: puede tener la fila y no reenviar lo ajeno"
       ],

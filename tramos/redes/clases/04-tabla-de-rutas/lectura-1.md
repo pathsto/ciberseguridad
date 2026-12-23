@@ -29,7 +29,7 @@ Esta es la tabla de `r1`, uno de los routers de la imprenta. Es un ejemplo armad
 
 La fila de una red conectada aparece sola cuando se le pone una dirección a la interfaz y se la activa. Las demás las agrega alguien, a mano o con un programa.
 
-La fila `0.0.0.0/0` es la **ruta por omisión** (*default route*). Tiene cero bits fijos, así que incluye a todas las direcciones IPv4. En Linux se la ve como `default`.
+La fila `0.0.0.0/0` es la **ruta por defecto** (*default route*). Tiene cero bits fijos, así que incluye a todas las direcciones IPv4. En Linux se la ve como `default`.
 
 ## La regla: el prefijo más largo
 

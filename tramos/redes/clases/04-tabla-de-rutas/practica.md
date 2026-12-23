@@ -60,7 +60,7 @@ Un `/22` deja libres los últimos 2 bits del tercer número: junta cuatro valore
    ```
 
    Si no coincide, buscá en qué paso estuvo la diferencia: al marcar o al elegir.
-3. Sin correr nada, contestá qué cambia para los ocho destinos si se borra la fila `172.16.42.0/24`, y qué cambia si se borra la ruta por omisión. Comprobalo con una copia del archivo, por ejemplo `redes/central-copia.txt`.
+3. Sin correr nada, contestá qué cambia para los ocho destinos si se borra la fila `172.16.42.0/24`, y qué cambia si se borra la ruta por defecto. Comprobalo con una copia del archivo, por ejemplo `redes/central-copia.txt`.
 4. **Una ronda nueva.** `bash preparar.sh` arma una tabla y seis destinos al azar en `trabajo/`. Leé `trabajo/ronda.txt` y completá `trabajo/respuestas.txt` a mano, con el prefijo completo de la fila, como `172.16.0.0/16`, o la palabra `ninguna`. Las filas de las redes conectadas no están escritas: salen de cada `interfaz`. Anotá cuántas esperás tener bien y corré `bash check.sh`. Si no tenés Bash, usá `python3 rutas.py preparar` y `python3 rutas.py comprobar`.
 
 **Para retomar:** guardá las dos tablas y tu ronda, con las respuestas que corregiste. Para otra ronda, cambiale el nombre a `trabajo`.
@@ -78,7 +78,7 @@ Las interfaces son siempre estas: caja `192.168.10.20/24`; `r1` `192.168.10.1/24
 | r2 | ninguna | `192.168.10.0/24` por `10.0.0.1` | `192.168.10.0/24` por `10.0.0.1` |
 | plotter | `/0` por `192.168.20.1` | `/0` por `192.168.20.1` | `/0` por `192.168.20.254` |
 
-`/0` es la ruta por omisión, `0.0.0.0/0`. Ningún equipo tiene la dirección `192.168.20.254`.
+`/0` es la ruta por defecto, `0.0.0.0/0`. Ningún equipo tiene la dirección `192.168.20.254`.
 
 1. Para cada variante, escribí la ida y la vuelta equipo por equipo: qué destino busca, qué fila usa y a quién le da el paquete. Marcá dónde se corta.
 2. Para cada variante, predecí qué mostraría una captura en la interfaz del plotter: ¿entra el pedido?, ¿intenta salir la respuesta?

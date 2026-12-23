@@ -1,5 +1,5 @@
 ---
-original: 60b1eb7b43b0
+original: d2e24efb94de
 ---
 # Solution: the print shop’s notes
 
