@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una página agrega mensajes con `innerHTML`. Alguien publica `<script>document.title = 'cambiado'</script>`, la pestaña no cambia y el mensaje queda guardado. ¿Qué se puede concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el lugar es seguro y no hace falta cambiarlo",
+        "Que esa variante no se ejecuta ahí, y nada más",
+        "Que el servidor escapó el mensaje antes de mandarlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo eso. Un `<script>` agregado con `innerHTML` no se ejecuta, pero una imagen con `onerror` sí. Probar una variante y no ver nada dice algo de esa variante. Del servidor tampoco se sabe: si hubiera escapado el mensaje, se leería escrito en la página, y el caso no dice qué se ve. Para decidir si el lugar es seguro hay que mirar qué hace la función: `innerHTML` lee HTML."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un servidor escapa los mensajes, los manda en JSON y la página los agrega con `textContent`. Un mensaje `¿Té & café?` se lee `¿Té &amp; café?`. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usás `innerHTML`, que deshace el `&amp;`",
+        "Agregás `| safe` en la plantilla de la página",
+        "Mandás el mensaje sin escapar y dejás `textContent`"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo mandás sin escapar. `textContent` pone lo que recibe letra por letra, así que ya no hay nada que cuidar antes. `innerHTML` mostraría bien este mensaje y funcionaría mientras el servidor no se olvide nunca de escapar: cambia un destino seguro por uno que no lo es. `safe` no interviene, porque el mensaje no pasa por la plantilla."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una prueba con el cliente de prueba de Flask pide una página, revisa el HTML y pasa. La página carga además un archivo `avisos.js`, que pide avisos y los agrega. ¿Qué dice esa prueba sobre los avisos agregados?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el cliente no ejecuta `avisos.js`",
+        "Que se ven como texto, porque el HTML está bien",
+        "Que fallan, porque no aparecen en el HTML"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. El cliente recibe el HTML como un texto y no lo ejecuta: los avisos nunca se agregan. Que no aparezcan es lo esperado y no indica una falla. Que el resto del HTML esté bien tampoco los alcanza, porque llegan por otro camino. Para saber qué se ve hay que abrir la página en un navegador y leer qué función usa `avisos.js`."
+    }
+  ]
+}

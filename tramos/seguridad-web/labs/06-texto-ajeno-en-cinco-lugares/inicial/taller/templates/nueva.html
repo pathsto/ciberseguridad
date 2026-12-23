@@ -1,0 +1,24 @@
+{% extends "marco.html" %}
+{% block titulo %}Cargar una reparación{% endblock %}
+{% block cuerpo %}
+<h1>Cargar una reparación</h1>
+{% for error in errores %}<p role="alert">{{ error }}</p>
+{% endfor %}
+<form method="post" action="{{ url_for('reparaciones.crear') }}">
+  <p><label>Tipo
+    <select name="tipo" required>
+    {% for tipo in costos %}
+      <option value="{{ tipo }}"{% if datos.tipo == tipo %} selected{% endif %}>{{ tipo }}</option>
+    {% endfor %}
+    </select></label></p>
+  <p><label>Título
+    <input name="titulo" required maxlength="80" value="{{ datos.titulo or '' }}"></label></p>
+  <p><label>Equipo
+    <input name="equipo" required maxlength="80" value="{{ datos.equipo or '' }}"></label></p>
+  <p><label>Apellido de quien lo retira
+    <input name="apellido" required maxlength="60" value="{{ datos.apellido or '' }}"></label></p>
+  <p><label>Dirección de una foto, si tenés
+    <input name="foto" maxlength="300" value="{{ datos.foto or '' }}"></label></p>
+  <button>Cargar</button>
+</form>
+{% endblock %}

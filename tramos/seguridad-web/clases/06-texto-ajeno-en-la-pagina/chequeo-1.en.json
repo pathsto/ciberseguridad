@@ -1,0 +1,32 @@
+{
+  "original": "c90f36d67116",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a recipe site, anyone can leave comments and everyone else reads them. One comment carries a small program, and the page shows it in a way that makes it run. Where does it run?",
+      "opciones": [
+        "On the computer of whoever wrote the comment",
+        "In the browser of each person who opens the page",
+        "On the server that stores the comments"
+      ],
+      "explicacion": "In the browser of each person who opens the page. The server saves the comment and sends it as one more piece of text. What reads the page and finds a program is the browser. That is why it matters who opens it: the program runs with that person’s session. Whoever wrote it would also see it run if they opened the page, like anyone else. The most common mistake is to think of the server, because that is where it was saved."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Somebody posts `Is 5 < 7?` in a forum. On the page it reads `Is 5 &lt; 7?`. What happened?",
+      "opciones": [
+        "The text was escaped twice",
+        "The text was missing its escape",
+        "The browser does not know the `<` sign"
+      ],
+      "explicacion": "It was escaped twice. The first time, `<` became `&lt;`. The second time, the `&` in `&lt;` became `&amp;`, and the browser undid only one. It usually happens when the text is escaped on saving and the template escapes it again. With no escaping at all, this text would have read fine: `<` followed by a space does not open a tag. It is fixed by saving what the person wrote and escaping only when it is shown."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In Python, a program builds `saludo = \"<em>Hola, \" + nombre + \"</em>\"`, a greeting. Whoever signs up chooses their `nombre`, their name. In a Flask `.html` template there are two lines: `{{ nombre }}` and `{{ saludo | safe }}`. Which one lets through tags from whoever signs up?",
+      "opciones": [
+        "Neither: Flask escapes every value in that template",
+        "Both: both show the same name",
+        "Only the second: the name ended up inside a text marked as safe"
+      ],
+      "explicacion": "Only the second. `safe` marks the whole greeting, and the name travels inside it unescaped. Automatic escaping applies to everything without that mark, so `{{ nombre }}` is fine. It is an easy way for this flaw to slip in: the program wrote the `<em>`, and someone else’s text went through with it. It is fixed by putting the tag in the template: `<em>Hola, {{ nombre }}</em>`."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una plantilla de Flask tiene `<input value={{ ciudad }}>`. Con `Mar del Plata`, el campo muestra `Mar`. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ponés comillas: `value=\"{{ ciudad }}\"`",
+        "Reemplazás los espacios por guiones antes de mostrar",
+        "Agregás `| safe`, para que llegue la ciudad completa"
+      ],
+      "correcta": 0,
+      "explicacion": "Las comillas. Sin ellas, el valor termina en el primer espacio, y `del` y `Plata` quedan como otros atributos. Hoy se ve un nombre cortado; con otro texto, ese atributo de más podría ejecutar algo. Los guiones cambian la ciudad y dejan otros separadores, como un salto de línea. `safe` no agrega comillas y además apaga el escape, que hace falta para que una comilla de la ciudad no cierre el valor."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En `<a href=\"{{ sitio }}\">Mi página</a>`, el valor va entre comillas y Jinja lo escapa. ¿Con qué texto se ejecuta algo al tocar el enlace?",
+      "tipo": "opcion",
+      "opciones": [
+        "`\" onfocus=\"document.title='x'`",
+        "`javascript:void(document.title='x')`",
+        "`<script>document.title='x'</script>`"
+      ],
+      "correcta": 1,
+      "explicacion": "Con el segundo. No tiene ningún signo que rompa el atributo: es una dirección completa, y su esquema le pide al navegador que ejecute lo que sigue. El escape no cambia eso. El primero necesita cerrar la comilla, y la suya sale como `&#34;`. El tercero queda como una dirección rara que no lleva a nada útil: ahí adentro no se abre ninguna etiqueta. En un enlace hay que mirar también el esquema."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un sitio decide así qué enlaces muestra: `if not direccion.lower().startswith(\"javascript:\")`. ¿Qué problema le ves?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deja pasar `JavaScript:`, escrito con mayúsculas",
+        "Rechaza sitios buenos, como `https://javascript.example`",
+        "Deja pasar todo lo que no empiece exactamente así"
+      ],
+      "correcta": 2,
+      "explicacion": "Deja pasar todo lo demás. Un espacio adelante alcanza para que no empiece así, y los navegadores lo pasan por alto. También entran otros esquemas que nadie pensó. La mayúscula está cubierta por `lower()`, y el sitio de ejemplo empieza con `https:`, así que entra. Una lista de lo permitido da vuelta la pregunta: entra `https` y `http`, y lo que no se reconoce queda afuera."
+    }
+  ]
+}

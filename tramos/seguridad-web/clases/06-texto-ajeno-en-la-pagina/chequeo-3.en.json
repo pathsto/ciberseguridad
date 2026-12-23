@@ -1,0 +1,32 @@
+{
+  "original": "ecf8ec157976",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A page adds messages with `innerHTML`. Somebody posts `<script>document.title = 'cambiado'</script>`, the tab does not change and the message is saved. What can be concluded?",
+      "opciones": [
+        "That the place is safe and does not need changing",
+        "That this variant does not run there, and nothing more",
+        "That the server escaped the message before sending it"
+      ],
+      "explicacion": "Only that. A `<script>` added with `innerHTML` does not run, but an image with `onerror` does. Trying one variant and seeing nothing says something about that variant. Nor is anything known about the server: if it had escaped the message, it would be readable on the page, and the case does not say what is seen. To decide whether the place is safe you have to look at what the function does: `innerHTML` reads HTML."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A server escapes the messages, sends them in JSON and the page adds them with `textContent`. A message `Tea & coffee?` reads `Tea &amp; coffee?`. What do you change?",
+      "opciones": [
+        "You use `innerHTML`, which undoes the `&amp;`",
+        "You add `| safe` in the page’s template",
+        "You send the message unescaped and keep `textContent`"
+      ],
+      "explicacion": "You send it unescaped. `textContent` puts in what it receives letter by letter, so there is nothing left to take care of beforehand. `innerHTML` would show this message fine and would work as long as the server never forgets to escape: it swaps a safe destination for one that is not. `safe` plays no part, because the message does not go through the template."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A test with Flask’s test client requests a page, checks the HTML and passes. The page also loads a file, `avisos.js`, which requests notices and adds them. What does that test say about the notices added?",
+      "opciones": [
+        "Nothing: the client does not run `avisos.js`",
+        "That they are seen as text, because the HTML is fine",
+        "That they fail, because they do not appear in the HTML"
+      ],
+      "explicacion": "Nothing. The client receives the HTML as text and does not run it: the notices are never added. That they do not appear is expected and does not point to a failure. Nor does the rest of the HTML being fine cover them, because they arrive another way. To know what is seen you have to open the page in a browser and read which function `avisos.js` uses."
+    }
+  }
+}

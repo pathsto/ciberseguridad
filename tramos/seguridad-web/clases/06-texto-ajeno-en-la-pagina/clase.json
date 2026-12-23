@@ -1,0 +1,202 @@
+{
+  "id": "seguridad-web/06",
+  "titulo": "Texto ajeno en la página: cross-site scripting (XSS)",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar un programa corto en Python, con funciones, diccionarios, `if` y `try`, como en Resolución de problemas y programación y en la clase 12 de Datos y bases de datos.",
+    "Leer un pedido y una respuesta HTTP: método, ruta, cabeceras y cuerpo, como en la clase 12 de Redes de datos.",
+    "Decir por qué un dato no se pega dentro del texto de una consulta, como en la clase 12 de Datos y bases de datos. El repaso lo recuerda.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Lo que hace falta de HTML, de JavaScript, de Flask y de las pruebas se explica acá."
+  ],
+  "entender": [
+    "Por qué un texto ajeno se puede ejecutar en el navegador de quien lee, y qué puede hacer ahí.",
+    "Por qué el escape alcanza entre dos etiquetas y no en un enlace ni dentro de un `<script>`.",
+    "Qué ve una prueba que lee el HTML y qué hay que mirar en un navegador."
+  ],
+  "construir": {
+    "que": "Una página en Flask que muestra textos ajenos en cinco lugares sin que se ejecuten, con la tabla de cada lugar, su arreglo, su prueba y lo observado en el navegador.",
+    "comprobar": "Corré las pruebas antes de arreglar: tienen que fallar las del título, el apellido, la foto, el equipo y el resumen. Después del arreglo pasan todas, y en el navegador ninguna de las cinco variantes cambia la pestaña. El caso que descubre un trabajo mal hecho es `Cambiar <b>vidrio</b> & marco`: se tiene que leer entero, con sus signos. Volvé a poner `innerHTML` y mirá si alguna prueba se entera."
+  },
+  "objetivos": [
+    "Reconocer en qué lugar de la página cae un texto ajeno y predecir si ahí se puede ejecutar.",
+    "Elegir la salida segura para cada lugar: escape, comillas, lista de esquemas permitidos, `tojson` o `textContent`.",
+    "Escribir pruebas que comparen lo que se lee con lo que se escribió, y decir qué queda para mirar en el navegador.",
+    "Tratar el texto que escribe un agente con el mismo cuidado que el de cualquier persona.",
+    "Explicar con dos ejemplos por qué borrar palabras de un texto no arregla la causa."
+  ],
+  "minutos": 282,
+  "bibliografia": [
+    {
+      "ref": "xss-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Output Encoding» y «Safe Sinks» son la lectura de la parte 1: qué salida va en cada lugar de la página."
+    },
+    {
+      "ref": "flask-seguridad",
+      "grupo": "base",
+      "para_que": "En inglés. «Cross-Site Scripting (XSS)»: qué escapa Jinja y los dos casos que quedan a tu cargo."
+    },
+    {
+      "ref": "salida-owasp-es",
+      "grupo": "base",
+      "para_que": "En castellano. Lista corta: codificar justo antes de entregar y según quién recibe."
+    },
+    {
+      "ref": "xss-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Qué puede hacer el código que corre en una página, y los contextos de un documento."
+    },
+    {
+      "ref": "flask-plantillas",
+      "grupo": "base",
+      "para_que": "En inglés. En qué plantillas escapa Flask por su cuenta y qué hace `safe`."
+    },
+    {
+      "ref": "jinja-plantillas",
+      "grupo": "base",
+      "para_que": "En inglés. El filtro `tojson` y dónde se puede usar."
+    },
+    {
+      "ref": "innerhtml-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano. Por qué un `<script>` agregado así no corre y otras formas sí."
+    },
+    {
+      "ref": "innerhtml-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma página, con su sección de seguridad."
+    },
+    {
+      "ref": "textcontent-mdn-es",
+      "grupo": "base",
+      "para_que": "En castellano. En qué se diferencia de `innerHTML`."
+    },
+    {
+      "ref": "textcontent-mdn-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma comparación."
+    },
+    {
+      "ref": "esquema-javascript-mdn",
+      "grupo": "base",
+      "para_que": "En inglés. Cuándo se ejecuta una dirección `javascript:` y para qué sirve `void`."
+    },
+    {
+      "ref": "url-python",
+      "grupo": "base",
+      "para_que": "En inglés. `urlsplit`, y el aviso de que separar una dirección no la comprueba."
+    },
+    {
+      "ref": "script-whatwg",
+      "grupo": "base",
+      "para_que": "En inglés. La recomendación de escapar `</script` dentro de un script."
+    },
+    {
+      "ref": "salida-modelos-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué lo que escribe un modelo se trata como texto ajeno."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace el cliente de prueba. Usa pytest; acá se usa unittest."
+    },
+    {
+      "ref": "csp-mdn",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La segunda barrera que la clase nombra: qué programas puede ejecutar una página."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una biblioteca de barrio tiene una página donde cualquiera recomienda un libro. El título que escribe la persona aparece en un encabezado, dentro de un campo para copiarlo y en un resumen que arma un asistente. También puede dejar un enlace. Un día alguien escribe `Cocina <b>fácil` y, de ahí para abajo, toda la página se ve en negrita. ¿Qué pasó? ¿Qué más podría hacer un texto así, y a quién le pasaría: a quien lo escribió, a la biblioteca o a quien mira? Alguien propone borrar el signo `<` de todo lo que se guarda. ¿Alcanza para los cuatro lugares? ¿Qué se perdería? Por último, ¿cómo comprobarías que quedó arreglado? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final.",
+      "titulo": "El libro que puso todo en negrita (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un texto que se lee como página (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Dónde corre y qué se escapa (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "El lugar decide (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Comillas, esquemas y listas (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que agrega el navegador, y lo que no arregla (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se puede concluir (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-texto-ajeno-en-cinco-lugares",
+      "verifica": "labs/06-texto-ajeno-en-cinco-lugares/check.sh",
+      "titulo": "Un texto ajeno en cinco lugares (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, seguí el texto hasta donde se muestra. Preguntate quién lo lee ahí, y si habla de una prueba, qué parte de ese recorrido vio.",
+      "titulo": "Las notas sobre los cinco lugares (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
