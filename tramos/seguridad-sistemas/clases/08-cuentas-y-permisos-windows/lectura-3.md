@@ -33,7 +33,7 @@ La cuenta es la misma. Cambia el uso del grupo:
 
 Con el token común, la entrada 2 de `caja.txt` se saltea. Se acaba la lista y el pedido se niega. Con el elevado, la misma entrada lo permite.
 
-La página de Microsoft sobre UAC resume que del token común «se quitan» los SID de administración. El listado muestra algo más preciso: el SID sigue ahí, con otro uso. En la práctica vas a buscar un archivo donde esa diferencia cambie la respuesta.
+La página de Microsoft sobre UAC resume que del token común «se quitan» los SID de administración. El artículo de Mark Minasi citado abajo es más preciso: el SID sigue ahí, solo para negar. Así lo escribe el listado de ejemplo. En la práctica vas a buscar un archivo donde esa diferencia cambie la respuesta.
 
 ## Se parece a sudo, pero no es lo mismo
 

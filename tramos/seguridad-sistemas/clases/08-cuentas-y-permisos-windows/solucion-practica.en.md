@@ -1,5 +1,5 @@
 ---
-original: e19d7683118e
+original: 1a27e5105d30
 ---
 # Solution: decide by hand and with a function
 
@@ -86,20 +86,20 @@ Common slips:
 
 **The points of the report**
 
-1. **False.** Entry 1 is for the SID ending in 1006, the deleted account (fact E). The current one ends in 1009 (fact B). Entry 1 doesn’t reach Fabián, and on top of that entry 2 denies `WD` and `AD` through `Becas`.
+1. **False.** Entry 2 is for the SID ending in 1006, the deleted account (fact E). The current one ends in 1009 (fact B). Entry 2 doesn’t reach Fabián, and on top of that entry 1 denies `WD` and `AD` through `Becas`.
 2. **False.** No entry denies `Administrators`: entry 3 allows it everything. In Dora’s standard token that group is only for denying, so entry 3 is skipped (fact C). Entry 4 gives `RD`, and `WD` and `AD` are still missing. It’s denied by no entry.
 3. **Correct.** Entry 4 gives `RD` to `Estudio`.
-4. **Not advisable.** Dora could save, and entry 2 would stop whoever is in `Becas`. But any other account on the machine could also change and delete the catalogue.
+4. **Not advisable.** Dora could save, and entry 1 would stop whoever is in `Becas`, because denials set on the file go first. But any other account on the machine could also change and delete the catalogue.
 
 **The walks**
 
 | Request | Walk | Result |
 | --- | --- | --- |
-| Fabián reads: `RD` | 1, another SID. 2, denies something not asked for. 3, not in the token. 4 gives `RD`. | allowed, 4 |
+| Fabián reads: `RD` | 1, denies something not asked for. 2, another SID. 3, not in the token. 4 gives `RD`. | allowed, 4 |
 | Dora saves, standard: `RD`, `WD`, `AD` | 1 and 2, not Dora’s. 3, only for denying: skipped. 4 gives `RD`. `WD` and `AD` are missing. | denied, none |
 | Dora saves, as administrator | 1 and 2, not Dora’s. 3 gives `F`. | allowed, 3 |
 
-**The smallest change:** an entry in Dora’s name with what is missing, such as `icacls catalogo.txt /grant "CARRETE\dora:(WD,AD)"`. Also reasonable are `(W)`, which adds the attributes that many programs ask for when writing, `(M)`, which adds deleting, or a group of its own if there are going to be more people. Entry 1 is no use to the new account and is worth taking out with `/remove:g`, but it isn’t what stops Dora: it’s another task.
+**The smallest change:** an entry in Dora’s name with what is missing, such as `icacls catalogo.txt /grant "CARRETE\dora:(WD,AD)"`. Also reasonable are `(W)`, which adds the attributes that many programs ask for when writing, `(M)`, which adds deleting, or a group of its own if there are going to be more people. Entry 2 is no use to the new account and is worth taking out with `/remove:g` and the full SID, with a `*` in front, but it isn’t what stops Dora: it’s another task.
 
 **The tests:** Dora saves with the editor without elevating, and it has to work. Fabián, with their account, tries to save, and it has to fail. Testing only the first doesn’t show whether you opened too much.
 

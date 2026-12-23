@@ -83,20 +83,20 @@ Tropiezos comunes:
 
 **Los puntos del informe**
 
-1. **Falso.** La entrada 1 es para el SID terminado en 1006, la cuenta borrada (dato E). La de ahora termina en 1009 (dato B). La entrada 1 no lo alcanza y, además, la 2 le niega `WD` y `AD` por `Becas`.
+1. **Falso.** La entrada 2 es para el SID terminado en 1006, la cuenta borrada (dato E). La de ahora termina en 1009 (dato B). La entrada 2 no lo alcanza y, además, la 1 le niega `WD` y `AD` por `Becas`.
 2. **Falso.** Ninguna entrada niega a `Administrators`: la 3 le permite todo. En el token común de Dora ese grupo es solo para negar, así que la 3 se saltea (dato C). La 4 le da `RD`, y siguen faltando `WD` y `AD`. Se niega por ninguna entrada.
 3. **Correcto.** La entrada 4 le da `RD` a `Estudio`.
-4. **No conviene.** Dora podría guardar, y la entrada 2 frenaría a quien esté en `Becas`. Pero también podría cambiar y borrar el catálogo cualquier otra cuenta de la máquina.
+4. **No conviene.** Dora podría guardar, y la entrada 1 frenaría a quien esté en `Becas`, porque las negaciones del archivo van antes. Pero también podría cambiar y borrar el catálogo cualquier otra cuenta de la máquina.
 
 **Los recorridos**
 
 | Pedido | Recorrido | Resultado |
 | --- | --- | --- |
-| Fabián lee: `RD` | 1, otro SID. 2, niega algo que no pidió. 3, no está. 4 da `RD`. | permitido, 4 |
+| Fabián lee: `RD` | 1, niega algo que no pidió. 2, otro SID. 3, no está. 4 da `RD`. | permitido, 4 |
 | Dora guarda, común: `RD`, `WD`, `AD` | 1 y 2, no son suyas. 3, solo para negar: se saltea. 4 da `RD`. Faltan `WD` y `AD`. | negado, ninguna |
 | Dora guarda, como administrador | 1 y 2, no son suyas. 3 da `F`. | permitido, 3 |
 
-**El cambio más chico:** una entrada a nombre de Dora con lo que le falta, como `icacls catalogo.txt /grant "CARRETE\dora:(WD,AD)"`. También son razonables `(W)`, que agrega los atributos que muchos programas piden al escribir, `(M)`, que suma borrar, o un grupo propio si va a haber más personas. La entrada 1 no le sirve a la cuenta nueva y conviene sacarla con `/remove:g`, pero no es lo que frena a Dora: es otra tarea.
+**El cambio más chico:** una entrada a nombre de Dora con lo que le falta, como `icacls catalogo.txt /grant "CARRETE\dora:(WD,AD)"`. También son razonables `(W)`, que agrega los atributos que muchos programas piden al escribir, `(M)`, que suma borrar, o un grupo propio si va a haber más personas. La entrada 2 no le sirve a la cuenta nueva y conviene sacarla con `/remove:g` y el SID completo, con un `*` adelante, pero no es lo que frena a Dora: es otra tarea.
 
 **Las pruebas:** Dora guarda con el editor sin elevar, y tiene que funcionar. Fabián, con su cuenta, intenta guardar, y tiene que fallar. Probar solo la primera no muestra si se abrió de más.
 

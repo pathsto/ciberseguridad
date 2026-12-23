@@ -6,7 +6,7 @@ Para cada una que marques, escribí **qué la refuta** y **la prueba mínima** q
 
 > **Permisos en nuestra máquina**
 >
-> 1. Si dos grupos tuyos aparecen en la lista, uno con lectura y otro con escritura, un programa puede pedir las dos cosas y abrir el archivo.
+> 1. Si dos grupos habilitados en tu token aparecen en la lista, uno con lectura y otro con escritura, y ninguna entrada te niega nada, un programa puede pedir las dos cosas y abrir el archivo.
 > 2. Si la lista le niega algo a uno de tus grupos, ese archivo queda cerrado para vos.
 > 3. Cuando ninguna entrada te da lo que pedís, no entrás, aunque nadie haya escrito una negación.
 > 4. Al cambiarle el nombre a una cuenta, sus accesos siguen: la lista guarda el SID.

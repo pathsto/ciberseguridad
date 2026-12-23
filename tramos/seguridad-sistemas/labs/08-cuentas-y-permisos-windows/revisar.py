@@ -119,7 +119,7 @@ def revisar_a_mano(carpeta):
     for numero, (token, archivo, pedido) in caso.PEDIDOS.items():
         dada = dadas.get(numero)
         if dada is None:
-            print(f"Pedido {numero}: falta, o no se entiende. Escribilo así: {numero} permitido 2")
+            print(f"Pedido {numero}: falta, o no se entiende. Una línea se escribe así: 9 permitido 4")
             bien = False
         elif dada != preguntar(referencia, caso.TOKENS[token], caso.LISTAS[archivo], pedido):
             print(f"Pedido {numero}: revisalo. Volvé a recorrer {archivo} desde la entrada 1.")

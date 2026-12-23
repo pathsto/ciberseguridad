@@ -1,5 +1,5 @@
 ---
-original: ebb7c22d4b7f
+original: 52c3221d7ea5
 ---
 # One person, two tokens (9 min)
 
@@ -36,7 +36,7 @@ The account is the same. What changes is how the group is used:
 
 With the standard token, entry 2 of `caja.txt` is skipped. The list runs out and the request is denied. With the elevated one, the same entry allows it.
 
-Microsoft’s page about UAC sums up that the administrative SIDs “are removed” from the standard token. The listing shows something more precise: the SID is still there, with another use. In the practice you’ll look for a file where that difference changes the answer.
+Microsoft’s page about UAC sums up that the administrative SIDs “are removed” from the standard token. Mark Minasi’s article, cited below, is more precise: the SID is still there, only for denying. That’s how the sample listing writes it. In the practice you’ll look for a file where that difference changes the answer.
 
 ## It looks like sudo, but it isn’t the same
 

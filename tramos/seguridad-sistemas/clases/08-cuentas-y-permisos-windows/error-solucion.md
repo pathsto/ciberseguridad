@@ -12,7 +12,7 @@ Las equivocadas son la **2**, la **6** y la **9**.
 
 ## Las correctas que se les parecen
 
-- **1** es correcta: los permisos se juntan entre entradas. Supone, como dice, que la lista tiene esas dos y nada que niegue lo que falta.
+- **1** es correcta: los permisos se juntan entre entradas. Importan las dos condiciones que pone: si uno de los grupos sirviera solo para negar, o si una entrada negara algo que falta, no alcanzaría.
 - **3** es correcta y contradice a la 9: es la negación implícita.
 - **4** es correcta. Lo que corta los accesos es borrar la cuenta y crear otra, aunque se llame igual.
 - **5** es correcta y se parece a la 2: también hay una negación para un grupo tuyo. El pedido 5 lo mostró.

@@ -19,6 +19,7 @@ if bash check.sh 2> /dev/null; then falla 'pasó sin preparar'; fi
 bash preparar.sh
 if bash preparar.sh 2> /dev/null; then falla 'pisó un trabajo que ya estaba'; fi
 rechaza mano 'un archivo sin respuestas'
+[[ $(grep -c 'así: 9 permitido 4' caso) == 6 ]] || { cat caso; falla 'el aviso tiene que usar un ejemplo que no sea una respuesta'; }
 cp trabajo/respuestas.txt vacio
 printf '%s\n' '1 permitido 2' '2 negado 1' '3 negado ninguna' '4 permitido 3' \
     '5 permitido 3' '6 permitido 2' > bien

@@ -49,7 +49,7 @@ Todo es un caso ficticio. Los listados son **de ejemplo**: los escribimos para l
    FUELLE\Taller            S-1-5-21-1111111111-2222222222-3333333333-1004   Mandatory group, Enabled by default, Enabled group
    ```
 
-   De `Mandatory group` y `Enabled by default` no necesitás nada hoy. Mirá si dice `Enabled group` o `Group used for deny only`.
+   De `Mandatory group`, `Enabled by default` y `Group owner` no necesitás nada hoy. Mirá si dice `Enabled group` o `Group used for deny only`.
 4. Armá una tabla con cada cuenta y cada grupo: nombre, final del SID, si ese SID es propio de esta máquina o igual en todas, y en qué tokens aparece. En los de Nélida, anotá también si sirve para permitir y negar, o solo para negar.
 
 **Para retomar:** guardá tu tabla y las dos notas de lectura.
@@ -110,7 +110,7 @@ C:\Taller> icacls agenda.txt
    | Imaginario: común, pero sin el SID de `Administrators` | | |
 
 2. La página de UAC dice que del token común se quitan los SID de administración; el listado dice `Group used for deny only`. ¿En cuál de los dos archivos da lo mismo una cosa que la otra? ¿En cuál se nota la diferencia?
-3. Nélida quiere anotar algo en `agenda.txt` y propone abrir el editor como administrador. ¿Le sirve? ¿Qué entrada cambiarías, si la intención era que en el taller todos pudieran anotar?
+3. Nélida quiere anotar algo en `agenda.txt` y propone abrir el editor como administrador. ¿Le sirve? ¿Qué entrada cambiarías, si la intención era que pudieran anotar todas las cuentas del grupo `Taller`?
 4. En Linux, el equivalente sería `sudo editor agenda.txt`. Escribí una diferencia entre las dos cosas, mirando quién corre el programa.
 
 **Para retomar:** guardá la tabla y tus tres respuestas.
@@ -133,7 +133,7 @@ C:\Taller> icacls agenda.txt
    - Los permisos son un **conjunto**, que se escribe entre llaves y no tiene orden ni repetidos: `{"WD", "AD"}`. `a & b` da lo que está en los dos; `a - b`, lo que está en `a` y no en `b`. Un conjunto vacío cuenta como falso: `if not faltan` pregunta si ya no falta nada.
 
    ¿Dónde quedaron los nombres de las cuentas? ¿Por qué el programa no los necesita?
-4. Completá `decidir` en `trabajo/acceso.py`. `enumerate(lista, start=1)` da el número y la entrada juntos: `for numero, entrada in enumerate(lista, start=1):`. Antes de escribir, poné en un papel los tres finales del recorrido y el caso de un archivo sin lista, que llega como `None`. Un `return` por cada uno.
+4. Completá `decidir` en `trabajo/acceso.py`. Devuelve `"permitido"` o `"negado"`, y el número de la entrada, o `None` si no la definió ninguna. `enumerate(lista, start=1)` da el número y la entrada juntos: `for numero, entrada in enumerate(lista, start=1):`. Antes de escribir, poné en un papel los tres finales del recorrido y el caso de un archivo sin lista, que llega como `None`. Un `return` por cada uno.
 5. **Predecí** en cuáles de los seis pedidos van a coincidir tu función y tu mano. Después corré:
 
    ```sh
@@ -162,7 +162,7 @@ Un estudio digitaliza películas súper 8. En la máquina `CARRETE`, con UAC en 
 
 | | Dato |
 | --- | --- |
-| A | `icacls catalogo.txt` muestra: 1) `S-1-5-21-…-1006:(M)`; 2) `CARRETE\Becas:(DENY)(WD,AD)`; 3) `BUILTIN\Administrators:(F)`; 4) `CARRETE\Estudio:(R)`. |
+| A | `icacls catalogo.txt` muestra: 1) `CARRETE\Becas:(DENY)(WD,AD)`; 2) `S-1-5-21-…-1006:(M)`; 3) `BUILTIN\Administrators:(F)`; 4) `CARRETE\Estudio:(R)`. |
 | B | `whoami /all` de Fabián: `CARRETE\fabian`, terminado en 1009; `Everyone`, `BUILTIN\Users`, `CARRETE\Estudio` y `CARRETE\Becas`, todos con `Enabled group`. |
 | C | `whoami /all` de Dora, en su consola común: `CARRETE\dora`, terminado en 1001; `Everyone`, `BUILTIN\Users` y `CARRETE\Estudio` con `Enabled group`; `BUILTIN\Administrators` con `Group used for deny only`. |
 | D | El editor del estudio pide `RD`, `WD` y `AD` al guardar. A Dora le contesta «Acceso denegado», salvo que lo abra como administrador. |
@@ -170,16 +170,16 @@ Un estudio digitaliza películas súper 8. En la máquina `CARRETE`, con UAC en 
 
 Alguien escribió este informe:
 
-1. «Fabián puede cambiar el catálogo: la entrada 1 es la suya.»
+1. «Fabián puede cambiar el catálogo: la entrada 2 es la suya.»
 2. «Dora no puede guardar porque la lista niega a los administradores.»
 3. «Dora puede leer el catálogo sin elevar, con un programa que pida solo leer.»
-4. «Para que Dora guarde sin elevar, agreguemos `Everyone:(M)`: a Becas ya la frena la entrada 2.»
+4. «Para que Dora guarde sin elevar, agreguemos `Everyone:(M)`: a Becas ya la frena la entrada 1.»
 
 Entregá:
 
 - un dictamen de cada punto, con el dato y la entrada que lo sostienen o lo contradicen;
 - los recorridos de tres pedidos: Fabián lee; Dora guarda sin elevar; Dora guarda como administrador;
-- el cambio más chico que le permite a Dora guardar sin elevar, y qué harías con la entrada 1;
+- el cambio más chico que le permite a Dora guardar sin elevar, y qué harías con la entrada 2;
 - dos pruebas después del cambio: una que tenga que funcionar y una que tenga que fallar;
 - qué no se puede saber con estos datos.
 

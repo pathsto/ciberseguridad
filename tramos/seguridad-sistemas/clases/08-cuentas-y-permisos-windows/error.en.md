@@ -1,5 +1,5 @@
 ---
-original: e1b115e45137
+original: 8164f74256c7
 ---
 # The workshop’s sheet
 
@@ -9,7 +9,7 @@ For each one you mark, write **what refutes it** and **the smallest test** that 
 
 > **Permissions on our machine**
 >
-> 1. If two of your groups appear in the list, one with read and the other with write, a program can ask for both things and open the file.
+> 1. If two groups enabled in your token appear in the list, one with read and the other with write, and no entry denies you anything, a program can ask for both things and open the file.
 > 2. If the list denies something to one of your groups, that file is closed to you.
 > 3. When no entry gives you what you ask for, you don’t get in, even if nobody wrote a denial.
 > 4. When an account is renamed, its access stays: the list stores the SID.

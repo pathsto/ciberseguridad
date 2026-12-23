@@ -1,5 +1,5 @@
 ---
-original: 0140e4b95575
+original: 4a4ec2571326
 ---
 # Decide by hand and then with a function
 
@@ -52,7 +52,7 @@ Everything is a fictional case. The listings are **samples**: we wrote them for 
    FUELLE\Taller            S-1-5-21-1111111111-2222222222-3333333333-1004   Mandatory group, Enabled by default, Enabled group
    ```
 
-   You don’t need anything from `Mandatory group` and `Enabled by default` today. Look at whether it says `Enabled group` or `Group used for deny only`.
+   You don’t need anything from `Mandatory group`, `Enabled by default` and `Group owner` today. Look at whether it says `Enabled group` or `Group used for deny only`.
 4. Make a table with each account and each group: name, end of the SID, whether that SID belongs to this machine or is the same on all of them, and in which tokens it appears. For Nélida’s, also note whether it serves for allowing and denying, or only for denying.
 
 **To pick up later:** keep your table and the two reading notes.
@@ -113,7 +113,7 @@ C:\Taller> icacls agenda.txt
    | Imaginary: standard, but without the `Administrators` SID | | |
 
 2. The UAC page says the administrative SIDs are removed from the standard token; the listing says `Group used for deny only`. In which of the two files does it make no difference? In which one does the difference show?
-3. Nélida wants to write something down in `agenda.txt` and suggests opening the editor as administrator. Does it help? Which entry would you change, if the intention was that everyone in the workshop could write there?
+3. Nélida wants to write something down in `agenda.txt` and suggests opening the editor as administrator. Does it help? Which entry would you change, if the intention was that every account in the `Taller` group could write there?
 4. In Linux, the equivalent would be `sudo editor agenda.txt`. Write one difference between the two things, looking at who runs the program.
 
 **To pick up later:** keep the table and your three answers.
@@ -136,7 +136,7 @@ C:\Taller> icacls agenda.txt
    - The permissions are a **set**, which is written between braces and has no order or duplicates: `{"WD", "AD"}`. `a & b` gives what is in both; `a - b`, what is in `a` and not in `b`. An empty set counts as false: `if not faltan` asks whether nothing is missing any more.
 
    Where did the account names go? Why doesn’t the program need them?
-4. Complete `decidir` (decide) in `trabajo/acceso.py`. It returns `"permitido"` (allowed) or `"negado"` (denied), and the entry. `enumerate(lista, start=1)` gives the number and the entry together: `for numero, entrada in enumerate(lista, start=1):`. Before writing, put on paper the three endings of the walk and the case of a file with no list, which arrives as `None`. One `return` for each.
+4. Complete `decidir` (decide) in `trabajo/acceso.py`. It returns `"permitido"` (allowed) or `"negado"` (denied), and the entry’s number, or `None` if no entry settled it. `enumerate(lista, start=1)` gives the number and the entry together: `for numero, entrada in enumerate(lista, start=1):`. Before writing, put on paper the three endings of the walk and the case of a file with no list, which arrives as `None`. One `return` for each.
 5. **Predict** in which of the six requests your function and your hand will agree. Then run:
 
    ```sh
@@ -165,7 +165,7 @@ A studio digitises Super 8 films. On the machine `CARRETE`, with UAC in its clas
 
 | | Fact |
 | --- | --- |
-| A | `icacls catalogo.txt` shows: 1) `S-1-5-21-…-1006:(M)`; 2) `CARRETE\Becas:(DENY)(WD,AD)`; 3) `BUILTIN\Administrators:(F)`; 4) `CARRETE\Estudio:(R)`. |
+| A | `icacls catalogo.txt` shows: 1) `CARRETE\Becas:(DENY)(WD,AD)`; 2) `S-1-5-21-…-1006:(M)`; 3) `BUILTIN\Administrators:(F)`; 4) `CARRETE\Estudio:(R)`. |
 | B | Fabián’s `whoami /all`: `CARRETE\fabian`, ending in 1009; `Everyone`, `BUILTIN\Users`, `CARRETE\Estudio` and `CARRETE\Becas`, all with `Enabled group`. |
 | C | Dora’s `whoami /all`, in the standard console: `CARRETE\dora`, ending in 1001; `Everyone`, `BUILTIN\Users` and `CARRETE\Estudio` with `Enabled group`; `BUILTIN\Administrators` with `Group used for deny only`. |
 | D | The studio’s editor asks for `RD`, `WD` and `AD` when saving. It answers Dora “Access is denied”, unless it’s opened as administrator. |
@@ -173,16 +173,16 @@ A studio digitises Super 8 films. On the machine `CARRETE`, with UAC in its clas
 
 Someone wrote this report:
 
-1. “Fabián can change the catalogue: entry 1 is theirs.”
+1. “Fabián can change the catalogue: entry 2 is theirs.”
 2. “Dora can’t save because the list denies the administrators.”
 3. “Dora can read the catalogue without elevating, with a program that asks only to read.”
-4. “So that Dora can save without elevating, let’s add `Everyone:(M)`: entry 2 already stops Becas.”
+4. “So that Dora can save without elevating, let’s add `Everyone:(M)`: entry 1 already stops Becas.”
 
 Hand in:
 
 - a verdict on each point, with the fact and the entry that support or contradict it;
 - the walks of three requests: Fabián reads; Dora saves without elevating; Dora saves as administrator;
-- the smallest change that lets Dora save without elevating, and what you’d do with entry 1;
+- the smallest change that lets Dora save without elevating, and what you’d do with entry 2;
 - two tests after the change: one that has to work and one that has to fail;
 - what can’t be known from this data.
 

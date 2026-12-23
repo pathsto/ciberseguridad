@@ -1,5 +1,5 @@
 ---
-original: aa47cd4706f5
+original: 90ebf0ee92be
 ---
 # Solution: the workshop’s sheet
 
@@ -15,7 +15,7 @@ The wrong ones are **2**, **6** and **9**.
 
 ## The correct ones that look like them
 
-- **1** is correct: permissions are gathered across entries. It assumes, as it says, that the list has those two and nothing that denies what is missing.
+- **1** is correct: permissions are gathered across entries. Both conditions it sets matter: if one of the groups served only for denying, or if an entry denied something still missing, it wouldn’t be enough.
 - **3** is correct and contradicts 9: it’s the implicit denial.
 - **4** is correct. What cuts the access is deleting the account and creating another, even with the same name.
 - **5** is correct and looks like 2: there’s also a denial for one of your groups. Request 5 showed it.
