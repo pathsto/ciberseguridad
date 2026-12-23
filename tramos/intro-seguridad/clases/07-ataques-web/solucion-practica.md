@@ -6,7 +6,7 @@
 
 - M. No enviar a Teo. A identifica a la persona, pero solo autoriza «retirar el pedido 81». No demuestra que haya recibido una copia anterior ni cómo supo el número. El retiro de Teo sigue autorizado a las 17:00 en punto; después, no.
 - N. Esperar. C habla del viaje y del guardado; D, de una impresora. Ninguna describe la composición de la página.
-- P. Aceptar ese punto del diseño desde B. El trabajo está fijado y el nombre va «por separado, como parámetro». Es la separación buscada ante la inyección SQL. No prueba qué se ejecutó ni qué permisos tienen otros informes.
+- P. Aceptar ese punto del diseño desde B. El trabajo está fijado y el nombre va «por separado, como parámetro». Es la separación buscada ante SQL injection. No prueba qué se ejecutó ni qué permisos tienen otros informes.
 
 **Ronda impresa.** La autorización es para leer, no una prueba de que alguien haya leído.
 

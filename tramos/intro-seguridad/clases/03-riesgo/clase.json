@@ -1,10 +1,10 @@
 {
   "id": "intro-seguridad/03",
   "titulo": "Riesgo: probabilidad, impacto y qué hacer con cada riesgo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "publicada",
   "saber_antes": [
-    "Seguir las vías de recuperación de una cuenta (clase 1) y cotejar una huella con el registro de cierre y los cambios autorizados (clase 2)."
+    "Seguir las vías de recuperación de una cuenta (clase 1) y cotejar un hash (la huella del contenido) con el registro de cierre y los cambios autorizados (clase 2)."
   ],
   "entender": [
     "Cómo influyen la probabilidad y el impacto en la prioridad de un riesgo.",
@@ -12,7 +12,7 @@
   ],
   "construir": {
     "que": "Una tabla de tres riesgos del almacén, el recuento de accesos perdidos y la lista recuperada.",
-    "comprobar": "Compará las tres huellas con el cierre y las autorizaciones posteriores. Restaurar el paquete entero puede borrar una actualización aprobada. Desde trabajo/ ejecutá bash ../check.sh para verificar la recuperación y el recuento."
+    "comprobar": "Compará los tres hashes con el cierre y las autorizaciones posteriores. Restaurar el paquete entero puede borrar una actualización aprobada. Desde trabajo/ ejecutá bash ../check.sh para verificar la recuperación y el recuento."
   },
   "objetivos": [
     "Justificar la prioridad de tres riesgos con indicios de probabilidad e impacto",

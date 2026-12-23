@@ -1,5 +1,5 @@
 ---
-original: c5b028ac49aa
+original: c3cf50432b46
 ---
 # How to solve «Audit a workshop's server»
 

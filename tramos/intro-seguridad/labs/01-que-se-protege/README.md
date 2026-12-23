@@ -33,7 +33,7 @@ docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/
 
 Si usás [Docker rootless](https://docs.docker.com/engine/security/rootless/uid-gid-mapping/) o [Podman sin root](https://docs.podman.io/en/latest/markdown/podman-run.1.html) con el mapeo predeterminado en Linux, omití `--user "$(id -u):$(id -g)"` al ejecutar la imagen. En ese caso, el usuario 0 del contenedor corresponde a tu usuario en la máquina. Pasar los identificadores de la máquina puede provocar `Permission denied` al escribir en `trabajo/`.
 
-Seguí en la terminal del contenedor. Para consultar los manuales enlazados, usá el navegador de tu computadora. [Docker, controlador none](https://docs.docker.com/engine/network/drivers/none/): verificá qué conexión interna queda.
+Seguí en la terminal del contenedor. Para consultar los manuales enlazados, usá el navegador de tu computadora. [Docker, driver none](https://docs.docker.com/engine/network/drivers/none/) (controlador de red): verificá qué conexión interna queda.
 
 ### Sin Docker
 
@@ -57,7 +57,7 @@ Antes de avanzar, predecí qué mostraría `pwd` si entraras en `copias`. Probal
 
 Cada archivo CSV del taller es una tabla guardada como texto: cada línea es una fila y las comas separan las columnas.
 
-Una huella SHA-256 es un valor calculado a partir del contenido de un archivo. Si cambia la huella, el contenido no coincide con el de referencia. Al cierre se guardaron las huellas en `SHA256SUMS` y copias en `copias/`. Para este ejercicio confiá en la lista de huellas. Nadie autorizó cambios posteriores.
+Un hash (huella) SHA-256 es un valor calculado a partir del contenido de un archivo. Si cambia el hash, el contenido no coincide con el de referencia. Al cierre se guardaron los hashes en `SHA256SUMS` y copias en `copias/`. Para este ejercicio confiá en la lista de hashes. Nadie autorizó cambios posteriores.
 
 1. **Cambio.** Ejecutá `cat SHA256SUMS` para ver la lista. Buscá la opción de [sha256sum](https://man7.org/linux/man-pages/man1/sha256sum.1.html) para comprobar una lista. Si usás `shasum -a 256`, agregá la misma opción. Registrá el nombre que no coincide.
 2. **Exposición.** Los tres CSV son internos. Solo su dueño debería poder leerlos y escribirlos (`-rw-------`). Buscá lectura también para grupo y otros (`-rw-r--r--`). El horario es público. Considerá los primeros diez caracteres, no los sufijos. [chmod](https://man7.org/linux/man-pages/man1/chmod.1.html): contrastá los permisos. Evaluamos el modo del archivo, no si alguien pudo atravesar el directorio ni si lo leyó.

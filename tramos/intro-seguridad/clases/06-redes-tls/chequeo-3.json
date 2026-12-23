@@ -17,7 +17,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. La cooperativa puede enviar las miniaturas a la máquina de impresión o a la de archivo. Aparece una constancia de TLS emitida por el servidor de ingreso a la hora del envío. ¿Qué dato de esa conexión buscarías para distinguir los dos destinos?",
       "respuesta_modelo": "Buscaría la identidad verificada del servidor de destino de esa conexión y la compararía con los nombres asignados a impresión y archivo.",
-      "explicacion": "La hora y el origen pueden coincidir. Para distinguir las máquinas hace falta un dato del otro extremo que las diferencie. Si ambas comparten la misma identidad, pediría además el registro de recepción de la miniatura. Repaso previsto: clase 10."
+      "explicacion": "La hora y el origen pueden coincidir. Para distinguir las máquinas hace falta un dato del otro extremo que las diferencie. Si ambas comparten la misma identidad, pediría además el log (registro automático) de recepción de la miniatura. Repaso previsto: clase 10."
     },
     {
       "id": "c3-3",

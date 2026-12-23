@@ -159,14 +159,14 @@
     {
       "id": "vf-adv-06",
       "tipo": "opcion",
-      "enunciado": "Una huella que coincide con la de la versión aprobada no permite saber si el contenido cambió.",
+      "enunciado": "Un hash (huella del contenido) que coincide con el de la versión aprobada no permite saber si el contenido cambió.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Eso es justo lo que permite saber: si la huella coincide, el contenido es el mismo que el de la referencia. Lo que no dice es qué cuenta lo editó ni cuándo. Clase 2."
+      "explicacion": "Eso es justo lo que permite saber: si el hash coincide, el contenido es el mismo que el de la referencia. Lo que no dice es qué cuenta lo editó ni cuándo. Clase 2."
     },
     {
       "id": "vf-adv-07",
@@ -178,7 +178,7 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "`FAILED` en la línea de un archivo quiere decir que su huella no coincide con la de la referencia. No dice quién lo cambió ni por qué. Clase 2."
+      "explicacion": "`FAILED` en la línea de un archivo quiere decir que su hash no coincide con el de la referencia. No dice quién lo cambió ni por qué. Clase 2."
     },
     {
       "id": "vf-adv-08",
@@ -519,7 +519,7 @@
     {
       "id": "vf-red-05",
       "tipo": "opcion",
-      "enunciado": "Dos filas tienen el mismo destino y la misma cantidad de bytes. La carga de una es `4d 41 52` y la de la otra `52 41 4d`. Se puede informar que en ambas se vio MAR.",
+      "enunciado": "Dos filas tienen el mismo destino y la misma cantidad de bytes. El payload (la carga) de una es `4d 41 52` y el de la otra `52 41 4d`. Se puede informar que en ambas se vio MAR.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -567,7 +567,7 @@
     {
       "id": "vf-web-01",
       "tipo": "opcion",
-      "enunciado": "La búsqueda de una tienda arma la instrucción para la base de datos pegando la palabra que escribe la persona. Eso alcanza para hablar de un riesgo de inyección SQL, aunque nadie haya buscado todavía nada raro.",
+      "enunciado": "La búsqueda de una tienda arma la instrucción para la base de datos pegando la palabra que escribe la persona. Eso alcanza para hablar de un riesgo de SQL injection (inyección SQL), aunque nadie haya buscado todavía nada raro.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -603,7 +603,7 @@
     {
       "id": "vf-web-04",
       "tipo": "opcion",
-      "enunciado": "Una petición rechazada en el registro de la tienda no demuestra por sí sola que alguien haya conseguido entrar ni que quisiera causar daño.",
+      "enunciado": "Una petición rechazada en el log (registro automático) de la tienda no demuestra por sí sola que alguien haya conseguido entrar ni que quisiera causar daño.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -639,7 +639,7 @@
     {
       "id": "vf-web-07",
       "tipo": "opcion",
-      "enunciado": "Para mostrar «Buscaste: lija» como texto dentro de un párrafo, la codificación de salida para texto HTML hace que los caracteres especiales del valor se lean como texto.",
+      "enunciado": "Para mostrar «Buscaste: lija» como texto dentro de un párrafo, el output encoding (codificación de salida) para texto HTML hace que los caracteres especiales del valor se lean como texto.",
       "opciones": [
         "Verdadero",
         "Falso",

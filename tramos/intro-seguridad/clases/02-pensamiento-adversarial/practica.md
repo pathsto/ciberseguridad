@@ -15,7 +15,7 @@ Leé el expediente. Los números sirven para citar cada dato en el parte.
 | D1 | Ayer cambió la persona responsable de despacho. La anterior sigue en la imprenta. |
 | D2 | Hoy hay una nota anónima que pide un pago por identificar la lista correcta. |
 | D3 | El turno saliente cuenta dos listas con más cajas que al cierre. No hay registro de quién las editó. |
-| D4 | La oficina conserva las huellas del cierre y un registro completo de versiones aprobadas después. Para el ejercicio, ambos registros son confiables. |
+| D4 | La oficina conserva los hashes del cierre y un registro completo de versiones aprobadas después. Para el ejercicio, ambos registros son confiables. |
 | D5 | La cuenta dueña, mesa, lee y edita las cuatro listas. El grupo despacho solo debe leerlas. Una cuenta de otra sección, feria, queda fuera de ese grupo y no necesita acceso. |
 
 En una hoja, probá dos explicaciones para la nota: una que involucre a alguien de la imprenta y otra a alguien externo. Para cada una anotá relación con el activo, objetivo, motivo posible, dato a favor, límite y evidencia que te haría descartarla. Considerá que el cambio y la nota podrían tener autores distintos. Escribí también una explicación accidental para la diferencia de cajas.
@@ -39,7 +39,7 @@ cat ../antes.txt
 
 Si necesitás repasar la sintaxis después del intento, usá `man sha256sum` o `man shasum` si están disponibles. Si no tenés `sha256sum`, reemplazalo en las tres líneas por `shasum -a 256`. Ejecutá de a una: una diferencia puede dar un aviso y un estado de error. Si falta un archivo o no se puede leer, detenete y revisá la carpeta.
 
-Acá `cierre.txt` y `cambios.txt` son manifiestos. El segundo contiene solo las versiones aprobadas después del cierre; no incluye pedidos rechazados. Para cada lista, armá una fila con nombre, coincidencia con el cierre, presencia en cambios, coincidencia con la versión aprobada y decisión. Usá «no figura» si corresponde. Comprobá que `antes.txt` tenga cuatro huellas completas, una por archivo. Guardalo sin cambios: es tu referencia previa al ajuste de permisos.
+Acá `cierre.txt` y `cambios.txt` son manifiestos. El segundo contiene solo las versiones aprobadas después del cierre; no incluye pedidos rechazados. Para cada lista, armá una fila con nombre, coincidencia con el cierre, presencia en cambios, coincidencia con la versión aprobada y decisión. Usá «no figura» si corresponde. Comprobá que `antes.txt` tenga cuatro hashes completos, uno por archivo. Guardalo sin cambios: es tu referencia previa al ajuste de permisos.
 
 Identificá el cambio aprobado y el pendiente. ¿Qué parte de D3 pudiste comprobar? Distinguí una diferencia de contenido de una diferencia en la cantidad de cajas. Si querés contar, leé las filas actuales con `cat *.csv`: no recibiste las filas del cierre.
 
@@ -51,7 +51,7 @@ Seguís en `trabajo/copias`. Dibujá primero las tres ternas que pide D5. Ejecut
 
 Para cada archivo, anotá qué puede hacer mesa, una cuenta de despacho que no es dueña y feria. Marcá los permisos que sobran. En las copias afectadas, usá `chmod` con el patrón `chmod clase-permiso archivo.csv`: reemplazá clase por `g` u `o`, permiso por la letra que sobra y archivo por el nombre exacto. No toques las demás copias. Para un segundo intento podés consultar `man chmod` localmente.
 
-Predecí el nuevo modo y si cambiarán las huellas. Después de ajustar los permisos, repetí `ls -l *.csv` y los dos controles con `-c` del paso 2, sin volver a generar `antes.txt`. Desde `trabajo/copias`, registrá las cuatro huellas actuales. Si usaste `shasum -a 256`, mantené ese reemplazo.
+Predecí el nuevo modo y si cambiarán los hashes. Después de ajustar los permisos, repetí `ls -l *.csv` y los dos controles con `-c` del paso 2, sin volver a generar `antes.txt`. Desde `trabajo/copias`, registrá los cuatro hashes actuales. Si usaste `shasum -a 256`, mantené ese reemplazo.
 
 ```sh
 sha256sum *.csv > ../despues.txt
@@ -59,7 +59,7 @@ cat ../antes.txt ../despues.txt
 sha256sum -c ../antes.txt
 ```
 
-Compará por nombre las dos huellas completas de cada archivo. Anotá en cada fila si coinciden y verificá tu lectura con el último control. ¿Qué pasaría si alguien volviera a editar la lista que ya difería del cierre? Dejale al turno una prueba de que despacho conserva la lectura y otra de que conservaste los contenidos. Aclará qué no prueba el listado sobre la nota.
+Compará por nombre los dos hashes completos de cada archivo. Anotá en cada fila si coinciden y verificá tu lectura con el último control. ¿Qué pasaría si alguien volviera a editar la lista que ya difería del cierre? Dejale al turno una prueba de que despacho conserva la lectura y otra de que conservaste los contenidos. Aclará qué no prueba el listado sobre la nota.
 
 > **Referencia para después de la práctica:** [chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html), David MacKenzie y Jim Meyering, GNU Coreutils, modos simbólicos. Consigna propia.
 

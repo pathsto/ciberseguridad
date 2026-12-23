@@ -15,9 +15,9 @@
     {
       "id": "rep-2",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Una óptica tiene dos copias de una medida. Solo la del lunes coincide con la huella aprobada. ¿Qué comprobarías antes de usarla?",
-      "respuesta_modelo": "Recuperaría la del lunes por separado, verificaría la extracción y la huella y cotejaría la medida con la orden original.",
-      "explicacion": "La huella acredita coincidencia con la versión aprobada, no que la carga original fuera correcta."
+      "enunciado": "Caso ficticio. Una óptica tiene dos copias de una medida. Solo la del lunes coincide con el hash aprobado (la huella del contenido). ¿Qué comprobarías antes de usarla?",
+      "respuesta_modelo": "Recuperaría la del lunes por separado, verificaría la extracción y el hash y cotejaría la medida con la orden original.",
+      "explicacion": "El hash acredita coincidencia con la versión aprobada, no que la carga original fuera correcta."
     },
     {
       "id": "rep-3",

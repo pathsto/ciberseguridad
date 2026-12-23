@@ -28,9 +28,9 @@ cat registro.txt
 sha256sum datos/*.csv
 ```
 
-Si no hay `sha256sum`, reemplazalo en toda la clase por `shasum -a 256`. El registro es completo y confiable para esta ronda: cada línea indica la huella y la ruta de un cambio posterior aprobado. Sin línea posterior rige el cierre.
+Si no hay `sha256sum`, reemplazalo en toda la clase por `shasum -a 256`. El registro es completo y confiable para esta ronda: cada línea indica el hash y la ruta de un cambio posterior aprobado. Sin línea posterior rige el cierre.
 
-Armá una tabla por ruta con huella actual, cierre, autorización posterior y decisión. Elegí qué conservar y qué restaurar. No modifiques nada todavía.
+Armá una tabla por ruta con hash actual, cierre, autorización posterior y decisión. Elegí qué conservar y qué restaurar. No modifiques nada todavía.
 
 ## 3. Probá dos copias y recuperá una lista (50 min)
 
@@ -42,14 +42,14 @@ tar -xOzf PAQUETE RUTA > ensayo/DESTINO && echo listo
 
 El aviso `listo` aparece solo si la extracción termina bien. Exigí ese aviso y ningún mensaje de error. Si falla, no uses esa salida. Revisá los nombres y repetí con otro destino nuevo.
 
-Compará `sha256sum ensayo/*.csv` con la referencia elegida. Leé con `cat` cada resultado: esperás una línea de unidades y una cantidad. Si ninguno coincide con la huella aprobada, frená. Si hay uno válido, guardá tu selección en el nombre fijo que revisa el laboratorio:
+Compará `sha256sum ensayo/*.csv` con la referencia elegida. Leé con `cat` cada resultado: esperás una línea de unidades y una cantidad. Si ninguno coincide con el hash aprobado, frená. Si hay uno válido, guardá tu selección en el nombre fijo que revisa el laboratorio:
 
 ```sh
 cp ensayo/ELEGIDA ensayo/prueba.csv
 sha256sum ensayo/prueba.csv
 ```
 
-Solo tras confirmar la huella, copiá con `cp ensayo/prueba.csv datos/NOMBRE.csv` sobre la única lista pendiente. Cotejá de nuevo las tres huellas contra tu tabla. ¿Qué habrías perdido al restaurar todo el paquete?
+Solo tras confirmar el hash, copiá con `cp ensayo/prueba.csv datos/NOMBRE.csv` sobre la única lista pendiente. Cotejá de nuevo los tres hashes contra tu tabla. ¿Qué habrías perdido al restaurar todo el paquete?
 
 ## 4. Buscá la llave maestra (44 min)
 
