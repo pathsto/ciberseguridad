@@ -1,0 +1,164 @@
+{
+  "id": "etica/13",
+  "titulo": "Encontraste una falla: a quién avisar y cuándo publicar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Separar lo que está probado de lo que se supone y reconocer cuándo una conclusión no se sigue, como en Pensamiento crítico y argumentación.",
+    "Sumar y restar días. No hace falta programar.",
+    "Ayuda, pero no hace falta: haber comparado un pedido con un permiso escrito, como en la clase 4 de Introducción a la seguridad y modelado de amenazas."
+  ],
+  "entender": [
+    "Por qué publicar antes o después protege a personas distintas.",
+    "Por qué dos equipos serios pueden publicar la misma falla en fechas distintas, y qué hechos cambian esa decisión."
+  ],
+  "construir": {
+    "que": "Una cronología de ocho hechos con una decisión en cada uno, comparada con un plazo fijo, y el primer aviso de una falla ficticia.",
+    "comprobar": "Tapá los apuntes y seguí los pasos de tu aviso como si no conocieras el caso: si tenés que adivinar qué cargar, qué abrir o qué tendría que verse, falta algo. En la cronología, cambiá el hecho del día 82 para que no haya señales de uso: el dato que decide esa fila tiene que ser otro."
+  },
+  "objetivos": [
+    "Redactar un primer aviso que permita repetir la falla en una copia propia y diga qué no se probó.",
+    "Decidir ante cada hecho si conviene esperar, insistir, pedir un coordinador, publicar una advertencia o publicar todo.",
+    "Comparar un plazo fijo con una decisión caso por caso y decir a quién protege cada uno.",
+    "Elegir cuánto detalle se publica según quién puede hacer algo con él.",
+    "Decidir qué se hace cuando la falla aparece, sin buscarla, en un sistema ajeno."
+  ],
+  "requiere": [],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "incibe-reporte",
+      "grupo": "base",
+      "para_que": "En español. Qué datos necesita un aviso y qué no permite ese organismo, entre otras cosas compartir la falla con terceros. Se lee en la práctica."
+    },
+    {
+      "ref": "incibe-reporte-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma política, en la edición del propio organismo."
+    },
+    {
+      "ref": "owasp-divulgacion",
+      "grupo": "base",
+      "para_que": "En inglés. Las tres maneras de divulgar, con el problema de cada una, y consejos para quien avisa."
+    },
+    {
+      "ref": "cert-decidir",
+      "grupo": "base",
+      "para_que": "En inglés. «Disclosure Decisions»: si se publica, qué, a quién y por dónde."
+    },
+    {
+      "ref": "cert-problemas",
+      "grupo": "base",
+      "para_que": "En inglés. Tarjetas para cuando el fabricante deja de contestar o alguien ya usa la falla."
+    },
+    {
+      "ref": "cert-plazos",
+      "grupo": "base",
+      "para_que": "En inglés. Razones para adelantar o demorar una publicación, y por qué no conviene insinuar una falla."
+    },
+    {
+      "ref": "project-zero",
+      "grupo": "base",
+      "para_que": "En inglés. El ejemplo de plazo fijo. Los números cambian: leé la página el día que la uses."
+    },
+    {
+      "ref": "first-etica-es",
+      "grupo": "profundizar",
+      "para_que": "En español. El deber de divulgación coordinada, en un código escrito para equipos de seguridad."
+    },
+    {
+      "ref": "first-etica",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El mismo deber, en la edición original."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La puerta que nadie vio (9 min)",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Renata atiende la biblioteca de un club. En su computadora instaló una copia del programa que usan unas 300 bibliotecas y descubrió que cualquiera puede ver el teléfono y los libros de otra persona. Nadie parece haberlo notado. Sin buscar nada, contestá: ¿a quién le avisa primero y qué le dice? Si pasan tres meses y no está arreglado, ¿lo publica? ¿Quién sale ganando y quién perdiendo si lo hace? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "sin_ia": true,
+      "archivo": "repaso.json"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un aviso que se pueda arreglar (9 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que necesita quien arregla (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué se publica y con cuánto detalle (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "A quién le sirve (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un plazo fijo o caso por caso (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Fechas y hechos (6 min)",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La falla de los comprobantes (150 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de los comedores (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, separá lo que alguien hizo de lo que pasó después. Y fijate si lo que dice una fuente es lo que esa fuente dice."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu cronología revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
