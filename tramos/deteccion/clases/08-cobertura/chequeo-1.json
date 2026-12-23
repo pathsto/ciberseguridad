@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una fábrica de velas tiene una regla que avisa si alguien borra facturas, y cinco computadoras donde eso podría pasar. Querés saber en cuáles te enterarías. ¿Qué dato te acerca más?",
+      "tipo": "opcion",
+      "opciones": [
+        "En cuáles está activada la regla desde hace meses, sin errores",
+        "En cuáles se borró una factura de prueba este mes y llegó el aviso",
+        "En cuáles la regla no avisó ni una vez durante todo el año"
+      ],
+      "correcta": 1,
+      "explicacion": "La factura de prueba. Es el único de los tres que muestra el camino completo: el registro llegó, la regla lo leyó y avisó. Una regla activada puede estar leyendo un registro vacío y no dar ningún error. Que nunca haya avisado puede querer decir que nadie borró facturas o que no las ve: los dos casos se ven iguales. El error más común es confiar en que algo está instalado. Preguntá qué lo mostró funcionando, y dónde."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Ayer, de la fuente `ingresos` de `horno-2` llegaron 24 filas de señal: una por hora de 00 a 22, y dos de las 05. Hay una regla para la hipótesis y su versión actual avisó en `horno-2` la semana pasada. ¿Qué estado va?",
+      "tipo": "opcion",
+      "opciones": [
+        "`probada`",
+        "`con regla sin probar`",
+        "`sin dato`"
+      ],
+      "correcta": 2,
+      "explicacion": "`sin dato`. De 00 a 22 son 23 horas; la fila 24 es la señal repetida de las 05. Falta la de las 23, y con una hora perdida la respuesta a «¿me enteraría?» es «no siempre». `probada` es lo que sale si contás filas en lugar de horas distintas, o si mirás primero la prueba. El orden de las preguntas empieza por el dato."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En `horno-3` el registro llega completo. La regla va por la versión 4, desde el lunes. Las únicas pruebas en ese equipo son dos: el viernes anterior, con la versión 3, tenía que avisar y avisó; el martes, con la versión 4, se probó un caso permitido y no avisó. ¿Qué estado va?",
+      "tipo": "opcion",
+      "opciones": [
+        "`con regla sin probar`: con la versión 4 nunca se la vio avisar",
+        "`probada`: entre las dos pruebas se vio avisar y también callar",
+        "`con dato y sin regla`: la versión 4 todavía no cuenta como regla"
+      ],
+      "correcta": 0,
+      "explicacion": "`con regla sin probar`. La prueba con aviso es de una regla que ya no corre. La del martes sirve para otra cosa: muestra que ese caso permitido no molesta, y una regla rota también se quedaría callada. La segunda opción suma dos mitades de reglas distintas. La tercera olvida que la regla existe y está corriendo: lo que falta es la prueba."
+    }
+  ]
+}
