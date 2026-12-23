@@ -1,0 +1,32 @@
+{
+  "original": "d35382791b6e",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A fictional case. A program calls another one like this: `subprocess.run([\"sh\", \"-c\", \"contar \" + archivo])`. `archivo` is the name chosen by whoever uploaded the file. What happens with a name like `lista; touch marca.txt`?",
+      "opciones": [
+        "It arrives whole at `contar`, because the arguments go in a list",
+        "Python gives an error, because `shell=True` is missing",
+        "The shell reads two commands, and the second one creates `marca.txt`"
+      ],
+      "explicacion": "The shell reads two. It does not say `shell=True`, but the program being called is `sh`, and `-c` tells it to read that text as a command. The name is pasted in there. The list helps when each piece of data has its own place: `[\"contar\", \"--\", archivo]`, if `contar` accepts `--`. Searching the code only for `shell=True` does not find this case."
+    },
+    "c3-2": {
+      "enunciado": "A fictional case. A program looks for texts with `[\"buscador\", texto, \"notas.txt\"]`, without a shell. `buscador` accepts `--` and has an option `-v`, which shows the lines that do **not** contain the text. Someone searches for `-v`. Which fix is best?",
+      "opciones": [
+        "Take the leading hyphens off what is being searched for",
+        "Put `--` before the text, and leave the text as it is",
+        "Add quotes around the text inside the list"
+      ],
+      "explicacion": "Put `--`. It tells `buscador` that the options are over, and `-v` can be searched for as it is. Taking off the hyphens searches for something else: whoever wanted to find `-v` gets the lines with `v`. Quotes are for the shell, and there is none here: they would arrive as two more characters of the text."
+    },
+    "c3-3": {
+      "enunciado": "A fictional case. An agent returns `{\"columna\": ..., \"valor\": ...}` (column and value) and the program uses it to build a filter for a query. How are the two parts treated?",
+      "opciones": [
+        "The column is chosen from a list of your own, and the value goes as a parameter",
+        "Both go as parameters, because the agent wrote both of them",
+        "Both are pasted, and the agent is asked not to use apostrophes"
+      ],
+      "explicacion": "The column, from a list; the value, as a parameter. Both are someone else’s, and they go differently because one is part of the command and the other is data. As a parameter, the column would be a text and the filter would not filter. Asking the agent to be careful separates nothing: it can make a mistake or copy something it read. Two questions are needed: who wrote it and what place it takes in the command."
+    }
+  }
+}

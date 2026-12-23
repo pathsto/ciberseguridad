@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa busca socios pegando el apellido que alguien escribe en el medio de una instrucción para la base. Se descubre que ciertos textos hacen que muestre socios de más. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazar los apellidos que tengan signos que la base pueda leer como instrucciones",
+        "Mandarle a la base la instrucción por un lado y el apellido por otro",
+        "Revisar el resultado y mostrar solo la primera fila que aparezca"
+      ],
+      "correcta": 1,
+      "explicacion": "Mandarlos por separado. Así la base nunca lee el apellido como parte de la instrucción, tenga lo que tenga. Rechazar signos deja afuera a D'Ávila y obliga a adivinar todos los textos que podrían servir. Mostrar una sola fila esconde el efecto: la instrucción sigue cambiada y esa fila puede ser ajena. El error más común es buscar qué prohibir, cuando lo que falla es que el dato y la instrucción viajan juntos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una consulta termina así: `\"WHERE local = ? AND estado = '\" + estado + \"'\"`. El `local` sale de la cuenta que entró y `estado`, de la dirección de la página. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Está bien: lo que decide de quién son los datos va como parámetro",
+        "El local también tendría que ir pegado, para que la consulta sea pareja",
+        "Con cierto `estado` pueden volver filas de otro local"
+      ],
+      "correcta": 2,
+      "explicacion": "Pueden volver filas de otro local. El `?` protege solo el valor que pasa por él. Lo que se pega después puede agregar un `OR`, y entonces la condición del local deja de alcanzar. Es el caso de la búsqueda del taller. Ver un `?` en una consulta tranquiliza, y lo que hay que mirar es si queda alguna parte ajena pegada."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un programa en Python tiene `mensaje = \"Hola, \" + nombre`, y usa `mensaje` solo para contar cuántas letras lleva, con `len(mensaje)`. ¿Hay una inyección como las de esta lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: el texto se cuenta, y nadie lo interpreta como una orden",
+        "Sí: siempre que se pega un dato ajeno en un texto hay una inyección",
+        "Sí, salvo que antes se le saquen los apóstrofos a `nombre`"
+      ],
+      "correcta": 0,
+      "explicacion": "No hay. Falta la primera pieza: alguien que lea ese texto como SQL, como una orden del shell o como una página. Pegar textos es algo de todos los días. Se vuelve un problema según quién lo reciba. Si mañana ese mensaje se pusiera en una página web o en una orden, habría que hacerse las tres preguntas otra vez."
+    }
+  ]
+}

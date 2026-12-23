@@ -1,0 +1,34 @@
+{% extends "marco.html" %}
+{% block titulo %}Reparación {{ reparacion.id }}{% endblock %}
+{% block cuerpo %}
+<h1>{{ reparacion.titulo }}</h1>
+<p>Tipo: {{ reparacion.tipo }}. A nombre de: {{ reparacion.apellido }}. Fecha: {{ reparacion.fecha }}.
+Costo: {{ reparacion.costo }}. Estado: {{ reparacion.estado }}.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<h2>Comentarios</h2>
+<ul>
+{% for c in comentarios %}<li>{{ c.nombre }}: {{ c.texto }}</li>
+{% endfor %}
+</ul>
+<form method="post" action="{{ url_for('reparaciones.comentar', numero=reparacion.id) }}">
+  <p><label>Comentario <textarea name="texto" required maxlength="500"></textarea></label></p>
+  <button>Comentar</button>
+</form>
+{% if g.cuenta.rol == "tecnico" %}
+<form method="post" action="{{ url_for('reparaciones.cambiar_estado', numero=reparacion.id) }}">
+  <p><label>Estado <select name="estado">
+  {% for estado in estados %}<option{% if estado == reparacion.estado %} selected{% endif %}>{{ estado }}</option>
+  {% endfor %}
+  </select></label></p>
+  <button>Cambiar</button>
+</form>
+<form method="post" action="{{ url_for('listados.etiqueta', numero=reparacion.id) }}">
+  <button>Imprimir la etiqueta</button>
+</form>
+{% elif g.cuenta.rol == "coordinacion" %}
+<form method="post" action="{{ url_for('reparaciones.asignar', numero=reparacion.id) }}">
+  <p><label>Quién la repara <input name="persona" required></label></p>
+  <button>Asignar</button>
+</form>
+{% endif %}
+{% endblock %}

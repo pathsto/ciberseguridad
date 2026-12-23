@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un programa llama a otro así: `subprocess.run([\"sh\", \"-c\", \"contar \" + archivo])`. `archivo` es el nombre que eligió quien lo subió. ¿Qué pasa con un nombre como `lista; touch marca.txt`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llega entero a `contar`, porque los argumentos van en una lista",
+        "Python da un error, porque falta escribir `shell=True`",
+        "El shell lee dos órdenes, y la segunda crea `marca.txt`"
+      ],
+      "correcta": 2,
+      "explicacion": "El shell lee dos. No dice `shell=True`, pero el programa que se llama es `sh`, y `-c` le indica que lea ese texto como una orden. El nombre está pegado ahí. La lista ayuda cuando cada dato ocupa su propio lugar: `[\"contar\", \"--\", archivo]`, si `contar` acepta `--`. Buscar solo `shell=True` en el código no encuentra este caso."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa busca textos con `[\"buscador\", texto, \"notas.txt\"]`, sin shell. `buscador` acepta `--` y tiene una opción `-v`, que muestra los renglones que **no** contienen el texto. Alguien busca `-v`. ¿Qué arreglo conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacarle los guiones del principio a lo que se busca",
+        "Poner `--` antes del texto, y dejar el texto como está",
+        "Agregar comillas alrededor del texto dentro de la lista"
+      ],
+      "correcta": 1,
+      "explicacion": "Poner `--`. Le avisa a `buscador` que terminaron las opciones, y se puede buscar `-v` tal cual. Sacar los guiones busca otra cosa: quien quería encontrar `-v` recibe los renglones con `v`. Las comillas son para el shell, y acá no hay: llegarían como dos letras más del texto."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un agente devuelve `{\"columna\": ..., \"valor\": ...}` y el programa arma con eso un filtro para una consulta. ¿Cómo se tratan las dos partes?",
+      "tipo": "opcion",
+      "opciones": [
+        "La columna se elige de una lista propia, y el valor va como parámetro",
+        "Las dos van como parámetro, porque las dos las escribió el agente",
+        "Se pegan las dos, y se le pide al agente que no use apóstrofos"
+      ],
+      "correcta": 0,
+      "explicacion": "La columna, de una lista; el valor, como parámetro. Las dos son ajenas, y van distinto porque una es parte de la orden y la otra es un dato. Como parámetro, la columna sería un texto y el filtro no filtraría. Pedirle cuidado al agente no separa nada: puede equivocarse o copiar algo que leyó. Hacen falta dos preguntas: quién lo escribió y qué lugar ocupa en la orden."
+    }
+  ]
+}

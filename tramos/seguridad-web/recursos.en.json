@@ -1,5 +1,5 @@
 {
-  "original": "1f1ac5ac8f86",
+  "original": "acfd76a58699",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -64,6 +64,34 @@
     "subprocess-python-en": {
       "titulo": "subprocess: Security Considerations",
       "por_que": "Class 5. Read: that section. It says what changes with shell=True and which exception applies on Windows. Link only."
+    },
+    "sql-owasp": {
+      "titulo": "SQL Injection Prevention Cheat Sheet",
+      "por_que": "Class 5. Read: “Introduction” and “Primary Defenses”. It says which parts of a query do not accept parameters, how to choose them from a list of your own and that stored data is treated the same way."
+    },
+    "sqlite3-python-es": {
+      "titulo": "sqlite3: Cómo usar marcadores de posición para vincular valores en consultas SQL",
+      "por_que": "Class 5. Read: that section. It shows a query built by pasting text and the same one with placeholders. In Spanish. Link only."
+    },
+    "sqlite3-python-en": {
+      "titulo": "sqlite3: How to use placeholders to bind values in SQL queries",
+      "por_que": "Class 5. Read: that section. It is the same page, in English. Link only."
+    },
+    "argparse-python-es": {
+      "titulo": "argparse: Argumentos conteniendo -",
+      "por_que": "Class 5. Read: that section. It says when an argument starting with a hyphen is taken as an option and what `--` does. In Spanish. Link only."
+    },
+    "argparse-python-en": {
+      "titulo": "argparse: Arguments containing -",
+      "por_que": "Class 5. Read: that section. It is the same page, in English. Link only."
+    },
+    "sql-portswigger": {
+      "titulo": "SQL injection: Second-order SQL injection",
+      "por_que": "Class 5. Read: only “Second-order SQL injection”. It explains why data stored with care can become a command later. Link only."
+    },
+    "inyeccion-top10": {
+      "titulo": "A05:2025 Injection",
+      "por_que": "Class 5. Read: “Description” and “How to prevent”. It gathers the interpreters where the same flaw appears and recommends reading the code as well as testing."
     },
     "xss-owasp": {
       "titulo": "Cross Site Scripting Prevention Cheat Sheet",
