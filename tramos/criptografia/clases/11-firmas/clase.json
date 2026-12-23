@@ -1,0 +1,169 @@
+{
+  "id": "criptografia/11",
+  "titulo": "Firmas: qué se aprobó y con qué clave",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, listas y diccionarios, como en Resolución de problemas y programación. Lo demás está explicado: la terminal, `import`, los bytes y las excepciones.",
+    "Decir qué muestra y qué no muestra que coincida un hash, como en la clase 2 de Introducción a la seguridad.",
+    "Reconocer qué puede hacer un agente con sus herramientas y qué texto le es ajeno, como en las clases 13 y 14 de Introducción a la seguridad. No hace falta saber criptografía."
+  ],
+  "entender": [
+    "Por qué una firma válida une unos bytes con una clave y no dice que la orden sea correcta ni que siga vigente.",
+    "Por qué quien comprueba una firma no puede fabricarla, y con un MAC sí."
+  ],
+  "construir": {
+    "que": "Un agente que recibe órdenes firmadas y decide cuáles cumple: comprueba la firma con una lista de claves permitidas, y después el destinatario, el vencimiento y el número.",
+    "comprobar": "Antes de correr nada, escribí qué va a pasar con cada mensaje. Después corré `python check.py`: tiene que aceptar las órdenes buenas y rechazar cada una de las otras por su motivo. Si solo probás que pasa una orden correcta, un agente que acepte todo también pasa."
+  },
+  "objetivos": [
+    "Decir qué afirma una firma que pasa y qué queda sin probar.",
+    "Predecir y comprobar qué pasa con seis mensajes: intacto, alterado, firmado con otra clave, con la clave adjunta, firmado para otro uso y repetido.",
+    "Completar un programa que rechace órdenes para otro agente, vencidas o repetidas, aunque la firma pase.",
+    "Explicar quién puede fabricar un mensaje cuando se usa un MAC y cuando se usa una firma."
+  ],
+  "requiere": [
+    "intro-seguridad/02",
+    "intro-seguridad/13",
+    "intro-seguridad/14"
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "nist-criptografia",
+      "grupo": "base",
+      "para_que": "En inglés. El §4.2.3, páginas 36 a 38: qué hace cada clave y cómo se comprueba una firma. Es la primera lectura de la parte 2."
+    },
+    {
+      "ref": "evidencia-agentes-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción, con su tabla de tres resultados, y la pregunta 1 son la segunda lectura de la parte 2. La pregunta 6 explica por qué no alcanza la clave que viene con el registro."
+    },
+    {
+      "ref": "mldsa-nist",
+      "grupo": "base",
+      "para_que": "En inglés. La presentación y el §3.4: para qué se pensó ML-DSA y por qué dos firmas del mismo texto salen distintas."
+    },
+    {
+      "ref": "cryptography-mldsa",
+      "grupo": "base",
+      "para_que": "En inglés. Los dos primeros ejemplos: firmar, comprobar y usar el contexto. Es la biblioteca del laboratorio."
+    },
+    {
+      "ref": "python-hmac-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. `hmac.digest` y `compare_digest`, que usa `mac_o_firma.py`."
+    },
+    {
+      "ref": "python-hmac-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "entorno-virtual-python-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. Qué es un entorno virtual y cómo se activa en cada sistema."
+    },
+    {
+      "ref": "entorno-virtual-python-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y completa."
+    },
+    {
+      "ref": "poscuantica-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La sección de firmas digitales: qué algoritmos recomienda para reemplazar a los que podría romper una computadora cuántica."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La orden del martes (8 min)",
+      "texto": "Caso ficticio. Un consorcio de riego reparte el agua de un canal. Un agente, es decir, un programa que recibe tareas y las hace, abre las compuertas cuando Irene le manda una orden firmada. El lunes Irene firmó «abrir la compuerta 3 durante 40 minutos», y el agente la cumplió. El martes le llega un mensaje con ese mismo texto y esa misma firma. El programa comprueba la firma y da bien. ¿Tiene que abrir la compuerta? ¿Qué te dice la firma y qué no te dice? Y otra cosa: si el agente puede comprobar que una orden es de Irene, ¿podría también fabricar una que parezca de ella? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué dice una firma que pasa (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo que se puede afirmar (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Con qué clave: la lista va aparte (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿De quién es la clave? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Válida no quiere decir vigente (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Se cumple o no? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/11-firmas",
+      "verifica": "labs/11-firmas/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Seis mensajes para un agente (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué mira el agente para decidir y qué clave está en cada lugar: la privada, la pública o ninguna de las dos.",
+      "titulo": "La guía para instalar otro agente (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
