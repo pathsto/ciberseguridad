@@ -1,0 +1,142 @@
+{
+  "id": "seguridad-web",
+  "titulo": "Seguridad web y de aplicaciones",
+  "version": "0.1.0",
+  "saber_antes": [
+    "Leer una aplicación web chica en Python y seguir un pedido desde el formulario hasta la base y de vuelta a la página. De eso trata Desarrollo de software y web, que se cursa antes o a la vez; cada práctica trae la aplicación ya empezada y explica lo que usa.",
+    "Leer un pedido y una respuesta HTTP: método, ruta, cabeceras, cookies y código de estado, como en la clase 12 de Redes de datos.",
+    "Escribir una consulta con parámetros y explicar por qué un dato no se pega dentro del texto SQL, como en la clase 12 de Datos y bases de datos.",
+    "Decir qué aporta un token al azar y por qué una contraseña se guarda con un hash lento y salt, como en las clases 2 y 7 de Criptografía aplicada.",
+    "Dibujar un diagrama de flujo de datos y hacerle las preguntas de STRIDE, como en las clases 10 y 11 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Qué decide el servidor, qué decide el navegador y por qué lo que llega de afuera se comprueba en el servidor.",
+    "Cómo una misma causa, tratar un dato ajeno como orden o como permiso, aparece en una consulta, una página, un archivo o una dirección.",
+    "Qué arregla la causa de una falla y qué solo le pone un límite al daño.",
+    "Qué demuestra una prueba que falla antes del arreglo y pasa después, y qué queda sin probar."
+  ],
+  "construir": {
+    "que": "Una aplicación web propia y chica, con dos roles o más, datos de cada persona, archivos subidos y un agente simulado que actúa a nombre de alguien, acompañada de su modelo de amenazas y de pruebas que cuidan cada arreglo.",
+    "comprobar": "Escribí la tabla de quién puede hacer qué antes de tocar el código. Para cada falla guardá la salida de la prueba cuando falla y cuando pasa. Después deshacé un arreglo a propósito: su prueba tiene que volver a fallar. Si no falla, la prueba no estaba mirando la causa. Comprobá también que el uso legítimo sigue funcionando: una aplicación que rechaza todo pasa cualquier prueba de rechazo."
+  },
+  "objetivo": "Encontrar en una aplicación propia la causa de una falla, arreglarla donde nace y dejar una prueba que avise si vuelve.",
+  "contenidos": [
+    "Modelo de amenazas y requisitos que se pueden probar",
+    "Validación en el servidor",
+    "Control de acceso por dato, por función y por campo",
+    "Inyección en consultas y en programas",
+    "Cross-site scripting (XSS) y cabeceras de seguridad",
+    "Ingreso, recuperación de la cuenta y sesiones",
+    "Cross-site request forgery (CSRF)",
+    "Archivos subidos y direcciones ajenas (SSRF)",
+    "Secretos y dependencias",
+    "Errores, registros y pruebas que evitan que la falla vuelva"
+  ],
+  "horas": 80,
+  "proyecto": "Una aplicación web chica, propia o ampliada a partir de la que traen las prácticas, revisada y arreglada por vos. Tiene al menos dos roles, datos que son de una persona y no de otra, texto escrito por unos y leído por otros, archivos subidos, una función que busca una dirección o llama a un programa, y un agente simulado que actúa a nombre de quien se lo pide y no puede más que esa persona. Corre solo en tu equipo, con datos inventados, y no se publica en internet. Publicá en un repositorio el código; el modelo de amenazas con lo que aceptás sin resolver; una tabla que una cada requisito con su prueba y su resultado; cinco fallas de causas distintas, cada una con la causa, el arreglo y la prueba que falla antes y pasa después; y una página con lo que tus pruebas no cubren. No subas claves, sesiones ni registros con datos reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos. Con tu agente: abrí un chat nuevo, pegá este texto y tu trabajo, y pedile: «Por cada requisito decime logrado o todavía no y citá el dato de mi trabajo que lo muestra; si falta algo, dame una pista y no lo escribas por mí; no digas que ejecutaste algo si no lo hiciste». Buscá cada cita en tu trabajo. Sin agente, marcá esta lista solo si podés señalar dónde está: cada ruta figura en la tabla con quién puede usarla; una cuenta no llega a los datos de otra por ningún camino, tampoco por el agente; las cinco pruebas fallan sin su arreglo y pasan con él; el uso legítimo sigue funcionando; un error no abre el paso ni muestra datos internos; el historial del repositorio no tiene claves; un solo comando corre todas las pruebas; está escrito qué queda sin cubrir.",
+  "evaluacion_sin_ia": "Sin ayuda, en tu equipo y sin conexión, con las herramientas ya instaladas: revisar una aplicación chica con varias fallas que no conocés, anotar para cada una la causa y qué permite, arreglar tres y escribir para cada arreglo una prueba que falle antes y pase después. Después, en voz alta o por escrito, explicar por qué el arreglo va en ese lugar y no en otro, separar lo que un registro nuevo demuestra de lo que no, y contestar preguntas de dos tramos anteriores. Te corregís vos: deshacés cada arreglo y mirás si su prueba vuelve a fallar, y comprobás que el uso legítimo sigue igual. Las fallas las elige al azar el script de la última clase, sin mostrarlas hasta que termines. Para cada afirmación sobre el registro citás el campo que la demuestra.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "Qué puede salir mal en esta aplicación",
+      "practica": "Qué se aprende: convertir un modelo de amenazas en una lista de requisitos que después se puedan probar. Leer «System Modeling» y «Threat Identification» en la guía de modelado de amenazas de OWASP, y V8.1 de ASVS 5.0, en inglés. La aplicación de práctica es de un taller de reparaciones ficticio: clientes que cargan una reparación, personal técnico que la toma, coordinación que asigna y un agente simulado que resume. Está hecha con Flask y SQLite, y escucha solo en 127.0.0.1. Leer el código y anotar cada ruta, quién la usa, qué datos toca y dónde cruza un límite de confianza. Escribir al menos doce requisitos con esta forma: «[quién] no puede [acción] sobre [dato], y se nota porque [resultado]». Elegir los tres primeros y justificar el orden; anotar un riesgo que se acepta. Un script lista las rutas reales, incluidas dos que el README no nombra, y avisa cuáles quedaron sin requisito. Resultado: el diagrama y la tabla, sin rutas ni roles olvidados. No necesita otra clase del tramo; recuerda en dos frases qué es un límite de confianza y qué pregunta STRIDE."
+    },
+    {
+      "numero": 2,
+      "titulo": "El servidor no puede confiar en la pantalla",
+      "practica": "Qué se aprende: comprobar en el servidor lo que el formulario da por hecho y escribir una prueba que falle antes del arreglo. Leer «Input Validation Strategies» en la guía de validación de OWASP y «Sending Requests with the Test Client» en la documentación de Flask, en inglés. El formulario ofrece tres tipos de reparación, oculta el costo y no deja elegir fechas pasadas. Con el cliente de prueba de Flask, que no abre ningún puerto, mandar cuatro pedidos que la pantalla no permite: un tipo fuera de la lista, un costo cambiado, una fecha pasada y un título ausente. Predecir qué se guarda y mirarlo en la base. Escribir primero las cuatro pruebas, verlas fallar y recién después validar en el servidor: lista de valores permitidos, rango, largo y campos obligatorios; el costo lo calcula el servidor. Sumar casos legítimos, como un apellido con apóstrofo, una tilde y un emoji, que tienen que seguir entrando. Explicar por qué validar no reemplaza a los arreglos de inyección. Resultado: las pruebas con la salida de antes y de después. No necesita otra clase del tramo; muestra una prueba completa con unittest para tomar de modelo."
+    },
+    {
+      "numero": 3,
+      "titulo": "¿De quién es esta reparación? El permiso sobre cada dato",
+      "practica": "Qué se aprende: comprobar en cada consulta que el dato le corresponde a quien lo pide. Leer «Mitigation» en la guía de OWASP sobre referencias directas inseguras a objetos (IDOR), y 8.2.2 y 8.3.3 de ASVS 5.0, en inglés. Con dos cuentas inventadas, armar una tabla de caminos hacia una misma reparación: verla, editarla, abrir su foto, exportarla, encontrarla en la lista, contarla y pedirle un resumen al agente. Predecir cuáles dejan pasar a la cuenta que no es dueña y comprobarlo con pruebas. Arreglar la consulta para que busque por reparación y por cuenta a la vez, en un solo lugar que usen todas las rutas. El agente consulta con el permiso de quien se lo pidió, no con uno propio más amplio. Decidir si se contesta 404 o 403 y anotar qué revela cada uno. Cambiar los números por identificadores al azar en una copia sin el arreglo y comprobar que quien conoce el enlace todavía entra. Resultado: la tabla con cada camino probado desde las dos cuentas. Se apoya en la clase 2; si se hace sola, recuerda cómo se escribe una prueba con el cliente de Flask."
+    },
+    {
+      "numero": 4,
+      "titulo": "Qué puede hacer cada rol, y en qué campos",
+      "practica": "Qué se aprende: negar por defecto y decir en un solo lugar qué puede hacer cada rol, también campo por campo. Leer «Deny by Default» y «Validate the Permissions on Every Request» en la guía de autorización de OWASP, y «Solutions» en la de asignación masiva, en inglés. Escribir la matriz de roles y rutas como datos, antes de mirar el código, y recorrerla con subTest: una fila por combinación, con las que tienen que pasar y las que tienen que fallar. La copia de la clase esconde el botón de asignar pero no protege su ruta, y guarda cualquier campo que llegue, así que un cliente puede cambiarse el rol o el costo. Arreglar las dos causas: una comprobación común que rechaza toda ruta sin regla y una lista de campos editables por rol. Agregar una ruta nueva sin regla y comprobar que queda cerrada. Quitarle el rol a una cuenta con la sesión abierta y ver que el pedido siguiente ya no pasa. Resultado: la matriz completa probada, con la prueba de la ruta sin regla. Se apoya en la clase 3; si se hace sola, recuerda la diferencia entre permiso sobre una función y sobre un dato."
+    },
+    {
+      "numero": 5,
+      "titulo": "Cuando un dato se vuelve una orden: inyección",
+      "practica": "Qué se aprende: reconocer cuándo un dato ajeno pasa a formar parte de una orden y separarlos. Leer «Injection Prevention Rules» en la guía de prevención de inyección de OWASP, «Argument Injection» en la de comandos del sistema, en inglés, y «Consideraciones sobre seguridad» de subprocess en la documentación de Python. Revisar cuatro funciones: la búsqueda que pega texto en una consulta, el orden de la lista por una columna elegida en pantalla, el programa que arma etiquetas llamado con shell=True y un filtro guardado que se usa más tarde. Los datos de prueba son inofensivos: cambian cuántas filas vuelven o escriben una marca en una carpeta temporal. Arreglar cada una según su causa: parámetros, lista de columnas permitidas, argumentos en una lista y sin shell, y «--» para que un nombre que empieza con guion no se lea como opción. Dar el mismo trato a un filtro que propone el agente. En Windows, la parte del programa se puede hacer con las salidas guardadas. Resultado: una tabla con dato, orden que se formaba, arreglo y prueba. No necesita otra clase del tramo; recuerda la consulta con parámetros."
+    },
+    {
+      "numero": 6,
+      "titulo": "Texto ajeno en la página: cross-site scripting (XSS)",
+      "practica": "Qué se aprende: elegir la salida segura según el lugar de la página donde cae un texto ajeno. Leer «Output Encoding» y «Safe Sinks» en la guía de XSS de OWASP, y «Cross-Site Scripting (XSS)» en la documentación de Flask, en inglés. Un texto de prueba inofensivo intenta cambiar el título de la página por «cambiado». Seguirlo en cinco lugares: entre etiquetas, en un atributo sin comillas, en la dirección de un enlace, dentro de un dato para JavaScript y en un comentario que el navegador agrega con innerHTML. Predecir en cuáles funciona y comprobarlo en la página local. Arreglar cada lugar: escape de Jinja, comillas, lista de esquemas permitidos, tojson y textContent. Tratar igual el resumen que escribe el agente, porque puede repetir texto ajeno. Mostrar con dos ejemplos por qué borrar «<script» del texto no arregla la causa. El cliente de prueba comprueba el HTML que sale del servidor; lo que hace el navegador se mira en el navegador. Resultado: la tabla de los cinco lugares con el arreglo, la prueba y lo observado. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 7,
+      "titulo": "Cabeceras que le ponen límites al navegador",
+      "practica": "Qué se aprende: usar cabeceras como segunda barrera y comprobar que están en todas las respuestas. Leer «Strict CSP» en la guía de Content Security Policy de OWASP, y «X-Content-Type-Options» y «Referrer-Policy» en la de cabeceras HTTP, en inglés. Partir de una copia con una falla de XSS dejada a propósito. Escribir una política con nonce, mandarla primero en modo de solo aviso y leer en la consola del navegador qué bloquearía. Pasar a la página los scripts propios que no la cumplen y recién entonces activarla. Ver que el texto de prueba ya no se ejecuta, aunque la falla sigue ahí. Agregar nosniff, Referrer-Policy y frame-ancestors, y comprobar esto último con una página propia en otro puerto de 127.0.0.1 que intenta mostrar la aplicación en un marco. Una prueba recorre respuestas normales, 404 y 500, y revisa que el nonce cambie cada vez. HSTS se decide en papel, porque necesita HTTPS. Resultado: una tabla con cabecera, qué limita, qué no y su prueba. Se apoya en la clase 6; si se hace sola, recuerda qué es XSS."
+    },
+    {
+      "numero": 8,
+      "titulo": "Entrar y recuperar la cuenta",
+      "practica": "Qué se aprende: que el ingreso y la recuperación no digan quién tiene cuenta ni dejen probar sin límite. Leer «Authentication and Error Messages» y «Login Throttling» en la guía de autenticación de OWASP, y «URL Tokens» en la de recuperación de contraseña, en inglés. Comparar las respuestas para una cuenta que existe y una que no: código, texto y cantidad de veces que se calcula el hash de la contraseña, contada por la prueba en lugar de medir tiempos. Igualarlas. Poner un límite de intentos por cuenta con un reloj simulado: que espere cada vez más y no la bloquee para siempre, porque eso dejaría a otra persona afuera. Explicar qué no frena ese límite cuando se prueba una misma contraseña en muchas cuentas. Hacer el enlace de recuperación: token al azar, guardado como hash, con vencimiento y de un solo uso, y con una dirección que no sale de la cabecera Host. Los mensajes se escriben en un archivo, sin mandar correos. Resultado: las pruebas de cada caso, incluidos un token usado, uno vencido y uno de otra cuenta. No necesita otra clase del tramo; recuerda cómo se guarda una contraseña."
+    },
+    {
+      "numero": 9,
+      "titulo": "La sesión: del ingreso a la salida",
+      "practica": "Qué se aprende: decidir cuándo nace, cambia y termina una sesión, y hacer que el servidor pueda cortarla. Leer «Renew the Session ID After Any Privilege Level Change» y «Session Expiration» en la guía de sesiones de OWASP, y «Sessions» en la documentación de Flask, en inglés. La copia de la clase guarda la sesión en la cookie firmada de Flask. Leer su contenido sin la clave, guardar una copia, cerrar la sesión y predecir si la copia todavía entra. Pasar a un identificador al azar con una tabla de sesiones en el servidor, que guarda solo su hash. Cambiarlo al entrar, vencerlo por inactividad y por tiempo total con un reloj simulado, y borrar las sesiones que correspondan al salir y al cambiar la contraseña. Explicar qué limita cada atributo de la cookie: HttpOnly, Secure, SameSite y el prefijo __Host-. La configuración de producción se comprueba con el cliente de prueba; para usar el navegador sin HTTPS hay una configuración local aparte y explícita. Resultado: una tabla de momentos de la sesión, con la copia vieja probada en cada uno. No necesita otra clase del tramo; recuerda para qué sirve una cookie."
+    },
+    {
+      "numero": 10,
+      "titulo": "Un pedido que la persona no quiso hacer: cross-site request forgery (CSRF)",
+      "practica": "Qué se aprende: distinguir un pedido que salió de la propia aplicación de uno que armó otra página. Leer «Fetch metadata» y «Defense in depth: SameSite cookies» en la página de MDN sobre CSRF, y «Synchronizer Token Pattern» en la guía de OWASP, en inglés. La aplicación corre en 127.0.0.1:8018. Una página propia, servida desde localhost:8019 y después desde 127.0.0.1:8019, intenta cambiar el correo de una cuenta inventada. Predecir en cada caso si el navegador manda la cookie, con SameSite=Lax y sin el atributo, y anotar navegador y versión, porque el resultado sin atributo cambia entre navegadores. Explicar por qué el segundo caso es el mismo sitio y otro origen. Arreglar: ningún GET cambia datos, un token atado a la sesión en cada formulario y la comprobación de Sec-Fetch-Site, con Origin cuando falta. Probar token ausente, viejo y de otra sesión. Explicar por qué CORS decide quién lee la respuesta y no arregla esto, y por qué una falla de XSS saltea la defensa. Resultado: la tabla de lo observado y las pruebas. Se apoya en la clase 9; si se hace sola, recuerda qué manda el navegador con cada pedido."
+    },
+    {
+      "numero": 11,
+      "titulo": "Archivos que suben otras personas",
+      "practica": "Qué se aprende: recibir, guardar y devolver un archivo ajeno sin confiar en su nombre ni en lo que dice ser. Leer «File Upload Protection» en la guía de archivos subidos de OWASP y «Validate the Resolved Path» en la de rutas de archivos, en inglés. Un script genera archivos inofensivos: un texto llamado .png, un nombre con «../», una página HTML que dice ser foto, dos archivos con el mismo nombre y uno demasiado grande. Predecir dónde termina cada uno y con qué tipo vuelve. Arreglar por partes: permiso para subir, tamaño máximo y cupo por cuenta, tipos permitidos mirando extensión y primeros bytes, nombre elegido por el servidor y carpeta fuera de los archivos públicos. Al devolverlo, comprobar de quién es la reparación y mandar el tipo decidido por el servidor, nosniff y descarga cuando no es una imagen permitida. Explicar qué queda sin resolver: los primeros bytes no prueban que el resto del archivo sea sano. Resultado: una tabla de archivos con lo previsto, lo observado y la regla que decidió, y una foto legítima que sigue funcionando. Se apoya en las clases 3 y 6; si se hace sola, las recuerda en dos frases."
+    },
+    {
+      "numero": 12,
+      "titulo": "Cuando el servidor busca una dirección ajena: server-side request forgery (SSRF)",
+      "practica": "Qué se aprende: decidir a qué direcciones puede conectarse el servidor cuando la dirección la escribe otra persona. Leer «Case 1» y «Case 2» en la guía de SSRF de OWASP, en inglés, e is_global en la documentación de ipaddress de Python. La función trae la ficha de un repuesto desde un enlace. No se usa internet: la clase incluye una resolución de nombres y una conexión simuladas que anotan a qué dirección se habría conectado. Predecir el resultado de una lista de enlaces: uno permitido, el propio equipo, una red privada, IPv6, una IPv4 escrita como IPv6, multicast, un nombre que apunta adentro, un nombre que cambia entre la comprobación y la conexión, una redirección hacia adentro y otro esquema. Arreglar primero con una lista de destinos permitidos. Para el caso en que no se puede tener esa lista: revisar todas las direcciones del nombre, conectarse a la que se revisó, no seguir redirecciones y limitar tamaño y tiempo. Aplicar la misma función a la herramienta «abrir página» del agente. Resultado: la tabla de enlaces con la dirección usada y la regla que decidió. No necesita otra clase del tramo; explica qué límite agrega la red."
+    },
+    {
+      "numero": 13,
+      "titulo": "Secretos que no viajan con el código",
+      "practica": "Qué se aprende: encontrar una clave que se escapó, saber hasta dónde llegó y hacer que deje de servir. Leer §8.1 y §9.2 de la guía de manejo de secretos de OWASP, en inglés, y la guía de GitHub sobre quitar datos confidenciales de un repositorio. Un script crea en tu equipo un repositorio con cuatro claves inventadas: en el código, en un archivo borrado en un commit anterior, en el JavaScript que recibe el navegador y en un registro. Buscarlas con git grep y git log -S, y anotar en cada caso quién pudo verlas. Escribir un detector chico y contar qué encuentra de más y qué se le escapa. Ordenar la respuesta: primero revocar la clave en el servicio simulado y comprobar que ya no sirve; después limpiar. Explicar por qué borrar el archivo o reescribir el historial no alcanza si alguien ya lo copió. Hacer que la aplicación no arranque si falta la clave o si sigue la del ejemplo. Una prueba recorre las respuestas y comprueba que ninguna trae un secreto. Resultado: una tabla con clave, dónde estaba, quién pudo verla, revocación y prueba. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 14,
+      "titulo": "Lo que instalás también es tu aplicación: dependencias",
+      "practica": "Qué se aprende: saber qué instala una aplicación, fijarlo y decidir qué aviso de seguridad atender primero. Leer «Hash-checking Mode» en la documentación de pip y «Prioritizing which issues to handle first» en la guía de dependencias vulnerables de OWASP, en inglés. La práctica trae una carpeta con paquetes chicos inventados y pip la usa sin conexión, con --no-index y --find-links. Hacer el inventario: qué pidió la aplicación y qué llegó por arrastre. Instalar en un entorno virtual un paquete cambiado que conserva nombre y versión, ver que pip lo acepta y ver que lo rechaza con --require-hashes. Leer tres avisos ficticios y decidir: uno afecta una función que la aplicación usa, otro una que no llama y otro una versión distinta. Actualizar el que corresponde y correr las pruebas de la aplicación. Escribir qué se mira antes de aceptar un paquete que sugirió un asistente: que exista, que sea el que se buscaba, quién lo mantiene y si hace falta. pip-audit es optativo y necesita conexión. Resultado: inventario, archivo con hashes y una decisión justificada por aviso. No necesita otra clase del tramo."
+    },
+    {
+      "numero": 15,
+      "titulo": "Fallar sin abrir la puerta ni contar de más: errores y registros",
+      "practica": "Qué se aprende: que un error no dé permiso ni muestre datos internos, y que el registro alcance para saber qué pasó. Leer «How to prevent» en A10 de OWASP Top 10:2025, y «Which events to log» y «Data to exclude» en la guía de registros de OWASP, en inglés. Provocar tres fallas: la comprobación de permiso lanza una excepción y deja pasar, una operación queda por la mitad y una página de error muestra la consulta y la ruta de un archivo. Arreglar: ante la duda se niega, se deshace la operación entera y la persona ve un mensaje general con una referencia. Escribir los eventos como una línea JSON con hora UTC, quién actuó, a nombre de quién, acción, objeto, resultado y referencia, sin contraseñas, cookies ni tokens. Probar un nombre de usuario con un salto de línea y comprobar que no inventa un evento. Con un registro nuevo, contestar tres preguntas y marcar cuál no se puede contestar y qué campo falta. Resultado: las pruebas de las tres fallas y las respuestas con el campo que las sostiene. No necesita otra clase del tramo; recuerda qué es una transacción."
+    },
+    {
+      "numero": 16,
+      "titulo": "Que la falla no vuelva",
+      "practica": "Qué se aprende: buscar todos los lugares donde se repite una causa y dejar pruebas que avisen si vuelve. Leer «Create Unit and Integration Test Cases for Authorization Logic» en la guía de autorización de OWASP y «Preparing to automate the authorization matrix» en la de pruebas de autorización, en inglés. Partir de un aviso sobre una sola ruta: reproducirlo con una prueba, arreglarlo y buscar la misma causa en el resto con la lista de rutas y un buscador chico escrito con ast. Anotar qué marcó de más y qué no puede ver. Convertir la prueba en una que recorra todas las rutas, para que incluya las que se agreguen. Revisar un cambio entregado por un asistente que hace pasar la prueba porque la debilitó, y explicar cómo se nota. Un solo comando corre todo. Después, un script pone al azar varias fallas del tramo en una copia, sin mostrarlas: encontrarlas, arreglar tres y comparar al final. Resultado: el buscador, las pruebas y un informe con lo encontrado, lo que faltó y lo que las pruebas no cubren. Se apoya en todo el tramo; cada caso recuerda la idea que usa."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Cerrar una aplicación donde cada cuenta ve de más",
+      "clases": [1, 2, 3, 4]
+    },
+    {
+      "numero": 2,
+      "titulo": "Separar los datos de las órdenes en consultas, programas y páginas",
+      "clases": [5, 6, 7]
+    },
+    {
+      "numero": 3,
+      "titulo": "Cuidar una cuenta desde el ingreso hasta la salida",
+      "clases": [8, 9, 10]
+    },
+    {
+      "numero": 4,
+      "titulo": "Recibir archivos, direcciones, paquetes y errores sin confiar de más",
+      "clases": [11, 12, 13, 14, 15]
+    }
+  ]
+}
