@@ -100,7 +100,7 @@ def entrar(cuenta_id):
     crear(cuenta_id)
 ```
 
-`crear` does the `commit`, so both things are saved together. Changing the hash of the same row for that of a new identifier also works.
+`crear` does the `commit`, so both things are saved together. Keeping the row and changing its hash to that of a new identifier also works, as long as you also set `creada` to the time of the sign-in. Otherwise, the 8 hours are counted from the visit without an account.
 
 ## 4. Two timeouts, without waiting
 
@@ -197,7 +197,7 @@ def cambio_de_clave(cuenta_id):
     crear(cuenta_id)
 ```
 
-With “all except mine”, whoever has a copy of that browser’s cookie would stay in. For the server, the copy and Ana are the same row. That is why they are all deleted and a new one is created, which only the browser that sent the change receives.
+With “all except mine”, whoever has a copy of that browser’s cookie would stay in. For the server, the copy and Ana are the same row. That is why they are all deleted and a new one is created, which only the browser that sent the change receives. With `crear`, the 8 hours start again: she has just typed her password, and here that counts as a sign-in. Keeping the previous `creada` is also valid.
 
 ## 6. What the browser is asked to do
 

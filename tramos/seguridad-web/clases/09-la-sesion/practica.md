@@ -25,6 +25,8 @@ python3 -m pip install -r requirements.txt
 
 Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a mano. En Windows, creá el entorno con `py -m venv .venv`, activalo con `.venv\Scripts\activate` y después escribí `python` donde dice `python3`. No probamos la práctica en Windows ni en Mac: si algo da distinto, anotalo.
 
+Los minutos de cada parte no cuentan esta preparación.
+
 | Archivo | Qué es |
 | --- | --- |
 | `taller/sesion_firmada.py` | La sesión de Flask, en una cookie firmada. Es la que usa la aplicación al empezar |
@@ -36,6 +38,8 @@ Sin `git`, bajá el ZIP desde la página del repositorio y copiá esa carpeta a 
 | `momentos.py` | Prueba una copia de la cookie en ocho momentos |
 | `pruebas/test_sesion.py` | Dos controles. Faltan tus pruebas |
 | `servir.py` | Optativo: abre el taller en el navegador, con la configuración local |
+
+Flask llama a `reconocer` antes de cada pedido y a `terminar` después; las dos están en `ingreso.py`. La primera usa `leer` y la segunda, `escribir_cookie`. `g` es un lugar para anotar datos mientras dura ese pedido, y `current_app.config` es la configuración.
 
 El caso, las cuentas y los datos son ficticios. Los programas mandan pedidos a la aplicación sin abrir ningún puerto.
 

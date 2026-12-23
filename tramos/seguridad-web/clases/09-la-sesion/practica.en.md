@@ -28,6 +28,8 @@ python3 -m pip install -r requirements.txt
 
 Without `git`, download the ZIP from the repository’s page and copy that folder by hand. On Windows, create the environment with `py -m venv .venv`, activate it with `.venv\Scripts\activate` and then type `python` where it says `python3`. We have not tested the practice on Windows or on a Mac: if something comes out different, note it down.
 
+The minutes for each part do not include this setup.
+
 | File | What it is |
 | --- | --- |
 | `taller/sesion_firmada.py` | Flask’s session, in a signed cookie. It is the one the application uses at the start |
@@ -39,6 +41,8 @@ Without `git`, download the ZIP from the repository’s page and copy that folde
 | `momentos.py` | Tries a copy of the cookie at eight moments |
 | `pruebas/test_sesion.py` | Two controls. Your tests are missing |
 | `servir.py` | Optional: opens the workshop in the browser, with the local configuration |
+
+Flask calls `reconocer` before each request and `terminar` after it; both are in `ingreso.py`. The first uses `leer` and the second, `escribir_cookie`. `g` is a place to note data while that request lasts, and `current_app.config` is the configuration.
 
 The programs keep their names and messages in Spanish. The ones you will use most: `entrar` (sign in), `salir` (sign out), `cambio_de_clave` (password change), `leer` (read), `crear` (create), `escribir_cookie` (write the cookie), `navegador` (browser), `copiar` (copy), `adentro` (inside, that is, signed in), `reloj` (clock) and `adelantar` (move forward).
 

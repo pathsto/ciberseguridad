@@ -11,7 +11,7 @@
       "explicacion": "For the codes. The hash cannot be undone, but it can be tried: you work out that of each possible password and compare. The ones a person chooses are few and quick to try; that is why they take salt and a slow function. A code of 32 random bytes has too many values to try them. The first option is the most common mistake: not being able to go back does not prevent guessing forwards."
     },
     "rep-2": {
-      "enunciado": "Fictional case. A server receives `turno=41` (appointment 41) with a correct HMAC, made with a key that only that server has. What does it know?",
+      "enunciado": "Fictional case. A server receives `turno=41` (appointment 41) with a correct HMAC, a code worked out from the text and a key that only that server has. What does it know?",
       "opciones": [
         "That it wrote that text at some point and it has not changed",
         "That whoever sends it now is the person it gave it to",

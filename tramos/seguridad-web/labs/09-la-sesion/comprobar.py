@@ -86,6 +86,16 @@ def revisar_aplicacion():
         anotar(ana.adentro() and not copia.adentro(),
                "al entrar con otra cuenta en el mismo navegador, la sesión anterior termina")
 
+    def entrar_tarde(taller):
+        ana = taller.navegador()
+        ana.pedir("GET", "/reparaciones/1")
+        for _ in range(23):
+            taller.reloj.adelantar(20 * minuto)
+            ana.pedir("GET", "/ingresar")
+        ana.ingresar("ana")
+        taller.reloj.adelantar(25 * minuto)
+        anotar(ana.adentro(), "las 8 horas se cuentan desde que entró, no desde la visita sin cuenta")
+
     def guardar(taller):
         ana = taller.navegador("ana")
         guardado = str(taller.sesiones())
@@ -158,6 +168,7 @@ def revisar_aplicacion():
                "configuración local: conserva HttpOnly y SameSite")
 
     revisar("entrar", nacer)
+    revisar("entrar tarde", entrar_tarde)
     revisar("la tabla", guardar)
     revisar("sin uso", quedarse_quieta)
     revisar("tiempo total", usar_seguido)

@@ -241,8 +241,8 @@ EN_EL_LUGAR = '''def entrar(cuenta_id):
         return crear(cuenta_id)
     valor = secrets.token_urlsafe(32)
     con = abierta()
-    con.execute("UPDATE sesiones SET huella = ?, cuenta_id = ? WHERE huella = ?",
-                (huella(valor), cuenta_id, g.sesion["huella"]))
+    con.execute("UPDATE sesiones SET huella = ?, cuenta_id = ?, creada = ? WHERE huella = ?",
+                (huella(valor), cuenta_id, current_app.config["AHORA"](), g.sesion["huella"]))
     con.commit()
     g.identificador_nuevo = valor
 
@@ -251,6 +251,15 @@ def cambio_de_clave(cuenta_id):
     abierta().execute("DELETE FROM sesiones WHERE cuenta_id = ? AND huella <> ?",
                       (cuenta_id, g.sesion["huella"]))
     entrar(cuenta_id)
+'''
+SIN_CREADA = cambiar(cambiar(EN_EL_LUGAR, ", creada = ?", ""), 'current_app.config["AHORA"](), ', "")
+CONSERVA_CREADA = '''def cambio_de_clave(cuenta_id):
+    con = abierta()
+    con.execute("DELETE FROM sesiones WHERE cuenta_id = ?", (cuenta_id,))
+    crear(cuenta_id)
+    con.execute("UPDATE sesiones SET creada = ? WHERE huella = ?",
+                (g.sesion["creada"], huella(g.identificador_nuevo)))
+    con.commit()
 '''
 A_MANO = '''    fila = con.execute("SELECT * FROM sesiones WHERE huella = ?", (huella(valor),)).fetchone()
     if fila is not None and (ahora - fila["usada"] >= SIN_USO or ahora - fila["creada"] >= TOTAL):
@@ -267,6 +276,7 @@ CON_LA_COOKIE = '''def salir():
 '''
 ACEPTA = {
     "cambia la huella de la misma fila": (con_funciones(FINAL, EN_EL_LUGAR), TODAS, CONFIG_FINAL),
+    "al cambiar la contraseña conserva la hora de ingreso": (con_funciones(FINAL, CONSERVA_CREADA), TODAS, CONFIG_FINAL),
     "vence con un if y borra la fila": (con_funciones(con_consulta(paso3, A_MANO), A_CORTAR + "\n\n" + A_COOKIE),
                                        TODAS, CONFIG_FINAL),
     "sale con la huella de la cookie": (con_funciones(FINAL, CON_LA_COOKIE), TODAS, CONFIG_FINAL),
@@ -279,6 +289,7 @@ for nombre, (codigo, texto) in zip(ACEPTA, vistas):
 
 BORRA_TODAS = '"DELETE FROM sesiones WHERE cuenta_id = ?", (cuenta_id,)'
 UNA = '''        con.execute("DELETE FROM sesiones WHERE huella = ?", (g.sesion["huella"],))\n'''
+SIN_LA_HORA = "misma fila, sin poner la hora del ingreso"
 MAL_APP = {
     "la tabla como viene": (TABLA, CONFIG),
     "no cambia el identificador al entrar": (con_funciones(FINAL, TABLA[TABLA.index("def entrar("):TABLA.index("def salir(")]), CONFIG_FINAL),
@@ -288,6 +299,7 @@ MAL_APP = {
     crear(cuenta_id)
 '''), CONFIG_FINAL),
     "crea una nueva y no toca la vieja": (con_funciones(FINAL, "def entrar(cuenta_id):\n    crear(cuenta_id)\n"), CONFIG_FINAL),
+    SIN_LA_HORA: (con_funciones(FINAL, SIN_CREADA), CONFIG_FINAL),
     "sin tiempo total": (sin_total, CONFIG_FINAL),
     "sin falta de uso": (cambiar(cambiar(FINAL, " AND usada >= ?", ""), "ahora - SIN_USO, ahora - TOTAL", "ahora - TOTAL"), CONFIG_FINAL),
     "or en lugar de and": (cambiar(FINAL, "AND usada >= ? AND creada >= ?", "AND (usada >= ? OR creada >= ?)"), CONFIG_FINAL),
@@ -311,6 +323,9 @@ for nombre, (codigo, texto) in zip(MAL_APP, vistas):
     aplicacion = texto.split("== Tus pruebas")[0]
     print("     ", *re.findall(r"^FALLA.*", aplicacion, re.M), sep="\n      ")
     pedir(codigo == 1 and "FALLA" in aplicacion and "se cortó" not in aplicacion, f"rechaza la aplicación: {nombre}")
+    if nombre == SIN_LA_HORA:
+        pedir(re.findall(r"^FALLA +(.*)", aplicacion, re.M)
+              == ["las 8 horas se cuentan desde que entró, no desde la visita sin cuenta"], "y falla solo por eso")
 
 
 def quitar(nombre):

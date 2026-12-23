@@ -49,7 +49,7 @@ How long does the copy work? With the configuration it comes with, Flask rejects
 
 The server has to **remember something** and look at it on each request. There is more than one way:
 
-- **Change the signing key.** It cuts off the copy, and everyone else too.
+- **Change the signing key,** if there is a single one for all accounts. It cuts off the copy, and everyone else too.
 - **Keep a date per account** and reject what was signed before it. It cuts off all of that account’s sessions at once.
 - **A table with one row per session.** It lets you cut off a single one: its row is deleted.
 

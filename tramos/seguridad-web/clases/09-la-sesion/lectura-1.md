@@ -46,7 +46,7 @@ La salida fue un pedido amable a **un** navegador. Lo mismo pasa si Ana cambia s
 
 Hace falta que el servidor **recuerde algo** y lo mire en cada pedido. Hay más de una manera:
 
-- **Cambiar la clave de la firma.** Corta la copia, y también a todas las demás personas.
+- **Cambiar la clave de la firma,** si es una sola para todas las cuentas. Corta la copia, y también a todas las demás personas.
 - **Guardar una fecha por cuenta** y rechazar lo firmado antes. Corta todas las sesiones de esa cuenta a la vez.
 - **Una tabla con una fila por sesión.** Permite cortar una sola: se borra su fila.
 

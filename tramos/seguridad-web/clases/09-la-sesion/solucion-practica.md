@@ -97,7 +97,7 @@ def entrar(cuenta_id):
     crear(cuenta_id)
 ```
 
-El `commit` lo hace `crear`, así que las dos cosas se guardan juntas. También sirve cambiar la huella de la misma fila por la de un identificador nuevo.
+El `commit` lo hace `crear`, así que las dos cosas se guardan juntas. También sirve conservar la fila y cambiarle la huella por la de un identificador nuevo, si además ponés en `creada` la hora del ingreso. Si no, las 8 horas se cuentan desde la visita sin cuenta.
 
 ## 4. Dos vencimientos, sin esperar
 
@@ -194,7 +194,7 @@ def cambio_de_clave(cuenta_id):
     crear(cuenta_id)
 ```
 
-Con «todas menos la mía» quedaría adentro quien tenga una copia de la cookie de ese navegador. Para el servidor, la copia y Ana son la misma fila. Por eso se borran todas y se crea una nueva, que solo recibe el navegador que mandó el cambio.
+Con «todas menos la mía» quedaría adentro quien tenga una copia de la cookie de ese navegador. Para el servidor, la copia y Ana son la misma fila. Por eso se borran todas y se crea una nueva, que solo recibe el navegador que mandó el cambio. Con `crear`, las 8 horas vuelven a empezar: acaba de escribir su contraseña, y acá eso cuenta como un ingreso. Conservar la `creada` anterior también es válido.
 
 ## 6. Lo que se le pide al navegador
 
