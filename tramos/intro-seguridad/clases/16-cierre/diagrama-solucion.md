@@ -54,8 +54,8 @@ El dibujo a mano lleva también las cajas de L2 y L3. Acá están anotadas al la
 
 | Flujo | De → a | Datos | Constancia | Cruza |
 |---|---|---|---|---|
-| F1 | E1 → P2 | Usuario y contraseña; número, nombre, correo | R1 | L1 y L3 |
-| F2 | P2 → D1 | Número, nombre, correo, código | R2 | L3 |
+| F1 | E1 → P2 | Usuario y contraseña; número, nombre, correo electrónico | R1 | L1 y L3 |
+| F2 | P2 → D1 | Número, nombre, correo electrónico, código | R2 | L3 |
 | F3 | P2 → E2 | Número y código | R2 | L1 y L3 |
 | F4 | E2 → P1 | Número | R4 | L1 |
 | F5 | D1 → P1 | Nombre y si llegó | R4 | — |
