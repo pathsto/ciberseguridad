@@ -10,7 +10,7 @@
 
 Entregá la versión que se puede mostrar. Si está en otro archivo, decí dónde lo guardaste y qué tiene.
 
-- La vía que usé: mi sistema (ficticio, descartable o real transformado) o el preparado. El preparado sirve para practicar; todavía no está decidido si cuenta como proyecto aprobado.
+- La vía que usé: mi sistema (ficticio, descartable o real transformado) o el preparado. El preparado sirve para practicar y no cuenta como proyecto aprobado, porque su referencia está publicada: si lo usé, anoto que me falta hacer el proyecto con otro sistema.
 - La lista de constancias con su código, el diagrama con su tabla, la lista de amenazas, el árbol con sus estados y los controles con sus pruebas.
 - Qué atendería primero, con las cuatro partes de la defensa.
 - Una diferencia que tuve con la referencia: qué había puesto, qué lo corrige y a qué decisión me habría llevado.

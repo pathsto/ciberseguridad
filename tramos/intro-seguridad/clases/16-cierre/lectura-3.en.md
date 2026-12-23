@@ -1,5 +1,5 @@
 ---
-original: 487bb303dc67
+original: 7e76ae9b41dd
 ---
 # Half an hour with a system you have not seen
 
@@ -7,7 +7,7 @@ original: 487bb303dc67
 
 The stage oral lasts 30 minutes. Someone tells you about a system you have not seen. You draw its diagram, find three threats and defend which one you would address first. A complete model is not expected. What is looked at is **how you decide and what you rely on**.
 
-The oral also takes part of one of the stage's challenges, with new data: you explain a decision, say what would change if a condition changed and check it. You practice that by solving the challenge again; here you rehearse the rest. The practice oral in the assessment for classes 1 to 7 is different: it has five parts and lasts about 20 minutes.
+The oral also takes part of one of the stage's challenges, with new data: you explain a decision, say what would change if a condition changed and check it. You practice that by solving the challenge again; here you rehearse the rest. The stage assessment has another rehearsal like this one, to do with your own assistant, and a different practice oral, with five parts and about 20 minutes long.
 
 For this class's rehearsal, split the time like this:
 

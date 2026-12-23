@@ -1,5 +1,5 @@
 {
-  "original": "7b82aaa21f44",
+  "original": "0a6dcfc73a56",
   "preguntas": {
     "vf-cia-01": {
       "enunciado": "In a workshop, the electronic sign that shows prices went dark. There is a sheet with the approved prices. The main asset at stake is the sign.",
@@ -495,6 +495,582 @@
         "I don't know"
       ],
       "explicacion": "Encoding depends on the place where the data will be used. In a link, in code or in formatted content, the use has changed. Class 7."
+    },
+    "vf-ing-01": {
+      "enunciado": "An email arrives with the visible name “Bank Support”. That name is a record showing that the bank sent it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The visible name is typed by whoever sends the email. To know where it came from you have to look at other fields and check through a channel you already knew. Class 8."
+    },
+    "vf-ing-02": {
+      "enunciado": "A supplier's email address is the usual one. Even so, the message could have been written by someone else who got into that account.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The address speaks of the account, not of who was using it. That is why an important request is confirmed through another channel. Class 8."
+    },
+    "vf-ing-03": {
+      "enunciado": "A supplier confirms, through an independent channel, that the request to get into the spreadsheet is theirs. Since it is known who is asking, they must be given access.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Confirming the origin says who is asking. Whether that access is appropriate is another question, answered by whoever is responsible for the spreadsheet. Class 8."
+    },
+    "vf-ing-04": {
+      "enunciado": "An email asks for payment into a new account and gives a phone number for questions. Calling the number already in the shop's address book checks the request better than calling the one in the email.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The number in the email was put there by whoever wrote it: whoever they choose will answer. The one in the address book is a channel that existed before the request. Class 8."
+    },
+    "vf-ing-05": {
+      "enunciado": "In an email, the text of a link shows one address and its destination is another. To know where it leads, you have to look at the destination.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The visible text is only what you read. The destination is the address that opens. Class 8."
+    },
+    "vf-ing-06": {
+      "enunciado": "Three coworkers forward the same screenshot of an outage notice. The notice has three sources confirming it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The three copies come from the same place: they count as one source. You need another that does not depend on that screenshot. Class 8."
+    },
+    "vf-ing-07": {
+      "enunciado": "An email asks for the till password in order to make a repair. If the sender's domain is the IT company's, it can be sent in the reply.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The password is not handed over even if the domain matches: a repair does not need it, and that email account may also be in other hands. Class 8."
+    },
+    "vf-ing-08": {
+      "enunciado": "Two fake emails use the same drawing and the same phrases. That coincidence is not yet enough to say the same person sent them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "A drawing and a phrase can be copied. The coincidence is a clue to follow, not proof of who did it. Class 8."
+    },
+    "vf-mal-01": {
+      "enunciado": "At a publishing house it is on record that someone got in with a stolen account, and no log links that entry to the encryption of the files. In the report, the entry is written down as a possible way in.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Happening first does not show that it was the cause. Without a record linking the two, it is written as possible. Class 9."
+    },
+    "vf-mal-02": {
+      "enunciado": "A program encrypted a choir's files on Saturday and it was noticed on Monday. In the timeline, the encryption is written down on Monday.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Monday is when it was found out. The encryption goes on Saturday, and the discovery on another line with its own date. Class 9."
+    },
+    "vf-mal-03": {
+      "enunciado": "Whoever attacked copied the files before encrypting them and threatens to publish them. Recovering them from a backup leaves that threat standing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The backup brings the files back. It does not delete the copy someone else holds. Class 9."
+    },
+    "vf-mal-04": {
+      "enunciado": "A page came back after an attack, and the report says “it was checked that it opens”. It remains to be seen whether an order can be placed there.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Opening the page and placing an order are different tasks. You report the one that was checked. Class 9."
+    },
+    "vf-mal-05": {
+      "enunciado": "After a ransomware attack, the backup of the appointment book opened fine on a test machine. That result is enough to report that appointments are being given as normal.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The test shows that the data can be read. Giving appointments also needs the program, the machines and the people to be working again. Class 9."
+    },
+    "vf-mal-06": {
+      "enunciado": "A harmful program silently records passwords and sends them out. It does not encrypt or block anything, and nobody asks for a payment. It is a case of ransomware.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It is malware. Ransomware takes away access or threatens to publish in order to demand something in return, and neither happens here. Class 9."
+    },
+    "vf-mal-07": {
+      "enunciado": "A club recovered its files from a backup and paid nothing. That fact does not tell us whether someone took a copy first.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Recovering speaks of availability. Whether the files left is another question and needs another record. Class 9."
+    },
+    "vf-mal-08": {
+      "enunciado": "A dry cleaner's orders and their backup are on two disks. The same account can write to both, and both are always connected. A program that encrypts using that account cannot reach both.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "That account reaches both disks. Having two devices helps if one breaks, not against this cause. Class 9."
+    },
+    "vf-dia-01": {
+      "enunciado": "In a data flow diagram, “name and phone number” is a better label for an arrow than “presses Send”.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The arrow says which data travels. Pressing a button is an action: it does not show what needs protecting. Class 10."
+    },
+    "vf-dia-02": {
+      "enunciado": "Every night the appointments are copied to another disk. In the data flow diagram you draw a direct arrow from the appointment list to the disk.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "A list does not send anything by itself. The process that reads from one side and writes to the other is missing: every arrow has one at some end. Class 10."
+    },
+    "vf-dia-03": {
+      "enunciado": "Two programs from different companies communicate over TLS. With that channel there is no trust boundary between them, even though different people run them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "TLS protects what travels. The boundary marks a change in who is in control, and there is still a different company on each side. Class 10."
+    },
+    "vf-dia-04": {
+      "enunciado": "Two programs run on the same computer with accounts that have different permissions. There can be a trust boundary between them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The boundary does not depend on distance. It appears where the one in control, or the one with permission, changes. Class 10."
+    },
+    "vf-dia-05": {
+      "enunciado": "A program reads name, phone number and debt, and shows only the name on screen. In the diagram, the arrow coming in and the one going out carry different data.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Reading is not showing. Each arrow carries what travels in that direction, and that is how you see which data the program holds without the screen showing it. Class 10."
+    },
+    "vf-dia-06": {
+      "enunciado": "Nobody said where a system keeps its accounts. In the diagram, they should be drawn in the same database as the orders, because that is the most common setup.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "What usually happens is not a record of this system. It is written next to the diagram as an open question. Class 10."
+    },
+    "vf-dia-07": {
+      "enunciado": "Over the phone, a customer dictates an address to the employee, who types it into the program. The flow that definitely gets drawn is the one from the employee to the program.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "That flow reaches a process in the system. What two people tell each other does not go through any program in the case: it is noted next to the diagram. Class 10."
+    },
+    "vf-dia-08": {
+      "enunciado": "A messaging company receives the customers' phone numbers to send them notices. Since it is not part of the shop, the diagram does not name it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It is an external entity and it receives data. If it is not drawn, nobody asks who sees those phone numbers there. Class 10."
+    },
+    "vf-str-01": {
+      "enunciado": "Someone without permission changes a member's balance in the stored list. In STRIDE, that row is Information disclosure.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "A piece of data was changed: integrity is lost and the category is Tampering. Information disclosure is someone seeing what they should not. Class 11."
+    },
+    "vf-str-02": {
+      "enunciado": "An employee says they did not cancel a sale, and no log shows which account cancelled it. That row is Repudiation even if the employee is telling the truth.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The category is about nobody being able to show who did it. It does not accuse the person who denies it. Class 11."
+    },
+    "vf-str-03": {
+      "enunciado": "An ordinary account manages to delete users, something reserved for the administrator. In the table, Elevation of privilege is written on the program that allowed it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The row goes on the process that lets someone do more than they should: that is where the control is missing. Class 11."
+    },
+    "vf-str-04": {
+      "enunciado": "A row has a control that was tested last week and worked. It is deleted from the threat list, which is kept for what is still unsolved.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It stays, with its control and the date. If the system changes, it tells you what to test again. Class 11."
+    },
+    "vf-str-05": {
+      "enunciado": "In the STRIDE-per-element table used in this stage, an external entity gets the questions for all six categories.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "An external entity gets two: Spoofing and Repudiation. All six are asked of a process. Class 11."
+    },
+    "vf-str-06": {
+      "enunciado": "In the control column, “Not on record” leaves a question open: that fact does not tell us whether the control exists.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Nobody having mentioned it does not show that it is missing or that it is there. That is why the row says what to ask. Class 11."
+    },
+    "vf-str-07": {
+      "enunciado": "Someone gets into the appointment book with another person's password. In STRIDE, the row “uses someone else's identity” is Spoofing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "They pass themselves off as someone they are not: what is lost is knowing who the system is dealing with. Class 11."
+    },
+    "vf-str-08": {
+      "enunciado": "“In ten years the list has never been lost” can be written down as a control in the row “the list is lost”.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It tells what has happened so far. It names nothing that prevents it or that would let you recover the list. Class 11."
+    },
+    "vf-arb-01": {
+      "enunciado": "A path is an AND with two conditions. One is cut, with a record to show it, and nothing is on record about the other. That is enough to write down that the path is cut.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "In an AND both are needed at once, so one being cut is enough. Class 12."
+    },
+    "vf-arb-02": {
+      "enunciado": "The root of a tree is an OR with two branches. One is cut and nothing is on record about the other. The root is cut.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "In an OR one branch is enough. Until you know about the second one, the root stays at “not on record”. Class 12."
+    },
+    "vf-arb-03": {
+      "enunciado": "In an OR, branch 1 is cut and branch 2 is possible. Adding another barrier to branch 1 changes the state of the root.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The root is possible because of branch 2, and the barrier does not touch it. The measure has to go on a path that is whole today. Class 12."
+    },
+    "vf-arb-04": {
+      "enunciado": "A path is an AND: being on the premises and knowing a code that can be found out from far away. To complete it you have to be on the premises.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "In an AND the most demanding condition rules. Knowing the code from far away is not enough without the other one. Class 12."
+    },
+    "vf-arb-05": {
+      "enunciado": "Getting into an account takes two factors, but support hands it over to anyone who gives a date of birth. In the tree, support goes in as another branch to the same root.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "That way you get the same thing without going through the two factors. Recovering an account is another way in. Class 12."
+    },
+    "vf-arb-06": {
+      "enunciado": "The committee voted to use a security key and has not bought it yet. In the tree, the leaf that key cuts is written down as cut.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Today the path is unchanged. The leaf changes once the key is in place and has been tested. Class 12."
+    },
+    "vf-arb-07": {
+      "enunciado": "Two harms each have a whole path today, and the same people could try both. To choose which one to deal with first, you compare the harm.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "If the paths are equally open, what separates them is how much is lost and who it happens to. Class 12."
+    },
+    "vf-arb-08": {
+      "enunciado": "“Something bad happens to the appointments” is a good root for an attack tree, because that way every harm fits in.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "With that root you cannot tell whether a branch gets there or not. The root names a single harm: what is achieved, and over what. Class 12."
+    },
+    "vf-age-01": {
+      "enunciado": "An agent reads messages from anyone and can delete appointments, but it does not see private data. Since one of the three conditions of the lethal trifecta is missing, a message cannot cause harm.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The three conditions describe data getting out. For something to change, untrusted text and an action are enough: here, deleting appointments. Class 13."
+    },
+    "vf-age-02": {
+      "enunciado": "An agent reads a company spreadsheet where customers' messages are pasted. What it reads there is untrusted text, even though the spreadsheet is the company's own.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "What matters is who wrote the words, not where they are stored. People from outside wrote them. Class 13."
+    },
+    "vf-age-03": {
+      "enunciado": "An agent cannot send messages, but it can edit a club's public page. So it has no way out through which data could leave.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Anyone can see what it writes on the page. Writing where others read is a way out too. Class 13."
+    },
+    "vf-age-04": {
+      "enunciado": "The program rejects any recipient other than the fixed one, and this was tested by requesting another. With that test it already counts as a control, even if the model is fooled.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The rule is outside the model: the program says no, whatever it is asked. Class 13."
+    },
+    "vf-age-05": {
+      "enunciado": "The prompt (the agent's instructions) says “do not give out phone numbers”, and in three weeks it has given out none. That shows there is a control stopping it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The sentence is a request to the model, and the three weeks tell what it did. What is missing is something that rejects the action even if it tries. Class 13."
+    },
+    "vf-age-06": {
+      "enunciado": "A parameterized query gives the database the instruction and the data separately. A language model does not offer an equally firm separation today.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The model receives instructions and data in the same sequence of text. That is why you also limit what the agent can read and do. Class 13."
+    },
+    "vf-age-07": {
+      "enunciado": "A person approves each of an agent's emails by reading the summary the agent itself writes. In this way they control what is going to go out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The summary is written by the one that may have been fooled, and it can leave out exactly what matters. You have to see the exact text and who receives it. Class 13."
+    },
+    "vf-age-08": {
+      "enunciado": "A booby-trapped review led an agent to save a note that it rereads every day. If only the review is deleted, the agent can keep following that note.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The untrusted text moved: now it is in the note. That has to be deleted too, and you have to review what the agent has done since. Class 13."
+    },
+    "vf-cap-01": {
+      "enunciado": "A system writes each login to a log that nobody opens. That log can help find out what happened, and it does not count as detection yet.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Detecting requires someone to find out. It starts to count when a person looks at it and there is a record of that. Class 14."
+    },
+    "vf-cap-02": {
+      "enunciado": "“We already bought the alarm and it will be installed next month.” Going by that sentence, the alarm counts as detection today.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It is a decision. It will count once it is in place and it has been checked that someone gets the alert. Class 14."
+    },
+    "vf-cap-03": {
+      "enunciado": "A workshop keeps two copies of its plans on the same computer. Against that computer being stolen, they are two layers.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Both go together: against that cause, none is left. Two copies help against another cause, such as a damaged file. Class 14."
+    },
+    "vf-cap-04": {
+      "enunciado": "A program that only records sales uses an account that can delete everything. Giving it an account that only records sales reduces what is lost if the program fails.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It is least privilege: the permission is enough for the task. It does not prevent the failure, it shrinks how far it reaches. Class 14."
+    },
+    "vf-cap-05": {
+      "enunciado": "An account had its permission to delete removed, and it was tested that it can no longer delete. With that test, the change has been checked from both sides.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The other side is missing: that whoever uses it can still do their job. If they cannot, someone will ask for the old permission back. Class 14."
+    },
+    "vf-cap-06": {
+      "enunciado": "Two different alerts go to the same phone and nowhere else. Against losing that phone, the two count as one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "They fall for the same cause. To add a layer, one of the two would have to reach another place or another person. Class 14."
+    },
+    "vf-cap-07": {
+      "enunciado": "An agent proposes a threat for your system, and no record confirms it or rules it out. That is why it is removed from the list.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "A missing fact refutes nothing: it stays open, with a question. It is removed if a record shows that what it names is not there. Class 14."
+    },
+    "vf-cap-08": {
+      "enunciado": "Someone else's list says “someone copies the card numbers”, and it is on record that the system neither receives nor stores cards. With that fact the row can already be removed, and the record is noted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The data it names is not in the system: it does not apply. Noting the record lets you revisit it if payments are ever added. Class 14."
+    },
+    "vf-rev-01": {
+      "enunciado": "A job ad looks for a “Cloud Ninja”, and the tasks are creating accounts and testing backups. To place it in NICE or ECSF you compare those tasks, not the name.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "A role is recognized by what it does. The job title is chosen by each company. Class 15."
+    },
+    "vf-rev-02": {
+      "enunciado": "ECSF describes twelve profiles. A cooperative that wants to use it has to cover all twelve, with one person in each.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The profiles name tasks. They do not say how many people are needed or which roles an organization needs, and one person can cover several. Class 15."
+    },
+    "vf-rev-03": {
+      "enunciado": "Two people reviewing a model ask for a row to be removed, and a third shows a record for keeping it. The row is removed by majority.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Counting votes does not change what is on record. The record decides, whoever brings it. Class 15."
+    },
+    "vf-rev-04": {
+      "enunciado": "The person who manages a club's accounts also reviews them and writes down what they find. That work is useful, and it is not an independent assessment.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Reviewing your own work helps you correct it. To be independent, it is done by someone who does not manage those accounts. Class 15."
+    },
+    "vf-rev-05": {
+      "enunciado": "“Row 4: it says there is a control, and no record shows it. Change it to Not on record.” Whoever receives that comment knows where to look, why, and what is being asked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It names the place, the fact, the reason and the change. It can be answered without asking anything else. Class 15."
+    },
+    "vf-rev-06": {
+      "enunciado": "The model of a shop that exists is published without its name or address. Whoever reads it will not be able to recognize which shop it is about.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Several details together, such as the trade, the opening hours and the block, can point to a single place. You have to read the whole thing with that question in mind. Class 16."
+    },
+    "vf-rev-07": {
+      "enunciado": "Two peers reviewed a threat model and everything they found was corrected. The report can say that all the threats are there.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The review shows what two people found. The report says that, and which places were not covered. Class 16."
+    },
+    "vf-rev-08": {
+      "enunciado": "In a threat model, every answer has its record. There are also three questions left open, and it says who to put them to. It can already be considered finished and sent for review.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Finished means that each answer can be traced to a record and that what is not known is written down. It does not require knowing everything. Class 16."
     }
   }
 }

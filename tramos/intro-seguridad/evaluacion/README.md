@@ -1,17 +1,17 @@
 # Evaluación de Introducción a la seguridad
 
-Cinco piezas para comprobar lo aprendido en las clases 1 a 7 del tramo, sin profesor. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 10.
+Cinco piezas para comprobar lo aprendido en las 16 clases del tramo, sin profesor. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 10.
 
 | Pieza | Qué es | Quién corrige |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 55 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 28, 4 de cada criterio. Mide si reconocés una idea, no si la sabés usar. | El sitio, solo |
-| [`casos.md`](casos.md) | Dos casos nuevos, cada uno con una variante para otro día. Cada caso mezcla clases distintas y trae cinco preguntas, una por criterio de la lista. En la última hay que elegir qué control aplica, y al final un dato para comprobar tu predicción. | Vos, con la lista |
+| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 119 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 60, 4 de cada criterio. Mide si reconocés una idea, no si la sabés usar. | El sitio, solo |
+| [`casos.md`](casos.md) | Tres casos nuevos, cada uno con una variante para otro día. Cada caso mezcla clases distintas y trae ocho preguntas, una por criterio de la lista. En la quinta hay que elegir qué control aplica. En las tres últimas dibujás el sistema, buscás tres amenazas y defendés cuál va primero. Al final hay dos datos nuevos para comprobar lo que dijiste. | Vos, con la lista |
 | [`lista.md`](lista.md) | La rúbrica en casillas que se pueden observar. Cada casilla se marca solo si copiás al lado la frase tuya que la muestra. | Vos o otra persona |
-| [`examinador.md`](examinador.md) | **Opcional.** Un texto para pegar en el chat de tu propio asistente de IA (uno gratuito también sirve). Te toma un oral con casos nuevos, repregunta y te da una devolución con citas tuyas. No decide si aprobaste. | Tu asistente, como sugerencia |
+| [`examinador.md`](examinador.md) | **Opcional.** Un texto para pegar en el chat de tu propio asistente de IA (uno gratuito también sirve). Te toma un oral con casos nuevos o un ensayo de 30 minutos del oral del tramo, repregunta y te da una devolución con citas tuyas. No decide si aprobaste. | Tu asistente, como sugerencia |
 
 ## Los criterios
 
-El verdadero o falso tiene **un criterio por clase**, para que el resultado diga qué clase repasar:
+El verdadero o falso tiene **un criterio por clase**, para que el resultado diga qué clase repasar. Las clases 15 y 16 comparten uno:
 
 | Criterio | Prefijo | Clases |
 |---|---|---|
@@ -22,14 +22,25 @@ El verdadero o falso tiene **un criterio por clase**, para que el resultado diga
 | Contraseñas, factores y recuperación de cuentas | `vf-aut` | 1 y 5 |
 | Qué ve cada observador y qué cubre TLS | `vf-red` | 6 |
 | Permisos, consultas y salida en la web | `vf-web` | 5 y 7 |
+| Pedidos engañosos y cómo comprobarlos | `vf-ing` | 8 |
+| Malware, ransomware y recuperación | `vf-mal` | 9 |
+| Diagrama y límites de confianza | `vf-dia` | 10 |
+| Amenazas con STRIDE | `vf-str` | 11 |
+| Árboles de ataque y prioridad | `vf-arb` | 12 |
+| Agentes, texto ajeno y permisos | `vf-age` | 13 |
+| Capas y privilegio mínimo | `vf-cap` | 14 |
+| Roles, revisión y cierre de un modelo | `vf-rev` | 15 y 16 |
 
-La lista y los casos usan **cinco criterios**, todos **esenciales**. Los cuatro primeros siguen a las clases 1 a 4. El quinto junta las clases 5, 6 y 7, porque en un caso nuevo lo difícil es elegir cuál de sus controles aplica:
+La lista y los casos usan **ocho criterios**, todos **esenciales**. Los cuatro primeros siguen a las clases 1 a 4. El quinto junta las clases 5 a 8, porque en un caso nuevo lo difícil es elegir cuál de sus controles aplica. Los tres últimos son lo que pide el oral del tramo, y juntan las clases 9 a 14:
 
 1. Qué se protege.
 2. Quién pudo y qué consta.
 3. Riesgo y qué hacer.
 4. Dentro del permiso.
 5. El control que corresponde.
+6. El sistema en un diagrama.
+7. Tres amenazas.
+8. Cuál primero y con qué capas.
 
 ## En qué orden
 
@@ -37,57 +48,72 @@ La lista y los casos usan **cinco criterios**, todos **esenciales**. Los cuatro 
 2. **Caso nuevo.** Resolvé un caso de [`casos.md`](casos.md) sin apuntes y guardá lo que escribiste. Anotá cuánta confianza tenés en cada respuesta (de 1 a 5) antes de comparar.
 3. **Cotejar con evidencia.** Leé «Para comparar» y marcá la [lista](lista.md). Una casilla cuenta solo con la frase tuya copiada al lado. Después compará lo que marcaste con la confianza que habías anotado.
 4. **Variante, otro día.** Al menos un día después, resolvé la variante del mismo caso y volvé a cotejar con una lista nueva.
-5. **Si algo quedó en «todavía no».** Repasá las clases que nombra la lista y probá con el otro caso, con el examinador o con un caso que te escriba otra persona.
+5. **Si algo quedó en «todavía no».** Repasá las clases que nombra la lista y probá con otro caso, con el examinador o con un caso que te escriba otra persona.
 
 El examinador sirve para practicar más y para que alguien te repregunte, pero no reemplaza a la lista ni decide nada.
 
-## Cuándo las clases 1 a 7 cuentan como aprobadas para vos
+Con aprobar un caso y su variante alcanza para la regla de abajo. Si vas a hacer un solo par, elegí el C: es el más parecido al sistema que te puede tocar en el oral.
 
-La evaluación cubre las clases 1 a 7, no el tramo entero. Las clases 1 a 7 cuentan como aprobadas para vos cuando se cumplen las tres cosas a la vez:
+## Cuándo el tramo cuenta como aprobado para vos
 
-- **Los cinco criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
-- **El examen de verdadero o falso aprobado** (23 puntos o más de 28, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: el quinto criterio de la lista junta las clases 5, 6 y 7, y cada par de casos pide solo dos de sus controles (el par A no pide el canal y el par B no pide la credencial). Lo que asegura las clases 5, 6 y 7 por separado es el mínimo en `vf-aut`, `vf-red` y `vf-web`.
-- **Las pruebas del desafío 1**, [Auditar el servidor de un taller](../desafios/01-auditar-taller/consigna.md), corridas en tu máquina y marcadas como pasadas en la página del desafío.
+El tramo cuenta como aprobado para vos cuando se cumplen las tres cosas a la vez:
+
+- **Los ocho criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
+- **El examen de verdadero o falso aprobado** (49 puntos o más de 60, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: la lista junta varias clases en los criterios 5, 7 y 8, y cada par de casos pide solo algunos de sus controles. Lo que asegura cada clase por separado es su mínimo en el examen.
+- **Las pruebas del desafío 1**, [Auditar el servidor de un taller](../desafios/01-auditar-taller/consigna.md), corridas en tu máquina y marcadas como pasadas en la página del desafío. Es el único desafío publicado del tramo.
 
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
-El umbral de 23 puntos sobre 28 (el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de Paths To, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen. Esta regla dice si las clases 1 a 7 te quedaron firmes para seguir con las siguientes; no reemplaza la aprobación del camino que describe la guía, que pide el proyecto y el oral del tramo completo.
+El umbral de 49 puntos sobre 60 (casi el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de Paths To, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen.
+
+**Si ya habías hecho la evaluación cuando cubría las clases 1 a 7.** Tus intentos guardados siguen ahí. El sitio puede seguir mostrando como aprobado el examen de 28 afirmaciones que hiciste antes, pero ese intento no tuvo ninguna de las clases 8 a 16: hacé uno nuevo. Los casos A y B y sus variantes son los mismos, con tres preguntas más al final. Para esos tres criterios hace falta un intento nuevo.
+
+## Qué no reemplaza
+
+Esta regla te dice si ya podés seguir con lo próximo. No aprueba el tramo en el camino. Para eso faltan, como dicen [`tramo.json`](../tramo.json) y la [guía](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 1:
+
+- **El desafío con su parte escrita**, revisada con la rúbrica.
+- **El proyecto**: el modelo de amenazas de un sistema cotidiano que elegís vos, publicado con su informe de verificación y revisado por dos pares.
+- **El oral de 30 minutos**, con otra persona y un sistema que no viste: dibujás su diagrama, encontrás tres amenazas y defendés cuál atenderías primero. Además toma una parte de un desafío, con datos nuevos. Los casos, la lista y el examinador entrenan la primera parte; la segunda se practica volviendo a resolver el desafío.
+
+**Cordel Azul no cuenta como proyecto aprobado.** Es el sistema preparado de la clase 16 y sirve para practicar, pero su referencia está publicada completa. Tampoco cuentan los casos de este kit, por lo mismo. Si no tenés un sistema propio, elegí otro: uno ficticio que inventes vos, o uno descartable, que hayas armado para practicar y puedas borrar.
 
 ## El examen de verdadero o falso
 
-**Qué mide.** Si reconocés una propiedad afectada, un permiso que no alcanza, una respuesta al riesgo o lo que cubre un control cuando lo ves en un caso corto. No mide si sabés defender una decisión en un caso nuevo: para eso están los casos y la lista. Por eso no alcanza solo para aprobar.
+**Qué mide.** Si reconocés una propiedad afectada, un permiso que no alcanza, una categoría de STRIDE, un camino cortado o lo que cubre un control cuando lo ves en un caso corto. No mide si sabés defender una decisión en un caso nuevo: para eso están los casos y la lista. Por eso no alcanza solo para aprobar.
 
 **Cómo es un intento.**
 
-- Se sortean 28 afirmaciones del banco: 4 de cada criterio, en orden mezclado. El criterio sale del id (`vf-cia-…`, `vf-adv-…`, `vf-rie-…`, `vf-ley-…`, `vf-aut-…`, `vf-red-…`, `vf-web-…`).
+- Se sortean 60 afirmaciones del banco: 4 de cada uno de los 15 criterios, en orden mezclado. El criterio sale del id: `vf-cia-01` es del criterio `vf-cia`.
 - Cada afirmación tiene tres respuestas: **Verdadero**, **Falso** y **No sé**.
 - Puntaje: **+1** por acierto, **−1** por error, **0** por «No sé».
-- Se aprueba con **23 puntos o más de 28** y **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos se marca para repasar y el intento no aprueba, aunque el total alcance.
-- Los 23 son puntos, no aciertos: cada error resta uno. Algunos ejemplos que aprueban: 23 aciertos y 5 «No sé»; 24 aciertos, 1 error y 3 «No sé». Si contestás las 28, hacen falta 26 aciertos: con 25 aciertos y 3 errores sumás 22 y no aprobás. En cada criterio, los 2 puntos se cumplen con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé».
+- Se aprueba con **49 puntos o más de 60** y **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos se marca para repasar y el intento no aprueba, aunque el total alcance.
+- Los 49 son puntos, no aciertos: cada error resta uno. Algunos ejemplos que llegan al total: 49 aciertos y 11 «No sé»; 51 aciertos, 2 errores y 7 «No sé». Si contestás las 60, hacen falta 55 aciertos: con 54 aciertos y 6 errores sumás 48 y no aprobás. En cada criterio, los 2 puntos se cumplen con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé». Son 15 mínimos a la vez: dos errores en el mismo criterio ya lo dejan para repasar. Por eso conviene decir «No sé» antes que arriesgar.
 - Al cerrar el intento se muestran el puntaje por criterio y cada afirmación con su respuesta y su explicación. Las explicaciones nombran la clase para repasar.
 - Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 afirmaciones (7 en `vf-ley`) y se sortean 4, así que en el segundo intento ya viste resueltas, en promedio, la mitad de las que te tocan, y en el tercero, unas tres de cada cuatro. Si intentás enseguida, aprobás recordando lo que viste y no sabiendo. Esperar un día, además, es espaciar la práctica.
 
-**Por qué no se aprueba adivinando.** Con +1 y −1, adivinar en una afirmación de verdadero o falso suma 0 en promedio, y «No sé» suma 0 siempre. Contestar al azar no ayuda, y decir «No sé» no castiga. Probabilidad de alcanzar el puntaje total (23 o más) según cuántas afirmaciones de las 28 sabés de verdad, si adivinás el resto o si decís «No sé»:
+**Por qué no se aprueba adivinando.** Con +1 y −1, adivinar en una afirmación de verdadero o falso suma 0 en promedio, y «No sé» suma 0 siempre. Contestar al azar no ayuda, y decir «No sé» no castiga. Probabilidad de alcanzar el puntaje total (49 o más) según cuántas afirmaciones de las 60 sabés de verdad, si adivinás el resto o si decís «No sé»:
 
 | Sabés | Adivinando el resto | Con «No sé» en el resto |
 |---|---|---|
-| 0 | 1,5 en un millón | 0 |
-| 18 | 5,5 % | 0 |
-| 20 | 14,5 % | 0 |
-| 22 | 34,4 % | 0 |
-| 23 | 50 % | 100 % |
-| 24 | 68,8 % | 100 % |
-| 26 | 100 % | 100 % |
+| 0 | menos de 1 en mil millones | 0 |
+| 40 | 2,1 % | 0 |
+| 44 | 10,5 % | 0 |
+| 46 | 21,2 % | 0 |
+| 48 | 38,7 % | 0 |
+| 49 | 50 % | 100 % |
+| 52 | 85,5 % | 100 % |
+| 55 | 100 % | 100 % |
 
-Los números salen de la distribución binomial con probabilidad 1/2 por afirmación adivinada, y miran solo el total: el mínimo por criterio lo hace más difícil todavía. A quien sabe 23 o más le conviene decir «No sé» en lo que no sabe. A quien sabe menos, adivinar le alcanza pocas veces, y menos cuanto menos sabe: quien sabe 22 aprueba adivinando una vez de cada tres (34,4 %); quien sabe 18, una de cada veinte (5,5 %).
+Los números salen de la distribución binomial con probabilidad 1/2 por afirmación adivinada, y miran solo el total: el mínimo por criterio lo hace más difícil todavía. A quien sabe 49 o más le conviene decir «No sé» en lo que no sabe. A quien sabe menos, adivinar le alcanza pocas veces, y menos cuanto menos sabe: quien sabe 46 llega al total adivinando una vez de cada cinco (21,2 %); quien sabe 40, una de cada cincuenta (2,1 %).
 
 **Cómo está escrito el banco.**
 
-- 28 afirmaciones verdaderas y 27 falsas; 8 por criterio (7 en `vf-ley`), con verdaderas y falsas en cada uno.
+- 60 afirmaciones verdaderas y 59 falsas; 8 por criterio (7 en `vf-ley`), con verdaderas y falsas en cada uno.
 - Cada una se apoya en un caso corto o en una frase de las clases. Ninguna depende de una palabra como «siempre» o «nunca» para ser falsa. Para que no se respondan por la forma, hay verdaderas que dicen «alcanza» o «demuestra» y falsas que niegan o matizan, y algunas de las que repiten una definición de la clase cambian un término y son falsas.
 - El banco no usa las situaciones de [`casos.md`](casos.md), para que los casos no se respondan de memoria.
 - Las explicaciones dicen por qué y qué clase repasar, sin dar la respuesta de otra afirmación.
-- Todo sale de las clases 1 a 7 y de sus fuentes. Los casos son ficticios, como los de las clases.
+- Todo sale de las clases del tramo y de sus fuentes. Los casos son ficticios, como los de las clases.
 
 ## Fuentes
 
