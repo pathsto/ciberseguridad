@@ -1,0 +1,145 @@
+{
+  "id": "riesgo-derecho/05",
+  "titulo": "Un control no es un papel: qué evidencia alcanza",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Qué es un segundo factor, una copia que se restaura y un permiso mínimo, como en las clases 3, 5 y 14 de Introducción a la seguridad y modelado de amenazas. Aparecen en el repaso.",
+    "Multiplicar, dividir y sacar un porcentaje, a mano o con calculadora. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué una medida puede estar escrita y existir, y aun así no haber funcionado cuando hacía falta.",
+    "Por qué la lista de casos tiene que salir de un lugar distinto del control que se revisa.",
+    "Por qué unos pocos casos buenos pueden esconder fallas, y por qué es peor si los eligió quien responde por el control."
+  ],
+  "construir": {
+    "que": "Una hoja de revisión de cuatro controles de una academia ficticia: para cada uno, el período, cuántos casos se miraron de cuántos, qué se encontró y qué no se sabe.",
+    "comprobar": "Tomá cada número de tu hoja y buscalo en las listas. En el cierre de cuentas, las bajas tienen que sumar 12, y cada una tiene que tener su propio cierre o figurar como abierta. Si te dio que todo coincide porque hay 12 bajas y 12 cierres, comparaste totales y no casos."
+  },
+  "objetivos": [
+    "Distinguir si una evidencia muestra que una medida está escrita, que existe o que funcionó, y decir qué no muestra.",
+    "Conseguir la lista completa de casos sin depender del control que se revisa, y cruzarla caso por caso.",
+    "Contar cuántas muestras posibles esconden una falla conocida, y explicar por qué esa cuenta no sirve para casos elegidos a propósito.",
+    "Escribir una conclusión con su período, cuántos casos se miraron de cuántos, qué se encontró y qué no se sabe."
+  ],
+  "minutos": 283,
+  "bibliografia": [
+    {
+      "ref": "nist-80053a",
+      "grupo": "base",
+      "para_que": "En inglés, §§2.4.1 y 2.4.2, páginas 11 y 12. Qué se puede mirar de un control y tres maneras de hacerlo: examinar, entrevistar y probar."
+    },
+    {
+      "ref": "ncsc-confianza",
+      "grupo": "base",
+      "para_que": "En inglés, la introducción y el modelo. Por qué muchas comprobaciones son una foto de un momento y hay que repetirlas."
+    },
+    {
+      "ref": "combinacion-es",
+      "grupo": "base",
+      "para_que": "En español, el comienzo. De dónde sale la cuenta de la lectura 3: cuántos grupos se pueden elegir cuando el orden no importa."
+    },
+    {
+      "ref": "combinacion-en",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo y «Example of counting combinations». La misma cuenta, con cartas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Eso ya lo hacemos» (8 min)",
+      "texto": "Caso ficticio. Una editorial te pide que revises una medida: cuando alguien deja de trabajar ahí, se le cierra la cuenta. La persona que lleva las cuentas te dice: «Eso ya lo hacemos». Te muestra la regla firmada y tres casos de este año, los tres bien cerrados. ¿Qué te convence y qué no? ¿Qué le pedirías? ¿Cómo escribirías tu conclusión hoy, con lo que tenés? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Escrita, existe, funcionó",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué muestra cada cosa (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "De cuántos casos",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "La lista y la conclusión (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que esconden unos pocos casos",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Sorteados o elegidos (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cuatro controles de la academia",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "Siete de siete",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las tarjetas (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, anotá de qué fechas habla y cuántas tarjetas incluye. Después buscá la línea que cubre esas mismas fechas y tarjetas."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu hoja de revisión (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
