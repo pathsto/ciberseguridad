@@ -32,7 +32,8 @@ def main():
     except gssapi.exceptions.GSSError as error:
         sys.exit(f"No se pudo armar el pedido: {motivo(error)}")
     pedido.write_bytes(datos)
-    print(f"Pedido de {contexto.initiator_name} para {servicio}: trabajo/{pedido.name}, {len(datos)} bytes.")
+    persona = pathlib.Path(os.environ["KRB5CCNAME"]).name
+    print(f"Pedido para {servicio}, con los tickets de {persona}: trabajo/{pedido.name}, {len(datos)} bytes.")
 
 
 if __name__ == "__main__":

@@ -115,7 +115,7 @@ cat trabajo/kdc/registro.log
 
 titulo '3. El servicio valida'
 antes=$(registro)
-ver 'Pedido de celia' python3 pedir.py planillas
+ver 'tickets de celia' python3 pedir.py planillas
 if grep -aqF "$(clave celia)" trabajo/pedido-planillas.bin; then falla 'la contraseña va en el pedido'; fi
 echo 'La contraseña no está en el pedido.'
 ver 'ENTRA' python3 servicio.py planillas
@@ -128,7 +128,7 @@ rm trabajo/pedido-boyas.bin
 
 titulo '3b. Con el KDC apagado'
 ver 'apagado' bash kdc.sh apagar
-ver 'Pedido de celia' python3 pedir.py planillas
+ver 'tickets de celia' python3 pedir.py planillas
 ver 'ENTRA' python3 servicio.py planillas
 ver 'No se pudo' python3 pedir.py boyas
 ver 'Cannot contact' kinit_con celia
@@ -140,14 +140,19 @@ ver 'modified' kadmin.local modify_principal -allow_tix celia
 ver 'DISALLOW_ALL_TIX' kadmin.local get_principal celia
 ver 'revoked' kinit_con celia
 ver '' klist
-ver 'Pedido de celia' python3 pedir.py planillas
+ver 'tickets de celia' python3 pedir.py planillas
 ver 'ENTRA' python3 servicio.py planillas
-ver 'Pedido de celia' python3 pedir.py boyas
+ver 'tickets de celia' python3 pedir.py boyas
 ver 'ENTRA' python3 servicio.py boyas
 ver 'boyas/' klist
 tail -n 6 trabajo/kdc/registro.log
 
 titulo '4b. Vencer'
+# Mientras tanto, el verificador mide en otros dos reinos.
+cp resuelta.txt trabajo/respuestas.txt
+bash check.sh > check.txt 2>&1 & con_check=$!
+sleep 3 # para que el primero ya tenga su puerto
+bash medir.sh medidas.txt > medir.txt 2>&1 & con_medir=$!
 ver 'modified' kadmin.local modify_principal +allow_tix celia
 ver '' kinit_con celia -l 1m
 ver 'Pedido' python3 pedir.py planillas
@@ -191,13 +196,13 @@ ver '' python3 pedir.py planillas
 ver 'ENTRA' python3 servicio.py planillas
 
 titulo '6. El verificador'
-cp resuelta.txt trabajo/respuestas.txt
-ver 'Todo coincide' bash check.sh
-bash medir.sh medidas.txt
-cat medidas.txt
+wait $con_check || { cat check.txt >&2; falla 'check.sh rechazó la tabla resuelta'; }
+cat check.txt
+grep -q 'Todo coincide' check.txt || falla 'check.sh no terminó bien'
+wait $con_medir || { cat medir.txt >&2; falla 'medir.sh no terminó bien'; }
 diff <(sort esperado.txt) <(sort medidas.txt) || falla 'lo medido no es lo que dice la clase'
-sed -i 's/^baja-kinit-nuevo: corta/baja-kinit-nuevo: sigue/' trabajo/respuestas.txt
-ver 'REVISAR baja-kinit-nuevo' bash check.sh
+sed 's/^baja-kinit-nuevo: corta/baja-kinit-nuevo: sigue/' resuelta.txt > mala.txt
+ver 'REVISAR baja-kinit-nuevo' python3 -B revisar.py mala.txt medidas.txt
 ver 'corre' bash kdc.sh estado
 bash kdc.sh apagar
 echo 'La práctica salió como dice la clase.'
