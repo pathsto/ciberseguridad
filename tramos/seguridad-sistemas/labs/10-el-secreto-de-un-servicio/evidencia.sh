@@ -117,7 +117,7 @@ mostrar curl -si http://127.0.0.1/
 exigir 'después de retirar' 200 "$(codigo)"
 mostrar journalctl -u humedad -n 6 -o cat --no-pager
 buscar
-fila registro no '(k1)' no '(k1)'; fila historial '(k1)' '(k1)' '(k1)' '(k1)'; fila archivo no no no 'k2 (k1)'; fila credencial no no k2 k2
+fila registro no '(k1)' no '(k1)'; fila historial '(k1)' '(k1)' '(k1)' '(k1)'; fila archivo no no no '(k1) k2'; fila credencial no no k2 k2
 mostrar rm "$clave.vieja"
 mostrar bash check.sh; bash check.sh > /dev/null || falla 'check rechazó la práctica terminada'
 

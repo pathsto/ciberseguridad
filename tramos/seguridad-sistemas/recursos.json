@@ -271,7 +271,7 @@
       "url": "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 6 y 10. Leído: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter y «Credentials». Es la referencia de cada restricción y distingue solo lectura de inaccesible. Solo enlace.",
+      "por_que": "Clases 6 y 10. Leído: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter, Environment y «Credentials». Es la referencia de cada restricción y distingue solo lectura de inaccesible. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -579,7 +579,29 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: §§2.7, 5.1 y 9.2. Ordena la vida de un secreto: crearlo, rotarlo, retirarlo y vencerlo.",
+      "por_que": "Clase 10. Leído: §§2.4.1, 2.7, 5.1 y 9.2. Ordena la vida de un secreto: crearlo, rotarlo, retirarlo y vencerlo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "journalctl-man",
+      "titulo": "journalctl(1)",
+      "autor": "Debian Manpages, con los autores de cada programa",
+      "url": "https://manpages.debian.org/trixie/systemd/journalctl.1.en.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: «Description». Dice qué grupos pueden leer el registro de todo el sistema. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "github-datos-sensibles",
+      "titulo": "Removing sensitive data from a repository",
+      "autor": "GitHub",
+      "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: qué hacer primero, los efectos de reescribir el historial y qué copias quedan afuera. Explica por qué se rota antes de limpiar.",
       "tipo": "documento",
       "revisado": null
     },

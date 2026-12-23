@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La clave con la que un programa reserva salas de ensayo quedó en un repositorio que leen veinte personas. Al día siguiente alguien la borró del archivo y guardó la versión nueva. ¿Qué es lo primero que hace falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preguntarles a las veinte personas si la copiaron",
+        "Que esa clave deje de servir, con otra en su lugar",
+        "Borrarla también de las versiones anteriores del repositorio"
+      ],
+      "correcta": 1,
+      "explicacion": "Que deje de servir. Las veinte la pudieron ver, y las versiones anteriores la conservan. Preguntar puede ayudar a entender qué pasó, y una respuesta no la recupera: hay quien no sabe que la copió. Limpiar las versiones anteriores saca una copia y deja las que ya se bajaron. Con la clave retirada, todas las copias valen lo mismo: nada. Las otras dos cosas se pueden hacer después, con calma."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un acuario rota la clave de un servicio. El servicio anda y el registro muestra pedidos con `k2`. Alguien da la rotación por terminada. ¿Qué falta comprobar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un pedido con `k1` reciba un rechazo",
+        "Que `k2` sea distinta de `k1`",
+        "Que el servicio siga andando mañana"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta el otro lado. El servicio anda con `k2` tanto si `k1` se retiró como si no: lo que se ve es igual en los dos casos. Un pedido con `k1` los distingue. Que sean distintas ya lo dice el registro, que las llama con otro nombre. Mirarlo mañana repite la prueba que ya se hizo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un criadero de peces usa una clave en dos servicios. Es una rotación de rutina, sin señales de que se haya expuesto. Emiten `k2`, la ponen en el primero, lo reinician y comprueban que la usa. ¿Qué conviene hacer ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Retirar `k1`, porque ya hay un servicio andando con la nueva",
+        "Dejar `k1` vigente, por si hay que volver atrás",
+        "Pasar el segundo a `k2` y retirar `k1` cuando nadie la use"
+      ],
+      "correcta": 2,
+      "explicacion": "Pasar también al segundo. Retirar `k1` ahora le corta el servicio al que todavía la usa. Dejarla para siempre es no haber rotado: hay dos claves que sirven. En una rotación de rutina la superposición es justamente para esto, y termina cuando el registro muestra que nadie usa la vieja. Si se hubiera expuesto, la cuenta sería otra. Más adelante conviene que cada servicio tenga la suya: así cambiar una no toca al otro."
+    }
+  ]
+}

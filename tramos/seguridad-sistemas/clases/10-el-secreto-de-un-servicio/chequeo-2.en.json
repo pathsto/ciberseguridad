@@ -1,0 +1,32 @@
+{
+  "original": "32bd94a09036",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A unit file has `LoadCredential=clave-mapa:/etc/mapas/clave`. An ordinary account runs `systemctl cat mapas`, which shows the unit file. What does it find out about the key?",
+      "opciones": [
+        "The key, because anyone reads the unit file",
+        "The file's name and path",
+        "Nothing: only root sees that line"
+      ],
+      "explicacion": "The name and the path. Anyone reads the unit file, and in the unit file there's a path, not the key. The first option holds for `Environment=`, where the value is in the line. The third assumes a precaution that isn't there. Seeing the path isn't enough to read the file: its permissions decide that, and you have to test it with another account."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A service receives its key with `LoadCredential=`. Someone looks for it with an ordinary account in the arguments, the environment, the unit file and what systemd answers, and doesn't find it. In the log it appears in full. What has to be fixed?",
+      "opciones": [
+        "The delivery: it has to be encrypted with `LoadCredentialEncrypted=`",
+        "The permissions on the key's file",
+        "The program, or the option it starts with, that writes it down"
+      ],
+      "explicacion": "What the program does. The delivery worked: the key reached only the service, and the service wrote it in the log. Encrypting the file protects it on disk, and the program receives it just the same, unencrypted. The permissions have nothing to do with this copy either. After fixing it there's another task: what was already written down is still there."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A club replaces the contents of `/etc/cancha/clave` with a new key. The unit file uses `LoadCredential=` and the service keeps running. Which key does it use for its next request?",
+      "opciones": [
+        "The previous one, until it's restarted",
+        "The new one, because the credential's folder shows that file",
+        "Neither: systemd takes the credential away when the file changes"
+      ],
+      "explicacion": "The previous one. systemd copied the contents when the service started, and that copy doesn't change while it runs. The second option imagines a link where there's a copy. The third invents a watch that doesn't exist. If you thought changing the file was enough, hold on to that: the next reading puts the steps in order, and this is the one people forget most."
+    }
+  }
+}

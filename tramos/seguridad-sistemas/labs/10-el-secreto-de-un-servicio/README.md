@@ -46,10 +46,12 @@ El script no pisa nada: si ya hay una carpeta, una unidad o una cuenta con esos 
 | `systemd` | `systemctl show turnos` |
 | `registro` | `journalctl -u turnos` |
 | `historial` | `git log -p --all` en `/srv/vivero-quintral/unidades` |
-| `archivo` | `cat` de lo que haya en `/etc/turnos` |
+| `archivo` | `cat` de lo que haya en `/etc/turnos`, y del archivo que nombre la unidad |
 | `credencial` | `cat` de la copia que systemd le deja al servicio |
 
 En cada casilla, `no` quiere decir que esa cuenta no encontró ninguna clave ahí. `k1`, que encontró la primera. `(k1)`, que la encontró y ya está retirada. `otra`, que hay una clave de una vuelta anterior del laboratorio: el registro del sistema las conserva.
+
+`systemctl show` no muestra el valor de `SetCredential=`, aunque systemd se lo dé a quien lo pida de otra forma. Con esa línea, la clave aparece en `unidad`.
 
 `visita` no tiene permisos especiales. `soporte` está en el grupo `systemd-journal`. `turnos` corre como el servicio, con su misma cuenta y su única capability. root ve casi todo: su columna está para recordarlo.
 
