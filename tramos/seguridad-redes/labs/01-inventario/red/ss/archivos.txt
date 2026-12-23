@@ -1,0 +1,8 @@
+# En archivos, 3 de diciembre de 2026, 09:13: sudo ss -ltunp
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=701,fd=6))
+tcp   LISTEN 0      4096       127.0.0.1:631       0.0.0.0:*    users:(("cupsd",pid=655,fd=7))
+tcp   LISTEN 0      50     192.168.60.20:445       0.0.0.0:*    users:(("smbd",pid=903,fd=29))
+tcp   LISTEN 0      32                 *:21              *:*    users:(("vsftpd",pid=698,fd=3))
+tcp   LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=701,fd=7))
+tcp   LISTEN 0      4096           [::1]:631          [::]:*    users:(("cupsd",pid=655,fd=6))

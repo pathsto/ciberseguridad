@@ -1,0 +1,32 @@
+{
+  "original": "ec94a5897a17",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a server, `ss -ltun` shows a program listening at `10.8.0.4:9000`. That is the server’s address on the office network. Who can try to connect?",
+      "opciones": [
+        "Only programs on that same server, because it names a single address",
+        "Any host that can get to that address",
+        "Only the host `10.8.0.4`, which is the one on the list"
+      ],
+      "explicacion": "Any host that gets to `10.8.0.4`. It’s one of the server’s addresses, and the program waits for whatever comes to it. The first option confuses “a single address” with “local only”: local is `127.0.0.1` or `[::1]`. The third reads the column as a guest list. It says where the program waits, not who it accepts. If a filter cuts it off earlier, `ss` doesn’t show it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A listing has these three TCP lines: `127.0.0.1:6379`, `*:8443` and `[::1]:631`. Which can be reached from another host?",
+      "opciones": [
+        "Only `*:8443`",
+        "`*:8443` and `[::1]:631`",
+        "None: `0.0.0.0` doesn’t appear"
+      ],
+      "explicacion": "Only `*:8443`. The asterisk is a socket that accepts at all the machine’s addresses, over IPv6 and IPv4. `[::1]` looks like a network address because it has colons and brackets, but it’s the IPv6 equivalent of `127.0.0.1`: the machine itself. The third option looks for a single way of writing “all”, and there are three: `0.0.0.0`, `[::]` and `*`."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. As a regular user, you run `ss -ltunp` on a host of yours. The line for port 3306 has an empty program column. What do you do?",
+      "opciones": [
+        "I take it out of the inventory: with no program, the port is free",
+        "I note that the kernel uses it, because there’s no program",
+        "I run it with `sudo`, to see which program it belongs to"
+      ],
+      "explicacion": "I run it with `sudo`. The line is there, so something is listening. The name is missing because the program belongs to another user and a regular one isn’t shown it. The first option would delete from the inventory a service that exists: it’s the most expensive mistake of the three. The second makes up an explanation for data that couldn’t be seen. An empty cell is an unanswered question."
+    }
+  }
+}
