@@ -1,5 +1,5 @@
 ---
-original: 60d2f77b8d67
+original: c16963cb10c3
 ---
 # Opening, closing and being left waiting
 
@@ -7,9 +7,9 @@ original: 60d2f77b8d67
 
 **Before checking,** write down what you expect to see. **Afterwards,** compare and explain the difference. Close each part with something your evidence shows and something it doesn’t.
 
-It’s 195 minutes in seven parts. You can stop at the end of any of them and go on another day with what you kept under “To pick up again”.
+It’s 200 minutes in seven parts. You can stop at the end of any of them and go on another day with what you kept under “To pick up again”. If you do it in two sittings, the best place to stop is between 3 and 4.
 
-**What you need.** A Linux terminal, like the one in your virtual machine from the Architecture stage, Python 3.10 or later, `ss` and the lab folder. Everything goes through `127.0.0.1`, without `sudo`. Make a folder for your programs, for example `~/redes08`, and clone the path if you don’t have it:
+**What you need.** A Linux terminal, like the one in your virtual machine from the Architecture stage, Python 3.10 or later, `ss` and the lab folder. The mandatory part goes through `127.0.0.1`, without `sudo`. Make a folder for your programs, for example `~/redes08`, and clone the path if you don’t have it:
 
 ```sh
 git clone https://github.com/pathsto/ciberseguridad.git
@@ -22,10 +22,10 @@ The programs are written in Spanish: `estudio` is the studio, `fonoteca` the rec
 
 **If something fails, don’t go on to the next step.** Write down the command and the message.
 
-- `Address already in use` when you don’t expect it: another program is left on that port, or a `TIME-WAIT` from a moment ago. Close the Python consoles with `exit()`, wait a minute and start the part again. If it goes on, change 20008 to another number between 20000 and 30000 everywhere.
+- `Address already in use` when you don’t expect it: another program is left on that port, or a `TIME-WAIT` from a moment ago. Don’t go on to `listen`. Close the Python consoles with `exit()`, wait a minute and start the part again. If it goes on, change 20008 to another number between 20000 and 30000 everywhere.
 - `timed out` in `accept` or `recv`: a minute went by and nothing arrived. The socket is still good: do the missing step in the other console and repeat the line.
 - `Broken pipe` or `Connection reset by peer`: the other side has already closed. Close both consoles and start the part again.
-- `ss` doesn’t show something you expected: check whether more than a minute has passed since the previous step.
+- `ss` doesn’t show something you expected: check whether more than a minute has passed since the previous step. If it has, the `FIN-WAIT-2` or the `TIME-WAIT` has already expired. Close both consoles and repeat the connection from `fonoteca 1`.
 
 ## 1. The close in the source (20 min)
 
@@ -34,7 +34,7 @@ In [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/
 1. Which two pieces of data do the ends want to agree on when opening? Why does each one acknowledge one number more than the one it received?
 2. If the third segment of the opening gets lost, does the connection still work? Why?
 3. Which states does the side that closes first go through? And the other?
-4. What problem does `TIME_WAIT` avoid? The book talks about 120 seconds: write it down, because in part 4 you’ll look at how long Linux waits.
+4. What problem does `TIME_WAIT` avoid? The book asks for a wait of twice the time a datagram can live in the network, and takes that lifetime as 120 seconds (it explains this at the end of §5.2.1). How long is the wait? Write it down, because in part 4 you’ll look at how long Linux waits.
 
 If the page doesn’t open, answer with readings 1 and 3 and write down that you didn’t check it.
 
@@ -93,7 +93,7 @@ mirar
    s.getsockname()
    ```
 
-2. Run `mirar`. Both ends are on the same machine, so each connection shows up twice. Which is which? In the `Recv-Q` column there are two numbers other than zero: what does each one count? What’s one of the rows missing in the program column, and why?
+2. Run `mirar`. Both ends are on the same machine, so each connection shows up twice. Which is which? In the `Recv-Q` column there are two numbers other than zero: what does each one count? The `ss` page doesn’t say: work it out from what the studio did and what’s still to be done at the library. What’s one of the rows missing in the program column, and why?
 3. Now the library does attend:
 
    ```python
@@ -117,9 +117,13 @@ mirar
 
 5. Complete this sentence with what you saw: “`connect` finishing without an error proves that…, and doesn’t prove that…”.
 
+**Optional, with `sudo`** (about 5 more minutes, not in the total). To see the real segments, in another terminal: `sudo tcpdump -n -S -i lo 'tcp port 20008 or tcp port 20009'`. Close the consoles, wait a minute and repeat the part. Look for the three segments of the opening and the RST from 20009, and follow their numbers as in part 2. Stop it with Ctrl+C. **There’s no reference output:** the CI works with an ordinary user and doesn’t capture.
+
 **To pick up again:** keep the outputs of `mirar`. Part 4 goes on with these same consoles: if you stop here, close them with `exit()` and, when you come back, repeat `fonoteca 1`, `estudio 1`, `fonoteca 2` and `s.recv(100)`.
 
-## 4. Closing, first one and then the other (35 min)
+## 4. Closing, first one and then the other (40 min)
+
+Do this part in one go: some steps depend on a one-minute clock.
 
 1. **Prediction.** The studio closes and the library hasn’t yet. Which state is each end in? Write it down, and only then type `s.close()` at the studio and run `mirar`. Look at the library’s `Recv-Q` too: the studio sent no new byte of data. What does that number count?
 2. At the library, within the minute:
@@ -162,7 +166,7 @@ mirar
    conexion.close()
    ```
 
-   And at the studio. Look at the two `recv` calls:
+   Before going on, read step 5 and write down its two predictions: the minute of the next `TIME-WAIT` starts with the studio’s `s.close()`. Only then type this at the studio, and look at the two `recv` calls:
 
    ```python
    # estudio 4
@@ -172,7 +176,11 @@ mirar
    ```
 
    **Predict** whose the `TIME-WAIT` will be and run `mirar`.
-5. **Restarting again.** Repeat `fonoteca 4`; if `bind` fails, don’t type the two lines that follow. It says something different from before: explain why, with both outputs of `mirar` in view. **Predict** whether adding `SO_REUSEADDR` now is enough, and try it straight away:
+5. **Restarting again.** This step has to fit within the `TIME-WAIT` minute. **Predict before you start:** does `fonoteca 4` work again? Is it enough to add `SO_REUSEADDR` only now, as in `fonoteca 6`?
+
+   You can paste the blocks you’ve already typed once, up to the `bind` line. The two that follow go in only if `bind` worked: a `listen` without `bind` takes any port and listens on all of your machine’s addresses.
+
+   Repeat `fonoteca 4` and, straight away, type:
 
    ```python
    # fonoteca 6
@@ -184,10 +192,11 @@ mirar
    escucha.settimeout(60)
    ```
 
-   That doesn’t work either. On Linux, both the socket that left the `TIME-WAIT` and the new one have to have asked for the option. Repeat `mirar` until that `TIME-WAIT` goes away, about a minute, and type `fonoteca 6` again: this time there’s no error.
-6. **The same test, with the option from the start.** Repeat `estudio 3`, `fonoteca 5` and `estudio 4`, and run `mirar`: the `TIME-WAIT` is the library’s again. Predict, and repeat `fonoteca 6` straight away. What was the only thing that changed between this test and the one in step 5?
+   Run `mirar` straight away. If the `TIME-WAIT` with 20008 as its local port is gone, the test doesn’t count: repeat the whole of `fonoteca 4`, to go back to a server without the option, and start again from step 4.
 
-7. Compare the seconds you saw with the book’s 120. Is either of them wrong?
+   If it’s still there, neither of the two worked. Explain the first error by comparing the outputs of `mirar` from steps 2 and 4. The second has another reason: on Linux, both the socket that left the `TIME-WAIT` and the new one have to have asked for the option. Repeat `mirar` until that `TIME-WAIT` goes away, about a minute, and type `fonoteca 6` again: this time there’s no error.
+6. **The same test, with the option from the start.** Repeat `estudio 3`, `fonoteca 5` and `estudio 4`, and run `mirar`: the `TIME-WAIT` is the library’s again. Predict, and repeat `fonoteca 6` straight away, also within the minute. What was the only thing that changed between this test and the one in step 5?
+7. Compare the seconds you saw with the wait you worked out in part 1. Why can they differ?
 
 **To pick up again:** keep the outputs and your explanations from steps 5 and 6. Close both consoles with `exit()`.
 
@@ -245,7 +254,7 @@ with socket.create_connection(("127.0.0.1", puerto), timeout=5) as s:
 2. Which end closed? Which program has to do something?
 3. Wait a little over a minute and look again. What went away and what stayed? What would happen after a year?
 4. Close the server with Ctrl+C and look once more. Someone suggests restarting it every night. What does that fix and what doesn’t it?
-5. Copy it as `servidor_2.py` and fix it: after each client, the connection has to end up closed **always**, also if the client connects and asks for nothing. The five seconds of patience, the answer and the “escucho en el puerto” (“listening on port”) notice don’t change. Check it by hand and with the checker, which takes less than a minute:
+5. Copy it as `servidor_2.py` and fix it: after each client, the connection has to end up closed **always**, also if the client connects and asks for nothing, leaves without asking or cuts off abruptly. The five seconds of patience, the answer and the “escucho en el puerto” (“listening on port”) notice don’t change. Check it by hand and with the checker, which takes less than a minute:
 
    ```sh
    bash check.sh servidor ~/redes08/servidor_2.py
@@ -333,4 +342,4 @@ Hand in:
 
 **To pick up again:** keep your verdict before opening the solution.
 
-> **Source:** the questions in part 1 come from §5.2.3 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html), by Larry Peterson and Bruce Davie. The `ss` options, from [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html). The commands of the optional lab, from [ip-netns(8)](https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html), [veth(4)](https://man7.org/linux/man-pages/man4/veth.4.html) and [tcpdump(1)](https://www.tcpdump.org/manpages/tcpdump.1.html). `rp_filter`, from the [kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). All of that is linked only. The cases and the programs are our own.
+> **Source:** the questions in part 1 come from §5.2.3 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html), by Larry Peterson and Bruce Davie. The `ss` options, from [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html). What `Recv-Q` counts depending on the state, from `tcp_diag_get_info` in [net/ipv4/tcp_diag.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_diag.c), version 6.12. The commands of the optional parts, from [ip-netns(8)](https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html), [veth(4)](https://man7.org/linux/man-pages/man4/veth.4.html) and [tcpdump(1)](https://www.tcpdump.org/manpages/tcpdump.1.html). `rp_filter`, from the [kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). All of that is linked only. The cases and the programs are our own.

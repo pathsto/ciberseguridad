@@ -7,7 +7,7 @@ Las salidas de `ss`, de las consolas y de los programas son reales: las sacó el
 1. Acuerdan **desde qué número arranca cada uno**. Cada lado confirma uno más porque ese campo dice cuál es el próximo número que espera, y con eso da por recibidos todos los anteriores.
 2. **Sí.** El estudio ya está en `ESTAB` y puede mandar datos. Cada segmento de datos lleva también el `ack`, así que el primero que llegue hace el trabajo del que se perdió.
 3. El que cierra primero: `FIN_WAIT_1`, `FIN_WAIT_2`, `TIME_WAIT`, `CLOSED`. El otro: `CLOSE_WAIT`, `LAST_ACK`, `CLOSED`. `ss` los escribe con guiones.
-4. Que un FIN repetido y demorado de esta conexión cierre otra nueva, abierta entre los mismos puertos.
+4. Que un FIN repetido y demorado de esta conexión cierre otra nueva, abierta entre los mismos puertos. La espera del libro es 2 × 120 = 240 segundos.
 
 ## 2. Los números, a mano
 
@@ -197,7 +197,7 @@ TIME-WAIT 0      0          127.0.0.1:20008    127.0.0.1:PUERTO
 
 Ahora `fonoteca 6` no muestra ningún error, con el `TIME-WAIT` todavía ahí. Cerró primero la misma, en el mismo puerto: lo único distinto es que **el socket de antes también había pedido la opción**. Por eso conviene que un servidor la pida siempre, y no recién cuando falla.
 
-**Los segundos.** En esta prueba, `fonoteca 6` empezó a andar a los 63 segundos del cierre, probando cada poco más de un segundo. Linux usa 60, un valor fijo de su código. El RFC pide el doble del tiempo que un segmento puede sobrevivir en la red, y lo toma como dos minutos: serían cuatro. El libro habla de 120 segundos. Ninguno está «mal»: son elecciones distintas de cuánto esperar, y la que cuenta para tu máquina es la que viste.
+**Los segundos.** En esta prueba, `fonoteca 6` empezó a andar a los 63 segundos del cierre, probando cada poco más de un segundo. Linux usa 60, un valor fijo de su código. El RFC pide el doble de lo que un segmento puede sobrevivir en la red, y toma esa vida como dos minutos: son cuatro. El libro da la misma cuenta. Linux espera menos: libera antes los puertos y deja menos margen para un segmento muy demorado. Para saber cuánto espera tu máquina, cuenta lo que viste.
 
 ## 5. Un `CLOSE-WAIT` que no se va
 
@@ -273,7 +273,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as escucha:
 
 `with conexion:` la cierra al salir del bloque, haya salido bien o no. También vale `conexion.close()` en un `finally`, o esperar un `recv` vacío y cerrar después.
 
-Con los mismos tres clientes, `mirar 20010` muestra el `LISTEN` y ningún `CLOSE-WAIT`. También hay conexiones en `TIME-WAIT`, del lado de quien cerró primero. Con este arreglo hay una carrera: el servidor cierra apenas contesta y el cliente, apenas lee. Pueden quedar de un lado, del otro o repartidas, y todas son correctas. El verificador dice:
+Con los mismos tres clientes, `mirar 20010` muestra el `LISTEN` y ningún `CLOSE-WAIT`. También hay conexiones en `TIME-WAIT`. Con este arreglo hay una carrera: el servidor cierra apenas contesta y el cliente, apenas lee. Si uno llega antes, queda un `TIME-WAIT` de su lado. Si los dos FIN se cruzan, quedan dos, uno en cada punta. Con tres clientes podés ver entre tres y seis, y todos esos resultados son correctos: en una corrida del CI hubo tres y en otra, cinco. El verificador dice:
 
 ```text
 bien  pedido 1: contesta «disponible»
@@ -283,13 +283,15 @@ bien  pedido 2: cierra su lado después de que el cliente cerró
 bien  pedido 3: contesta «disponible»
 bien  pedido 3: cierra su lado después de que el cliente cerró
 bien  un cliente que se conecta y no pide nada: también cierra, cuando se cansa de esperar
-bien  después de esos dos, sigue atendiendo
+bien  un cliente que se va sin pedir nada: también cierra
+bien  después de esos tres, sigue atendiendo
 Todo bien. Esto no comprueba tu explicación.
 ```
 
-**Dos arreglos que no alcanzan:**
+**Tres arreglos que no alcanzan:**
 
 - **Cerrar solo después de `sendall`.** Anda con tus tres clientes. Con uno que se conecta y no pide nada, `recv` falla a los cinco segundos, el programa salta al `except` y esa conexión no se cierra.
+- **Cerrar adentro del `if pedido`.** Si el cliente se conecta y se va, `recv` devuelve cero bytes, no hay pedido y nadie cierra.
 - **Borrar la lista y nada más.** Python cierra el socket cuando ya nadie lo nombra, y `conexion` lo sigue nombrando hasta el próximo `accept`. Queda siempre uno sin cerrar.
 
 ## 6. La que queda sin respuesta
@@ -360,6 +362,6 @@ Probar también el 20009 sirve porque un rechazo **ya prueba la ida y la vuelta*
 **Qué me haría cambiar de idea:**
 
 - Sobre los `CLOSE-WAIT`: que aparezcan con otra dirección en la otra punta. Entonces la falla no estaría en los pedidos de `cartelera`. O que `ss -p` los muestre de otro programa.
-- Sobre `porteria`: que una captura en su interfaz muestre llegar el SYN+ACK. Entonces la vuelta anda y el problema está en `porteria`, o en el tercer segmento, que no llega.
+- Sobre `porteria`: que una captura en su interfaz muestre llegar el SYN+ACK. Entonces la vuelta anda hasta ahí y el problema está en `porteria`, por ejemplo un filtro propio que descarta lo que entra. Que se pierda el tercer segmento no lo explica: con el SYN+ACK aceptado, `connect` ya habría terminado bien.
 
 **Qué no se puede saber:** qué pedido hace que `reservas` no cierre, en qué equipo se corta la vuelta, ni si es por una ruta que falta o por un filtro en el camino del otro edificio. El caso solo descarta los filtros en la red de `cartelera`.

@@ -1,5 +1,5 @@
 ---
-original: a9f4c7dcb251
+original: 4326413d359d
 ---
 # Closing takes steps too
 
@@ -29,7 +29,9 @@ In a close like this one, whoever sends the first FIN also sends the last ACK. A
 - **Answering again** if the last ACK got lost and the other side repeats its FIN.
 - **Letting delayed segments die out**, so that none of them lands in a new connection with the same addresses and ports.
 
-On Linux it lasts about 60 seconds. It’s normal and goes away by itself. A client that opens two connections per second, and closes first, always has about 120 in `TIME-WAIT`, and isn’t losing anything.
+What if both close at the same time? The two FINs cross on the way. Each side acknowledges the other’s FIN and neither knows whether its last ACK arrived: so **both** end up in `TIME-WAIT`.
+
+On Linux it lasts about 60 seconds. It’s normal and goes away by itself. A client that opens three connections per second, and closes first, always has about 180 in `TIME-WAIT`, and isn’t losing anything.
 
 It has one annoying consequence. If the one that closed first was the **server**, the `TIME-WAIT` stays on its side, with **its** port. If you restart it within that minute, `bind` fails: `Address already in use`. The fix is for the server to **always** ask for `SO_REUSEADDR` before `bind`: that way the port can be used again even if there’s a `TIME-WAIT` left. On Linux both have to have asked for it, the program that left that connection and the one starting now. Adding it after the first failure doesn’t save that restart: you have to wait.
 
@@ -41,7 +43,7 @@ A connection in `CLOSE-WAIT` for an instant is normal. Many of them, not going d
 
 | | `TIME-WAIT` | `CLOSE-WAIT` |
 | --- | --- | --- |
-| Who has it | The one that closed first | The one that received the close |
+| Who has it | The one that closed first, or both if they closed at the same time | The one that received the close |
 | What it’s waiting for | Time to pass | Its program to close |
 | If they pile up | There are many short connections | A `close` is missing |
 
@@ -64,4 +66,4 @@ Before the check, write down in which of the two programs you’d look for the f
 - With no filters in between, a refusal proves that something went there and came back. Silence doesn’t even say whether the SYN arrived or whether the port is open.
 - `TIME-WAIT` goes away by itself. `CLOSE-WAIT` goes away when the program on that host closes.
 
-> **Source:** the steps of the close and its states, from §3.6 and figure 12 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html); what `TIME-WAIT` is for, from its §§3.3.2 and 3.4.1 and from §5.2.3 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html), by Larry Peterson and Bruce Davie; the RST for unread data, from §3.6.1 of the RFC, and the host that lost its memory, from §3.5.1. The 60 seconds, from `TCP_TIMEWAIT_LEN` in [include/net/tcp.h](https://github.com/torvalds/linux/blob/v6.12/include/net/tcp.h), version 6.12. What receiving zero bytes means, from Python’s [sockets guide](https://docs.python.org/3/howto/sockets.html). `SO_REUSEADDR`, from the last example in the [socket documentation](https://docs.python.org/3/library/socket.html#example); that both have to ask for it, from `inet_bind_conflict` in [inet_connection_sock.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/inet_connection_sock.c), and we checked it in the practice. Links only. The case and the tables are our own; the numbers were checked by `tcp.py`.
+> **Source:** the steps of the close and its states, from §3.6 and figures 12 and 13 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html); what `TIME-WAIT` is for, from its §§3.3.2 and 3.4.1 and from §5.2.3 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html), by Larry Peterson and Bruce Davie; the RST for unread data, from §3.6.1 of the RFC, and the host that lost its memory, from §3.5.1. The 60 seconds, from `TCP_TIMEWAIT_LEN` in [include/net/tcp.h](https://github.com/torvalds/linux/blob/v6.12/include/net/tcp.h), version 6.12. What receiving zero bytes means, from Python’s [sockets guide](https://docs.python.org/3/howto/sockets.html). `SO_REUSEADDR`, from the last example in the [socket documentation](https://docs.python.org/3/library/socket.html#example); that both have to ask for it, from `inet_bind_conflict` in [inet_connection_sock.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/inet_connection_sock.c), and we checked it in the practice. Links only. The case and the tables are our own; the numbers were checked by `tcp.py`.

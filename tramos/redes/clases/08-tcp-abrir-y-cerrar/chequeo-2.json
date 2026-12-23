@@ -5,11 +5,11 @@
       "enunciado": "Caso ficticio. Un programa intenta conectarse a un servidor que está en otra red. En cinco segundos no recibe nada, ni una aceptación ni un rechazo, y se rinde. No se sabe nada más. ¿Qué se puede afirmar?",
       "tipo": "opcion",
       "opciones": [
-        "Que el servidor está apagado o desconectado: uno encendido habría contestado algo, aunque fuera un rechazo",
         "Que el intento pudo llegar al servidor y perderse la contestación en el camino de vuelta",
+        "Que el servidor está apagado o desconectado: uno encendido habría contestado algo, aunque fuera un rechazo",
         "Que el programa del servidor está cerrado, porque uno abierto habría aceptado la conexión"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "Que pudo llegar. El silencio dice que en ese plazo no volvió nada, y para volver hace falta una ruta desde el servidor. Si falta, se pierde tanto la aceptación como el rechazo. Las otras dos opciones son causas posibles, pero el silencio no las prueba: un equipo encendido y un programa abierto dan lo mismo si la vuelta está cortada. Para separarlas hay que mirar del otro lado."
     },
     {
@@ -17,12 +17,12 @@
       "enunciado": "Caso ficticio. En una red **sin filtros**, `connect` a `192.168.70.5`, puerto 6000, da «rechazada» enseguida. ¿Qué queda descartado?",
       "tipo": "opcion",
       "opciones": [
-        "Que falte la ruta de ida o la de vuelta",
         "Que el programa del puerto 6000 esté cerrado",
+        "Que falte la ruta de ida o la de vuelta",
         "Que en ese equipo ande otro programa, en otro puerto"
       ],
-      "correcta": 0,
-      "explicacion": "Que falte una ruta. El SYN llegó y el RST volvió: anduvieron las dos direcciones. Lo que queda en pie es la segunda opción: nadie escucha en ese puerto, o escucha en otra dirección del equipo. Sobre los otros puertos el rechazo no dice nada. Con un filtro en el medio cambiaría todo, porque el RST podría ser suyo: por eso el enunciado lo aclara."
+      "correcta": 1,
+      "explicacion": "Que falte una ruta. El SYN llegó y el RST volvió: anduvieron las dos direcciones. Lo que queda en pie es la primera opción: nadie escucha en ese puerto, o escucha en otra dirección del equipo. Sobre los otros puertos el rechazo no dice nada. Con un filtro en el medio cambiaría todo, porque el RST podría ser suyo: por eso el enunciado lo aclara."
     },
     {
       "id": "c2-3",

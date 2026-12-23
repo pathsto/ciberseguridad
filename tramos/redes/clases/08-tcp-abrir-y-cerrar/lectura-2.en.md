@@ -1,5 +1,5 @@
 ---
-original: cbdf7d527242
+original: 3413c4ce0168
 ---
 # Accepted, refused or no answer
 
@@ -19,7 +19,7 @@ The studio calls `connect` and sends a SYN. One of three things can happen:
 
 **No answer.** Nothing came back. The kernel keeps trying by itself for a while and then gives up. On Linux, with the usual values, it takes about two minutes. That’s why the program sets its own limit with `settimeout`.
 
-Sometimes there’s a fourth result, `Network is unreachable` or `No route to host`: there’s no route on your own host, or an ICMP notice arrived. It’s about the path, not the program.
+Sometimes there’s a fourth result, `Network is unreachable` or `No route to host`: there’s no route on your own host, the host you want is on your network and nobody answered for it, or an ICMP notice arrived. It’s about the path or a missing host, not the program.
 
 ## A filter can pass itself off as anyone
 
@@ -36,7 +36,7 @@ studio                        r1                      library
    |   (silence)              |                          |
 ```
 
-The library’s program is open, the host is on and the SYN **arrived**. At the studio it looks the same as if the library were unplugged.
+The library’s program is open, the host is on and the SYN **arrived**. At the studio there’s only silence. If the library were unplugged, `r1` would ask for it, get no answer and could tell the studio, over ICMP, that the host isn’t there (*Host unreachable*). That notice tells the two cases apart, if it arrives. If it doesn’t, they look the same.
 
 And if the port were closed as well? The RST is also a packet and also needs a route. **With no way back there’s no refusal**: there’s silence. A timeout doesn’t tell an open program from a closed one.
 

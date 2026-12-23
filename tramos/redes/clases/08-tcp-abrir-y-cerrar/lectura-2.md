@@ -16,7 +16,7 @@ El estudio llama a `connect` y manda un SYN. Puede pasar una de estas tres cosas
 
 **Sin respuesta.** No volvió nada. El kernel insiste por su cuenta un rato y después abandona. En Linux, con los valores habituales, tarda unos dos minutos. Por eso el programa pone su propio plazo con `settimeout`.
 
-A veces hay un cuarto resultado, `Network is unreachable` o `No route to host`: no hay ruta en tu propio equipo o llegó un aviso de ICMP. Habla del camino, no del programa.
+A veces hay un cuarto resultado, `Network is unreachable` o `No route to host`: no hay ruta en tu propio equipo, el equipo buscado está en tu red y nadie contestó por él, o llegó un aviso de ICMP. Habla del camino o de un equipo que falta, no del programa.
 
 ## Un filtro puede hacerse pasar por cualquiera
 
@@ -33,7 +33,7 @@ estudio                       r1                      fonoteca
    |   (silencio)             |                          |
 ```
 
-El programa de la fonoteca está abierto, el equipo está encendido y el SYN **llegó**. En el estudio se ve lo mismo que si la fonoteca estuviera desenchufada.
+El programa de la fonoteca está abierto, el equipo está encendido y el SYN **llegó**. En el estudio solo hay silencio. Si la fonoteca estuviera desenchufada, `r1` preguntaría por ella sin respuesta y podría avisarle al estudio, por ICMP, que ese equipo no aparece (*Host unreachable*). Ese aviso separa los dos casos, si llega. Si no llega, se ven iguales.
 
 ¿Y si además el puerto estuviera cerrado? El RST también es un paquete y también necesita una ruta. **Sin vuelta no hay rechazo**: hay silencio. Un timeout no distingue un programa abierto de uno cerrado.
 
@@ -61,4 +61,4 @@ Cuatro intentos, sin filtros. Completá lo que falta antes del chequeo:
 
 ¿Qué dos filas no se pueden separar desde el estudio? ¿Qué mirarías, y en qué equipo?
 
-> **Fuente:** cuándo se contesta con un RST, del §3.5.2 del [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html). Cuánto insiste Linux, de `tcp_syn_retries` en la [documentación del kernel](https://docs.kernel.org/networking/ip-sysctl.html): 131 segundos con los valores por defecto del kernel más nuevo. Que el intento se descarta si no hay ruta para contestar, de la función `tcp_conn_request` en [net/ipv4/tcp_input.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_input.c), y que un aviso de ICMP lo borra, de `tcp_v4_err` y `tcp_req_err` en [net/ipv4/tcp_ipv4.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_ipv4.c), versión 6.12. Que un router puede avisar que no hay ruta, de «Destination Unreachable» en el [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). Solo se enlazan. El caso, el diagrama y las tablas son propios.
+> **Fuente:** cuándo se contesta con un RST, del §3.5.2 del [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html). Cuánto insiste Linux, de `tcp_syn_retries` en la [documentación del kernel](https://docs.kernel.org/networking/ip-sysctl.html): 131 segundos con los valores por defecto del kernel más nuevo. Que el intento se descarta si no hay ruta para contestar, de la función `tcp_conn_request` en [net/ipv4/tcp_input.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_input.c), y que un aviso de ICMP lo borra, de `tcp_v4_err` y `tcp_req_err` en [net/ipv4/tcp_ipv4.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_ipv4.c), versión 6.12. Que un router puede avisar que no hay ruta o que un equipo no aparece, de «Destination Unreachable» en el [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). Solo se enlazan. El caso, el diagrama y las tablas son propios.

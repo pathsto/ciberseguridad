@@ -1,5 +1,6 @@
 """Prueba el servidor de la parte 5. Solo usa 127.0.0.1 y un puerto libre."""
 import socket
+import struct
 import subprocess
 import sys
 import threading
@@ -87,10 +88,16 @@ def main():
             with conectar(puerto) as callado:
                 informar(leer_hasta_el_cierre(callado, 12)[1],
                          "un cliente que se conecta y no pide nada: también cierra, cuando se cansa de esperar")
-            conectar(puerto).close()
+            with conectar(puerto) as apurado:
+                apurado.shutdown(socket.SHUT_WR)
+                informar(leer_hasta_el_cierre(apurado, 8)[1],
+                         "un cliente que se va sin pedir nada: también cierra")
+            cortado = conectar(puerto)
+            cortado.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+            cortado.close()  # con este ajuste, el kernel manda un RST
         except OSError as error:
             informar(False, f"no acepta más conexiones: {error}")
-        informar(pedir(puerto) == (b"disponible", True), "después de esos dos, sigue atendiendo")
+        informar(pedir(puerto) == (b"disponible", True), "después de esos tres, sigue atendiendo")
     finally:
         proceso.kill()
         proceso.wait()

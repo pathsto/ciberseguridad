@@ -1,5 +1,5 @@
 ---
-original: cb7d8a30d65f
+original: bb7051f46522
 ---
 # Solution: opening, closing and being left waiting
 
@@ -10,7 +10,7 @@ The outputs from `ss`, the consoles and the programs are real: the repo’s CI t
 1. They agree on **which number each one starts from**. Each side acknowledges one more because that field says which number it expects next, and so it counts all the earlier ones as received.
 2. **Yes.** The studio is already in `ESTAB` and can send data. Each data segment also carries the `ack`, so the first one to arrive does the job of the one that got lost.
 3. The one that closes first: `FIN_WAIT_1`, `FIN_WAIT_2`, `TIME_WAIT`, `CLOSED`. The other: `CLOSE_WAIT`, `LAST_ACK`, `CLOSED`. `ss` writes them with hyphens.
-4. That a repeated, delayed FIN from this connection closes a new one, opened between the same ports.
+4. That a repeated, delayed FIN from this connection closes a new one, opened between the same ports. The book’s wait is 2 × 120 = 240 seconds.
 
 ## 2. The numbers, by hand
 
@@ -202,7 +202,7 @@ TIME-WAIT 0      0          127.0.0.1:20008    127.0.0.1:PUERTO
 
 Now `fonoteca 6` shows no error, with the `TIME-WAIT` still there. The same side closed first, on the same port: the only difference is that **the earlier socket had asked for the option too**. That’s why a server should always ask for it, and not only once it fails.
 
-**The seconds.** In this test, `fonoteca 6` started working 63 seconds after the close, trying every second or so. Linux uses 60, a fixed value in its code. The RFC asks for twice the time a segment can survive in the network, and takes that as two minutes: it would be four. The book talks about 120 seconds. None of them is “wrong”: they’re different choices of how long to wait, and the one that counts for your machine is the one you saw.
+**The seconds.** In this test, `fonoteca 6` started working 63 seconds after the close, trying every second or so. Linux uses 60, a fixed value in its code. The RFC asks for twice the time a segment can survive in the network, and takes that lifetime as two minutes: that makes four. The book gives the same sum. Linux waits less: it frees the ports sooner and leaves less margin for a very late segment. To know how long your machine waits, what counts is what you saw.
 
 ## 5. A `CLOSE-WAIT` that won’t go away
 
@@ -278,7 +278,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as escucha:
 
 `with conexion:` closes it on leaving the block, whether or not it ended well. `conexion.close()` in a `finally` is also valid, and so is waiting for an empty `recv` and closing afterwards.
 
-With the same three clients, `mirar 20010` shows the `LISTEN` and no `CLOSE-WAIT`. There are also connections in `TIME-WAIT`, on the side of whoever closed first. With this fix there’s a race: the server closes as soon as it answers and the client, as soon as it reads. They may end up on one side, on the other or spread out, and all of those are correct. The checker says (`bien` is “fine”):
+With the same three clients, `mirar 20010` shows the `LISTEN` and no `CLOSE-WAIT`. There are also connections in `TIME-WAIT`. With this fix there’s a race: the server closes as soon as it answers and the client, as soon as it reads. If one gets there first, there’s one `TIME-WAIT` on its side. If the two FINs cross, there are two, one at each end. With three clients you may see between three and six, and all of those results are correct: in one CI run there were three and in another, five. The checker says (`bien` is “fine”):
 
 ```text
 bien  pedido 1: contesta «disponible»
@@ -288,13 +288,15 @@ bien  pedido 2: cierra su lado después de que el cliente cerró
 bien  pedido 3: contesta «disponible»
 bien  pedido 3: cierra su lado después de que el cliente cerró
 bien  un cliente que se conecta y no pide nada: también cierra, cuando se cansa de esperar
-bien  después de esos dos, sigue atendiendo
+bien  un cliente que se va sin pedir nada: también cierra
+bien  después de esos tres, sigue atendiendo
 Todo bien. Esto no comprueba tu explicación.
 ```
 
-**Two fixes that aren’t enough:**
+**Three fixes that aren’t enough:**
 
 - **Closing only after `sendall`.** It works with your three clients. With one that connects and asks for nothing, `recv` fails after five seconds, the program jumps to the `except` and that connection isn’t closed.
+- **Closing inside the `if pedido`.** If the client connects and leaves, `recv` returns zero bytes, there’s no request and nobody closes.
 - **Deleting the list and nothing else.** Python closes the socket when nobody names it any more, and `conexion` goes on naming it until the next `accept`. There’s always one left unclosed.
 
 ## 6. The one left without an answer
@@ -365,6 +367,6 @@ Trying 20009 too is useful because a refusal **already proves the way there and 
 **What would change my mind:**
 
 - About the `CLOSE-WAIT`: if they appeared with another address at the other end. Then the fault wouldn’t be in `cartelera`’s requests. Or if `ss -p` showed that they belong to another program.
-- About `porteria`: if a capture on its interface showed the SYN+ACK arriving. Then the way back works and the problem is in `porteria`, or in the third segment, which doesn’t arrive.
+- About `porteria`: if a capture on its interface showed the SYN+ACK arriving. Then the way back works up to that point and the problem is in `porteria`, for example a filter of its own that discards what comes in. A lost third segment doesn’t explain it: with the SYN+ACK accepted, `connect` would already have finished without an error.
 
 **What can’t be known:** which request makes `reservas` not close, on which host the way back breaks off, or whether it’s because of a missing route or a filter on the path to the other building. The case only rules out filters on `cartelera`’s network.

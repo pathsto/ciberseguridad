@@ -22,7 +22,7 @@
     "final-3": {
       "enunciado": "Fictional case. There are no filters. On `planta`, nobody’s listening on port 7000. From `taller`, `connect` to that port gives “refused”. From `oficina`, which is on another network, it times out. What explains the difference?",
       "opciones": [
-        "The way there or the way back fails between `oficina` and `planta`: that refusal doesn’t reach `oficina`",
+        "The path between `oficina` and `planta` fails, one way or the other: the refusal gets lost",
         "That `planta` refuses the hosts it knows and doesn’t answer those on other networks",
         "That from `oficina` the port is open and the program takes longer than the client waits"
       ],

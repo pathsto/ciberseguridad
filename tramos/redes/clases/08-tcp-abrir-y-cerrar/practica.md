@@ -4,9 +4,9 @@
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
-Son 195 minutos en siete partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Son 200 minutos en siete partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar». Si la hacés en dos veces, el mejor corte es entre la 3 y la 4.
 
-**Qué necesitás.** Una terminal de Linux, como la de tu máquina virtual de Arquitectura, Python 3.10 o posterior, `ss` y la carpeta del laboratorio. Todo pasa por `127.0.0.1`, sin `sudo`. Hacé una carpeta para tus programas, por ejemplo `~/redes08`, y cloná el camino si no lo tenés:
+**Qué necesitás.** Una terminal de Linux, como la de tu máquina virtual de Arquitectura, Python 3.10 o posterior, `ss` y la carpeta del laboratorio. Lo obligatorio pasa por `127.0.0.1`, sin `sudo`. Hacé una carpeta para tus programas, por ejemplo `~/redes08`, y cloná el camino si no lo tenés:
 
 ```sh
 git clone https://github.com/pathsto/ciberseguridad.git
@@ -17,10 +17,10 @@ cd ciberseguridad/tramos/redes/labs/08-tcp-abrir-y-cerrar
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá la orden y el mensaje.
 
-- `Address already in use` cuando no lo esperás: quedó otro programa en ese puerto o un `TIME-WAIT` de hace un momento. Cerrá las consolas de Python con `exit()`, esperá un minuto y empezá la parte de nuevo. Si sigue, cambiá 20008 por otro número entre 20000 y 30000 en todos lados.
+- `Address already in use` cuando no lo esperás: quedó otro programa en ese puerto o un `TIME-WAIT` de hace un momento. No sigas con `listen`. Cerrá las consolas de Python con `exit()`, esperá un minuto y empezá la parte de nuevo. Si sigue, cambiá 20008 por otro número entre 20000 y 30000 en todos lados.
 - `timed out` en `accept` o en `recv`: pasó un minuto sin que llegara nada. El socket sigue sirviendo: hacé el paso que faltaba en la otra consola y repetí la línea.
 - `Broken pipe` o `Connection reset by peer`: el otro lado ya cerró. Cerrá las dos consolas y empezá la parte de nuevo.
-- `ss` no muestra algo que esperabas: fijate si pasó más de un minuto desde el paso anterior.
+- `ss` no muestra algo que esperabas: fijate si pasó más de un minuto desde el paso anterior. Si pasó, el `FIN-WAIT-2` o el `TIME-WAIT` ya venció. Cerrá las dos consolas y repetí la conexión desde `fonoteca 1`.
 
 ## 1. El cierre en la fuente (20 min)
 
@@ -29,7 +29,7 @@ En [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/
 1. ¿Qué dos datos quieren acordar los extremos al abrir? ¿Por qué cada uno confirma un número más que el que recibió?
 2. Si se pierde el tercer segmento de la apertura, ¿la conexión sirve igual? ¿Por qué?
 3. ¿Qué estados recorre el lado que cierra primero? ¿Y el otro?
-4. ¿Qué problema evita `TIME_WAIT`? El libro habla de 120 segundos: anotalo, porque en la parte 4 vas a mirar cuánto espera Linux.
+4. ¿Qué problema evita `TIME_WAIT`? El libro pide esperar dos veces lo que un datagrama puede vivir en la red, y toma esa vida como 120 segundos (lo explica al final del §5.2.1). ¿Cuánto da la espera? Anotalo, porque en la parte 4 vas a mirar cuánto espera Linux.
 
 Si la página no abre, contestá con las lecturas 1 y 3 y anotá que no lo cotejaste.
 
@@ -88,7 +88,7 @@ mirar
    s.getsockname()
    ```
 
-2. Corré `mirar`. Los dos extremos están en la misma máquina, así que cada conexión aparece dos veces. ¿Cuál es cuál? En la columna `Recv-Q` hay dos números distintos de cero: ¿qué cuenta cada uno? ¿Qué le falta a uno de los renglones en la columna del programa, y por qué?
+2. Corré `mirar`. Los dos extremos están en la misma máquina, así que cada conexión aparece dos veces. ¿Cuál es cuál? En la columna `Recv-Q` hay dos números distintos de cero: ¿qué cuenta cada uno? La página de `ss` no lo dice: deducilo de lo que hizo el estudio y de lo que falta hacer en la fonoteca. ¿Qué le falta a uno de los renglones en la columna del programa, y por qué?
 3. Ahora sí, la fonoteca atiende:
 
    ```python
@@ -112,9 +112,13 @@ mirar
 
 5. Completá esta frase con lo que viste: «que `connect` termine bien prueba que…, y no prueba que…».
 
+**Opcional, con `sudo`** (unos 5 minutos más, fuera del total). Para ver los segmentos de verdad, en otra terminal: `sudo tcpdump -n -S -i lo 'tcp port 20008 or tcp port 20009'`. Cerrá las consolas, esperá un minuto y repetí la parte. Buscá los tres segmentos de la apertura y el RST del 20009, y seguí sus números como en la parte 2. Se corta con Ctrl+C. **No hay una salida de referencia:** el CI trabaja con un usuario común y no captura.
+
 **Para retomar:** guardá las salidas de `mirar`. La parte 4 sigue con estas mismas consolas: si cortás acá, cerralas con `exit()` y, al volver, repetí `fonoteca 1`, `estudio 1`, `fonoteca 2` y `s.recv(100)`.
 
-## 4. Cerrar, primero uno y después el otro (35 min)
+## 4. Cerrar, primero uno y después el otro (40 min)
+
+Hacé esta parte de una vez: tiene pasos que dependen de un reloj de un minuto.
 
 1. **Predicción.** El estudio cierra y la fonoteca todavía no. ¿En qué estado queda cada extremo? Anotalo, y recién entonces escribí en el estudio `s.close()` y corré `mirar`. Fijate también en el `Recv-Q` de la fonoteca: el estudio no mandó ningún byte de datos nuevo. ¿Qué cuenta ese número?
 2. En la fonoteca, dentro del minuto:
@@ -157,7 +161,7 @@ mirar
    conexion.close()
    ```
 
-   Y en el estudio. Fijate en los dos `recv`:
+   Antes de seguir, leé el paso 5 y anotá sus dos predicciones: el minuto del próximo `TIME-WAIT` arranca con el `s.close()` del estudio. Recién entonces escribí en el estudio, y fijate en los dos `recv`:
 
    ```python
    # estudio 4
@@ -167,7 +171,11 @@ mirar
    ```
 
    **Predecí** de quién va a ser el `TIME-WAIT` y corré `mirar`.
-5. **Reiniciar otra vez.** Repetí `fonoteca 4`; si `bind` falla, no escribas las dos líneas que siguen. Dice algo distinto que antes: explicá por qué, con los dos `mirar` a la vista. **Predecí** si alcanza con agregar `SO_REUSEADDR` ahora, y probalo enseguida:
+5. **Reiniciar otra vez.** Este paso tiene que entrar en el minuto del `TIME-WAIT`. **Predecí antes de empezar:** ¿vuelve a andar `fonoteca 4`? ¿Alcanza con agregar `SO_REUSEADDR` recién ahora, como en `fonoteca 6`?
+
+   Los bloques que ya escribiste una vez los podés pegar, hasta la línea de `bind`. Las dos que siguen van solo si `bind` anduvo: un `listen` sin `bind` toma un puerto cualquiera y escucha en todas las direcciones de tu máquina.
+
+   Repetí `fonoteca 4` y, enseguida, escribí:
 
    ```python
    # fonoteca 6
@@ -179,10 +187,11 @@ mirar
    escucha.settimeout(60)
    ```
 
-   Tampoco anda. En Linux, la opción la tienen que haber pedido el socket que dejó el `TIME-WAIT` y el que llega. Repetí `mirar` hasta que ese `TIME-WAIT` se vaya, alrededor de un minuto, y escribí `fonoteca 6` de nuevo: esta vez no hay error.
-6. **La misma prueba, con la opción desde el principio.** Repetí `estudio 3`, `fonoteca 5` y `estudio 4`, y corré `mirar`: el `TIME-WAIT` es otra vez de la fonoteca. Predecí, y repetí `fonoteca 6` enseguida. ¿Qué fue lo único que cambió entre esta prueba y la del paso 5?
+   Corré `mirar` enseguida. Si el `TIME-WAIT` con el 20008 como puerto local ya no está, la prueba no vale: repetí `fonoteca 4` entera, para volver a un servidor sin la opción, y empezá de nuevo desde el paso 4.
 
-7. Compará los segundos que viste con los 120 del libro. ¿Alguno está mal?
+   Si todavía está, no anduvo ninguno de los dos. Explicá el primer error comparando los `mirar` de los pasos 2 y 4. El segundo tiene otra razón: en Linux, la opción la tienen que haber pedido el socket que dejó el `TIME-WAIT` y el que llega. Repetí `mirar` hasta que ese `TIME-WAIT` se vaya, alrededor de un minuto, y escribí `fonoteca 6` de nuevo: esta vez no hay error.
+6. **La misma prueba, con la opción desde el principio.** Repetí `estudio 3`, `fonoteca 5` y `estudio 4`, y corré `mirar`: el `TIME-WAIT` es otra vez de la fonoteca. Predecí, y repetí `fonoteca 6` enseguida, también dentro del minuto. ¿Qué fue lo único que cambió entre esta prueba y la del paso 5?
+7. Compará los segundos que viste con la espera que calculaste en la parte 1. ¿Por qué pueden no coincidir?
 
 **Para retomar:** guardá las salidas y tus explicaciones de los pasos 5 y 6. Cerrá las dos consolas con `exit()`.
 
@@ -240,7 +249,7 @@ with socket.create_connection(("127.0.0.1", puerto), timeout=5) as s:
 2. ¿Qué extremo cerró? ¿Qué programa tiene que hacer algo?
 3. Esperá un poco más de un minuto y volvé a mirar. ¿Qué se fue y qué quedó? ¿Qué pasaría después de un año?
 4. Cerrá el servidor con Ctrl+C y mirá otra vez. Alguien propone reiniciarlo todas las noches. ¿Qué arregla y qué no?
-5. Copialo como `servidor_2.py` y arreglalo: después de cada cliente, la conexión tiene que quedar cerrada **siempre**, también si el cliente se conecta y no pide nada. Los cinco segundos de paciencia, la respuesta y el aviso «escucho en el puerto» no cambian. Comprobalo a mano y con el verificador, que tarda menos de un minuto:
+5. Copialo como `servidor_2.py` y arreglalo: después de cada cliente, la conexión tiene que quedar cerrada **siempre**, también si el cliente se conecta y no pide nada, se va sin pedir o corta de golpe. Los cinco segundos de paciencia, la respuesta y el aviso «escucho en el puerto» no cambian. Comprobalo a mano y con el verificador, que tarda menos de un minuto:
 
    ```sh
    bash check.sh servidor ~/redes08/servidor_2.py
@@ -327,4 +336,4 @@ Entregá:
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 
-> **Fuente:** las preguntas de la parte 1 salen del §5.2.3 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html), de Larry Peterson y Bruce Davie. Las opciones de `ss`, de [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html). Las órdenes del laboratorio opcional, de [ip-netns(8)](https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html), [veth(4)](https://man7.org/linux/man-pages/man4/veth.4.html) y [tcpdump(1)](https://www.tcpdump.org/manpages/tcpdump.1.html). `rp_filter`, de la [documentación del kernel](https://docs.kernel.org/networking/ip-sysctl.html). Todo eso solo se enlaza. Los casos y los programas son propios.
+> **Fuente:** las preguntas de la parte 1 salen del §5.2.3 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/tcp.html), de Larry Peterson y Bruce Davie. Las opciones de `ss`, de [ss(8)](https://man7.org/linux/man-pages/man8/ss.8.html). Qué cuenta `Recv-Q` según el estado, de `tcp_diag_get_info` en [net/ipv4/tcp_diag.c](https://github.com/torvalds/linux/blob/v6.12/net/ipv4/tcp_diag.c), versión 6.12. Las órdenes de los opcionales, de [ip-netns(8)](https://manpages.debian.org/trixie/iproute2/ip-netns.8.en.html), [veth(4)](https://man7.org/linux/man-pages/man4/veth.4.html) y [tcpdump(1)](https://www.tcpdump.org/manpages/tcpdump.1.html). `rp_filter`, de la [documentación del kernel](https://docs.kernel.org/networking/ip-sysctl.html). Todo eso solo se enlaza. Los casos y los programas son propios.

@@ -286,7 +286,7 @@ def observar():
             else:  # quién cierra primero es una carrera: no se publica la salida
                 ahora = bash(f"mirar {puerto}")
                 print(f"\n--- {titulo}, tres clientes\n{ahora}", end="")
-                assert "CLOSE-WAIT" not in ahora and "TIME-WAIT" in ahora and "LISTEN" in ahora, ahora
+                assert "CLOSE-WAIT" not in ahora and 3 <= ahora.count("TIME-WAIT") <= 6 and "LISTEN" in ahora, ahora
             p.send_signal(signal.SIGINT)
             escrito += p.communicate(timeout=10)[0]
             time.sleep(0.3)
@@ -317,6 +317,9 @@ def observar():
             "el de la falla": malo,
             "sin la lista, pero sin cerrar": cambiar(malo, ("            conexiones.append(conexion)\n", "")),
             "cierra solo si contestó": cambiar(malo, (enviar, enviar + "                    conexion.close()\n")),
+            "cierra adentro del if, y si falla": cambiar(
+                malo, (enviar, enviar + "                    conexion.close()\n"), (aviso, aviso + "                conexion.close()\n")),
+            "se cae si le cortan de golpe": cambiar(bueno, ("except OSError as error:", "except TimeoutError as error:")),
             "cierra el socket que escucha": cambiar(malo, (enviar, enviar + "                    escucha.close()\n")),
             "cierra antes de contestar": cambiar(malo, ("                if pedido:\n", "                conexion.close()\n                if pedido:\n")),
             "contesta otra cosa": bueno.replace('b"disponible"', 'b"prestado"'),
@@ -329,7 +332,7 @@ def observar():
                                                       (aviso, aviso + "            conexion.close()\n")),
         }
         # Las esperas largas van a la vez, cada una en su puerto.
-        with ThreadPoolExecutor(12) as a_la_vez:
+        with ThreadPoolExecutor(14) as a_la_vez:
             a_mano = a_la_vez.submit(consolas)
             primero = a_la_vez.submit(atender, "servidor_1.py", "servidor_1", True, "20010")
             segundo = a_la_vez.submit(atender, "servidor_2.py", "servidor_2", False, "20011")

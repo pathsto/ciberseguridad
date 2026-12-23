@@ -1,5 +1,5 @@
 {
-  "original": "fe418093f80f",
+  "original": "e1a19f4bdb3c",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -95,7 +95,11 @@
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 8 and 16. Read: §§3.3.2, 3.4, 3.4.1, 3.5, 3.5.1, 3.5.2, 3.6 and 3.6.1. States what takes up a sequence number, what each state means, how a connection opens and closes, and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+      "por_que": "Classes 8 and 16. Read: §§3.3.2, 3.4, 3.4.1, 3.4.2, 3.5, 3.5.1, 3.5.2, 3.6 and 3.6.1. States what takes up a sequence number, what each state means, how a connection opens and closes, and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+    },
+    "tcp-rfc-llegada": {
+      "titulo": "RFC 9293, §3.10.7: what is done with each segment that arrives",
+      "por_que": "Class 8, to go deeper. Read: §§3.10.7.1 to 3.10.7.4. States, state by state, what TCP answers to each segment and which state it moves to. Link only."
     },
     "man-listen": {
       "titulo": "listen(2)",
@@ -112,6 +116,10 @@
     "kernel-tcp-constantes": {
       "titulo": "Linux 6.12: include/net/tcp.h",
       "por_que": "Class 8. Read: TCP_TIMEWAIT_LEN and TCP_FIN_TIMEOUT. It is C code: it sets how long a TIME-WAIT lasts on Linux to 60 seconds. Link only."
+    },
+    "kernel-tcp-diag": {
+      "titulo": "Linux 6.12: net/ipv4/tcp_diag.c",
+      "por_que": "Class 8. Read: tcp_diag_get_info. It is C code: it shows where ss gets the Recv-Q column from. On a listening socket it is waiting connections; on the others, the numbers received that the program has not read, and the FIN's counts. Link only."
     },
     "kernel-tcp-bind": {
       "titulo": "Linux 6.12: net/ipv4/inet_connection_sock.c",

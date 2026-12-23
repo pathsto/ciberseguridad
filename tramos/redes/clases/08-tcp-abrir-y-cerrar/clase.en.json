@@ -1,5 +1,5 @@
 {
-  "original": "4429a0949afa",
+  "original": "8bec3afe1a60",
   "titulo": "TCP: opening and closing a connection",
   "objetivos": [
     "Follow a connection’s sequence numbers by hand, from the opening to the close, counting the SYN and the FIN.",
@@ -20,7 +20,7 @@
   ],
   "construir": {
     "que": "The complete table of a connection, segment by segment, and the same connection opened and closed by hand in two Python consoles, with the state of each end at every step. Also, a server that left connections unclosed, fixed.",
-    "comprobar": "Add up how many numbers each side took up and compare with the last `ack` it received: if you get one too few, the SYN or the FIN is left uncounted. In the server, the case that exposes a half-done fix is a client that connects and asks for nothing: if its connection stays in `CLOSE-WAIT`, closing is missing on that path."
+    "comprobar": "Add up how many numbers each side took up and compare with the last `ack` it received: if you get one too few, the SYN or the FIN is left uncounted. In the server, the cases that expose a half-done fix are the clients that ask for nothing: one stays silent and another leaves. If either connection isn’t closed, a `close` is missing on that path."
   },
   "bibliografia": {
     "sa-tcp": {
@@ -53,6 +53,9 @@
     "kernel-tcp-constantes": {
       "para_que": "In English. C code: the value of `TCP_TIMEWAIT_LEN`, the 60 seconds in part 4."
     },
+    "kernel-tcp-diag": {
+      "para_que": "In English. C code: what `Recv-Q` counts on a listening socket and on a connection, for parts 3 and 4."
+    },
     "kernel-tcp-bind": {
       "para_que": "In English. C code: when a `TIME-WAIT` prevents a port from being used again, the test in step 5 of part 4."
     },
@@ -73,6 +76,9 @@
     },
     "man-veth": {
       "para_que": "In English. Only for the optional lab: the virtual cable between two hosts."
+    },
+    "tcp-rfc-llegada": {
+      "para_que": "In English. §3.10.7: what TCP does with each segment that arrives, state by state. For looking up a row of your tables, not for reading it whole."
     }
   },
   "pasos": {
@@ -102,7 +108,7 @@
       "titulo": "Who’s waiting for whom (6 min)"
     },
     "practica": {
-      "titulo": "Opening, closing and being left waiting (195 min)"
+      "titulo": "Opening, closing and being left waiting (200 min)"
     },
     "error": {
       "titulo": "The guide for the next shift (18 min)",

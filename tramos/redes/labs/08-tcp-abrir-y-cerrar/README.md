@@ -25,7 +25,7 @@ bash check.sh        # revisa trabajo/respuestas.txt; sale con 0 si está todo b
 bash check.sh servidor ~/redes08/servidor_2.py
 ```
 
-Abre tu programa con un número de puerto, hace de cliente y dice qué falta. Tarda menos de un minuto y cierra lo que abre. Espera que el servidor escriba un renglón cuando ya escucha, que conteste `disponible` y que después cierre la conexión, también con un cliente que no pide nada. No importa de qué forma la cierres.
+Abre tu programa con un número de puerto, hace de cliente y dice qué falta. Tarda menos de un minuto y cierra lo que abre. Espera que el servidor escriba un renglón cuando ya escucha, que conteste `disponible` y que después cierre la conexión, también con un cliente que no pide nada, uno que se va y uno que corta de golpe. No importa de qué forma la cierres. No comprueba que se libere el descriptor.
 
 ## Con network namespaces
 
@@ -41,4 +41,4 @@ Hacen falta `iproute2`, `procps`, `tcpdump` y `curl`, los nombres de los paquete
 
 ## Mantenimiento
 
-`bash probar.sh`, con un usuario común, tarda poco más de un minuto, porque espera que venza un `TIME-WAIT`. Vuelve a hacer las cuentas por otro camino, resuelve veinte rondas, corre en `127.0.0.1` las consolas y los programas que publica la clase, compara sus salidas con las de la solución y comprueba que `check.sh` acepte tres servidores que cumplen y rechace seis que no. Necesita Linux, `ss` y los puertos 20008 a 20011 libres. De `laboratorio.sh` solo mira, con un `ip` de mentira, qué namespaces nombra. Tiene las respuestas: no lo uses como referencia del ejercicio.
+`bash probar.sh`, con un usuario común, tarda poco más de un minuto, porque espera que venza un `TIME-WAIT`. Vuelve a hacer las cuentas por otro camino, resuelve veinte rondas, corre en `127.0.0.1` las consolas y los programas que publica la clase, compara sus salidas con las de la solución y comprueba que `check.sh` acepte tres servidores que cumplen y rechace ocho que no. Necesita Linux, `ss` y los puertos 20008 a 20011 libres. De `laboratorio.sh` solo mira, con un `ip` de mentira, qué namespaces nombra. Tiene las respuestas: no lo uses como referencia del ejercicio.

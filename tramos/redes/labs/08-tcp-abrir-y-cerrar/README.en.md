@@ -1,5 +1,5 @@
 ---
-original: 3e609a0fcf99
+original: 54d92ce968b4
 ---
 # Opening and closing a TCP connection · local practice
 
@@ -28,7 +28,7 @@ bash check.sh        # checks trabajo/respuestas.txt; exits with 0 if everything
 bash check.sh servidor ~/redes08/servidor_2.py
 ```
 
-It opens your program with a port number, plays the client and says what’s missing. It takes less than a minute and closes whatever it opens. It expects the server to write a line once it’s listening, to answer `disponible` and then to close the connection, also with a client that asks for nothing. It doesn’t matter how you close it.
+It opens your program with a port number, plays the client and says what’s missing. It takes less than a minute and closes whatever it opens. It expects the server to write a line once it’s listening, to answer `disponible` and then to close the connection, also with a client that asks for nothing, one that leaves and one that cuts off abruptly. It doesn’t matter how you close it. It doesn’t check that the descriptor is released.
 
 ## With network namespaces
 
@@ -44,4 +44,4 @@ You need `iproute2`, `procps`, `tcpdump` and `curl`, the package names on Debian
 
 ## Maintenance
 
-`bash probar.sh`, with an ordinary user, takes a little over a minute, because it waits for a `TIME-WAIT` to run out. It does the sums again another way, solves twenty rounds, runs on `127.0.0.1` the consoles and programs the class publishes, compares their outputs with the solution’s and checks that `check.sh` accepts three servers that comply and rejects six that don’t. It needs Linux, `ss` and ports 20008 to 20011 free. Of `laboratorio.sh` it only looks, with a fake `ip`, at which namespaces it names. It holds the answers: don’t use it as a reference for the exercise.
+`bash probar.sh`, with an ordinary user, takes a little over a minute, because it waits for a `TIME-WAIT` to run out. It does the sums again another way, solves twenty rounds, runs on `127.0.0.1` the consoles and programs the class publishes, compares their outputs with the solution’s and checks that `check.sh` accepts three servers that comply and rejects eight that don’t. It needs Linux, `ss` and ports 20008 to 20011 free. Of `laboratorio.sh` it only looks, with a fake `ip`, at which namespaces it names. It holds the answers: don’t use it as a reference for the exercise.

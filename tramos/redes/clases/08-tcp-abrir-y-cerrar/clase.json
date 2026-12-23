@@ -15,7 +15,7 @@
   ],
   "construir": {
     "que": "La tabla completa de una conexión, segmento por segmento, y la misma conexión abierta y cerrada a mano en dos consolas de Python, con el estado de cada extremo en cada paso. Además, un servidor que dejaba conexiones sin cerrar, arreglado.",
-    "comprobar": "Sumá cuántos números ocupó cada lado y compará con el último `ack` que recibió: si te da uno de menos, falta contar el SYN o el FIN. En el servidor, el caso que descubre un arreglo a medias es un cliente que se conecta y no pide nada: si su conexión queda en `CLOSE-WAIT`, falta cerrar en ese camino."
+    "comprobar": "Sumá cuántos números ocupó cada lado y compará con el último `ack` que recibió: si te da uno de menos, falta contar el SYN o el FIN. En el servidor, los casos que descubren un arreglo a medias son los clientes que no piden nada: uno se queda callado y otro se va. Si alguna de esas conexiones no se cierra, falta un `close` en ese camino."
   },
   "objetivos": [
     "Seguir a mano los números de secuencia de una conexión, de la apertura al cierre, contando el SYN y el FIN.",
@@ -28,7 +28,7 @@
     "redes/04",
     "redes/07"
   ],
-  "minutos": 320,
+  "minutos": 325,
   "bibliografia": [
     {
       "ref": "sa-tcp",
@@ -81,6 +81,11 @@
       "para_que": "En inglés. Código en C: el valor de `TCP_TIMEWAIT_LEN`, los 60 segundos de la parte 4."
     },
     {
+      "ref": "kernel-tcp-diag",
+      "grupo": "base",
+      "para_que": "En inglés. Código en C: qué cuenta `Recv-Q` en un socket que escucha y en una conexión, para las partes 3 y 4."
+    },
+    {
       "ref": "kernel-tcp-bind",
       "grupo": "base",
       "para_que": "En inglés. Código en C: cuándo un `TIME-WAIT` impide volver a usar el puerto, la prueba del paso 5 de la parte 4."
@@ -114,6 +119,11 @@
       "ref": "man-veth",
       "grupo": "base",
       "para_que": "En inglés. Solo para el laboratorio opcional: el cable virtual entre dos equipos."
+    },
+    {
+      "ref": "tcp-rfc-llegada",
+      "grupo": "profundizar",
+      "para_que": "En inglés. §3.10.7: qué hace TCP con cada segmento que llega, estado por estado. Para buscar una fila de tus tablas, no para leerlo entero."
     }
   ],
   "decision": {
@@ -182,7 +192,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/08-tcp-abrir-y-cerrar",
       "verifica": "labs/08-tcp-abrir-y-cerrar/check.sh",
-      "titulo": "Abrir, cerrar y quedarse esperando (195 min)"
+      "titulo": "Abrir, cerrar y quedarse esperando (200 min)"
     },
     {
       "id": "error",
