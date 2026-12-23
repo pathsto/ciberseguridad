@@ -169,6 +169,31 @@ runuser -u hilario -- strace -e trace=unlinkat /usr/bin/rm -f /srv/almazara/viej
 ls -ld /srv/almazara/viejos; ls -l /srv/almazara/viejos
 m dpkg --compare-versions 3.2.1-4+deb13u5 ge 3.2.1-4+deb13u4
 
+t 'Agregados'
+echo 'bastian ALL=(root) /usr/bin/systemctl restart pedidos*' > /etc/sudoers.d/bastian
+prueba 'preguntar: pedidos' si sudo -l -U bastian /usr/bin/systemctl restart pedidos.service
+prueba 'preguntar: pedidos y ssh, regla vieja' si sudo -l -U bastian /usr/bin/systemctl restart pedidos.service ssh.service
+echo 'bastian ALL=(root) /usr/bin/systemctl restart pedidos.service' > /etc/sudoers.d/bastian
+prueba 'preguntar: pedidos y ssh, regla nueva' no sudo -l -U bastian /usr/bin/systemctl restart pedidos.service ssh.service
+G=$(getent group sudo | cut -d: -f3); U=$(id -u yamila)
+prueba 'sesión vieja de yamila conserva el grupo' si setpriv --reuid "$U" --regid "$U" --groups "$U,$G" sh -c 'echo secreto-de-prueba | sudo -S -k true'
+prueba 'yamila entra de nuevo' no runuser -u yamila -- sh -c 'echo secreto-de-prueba | sudo -S -k true'
+echo x > /tmp/n.csv; touch -d '2026-12-03 09:12:44' /tmp/n.csv; tee -a /tmp/n.csv < /dev/null
+exigir 'tee -a sin nada no cambia la hora' '2026-12-03 09:12:44' "$(stat -c %y /tmp/n.csv | cut -d. -f1)"
+runuser -u rufina -- logger -t sudo 'noelia : USER=root ; COMMAND=/usr/bin/rm x'; journalctl --sync
+journalctl -t sudo -o json --no-pager -n 1 | python3 -c 'import json,sys; d=json.loads(sys.stdin.readline()); print({k:d.get(k) for k in ("SYSLOG_IDENTIFIER","_COMM","_UID","MESSAGE")})'
+echo 'rufina ALL=(root) NOPASSWD: /usr/bin/less /var/lib/pedidos/errores.txt' > /etc/sudoers.d/rufina
+seq 200 > /var/lib/pedidos/errores.txt
+(sleep 1; printf '!id -u > /tmp/quien\n'; sleep 1; printf '\nq'; sleep 1) | TERM=xterm runuser -u rufina -- script -qec 'sudo -n less /var/lib/pedidos/errores.txt' /dev/null > /dev/null 2>&1
+exigir 'less con sudo corre una orden como root' 0 "$(cat /tmp/quien 2> /dev/null)"
+F=/etc/ssh/sshd_config.d/10-visita.conf; echo 'PasswordAuthentication yes' > $F
+for _ in 1 2 3; do echo 'PasswordAuthentication no' >> $F; done
+exigir 'agregar tres veces: renglones' 4 "$(wc -l < $F)"
+exigir 'agregar tres veces: valor' 'passwordauthentication yes' "$(sshd -T | grep ^passwordauth)"
+for _ in 1 2 3; do echo 'PasswordAuthentication no' > $F; done
+exigir 'escribir tres veces' 'passwordauthentication no' "$(sshd -T | grep ^passwordauth)"
+prueba 'dpkg -S de una biblioteca' si dpkg -S "$(readlink -f /usr/lib/*/libcrypto.so.3)"
+
 t Fallas
 if [[ -s /tmp/fallas ]]; then cat /tmp/fallas; exit 1; fi
 echo ninguna
