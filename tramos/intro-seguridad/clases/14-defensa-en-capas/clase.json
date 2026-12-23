@@ -18,7 +18,7 @@
   ],
   "construir": {
     "que": "El plan de defensa de La Hornalla: la lista de amenazas unida, la grilla de prevenir, detectar y responder, y la tabla de permisos con sus pruebas.",
-    "comprobar": "Compará la grilla con la referencia: la fila de la lista de pedidos perdida tiene que quedar vacía, aunque haya una copia cada noche. Si la llenaste, buscá en K4 si alguien recuperó un pedido y dónde está guardada la copia."
+    "comprobar": "Compará la grilla con la referencia: en la fila de la lista de pedidos perdida no tiene que haber nada que devuelva los pedidos, aunque haya una copia cada noche. Si contaste la copia, buscá en K4 si alguien recuperó un pedido y dónde está guardada la copia."
   },
   "requiere": [
     "intro-seguridad/01",
@@ -35,7 +35,7 @@
     "intro-seguridad/12",
     "intro-seguridad/13"
   ],
-  "minutos": 310,
+  "minutos": 320,
   "bibliografia": [
     {
       "ref": "csf-nist",
@@ -134,7 +134,7 @@
     {
       "id": "comparar",
       "tipo": "practica",
-      "titulo": "Tu modelo y el de un agente · 40 min",
+      "titulo": "Tu modelo y el de un agente · 50 min",
       "archivo": "comparar.md",
       "entrega": true,
       "solucion": "comparar-solucion.md"

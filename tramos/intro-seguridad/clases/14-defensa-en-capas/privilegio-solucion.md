@@ -9,7 +9,7 @@
 | P1 | Leer cuentas, cambiar el menú, tocar copias y programas | Una cuenta propia para P1 con sus cuatro permisos | Que la cuenta de P1 lea la lista de cuentas o cambie un precio | Tomar un pedido de prueba y anotar su pago |
 | Copias | Cambiar o borrar pedidos y copias viejas | Una cuenta propia que lea la lista y solo agregue | Borrar la copia de ayer | Que aparezca la copia de esta noche |
 | Cadete | El tiempo: los mensajes de pedidos ya entregados | Borrar al entregar, y mirarlo al cierre | Encontrar al cierre un mensaje de un pedido entregado | Entregar un pedido con lo que dice el mensaje |
-| Encargada | Nada que conste | Dejar | — | Llamar a una clienta y cambiar un precio |
+| Encargada | Nada que conste: usa el teléfono para llamar, la dirección para confirmarla y el resto para controlar las ventas | Dejar | — | Llamar a una clienta y cambiar un precio |
 
 En la fila del cadete «el intento» es buscar: si aparece un mensaje viejo, el cambio no está puesto.
 
@@ -32,6 +32,6 @@ Tu elección vale si dice qué deja de caer. Que el técnico conserve la contras
 - **Darle a la programadora dos cuentas**, una de todos los días y otra para los arreglos. Es equivalente.
 - **Cambiar la contraseña de «hornalla» y nada más.** Saca al técnico. Los programas siguen pudiendo todo: es un comienzo.
 - **Sacarle la dirección al cadete.** No puede entregar.
-- **Marcar que a la encargada le sobra algo**, como ver todos los pedidos juntos. Vale si explicás cómo controlaría las ventas sin eso.
+- **Marcar que a la encargada le sobra algo**, como ver todos los pedidos juntos. Vale si explicás cómo haría sin eso cada parte de su tarea.
 
 > **Fuente:** probar que los permisos pensados se cumplen y revisar que no sobren con el tiempo está adaptado de [Authorization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), sección «Enforce Least Privileges», de OWASP, en inglés, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: síntesis. La tabla y el caso son propios.

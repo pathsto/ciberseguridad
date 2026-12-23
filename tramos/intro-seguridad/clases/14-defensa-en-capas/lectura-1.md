@@ -6,11 +6,11 @@ Para cada amenaza conviene hacer tres preguntas. Cada una mira un momento distin
 
 | Momento | Pregunta | Qué hace |
 |---|---|---|
-| **Prevenir** | ¿Qué la frena? | Evita que pase, o la hace más difícil |
-| **Detectar** | ¿Cómo nos enteramos? | Muestra que pasó o que está pasando |
-| **Responder** | ¿Qué hacemos? | Limita el daño y permite volver a trabajar |
+| **Prevenir** (*prevent*) | ¿Qué la frena? | Evita que pase, o la hace más difícil |
+| **Detectar** (*detect*) | ¿Cómo nos enteramos? | Muestra que pasó o que está pasando |
+| **Responder** (*respond*) | ¿Qué hacemos? | Limita el daño y permite volver a trabajar |
 
-Tener una defensa en cada momento, y no una sola, es **defensa en capas** (*defense in depth*). Si la primera falla, queda otra.
+Tener una defensa en cada momento, y no una sola, es **defensa en capas** (*defense in depth*). Si la primera falla, puede quedar otra.
 
 **Ejemplo resuelto · caso ficticio.** La Cadena es un taller de bicicletas. Guarda los encargos en una planilla compartida. La amenaza es: *alguien borra un encargo sin permiso*. En el taller te cuentan cinco cosas:
 

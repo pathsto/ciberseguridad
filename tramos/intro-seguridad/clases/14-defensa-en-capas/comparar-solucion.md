@@ -9,10 +9,10 @@
 | G3 | Queda abierta | N1: alcanza con usuario y contraseña. C7: administración muestra teléfono y dirección | Camino de la clase 12 |
 | **G4** | **No corresponde** | **C3: la tarjeta se carga en la página de la empresa de pagos. F6 dice qué se guarda en D1, y no está** | — |
 | G5 | Queda abierta | El resultado del pago sí se guarda en D1 (C3, F6). No consta quién más puede escribir ahí | 13 |
-| G6 | Queda abierta | Nada de C o N habla de qué pasa si P1 se cae | 5 |
+| G6 | Queda abierta | Ninguna constancia frena la caída ni avisa. C11 permite anotar pedidos por teléfono: ayuda en parte | 5 |
 | G7 | Queda abierta | No consta cómo se entera la cocina de que un mensaje no llegó | 18 |
 | G8 | Queda abierta | No consta que quede anotado qué cuenta cambió el precio | 3 |
-| **G9** | **No corresponde** | **C6 y F12: el mensaje lleva número, nombre y dirección. F8: P2 ni siquiera recibe el teléfono** | — |
+| **G9** | **No corresponde** | **C6 y F12: el mensaje lleva número de pedido, nombre y dirección. F8: P2 ni siquiera recibe el teléfono** | — |
 | G10 | Queda abierta | Q2: no consta quién crea las cuentas | 19 |
 | G11 | Queda abierta | No consta que P2 trate ese texto solo como texto | 12 |
 | G12 | Queda abierta | Q4, y N6 dice que no se probó con un pedido ajeno | 4 |
@@ -46,4 +46,4 @@ Con tu propio modelo los números van a ser otros. Está bien si cada fila que d
 | Sacaste G2 porque la cuenta del cocinero no puede | Eso frena a una cuenta. La frase dice «alguien». |
 | Sacaste G11 o G12 porque no consta | Que falte un dato deja la pregunta abierta. No refuta. |
 | Corregiste G9: «teléfonos» por «direcciones» | Muy bien. Es otra amenaza, la 17, y esa sí queda. La frase original se saca. |
-| Pusiste «queda abierta, en parte» en G12 | Vale: la página muestra solo número y estado. Es lo que pusiste en la clase 11. |
+| Pusiste «queda abierta, en parte» en G5, G6, G8 o G12 | Vale si nombraste la constancia, como en la clase 11: C3 en G5, C11 en G6, C8 en G8 y, en G12, que la página muestra solo número de pedido y estado (F2). Siguen abiertas. |

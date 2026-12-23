@@ -15,9 +15,11 @@ Parecen tres capas. Probemos con dos causas:
 | Causa | Qué cae | Qué queda |
 |---|---|---|
 | Se llevan la computadora con lo que tiene enchufado | Las fotos, el disco y el lugar donde se lee el aviso | La carpeta en internet |
-| Alguien borra las fotos y la copia desde la cuenta de la dueña | Las fotos, el disco y la carpeta, que repite el borrado | El aviso, si alguien lo lee |
+| Alguien borra las fotos y la copia desde la cuenta de la dueña | Las fotos, el disco y la carpeta, que repite el borrado. El aviso llega, pero quien usa su cuenta y su computadora puede borrarlo antes de que ella lo lea | Nada con lo que se pueda contar |
 
 Ninguna de las dos deja tres capas en pie. Para encontrar causas comunes, buscá tres cosas repetidas: **el mismo lugar, la misma cuenta o la misma persona**.
+
+En La Cadena pasa con Marta: su cuenta es la única que borra y ella es quien compara. Si el borrado sale de ella, por error o a propósito, las dos defensas dependen de la misma persona.
 
 **Completá una razón.** La dueña quiere comprar un segundo disco y dejarlo enchufado al lado del primero. Terminá esta frase en tu hoja: «Si el primer disco se rompe, el segundo ayuda. Si se llevan la computadora con todo lo enchufado, no suma, porque…».
 

@@ -1,5 +1,5 @@
 ---
-original: 193f4c945054
+original: 912471335e0f
 ---
 # Three moments
 
@@ -13,7 +13,7 @@ For each threat it is worth asking three questions. Each one looks at a differen
 | **Detect** | How do we find out? | Shows that it happened or is happening |
 | **Respond** | What do we do? | Limits the harm and lets you get back to work |
 
-Having a defense at each moment, and not just one, is **defense in depth**. If the first one fails, another is left.
+Having a defense at each moment, and not just one, is **defense in depth**. If the first one fails, another may be left.
 
 **Worked example · fictional case.** La Cadena is a bicycle workshop. It keeps its jobs in a shared spreadsheet. The threat is: *someone deletes a job without permission*. At the workshop they tell you five things:
 

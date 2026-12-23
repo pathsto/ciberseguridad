@@ -1,5 +1,5 @@
 {
-  "original": "deffa37a31e5",
+  "original": "ef8d99093e1f",
   "titulo": "Defense in depth: prevent, detect, respond and least privilege",
   "objetivos": [
     "Compare your own threat model with someone else's and remove a threat only when a record shows that it does not apply",
@@ -16,7 +16,7 @@
   ],
   "construir": {
     "que": "La Hornalla's defense plan: the joined list of threats, the prevent, detect and respond grid, and the table of permissions with its tests.",
-    "comprobar": "Compare the grid with the reference: the row for the lost order list has to end up empty, even though there is a copy every night. If you filled it in, look in K4 for whether anyone recovered an order and where the copy is kept."
+    "comprobar": "Compare the grid with the reference: the row for the lost order list must have nothing that brings the orders back, even though there is a copy every night. If you counted the copy, look in K4 for whether anyone recovered an order and where the copy is kept."
   },
   "bibliografia": {
     "csf-nist": {
@@ -68,7 +68,7 @@
       "titulo": "Which row is removed · 6 min"
     },
     "comparar": {
-      "titulo": "Your model and an agent's · 40 min"
+      "titulo": "Your model and an agent's · 50 min"
     },
     "controles": {
       "titulo": "What counts today · 30 min"

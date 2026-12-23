@@ -1,8 +1,8 @@
-**Ayuda permitida:** Sin ayuda. Usá tu propio modelo de La Hornalla, las constancias C1 a C13 (clase 10) y N1 a N7 (clase 12), y las tablas de esta página.
+**Ayuda permitida:** Sin ayuda. Usá tu propio modelo de La Hornalla, las constancias C y N, y las tablas de esta página. Antes de empezar, abrí la primera parte de la práctica de la clase 10 (C1 a C13) y la tercera de la clase 12 (N1 a N7).
 
 # Tu modelo y el de un agente
 
-## Fila contra fila (40 min)
+## Fila contra fila (50 min)
 
 **Caso ficticio: La Hornalla.** La dueña te muestra un modelo de amenazas de su app. «Me lo hizo un agente en un minuto», dice. «¿Lo uso?»
 
@@ -23,7 +23,7 @@ Si no guardaste tu trabajo, usá este modelo. Los números son los de la clase 1
 | 15 | D1 | La lista de pedidos se pierde o no se puede leer |
 | 17 | F12 | Alguien lee en el celular del cadete el nombre y la dirección de los pedidos |
 
-**2. Revisá el del agente (20 min).** Dale un veredicto a cada fila: queda abierta, queda con control o no corresponde. Anotá el código que lo decide y si estaba en tus ocho.
+**2. Revisá el del agente (30 min).** Dale un veredicto a cada fila: queda abierta, queda con control o no corresponde. Anotá el código que lo decide y si estaba en tus ocho.
 
 | Código | Lugar | Categoría | Qué podría pasar |
 |---|---|---|---|
@@ -49,13 +49,13 @@ Para comprobar qué dato pasa por cada lugar, estos son los flujos de siempre:
 | F3 | P1 → E2 | Número de pedido, importe |
 | F4 | E2 → P1 | Link de pago; número de pedido y pago aprobado o rechazado |
 | F5 | D2 → P1 | Productos y precios |
-| F6 | P1 → D1 | Número, productos, importe, nombre, teléfono, dirección; resultado del pago |
-| F7 | D1 → P1 | Número y estado del pedido |
-| F8 | D1 → P2 | Pedidos pagados: número, productos, nombre, dirección |
-| F9 | P2 → D1 | Número y estado «listo» |
+| F6 | P1 → D1 | Número de pedido, productos, importe, nombre, teléfono, dirección; resultado del pago |
+| F7 | D1 → P1 | Número de pedido y estado |
+| F8 | D1 → P2 | Pedidos pagados: número de pedido, productos, nombre, dirección |
+| F9 | P2 → D1 | Número de pedido y estado «listo» |
 | F10 | E3 → P2 | Usuario y contraseña; número de pedido listo |
-| F11 | P2 → E3 | Número y productos |
-| F12 | P2 → E5 | Número, nombre, dirección |
+| F11 | P2 → E3 | Número de pedido y productos |
+| F12 | P2 → E5 | Número de pedido, nombre, dirección |
 | F13 | E4 → P3 | Usuario y contraseña; cambios de productos y precios |
 | F14 | P3 → E4 | Pedidos completos del día |
 | F15 | D1 → P3 | Pedidos completos del día |
@@ -66,7 +66,7 @@ Si después de una vuelta no encontraste dos, tomá cada fila, subrayá el dato 
 
 **3. Mirá al revés (7 min).** ¿Qué hay en tu lista que el agente no nombra? Para cada fila, decidí si la dejás y con qué constancia.
 
-**4. Contestale a la dueña (5 min).** Cuatro líneas: si lo usaría, qué sacarías, qué agregarías y cómo lo comprobaste.
+**4. Contestale a la dueña (5 min).** Cuatro líneas: si lo usarías solo o para comparar, qué sacarías, qué agregarías y cómo lo comprobaste.
 
 Escribí los veredictos, las dos falsas con su constancia y la respuesta en el campo de resultado. Recién entonces abrí la referencia.
 

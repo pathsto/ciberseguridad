@@ -1,5 +1,5 @@
 ---
-original: f30694454d35
+original: 7e3a1ac35cfb
 ---
 # Reference: layers and common causes
 
@@ -11,13 +11,15 @@ original: f30694454d35
 |---|---|---|---|
 | 1 Deception | Empty. K2 has been started; K1 does not cover this event | Empty. K5 exists and nobody looks at it | Empty |
 | 2 False payment | Empty: there is no record of how the notice is checked (Q3) | Empty. K9 is available and nobody compares | Empty |
-| 3 Price | In part: the cook's account does not open management (C8, N5) | K8 | Empty: there is no record of who corrects it or what is done about what was charged wrong |
+| 3 Price | In part: K1, for anyone who has the leaked password. Also, the cook's account does not open management (C8, N5). There is no record of who else can write to the menu | K8 | Empty: there is no record of who corrects it or what is done about what was charged wrong |
 | 4 Outage | Empty | K6, if the server is still running | K7 |
 | 5 Loss | Empty | Empty | Empty. K4 has been started: nothing was ever recovered |
 
 Rows 1, 2 and 5 have no filled cell. “Empty” says that nothing that counts is on record. It does not say that the app has nothing.
 
 If in row 5 you put K6 under “Detects”, state when: if the list is lost and the page also stops responding. If it is lost without the page going down, there is no warning.
+
+If you put K7 under “Response”, state what for: it is useful for taking new orders if the page went down too. It does not bring back the ones on the list.
 
 ## The two failures
 
@@ -46,12 +48,12 @@ If in row 5 you put K6 under “Detects”, state when: if the list is lost and 
 
 W3 may help if a copy comes out damaged. It does not add a layer for the two failures you looked at.
 
-**The choice.** **W1 goes first**: that is where a single failure leaves nothing. There are 30 minutes left and two good options:
+**The choice.** **W1 goes first**: today a single failure wipes out the list and there is nothing left to recover it from. There are 30 minutes left and two good options:
 
-- **W1 and W2.** It gives row 2 a way to find out and a step to follow.
-- **W1 and W4.** The warning stops depending on what it has to watch.
+- **W1 and W2.** It fills an empty cell: it gives row 2 a way to find out and a step to follow.
+- **W1 and W4.** It covers the cell that failure A leaves empty: the warning stops depending on what it has to watch.
 
-Both add up to two hours. With W1 and W6, also defensible, ten minutes are left over; row 1 also has the key on Thursday. W2, W4 and W6 together fit and fill more cells, but the list is still lost with a single failure: they do not follow the rule.
+Both add up to two hours. With W1 and W6, also defensible because row 1 has no way to detect, ten minutes are left over; row 1 also has the key on Thursday. W2, W4 and W6 together fit and fill more cells, but the list is still lost with a single failure: they do not follow the rule.
 
 ## A possible note
 

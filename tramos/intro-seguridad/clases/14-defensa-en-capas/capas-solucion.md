@@ -8,13 +8,15 @@
 |---|---|---|---|
 | 1 Engaño | Vacío. K2 está empezada; K1 no cubre este hecho | Vacío. K5 existe y nadie la mira | Vacío |
 | 2 Pago falso | Vacío: no consta cómo se comprueba el aviso (Q3) | Vacío. K9 está disponible y nadie compara | Vacío |
-| 3 Precio | En parte: la cuenta del cocinero no abre administración (C8, N5) | K8 | Vacío: no consta quién lo corrige ni qué se hace con lo mal cobrado |
+| 3 Precio | En parte: K1, para quien tenga la contraseña filtrada. Además, la cuenta del cocinero no abre administración (C8, N5). No consta quién más puede escribir el menú | K8 | Vacío: no consta quién lo corrige ni qué se hace con lo mal cobrado |
 | 4 Caída | Vacío | K6, si el servidor sigue andando | K7 |
 | 5 Pérdida | Vacío | Vacío | Vacío. K4 está empezada: nunca se recuperó nada |
 
 Las filas 1, 2 y 5 no tienen ningún casillero lleno. «Vacío» dice que no consta nada que cuente. No dice que la app no tenga nada.
 
 Si en la fila 5 pusiste K6 en «Detecta», aclará cuándo: si la lista se pierde y además la página deja de responder. Si se pierde sin que la página se caiga, no avisa.
+
+Si pusiste K7 en «Se responde con», aclará para qué: sirve para tomar pedidos nuevos si también se cayó la página. No devuelve los que estaban en la lista.
 
 ## Las dos fallas
 
@@ -43,12 +45,12 @@ Si en la fila 5 pusiste K6 en «Detecta», aclará cuándo: si la lista se pierd
 
 W3 puede servir si una copia sale dañada. No agrega una capa para las dos fallas que miraste.
 
-**La elección.** **W1 va primero**: ahí una sola falla deja sin nada. Quedan 30 minutos y dos opciones buenas:
+**La elección.** **W1 va primero**: hoy una sola falla borra la lista y no queda de dónde recuperarla. Sobran 30 minutos y hay dos opciones buenas:
 
-- **W1 y W2.** Le da a la fila 2 una forma de enterarse y un paso para seguir.
-- **W1 y W4.** El aviso deja de depender de lo que tiene que vigilar.
+- **W1 y W2.** Llena un casillero vacío: le da a la fila 2 una forma de enterarse y un paso para seguir.
+- **W1 y W4.** Cubre el casillero que la falla A deja vacío: el aviso deja de depender de lo que tiene que vigilar.
 
-Las dos suman dos horas. Con W1 y W6, también defendible, sobran diez minutos; la fila 1 tiene además la llave el jueves. W2, W4 y W6 juntas entran y llenan más casilleros, pero la lista se sigue perdiendo con una sola falla: no siguen la regla.
+Las dos suman dos horas. Con W1 y W6, también defendible porque la fila 1 no tiene cómo detectar, sobran diez minutos; la fila 1 tiene además la llave el jueves. W2, W4 y W6 juntas entran y llenan más casilleros, pero la lista se sigue perdiendo con una sola falla: no siguen la regla.
 
 ## Una nota posible
 

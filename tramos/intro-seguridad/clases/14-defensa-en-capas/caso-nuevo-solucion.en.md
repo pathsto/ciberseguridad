@@ -1,5 +1,5 @@
 ---
-original: 87488c919006
+original: 154c5792a00d
 ---
 # Reference for the parents' association
 
@@ -41,4 +41,5 @@ There are no new layers: the ones already there are separated. The order may var
 - **Sending the notice to another person and nothing else.** It helps you find out, but the payment still goes out with a single cell phone. It does not go first.
 - **The accountant looking every week.** It is a good addition. It does not keep the payment from going out either.
 - **The accountant approving.** It separates the cell phones, but the person who checks would become the one who approves: the outside view is lost. If you chose it, you have to say who checks afterwards.
+- **You put the August refund under “respond”.** It is valid, for a repeated invoice from a known supplier. It does not show that a payment to someone else can be recovered.
 - **You counted four layers.** You counted what exists. Count again thinking of the lost cell phone: the accountant is left.

@@ -1,4 +1,4 @@
-**Ayuda permitida:** Sin ayuda. Usá la tabla de controles corregida y la segunda lectura.
+**Ayuda permitida:** Sin ayuda. Usá la tabla de controles corregida, la segunda lectura y las constancias C (clase 10) y N (clase 12).
 
 # Dónde una falla deja caer todo
 
@@ -52,7 +52,7 @@ Escribí en una oración dónde una sola falla deja caer todo.
 | W5 | Pegar un cartel: «No le des tu contraseña a nadie» | 5 min |
 | W6 | Abrir la lista de ingresos (K5) todos los lunes y firmar | 20 min |
 
-Los tiempos son para dejarlo armado. Para cada propuesta, anotá qué casillero llena y con qué cosa comparte la causa de falla. Después elegí sin pasarte de las dos horas. Regla: primero, el lugar donde una sola falla deja caer todo.
+Los tiempos son para dejarlo armado. Para cada propuesta, anotá qué casillero llena y con qué cosa comparte la causa de falla. Después elegí sin pasarte de las dos horas. Regla: primero, lo que una sola falla borra sin que quede de dónde recuperarlo. Después, un casillero vacío, o uno que esa misma falla deja vacío.
 
 **4. Escribí qué queda (5 min).** Tres líneas para la dueña: qué se hace, cómo se comprueba y qué sigue vacío.
 

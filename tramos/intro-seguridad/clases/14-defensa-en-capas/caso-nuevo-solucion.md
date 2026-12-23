@@ -38,4 +38,5 @@ No hay capas nuevas: se separan las que ya estaban. El orden puede variar, pero 
 - **Mandar el aviso a otra persona y nada más.** Ayuda a enterarse, pero el pago sale igual con un solo celular. No va primero.
 - **Que la contadora mire cada semana.** Es un buen agregado. Tampoco evita el pago.
 - **Que apruebe la contadora.** Separa los celulares, pero quien controla pasaría a aprobar: se pierde la mirada de afuera. Si lo elegiste, tenés que decir quién controla después.
+- **Pusiste la devolución de agosto en «responder».** Vale, para una factura repetida de un proveedor conocido. No muestra que se pueda recuperar un pago a otra persona.
 - **Contaste cuatro capas.** Contaste lo que existe. Contá otra vez pensando en el celular perdido: queda la contadora.

@@ -1,7 +1,7 @@
 ---
-original: 5a4665209fc1
+original: 80958bac5516
 ---
-**Help allowed:** None. Use the corrected table of controls and the second reading.
+**Help allowed:** None. Use the corrected table of controls, the second reading, and the C (class 10) and N (class 12) records.
 
 # Where one failure brings everything down
 
@@ -55,7 +55,7 @@ Write in one sentence where a single failure brings everything down.
 | W5 | Put up a sign: “Don't give your password to anyone” | 5 min |
 | W6 | Open the login log (K5) every Monday and sign | 20 min |
 
-The times are for setting it up. For each proposal, note which cell it fills and what it shares the cause of failure with. Then choose without going over two hours. Rule: first, the place where a single failure brings everything down.
+The times are for setting it up. For each proposal, note which cell it fills and what it shares the cause of failure with. Then choose without going over two hours. Rule: first, what a single failure wipes out with nothing left to recover it from. Then, an empty cell, or one that the same failure leaves empty.
 
 **4. Write what is left (5 min).** Three lines for the owner: what gets done, how it is checked and what is still empty.
 

@@ -1,5 +1,5 @@
 ---
-original: cc29a6911024
+original: b9c0679cdab8
 ---
 # Reference: the comparison
 
@@ -12,10 +12,10 @@ original: cc29a6911024
 | G3 | Stays open | N1: username and password are enough. C7: management shows phone number and address | Path from class 12 |
 | **G4** | **Does not apply** | **C3: the card is entered on the payment company's page. F6 says what is saved in D1, and it is not there** | — |
 | G5 | Stays open | The payment result is saved in D1 (C3, F6). There is no record of who else can write there | 13 |
-| G6 | Stays open | Nothing in C or N says what happens if P1 goes down | 5 |
+| G6 | Stays open | No record stops the outage or gives warning. C11 allows orders to be written down by phone: it helps in part | 5 |
 | G7 | Stays open | There is no record of how the kitchen finds out that a message did not arrive | 18 |
 | G8 | Stays open | There is no record that the account that changed the price is noted | 3 |
-| **G9** | **Does not apply** | **C6 and F12: the message carries number, name and address. F8: P2 does not even receive the phone number** | — |
+| **G9** | **Does not apply** | **C6 and F12: the message carries order number, name and address. F8: P2 does not even receive the phone number** | — |
 | G10 | Stays open | Q2: there is no record of who creates the accounts | 19 |
 | G11 | Stays open | There is no record that P2 treats that text only as text | 12 |
 | G12 | Stays open | Q4, and N6 says it was not tested with another person's order | 4 |
@@ -49,4 +49,4 @@ With your own model the numbers will be different. That is fine if each row you 
 | You removed G2 because the cook's account cannot | That stops one account. The sentence says “someone”. |
 | You removed G11 or G12 because it is not on record | A missing piece of information leaves the question open. It does not refute. |
 | You corrected G9: “phone numbers” to “addresses” | Very good. That is another threat, 17, and that one stays. The original sentence is removed. |
-| You put “stays open, in part” on G12 | It is valid: the page shows only number and status. It is what you put in class 11. |
+| You put “stays open, in part” on G5, G6, G8 or G12 | It is valid if you named the record, as in class 11: C3 on G5, C11 on G6, C8 on G8 and, on G12, that the page shows only order number and status (F2). They stay open. |

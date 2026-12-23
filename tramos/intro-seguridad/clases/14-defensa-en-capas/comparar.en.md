@@ -1,11 +1,11 @@
 ---
-original: 213a15586845
+original: 2770f5f96d58
 ---
-**Help allowed:** None. Use your own model of La Hornalla, records C1 to C13 (class 10) and N1 to N7 (class 12), and the tables on this page.
+**Help allowed:** None. Use your own model of La Hornalla, the C and N records, and the tables on this page. Before you start, open the first part of the class 10 practice (C1 to C13) and the third part of the class 12 practice (N1 to N7).
 
 # Your model and an agent's
 
-## Row against row (40 min)
+## Row against row (50 min)
 
 **Fictional case: La Hornalla.** The owner shows you a threat model of her app. “An agent made it for me in a minute”, she says. “Do I use it?”
 
@@ -26,7 +26,7 @@ If you did not keep your work, use this model. The numbers are the ones from cla
 | 15 | D1 | The order list is lost or cannot be read |
 | 17 | F12 | Someone reads the orders' names and addresses on the courier's cell phone |
 
-**2. Review the agent's (20 min).** Give each row a verdict: stays open, stays with a control or does not apply. Note the code that decides it and whether it was in your eight.
+**2. Review the agent's (30 min).** Give each row a verdict: stays open, stays with a control or does not apply. Note the code that decides it and whether it was in your eight.
 
 | Code | Place | Category | What could happen |
 |---|---|---|---|
@@ -52,13 +52,13 @@ To check which data goes through each place, these are the usual flows:
 | F3 | P1 → E2 | Order number, amount |
 | F4 | E2 → P1 | Payment link; order number and payment approved or rejected |
 | F5 | D2 → P1 | Products and prices |
-| F6 | P1 → D1 | Number, products, amount, name, phone number, address; payment result |
+| F6 | P1 → D1 | Order number, products, amount, name, phone number, address; payment result |
 | F7 | D1 → P1 | Order number and status |
-| F8 | D1 → P2 | Paid orders: number, products, name, address |
-| F9 | P2 → D1 | Number and “ready” status |
+| F8 | D1 → P2 | Paid orders: order number, products, name, address |
+| F9 | P2 → D1 | Order number and “ready” status |
 | F10 | E3 → P2 | Username and password; number of the ready order |
-| F11 | P2 → E3 | Number and products |
-| F12 | P2 → E5 | Number, name, address |
+| F11 | P2 → E3 | Order number and products |
+| F12 | P2 → E5 | Order number, name, address |
 | F13 | E4 → P3 | Username and password; changes to products and prices |
 | F14 | P3 → E4 | The day's full orders |
 | F15 | D1 → P3 | The day's full orders |
@@ -69,7 +69,7 @@ If after one pass you have not found two, take each row, underline the data it n
 
 **3. Look the other way round (7 min).** What is on your list that the agent does not name? For each row, decide whether you keep it and with which record.
 
-**4. Answer the owner (5 min).** Four lines: whether you would use it, what you would remove, what you would add and how you checked it.
+**4. Answer the owner (5 min).** Four lines: whether you would use it on its own or to compare, what you would remove, what you would add and how you checked it.
 
 Write the verdicts, the two false ones with their record and the answer in the result field. Only then open the reference.
 

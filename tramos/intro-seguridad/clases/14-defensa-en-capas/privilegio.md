@@ -10,10 +10,10 @@
 |---|---|---|
 | Técnico de marzo | Todo, con «hornalla» (K10) | Nada: su trabajo terminó |
 | Programadora | Todo, con «hornalla» (K10) | Corregir los programas cuando hay un arreglo, y revisar las copias |
-| P1 Toma de pedidos | Todo, con «hornalla» (K11) | Leer el menú; agregar pedidos; anotar el resultado del pago; leer número y estado |
+| P1 Toma de pedidos | Todo, con «hornalla» (K11) | Leer el menú; agregar pedidos; anotar el resultado del pago; leer número de pedido y estado |
 | Programa de copias | Todo, con «hornalla» | Leer la lista de pedidos y agregar una copia nueva |
 | Cadete | Leer cada mensaje hasta fin de mes (N4) | Nombre y dirección, hasta entregar |
-| Encargada | Ver los pedidos completos del día y cambiar el menú | Controlar las ventas, llamar a la clienta si hay un problema y mantener el menú |
+| Encargada | Ver los pedidos completos del día y cambiar el menú | Controlar las ventas, llamar a la clienta si hay un problema, confirmar la dirección cuando el cadete no la encuentra y mantener el menú |
 
 **1. Predecí (2 min).** En una de las seis filas no sobra nada. ¿Cuál?
 

@@ -1,5 +1,5 @@
 ---
-original: d1c867d25689
+original: c2783139af86
 ---
 **Help allowed:** None. Use the K records and the three questions from the second reading.
 
@@ -13,10 +13,10 @@ original: d1c867d25689
 |---|---|---|
 | March technician | Everything, with “hornalla” (K10) | Nothing: the job is finished |
 | Programmer | Everything, with “hornalla” (K10) | Correct the programs when there is a fix, and review the copies |
-| P1 Order taking | Everything, with “hornalla” (K11) | Read the menu; add orders; note the payment result; read number and status |
+| P1 Order taking | Everything, with “hornalla” (K11) | Read the menu; add orders; note the payment result; read order number and status |
 | Copy program | Everything, with “hornalla” | Read the order list and add a new copy |
 | Courier | Read each message until the end of the month (N4) | Name and address, until delivery |
-| Manager | See the day's full orders and change the menu | Check the sales, call the customer if there is a problem and maintain the menu |
+| Manager | See the day's full orders and change the menu | Check the sales, call the customer if there is a problem, confirm the address when the courier cannot find it, and maintain the menu |
 
 **1. Predict (2 min).** In one of the six rows nothing is too much. Which one?
 

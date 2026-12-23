@@ -1,5 +1,5 @@
 ---
-original: 5ac3340d6f1e
+original: 93b8befe2d54
 ---
 # What falls together
 
@@ -18,9 +18,11 @@ They look like three layers. Let's try two causes:
 | Cause | What falls | What is left |
 |---|---|---|
 | Someone takes the computer with everything plugged into it | The photos, the disk and the place where the warning is read | The internet folder |
-| Someone deletes the photos and the copy from the owner's account | The photos, the disk and the folder, which repeats the deletion | The warning, if someone reads it |
+| Someone deletes the photos and the copy from the owner's account | The photos, the disk and the folder, which repeats the deletion. The warning arrives, but whoever is using her account and computer can delete it before she reads it | Nothing you can count on |
 
 Neither one leaves three layers standing. To find common causes, look for three repeated things: **the same place, the same account or the same person**.
+
+At La Cadena it happens with Marta: her account is the only one that can delete, and she is the one who compares. If the deletion comes from her, by mistake or on purpose, both defenses depend on the same person.
 
 **Complete a reason.** The owner wants to buy a second disk and leave it plugged in next to the first. Finish this sentence on your sheet: “If the first disk breaks, the second one helps. If someone takes the computer with everything plugged in, it adds nothing, because…”.
 
