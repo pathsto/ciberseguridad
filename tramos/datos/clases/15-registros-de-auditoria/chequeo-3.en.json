@@ -1,0 +1,32 @@
+{
+  "original": "6d30ee0e38eb",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "At the boarding service, the log has no entry about the phone number for the elm. Haydée asks whether anyone saw it. What can you answer with the log?",
+      "opciones": [
+        "That nobody saw it, because the log is well looked after and there is nothing in it",
+        "That `app` saw it, because it’s the only role with permission to read it",
+        "That it isn’t known: even if someone had read it, there would be no entry"
+      ],
+      "explicacion": "It isn’t known. The trigger fires when a row is added, changed or deleted; reading leaves no trace there. The first option confuses “it isn’t recorded” with “it didn’t happen”. The second starts from a permission, and a permission says who could, not who did. Besides, `duena` can read it too. Before using a silence as proof, ask yourself whether the event would have left an entry."
+    },
+    "c3-2": {
+      "enunciado": "In the boarding service’s log, these are the entries for one tree: entry 31, from 3 to 6; entry 34, from 6 to 2; entry 40, from 5 to 4. Today the table says 4. What is proven?",
+      "opciones": [
+        "That between entries 34 and 40 at least one change is missing, or someone touched the log",
+        "That someone deleted entries 35 to 39, where the change from 2 to 5 was",
+        "That whoever made entry 40 got the earlier value wrong, because the end matches today"
+      ],
+      "explicacion": "That between 34 and 40 there is something the log doesn’t tell. Entry 34 left it at 2 and entry 40 found it at 5. The second option draws a cause from a gap in the numbering: those numbers may belong to other trees or to changes that were undone. The third believes that someone writes the “before” by hand, when the function copies it from the row that was there. The end matching today doesn’t fix the middle."
+    },
+    "c3-3": {
+      "enunciado": "Haydée wants to find out if anyone ever comes in as `duena` and corrects a row in `cambios`. Which of these measures helps her?",
+      "opciones": [
+        "Taking away `duena`’s permission to change `cambios`, with a `REVOKE`",
+        "Sending each entry, as it’s made, to another machine that `duena` can’t get into",
+        "Adding another trigger, on `cambios`, that records who corrects the log"
+      ],
+      "explicacion": "Having the entries where `duena` can’t reach: if she corrects one here, the two lists no longer match. The other two leave everything in her hands. She can take the permission away from herself and also give it back, because the table is hers. And she can switch the new trigger off just like the first. Both prevent an accident, and that is useful, but Haydée asked to find out even if whoever comes in doesn’t want her to."
+    }
+  }
+}

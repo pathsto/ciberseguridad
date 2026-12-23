@@ -1,5 +1,5 @@
 ---
-original: 053e9fbd701b
+original: e539e5ec21c5
 ---
 # A reference solution
 
@@ -13,7 +13,7 @@ The output is from the lab, run by its `probar.sh` on macOS with Python 3.12.16 
 
 **What this doesn’t prove:** that nobody can open it without the key. That rests on the public analysis of the algorithms, not on this program.
 
-## 2. The standard
+## 2. The specification
 
 1. In PSK, Auth and AuthPSK: “Proof of sender origin for PSK, Auth, and AuthPSK modes”. **Base** is missing.
 2. No: anyone chooses the text, anyone can see the public key and the info isn’t a secret. It matches Base.
@@ -101,6 +101,6 @@ The order of 1 and 2 can change. **What can no longer be fixed:** that the 40 re
 
 **To know which tablet sent it:** each tablet has its own signing key and signs the report. The head office verifies with a list of its own, which doesn’t come from the folder. The case that has to pass is a report signed by tablet 2 with its key. The one that doesn’t, one encrypted with the group’s public key and with no signature, or signed with another key, even though it opens fine. Neighbours’ reports will keep arriving unsigned: they’re kept apart, as what they are. It also works for each tablet to share a key of its own with the head office and add a MAC to each report.
 
-**What can’t be known:** who sent the report on the 5th, whether the cave it names exists, whether whoever has the computer found the key, and whether someone read the reports before the 8th.
+**What can’t be known:** who sent the report on the 5th, whether the cave it names exists, and whether whoever has the computer found the key and read the reports.
 
 The most tempting mistake is 3: with Bruno’s copy everything opened again, and it looks as if the problem is over. Losing a key and someone copying it are two problems. The second copy solves only the first.

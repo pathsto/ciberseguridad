@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un club pasó su lista de socios a una tabla nueva. En la vieja hay 50 filas y en la nueva también. Los números de socio no se repiten en la vieja, pero nadie controló la nueva. ¿Qué comprobación muestra mejor si falta alguien?",
+      "opciones": [
+        "Volver a contar las filas de las dos y ver si el total sigue dando 50",
+        "Buscar los socios de la vieja que no encuentran pareja en la nueva",
+        "Revisar que en la nueva no haya ningún nombre vacío"
+      ],
+      "correcta": 1,
+      "explicacion": "Buscar los que no encuentran pareja, como en la clase 4 de este tramo: un LEFT JOIN que empieza por la lista vieja, o un control a mano por número. Contar da 50 y 50 aunque falte Ana y otra persona esté dos veces: una de menos y una de más se compensan. Un nombre vacío es otro problema. Hoy vas a comparar una base con su copia, y la cantidad de filas va a tentarte a parar antes de tiempo."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio, en Linux. `socios.txt` es de `ana` y tiene permisos `-rw-------`. Ana corre `cat socios.txt > lista.txt` y `ls -l` muestra `lista.txt` con `-rw-r--r--`. ¿Qué cambió?",
+      "opciones": [
+        "Nada: el contenido es el mismo, así que lo protege el permiso de `socios.txt`",
+        "Que `socios.txt` también pasó a poder leerse, porque se copió su contenido",
+        "Que otras cuentas que lleguen a la carpeta pueden leer esos datos en `lista.txt`"
+      ],
+      "correcta": 2,
+      "explicacion": "Otras cuentas pueden leerlos en `lista.txt`. Como en la clase 9 de Arquitectura de computadoras y sistemas operativos, el permiso es de cada archivo, no de los datos que tiene adentro. El archivo nuevo nace con los permisos que le toquen, y el viejo no cambia. El error más común es pensar que la protección viaja con el contenido. Una copia de una base es un archivo nuevo."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una radio tiene un script que instala su servidor. Lo prueban todos los meses en la misma máquina donde ya funciona, y siempre termina bien. ¿Qué falla puede quedar escondida?",
+      "opciones": [
+        "Que necesite algo que esa máquina ya tiene y que el script no instala",
+        "Que tenga un error de escritura que Bash encuentra al empezar a leerlo",
+        "Que tarde más de lo que tardaba el mes anterior en esa misma máquina"
+      ],
+      "correcta": 0,
+      "explicacion": "Que dependa de algo que ya estaba. Como en la clase 15 de Arquitectura, solo una máquina sin historia muestra lo que falta en la hoja. Un error de escritura aparecería también en la máquina vieja, y la demora se puede medir ahí. Hoy vas a restaurar una base en un servidor recién armado, y va a faltar algo que en el original nadie notaba."
+    }
+  ]
+}

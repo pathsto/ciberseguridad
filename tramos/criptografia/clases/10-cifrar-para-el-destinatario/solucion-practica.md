@@ -10,7 +10,7 @@ Las salidas son del laboratorio, corrido por su `probar.sh` en macOS con Python 
 
 **Lo que esto no demuestra:** que nadie pueda abrirla sin la clave. Eso se apoya en el análisis público de los algoritmos, no en este programa.
 
-## 2. La norma
+## 2. La especificación
 
 1. En PSK, Auth y AuthPSK: «Proof of sender origin for PSK, Auth, and AuthPSK modes». Falta **Base**.
 2. No: el texto lo elige cualquiera, la clave pública la puede ver cualquiera y el info no es un secreto. Coincide con Base.
@@ -98,6 +98,6 @@ El orden de 1 y 2 puede cambiar. **Lo que ya no se arregla:** que los 40 informe
 
 **Para saber qué tablet mandó:** cada tablet tiene su propia clave de firmar y firma el informe. La sede comprueba con una lista propia, que no sale de la carpeta. El caso que tiene que pasar es un informe firmado por la tablet 2 con su clave. El que no, uno cifrado con la clave pública del grupo y sin firma, o firmado con otra clave, aunque abra bien. Los avisos de vecinos van a seguir llegando sin firma: se guardan aparte, como lo que son. También vale que cada tablet comparta con la sede una clave propia y le ponga un MAC a cada informe.
 
-**Lo que no se puede saber:** quién mandó el informe del 5, si la cueva que nombra existe, si quien tiene la computadora encontró la clave, y si alguien leyó los informes antes del 8.
+**Lo que no se puede saber:** quién mandó el informe del 5, si la cueva que nombra existe, y si quien tiene la computadora encontró la clave y leyó los informes.
 
 El error más tentador es el 3: con la copia de Bruno todo volvió a abrir, y parece que el problema terminó. Perder una clave y que la copien son dos problemas. La segunda copia resuelve solo el primero.

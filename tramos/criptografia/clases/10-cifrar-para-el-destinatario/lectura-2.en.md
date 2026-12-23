@@ -1,5 +1,5 @@
 ---
-original: 490bb9e9fde3
+original: 33a8f1bd3b84
 ---
 # It opens, but who sent it?
 
@@ -20,7 +20,7 @@ With a single shared key, a message opening says that it was encrypted by someon
 | Odilia’s laptop encrypted it | No |
 | It’s the last one that was made | No |
 
-The standard says so in its §9.1. HPKE has four modes. In three, the sender also uses a secret: a private key of their own or a key they share with the recipient. The one left is **Base** mode, and it doesn’t prove who sent it. It’s the one this class’s library uses: its encryption function doesn’t ask for any key from the sender, and its manual warns that the sender is anonymous.
+The specification says so in its §9.1. HPKE has four modes. In three, the sender also uses a secret: a private key of their own or a key they share with the recipient. The one left is **Base** mode, and it doesn’t prove who sent it. It’s the one this class’s library uses: its encryption function doesn’t ask for any key from the sender, and its manual warns that the sender is anonymous.
 
 ## The info field
 

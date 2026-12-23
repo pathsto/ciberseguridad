@@ -17,7 +17,7 @@ Con una sola clave compartida, que un mensaje abra dice que lo cifró alguien qu
 | La cifró la notebook de Odilia | No |
 | Es la última que se hizo | No |
 
-La norma lo dice en su §9.1. HPKE tiene cuatro modos. En tres, quien manda usa además un secreto: una clave privada suya o una clave que comparte con quien recibe. El que queda es el modo **Base**, y no prueba quién mandó. Es el que usa la biblioteca de esta clase: su función para cifrar no pide ninguna clave de quien manda, y su manual avisa que el remitente es anónimo.
+La especificación lo dice en su §9.1. HPKE tiene cuatro modos. En tres, quien manda usa además un secreto: una clave privada suya o una clave que comparte con quien recibe. El que queda es el modo **Base**, y no prueba quién mandó. Es el que usa la biblioteca de esta clase: su función para cifrar no pide ninguna clave de quien manda, y su manual avisa que el remitente es anónimo.
 
 ## El campo info
 

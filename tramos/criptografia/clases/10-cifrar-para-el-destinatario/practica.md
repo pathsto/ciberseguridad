@@ -63,7 +63,7 @@ Sin instalar: **salidas A**.
 
 **Para retomar:** guardá tus predicciones y la salida. Cada vez que abras una terminal nueva, repetí el `cd` y el comando que activa el entorno.
 
-## 2. Leer la norma (25 min)
+## 2. Leer la especificación (25 min)
 
 Abrí el [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180.html#section-9.1), en inglés. Leé el §9.1 hasta donde empieza el 9.1.1 y después el [§9.7.3](https://www.rfc-editor.org/rfc/rfc9180.html#section-9.7.3), que es un párrafo. Es más o menos una página, y es denso: leelo dos veces.
 

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Dos viveros usan p = 29 y g = 2. Uno manda 3 y el otro manda 24. Alguien que escuchó propone: «Multiplico las dos claves públicas, tomo el resto y tengo el secreto». ¿Funciona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: cada clave pública lleva adentro uno de los dos números",
+        "No: ese producto da otro número, no el secreto que calcularon",
+        "No: para multiplicarlas tendría que conocer antes el secreto"
+      ],
+      "correcta": 1,
+      "explicacion": "No funciona. 3 · 24 = 72, que deja resto 14, y el secreto de ese intercambio es 7. Al multiplicar 2⁵ por 2⁸ los exponentes se suman: da 2¹³. El secreto es 2⁴⁰, con los exponentes multiplicados, y para eso hace falta uno de los números guardados. La primera opción parte de algo cierto y saca una conclusión de más. La última no: multiplicarlas puede cualquiera, pero no sirve."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Con p = 11 y g = 2, tu programa guarda el número 6. Del otro lado llega la clave pública 8. ¿Cuál es el secreto?",
+      "tipo": "opcion",
+      "opciones": [
+        "4",
+        "9",
+        "3"
+      ],
+      "correcta": 2,
+      "explicacion": "Es 3. Se eleva lo que llegó al número propio: 8⁶ mod 11. 8² = 64 deja 9; 8⁴ deja lo mismo que 9² = 81, que es 4; y 8⁶ deja lo mismo que 4 · 9 = 36, que es 3. El 9 es tu clave pública, 2⁶ mod 11: es lo que mandás, no el secreto. El 4 sale de multiplicar 8 por 6 en lugar de elevar."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un equipo midió que probar todos los valores con un p de 30 cifras le llevaría millones de años. Decide usar ese tamaño. ¿Qué falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "La conclusión: puede haber un método más rápido que probar todo",
+        "La cuenta: con 30 cifras hay solo unas cuatro veces más valores que con 8",
+        "Nada: si no se pueden probar todos los valores, el secreto está a salvo"
+      ],
+      "correcta": 0,
+      "explicacion": "Falla la conclusión. La medición dice cuánto tarda un método, el más lento. Hay otros, y con uno se resolvió un caso de 240 cifras. El tamaño se decide por el mejor ataque conocido. La segunda opción confunde la cantidad de cifras con la cantidad de valores: cada cifra multiplica por diez. La tercera es el error más común: tomar «yo no puedo de esta forma» por «no se puede»."
+    }
+  ]
+}

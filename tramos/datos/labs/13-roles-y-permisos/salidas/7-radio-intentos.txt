@@ -1,0 +1,31 @@
+$ bash intentar.sh tablero "SELECT * FROM operadores_publicos"
+rol: tablero
+ licencia | nombre 
+----------+--------
+ OP-1     | Hilda
+ OP-2     | Ramiro
+(2 rows)
+
+código: 00000
+
+$ bash intentar.sh bot "UPDATE reservas SET confirmada = true WHERE id = 2"
+rol: bot
+ERROR:  permission denied for table reservas
+código: 42501
+
+$ bash intentar.sh secretaria "DELETE FROM operadores WHERE licencia = 'OP-9'"
+rol: secretaria
+DELETE 0
+código: 00000
+
+$ bash intentar.sh bot "SELECT * FROM operador"
+rol: bot
+ERROR:  relation "operador" does not exist
+LINE 1: SELECT * FROM operador
+                      ^
+código: 42P01
+
+$ bash intentar.sh tablero "DELETE FROM reservas WHERE id = 1"
+rol: tablero
+ERROR:  permission denied for table reservas
+código: 42501

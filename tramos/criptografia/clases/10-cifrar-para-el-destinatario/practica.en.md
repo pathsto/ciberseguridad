@@ -1,5 +1,5 @@
 ---
-original: 00c44c5a3347
+original: ef192a962d8e
 ---
 # Backups the laptop can’t open
 
@@ -68,7 +68,7 @@ Without installing: **output A**.
 
 **To pick up later:** save your predictions and the output. Each time you open a new terminal, repeat the `cd` and the command that activates the environment.
 
-## 2. Read the standard (25 min)
+## 2. Read the specification (25 min)
 
 Open [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180.html#section-9.1). Read §9.1 up to where 9.1.1 starts and then [§9.7.3](https://www.rfc-editor.org/rfc/rfc9180.html#section-9.7.3), which is one paragraph. It’s about a page, and it’s dense: read it twice.
 

@@ -1,0 +1,32 @@
+{
+  "original": "3e7eda707efd",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A cooperative’s program changes the prices and records each change in a table. It uses a single database account, which can add, correct and delete in both tables. Tomorrow there will be an argument about who lowered a price. What does that table of entries show?",
+      "opciones": [
+        "Which changes were made, because the program records each one at the moment it makes it",
+        "Which entries are there today: with that same account they could have been added, corrected or deleted",
+        "That nobody got into the database outside the program, because there would have been an entry"
+      ],
+      "explicacion": "What is there today. It may all be true, and it’s useful as a lead, but whoever has that account can change a price and also what was recorded. The first option describes what the program does when everything goes well, not what the table proves. The third has it backwards: whoever comes in outside the program leaves no entry, because the program is what records. What you have to look at in a log is who can change it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a club, the role `web` changes the table `canchas` (courts). The trigger’s function belongs to `admin`, has `SECURITY DEFINER` and stores `current_user`. `web` comes in and changes a court. What ends up in the role column?",
+      "opciones": [
+        "`web`, because it’s the role that connected and gave the order",
+        "`admin`, because its permissions apply inside the function",
+        "Nothing: `web` can’t write to the log and the change fails"
+      ],
+      "explicacion": "`admin`. `SECURITY DEFINER` makes the function run with its owner’s permissions, and `current_user` says whose permissions apply at that moment. To store `web` you have to use `session_user`. The first option is what they meant to record. The third is what happens **without** `SECURITY DEFINER`. It’s a silent fault: the changes are recorded and they all look as if the same account had made them."
+    },
+    "c2-3": {
+      "enunciado": "At the boarding service, someone suggests removing `SECURITY DEFINER` and giving `app` permission to add rows to `cambios`, but not to correct or delete them. What is lost?",
+      "opciones": [
+        "`app` could add entries for changes that never happened, with any role",
+        "`app` could delete its entries, because whoever adds a row becomes its owner",
+        "Nothing important: if it can’t correct or delete, what was recorded is still true"
+      ],
+      "explicacion": "The guarantee that all the entries are true. The old ones would stay intact, and that’s why the third option is tempting, but you could no longer tell an entry by the trigger from one written by hand. The second makes up a rule: in PostgreSQL the owner is the table’s, not each row’s, and adding doesn’t give permission to delete. Not being able to delete is one part; not being able to invent is the other."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 ---
-original: a4ad0bf9b48f
+original: ff1f7ef76390
 ---
 # Encrypting without being able to open
 
@@ -28,10 +28,10 @@ There’s no known practical method for getting the private key from the public 
 
 ## What’s inside a backup
 
-This class uses **HPKE** (*Hybrid Public Key Encryption*), a standard that joins three known pieces:
+This class uses **HPKE** (*Hybrid Public Key Encryption*), a public specification that joins three known pieces:
 
 1. The public key is used to create a single-use secret, which is left **encapsulated**: only the private key recovers it.
-2. A key is derived from that secret.
+2. A key is calculated from that secret: it’s said to be **derived**.
 3. That key encrypts the file with **AES-GCM**, which is authenticated encryption: if something changes, it doesn’t open.
 
 The backup carries both things stuck together: the encapsulated secret and the encrypted file. Since the secret is new each time, two backups of the same file come out different. This is real output from the lab. It says that the text is 49 bytes long and the backup 1185, and that two backups of the same text aren’t equal (`False`):

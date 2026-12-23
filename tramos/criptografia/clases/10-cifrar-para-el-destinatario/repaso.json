@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio. Un teatro guarda sus reservas con AES-GCM. Al abrir una, el programa da `InvalidTag`. ¿Qué puede afirmar quien lo lee?",
+      "enunciado": "Caso ficticio. Un vivero recibe un encapsulado de ML-KEM-768. `decapsulate` no da ningún error y el programa anota «secreto acordado». ¿Qué puede afirmar quien lo lee?",
       "tipo": "opcion",
       "opciones": [
-        "Que algo de lo que se usó para abrir no coincide con lo que se usó para cifrar",
-        "Que alguien cambió la reserva a propósito y hay que buscar quién fue",
-        "Que el programa usó una clave equivocada, porque la reserva está entera"
+        "Que obtuvo un secreto, y que todavía no sabe si es el mismo que tiene la otra parte",
+        "Que el encapsulado llegó entero, porque uno alterado habría dado un error",
+        "Que lo mandó quien dice, porque solo esa persona podía encapsularlo"
       ],
       "correcta": 0,
-      "explicacion": "Que algo no coincide, y nada más. Puede ser la clave, el nonce, el texto cifrado o los datos asociados, como en la clase 5. Las otras dos opciones nombran causas posibles y las dan por probadas. El error más probable es leer el rechazo como un ataque. Hoy vuelve el mismo aviso, con dos claves en lugar de una."
+      "explicacion": "Que obtuvo un secreto, y nada más. Un encapsulado alterado del tamaño correcto da otro secreto, sin aviso, como en la clase 9. Se sabe que coinciden cuando abre un mensaje cifrado con una clave que sale de ese secreto. La tercera tampoco vale: para encapsular alcanza con la clave pública. El error más probable es el segundo. Hoy el archivo cifrado viaja junto al encapsulado, y por eso el cambio sí se nota: da `InvalidTag`."
     },
     {
       "id": "rep-2",

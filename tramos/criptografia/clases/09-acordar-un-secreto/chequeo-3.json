@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un astillero y un cliente que nunca se vieron acuerdan una clave por internet, con un algoritmo actual y bien usado. Desde entonces cifran todo con ella, y cada mensaje abre sin errores. ¿Qué pudo haber pasado igual?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada raro: con otra clave, los mensajes no abrirían",
+        "Que cada uno haya acordado la clave con un tercero",
+        "Que quien solo miró los mensajes haya calculado la clave"
+      ],
+      "correcta": 1,
+      "explicacion": "Que cada uno la haya acordado con un tercero que está en el medio. Ese tercero tiene una clave con cada parte: abre lo que llega, lo lee, lo cifra de nuevo y lo pasa. Los mensajes abren de los dos lados. La primera opción es la más tentadora: que un mensaje abra muestra que del otro lado tienen tu misma clave, no quién la tiene. La última es lo que el intercambio sí impide con un algoritmo actual y bien usado. Si elegiste otra antes de leer, está bien: para eso era la pregunta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una fábrica de velas manda su clave pública por un servicio de mensajes. En el mensaje siguiente, por el mismo servicio, manda la huella. Quien recibe compara, y coincide entera. ¿Qué detecta ese control?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una sustitución hecha por quien maneja el servicio",
+        "Las dos cosas: un error de copia y una sustitución",
+        "Un error al copiar la clave, pero no una sustitución"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo un error de copia. Quien maneja el servicio y cambia la clave puede cambiar también la huella, y todo coincide. Que se compare entera está bien, y no alcanza. Hace falta que la huella llegue por un canal que esa persona no maneje: un llamado a un número que ya tenías, o en persona."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En el acuario de la lectura, la tablet de la pecera 4 comprobó la huella completa de la central y encapsuló un secreto. Llega el primer mensaje, dice «pecera 4» y abre bien. ¿Qué sabe la central sobre quién lo mandó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene el secreto, y nada sobre quién es",
+        "Que es la tablet, porque comprobó la huella",
+        "Que es alguien que tiene la clave privada"
+      ],
+      "correcta": 0,
+      "explicacion": "Que quien lo mandó tiene el secreto que se encapsuló, y nada más. La clave de la central es pública: cualquiera puede encapsular con ella y escribir «pecera 4». La comprobación de la huella le sirvió a la tablet, que sabe para quién encapsuló. No le dice nada a la central, que ni se entera de que se hizo. La clave privada la tiene solo la central. Para saber quién manda haría falta que la tablet pruebe su identidad, por ejemplo con una firma."
+    }
+  ]
+}

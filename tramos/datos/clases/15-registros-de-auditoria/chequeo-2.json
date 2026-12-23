@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El programa de una cooperativa cambia los precios y anota cada cambio en una tabla. Usa una sola cuenta de la base, que puede agregar, corregir y borrar en las dos tablas. Mañana se discute quién bajó un precio. ¿Qué muestra esa tabla de anotaciones?",
+      "opciones": [
+        "Qué cambios se hicieron, porque el programa anota cada uno en el momento en que lo hace",
+        "Qué anotaciones hay hoy: con esa misma cuenta se pudieron agregar, corregir o borrar",
+        "Que nadie entró a la base por fuera del programa, porque habría quedado una anotación"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que hay hoy. Puede ser todo cierto, y sirve como pista, pero quien tenga esa cuenta puede cambiar un precio y también lo que se anotó. La primera opción describe lo que el programa hace cuando todo anda bien, no lo que la tabla prueba. La tercera es al revés: quien entra por fuera del programa no deja ninguna anotación, porque el que anota es el programa. Lo que hay que mirar en un registro es quién lo puede cambiar."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un club, el rol `web` cambia la tabla `canchas`. La función del trigger es de `admin`, tiene `SECURITY DEFINER` y guarda `current_user`. Entra `web` y cambia una cancha. ¿Qué queda en la columna del rol?",
+      "opciones": [
+        "`web`, porque es el rol que se conectó y dio la orden",
+        "`admin`, porque adentro de la función valen sus permisos",
+        "Nada: `web` no puede escribir en el registro y el cambio falla"
+      ],
+      "correcta": 1,
+      "explicacion": "`admin`. `SECURITY DEFINER` hace que la función corra con los permisos de su dueño, y `current_user` dice de quién son los permisos que valen en ese momento. Para guardar `web` hay que usar `session_user`. La primera opción es lo que se quería anotar. La tercera es lo que pasa **sin** `SECURITY DEFINER`. Es una falla callada: los cambios se anotan y todos parecen hechos por la misma cuenta."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "En la guardería, alguien propone sacar `SECURITY DEFINER` y darle a `app` permiso para agregar filas en `cambios`, pero no para corregirlas ni borrarlas. ¿Qué se pierde?",
+      "opciones": [
+        "`app` podría agregar anotaciones de cambios que nunca se hicieron, con cualquier rol",
+        "`app` podría borrar sus anotaciones, porque quien agrega una fila pasa a ser su dueño",
+        "Nada importante: si no puede corregir ni borrar, lo que se anotó sigue siendo cierto"
+      ],
+      "correcta": 0,
+      "explicacion": "Que solo haya anotaciones verdaderas. Las viejas seguirían intactas, y por eso la tercera opción tienta, pero ya no se podría distinguir una anotación del trigger de una escrita a mano. La segunda inventa una regla: en PostgreSQL el dueño es de la tabla, no de cada fila, y agregar no da permiso para borrar. No poder borrar es una parte; no poder inventar es la otra."
+    }
+  ]
+}

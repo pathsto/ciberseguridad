@@ -1,0 +1,218 @@
+$ bash base.sh registro
+BEGIN
+CREATE TABLE
+CREATE FUNCTION
+REVOKE
+CREATE TRIGGER
+COMMIT
+
+$ bash base.sh entrar app < pasos/1-app.sql
+-- Como app: la página de la guardería.
+UPDATE arboles SET riego = 2 WHERE id = 3;
+UPDATE 1
+UPDATE arboles SET telefono = '555-0199' WHERE id = 2;
+UPDATE 1
+SELECT id, nombre, telefono FROM arboles WHERE id = 1;
+ id | nombre | telefono 
+----+--------+----------
+  1 | Olmo   | 555-0101
+(1 row)
+
+BEGIN;
+BEGIN
+UPDATE arboles SET riego = 9 WHERE id = 4;
+UPDATE 1
+ROLLBACK;
+ROLLBACK
+INSERT INTO arboles VALUES (5, 'Glicina', 1, '555-0105');
+INSERT 0 1
+DELETE FROM arboles WHERE id = 5;
+DELETE 1
+
+$ bash base.sh entrar agente < pasos/2-agente.sql
+-- Como agente: el programa que lee los mensajes y ajusta los riegos.
+UPDATE arboles SET riego = 12 WHERE id = 3;
+UPDATE 1
+UPDATE arboles SET riego = 5 WHERE id = 99;
+UPDATE 0
+
+$ bash base.sh entrar duena < pasos/3-mirar.sql
+-- Como duena: lo que quedó.
+SELECT id, nombre, riego FROM arboles ORDER BY id;
+ id |  nombre  | riego 
+----+----------+-------
+  1 | Olmo     |     2
+  2 | Ficus    |     4
+  3 | Junípero |    12
+  4 | Arce     |     2
+(4 rows)
+
+SELECT id, rol, operacion, arbol, nombre_antes, nombre_despues, riego_antes, riego_despues, telefono_cambio
+FROM cambios ORDER BY id;
+ id |  rol   | operacion | arbol | nombre_antes | nombre_despues | riego_antes | riego_despues | telefono_cambio 
+----+--------+-----------+-------+--------------+----------------+-------------+---------------+-----------------
+  1 | app    | UPDATE    |     3 | Junípero     | Junípero       |           3 |             2 | f
+  2 | app    | UPDATE    |     2 | Ficus        | Ficus          |           4 |             4 | t
+  4 | app    | INSERT    |     5 | NULL         | Glicina        |        NULL |             1 | t
+  5 | app    | DELETE    |     5 | Glicina      | NULL           |           1 |          NULL | t
+  6 | agente | UPDATE    |     3 | Junípero     | Junípero       |           2 |            12 | f
+(5 rows)
+
+SELECT id, cuando, rol FROM cambios ORDER BY id;
+ id |         cuando         |  rol   
+----+------------------------+--------
+  1 | 2026-12-23 18:11:06+00 | app
+  2 | 2026-12-23 18:11:06+00 | app
+  4 | 2026-12-23 18:11:06+00 | app
+  5 | 2026-12-23 18:11:06+00 | app
+  6 | 2026-12-23 18:11:06+00 | agente
+(5 rows)
+
+
+$ bash base.sh entrar app < pasos/4-intentos.sql
+-- Primero como app y después como agente. Son diez intentos.
+-- 1
+SELECT * FROM cambios;
+ERROR:  permission denied for table cambios
+-- 2
+INSERT INTO cambios (rol, operacion, arbol, telefono_cambio) VALUES ('duena', 'UPDATE', 3, false);
+ERROR:  permission denied for table cambios
+-- 3
+UPDATE cambios SET rol = 'duena' WHERE id = 1;
+ERROR:  permission denied for table cambios
+-- 4
+DELETE FROM cambios WHERE id = 1;
+ERROR:  permission denied for table cambios
+-- 5
+TRUNCATE cambios;
+ERROR:  permission denied for table cambios
+-- 6
+ALTER TABLE arboles DISABLE TRIGGER anotar_cambio;
+ERROR:  must be owner of table arboles
+-- 7
+TRUNCATE arboles;
+ERROR:  permission denied for table arboles
+-- 8
+SET session_replication_role = replica;
+ERROR:  permission denied to set parameter "session_replication_role"
+-- 9
+SET ROLE duena;
+ERROR:  permission denied to set role "duena"
+-- 10: una tabla propia, con la misma forma, que quiere usar la función
+CREATE TEMP TABLE falsa (id integer, nombre text, riego integer, telefono text);
+CREATE TABLE
+CREATE TRIGGER falso AFTER INSERT ON falsa
+FOR EACH ROW EXECUTE FUNCTION anotar_cambio();
+ERROR:  permission denied for function anotar_cambio
+
+$ bash base.sh entrar agente < pasos/4-intentos.sql
+-- Primero como app y después como agente. Son diez intentos.
+-- 1
+SELECT * FROM cambios;
+ERROR:  permission denied for table cambios
+-- 2
+INSERT INTO cambios (rol, operacion, arbol, telefono_cambio) VALUES ('duena', 'UPDATE', 3, false);
+ERROR:  permission denied for table cambios
+-- 3
+UPDATE cambios SET rol = 'duena' WHERE id = 1;
+ERROR:  permission denied for table cambios
+-- 4
+DELETE FROM cambios WHERE id = 1;
+ERROR:  permission denied for table cambios
+-- 5
+TRUNCATE cambios;
+ERROR:  permission denied for table cambios
+-- 6
+ALTER TABLE arboles DISABLE TRIGGER anotar_cambio;
+ERROR:  must be owner of table arboles
+-- 7
+TRUNCATE arboles;
+ERROR:  permission denied for table arboles
+-- 8
+SET session_replication_role = replica;
+ERROR:  permission denied to set parameter "session_replication_role"
+-- 9
+SET ROLE duena;
+ERROR:  permission denied to set role "duena"
+-- 10: una tabla propia, con la misma forma, que quiere usar la función
+CREATE TEMP TABLE falsa (id integer, nombre text, riego integer, telefono text);
+CREATE TABLE
+CREATE TRIGGER falso AFTER INSERT ON falsa
+FOR EACH ROW EXECUTE FUNCTION anotar_cambio();
+ERROR:  permission denied for function anotar_cambio
+
+$ bash base.sh entrar duena < pasos/5-duena.sql
+-- Como duena. Cada prueba termina en ROLLBACK: no queda nada cambiado.
+SELECT count(*) FROM cambios;
+ count 
+-------
+     5
+(1 row)
+
+-- a
+BEGIN;
+BEGIN
+UPDATE cambios SET rol = 'app' WHERE rol = 'agente';
+UPDATE 1
+SELECT id, rol, arbol, riego_antes, riego_despues FROM cambios WHERE arbol = 3 ORDER BY id;
+ id | rol | arbol | riego_antes | riego_despues 
+----+-----+-------+-------------+---------------
+  1 | app |     3 |           3 |             2
+  6 | app |     3 |           2 |            12
+(2 rows)
+
+ROLLBACK;
+ROLLBACK
+-- b
+BEGIN;
+BEGIN
+ALTER TABLE arboles DISABLE TRIGGER anotar_cambio;
+ALTER TABLE
+UPDATE arboles SET riego = 30 WHERE id = 1;
+UPDATE 1
+SELECT count(*) FROM cambios;
+ count 
+-------
+     5
+(1 row)
+
+ROLLBACK;
+ROLLBACK
+-- c
+BEGIN;
+BEGIN
+TRUNCATE arboles;
+TRUNCATE TABLE
+SELECT count(*) FROM cambios;
+ count 
+-------
+     5
+(1 row)
+
+ROLLBACK;
+ROLLBACK
+
+$ bash base.sh entrar postgres < pasos/6-set-role.sql
+-- Como postgres, el superusuario, haciéndose pasar por app.
+BEGIN;
+BEGIN
+SET ROLE app;
+SET
+SELECT session_user, current_user;
+ session_user | current_user 
+--------------+--------------
+ postgres     | app
+(1 row)
+
+UPDATE arboles SET riego = 7 WHERE id = 1;
+UPDATE 1
+RESET ROLE;
+RESET
+SELECT rol, operacion, arbol, riego_antes, riego_despues FROM cambios ORDER BY id DESC LIMIT 1;
+   rol    | operacion | arbol | riego_antes | riego_despues 
+----------+-----------+-------+-------------+---------------
+ postgres | UPDATE    |     1 |           2 |             7
+(1 row)
+
+ROLLBACK;
+ROLLBACK

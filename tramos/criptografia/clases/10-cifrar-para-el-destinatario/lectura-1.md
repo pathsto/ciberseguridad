@@ -25,10 +25,10 @@ De la pública no se puede sacar la privada con ningún método práctico conoci
 
 ## Qué hay adentro de una copia
 
-En esta clase se usa **HPKE** (*Hybrid Public Key Encryption*), una norma que junta tres piezas conocidas:
+En esta clase se usa **HPKE** (*Hybrid Public Key Encryption*), una especificación pública que junta tres piezas conocidas:
 
 1. Con la clave pública se crea un secreto de un solo uso, que queda **encapsulado**: solo la clave privada lo recupera.
-2. De ese secreto se deriva una clave.
+2. De ese secreto se calcula una clave: se dice que se **deriva**.
 3. Con esa clave se cifra el archivo con **AES-GCM**, que es cifrado autenticado: si algo cambia, no abre.
 
 La copia lleva las dos cosas pegadas: el secreto encapsulado y el archivo cifrado. Como el secreto es nuevo cada vez, dos copias del mismo archivo salen distintas. Esta es una salida real del laboratorio:

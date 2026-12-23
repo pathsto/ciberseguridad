@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un vivero guarda las contraseñas con Argon2id y un salt por cuenta. Alguien se lleva una copia de la tabla y prueba con una lista que empieza por las más usadas. La contraseña de una clienta está entre las mil primeras de esa lista. ¿Está a salvo esa contraseña?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: con Argon2id, cada prueba le cuesta tiempo a quien tiene la copia",
+        "No: es de las primeras que se prueban, aunque cada prueba sea lenta",
+        "Sí: el salt propio hace que lo calculado de antes no sirva"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Quien tiene la copia empieza por las más usadas, y nadie le limita los intentos. Lo que dicen las otras dos opciones sobre Argon2id y el salt es cierto, y no alcanza: a 50 pruebas por segundo, como en el ejemplo de la clase 7, mil contraseñas se terminan en 20 segundos. La función lenta multiplica el trabajo; si las pruebas son pocas, sigue siendo poco. Hoy vas a ver qué pasa cuando de un secreto así sale una clave."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un polideportivo, el técnico de las luces entra con la cuenta de administración, que también ve los datos de los socios. Solo necesita leer el horario de encendido. Le crean una cuenta nueva. ¿Qué prueba muestra que el permiso quedó del tamaño justo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrar con la cuenta nueva y ver que el horario abre",
+        "Preguntarle al técnico si pudo hacer su trabajo",
+        "Ver que el horario abre y que los datos de socios se rechazan"
+      ],
+      "correcta": 2,
+      "explicacion": "Hacen falta las dos mitades: que lo necesario abra y que lo demás se rechace. Es la idea de privilegio mínimo de la clase 14 de Introducción a la seguridad. Las otras dos opciones prueban solo la primera mitad, y la cuenta de administración también las pasa. El error más común es quedarse conforme cuando algo funciona. En la práctica de hoy vas a necesitar las dos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, este programa arma la etiqueta de una pieza de museo:\n\n```python\ndef etiqueta(pieza, sala):\n    return \"museo/\" + pieza\n\nprint(etiqueta(\"vasija\", \"3\") == etiqueta(\"vasija\", \"7\"))\n```\n\n¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`True`",
+        "`False`",
+        "Un error, porque `sala` no se usa"
+      ],
+      "correcta": 0,
+      "explicacion": "Muestra `True`. La función recibe `sala` y nunca la usa, así que las dos llamadas devuelven `museo/vasija`. Python no avisa: recibir un dato y no usarlo es válido. El error más probable es contestar `False` porque los datos de entrada son distintos. Importa lo que la función hace con ellos. Hoy vas a corregir una función a la que le pasa lo mismo."
+    }
+  ]
+}

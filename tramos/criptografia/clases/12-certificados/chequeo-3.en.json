@@ -1,0 +1,32 @@
+{
+  "original": "e35b1b48bf69",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "At the balloon company, `valle`'s key may have ended up in someone else's hands. It's decided to withdraw `valle`. What does it take for the programs, which use `-crl_check`, to reject whatever the holder of that key signs?",
+      "opciones": [
+        "`valle` publishing a list with its 40 devices",
+        "The root publishing a list with `valle`, and the programs looking at the whole chain",
+        "The root publishing a list with `valle`: the programs already look at lists"
+      ],
+      "explicacion": "Both things: the root revoking it and the programs switching to `-crl_check_all`, with the root's list. `-crl_check` looks only at the final certificate, so the third option leaves everything as it was. It's the most likely mistake. The first cancels the 40 known ones, and whoever has the key signs a 41st, or an empty list. `valle`'s 40 devices need certificates from a new intermediate. `costa`'s stay the same."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On Friday the key of a camera that signs photos is stolen, and its certificate is revoked. On Monday a photo signed with that key arrives, dated Thursday. Nobody had received it before. What does the date show?",
+      "opciones": [
+        "Little: whoever had the key wrote it, and it could be after the theft",
+        "That it's from before the theft, because the date is inside what was signed",
+        "That it's fake, because the certificate was already revoked"
+      ],
+      "explicacion": "Little. The date being signed says that whoever had the key put it there, not that it's true: the thief can write “Thursday”. The most likely mistake is the second option. The third goes too far the other way: the photo may be authentic and have arrived late. What would help is something that doesn't depend on the camera, such as someone who received it on Thursday."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A report says: “Our certificates use P-384, so we're already prepared for quantum computers.” What do you answer?",
+      "opciones": [
+        "That it's true: P-384 is bigger than P-256",
+        "That it isn't, and certificates have to be removed and signatures checked by hand",
+        "That it isn't: it works for now, and the move to another like ML-DSA has to be planned"
+      ],
+      "explicacion": "That it works for now and its replacement has to be planned. P-384 is an elliptic curve, and a large quantum computer could break it: being bigger than P-256 doesn't change that. ML-DSA was designed to resist. The second option confuses the algorithm with the certificate: the chain, the limits and the lists work the same with another algorithm."
+    }
+  }
+}

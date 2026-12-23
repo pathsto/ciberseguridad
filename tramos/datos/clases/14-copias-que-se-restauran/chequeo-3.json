@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Volvé al club de remo. El error fue el jueves a las 16, y cada inscripción se guarda junto con su pago. ¿Qué copia restaurarías para recuperar las categorías?",
+      "opciones": [
+        "La del jueves: es la más nueva y las cantidades cierran",
+        "La del miércoles: es la última de antes del error y `integrity_check` da `ok`",
+        "La del martes: es de antes del error y las cantidades cierran"
+      ],
+      "correcta": 2,
+      "explicacion": "La del martes. La del jueves es coherente, pero se hizo seis horas después del error y lo tiene adentro. La del miércoles es anterior, pero hay 91 inscripciones y 88 pagos: como se guardan juntos, ese estado nunca se confirmó. El `ok` no lo contradice. Primero, que sea de antes; después, que sea coherente; recién ahí, la más nueva."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Mismo caso. Ya elegiste la copia. ¿Qué hacés con la base en uso, que tiene las categorías mal y las inscripciones de toda la semana?",
+      "opciones": [
+        "La dejo como está, restauro la copia en otra base y saco de ahí las categorías",
+        "La reemplazo por la copia: así todo vuelve a un estado que se sabe bueno",
+        "La borro después de restaurar, para que nadie use por error los datos malos"
+      ],
+      "correcta": 0,
+      "explicacion": "La dejo y restauro aparte. El error tocó una columna. La base en uso tiene además las inscripciones y los pagos que entraron después de la copia, y no están en otro lado. Reemplazarla corrige las categorías y pierde esos días. Borrarla, además, saca la única forma de revisar qué pasó. La que tiene un error puede ser la única que tiene lo demás."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para saber cuánto tardaría en volver, una cooperativa restauró una base de prueba de 100 filas: 2 segundos. La real tiene 3 millones. ¿Qué puede afirmar?",
+      "opciones": [
+        "Que tardaría unas 17 horas: 30.000 veces más filas, 30.000 veces más tiempo",
+        "Que tardaría apenas más, porque casi todo fue poner en marcha el programa",
+        "Que el procedimiento anda con esa prueba; el tiempo real todavía no lo sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el procedimiento anda. Las otras dos inventan una cuenta: no se sabe cuánto de esos 2 segundos fue arrancar y cuánto fue cargar filas, ni cómo crece. Hay que medir con un tamaño parecido y sumar lo que rodea al comando: conseguir la máquina, crear los roles, comprobar. Si nadie midió, lo honesto es decir que no se sabe."
+    }
+  ]
+}
