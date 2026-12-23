@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una farmacia quiere saber si `198.51.100.88`, que apareció en una alerta, está en una lista pública de direcciones sospechosas. ¿Cuál de estas formas cuenta menos sobre la farmacia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir la dirección en el buscador del sitio que publica la lista",
+        "Abrir esa dirección en el navegador, para ver qué contesta",
+        "Bajar la lista completa, como cada semana, y buscarla en la copia"
+      ],
+      "correcta": 2,
+      "explicacion": "Bajar la lista completa. El sitio ve que alguien la bajó, como todas las semanas, y no cuál de sus filas interesa. En el buscador, el pedido dice justo qué dirección viste. Abrirla es lo que más cuenta: le llega a quien la maneja, con la dirección de la farmacia y la hora."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Alguien quiere pegar treinta alertas en un asistente de IA público para que las resuma. Cambió los nombres de las personas por letras. Quedaron los nombres de los equipos, las horas y las reglas que avisaron. ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no: juntas, todavía muestran cómo es la organización",
+        "Que sí: sin nombres de personas ya no hay nada propio",
+        "Que sí, si en el pedido aclara que son datos privados"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no. Los equipos, los horarios y las reglas cuentan qué hay, cuándo se trabaja y qué se vigila; también, qué no. Una sola alerta dice poco y treinta dibujan un mapa. Aclarar que son privados es un pedido, no un límite: para entonces ya salieron. El resumen se puede hacer con una consulta propia o con un modelo que corra adentro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un teatro enriquece 25 alertas. Entran 25, salen 25, y cada dato tiene fuente y fecha. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cada dato es el que valía a la hora de la alerta",
+        "Que no se perdió ni se repitió ninguna alerta",
+        "Que las 25 ya se pueden ordenar sin mirar nada más"
+      ],
+      "correcta": 1,
+      "explicacion": "Eso, y que se puede volver a cada papel, que no es poco. Con el inventario de hoy también saldrían 25, con fuente y con fecha, y algún dueño sería otro. La fuente permite descubrirlo: se abre la fila y se comparan sus fechas con la hora de la alerta. Para ordenarlas falta, por lo menos, ver cuáles quedaron «sin dato»."
+    }
+  ]
+}

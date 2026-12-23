@@ -1,0 +1,32 @@
+{
+  "original": "ce6abb6164d4",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A pharmacy wants to know whether `198.51.100.88`, which appeared in an alert, is on a public list of suspicious addresses. Which of these ways says least about the pharmacy?",
+      "opciones": [
+        "Typing the address into the search box of the site that publishes the list",
+        "Opening that address in the browser, to see what it answers",
+        "Downloading the full list, as every week, and searching the copy"
+      ],
+      "explicacion": "Downloading the full list. The site sees that someone downloaded it, as every week, and not which of its rows is of interest. In the search box, the request says exactly which address you saw. Opening it is what tells most: it reaches whoever runs it, with the pharmacy’s address and the time."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Someone wants to paste thirty alerts into a public AI assistant to have them summarized. They replaced people’s names with letters. The names of the machines, the times and the rules that raised the alerts are still there. What do you tell them?",
+      "opciones": [
+        "No: together, they still show what the organization is like",
+        "Yes: without people’s names there is nothing of ours left",
+        "Yes, if the request makes clear that the data is private"
+      ],
+      "explicacion": "No. The machines, the hours and the rules tell what there is, when people work and what is being watched; also, what isn’t. A single alert says little and thirty draw a map. Saying they’re private is a request, not a limit: by then they have already left. The summary can be made with a query of your own or with a model that runs inside."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A theatre enriches 25 alerts. 25 go in, 25 come out, and each value has a source and a date. What is proven?",
+      "opciones": [
+        "That each value is the one that held at the time of the alert",
+        "That no alert was lost or repeated",
+        "That all 25 can now be put in order without looking at anything else"
+      ],
+      "explicacion": "That, and that you can go back to each paper, which is no small thing. With today’s inventory 25 would also come out, with a source and a date, and some owner would be a different one. The source lets you find that out: you open the row and compare its dates with the time of the alert. To put them in order, at the very least you still have to see which ones ended up with “no data”."
+    }
+  }
+}
