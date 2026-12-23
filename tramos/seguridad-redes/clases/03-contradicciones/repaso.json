@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una imprenta, `diseño` pregunta por ARP quién tiene la dirección del servidor, y el servidor le contesta. Las dos computadoras y `archivo` están en el mismo switch. Una captura hecha en `archivo` muestra la pregunta y ninguna respuesta. ¿Por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "La respuesta fue solo para `diseño`, y el switch no se la entregó a `archivo`",
+        "El servidor no contestó, y `diseño` se quedó sin saber su dirección MAC",
+        "La respuesta pasó por el router, que no se la reenvía a los demás equipos"
+      ],
+      "correcta": 0,
+      "explicacion": "La respuesta va dirigida a quien preguntó. Como en la clase 3 de Redes de datos, la pregunta es para todos y llega a `archivo`; la respuesta es para uno, y el switch la saca por el puerto de `diseño`. El error más probable es el segundo: tomar lo que no se ve como algo que no pasó. El router no interviene entre dos equipos de la misma red. Hoy vas a leer capturas hechas en una sola computadora, y esto decide qué podés afirmar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un club hay dos servidores DHCP, los dos previstos. Una notebook recibe una oferta de cada uno y elige la segunda. ¿Cómo se entera el primero de que no lo eligieron?",
+      "tipo": "opcion",
+      "opciones": [
+        "El segundo servidor le avisa que la dirección ya está ocupada",
+        "No se entera: espera a que venza el plazo que había ofrecido",
+        "La notebook manda su pedido a todos, y ahí dice a quién eligió"
+      ],
+      "correcta": 2,
+      "explicacion": "El REQUEST va a todos y lleva escrito a qué servidor eligió. Es de la clase 10 de Redes de datos: con un solo mensaje, el elegido se entera y el otro puede usar esa dirección para alguien más. La segunda opción sería el comportamiento si el REQUEST fuera solo para el elegido. Los servidores no se avisan entre ellos por este camino. Hoy te va a servir al revés: ese pedido para todos deja ver a quién eligió otro equipo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una computadora de una red que usa IPv6 muestra dos rutas por defecto. Una sale por la dirección `fe80::` del router. La otra, por una `fe80::` que nadie reconoce. Nadie tocó esa computadora. ¿De dónde salió la segunda?",
+      "tipo": "opcion",
+      "opciones": [
+        "De una respuesta de ARP que cambió la MAC del router",
+        "De un anuncio de router que mandó otro equipo de esa red",
+        "De una oferta de DHCP con un segundo servidor de nombres"
+      ],
+      "correcta": 1,
+      "explicacion": "De un anuncio de router. Como en la clase 6 de Redes de datos, un equipo arma su ruta por defecto de IPv6 con los anuncios que recibe, y la ruta apunta a la `fe80::` de quien lo mandó. ARP es de IPv4, y no crea rutas: une una IP con una MAC. Un servidor de nombres tampoco es una ruta. Hoy vas a ver quién puede mandar ese anuncio."
+    }
+  ]
+}

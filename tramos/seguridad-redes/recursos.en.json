@@ -1,5 +1,5 @@
 {
-  "original": "6df1f5230668",
+  "original": "c047d2c35243",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -32,6 +32,22 @@
     "dhcp-seguridad-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
       "por_que": "Class 3. Read: §7. Acknowledges that DHCP does not authenticate and that an unauthorized server can hand out a false configuration. Link only."
+    },
+    "arp-rfc": {
+      "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
+      "por_que": "Class 3. Read: “Packet Reception”. Shows that whoever receives an ARP message updates the pair it already had without checking who sends it. Link only."
+    },
+    "vecinos-rfc": {
+      "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
+      "por_que": "Class 3. Read: §11.1. Acknowledges that any host on the local network can announce itself as a router. Link only."
+    },
+    "ra-guard-rfc": {
+      "titulo": "RFC 6105: IPv6 Router Advertisement Guard",
+      "por_que": "Class 3. Read: §§2 and 3. Describes how a switch accepts router advertisements only from the expected ports, and on which networks it does not apply. Link only."
+    },
+    "ra-guard-limites-rfc": {
+      "titulo": "RFC 7113: Implementation Advice for IPv6 Router Advertisement Guard (RA-Guard)",
+      "por_que": "Class 3. Read: §§1 and 3. Warns that some versions of RA-Guard did not recognize every advertisement and tells manufacturers how to fix it. Link only."
     },
     "arpwatch-avisos": {
       "titulo": "arpwatch(8)",

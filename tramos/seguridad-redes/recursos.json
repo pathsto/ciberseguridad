@@ -89,6 +89,50 @@
       "revisado": null
     },
     {
+      "id": "arp-rfc",
+      "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
+      "autor": "David C. Plummer",
+      "url": "https://www.rfc-editor.org/rfc/rfc826.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «Packet Reception». Muestra que quien recibe un ARP actualiza la pareja que ya tenía sin comprobar quién lo manda. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "vecinos-rfc",
+      "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
+      "autor": "T. Narten, E. Nordmark, W. Simpson y H. Soliman",
+      "url": "https://www.rfc-editor.org/rfc/rfc4861.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §11.1. Reconoce que un equipo cualquiera de la red local puede anunciarse como router. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ra-guard-rfc",
+      "titulo": "RFC 6105: IPv6 Router Advertisement Guard",
+      "autor": "E. Levy-Abegnoli, G. Van de Velde, C. Popoviciu y J. Mohacsi",
+      "url": "https://www.rfc-editor.org/rfc/rfc6105.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§2 y 3. Describe cómo un switch acepta anuncios de router solo desde los puertos previstos, y en qué redes no se aplica. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ra-guard-limites-rfc",
+      "titulo": "RFC 7113: Implementation Advice for IPv6 Router Advertisement Guard (RA-Guard)",
+      "autor": "F. Gont",
+      "url": "https://www.rfc-editor.org/rfc/rfc7113.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§1 y 3. Advierte que algunas versiones de RA-Guard no reconocían todos los anuncios y dice a los fabricantes cómo corregirlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "arpwatch-avisos",
       "titulo": "arpwatch(8)",
       "autor": "Craig Leres, Lawrence Berkeley National Laboratory",
