@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Se filtró la clave de datos del archivo de donantes de un museo, junto con su caja. El museo le da otra clave de datos, vuelve a cifrar el archivo y destruye la clave filtrada. ¿Qué queda sin resolver?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los nombres que había en el archivo ese día: quien se llevó la copia los puede leer",
+        "Los demás archivos: hay que volver a cifrarlos con otras claves",
+        "Nada, si la clave filtrada se destruyó en todos los equipos del museo"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que se copió se puede leer. La persona tiene la caja vieja y su propia copia de la clave: destruir la del museo no toca la de ella. Volver a cifrar cuida el archivo de hoy en adelante. Los demás archivos tienen otras claves de datos, y nada de lo copiado lleva a ellas. Lo que falta no es criptografía: avisar a esas personas y decidir qué hacer."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un agente ordenó durante un mes los archivos de una inmobiliaria con la clave maestra en su configuración. El encargo terminó y le borraron la configuración. ¿Qué falta para que con esa clave ya no se puedan abrir los archivos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin la configuración, el agente ya no tiene la clave",
+        "Cambiar claves: pudo quedar en sus registros, sus mensajes o una copia",
+        "Pedirle al agente que confirme que la borró"
+      ],
+      "correcta": 1,
+      "explicacion": "Cambiar claves. La maestra pasó un mes en un lugar que la inmobiliaria no controla del todo, y borrar un archivo no muestra que no haya otras copias. Como además el agente pudo leer la carpeta, entran las claves de datos. Que el agente lo confirme no es una prueba: puede no saber dónde quedó. Si hubiera pedido las operaciones, alcanzaba con dejar de atenderlo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un club náutico le da a su agente una ventanilla que tiene la clave. La ventanilla abre cualquier archivo que le pidan y no anota nada. ¿Qué está protegido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los archivos y la clave: el agente no tiene cómo descifrar",
+        "Los archivos que no están en el encargo del agente",
+        "La clave, y no los archivos"
+      ],
+      "correcta": 2,
+      "explicacion": "La clave, nada más. El agente no puede descifrar por su cuenta, pero no le hace falta: pide y recibe. Si un texto lo engaña para que pida otro archivo, la ventanilla se lo abre, y nadie se entera. Para cuidar los archivos, la ventanilla necesita reglas sobre qué abre para cada encargo, y un registro para poder revisar después."
+    }
+  ]
+}

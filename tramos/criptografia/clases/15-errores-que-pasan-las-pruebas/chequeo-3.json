@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Volvé al museo del juguete: el pase es `0000` si en la carpeta existe un archivo `modo-prueba`, y si no, sale de `secrets`. Las veinte pruebas pasan. ¿Qué comprobás antes de confiar en los pases?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en la computadora que los da no exista ese archivo",
+        "Que las veinte pruebas pasen también en la computadora que los da",
+        "Que mil pases pedidos en la computadora de prueba salgan distintos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que ese archivo no esté donde se dan los pases, y mejor todavía sacar esa puerta del programa. Las veinte pruebas pasan con el archivo puesto: si lo copian junto con ellas, pasarían igual y todos los pases serían `0000`. Mil pases distintos en la computadora de prueba no dicen qué pasa en la otra. Un atajo para probar es parte del programa, y se encuentra leyéndolo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un equipo le pasa los 81 casos `ModifiedTag` a su función `abrir`. Se rechazan todos y los controles abren. ¿Qué sabe ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la función no acepta esos tags cambiados",
+        "Que el programa usa un nonce distinto en cada mensaje",
+        "Que la clave está bien guardada"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no acepta esos tags cambiados, y que no es porque rechace todo: los controles abren. Cada caso ya trae la clave y el nonce, así que no pasa por la parte del programa que los elige. El error más tentador es leer «pasa los casos publicados» como «el programa es seguro». Muestran algo útil y bien delimitado."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La clave de un archivo de fotos estuvo en el código, y el código se compartió con otro grupo. La sacaron de ahí y pusieron una nueva para las fotos de ahora en más. ¿Qué queda pendiente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la clave vieja ya no figura en ningún lado",
+        "Pedirle al otro grupo que borre el código que recibió",
+        "Las fotos que ya estaban cifradas con la clave vieja"
+      ],
+      "correcta": 2,
+      "explicacion": "Las fotos viejas: quien tenga la clave anterior y llegue a ellas las puede abrir. Hay que cifrarlas otra vez con la nueva y borrar las versiones viejas. Eso no alcanza a las copias que alguien ya se haya llevado. Pedir que borren el código puede estar bien, pero no hay manera de comprobar que lo hicieron ni que nadie la anotó. Que no figure en el código no la vuelve secreta otra vez."
+    }
+  ]
+}
