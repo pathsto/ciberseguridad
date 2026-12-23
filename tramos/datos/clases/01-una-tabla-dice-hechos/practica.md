@@ -64,6 +64,13 @@ Si la página no abre, hacé los puntos 2 a 4 con la primera lectura y anotá qu
    sqlite3 --version
    ```
 
+   `preparar.sh` necesita Bash y Python 3. Si te falta alguno, creá la carpeta y copiá la planilla a mano; alcanza para toda esta parte:
+
+   ```sh
+   mkdir trabajo
+   cp prestamos.sql trabajo/
+   ```
+
 2. Abrí `trabajo/prestamos.sql` con un editor de texto. Buscá la línea `PRIMARY KEY (socio)`: es la única que vas a cambiar. Las ocho filas ya están escritas.
 3. Cargá la planilla con esa primera clave:
 
@@ -116,7 +123,7 @@ Conseguiste las reglas de la biblioteca:
 > - Cada préstamo de una herramienta usa el recibo siguiente de un solo talonario. Los talonarios vienen numerados de fábrica y cada uno sigue donde terminó el anterior.
 
 1. Dos claves de la parte 2 quedaron sin descartar. Para cada una, escribí qué regla la respalda o qué caso permitido la rompe.
-2. Agregá a `trabajo/prestamos.sql`, antes de los `SELECT`, los recibos 209 y 210: dos préstamos que las reglas permitan y que una de esas dos claves rechace. Predecí qué pasa con cada clave y cargá el archivo con las dos.
+2. Agregá a `trabajo/prestamos.sql`, antes de los `SELECT`, los recibos 209 y 210: dos préstamos que las reglas permitan, elegidos para que una de esas dos claves rechace el segundo. Predecí qué pasa con cada clave y cargá el archivo con las dos.
 3. Ahora agregá el recibo 211, con los mismos datos que el 210 en las otras cuatro columnas. Con la clave `recibo`, ¿qué hace la base? ¿Es el mismo préstamo anotado dos veces o son dos préstamos? ¿Quién lo puede saber?
 4. **Un caso nuevo**, también ficticio. Un grupo de astronomía presta sus dos telescopios. Estas son las reservas de abril, que van a seguir en la misma tabla con las de los meses que vienen:
 
@@ -135,7 +142,7 @@ Ciro escribió: «La clave es `id`. Está para eso, no se repite en ninguna fila
 > - Cada noche, cada telescopio se reserva para una sola persona. Si alguien cancela, se borra la fila.
 > - Una persona puede reservar los dos telescopios la misma noche, para comparar.
 
-Entregá tu dictamen sobre lo que escribió Ciro, la clave que usarías vos con la regla que la respalda, una fila que las reglas permitan y la clave de Ciro rechace, y una que las reglas prohíban y la tuya rechace.
+Entregá tu dictamen sobre lo que escribió Ciro, la clave que usarías vos con la regla que la respalda, una fila que las reglas permitan y la clave de Ciro rechace, y una que las reglas prohíban y la tuya rechace. Hay más de una clave con una regla que la respalda: elegí una y mostrá también una fila que las reglas prohíban y que tu clave dejaría entrar.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

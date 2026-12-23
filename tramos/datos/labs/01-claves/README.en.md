@@ -1,5 +1,5 @@
 ---
-original: 2a0d3f56f479
+original: f765dcbf9b1a
 ---
 # Testing a key against a sheet
 
@@ -29,7 +29,7 @@ sqlite3 :memory: < trabajo/prestamos.sql
 
 In PowerShell: `sqlite3 :memory: ".read trabajo/prestamos.sql"`.
 
-A `UNIQUE constraint failed` message says that a row repeats the key’s values. That row didn’t get in, and the shell carried on with the others. If there was any message, `sqlite3` exits with 1. Depending on the version, the message starts with `Runtime error near line` or with `Error near line`.
+A `UNIQUE constraint failed` message says that a row repeats the key’s values. That row didn’t get in, and the shell carried on with the others. If there was any message, `sqlite3` exits with 1. Depending on the version, the message starts with `Runtime error near line`, `Error: near line` or `Error near line`.
 
 To check your answers about the round:
 

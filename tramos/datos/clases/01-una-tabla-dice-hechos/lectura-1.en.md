@@ -1,5 +1,5 @@
 ---
-original: eaffcb97fbfe
+original: 8efe6587a0b8
 ---
 # Each row states a fact
 
@@ -76,4 +76,4 @@ Look at the last two. The database accepted the row for Inés and jar 14 again, 
 
 The repeated row adds no fact: it says the same thing twice. But anyone adding up the scores for jar 14 will get 24 instead of 16. The same happens in an access log: if a load is repeated, attempts appear that never took place. How do you tell the database that the row was already there? That comes in the next reading.
 
-> **Source:** the definitions of row, column, table and domain, and the fact that order doesn’t matter, adapted from [Database Design, 2nd edition, chapter 7](https://eng.libretexts.org/Bookshelves/Computer_Science/Databases_and_Data_Structures/Database_Design_2e_(Watt)/01%3A_Chapters/1.07%3A_The_Relational_Data_Model), by Adrienne Watt, under a CC BY license (the page doesn’t give the version). Changes: translation, shortening and our own example. What `STRICT` does, from [STRICT Tables](https://www.sqlite.org/stricttables.html), by SQLite, in the public domain. Both in English. The output is real, from SQLite 3.51.0; in other versions the message changes a little, for example `Error near line 12`.
+> **Source:** the definitions of row, column, table and domain, and the fact that order doesn’t matter, adapted from [Database Design, 2nd edition, chapter 7](https://eng.libretexts.org/Bookshelves/Computer_Science/Databases_and_Data_Structures/Database_Design_2e_(Watt)/01%3A_Chapters/1.07%3A_The_Relational_Data_Model), by Adrienne Watt, under a CC BY license (the page doesn’t give the version). Changes: translation, shortening and our own example. What `STRICT` does, from [STRICT Tables](https://www.sqlite.org/stricttables.html), by SQLite, in the public domain. Both in English. The output is real, from SQLite 3.51.0; in other versions the message changes a little, for example `Error: near line 12` in 3.37 or `Error near line 12` in 3.53.

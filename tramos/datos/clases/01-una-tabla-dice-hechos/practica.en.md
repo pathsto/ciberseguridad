@@ -1,5 +1,5 @@
 ---
-original: c6c55a7217e4
+original: dbf8893deaf6
 ---
 # What distinguishes one loan from another
 
@@ -69,6 +69,13 @@ If the page doesn’t open, do points 2 to 4 with the first reading and note tha
    sqlite3 --version
    ```
 
+   `preparar.sh` needs Bash and Python 3. If you’re missing either one, create the folder and copy the sheet by hand; that’s enough for this whole part:
+
+   ```sh
+   mkdir trabajo
+   cp prestamos.sql trabajo/
+   ```
+
 2. Open `trabajo/prestamos.sql` with a text editor. Find the line `PRIMARY KEY (socio)`: it’s the only one you’ll change. The eight rows are already written.
 3. Load the sheet with that first key:
 
@@ -121,7 +128,7 @@ You got hold of the library’s rules:
 > - Each loan of one tool uses the next receipt from a single receipt book. The books come numbered from the factory and each one carries on where the previous one ended.
 
 1. Two keys from part 2 weren’t ruled out. For each one, write which rule supports it or which permitted case breaks it.
-2. Add receipts 209 and 210 to `trabajo/prestamos.sql`, before the `SELECT`s: two loans that the rules permit and that one of those two keys rejects. Predict what happens with each key and load the file with both.
+2. Add receipts 209 and 210 to `trabajo/prestamos.sql`, before the `SELECT`s: two loans that the rules permit, chosen so that one of those two keys rejects the second. Predict what happens with each key and load the file with both.
 3. Now add receipt 211, with the same data as 210 in the other four columns. With the key `recibo`, what does the database do? Is it the same loan written down twice or two loans? Who can know?
 4. **A new case**, also fictional. An astronomy group lends out its two telescopes. These are the April bookings, which will stay in the same table with those of the months to come (`persona` is the person, `telescopio` the telescope, `noche` the night, `norte` north and `sur` south):
 
@@ -140,7 +147,7 @@ Ciro wrote: “The key is `id`. That’s what it’s for, it isn’t repeated in
 > - Each night, each telescope is booked for one person only. If someone cancels, the row is deleted.
 > - A person can book both telescopes on the same night, to compare.
 
-Hand in your verdict on what Ciro wrote, the key you would use with the rule that supports it, a row that the rules permit and Ciro’s key rejects, and one that the rules forbid and yours rejects.
+Hand in your verdict on what Ciro wrote, the key you would use with the rule that supports it, a row that the rules permit and Ciro’s key rejects, and one that the rules forbid and yours rejects. More than one key has a rule that supports it: choose one, and also show a row that the rules forbid and that your key would let in.
 
 **To pick up later:** save your verdict before opening the solution.
 

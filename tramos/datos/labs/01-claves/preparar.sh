@@ -10,7 +10,7 @@ if [[ -e trabajo || -L trabajo ]]; then
         exit 1
     fi
 fi
-command -v python3 > /dev/null || { echo 'No encuentro python3: usá la ronda impresa de la práctica.' >&2; exit 1; }
+command -v python3 > /dev/null || { echo 'No encuentro python3. Para la parte 3, copiá prestamos.sql a trabajo/; para la 4, usá la ronda impresa.' >&2; exit 1; }
 python3 ronda.py armar "$@"
 cp prestamos.sql trabajo/prestamos.sql
 echo 'Listo: trabajo/prestamos.sql es la planilla de la clase; trabajo/ronda.sql, una ronda nueva.'

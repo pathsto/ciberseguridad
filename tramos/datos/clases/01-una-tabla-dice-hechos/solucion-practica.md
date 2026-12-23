@@ -85,7 +85,8 @@ Agregar columnas no lo arregla: (socio, herramienta, salida) rechazaría el 211,
 - **La clave:** (telescopio, noche), respaldada por «cada noche, cada telescopio se reserva para una sola persona».
 - **Permitida, y la de Ciro la rechaza:** `4, Tobías, norte, 2026-04-15`. El talonario del norte va por el 3, así que la próxima reserva es la 4, y ese `id` ya está en una fila del sur.
 - **Prohibida, y la nuestra la rechaza:** `7, Tobías, sur, 2026-04-13`. Esa noche el sur es de Ciro.
+- **Prohibida, y la nuestra la deja entrar:** `4, Tobías, sur, 2026-04-15`. El talonario del sur ya usó el 4, pero esa noche estaba libre.
 
-También sirve (telescopio, id): cada talonario nunca repite un número. Identifica bien cada reserva, y su fila prohibida es otro 4 del sur. Pero dejaría entrar dos reservas del mismo telescopio para la misma noche, con números distintos. Si elegiste esta, tu dictamen es correcto si lo dice.
+También es correcta (telescopio, id), respaldada por «nunca repite un número». Rechaza ese otro 4 del sur y deja entrar `7, Tobías, sur, 2026-04-13`, una segunda reserva para la misma noche. Las dos claves identifican cada reserva. Elegimos la primera porque frena que dos personas tengan el mismo telescopio la misma noche.
 
 (persona, noche) tampoco se repite en las seis filas, y la tercera regla la descarta: una persona puede reservar los dos telescopios la misma noche. (id, persona) tampoco se repite, y no la respalda ninguna regla: Nadia podría tener el 4 del sur y el 4 del norte.

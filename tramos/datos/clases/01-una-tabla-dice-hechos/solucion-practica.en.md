@@ -1,5 +1,5 @@
 ---
-original: 59c94967292b
+original: 844da61e2890
 ---
 # A reference answer
 
@@ -88,7 +88,8 @@ Adding columns doesn’t fix it: (socio, herramienta, salida) would reject 211, 
 - **The key:** (telescopio, noche), supported by “each night, each telescope is booked for one person only”.
 - **Permitted, and Ciro’s rejects it:** `4, Tobías, norte, 2026-04-15`. The north pad is at 3, so the next booking is 4, and that `id` is already in a row for the south telescope.
 - **Forbidden, and ours rejects it:** `7, Tobías, sur, 2026-04-13`. That night the south telescope is Ciro’s.
+- **Forbidden, and ours lets it in:** `4, Tobías, sur, 2026-04-15`. The south pad has already used number 4, but that night was free.
 
-(telescopio, id) also works: each pad never repeats a number. It identifies each booking correctly, and its forbidden row is another number 4 for the south telescope. But it would let in two bookings of the same telescope for the same night, with different numbers. If you chose this one, your verdict is correct if it says so.
+(telescopio, id) is also correct, supported by “never repeats a number”. It rejects that other number 4 for the south telescope and lets in `7, Tobías, sur, 2026-04-13`, a second booking for the same night. Both keys identify each booking. We chose the first because it stops two people from having the same telescope on the same night.
 
 (persona, noche) isn’t repeated in the six rows either, and the third rule rules it out: a person can book both telescopes on the same night. (id, persona) isn’t repeated either, and no rule supports it: Nadia could have number 4 for the south and number 4 for the north.

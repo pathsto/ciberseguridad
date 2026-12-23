@@ -26,7 +26,7 @@ sqlite3 :memory: < trabajo/prestamos.sql
 
 En PowerShell: `sqlite3 :memory: ".read trabajo/prestamos.sql"`.
 
-Un aviso `UNIQUE constraint failed` dice que una fila repite los valores de la clave. Esa fila no entró, y la consola siguió con las demás. Si hubo algún aviso, `sqlite3` sale con 1. Según la versión, el aviso empieza con `Runtime error near line` o con `Error near line`.
+Un aviso `UNIQUE constraint failed` dice que una fila repite los valores de la clave. Esa fila no entró, y la consola siguió con las demás. Si hubo algún aviso, `sqlite3` sale con 1. Según la versión, el aviso empieza con `Runtime error near line`, `Error: near line` o `Error near line`.
 
 Para comprobar tus respuestas sobre la ronda:
 

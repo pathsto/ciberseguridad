@@ -1,5 +1,5 @@
 ---
-original: 0decd831e394
+original: 75e1c49ff519
 ---
 # Your revised decision
 
@@ -20,7 +20,7 @@ Write a clean version of:
 - the sentence with blanks for the loan sheet and two things that no row says;
 - the table of the six keys, with what you predicted and what the database did;
 - what `check.sh` said the first time, or your comparison with the printed round;
-- the two rows that the rules permitted and a key rejected;
+- the two loans that the rules permitted, and which one a key rejected;
 - your verdict on the telescope bookings.
 
 Explain in your own words, without copying the reading, why a key that didn’t fail with this data still needs a rule to support it.
