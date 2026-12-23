@@ -1,5 +1,5 @@
 ---
-original: 6cf7d28a3d38
+original: 56771fdfa541
 ---
 # Two limits that are decided beforehand
 
@@ -26,7 +26,7 @@ Fictional case. A workshop repairs the fridges of the neighbourhood’s shops. R
 
 **Time limit: 5 hours.** It comes from the first harm that more work cannot fix.
 
-For the other limit, Rosa asked herself what happens if requests that were already entered are lost. A lost request is a shop waiting for someone who is not coming. The workshop’s phone keeps the calls from the last 2 hours, and those people can be called back.
+For the other limit, Rosa asked herself what happens if requests that were already entered are lost. A lost request is a shop waiting for someone who is not coming. Each request from the form also reaches the workshop’s phone as a message, and the phone keeps the ones from the last 2 hours: those can be entered again.
 
 **Data limit: 2 hours.** It comes from what can be put together again some other way.
 

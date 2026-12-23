@@ -1,6 +1,6 @@
 # Solución: el reloj de cartas
 
-Tu hoja puede tener otras palabras y otras soluciones. Tienen que coincidir las horas de la parte 1 y los tres huecos.
+Tu hoja puede tener otras palabras y otras soluciones. Tienen que coincidir las horas de la parte 1 y los tres huecos que frenan el plan o le suman tiempo: el rato del comienzo, los teléfonos y el aviso. Si además anotaste que falta escribir dónde está la clave, también está bien: hay que escribirlo, aunque no frene nada.
 
 ## 1. El ensayo
 
@@ -30,7 +30,7 @@ El plan estaba bien sumado y falló igual. La suma no podía mostrar dónde esta
 >
 > **Mientras tanto.** Pedidos por teléfono, en papel: nombre, teléfono, idioma, nivel y hora.
 >
-> **Avisar.** En el contestador de la sede y en un cartel en la puerta: «No podemos inscribir por internet. Llamá a la sede. Si ya te habías inscripto, te avisamos si hace falta algo». No se usa el correo, que está caído.
+> **Avisar.** En un cartel en la puerta: «No podemos inscribir por internet. Llamá a la sede. Si ya te habías inscripto, te avisamos si hace falta algo». En el contestador de la sede: «No podemos inscribir por internet. Dejá tu nombre y tu teléfono y te llamamos. Si ya te habías inscripto, te avisamos si hace falta algo». Esto llega a quien pasa o llama; al resto se le escribe cuando vuelve el correo.
 >
 > **Orden, si la falla es a las 16:00 y Darío empieza a las 16:15**
 >

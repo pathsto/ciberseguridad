@@ -1,9 +1,9 @@
 ---
-original: f3fb60bb3583
+original: ae2810516892
 ---
 # Solution: the clock made of cards
 
-Your sheet may have other words and other solutions. The times in part 1 and the three gaps have to match.
+Your sheet may have other words and other solutions. The times in part 1 have to match, and so do the three gaps that hold the plan up or add time to it: the time at the beginning, the phone numbers and the notice. If you also noted that where the key is still has to be written down, that is right too: it has to be written, even though it does not hold anything up.
 
 ## 1. The rehearsal
 
@@ -33,7 +33,7 @@ The plan was added up correctly and it failed all the same. The sum could not sh
 >
 > **In the meantime.** Requests by phone, on paper: name, phone number, language, level and time.
 >
-> **Telling people.** On the answering machine at the premises and on a sign on the door: “We cannot enrol people online. Call the school. If you had already enrolled, we will let you know if anything is needed”. Email is not used, because it is down.
+> **Telling people.** On a sign on the door: “We cannot enrol people online. Call the school. If you had already enrolled, we will let you know if anything is needed”. On the answering machine at the premises: “We cannot enrol people online. Leave your name and phone number and we will call you. If you had already enrolled, we will let you know if anything is needed”. This reaches whoever comes by or calls; everyone else is written to when email is back.
 >
 > **Order, if the failure is at 16:00 and Darío starts at 16:15**
 >

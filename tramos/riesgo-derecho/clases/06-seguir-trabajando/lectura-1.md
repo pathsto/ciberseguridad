@@ -23,7 +23,7 @@ Caso ficticio. Un taller arregla las heladeras de los comercios del barrio. Los 
 
 **Límite de tiempo: 5 horas.** Sale del primer daño que no se arregla con más trabajo.
 
-Para el otro límite, Rosa se preguntó qué pasa si se pierden pedidos ya cargados. Un pedido perdido es un comercio que espera a alguien que no va a ir. El teléfono del taller guarda las llamadas de las últimas 2 horas, y a esas personas se las puede volver a llamar.
+Para el otro límite, Rosa se preguntó qué pasa si se pierden pedidos ya cargados. Un pedido perdido es un comercio que espera a alguien que no va a ir. Cada pedido del formulario llega también como mensaje al teléfono del taller, que guarda los de las últimas 2 horas: esos se pueden volver a cargar.
 
 **Límite de datos: 2 horas.** Sale de lo que se puede reconstruir por otro camino.
 
