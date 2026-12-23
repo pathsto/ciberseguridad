@@ -1,0 +1,55 @@
+{
+  "original": "173539653474",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bicycle shop used to repair everything in 3 days. Now a program orders the repairs: 45 customers wait 2 days and 5 wait 12. The owner says: “With the change, it's all the same to the customers.” What do you answer?",
+      "opciones": [
+        "That it's wrong: now the average is 7 days and before it was 3",
+        "That the average didn't change, but 45 gain a day and 5 lose nine",
+        "That it's right: in total, the 50 wait the same days as before"
+      ],
+      "explicacion": "The average is the same: 45 × 2 + 5 × 12 is 150, and 150 divided by 50 is 3. The first option averages 2 and 12 without counting customers. The third gets the total right and jumps from there to it being the same for each person. An average can stay still while every group changes."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A club compares three ways of giving out appointments. With P, members wait 4 days and neighbors, 10. With Q, 7 and 6. With R, 9 and 5. Which is best for the worst-off group?",
+      "opciones": [
+        "P, because members wait 4",
+        "R, because neighbors drop to 5",
+        "Q, because those who wait longest wait 7"
+      ],
+      "explicacion": "Q. The group that waits longest is: with P, the neighbors, 10; with Q, the members, 7; with R, the members, 9. The lowest number is 7. The most common mistake is going for R: it looks at the neighbors, who were the worst off with P, and doesn't notice that with R the worst off are someone else."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A library's fact sheet says: “The program lost 2 out of 60 requests made by email. The ones made at the desk also go through the program, and nobody checked them.” What do you write in “How likely” for the desk?",
+      "opciones": [
+        "Not known; I'd check some of those requests",
+        "2 out of 60, because the same program orders them",
+        "0 of those checked, and I explain it next to it"
+      ],
+      "explicacion": "Not known, and you say how to find it out. The second option assumes the program fails equally with both, and there's no fact that shows it. The third seems careful, but none were checked: 0 out of 0 says nothing, and someone reading quickly is left with the zero."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A program signs people up for a cooking workshop and removes 3 out of every 200 by mistake. Whoever was left out used to lose their place. As of today, they get it back with a phone call. Which cells of the table change?",
+      "opciones": [
+        "How likely it is and how many people it falls on",
+        "How serious it is and whether it can be undone",
+        "None, until someone calls and gets it back"
+      ],
+      "explicacion": "How serious it is and whether it can be undone. The program makes mistakes just as often: 3 out of every 200. What changed is what happens after each mistake. In the practice it was the other way round, a mistake that could no longer be fixed, and the same cells are reviewed. There would still be something to find out: whether people who are removed are told in time to call."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A grocery store's fact sheet says: “1. A program orders the deliveries. 2. Customers in the center get them two hours earlier and those on the outskirts, one hour later. 3. Nora delivers by bicycle and now rides 12 more kilometers a day. 4. Nora doesn't use the program: she gets a printed list.” The table has one row for the center and another for the outskirts. What's missing?",
+      "opciones": [
+        "Nothing: the two groups that get deliveries are there",
+        "A row for whoever programmed the order of deliveries",
+        "A row for Nora, even though she doesn't use the program"
+      ],
+      "explicacion": "Nora. The system changes something concrete for her, 12 kilometers a day, and you don't have to use it to be affected. It's a burden that also doesn't show up if you only look at how long customers wait. For whoever programmed it, the sheet doesn't show any change. Before comparing options, check that everyone who pays something is there."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An electricity cooperative repairs power cuts in 250 homes in town and 50 along the road. Average hours of waiting: today, 6 in town and 10 along the road; with program R, 3 and 16; with program S, 6 and 8. In the trial, R marked as repaired a cut along the road that was still going on, and the home sorted it out with a phone call. For today, nobody counted those mistakes. Work out the three averages, say which option has the lowest average and which is best for the worst-off group. Choose one of the three, say who it leaves worse off, name something that's not known and say whether your choice changes when phones along the road stop working during power cuts.",
+      "respuesta_modelo": "Today: (250 × 6 + 50 × 10) ÷ 300 = 6.7. R: (250 × 3 + 50 × 16) ÷ 300 = 5.2. S: (250 × 6 + 50 × 8) ÷ 300 = 6.3. The lowest average is R's and the one that's best for the worst-off group is S: 8 hours, against 10 and 16. I choose S: nobody waits longer than today. It leaves the 250 homes in town worse off, since with R they'd wait 3 hours less. It's not known how many cuts are marked as repaired today when they aren't; I'd check last month's repeated complaints. Without a phone, that mistake by R can no longer be fixed with a call and the home may be left without power without anyone knowing. My choice holds, with even more reason.",
+      "explicacion": "The calculations have a single answer and the choice doesn't. For R: 250 homes wait half as long, and there was 1 mistake in 50 homes along the road. If you choose it, you have to say that the road waits 6 hours longer than today and look at that mistake again, since without a phone it's more serious and harder to undo. You can also stand by R by saying why you accept it. Check whether you wrote “not known” for today, instead of zero, and whether you said who you leave worse off, with how many homes and how many hours."
+    }
+  }
+}
