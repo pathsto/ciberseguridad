@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `ls -l` muestra `-rw-r----- 1 beto taller medidas.txt`. Carla no es `beto`, y su cuenta está en el grupo `taller`. ¿Qué puede hacer con el contenido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leerlo y modificarlo",
+        "Leerlo, pero no modificarlo",
+        "Nada: el archivo es de `beto`"
+      ],
+      "correcta": 1,
+      "explicacion": "Leerlo. Como viste en Permisos de archivos, el kernel elige una sola clase. Carla no es la dueña y está en el grupo, así que le tocan los tres caracteres del medio: `r--`. La primera opción usa los permisos del dueño, y la tercera, los de las demás. Hoy importa quién es el dueño: vas a ver qué pasa con ese dato cuando su cuenta deja de existir."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El panel de una pileta deja entrar de dos maneras: con la contraseña o con un código que llega por correo. Con cualquiera de las dos alcanza. ¿Cuántas cosas tiene que conseguir otra persona para entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una: son dos entradas, y cada una abre sola",
+        "Dos: la contraseña y el código son factores distintos",
+        "Dos, salvo que la contraseña sea corta"
+      ],
+      "correcta": 0,
+      "explicacion": "Una. Como viste en Autenticación, dos factores suman cuando se piden los dos en el mismo ingreso. Acá son caminos alternativos: agregan una forma de entrar, no una comprobación. El largo de la contraseña cambia lo difícil que es ese camino y no toca el otro. En esta clase vas a contar por cuántos caminos se entra a una cuenta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A un programa que publica fotos le sacaron el permiso de borrar. Lo prueban: publica una foto sin problemas. ¿Qué prueba falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Publicar varias más, para ver que anda siempre",
+        "Ninguna: el programa hace su tarea",
+        "Que intente borrar una y no pueda"
+      ],
+      "correcta": 2,
+      "explicacion": "La del otro lado. Como viste en Defensa en capas, el privilegio mínimo se comprueba con dos pruebas: que pueda hacer lo que necesita y que no pueda hacer lo demás. Publicar muchas fotos repite la primera. Sin la segunda, el permiso de borrar podría seguir ahí y nadie lo notaría. Cerrar una cuenta se prueba igual: hay que intentar entrar."
+    }
+  ]
+}

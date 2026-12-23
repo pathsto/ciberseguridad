@@ -38,6 +38,7 @@
     {
       "numero": 1,
       "titulo": "Cada cuenta, con dueño y motivo",
+      "carpeta": "01-cada-cuenta",
       "practica": "Qué se aprende: decidir qué cuentas tienen que existir y distinguir una contraseña bloqueada de una cuenta cerrada. Leer §8.4.4 de El manual del Administrador de Debian y §6.2 de la guía ANSSI-BP-028, en inglés. Con una lista ficticia de personas y servicios, predecir y comparar con getent, passwd -S y chage -l qué cuentas de la máquina virtual sobran, faltan o no tienen responsable. Un script deja una cuenta de prueba con contraseña y con una clave de SSH, solo en la propia máquina: bloquearle la contraseña, comprobar que la clave todavía entra, vencer la cuenta y comprobar que ya no entra por ningún camino. Buscar los archivos que quedarían sin dueño antes de borrar una cuenta. Resultado: una tabla con cuenta, responsable, motivo, estado y la prueba de cada uno. No necesita otra clase del tramo."
     },
     {
