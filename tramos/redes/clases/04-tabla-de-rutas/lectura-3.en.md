@@ -1,5 +1,5 @@
 ---
-original: 187626f946f6
+original: ab92ae97b668
 ---
 # The way back is decided separately
 
@@ -15,7 +15,7 @@ A `ping` sends a request and waits for a reply. The reply is a new packet: the p
 Three consequences follow:
 
 - That `r1` and `r2` know how to reach the workshop says nothing about whether they know how to reach the counter. They are different rows.
-- The way there and the way back can use different paths, and everything still works.
+- The way there and the way back can use different paths, and that alone isn’t a fault. But it doesn’t always work: depending on the `rp_filter` setting, a Linux machine may discard a packet if the reply wouldn’t go out through the same interface it came in by.
 - If the way back fails, the plotter **received** the request. It’s on and connected, and from the till it looks as if it were off.
 
 ## What silence says
@@ -53,4 +53,4 @@ Before the check, write down what the `ping` from `r2` proves and what it doesn�
 - The way back is decided separately from the way there, with another destination and from the other end.
 - A `ping` with no reply doesn’t say which of the two is missing. An observation at the destination does.
 
-> **Source:** that a machine chooses the route by each packet’s destination address, from §3.3.4 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), by Larry Peterson and Bruce Davie. That a router without a route may report it, and that it reports it to the source of that packet, from “Destination Unreachable Message,” in [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). Both are only linked. The case, the tables and the reasoning are our own.
+> **Source:** that a machine chooses the route by each packet’s destination address, from §3.3.4 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), by Larry Peterson and Bruce Davie. That a router without a route may report it, and that it reports it to the source of that packet, from “Destination Unreachable Message,” in [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). `rp_filter`, from the [Linux kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). All three are only linked. The case, the tables and the reasoning are our own.

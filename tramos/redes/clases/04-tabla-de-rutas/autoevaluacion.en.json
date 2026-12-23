@@ -1,5 +1,5 @@
 {
-  "original": "091cc4e7883b",
+  "original": "626877422e4b",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A library’s router has `10.8.0.0/16` via the North router and nothing else towards those addresses. Someone adds `10.8.4.0/24` via the South router, which is unplugged. Both rows stay in the table. Which destinations does the library stop reaching?",
@@ -49,7 +49,7 @@
         "Change the `/16` so that it goes via B, and add `10.2.3.0/24` via A",
         "Set the default route via B, and leave the `/16` via A as it is"
       ],
-      "explicacion": "Add the `/24`. Both rows cover `10.2.3.x` and the longest wins; the rest of `10.2.x.x` still goes via A. The second option does exactly the opposite. The third changes nothing for `10.2.3.x`, because the `/16` is longer than the default route, and it also diverts everything that had no other row. This change decides only the way there. The replies will come back whichever way the tables on the other side say: it may be via A, and that isn’t a fault."
+      "explicacion": "Add the `/24`. Both rows cover `10.2.3.x` and the longest wins; the rest of `10.2.x.x` still goes via A. The second option does exactly the opposite. The third changes nothing for `10.2.3.x`, because the `/16` is longer than the default route, and it also diverts everything that had no other row. This change decides only the way there. The replies will come back whichever way the tables on the other side say: it may be via A, and that alone isn’t a fault. It’s still worth testing: depending on the `rp_filter` setting, a Linux machine on the path may discard packets that come in through an interface other than the one it would use to reply."
     }
   }
 }

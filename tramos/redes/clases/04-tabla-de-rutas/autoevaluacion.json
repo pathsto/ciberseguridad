@@ -65,7 +65,7 @@
         "Poner la ruta por omisión por B, y dejar la `/16` por A como está"
       ],
       "correcta": 0,
-      "explicacion": "Agregar la `/24`. Para `10.2.3.x` entran las dos filas y gana la más larga; el resto de `10.2.x.x` sigue por A. La segunda opción hace justo lo contrario. La tercera no cambia nada para `10.2.3.x`, porque la `/16` es más larga que la ruta por omisión, y además desvía todo lo que no tenía otra fila. Este cambio decide solo la ida. Las respuestas van a volver por donde digan las tablas del otro lado: puede ser por A, y eso no es una falla."
+      "explicacion": "Agregar la `/24`. Para `10.2.3.x` entran las dos filas y gana la más larga; el resto de `10.2.x.x` sigue por A. La segunda opción hace justo lo contrario. La tercera no cambia nada para `10.2.3.x`, porque la `/16` es más larga que la ruta por omisión, y además desvía todo lo que no tenía otra fila. Este cambio decide solo la ida. Las respuestas van a volver por donde digan las tablas del otro lado: puede ser por A, y eso solo no es una falla. Conviene probarlo igual: según el ajuste `rp_filter`, un equipo Linux del camino puede descartar paquetes que entran por una interfaz distinta de la que usaría para contestar."
     }
   ]
 }

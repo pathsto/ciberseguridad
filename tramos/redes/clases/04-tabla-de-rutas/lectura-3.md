@@ -12,7 +12,7 @@ Un `ping` manda un pedido y espera una respuesta. La respuesta es un paquete nue
 De ahí salen tres consecuencias:
 
 - Que `r1` y `r2` sepan llegar al taller no dice nada de si saben llegar al mostrador. Son filas distintas.
-- La ida y la vuelta pueden usar caminos distintos, y todo anda igual.
+- La ida y la vuelta pueden usar caminos distintos, y eso solo no es una falla. Pero no siempre anda: según el ajuste `rp_filter`, un equipo Linux puede descartar un paquete si la respuesta no saldría por la misma interfaz por la que entró.
 - Si la vuelta falla, el plotter **recibió** el pedido. Está encendido y conectado, y desde la caja parece apagado.
 
 ## Qué dice un silencio
@@ -50,4 +50,4 @@ Antes del chequeo, escribí qué prueba el `ping` desde `r2` y qué no. Pista: f
 - La vuelta se decide aparte de la ida, con otro destino y desde el otro extremo.
 - Un `ping` sin respuesta no dice cuál de las dos falta. Lo dice una observación en el destino.
 
-> **Fuente:** que un equipo elige la ruta por la dirección de destino de cada paquete, del §3.3.4 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), de Larry Peterson y Bruce Davie. Que un router sin ruta puede avisar, y que le avisa al origen de ese paquete, de «Destination Unreachable Message», en [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). Los dos solo se enlazan. El caso, las tablas y el razonamiento son propios.
+> **Fuente:** que un equipo elige la ruta por la dirección de destino de cada paquete, del §3.3.4 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), de Larry Peterson y Bruce Davie. Que un router sin ruta puede avisar, y que le avisa al origen de ese paquete, de «Destination Unreachable Message», en [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). `rp_filter`, de la [documentación del kernel de Linux](https://docs.kernel.org/networking/ip-sysctl.html). Los tres solo se enlazan. El caso, las tablas y el razonamiento son propios.
