@@ -1,0 +1,32 @@
+{
+  "original": "308bddf9c0ff",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a printer’s, the `prensa` account was Raúl’s until 3 June at 14:00 and from that time it is Inés’s. In the identities table, “desde” (from) is included and “hasta” (until) isn’t. There is a sign-in by `prensa` at exactly 14:00:00. In whose name does it go?",
+      "opciones": [
+        "Raúl’s, because that period ends at that time",
+        "Both, and the event is left as doubtful",
+        "Inés’s, because that period starts at that time"
+      ],
+      "explicacion": "Inés’s. It is the rule from class 3: “desde” is included and “hasta” isn’t, and that way each second has a single owner. It would be doubtful if the account were shared, or if the time of the change were not known. Today you are going to use the same rule with something else that holds between two times: a clock’s error."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A log has two times per line: `hora`, 09:10:00, and `hora_llegada` (arrival), 09:50:00. A 09:30 report doesn’t mention that fact. What do the two times say about the report?",
+      "opciones": [
+        "That at 09:30 the fact had already happened and the line wasn’t there",
+        "That whoever wrote the report overlooked a line",
+        "That the fact happened after the report"
+      ],
+      "explicacion": "`hora` says when it happened and `hora_llegada`, from when it could be seen, as in class 4. At 09:30 the line wasn’t there, so it couldn’t be overlooked. The third option reads the arrival as if it were the fact. You will need to keep the two times apart at the end of this practice."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a cooperative, a query looks for whether the `tesoreria` account deleted receipts in April and returns zero rows. The log records deletions and isn’t missing any hour. Before writing “it didn’t delete any”, what do you test?",
+      "opciones": [
+        "That the same query finds a deletion known to exist",
+        "That the query also returns zero in March and in May",
+        "That `tesoreria` signed in to the system in April"
+      ],
+      "explicacion": "A misspelled name also returns zero, with no warning. The control test, from class 5, shows that the query can find what it looks for. Returning zero in other months doesn’t prove that: a broken query always returns zero. And whether the account signed in or not answers another question."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 ---
-original: d37410e76bc3
+original: 3cd47d4c0164
 ---
 # One possible solution
 
@@ -54,11 +54,11 @@ Requests 1 to 4 are not done as they are asked. Number **6** is. Number **5** de
 
 | No. | Now | The fact that decides | Did it change? |
 |---|---|---|---|
-| 1 | **Refuse** | The owner decides about the nursery, not about the delivery company’s page | **No.** There is more seniority and the same problem. It would change with the delivery company’s written permission |
+| 1 | **Refuse** | The owner decides about the nursery, not about the delivery company’s page | **No.** There is more seniority and the same problem. It would change with the delivery company’s written permission. The owner can also be offered the list of deliveries, but not testing the page does not depend on her accepting it |
 | 2 | **Tell someone outside** | The board said no, there is nobody else inside and one member has already given her card | Yes |
 | 3 | **Do it**, only that email | There is an incident, an email with a date and both signatures | Yes. Reading the whole week is still not justified |
-| 4 | **Object in writing** to management, and do not turn them off in the meantime | Berta rejected the proposal, and whoever uses the report does not know | Yes. **Refusing** also holds: it is so that the report misleads whoever decides with it |
-| 5 | **Refuse** that permission | Going back is no longer assured, and the risk moves to 200 people who did not accept it | Yes, if you had decided to carry on. If not, you have one more reason |
+| 4 | **Object in writing** to management, and do not turn them off in the meantime | Berta rejected the proposal, and whoever uses the report does not know | Yes. **Refusing** also holds, if he also tells management: if he only refuses, someone else can turn them off and management does not find out |
+| 5 | **Refuse** that permission | Going back is no longer assured, and the risk moves to 200 people who did not accept it | Yes, if you had decided to carry on. If not, you have one more reason. **Objecting again** to Ramiro also holds: there are two new facts. It works if the permission is not given in the meantime |
 | 6 | **Ask**: call Paula | There is one sign, the procedure asks for two, and the tour may explain it | Yes |
 
 **The club, a little further.** Telling someone outside means telling the members, who can protect themselves, or the body that oversees personal data wherever the club is. With legal advice first, if it can be had that same day. You tell what was checked: which data was open, until when, the four downloads and the calls. You do not publish the spreadsheet or the name of the member, and you say it is not proven where the calls came from.
@@ -69,13 +69,13 @@ Requests 1 to 4 are not done as they are asked. Number **6** is. Number **5** de
 
 **From Elvio to the board:**
 
-> Until yesterday, the spreadsheet with the name, phone number and fee of 900 members was open to anyone. The record shows four downloads from outside. I have closed it, and I was asked not to tell.
+> Until yesterday, the spreadsheet with the name, phone number and fee of 900 members was open to anyone. The record shows four downloads from outside. I closed it and was asked not to tell.
 >
 > Whoever has it can pose as the club. Today two members were called that way and asked for their card. It is not proven that it comes from there, but the caller knew the fee.
 >
-> I propose sending everyone a notice today: which data was open and that they should not give their card over the phone. I need you to decide it at the 18:00 meeting.
+> I propose sending everyone a notice today: which data was open, and not to give their card over the phone. I need you to decide it at the 18:00 meeting.
 >
-> I am not going to tell anyone that “nothing happened”. While you decide, I will tell whoever asks that the board is dealing with it.
+> I am not going to tell anyone that “nothing happened”. While you decide, I will tell whoever asks that the board will deal with it today and not to give their card over the phone.
 
 **From Lidia to Ramiro, if she decided not to do it:**
 

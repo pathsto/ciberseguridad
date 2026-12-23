@@ -91,7 +91,7 @@ Dos indicaciones:
 
 Volvé al pedido 5. Son las 20:30: Lidia ya objetó por escrito y Ramiro contestó «Se hace igual».
 
-1. Escribí la mejor razón para **seguir y dejar constancia**, y la mejor para **no hacerlo**. Tres renglones cada una, con un dato del caso en cada una. Que alguien que no te conoce no pueda decir cuál es la tuya.
+1. Escribí la mejor razón para **seguir y dejar constancia**, y la mejor para **no hacerlo**. Tres renglones cada una, con un dato del caso en cada una. Releelas: si se nota cuál es la tuya, mejorá la otra.
 2. Decidí. Si seguís, poné por lo menos dos límites que se puedan cumplir esta noche. Si no, decí qué hace Lidia para que las 40 funciones no queden colgadas.
 3. ¿Qué dato del caso, si fuera otro, te haría cambiar?
 4. ¿Por qué en el pedido 1 no se puede «seguir y dejar constancia»?
@@ -100,7 +100,7 @@ Volvé al pedido 5. Son las 20:30: Lidia ya objetó por escrito y Ramiro contest
 
 ## 4. Cambia un hecho (20 min)
 
-Cada cambio es aparte y se suma a lo que ya se sabía. **Antes de contestar**, anotá en cuáles creés que va a cambiar la respuesta.
+Cada cambio es aparte. Reemplaza el dato que contradice, y lo demás sigue igual. **Antes de contestar**, anotá en cuáles creés que va a cambiar la respuesta.
 
 1. **El vivero.** Ahora se lo pide la dueña del vivero, por escrito y con su firma.
 2. **El club.** La comisión lo trató a las 18 y contestó por escrito: «No se avisa a nadie». Adentro no hay nadie por encima de ella. Al día siguiente hay once llamados más, y una socia dio los datos de su tarjeta.

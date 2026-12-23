@@ -51,11 +51,11 @@ Los pedidos 1 a 4 no se hacen tal como los piden. El **6** sí. El **5** depende
 
 | N.º | Ahora | El hecho que decide | ¿Cambió? |
 |---|---|---|---|
-| 1 | **Negarse** | La dueña decide sobre el vivero, no sobre la página de los fletes | **No.** Hay más jerarquía y el mismo problema. Cambiaría con el permiso escrito de la empresa de fletes |
+| 1 | **Negarse** | La dueña decide sobre el vivero, no sobre la página de los fletes | **No.** Hay más jerarquía y el mismo problema. Cambiaría con el permiso escrito de la empresa de fletes. A la dueña también se le puede ofrecer la lista de entregas, pero no probar la página no depende de que la acepte |
 | 2 | **Avisar afuera** | La comisión dijo que no, no hay nadie más adentro y una socia ya dio su tarjeta | Sí |
 | 3 | **Hacerlo**, solo ese correo | Hay incidente, un correo con fecha y las dos firmas | Sí. Leer la semana entera sigue sin corresponder |
-| 4 | **Objetar por escrito** ante la dirección, y no apagarlas mientras tanto | Berta rechazó la propuesta, y quien usa el informe no lo sabe | Sí. También se sostiene **negarse**: es para que el informe engañe a quien decide con él |
-| 5 | **Negarse** a ese permiso | Volver atrás ya no está asegurado, y el riesgo pasa a 200 personas que no lo aceptaron | Sí, si habías decidido seguir. Si no, tenés una razón más |
+| 4 | **Objetar por escrito** ante la dirección, y no apagarlas mientras tanto | Berta rechazó la propuesta, y quien usa el informe no lo sabe | Sí. También se sostiene **negarse**, si además se lo cuenta a la dirección: si solo se niega, otra persona puede apagarlas y la dirección no se entera |
+| 5 | **Negarse** a ese permiso | Volver atrás ya no está asegurado, y el riesgo pasa a 200 personas que no lo aceptaron | Sí, si habías decidido seguir. Si no, tenés una razón más. También se sostiene **objetar otra vez** ante Ramiro: hay dos hechos nuevos. Vale si mientras tanto no se da el permiso |
 | 6 | **Preguntar**: llamar a Paula | Hay una señal, el procedimiento pide dos, y la gira puede explicarla | Sí |
 
 **El club, un poco más.** Avisar afuera es decírselo a los socios, que pueden cuidarse, o al organismo que controle los datos personales donde esté el club. Con una consulta legal antes, si se puede hacer ese mismo día. Se cuenta lo comprobado: qué datos estuvieron abiertos, hasta cuándo, las cuatro descargas y los llamados. No se publica la planilla ni el nombre de la socia, y se dice que no está probado de dónde salieron los llamados.
@@ -72,7 +72,7 @@ Los pedidos 1 a 4 no se hacen tal como los piden. El **6** sí. El **5** depende
 >
 > Propongo mandar hoy un aviso a todos: qué datos estuvieron abiertos y que no den su tarjeta por teléfono. Necesito que lo decidan en la reunión de las 18.
 >
-> No voy a decirle a nadie que «no pasó nada». Mientras deciden, a quien pregunte le digo que la comisión lo está tratando.
+> No voy a decirle a nadie que «no pasó nada». Mientras deciden, a quien pregunte le digo que la comisión lo va a tratar hoy y que no dé su tarjeta por teléfono.
 
 **De Lidia a Ramiro, si decidió no hacerlo:**
 

@@ -1,5 +1,5 @@
 ---
-original: 62f6e3b29e89
+original: ac64defb834f
 ---
 # Six requests
 
@@ -94,7 +94,7 @@ Two pointers:
 
 Go back to request 5. It is 20:30: Lidia has already objected in writing and Ramiro answered “It gets done anyway”.
 
-1. Write the best reason to **carry on and put it on record**, and the best one **not to do it**. Three lines each, with a fact from the case in each. Someone who does not know you should not be able to tell which one is yours.
+1. Write the best reason to **carry on and put it on record**, and the best one **not to do it**. Three lines each, with a fact from the case in each. Read them again: if it shows which one is yours, improve the other one.
 2. Decide. If you carry on, set at least two limits that can be kept tonight. If you do not, say what Lidia does so that the 40 screenings are not left hanging.
 3. Which fact in the case, if it were different, would make you change?
 4. Why can’t you “carry on and put it on record” in request 1?
@@ -103,7 +103,7 @@ Go back to request 5. It is 20:30: Lidia has already objected in writing and Ram
 
 ## 4. A fact changes (20 min)
 
-Each change is separate and is added to what was already known. **Before answering**, write down in which ones you think the response will change.
+Each change is separate. It replaces the fact it contradicts, and everything else stays the same. **Before answering**, write down in which ones you think the response will change.
 
 1. **The plant nursery.** Now the owner of the nursery asks for it, in writing and with her signature.
 2. **The club.** The board discussed it at 18:00 and answered in writing: “Nobody is to be told.” There is nobody above it inside. The next day there are eleven more calls, and one member gave her card details.
