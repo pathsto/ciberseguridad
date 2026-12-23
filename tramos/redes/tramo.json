@@ -145,5 +145,34 @@
       "titulo": "Recuperar un servicio de la red sin permitir tráfico de más",
       "clases": [10, 11, 12, 13, 14]
     }
-  ]
+  ],
+  "evaluacion": {
+    "carpeta": "evaluacion",
+    "examinador": "examinador.md",
+    "casos": {
+      "archivo": "casos.md",
+      "pares": [
+        { "caso": "A", "variante": "A2" },
+        { "caso": "B", "variante": "B2" }
+      ]
+    },
+    "lista": "lista.md",
+    "esenciales": [1, 2, 3, 4, 5, 6],
+    "verdadero_falso": {
+      "archivo": "verdadero-falso.json",
+      "por_criterio": 4,
+      "aprueba": 26,
+      "minimo_por_criterio": 2,
+      "criterios": [
+        { "prefijo": "vf-tra", "nombre": "Bytes, cabeceras y prefijos", "clases": [1, 2] },
+        { "prefijo": "vf-loc", "nombre": "Red local y rutas", "clases": [3, 4] },
+        { "prefijo": "vf-icm", "nombre": "ICMP, MTU e IPv6", "clases": [5, 6] },
+        { "prefijo": "vf-tcp", "nombre": "Puertos, UDP y conexiones TCP", "clases": [7, 8] },
+        { "prefijo": "vf-con", "nombre": "Pérdidas, ritmo y HTTP", "clases": [9, 12] },
+        { "prefijo": "vf-nom", "nombre": "DHCP y DNS", "clases": [10, 11] },
+        { "prefijo": "vf-fil", "nombre": "TLS, NAT y filtrado", "clases": [13, 14] },
+        { "prefijo": "vf-dia", "nombre": "Comprobar una red y diagnosticar", "clases": [15, 16] }
+      ]
+    }
+  }
 }
