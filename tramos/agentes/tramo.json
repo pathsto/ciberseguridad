@@ -39,16 +39,19 @@
     {
       "numero": 1,
       "titulo": "¿Hace falta un agente?",
+      "carpeta": "01-hace-falta-un-agente",
       "practica": "Qué se aprende: elegir la solución más simple que cumple y dejar para un modelo solo lo que las reglas no resuelven. Leer «When (and when not) to use agents» en Building effective agents, en inglés, y «Cuándo usar agentes de IA» en la lección 1 de Agentes de IA para principiantes. Con doce pedidos inventados a la mesa de ayuda de una cooperativa ficticia, escribir primero qué resultado sería correcto para cada uno. Después escribir un programa de reglas, sin modelo, predecir cuántos resuelve y contarlos. Para los que quedan, mirar respuestas inventadas para la clase, que hacen de un modelo llamado una sola vez, y decidir con este orden: mejorar las reglas, si alcanza con palabras o datos fijos del pedido; una llamada al modelo, si alcanza con interpretar el texto; un agente, si el paso siguiente depende de lo que devuelva una herramienta; o una persona, si falta un dato que nadie del sistema tiene o si equivocarse no se puede deshacer. Resultado: la tabla de los doce casos con lo previsto, lo observado y la decisión, y una frase que diga qué dato la cambiaría. Se comprueba al volver a correr el programa contra los resultados escritos antes. No necesita otra clase del tramo."
     },
     {
       "numero": 2,
       "titulo": "El ciclo: el modelo pide, el programa hace",
+      "carpeta": "02-el-ciclo",
       "practica": "Qué se aprende: seguir quién hace cada cosa en un agente. El modelo solo escribe qué herramienta quiere usar; el programa que lo rodea, el harness, la ejecuta y le devuelve el resultado. Leer «Entendiendo los Agentes de IA a través del Ciclo Pensamiento-Acción-Observación», del curso de agentes de Hugging Face, y el §2 del artículo de ReAct, en inglés. Completar en Python un bucle corto con un fake model, una función que devuelve respuestas ya escritas y no usa internet. Contesta de una de dos formas: un pedido de herramienta, con id, nombre y argumentos, o una respuesta final. Esa forma se repite en todo el tramo, y cada clase trae su propia copia del programa. Predecir los mensajes de una tarea de tres vueltas y compararlos. Después, probar un guion que contesta «ya creé la tarea» sin haberla pedido, y mirar la base: no cambió nada. Resultado: el bucle, la lista de mensajes con quién escribió cada uno y las dos pruebas. No necesita otra clase del tramo."
     },
     {
       "numero": 3,
       "titulo": "Contratos de herramientas",
+      "carpeta": "03-contratos-de-herramientas",
       "practica": "Qué se aprende: describir una herramienta de modo que se sepa qué recibe, qué cambia y cómo avisa que falló, y comprobar cada pedido antes de ejecutarlo. Leer en inglés «Tool» y «Error Handling» en la especificación de MCP, un protocolo para ofrecer herramientas a un modelo, y las secciones sobre propiedades, propiedades obligatorias y adicionales de Understanding JSON Schema. Escribir los contratos de tres herramientas de la mesa de ayuda: buscar un equipo, crear una tarea y enviar un aviso. Después, escribir a mano un validador para esos tres y pasarle diez pedidos guardados. Predecir antes cuáles rechaza. Uno tiene la forma correcta y nombra un equipo que no existe: la forma se acepta y la herramienta contesta con un error que dice qué corregir. Resultado: los contratos, el validador y la tabla de los diez pedidos con el motivo de cada rechazo. Opcional: darle los contratos y un caso inventado al asistente gratuito que ya uses, y pasar por el validador lo que escriba. Recuerda en dos frases el ciclo de la clase 2."
     },
     {

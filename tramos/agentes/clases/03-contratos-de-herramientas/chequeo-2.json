@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un centro cultural usa un modelo de lenguaje para encargar afiches a su imprenta. En las instrucciones le explicaron, con ejemplos, que la cantidad es obligatoria. Un día el modelo pide un encargo sin cantidad. ¿Qué cambio impide que el próximo encargo salga sin ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir la instrucción con más énfasis: «nunca omitas la cantidad»",
+        "Que el programa revise el pedido y no lo mande si falta la cantidad",
+        "Que alguien lea cada noche los encargos que ya salieron"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el programa lo revise antes de mandarlo. El modelo escribe texto; la que actúa es otra parte, y ahí se puede frenar siempre. El error más probable es el primero: una instrucción más clara puede ayudar, y vale la pena, pero sigue siendo algo que el modelo puede no cumplir. La revisión de la noche encuentra el problema cuando el encargo ya salió."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un modelo pide `{\"cantidad\": \"dos\"}` a una herramienta que necesita `cantidad`, un entero, y `fecha`, un texto. Los dos son obligatorios. El validador no cambia los pedidos. ¿Qué le conviene contestar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falta `fecha`, y seguir con lo demás cuando vuelva",
+        "Que `cantidad` va a ser 2, y que mande la fecha",
+        "Que falta `fecha` y que `cantidad` tiene que ser un entero"
+      ],
+      "correcta": 2,
+      "explicacion": "Los dos problemas juntos, así el pedido se puede corregir en una vuelta. La primera respuesta es cierta y esconde la mitad: el modelo corrige la fecha, vuelve, y recién ahí se entera de lo otro. La segunda cambia el pedido. Con «dos» parece obvio; con «un par» o «varios» el programa ya estaría adivinando."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un validador en Python revisa que `copias` sea un entero con `isinstance(valor, int)` y nada más. Llega `\"copias\": true`. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo acepta, porque para Python `True` es también un entero",
+        "Lo rechaza, porque `true` no es un número",
+        "Se corta con un error, porque los tipos no se pueden comparar"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo acepta, y la herramienta recibe `True` donde esperaba una cantidad: en una cuenta vale 1. El error más probable es el segundo, que es lo que uno quiere que pase y lo que dice JSON Schema. Por eso hay que agregar `and not isinstance(valor, bool)`. Se encuentra solo si se prueba con ese valor: con `7` y con `\"7\"` el validador parece correcto."
+    }
+  ]
+}

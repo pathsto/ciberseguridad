@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un chat con un modelo, Omar escribe que es alérgico al maní. Diez mensajes después pide una receta. El programa, para ahorrar, le manda al modelo solo ese último mensaje. ¿Con qué cuenta el modelo para no poner maní?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con lo que recuerda de la charla, porque ya leyó el dato",
+        "Con nada de lo que dijo Omar sobre su alergia",
+        "Con el dato, si Omar sigue en la misma ventana del chat"
+      ],
+      "correcta": 1,
+      "explicacion": "Con nada. Como en Cómo funcionan los modelos de IA, en cada pedido al modelo le llega un texto, y contesta a partir de ese texto. El dato no viajó. El error más probable es el primero: una charla parece una memoria, pero la lleva el programa. Que la ventana siga abierta es algo que ve Omar, no el modelo. Hoy vas a escribir vos la parte que decide qué se manda."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa muestra «Turno guardado». Querés saber si el turno quedó en la base. ¿Qué lo comprueba mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a correrlo y ver si el cartel aparece otra vez",
+        "Leer en el código que el `INSERT` está antes del cartel",
+        "Buscar el turno en la base desde otra conexión"
+      ],
+      "correcta": 2,
+      "explicacion": "Buscarlo desde otra conexión, como en la clase 12 de Datos y bases de datos. Así se ve lo que quedó guardado. El cartel es un texto que el programa escribe, y aparece igual si falta el `COMMIT`. Volver a correrlo repite el cartel y puede guardar otro turno. Leer el código dice qué debería pasar, no qué pasó. Hoy el que dice «guardado» va a ser un modelo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, `precios = {\"pan\": 3, \"leche\": 5}`. Alguien pide `\"queso\"`. ¿Qué conviene escribir para contestar «no hay» sin que el programa se corte?",
+      "tipo": "opcion",
+      "opciones": [
+        "`if \"queso\" in precios:` y usar `precios[\"queso\"]` solo adentro",
+        "`if precios[\"queso\"]:` y contestar «no hay» en el `else`",
+        "`precios[\"queso\"]` directo, que da `None` si no está"
+      ],
+      "correcta": 0,
+      "explicacion": "Preguntar primero con `in`. `precios[\"queso\"]` se corta con `KeyError` cuando la clave no está, también adentro de un `if`: Python tiene que buscar el valor antes de decidir. Da `None` `precios.get(\"queso\")`, no los corchetes. Hoy las claves van a ser nombres de herramientas, y puede llegar uno que no existe."
+    }
+  ]
+}

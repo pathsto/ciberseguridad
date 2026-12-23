@@ -1,0 +1,32 @@
+{
+  "original": "0b161cd5dd9e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Celia uses `planillas` with her ticket. Someone copies everything on the disk of the machine where `planillas` runs. Is Celia’s password in there?",
+      "opciones": [
+        "Yes: the service needed it to check who she was",
+        "No: what reached the service was a ticket, not the password",
+        "Yes, encrypted inside the ticket"
+      ],
+      "explicacion": "It isn’t. The password was used on Celia’s computer to ask for the initial ticket. The most likely mistake is the first: the service checks with **its own** key. It’s still a serious problem, because the keytab is on that disk. With that key, what reaches `planillas` can be opened and tickets for that service can be forged too. It has to be changed."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At 11 the KDC’s machine is turned off. Since 9, Omar has had an initial ticket and one for `planillas`; both are valid until 17. What can he do at 11:10?",
+      "opciones": [
+        "Get into `planillas` and ask for the `boyas` ticket",
+        "Nothing: without the KDC no service can check him",
+        "Get into `planillas`, but not ask for the `boyas` one"
+      ],
+      "explicacion": "Get into `planillas` and nothing new. That service checks the ticket with its own key, without asking. For `boyas` he needs a ticket he doesn’t have yet, and only the KDC issues it. The most likely mistake is the second, which imagines a query on every entry. The first forgets that the initial ticket is for **asking the KDC**."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A ticket for `planillas` is sent to `boyas` by mistake. What does `boyas` do?",
+      "opciones": [
+        "It can’t open it: it’s encrypted with another service’s key",
+        "It accepts it: it’s from the same realm and still valid",
+        "It asks the KDC whether it’s good"
+      ],
+      "explicacion": "It can’t open it. It’s encrypted with the `planillas` key, and `boyas` only has its own. The most likely mistake is the second: a ticket isn’t a pass for the whole realm. There’s one per service. And it doesn’t ask the KDC anything."
+    }
+  }
+}

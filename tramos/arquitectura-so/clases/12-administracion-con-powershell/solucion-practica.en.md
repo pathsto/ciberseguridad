@@ -1,5 +1,5 @@
 ---
-original: 8208e53bde08
+original: 9817a2517cae
 ---
 # Reference solution: a function to query processes
 
@@ -98,6 +98,8 @@ exit $faltan
 ```
 
 With listing A it exits with **0**. Without the `respaldo` row, with **1**. Without just one of the `copias` rows, it still exits with **0**, because the other one is left: for `copias` to be missing you have to delete both. Without all three rows, **2**. If Marta cares that there are **two** copies, one per disk, this code doesn’t tell her: you’d have to compare `.Count` with 2.
+
+If you run it with `-File` and don’t see the rows, that isn’t a fault in your script: the `exit` can cut off the table. Run it in an open PowerShell and look at `$LASTEXITCODE`, as in reading 2.
 
 What it doesn’t prove: that the backups finish properly. A process that’s running can be stuck.
 

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una fábrica de botones, una regla busca por HTTP sin cifrar la ruta `/moldes/borrar`. En un mes no avisó. ¿Qué explicación queda en pie aunque la regla esté bien escrita y el sensor vea toda la red?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la hayan pedido por un puerto distinto del 80",
+        "Que la hayan pedido por HTTPS",
+        "Que la hayan pedido desde otra zona"
+      ],
+      "correcta": 1,
+      "explicacion": "Por HTTPS. El pedido pasa por delante del sensor, pero la ruta va cifrada y la regla no la puede leer, como en la clase 12 de este tramo. El puerto no alcanza como explicación: Suricata reconoce HTTP por lo que viaja, salvo que la regla nombre un puerto. Y si el sensor ve toda la red, también ve las otras zonas. El error más probable es olvidar que se puede ver un paquete sin poder leerlo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un sensor está en la interfaz del router que da a internet, después del NAT. ¿Qué pregunta puede contestar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué computadora de la oficina habló con `198.51.100.9`",
+        "Si dos computadoras de la oficina hablaron entre sí",
+        "Si alguien de la red habló con `198.51.100.9`"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Ahí se ve la dirección de internet, pero todas las computadoras salen con la dirección del router: se sabe que alguien habló, no quién. Lo que va de una computadora a otra ni siquiera pasa por esa interfaz. Es la idea de la clase 7 de este tramo: un lugar contesta si por ahí pasa todo lo que hace falta y se puede leer."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un aviso dice que `depósito` usa un programa sin actualizar. En el calendario figura: «actualizar `depósito`, 20 de enero». Faltan tres semanas y nada muestra que haya empeorado. ¿Qué hacés con el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo dejás en espera, con la fecha",
+        "Lo cerrás y citás el calendario",
+        "Lo atendés antes que lo demás"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda en espera. El calendario dice que el problema se conoce, no que esté resuelto, como en la clase 14 de este tramo. Si se cierra, el 21 de enero nadie nota que la actualización no se hizo. No va primero porque nada muestra que esperar lo empeore. El error más probable es confundir «ya sé qué es» con «ya terminó»."
+    }
+  ]
+}

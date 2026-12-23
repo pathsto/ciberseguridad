@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una cancha de bochas, el contrato de `reservar_turno` pide `hora`, uno de los seis horarios del día. Llega un pedido para las 17, que es uno de los seis. Ese turno ya lo reservó otra persona hace un minuto. ¿Quién lo puede notar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La herramienta, al mirar las reservas",
+        "El validador, al comparar con el contrato",
+        "El contrato, si saca las 17 de la lista"
+      ],
+      "correcta": 0,
+      "explicacion": "La herramienta: es la que mira las reservas en ese momento. Para el validador, las 17 es un valor de la lista y la forma está bien. La tercera opción tienta porque parece mover la regla al lugar donde se comprueba. Pero habría que cambiar el contrato con cada reserva, y volver a cambiarlo al día siguiente. Los horarios que existen van en el contrato; cuáles están libres, no."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un modelo pide inscribir a Vera en el curso `C-9`. La herramienta contesta: «No existe el curso C-9: van de C-1 a C-5. No se inscribió a nadie». ¿Qué hace el programa con ese texto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Inscribe a Vera en C-5, que es el más cercano",
+        "Termina y le dice a Vera que ya está inscripta",
+        "Se lo devuelve al modelo, con el `id` del pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Se lo devuelve al modelo, como cualquier resultado. Con ese texto se puede preguntar a Vera qué curso quería. Elegir C-5 sería inscribirla en algo que nadie pidió: que el mensaje nombre los cursos que hay no quiere decir que uno de ellos sea el correcto. Y la herramienta dijo que no se inscribió a nadie, así que darla por inscripta sería falso."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Leo pide: «Mandale el plano del galpón a la electricista». El agente le manda el plano al plomero. El pedido respeta el contrato, los dos contactos existen y la herramienta contesta «enviado». ¿Qué habría permitido notar el problema antes de enviarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un `enum` con los contactos del club en el contrato",
+        "Mostrarle a Leo a quién se le va a mandar",
+        "Que la herramienta compruebe que el contacto existe"
+      ],
+      "correcta": 1,
+      "explicacion": "Mostrárselo a Leo, que es quien sabe a quién quería mandárselo. El plomero existe y podría estar en cualquier lista: ni el `enum` ni la comprobación lo frenan. El error más probable es sumar otra regla al contrato, porque hasta acá funcionó. Las reglas dicen qué es posible pedir; lo que Leo quería está en su frase."
+    }
+  ]
+}
