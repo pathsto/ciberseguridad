@@ -1,5 +1,5 @@
 {
-  "original": "257f8097783f",
+  "original": "b353c1fe9dd0",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A delivery app shows each courier the customer's address and phone number while they're carrying the order. Everyone thinks that's fine. Three weeks later, the courier can still see them in their history, and there's no complaint or payment pending any more. What changed compared with the day of the delivery?",
@@ -17,7 +17,7 @@
         "It stays at four or gets bigger",
         "It stays at four, because the rows are the same"
       ],
-      "explicacion": "A new column can only split groups. If all four have the same occupation, the group stays the same; if not, it's divided. It never joins rows that were apart. That's why you have to count again after adding a column, even if the number of rows doesn't change."
+      "explicacion": "A new column can only split groups. If all four have the same occupation, the group stays the same; if not, it's divided. And even if that one isn't divided, another group can split and end up smaller than it. It never joins rows that were apart. That's why you have to count again after adding a column, even if the number of rows doesn't change."
     },
     "final-3": {
       "enunciado": "Fictional case. A hairdresser's wants to send its customers a discount by message on their birthday. Today it asks for name, ID number, full date of birth, home address and phone number. Write the smallest request that's enough for that and justify each piece of data you take out or change. What can it no longer do?",

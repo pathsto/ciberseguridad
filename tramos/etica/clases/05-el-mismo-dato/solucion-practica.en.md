@@ -1,5 +1,5 @@
 ---
-original: e52a4c079a2f
+original: 3182e2c31b9c
 ---
 # One possible answer
 
@@ -98,7 +98,8 @@ There's more than one reasonable decision:
 
 - **Join the two year ranges only for El Molino in the morning.** That leaves a group of seven: four with diabetes, two with asthma and one with hypertension. There's no certainty any more, but diabetes is still the most likely. The age is lost in that group.
 - **Remove the year from the whole spreadsheet.** That leaves groups of 7, 7, 7 and 3, none with a single diagnosis. What's lost is whether the audience is older or younger.
-- **Hand it over like this and say so.** It can be defended if the municipality and whoever decides at the clinic are told what that group reveals, and it's explained why the benefit justifies it. It can't be defended by saying that four repetitions protect it.
+- **Leave that line out and say that four rows are missing.** That leaves 20 rows in six groups, none with a single diagnosis. The municipality doesn't find out that a talk on diabetes is needed there. The warning doesn't have to say which diagnosis it was.
+- **Hand it over like this and say so.** It can be defended if the municipality and whoever decides at the clinic are told what that group reveals, and it's explained why the benefit justifies it and why joining the ranges isn't enough. It can't be defended by saying that four repetitions protect it.
 
 ## 5. The alarm company
 
@@ -110,7 +111,7 @@ The count of repetitions is right and settles nothing, for three reasons:
 - **What's needed.** The leaflets depend on the number of houses. The times of consumption don't change that number.
 - **What it reveals.** The four houses on Sauce with an old meter use almost no electricity in the morning. You don't need to know which is which to suspect that they might be empty at that time.
 
-**The best reason against giving the number:** it was also obtained for something else, and the company can count the houses from the pavement. Giving it nothing is just as good an answer. So is the cooperative offering to hand out the leaflets without giving any data, if it thinks that's right.
+**The best reason against giving the number:** it was also obtained for something else, and the company can count the houses from the pavement. Giving it nothing is just as good an answer. So is the cooperative offering to hand out the leaflets without giving any data, if it thinks that's right. Giving the spreadsheet without the times column can be defended too, although the type of meter isn't needed to count leaflets.
 
 **What would change my mind:** each user having asked for that contact, or the spreadsheet being needed by the team that fixes faults.
 

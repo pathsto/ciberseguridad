@@ -1,5 +1,5 @@
 ---
-original: 17f6056f3a29
+original: dd5629bd52f4
 ---
 # The report on the scholarships (17 min)
 
@@ -19,11 +19,11 @@ The school office put together this spreadsheet. Each row of the original was a 
 Then someone asked an assistant for a report to decide whether to send it. The report was written for this class. It's tidy and sounds confident. **Three of the nine statements are wrong.**
 
 > 1. If at least three scholarships are required for each combination of age and time slot, the spreadsheet doesn't meet it, because there's one combination with two.
-> 2. Two numbers are enough for the municipality: six scholarships in the morning and six in the evening.
+> 2. To respect the notice, two numbers are enough for the municipality: six scholarships in the morning and six in the evening.
 > 3. Anyone who knows that a scholarship holder is 35 and studies in the evening can rule out health as their reason.
 > 4. The reason of a 40-year-old scholarship holder who studies in the morning is protected, because there are three rows like theirs.
 > 5. The scholarship committee can see the reasons, because the notice says it uses the data to decide.
-> 6. If the age column is removed, two groups of six are left, and neither has a single reason.
+> 6. If the age column is removed, two groups of six are left, and both have more than one reason.
 > 7. Since it has no names, sending this spreadsheet to the municipality respects the notice.
 > 8. With all the ages together, you can no longer answer how many scholarships people aged 30 or over have.
 > 9. There's no need to count again if the neighbourhood is added, because a neighbourhood on its own doesn't point to anyone.

@@ -95,7 +95,8 @@ Hay más de una decisión razonable:
 
 - **Juntar los dos tramos de años solo en El Molino a la mañana.** Queda un grupo de siete: cuatro con diabetes, dos con asma y uno con hipertensión. Ya no hay certeza, pero la diabetes sigue siendo lo más probable. Se pierde la edad en ese grupo.
 - **Sacar el año en toda la planilla.** Quedan grupos de 7, 7, 7 y 3, ninguno con un solo diagnóstico. Se pierde si el público es mayor o joven.
-- **Entregarla así y decirlo.** Se puede defender si se avisa a la municipalidad y a quien decide en la clínica qué revela ese grupo, y se explica por qué el beneficio lo justifica. No se puede defender diciendo que cuatro repeticiones lo protegen.
+- **No entregar ese renglón y avisar que faltan cuatro filas.** Quedan 20 filas en seis grupos, ninguno con un solo diagnóstico. La municipalidad no se entera de que ahí hace falta una charla sobre diabetes. El aviso no tiene que decir qué diagnóstico era.
+- **Entregarla así y decirlo.** Se puede defender si se avisa a la municipalidad y a quien decide en la clínica qué revela ese grupo, y se explica por qué el beneficio lo justifica y por qué no alcanza con juntar los tramos. No se puede defender diciendo que cuatro repeticiones lo protegen.
 
 ## 5. La empresa de alarmas
 
@@ -107,7 +108,7 @@ La cuenta de repeticiones está bien y no resuelve nada, por tres razones:
 - **Qué hace falta.** Los folletos salen de la cantidad de casas. El horario de consumo no cambia ese número.
 - **Qué revela.** Las cuatro casas de Sauce con medidor viejo casi no consumen a la mañana. No hace falta saber cuál es cada una para sospechar que a esa hora podrían estar vacías.
 
-**La mejor razón en contra de dar el número:** también se obtuvo para otra cosa, y la empresa puede contar las casas desde la vereda. No darle nada es una respuesta igual de buena. También lo es que la cooperativa ofrezca repartir los folletos sin entregar datos, si le parece bien hacerlo.
+**La mejor razón en contra de dar el número:** también se obtuvo para otra cosa, y la empresa puede contar las casas desde la vereda. No darle nada es una respuesta igual de buena. También lo es que la cooperativa ofrezca repartir los folletos sin entregar datos, si le parece bien hacerlo. Dar la planilla sin la columna del horario también se puede defender, aunque el tipo de medidor sobra para contar folletos.
 
 **Qué me haría cambiar:** que cada usuario hubiera pedido ese contacto, o que la planilla la necesitara el equipo que arregla fallas.
 

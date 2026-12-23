@@ -17,6 +17,6 @@ Las equivocadas son la **4**, la **7** y la **9**.
 - **3.** En «30 a 49, noche» los motivos son ingresos y cuidado de un familiar. Ninguno es salud. Se parece a la 4 porque habla de lo que alguien puede saber sin encontrar la fila. La diferencia es que esta reconoce que algo se revela, y la 4 lo niega.
 - **5.** El aviso dice que la comisión usa los datos para decidir. Es la misma planilla que en la 7, con otro destinatario y otra condición.
 - **6.** A la mañana quedan ingresos, cuidado de un familiar y salud; a la noche, también.
-- **8.** Al juntar las edades queda una sola franja, de 18 a 49. Es el costo de agrupar. La municipalidad no necesitaba ese dato.
+- **8.** Al juntar las edades queda una sola franja, de 18 a 49. Es el costo de agrupar. El aviso no prometía mandar ese dato.
 
 La falla que une a las tres equivocadas es dar por resuelta una pregunta contestando otra: cuántas filas hay, si están los nombres, si una columna sola señala a alguien.

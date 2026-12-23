@@ -27,7 +27,7 @@ Dejá en limpio:
 - [ ] Cada uso tiene sus cinco piezas, y donde falta una dice «no consta».
 - [ ] Cada cambio toca una sola pieza.
 - [ ] Los usos 5 y 6 tienen una razón en contra que alguien de esa postura firmaría.
-- [ ] Los grupos de la planilla final suman 24 y el más chico tiene tres o más.
+- [ ] Los grupos de la planilla que armé en la parte 3 suman 24 y el más chico tiene tres o más. Si en la parte 4 dejé un grupo afuera, anoté cuántas filas faltan.
 - [ ] La pregunta perdida no se puede contestar con la planilla final. Lo probé intentando contestarla.
 - [ ] Revisé el diagnóstico de cada grupo, no solo cuántas filas tiene.
 - [ ] La respuesta a la empresa no se apoya solo en las repeticiones.

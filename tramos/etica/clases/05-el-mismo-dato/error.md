@@ -16,11 +16,11 @@ La secretaría armó esta planilla. Cada fila de la original era una persona dis
 Después alguien le pidió a un asistente un informe para decidir si se manda. El informe está escrito para esta clase. Es ordenado y suena seguro. **Tres de las nueve afirmaciones están equivocadas.**
 
 > 1. Si se piden al menos tres becas por cada combinación de edad y turno, la planilla no cumple, porque hay una combinación con dos.
-> 2. A la municipalidad le alcanza con dos números: seis becas a la mañana y seis a la noche.
+> 2. Para cumplir el aviso alcanza con mandarle a la municipalidad dos números: seis becas a la mañana y seis a la noche.
 > 3. Quien sepa que un becario tiene 35 años y cursa de noche puede descartar que su motivo sea la salud.
 > 4. El motivo de un becario de 40 años que cursa de mañana queda protegido, porque hay tres filas como la suya.
 > 5. La comisión de becas puede ver los motivos, porque el aviso dice que usa los datos para decidir.
-> 6. Si se saca la columna de la edad quedan dos grupos de seis, y ninguno tiene un solo motivo.
+> 6. Si se saca la columna de la edad quedan dos grupos de seis, y en los dos hay más de un motivo.
 > 7. Como no lleva nombres, mandarle esta planilla a la municipalidad respeta el aviso.
 > 8. Con todas las edades juntas ya no se puede contestar cuántas becas tienen quienes tienen 30 años o más.
 > 9. No hace falta volver a contar si se agrega el barrio, porque un barrio solo no señala a nadie.

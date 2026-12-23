@@ -1,5 +1,5 @@
 ---
-original: 39dc4449a2e9
+original: 2b8db4fc6842
 ---
 # Solution: the report on the scholarships
 
@@ -20,6 +20,6 @@ The wrong ones are **4**, **7** and **9**.
 - **3.** In “30 to 49, evening” the reasons are income and caring for a relative. Neither is health. It resembles 4 because it talks about what someone can find out without finding the row. The difference is that this one admits that something is revealed, and 4 denies it.
 - **5.** The notice says the committee uses the data to decide. It's the same spreadsheet as in 7, with a different recipient and a different condition.
 - **6.** In the morning, income, caring for a relative and health are left; in the evening, too.
-- **8.** When the ages are joined there's a single range left, from 18 to 49. That's the cost of grouping. The municipality didn't need that information.
+- **8.** When the ages are joined there's a single range left, from 18 to 49. That's the cost of grouping. The notice didn't say that information would be sent.
 
 The flaw shared by the three wrong ones is treating one question as settled by answering another: how many rows there are, whether the names are there, whether one column on its own points to someone.

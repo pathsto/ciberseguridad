@@ -1,5 +1,5 @@
 ---
-original: afe3d17c1b90
+original: 6e1481c151c6
 ---
 # Your reviewed decision (20 min)
 
@@ -30,7 +30,7 @@ Leave a clean copy of:
 - [ ] Each use has its five pieces, and where one is missing it says “not stated”.
 - [ ] Each change touches a single piece.
 - [ ] Uses 5 and 6 have a reason against that someone holding that position would sign.
-- [ ] The groups in the final spreadsheet add up to 24 and the smallest has three or more.
+- [ ] The groups in the spreadsheet I made in part 3 add up to 24 and the smallest has three or more. If I left a group out in part 4, I wrote down how many rows are missing.
 - [ ] The lost question can't be answered with the final spreadsheet. I tested it by trying to answer it.
 - [ ] I reviewed the diagnosis in each group, not only how many rows it has.
 - [ ] The answer to the company doesn't rest only on the repetitions.

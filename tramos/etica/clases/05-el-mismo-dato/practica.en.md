@@ -1,5 +1,5 @@
 ---
-original: d7f3ae9d4356
+original: 5d77e63b6778
 ---
 **Help allowed:** no help. Use the class, paper and pencil. Do the counting by hand, without spreadsheet software or an assistant. Don't open the solution until you've saved your result.
 
@@ -15,7 +15,7 @@ When they register, every patient reads this notice:
 
 > - Your health data is used by the people who treat you at the clinic, to treat you.
 > - We use your phone number to remind you of your appointments.
-> - We give your test results and scans to you, or to someone you authorise in writing.
+> - Outside the clinic, we give your test results and scans only to you, or to someone you authorise in writing.
 > - We send your health insurer only what it asks for to pay for each visit: the date and the type of visit.
 > - Once a year we give the municipality a spreadsheet without names, to organise health talks.
 

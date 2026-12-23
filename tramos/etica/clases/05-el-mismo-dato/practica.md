@@ -12,7 +12,7 @@ Al anotarse, cada paciente lee este aviso:
 
 > - Tus datos de salud los usan quienes te atienden en la clínica, para atenderte.
 > - Tu teléfono lo usamos para avisarte de tus turnos.
-> - Tus estudios te los damos a vos, o a quien autorices por escrito.
+> - Fuera de la clínica, tus estudios te los damos solo a vos, o a quien autorices por escrito.
 > - A tu obra social le mandamos solo lo que pide para pagar cada consulta: la fecha y el tipo de consulta.
 > - Una vez por año le damos a la municipalidad una planilla sin nombres, para organizar charlas de salud.
 
