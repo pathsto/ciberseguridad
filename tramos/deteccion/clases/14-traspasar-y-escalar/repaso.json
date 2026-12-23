@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un salón de billar, la cuenta `turnos` está borrando reservas ahora mismo, una por minuto, y nadie sabe por qué. La ficha de la alerta deja a quien atiende suspender cuentas o reinstalar equipos. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reinstalar el equipo desde donde se borra, para estar seguros",
+        "Suspender la cuenta `turnos`, y anotar cómo se vuelve a activar",
+        "Seguir mirando los registros hasta saber quién usa la cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "Suspender la cuenta. Frena lo que está pasando y se deshace al activarla. Como en la clase 14 de Seguridad de redes y monitoreo, al comienzo se sabe poco, así que conviene un primer paso con vuelta atrás. Reinstalar borra también los registros que explican qué pasó. Saber quién fue importa, pero mientras tanto se pierde una reserva por minuto. Hoy vas a decidir además a quién se llama."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Buscás si la computadora `barra` se conectó hacia afuera el lunes de 9 a 12. La búsqueda da cero. Cada equipo manda una señal por hora a ese registro, y de `barra` está solo la de las 9. ¿Qué podés escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "No hubo conexiones de `barra` entre las 9 y las 12",
+        "`barra` estuvo apagada desde las 10 hasta las 12",
+        "No hay datos de `barra` desde las 10: no se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "No hay datos desde las 10. Es la idea de la primera clase de este tramo: si está la señal y no hay eventos, no se registró ninguno; si falta la señal, no se puede decir. Que estuviera apagada es una explicación posible, y también que haya fallado el envío. En una nota, esa diferencia decide qué va a revisar la persona que sigue."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una heladería, la cuenta `caja` la comparten tres personas. El registro dice que `caja` anuló una venta a las 18:10. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se anuló con la cuenta `caja`; quién fue, no lo dice",
+        "Que la anuló quien estaba de turno en la caja a las 18:10",
+        "Que alguien de afuera usó la clave, porque es compartida"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que se hizo con esa cuenta. Un registro anota la cuenta, y acá una cuenta son tres personas. El turno ayuda a saber a quién preguntarle, pero no prueba quién apretó el botón. La tercera opción inventa un hecho. Hoy un caso empieza con una cuenta así, y lo que decide es otra cosa: cuánto hace que nadie puede contestar."
+    }
+  ]
+}

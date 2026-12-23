@@ -1,0 +1,64 @@
+{
+  "original": "b661697c80ec",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A choir keeps recordings and its members’ details. Mirta is called if members’ details were copied without a logged request, and Raúl if the `sonido` account does something other than recording. One is enough. Today `sonido` copied the list of members and there’s no request. Who do you call?",
+      "opciones": [
+        "Raúl: the first thing is to find out what happened to the account",
+        "Mirta: harm to people comes before the account",
+        "Mirta and Raúl: both criteria are met"
+      ],
+      "explicacion": "Both. That one is enough to escalate doesn’t mean the others switch off: each criterion calls someone who can do something different. Mirta decides what’s done about the members; Raúl looks at the account. The other two options assume an order nobody wrote. If you only have time for one call, ask that person to tell the other, and note it down."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A tea distributor has four criteria. None of them covers what you see: someone posted a photo of the order board on a forum. There’s no measured harm, no accounts touched and no decision from the list, and it’s been ten minutes. You think the owner would want to know. What do you do?",
+      "opciones": [
+        "Call her, say that no criterion asks for it and propose one",
+        "Don’t call her: that’s what the criteria are written for",
+        "Add the missing criterion with yesterday’s date, and call her"
+      ],
+      "explicacion": "Call her and say so. The criteria mark when you have to call; they don’t forbid it when something was left out. What you don’t do is rearrange the list so that it looks as if it was already there: afterwards nobody knows what was decided before and what after. The new criterion is written with today’s date and applies from now on."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a plant nursery, the criteria say that if an administration account does something odd you call Celia, who maintains the machines. Today the account that changed permissions at 3 in the morning is Celia’s. The number of Darío, the owner, is there too. You can’t touch accounts. What do you do?",
+      "opciones": [
+        "Write to Celia’s email, which is what the criteria say",
+        "Call Darío, and tell him that the account is Celia’s",
+        "Wait for Celia to arrive and ask her in person"
+      ],
+      "explicacion": "Call Darío. If someone else is using Celia’s account, they may read her email before she does. And if Celia did it, someone else should know. Calling another person doesn’t accuse her: the log says which account it was, not who. Waiting leaves the account as it is for hours. The criterion should say beforehand what to do if the contact is part of the case."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At 18:00 you send the note to Pablo, who takes over from 19:00. He doesn’t answer. At 19:40 another alert comes in for the same case. Whose is it?",
+      "opciones": [
+        "Pablo’s: his shift started at 19:00",
+        "Still yours: nobody has confirmed they have it",
+        "Whoever sees the second alert first"
+      ],
+      "explicacion": "Yours. The rota says who should be there, and the note says what there is to know; neither of them shows that Pablo has read it. Until he confirms, you’re still in charge: you call him and, if he doesn’t turn up, you call whoever it falls to. A case with nobody responsible is the one that gets discovered the next morning."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. You write: “I looked for logins by the `taller` account to the `planos` server, on Tuesday from 8:00 to 12:00 UTC. Zero rows. Signals from that server: 4 out of 4. The same query does find a test login from Monday”. Each signal covers one hour. Which part of the note does it go in?",
+      "opciones": [
+        "Under “not known”, because the search didn’t find anything",
+        "In none: if nothing happened, there’s no need to mention it",
+        "Under “known”: none was recorded in that period"
+      ],
+      "explicacion": "Under “known”. An empty search tells you something when the source is complete and the query can find what it’s looking for: here you have both, with the machine and the hours. It goes under “not known” when signals are missing. And it’s worth writing down: if it isn’t there, the next person does it again. Notice what it states: that none was recorded, on that server and at those hours."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A rule raised 40 alerts in a month and 6 of them were real cases. Someone proposes this criterion: “every alert from that rule is escalated”. Whoever takes the calls looks after twenty other things. Which fact is missing to discuss it, and why?",
+      "opciones": [
+        "How many real cases there were with no alert, because criteria are written with every case in view",
+        "What the 6 showed that the other 34 didn’t, because that could be a criterion",
+        "How many more rules there are, because escalating just one would be unfair to the rest"
+      ],
+      "explicacion": "What sets the 6 apart. As it stands, 34 out of every 40 calls would be for nothing: the precision, from class 7 in this stage, is 15%. If the 6 touched a particular folder or account, that fact is the criterion. Knowing how many got away matters too, but it helps improve the rule and doesn’t tell you when to call."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a lighthouse that takes visitors, an agent answers queries by email. This is the 20:00 note: “The agent went crazy and told people all sorts of things. I’ve stopped it. I think it was because of an email. Over to you”. You also know this: between 17:10 and 17:32 it sent 19 replies with other people’s phone numbers (`correo.log:40` to `correo.log:58`); at 17:35 you paused permission 12 and it stopped; at 17:09 it had read an email from outside, and nobody has opened the text yet; emails that have been read are deleted from the server every night at 2:00; Inés, who’s in charge, knows about the case and has to decide whether the 19 people are told; Julián is on duty from 21:00 and can copy that email. Write the note, with its seven parts.",
+      "respuesta_modelo": "Known: between 17:10 and 17:32 the agent sent 19 replies with other people’s phone numbers (correo.log:40 to correo.log:58). At 17:09 it had read an email from outside. Not known: what that email said or whether it had anything to do with it; nor whether anyone read the replies. Done: at 17:35 I paused permission 12 and the agent stopped; it’s undone by resuming it. Inés has been told. Do not touch: don’t resume permission 12. The 17:09 email is deleted tonight at 2:00. Next step: Julián copies that email today at 21:00. Inés decides whether the 19 people are told. Responsible: Julián, once he confirms; until then, me. Review: today at 22:00, to see whether the copy is there.",
+      "explicacion": "Compare five things. That “it was because of an email” has moved to “not known”. That each fact has its time or its line; if the one about the 17:09 email has no line, it’s worth saying that it’s missing. That the pause says how it’s undone. That the review comes before 2:00, with time to copy. And that there’s only one person responsible, with the moment they start being so. If you put another review time between 21:00 and 1:30, that works too. If you left out that the details are phone numbers, Inés can’t decide."
+    }
+  }
+}

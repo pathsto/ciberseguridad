@@ -1,0 +1,32 @@
+{
+  "original": "5c58d15bf0b7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The planetarium from the reading. You can pause permissions and close sessions without asking; the agent is still active on another task. At 9:00 you see that yesterday, under permission 31, it read a folder it wasn’t meant to. That permission expired last night. What do you do first?",
+      "opciones": [
+        "Pause permission 31, and then call Delia",
+        "Call Delia and tell her what can be seen",
+        "Pause all the permissions, in case it happens again"
+      ],
+      "explicacion": "Call. Permission 31 no longer allows anything, so pausing it stops nothing. The first question, “is it still happening?”, is answered with “no”. Pausing everything interrupts a task nobody has questioned, and the case gives no fact suggesting it’s doing something wrong. If one turned up, the answer would change."
+    },
+    "c2-2": {
+      "enunciado": "You paused the permission an agent was using to read a folder that wasn’t its own, and the program stopped. What does that settle?",
+      "opciones": [
+        "That the agent doesn’t go on reading under that permission",
+        "That what it already read doesn’t leave the organization",
+        "That nobody else can use the agent’s account"
+      ],
+      "explicacion": "Only that it doesn’t go on. The pause stops the program at that point. What was read has been read, and may be in a temporary file or have been sent: that has to be investigated. And if someone else had the account’s password, they wouldn’t go through the program. That’s why the note says what was stopped and also what wasn’t."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You call the director: “Since 10:05 the agent has been sending each visitor another visitor’s details; it’s eleven so far. I paused it at 10:16. I don’t know whether anyone opened those emails”. What’s missing?",
+      "opciones": [
+        "Why the agent started sending other people’s details",
+        "How each visitor’s name is spelled",
+        "What you need her to decide, and by when"
+      ],
+      "explicacion": "The request. You’ve said what can be seen, what you did and what you don’t know, but she can’t tell whether you’re informing her or expecting something from her. “I need you to decide today whether we write to those eleven people” makes it clear. The cause may take days, and it isn’t needed to decide that."
+    }
+  }
+}
