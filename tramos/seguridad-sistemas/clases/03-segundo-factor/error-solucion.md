@@ -19,4 +19,4 @@ Las equivocadas son la **3**, la **5** y la **7**.
 - **8** es correcta: es la respuesta I. La firma pasa y el algoritmo ya no está en la lista.
 - **9** es correcta: pedir el código es lo que hace la página falsa de `sitio_falso.py`, y le alcanza.
 
-Los atajos no sirven acá: las equivocadas no son las más largas ni las más cortas, y la 3 y la 6 hablan las dos de una firma que pasa.
+Los atajos no sirven acá: la más larga es correcta, y la 3 y la 6 hablan las dos de una firma que pasa.

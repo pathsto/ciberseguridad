@@ -1,5 +1,5 @@
 ---
-original: 87a2618e6d61
+original: d8322a3c976a
 ---
 # Solution: the guide for the panel’s second factor
 
@@ -22,4 +22,4 @@ The wrong ones are **3**, **5** and **7**.
 - **8** is correct: it’s response I. The signature passes and the algorithm is no longer on the list.
 - **9** is correct: asking for the code is what the fake page in `sitio_falso.py` does, and it’s enough.
 
-Shortcuts don’t work here: the wrong ones are neither the longest nor the shortest, and 3 and 6 both talk about a signature that passes.
+Shortcuts don’t work here: the longest one is correct, and 3 and 6 both talk about a signature that passes.
