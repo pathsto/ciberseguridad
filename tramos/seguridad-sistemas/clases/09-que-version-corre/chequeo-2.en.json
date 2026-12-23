@@ -1,0 +1,32 @@
+{
+  "original": "d19c2fe3fc03",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Tadeo has Debian 13 and a package at version `2.4.1-3+deb13u2`. The original project’s notice says: “fixed in 2.5.0”. In the tracker, the table of fixes has a single row: `(unstable)`, with `2.4.1-3`. Does the flaw reach Tadeo’s version?",
+      "opciones": [
+        "No: it’s later than the one that has the fix",
+        "Yes: 2.4.1 is earlier than the 2.5.0 in the project’s notice",
+        "It isn’t known: a row that says `trixie` is missing"
+      ],
+      "explicacion": "It doesn’t reach it. As there’s no `trixie` row, the `(unstable)` one counts. It says `2.4.1-3`, and `2.4.1-3+deb13u2` is later. Debian put the fix into its version 2.4.1, without waiting for 2.5.0. The most likely mistake is the second: the project’s notice talks about its own numbers, and Debian doesn’t always follow them. The third option invents a gap: the rule already says which row to use."
+    },
+    "c2-2": {
+      "enunciado": "A machine has version `6.1-1+deb13u9` of a package installed. The fix arrived in `6.1-1+deb13u10`. What does `dpkg --compare-versions 6.1-1+deb13u9 lt 6.1-1+deb13u10; echo $?` answer, and what does it mean?",
+      "opciones": [
+        "It answers 1: the installed one is later, because 9 comes after 1",
+        "It answers 0: the installed one is earlier and lacks the fix",
+        "It answers 0: there was no error, and the fix is installed"
+      ],
+      "explicacion": "It answers 0, and 0 means “yes, it’s less than”: the fix is missing. `dpkg` compares 9 with 10 as numbers. The first option sorts them as words, letter by letter, and there 9 comes after 1. The third reads the 0 as “all fine”: in this command, the exit code is the answer to the question you asked. It’s worth writing down the question before looking at the number."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An automatic report says: “vulnerable package”. The administrator answers: “we don’t use that feature, I’m closing it for good”. What’s missing?",
+      "opciones": [
+        "Nothing: if the feature isn’t used, the flaw isn’t in that version",
+        "Reinstalling the same version, so that the report stops flagging it",
+        "Checking that, writing it down and updating once there’s a fix"
+      ],
+      "explicacion": "Checking it, leaving it in writing and updating when possible. Not using a feature lowers the urgency. It doesn’t remove the code: the flaw is still in that version, and tomorrow someone may turn the feature on or install another program that uses it. The first option mixes “it reaches the version” with “it can be taken advantage of on this machine”. The second changes nothing: it’s the same version."
+    }
+  }
+}

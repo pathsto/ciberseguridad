@@ -1,0 +1,168 @@
+{
+  "id": "seguridad-redes/09",
+  "titulo": "Qué prueban y qué no las consultas de nombres (DNS)",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Explicar qué hacen el resolver, la caché y el TTL cuando se busca un nombre, y qué quiere decir `NXDOMAIN`, como en la clase 11 de Redes de datos.",
+    "Explicar que DHCP presta una dirección por un plazo, como en la clase 10 de Redes de datos.",
+    "Reconocer una dirección, un puerto y los dos sentidos de una conexión, como en las clases 7 y 8 de Redes de datos.",
+    "No hace falta haber hecho otra clase de este tramo. Lo que se necesita sobre flujos, sensores y hora UTC está explicado acá."
+  ],
+  "entender": [
+    "Por qué una consulta de DNS dice qué se preguntó, y no quién fue ni si después hubo una conexión.",
+    "Por qué la misma dirección IP puede llevar a dos equipos distintos según la hora.",
+    "Por qué lo que falta en un registro de consultas no prueba que no se preguntó."
+  ],
+  "construir": {
+    "que": "Una línea de tiempo que explica un aviso con un registro citado en cada paso, siete consultas cruzadas con sus préstamos y sus flujos, y una tabla que compara causas para dos series raras.",
+    "comprobar": "`check.sh` revisa los cruces, las horas en UTC y que no falte un registro. Después buscá a quién habrías acusado sin pasar las horas a UTC o mirando quién tiene hoy la dirección: tiene que ser otro equipo."
+  },
+  "objetivos": [
+    "Cruzar una consulta de DNS con los préstamos de DHCP y los flujos para decir qué equipo preguntó, qué dirección recibió y si después intentó conectarse.",
+    "Pasar las horas de cada registro a UTC antes de decidir de quién era una dirección.",
+    "Escribir una línea de tiempo en la que cada paso cita el registro que lo sostiene.",
+    "Explicar una conexión sin consulta previa con más de una causa, y nombrar el dato que las separaría.",
+    "Proponer una causa común y una preocupante para una ráfaga de nombres que no existen y para una serie de nombres largos."
+  ],
+  "requiere": [
+    "redes/10",
+    "redes/11"
+  ],
+  "minutos": 309,
+  "bibliografia": [
+    {
+      "ref": "nist-dns-81r3",
+      "grupo": "base",
+      "para_que": "En inglés, §§2.1.3, 4.2.1, 4.2.2 y 4.2.4. Por qué se guardan las consultas y la historia de DHCP, qué puertos usa el DNS cifrado y qué patrones acompañan a los datos sacados por DNS. El §2.1.3 es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "zeek-dns",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se lee un registro de consultas campo por campo, con un ejemplo real."
+    },
+    {
+      "ref": "dns-privacidad-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §§4.2 y 6.1.4. Qué cuenta sobre una persona el nombre que consulta y qué sigue viendo el servidor aunque la consulta viaje cifrada."
+    },
+    {
+      "ref": "dhcp-seguridad-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §7. Por qué un préstamo no prueba la identidad de un equipo."
+    },
+    {
+      "ref": "connect-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §7.2. Cómo un servidor distingue entre varios nombres que comparten su dirección."
+    },
+    {
+      "ref": "mdn-dns-prefetch",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué un navegador puede preguntar por un nombre sin conectarse."
+    },
+    {
+      "ref": "chromium-nombres-al-azar",
+      "grupo": "base",
+      "para_que": "En inglés, código. Una prueba que hace un navegador con tres nombres al azar que no existen. Hoy viene apagada: solo corre si una política la activa."
+    },
+    {
+      "ref": "cymru-huellas-dns",
+      "grupo": "base",
+      "para_que": "En inglés. Una causa común de los nombres largos: consultar por la huella de un archivo. Muestra qué contesta cuando la conoce y cuando no."
+    },
+    {
+      "ref": "mitre-dga",
+      "grupo": "base",
+      "para_que": "En inglés. La causa preocupante de una ráfaga de nombres que no existen, con casos conocidos y cómo detectarla."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Una tablet a punto de ser formateada (10 min)",
+      "texto": "Caso ficticio. En una sodería, a las 16:00 llega un aviso: el nombre `premio-sifones.example` se usó en correos engañosos. La encargada busca en el registro de consultas de nombres (DNS) y encuentra que a las 8:20 se preguntó por él desde la dirección `10.7.1.34`. Se fija qué equipo tiene esa dirección y dice: «Es la tablet de ventas. Entró al sitio. La formateo». ¿Qué parte está probada y qué parte supone? ¿Qué mirarías antes de tocar la tablet? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Una pregunta no es una visita",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "De la pregunta a la conexión (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La dirección cambia de manos",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "De quién era y a dónde iba (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que falta y lo que sobra",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Cuando el registro no alcanza (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Un aviso, tres registros y un equipo mal acusado",
+      "archivo": "practica.md",
+      "lab": "labs/09-consultas-de-nombres",
+      "verifica": "labs/09-consultas-de-nombres/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El parte de la sodería (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate qué registro la muestra y qué tendría que verse si fuera falsa."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu parte, corregido (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

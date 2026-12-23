@@ -1,0 +1,32 @@
+{
+  "original": "0d7e5e9fdd13",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. You open a link and land on an exact copy of the page where you always sign in. You type your password and the six-digit code your phone shows, which changes every 30 seconds. What can whoever built the copy do with that?",
+      "opciones": [
+        "Nothing: by the time they try to use the code, it will have changed",
+        "Get in once, if they send them to the real site right away",
+        "Get in whenever they like: from one code they can compute the next ones"
+      ],
+      "explicacion": "Get in, if they’re quick. A program sends both things to the real site within a second, and the code is still valid. The most likely mistake is the first option, because we picture a person copying by hand. The third exaggerates: the secret can’t be worked out from a code by any known practical method. But with a single entry they already have an open session."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A site accepts passkeys and checks them properly. On the same page there’s a button that says “I can’t use my passkey” and asks for a six-digit code. What protection do accounts with a passkey have against a fake page?",
+      "opciones": [
+        "The passkey’s, because it’s the method the person chose",
+        "That of both methods together, because the site offers both",
+        "The code’s, because the fake page can ask for that one"
+      ],
+      "explicacion": "The code’s. Whoever builds the fake page chooses which button to show, and they’ll show the one that suits them. The account is as protected as its weakest route. The most likely mistake is to add the methods up: they add up when the site asks for both, not when it lets you choose one."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A library promises its members that a passkey counts as two factors. It asks the browser for user verification. Its server receives a response with flags at 1 and everything else fine. Presence is worth 1 and verification, 4. What does it have to do?",
+      "opciones": [
+        "Reject it: nobody checked the person",
+        "Accept it: the site had already asked for verification",
+        "Accept it: a passkey always counts as two factors"
+      ],
+      "explicacion": "Reject it. The 1 says someone touched it, and the notice that the person was checked is missing. Asking for something isn’t the same as receiving it: what counts is the flag that comes back signed. The most likely mistake is the third option. A passkey can count as two factors if the device asked for the PIN or the fingerprint, and that flag is the only way the server knows. It’s what the model aircraft club in the reading was missing: its sentence doesn’t hold up until it looks at the response."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "93aedb21aee2",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `ls -l` shows `-rw-r----- 1 beto taller medidas.txt`. Carla isn't `beto`, and her account is in the `taller` group. What can she do with the contents?",
+      "opciones": [
+        "Read and change them",
+        "Read them, but not change them",
+        "Nothing: the file belongs to `beto`"
+      ],
+      "explicacion": "Read them. As you saw in File permissions, the kernel picks a single class. Carla isn't the owner and is in the group, so she gets the three characters in the middle: `r--`. The first option uses the owner's permissions, and the third, everyone else's. Today it matters who the owner is: you'll see what happens to that fact when their account stops existing."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A swimming pool's panel lets people in two ways: with the password or with a code that arrives by email. Either one is enough. How many things does someone else have to get hold of to sign in?",
+      "opciones": [
+        "One: they're two ways in, and each opens on its own",
+        "Two: the password and the code are different factors",
+        "Two, unless the password is short"
+      ],
+      "explicacion": "One. As you saw in Authentication, two factors add up when both are asked for in the same sign-in. Here they're alternative routes: they add a way in, not a check. The length of the password changes how hard that route is and doesn't touch the other. In this class you'll count how many routes lead into an account."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program that publishes photos had its permission to delete taken away. They test it: it publishes a photo without trouble. Which test is missing?",
+      "opciones": [
+        "Publishing several more, to see that it always works",
+        "None: the program does its job",
+        "Having it try to delete one and fail"
+      ],
+      "explicacion": "The one on the other side. As you saw in Defense in layers, least privilege is checked with two tests: that it can do what it needs and that it can't do the rest. Publishing many photos repeats the first. Without the second, the permission to delete could still be there and nobody would notice. Closing an account is tested the same way: you have to try to get in."
+    }
+  }
+}

@@ -73,7 +73,8 @@
     {
       "numero": 7,
       "titulo": "Elegir dónde poner un sensor y qué registros guardar",
-      "practica": "Se aprende que un sensor solo muestra lo que pasa por su lugar, y que guardar más también tiene un costo. Leer en inglés el §4.2.2 de la guía SP 800-94 del NIST. Seguir una misma conexión inventada en cuatro capturas: en el equipo, antes del NAT, después del NAT y dentro de un túnel. Con una lista de seis preguntas, elegir los dos lugares que contestan más y anotar qué tráfico no ve ninguno, como el de dos equipos de la misma subred. Corregir un sensor con el reloj corrido y leer su contador de paquetes perdidos. Escribir qué se guarda, cuánto tiempo, para qué y quién lo lee, sin guardar contenido que ninguna pregunta necesita. Se comprueba con un script que cruza lugares y preguntas, y al ordenar los eventos en UTC. Depende de la clase 2; explica en una frase lo que necesita de la 6."
+      "practica": "Se aprende que un sensor solo muestra lo que pasa por su lugar, y que guardar más también tiene un costo. Leer en inglés el §4.2.2 de la guía SP 800-94 del NIST. Seguir una misma conexión inventada en cuatro capturas: en el equipo, antes del NAT, después del NAT y dentro de un túnel. Con una lista de seis preguntas, elegir los dos lugares que contestan más y anotar qué tráfico no ve ninguno, como el de dos equipos de la misma subred. Corregir un sensor con el reloj corrido y leer su contador de paquetes perdidos. Escribir qué se guarda, cuánto tiempo, para qué y quién lo lee, sin guardar contenido que ninguna pregunta necesita. Se comprueba con un script que cruza lugares y preguntas, y al ordenar los eventos en UTC. Depende de la clase 2; explica en una frase lo que necesita de la 6.",
+      "carpeta": "07-donde-poner-un-sensor"
     },
     {
       "numero": 8,
@@ -84,7 +85,8 @@
     {
       "numero": 9,
       "titulo": "Qué prueban y qué no las consultas de nombres (DNS)",
-      "practica": "Se aprende a usar una consulta de DNS sin hacerle decir de más: preguntar por un nombre no prueba que hubo una conexión. Leer en inglés el §2.1.3 de la guía SP 800-81r3 del NIST. Con un registro de consultas, los préstamos de DHCP y los flujos de un día inventado, averiguar qué equipo preguntó, qué dirección recibió y si después se conectó. Cuidar la hora: esa dirección IP pudo ser de otro equipo a la mañana. Revisar una ráfaga de nombres que no existen y una serie de nombres largos, y proponer para cada una una causa común y una preocupante. Se comprueba con una línea de tiempo que cita el registro de cada paso y con un script que revisa los cruces. Anotar qué no se ve si la respuesta estaba en caché o si el equipo usó DNS cifrado con otro servidor. Depende de la clase 8."
+      "practica": "Se aprende a usar una consulta de DNS sin hacerle decir de más: preguntar por un nombre no prueba que hubo una conexión. Leer en inglés el §2.1.3 de la guía SP 800-81r3 del NIST. Con un registro de consultas, los préstamos de DHCP y los flujos de un día inventado, averiguar qué equipo preguntó, qué dirección recibió y si después se conectó. Cuidar la hora: esa dirección IP pudo ser de otro equipo a la mañana. Revisar una ráfaga de nombres que no existen y una serie de nombres largos, y proponer para cada una una causa común y una preocupante. Se comprueba con una línea de tiempo que cita el registro de cada paso y con un script que revisa los cruces. Anotar qué no se ve si la respuesta estaba en caché o si el equipo usó DNS cifrado con otro servidor. Depende de la clase 8.",
+      "carpeta": "09-consultas-de-nombres"
     },
     {
       "numero": 10,

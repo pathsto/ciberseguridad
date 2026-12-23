@@ -1,0 +1,195 @@
+{
+  "id": "seguridad-sistemas/09",
+  "titulo": "Actualizar y comprobar qué versión corre",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar la terminal de una máquina virtual Linux propia: moverte entre carpetas, instalar un paquete con `apt` y leer un código de salida, como en las clases 11 y 13 de Arquitectura de computadoras y sistemas operativos. Sin máquina virtual, la clase se hace con salidas guardadas.",
+    "Distinguir un programa de un proceso, como en la clase 4 de ese tramo.",
+    "Decir qué muestra y qué no muestra que coincida un hash, como en la clase 2 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué que un paquete venga de Debian, que su versión traiga el arreglo y que el programa en marcha ya sea el nuevo son tres cosas distintas.",
+    "Por qué una versión con un número más bajo puede tener el arreglo y una más alta no."
+  ],
+  "construir": {
+    "que": "Tres respuestas con su evidencia: la firma y los hashes de un paquete, la comparación de su versión con el rastreador de seguridad de Debian y lo que muestra `/proc` de un programa reemplazado mientras corría.",
+    "comprobar": "Antes de cada comando, escribí qué esperás. Después corré `bash check.sh`: revisa tu copia alterada, tus ocho decisiones y el proceso. Si solo mirás que `apt` terminó sin errores, el programa viejo puede seguir andando sin que lo notes."
+  },
+  "objetivos": [
+    "Comprobar la firma de un índice de Debian y seguir los hashes hasta un paquete.",
+    "Decidir si un CVE alcanza a una versión instalada, con la fila que corresponde del rastreador de Debian.",
+    "Comprobar en `/proc` si un proceso usa el programa y las bibliotecas de ahora, y qué cambia al reiniciarlo.",
+    "Corregir un informe que contesta una de las tres preguntas con la evidencia de otra."
+  ],
+  "requiere": [
+    "arquitectura-so/04",
+    "arquitectura-so/11",
+    "arquitectura-so/13",
+    "intro-seguridad/02"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "debian-autenticidad-es",
+      "grupo": "base",
+      "para_que": "En español, para Debian 11. La cadena de la firma a los hashes. Es la primera lectura de la práctica."
+    },
+    {
+      "ref": "debian-autenticidad-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    },
+    {
+      "ref": "debian-seguridad-faq",
+      "grupo": "base",
+      "para_que": "En inglés, con edición en español. Por qué una versión que parece vieja puede estar arreglada. Es la segunda lectura de la práctica."
+    },
+    {
+      "ref": "debian-rastreador",
+      "grupo": "base",
+      "para_que": "En inglés. Las páginas de cada paquete y de cada CVE, para decidir si un fallo alcanza a tu versión."
+    },
+    {
+      "ref": "debian-rastreador-guia",
+      "grupo": "base",
+      "para_que": "En inglés. Qué quieren decir `not-affected`, `unfixed` y `unimportant`, de quienes cargan los datos."
+    },
+    {
+      "ref": "apt-secure-man",
+      "grupo": "base",
+      "para_que": "En inglés. Contra qué protege la firma del índice y contra qué no."
+    },
+    {
+      "ref": "sqv-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones del programa que comprueba la firma en la práctica."
+    },
+    {
+      "ref": "openpgp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §7: qué parte de un texto firmado queda cubierta por la firma."
+    },
+    {
+      "ref": "dsa-xz",
+      "grupo": "base",
+      "para_que": "En inglés. El aviso de Debian sobre el código malicioso en `xz`: qué ramas lo tuvieron y cómo se volvió atrás."
+    },
+    {
+      "ref": "deb-version-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las partes de un número de versión y cómo se ordenan."
+    },
+    {
+      "ref": "proc-exe-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué muestra `/proc/PID/exe` y cuándo dice `(deleted)`."
+    },
+    {
+      "ref": "needrestart-man",
+      "grupo": "base",
+      "para_que": "En inglés. La herramienta que busca servicios con bibliotecas viejas, y su modo de solo listar."
+    },
+    {
+      "ref": "debian-actualizar-es",
+      "grupo": "profundizar",
+      "para_que": "En español, para Debian 11. Cómo se automatizan las actualizaciones, que esta clase hace a mano."
+    },
+    {
+      "ref": "debian-actualizar-en",
+      "grupo": "profundizar",
+      "para_que": "La misma sección, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Ya estamos cubiertos? (8 min)",
+      "texto": "Caso ficticio. Una cooperativa de apicultores tiene un servidor con Debian 13. Sale el aviso de un fallo de seguridad en una biblioteca que usa su servidor web. El proyecto que la hace dice: «corregido en la versión 2.5.0». Ofelia actualiza, el comando termina sin errores y queda instalada la 2.4.1. El servidor web sigue andando, sin cortes, desde hace dos meses. Alguien pregunta: «¿ya estamos cubiertos?». ¿Qué le contestás? ¿Qué te dice el número de versión y qué no? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De dónde viene el paquete (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Dónde se corta la cadena (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Si trae el arreglo (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Qué fila vale? (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Si lo que corre ya es lo nuevo (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Instalado y en uso (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/09-que-version-corre",
+      "verifica": "labs/09-que-version-corre/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tres preguntas con evidencia (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate cuál de las tres preguntas contesta y si la evidencia que nombra es de esa misma pregunta.",
+      "titulo": "La guía para la próxima actualización (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
