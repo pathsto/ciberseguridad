@@ -90,7 +90,7 @@ Abrí «Gestión de costos», en la [lección 10 de Agentes de IA para principia
 - ¿Cuáles son las tres estrategias? Para cada una: ¿baja el precio de cada llamada o la cantidad de llamadas?
 - ¿Qué dice que hay que armar para saber si un modelo chico alcanza?
 
-Después abrí el §2 de [AI Agents That Matter](https://arxiv.org/html/2407.01502v1#S2), en inglés. Si no leés inglés, podés usar un traductor. Leé el §2.1 y los cuatro métodos simples del §2.2: modelos solos, *Retry*, *Warming* y *Escalation*. Contestá:
+Después abrí el §2 de [AI Agents That Matter](https://arxiv.org/html/2407.01502v1#S2), en inglés. Si no leés inglés, podés usar un traductor. Leé el §2.1 y los cuatro métodos simples del §2.2: modelos solos, *Retry*, *Warming* y *Escalation*. Del §2.3, leé solo el párrafo que empieza con “Agents differ drastically in terms of cost”. Contestá:
 
 - ¿Qué pasa con los aciertos de AlphaCode cuando se reintenta mil veces, y un millón? ¿Qué queda escondido si solo se informa ese número?
 - ¿Qué hace *Escalation*? Vas a ver un diseño parecido en la parte 5.
@@ -149,7 +149,7 @@ Antes de probar, la cooperativa escribió su regla:
    `demora del medio` es la mediana: la mitad de las corridas tardó eso o menos.
 3. Ordená los diseños por costo por llamada y después por costo por tarea cumplida. ¿Qué cambió de lugar? Buscá en `registros.json` las corridas del `chico` que fallaron y explicá con ellas por qué llamadas tan baratas suman tanto.
 4. La tarea 6 del `escalonado` no se cumplió y nunca pasó al modelo grande. El programa encontró una tarea creada, pero era para otro equipo. ¿Quién se dio cuenta y dónde aparece eso en la tabla?
-5. **Sacar las que fallaron.** Predecí qué diseño queda más barato si `resumir` se saltea las corridas no cumplidas. En `costos.py`, agregá estas dos líneas al comienzo del `for`, corré `tabla.py` y compará:
+5. **Sacar las que fallaron.** Predecí qué diseño queda más barato si `resumir` se saltea las corridas no cumplidas. En `costos.py`, agregá estas dos líneas al comienzo del `for`, corré `tabla.py` y compará. Van con la misma sangría que las otras líneas de adentro del `for`:
 
    ```python
    if not corrida["cumplida"]:

@@ -148,7 +148,7 @@ demora más larga        80       54          78
 
 **The order is turned around.** Per call, from cheapest to most expensive: `chico`, `escalonado`, `grande`. Per completed task: `escalonado`, `grande`, `chico`. The small one went from first place to last.
 
-In the six it failed, it made up to twenty calls. Each one carries everything before it, and the last ones already send more than 4,000 tokens. A twenty-turn run costs 55 credits: more than four turns of the large model, which cost 46. Besides, those six take 32 of Rosa's 40 minutes and leave nothing done. Notice that the small one spends less in total than the large one, 692.40 against 774. It only loses when you divide by what got done.
+In the six it failed, it made up to twenty calls. Each one carries everything before it, and the last ones already send more than 4,000 tokens. A twenty-turn run costs 55 credits: more than four turns of the large model, which cost 46. Besides, those six take 32 of Rosa's 40 minutes and leave nothing done. Notice that the small one spends less in total than the large one, 692.40 against 774: against that one, it only loses when you divide by what got done. Against the stepped one, which spends 640, it already loses on the total.
 
 **Task 6 of `escalonado`.** Rosa noticed, by looking at the database. The program asked whether there was a created task, and there was one. In the table it shows in two places: one fewer completed task and five minutes of review. The spending on the model, 6.25, is among the lowest: looking only at that, it seems one of the best runs.
 

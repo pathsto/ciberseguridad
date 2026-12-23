@@ -93,7 +93,7 @@ Open “Managing Costs”, in [lesson 10 of AI Agents for Beginners](https://git
 - What are the three strategies? For each one: does it lower the price of each call or the number of calls?
 - What does it say you have to build to know whether a small model is enough?
 
-Then open §2 of [AI Agents That Matter](https://arxiv.org/html/2407.01502v1#S2). Read §2.1 and the four simple methods in §2.2: models on their own, *Retry*, *Warming* and *Escalation*. Answer:
+Then open §2 of [AI Agents That Matter](https://arxiv.org/html/2407.01502v1#S2). Read §2.1 and the four simple methods in §2.2: models on their own, *Retry*, *Warming* and *Escalation*. From §2.3, read only the paragraph that starts with “Agents differ drastically in terms of cost”. Answer:
 
 - What happens to AlphaCode's accuracy when it retries a thousand times, and a million? What is hidden if only that number is reported?
 - What does *Escalation* do? You'll see a similar design in part 5.
@@ -161,7 +161,7 @@ Before testing, the cooperative wrote its rule:
 
 3. Order the designs by cost per call and then by cost per completed task. What changed places? Find in `registros.json` the runs of `chico` that failed and use them to explain why such cheap calls add up to so much.
 4. Task 6 of `escalonado` wasn't completed and never moved to the large model. The program found a created task, but it was for another machine. Who noticed, and where does that show in the table?
-5. **Leaving out the ones that failed.** Predict which design comes out cheapest if `resumir` skips the uncompleted runs. In `costos.py`, add these two lines at the beginning of the `for`, run `tabla.py` and compare:
+5. **Leaving out the ones that failed.** Predict which design comes out cheapest if `resumir` skips the uncompleted runs. In `costos.py`, add these two lines at the beginning of the `for`, run `tabla.py` and compare. Indent them like the other lines inside the `for`:
 
    ```python
    if not corrida["cumplida"]:

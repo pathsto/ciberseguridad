@@ -145,7 +145,7 @@ demora más larga        80       54          78
 
 **El orden se da vuelta.** Por llamada, del más barato al más caro: chico, escalonado, grande. Por tarea cumplida: escalonado, grande, chico. El chico pasó del primer lugar al último.
 
-En las seis que falló hizo hasta veinte llamadas. Cada una lleva todo lo anterior, y las últimas ya mandan más de 4.000 tokens. Una corrida de veinte vueltas cuesta 55 créditos: más que cuatro vueltas del modelo grande, que cuestan 46. Además, esas seis piden 32 de los 40 minutos de Rosa y no dejan nada hecho. Fijate en que el chico gasta menos en total que el grande, 692,40 contra 774. Solo pierde cuando se divide por lo que quedó hecho.
+En las seis que falló hizo hasta veinte llamadas. Cada una lleva todo lo anterior, y las últimas ya mandan más de 4.000 tokens. Una corrida de veinte vueltas cuesta 55 créditos: más que cuatro vueltas del modelo grande, que cuestan 46. Además, esas seis piden 32 de los 40 minutos de Rosa y no dejan nada hecho. Fijate en que el chico gasta menos en total que el grande, 692,40 contra 774: contra él, solo pierde cuando se divide por lo que quedó hecho. Contra el escalonado, que gasta 640, ya pierde en el total.
 
 **La tarea 6 del `escalonado`.** Se dio cuenta Rosa, al mirar la base. El programa preguntaba si había una tarea creada, y había una. En la tabla aparece en dos lugares: una cumplida menos y cinco minutos de revisión. El gasto en modelo, 6,25, es de los más bajos: mirando solo eso, parece una de las mejores corridas.
 
