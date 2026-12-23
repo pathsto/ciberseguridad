@@ -1,5 +1,5 @@
 ---
-original: f6cdf1c83912
+original: 8850136d890d
 ---
 Help allowed: No help. Solve it by hand first; after that, use only the records and the checker of the class, or their paper equivalent.
 
@@ -63,4 +63,4 @@ Before moving on to the two errands, save in the result field the three decision
 
 **To pick up again:** keep both results, your explanation and the fact that made you revise or uphold a decision.
 
-**Reference from class 06.** E. Rescorla, [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html), §1, in English. Link only, for the scope of the TLS 1.3 channel.
+**Reference from class 06.** E. Rescorla, [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html), §1, in English. Link only, for the scope of the TLS 1.3 channel.

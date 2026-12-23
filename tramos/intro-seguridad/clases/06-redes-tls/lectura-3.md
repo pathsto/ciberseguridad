@@ -8,7 +8,7 @@ En la Web, HTTPS usa esa protección para la comunicación HTTP, el intercambio 
 
 En el extremo que termina TLS, el programa puede recibir los datos originales. Si después los reenvía, hay que estudiar ese otro trayecto. Si los guarda, hace falta averiguar cómo los guarda. Y verificar la identidad del servidor no evalúa la honestidad del comercio ni identifica a la persona sentada frente al navegador.
 
-> **Fuentes:** Electronic Frontier Foundation, [¿Qué debo saber sobre el cifrado?](https://ssd.eff.org/es/module/%C2%BFqu%C3%A9-es-el-cifrado), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Síntesis de la sección sobre transporte, con su ejemplo de lo que ve quien espía, y ejemplo propio. E. Rescorla, [RFC 8446, §§1, 5.4 y E.3](https://www.rfc-editor.org/rfc/rfc8446.html), [IETF Trust](https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/), solo enlace para contrastar garantías y tamaños, sin reproducción.
+> **Fuentes:** Electronic Frontier Foundation, [¿Qué debo saber sobre el cifrado?](https://ssd.eff.org/es/module/%C2%BFqu%C3%A9-es-el-cifrado), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Síntesis de la sección sobre transporte, con su ejemplo de lo que ve quien espía, y ejemplo propio. E. Rescorla, [RFC 9846, §§1, 5.4 y F.3](https://www.rfc-editor.org/rfc/rfc9846.html), [IETF Trust](https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/), solo enlace para contrastar garantías y tamaños, sin reproducción.
 
 ## Dictamen individual
 

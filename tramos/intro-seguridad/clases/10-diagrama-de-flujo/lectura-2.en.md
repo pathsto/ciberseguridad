@@ -1,5 +1,5 @@
 ---
-original: 711707fe3ff4
+original: 4e15a97455c1
 ---
 # Where trust changes
 
@@ -38,4 +38,4 @@ A flow **crosses** a boundary when one end is inside and the other outside. F2 c
 - **It does not depend on distance.** A server rented in another city can be inside, and a computer in the shop next door, outside.
 - **It does not disappear with a protected channel.** TLS looks after the data on the way and lets you check which server you are talking to. It does not say whether what the sender typed is correct or whether they have permission.
 
-> **Sources:** adapted from [Threat Modeling Process](https://community.owasp.org/Threat_Modeling_Process), section “Data Flow Diagrams”, by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: translation, summary, cases and the two questions. Link only: Microsoft, [Secure by Design](https://www.microsoft.com/en-us/securityengineering/sdl/practices/secure-by-design), point 3.2, on what is checked at a crossing, and [Trust boundary](https://learn.microsoft.com/en-us/training/modules/tm-create-a-threat-model-using-foundational-data-flow-diagram-elements/6-trust-boundary-the-trust-zone-change-element), on the parts reserved for administrators; E. Rescorla, [RFC 8446](https://www.rfc-editor.org/rfc/rfc8446.html), §1, on the scope of TLS 1.3.
+> **Sources:** adapted from [Threat Modeling Process](https://community.owasp.org/Threat_Modeling_Process), section “Data Flow Diagrams”, by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: translation, summary, cases and the two questions. Link only: Microsoft, [Secure by Design](https://www.microsoft.com/en-us/securityengineering/sdl/practices/secure-by-design), point 3.2, on what is checked at a crossing, and [Trust boundary](https://learn.microsoft.com/en-us/training/modules/tm-create-a-threat-model-using-foundational-data-flow-diagram-elements/6-trust-boundary-the-trust-zone-change-element), on the parts reserved for administrators; E. Rescorla, [RFC 9846](https://www.rfc-editor.org/rfc/rfc9846.html), §1, on the scope of TLS 1.3.

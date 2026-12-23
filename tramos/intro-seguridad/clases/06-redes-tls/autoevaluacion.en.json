@@ -1,5 +1,5 @@
 {
-  "original": "1c4d7b86e52f",
+  "original": "edccdf3f20ae",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. An observatory sends a measurement over a TLS 1.3 channel that is already established. On the path, one protected byte changes. The receiver gets that tampered record. Which result is consistent with a correct implementation?",
@@ -8,7 +8,7 @@
         "It discards the measurement when the check fails",
         "It recovers the measurement through TLS retransmission"
       ],
-      "explicacion": "If the record fails authentication, the receiver terminates the connection (RFC 8446, §5.2). Keeping the size does not validate the content, and TLS does not rebuild the measurement automatically. Planned review: class 11."
+      "explicacion": "If the record fails authentication, the receiver terminates the connection (RFC 9846, §5.2). Keeping the size does not validate the content, and TLS does not rebuild the measurement automatically. Planned review: class 11."
     },
     "final-2": {
       "enunciado": "Fictional case. An appointments portal logs an improper change from an account that three people use. The connection was over HTTPS with the portal's certificate verified. To decide who made the change, what would you check first: the channel or the account's authentication? Justify your choice and ask for a concrete piece of evidence.",
