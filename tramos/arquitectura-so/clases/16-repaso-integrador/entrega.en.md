@@ -1,5 +1,5 @@
 ---
-original: 24dba9472649
+original: 0379c601431b
 ---
 # Your revised decision
 
@@ -22,7 +22,7 @@ Write up a clean copy of:
 - part 1, with your explanation and the two rules that aren’t in §39.16;
 - the ten cases, with the unit, your confidence and the list of the ones you’re going to redo, with a date;
 - the nursery’s diagnosis: the causes, your verdict on the four fixes and the corrected script;
-- the rehearsal: the fault’s number, the cause you gave, the marked list and who listened to you, or whether you did it alone;
+- the rehearsal: the fault’s number, the cause you gave, the marked list and whether you did it with someone or alone;
 - your project’s list of files and its report, **without** the data you decided to take out.
 
 Next to each result, say whether you **ran** it, whether it was **with the imitator** or whether you **predicted** it.

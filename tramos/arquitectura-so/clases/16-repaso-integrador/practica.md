@@ -6,18 +6,18 @@
 
 **Dónde trabajar.** Anotá cuál elegiste:
 
-- **En una carpeta:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). Se hacen los cinco tramos completos, sin `sudo` y sin máquina virtual.
+- **En una carpeta:** cualquier terminal con Bash, en Linux, en macOS o en Windows con [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), donde los scripts todavía no se probaron. Se hacen los cinco tramos completos, sin `sudo` y sin máquina virtual.
 - **En papel:** los tramos 2 y 3 son en papel para todas las vías. En el 1, comparás con la solución. El 4 trae su propia instancia para papel. En el 5, armás la lista de archivos y el informe a mano. Anotá «predicho», no «ejecutado».
 - **En tu máquina virtual:** el tramo 4 tiene una parte aparte, para romper y reparar el servidor de verdad. No reemplaza a las otras.
 
-**Los tramos 3 y 4, sin conexión.** Abrí la página, copiá o imprimí las consignas de los dos y desconectate. Volvé a conectarte para ver la solución.
+**Los tramos 3 y 4, sin conexión.** Antes de desconectarte, dejá listo lo del tramo 4: `2-sitio.sh` y `3-servicio.sh`, que están en la solución de la clase 14; el imitador en `/tmp/imita`, que está en la práctica de la 15 y pudo borrarse al reiniciar; y `armar.sh` y `romper.sh`, copiados sin leer los casos. Ese rato es parte de los 25 minutos de preparación del tramo 4. Después copiá o imprimí las consignas de los dos y desconectate. Volvé a conectarte para ver la solución.
 
 **Dónde cortar.** Son cuatro sesiones. Si podés, dejá al menos un día entre una y otra:
 
-1. Las lecturas y el tramo 1.
-2. Los tramos 2 y 3.
-3. Los tramos 4 y 5.
-4. El error plantado, los casos nuevos y la entrega.
+1. La pregunta previa, el repaso, las lecturas con sus chequeos y el tramo 1 (86 min).
+2. Los tramos 2 y 3 (95 min).
+3. Los tramos 4 y 5 (90 min).
+4. El error plantado, los casos nuevos y la entrega (60 min).
 
 ## 1. El archivo que no se mueve (25 min)
 
@@ -187,15 +187,17 @@ Entregá:
 5. **La reparación**, en orden, con los comandos y el script corregido. Al lado de cada paso, qué esperás ver.
 6. **Lo que estas salidas no prueban.** Dos cosas, por lo menos.
 
+Si a los 50 minutos no terminaste, anotá qué te falta y seguí otro día. Lo que no puede faltar es el diagnóstico: los puntos 1 a 3.
+
 **Para retomar:** guardá tu diagnóstico antes de abrir la solución. Si querés probar tu script, copialo a una carpeta temporal y cambiá `/srv/vivero` por esa carpeta. No hace falta `sudo`.
 
-## 4. El oral, con reloj (55 min)
+## 4. El oral, con reloj (60 min)
 
 En el oral te toman parte de un desafío con una instancia que no viste. **Este ensayo no usa un desafío:** la instancia sale de tu propio servidor, roto por un script que no te dice qué rompió.
 
-### Prepará la instancia (20 min)
+### Prepará la instancia (25 min)
 
-Trabajá en `~/montaje`, donde guardaste los scripts del servidor y el imitador de la clase 15. Hacen falta `2-sitio.sh`, `3-servicio.sh` y el imitador en `/tmp/imita`, con sus tres nombres. Si te faltan o los cambiaste mucho, usá los de las soluciones de las clases 14 y 15.
+Trabajá en `~/montaje`, donde guardaste los scripts del servidor y el imitador de la clase 15. Hacen falta `2-sitio.sh`, `3-servicio.sh` y el imitador en `/tmp/imita`, con sus tres nombres. Si te faltan o los cambiaste mucho, usá los de la solución de la clase 14 y el imitador de la práctica de la 15.
 
 `armar.sh` deja un servidor sano en una carpeta. Copialo tal cual:
 
@@ -203,7 +205,7 @@ Trabajá en `~/montaje`, donde guardaste los scripts del servidor y el imitador 
 #!/bin/bash
 # armar.sh: deja en una carpeta el servidor de precios andando, para romperlo.
 # Uso: armar.sh CARPETA   (tiene que empezar con /tmp/ y no existir)
-if [[ "$1" != /tmp/?* ]] || [ -e "$1" ]; then
+if [[ "$1" != /tmp/?* ]] || [[ "$1" == *..* ]] || [ -e "$1" ]; then
   echo "Uso: $0 CARPETA (empieza con /tmp/ y todavía no existe)" >&2
   exit 2
 fi
@@ -237,11 +239,18 @@ if [[ "$puerto" == *[!0-9]* ]] || [[ "$numero" != [1-8] ]]; then
   echo "$0: el puerto son cifras, y NUMERO va de 1 a 8" >&2
   exit 2
 fi
-if [ -z "$raiz" ] && ! systemd-detect-virt --vm --quiet; then
+if [ "$raiz/" -ef / ]; then raiz=""; fi
+if [ -z "$raiz" ] && { ! systemd-detect-virt --vm --quiet ||
+  systemd-detect-virt --container --quiet; }; then
   echo "$0: con / solo corre en una máquina virtual. No cambié nada." >&2
   exit 1
 fi
 
+nota="$(dirname "$0")/rotura.txt"
+if [ -e "$nota" ]; then
+  echo "$0: ya hay una rotura anotada en rotura.txt. No cambié nada." >&2
+  exit 1
+fi
 datos="$raiz/srv/ferreteria/precios"
 sitio="$raiz/etc/nginx/sites-available/ferreteria"
 activos="$raiz/etc/nginx/sites-enabled"
@@ -253,9 +262,9 @@ fi
 
 # cambiar VIEJO NUEVO: reemplaza un texto en el archivo del sitio
 cambiar() {
-  nuevo="$(sed "s|$1|$2|" "$sitio")" || exit 1
-  echo "$nuevo" > "$sitio" || exit 1
+  nuevo="$(sed "s|$1|$2|" "$sitio")" && echo "$nuevo" > "$sitio"
 }
+echo "$numero" > "$nota" || exit 1
 case "$numero" in
   1) chmod 700 "$datos" ;;
   2) chmod 600 "$datos/lista.txt" ;;
@@ -264,15 +273,18 @@ case "$numero" in
   5) cambiar "127.0.0.1:$puerto;" "127.0.0.1:$((puerto + 1));" ;;
   6) cambiar "127.0.0.1:$puerto;" "127.0.0.2:$puerto;" ;;
   7) echo "martillo 7300" > "$datos/lista.txt" ;;
-  8) mkdir -p "$raiz/srv/agenda" && chmod 755 "$raiz/srv/agenda" &&
-    echo "lunes 9 h" > "$raiz/srv/agenda/lista.txt" &&
-    chmod 644 "$raiz/srv/agenda/lista.txt" &&
+  8) mkdir -p "$raiz/srv/alquileres" && chmod 755 "$raiz/srv/alquileres" &&
+    echo "martillo 6900" > "$raiz/srv/alquileres/lista.txt" &&
+    chmod 644 "$raiz/srv/alquileres/lista.txt" &&
     echo "server {
     listen 127.0.0.1:$puerto;
-    root /srv/agenda;
-}" > "$activos/agenda" ;;
-esac || exit 1
-echo "$numero" > "$(dirname "$0")/rotura.txt" || exit 1
+    root /srv/alquileres;
+}" > "$activos/alquileres" ;;
+esac || {
+  rm -f "$nota"
+  echo "$0: no pude terminar. Empezá con otra instancia." >&2
+  exit 1
+}
 echo "listo: rompí una cosa. No abras rotura.txt todavía"
 ```
 
@@ -289,7 +301,7 @@ Después, armá y rompé:
 
 ### El ensayo (25 min, con reloj)
 
-Poné un reloj y hablá **en voz alta**, aunque no haya nadie. Si hay alguien, dale la lista de más abajo: pregunta «¿por qué?» y «¿qué te haría cambiar de idea?», y no ayuda.
+Poné un reloj y hablá **en voz alta**, aunque no haya nadie. Si no hablás, o ahora no podés hacerlo en voz alta, usá tu forma de comunicarte: señas, un lector de texto o escribir de corrido, con el mismo reloj y sin volver atrás a corregir. Si hay alguien, dale la lista de más abajo: pregunta «¿por qué?» y «¿qué te haría cambiar de idea?», y no ayuda.
 
 1. **Resolver (10 min).** Corré esto y decí qué ves:
 
@@ -323,7 +335,7 @@ En el punto 3, elegí un cambio, predecí y comprobá con la solución.
 
 ### Comparate (10 min)
 
-Apenas termines, sin volver a mirar, escribí en cinco líneas lo que dijiste. Después marcá cada casilla **solo si podés copiar al lado la frase tuya que la cumple**:
+Apenas termines, sin volver a mirar, escribí en cinco líneas lo que dijiste. Si lo hiciste por escrito, marcá esas cinco ideas en tu texto. Después marcá cada casilla **solo si podés copiar al lado la frase tuya que la cumple**:
 
 - [ ] Dije el síntoma con el mensaje y el código, no con «no anda».
 - [ ] Nombré dos causas antes de buscar.
@@ -335,7 +347,7 @@ Apenas termines, sin volver a mirar, escribí en cinco líneas lo que dijiste. D
 - [ ] Dije algo que mi prueba no muestra.
 - [ ] Contesté las dos preguntas de otros tramos.
 
-Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con la causa que diste. Si te quedaron dos casillas sin marcar o la causa era otra, borrá la carpeta con `rm -r /tmp/oral`, armá otra instancia **otro día** y repetí.
+Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con la causa que diste. Si te quedaron dos casillas sin marcar o la causa era otra, borrá la carpeta y el número con `rm -r /tmp/oral` y `rm -f rotura.txt`, armá otra instancia **otro día** y repetí.
 
 **Esto es un ensayo.** No reemplaza la evaluación, donde otra persona repregunta sobre algo que no preparaste, ni a los dos pares que revisan el proyecto. Una lista propia puede marcar de más. Lo que te dice es si estás para pedir el oral.
 
@@ -344,7 +356,7 @@ Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con
 **Esta parte no se corrió en Debian 13 con nginx y systemd.** Si tu salida es otra, vale la tuya: anotala. Se parece más a la evaluación, que es en una máquina virtual sin conexión.
 
 1. Comprobá que el servidor anda y **guardá afuera una copia de la lista**: el caso 7 la pisa. Apagá la máquina, sacá una snapshot, un estado al que se puede volver, y desconectá el cable de red en su configuración.
-2. Encendela y corré `sudo ./romper.sh / 8080`. Con `/`, se niega si no está en una máquina virtual. Si tu servidor usa otras rutas, cambiá las tres variables del medio (`datos`, `sitio` y `activos`) y los textos con `/srv/ferreteria`, y corré antes `bash -n romper.sh`, que revisa que esté bien escrito.
+2. Encendela. Si quedó un `rotura.txt` del ensayo en la carpeta, borralo antes. Corré `sudo ./romper.sh / 8080`. Con `/`, se niega si no está en una máquina virtual o si está en un contenedor. Si tu servidor usa otras rutas, cambiá las tres variables del medio (`datos`, `sitio` y `activos`) y los textos con `/srv/ferreteria`, y corré antes `bash -n romper.sh`, que revisa que esté bien escrito.
 3. Hacé el ensayo con `sudo ./3-servicio.sh 8080` y `curl`, sin el imitador. Tenés además `sudo nginx -t`, `ss -ltn` y `/var/log/nginx/error.log`.
 4. Si a los 30 minutos no salió, anotá hasta dónde llegaste. Para volver atrás, la snapshot. Después, conectá de nuevo el cable.
 
@@ -366,7 +378,7 @@ Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con
      echo "Uso: $0 CARPETA [PALABRA...]" >&2
      exit 2
    fi
-   carpeta="$1"
+   carpeta="${1%/}/"
    shift
    hallazgos=0
    # buscar QUÉ PATRÓN: muestra archivo y línea de cada coincidencia
@@ -383,7 +395,7 @@ Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con
        hallazgos=1
      fi
    }
-   buscar "claves" 'PRIVATE KEY|passw|contraseña|token|secret|api_?key'
+   buscar "claves" 'PRIVATE KEY|passw|contraseña|clave|token|secret|api_?key'
    buscar "correos" '[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]'
    buscar "direcciones de red" '([0-9]{1,3}\.){3}[0-9]{1,3}'
    buscar "carpetas personales" '/(home|Users)/[a-z]'
@@ -398,11 +410,11 @@ Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con
 
    Antes de correrlo, escribí qué va a encontrar. Después: `./revisar-antes.sh ~/publicar "$(hostname)" "$(id -un)" TU-APELLIDO`. Mirá cada línea y decidí: se saca, se reemplaza o se queda. `127.0.0.1` va a aparecer y se queda.
 5. **Probá el buscador.** Agregá a propósito un archivo con `192.168.77.5` y uno con una dirección postal inventada. ¿Cuál encuentra? Borrá los dos.
-6. **Leé cada archivo, entero.** Anotá algo que el script no podía encontrar.
+6. **Leé cada archivo, entero.** El script mira lo que hay adentro de los archivos de texto. No mira los nombres de los archivos ni las imágenes. Anotá algo que el script no podía encontrar.
 7. Si vas a usar git, mirá con qué nombre y correo firma, con `git config user.name` y `git config user.email`: quedan en cada versión y son públicos. Decidí si querés que sean esos.
 
 **Publicarlo es otro paso, y es tuyo.** Hacelo cuando la lista esté vacía de cosas para decidir.
 
 **Para retomar:** guardá la lista de archivos, el informe y lo que decidiste con cada hallazgo.
 
-> **Fuente:** [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, §39.16: sin licencia abierta, solo se enlaza. Que `systemd-detect-virt --vm` salga con 0 en una máquina virtual, de [systemd-detect-virt(1)](https://manpages.debian.org/trixie/systemd/systemd-detect-virt.1.en.html); las columnas de `free`, de [free(1)](https://manpages.debian.org/trixie/procps/free.1.en.html). Qué pide la evaluación, del plan del tramo. Los casos, los scripts y las salidas son propios.
+> **Fuente:** [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, §39.16: sin licencia abierta, solo se enlaza. Que `systemd-detect-virt` salga con 0 en una máquina virtual, con `--vm`, y en un contenedor, con `--container`, de [systemd-detect-virt(1)](https://manpages.debian.org/trixie/systemd/systemd-detect-virt.1.en.html); las columnas de `free`, de [free(1)](https://manpages.debian.org/trixie/procps/free.1.en.html). Qué pide la evaluación, del plan del tramo. Los casos, los scripts y las salidas son propios.

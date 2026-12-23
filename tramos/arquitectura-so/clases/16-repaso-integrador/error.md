@@ -52,8 +52,8 @@ enabled
 >
 > 1. `avisar.sh` no pudo escribir el aviso. El mensaje trae el número de línea, así que el script había empezado: no le falta la `x`.
 > 2. Pasé el log viejo del mapa a `/mnt/externo` y se liberó lugar en `/`, porque es otro disco. Llevarlo a otra carpeta de `/` no habría servido.
-> 3. `tarifas.txt` no lo puede leer cualquiera, y la página lo muestra igual. Es porque nginx arranca como root, que se saltea los permisos.
-> 4. Las tarifas publicadas son las mismas que tengo en mi carpeta: `cmp` no encontró diferencias. Si están al día, eso ya no lo dice.
+> 3. `tarifas.txt` no lo puede leer cualquiera. El worker de nginx sí: corre como `www-data`, que es el grupo del archivo. Por lo mismo, también puede escribir en él.
+> 4. `/srv/camping/tarifas.txt` tiene el mismo contenido que el archivo de mi carpeta: `cmp` no encontró diferencias. Si las tarifas están al día, eso ya no lo dice.
 > 5. A veces dos familias reciben la misma parcela. `reservas` corre en dos procesos, y cada uno lleva su propia cuenta de las libres.
 > 6. A la mañana, guardar una reserva daba `No space left on device`. Era el disco y no un permiso: `/` estaba al 100 %.
 > 7. El contenedor `mapa` usa el kernel de la máquina virtual, y por eso los dos muestran la misma versión. Cambiar la imagen no la va a actualizar.

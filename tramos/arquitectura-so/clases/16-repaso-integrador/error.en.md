@@ -1,5 +1,5 @@
 ---
-original: 1984464242b0
+original: be15184fb686
 ---
 # The campsite handover
 
@@ -55,8 +55,8 @@ enabled
 >
 > 1. `avisar.sh` couldn’t write the notice. The message carries the line number, so the script had already started: it isn’t missing its `x`.
 > 2. I moved the map’s old log to `/mnt/externo` and space was freed on `/`, because it’s another disk. Taking it to another folder on `/` wouldn’t have helped.
-> 3. Not everyone can read `tarifas.txt`, and the page shows it all the same. That’s because nginx starts as root, which skips permissions.
-> 4. The published rates are the same as the ones in my folder: `cmp` found no differences. Whether they’re up to date is something that doesn’t tell us.
+> 3. Not everyone can read `tarifas.txt`. nginx’s worker can: it runs as `www-data`, which is the file’s group. For the same reason, it can also write to it.
+> 4. `/srv/camping/tarifas.txt` has the same content as the file in my folder: `cmp` found no differences. Whether the rates are up to date is something that doesn’t tell us.
 > 5. Sometimes two families get the same pitch. `reservas` runs as two processes, and each one keeps its own count of the free ones.
 > 6. In the morning, saving a booking gave `No space left on device`. It was the disk and not a permission: `/` was at 100%.
 > 7. The `mapa` container uses the virtual machine’s kernel, and that’s why both show the same version. Changing the image won’t update it.

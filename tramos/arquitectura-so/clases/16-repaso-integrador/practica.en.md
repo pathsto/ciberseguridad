@@ -1,5 +1,5 @@
 ---
-original: 058b666322b1
+original: 8f9409dcc051
 ---
 # A review, a diagnosis and a rehearsal
 
@@ -9,20 +9,20 @@ original: 058b666322b1
 
 **Where to work.** Write down which one you chose:
 
-- **In a folder:** any terminal with Bash, on Linux, on macOS or on Windows with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install). All five parts can be done in full, without `sudo` and without a virtual machine.
+- **In a folder:** any terminal with Bash, on Linux, on macOS or on Windows with [WSL](https://learn.microsoft.com/en-us/windows/wsl/install), where the scripts haven’t been tested yet. All five parts can be done in full, without `sudo` and without a virtual machine.
 - **On paper:** parts 2 and 3 are on paper for every route. In part 1, you compare with the solution. Part 4 has its own instance for paper. In part 5, you put together the list of files and the report by hand. Write “predicted,” not “run.”
 - **On your virtual machine:** part 4 has a separate section, for breaking and repairing the real server. It doesn’t replace the others.
 
-**Parts 3 and 4, without a connection.** Open the page, copy or print both sets of instructions and disconnect. Connect again to see the solution.
+**Parts 3 and 4, without a connection.** Before you disconnect, get part 4’s things ready: `2-sitio.sh` and `3-servicio.sh`, which are in the solution to class 14; the imitator in `/tmp/imita`, which is in class 15’s practice and may have been deleted by a restart; and `armar.sh` and `romper.sh`, copied without reading the cases. That time is part of part 4’s 25 minutes of preparation. Then copy or print both sets of instructions and disconnect. Connect again to see the solution.
 
 **Where to stop.** There are four sessions. If you can, leave at least a day between one and the next:
 
-1. The readings and part 1.
-2. Parts 2 and 3.
-3. Parts 4 and 5.
-4. The planted error, the new cases and the final submission.
+1. The opening question, the review, the readings with their checks and part 1 (86 min).
+2. Parts 2 and 3 (95 min).
+3. Parts 4 and 5 (90 min).
+4. The planted error, the new cases and the final submission (60 min).
 
-**The messages.** The scripts speak Spanish. `publicado` is “published,” `listo` is “ready,” `salida` is the exit code, `falta` is “missing,” `No cambié nada` is “I didn’t change anything” and `no encontré` is “I didn’t find.” The days are `lunes` (Monday), `martes` (Tuesday), `jueves` (Thursday) and `viernes` (Friday).
+**The messages.** The scripts speak Spanish. `publicado` is “published,” `listo` is “ready,” `salida` is the exit code, `falta` is “missing,” `No cambié nada` is “I didn’t change anything,” `no encontré` is “I didn’t find,” `ya hay una rotura anotada` is “there’s already a fault on record” and `no pude terminar` is “I couldn’t finish.” The days are `lunes` (Monday), `martes` (Tuesday), `jueves` (Thursday) and `viernes` (Friday).
 
 ## 1. The file that won’t move (25 min)
 
@@ -192,15 +192,17 @@ Hand in:
 5. **The repair**, in order, with the commands and the corrected script. Next to each step, what you expect to see.
 6. **What these outputs don’t prove.** At least two things.
 
+If you haven’t finished after 50 minutes, write down what’s left and go on another day. The one thing that can’t be missing is the diagnosis: points 1 to 3.
+
 **To pick up again:** keep your diagnosis before opening the solution. If you want to test your script, copy it to a temporary folder and change `/srv/vivero` to that folder. You don’t need `sudo`.
 
-## 4. The oral, against the clock (55 min)
+## 4. The oral, against the clock (60 min)
 
 In the oral you’re given part of a challenge with an instance you haven’t seen. **This rehearsal doesn’t use a challenge:** the instance comes from your own server, broken by a script that doesn’t tell you what it broke.
 
-### Prepare the instance (20 min)
+### Prepare the instance (25 min)
 
-Work in `~/montaje`, where you kept the server’s scripts and class 15’s imitator. You need `2-sitio.sh`, `3-servicio.sh` and the imitator in `/tmp/imita`, with its three names. If you don’t have them or changed them a lot, use the ones in the solutions to classes 14 and 15.
+Work in `~/montaje`, where you kept the server’s scripts and class 15’s imitator. You need `2-sitio.sh`, `3-servicio.sh` and the imitator in `/tmp/imita`, with its three names. If you don’t have them or changed them a lot, use the ones in the solution to class 14 and the imitator in class 15’s practice.
 
 `armar.sh` (put together) leaves a healthy server in a folder. Copy it exactly:
 
@@ -208,7 +210,7 @@ Work in `~/montaje`, where you kept the server’s scripts and class 15’s imit
 #!/bin/bash
 # armar.sh: leaves the price server working in a folder, so it can be broken.
 # Usage: armar.sh CARPETA   (the folder: it has to start with /tmp/ and not exist)
-if [[ "$1" != /tmp/?* ]] || [ -e "$1" ]; then
+if [[ "$1" != /tmp/?* ]] || [[ "$1" == *..* ]] || [ -e "$1" ]; then
   echo "Uso: $0 CARPETA (empieza con /tmp/ y todavía no existe)" >&2
   exit 2
 fi
@@ -242,11 +244,18 @@ if [[ "$puerto" == *[!0-9]* ]] || [[ "$numero" != [1-8] ]]; then
   echo "$0: el puerto son cifras, y NUMERO va de 1 a 8" >&2
   exit 2
 fi
-if [ -z "$raiz" ] && ! systemd-detect-virt --vm --quiet; then
+if [ "$raiz/" -ef / ]; then raiz=""; fi
+if [ -z "$raiz" ] && { ! systemd-detect-virt --vm --quiet ||
+  systemd-detect-virt --container --quiet; }; then
   echo "$0: con / solo corre en una máquina virtual. No cambié nada." >&2
   exit 1
 fi
 
+nota="$(dirname "$0")/rotura.txt"
+if [ -e "$nota" ]; then
+  echo "$0: ya hay una rotura anotada en rotura.txt. No cambié nada." >&2
+  exit 1
+fi
 datos="$raiz/srv/ferreteria/precios"
 sitio="$raiz/etc/nginx/sites-available/ferreteria"
 activos="$raiz/etc/nginx/sites-enabled"
@@ -258,9 +267,9 @@ fi
 
 # cambiar OLD NEW: replaces a text in the site’s file
 cambiar() {
-  nuevo="$(sed "s|$1|$2|" "$sitio")" || exit 1
-  echo "$nuevo" > "$sitio" || exit 1
+  nuevo="$(sed "s|$1|$2|" "$sitio")" && echo "$nuevo" > "$sitio"
 }
+echo "$numero" > "$nota" || exit 1
 case "$numero" in
   1) chmod 700 "$datos" ;;
   2) chmod 600 "$datos/lista.txt" ;;
@@ -269,15 +278,18 @@ case "$numero" in
   5) cambiar "127.0.0.1:$puerto;" "127.0.0.1:$((puerto + 1));" ;;
   6) cambiar "127.0.0.1:$puerto;" "127.0.0.2:$puerto;" ;;
   7) echo "martillo 7300" > "$datos/lista.txt" ;;
-  8) mkdir -p "$raiz/srv/agenda" && chmod 755 "$raiz/srv/agenda" &&
-    echo "lunes 9 h" > "$raiz/srv/agenda/lista.txt" &&
-    chmod 644 "$raiz/srv/agenda/lista.txt" &&
+  8) mkdir -p "$raiz/srv/alquileres" && chmod 755 "$raiz/srv/alquileres" &&
+    echo "martillo 6900" > "$raiz/srv/alquileres/lista.txt" &&
+    chmod 644 "$raiz/srv/alquileres/lista.txt" &&
     echo "server {
     listen 127.0.0.1:$puerto;
-    root /srv/agenda;
-}" > "$activos/agenda" ;;
-esac || exit 1
-echo "$numero" > "$(dirname "$0")/rotura.txt" || exit 1
+    root /srv/alquileres;
+}" > "$activos/alquileres" ;;
+esac || {
+  rm -f "$nota"
+  echo "$0: no pude terminar. Empezá con otra instancia." >&2
+  exit 1
+}
 echo "listo: rompí una cosa. No abras rotura.txt todavía"
 ```
 
@@ -294,7 +306,7 @@ Then put it together and break it:
 
 ### The rehearsal (25 min, against the clock)
 
-Set a timer and speak **out loud**, even if there’s nobody there. If there is someone, give them the list further down: they ask “why?” and “what would make you change your mind?”, and they don’t help.
+Set a timer and speak **out loud**, even if there’s nobody there. If you don’t speak, or can’t do it out loud right now, use your own way of communicating: sign language, a text reader or writing straight through, with the same timer and without going back to edit. If there is someone, give them the list further down: they ask “why?” and “what would make you change your mind?”, and they don’t help.
 
 1. **Solve (10 min).** Run this and say what you see:
 
@@ -328,7 +340,7 @@ In point 3, choose one change, predict and check with the solution.
 
 ### Compare yourself (10 min)
 
-As soon as you finish, without looking again, write in five lines what you said. Then mark each box **only if you can copy next to it the sentence of yours that meets it**:
+As soon as you finish, without looking again, write in five lines what you said. If you did it in writing, mark those five ideas in your text. Then mark each box **only if you can copy next to it the sentence of yours that meets it**:
 
 - [ ] I gave the symptom with the message and the code, not with “it doesn’t work.”
 - [ ] I named two causes before searching.
@@ -340,7 +352,7 @@ As soon as you finish, without looking again, write in five lines what you said.
 - [ ] I said something my test doesn’t show.
 - [ ] I answered the two questions from other stages.
 
-Now you can open `rotura.txt` (on paper, the solution) and compare the number with the cause you gave. If two boxes were left unmarked or the cause was another one, delete the folder with `rm -r /tmp/oral`, put together another instance **another day** and repeat.
+Now you can open `rotura.txt` (on paper, the solution) and compare the number with the cause you gave. If two boxes were left unmarked or the cause was another one, delete the folder and the number with `rm -r /tmp/oral` and `rm -f rotura.txt`, put together another instance **another day** and repeat.
 
 **This is a rehearsal.** It doesn’t replace the assessment, where another person asks follow-up questions about something you didn’t prepare, or the two peers who review the project. A list you mark yourself can be generous. What it tells you is whether you’re ready to ask for the oral.
 
@@ -349,7 +361,7 @@ Now you can open `rotura.txt` (on paper, the solution) and compare the number wi
 **This section wasn’t run on Debian 13 with nginx and systemd.** If your output is different, yours counts: write it down. It’s closer to the assessment, which is on a virtual machine without a connection.
 
 1. Check that the server works and **keep a copy of the list outside**: case 7 overwrites it. Switch the machine off, take a snapshot, a state you can go back to, and disconnect the network cable in its settings.
-2. Switch it on and run `sudo ./romper.sh / 8080`. With `/`, it refuses unless it’s on a virtual machine. If your server uses other paths, change the three variables in the middle (`datos`, `sitio` and `activos`) and the texts with `/srv/ferreteria`, and first run `bash -n romper.sh`, which checks that it’s written properly.
+2. Switch it on. If there’s a `rotura.txt` left over from the rehearsal in the folder, delete it first. Run `sudo ./romper.sh / 8080`. With `/`, it refuses if it isn’t on a virtual machine or if it’s in a container. If your server uses other paths, change the three variables in the middle (`datos`, `sitio` and `activos`) and the texts with `/srv/ferreteria`, and first run `bash -n romper.sh`, which checks that it’s written properly.
 3. Do the rehearsal with `sudo ./3-servicio.sh 8080` and `curl`, without the imitator. You also have `sudo nginx -t`, `ss -ltn` and `/var/log/nginx/error.log`.
 4. If it hasn’t worked out after 30 minutes, write down how far you got. To go back, the snapshot. Then connect the cable again.
 
@@ -371,7 +383,7 @@ Now you can open `rotura.txt` (on paper, the solution) and compare the number wi
      echo "Uso: $0 CARPETA [PALABRA...]" >&2
      exit 2
    fi
-   carpeta="$1"
+   carpeta="${1%/}/"
    shift
    hallazgos=0
    # buscar WHAT PATTERN: shows the file and line of each match
@@ -388,7 +400,7 @@ Now you can open `rotura.txt` (on paper, the solution) and compare the number wi
        hallazgos=1
      fi
    }
-   buscar "claves" 'PRIVATE KEY|passw|contraseña|token|secret|api_?key'
+   buscar "claves" 'PRIVATE KEY|passw|contraseña|clave|token|secret|api_?key'
    buscar "correos" '[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z]'
    buscar "direcciones de red" '([0-9]{1,3}\.){3}[0-9]{1,3}'
    buscar "carpetas personales" '/(home|Users)/[a-z]'
@@ -403,11 +415,11 @@ Now you can open `rotura.txt` (on paper, the solution) and compare the number wi
 
    Before running it, write down what it’s going to find. Then: `./revisar-antes.sh ~/publicar "$(hostname)" "$(id -un)" YOUR-SURNAME`. Look at each line and decide: it comes out, it gets replaced or it stays. `127.0.0.1` will appear and it stays.
 5. **Test the searcher.** Add on purpose a file with `192.168.77.5` and one with a made-up postal address. Which one does it find? Delete both.
-6. **Read every file, all of it.** Write down something the script couldn’t find.
+6. **Read every file, all of it.** The script looks at what’s inside text files. It doesn’t look at file names or images. Write down something the script couldn’t find.
 7. If you’re going to use git, look at which name and email address it signs with, using `git config user.name` and `git config user.email`: they stay in every version and are public. Decide whether you want them to be those.
 
 **Publishing it is another step, and it’s yours.** Do it when the list has nothing left to decide.
 
 **To pick up again:** keep the list of files, the report and what you decided about each finding.
 
-> **Source:** [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), by Remzi and Andrea Arpaci-Dusseau, §39.16: it has no open license, so it’s only linked to. That `systemd-detect-virt --vm` exits with 0 on a virtual machine, from [systemd-detect-virt(1)](https://manpages.debian.org/trixie/systemd/systemd-detect-virt.1.en.html); `free`’s columns, from [free(1)](https://manpages.debian.org/trixie/procps/free.1.en.html). What the assessment asks for, from the stage’s plan. The cases, the scripts and the outputs are our own.
+> **Source:** [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), by Remzi and Andrea Arpaci-Dusseau, §39.16: it has no open license, so it’s only linked to. That `systemd-detect-virt` exits with 0 on a virtual machine, with `--vm`, and in a container, with `--container`, from [systemd-detect-virt(1)](https://manpages.debian.org/trixie/systemd/systemd-detect-virt.1.en.html); `free`’s columns, from [free(1)](https://manpages.debian.org/trixie/procps/free.1.en.html). What the assessment asks for, from the stage’s plan. The cases, the scripts and the outputs are our own.

@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-**Qué se ejecutó y qué no.** El tramo 1, los scripts del 3, el ensayo del 4 y el buscador del 5 se corrieron en una carpeta temporal, sin `sudo`, en macOS con Bash 3.2.57. `nginx`, `systemctl` y `curl` son los del imitador. **No se corrió nada en Debian 13, ni con nginx, systemd o Docker, ni en Windows.** Lo que se dice del vivero sale de sus salidas preparadas y de probar los scripts en una carpeta, donde el archivo de root se imitó con uno de solo lectura. Si tu salida dice otra cosa, vale la tuya: anotala y buscá la causa.
+**Qué se ejecutó y qué no.** El tramo 1, los scripts del 3, el ensayo del 4 y el buscador del 5 se corrieron en una carpeta temporal, sin `sudo`, en macOS con Bash 3.2.57. `nginx`, `systemctl` y `curl` son los del imitador. **No se corrió nada en Debian 13, ni con nginx, systemd o Docker, ni en Windows, tampoco con WSL.** Los scripts no se probaron con Bash 5 ni con las herramientas de GNU, que son las de Linux y WSL. Lo que se dice del vivero sale de sus salidas preparadas y de probar los scripts en una carpeta, donde el archivo de root se imitó con uno de solo lectura. Si tu salida dice otra cosa, vale la tuya: anotala y buscá la causa.
 
 ## 1. El archivo que no se mueve
 
@@ -20,16 +20,16 @@
 
 ## 2. ¿De qué unidad es?
 
-Otra unidad vale si la justificás con un dato del caso. Lo que no vale es elegirla después de resolver.
+Otra unidad vale si la decidiste con un dato del caso y ese dato te llevó a la misma causa. Entonces no la cuentes como error. Lo que no vale es elegirla después de resolver.
 
 | Caso | Unidad | Qué lo decidió | Clases |
 | --- | --- | --- | --- |
 | A | Procesos | Dos procesos y un número que es siempre el mismo | 4 y 5 |
 | B | La máquina | Lecturas y ciclos | 2 |
 | C | Archivos y scripts | El 2 después de los permisos | 8 |
-| D | El servidor | Escrito, comprobado y sin efecto | 13 y 14 |
+| D | El servidor, o archivos y scripts | Escrito, comprobado y sin efecto | 13 y 14 |
 | E | Procesos | Una llamada que no vuelve | 4 y 7 |
-| F | La máquina, o archivos y scripts | Qué trae una imagen y qué no | 10 |
+| F | La máquina, procesos, o archivos y scripts | Qué trae una imagen y qué no | 10 |
 | G | La máquina | Un buzón leído como si fuera un número | 1 |
 | H | Archivos y scripts | El código de la segunda corrida | 14 |
 | I | Procesos | Dos filas con el mismo nombre | 6 y 12 |
@@ -127,6 +127,8 @@ echo "publicado: $1 en $base/publico/riego.txt"
 
 Primero busca y recién después escribe. El tuyo puede ser distinto. Está bien si pasa estas cuatro pruebas: funciona desde cualquier carpeta; con un día que no está, no toca la página y no sale con 0; si no puede escribir, no dice «publicado»; y lo que publica es lo del día pedido. También valen `sudo chown nilda` sobre el archivo en lugar de borrarlo, o escribir en un archivo temporal de la misma carpeta y moverlo.
 
+Un límite: `grep` toma el día como un patrón, así que `l.nes` encuentra `lunes`. Acá no molesta; en un script que reciba texto de otras personas, habría que comprobarlo.
+
 **6. Lo que no prueban.** Quién dejó el archivo como root ni con qué comando; cuándo se rompió el enlace, porque la fecha es la de su creación y el archivo pudo cambiar de nombre después; qué configuración tiene cargada nginx; si los turnos de `turnos.txt` son los correctos. Tampoco que `sensores` ande bien: solo que tiene cuatro hilos.
 
 ## 4. El oral
@@ -135,10 +137,10 @@ Primero busca y recién después escribe. El tuyo puede ser distinto. Está bien
 
 | Qué se ve | Causas | Un comando que las separa |
 | --- | --- | --- |
-| 403 | 1, `precios` en 700; 2, la lista en 600 | `ls -ld` de `precios` y `ls -l` de la lista |
-| 404 | 3, la lista cambió de nombre; 4, `root` lleva a otra carpeta | `ls` de `precios`; si la lista está, `cat` del sitio |
+| 403 | 1, `precios` en 700; 2, la lista en 600 | `ls -ld` de `precios`: si no dice `drwx------`, es la lista. En la máquina virtual, lo de adentro se mira con `sudo` |
+| 404 | 3, la lista cambió de nombre; 4, `root` lleva a otra carpeta | `ls` de `precios`: si `lista.txt` está, es el sitio |
 | Nadie contesta, código 7 | 5, otro puerto; 6, otra dirección | `grep listen` en el sitio |
-| `listo`, 0 y otro contenido | 7, la lista cambió; 8, contesta `agenda` | `cat` de la lista: si está bien, `ls` de `sites-enabled` |
+| `listo`, 0 y otro contenido | 7, la lista cambió; 8, contesta `alquileres` | `cat` de la lista: si está bien, contesta otro sitio |
 
 El 3 sale con 1 en los seis primeros. En los dos últimos sale con 0: comprueba que llegue algo con ese nombre, no qué. `0-requisitos.sh`, de la clase 15, encuentra el 1, el 2, el 3 y el 8.
 
@@ -151,7 +153,7 @@ El 3 sale con 1 en los seis primeros. En los dos últimos sale con 0: comprueba 
 | 3 | `mv` de `lista-nueva.txt` a `lista.txt` |
 | 4, 5 y 6 | `./2-sitio.sh /tmp/oral 8080`, que vuelve a escribir el sitio |
 | 7 | Volver a escribir `martillo 9800`. El dato bueno no está en el servidor: sale de la copia que guardaste afuera |
-| 8 | Sacar `agenda` de `sites-enabled`, o pasarlo a otro puerto si ese sitio hace falta |
+| 8 | Sacar `alquileres` de `sites-enabled`, o pasarlo a otro puerto si ese sitio hace falta |
 
 Después de cualquiera, el 3 y el pedido. En los casos 4, 5, 6 y 8, si no corrés el 3, sigue cargado lo anterior.
 

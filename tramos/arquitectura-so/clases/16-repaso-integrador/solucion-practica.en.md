@@ -1,9 +1,9 @@
 ---
-original: 3e3651d4d474
+original: f54cb1c6a760
 ---
 # A reference solution
 
-**What was run and what wasn’t.** Part 1, part 3’s scripts, part 4’s rehearsal and part 5’s searcher were run in a temporary folder, without `sudo`, on macOS with Bash 3.2.57. `nginx`, `systemctl` and `curl` are the imitator’s. **Nothing was run on Debian 13, or with nginx, systemd or Docker, or on Windows.** What’s said about the nursery comes from its prepared outputs and from testing the scripts in a folder, where root’s file was imitated with a read-only one. If your output says something else, yours counts: write it down and look for the cause.
+**What was run and what wasn’t.** Part 1, part 3’s scripts, part 4’s rehearsal and part 5’s searcher were run in a temporary folder, without `sudo`, on macOS with Bash 3.2.57. `nginx`, `systemctl` and `curl` are the imitator’s. **Nothing was run on Debian 13, or with nginx, systemd or Docker, or on Windows, including WSL.** The scripts weren’t tested with Bash 5 or with the GNU tools, which are the ones on Linux and WSL. What’s said about the nursery comes from its prepared outputs and from testing the scripts in a folder, where root’s file was imitated with a read-only one. If your output says something else, yours counts: write it down and look for the cause.
 
 ## 1. The file that won’t move
 
@@ -23,16 +23,16 @@ original: 3e3651d4d474
 
 ## 2. Which unit does it belong to?
 
-Another unit counts if you justify it with a piece of data from the case. What doesn’t count is choosing it after solving.
+Another unit counts if you decided it with a piece of data from the case and that piece of data led you to the same cause. If so, don’t count it as a mistake. What doesn’t count is choosing it after solving.
 
 | Case | Unit | What decided it | Classes |
 | --- | --- | --- | --- |
 | A | Processes | Two processes and a number that’s always the same | 4 and 5 |
 | B | The machine | Reads and cycles | 2 |
 | C | Files and scripts | The 2 after the permissions | 8 |
-| D | The server | Written, checked and with no effect | 13 and 14 |
+| D | The server, or files and scripts | Written, checked and with no effect | 13 and 14 |
 | E | Processes | A call that doesn’t return | 4 and 7 |
-| F | The machine, or files and scripts | What an image brings and what it doesn’t | 10 |
+| F | The machine, processes, or files and scripts | What an image brings and what it doesn’t | 10 |
 | G | The machine | A mailbox read as if it were a number | 1 |
 | H | Files and scripts | The second run’s code | 14 |
 | I | Processes | Two rows with the same name | 6 and 12 |
@@ -130,6 +130,8 @@ echo "publicado: $1 en $base/publico/riego.txt"
 
 It searches first and only then writes. Yours can be different. It’s fine if it passes these four tests: it works from any folder; with a day that isn’t there, it doesn’t touch the page and doesn’t exit with 0; if it can’t write, it doesn’t say “publicado”; and what it publishes is for the day requested. `sudo chown nilda` on the file instead of deleting it also counts, or writing to a temporary file in the same folder and moving it.
 
+One limit: `grep` takes the day as a pattern, so `l.nes` finds `lunes`. It does no harm here; in a script that takes text from other people, you’d have to check it.
+
 **6. What they don’t prove.** Who left the file as root’s or with which command; when the link broke, because the date is that of its creation and the file may have changed name afterwards; which configuration nginx has loaded; whether the times in `turnos.txt` are the right ones. Nor that `sensores` works properly: only that it has four threads.
 
 ## 4. The oral
@@ -138,10 +140,10 @@ It searches first and only then writes. Yours can be different. It’s fine if i
 
 | What you see | Causes | One command that separates them |
 | --- | --- | --- |
-| 403 | 1, `precios` is 700; 2, the list is 600 | `ls -ld` of `precios` and `ls -l` of the list |
-| 404 | 3, the list changed name; 4, `root` leads to another folder | `ls` of `precios`; if the list is there, `cat` of the site |
+| 403 | 1, `precios` is 700; 2, the list is 600 | `ls -ld` of `precios`: if it doesn’t say `drwx------`, it’s the list. On the virtual machine, you look inside with `sudo` |
+| 404 | 3, the list changed name; 4, `root` leads to another folder | `ls` of `precios`: if `lista.txt` is there, it’s the site |
 | Nobody answers, code 7 | 5, another port; 6, another address | `grep listen` on the site |
-| `listo`, 0 and other content | 7, the list changed; 8, `agenda` answers | `cat` of the list: if it’s fine, `ls` of `sites-enabled` |
+| `listo`, 0 and other content | 7, the list changed; 8, `alquileres` (rentals) answers | `cat` of the list: if it’s fine, another site is answering |
 
 3 exits with 1 in the first six. In the last two it exits with 0: it checks that something with that name arrives, not what. `0-requisitos.sh`, from class 15, finds 1, 2, 3 and 8.
 
@@ -154,7 +156,7 @@ It searches first and only then writes. Yours can be different. It’s fine if i
 | 3 | `mv` from `lista-nueva.txt` to `lista.txt` |
 | 4, 5 and 6 | `./2-sitio.sh /tmp/oral 8080`, which writes the site again |
 | 7 | Write `martillo 9800` again. The right data isn’t on the server: it comes from the copy you kept outside |
-| 8 | Take `agenda` out of `sites-enabled`, or move it to another port if that site is needed |
+| 8 | Take `alquileres` out of `sites-enabled`, or move it to another port if that site is needed |
 
 After any of them, 3 and the request. In cases 4, 5, 6 and 8, if you don’t run 3, the earlier configuration is still loaded.
 

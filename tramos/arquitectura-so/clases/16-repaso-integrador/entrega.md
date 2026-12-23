@@ -19,7 +19,7 @@ Dejá en limpio:
 - el tramo 1, con tu explicación y las dos reglas que no están en §39.16;
 - los diez casos, con la unidad, la confianza y la lista de los que vas a rehacer, con fecha;
 - el diagnóstico del vivero: las causas, el dictamen de los cuatro arreglos y el script corregido;
-- el ensayo: el número de la rotura, la causa que diste, la lista marcada y quién te escuchó, o si lo hiciste a solas;
+- el ensayo: el número de la rotura, la causa que diste, la lista marcada y si lo hiciste con alguien o a solas;
 - la lista de archivos de tu proyecto y su informe, **sin** los datos que decidiste sacar.
 
 Al lado de cada resultado, poné si lo **ejecutaste**, si fue **con el imitador** o si lo **predijiste**.
