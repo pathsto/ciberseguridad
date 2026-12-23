@@ -221,7 +221,13 @@ Con salidas guardadas: **salidas C**. En el punto 5, los archivos están en las 
    kill NÚMERO
    ```
 
-6. Buscá la huella perdida en el registro con `grep -F 'SHA256:…' trabajo/servidor/registro.txt`. ¿Qué podés decir de lo que hizo quien la tenía? ¿Qué no?
+6. Buscá la huella perdida en el registro. El segundo `grep` deja solo las entradas y los rechazos:
+
+   ```sh
+   grep -F 'SHA256:…' trabajo/servidor/registro.txt | grep -E '^(Accepted publickey|Failed)'
+   ```
+
+   ¿Qué podés decir de lo que hizo quien la tenía? ¿Qué no?
 7. **La tabla.** Escribí quién entra a la cabina, con qué y a hacer qué. Una fila por cada clave que quedó, otra para la que retiraste y otra para la contraseña, con la prueba que lo muestra en cada una.
 8. Predecí qué va a decir el verificador, que prueba ocho puntos, y corrélo. Si alguno dice `REVISAR`, buscá la causa antes de abrir la solución:
 
@@ -278,4 +284,274 @@ Entregá:
 
 ## Salidas guardadas
 
-SALIDAS
+Son de una corrida del laboratorio con el OpenSSH de Debian 13 en un contenedor, el 23 de diciembre de 2026. La hizo un programa que sigue los pasos de la práctica. Las huellas y los puertos cambian en cada corrida. Sacamos un aviso de `ssh` que solo aparece cuando lo corre un programa.
+
+### Salidas A: conocer al servidor y entrar
+
+La configuración, `trabajo/servidor/sshd_config`:
+
+```text
+# Configuración del sshd de práctica. La de un Debian está en /etc/ssh/sshd_config.
+Include /esclusa/trabajo/servidor/sshd_config.d/*.conf
+
+# Solo escucha en esta computadora.
+ListenAddress 127.0.0.1
+Port 2222
+
+# Archivos de la práctica.
+HostKey /esclusa/trabajo/servidor/clave_host
+AuthorizedKeysFile /esclusa/trabajo/servidor/authorized_keys
+PidFile /esclusa/trabajo/servidor/sshd.pid
+
+# Anota también por qué rechaza una clave. Es solo para la práctica: DEBUG anota de más.
+# Con VERBOSE queda la huella de cada clave que se presenta, y no el motivo.
+LogLevel DEBUG
+
+# Corre con un usuario común: no puede usar PAM ni comprobar contraseñas.
+UsePAM no
+
+# Quién puede entrar.
+PubkeyAuthentication yes
+PasswordAuthentication yes
+
+# Solo para la práctica: acá vas a fallar a propósito muchas veces seguidas.
+# En un servidor de verdad no pongas esta línea.
+PerSourcePenalties no
+```
+
+La huella del servidor, los permisos y lo que preguntó `ssh` la primera vez:
+
+```text
+$ ssh-keygen -lf trabajo/servidor/clave_host.pub
+384 SHA256:q97n6OeUB7HSoX/DzUUhsuODZtYi9AcGTvFcH6+v72g esclusa (ECDSA)
+$ ls -l trabajo
+-rw------- 1 mantenimiento mantenimiento  266 Dec 23 20:43 cliente.conf
+-rw------- 1 mantenimiento mantenimiento  196 Dec 23 20:43 perdida.txt
+-rw------- 1 mantenimiento mantenimiento  643 Dec 23 20:43 renata
+-rw------- 1 mantenimiento mantenimiento  212 Dec 23 20:43 renata.pub
+drwx------ 3 mantenimiento mantenimiento 4096 Dec 23 20:43 servidor
+-rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:43 tablet-a
+-rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:43 tablet-a.pub
+-rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:43 tablet-b
+-rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:43 tablet-b.pub
+$ ssh -F trabajo/cliente.conf -i trabajo/renata esclusa
+The authenticity of host '[127.0.0.1]:2222 ([127.0.0.1]:2222)' can't be established.
+ECDSA key fingerprint is SHA256:q97n6OeUB7HSoX/DzUUhsuODZtYi9AcGTvFcH6+v72g.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? 
+Enter passphrase for key 'trabajo/renata': 
+```
+
+Adentro de la sesión, `echo $SSH_CONNECTION` muestra esto, y afuera, un renglón vacío:
+
+```text
+127.0.0.1 36132 127.0.0.1 2222
+```
+
+La segunda vez solo preguntó `Enter passphrase for key`. Los métodos y las firmas que conoce este `ssh`:
+
+```text
+$ ssh -v … | grep 'kex: …'
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ecdsa-sha2-nistp384
+$ ssh -Q key-sig
+ssh-ed25519
+ssh-ed25519-cert-v01@openssh.com
+sk-ssh-ed25519@openssh.com
+sk-ssh-ed25519-cert-v01@openssh.com
+ecdsa-sha2-nistp256
+ecdsa-sha2-nistp256-cert-v01@openssh.com
+ecdsa-sha2-nistp384
+ecdsa-sha2-nistp384-cert-v01@openssh.com
+ecdsa-sha2-nistp521
+ecdsa-sha2-nistp521-cert-v01@openssh.com
+sk-ecdsa-sha2-nistp256@openssh.com
+sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+webauthn-sk-ecdsa-sha2-nistp256@openssh.com
+ssh-rsa
+ssh-rsa-cert-v01@openssh.com
+rsa-sha2-256
+rsa-sha2-256-cert-v01@openssh.com
+rsa-sha2-512
+rsa-sha2-512-cert-v01@openssh.com
+```
+
+### Salidas B: la clave del cartel
+
+Fila A, sin opciones:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+hola
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+```
+
+Fila B, solo `command`. El renglón empieza con `command="bash /esclusa/nivel.sh"`:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+Nivel del canal: 2,14 m. La esclusa funciona.
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+```
+
+Fila C, solo `restrict`:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+hola
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+channel 0: open failed: administratively prohibited: open failed
+stdio forwarding failed
+```
+
+Fila D, los dos:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+Nivel del canal: 2,14 m. La esclusa funciona.
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+channel 0: open failed: administratively prohibited: open failed
+stdio forwarding failed
+```
+
+Con `-t`, desde una terminal:
+
+```text
+$ ssh -t -F trabajo/cliente.conf -i trabajo/cartel esclusa
+PTY allocation request failed on channel 0
+```
+
+Con la fecha de ayer, y el registro del servidor:
+
+```text
+$ ssh -F trabajo/cliente.conf -o BatchMode=yes -i trabajo/cartel esclusa
+mantenimiento@127.0.0.1: Permission denied (publickey,password,keyboard-interactive).
+$ grep expired trabajo/servidor/registro.txt | tail -n 1
+debug1: /esclusa/trabajo/servidor/authorized_keys:4: entry expired at 2026-12-22T00:00:00
+```
+
+Con la fecha de dentro de 30 días:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa
+Nivel del canal: 2,14 m. La esclusa funciona.
+```
+
+### Salidas C: cerrar la contraseña
+
+Punto 1. El cliente que solo ofrece contraseña, antes de cambiar nada:
+
+```text
+$ ssh … -o PreferredAuthentications=password …
+mantenimiento@127.0.0.1's password: 
+mantenimiento@127.0.0.1: Permission denied (publickey,password,keyboard-interactive).
+```
+
+Punto 2. Lo que vale:
+
+```text
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication yes
+```
+
+Punto 4. Después de poner `PasswordAuthentication no` en `sshd_config` y recargar:
+
+```text
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication yes
+```
+
+Punto 5. La primera línea de `sshd_config` incluye los archivos de `sshd_config.d`. Hay uno, `10-instalacion.conf`. El principal está entero en las salidas A:
+
+```text
+# Lo dejó el programa que instaló el equipo.
+PasswordAuthentication yes
+```
+
+Punto 6. Después de corregirlo y recargar, lo que vale y el mismo cliente. Esta vez no preguntó nada:
+
+```text
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication yes
+$ ssh … -o PreferredAuthentications=password …
+mantenimiento@127.0.0.1: Permission denied (publickey,keyboard-interactive).
+```
+
+Con la línea que faltaba:
+
+```text
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+$ ssh … -o PreferredAuthentications=password …
+mantenimiento@127.0.0.1: Permission denied (publickey).
+```
+
+Punto 7. La sesión abierta siguió contestando después de cada recarga. Una conexión nueva de Renata:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/renata esclusa 'echo adentro'
+adentro
+```
+
+### Salidas D: una tablet perdida
+
+El aviso y las claves autorizadas:
+
+```text
+$ cat trabajo/perdida.txt
+Aviso de pérdida (ficticio). Se perdió una tablet de mantenimiento.
+La otra se sigue usando todos los días. La huella de la clave perdida es:
+SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g
+$ ssh-keygen -lf trabajo/servidor/authorized_keys
+384 SHA256:ACFBQ3EerbU6p09ptzTbJQQW0Wwno4hu/IsVneaVq+g tablet-mantenimiento (ECDSA)
+384 SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g tablet-mantenimiento (ECDSA)
+384 SHA256:uKYtldCF6rSDDKRjGCgMhbBUUzJ7CyziIx7k8Js8D1g renata (ECDSA)
+384 SHA256:o62dYkgo90Xe68mwzm8i4+lIeY0TwX8jt66WBFd7zHQ cartel (ECDSA)
+```
+
+La perdida es `tablet-a`. `tty`, en su sesión, dice `/dev/pts/0`. Después de borrar su renglón:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/tablet-a esclusa 'echo adentro'
+mantenimiento@127.0.0.1: Permission denied (publickey).
+$ ssh -F trabajo/cliente.conf -i trabajo/tablet-b esclusa 'echo adentro'
+adentro
+```
+
+La sesión que estaba abierta siguió contestando. Los procesos, con su número adelante:
+
+```text
+45 sshd: /usr/sbin/sshd -f /esclusa/trabajo/servidor/sshd_config -E /esclusa/trabajo/servidor/registro.txt [listener] 0 of 10-100 startups
+4477 sshd-session: mantenimiento [priv]
+4479 sshd-session: mantenimiento@pts/0
+```
+
+Se cerró con `kill` y el número de la última fila. Lo que dice el registro de la huella perdida, en sus dos últimos renglones:
+
+```text
+debug1: userauth_pubkey: publickey test pkalg ecdsa-sha2-nistp384 pkblob ECDSA SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g [preauth]
+Failed publickey for mantenimiento from 127.0.0.1 port 60736 ssh2: ECDSA SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g
+```
+
+Y el verificador, al final:
+
+```text
+$ bash check.sh
+bien     solo se entra con clave
+bien     la clave de renata
+bien     la tablet perdida no entra
+bien     la otra tablet sigue entrando
+bien     el cartel solo consulta el nivel
+bien     el cartel no tiene terminal ni reenvíos
+bien     el cartel vence dentro de 31 días como mucho
+bien     no queda una vuelta atrás pendiente
+Todo coincide: 8 puntos
+```
+
+> **Fuente:** el formato de `authorized_keys`, de [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html), y el §9.2.1 de [El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.remote-login.html), de Raphaël Hertzog y Roland Mas, CC BY-SA 3.0. Los dos se enlazan. El laboratorio, los casos y las salidas son propios.

@@ -1,5 +1,5 @@
 ---
-original: af633f1bef53
+original: d8870fffe9f0
 ---
 # Who gets into the cabin
 
@@ -240,7 +240,13 @@ With saved output: **output C**. In point 5, the files are in the output.
    kill NUMBER
    ```
 
-6. Look for the lost fingerprint in the log with `grep -F 'SHA256:…' trabajo/servidor/registro.txt`. What can you say about what whoever had it did? What can't you?
+6. Look for the lost fingerprint in the log. The second `grep` keeps only the entries and the rejections:
+
+   ```sh
+   grep -F 'SHA256:…' trabajo/servidor/registro.txt | grep -E '^(Accepted publickey|Failed)'
+   ```
+
+   What can you say about what whoever had it did? What can't you?
 7. **The table.** Write who gets into the cabin, with what and to do what. One row for each key that's left, another for the one you withdrew and another for the password, with the proof that shows it in each one.
 8. Predict what the checker will say, which tests eight points, and run it. If any says `REVISAR`, look for the cause before opening the solution:
 
@@ -297,4 +303,274 @@ Hand in:
 
 ## Saved output
 
-SALIDAS
+It's from a run of the lab with Debian 13's OpenSSH in a container, on 23 December 2026. A program that follows the steps of the practice did it. The fingerprints and ports change on every run. We took out a warning from `ssh` that only appears when a program runs it. Messages from the lab's scripts are in Spanish.
+
+### Output A: meet the server and get in
+
+The configuration, `trabajo/servidor/sshd_config`:
+
+```text
+# Configuración del sshd de práctica. La de un Debian está en /etc/ssh/sshd_config.
+Include /esclusa/trabajo/servidor/sshd_config.d/*.conf
+
+# Solo escucha en esta computadora.
+ListenAddress 127.0.0.1
+Port 2222
+
+# Archivos de la práctica.
+HostKey /esclusa/trabajo/servidor/clave_host
+AuthorizedKeysFile /esclusa/trabajo/servidor/authorized_keys
+PidFile /esclusa/trabajo/servidor/sshd.pid
+
+# Anota también por qué rechaza una clave. Es solo para la práctica: DEBUG anota de más.
+# Con VERBOSE queda la huella de cada clave que se presenta, y no el motivo.
+LogLevel DEBUG
+
+# Corre con un usuario común: no puede usar PAM ni comprobar contraseñas.
+UsePAM no
+
+# Quién puede entrar.
+PubkeyAuthentication yes
+PasswordAuthentication yes
+
+# Solo para la práctica: acá vas a fallar a propósito muchas veces seguidas.
+# En un servidor de verdad no pongas esta línea.
+PerSourcePenalties no
+```
+
+The server's fingerprint, the permissions and what `ssh` asked the first time:
+
+```text
+$ ssh-keygen -lf trabajo/servidor/clave_host.pub
+384 SHA256:q97n6OeUB7HSoX/DzUUhsuODZtYi9AcGTvFcH6+v72g esclusa (ECDSA)
+$ ls -l trabajo
+-rw------- 1 mantenimiento mantenimiento  266 Dec 23 20:43 cliente.conf
+-rw------- 1 mantenimiento mantenimiento  196 Dec 23 20:43 perdida.txt
+-rw------- 1 mantenimiento mantenimiento  643 Dec 23 20:43 renata
+-rw------- 1 mantenimiento mantenimiento  212 Dec 23 20:43 renata.pub
+drwx------ 3 mantenimiento mantenimiento 4096 Dec 23 20:43 servidor
+-rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:43 tablet-a
+-rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:43 tablet-a.pub
+-rw------- 1 mantenimiento mantenimiento  622 Dec 23 20:43 tablet-b
+-rw------- 1 mantenimiento mantenimiento  226 Dec 23 20:43 tablet-b.pub
+$ ssh -F trabajo/cliente.conf -i trabajo/renata esclusa
+The authenticity of host '[127.0.0.1]:2222 ([127.0.0.1]:2222)' can't be established.
+ECDSA key fingerprint is SHA256:q97n6OeUB7HSoX/DzUUhsuODZtYi9AcGTvFcH6+v72g.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? 
+Enter passphrase for key 'trabajo/renata': 
+```
+
+Inside the session, `echo $SSH_CONNECTION` shows this, and outside, an empty line:
+
+```text
+127.0.0.1 36132 127.0.0.1 2222
+```
+
+The second time it only asked `Enter passphrase for key`. The methods, and the signatures this `ssh` knows:
+
+```text
+$ ssh -v … | grep 'kex: …'
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ecdsa-sha2-nistp384
+$ ssh -Q key-sig
+ssh-ed25519
+ssh-ed25519-cert-v01@openssh.com
+sk-ssh-ed25519@openssh.com
+sk-ssh-ed25519-cert-v01@openssh.com
+ecdsa-sha2-nistp256
+ecdsa-sha2-nistp256-cert-v01@openssh.com
+ecdsa-sha2-nistp384
+ecdsa-sha2-nistp384-cert-v01@openssh.com
+ecdsa-sha2-nistp521
+ecdsa-sha2-nistp521-cert-v01@openssh.com
+sk-ecdsa-sha2-nistp256@openssh.com
+sk-ecdsa-sha2-nistp256-cert-v01@openssh.com
+webauthn-sk-ecdsa-sha2-nistp256@openssh.com
+ssh-rsa
+ssh-rsa-cert-v01@openssh.com
+rsa-sha2-256
+rsa-sha2-256-cert-v01@openssh.com
+rsa-sha2-512
+rsa-sha2-512-cert-v01@openssh.com
+```
+
+### Output B: the sign's key
+
+Row A, no options:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+hola
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+```
+
+Row B, `command` only. The line starts with `command="bash /esclusa/nivel.sh"`:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+Nivel del canal: 2,14 m. La esclusa funciona.
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4
+```
+
+Row C, `restrict` only:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+hola
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+channel 0: open failed: administratively prohibited: open failed
+stdio forwarding failed
+```
+
+Row D, both:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa 'echo hola'
+Nivel del canal: 2,14 m. La esclusa funciona.
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel -W 127.0.0.1:2222 esclusa < /dev/null
+channel 0: open failed: administratively prohibited: open failed
+stdio forwarding failed
+```
+
+With `-t`, from a terminal:
+
+```text
+$ ssh -t -F trabajo/cliente.conf -i trabajo/cartel esclusa
+PTY allocation request failed on channel 0
+```
+
+With yesterday's date, and the server's log:
+
+```text
+$ ssh -F trabajo/cliente.conf -o BatchMode=yes -i trabajo/cartel esclusa
+mantenimiento@127.0.0.1: Permission denied (publickey,password,keyboard-interactive).
+$ grep expired trabajo/servidor/registro.txt | tail -n 1
+debug1: /esclusa/trabajo/servidor/authorized_keys:4: entry expired at 2026-12-22T00:00:00
+```
+
+With the date 30 days from now:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/cartel esclusa
+Nivel del canal: 2,14 m. La esclusa funciona.
+```
+
+### Output C: close the password
+
+Step 1. The client that only offers a password, before changing anything:
+
+```text
+$ ssh … -o PreferredAuthentications=password …
+mantenimiento@127.0.0.1's password: 
+mantenimiento@127.0.0.1: Permission denied (publickey,password,keyboard-interactive).
+```
+
+Step 2. What applies:
+
+```text
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication yes
+```
+
+Step 4. After setting `PasswordAuthentication no` in `sshd_config` and reloading:
+
+```text
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication yes
+```
+
+Step 5. The first line of `sshd_config` includes the files in `sshd_config.d`. There is one, `10-instalacion.conf`. The main one is in full in output A:
+
+```text
+# Lo dejó el programa que instaló el equipo.
+PasswordAuthentication yes
+```
+
+Step 6. After fixing it and reloading, what applies and the same client. This time it asked nothing:
+
+```text
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication yes
+$ ssh … -o PreferredAuthentications=password …
+mantenimiento@127.0.0.1: Permission denied (publickey,keyboard-interactive).
+```
+
+With the missing line:
+
+```text
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no
+$ ssh … -o PreferredAuthentications=password …
+mantenimiento@127.0.0.1: Permission denied (publickey).
+```
+
+Step 7. The open session went on answering after every reload. A new connection from Renata:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/renata esclusa 'echo adentro'
+adentro
+```
+
+### Output D: a lost tablet
+
+The notice, which says that one of the two tablets was lost and gives its key's fingerprint, and the authorized keys:
+
+```text
+$ cat trabajo/perdida.txt
+Aviso de pérdida (ficticio). Se perdió una tablet de mantenimiento.
+La otra se sigue usando todos los días. La huella de la clave perdida es:
+SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g
+$ ssh-keygen -lf trabajo/servidor/authorized_keys
+384 SHA256:ACFBQ3EerbU6p09ptzTbJQQW0Wwno4hu/IsVneaVq+g tablet-mantenimiento (ECDSA)
+384 SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g tablet-mantenimiento (ECDSA)
+384 SHA256:uKYtldCF6rSDDKRjGCgMhbBUUzJ7CyziIx7k8Js8D1g renata (ECDSA)
+384 SHA256:o62dYkgo90Xe68mwzm8i4+lIeY0TwX8jt66WBFd7zHQ cartel (ECDSA)
+```
+
+The lost one is `tablet-a`. `tty`, in its session, says `/dev/pts/0`. After deleting its line:
+
+```text
+$ ssh -F trabajo/cliente.conf -i trabajo/tablet-a esclusa 'echo adentro'
+mantenimiento@127.0.0.1: Permission denied (publickey).
+$ ssh -F trabajo/cliente.conf -i trabajo/tablet-b esclusa 'echo adentro'
+adentro
+```
+
+The session that was open went on answering. The processes, with their number in front:
+
+```text
+45 sshd: /usr/sbin/sshd -f /esclusa/trabajo/servidor/sshd_config -E /esclusa/trabajo/servidor/registro.txt [listener] 0 of 10-100 startups
+4477 sshd-session: mantenimiento [priv]
+4479 sshd-session: mantenimiento@pts/0
+```
+
+It closed with `kill` and the number on the last row. What the log says about the lost fingerprint, in its last two lines:
+
+```text
+debug1: userauth_pubkey: publickey test pkalg ecdsa-sha2-nistp384 pkblob ECDSA SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g [preauth]
+Failed publickey for mantenimiento from 127.0.0.1 port 60736 ssh2: ECDSA SHA256:fcPgUbfNrdtF2G0/LBSCmJsw83+vUR31+MhsPpZLJ1g
+```
+
+And the checker, at the end:
+
+```text
+$ bash check.sh
+bien     solo se entra con clave
+bien     la clave de renata
+bien     la tablet perdida no entra
+bien     la otra tablet sigue entrando
+bien     el cartel solo consulta el nivel
+bien     el cartel no tiene terminal ni reenvíos
+bien     el cartel vence dentro de 31 días como mucho
+bien     no queda una vuelta atrás pendiente
+Todo coincide: 8 puntos
+```
+
+> **Source:** the format of `authorized_keys`, from [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html), and §9.2.1 of [The Debian Administrator's Handbook](https://debian-handbook.info/browse/en-US/stable/sect.remote-login.html), by Raphaël Hertzog and Roland Mas, CC BY-SA 3.0. Both are linked. The lab, the cases and the output are our own.

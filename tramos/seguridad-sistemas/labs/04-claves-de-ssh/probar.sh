@@ -221,7 +221,7 @@ cat trabajo/tty.txt
 ps -u "$(id -u)" -o pid,args | grep '[s]shd'
 echo '-- qué anotó el registro'
 grep -E 'Accepted|Failed' $S/registro.txt | tail -n 4
-grep -F "$perdida" $S/registro.txt | tail -n 2
+grep -F "$perdida" $S/registro.txt | grep -E '^(Accepted publickey|Failed)' | tail -n 2
 sesion=$(grep -F "$perdida" $S/registro.txt | grep Accepted | tail -n 1 | grep -oE 'port [0-9]+' | cut -d' ' -f2)
 echo "puerto del cliente: $sesion"
 if grep -F 'echo adentro' $S/registro.txt; then falla 'el registro muestra los comandos: hay que cambiar la solución'; fi

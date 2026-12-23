@@ -27,6 +27,12 @@ case ${1:-} in
         cp -r "$servidor/sshd_config" "$servidor/sshd_config.d" "$copia/"
         setsid bash -c 'echo $$ > "$2/pid"; sleep "$1m"; exec bash vuelta.sh reponer' espera "$1" "$copia" \
             < /dev/null > "$servidor/vuelta.txt" 2>&1 &
+        # No dice que está lista hasta que la espera empezó.
+        for _ in {1..50}; do
+            if pendiente; then break; fi
+            sleep 0.1
+        done
+        pendiente || aviso 'La vuelta atrás no arrancó. No cambies nada todavía y probá de nuevo.'
         echo "Dentro de $1 minutos vuelve la configuración de ahora, si no corrés: bash vuelta.sh cancelar"
         ;;
 esac

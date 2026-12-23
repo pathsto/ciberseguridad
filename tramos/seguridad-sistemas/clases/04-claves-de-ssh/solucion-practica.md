@@ -77,7 +77,7 @@ El comentario no alcanza: las dos dicen `tablet-mantenimiento`. La huella de `pe
 
 Al borrar el renglón, la perdida no vuelve a entrar y la otra sí. **La sesión abierta sigue contestando.** Se corta recién con `kill`. En Debian 13, el proceso se llama `sshd-session` y termina en el nombre de la terminal, como `pts/1`; en versiones anteriores empieza con `sshd`.
 
-El registro muestra cuándo entró esa huella, desde qué dirección, y que después se la rechazó. No muestra qué comandos corrió adentro.
+El registro muestra que esa huella entró, desde qué dirección, y que después se la rechazó. El archivo de esta práctica no anota la hora; el registro de un servidor de verdad, sí. No muestra qué comandos corrió adentro.
 
 | Quién | Con qué | A hacer qué | Prueba |
 | --- | --- | --- | --- |

@@ -80,7 +80,7 @@ The comment isn't enough: both say `tablet-mantenimiento`. The fingerprint in `p
 
 When the line is deleted, the lost one doesn't get in again and the other does. **The open session keeps answering.** It's only cut with `kill`. In Debian 13, the process is called `sshd-session` and ends in the name of the terminal, such as `pts/1`; in earlier versions it starts with `sshd`.
 
-The log shows when that fingerprint got in, from which address, and that it was rejected afterwards. It doesn't show which commands it ran inside.
+The log shows that that fingerprint got in, from which address, and that it was rejected afterwards. This practice's file doesn't record the time; a real server's log does. It doesn't show which commands it ran inside.
 
 | Who | With what | To do what | Proof |
 | --- | --- | --- | --- |
