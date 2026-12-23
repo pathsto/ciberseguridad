@@ -1,0 +1,55 @@
+{
+  "original": "738171c06120",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An observatory uses Debian 12 (`bookworm`). It has a package at `5.4.1-1+deb12u1`. The tracker’s table of fixes says `bookworm: 5.4.1-1+deb12u2`, `trixie: 5.8.1-1+deb13u1` and `(unstable): 5.8.3-1`. What’s the right thing to do?",
+      "opciones": [
+        "Move to `5.8.3-1`, which is the newest version with the fix",
+        "Nothing: 5.4.1 already appears in the table of fixes",
+        "Update to `5.4.1-1+deb12u2` or a later one from Debian 12"
+      ],
+      "explicacion": "Update within Debian 12. The `bookworm` row counts, and `deb12u1` is earlier than `deb12u2`: the fix is missing. The first option takes a package from another Debian release, made to work with other libraries. It has the fix and it can break the machine; it isn’t needed. The second compares only the first half of the number, which is the same in both: the fix is in the revision."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a music library, the `partituras` service is written in Python. Its file `partituras.py` is updated. The process started before that. `/proc/PID/exe` shows `/usr/bin/python3.13`, without `(deleted)`. What does that say about `partituras.py`?",
+      "opciones": [
+        "That the new one is already running: otherwise, you’d see `(deleted)`",
+        "Nothing: `exe` is about the interpreter, not about the `.py` file",
+        "That the old one is running: in Python you never see `(deleted)`"
+      ],
+      "explicacion": "It says nothing about the `.py`. The program the kernel set running is Python, and that one didn’t change. From that output you can’t know which version of `partituras.py` was loaded. What decides here is other evidence: the process started before the change, and an ordinary service doesn’t reread its code on its own. You settle it by comparing the start time with the file’s, or by restarting. The third option reaches a likely conclusion for a false reason: if Python were updated, `exe` would show `(deleted)`."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A theatre adds a lighting company’s repository, with its key. `apt` downloads the package `luces` and all the signatures and hashes are in order. What has been checked?",
+      "opciones": [
+        "That whoever holds that company’s key published it and that it arrived unchanged",
+        "That Debian reviewed it, because `apt` agreed to install it on a Debian machine",
+        "That it can be installed without risk, because the chain is complete"
+      ],
+      "explicacion": "That it comes from whoever holds that key. The chain is the same and starts from another key, the one the theatre added. Debian had nothing to do with that package. Nobody says “without risk” either: a signature doesn’t review what the program does, and it’s installed with administrator permissions on top of that. The decision to trust was made earlier, when the key was added."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. The program `mareas` runs at a port. Someone updates it like this: `mv mareas mareas.anterior` and then `mv mareas.nueva mareas`. They don’t restart anything. `/proc/PID/exe` shows `/srv/puerto/mareas.anterior`, without `(deleted)`. What’s running?",
+      "opciones": [
+        "The old one: the file changed its name and the process is still using it",
+        "The new one: without `(deleted)`, the process uses the file that’s in place",
+        "Neither of the two: the process lost its file when it was moved"
+      ],
+      "explicacion": "The old one. The process is tied to the file, and `mv` changed its name without deleting it. That’s why `/proc` shows the old file’s new name, and doesn’t say `(deleted)`: it isn’t deleted. Looking only for that word would have given “all fine”. What you have to compare is whether the file the process uses is the one now called `mareas`."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At an aquarium, a service controls the pumps on a machine with Debian 13. A CVE comes out. The tracker says `trixie: 3.1.4-2+deb13u6` and `(unstable): (unfixed)`. On the machine, `dpkg-query` shows the package `bombas` at `1:7.0+really3.1.4-2+deb13u6`, with source `acuario-control 3.1.4-2+deb13u6`. `apt-cache policy` finds it in Debian’s security repository. The service started 40 days ago and the update was installed yesterday. `/proc/PID/exe` shows `/usr/sbin/bombas (deleted)`. A report says: “risk resolved: the package is at the fixed version”. Answer the three questions with their evidence, say what you’d correct in the report, what you’d do and what output you expect afterwards. Add what you can’t state from these data.",
+      "respuesta_modelo": "Origin: that version is offered by Debian’s security repository, according to `apt-cache policy`; that the hashes and the signature are in order is checked by `apt` when it downloads it. Fix: yes. The `trixie` row counts, and the source’s version is compared, `3.1.4-2+deb13u6`, which is the same as the fix’s. The `1:7.0+really` is the installed package’s numbering and isn’t compared with the tracker. The `(unstable)` part doesn’t concern it. Process: no. `(deleted)` shows that the old program is running, and that makes sense because it started 39 days before the update. The report answers the second question and draws a conclusion about the third. I’d correct it like this: “the installed package has the fix; the service is still running the previous version”. I’d restart the service at an agreed time, because it drives pumps, and I’d look again: I expect a new PID, `exe` at `/usr/sbin/bombas` without `(deleted)`, and nothing with `(deleted)` among the libraries in `maps`. I can’t state whether anyone took advantage of the flaw in those days, or that there are no other flaws, or that the installed files weren’t touched afterwards.",
+      "explicacion": "You have to separate the three questions and not let one answer for the others. The most likely mistake is accepting the report: its sentence is true and its conclusion isn’t. The second is comparing `1:7.0+really3.1.4…` with the tracker’s version, which is about the source; here the result would come out the same by chance, because the epoch outweighs everything, and in another case it would hide a missing fix. The third is being alarmed by `(unfixed)`, which is about another branch. I’d change my mind about the process if `exe` appeared without `(deleted)` and the start were later than the update."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A rowing club’s report says: “We updated `sudo` last night. We didn’t reboot the machine, so the fix doesn’t count yet”. `sudo` starts with each command and ends when the command ends. By the morning there was no `sudo` left running. What would you correct?",
+      "opciones": [
+        "Nothing: a security fix only counts once the machine is rebooted",
+        "That each new `sudo` already uses the installed one: no old one is in use",
+        "That the `sudo` service still has to be restarted with `systemctl restart`"
+      ],
+      "explicacion": "That new ones already use what’s installed. The third question matters for what was running before the update. A program that starts, works and ends opens today’s file next time. The first option repeats a rule that holds for the kernel. The third assumes a service that doesn’t exist: `sudo` doesn’t wait in the background. If a long session had been left open inside a `sudo` last night, that one would have carried on with the old program."
+    }
+  }
+}

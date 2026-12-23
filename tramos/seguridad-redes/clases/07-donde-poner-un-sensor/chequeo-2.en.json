@@ -1,0 +1,28 @@
+{
+  "original": "2dd53f0d2582",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A circus has five questions. From the `boleteria` (box office), 1, 2 and 3 are answered. From the `carpa` (tent), 2 and 3. From the `camion` (truck), 4. Number 5, from none of them. There’s room for two sensors. What do you write down?",
+      "opciones": [
+        "`boleteria` and `carpa`; 4 and 5 are left unanswered",
+        "`boleteria` and `camion`; 5 is left unanswered",
+        "`carpa` and `camion`; 1 and 5 are left unanswered"
+      ],
+      "explicacion": "`boleteria` and `camion` answer four. The first pair joins the two that answer the most separately, and `carpa` adds nothing: it stays at three. The third also gets to three. Writing down number 5 is part of the answer: otherwise, a few months from now someone will believe it’s being watched."
+    },
+    "c2-2": {
+      "enunciado": "A question says: “Which hosts talked to the appointments server in the last six months?”. Which is the smallest record that’s enough to answer it?",
+      "opciones": [
+        "Flows",
+        "Headers",
+        "Content"
+      ],
+      "explicacion": "Flows: they have the addresses and the times, which is all it asks for. Headers have it too, and take up much more over six months to add flags nobody asked about. Content adds, on top of that, what people wrote. If the question were “whom did it reject?”, the flags would be needed."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a hotel, someone proposes: “Let’s keep a week of content at the router, just in case. All the IT staff can look at it.” Write what’s missing from that proposal and how you’d change it.",
+      "respuesta_modelo": "The purpose is missing: “just in case” isn’t a question. I’d first write what we want to answer, for example which host talked to an address, and I’d keep flows from the inside for six months, read only by whoever handles incidents. No question needs the guests’ content, and a good part of it is encrypted.",
+      "explicacion": "The four pieces of data are what and where, how long, what for and who reads it. Your plan may have another question and another length of time. Check that the time comes from how long it can take for the question to be asked, and that the record is the smallest one that answers."
+    }
+  }
+}

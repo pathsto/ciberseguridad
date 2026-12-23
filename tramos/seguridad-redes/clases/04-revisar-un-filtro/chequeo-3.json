@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un router une `biblioteca` (`10.81.1.0/24`) y `deposito` (`10.81.2.0/24`). Alguien agrega al principio de `forward`: `iifname \"biblioteca\" ip saddr != 10.81.1.0/24 drop`. ¿Qué paquete, entre los que entran por `biblioteca`, sigue sin ser descartado por esta regla aunque su origen sea falso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno que dice venir de `10.81.2.7`, que es de `deposito`",
+        "Uno que dice venir de `198.51.100.4`, que no es de ninguna de las dos",
+        "Uno que manda `10.81.1.30` y dice venir de `10.81.1.9`"
+      ],
+      "correcta": 2,
+      "explicacion": "El tercero. `10.81.1.9` es de la red de `biblioteca`, así que la regla no coincide: el router no tiene cómo saber que lo mandó otro equipo de la misma red. Los otros dos traen un origen que no puede entrar por esa interfaz y la regla los descarta. Tampoco ve nada de IPv6: para eso hace falta otra con `ip6 saddr`."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Cargaste un filtro nuevo en el router y la página de pedidos sigue andando en la computadora de Olga, que la tenía abierta desde la mañana. ¿Alcanza para decir que el filtro nuevo la permite?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: si el filtro no la permitiera, se habría cortado al cargarlo",
+        "No: puede ser una conexión que ya estaba abierta. Hay que probar con una nueva",
+        "No: hay que esperar un día entero y mirar si alguien se queja de que no puede entrar"
+      ],
+      "correcta": 1,
+      "explicacion": "No alcanza. La regla que acepta `established` deja seguir lo que ya estaba abierto, aunque ninguna regla permita empezarlo ahora. Hay que abrir una conexión nueva y ver qué regla la decide. La primera opción supone que cargar reglas corta lo que ya anda. La tercera deja la prueba en manos de quien se quede sin trabajar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Vas a achicar el filtro de un router al que entrás por SSH, por una de las redes que filtra. Ya guardaste las reglas actuales y `nft -c` no encontró errores en el archivo nuevo. ¿Qué hacés antes de cargarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejo programado que en unos minutos vuelvan las reglas actuales, y lo cancelo si todo anda",
+        "Lo cargo: si `nft -c` no encontró errores, no me puedo quedar afuera",
+        "Copio las reglas actuales a mi computadora, para volver a cargarlas desde ahí si algo falla"
+      ],
+      "correcta": 0,
+      "explicacion": "Programar la vuelta. Si el cambio corta tu propia conexión, el router vuelve solo. `nft -c` comprueba que las órdenes sean válidas, y una regla válida puede dejarte afuera. Tener la copia en tu computadora es útil, pero si te quedaste afuera no tenés cómo cargarla: la vuelta no puede depender del mismo camino que podés cortar."
+    }
+  ]
+}

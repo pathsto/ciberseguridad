@@ -1,0 +1,95 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un observatorio quiere borrar las reservas de 2025, solo si están vencidas o anuladas. Alguien escribe `DELETE FROM reservas WHERE estado = 'vencida' OR estado = 'anulada' AND dia < '2026-01-01'`. ¿Qué borra de más?",
+      "opciones": [
+        "Las anuladas de 2026",
+        "Las vencidas de 2026",
+        "Las confirmadas de 2025"
+      ],
+      "correcta": 1,
+      "explicacion": "Las vencidas de cualquier día. `AND` se agrupa antes que `OR`, así que la fecha solo limita a las anuladas. Van paréntesis alrededor de los dos estados. Y antes de borrar, el mismo `WHERE` en un `SELECT` lo habría mostrado. Clases 2 y 6."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un campanario anota cada toque en `toques`, que tiene un índice sobre (`campana`, `momento`). ¿A qué búsqueda le permite ir directo a un solo tramo del índice?",
+      "opciones": [
+        "Los toques de la campana mayor del último mes",
+        "Los toques del último mes, de todas las campanas",
+        "A las dos por igual, porque usan una columna del índice"
+      ],
+      "correcta": 0,
+      "explicacion": "A la que fija la campana. El índice está ordenado primero por campana y, adentro de cada una, por momento: los de la mayor del último mes están juntos. Los del último mes de todas están repartidos, un pedazo en cada campana. Clase 11."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller de máscaras tiene 30 moldes. `moldes LEFT JOIN usos` da 33 filas, y en dos de ellas las columnas de `usos` están vacías. Cada uso es de un molde de la lista. ¿Qué se sabe?",
+      "opciones": [
+        "Hay 33 moldes: el LEFT JOIN encontró tres que faltaban",
+        "Hay 28 usos, uno por cada molde que tiene pareja",
+        "Hay 31 usos, repartidos entre 28 moldes"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos moldes no se usaron nunca y salen una vez cada uno. Quedan 31 filas, que son 31 usos, para los otros 28: al menos uno se usó más de una vez. Un LEFT JOIN no inventa moldes, los repite. Quien cuente moldes con `COUNT(*)` va a decir 33. Clases 4 y 5."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un taller de marionetas, un agente consulta la base solo por una función que usa parámetros. La función se conecta como el dueño de las tablas. Proponen darle un rol propio que solo lee. ¿Qué se gana?",
+      "opciones": [
+        "Nada: con parámetros, el agente ya no puede cambiar datos",
+        "La base rechaza un cambio aunque la función tenga un error",
+        "El agente deja de ver las filas que no le corresponden"
+      ],
+      "correcta": 1,
+      "explicacion": "Una segunda barrera, que no depende del programa. Los parámetros evitan que un valor se lea como SQL; no evitan que alguien agregue mañana una función que borra. La tercera promete de más: leer la tabla es leer todas sus filas, salvo que haya otra regla que las limite. Clases 12 y 13."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una fábrica de acordeones tiene una regla: todo acordeón entregado tiene su factura. Encontrás uno entregado sin factura. Además, el rol `taller` puede borrar facturas sin que nadie lo haya pedido, y la copia de anoche terminó sin errores. Escribí qué mirás antes de reparar, dos reparaciones posibles, qué comprobás después y una cosa que no podés afirmar.",
+      "respuesta_modelo": "**Antes:** busco fuera de esas dos tablas qué pasó: el talonario de facturas, la firma de quien lo retiró. **Dos reparaciones:** cargar la factura que falta o volver el acordeón a «no entregado». Las dos dejan la consulta vacía; elijo la que coincide con el papel. **Después:** la consulta no devuelve nada, el resto de las filas es el mismo, `taller` ya no puede borrar facturas y sigue haciendo lo suyo, y la copia, restaurada aparte, tiene todo lo que hay en la original. **No puedo afirmar** que `taller` haya borrado la factura: pudo hacerlo, o nunca se cargó.",
+      "explicacion": "Hay otras respuestas buenas. Fijate si la tuya tiene estas cuatro cosas: evidencia de afuera para elegir, una prueba de que lo demás sigue igual, la copia comparada desde la original, y el permiso contado como posibilidad y no como culpa. Si pusiste «restaurar la copia de anoche» como primera reparación, pensá qué pasa con lo que se cargó hoy."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un registro anota cada cambio de tarifa de un tranvía turístico, con el valor anterior y el nuevo. La última anotación dice «de 500 a 650». La tabla de tarifas dice 700. ¿Qué concluís?",
+      "opciones": [
+        "Que hubo un cambio que el registro no tiene",
+        "Que la tarifa correcta es 650, la anotada",
+        "Que alguien cargó mal el 650 y quiso poner 700"
+      ],
+      "correcta": 0,
+      "explicacion": "Que entre esa anotación y hoy falta algo. Pudo ser un cambio con el registro apagado, o una anotación borrada. No dice cuál de los dos números es el que decidió la empresa: eso se pregunta. Por eso conviene comparar el último valor anotado con el actual. Clase 15."
+    },
+    {
+      "id": "final-7",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una planilla de vuelos en globo repite en cada fila el globo y su capacidad. Hoy el globo 3 figura con capacidad 4 en una fila y 6 en otra. ¿Qué cambio impide que vuelva a contradecirse?",
+      "opciones": [
+        "`UNIQUE (globo)` en la tabla de vuelos",
+        "`CHECK (capacidad IN (4, 6))` en la tabla de vuelos",
+        "Una tabla de globos, con la capacidad una sola vez"
+      ],
+      "correcta": 2,
+      "explicacion": "Guardar el dato en un solo lugar: una fila por globo, y los vuelos la nombran. `UNIQUE (globo)` dejaría volar a cada globo una sola vez. El `CHECK` acepta los dos valores, así que acepta la contradicción. Antes de partir la planilla hay que averiguar cuál de las dos capacidades es la verdadera. Clases 1 y 7."
+    },
+    {
+      "id": "final-8",
+      "tipo": "opcion",
+      "enunciado": "Este script corre entero, sin cortar en el primer error: `BEGIN`; un `UPDATE` que anda; otro `UPDATE` que un `CHECK` rechaza; `COMMIT`. ¿Qué queda guardado en SQLite y qué en PostgreSQL?",
+      "opciones": [
+        "En los dos, nada: están entre `BEGIN` y `COMMIT`",
+        "En SQLite, el primer cambio; en PostgreSQL, nada",
+        "En los dos, el primer cambio, porque el segundo falló solo"
+      ],
+      "correcta": 1,
+      "explicacion": "En SQLite el error deshace esa instrucción, la transacción sigue y `COMMIT` guarda la primera mitad. En PostgreSQL la transacción queda abortada, y ese `COMMIT` termina en `ROLLBACK`. `BEGIN` y `COMMIT` marcan el principio y el final; ante un error, el programa tiene que cortar y deshacer. Clase 9."
+    }
+  ]
+}

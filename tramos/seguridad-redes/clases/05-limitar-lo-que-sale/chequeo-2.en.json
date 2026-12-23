@@ -1,0 +1,32 @@
+{
+  "original": "360c86562b05",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A hat workshop logged for three weeks where a host went out. One destination in the task list, the one for the year-end paperwork, never appeared. What do you conclude from that zero?",
+      "opciones": [
+        "That it’s unnecessary: in three weeks you already see everything that’s used",
+        "That it wasn’t due in those days: the task still justifies it",
+        "That the log failed: what’s in the tasks has to appear"
+      ],
+      "explicacion": "That it wasn’t due. The task exists, and three weeks don’t reach the end of the year. The destination goes in the list, with its reason next to it. The most likely mistake is the first option: the log says what happened in those days, not what’s needed. The log may have failed, and this zero doesn’t show it, because it’s what you’d expect to see."
+    },
+    "c2-2": {
+      "enunciado": "Go back to the kite workshop. The task says: “On Mondays, download the catalog from `telas.example`, port 443.” In the log, one Tuesday, `telas.example:8080` appears. Does it go in the list?",
+      "opciones": [
+        "No: the task calls for that name on another port",
+        "Yes: the name is already approved",
+        "Yes: it’s in the log, so someone uses it"
+      ],
+      "explicacion": "No. What’s approved is the pair, name and port, and no task needs 8080. The most likely mistake is the second option: behind another port there may be another program, for example one for administration. The same goes for `encuestas.example:443`, the other row that was left: it’s in the log and no task explains it. In both cases, you ask first."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A workshop filters by address. Every so often the catalog download breaks, because the supplier changes server within a company that serves thousands of sites. Someone proposes allowing all of that company’s addresses. What does that achieve?",
+      "opciones": [
+        "It stops breaking, and still only the catalog goes through",
+        "It keeps breaking just the same, because the name didn’t change",
+        "It breaks less, and other people’s sites go through too"
+      ],
+      "explicacion": "It breaks less and opens much more. Thousands of sites answer at those addresses, and the filter can’t separate them: it only sees the address. The most likely mistake is the first option, which stays with the problem that’s visible. To allow the catalog and nothing else you have to decide by name, with a proxy, and leave on the router only the addresses the workshop controls."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "46b48a7cd031",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At 9:00, a laptop receives `10.2.0.40` by DHCP, with a duration of 8 hours. At 11:00 it’s taken away from the premises, and it neither renews nor gives notice. At 18:30, another computer receives `10.2.0.40`. What happened?",
+      "opciones": [
+        "The server failed: it gave the second one an address in use",
+        "It’s what’s expected: the first one’s period ended at 17:00",
+        "The laptop passed its address to the second one on leaving"
+      ],
+      "explicacion": "It’s what’s expected. As in class 10 of Data networks, DHCP lends for a period, and if nobody renews it the address becomes free again: 9:00 plus 8 hours is 17:00. Hosts don’t pass addresses to each other; the server hands them out. It would have been in use if it had been lent at 16:00. This matters a lot today: the same number, on the same day, can belong to two hosts."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At 10:00:00, an office’s resolver finds out the address of `mapas.example`, with TTL 600, and stores it. At 10:04:00, another computer in the office asks it for the same name. Who learns about that second question?",
+      "opciones": [
+        "The resolver and the authoritative server for `mapas.example`",
+        "Only the authoritative server for `mapas.example`",
+        "Only the office’s resolver"
+      ],
+      "explicacion": "Only the resolver. The copy is valid until 10:10:00, so it answers with that and asks nobody else, as you saw in class 11 of Data networks. The most common mistake is thinking that every question travels the whole path. For today: depending on where queries are written down, this one gets logged or not."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program asks for `balanza.taller.test` and receives `NXDOMAIN`. What do you know?",
+      "opciones": [
+        "That whoever answered says that name doesn’t exist",
+        "That the scale is switched off or disconnected",
+        "That the name server isn’t answering"
+      ],
+      "explicacion": "That it was told that name doesn’t exist. `NXDOMAIN` is a complete answer, so the server works. It says nothing about the host: it may be on and have another name, or not be registered. Confusing “the name doesn’t exist” with “the host doesn’t work” leads to checking cables when a list had to be checked. Today you’ll see many `NXDOMAIN` together and you’ll have to decide how much they say."
+    }
+  }
+}

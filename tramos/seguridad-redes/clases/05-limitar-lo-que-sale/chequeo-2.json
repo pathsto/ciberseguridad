@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un taller de sombreros anotó durante tres semanas a dónde salía un equipo. Un destino de la lista de tareas, el del trámite de fin de año, no apareció nunca. ¿Qué se concluye de ese cero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sobra: en tres semanas ya se ve todo lo que se usa",
+        "Que no tocó en esos días: la tarea lo sigue justificando",
+        "Que el registro falló: lo que está en las tareas tiene que aparecer"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no tocó. La tarea existe, y tres semanas no llegan a fin de año. El destino va en la lista, con su motivo al lado. El error más probable es la primera opción: el registro dice qué pasó en esos días, no qué hace falta. Que el registro haya fallado es posible, y este cero no lo muestra, porque es lo que se esperaba ver."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Volvé al taller de barriletes. La tarea dice: «Los lunes, bajar el catálogo de `telas.example`, puerto 443». En el registro aparece, un martes, `telas.example:8080`. ¿Va en la lista?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la tarea pide ese nombre en otro puerto",
+        "Sí: el nombre ya está aprobado",
+        "Sí: está en el registro, así que alguien lo usa"
+      ],
+      "correcta": 0,
+      "explicacion": "No. Lo que se aprueba es el par, nombre y puerto, y ninguna tarea necesita el 8080. El error más probable es la segunda opción: detrás de otro puerto puede haber otro programa, por ejemplo uno para administrar. Lo mismo vale para `encuestas.example:443`, la otra fila que faltaba: está en el registro y ninguna tarea la explica. En los dos casos, primero se pregunta."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un taller filtra por dirección. Cada tanto se corta la descarga del catálogo, porque el proveedor cambia de servidor dentro de una empresa que atiende miles de sitios. Alguien propone permitir todas las direcciones de esa empresa. ¿Qué se consigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se corte más, y que siga pasando solo el catálogo",
+        "Que se siga cortando igual, porque el nombre no cambió",
+        "Que se corte menos, y que pasen también sitios ajenos"
+      ],
+      "correcta": 2,
+      "explicacion": "Se corta menos y se abre mucho más. En esas direcciones atienden miles de sitios, y el filtro no puede separarlos: solo ve la dirección. El error más probable es la primera opción, que se queda con el problema que se ve. Para permitir el catálogo y nada más hay que decidir por nombre, con un proxy, y dejar en el router solo las direcciones que el taller controla."
+    }
+  ]
+}

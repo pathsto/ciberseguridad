@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una fábrica de pianos, la regla 5 acepta de `taller` a `planos`, TCP 443. La 8 acepta de `taller`, solo `banco3`, a `planos`, TCP 443, y tiene el contador en cero. Vas a cambiar la 5 para que nombre solo a `banco1` y `banco2`. En la tabla, los tres bancos necesitan `planos`. ¿Qué hacés con la 8?",
+      "tipo": "opcion",
+      "opciones": [
+        "La saco: está repetida, y su contador en cero lo confirma",
+        "La dejo: al achicar la 5, es la que permite a `banco3`",
+        "La paso arriba de la 5, para que su contador empiece a moverse"
+      ],
+      "correcta": 1,
+      "explicacion": "Dejarla. Hoy está repetida, porque la 5 decide antes y ordena lo mismo. Con la 5 achicada, `banco3` ya no coincide con ella y su permiso depende de la 8. Sacar una regla repetida es seguro mientras quede la que la cubre: si cambiás las dos a la vez, hay que mirar el resultado y no lo que era cada una antes. Moverla cambia quién cuenta, no a quién se permite."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En el router de un museo hay una tabla `inet`. Una regla descarta lo que entra por `salas` hacia `192.168.77.12`, TCP 3306. La política es `accept`. Desde `salas`, por IPv4, la conexión al 3306 no abre. ¿Qué falta para decir que `salas` no llega a esa base de datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la tabla es `inet`, así que la regla vale para las dos familias",
+        "Saber cuántos paquetes contó la regla en el último mes",
+        "Probar por IPv6, si ese equipo tiene una dirección de IPv6"
+      ],
+      "correcta": 2,
+      "explicacion": "Probar por IPv6. La tabla `inet` ve las dos familias, pero la condición `ip daddr` la cumple solo un paquete de IPv4. Uno de IPv6 sigue de largo hasta la política, que acá acepta. El contador diría cuántos intentos descartó, y nada sobre los que pasaron por otro lado."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Con el filtro nuevo de una editorial, todo lo que no tenía que pasar no pasa, por IPv4 y por IPv6, en doce pruebas de doce. A la hora llaman de tres oficinas: no pueden trabajar. ¿Qué le faltó a la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir las doce pruebas desde otra interfaz del router",
+        "Incluir lo que sí tenía que pasar, por las dos familias",
+        "Mirar los contadores de las reglas que descartan"
+      ],
+      "correcta": 1,
+      "explicacion": "Las conexiones necesarias. Un filtro que no deja pasar nada también saca doce de doce en una lista hecha solo de lo prohibido. La lista lleva las dos columnas y se corre entera antes y después. Repetir las mismas pruebas desde otro lado, o contar lo descartado, sigue mirando la mitad que ya andaba bien."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una regla permite al agente que ordena el archivo de una radio entrar al servidor `grabaciones`. Dice: `comment \"motivo: ordenar el archivo; dueño: producción; revisar: 2027-03-01\"`. Hoy es 1 de marzo y el contador muestra 900 conexiones en el mes. ¿Qué decide si la regla sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las 900 conexiones: si se usa tanto, la tarea sigue y hace falta",
+        "La fecha: llegó el día, así que la regla se saca",
+        "Lo que conteste producción sobre si esa tarea sigue y qué necesita"
+      ],
+      "correcta": 2,
+      "explicacion": "La respuesta de producción. La fecha dice cuándo preguntar, no qué contestar. Las 900 conexiones prueban que algo la usa: puede ser la tarea, o el mismo agente haciendo otra cosa con un permiso que le quedó. El uso sirve para preparar la pregunta, por ejemplo a qué hora entra y a qué puerto."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una sala de ensayo une `salas` (`10.90.1.0/24`) y `servicios` (`10.90.2.0/24`), solo con IPv4. La política de `forward` es descartar. Las reglas: 1, aceptar `established,related`; 2, aceptar lo que entra por `salas` hacia `turnos` (`10.90.2.5`), TCP 80 y 443; 3, descartar `10.90.1.40` hacia `turnos`, TCP 443; 4, aceptar `10.90.1.8` hacia `mezclas` (`10.90.2.9`), TCP 445, con el contador en cero. La tabla dice: todas las salas usan `turnos` por el 443; `10.90.1.8` guarda en `mezclas`, TCP 445, al cerrar cada disco; y la tableta de la entrada, `10.90.1.40`, no tiene que llegar a `turnos`. Decí cómo está cada regla de la 2 a la 4 y con qué conexión lo mostrarías. Después escribí, en palabras y en orden, el filtro que cargarías, y dos pruebas: una que tenga que pasar y una que no.",
+      "respuesta_modelo": "La 2 es demasiado amplia: ninguna fila pide el puerto 80, y lo muestra una conexión de cualquier sala a `10.90.2.5:80`, que pasa. La 3 está tapada: `10.90.1.40` a `10.90.2.5:443` la acepta la 2 antes. La 4 decide algo: `10.90.1.8` a `10.90.2.9:445` llega hasta ella. Está en cero porque no se cerró ningún disco, o porque la cuenta es reciente: lo pregunto. Le falta la interfaz: hoy un paquete que entre por otro lado con esa dirección la cumple. El filtro, en orden: descartar lo que entra por `salas` con un origen que no sea de `10.90.1.0/24`, y lo mismo con `servicios` y su red; aceptar `established,related`; descartar `10.90.1.40` hacia `turnos`; aceptar de `salas` a `turnos`, TCP 443; aceptar, por `salas`, `10.90.1.8` a `mezclas`, TCP 445. Cada una con motivo, dueño y fecha. Tiene que pasar una conexión nueva de `10.90.1.8` a `turnos`, 443, y no tiene que pasar la de `10.90.1.40` al mismo lugar. Las corro con el filtro de antes y con el nuevo: la segunda pasa antes y no después.",
+      "explicacion": "El error más probable es sacar la 3 por estar en cero, o dejarla donde está al achicar la 2. En los dos casos la tableta sigue entrando, porque «todas las salas» la incluye: acá la prohibición hace falta y tiene que ir **antes** del permiso. Con la política en `drop`, una regla que descarta suele sobrar; esta no, porque recorta un permiso más grande. También vale escribir el permiso sin esa dirección, por ejemplo con `ip saddr != 10.90.1.40`. Si tu orden es otro, seguí a mano las dos conexiones: si la de la tableta no pasa y las demás sí, está bien."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un filtro, la primera regla de `forward` descarta lo que entra por `patio` con un origen que no es de esa red. En un día, su contador pasó de 0 a 5.200. ¿Qué podés escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que entraron por `patio` 5.200 paquetes con un origen que no es de esa red, y que hay que buscar qué equipo los manda",
+        "Que alguien conectado en `patio` intentó hacerse pasar por un equipo de otra red, y que el filtro lo frenó",
+        "Que la regla está mal escrita, porque un filtro que funcionaba bien no puede descartar tanto en un día sin que nadie cambie nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo primero: qué se contó y qué falta averiguar. Un equipo con la dirección mal puesta, o enchufado en la red equivocada, produce lo mismo que alguien que miente, y puede mandar miles de paquetes sin mala intención. La segunda opción agrega una intención que el contador no muestra. La tercera descarta la señal porque es grande, y para eso se puso la regla."
+    }
+  ]
+}

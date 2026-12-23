@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El switch de una florería acepta ofertas de DHCP y anuncios de router solo desde el puerto 1. Un equipo del puerto 6 avisa por ARP que tiene la dirección del router. No hay puertos aislados. ¿Qué pasa con ese aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se descarta: el 6 no es un puerto permitido",
+        "Llega a los demás: ese filtro no mira ARP",
+        "Llega solo al router, que está en el puerto 1"
+      ],
+      "correcta": 1,
+      "explicacion": "Llega a los demás. El filtro mira dos clases de mensajes, y un aviso de ARP no es ninguna. La primera opción lee «puerto permitido» como si valiera para todo lo que entra. Un aviso para todos sale por todos los puertos, así que tampoco llega solo al router. Para ARP quedan aislar los puertos de los equipos que no se necesitan entre sí o vigilar los cambios."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una academia, los puertos de las cuatro computadoras y el de la impresora están aislados. El del router, no. Todas llegan a internet y ninguna imprime. Hay que poder imprimir sin que las computadoras vuelvan a hablarse entre sí. ¿Qué cambio alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar sin aislar solo el puerto de la impresora",
+        "Aislar también el puerto del router",
+        "Dejar sin aislar los puertos de las computadoras"
+      ],
+      "correcta": 0,
+      "explicacion": "El de la impresora. Un puerto aislado se comunica con los que no lo están, así que cada computadora llega a la impresora y sigue sin ver a las otras. La última opción también hace andar la impresión, y vuelve a unir las computadoras, que es lo que se quería evitar. Aislar el router las dejaría además sin internet. El costo del cambio: lo que mande la impresora llega a todas."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un programa vigila qué MAC usa cada IP y manda los avisos a un correo que nadie abre desde marzo. Hoy la dirección del servidor cambió de MAC. ¿Qué hizo el programa por esa red?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volvió a poner la pareja anterior, porque la tenía anotada",
+        "Frenó el cambio en los equipos que todavía no lo habían visto",
+        "Dejó constancia: hasta que alguien la lea, no cambió nada más"
+      ],
+      "correcta": 2,
+      "explicacion": "Dejó constancia, que puede servir después para saber cuándo empezó. Vigilar avisa, y no corrige ni frena: las dos primeras le dan un poder que no tiene. Por eso, al elegir esta medida, la pregunta es quién lee el aviso y qué hace. Si no hay respuesta, conviene otra medida, o combinarla."
+    }
+  ]
+}

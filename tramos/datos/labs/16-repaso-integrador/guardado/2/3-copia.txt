@@ -1,0 +1,83 @@
+$ createdb -T template0 ensayo
+
+$ psql -X -q -v ON_ERROR_STOP=1 -1 -d ensayo < trabajo/copia.sql > /dev/null; echo "código: $?"
+ERROR:  relation "public.clientes" does not exist
+código: 3
+
+$ psql -X -d sombrereria -c "\dtv"
+                List of relations
+ Schema |         Name          | Type  | Owner  
+--------+-----------------------+-------+--------
+ public | clientes              | table | duenio
+ public | clientes_sin_telefono | view  | duenio
+ public | encargos              | table | duenio
+ public | fieltros              | table | duenio
+ public | salidas               | table | duenio
+(5 rows)
+
+
+$ psql -X -d ensayo -c "\dtv"
+Did not find any relations.
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM fieltros ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM fieltros ORDER BY 1' 2>&1) && echo iguales
+1,6c1,3
+< F1|negro|7|7
+< F2|gris|5|5
+< F3|tostado|24|8
+< F4|bordó|9|9
+< F5|verde|5|5
+< F6|azul|11|11
+---
+> ERROR:  relation "fieltros" does not exist
+> LINE 1: SELECT * FROM fieltros ORDER BY 1
+>                       ^
+[salió con 1]
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM clientes ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM clientes ORDER BY 1' 2>&1) && echo iguales
+1,5c1,3
+< 1|Odila|555-0134
+< 2|Fermín|555-0192
+< 3|Ivonne|555-0137
+< 4|Tadeo|555-0196
+< 5|Selva|555-0173
+---
+> ERROR:  relation "clientes" does not exist
+> LINE 1: SELECT * FROM clientes ORDER BY 1
+>                       ^
+[salió con 1]
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM encargos ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM encargos ORDER BY 1' 2>&1) && echo iguales
+1,12c1,3
+< 1|237|2026-11-03|1|F3|2|armado
+< 2||2026-11-05|5|F3|2|armado
+< 3|238|2026-11-05|1|F3|1|armado
+< 4|239|2026-11-07|3|F3|1|armado
+< 5||2026-11-07|1|F3|3|armado
+< 6|238|2026-11-05|1|F3|1|pendiente
+< 7|240|2026-11-07|5|F4|3|pendiente
+< 8||2026-11-09|4|F2|3|pendiente
+< 9|241|2026-11-09|4|F4|2|pendiente
+< 10|242|2026-11-10|5|F3|3|armado
+< 11|243|2026-11-12|5|F3|2|armado
+< 12|244|2026-11-12|5|F3|2|armado
+---
+> ERROR:  relation "encargos" does not exist
+> LINE 1: SELECT * FROM encargos ORDER BY 1
+>                       ^
+[salió con 1]
+
+$ diff <(psql -X -At -d sombrereria -c 'SELECT * FROM salidas ORDER BY 1' 2>&1) <(psql -X -At -d ensayo -c 'SELECT * FROM salidas ORDER BY 1' 2>&1) && echo iguales
+1,8c1,3
+< 1|2
+< 2|3
+< 3|1
+< 4|2
+< 5|3
+< 10|3
+< 11|2
+< 12|2
+---
+> ERROR:  relation "salidas" does not exist
+> LINE 1: SELECT * FROM salidas ORDER BY 1
+>                       ^
+[salió con 1]

@@ -1,0 +1,8 @@
+# Lo que dejes vacío no se usa. Los puertos van separados por comas.
+# Puertos que no se pueden hablar entre sí:
+aislar:
+# Únicos puertos por los que el switch acepta respuestas de DHCP y anuncios de router:
+dhcp solo desde:
+anuncios solo desde:
+# Un programa avisa cuando algo no coincide con la lista, y alguien lo lee (si o no):
+vigilar: no

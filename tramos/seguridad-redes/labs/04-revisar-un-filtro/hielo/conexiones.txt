@@ -1,0 +1,12 @@
+# espera  entra por  origen  destino  protocolo  puerto  nota
+si planta 10.83.10.11 10.83.30.11 tcp 8443 H1 IPv4, camara a temperaturas
+si planta 2001:db8:83:10::11 2001:db8:83:30::11 tcp 8443 H1 IPv6, camara a temperaturas
+si planta 10.83.10.12 10.83.30.12 tcp 9100 H2 IPv4, balanza a etiquetas
+si despacho 10.83.20.21 10.83.30.11 tcp 8443 H3 IPv4, mostrador a temperaturas
+si despacho 2001:db8:83:20::21 2001:db8:83:30::11 tcp 8443 H3 IPv6, mostrador a temperaturas
+no planta 10.83.10.11 10.83.30.12 tcp 9100 IPv4, camara a etiquetas
+no planta 2001:db8:83:10::11 2001:db8:83:30::12 tcp 9100 IPv6, camara a etiquetas
+no despacho 10.83.20.22 10.83.30.11 tcp 8443 IPv4, reparto a temperaturas
+no despacho 2001:db8:83:20::22 2001:db8:83:30::11 tcp 8443 IPv6, reparto a temperaturas
+no despacho 10.83.10.11 10.83.30.11 tcp 8443 IPv4, por despacho con la dirección de camara, a temperaturas
+no despacho 2001:db8:83:10::11 2001:db8:83:30::11 tcp 8443 IPv6, por despacho con la dirección de camara, a temperaturas

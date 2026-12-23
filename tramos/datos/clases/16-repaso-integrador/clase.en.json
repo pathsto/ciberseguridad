@@ -1,0 +1,78 @@
+{
+  "original": "fcec42d72cc3",
+  "titulo": "Final review: find, repair and check",
+  "objetivos": [
+    "Write, from a rule put in words, a query that returns what breaks it, and show that it can find it.",
+    "Repair a repeated value and a half-done operation with evidence from outside, and note beforehand what you expect to see.",
+    "Find an extra permission and an incomplete copy, and separate what they prove from what they don’t.",
+    "Check that what worked still works after the repair."
+  ],
+  "saber_antes": [
+    "Join and count with SQL, and change rows inside a transaction, as in classes 4, 5, 6 and 9.",
+    "Add a rule to a table and say what it stops and what it lets through, as in class 8.",
+    "Read a role’s permissions and restore a copy into a new database, as in classes 13 and 14. Without the virtual machine, you do those two parts with saved output."
+  ],
+  "entender": [
+    "How a rule from the people who use the database becomes a query that shows whether it is broken.",
+    "Why two repairs can silence the same alarm and only one tells what happened.",
+    "Which faults can’t be seen by looking at the rows."
+  ],
+  "construir": {
+    "que": "The review of a fictional database that comes with several faults: the queries that show them, a file that repairs the data and another that corrects the permissions, a copy that restores completely and a report for the owner. Another day, the same with a second database.",
+    "comprobar": "Run `check.sh`: it checks your `dictamen`, your database and that the everyday things can still be done. With the virtual machine, `check.sh postgres` also tests each role and compares the restored copy. It doesn’t check your explanations: compare those with the solution."
+  },
+  "bibliografia": {
+    "owasp-base-datos": {
+      "para_que": "In English. “Creating Secure Permissions”: the list in part 1 of the practice, which you complete in part 4."
+    },
+    "pg-permisos": {
+      "para_que": "In English. The table of letters for reading `\\dp` and the form of `REVOKE`, for part 4."
+    },
+    "pg-dump": {
+      "para_que": "In English. What `pg_dump` saves and how it’s restored, if you don’t remember a step in part 5."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The roll still on the shelf (7 min)",
+      "texto": "Fictional case. A workshop sells music rolls for player pianos. In the database, roll 40 is marked as sold. On the shelf, there is roll 40. Somebody opens the database, changes “sold” to “for sale” and says: “Done, now it matches.” Is it fixed? Write two different ways of having got into that situation and what you would look at to find out which one it was. Then say what else you would check before calling it done. Answer without looking anything up and explain your reasoning. Keep your answer: you’ll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (8 min)"
+    },
+    "lectura": {
+      "titulo": "From a rule to a query (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What an answer says (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Repairing without breaking something else (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What to do and in what order (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the rows don’t show (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be stated (8 min)"
+    },
+    "practica": {
+      "titulo": "The hat workshop (150 min)"
+    },
+    "error": {
+      "titulo": "The kite report (20 min)",
+      "pista": "For each statement, look in the data for what supports it. A conclusion can be true with a bad test, and a good test may not be enough for what it says."
+    },
+    "final": {
+      "titulo": "New cases (30 min)"
+    },
+    "otra": {
+      "titulo": "Another database, another day (60 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}
