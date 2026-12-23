@@ -223,8 +223,8 @@ recorrido() {
 }
 
 # Los archivos de salidas/ son los que ve quien no tiene la máquina virtual. Desde
-# PostgreSQL 17 el dueño tiene un permiso más (m, MAINTAIN): se iguala, y con él los espacios.
-igualar() { sed -E 's/arwdDxtm/arwdDxt/g; s/-+/-/g; s/ +/ /g; s/ $//' "$1"; }
+# PostgreSQL 17 el dueño tiene un permiso más (m, MAINTAIN): se iguala, y con él los espacios y las líneas vacías.
+igualar() { sed -E 's/arwdDxtm/arwdDxt/g; s/-+/-/g; s/ +/ /g; s/ $//; /^$/d' "$1"; }
 comparar_salidas() {
     local archivo distintos=0
     for archivo in obtenidas/*; do
