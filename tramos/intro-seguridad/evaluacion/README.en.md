@@ -1,5 +1,5 @@
 ---
-original: 7cde1dfb6a67
+original: 82dbf04c9c73
 ---
 
 # Introduction to Security assessment
@@ -81,7 +81,7 @@ The threshold of 49 points out of 60 (almost 82 % of the points, close to the pi
 Passing the stage in the path also requires, as [`tramo.json`](../tramo.json) and the [guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 1, say:
 
 - **The challenges, one per unit, with their written part** reviewed with the rubric.
-- **The project**: the threat model of an everyday system that you choose, published with its verification report and reviewed by two peers.
+- **The project**: the threat model of an everyday system that you choose, published with its verification report and reviewed by two peers and by whoever maintains the path.
 - **The 30-minute oral exam**, with another person and a system you have not seen: you draw its diagram, find three threats and defend which one you would deal with first. It also takes part of a challenge, with new data. The cases, the checklist and the examiner train the first part; the second is practised by solving the challenge again.
 
 **Cordel Azul does not count as an approved project.** It is class 16's prepared system and it is there for practice, but its full reference is published. The cases in this kit do not count either, for the same reason. If you do not have a system of your own, choose another one: a fictional one you make up yourself, or a disposable one that you set up for practice and can delete.

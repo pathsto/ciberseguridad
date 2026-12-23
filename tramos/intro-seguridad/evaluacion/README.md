@@ -77,7 +77,7 @@ El umbral de 49 puntos sobre 60 (casi el 82 % de los puntos, cerca del piloto de
 Para aprobar el tramo en el camino se pide además, como dicen [`tramo.json`](../tramo.json) y la [guía](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 1:
 
 - **Los desafíos, uno por unidad, con su parte escrita** revisada con la rúbrica.
-- **El proyecto**: el modelo de amenazas de un sistema cotidiano que elegís vos, publicado con su informe de verificación y revisado por dos pares.
+- **El proyecto**: el modelo de amenazas de un sistema cotidiano que elegís vos, publicado con su informe de verificación y revisado por dos pares y por quien mantiene el camino.
 - **El oral de 30 minutos**, con otra persona y un sistema que no viste: dibujás su diagrama, encontrás tres amenazas y defendés cuál atenderías primero. Además toma una parte de un desafío, con datos nuevos. Los casos, la lista y el examinador entrenan la primera parte; la segunda se practica volviendo a resolver el desafío.
 
 **Cordel Azul no cuenta como proyecto aprobado.** Es el sistema preparado de la clase 16 y sirve para practicar, pero su referencia está publicada completa. Tampoco cuentan los casos de este kit, por lo mismo. Si no tenés un sistema propio, elegí otro: uno ficticio que inventes vos, o uno descartable, que hayas armado para practicar y puedas borrar.
