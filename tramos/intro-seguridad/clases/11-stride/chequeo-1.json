@@ -3,14 +3,14 @@
     {
       "id": "c1-1",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. En una tintorería, los tres empleados pueden cargar descuentos, cada uno con su cuenta. El martes se cargó uno, y los tres dicen que no fueron. El registro guarda el importe y la hora, pero no la cuenta. ¿Qué categoría describe lo que quedó sin resolver?",
+      "enunciado": "Caso ficticio. En una tintorería, los tres empleados pueden cargar descuentos, cada uno con su cuenta. El martes se cargó uno, y los tres dicen que no fueron. El log (registro del programa) guarda el importe y la hora, pero no la cuenta. ¿Qué categoría describe lo que quedó sin resolver?",
       "opciones": [
         "Spoofing: uno de los tres usó la identidad de otro.",
         "Repudiation: no hay con qué mostrar cuál de los tres fue.",
         "Elevation of privilege: uno hizo algo que no podía hacer."
       ],
       "correcta": 1,
-      "explicacion": "Repudiation: no hay con qué mostrar cuál de los tres fue. Los tres tenían permiso, así que cargar un descuento no es Elevation of privilege. Tampoco consta que alguien haya usado la cuenta de otro. El registro dice qué pasó y cuándo, pero no con qué cuenta."
+      "explicacion": "Repudiation: no hay con qué mostrar cuál de los tres fue. Los tres tenían permiso, así que cargar un descuento no es Elevation of privilege. Tampoco consta que alguien haya usado la cuenta de otro. El log dice qué pasó y cuándo, pero no con qué cuenta."
     },
     {
       "id": "c1-2",

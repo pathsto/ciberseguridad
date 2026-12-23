@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/02",
   "titulo": "Pensamiento adversarial: quién ataca y por qué",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "estado": "publicada",
   "saber_antes": [
     "Distinguir un cambio sin permiso de una corrección autorizada y explicar quién necesita leer un archivo (clase 1)."
@@ -12,13 +12,13 @@
   ],
   "construir": {
     "que": "Un parte para el próximo turno de la imprenta con dos hipótesis, un cotejo de listas y los permisos corregidos.",
-    "comprobar": "Compará las huellas con el registro de cierre y corré bash check.sh. Si despacho perdió la lectura al quitar la escritura, la corrección falla aunque las huellas coincidan."
+    "comprobar": "Compará los hashes con el registro de cierre y corré bash check.sh. Si despacho perdió la lectura al quitar la escritura, la corrección falla aunque los hashes coincidan."
   },
   "objetivos": [
     "Distinguir la relación con un activo del objetivo y el motivo de una acción",
     "Contrastar hipótesis de autoría con indicios y explicaciones alternativas",
     "Corregir permisos de grupo y otros sin interrumpir tareas autorizadas",
-    "Justificar qué cambio queda pendiente al comparar huellas con un registro"
+    "Justificar qué cambio queda pendiente al comparar hashes con un registro"
   ],
   "requiere": [
     "intro-seguridad/01"

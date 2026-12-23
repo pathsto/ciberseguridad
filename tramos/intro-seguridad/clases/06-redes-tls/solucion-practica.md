@@ -11,7 +11,7 @@ En la ronda impresa, las seis líneas son:
 6 53777 4 si directo RAMA
 ```
 
-Las filas 1 y 4 quedan con el filtro. Las dos tienen 26 bytes de carga pero entregan palabras distintas. En 2 y 6 la coincidencia empieza en la primera posición. La 3 entrega lo mismo que la 6: invertir los cuatro grupos de la 3 basta para obtener RAMA. En la 5 ocurre lo mismo con LUNA. Una búsqueda literal negativa no certifica cifrado. El puerto 55000 tampoco distingue modalidades: se repite en las seis.
+Las filas 1 y 4 quedan con el filtro. Las dos tienen 26 bytes de payload pero entregan palabras distintas. En 2 y 6 la coincidencia empieza en la primera posición. La 3 entrega lo mismo que la 6: invertir los cuatro grupos de la 3 basta para obtener RAMA. En la 5 ocurre lo mismo con LUNA. Una búsqueda literal negativa no certifica cifrado. El puerto 55000 tampoco distingue modalidades: se repite en las seis.
 
 Elegiría TLS para el trayecto dado el requisito de la mesa. El dato decisivo es la negociación informada por los extremos y el contraste con los controles, no el aspecto del volcado. Sin la segunda hoja conservaría los conteos y las coincidencias; ni el modo negociado ni la entrega quedarían acreditados por esos datos. En una ronda nueva compará por función y no por número.
 

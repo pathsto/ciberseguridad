@@ -22,7 +22,7 @@
     {
       "id": "final-3",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una flota transmite cada salida con una conexión nueva. No se lee la carga. En una semana los inicios se concentran antes del amanecer. ¿Qué hipótesis podés investigar con esos registros?",
+      "enunciado": "Caso ficticio. Una flota transmite cada salida con una conexión nueva. No se lee el payload. En una semana los inicios se concentran antes del amanecer. ¿Qué hipótesis podés investigar con esos logs?",
       "opciones": [
         "Qué conductor repite más viajes",
         "Qué destino recibe más pasajeros",
@@ -43,7 +43,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Dos puestos de una feria enviaron comprobantes desde la misma dirección al mismo destino. En el mismo intervalo usaron puertos de origen 50210 y 50410, respectivamente. Un acta anota 50410 como puerto de destino, sin dato de origen. ¿A cuál imputarías el envío? Escribí la comprobación mínima.",
       "respuesta_modelo": "A ninguno todavía. Pediría el puerto de origen de ese envío en el intervalo y lo cruzaría con los puestos.",
-      "explicacion": "Con ese dato no podés imputar el envío a ningún puesto. Buscá el puerto de origen en el acta corregida o en el registro completo de ese intervalo y comparalo con los de ambos puestos. El número de destino no lo reemplaza. Repaso previsto: clase 10."
+      "explicacion": "Con ese dato no podés imputar el envío a ningún puesto. Buscá el puerto de origen en el acta corregida o en el log completo de ese intervalo y comparalo con los de ambos puestos. El número de destino no lo reemplaza. Repaso previsto: clase 10."
     }
   ]
 }

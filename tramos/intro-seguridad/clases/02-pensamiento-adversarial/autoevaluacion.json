@@ -22,7 +22,7 @@
     {
       "id": "final-3",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. La cooperativa aprobó una nueva versión de precios.csv. La huella actual no coincide ni con el cierre ni con la versión aprobada. ¿Qué recomendarías?",
+      "enunciado": "Caso ficticio. La cooperativa aprobó una nueva versión de precios.csv. El hash actual no coincide ni con el cierre ni con la versión aprobada. ¿Qué recomendarías?",
       "opciones": [
         "Suspender el uso de esa versión y consultar a quien aprueba precios.",
         "Usarla porque el nombre figura en el registro.",
@@ -41,14 +41,14 @@
     {
       "id": "final-5",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Un buzón recibe una amenaza de publicar fotos si no se paga. La revisión del archivo muestra la misma huella que ayer. ¿Qué conclusión defendés?",
+      "enunciado": "Caso ficticio. Un buzón recibe una amenaza de publicar fotos si no se paga. La revisión del archivo muestra el mismo hash que ayer. ¿Qué conclusión defendés?",
       "opciones": [
-        "El mensaje sugiere lucro y la huella hace menos probable una copia.",
-        "El mensaje sugiere lucro y la huella deja abierta la duda sobre la copia.",
-        "El mensaje sugiere lucro y la huella apunta a una copia sin cambios."
+        "El mensaje sugiere lucro y el hash hace menos probable una copia.",
+        "El mensaje sugiere lucro y el hash deja abierta la duda sobre la copia.",
+        "El mensaje sugiere lucro y el hash apunta a una copia sin cambios."
       ],
       "correcta": 1,
-      "explicacion": "La huella coincide tanto si alguien copió las fotos sin modificarlas como si nadie las leyó. No favorece ninguna de esas hipótesis. El pedido de dinero sí permite plantear un motivo económico."
+      "explicacion": "El hash coincide tanto si alguien copió las fotos sin modificarlas como si nadie las leyó. No favorece ninguna de esas hipótesis. El pedido de dinero sí permite plantear un motivo económico."
     },
     {
       "id": "final-6",

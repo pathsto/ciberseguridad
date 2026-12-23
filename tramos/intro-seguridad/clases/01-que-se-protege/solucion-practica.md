@@ -14,7 +14,7 @@ Este ejemplo supone que hay un solo local. Un día sin recibir pedidos causa una
 | Agenda, cuenta | En línea; correo o código aparte | Moderado: expone horarios privados | Moderado: turnos duplicados | Bajo: hay impresión vigente |
 | Teléfono, dispositivo | En el local; se reemplaza el equipo, no la aplicación | Moderado: expone mensajes | Moderado: pierde confiabilidad la agenda local | Moderado: bloquea el correo |
 | Computadora, dispositivo | Mostrador; equipo de repuesto | Moderado: guarda compras | Moderado: podría falsear pedidos | Bajo: se usa el repuesto |
-| Disco de respaldo, dispositivo | Armario; nueva copia si queda el original | Moderado: expone compras | Moderado: restauración errónea | Bajo: originales operativos |
+| Disco de backup, dispositivo | Armario; nueva copia si queda el original | Moderado: expone compras | Moderado: restauración errónea | Bajo: originales operativos |
 | Conexión a internet, servicio | Local; datos móviles alternativos | Moderado: expone hábitos de uso | Moderado: configuración indebida desvía consultas | Bajo: hay alternativa |
 | Asistente, servicio | Conexión al correo; requiere nueva autorización | Moderado: expone mensajes | Moderado: un resumen falso cambia pedidos | Bajo: se lee a mano |
 | Confianza de clientes, reputación | Comunidad; sin restauración automática | No aplica: opinión pública | Moderado: reseñas falsas dañan ventas | Bajo: si no se ven reseñas quedan referencias personales |
@@ -27,11 +27,11 @@ Este ejemplo supone que hay un solo local. Un día sin recibir pedidos causa una
 
 ## Evidencia en el taller ficticio
 
-- `sha256sum -c SHA256SUMS` (o `shasum -a 256 -c SHA256SUMS`) contrasta las huellas. Una discrepancia en un archivo legible, bajo los supuestos del caso, evidencia un cambio, no su autor ni el campo alterado.
-- Para comparar, si fuera `costos.csv`, usaría `cat costos.csv` y `tar -xOzf copias/costos.tar.gz`. Reemplazá ambos nombres por los tuyos. Si esa copia falla, no deduzcas el valor anterior a partir de la huella.
+- `sha256sum -c SHA256SUMS` (o `shasum -a 256 -c SHA256SUMS`) contrasta los hashes. Una discrepancia en un archivo legible, bajo los supuestos del caso, evidencia un cambio, no su autor ni el campo alterado.
+- Para comparar, si fuera `costos.csv`, usaría `cat costos.csv` y `tar -xOzf copias/costos.tar.gz`. Reemplazá ambos nombres por los tuyos. Si esa copia falla, no deduzcas el valor anterior a partir del hash.
 - `ls -l *.csv`: el CSV con `-rw-r--r--` habilita lectura extra en su modo. No demuestra divulgación efectiva.
 - `tar -tzf copias/costos.tar.gz` y el equivalente para las otras dos copias permiten ubicar la que no se puede listar. El problema de disponibilidad afecta a la copia, no necesariamente al original.
 
 Antes de correr `check.sh` esperaba que coincidieran los tres nombres, porque elegí cada uno por una prueba distinta. Si se confirma, eso no identifica a la persona responsable. Si no, revisaría qué copias probé y si transcribí bien las extensiones.
 
-Los nombres cambian según el sorteo. La comprobación automática no evalúa tus conclusiones. Consultá [sha256sum](https://man7.org/linux/man-pages/man1/sha256sum.1.html) para las huellas y [tar](https://man7.org/linux/man-pages/man1/tar.1.html) para extraer a la salida estándar.
+Los nombres cambian según el sorteo. La comprobación automática no evalúa tus conclusiones. Consultá [sha256sum](https://man7.org/linux/man-pages/man1/sha256sum.1.html) para los hashes y [tar](https://man7.org/linux/man-pages/man1/tar.1.html) para extraer a la salida estándar.

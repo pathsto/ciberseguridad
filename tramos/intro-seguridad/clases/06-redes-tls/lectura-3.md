@@ -19,5 +19,5 @@ Sin volver al texto, dedicá cuatro minutos a emitir un dictamen sobre el requis
 ## Para llevarte
 
 - Nombrá al observador antes de decir que algo se ve.
-- Distinguí los bytes de la carga de lo que inferís por el horario y el tamaño.
+- Distinguí los bytes del payload de lo que inferís por el horario y el tamaño.
 - Delimitá la conexión comprobada antes de extender una garantía a otro lugar.

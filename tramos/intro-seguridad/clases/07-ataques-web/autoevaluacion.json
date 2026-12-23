@@ -16,7 +16,7 @@
       "id": "final-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un observatorio recibe dos avisos de igual longitud. Un resumen registra la hora y el tamaño de cada uno, sin el contenido. Una operadora sostiene que son el mismo aviso duplicado. ¿Qué aceptarías y qué comparación podría refutarla?",
-      "respuesta_modelo": "Constan los horarios y la igualdad de tamaño, no de contenido. Un byte distinto en la misma posición de las dos cargas refutaría que sean idénticas.",
+      "respuesta_modelo": "Constan los horarios y la igualdad de tamaño, no de contenido. Un byte distinto en la misma posición de los dos payloads refutaría que sean idénticos.",
       "explicacion": "Aceptá la coincidencia de tamaño, no la de contenido. Con igual cantidad de bytes pueden cambiar tanto los valores como su orden. Repaso previsto: clase 11."
     },
     {
@@ -29,7 +29,7 @@
         "Fijar un perfil y reservar el dato al grupo"
       ],
       "correcta": 0,
-      "explicacion": "Fijar la consulta y usar un parámetro para el idioma previene la inyección SQL por ese valor. El formato y el perfil resuelven problemas distintos. Repaso previsto: clase 13."
+      "explicacion": "Fijar la consulta y usar un parámetro para el idioma previene SQL injection por ese valor. El formato y el perfil resuelven problemas distintos. Repaso previsto: clase 13."
     },
     {
       "id": "final-4",

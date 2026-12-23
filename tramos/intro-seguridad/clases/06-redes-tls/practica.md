@@ -2,7 +2,7 @@ Ayuda permitida: Sin ayuda. Primero a mano, de memoria y con tus palabras. Usá 
 
 # Seis envíos · 166 min
 
-**Caso ficticio.** Una mesa de rotulación ensaya dos marcas públicas: LUNA y RAMA. Se prueba enviarlas tal cual, con las letras al revés o por TLS 1.3. En el segundo modo el receptor vuelve a invertir las letras; no necesita una clave. La mesa quiere impedir que alguien situado en el camino recupere la marca leyendo o reordenando letras. Debés elegir un modo y decidir si alcanza con buscar la palabra en la carga para certificarlo.
+**Caso ficticio.** Una mesa de rotulación ensaya dos marcas públicas: LUNA y RAMA. Se prueba enviarlas tal cual, con las letras al revés o por TLS 1.3. En el segundo modo el receptor vuelve a invertir las letras; no necesita una clave. La mesa quiere impedir que alguien situado en el camino recupere la marca leyendo o reordenando letras. Debés elegir un modo y decidir si alcanza con buscar la palabra en el payload para certificarlo.
 
 Son seis pruebas independientes. Las cabeceras de red, puertos, tiempos y el orden son sintéticos. En el modo TLS dos extremos locales negocian en memoria y se guarda solo el registro de aplicación enviado, no la negociación. No es tráfico capturado. Las otras dos modalidades son controles del modelo. La hoja de recepción proviene del programa, no del observador.
 
@@ -12,7 +12,7 @@ Son seis pruebas independientes. Las cabeceras de red, puertos, tiempos y el ord
 
 Sin mirar ninguna tabla, dibujá remitente, observador y receptor. Para cada modo predecí qué vería cada uno y si el receptor podría obtener la marca. Escribí qué dos resultados serían difíciles de distinguir si solo buscaras letras en orden. Fijá un resultado que te haría retirar tu recomendación inicial.
 
-Dividí la hoja en dos. A la izquierda poné fila, puerto de origen, destino, bytes de carga, secuencia localizada y posición. A la derecha dejá espacio para modo informado, palabra recibida, conclusión y límite. No completes la derecha todavía.
+Dividí la hoja en dos. A la izquierda poné fila, puerto de origen, destino, bytes de payload, secuencia localizada y posición. A la derecha dejá espacio para modo informado, palabra recibida, conclusión y límite. No completes la derecha todavía.
 
 **Para retomar.** Guardá el dibujo, tus predicciones y la hoja dividida. Al volver, elegí la ronda local o la impresa antes de mirar las filas.
 
@@ -22,11 +22,11 @@ Cada grupo de dos signos representa un byte en hexadecimal. Se usan las cifras d
 
 **Con herramientas ya disponibles.** Desde la carpeta del tramo, entrá en `labs/06-redes-tls`. Leé su README y ejecutá `sh preparar.sh` en una copia local limpia. En Wireshark (visor de paquetes), sin iniciar captura, entrá en Ver → Resolución de nombres y desmarcá las opciones de resolución de direcciones de red, transporte y MAC. Después abrí el archivo `trabajo/mesa.pcap` mediante Archivo → Abrir. Si no tenés el visor, usá `trabajo/mesa.txt`. No abras aún `extremos.txt`.
 
-Solo en Wireshark, desplegá IP y TCP en cada fila. Leé las direcciones, los puertos y la longitud de datos TCP (`tcp.len`), no el largo total. En estos paquetes fabricados la carga empieza después de 40 bytes de cabeceras, desplazamiento hexadecimal 0028. Podés seleccionar los datos para ubicarlos en el panel de bytes. No dependas de que el visor rotule el protocolo de aplicación.
+Solo en Wireshark, desplegá IP y TCP en cada fila. Leé las direcciones, los puertos y la longitud de datos TCP (`tcp.len`), no el largo total. En estos paquetes fabricados el payload empieza después de 40 bytes de cabeceras, en el offset (desplazamiento) hexadecimal 0028. Podés seleccionar los datos para ubicarlos en el panel de bytes. No dependas de que el visor rotule el protocolo de aplicación.
 
-En `mesa.txt` las cabeceras ya se omitieron: leé las direcciones y el puerto de destino en el encabezado, y el puerto de origen y la longitud en cada fila. Los grupos que siguen son la carga. En cualquiera de las dos vistas verificá el conteo a mano en una fila larga y una corta.
+En `mesa.txt` las cabeceras ya se omitieron: leé las direcciones y el puerto de destino en el encabezado, y el puerto de origen y la longitud en cada fila. Los grupos que siguen son el payload. En cualquiera de las dos vistas verificá el conteo a mano en una fila larga y una corta.
 
-**En papel.** En la tabla siguiente, que proviene de una ejecución local, los grupos después de la tercera columna son toda la carga. Tapá primero la longitud y contá los grupos; destapala para contrastar. El origen de todas las filas es 127.0.0.1 y la columna «origen» da su puerto.
+**En papel.** En la tabla siguiente, que proviene de una ejecución local, los grupos después de la tercera columna son todo el payload, que el programa rotula `carga(hex)`. Tapá primero la longitud y contá los grupos; destapala para contrastar. El origen de todas las filas es 127.0.0.1 y la columna «origen» da su puerto.
 
 ```text
 127.0.0.1 → 127.0.0.2:55000 | fila origen bytes carga(hex)
@@ -38,9 +38,9 @@ En `mesa.txt` las cabeceras ya se omitieron: leé las direcciones y el puerto de
 6 53777 4 52 41 4d 41
 ```
 
-En ambos recorridos, copiá en tu hoja los primeros y últimos dos grupos de cada fila. Antes del siguiente paso, predecí qué filas quedarían si ocultaras las que llevan hasta cuatro bytes de carga. Si usás el visor, contrastá la longitud y esos grupos con la tabla local antes de pasar al filtro.
+En ambos recorridos, copiá en tu hoja los primeros y últimos dos grupos de cada fila. Antes del siguiente paso, predecí qué filas quedarían si ocultaras las que llevan hasta cuatro bytes de payload. Si usás el visor, contrastá la longitud y esos grupos con la tabla local antes de pasar al filtro.
 
-> **Consulta posterior:** Sharpe, Warnicke y Lamping, [Wireshark User’s Guide](https://www.wireshark.org/docs/wsug_html/), §§5.2, 6.3 y 7.9, GNU GPL (cap. 13). Solo enlace, sin reproducir el manual. Procedimiento y muestras propios. Para profundizar, buscá la longitud de carga (tcp.len) y el puerto de origen (tcp.srcport) en la [referencia de campos TCP de Wireshark](https://www.wireshark.org/docs/dfref/t/tcp.html) (solo enlace).
+> **Consulta posterior:** Sharpe, Warnicke y Lamping, [Wireshark User’s Guide](https://www.wireshark.org/docs/wsug_html/), §§5.2, 6.3 y 7.9, GNU GPL (cap. 13). Solo enlace, sin reproducir el manual. Procedimiento y muestras propios. Para profundizar, buscá la longitud de payload (tcp.len) y el puerto de origen (tcp.srcport) en la [referencia de campos TCP de Wireshark](https://www.wireshark.org/docs/dfref/t/tcp.html) (solo enlace).
 
 **Para retomar.** Guardá la hoja con los seis puertos y tu predicción sobre el filtro. Retomá con la misma ronda, sin generarla de nuevo, y probá la selección.
 
@@ -48,7 +48,7 @@ En ambos recorridos, copiá en tu hoja los primeros y últimos dos grupos de cad
 
 En Wireshark aplicá el filtro de pantalla `tcp.len > 4`; en papel o texto cubrí las filas que no lo cumplen. Anotá los números visibles, quitá el filtro y verificá que vuelvan las seis. Explicá qué habría quedado fuera del informe si hubieras trabajado solo con la selección.
 
-Buscá en **cada carga**, sin unir filas, las secuencias `4c 55 4e 41` (LUNA) y `52 41 4d 41` (RAMA). Marcá dónde empiezan, contando desde uno, o anotá «sin coincidencia». Repetí con las dos secuencias al revés. Documentá cómo refutarías la regla «si la búsqueda literal falla, hubo TLS». Antes de destapar la recepción, proponé una explicación para cada fila y distinguí tus hipótesis de las observaciones.
+Buscá en **cada payload**, sin unir filas, las secuencias `4c 55 4e 41` (LUNA) y `52 41 4d 41` (RAMA). Marcá dónde empiezan, contando desde uno, o anotá «sin coincidencia». Repetí con las dos secuencias al revés. Documentá cómo refutarías la regla «si la búsqueda literal falla, hubo TLS». Antes de destapar la recepción, proponé una explicación para cada fila y distinguí tus hipótesis de las observaciones.
 
 **Para retomar.** Guardá los resultados de ambas búsquedas y tus hipótesis. Al volver, anotá lo que esperás del receptor antes de consultar su hoja.
 
@@ -64,7 +64,7 @@ Uní las dos hojas por puerto de origen, no por orden. Verificá que cada puerto
 
 Armá seis líneas en orden de fila, sin títulos: `fila puerto_origen bytes_carga literal modo recibido`. Usá `si` o `no` sin tilde, copiá modo y marca tal como figuran en recepción y separá con espacios. El control ignora las líneas en blanco. Antes de comprobar, anotá el resultado esperado y el primer campo que revisarías si falla.
 
-En la ronda local escribí esas líneas en `trabajo/respuestas.txt` y corré `sh check.sh`. Si falla, conservá el primer intento y corregí una discrepancia por vez. En papel, ocultá las respuestas, rehacé el cruce desde recepción hacia las cargas en orden inverso y compará los seis campos de cada línea. En ambos casos guardá un registro de diferencias, incluso si no hubo ninguna. El control de campos no evalúa tu explicación.
+En la ronda local escribí esas líneas en `trabajo/respuestas.txt` y corré `sh check.sh`. Si falla, conservá el primer intento y corregí una discrepancia por vez. En papel, ocultá las respuestas, rehacé el cruce desde recepción hacia los payloads en orden inverso y compará los seis campos de cada línea. En ambos casos guardá un registro de diferencias, incluso si no hubo ninguna. El control de campos no evalúa tu explicación.
 
 **Para retomar.** Guardá el primer intento y el registro de diferencias. Al volver, elegí las filas con las que pondrás a prueba las tres propuestas.
 

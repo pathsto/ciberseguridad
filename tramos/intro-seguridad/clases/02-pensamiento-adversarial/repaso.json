@@ -15,9 +15,9 @@
     {
       "id": "rep-2",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Un club guarda una lista y su huella de cierre por separado. La huella de hoy difiere de la de ayer. ¿Qué sabés y qué falta revisar?",
+      "enunciado": "Caso ficticio. Un club guarda una lista y, por separado, su hash de cierre (la huella del contenido). El hash de hoy difiere del de ayer. ¿Qué sabés y qué falta revisar?",
       "respuesta_modelo": "Los contenidos difieren. Falta revisar si el cambio estaba autorizado.",
-      "explicacion": "Una huella distinta permite detectar una diferencia, pero no dice si el club la pidió."
+      "explicacion": "Un hash distinto permite detectar una diferencia, pero no dice si el club la pidió."
     },
     {
       "id": "rep-3",

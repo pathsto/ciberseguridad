@@ -3,7 +3,7 @@
     {
       "id": "c4-1",
       "tipo": "opcion",
-      "enunciado": "Teatro ficticio. Estas son las líneas por archivo de dos controles. funcion.txt contiene las huellas del cierre y revisiones.txt las actualizaciones aprobadas.\n\n```text\n$ sha256sum -c funcion.txt\nluces.csv: OK\nsonido.csv: FAILED\n\n$ sha256sum -c revisiones.txt\nsonido.csv: OK\n```\n\n¿Qué se comprobó sobre luces.csv?",
+      "enunciado": "Teatro ficticio. Estas son las líneas por archivo de dos controles. funcion.txt contiene los hashes del cierre y revisiones.txt las actualizaciones aprobadas.\n\n```text\n$ sha256sum -c funcion.txt\nluces.csv: OK\nsonido.csv: FAILED\n\n$ sha256sum -c revisiones.txt\nsonido.csv: OK\n```\n\n¿Qué se comprobó sobre luces.csv?",
       "opciones": [
         "Coincidió con el cierre y con la revisión posterior.",
         "Coincidió con el cierre y quedó fuera del segundo cotejo.",
@@ -27,9 +27,9 @@
     {
       "id": "c4-3",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. En un cine, la cartelera difiere del cierre. El único pedido posterior figura como rechazado, sin huella nueva. La cuenta de programación podía editar. ¿Qué harías antes de publicar y qué podés afirmar sobre la autoría?",
+      "enunciado": "Caso ficticio. En un cine, la cartelera difiere del cierre. El único pedido posterior figura como rechazado, sin hash nuevo. La cuenta de programación podía editar. ¿Qué harías antes de publicar y qué podés afirmar sobre la autoría?",
       "respuesta_modelo": "Dejaría la versión pendiente y pediría a la dirección que confirme cuál publicar. La diferencia y el permiso no identifican a quien la editó.",
-      "explicacion": "El registro prueba que hubo un pedido, no que se autorizara el cambio observado. El permiso indica oportunidad y la huella muestra una diferencia; falta vincular la edición con alguien."
+      "explicacion": "El registro prueba que hubo un pedido, no que se autorizara el cambio observado. El permiso indica oportunidad y el hash muestra una diferencia; falta vincular la edición con alguien."
     }
   ]
 }

@@ -1,12 +1,12 @@
 # Contraste después del intento
 
-**Caso ficticio.** Los nombres y las huellas cambian. Contrastá tus decisiones con estas pruebas, no con el orden de los archivos.
+**Caso ficticio.** Los nombres y los hashes cambian. Contrastá tus decisiones con estas pruebas, no con el orden de los archivos.
 
 En la tabla inicial marqué stock con probabilidad alta e impacto medio por las ventas perdidas cada semana. Para el cartel anoté media y bajo. Dejé los accesos con probabilidad incierta e impacto pendiente. Empecé por stock porque ya costaba ventas.
 
 ## Qué recuperé
 
-Dos huellas actuales difieren del cierre y coinciden con sus líneas de registro. Dejé ambas. La tercera difiere y no tiene autorización posterior. Para esa ruta, mi referencia fue la huella de cierre.
+Dos hashes actuales difieren del cierre y coinciden con sus líneas de registro. Dejé ambas listas. El tercero difiere y no tiene autorización posterior. Para esa ruta, mi referencia fue el hash de cierre.
 
 En cada paquete pedí solo esa ruta con `tar -xOzf` y envié la salida a un archivo de ensayo distinto. Los dos podían abrirse. Uno repetía la diferencia actual. Elegí el que terminó bien y coincidió con el cierre. Revisé las unidades, copié el ensayo validado y volví a medir las tres listas. Esperaba una coincidencia con el cierre y dos con el registro. Si las tres coinciden con el cierre, perdí las dos actualizaciones.
 
