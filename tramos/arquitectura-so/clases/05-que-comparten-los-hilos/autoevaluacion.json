@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio, con el modelo de páginas de 10. El programa `planilla` corre como un proceso con dos hilos. La tabla del proceso pone la página 1, la de los datos globales, en el marco 08; la página 4, la pila del hilo 1, en el marco 26; y la página 5, la pila del hilo 2, en el marco 11, todas con permiso de leer y escribir. Los dos hilos leen la variable global de la dirección virtual 18, y cada uno guarda una variable local a 4 posiciones del comienzo de su pila. ¿A qué física van esas direcciones?",
+      "enunciado": "Caso ficticio, con el modelo de páginas de 10. El programa `planilla` corre como un proceso con dos hilos. La tabla del proceso pone la página 1, la de los datos globales, en el frame 08; la página 4, la pila del hilo 1, en el frame 26; y la página 5, la pila del hilo 2, en el frame 11, todas con permiso de leer y escribir. Los dos hilos leen la variable global de la dirección virtual 18, y cada uno guarda una variable local a 4 posiciones del comienzo de su pila. ¿A qué física van esas direcciones?",
       "tipo": "opcion",
       "opciones": [
         "La 18 va a la 088 en el hilo 1 y a otra física en el hilo 2; las locales, a la 264 y a la 114",
@@ -10,7 +10,7 @@
         "La 18 va a la 088 en los dos hilos, y las dos locales a la 264, porque la tabla es una sola"
       ],
       "correcta": 1,
-      "explicacion": "La 18 va a la 088 en los dos: página 1, desplazamiento 8, marco 08, $8 \\times 10 + 8 = 88$, con la única tabla del proceso. Las locales están en pilas distintas: la del hilo 1 en la virtual 44, página 4, $26 \\times 10 + 4 = 264$; la del hilo 2 en la 54, página 5, $11 \\times 10 + 4 = 114$. Quien da otra física a la 18 en cada hilo piensa en dos procesos, que tendrían dos tablas. Quien manda las dos locales a la 264 confunde «una sola tabla» con «una sola pila»: la tabla es una, pero cada hilo usa su propia página de pila, porque cada uno tiene su puntero de pila."
+      "explicacion": "La 18 va a la 088 en los dos: página 1, offset 8, frame 08, $8 \\times 10 + 8 = 88$, con la única tabla del proceso. Las locales están en pilas distintas: la del hilo 1 en la virtual 44, página 4, $26 \\times 10 + 4 = 264$; la del hilo 2 en la 54, página 5, $11 \\times 10 + 4 = 114$. Quien da otra física a la 18 en cada hilo piensa en dos procesos, que tendrían dos tablas. Quien manda las dos locales a la 264 confunde «una sola tabla» con «una sola pila»: la tabla es una, pero cada hilo usa su propia página de pila, porque cada uno tiene su puntero de pila."
     },
     {
       "id": "final-2",
@@ -41,7 +41,7 @@
         "41: los dos cargan 40, los dos llegan a 41 en su acumulador y los dos guardan 41"
       ],
       "correcta": 2,
-      "explicacion": "Vale 41. Cada hombrecito copia el 40 a su acumulador, le suma el 1 del buzón 99 y guarda su acumulador en el 20: los dos guardan 41, y el segundo STA pisa el primero con el mismo número. Es la condición de carrera de la segunda lectura en la máquina más simple: dos hilos con sus registros propios, el acumulador y el contador de programa, y una memoria compartida, los buzones. 42 sería el resultado si uno hiciera sus tres instrucciones antes de que el otro haga LDA. Y no queda en 40: cada uno guarda su suma, lo que se pierde es una de las dos."
+      "explicacion": "Vale 41. Cada hombrecito copia el 40 a su acumulador, le suma el 1 del buzón 99 y guarda su acumulador en el 20: los dos guardan 41, y el segundo STA pisa el primero con el mismo número. Es la race condition de la segunda lectura en la máquina más simple: dos hilos con sus registros propios, el acumulador y el contador de programa, y una memoria compartida, los buzones. 42 sería el resultado si uno hiciera sus tres instrucciones antes de que el otro haga LDA. Y no queda en 40: cada uno guarda su suma, lo que se pierde es una de las dos."
     },
     {
       "id": "final-5",

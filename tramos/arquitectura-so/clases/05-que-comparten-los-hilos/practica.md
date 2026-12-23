@@ -81,7 +81,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con tu usuario.
 
 ## 3. Trazas con el simulador (45 min)
 
-1. Bajá el simulador y los programas del capítulo. Podés hacer este tramo también en tu anfitrión, si tiene Python 3.
+1. Bajá el simulador y los programas del capítulo. Podés hacer este tramo también en tu host (tu computadora), si tiene Python 3.
 
    ```sh
    wget https://raw.githubusercontent.com/remzi-arpacidusseau/ostep-homework/master/threads-intro/x86.py

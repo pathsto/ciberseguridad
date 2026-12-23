@@ -10,7 +10,7 @@
         "Sacar esa fila del informe: si no tiene ruta, el proceso ya terminó y quedó un resto en el listado"
       ],
       "correcta": 1,
-      "explicacion": "Anotar lo que no se vio y repetir la consulta con más permisos. Una celda vacía tiene varias causas, y la más común acá es que el proceso es de otra cuenta y la sesión no puede consultar su archivo. La primera opción salta de «no lo veo» a «no existe», y de ahí a una acción que puede cortar el respaldo. La tercera inventa una explicación: el proceso estaba en el listado porque estaba corriendo. Si en la sesión elevada la ruta sigue vacía, tampoco es una prueba de nada: hay procesos del sistema que no se dejan abrir."
+      "explicacion": "Anotar lo que no se vio y repetir la consulta con más permisos. Una celda vacía tiene varias causas, y la más común acá es que el proceso es de otra cuenta y la sesión no puede consultar su archivo. La primera opción salta de «no lo veo» a «no existe», y de ahí a una acción que puede cortar el backup (copia de respaldo). La tercera inventa una explicación: el proceso estaba en el listado porque estaba corriendo. Si en la sesión elevada la ruta sigue vacía, tampoco es una prueba de nada: hay procesos del sistema que no se dejan abrir."
     },
     {
       "id": "c3-2",

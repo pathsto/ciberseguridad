@@ -173,7 +173,8 @@ Para ensayar, sin sudo y sin tocar el servidor
 7. OTRA=/tmp/otra PATH="/tmp/imita:$PATH" curl -fsS http://127.0.0.1:8080/lista.txt | cmp - lista.txt
    No escribe nada: es la misma lista.
 
-Orden en el servidor, desde la carpeta de los scripts, uno por vez y mirando el código
+Orden en el servidor, desde la carpeta propia y no desde ~/ensayo,
+uno por vez y mirando el código
 Solo la primera vez, antes de todo: sudo ss -ltnp no muestra el 8080.
 En las siguientes, el que lo tiene es nginx.
 0. sudo ./0-requisitos.sh / 8080

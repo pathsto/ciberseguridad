@@ -5,38 +5,38 @@
       "enunciado": "Caso ficticio. Una compañera tiene una Mac con procesador Apple, que es Arm64, y bajó la imagen de Debian para amd64. En VirtualBox no le sirve, pero con QEMU, otro programa, sí la puede correr, aunque bastante más lento. ¿Por qué QEMU puede y VirtualBox no?",
       "tipo": "opcion",
       "opciones": [
-        "QEMU le da al invitado CPU x86 que son circuitos aparte, al lado de la CPU Arm; VirtualBox solo crea CPU virtuales Arm",
+        "QEMU le da al guest CPU x86 que son circuitos aparte, al lado de la CPU Arm; VirtualBox solo crea CPU virtuales Arm",
         "QEMU aprovecha las extensiones de virtualización de la CPU Arm para correr x86; VirtualBox no sabe usarlas",
         "QEMU, en ese caso, emula: traduce cada instrucción de x86 a Arm; VirtualBox las corre directo en la CPU"
       ],
       "correcta": 2,
-      "explicacion": "QEMU emula y VirtualBox no. VirtualBox usa la ejecución directa limitada: las instrucciones del invitado corren directamente en la CPU real, y una CPU Arm no entiende las de x86. Por eso su manual pide un sistema para Arm en un anfitrión Arm. Un emulador, en cambio, lee cada instrucción de x86 y hace con instrucciones de Arm lo que esa instrucción haría: funciona, pero cada instrucción del invitado cuesta varias de la CPU real, y por eso es mucho más lento. Es cierto que QEMU le muestra al invitado una CPU x86, pero es emulada: la hacen instrucciones de la CPU Arm, no un circuito aparte que corre al lado. Tampoco en VirtualBox una CPU virtual es un circuito aparte: es tiempo de la CPU real, de su misma arquitectura. Y las extensiones de virtualización suben el privilegio del hipervisor, no cambian qué instrucciones entiende la CPU."
+      "explicacion": "QEMU emula y VirtualBox no. VirtualBox usa la ejecución directa limitada: las instrucciones del guest corren directamente en la CPU real, y una CPU Arm no entiende las de x86. Por eso su manual pide un sistema para Arm en un host Arm. Un emulador, en cambio, lee cada instrucción de x86 y hace con instrucciones de Arm lo que esa instrucción haría: funciona, pero cada instrucción del guest cuesta varias de la CPU real, y por eso es mucho más lento. Es cierto que QEMU le muestra al guest una CPU x86, pero es emulada: la hacen instrucciones de la CPU Arm, no un circuito aparte que corre al lado. Tampoco en VirtualBox una CPU virtual es un circuito aparte: es tiempo de la CPU real, de su misma arquitectura. Y las extensiones de virtualización suben el privilegio del hipervisor, no cambian qué instrucciones entiende la CPU."
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. Dos máquinas virtuales corren en el mismo núcleo del anfitrión. Un programa de la primera lee una y otra vez un dato que está en la dirección real 184, y uno de la segunda, otro dato en la dirección real 254. Se turnan muchas veces. La caché es la de 10 líneas de la clase anterior, que usa la dirección real y elige la línea por la última cifra. ¿Qué pasa con esas lecturas?",
+      "enunciado": "Caso ficticio. Dos máquinas virtuales corren en el mismo núcleo del host. Un programa de la primera lee una y otra vez un dato que está en la dirección real 184, y uno de la segunda, otro dato en la dirección real 254. Se turnan muchas veces. La caché es la de 10 líneas de la clase anterior, que usa la dirección real y elige la línea por la última cifra. ¿Esas lecturas son hits (aciertos) o misses (fallos) de la caché?",
       "tipo": "opcion",
       "opciones": [
-        "Se echan entre sí de la línea 4, así que fallan aunque las otras líneas estén libres",
-        "Aciertan casi siempre, porque cada máquina virtual tiene su propia caché, separada de la otra",
-        "Aciertan casi siempre, porque están en marcos reales distintos y la caché las guarda aparte"
+        "Se echan entre sí de la línea 4, así que hay misses aunque las otras líneas estén libres",
+        "Hay hits casi siempre, porque cada máquina virtual tiene su propia caché, separada de la otra",
+        "Hay hits casi siempre, porque están en frames reales distintos y la caché las guarda aparte"
       ],
       "correcta": 0,
-      "explicacion": "Se echan entre sí. La caché usa direcciones reales, y la 184 y la 254 terminan en 4: las dos van a la línea 4, y cada turno saca a la otra, como el dato y la instrucción que compartían línea en la clase anterior. La caché no sabe de máquinas virtuales: lo que corre en el mismo núcleo usa la misma. Que los marcos sean distintos no importa: la línea la decide la última cifra de la dirección real, que es el desplazamiento."
+      "explicacion": "Se echan entre sí. La caché usa direcciones reales, y la 184 y la 254 terminan en 4: las dos van a la línea 4, y en cada turno hay un miss y una saca a la otra, como el dato y la instrucción que compartían línea en la clase anterior. La caché no sabe de máquinas virtuales: lo que corre en el mismo núcleo usa la misma. Que los frames sean distintos no importa: la línea la decide la última cifra de la dirección real, que es el offset."
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. El anfitrión se queda sin memoria, y el hipervisor manda al disco del anfitrión el contenido del marco real donde estaba el marco del invitado 4 de la máquina virtual A. ¿Qué tabla cambia y cuál no? ¿Qué nota el Linux de A, y cuándo? ¿Qué medirías desde adentro de A para darte cuenta de que esto pasa seguido?",
+      "enunciado": "Caso ficticio. El host se queda sin memoria, y el hipervisor manda al disco del host el contenido del frame real donde estaba el frame del guest 4 de la máquina virtual A. ¿Qué tabla cambia y cuál no? ¿Qué nota el Linux de A, y cuándo? ¿Qué medirías desde adentro de A para darte cuenta de que esto pasa seguido?",
       "tipo": "abierta",
-      "respuesta_modelo": "Cambia la tabla del hipervisor para A: el marco del invitado 4 pasa a estar «en el disco del anfitrión», y el marco real queda para otro uso. Las tablas de los programas de A no cambian: siguen diciendo marco del invitado 4. El Linux de A no ve el cambio. Recién cuando un programa toca una página de ese marco hay un fallo para el hipervisor, que trae el marco a uno real y repite la instrucción; el Linux de A solo nota que ese acceso tardó. Desde adentro, free seguiría mostrando el mismo total y la misma memoria libre, así que no sirve. Mediría tiempos: si un programa que recorre siempre los mismos datos en memoria tarda mucho más y de forma irregular, sin que el Linux de A haya mandado páginas a su propio disco, la espera viene de abajo, del hipervisor.",
-      "explicacion": "El criterio es qué tabla escribe cada uno. El hipervisor mueve marcos reales, así que cambia su tabla; las tablas de los programas las escribe el Linux de A, y nadie las tocó. Por eso el Linux de A no se entera hasta el fallo, y ni siquiera entonces lo atiende él: solo ve que el acceso tardó. Las mediciones desde adentro que cuentan memoria, como free, muestran lo que el invitado cree tener, que no cambió. Lo que sí se nota es el tiempo, y para atribuirlo al hipervisor hay que descartar que el propio Linux de A esté paginando. Una respuesta que dice que cambia la tabla del programa confunde quién mueve qué; una que dice que free mostraría menos memoria supone que el invitado ve la memoria real."
+      "respuesta_modelo": "Cambia la tabla del hipervisor para A: el frame del guest 4 pasa a estar «en el disco del host», y el frame real queda para otro uso. Las tablas de los programas de A no cambian: siguen diciendo frame del guest 4. El Linux de A no ve el cambio. Recién cuando un programa toca una página de ese frame hay un page fault para el hipervisor, que trae el frame a uno real y repite la instrucción; el Linux de A solo nota que ese acceso tardó. Desde adentro, free seguiría mostrando el mismo total y la misma memoria libre, así que no sirve. Mediría tiempos: si un programa que recorre siempre los mismos datos en memoria tarda mucho más y de forma irregular, sin que el Linux de A haya mandado páginas a su propio disco, la espera viene de abajo, del hipervisor.",
+      "explicacion": "El criterio es qué tabla escribe cada uno. El hipervisor mueve frames reales, así que cambia su tabla; las tablas de los programas las escribe el Linux de A, y nadie las tocó. Por eso el Linux de A no se entera hasta el page fault, y ni siquiera entonces lo atiende él: solo ve que el acceso tardó. Las mediciones desde adentro que cuentan memoria, como free, muestran lo que el guest cree tener, que no cambió. Lo que sí se nota es el tiempo, y para atribuirlo al hipervisor hay que descartar que el propio Linux de A esté paginando. Una respuesta que dice que cambia la tabla del programa confunde quién mueve qué; una que dice que free mostraría menos memoria supone que el guest ve la memoria real."
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. Un anfitrión con 4 núcleos corre a la vez tres máquinas virtuales, cada una con 2 CPU virtuales, y las tres están calculando sin parar. ¿Qué esperás?",
+      "enunciado": "Caso ficticio. Un host con 4 núcleos corre a la vez tres máquinas virtuales, cada una con 2 CPU virtuales, y las tres están calculando sin parar. ¿Qué esperás?",
       "tipo": "opcion",
       "opciones": [
-        "La tercera no arranca: 3 máquinas por 2 CPU virtuales son 6, y el anfitrión tiene solo 4 núcleos",
+        "La tercera no arranca: 3 máquinas por 2 CPU virtuales son 6, y el host tiene solo 4 núcleos",
         "Las tres corren, pero se reparten el tiempo de los 4 núcleos: cada una avanza más lento que sola",
         "Las tres corren igual de rápido que solas, porque cada CPU virtual tiene reservado un núcleo"
       ],
@@ -45,10 +45,10 @@
     },
     {
       "id": "final-5",
-      "enunciado": "Caso ficticio. Te pasaron un programa sospechoso para Windows y querés ver qué hace sin arriesgar tu computadora, que tiene Linux. Alguien te propone correrlo en un contenedor; otra persona, en una máquina virtual. ¿Qué elegís? Justificá con qué comparte cada opción con tu anfitrión, y decí qué evidencia te haría dudar de tu elección.",
+      "enunciado": "Caso ficticio. Te pasaron un programa sospechoso para Windows y querés ver qué hace sin arriesgar tu computadora, que tiene Linux. Alguien te propone correrlo en un contenedor; otra persona, en una máquina virtual. ¿Qué elegís? Justificá con qué comparte cada opción con tu host, y decí qué evidencia te haría dudar de tu elección.",
       "tipo": "abierta",
-      "respuesta_modelo": "Una máquina virtual con Windows. Un contenedor comparte el núcleo del anfitrión, que es Linux, así que no puede correr un programa de Windows como en Windows; y según Docker, la separación de una máquina virtual es más fuerte. Dudaría si supiera de una falla del hipervisor que permite escaparse, o si la máquina comparte carpetas o red con el anfitrión sin necesidad.",
-      "explicacion": "Una máquina virtual, por dos razones. Compatibilidad: un contenedor usa el núcleo del anfitrión, Linux, y un programa de Windows necesita un núcleo Windows; la máquina virtual arranca el suyo. Aislamiento: según el texto de Docker, a los contenedores los separa el núcleo que comparten y a las máquinas virtuales el límite de hardware que crea el hipervisor, que es más fuerte. Ninguna es absoluta: existe el escape de una máquina virtual por una falla del hipervisor, y lo que comparta con el anfitrión, como carpetas o la red, abre un camino."
+      "respuesta_modelo": "Una máquina virtual con Windows. Un contenedor comparte el kernel del host, que es Linux, así que no puede correr un programa de Windows como en Windows; y según Docker, la separación de una máquina virtual es más fuerte. Dudaría si supiera de una falla del hipervisor que permite escaparse, o si la máquina comparte carpetas o red con el host sin necesidad.",
+      "explicacion": "Una máquina virtual, por dos razones. Compatibilidad: un contenedor usa el kernel del host, Linux, y un programa de Windows necesita un kernel Windows; la máquina virtual arranca el suyo. Aislamiento: según el texto de Docker, a los contenedores los separa el kernel que comparten y a las máquinas virtuales el límite de hardware que crea el hipervisor, que es más fuerte. Ninguna es absoluta: existe el escape de una máquina virtual por una falla del hipervisor, y lo que comparta con el host, como carpetas o la red, abre un camino."
     }
   ]
 }

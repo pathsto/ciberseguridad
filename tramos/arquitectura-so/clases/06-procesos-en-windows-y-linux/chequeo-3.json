@@ -5,12 +5,12 @@
       "enunciado": "En el caso de la lectura, las dos copias de `copias` en Windows muestran 5832 y 5740 KiB en la columna `WS(K)`. ¿Usan entre las dos 11 572 KiB de memoria física?",
       "tipo": "opcion",
       "opciones": [
-        "Sí: cada copia es un proceso aparte, con su espacio de direcciones, así que sus conjuntos de trabajo no se superponen",
-        "No necesariamente: las dos ejecutan el mismo programa y las mismas DLL, y esas páginas compartidas entran en los dos conjuntos de trabajo",
+        "Sí: cada copia es un proceso aparte, con su espacio de direcciones, así que sus working sets no se superponen",
+        "No necesariamente: las dos ejecutan el mismo programa y las mismas DLL, y esas páginas compartidas entran en los dos working sets",
         "No: hay que multiplicar cada número por sus tres hilos, porque `WS` es la memoria de un solo hilo"
       ],
       "correcta": 1,
-      "explicacion": "No necesariamente. El conjunto de trabajo incluye datos compartidos, y entre ellos las instrucciones del programa y de las DLL: si las dos copias usan las mismas páginas físicas para esas instrucciones, como las dos copias del mismo programa de la clase 4, esas páginas están contadas en los 5832 y en los 5740. La suma da un tope, no la memoria usada. El error más probable es pensar que procesos aparte nunca comparten páginas: sus datos son de cada uno, pero las instrucciones, que nadie escribe, se pueden compartir. Y `WS` no es de un hilo: los hilos comparten el espacio de direcciones del proceso, así que el número ya es el del proceso entero, como el RSS que `ps -L` repetía en cada fila en la clase 5."
+      "explicacion": "No necesariamente. El working set incluye datos compartidos, y entre ellos las instrucciones del programa y de las DLL: si las dos copias usan las mismas páginas físicas para esas instrucciones, como las dos copias del mismo programa de la clase 4, esas páginas están contadas en los 5832 y en los 5740. La suma da un tope, no la memoria usada. El error más probable es pensar que procesos aparte nunca comparten páginas: sus datos son de cada uno, pero las instrucciones, que nadie escribe, se pueden compartir. Y `WS` no es de un hilo: los hilos comparten el espacio de direcciones del proceso, así que el número ya es el del proceso entero, como el RSS que `ps -L` repetía en cada fila en la clase 5."
     },
     {
       "id": "c3-2",
@@ -18,11 +18,11 @@
       "tipo": "opcion",
       "opciones": [
         "Exactamente 5740 KiB: es lo que ocupaba ese proceso, y al terminar se libera todo",
-        "Nada: Windows guarda el conjunto de trabajo mínimo del proceso hasta que se reinicia la computadora",
+        "Nada: Windows guarda el working set mínimo del proceso hasta que se reinicia la computadora",
         "Menos de 5740 KiB, probablemente: las páginas que compartía con la 6248, como las del programa y sus DLL, siguen en uso"
       ],
       "correcta": 2,
-      "explicacion": "Menos de 5740 KiB, probablemente. Al terminar un proceso se liberan sus recursos, pero una página física compartida no se libera mientras otro proceso la use: las instrucciones de `copias.exe` y de sus DLL siguen en el conjunto de trabajo de la 6248. Se libera seguro lo privado de la 6904: sus datos, sus pilas. Quien espera exactamente 5740 KiB lee el conjunto de trabajo como si fuera todo propio. Y el mínimo del conjunto de trabajo es algo que el sistema trata de mantener mientras el proceso está activo, no después de que termina. Con la información de los dos listados no se puede saber cuánto exactamente: para eso haría falta medir cuánto es privado y cuánto compartido."
+      "explicacion": "Menos de 5740 KiB, probablemente. Al terminar un proceso se liberan sus recursos, pero una página física compartida no se libera mientras otro proceso la use: las instrucciones de `copias.exe` y de sus DLL siguen en el working set de la 6248. Se libera seguro lo privado de la 6904: sus datos, sus pilas. Quien espera exactamente 5740 KiB lee el working set como si fuera todo propio. Y el mínimo del working set es algo que el sistema trata de mantener mientras el proceso está activo, no después de que termina. Con la información de los dos listados no se puede saber cuánto exactamente: para eso haría falta medir cuánto es privado y cuánto compartido."
     },
     {
       "id": "c3-3",

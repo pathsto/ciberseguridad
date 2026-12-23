@@ -310,7 +310,7 @@ Si tenés terminal, corré tus pruebas con `/tmp/otra`, sin `sudo`. Nunca lo lla
 - **`sudo` dice `command not found` y el archivo está:** le falta la `x`; `chmod u+x`.
 - **El 1:** sin red, mirá que en la configuración de la máquina virtual el cable esté conectado. No sigas con el 2 hasta que salga con 0.
 - **El 2:** leé qué ruta nombra. Si dice «No cambié nada», falta un requisito.
-- **El 3:** si falla `nginx -t`, corregí lo que indica. Si falla `curl`, mirá el log de errores de nginx, donde anota lo que no pudo hacer, con `sudo tail /var/log/nginx/error.log`, y `sudo ss -ltnp`.
+- **El 3:** si falla `nginx -t`, corregí lo que indica. Si falla `curl`, mirá el log (archivo de registro) de errores de nginx, donde anota lo que no pudo hacer, con `sudo tail /var/log/nginx/error.log`, y `sudo ss -ltnp`.
 - **Para volver atrás:** la snapshot. En esta máquina no hay nada que cuidar, si las correcciones ya están afuera.
 
 Entre el 1 y el 3, nginx escucha en el puerto 80 de todas las direcciones: no cortes ahí. Al terminar, `ss -ltn` no tiene que mostrar el 80.

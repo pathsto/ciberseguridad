@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio, con páginas de 10. La tabla de un programa P pone su página 7 en el marco del invitado 2, y la tabla del hipervisor pone el marco del invitado 2 en el marco real 16. ¿A qué dirección real va la dirección virtual 79 de P?",
+      "enunciado": "Caso ficticio, con páginas de 10. La tabla de un programa P pone su página 7 en el frame (marco) 2 del guest (el sistema que corre dentro de la máquina virtual), y la tabla del hipervisor pone el frame del guest 2 en el frame real 16. ¿A qué dirección real va la dirección virtual 79 de P?",
       "tipo": "opcion",
       "opciones": [
         "239",
@@ -10,11 +10,11 @@
         "169"
       ],
       "correcta": 2,
-      "explicacion": "Va a la 169: página 7, desplazamiento 9; física del invitado $2 \\times 10 + 9 = 29$; real $16 \\times 10 + 9 = 169$. Quien elige 29 se quedó en la tabla del invitado; quien elige 239 sumó la dirección virtual entera al comienzo del marco real ($160 + 79$). En esta clase vas a traducir la misma dirección virtual en dos procesos distintos."
+      "explicacion": "Va a la 169: página 7, offset (desplazamiento) 9; física del guest $2 \\times 10 + 9 = 29$; real $16 \\times 10 + 9 = 169$. Quien elige 29 se quedó en la tabla del guest; quien elige 239 sumó la dirección virtual entera al comienzo del frame real ($160 + 79$). En esta clase vas a traducir la misma dirección virtual en dos procesos distintos."
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio, con páginas de 10. Dos programas guardan un dato en su dirección virtual 72. La tabla del primero pone la página 7 en el marco 14, con permiso de leer y escribir; la del segundo, también en el marco 14, pero solo con permiso de leer. ¿Qué puede hacer el segundo con lo que escribe el primero?",
+      "enunciado": "Caso ficticio, con páginas de 10. Dos programas guardan un dato en su dirección virtual 72. La tabla del primero pone la página 7 en el frame 14, con permiso de leer y escribir; la del segundo, también en el frame 14, pero solo con permiso de leer. ¿Qué puede hacer el segundo con lo que escribe el primero?",
       "tipo": "opcion",
       "opciones": [
         "Leerlo y cambiarlo, porque las dos direcciones llevan a la misma física, la 142",
@@ -22,11 +22,11 @@
         "Nada: cada programa tiene su propia tabla, así que sus datos nunca se cruzan"
       ],
       "correcta": 1,
-      "explicacion": "Leerlo sí: los dos llegan a la física 142, así que el segundo ve lo que escribe el primero. Cambiarlo no: su tabla no le da permiso de escritura, y la MMU salta al sistema operativo si lo intenta. El aislamiento lo deciden los marcos y los permisos de cada tabla, no que haya dos tablas: dos tablas pueden llevar al mismo marco. En esta clase vas a ver para qué conviene eso con dos copias de un mismo programa."
+      "explicacion": "Leerlo sí: los dos llegan a la física 142, así que el segundo ve lo que escribe el primero. Cambiarlo no: su tabla no le da permiso de escritura, y la MMU salta al sistema operativo si lo intenta. El aislamiento lo deciden los frames y los permisos de cada tabla, no que haya dos tablas: dos tablas pueden llevar al mismo frame. En esta clase vas a ver para qué conviene eso con dos copias de un mismo programa."
     },
     {
       "id": "rep-3",
-      "enunciado": "Caso ficticio. Un anfitrión tiene 8 núcleos físicos con un hilo cada uno, así que muestra 8 procesadores lógicos. Si seguís las dos reglas del manual de VirtualBox, ¿cuántas CPU virtuales como máximo le das a una máquina virtual?",
+      "enunciado": "Caso ficticio. Un host (la computadora real) tiene 8 núcleos físicos con un hilo cada uno, así que muestra 8 procesadores lógicos. Si seguís las dos reglas del manual de VirtualBox, ¿cuántas CPU virtuales como máximo le das a una máquina virtual?",
       "tipo": "opcion",
       "opciones": [
         "4, porque la mitad de los hilos da 4 y seguir las dos reglas es quedarse con la menor",

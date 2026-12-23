@@ -1,5 +1,5 @@
 {
-  "original": "c74bd1526416",
+  "original": "7051c4e9b0cb",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A process has only descriptors 0, 1 and 2 open. It opens `a.txt` and then `b.txt`, closes `a.txt` and opens `c.txt`, which is 250 bytes long, for reading only. Then it calls `read(fd, buf, 100)` four times on `c.txt`. Which descriptor does `c.txt` get, and what does each `read` return?",

@@ -1,8 +1,8 @@
 {
-  "original": "2de0c0e325a5",
+  "original": "15113d19e2f2",
   "preguntas": {
     "c1-1": {
-      "enunciado": "A program that works with three threads runs on Windows and on Linux. How many processes is it on each system?",
+      "enunciado": "A program that works with three threads runs on Windows and on Linux, each with its own kernel. How many processes is it on each system?",
       "explicacion": "One on each system. On Windows, the process brings together the resources (the address space, the handles, the process identifier) and the threads are what runs inside: `ThreadCount` 3 in a single `Win32_Process` row. On Linux, the three threads form a group that shares one PID, the TGID, and `getpid` returns that number in all three: `ps` without `-L` shows one row and with `-L`, three rows with the same PID. The most likely mistake is to take literally that the `clone` page calls the threads in a group “processes,” or that `ps` calls each thread’s identifier `LWP`, lightweight process: each thread has its TID, but what defines the process is the shared PID. And having its own stack doesn’t make a thread a process: on both systems each thread’s stack is inside the process’s address space.",
       "opciones": [
         "One on Windows; on Linux, three, because the kernel treats each thread as a task with its own identifier",

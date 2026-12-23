@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "c3-1",
-      "enunciado": "Caso ficticio, el de la notebook de Abril: 8 GB de memoria, y el navegador y el editor ocupan unos 3 GB en el anfitrión. Si la máquina virtual de VirtualBox arranca con 7 GB de memoria base, ¿qué esperás?",
+      "enunciado": "Caso ficticio, el de la notebook de Abril: 8 GB de memoria, y el navegador y el editor ocupan unos 3 GB en el host. Si la máquina virtual de VirtualBox arranca con 7 GB de memoria base, ¿qué esperás?",
       "tipo": "opcion",
       "opciones": [
-        "Nada grave: la máquina virtual toma memoria del anfitrión solo a medida que Debian la necesita",
+        "Nada grave: la máquina virtual toma memoria del host solo a medida que Debian la necesita",
         "La máquina virtual no arranca, porque VirtualBox no deja asignar más de la mitad de la memoria",
-        "Al anfitrión le queda 1 GB para todo lo demás: empieza a mover memoria al disco y casi se traba"
+        "Al host le queda 1 GB para todo lo demás: empieza a mover memoria al disco y casi se traba"
       ],
       "correcta": 2,
-      "explicacion": "Al anfitrión le queda 1 GB. Según el manual de VirtualBox, la memoria base se pide al arrancar la máquina virtual y no está disponible para el anfitrión mientras corre: de 8 GB queda 1 para el sistema, el navegador y el editor, que necesitan unos 3. Entonces el anfitrión mueve memoria al disco sin parar y puede quedar casi detenido: la hiperpaginación del repaso, ahora en el anfitrión. Lo de la mitad es una regla para las CPU, no para la memoria. Una asignación razonable es 2 GB: el doble de lo que recomienda Debian sin escritorio, y le deja 6 al anfitrión."
+      "explicacion": "Al host le queda 1 GB. Según el manual de VirtualBox, la memoria base se pide al arrancar la máquina virtual y no está disponible para el host mientras corre: de 8 GB queda 1 para el sistema, el navegador y el editor, que necesitan unos 3. Entonces el host mueve memoria al disco sin parar y puede quedar casi detenido: el thrashing del repaso, ahora en el host. Lo de la mitad es una regla para las CPU, no para la memoria. Una asignación razonable es 2 GB: el doble de lo que recomienda Debian sin escritorio, y le deja 6 al host."
     },
     {
       "id": "c3-2",
@@ -19,22 +19,22 @@
       "opciones": [
         "8, porque la notebook tiene 8 hilos y cada hilo puede ejecutar una CPU virtual",
         "4: la mitad de los hilos da 4, y los núcleos físicos, sin contar hilos, también son 4",
-        "2, porque hay que dejar la mitad de los núcleos físicos libres para el anfitrión"
+        "2, porque hay que dejar la mitad de los núcleos físicos libres para el host"
       ],
       "correcta": 1,
-      "explicacion": "Como mucho 4: la mitad de 8 hilos es 4, y los núcleos físicos son 4. Coinciden porque cada núcleo ejecuta dos hilos. Las 8 del compañero no cumplen ninguna regla: la máquina virtual competiría por la CPU con todo lo que corre en el anfitrión. Dejar libre la mitad de los núcleos no es lo que dice el manual: 2 es una elección prudente, no el máximo. Para el servidor del tramo, 1 o 2 alcanzan, y se cambian con la máquina apagada."
+      "explicacion": "Como mucho 4: la mitad de 8 hilos es 4, y los núcleos físicos son 4. Coinciden porque cada núcleo ejecuta dos hilos. Las 8 del compañero no cumplen ninguna regla: la máquina virtual competiría por la CPU con todo lo que corre en el host. Dejar libre la mitad de los núcleos no es lo que dice el manual: 2 es una elección prudente, no el máximo. Para el servidor del tramo, 1 o 2 alcanzan, y se cambian con la máquina apagada."
     },
     {
       "id": "c3-3",
       "enunciado": "Caso ficticio. Abril creó la máquina virtual con 2048 MB de memoria base. Adentro, `free -m` dice que el total es 1967. ¿Le falta memoria a la máquina virtual?",
       "tipo": "opcion",
       "opciones": [
-        "No: el total que muestra free no incluye una parte reservada ni el código del núcleo de Linux",
-        "Sí: VirtualBox se quedó con 81 MB para él, y esa parte no la va a poder usar el invitado",
-        "Sí: el anfitrión necesitaba memoria y le sacó 81 MB a la máquina virtual mientras corría"
+        "No: el total que muestra free no incluye una parte reservada ni el código del kernel de Linux",
+        "Sí: VirtualBox se quedó con 81 MB para él, y esa parte no la va a poder usar el guest",
+        "Sí: el host necesitaba memoria y le sacó 81 MB a la máquina virtual mientras corría"
       ],
       "correcta": 0,
-      "explicacion": "No le falta. Según su página de manual, el total de `free` es la memoria usable que informa el núcleo: la física menos unas partes reservadas y el código del núcleo. Por eso da un poco menos que la asignada, también en una computadora real. Las otras opciones inventan un culpable sin evidencia. Para comprobarlo, cambiarías la memoria base y verías si la diferencia se mantiene parecida."
+      "explicacion": "No le falta. Según su página de manual, el total de `free` es la memoria usable que informa el kernel: la física menos unas partes reservadas y el código del kernel. Por eso da un poco menos que la asignada, también en una computadora real. Las otras opciones inventan un culpable sin evidencia. Para comprobarlo, cambiarías la memoria base y verías si la diferencia se mantiene parecida."
     }
   ]
 }

@@ -53,7 +53,7 @@
         "Uno de los dos miente: un proceso usa la CPU de la computadora, así que tiene que estar en los dos listados"
       ],
       "correcta": 1,
-      "explicacion": "Son dos sistemas con dos kernels, o núcleos, como en la clase 10. El kernel de Debian crea y administra `copias`; para Windows, todo eso es un solo programa, el de virtualización, con su memoria y sus hilos. `Get-Process` le pregunta a Windows, y Windows contesta bien. La primera opción aplica el tema de hoy donde no va: no es una celda que la sesión no pueda ver, es un proceso que ese kernel no tiene. La tercera olvida que cada kernel tiene su lista. Antes de culpar a los permisos, conviene preguntarse a qué sistema se le está preguntando."
+      "explicacion": "Son dos sistemas con dos kernels, como en la clase 10. El kernel de Debian crea y administra `copias`; para Windows, todo eso es un solo programa, el de virtualización, con su memoria y sus hilos. `Get-Process` le pregunta a Windows, y Windows contesta bien. La primera opción aplica el tema de hoy donde no va: no es una celda que la sesión no pueda ver, es un proceso que ese kernel no tiene. La tercera olvida que cada kernel tiene su lista. Antes de culpar a los permisos, conviene preguntarse a qué sistema se le está preguntando."
     },
     {
       "id": "final-6",

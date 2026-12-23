@@ -10,7 +10,7 @@ Un sistema Linux tiene un solo árbol de carpetas, que empieza en `/`. Dónde es
 | `/usr/local` | Lo que instalás a mano, como `estado.sh` en la clase 11 | Vos |
 | `/etc` | Configuración de esta máquina | Los paquetes traen una inicial; vos la cambiás |
 | `/srv` | Los datos que el servidor entrega | Vos |
-| `/var` | Lo que cambia solo mientras el sistema anda, como los logs de `/var/log` | Los servicios |
+| `/var` | Lo que cambia solo mientras el sistema anda, como los logs (archivos de registro) de `/var/log` | Los servicios |
 
 ¿Qué pasa si no se respeta? Supongamos que alguien corrige una opción en `/usr/lib/systemd/system/nginx.service`, un archivo del paquete. Funciona. Cuando llega una actualización, el paquete vuelve a poner su versión y el cambio desaparece sin preguntar. En cambio, los archivos de `/etc` que el paquete declara como configuración se tratan distinto. Si vos no los tocaste, se actualizan. Si los tocaste y la versión nueva también cambió, `dpkg`, el programa que instala los paquetes, te pregunta con cuál te quedás.
 

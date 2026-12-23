@@ -16,7 +16,7 @@ for f in "$carpeta"/*; do
 done
 ```
 
-`for f in "$carpeta"/*` repite el bloque una vez por cada nombre que da la expansión, con ese nombre en `f`. `-r` pregunta si el archivo se puede leer. Pero ¿leer **quién**? `test` no mira los permisos por su cuenta: Bash le pregunta al núcleo, con una llamada al sistema de la familia de `access`, si **el proceso que pregunta** puede leer ese archivo. La respuesta depende de la cuenta con la que corre el script, con las mismas reglas de la clase 9.
+`for f in "$carpeta"/*` repite el bloque una vez por cada nombre que da la expansión, con ese nombre en `f`. `-r` pregunta si el archivo se puede leer. Pero ¿leer **quién**? `test` no mira los permisos por su cuenta: Bash le pregunta al kernel, con una llamada al sistema de la familia de `access`, si **el proceso que pregunta** puede leer ese archivo. La respuesta depende de la cuenta con la que corre el script, con las mismas reglas de la clase 9.
 
 En la prueba, corrido con la única cuenta de la copia, sin privilegios y dueña de todo el árbol, que es el lugar de Marta (se muestra con la ruta de la clase 9):
 
@@ -34,15 +34,15 @@ Esa salida es la observada. Que Marta vería lo mismo es una deducción: ella ta
 
 Con lo que sabés de la clase 9 podés prever qué diría el script con otras cuentas. Estas tres son deducciones, no salidas observadas: la práctica te pide comprobarlas.
 
-- **Con `sudo`, como root.** El núcleo le saltea a root los controles de permisos de dueño, grupo y demás (los de la clase 9): para root, `-r` da verdadero en un archivo aunque sea `---------`. El informe diría «puedo leer» en todo, también en `sueldos.txt`, y eso no prueba que alguien más pueda leerlo. Ese salto tiene límites: no vale contra un montaje en solo lectura (clase 10), y para ejecutar, root necesita que el archivo tenga al menos una `x`.
-- **Como Tomás**, con `sudo -u tomas`, que es del grupo `ferreteria`. En `sueldos.txt`, `-rw-------`, le toca la clase del grupo, `---`: diría «no puedo leer». Pero antes de eso, Tomás tiene que poder ejecutar el script: necesita la `r` del archivo si lo lanza con `bash`, la `x` y la `r` si lo lanza con `./` (el núcleo pide la `x` y Bash después lo lee), y la `x` en cada carpeta del camino hasta él. Si el script está en la carpeta personal del sobrino y esa carpeta no le da `x` a Tomás, no llega a correr; y si el script solo recibió `chmod u+x`, la `x` es de la dueña y a Tomás le falta la del archivo.
+- **Con `sudo`, como root.** El kernel le saltea a root los controles de permisos de dueño, grupo y demás (los de la clase 9): para root, `-r` da verdadero en un archivo aunque sea `---------`. El informe diría «puedo leer» en todo, también en `sueldos.txt`, y eso no prueba que alguien más pueda leerlo. Ese salto tiene límites: no vale contra un montaje en solo lectura (clase 10), y para ejecutar, root necesita que el archivo tenga al menos una `x`.
+- **Como Tomás**, con `sudo -u tomas`, que es del grupo `ferreteria`. En `sueldos.txt`, `-rw-------`, le toca la clase del grupo, `---`: diría «no puedo leer». Pero antes de eso, Tomás tiene que poder ejecutar el script: necesita la `r` del archivo si lo lanza con `bash`, la `x` y la `r` si lo lanza con `./` (el kernel pide la `x` y Bash después lo lee), y la `x` en cada carpeta del camino hasta él. Si el script está en la carpeta personal del sobrino y esa carpeta no le da `x` a Tomás, no llega a correr; y si el script solo recibió `chmod u+x`, la `x` es de la dueña y a Tomás le falta la del archivo.
 - **Como Lucía**, que no es del grupo. En `/srv/ferreteria`, `drwxr-x--x`, le toca `--x`: puede pasar, pero no listar. Y la expansión de `*` necesita leer la lista de la carpeta. En una prueba propia, con una carpeta que le daba `x` y no `r` a la cuenta que corría el script, el resultado fue una sola línea, con el asterisco sin reemplazar:
 
   ```text
   no puedo leer: prueba-x/*
   ```
 
-  Cuando `*` no encuentra nada, Bash lo deja como está, y el script le pregunta al núcleo por un archivo llamado literalmente `*`. La misma línea saldría si la carpeta estuviera vacía o solo tuviera nombres que empiezan con punto. El informe no dice qué hay adentro ni por qué.
+  Cuando `*` no encuentra nada, Bash lo deja como está, y el script le pregunta al kernel por un archivo llamado literalmente `*`. La misma línea saldría si la carpeta estuviera vacía o solo tuviera nombres que empiezan con punto. El informe no dice qué hay adentro ni por qué.
 
 En los tres casos el script es el mismo; lo que cambia es la cuenta del proceso. Por eso `estado.sh` escribe en el encabezado con qué cuenta corrió: un informe sin ese dato no se puede interpretar.
 
@@ -52,7 +52,7 @@ Hay dos maneras de saber qué puede hacer una cuenta con un archivo:
 
 | Manera | Qué hace | Qué necesita | Qué no muestra |
 | --- | --- | --- | --- |
-| **Probar** con esa cuenta (`sudo -u tomas ./legibles.sh`) | El núcleo contesta por Tomás, con todas las reglas | Que Tomás pueda llegar al script y ejecutarlo | Nada de las otras cuentas |
+| **Probar** con esa cuenta (`sudo -u tomas ./legibles.sh`) | El kernel contesta por Tomás, con todas las reglas | Que Tomás pueda llegar al script y ejecutarlo | Nada de las otras cuentas |
 | **Leer** los permisos con `stat` y deducir, como en la clase 9 | Vos aplicás las reglas a dueño, grupo y permisos de cada carpeta del camino | Poder ver cada componente del camino | Lo que no está en los permisos, como un montaje en solo lectura |
 
 Ninguna de las dos necesita cambiar nada. Un script de informe **solo lee**: no corrige permisos por su cuenta. Si encuentra algo raro, lo informa, y la decisión de cambiarlo la toma una persona.
@@ -69,7 +69,7 @@ Antes del chequeo, decidí cuál firmarías, cuál descartarías y qué le falta
 
 ## Para llevarte
 
-- Un script es un archivo de comandos: para lanzarlo con `./` hacen falta la `x`, que pide el núcleo, y la `r`, para que Bash lo lea; con `bash script`, alcanza con la `r`.
+- Un script es un archivo de comandos: para lanzarlo con `./` hacen falta la `x`, que pide el kernel, y la `r`, para que Bash lo lea; con `bash script`, alcanza con la `r`.
 - Toda variable con una ruta va entre comillas dobles: sin ellas, un espacio parte la ruta y el script puede mirar otra carpeta sin avisar.
 - Un script de administración comprueba sus argumentos, manda los errores a la salida de errores y devuelve un código de salida que diga la verdad.
 - Lo que informa `-r`, `-w` o `-d` es para la cuenta que corre el script; con `sudo`, para root, que pasa los controles de permisos de dueño, grupo y demás, pero no un montaje en solo lectura.

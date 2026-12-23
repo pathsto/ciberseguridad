@@ -20,7 +20,7 @@ flowchart LR
   B -->|termina la entrada y salida| L
 ```
 
-Fijate en las flechas. Entre listo y en ejecución decide el sistema operativo, con su **planificador** (*scheduler*). A bloqueado se llega por algo que pidió el propio proceso. Y de bloqueado no se vuelve directo a la CPU: cuando termina la espera, el proceso pasa a listo, y desde ahí el planificador decide cuándo le toca.
+Fijate en las flechas. Entre listo y en ejecución decide el sistema operativo, con su **scheduler** (planificador). A bloqueado se llega por algo que pidió el propio proceso. Y de bloqueado no se vuelve directo a la CPU: cuando termina la espera, el proceso pasa a listo, y desde ahí el scheduler decide cuándo le toca.
 
 ## Cómo se para un proceso para retomarlo después
 
@@ -31,7 +31,7 @@ Cuando el sistema operativo saca un proceso de la CPU para poner otro, hace un *
 3. Carga en los registros el estado que había guardado del elegido.
 4. Salta a la instrucción que ese proceso tenía pendiente.
 
-Lo guarda en una estructura del núcleo, una por proceso, que se llama **bloque de control del proceso** (*process control block*, PCB). Ahí el sistema operativo tiene lo que necesita de cada proceso: el PID, el estado, el contador de programa y los demás registros, su espacio de direcciones, la prioridad, los archivos abiertos y quién es su dueño. Mientras el cambio de contexto se hace, la CPU no avanza con ningún proceso: cambiar demasiado seguido cuesta.
+Lo guarda en una estructura del kernel, una por proceso, que se llama **bloque de control del proceso** (*process control block*, PCB). Ahí el sistema operativo tiene lo que necesita de cada proceso: el PID, el estado, el contador de programa y los demás registros, su espacio de direcciones, la prioridad, los archivos abiertos y quién es su dueño. Mientras el cambio de contexto se hace, la CPU no avanza con ningún proceso: cambiar demasiado seguido cuesta.
 
 Separá dos preguntas. **Cómo** se cambia de proceso es un mecanismo: el cambio de contexto. **Cuál** sigue es una política. La computadora del Apolo usaba prioridades; el simulador de esta clase usa reglas más simples.
 

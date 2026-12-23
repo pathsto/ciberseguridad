@@ -4,7 +4,7 @@ En la pregunta previa, un script lanzaba el programa y terminaba enseguida. Para
 
 ## Cómo nace
 
-**En Linux, en dos pasos.** La llamada `fork` crea un proceso nuevo **duplicando** al que la llama: el hijo tiene su propio PID, su `PPID` es el PID del padre, arranca con un solo hilo, el que llamó a `fork`, y su espacio de direcciones es una copia del de su padre, aparte desde ese momento. Para que el hijo ejecute otro programa hace falta un segundo paso, `execve`, que **reemplaza el programa** del proceso que la llama por uno nuevo, con pila, montón y datos nuevos. El proceso es el mismo: conserva sus atributos, salvo los que la página de manual enumera como excepciones, y el PID no está entre ellas.
+**En Linux, en dos pasos.** La llamada `fork` crea un proceso nuevo **duplicando** al que la llama: el hijo tiene su propio PID, su `PPID` es el PID del padre, arranca con un solo hilo, el que llamó a `fork`, y su espacio de direcciones es una copia del de su padre, aparte desde ese momento. Para que el hijo ejecute otro programa hace falta un segundo paso, `execve`, que **reemplaza el programa** del proceso que la llama por uno nuevo, con pila, heap (montón) y datos nuevos. El proceso es el mismo: conserva sus atributos, salvo los que la página de manual enumera como excepciones, y el PID no está entre ellas.
 
 ¿Por qué dos pasos? El libro *Operating Systems: Three Easy Pieces* explica que la separación le sirve a la shell: entre `fork` y `exec` puede correr código en el hijo, por ejemplo para mandar la salida del programa a un archivo, antes de que empiece el programa nuevo.
 

@@ -40,7 +40,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con tu usuario.
    grep bash /proc/<PID>/maps
    ```
 
-   En la salida de `maps`, las columnas son dirección, permisos, desplazamiento, dispositivo, inodo y archivo, según [proc_pid_maps(5)](https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html).
+   En la salida de `maps`, las columnas son dirección, permisos, offset, dispositivo, inode (el número que identifica al archivo en el disco) y archivo, según [proc_pid_maps(5)](https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html).
 6. Completá tu tabla con lo observado. Para cada fila, marcá **igual**, **distinto** o **no se puede saber con esta salida**, y explicá. Decí en particular qué muestra que las dos copias ejecutan el mismo programa, y qué no podés saber sobre si comparten memoria física.
 7. **Antes de hacerlo**, anotá qué le va a pasar a cada copia si terminás uno de los `sleep 600` con `kill <PID del sleep>`. Hacelo, corré `ps` otra vez y explicá lo que ves.
 8. Terminá lo que quede con `kill` y comprobá con `ps` que no quedó nada corriendo.
@@ -49,7 +49,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con tu usuario.
 
 ## 3. Trazas con el simulador (45 min)
 
-1. Bajá el simulador. Si `python3` no está instalado, instalalo con `sudo apt install python3`. Podés hacer este tramo también en tu anfitrión, si tiene Python 3.
+1. Bajá el simulador. Si `python3` no está instalado, instalalo con `sudo apt install python3`. Podés hacer este tramo también en tu host, si tiene Python 3.
 
    ```sh
    wget https://raw.githubusercontent.com/remzi-arpacidusseau/ostep-homework/master/cpu-intro/process-run.py
@@ -67,9 +67,9 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con tu usuario.
 
 ## 4. El informe de Julián (35 min)
 
-Caso ficticio. En un servidor con una sola CPU hay que correr dos trabajos por la noche: un **respaldo**, que hace tres lecturas del disco, y una **compresión**, que solo calcula. En el simulador, con entradas y salidas de 3 ticks, son `i,i,i` y `c6`. Julián propone en su informe:
+Caso ficticio. En un servidor con una sola CPU hay que correr dos trabajos por la noche: un **backup** (copia de respaldo), que hace tres lecturas del disco, y una **compresión**, que solo calcula. En el simulador, con entradas y salidas de 3 ticks, son `i,i,i` y `c6`. Julián propone en su informe:
 
-«Corramos primero el respaldo entero y después la compresión, uno detrás del otro. Si los mezclamos, el sistema pierde tiempo cambiando de uno al otro y los dos terminan más tarde.»
+«Corramos primero el backup entero y después la compresión, uno detrás del otro. Si los mezclamos, el sistema pierde tiempo cambiando de uno al otro y los dos terminan más tarde.»
 
 Decidí si firmarías el informe. **Antes de simular**, escribí tu predicción. Después usá el simulador para comparar lo que propone Julián con las otras formas de correrlos que permite el simulador, y para cada una anotá cuándo termina cada trabajo, el total y el uso de la CPU. Entregá tu dictamen con esa evidencia, la propuesta que harías y qué parte del argumento de Julián el simulador no te deja comprobar.
 

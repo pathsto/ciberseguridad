@@ -1,5 +1,5 @@
 {
-  "original": "195a4c3f4512",
+  "original": "d00198c5f559",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. On Linux, a process opens `registro.txt`, which is empty, and gets file descriptor 3. Then it calls `fork`. The child writes 10 bytes with `write(3, ...)` and ends; only then does the parent write another 10 bytes with `write(3, ...)`. Where do the parent’s bytes end up?",

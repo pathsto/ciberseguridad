@@ -8,7 +8,7 @@ Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 - La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, los PID y los PPID de tus dos copias, las regiones de `/usr/bin/bash` en `maps` o una traza del simulador).
 - La revisaría si…
 
-Escribí un caso ficticio y chico, con las tablas de dos procesos del mismo programa, donde una dirección virtual lleve al mismo marco en los dos y otra no. Explicá por qué conviene cada cosa y qué permisos tiene que tener el marco compartido.
+Escribí un caso ficticio y chico, con las tablas de dos procesos del mismo programa, donde una dirección virtual lleve al mismo frame en los dos y otra no. Explicá por qué conviene cada cosa y qué permisos tiene que tener el frame compartido.
 
 ## Presentá tus dos copias (12 min)
 

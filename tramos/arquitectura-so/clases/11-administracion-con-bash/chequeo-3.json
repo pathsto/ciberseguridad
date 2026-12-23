@@ -5,12 +5,12 @@
       "enunciado": "Caso ficticio. Un script escribe «se puede leer» cuando la prueba de si un archivo se puede leer da verdadero. Lo corrés con `sudo` sobre `agenda.txt`, que es `-rw-------` y de la cuenta de Ana. ¿Qué informa, y qué demuestra eso?",
       "tipo": "opcion",
       "opciones": [
-        "«Se puede leer», y solo demuestra que root puede: el núcleo le saltea a root el control de lectura",
+        "«Se puede leer», y solo demuestra que root puede: el kernel le saltea a root el control de lectura",
         "«No se puede leer»: el archivo es solo de Ana, y `sudo` no cambia los permisos que tiene el archivo",
         "«Se puede leer», y demuestra que vos, la persona que escribió `sudo`, podés leer ese archivo"
       ],
       "correcta": 0,
-      "explicacion": "Informa «se puede leer», y eso solo dice algo de root. La prueba la contesta el núcleo para el proceso que pregunta, y con `sudo` ese proceso es de root, al que el núcleo le saltea los controles de lectura y escritura. Por eso un informe corrido con `sudo` dice «se puede leer» en todo, también en lo que nadie más puede leer. La segunda opción tiene bien que `sudo` no cambia los permisos, pero no que root no los necesita. La tercera es el error más probable: `sudo` lanza el script como root, no como vos; si querés saber qué podés leer vos, corrélo sin `sudo`, y si querés saber qué puede leer Ana, corrélo con `sudo -u ana`."
+      "explicacion": "Informa «se puede leer», y eso solo dice algo de root. La prueba la contesta el kernel para el proceso que pregunta, y con `sudo` ese proceso es de root, al que el kernel le saltea los controles de lectura y escritura. Por eso un informe corrido con `sudo` dice «se puede leer» en todo, también en lo que nadie más puede leer. La segunda opción tiene bien que `sudo` no cambia los permisos, pero no que root no los necesita. La tercera es el error más probable: `sudo` lanza el script como root, no como vos; si querés saber qué podés leer vos, corrélo sin `sudo`, y si querés saber qué puede leer Ana, corrélo con `sudo -u ana`."
     },
     {
       "id": "c3-2",
@@ -19,10 +19,10 @@
       "opciones": [
         "La 1: root puede ver todo el árbol, así que su informe es el más completo para todas las cuentas",
         "La 3: los permisos de `stat` alcanzan para saber qué puede cada cuenta, sin depender de quién corre",
-        "La 2: el núcleo contesta por Tomás, y el script queda donde Tomás puede llegar a él y ejecutarlo"
+        "La 2: el kernel contesta por Tomás, y el script queda donde Tomás puede llegar a él y ejecutarlo"
       ],
       "correcta": 2,
-      "explicacion": "La 2. Al correr con `sudo -u tomas`, cada `-r` lo contesta el núcleo para Tomás, con su grupo y con los permisos de cada carpeta del camino. Instalarlo en `/usr/local/bin` con 755 resuelve lo que podía impedir que corra: Tomás necesita la `x` en las carpetas hasta el script, y en el script mismo la `x` y la `r`, porque lo lanza con su ruta y Bash después lo lee. La 1 no dice nada de Tomás: root pasa los controles de permisos de dueño, grupo y demás. La 3 sirve, pero no es evidencia directa: hay que aplicar a mano las reglas de la clase 9, y para eso faltan datos que `estado.sh` no muestra, como los grupos de cada cuenta (`id tomas`) y los permisos de `/srv`. Bien hecha, la 3 es un buen control cruzado de la 2."
+      "explicacion": "La 2. Al correr con `sudo -u tomas`, cada `-r` lo contesta el kernel para Tomás, con su grupo y con los permisos de cada carpeta del camino. Instalarlo en `/usr/local/bin` con 755 resuelve lo que podía impedir que corra: Tomás necesita la `x` en las carpetas hasta el script, y en el script mismo la `x` y la `r`, porque lo lanza con su ruta y Bash después lo lee. La 1 no dice nada de Tomás: root pasa los controles de permisos de dueño, grupo y demás. La 3 sirve, pero no es evidencia directa: hay que aplicar a mano las reglas de la clase 9, y para eso faltan datos que `estado.sh` no muestra, como los grupos de cada cuenta (`id tomas`) y los permisos de `/srv`. Bien hecha, la 3 es un buen control cruzado de la 2."
     },
     {
       "id": "c3-3",
@@ -34,7 +34,7 @@
         "Que Lucía no puede leer ninguno de los archivos de la carpeta, porque todos le dan `---`"
       ],
       "correcta": 1,
-      "explicacion": "Que la salida sola no alcanza. Si el `*` no encontró nombres que no empiecen con punto, Bash lo deja como está y el script le pregunta al núcleo por un archivo llamado literalmente `*`. Eso pasa si Lucía no puede listar la carpeta, si está vacía o si solo tiene nombres ocultos, como `.copia`. Pero hay otro caso con la misma línea: que la carpeta tenga un archivo que se llama `*`, ningún otro nombre sin punto inicial, y que Lucía no lo pueda leer. Ahí el `*` sí coincidió. Para distinguirlo hay que mirar con otra cuenta los permisos de `/srv/turnos` (`ls -ld`) y su contenido (`ls -A`): si a Lucía le toca una clase sin `r`, no puede listar, aunque con la `x` pueda abrir un archivo cuyo nombre ya conozca. La primera opción elige uno solo de los casos posibles, el del archivo `*`, sin evidencia para descartar los otros. La tercera saca una conclusión sobre archivos que el script nunca vio."
+      "explicacion": "Que la salida sola no alcanza. Si el `*` no encontró nombres que no empiecen con punto, Bash lo deja como está y el script le pregunta al kernel por un archivo llamado literalmente `*`. Eso pasa si Lucía no puede listar la carpeta, si está vacía o si solo tiene nombres ocultos, como `.copia`. Pero hay otro caso con la misma línea: que la carpeta tenga un archivo que se llama `*`, ningún otro nombre sin punto inicial, y que Lucía no lo pueda leer. Ahí el `*` sí coincidió. Para distinguirlo hay que mirar con otra cuenta los permisos de `/srv/turnos` (`ls -ld`) y su contenido (`ls -A`): si a Lucía le toca una clase sin `r`, no puede listar, aunque con la `x` pueda abrir un archivo cuyo nombre ya conozca. La primera opción elige uno solo de los casos posibles, el del archivo `*`, sin evidencia para descartar los otros. La tercera saca una conclusión sobre archivos que el script nunca vio."
     }
   ]
 }

@@ -5,12 +5,12 @@
       "enunciado": "Caso ficticio. `strace` muestra `openat(AT_FDCWD, \"/srv/datos/informe.txt\", O_RDONLY) = -1 EACCES (Permission denied)`. ¿Existe `informe.txt`? ¿Qué arreglo corresponde?",
       "tipo": "opcion",
       "opciones": [
-        "No existe: `EACCES` es lo que contesta el núcleo cuando no encuentra el archivo pedido, así que alcanza con crearlo",
+        "No existe: `EACCES` es lo que contesta el kernel cuando no encuentra el archivo pedido, así que alcanza con crearlo",
         "Existe, pero está vacío: `EACCES` avisa que no había bytes para leer, así que hay que escribirle algo",
         "No se sabe: falta un permiso, sobre el archivo o sobre una carpeta del camino; se arregla con permisos, no creándolo"
       ],
       "correcta": 2,
-      "explicacion": "Falta un permiso, y el arreglo va por ahí. Si el núcleo no hubiera encontrado algún componente de la ruta, la traza diría `ENOENT`, como en la clase 7. `EACCES` dice que algo no lo dejó pasar: puede ser el archivo, que existe pero no se puede leer con esa cuenta, o una carpeta del camino, `/srv` o `/srv/datos`, que no deja buscar adentro. En el segundo caso el núcleo ni siquiera llegó a buscar `informe.txt`, así que la traza sola no prueba que exista. En esta clase vas a ver cómo se distingue un caso del otro. Y un archivo vacío no da error: `read` devuelve 0."
+      "explicacion": "Falta un permiso, y el arreglo va por ahí. Si el kernel no hubiera encontrado algún componente de la ruta, la traza diría `ENOENT`, como en la clase 7. `EACCES` dice que algo no lo dejó pasar: puede ser el archivo, que existe pero no se puede leer con esa cuenta, o una carpeta del camino, `/srv` o `/srv/datos`, que no deja buscar adentro. En el segundo caso el kernel ni siquiera llegó a buscar `informe.txt`, así que la traza sola no prueba que exista. En esta clase vas a ver cómo se distingue un caso del otro. Y un archivo vacío no da error: `read` devuelve 0."
     },
     {
       "id": "rep-2",
@@ -22,7 +22,7 @@
         "No se corta en la ruta: `..` anula a `informes`, se abre `/srv/datos/config/app.ini` y el `ENOTDIR` es de `app.ini`"
       ],
       "correcta": 0,
-      "explicacion": "Se corta en `informes`. El núcleo recorre la ruta de a un componente, como en la clase 8: busca `informes` en `/srv/datos`, lo encuentra, ve que es un archivo común y que todavía quedan componentes. Un archivo no tiene una lista de nombres donde buscar `..`, así que el recorrido termina ahí con `ENOTDIR`. Si `informes` no existiera, el error sería `ENOENT`. El `..` no tacha el componente anterior antes de recorrer: es una entrada que está dentro de un directorio, y para usarla hay que haber llegado a ese directorio. En esta clase vas a sumar un tercer motivo para que el recorrido se corte."
+      "explicacion": "Se corta en `informes`. El kernel recorre la ruta de a un componente, como en la clase 8: busca `informes` en `/srv/datos`, lo encuentra, ve que es un archivo común y que todavía quedan componentes. Un archivo no tiene una lista de nombres donde buscar `..`, así que el recorrido termina ahí con `ENOTDIR`. Si `informes` no existiera, el error sería `ENOENT`. El `..` no tacha el componente anterior antes de recorrer: es una entrada que está dentro de un directorio, y para usarla hay que haber llegado a ese directorio. En esta clase vas a sumar un tercer motivo para que el recorrido se corte."
     },
     {
       "id": "rep-3",
@@ -31,10 +31,10 @@
       "opciones": [
         "El 1302: la shell abre el archivo y le pasa los bytes a `cat`, que solo los muestra",
         "Un hijo de la shell, con otro PID, creado con `fork`, que reemplazó su programa por `cat` con `exec`",
-        "Un proceso del núcleo, que abre los archivos en nombre de todos los programas para que no tengan que hacerlo"
+        "Un proceso del kernel, que abre los archivos en nombre de todos los programas para que no tengan que hacerlo"
       ],
       "correcta": 1,
-      "explicacion": "Un hijo de la shell. Para un comando común, `bash` hace `fork`, que crea un hijo con otro PID y una copia de la shell, y el hijo llama a `exec` para reemplazar su programa por `cat`, como viste en la clase 6. Ese proceso, ya convertido en `cat`, hace el `openat`. La shell solo espera. Hay un dato más que vas a usar hoy: el hijo hereda del padre la cuenta con la que corre. Por eso, cuando el núcleo decida si `stock.txt` se puede abrir, va a mirar la cuenta de Tomás, la de su shell, y no la del dueño de `/usr/bin/cat`. Y el núcleo no tiene un proceso que abra archivos por los demás: atiende la llamada del mismo proceso que la hace."
+      "explicacion": "Un hijo de la shell. Para un comando común, `bash` hace `fork`, que crea un hijo con otro PID y una copia de la shell, y el hijo llama a `exec` para reemplazar su programa por `cat`, como viste en la clase 6. Ese proceso, ya convertido en `cat`, hace el `openat`. La shell solo espera. Hay un dato más que vas a usar hoy: el hijo hereda del padre la cuenta con la que corre. Por eso, cuando el kernel decida si `stock.txt` se puede abrir, va a mirar la cuenta de Tomás, la de su shell, y no la del dueño de `/usr/bin/cat`. Y el kernel no tiene un proceso que abra archivos por los demás: atiende la llamada del mismo proceso que la hace."
     }
   ]
 }
