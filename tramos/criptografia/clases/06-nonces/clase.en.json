@@ -1,0 +1,80 @@
+{
+  "original": "f80f1dc98de1",
+  "titulo": "Nonces: only once with each key",
+  "objetivos": [
+    "Recover a message of your own from another known one and the two ciphertexts, and explain why it was possible without the key.",
+    "Predict how many messages go by until a nonce chosen at random repeats, and check it by counting.",
+    "Decide whether a design repeats nonces after a restart, after restoring a copy or with two machines, and fix it.",
+    "Say what has to be changed when a nonce has already repeated, and what remains in doubt."
+  ],
+  "saber_antes": [
+    "Read a short Python function and complete it using another one that's already written, as in Problem solving and programming. The terminal, bytes and files are explained here.",
+    "Work out powers of 2 and a square root with a calculator.",
+    "Know that encrypting hides a text from whoever doesn't have the key. What authenticated encryption adds is recalled in the first reading."
+  ],
+  "entender": [
+    "Why a number that anyone can see ruins the protection if it's used twice with the same key.",
+    "Why a well-written counter still repeats when a copy is restored or when two machines share the key."
+  ],
+  "construir": {
+    "que": "A short function that recovers a fictional message encrypted with a repeated nonce, and a review of three ways of choosing nonces, with the fix for each one.",
+    "comprobar": "Run the function with the capture that has the repeated nonce and with the one that has a new nonce: in the first the message can be read and in the second it can't. If something meaningful can be read in both, the function isn't using the ciphertexts. In the review, follow each design's numbers on paper until you find one that goes out twice."
+  },
+  "bibliografia": {
+    "aead-rfc": {
+      "para_que": "In English. §3.1 says how not to repeat nonces with several machines and with restarts, and §5.1.1, what is lost in GCM when one repeats. They're read in part 1 of the practice."
+    },
+    "gcm-nist": {
+      "para_que": "In English. §8.3 sets the limit of uses per key with random nonces. Appendix A explains why repeating allows forgery; it has some mathematics that isn't needed here."
+    },
+    "cumpleanos-wiki-es": {
+      "para_que": "In Spanish. Where the square root calculation comes from. It uses 1.2 where the English page and the class use 1.25."
+    },
+    "cumpleanos-wiki-en": {
+      "para_que": "In English, and more complete. The start of “Mathematics” has the formula and the value 1.25."
+    },
+    "cryptography-aead": {
+      "para_que": "In English. The part on `AESGCM`: how the nonce is passed to it and what the library warns about repeating it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two messages with the same number (10 min)",
+      "texto": "Fictional case. A group looks after falcon nests. Each station sends encrypted messages by radio, and with each message it sends, in plain view, a number that the way of encrypting needs. The key is secret. One day the battery cuts out, and when it comes back the station sends a message with the same number as the previous one. Someone recorded both and knows what the first one said, because it was published. One person in the group says: “It's nothing: the key is still secret.” Another says: “The problem is that the number is in plain view; we have to hide it.” Who do you agree with, if you agree with anyone? What can someone who recorded the two messages find out? Answer without looking anything up and explain why. Also write down which test would change your mind. Keep your answer: you'll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "The same number, twice (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What can be read? (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Choosing it at random (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "When does it repeat? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A number that can't go back (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Power cuts, copies and machines (6 min)"
+    },
+    "practica": {
+      "titulo": "Read a message without the key, and review how nonces are chosen (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for the new stations (18 min)",
+      "pista": "For each statement, ask yourself whether something new is encrypted, with which key and with which number. Then, whether that number could have gone out before."
+    },
+    "final": {
+      "titulo": "New cases (27 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

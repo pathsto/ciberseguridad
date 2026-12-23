@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El miércoles se rompe el disco de una ludoteca. Ponen en su lugar una copia hecha el lunes, y el programa de préstamos arranca sin errores. ¿Qué sabe el programa sobre los préstamos del martes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: para él, el martes todavía no pasó",
+        "Que faltan, porque la copia es más vieja que el último préstamo",
+        "Lo mismo que antes, porque la copia abrió sin errores"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. La copia devolvió el servicio, que es la disponibilidad de la clase 1 de Introducción a la seguridad, pero también devolvió los datos al lunes. El programa no tiene cómo notarlo: los archivos están enteros. Que algo abra sin errores no dice que esté al día. Hoy vas a ver qué pasa cuando uno de esos datos es un contador."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una pista de karting vale esta regla: «si dos autos llevan el mismo número, hubo una falla en la planilla». Hoy no hubo dos autos con el mismo número. ¿Qué se puede concluir de la planilla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hoy no tuvo fallas, porque no se repitió ningún número",
+        "Que tuvo una falla distinta, que todavía no apareció",
+        "Que no hay dato: pudo tener otra falla o ninguna"
+      ],
+      "correcta": 2,
+      "explicacion": "No se puede concluir nada sobre la planilla. La regla dice qué pasa **si** se repite un número, y no dice que sea la única falla posible. Como en la clase 2 de Lógica, negar la condición no permite negar la conclusión. Hoy sirve para leer una prueba: que no hayas visto repeticiones no muestra que la manera de elegir números sea buena."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, este programa recorre una lista:\n\n```python\nnumeros = [4, 9, 1, 9, 4]\nvistos = []\nrepetidos = 0\nfor numero in numeros:\n    if numero in vistos:\n        repetidos = repetidos + 1\n    vistos.append(numero)\nprint(repetidos)\n```\n\n¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "`1`",
+        "`2`",
+        "`4`"
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra `2`. Al llegar al segundo 9, el 9 ya está en `vistos`: cuenta uno. Al llegar al último 4, el 4 también está: cuenta dos. El 4 del principio no cuenta, porque en ese momento la lista estaba vacía. Quien contesta 4 cuenta todos los números que participan. Cada número se compara con todos los anteriores, y de eso depende una cuenta de hoy."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club de montaña manda mensajes por radio cifrados con AES-CTR, que necesita una clave secreta y un número que viaja a la vista. Por una falla, dos mensajes distintos salieron con la misma clave y el mismo número. Alguien grabó los dos y sabe qué decía el primero. ¿Qué puede averiguar del segundo, sin la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin la clave, cada mensaje cifrado sigue siendo ilegible",
+        "Solo que es distinto del primero, porque los cifrados no coinciden",
+        "Lo que dice, por lo menos hasta donde llega el largo del primero"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo que dice, hasta el largo del primero. Con la misma clave y el mismo número, los dos mensajes se combinaron con la misma secuencia. Al combinar los dos cifrados, la secuencia desaparece; al sacar el texto conocido, queda el otro. La primera opción es la más común, y sería cierta si el número no se hubiera repetido: acá no hizo falta la clave. Si la elegiste antes de leer, está bien: para eso era la pregunta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Dos dígitos se cifraron con la misma secuencia, en cuatro bits. Los cifrados son `1110` y `1011`. El primer dígito era 2, `0010`. ¿Cuál era el segundo?",
+      "tipo": "opcion",
+      "opciones": [
+        "7",
+        "5",
+        "9"
+      ],
+      "correcta": 0,
+      "explicacion": "Era 7. Los dos cifrados combinados dan `0101`. Eso combinado con `0010` da `0111`, que es 7. Quien contesta 5 paró en el primer paso: `0101` todavía es la combinación de los dos textos. Quien contesta 9 combinó el segundo cifrado con el dígito conocido, y dejó la secuencia adentro. Se puede comprobar: la secuencia es `1110` con `0010`, o sea `1100`, y `0111` con `1100` da `1011`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un taller de relojes cifra sus presupuestos con AES-GCM. Dos presupuestos distintos salieron con la misma clave y el mismo nonce. ¿Qué cambia por usar AES-GCM y no AES-CTR solo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El tag impide combinar los cifrados, así que los dos siguen secretos",
+        "El segundo se rechaza al abrirlo, porque ese nonce ya se había usado",
+        "Se exponen igual, y además se podrían fabricar presupuestos que abran"
+      ],
+      "correcta": 2,
+      "explicacion": "Se exponen igual, y se suma otro daño. AES-GCM cifra con una variante de CTR, así que la cuenta es la misma. Además, con los dos cifrados se puede averiguar un valor interno que permite fabricar tags para esa clave. El tag se agrega al final y no esconde nada. Y quien abre no lleva la cuenta de los nonces: los dos presupuestos abren bien."
+    }
+  ]
+}

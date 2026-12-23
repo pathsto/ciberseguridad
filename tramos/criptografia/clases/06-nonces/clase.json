@@ -1,0 +1,147 @@
+{
+  "id": "criptografia/06",
+  "titulo": "Nonces: una sola vez con cada clave",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una función corta de Python y completarla usando otra que ya está escrita, como en Resolución de problemas y programación. La terminal, los bytes y los archivos se explican acá.",
+    "Calcular potencias de 2 y una raíz cuadrada con una calculadora.",
+    "Saber que cifrar esconde un texto a quien no tiene la clave. Qué agrega el cifrado autenticado se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué un número que puede ver cualquiera arruina la protección si se usa dos veces con la misma clave.",
+    "Por qué un contador bien escrito igual se repite cuando se restaura una copia o cuando dos equipos comparten la clave."
+  ],
+  "construir": {
+    "que": "Una función corta que recupera un aviso ficticio cifrado con un nonce repetido, y la revisión de tres maneras de elegir nonces, con el arreglo de cada una.",
+    "comprobar": "Corré la función con la captura del nonce repetido y con la del nonce nuevo: en la primera se lee el aviso y en la segunda, no. Si en las dos se lee algo con sentido, la función no está usando los textos cifrados. En la revisión, seguí los números de cada diseño en papel hasta encontrar uno que salga dos veces."
+  },
+  "objetivos": [
+    "Recuperar un mensaje propio a partir de otro conocido y de los dos textos cifrados, y explicar por qué fue posible sin la clave.",
+    "Predecir cuántos mensajes pasan hasta que se repite un nonce elegido al azar, y comprobarlo contando.",
+    "Decidir si un diseño repite nonces después de un reinicio, de restaurar una copia o con dos equipos, y corregirlo.",
+    "Decir qué hay que cambiar cuando un nonce ya se repitió, y qué queda en duda."
+  ],
+  "requiere": [
+    "intro-seguridad/03"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "aead-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.1 dice cómo no repetir nonces con varios equipos y con reinicios, y el §5.1.1, qué se pierde en GCM al repetir uno. Se leen en la parte 1 de la práctica."
+    },
+    {
+      "ref": "gcm-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §8.3 fija el límite de usos por clave con nonces al azar. El apéndice A explica por qué repetir permite falsificar; lleva algo de matemática que acá no hace falta."
+    },
+    {
+      "ref": "cumpleanos-wiki-es",
+      "grupo": "base",
+      "para_que": "En español. De dónde sale la cuenta con la raíz cuadrada. Usa 1,2 donde la página en inglés y la clase usan 1,25."
+    },
+    {
+      "ref": "cumpleanos-wiki-en",
+      "grupo": "base",
+      "para_que": "En inglés, y más completa. El comienzo de «Mathematics» trae la fórmula y el valor 1,25."
+    },
+    {
+      "ref": "cryptography-aead",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La parte de `AESGCM`: cómo se le pasa el nonce y qué advierte la biblioteca sobre repetirlo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos avisos con el mismo número (10 min)",
+      "texto": "Caso ficticio. Un grupo cuida nidos de halcón. Cada puesto manda avisos cifrados por radio, y con cada aviso manda, a la vista, un número que la manera de cifrar necesita. La clave es secreta. Un día se corta la batería, y al volver el puesto manda un aviso con el mismo número que el anterior. Alguien grabó los dos y sabe qué decía el primero, porque se publicó. Una persona del grupo dice: «No pasa nada: la clave sigue siendo secreta». Otra dice: «El problema es que el número va a la vista; hay que esconderlo». ¿Con quién estás de acuerdo, si es que estás de acuerdo con alguien? ¿Qué puede averiguar quien grabó los dos avisos? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El mismo número, dos veces (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué se puede leer? (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Elegirlo al azar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Cuándo se repite? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un número que no puede volver atrás (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Cortes, copias y equipos (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/06-nonces",
+      "verifica": "labs/06-nonces/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Leer un aviso sin la clave, y revisar cómo se eligen los nonces (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate si se cifra algo nuevo, con qué clave y con qué número. Después, si ese número pudo haber salido antes.",
+      "titulo": "La guía para los puestos nuevos (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (27 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
