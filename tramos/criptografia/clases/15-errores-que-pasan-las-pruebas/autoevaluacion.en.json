@@ -1,0 +1,55 @@
+{
+  "original": "8dfb1d57ef0c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio club tests its message program. It alters an encrypted message, opens it and sees `InvalidTag`: the test passes. That same day, the unaltered messages also give `InvalidTag`, because the program is reading the key from another file. What does the test say about the altered message?",
+      "opciones": [
+        "That the program detects the change, even with the wrong key",
+        "Nothing yet: with that key it would be rejected even unaltered",
+        "That the change is the cause, because the error is `InvalidTag`"
+      ],
+      "explicacion": "Nothing yet. With the wrong key everything is rejected, altered or not, so the rejection can't be put down to the change. It's tempting to believe it because the error is the expected one, but `InvalidTag` also appears because of the key, the nonce or the associated data. With the control it would have been obvious right away: the intact message doesn't open either. First the key is fixed and then the test is repeated."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A scale-model contest gives each participant a secret code to vote with. Two people argue over whether the program makes them well. Which piece of information settles it best?",
+      "opciones": [
+        "That a hundred thousand codes in a row came out without repeating",
+        "That each code has 32 digits and looks jumbled",
+        "Which function generates them and where it takes its randomness from"
+      ],
+      "explicacion": "Which function generates them. A generator that can be computed also gives long, jumbled codes that don't repeat: that shows in the result, and the flaw doesn't. You have to read whether it uses `secrets` or `random`, and whether someone sets a seed. A hundred thousand codes without a repeat rule out a very poor generator. They don't say whether another person can compute the next one."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A hiking club encrypted its routes with a key that was in the code. In May, an outsider took the code and all the encrypted backups. In June the club put in a new key, encrypted everything again and deleted the old versions. What can that person read today?",
+      "opciones": [
+        "Nothing: the key they have is no longer used",
+        "What they took in May, and not what was encrypted afterwards",
+        "Everything the club has, old and new"
+      ],
+      "explicacion": "What they took in May. Their copies are still encrypted with the old key, and they have it. Changing the key protects what's encrypted from then on, and doesn't reach the files that are already on another computer. They can't open the new ones with that key. That's why, besides changing it, you have to ask what those backups said and who needs to be told."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A map archive has, in the same folder, a list with the hash of each map. The test changes a map, runs the check and the check raises an alarm: it passes. Which case would you add, thinking of someone who can write to that folder?",
+      "opciones": [
+        "Changing a map and also its hash in the list",
+        "Changing several maps and leaving the list as it is",
+        "Changing one map for another of the same size"
+      ],
+      "explicacion": "Changing the map and its line in the list. A hash has no key, so that person can recompute it. The check will say that everything matches, and there the flaw appears: the reference is within reach of whoever makes the change, as in class 3. The other two options leave the list intact, and the check raises the alarm just as before. The original test wasn't wrong; it imagined someone who forgets about the list."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A greenhouse has an agent that waters (`regar`) when it receives a signed order. An assistant wrote the part that checks. `firma_correcta` means “signature is correct”; `atender`, handle; `orden`, order; `firma`, signature:\n\n```python\ndef firma_correcta(orden, firma):\n    try:\n        publica.verify(firma, orden)\n        return True\n    except InvalidSignature:\n        return False\n\ndef atender(orden, firma):\n    firma_correcta(orden, firma)\n    regar(orden)\n```\n\n`publica` is the manager's key, kept separately. `verify` stops with `InvalidSignature` if the signature doesn't match. The only test sends a properly signed order and checks that watering happens: it passes. Explain what flaw there is and why the test doesn't see it, which test you would write before fixing it, with its control and what you expect today, how you would fix it and what would be left untested.",
+      "explicacion": "The answer is computed and nobody uses it. It's the same flaw as covering up an error: the check exists and decides nothing. You find it by following the result of each check to the line that makes use of it. An easy mistake is to look for the problem in `firma_correcta`, which is fine. Another is to write only the negative test: an agent that never waters passes it too, and that's what the control is for. And as in class 11, a signature that passes doesn't say that the order is new or that it's for this agent.",
+      "respuesta_modelo": "`firma_correcta` does the computation properly and returns `False` when the signature doesn't match, but `atender` doesn't look at that answer and always waters. The test uses a good order, and with a good order looking or not looking makes no difference. Before fixing I would write a negative test: a properly signed order, with a piece of data changed after signing; there must be no watering. The control is the same order unchanged, which does cause watering. Today the control passes and the negative test fails, because it waters. I fix it with `if not firma_correcta(orden, firma): return` before watering, or by letting `InvalidSignature` stop the program, and I run both again. What would be left untested, for example, is what happens with an authentic order that's repeated, an old one or one addressed to another agent: the signature passes in all three. I also don't know who else can change the stored key."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. You run through your program a published case that's marked as **valid**, and it gives `ValueError`: the case's nonce is a single byte long, and the library doesn't accept nonces that short. Your program always uses 12 bytes. What do you conclude?",
+      "opciones": [
+        "That the library decrypts wrongly and has to be replaced",
+        "That the case tests something your program doesn't use, and you write it down",
+        "That your program rejects too much and should accept short nonces"
+      ],
+      "explicacion": "That it tests something your program doesn't use. The library refuses to work with that size; it isn't giving a wrong result. You leave it out of the set and write down why, so that nobody thinks a flaw was hidden. Making the program accept short nonces so that the case passes would make it worse. Before running other people's cases you have to know what each one tests."
+    }
+  }
+}
