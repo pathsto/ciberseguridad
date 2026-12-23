@@ -168,7 +168,8 @@ sleep 20
 ver 'Pedido' python3 pedir.py boyas
 ver 'ENTRA' python3 servicio.py boyas
 ver 'boyas/' klist
-while ver '' python3 pedir.py planillas > /dev/null && (( $(vence) - $(date +%s) > 5 )); do sleep 1; done
+while (( $(vence) - $(date +%s) > 5 )); do sleep 1; done
+ver 'Pedido' python3 pedir.py planillas
 while (( $(date +%s) <= $(vence) + 3 )); do sleep 1; done
 echo "Pasaron 4 segundos del vencimiento. El pedido se armó antes:"
 ver 'ENTRA' python3 servicio.py planillas
@@ -190,6 +191,11 @@ ver 'no está en mi lista' python3 servicio.py planillas
 ver '' python3 pedir.py boyas
 ver 'ENTRA' python3 servicio.py boyas
 echo celia@MAREAS.EXAMPLE >> trabajo/servicios/planillas/permitidos.txt
+source entorno.sh omar
+ver '' kinit_con omar
+ver 'tickets de omar' python3 pedir.py planillas
+ver 'ENTRA' python3 servicio.py planillas
+source entorno.sh celia
 k=trabajo/servicios/planillas/keytab
 ver '' kadmin.local ktadd -k $k planillas/faro.example
 ver '' klist -k $k
@@ -199,9 +205,13 @@ ver '' kadmin.local ktremove -k $k planillas/faro.example old
 ver '' klist -k $k
 ver '' python3 pedir.py planillas
 ver 'RECHAZADO' python3 servicio.py planillas
-ver '' kinit_con celia
+source entorno.sh omar
+ver 'tickets de omar' python3 pedir.py planillas
+ver 'RECHAZADO' python3 servicio.py planillas
+ver '' kinit_con omar
 ver '' python3 pedir.py planillas
 ver 'ENTRA' python3 servicio.py planillas
+source entorno.sh celia
 
 titulo '6. El verificador'
 wait $con_check || { cat check.txt >&2; falla 'check.sh rechazó la tabla resuelta'; }

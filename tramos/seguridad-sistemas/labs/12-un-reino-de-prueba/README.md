@@ -47,6 +47,7 @@ El segundo apaga los servicios que traen los paquetes. El laboratorio no los usa
 - **`Client's credentials have been revoked`**: Celia está dada de baja. `kadmin.local modify_principal +allow_tix celia`.
 - **`Request is a replay`**: ese pedido ya se usó. Armá otro con `pedir.py`.
 - **`Clock skew too great`**: pasaron más de 30 segundos entre `pedir.py` y `servicio.py`. Armá otro pedido y corré los dos seguidos.
+- **En el registro hay un `AS_REQ` que no pediste**: cuando al ticket inicial le quedan 30 segundos o menos, la biblioteca que usa `pedir.py` intenta renovarlo por su cuenta. Con Celia dada de baja queda como `CLIENT LOCKED OUT`. No cambia el resultado de la prueba.
 - **`check.sh` dice «No pude medir»**: el mensaje anterior da el motivo. Si la máquina estaba muy ocupada, repetilo.
 
 ## Mantenimiento
