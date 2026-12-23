@@ -53,7 +53,7 @@ That’s why this class always uses `STRICT`, and why you can enter a visit with
 
 ## A rule over several columns
 
-Irma doesn’t go to the same piano twice on the same day. To the same piano another day, yes. To another piano the same day, also yes. What isn’t repeated is the **pair**, and it’s written on a separate line, after the columns. `dia` is the day:
+Irma doesn’t go to the same piano twice on the same day. To the same piano another day, yes. To another piano the same day, also yes. What isn’t repeated is the **pair**, and it’s written on a separate line, after the columns:
 
 ```sql
 CREATE TABLE visita (

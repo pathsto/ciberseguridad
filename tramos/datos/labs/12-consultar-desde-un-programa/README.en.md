@@ -1,3 +1,6 @@
+---
+original: c9070d759ddd
+---
 # Querying from a program
 
 The lab for class 12 of Data and databases. You need Python 3.10 or later, with SQLite 3.37 or later, which comes inside it. No `sudo`, no connection and no database to install. The case and the data are fictional. The programs keep their names and messages in Spanish; the practice explains them.
