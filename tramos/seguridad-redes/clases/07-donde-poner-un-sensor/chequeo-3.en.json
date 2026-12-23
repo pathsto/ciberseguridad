@@ -1,0 +1,28 @@
+{
+  "original": "21fb52387c32",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The same packet shows as 10:00:00Z on the sensor on `r`, which uses NTP, and as 09:59:20Z on the one on `caja` (the till), which doesn’t use it. How do you correct the times from `caja`?",
+      "opciones": [
+        "I subtract 40 seconds",
+        "I add 40 seconds",
+        "I add 3 hours and 40 seconds"
+      ],
+      "explicacion": "You add 40 seconds: `caja` runs behind. The first has the calculation right and the direction wrong; you find out by applying it to the same packet, which would end up at 09:58:40, even further away. The third mixes two problems: the `Z` says that `caja` already writes in UTC, so the zone isn’t touched."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On a well-placed sensor, the rejection you expected from a server doesn’t appear. When it finished it reported `1200 packets captured` and `75 packets dropped by kernel`. What do you write?",
+      "opciones": [
+        "The server didn’t reject the connection",
+        "The rejection is one of the 75 lost ones",
+        "It can’t be said whether there was a rejection"
+      ],
+      "explicacion": "Evidence is missing. There are 75 packets the sensor received and didn’t save, and nobody knows which ones they are. The first treats the capture as if it were complete. The second picks the convenient explanation: it’s possible, and nothing shows it. It gets settled with another capture of the same traffic or with the server’s log."
+    },
+    "c3-3": {
+      "enunciado": "Go back to the stained-glass workshop from the reading. The log of the `horno`, with no zone, says 21:40, and the router’s sensor shows no connection to `horno` at 21:40 UTC. Which two reasons are still standing, besides “it was done from the panel”, and how do you rule out each one?",
+      "respuesta_modelo": "The place: the kiln and the computers share a subnet, so a connection between them doesn’t pass through the router. I’d look at each computer’s log, or put a spanning port on the switch. The time: 21:40 may be local time, and the kiln’s clock may also be wrong. I’d find out the zone, compare its clock with a reference and search the sensor at the converted time.",
+      "explicacion": "The counter at 0 makes a loss less likely; it doesn’t touch the other two reasons. “From the panel” may be true, and what’s there doesn’t prove it. Notice that no time correction would make a connection show up on the router if it never passed through there: the place gets checked first."
+    }
+  }
+}

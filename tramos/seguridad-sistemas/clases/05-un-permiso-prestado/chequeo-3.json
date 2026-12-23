@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En el equipo de una emisora, `/usr/local/bin/emitir` tiene los permisos `-rwsr-xr-x` y es de root. Nadie escribió ninguna regla de sudo para él. ¿Quién puede ejecutarlo, y con qué cuenta corre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cualquiera, y corre como root",
+        "Cualquiera, y corre con la cuenta de quien lo llama",
+        "Solo quien esté en el grupo `sudo`, y corre como root"
+      ],
+      "correcta": 0,
+      "explicacion": "Cualquiera, y como root. La `x` del final deja ejecutarlo a todas las cuentas, y la `s` en el lugar del dueño hace que corra con la cuenta del dueño. La segunda opción sería correcta sin la `s`. La tercera mezcla los dos caminos: sudo tiene sus reglas y un programa setuid no las consulta. Lo único que frena lo que no corresponde es lo que el propio programa compruebe."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Al revisar los programas setuid de un equipo, `dpkg -S` contesta que ningún paquete trae `/usr/local/bin/respaldar`. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo borro: si no viene de un paquete, es malicioso",
+        "Lo dejo: en `/usr/local` va lo que instala quien administra",
+        "Averiguo quién lo puso y para qué, y mientras tanto le saco la `s`"
+      ],
+      "correcta": 2,
+      "explicacion": "Averiguar, sin dejar el permiso puesto mientras tanto. Que no venga de un paquete dice que alguien lo puso a mano, y no con qué intención. Puede ser algo que hizo una persona del equipo sin pensar en el riesgo. Borrarlo pierde la evidencia y quizá corta una tarea. La segunda opción acierta en para qué es esa carpeta, pero no justifica que corra como root. Sacar la `s` se deshace con un comando, si hace falta. Antes conviene anotar cómo estaba."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo tiene un programa setuid que viene de un paquete oficial. Nadie usa esa función ahí, y le sacan la `s` con `chmod u-s`. ¿Cuándo hay que volver a mirarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nunca: el permiso queda sacado hasta que alguien lo ponga",
+        "Después de actualizar, porque el paquete lo puede volver a poner",
+        "Cada vez que alguien entre al equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Después de actualizar. ANSSI lo advierte: una actualización puede devolver el permiso o traer programas nuevos que lo tengan. La primera opción olvida que el paquete trae sus propios permisos. La tercera no se relaciona con lo que cambia el archivo: entrar a un equipo no modifica sus programas. Por eso la lista se guarda, y se compara con otra más adelante."
+    }
+  ]
+}

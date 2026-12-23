@@ -1,0 +1,32 @@
+{
+  "original": "6ac31f2c492d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On an ice cream shop's machine, a home-made program records the temperatures with its own account, `frio`. Someone reviews the accounts with a filter that shows UIDs from 1000 up and says: “`frio` doesn't exist”. The program is still running with that account. What happened?",
+      "opciones": [
+        "The account was deleted, and the program goes on because it was already open",
+        "Its UID is below 1000, and the filter hides it",
+        "Service accounts are kept in another list, which only root reads"
+      ],
+      "explicacion": "The filter left it out. Service accounts usually have a UID between 100 and 999, and `getent passwd` without a filter shows them all. The first option describes something that can happen, but nothing suggests anyone deleted it, and there's a simpler cause in plain sight. The third mixes up two things: what only root reads is `/etc/shadow`, where the passwords are, not the list of accounts."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On a club's machine there's an account, `carteles`. It isn't on the list and nobody present recognises it. What's the best next step?",
+      "opciones": [
+        "Find out whether it's used, which files it has and who asked for it",
+        "Delete it: if nobody recognises it, it has no reason to exist",
+        "Add it to the list under the name of whoever is doing the review, so it has an owner"
+      ],
+      "explicacion": "First, find out. Having no reason in sight is the problem to solve, not the answer. Deleting it may stop something that depends on it or leave files without an owner. The third option fills in the column and solves nothing: the person responsible is someone who can say what the account exists for and whether it's still needed. While you find out, it can be closed without deleting anything: you'll see that in the next reading."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A print shop's list names `delfina`, who has been entering the orders for a month. `getent passwd delfina` shows nothing. Orders are entered every day. What should you ask first?",
+      "opciones": [
+        "Which password Delfina chose",
+        "Whether the list is out of date and that line should go",
+        "Which account she's using to enter the orders"
+      ],
+      "explicacion": "Which account. If the orders are entered and Delfina has no account, she's most likely using someone else's, and then the log credits the work to someone who didn't do it. The second option is reasonable in other cases, but here it's on record that she has worked there for a month. You never ask for the password, and without an account there isn't one. A missing account is a security problem too."
+    }
+  }
+}

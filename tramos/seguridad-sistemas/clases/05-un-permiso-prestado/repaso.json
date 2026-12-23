@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un club, `ls -ld /srv/fixture` muestra `drwxrwxr-x root canchas` y `ls -l` muestra adentro `-rw-r--r-- root root domingo.txt`. Lucas está en el grupo `canchas`. ¿Puede hacer que `domingo.txt` diga otra cosa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: sobre el archivo solo tiene `r--`, y con eso no lo cambia",
+        "No, salvo que use sudo, porque el archivo es de root",
+        "Sí: puede sacar ese archivo y dejar otro con el mismo nombre"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. Como viste en Permisos de archivos, borrar o renombrar depende de la carpeta, y en ella el grupo `canchas` tiene `w` y `x`. Lucas no puede escribir adentro del archivo de root, pero puede sacarlo y poner uno suyo con ese nombre. La primera opción lee bien los permisos del archivo y no mira los de la carpeta. Hoy vuelve: importa quién puede cambiar lo que otro va a ejecutar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un servidor web lee su configuración al arrancar. Alguien corrige el archivo, lo guarda, mira la página y sigue igual. El archivo quedó bien escrito. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle al servicio que la vuelva a leer, o reiniciarlo",
+        "Cambiar los permisos del archivo para que el servicio lo pueda escribir",
+        "Esperar: el sistema le avisa al servicio cuando cambia un archivo"
+      ],
+      "correcta": 0,
+      "explicacion": "Falta que el servicio la lea de nuevo. Como viste en El servidor Linux de base, lo escrito en el disco y lo que el programa tiene cargado son dos estados. La segunda opción confunde leer con escribir: para tomar un cambio, el servicio solo necesita leer. La tercera supone un aviso que ese servicio no recibe. En esta clase, la misma persona necesita las dos cosas: corregir el archivo y reiniciar el servicio."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A una pasante le dan permiso para cargar fotos en el sitio de un club. La prueba que hicieron fue cargar tres fotos, y salió bien. Alguien anota: «permiso mínimo, comprobado». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: se probó tres veces la tarea que tenía que hacer",
+        "Que falta probar algo que no tendría que poder, como borrar una página",
+        "Que falta probar con más fotos y desde otra computadora"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta el otro lado. Como viste en Defensa en capas, el privilegio mínimo tiene dos mitades: puede hacer su tarea y no puede hacer lo demás. Las tres fotos prueban la primera mitad, tres veces. Con un permiso de administradora también habrían salido bien. Más fotos u otra computadora repiten lo mismo. En esta clase vas a probar los dos lados de cada regla."
+    }
+  ]
+}

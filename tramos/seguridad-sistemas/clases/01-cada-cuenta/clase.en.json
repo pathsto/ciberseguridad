@@ -1,0 +1,103 @@
+{
+  "original": "54e9d5d5d5b9",
+  "titulo": "Every account, with an owner and a reason",
+  "saber_antes": [
+    "Work in the terminal of a virtual machine with Debian and use `sudo`, as in classes 3 and 13 of Computer architecture and operating systems. Without a virtual machine, the class comes with saved output.",
+    "Say which class of permissions an account gets on a file, as in class 9 of that stage.",
+    "Tell two factors from two alternative routes and test both sides of a permission, as in classes 5 and 14 of Introduction to security.",
+    "You don't need to have used SSH: the class explains what's needed."
+  ],
+  "entender": [
+    "Why locking a password doesn't close an account, and what stays open after expiring it.",
+    "Why each account needs someone who answers for it, and what happens to its files when it stops existing."
+  ],
+  "construir": {
+    "que": "A table of a machine's accounts, with person responsible, reason, state and the test for each one, and a complete removal done step by step on a virtual machine of your own.",
+    "comprobar": "Before each change, write down by which routes it will be possible to get in. Then test all three: password, SSH key and `su`. If your table counts an account as closed because `passwd -S` shows an `L`, there's a mistake: look at `chage -l` and at whether it has a key. `sudo bash check.sh` compares your table with the real state of the accounts."
+  },
+  "objetivos": [
+    "Compare a list of people and services with a machine's accounts, and say which are extra, which are missing and which have nobody responsible.",
+    "Tell a locked password from an expired account with `passwd -S` and `chage -l`.",
+    "Predict and check by which routes an account can be entered in each state.",
+    "Find the files that would be left without an owner before deleting an account, and explain who could inherit them.",
+    "Put the steps of a removal in order: close, cut off what's open, review the files and delete."
+  ],
+  "bibliografia": {
+    "debian-cuentas-es": {
+      "para_que": "The Spanish edition. §8.4.4 is the first reading in the practice: how an account is closed and why locking the password isn't enough."
+    },
+    "debian-cuentas-en": {
+      "para_que": "The same section, in English."
+    },
+    "anssi-linux": {
+      "para_que": "In English. §6.2 is the second reading: which accounts to remove and why each service has its own."
+    },
+    "passwd-man": {
+      "para_que": "In English. What `passwd -l` locks, what it doesn't, and what each letter of `passwd -S` means."
+    },
+    "shadow-man": {
+      "para_que": "In English. What each field of `/etc/shadow` stores, where both states live."
+    },
+    "usermod-man": {
+      "para_que": "In English. The `-L` and `-e` options, used together to close an account."
+    },
+    "chage-man": {
+      "para_que": "In English. What the expiry date means: the first day the account is no longer used."
+    },
+    "pam-unix-man": {
+      "para_que": "In English. The module that looks at whether the account expired, whichever way the person comes in."
+    },
+    "sshd-config-man": {
+      "para_que": "In English. `UsePAM`: why the SSH server also looks at the expiry when someone gets in with a key."
+    },
+    "userdel-man": {
+      "para_que": "In English. What `userdel` deletes and what it leaves to be searched for by hand."
+    },
+    "find-man": {
+      "para_que": "In English. `-user` and `-nouser`, to find an account's files before and after deleting it."
+    },
+    "debian-politica-uid": {
+      "para_que": "In English. Which account numbers Debian uses for the system, for services and for people."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Nahuel's account (8 min)",
+      "texto": "Fictional case. Nahuel worked for two years at Vivero Quintral, a plant nursery. They connected to the nursery's machine from their laptop, without typing a password, because the laptop had a stored key. They left in October. That day Irupé, who runs the place, ran a command that locks an account's password and wrote down: “Nahuel: closed”. Can Nahuel get in today? What would you test to find out? And another thing: on the machine there's an account, `etiquetas`, that nobody remembers the purpose of. Someone suggests deleting it now. What would you look at first? Answer without looking anything up and explain why. Also note down what test would make you change your mind. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "An account is a line (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Extra, missing or out of sight? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two states, two commands (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Can they get in? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Close, cut off and then delete (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What's left behind (5 min)"
+    },
+    "practica": {
+      "titulo": "The nursery, account by account (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for removing people (17 min)",
+      "pista": "For each statement, ask yourself what it's about: the password, the account, what's already open or the number a file stores. And when each thing is looked at."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your reviewed decision (20 min)"
+    }
+  }
+}
