@@ -1,0 +1,55 @@
+{
+  "original": "8e2339cc6a04",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a port there were 50 entries without permission in a month; it’s known because they reviewed all the cameras. Rule A raised 20 alerts and 15 were for those entries. Rule B raised 200 and 40 were for those entries. Each alert is for a different entry. What can be said?",
+      "opciones": [
+        "A is better: 75 in every 100 alerts are useful, against 20 in every 100",
+        "B is better at everything: it found 40 entries, and A only 15",
+        "B finds more and costs more: you have to read 160 alerts by mistake"
+      ],
+      "explicacion": "A has a precision of 75% and a sensitivity of 30%. B has a precision of 20% and a sensitivity of 80%. Neither wins at everything. With A you read 5 alerts by mistake and 35 entries get away; with B you read 160 and 10 get away. Choosing depends on what it costs to read an alert and what an entry that nobody saw costs. Looking at a single measure always leaves an easy winner, and hides what you pay."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In March 30% of a rule’s alerts were useful. In April, 60%. All the alerts of both months were reviewed with the same criterion, and nobody touched the rule. Which conclusion does that support?",
+      "opciones": [
+        "In April fewer problems got past it than in March",
+        "It isn’t enough to say the rule detects better: how many problems there were may have changed",
+        "The rule learned from March’s alerts and now makes fewer mistakes"
+      ],
+      "explicacion": "Precision goes up by itself if there are more problems or less normal activity, without the rule changing. The first option is about sensitivity, and nobody counted how many problems there were. The third invents a change the case rules out: nobody touched the rule. Before celebrating or worrying about a change in precision, you have to ask what happened to the base rate."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. To test a rule, someone runs the same program 30 times in a row, which makes the same change from the same account and the same machine. The rule raises an alert all 30 times. What ceiling would you give for “changes without permission”?",
+      "opciones": [
+        "About 10%, because it’s 30 tests without failures",
+        "None: it’s a single case, repeated 30 times",
+        "0%, because the rule always raised an alert"
+      ],
+      "explicacion": "None. The rule of three assumes 30 separate cases that could turn out differently. Here one was repeated: if the rule sees that change, it sees it all 30 times. It lets you say that that change, from that account and that machine, raises an alert. The 10% gets the sum right and the assumption wrong, which is the easiest mistake to make because the number comes out the same."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A rule exempts the backup service with `AND NOT actor = 'copias'`. They planted 30 test changes, all with the actor filled in, and all 30 raised an alert. In the real logs, 8 in every 100 changes arrive with `actor` set to `NULL`. What happens with those?",
+      "opciones": [
+        "The rule doesn’t see them, and the ceiling from the 30 cases says nothing about them",
+        "The rule raises an alert on all of them, because they aren’t the backup service’s",
+        "Up to 10 in every 100 get away, as the rule of three says"
+      ],
+      "explicacion": "The condition gives unknown when the actor is `NULL`, and the row is left out: the rule raises an alert on none of them. The 30 cases had the actor filled in, so they never tested that form. Two criteria come together: how SQL treats missing data, from class 3 of Data, and that the ceiling holds for cases like the planted ones. A good set of cases includes one with each piece of data that can be missing."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Two people decide the same 40 drawn alerts separately. One finds 8 useful and the other 14. When they compare, they see that one counted as allowed what was authorized after the fact and the other didn’t. Which number goes in the report?",
+      "opciones": [
+        "11, the average of the two",
+        "None yet: what counts as useful has to be written down, and they have to be decided again",
+        "14, because it’s best to keep the one that found more problems"
+      ],
+      "explicacion": "None yet. They don’t disagree about the alerts but about what “useful” means, and that’s decided and written down before counting. The average mixes two questions and answers neither. Choosing the higher one, or the lower one, is choosing the result. Once the criterion is written, the 40 are decided again and only then is the range worked out."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An agent sums up the measurement of a rule at a ski resort: “Precision of 96%. Last month, about 864 of the 900 alerts were true. It also detected all 20 test cases, so nothing gets past it.” This is what was done. A test with 50 false passes and 50 good ones: it raised an alert on 48 and on 2. For the month: 45 of the 900 alerts were drawn and 9 were true; the 95% range goes from 89 to 308. The 20 test cases were planted at a single turnstile, on different days. Correct the text: what holds, what’s wrong, what’s missing and how you’d write it.",
+      "respuesta_modelo": "It holds that in the test the precision was 96%: 48 of 50 alerts. The 864 is wrong: it applies the test’s 96% to the month’s alerts, and the sample gave 9 out of 45, with a range from 89 to 308. “Nothing gets past it” doesn’t hold: with 20 cases and none missed, up to about 15% could get away at that turnstile, and in the test 2 out of 50 got past it. The other turnstiles still have to be measured. Text: “In a test with half false passes, 48 of 50 alerts were true. Last month, of 45 alerts drawn from 900, 9 were true: between 89 and 308 in total. Of 20 cases planted at one turnstile all raised an alert: of cases like that, up to about 15% could get away. We didn’t measure the other turnstiles.”",
+      "explicacion": "The original text has one true fact and two leaps: from the test to the month, and from “I saw no failures” to “there are no failures”. Your version may be different: check that each number says over how many cases it was measured and where they came from. With 20 cases the rule of three gives 15% and the sum without the shortcut, about 14%: both are fine. If you also said that in the test the sensitivity was 96% too, even better: it’s 48 of 50 false passes, a different 50."
+    }
+  }
+}
