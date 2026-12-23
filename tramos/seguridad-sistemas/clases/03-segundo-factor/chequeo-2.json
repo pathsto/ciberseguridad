@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Alguien se lleva una copia de la base de datos de dos sitios. El primero comprueba códigos TOTP, y los secretos están ahí sin cifrar. El segundo comprueba passkeys. ¿Qué puede hacer con lo que copió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Calcular códigos del primero; para el segundo no puede firmar",
+        "Nada: los dos sitios guardan algo que solo sirve para comparar",
+        "Pasar el segundo factor en los dos: lo guardado alcanza para comprobar"
+      ],
+      "correcta": 0,
+      "explicacion": "Calcular los códigos del primero. El servidor hace la misma cuenta que el teléfono, así que guarda el mismo secreto. El segundo guarda claves públicas, que comprueban y no firman. El error más probable es pensar que lo que alcanza para comprobar alcanza para entrar: es cierto con un secreto compartido y falso con una firma."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. A un sitio le llega una respuesta de passkey con todo en orden: tipo, origen, RP ID, banderas y firma. El desafío no es el de este ingreso, sino uno de la semana pasada. ¿Qué tiene que hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aceptarla: la firma muestra que la hizo la clave correcta",
+        "Aceptarla y anotar en el registro que el desafío era viejo",
+        "Rechazarla: puede ser una respuesta guardada y vuelta a mandar"
+      ],
+      "correcta": 2,
+      "explicacion": "Rechazarla. La firma de la semana pasada sigue pasando, porque una firma no vence. Lo único que muestra que la respuesta es de ahora es el desafío, que el sitio acaba de inventar. El error más probable es confiar en que «la firma pasa»: dice quién firmó y qué, no cuándo. Anotarlo sirve, y no reemplaza el rechazo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un club de ajedrez usa el RP ID `club.example`. Los socios entran en `https://socios.club.example`. Las fotos están en `https://fotos.club.example`, que maneja otra empresa. A la página de socios le llega una respuesta con origen `https://fotos.club.example`. El RP ID, el desafío y la firma están bien. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aceptarla: los dos nombres terminan igual que el RP ID",
+        "Rechazarla: ese origen no es el que espera la página de socios",
+        "Rechazarla: un RP ID no puede servir para dos páginas"
+      ],
+      "correcta": 1,
+      "explicacion": "Rechazarla por el origen. La página de socios espera el suyo, completo. Si aceptara cualquier nombre que termine en `club.example`, una falla en la página de fotos alcanzaría para entrar como socio. La tercera opción llega a lo mismo por una razón falsa: un RP ID puede cubrir varias páginas, y por eso conviene elegirlo angosto."
+    }
+  ]
+}

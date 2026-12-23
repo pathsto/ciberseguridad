@@ -1,0 +1,32 @@
+{
+  "original": "42cf68051d9f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a computer, an AI agent reads strangers’ messages. The router drops every connection that starts outside and lets back in the replies to those that start inside. A message convinces the agent to upload a file to an internet site. What does that router stop?",
+      "opciones": [
+        "The upload: it’s to a site the router doesn’t know",
+        "Nothing: the connection starts inside",
+        "The site’s confirmation, so the upload doesn’t finish"
+      ],
+      "explicacion": "Nothing. The filter looks at who starts, and here the agent starts. The confirmation goes through too, because it’s the reply in a conversation that was already allowed to start. The most likely mistake is the first option: a filter like this doesn’t compare the destination with a list, unless someone writes one. That’s what egress filtering is for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A proxy’s log says that the `agente` host asked for `CONNECT fotos.example:443` and that 12 MB went up. What can be stated from that line?",
+      "opciones": [
+        "That 12 MB of photos were uploaded to the site `fotos.example`",
+        "That someone stole data, because an agent doesn’t upload that much",
+        "That this host asked to go there and that 12 MB went up through the tunnel"
+      ],
+      "explicacion": "Only the last one. The proxy knows the name, the port and the amount. It doesn’t look inside the tunnel. The most likely mistake is the first option, because the site’s name (`fotos` means photos) suggests the content: it could be photos, spreadsheets or anything else. That it’s a theft isn’t in the line either. It’s a question to follow up on the host."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A key workshop sets up a proxy with a short list of names and configures it in every program on the `agente` host. The router lets that host out to any destination. A new program doesn’t have that setting. What happens to its requests?",
+      "opciones": [
+        "They go out directly, and the list isn’t applied",
+        "The proxy stops them, because they aren’t in the list",
+        "The router sends them to the proxy, which is the one that decides"
+      ],
+      "explicacion": "They go out directly. The proxy decides only about what it’s asked for, and that program doesn’t ask it for anything. The router doesn’t divert them: it does what its rules say, and there they say that everything can go out. It’s fixed by letting `agente` reach nothing but the proxy and the DNS server. With that, the new program fails, someone notices and configures it."
+    }
+  }
+}

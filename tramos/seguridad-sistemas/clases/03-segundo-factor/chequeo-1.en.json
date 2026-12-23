@@ -1,0 +1,32 @@
+{
+  "original": "b7bc14c4d827",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. The booking system of a printing workshop accepts the code for the current step and the one for the previous step. A phone showed a code from 18:20:00 to 18:20:29 and nobody used it. It arrives at 18:20:55. The clocks agree. What does the system do?",
+      "opciones": [
+        "It accepts it: it’s the one for the previous step",
+        "It rejects it: the phone is already showing another",
+        "It rejects it: more than 30 seconds have passed since 18:20:00"
+      ],
+      "explicacion": "It accepts it. At 18:20:55 the current step started at 18:20:30, and the code is from the previous step. The most likely mistake is to think a code stops being valid when it disappears from the screen. What decides is the server’s window, not what the phone shows. At 18:21:00 it would already have rejected it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A person gets in with a code. Right away the page closes, they open it again and type the same code, which is still on the phone’s screen. What does the server have to do?",
+      "opciones": [
+        "Accept it, because it’s still inside the window",
+        "Reject it, and the person waits for the next code",
+        "Accept it if it comes from the same computer"
+      ],
+      "explicacion": "Reject it. Each code works only once, even if the one repeating it is the same person. The server can’t tell them apart from someone who copied it. Coming from the same computer doesn’t change the rule: the standard forbids the second use with no exceptions. Waiting a few seconds is the cost."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The server of an aquarium shop accepts a correct code for Greta’s account. Leave aside that someone may have guessed it by chance. What has been proved?",
+      "opciones": [
+        "That Greta had her phone in her hand at that moment",
+        "That the code was typed on the shop’s page",
+        "That whoever sent it had the secret or got hold of the code recently"
+      ],
+      "explicacion": "That someone had the secret or got hold of a recent code. It may have been Greta. It may also have been someone she dictated it to, or who saw it on her screen. The most likely mistake is the first option: the code was computed with the phone’s secret, and that doesn’t tell you who sent it. Nor does it say where it was typed: it’s just six digits."
+    }
+  }
+}

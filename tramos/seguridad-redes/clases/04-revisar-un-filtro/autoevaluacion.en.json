@@ -1,0 +1,55 @@
+{
+  "original": "d576276c3af6",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a piano factory, rule 5 accepts from `taller` to `planos`, TCP 443. Rule 8 accepts from `taller`, only `banco3`, to `planos`, TCP 443, and its counter is at zero. You’re going to change rule 5 so that it names only `banco1` and `banco2`. In the table, all three benches need `planos`. What do you do with rule 8?",
+      "opciones": [
+        "I remove it: it’s repeated, and its counter at zero confirms it",
+        "I keep it: once 5 is narrowed, it’s the one that allows `banco3`",
+        "I move it above 5, so that its counter starts to move"
+      ],
+      "explicacion": "Keep it. Today it’s repeated, because 5 decides first and orders the same. With 5 narrowed, `banco3` no longer matches it and its permission depends on 8. Removing a repeated rule is safe as long as the one that covers it stays: if you change both at once, you have to look at the result and not at what each one was before. Moving it changes who counts, not who is allowed."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A museum’s router has an `inet` table. One rule drops what comes in through `salas` towards `192.168.77.12`, TCP 3306. The policy is `accept`. From `salas`, over IPv4, the connection to 3306 doesn’t open. What’s missing before you can say that `salas` can’t reach that database?",
+      "opciones": [
+        "Nothing: the table is `inet`, so the rule holds for both families",
+        "Knowing how many packets the rule counted in the last month",
+        "Testing over IPv6, if that machine has an IPv6 address"
+      ],
+      "explicacion": "Testing over IPv6. The `inet` table sees both families, but only an IPv4 packet meets the condition `ip daddr`. An IPv6 one carries on to the policy, which here accepts. The counter would tell you how many attempts it dropped, and nothing about the ones that went another way."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. With a publishing house’s new filter, nothing that shouldn’t get through does, over IPv4 and over IPv6, in twelve tests out of twelve. An hour later three offices call: they can’t work. What was missing from the test?",
+      "opciones": [
+        "Repeating the twelve tests from another interface of the router",
+        "Including what did have to get through, over both families",
+        "Looking at the counters of the rules that drop"
+      ],
+      "explicacion": "The necessary connections. A filter that lets nothing through also gets twelve out of twelve on a list made only of what is forbidden. The list has both columns and is run in full before and after. Repeating the same tests from somewhere else, or counting what was dropped, still looks at the half that was already fine."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A rule allows the agent that organizes a radio station’s archive to reach the server `grabaciones`. It says: `comment \"motivo: ordenar el archivo; dueño: producción; revisar: 2027-03-01\"` (reason: organize the archive; owner: production; review: 1 March). Today is 1 March and the counter shows 900 connections in the month. What decides whether the rule stays?",
+      "opciones": [
+        "The 900 connections: if it’s used that much, the task goes on and it’s needed",
+        "The date: the day has come, so the rule is removed",
+        "What production answers about whether that task goes on and what it needs"
+      ],
+      "explicacion": "Production’s answer. The date says when to ask, not what to answer. The 900 connections prove that something uses it: it may be the task, or the same agent doing something else with a permission it was left with. The use helps you prepare the question, for example at what time it connects and to which port."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A rehearsal studio joins `salas` (`10.90.1.0/24`) and `servicios` (`10.90.2.0/24`), with IPv4 only. The `forward` policy is to drop. The rules: 1, accept `established,related`; 2, accept what comes in through `salas` towards `turnos` (`10.90.2.5`), TCP 80 and 443; 3, drop `10.90.1.40` towards `turnos`, TCP 443; 4, accept `10.90.1.8` towards `mezclas` (`10.90.2.9`), TCP 445, with its counter at zero. The table says: all the rooms use `turnos` on 443; `10.90.1.8` saves to `mezclas`, TCP 445, when each record is finished; and the tablet at the entrance, `10.90.1.40`, must not reach `turnos`. Say what state each rule from 2 to 4 is in and which connection you’d use to show it. Then write, in words and in order, the filter you’d load, and two tests: one that has to get through and one that doesn’t.",
+      "respuesta_modelo": "Rule 2 is too broad: no row asks for port 80, and a connection from any room to `10.90.2.5:80`, which gets through, shows it. Rule 3 is shadowed: `10.90.1.40` to `10.90.2.5:443` is accepted by rule 2 first. Rule 4 does decide something: `10.90.1.8` to `10.90.2.9:445` reaches it. It’s at zero because no record was finished, or because counting began recently: I ask. It lacks the interface: today a packet that comes in some other way with that address meets it. The filter, in order: drop what comes in through `salas` with a source that isn’t from `10.90.1.0/24`, and the same with `servicios` and its network; accept `established,related`; drop `10.90.1.40` towards `turnos`; accept from `salas` to `turnos`, TCP 443; accept, through `salas`, `10.90.1.8` to `mezclas`, TCP 445. Each with a reason, an owner and a date. A new connection from `10.90.1.8` to `turnos`, 443, has to get through, and the one from `10.90.1.40` to the same place must not. I run them with the earlier filter and with the new one: the second gets through before and not after.",
+      "explicacion": "The most likely mistake is to remove rule 3 because it’s at zero, or to leave it where it is when narrowing rule 2. Either way the tablet still gets in, because “all the rooms” includes it: here the ban is needed and it has to go **before** the permission. With the policy at `drop`, a rule that drops is usually unnecessary; this one isn’t, because it cuts a piece out of a bigger permission. Writing the permission without that address is valid too, for example with `ip saddr != 10.90.1.40`. If your order is different, follow the two connections by hand: if the tablet’s doesn’t get through and the others do, it’s right."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. In a filter, the first `forward` rule drops what comes in through `patio` with a source that isn’t from that network. In one day, its counter went from 0 to 5,200. What can you write in the report?",
+      "opciones": [
+        "That 5,200 packets came in through `patio` with a source that isn’t from that network, and that you need to find which machine sends them",
+        "That someone connected in `patio` tried to pass themselves off as a machine from another network, and that the filter stopped it",
+        "That the rule is badly written, because a filter that was working well can’t drop that much in one day without anyone changing something"
+      ],
+      "explicacion": "The first: what was counted and what is still to be found out. A machine with its address set wrong, or plugged into the wrong network, produces the same thing as someone lying, and can send thousands of packets with no bad intent. The second option adds an intention that the counter doesn’t show. The third dismisses the signal because it’s big, and that’s what the rule was put there for."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "c0a775a52f3f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a dry cleaner’s, the address of `caja` (till) appears at `:21`, which is the one on the list, then at `:b4`, then at `:21` again and at `:b4` again, for ten minutes. Which explanation is weakened by that?",
+      "opciones": [
+        "That someone set that address on another host by mistake",
+        "That the card `:21` in `caja` was replaced by `:b4`",
+        "That another host is using that address on purpose"
+      ],
+      "explicacion": "The replacement. If the card `:21` were no longer there, it wouldn’t keep sending. The other two still stand, and for the same reason: in both there are two hosts with the same address, and the packets look the same. To separate them you have to go beyond the capture and find the host `:b4`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a bookshop a second DHCP offer appears, with the MAC `:c7`. Two explanations are left: a home router plugged in wrongly, or a device put there on purpose. Which fact helps most to separate them?",
+      "opciones": [
+        "Which switch port `:c7` came in on, and what’s plugged in there",
+        "Whether the address it offered is in the same range as the others",
+        "Whether `:c7` offers again when another computer is turned on"
+      ],
+      "explicacion": "The port. The switch writes it down, and it leads to a cable, to a device and to someone who may know why it’s there. The range it offers is chosen by whoever configures the device, and both explanations allow any. That it offers again is also expected in both cases: it shows that it’s still on, and not what it is. A fact separates when you’d expect it to be different depending on the explanation."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. On a network, a router advertisement appears that doesn’t belong. Someone read that they’re almost always accidents and wants to close the case without looking for the host. What’s the best thing to do?",
+      "opciones": [
+        "Close it as an accident, because that’s what almost always happens",
+        "Report an attack as long as no one shows otherwise",
+        "Look for the host: what’s common says where to start"
+      ],
+      "explicacion": "Look for it. That accidents are common is a good reason to check first whether someone plugged in a router or shared their Internet connection. It doesn’t say what happened here, and meanwhile the advertisement keeps affecting the hosts. The second option makes the opposite mistake: it writes down an intention that no packet shows. Besides, RFC 6104 says that in 2011, about the networks its authors knew."
+    }
+  }
+}

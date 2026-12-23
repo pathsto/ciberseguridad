@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un mareógrafo mide la altura del agua en un puerto, y un programa la anota con el rol `muelle`. Ese rol puede agregar filas en `mareas`, y no puede corregirlas ni borrarlas. Hay una anotación de las 10 que nadie recuerda haber visto. ¿Qué se puede decir de ella?",
+      "opciones": [
+        "Que es cierta: `muelle` no puede cambiar lo que anotó",
+        "Que `muelle` no la corrigió después, pero pudo agregarla falsa",
+        "Que no la escribió `muelle`: agregar filas pide también permiso para verlas"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no la corrigió, y nada más. No poder cambiar lo anotado cuida lo viejo; no impide inventar algo nuevo. La primera opción confunde esas dos cosas. La tercera agrega un permiso que no hace falta: `INSERT` y `SELECT` se dan por separado. Es de las clases 13 y 15."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Se rompió el disco de una fábrica de paraguas. Hay dos copias: la del domingo, que se restauró y se comparó, y la del martes, que terminó sin errores y nadie probó. ¿Qué hacés primero?",
+      "opciones": [
+        "Restaurar la del martes en una base nueva y revisarla, con la del domingo a mano",
+        "Restaurar la del martes sobre la base dañada, porque es la más nueva",
+        "Restaurar la del domingo y borrar la del martes, porque no está probada"
+      ],
+      "correcta": 0,
+      "explicacion": "Probar la del martes aparte. Si está bien, se pierden menos días; si no, queda la del domingo, y se dice qué falta. Escribir sobre la base dañada destruye algo que quizás todavía sirva. Y «sin probar» no quiere decir «mala»: borrarla tira dos días que tal vez estaban. Es de la clase 14."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Queda una sola entrada para un baile de máscaras. Dos ventanillas leen `quedan = 1` casi al mismo tiempo. Cada una corre `UPDATE bailes SET quedan = quedan - 1 WHERE id = 7 AND quedan > 0`. ¿Qué cantidad de filas informa cada una y qué tiene que hacer el programa con ese número?",
+      "respuesta_modelo": "La primera informa 1 fila y la segunda, 0: cuando le toca, la base vuelve a mirar la condición y ya no quedan entradas. El programa tiene que tratar el 0 como «no se vendió»: no registra la venta y se lo dice a la persona. Si no mira el número, entrega una entrada que no existe.",
+      "explicacion": "La lectura previa ya era vieja cuando la segunda escribió. Lo que protege es que la condición esté en la misma instrucción que cambia la fila, y después leer cuántas cambió. Un 0 no es un error de la base: el programa que solo mira si hubo errores no se entera. Es de la clase 10."
+    }
+  ]
+}

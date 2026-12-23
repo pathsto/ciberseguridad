@@ -1,5 +1,5 @@
 {
-  "original": "1c34910acbb5",
+  "original": "195d38e56389",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -55,7 +55,27 @@
     },
     "nist-autenticacion": {
       "titulo": "Digital Identity Guidelines: Authentication and Authenticator Management, SP 800-63B-4",
-      "por_que": "Class 3. Read: §3.2.5. Says why a code typed by hand does not withstand a fake site and what ties a response to the real one."
+      "por_que": "Class 3. Read: §§3.1.4.2, 3.2.2 and 3.2.5. Says how to look after the secrets and limit attempts, why a code typed by hand does not withstand a fake site and what ties a response to the real one."
+    },
+    "webauthn-w3c": {
+      "titulo": "Web Authentication: An API for accessing Public Key Credentials, Level 3",
+      "por_que": "Class 3. Partly read: §§5.1.4, 5.11, 6.1, 7.2 and 13.4.9. It’s the passkey standard, in its version of 25 August 2026: what gets signed, how much each flag is worth, when the browser refuses and which steps the server follows. Link only."
+    },
+    "hotp-rfc": {
+      "titulo": "RFC 4226: HOTP: An HMAC-Based One-Time Password Algorithm",
+      "por_que": "Class 3. Partly read: §5.3. Defines how to get from the HMAC to the digits of the code; RFC 6238 uses it as is. Link only."
+    },
+    "python-hmac-es": {
+      "titulo": "hmac: Keyed-Hashing for Message Authentication (in Spanish)",
+      "por_que": "Class 3. Partly read: `hmac.digest`. The Spanish edition has parts in English. Link only."
+    },
+    "python-hmac-en": {
+      "titulo": "hmac: Keyed-Hashing for Message Authentication",
+      "por_que": "Class 3. The same page in English. Partly read: `hmac.digest`. Link only."
+    },
+    "cryptography-ec": {
+      "titulo": "cryptography: Elliptic curve cryptography",
+      "por_que": "Class 3. Partly read: “Elliptic Curve Signature Algorithms”. Shows how to sign and verify with ECDSA; the lab uses it with P-384. Link only."
     },
     "nist-poscuantica": {
       "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
@@ -216,6 +236,34 @@
     "needrestart-man": {
       "titulo": "needrestart(1)",
       "por_que": "Class 9. Read in full. Looks for programs still using old files after an update. Link only."
+    },
+    "debian-rastreador-guia": {
+      "titulo": "Security Tracker (security team documentation)",
+      "por_que": "Class 9. Read: what unfixed, not-affected and unimportant mean, and how the site is built from that data. It is a guide for the people who enter it. Link only."
+    },
+    "apt-secure-man": {
+      "titulo": "apt-secure(8)",
+      "por_que": "Class 9. Read in full. Says what the index signature protects, what it does not, and where keys go in Debian 13. Link only."
+    },
+    "sqv-man": {
+      "titulo": "sqv(1)",
+      "por_que": "Class 9. Read: the description and the options. It is the program apt uses to verify signatures in Debian 13. Link only."
+    },
+    "openpgp-rfc": {
+      "titulo": "OpenPGP, RFC 9580",
+      "por_que": "Class 9. Read: §7. Defines which part of a signed text is covered, and that spaces at the end of a line do not count. Link only."
+    },
+    "dsa-xz": {
+      "titulo": "DSA-5649-1: xz-utils security update",
+      "por_que": "Class 9. Read in full. The malicious code came in the original project's own files and reached Debian's testing branches. Shows what a signature does not check. Link only."
+    },
+    "deb-version-man": {
+      "titulo": "deb-version(7)",
+      "por_que": "Class 9. Read in full. Explains the three parts of a version number and how they sort, including the tilde and the epoch. Link only."
+    },
+    "proc-exe-man": {
+      "titulo": "proc_pid_exe(5)",
+      "por_que": "Class 9. Read in full, together with the part of proc_pid_maps(5) on deleted files. Explains when “(deleted)” appears and which permission you need to look. Link only."
     },
     "nist-discos": {
       "titulo": "Guide to Storage Encryption Technologies for End User Devices, SP 800-111",

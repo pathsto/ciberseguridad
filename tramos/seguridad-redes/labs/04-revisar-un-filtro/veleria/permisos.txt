@@ -1,0 +1,9 @@
+# Lo que tiene que pasar. Lo que no está en una fila, no tiene que pasar.
+# fila | desde | hacia | protocolo | puerto | familias | dueño | para qué y cuándo
+P1 | oficina | pedidos | tcp | 8080 | ipv4 ipv6 | administración | cargar y consultar pedidos, todos los días
+P2 | diseno  | moldes  | tcp | 8443 | ipv4 ipv6 | diseño         | guardar los moldes de cada vela, todos los días
+P3 | taller  | pedidos | tcp | 8080 | ipv4 ipv6 | taller         | ver qué se cose hoy, desde cualquier equipo del taller
+P4 | corte   | moldes  | tcp | 8443 | ipv4 ipv6 | taller         | bajar el molde antes de cortar
+P5 | medidor | copias  | tcp | 9000 | ipv4      | depósito       | guardar la medición de los rollos; ver tareas.txt
+P6 | diseno  | router  | tcp | 22   | ipv4 ipv6 | sistemas       | administrar el router
+# Dicho en la reunión: a copias no se entra por SSH desde ninguna otra red. Se la administra con su teclado.

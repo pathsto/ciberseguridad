@@ -16,10 +16,24 @@ def informar(bien, texto):
     print("bien " if bien else "FALLA", texto, flush=True)
 
 
-def puerto_libre():
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        s.bind((LOCAL, 0))
-        return s.getsockname()[1]
+def reservar_puerto():
+    """Devuelve un puerto TCP libre y el socket que lo reserva mientras no se cierre.
+
+    El servidor tiene que abrir el puerto él mismo, así que acá no se puede dejar
+    ocupado. La reserva es el mismo número en UDP, que no le molesta: otro
+    comprobador que corra a la vez no la consigue y prueba con el siguiente. El
+    rango queda fuera del que usa el sistema para los puertos que elige solo.
+    """
+    for puerto in range(22000, 23000):
+        reserva = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            reserva.bind((LOCAL, puerto))
+            with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+                s.bind((LOCAL, puerto))
+            return puerto, reserva
+        except OSError:
+            reserva.close()
+    sys.exit("No hay un puerto libre entre 22000 y 22999.")
 
 
 def leer_hasta_el_cierre(s, espera):
@@ -63,7 +77,7 @@ def main():
     programa = Path(sys.argv[1]).expanduser()
     if not programa.is_file():
         sys.exit(f"No encuentro {programa}")
-    puerto = puerto_libre()
+    puerto, reserva = reservar_puerto()
     proceso = subprocess.Popen([sys.executable, "-u", str(programa), str(puerto)], text=True,
                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     escrito, listo = [], threading.Event()
@@ -101,6 +115,7 @@ def main():
     finally:
         proceso.kill()
         proceso.wait()
+        reserva.close()
     if fallas:
         if escrito:
             print("Lo último que escribió tu servidor:", escrito[-1])

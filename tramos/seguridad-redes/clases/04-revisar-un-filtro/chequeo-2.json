@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un laboratorio fotográfico, la tabla de permisos tiene cinco filas. En dos semanas de tráfico se vieron cuatro de esas filas y, además, conexiones de `escaner` a `facturas`, que no figuran en la tabla. ¿Qué permisos escribís en el filtro nuevo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los cuatro que se vieron, y la quinta fila si alguien reclama",
+        "Los cinco de la tabla, y pregunto qué es lo de `escaner` a `facturas`",
+        "Los cinco de la tabla y lo de `escaner` a `facturas`, para no cortar nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Los cinco, y una pregunta. La fila que no se vio puede ser una tarea que corre una vez por mes: esperar el reclamo es cortarla a sabiendas. Lo de `escaner` a `facturas` puede ser una tarea que nadie anotó o algo que no tendría que pasar, y el tráfico no lo distingue. Permitirlo «para no cortar» convierte un hecho en una autorización. Si alguien responde por esa tarea, primero va la fila y después la regla."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una regla tiene `comment \"motivo: feria de abril; dueño: ventas; revisar: 2027-05-02\"`. Hoy es 10 de mayo y nadie tocó el router. ¿Qué pasa con las conexiones que esa regla permite?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejaron de pasar el 2 de mayo, cuando venció la regla",
+        "Pasan, pero `nft` avisa cada vez que muestra la lista",
+        "Siguen pasando igual que en abril"
+      ],
+      "correcta": 2,
+      "explicacion": "Siguen pasando. Para `nft`, el comentario es un texto: no lo interpreta, no corta nada y no avisa. La fecha sirve si alguien mira la lista ese día y le pregunta a ventas. Creer que la regla vence sola es peor que no poner fecha, porque nadie la va a mirar."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La regla 3 acepta todo de `cocina` a `servidores`. La 7 descarta de `cocina` a `menu`, TCP 8080: tiene años y el contador en cero. Cambiás la 3 por una que permite solo de `cocina` a `menu`, TCP 8080, y la ponés al final de la lista. ¿Qué pasa con `cocina` a `menu`, TCP 8080?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se corta: la 7, que no decidía nunca, ahora está antes",
+        "Pasa: la regla nueva la nombra con más precisión que la 7",
+        "Pasa: la 7 estaba en cero, así que no tiene efecto"
+      ],
+      "correcta": 0,
+      "explicacion": "Se corta. La 7 estaba en cero porque la 3 decidía antes. Sin la 3, esa conexión llega a la 7, que la descarta, y la nueva no se llega a mirar. La segunda opción sería cierta en una tabla de rutas, donde gana la más específica; en una cadena gana la que está antes. La tercera toma el cero como algo propio de la regla, y dependía de lo que tenía arriba."
+    }
+  ]
+}

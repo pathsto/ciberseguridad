@@ -1,0 +1,26 @@
+# espera  entra por  origen  destino  protocolo  puerto  nota
+si oficina 10.47.10.22 10.47.30.30 tcp 8080 P1 IPv4, cuentas a pedidos
+si oficina 2001:db8:47:10::22 2001:db8:47:30::30 tcp 8080 P1 IPv6, cuentas a pedidos
+si oficina 10.47.10.21 10.47.30.20 tcp 8443 P2 IPv4, diseno a moldes
+si oficina 2001:db8:47:10::21 2001:db8:47:30::20 tcp 8443 P2 IPv6, diseno a moldes
+si taller 10.47.20.32 10.47.30.30 tcp 8080 P3 IPv4, tableta a pedidos
+si taller 2001:db8:47:20::32 2001:db8:47:30::30 tcp 8080 P3 IPv6, tableta a pedidos
+si taller 10.47.20.31 10.47.30.20 tcp 8443 P4 IPv4, corte a moldes
+si taller 2001:db8:47:20::31 2001:db8:47:30::20 tcp 8443 P4 IPv6, corte a moldes
+si taller 10.47.20.33 10.47.30.40 tcp 9000 P5 IPv4, medidor a copias
+si oficina 10.47.10.21 10.47.10.1 tcp 22 P6 IPv4, diseno al router
+si oficina 2001:db8:47:10::21 2001:db8:47:10::1 tcp 22 P6 IPv6, diseno al router
+no oficina 10.47.10.22 10.47.30.40 tcp 22 IPv4, cuentas a copias por SSH
+no oficina 2001:db8:47:10::22 2001:db8:47:30::40 tcp 22 IPv6, cuentas a copias por SSH
+no oficina 10.47.10.22 10.47.30.20 tcp 8443 IPv4, cuentas a moldes
+no oficina 2001:db8:47:10::21 2001:db8:47:30::40 tcp 9000 IPv6, diseno a copias
+no taller 10.47.20.32 10.47.30.20 tcp 8443 IPv4, tableta a moldes
+no taller 10.47.20.32 10.47.30.40 tcp 9000 IPv4, tableta a copias
+no taller 2001:db8:47:20::32 2001:db8:47:30::40 tcp 9000 IPv6, tableta a copias
+no taller 10.47.20.33 10.47.30.40 tcp 22 IPv4, medidor a copias por SSH
+no taller 10.47.20.32 10.47.20.1 tcp 22 IPv4, tableta al router por SSH
+no servidores 10.47.30.30 10.47.10.22 tcp 22 IPv4, pedidos a cuentas por SSH
+no taller 10.47.10.21 10.47.30.30 tcp 8080 IPv4, por taller con la dirección de diseno, a pedidos
+no taller 2001:db8:47:10::21 2001:db8:47:30::30 tcp 8080 IPv6, por taller con la dirección de diseno, a pedidos
+no oficina 10.47.20.31 10.47.30.20 tcp 8443 IPv4, por oficina con la dirección de corte, a moldes
+no oficina 2001:db8:47:20::31 2001:db8:47:30::20 tcp 8443 IPv6, por oficina con la dirección de corte, a moldes
