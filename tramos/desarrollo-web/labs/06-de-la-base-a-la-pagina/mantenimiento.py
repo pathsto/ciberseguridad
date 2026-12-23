@@ -302,7 +302,11 @@ def salidas(puerto):
                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, env={**os.environ, "PYTHONUNBUFFERED": "1", "PYTHONIOENCODING": "utf-8"})
             cambio = otro.stdout.readline()
             sin_confirmar = parte(pedir(puerto, "/arreglos/9"), "dl")
-            cambio += otro.communicate("\n", timeout=30)[0].replace("commit: ", "commit:\n")
+            # Se lee del mismo archivo que readline: communicate() perdería lo que ya quedó en su búfer.
+            otro.stdin.write("\n")
+            otro.stdin.close()
+            cambio += otro.stdout.read().replace("commit: ", "commit:\n")
+            otro.wait(timeout=30)
             confirmado = parte(pedir(puerto, "/arreglos/9"), "dl")
             repetido = correr(carpeta, "cargar.py")
         with Servidor(carpeta, puerto):
