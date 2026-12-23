@@ -1,0 +1,32 @@
+{
+  "original": "a305684b0474",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An agent can do 6 of the 10 tasks in a job. What do we know about the hours that job is going to need?",
+      "opciones": [
+        "That fewer than half the hours will be enough",
+        "That it will need the same hours as up to now",
+        "That information is missing to say how many it will need"
+      ],
+      "explicacion": "Information is missing. The 6 tasks may take one hour a week or thirty, and reviewing what the agent did takes time too. The most common mistake is the first option: it goes from counting tasks to counting hours as if they all took the same time. The second doesn’t follow either: some hours may be left free."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. One task takes 300 minutes a week: the agent does it and reviewing takes 80. Another takes 200: the agent helps, a person still does 120 and reviewing takes 30. How much is left free in total?",
+      "opciones": [
+        "270 minutes",
+        "380 minutes",
+        "420 minutes"
+      ],
+      "explicacion": "270: 300 − 80 = 220 in the first, and 200 − 120 − 30 = 50 in the second. 380 is the time released, without subtracting the review: that’s the most common mistake. 420 treats the second task as if the agent did all of it and subtracts only the first review."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An archive tried an agent that deletes duplicate photos. What it deletes can’t be recovered. If the agent deletes them on its own, 200 minutes are left free. If it suggests which to delete and a person decides, 90 are left free. With the three questions from the reading, what’s the cap?",
+      "opciones": [
+        "Does it",
+        "Helps",
+        "Stays out"
+      ],
+      "explicacion": "Helps. It was tried, so it passes the first question. On the second, the error can’t be undone: someone has to decide before anything is deleted. And with help there are still 90 minutes free. “Does it” gets carried away by the 200 and skips the second question. “Stays out” would be a possible choice below the cap, but it isn’t the cap."
+    }
+  }
+}
