@@ -29,10 +29,10 @@
     {
       "id": "final-4",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una editorial extrae un capítulo cuya huella coincide con la aprobada, pero el comando termina con error. ¿Cómo sigue?",
+      "enunciado": "Caso ficticio. Una editorial extrae un capítulo cuyo hash coincide con el aprobado, pero el comando termina con error. ¿Cómo sigue?",
       "opciones": [
         "Restaura todo el libro desde el mismo paquete",
-        "Publica el capítulo porque coincide la huella",
+        "Publica el capítulo porque coincide el hash",
         "Conserva el original y repite la extracción"
       ],
       "correcta": 2,
@@ -49,7 +49,7 @@
       "id": "final-6",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En una radio cambió la grilla con autorización, pero también cambió una tanda sin registro. Un paquete anterior trae ambas versiones de cierre. ¿Cómo probarías la reparación sin borrar trabajo válido?",
-      "respuesta_modelo": "Conservaría la grilla aprobada. Extraería solo la tanda a un archivo nuevo, comprobaría éxito y huella de cierre antes de copiarla y volvería a medir ambas.",
+      "respuesta_modelo": "Conservaría la grilla aprobada. Extraería solo la tanda a un archivo nuevo, comprobaría éxito y hash de cierre antes de copiarla y volvería a medir ambas.",
       "explicacion": "El paquete sirve para una ruta. En la otra, una coincidencia con el cierre significaría perder la edición aprobada."
     },
     {

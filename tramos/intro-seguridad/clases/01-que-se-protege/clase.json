@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/01",
   "titulo": "Qué se protege: confidencialidad, integridad, disponibilidad y activos",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "estado": "publicada",
   "saber_antes": [
     "Es la primera clase del tramo Introducción a la seguridad. Para el laboratorio, ubicá una carpeta y abrí una terminal en Linux o macOS."
@@ -12,7 +12,7 @@
   ],
   "construir": {
     "que": "Un inventario de al menos doce activos con sus vías de recuperación y un informe de tres hallazgos del taller ficticio.",
-    "comprobar": "Contrastá los CSV con SHA256SUMS y corré bash check.sh para revisar tus respuestas del taller. Si la huella de un CSV difiere de la del cierre y no lo nombrás en integridad=, el control rechaza el conjunto de respuestas."
+    "comprobar": "Contrastá los CSV con SHA256SUMS y corré bash check.sh para revisar tus respuestas del taller. Si el hash (la huella del contenido) de un CSV difiere del que tenía al cierre y no lo nombrás en integridad=, el control rechaza el conjunto de respuestas."
   },
   "objetivos": [
     "Clasificar consecuencias por propiedad de seguridad",

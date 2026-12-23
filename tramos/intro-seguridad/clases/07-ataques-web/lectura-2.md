@@ -11,7 +11,7 @@ Una **consulta** (*query*) es un pedido a la base de datos. SQL es un lenguaje p
 
 Completá la segunda fila. Después tapá la columna derecha. Deberías poder describir todo el trabajo aunque desconozcas la palabra. Ahora tapá la izquierda: «lija» por sí sola no te dice si había que buscar, contar o reservar productos.
 
-El riesgo de **inyección SQL** (*SQL injection*) aparece cuando un dato aportado por alguien puede convertirse en parte de las instrucciones que interpreta la base. La consecuencia podría ser una consulta distinta de la prevista, incluso una que revele información privada. No hace falta reconocer palabras raras para explicar el problema. Lo importante es quién fija el trabajo.
+El riesgo de **SQL injection** (inyección SQL) aparece cuando un dato aportado por alguien puede convertirse en parte de las instrucciones que interpreta la base. La consecuencia podría ser una consulta distinta de la prevista, incluso una que revele información privada. No hace falta reconocer palabras raras para explicar el problema. Lo importante es quién fija el trabajo.
 
 En una **consulta parametrizada** (*parameterized query*), el programa fija la estructura de la instrucción y entrega por separado los valores que ocupan los lugares previstos. Así, para esa búsqueda, la palabra ocupa el lugar de un dato y no decide qué operación se realiza. Las dos columnas del papel representan esa separación; dibujarlas no prueba que la tienda la implemente.
 

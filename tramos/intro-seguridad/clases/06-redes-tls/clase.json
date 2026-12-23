@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/06",
   "titulo": "Redes en una clase: qué viaja y para qué sirve TLS",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "estado": "borrador",
   "objetivos": [
     "Distinguir el contenido de un envío de los datos que permiten seguirlo",
@@ -45,7 +45,7 @@
     {
       "ref": "wireshark-tcp",
       "grupo": "profundizar",
-      "para_que": "En inglés, buscá tcp.len y tcp.srcport para distinguir longitud de carga y puerto de origen."
+      "para_que": "En inglés, buscá tcp.len y tcp.srcport para distinguir longitud de payload y puerto de origen."
     }
   ],
   "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },

@@ -16,6 +16,6 @@ La nota 6 sí se sostiene. En reparto, la tarjeta sola es una vía completa. No 
 
 ## Cómo contrastar las notas de archivos
 
-En la nota 1, buscá la ruta reparada en el registro: no figura. Compará su huella actual con la del cierre, que sigue siendo la referencia para esa lista.
+En la nota 1, buscá la ruta reparada en el registro: no figura. Compará su hash actual con el del cierre, que sigue siendo la referencia para esa lista.
 
-En la nota 5, extraé cada una de las otras dos listas del paquete elegido con `tar -xOzf`, cada una a un nombre nuevo de ensayo. Comprobá que las extracciones terminaron bien. Las huellas extraídas coinciden con el cierre y difieren de las del registro posterior. Las listas que conservaste en el almacén sí coinciden con ese registro.
+En la nota 5, extraé cada una de las otras dos listas del paquete elegido con `tar -xOzf`, cada una a un nombre nuevo de ensayo. Comprobá que las extracciones terminaron bien. Los hashes de lo extraído coinciden con el cierre y difieren de los del registro posterior. Las listas que conservaste en el almacén sí coinciden con ese registro.

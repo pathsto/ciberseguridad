@@ -22,7 +22,7 @@ Antes de correr `check.sh` esperaba… El mensaje fue… La diferencia se explic
 
 Para cada hallazgo, anotá archivo, comando, salida relevante, conclusión y límite.
 
-- Cambio y comparación con el respaldo:
+- Cambio y comparación con el backup:
 - Permisos:
 - Copia ilegible:
 

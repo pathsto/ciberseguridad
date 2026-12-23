@@ -32,7 +32,7 @@ Escribí un escenario de daño, una debilidad y una medida concreta. Explicá cu
 
 ## 5. Auditá el taller ficticio (40 min)
 
-Si todavía no tenés el camino, ejecutá `git clone https://github.com/pathsto/ciberseguridad.git` y después `cd ciberseguridad`. Desde la raíz, seguí el [instructivo del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/intro-seguridad/labs/01-que-se-protege) en `tramos/intro-seguridad/labs/01-que-se-protege/README.md`. El archivo `SHA256SUMS` contiene las huellas de antes del incidente.
+Si todavía no tenés el camino, ejecutá `git clone https://github.com/pathsto/ciberseguridad.git` y después `cd ciberseguridad`. Desde la raíz, seguí el [instructivo del laboratorio](https://github.com/pathsto/ciberseguridad/tree/main/tramos/intro-seguridad/labs/01-que-se-protege) en `tramos/intro-seguridad/labs/01-que-se-protege/README.md`. El archivo `SHA256SUMS` contiene los hashes (huellas del contenido) de antes del incidente.
 
 Identificá un cambio no autorizado, un permiso excesivo y una copia ilegible. Un mismo CSV puede aparecer dos veces. Editá `trabajo/respuestas.txt` desde tu máquina. Antes de mirar cada salida, anotá qué esperás ver. Por cada hallazgo registrá el comando, la salida relevante, qué demuestra, qué no demuestra y cualquier diferencia con tu predicción. Si la copia correspondiente se abre, compará su contenido con el actual. Si no, explicá qué no podés reconstruir.
 

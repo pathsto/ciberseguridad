@@ -3,7 +3,7 @@
     {
       "id": "rep-1",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Una feria cambió el catálogo. La huella difiere del cierre y coincide con la actualización aprobada. Llega un pedido de dinero para arreglarlo. ¿Qué conservarías y qué dirías del remitente?",
+      "enunciado": "Caso ficticio. Una feria cambió el catálogo. El hash (la huella del contenido) difiere del cierre y coincide con la actualización aprobada. Llega un pedido de dinero para arreglarlo. ¿Qué conservarías y qué dirías del remitente?",
       "respuesta_modelo": "Conservaría la actualización. Hay un indicio económico, pero no puedo atribuirle la edición.",
       "explicacion": "La autorización explica la diferencia. El mensaje no relaciona al remitente con el cambio."
     },
@@ -11,7 +11,7 @@
       "id": "rep-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En una panadería, el grupo solo consulta la lista y los demás no deben leerla. Partís de -rw-rw-r--. ¿Qué quitarías y cómo lo verificarías?",
-      "respuesta_modelo": "En la copia propia, chmod g-w,o-r lista. Esperaría -rw-r----- en ls -l y la misma huella.",
+      "respuesta_modelo": "En la copia propia, chmod g-w,o-r lista. Esperaría -rw-r----- en ls -l y el mismo hash.",
       "explicacion": "El grupo conserva lectura. El listado no dice quién pudo leer antes."
     },
     {

@@ -1,5 +1,5 @@
 ---
-original: 27be44f8501f
+original: 4a4ad347b51a
 ---
 
 # Cases to check yourself in Introduction to Security

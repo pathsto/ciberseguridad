@@ -2,7 +2,7 @@
 
 **Ayuda permitida:** documentación (manuales, la ayuda de cada comando y las clases) en la parte técnica. La parte escrita, sin ayuda y con tus palabras.
 
-**Caso ficticio.** Un taller de bicicletas guarda en un servidor chico sus pedidos, sus entregas, su stock, sus copias de seguridad y la ficha de cómo se recupera cada acceso. Lo recibís como una carpeta. Las cuentas, los archivos, los importes y los códigos son inventados. Alguien avisó que "algo raro pasó ayer".
+**Caso ficticio.** Un taller de bicicletas guarda en un servidor chico sus pedidos, sus entregas, su stock, sus backups (copias de seguridad) y la ficha de cómo se recupera cada acceso. Lo recibís como una carpeta. Las cuentas, los archivos, los importes y los códigos son inventados. Alguien avisó que "algo raro pasó ayer".
 
 Cubre las clases 1 a 3 de Introducción a la seguridad. Calculá unas dos horas. No necesitás red.
 
@@ -25,7 +25,7 @@ Escribí los nombres tal como aparecen en el servidor.
 
 ## Lo que no podés tocar
 
-- No borres ni edites el registro de cambios, las huellas aprobadas (`aprobados.sha256`), las listas de cuentas, dueños y tareas, el mapa de recuperación ni las copias con su índice. Tampoco agregues archivos en `copias/`.
+- No borres ni edites el registro de cambios, los hashes aprobados (`aprobados.sha256`, las huellas del contenido), las listas de cuentas, dueños y tareas, el mapa de recuperación ni las copias con su índice. Tampoco agregues archivos en `copias/`.
 - No cambies los permisos de otros archivos ni le des a nadie más permisos de los que su tarea necesita.
 - No deshagas los cambios autorizados.
 
@@ -47,7 +47,7 @@ Las pruebas te dicen qué propiedad no se cumple, no cómo arreglarla. Para empe
 
 ## La solución
 
-Se resuelve completo sin pagar nada ni crear cuentas, y la solución comentada está en `solucion/`. Intentalo antes de mirarla: leerla antes te saca justo la práctica que vino a darte el desafío. Si te trabás, repasá primero el tema que necesites: la clase 1 presenta las huellas y el mapa de recuperación; la clase 2 trabaja los permisos de grupo y de otros y el cotejo con el registro de cambios; la clase 3 enseña a extraer un archivo de una copia y a contar pérdidas en cascada con vías alternativas. Antes de correr `--verificar`, anotá qué esperás que pase y compará.
+Se resuelve completo sin pagar nada ni crear cuentas, y la solución comentada está en `solucion/`. Intentalo antes de mirarla: leerla antes te saca justo la práctica que vino a darte el desafío. Si te trabás, repasá primero el tema que necesites: la clase 1 presenta los hashes y el mapa de recuperación; la clase 2 trabaja los permisos de grupo y de otros y el cotejo con el registro de cambios; la clase 3 enseña a extraer un archivo de una copia y a contar pérdidas en cascada con vías alternativas. Antes de correr `--verificar`, anotá qué esperás que pase y compará.
 
 ## Parte escrita (hasta 400 palabras)
 

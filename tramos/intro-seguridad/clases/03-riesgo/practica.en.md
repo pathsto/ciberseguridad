@@ -1,5 +1,5 @@
 ---
-original: 50db709fab87
+original: 148b3ffd2fb6
 ---
 **Help allowed:** no help. Use only the class and its lab. Work by hand, without automating the count or opening the solution.
 

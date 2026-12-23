@@ -1,5 +1,5 @@
 ---
-original: 0365321824e8
+original: 89a15bf140c6
 ---
 **Help allowed:** no help on the first attempt of each task or anywhere in the report. Use only the class and the lab. When repeating a command, you may consult the local documentation (`man`) to review the syntax. Work without the web or assistants.
 

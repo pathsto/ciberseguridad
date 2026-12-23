@@ -8,7 +8,7 @@ bash preparar.sh
 
 No necesitás conexión. Se crean cuatro copias sintéticas en `trabajo/copias/`, dos registros y un formulario. No uses cuentas reales. Los permisos se miden sobre tus copias; la carpeta privada y las cuentas ficticias evitan tener que compartirlas. Si aparecen datos ajenos o la carpeta no es la esperada, pará.
 
-1. Volvé a la práctica. Guardá las cuatro huellas completas en `trabajo/antes.txt` y `trabajo/despues.txt`, fuera de `copias/`. Comparalas por nombre. No edites los CSV, los registros ni el sello. El verificador espera solo las cuatro listas en `copias/`, sin enlaces simbólicos.
+1. Volvé a la práctica. Guardá los cuatro hashes completos (las huellas del contenido) en `trabajo/antes.txt` y `trabajo/despues.txt`, fuera de `copias/`. Comparalos por nombre. No edites los CSV, los registros ni el sello. El verificador espera solo las cuatro listas en `copias/`, sin enlaces simbólicos.
 2. Anotá tu predicción y ejecutá `bash check.sh`. Corregí en la misma ronda. Para otra, trasladá primero toda la carpeta `trabajo/` a un lugar privado fuera del repositorio.
 3. Para mantener el laboratorio, `bash probar.sh` crea y resuelve una ronda aparte en una carpeta temporal.
 

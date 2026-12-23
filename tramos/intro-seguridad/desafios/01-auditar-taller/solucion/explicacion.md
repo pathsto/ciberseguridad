@@ -9,12 +9,12 @@ Intentá el desafío antes de leer esto. El script que aplica estos pasos a cual
 Hay tres fuentes que se cruzan:
 
 - `aprobados.sha256`: cómo estaba cada archivo en el cierre.
-- `registro-de-cambios.csv`: qué se cambió después, con qué huella y si se aplicó con autorización.
+- `registro-de-cambios.csv`: qué se cambió después, con qué hash y si se aplicó con autorización.
 - Los archivos de `datos/` tal como están hoy.
 
-`sha256sum -c aprobados.sha256` (desde `servidor/`) marca los archivos que cambiaron desde el cierre. Algunos cambiaron con autorización: su huella actual figura en el registro como `aplicado`. El que cambió y no tiene una huella autorizada es el cambio sin autorización. Si el registro tiene un pedido `rechazado` sobre ese mismo archivo, no lo autoriza: muestra que alguien quiso cambiarlo, se lo negaron y cambió igual.
+`sha256sum -c aprobados.sha256` (desde `servidor/`) marca los archivos que cambiaron desde el cierre. Algunos cambiaron con autorización: su hash actual figura en el registro como `aplicado`. El que cambió y no tiene un hash autorizado es el cambio sin autorización. Si el registro tiene un pedido `rechazado` sobre ese mismo archivo, no lo autoriza: muestra que alguien quiso cambiarlo, se lo negaron y cambió igual.
 
-La versión aprobada sale de una copia. `copias/indice.csv` da las fechas, pero la fecha no alcanza: la copia más nueva no abre (`tar -tzf` da error) y la más vieja tiene una versión anterior al cierre. Se compara la huella del archivo dentro de cada copia con la aprobada:
+La versión aprobada sale de una copia. `copias/indice.csv` da las fechas, pero la fecha no alcanza: la copia más nueva no abre (`tar -tzf` da error) y la más vieja tiene una versión anterior al cierre. Se compara el hash del archivo dentro de cada copia con el aprobado:
 
 ```sh
 tar -xOzf copias/<copia>.tar.gz datos/<archivo> | sha256sum
@@ -47,7 +47,7 @@ Para cada acceso, suponé que se pierde y seguí las flechas: un acceso queda si
 ## Errores comunes
 
 - **Restaurar todo lo que difiere de `aprobados.sha256`.** Deshace los cambios autorizados, que son trabajo del taller.
-- **Elegir la copia por la fecha.** La más nueva puede no abrir y la más vieja puede tener una versión anterior a la aprobada. Hay que comparar huellas.
+- **Elegir la copia por la fecha.** La más nueva puede no abrir y la más vieja puede tener una versión anterior a la aprobada. Hay que comparar hashes.
 - **Extraer la copia entera sobre `datos/`.** Pisa los cambios autorizados y puede cambiar permisos.
 - **Cerrar de más el archivo expuesto (`chmod 600`).** Corta la exposición, pero deja sin trabajo a quien lo necesita según `tareas.csv`.
 - **Abrir de más al grupo (`chmod 660`).** Si las tareas del grupo solo piden leer, la escritura sobra.

@@ -10,9 +10,9 @@
     {
       "id": "rep-2",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Una ficha suma 73 bytes entre dos cabeceras de 20 y 24 bytes y una carga. No hay otras partes. ¿Cuánto mide la carga? Comprobalo.",
+      "enunciado": "Caso ficticio. Una ficha suma 73 bytes entre dos cabeceras de 20 y 24 bytes y un payload (la carga). No hay otras partes. ¿Cuánto mide el payload? Comprobalo.",
       "respuesta_modelo": "29 bytes. 20 + 24 + 29 = 73.",
-      "explicacion": "Quedan 29 bytes al descontar ambas cabeceras. El total por sí solo incluye más que la carga. Repaso previsto: clase 10."
+      "explicacion": "Quedan 29 bytes al descontar ambas cabeceras. El total por sí solo incluye más que el payload. Repaso previsto: clase 10."
     },
     {
       "id": "rep-3",
