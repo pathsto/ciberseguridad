@@ -1,5 +1,5 @@
 ---
-original: e86c42e54634
+original: 3596af399a35
 ---
 # The notes on the piano database
 
@@ -41,7 +41,7 @@ sqlite3 trabajo/pianos.db
 > 5. The database also gives a code to a piano entered without one, because that column is the primary key.
 > 6. Entering the minutes in quotes, `'90'`, does no harm even though the table is `STRICT`: the number 90 is stored.
 > 7. The rules also apply to changes. Setting a visit that was already there to 300 minutes gives an error, just like entering it that way.
-> 8. On Monday I turned on foreign keys in my console and `foreign_key_check` showed nothing. Since then, the night program can’t enter visits to pianos that don’t exist.
-> 9. The rule “no more than three visits a day” can’t be written in a `CHECK` on this table. You’d have to count the other rows, and a `CHECK` can’t contain a query. It has to be taken care of somewhere else.
+> 8. On Monday I turned on foreign keys in my console and `foreign_key_check` showed nothing. That’s enough: since then, the night program, which turns nothing on when it connects, can’t enter visits to pianos that don’t exist either.
+> 9. The rule “no more than three visits a day” can’t be written in a `CHECK` on this table. You’d have to count the other rows, and a `CHECK` can’t contain a query. It has to be taken care of somewhere else, for example in the program that enters the visits.
 
 The next person will work with these notes: whatever you don’t correct, they’ll believe.

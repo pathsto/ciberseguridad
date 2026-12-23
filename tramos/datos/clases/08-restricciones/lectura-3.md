@@ -40,7 +40,7 @@ sqlite> PRAGMA foreign_key_check;
 visita|2|piano|0
 ```
 
-Entró. La tabla dice `REFERENCES`, y quien lea su definición va a creer que está protegida. Activar las claves después tampoco arregla lo que ya entró: hay que buscarlo con `PRAGMA foreign_key_check`, que muestra la tabla, el número interno de la fila, a qué tabla apunta y cuál de sus claves foráneas es, contando desde 0. Si no muestra nada, no hay filas así **en este momento**.
+Entró. La tabla dice `REFERENCES`, y quien lea su definición va a creer que está protegida. Activar las claves después tampoco arregla lo que ya entró: hay que buscarlo con `PRAGMA foreign_key_check`, que muestra la tabla, el número interno de la fila, a qué tabla apunta y cuál de sus claves foráneas es, contando desde 0, no siempre en el orden en que las escribiste. Si no muestra nada, no hay filas así **en este momento**.
 
 De ahí salen dos costumbres:
 

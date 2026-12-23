@@ -39,6 +39,7 @@ CREATE TABLE turno (
 | Regla | Qué pasaría con una sola |
 | --- | --- |
 | 1 | Con `PRIMARY KEY` en una tabla común, un sillón sin código. Lo frena que la tabla sea `STRICT`. |
+| 2 | Con `UNIQUE` solo, un paciente sin número de ficha. `INTEGER PRIMARY KEY` no lo deja pasar: si falta, la base pone el número. |
 | 3 | Con `NOT NULL` solo, el nombre `''`. Con `CHECK (nombre <> '')` solo, el nombre `NULL`. |
 | 4 | Acá alcanza con una. Si agregás `NOT NULL`, dejan de entrar los pacientes sin documento, y la regla los permite. |
 | 6 | Con `REFERENCES` solo, un turno sin paciente. |

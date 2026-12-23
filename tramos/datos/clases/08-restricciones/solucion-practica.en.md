@@ -1,5 +1,5 @@
 ---
-original: 541c779d86f7
+original: e77cb42d1f02
 ---
 # Solution: thirteen rows and eight rules
 
@@ -42,6 +42,7 @@ CREATE TABLE turno (
 | Rule | What would happen with only one |
 | --- | --- |
 | 1 | With `PRIMARY KEY` in an ordinary table, a chair without a code. What stops it is the table being `STRICT`. |
+| 2 | With `UNIQUE` alone, a patient without a file number. `INTEGER PRIMARY KEY` doesn’t let that through: if it’s missing, the database fills in the number. |
 | 3 | With `NOT NULL` alone, the name `''`. With `CHECK (nombre <> '')` alone, the name `NULL`. |
 | 4 | Here one is enough. If you add `NOT NULL`, patients without a document can no longer go in, and the rule allows them. |
 | 6 | With `REFERENCES` alone, an appointment without a patient. |

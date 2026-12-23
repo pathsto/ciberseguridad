@@ -1,5 +1,5 @@
 ---
-original: 12d43f6aa9d7
+original: 19fca5c77f32
 ---
 # Solution: the notes on the piano database
 
@@ -36,7 +36,7 @@ sqlite> INSERT INTO visita (piano, dia, minutos) VALUES ('P-99', '2027-04-07', 6
 sqlite>
 ```
 
-It went in. **What was needed:** asking what the night program does when it connects. It may turn them on; the note didn’t look. You find out by testing from that program, on a copy.
+It went in. This console does the same as the night program: it connects and turns nothing on. **What was needed:** for the program to turn the keys on every time it connects, and to check it from that program, on a copy.
 
 ## The correct ones that look similar
 

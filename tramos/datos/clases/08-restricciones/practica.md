@@ -59,7 +59,7 @@ Caso ficticio. Un consultorio de podología tiene dos sillones y anota sus turno
 | 8 | Un mismo sillón no tiene dos turnos que empiecen el mismo día a la misma hora. |
 | 9 | El día y la hora existen y están bien escritos. |
 
-La 9 ya está escrita. `date(dia)` devuelve el día en su forma normal, o `NULL` si no lo entiende, y `CHECK (dia IS date(dia))` pide que sea igual a lo que se cargó. `IS` compara como `=`, pero con `NULL` contesta sí o no.
+La 9 ya está escrita. `date(dia)` devuelve el día en su forma normal, o `NULL` si no lo entiende, y `CHECK (dia IS date(dia))` pide que sea igual a lo que se cargó. `IS` compara como `=`, pero con `NULL` contesta sí o no. `hora` hace lo mismo con `strftime`. No tenés que cambiar ninguna de las dos ni escribir algo así.
 
 1. **En papel**, hacé una tabla con cada regla, de la 1 a la 8: qué restricción o restricciones la cumplen, en qué columna, y **qué fila mala pasaría si pusieras solo la primera que se te ocurrió**. En al menos dos reglas hace falta más de una.
 2. Abrí `trabajo/reglas.sql` con un editor de texto. Escribí las restricciones y convertí las tres tablas en `STRICT`. No cambies los nombres ni el orden de las columnas.
@@ -85,7 +85,7 @@ Que el programa no avise nada es la prueba de otro. Ahora escribí la tuya, en `
 INSERT INTO sillon (codigo) VALUES ('S1');
 ```
 
-Las `v` tienen que entrar. Las `m`, no. Después de `espera:` va `entra` o la restricción que creés que **va a nombrar la base**: `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY` o `STRICT`. La `v1` y la `m1` ya están.
+Las `v` tienen que entrar. Las `m`, no. Después de `espera:` va `entra` o la restricción que creés que **va a nombrar la base**: `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY` o `STRICT`. La `v1` y la `m1` ya están. Una diferencia con la consola: si se repite una clave primaria, la base dice `UNIQUE` y este programa lo muestra como `PRIMARY KEY`. Por eso la `m1` espera eso.
 
 El consultorio ya tiene cargado lo que ves en `base.sql`: los sillones `S1` y `S2`, los pacientes 12, 13 y 14, y dos turnos. Cada fila tuya se prueba contra esos datos, en una base recién armada: no se molestan entre sí.
 
@@ -138,7 +138,7 @@ El consultorio ya tiene cargado lo que ves en `base.sql`: los sillones `S1` y `S
 5. En esa misma consola, activá las claves. ¿Desapareció el turno del paciente 99? Buscalo con `PRAGMA foreign_key_check;`, borralo con `DELETE FROM turno WHERE paciente = 99;` y volvé a buscar.
 6. Escribí en dos oraciones qué le pedirías a quien hizo la página web y al que hizo el agente, y qué prueba te convencería de que lo hicieron.
 
-Si `PRAGMA foreign_keys;` contesta 1 en una consola recién abierta, tu SQLite viene configurado de otra manera. Anotalo, escribí `PRAGMA foreign_keys = OFF;` y seguí desde el punto 4. Si se cortó a la mitad o no sabés qué quedó cargado, `python3 turnos.py crear` arma el archivo de nuevo.
+Si `PRAGMA foreign_keys;` contesta 1 en una consola recién abierta, tu SQLite viene configurado de otra manera. Anotalo y en el punto 4 escribí `PRAGMA foreign_keys = OFF;` apenas abras la consola. Si se cortó a la mitad o no sabés qué quedó cargado, `python3 turnos.py crear` arma el archivo de nuevo.
 
 **Para retomar:** guardá lo que contestó cada consola y tus dos oraciones.
 

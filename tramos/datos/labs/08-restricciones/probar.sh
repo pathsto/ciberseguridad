@@ -114,6 +114,7 @@ PY
     if grep '^Regla ' salida.txt | grep -Fv "Regla $1: "; then fallar "avisó de otra regla al sacar «$2»"; fi
 }
 sin 1 'codigo      TEXT PRIMARY KEY' 'codigo      TEXT UNIQUE'
+sin 2 'ficha       INTEGER PRIMARY KEY' 'ficha       INTEGER UNIQUE'
 sin 3 "NOT NULL CHECK (nombre <> '')" "CHECK (nombre <> '')"
 sin 3 "NOT NULL CHECK (nombre <> '')" 'NOT NULL'
 sin 4 'documento   TEXT UNIQUE' 'documento   TEXT'
@@ -127,7 +128,7 @@ sin 8 'UNIQUE (sillon, dia, hora)' 'UNIQUE (dia, hora)'
 sin 9 'CHECK (dia IS date(dia))' 'CHECK (dia = date(dia))'
 
 # Otras maneras de escribir lo mismo también valen.
-sed -e 's/TEXT PRIMARY KEY/TEXT NOT NULL UNIQUE/' -e "s/nombre <> ''/length(trim(nombre)) > 0/" \
+sed -e 's/TEXT PRIMARY KEY/TEXT NOT NULL UNIQUE/' -e 's/ficha       INTEGER PRIMARY KEY/ficha       INTEGER NOT NULL UNIQUE/' -e "s/nombre <> ''/length(trim(nombre)) > 0/" \
     -e 's/minutos IN (20, 40, 60)/minutos BETWEEN 20 AND 60 AND minutos % 20 = 0/' resuelto.sql > otra.sql
 salir 0 python3 turnos.py reglas otra.sql
 

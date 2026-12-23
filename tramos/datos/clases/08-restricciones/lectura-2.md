@@ -14,6 +14,8 @@ Para elegir una restricción no alcanza con saber qué frena. Hay que saber tamb
 
 `NULL` quiere decir «no se sabe» o «no hay». No es cero ni un texto vacío. Si comparás algo con `NULL`, la respuesta no es verdadera ni falsa: también es `NULL`.
 
+La tabla de visitas ahora tiene también el día, `dia`. Más abajo está completa.
+
 `CHECK` frena una fila **solo si la condición da falso**. ¿Son «no se sabe» minutos entre 30 y 240? No se sabe. La fila entra:
 
 ```text
@@ -63,6 +65,8 @@ CREATE TABLE visita (
 `UNIQUE` en cada columna por separado sería otra regla: una sola visita por piano en toda la historia y una sola por día.
 
 Un `CHECK` también puede ir aparte y mirar varias columnas **de la misma fila**. Por ejemplo, `CHECK (desde < hasta)`.
+
+Otras dos formas que vas a usar: `<>` quiere decir «distinto de», como en `lugar <> ''`, e `IN` pide que sea uno de una lista, como en `color IN ('negro', 'blanco')`. Los textos van entre comillas simples.
 
 SQLite no tiene un tipo para fechas. Acá van como texto, con el año primero: `'2027-04-06'`. Escritas así, el orden del texto es el orden de los días.
 

@@ -1,5 +1,5 @@
 ---
-original: 39867d14e0ed
+original: 15c6582b9775
 ---
 # Thirteen rows and eight rules
 
@@ -62,7 +62,7 @@ Fictional case. A podiatry clinic has two chairs and keeps its appointments in a
 | 8 | The same chair doesn’t have two appointments starting on the same day at the same time. |
 | 9 | The day (`dia`) and the time (`hora`) exist and are written correctly. |
 
-Rule 9 is already written. `date(dia)` returns the day in its normal form, or `NULL` if it doesn’t understand it, and `CHECK (dia IS date(dia))` requires it to be equal to what was entered. `IS` compares like `=`, but with `NULL` it answers yes or no.
+Rule 9 is already written. `date(dia)` returns the day in its normal form, or `NULL` if it doesn’t understand it, and `CHECK (dia IS date(dia))` requires it to be equal to what was entered. `IS` compares like `=`, but with `NULL` it answers yes or no. `hora` does the same with `strftime`. You don’t have to change either one or write anything like it.
 
 1. **On paper**, make a table with each rule, from 1 to 8: which constraint or constraints enforce it, in which column, and **which bad row would get through if you wrote only the first one that came to mind**. At least two rules need more than one.
 2. Open `trabajo/reglas.sql` with a text editor. Write the constraints and turn the three tables into `STRICT`. Don’t change the names or the order of the columns.
@@ -88,7 +88,7 @@ The program not reporting anything is someone else’s test. Now write your own,
 INSERT INTO sillon (codigo) VALUES ('S1');
 ```
 
-The `v` rows have to go in. The `m` rows don’t. After `espera:` goes `entra` (it goes in) or the constraint you think **the database will name**: `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY` or `STRICT`. `v1` and `m1` are already there.
+The `v` rows have to go in. The `m` rows don’t. After `espera:` goes `entra` (it goes in) or the constraint you think **the database will name**: `PRIMARY KEY`, `NOT NULL`, `UNIQUE`, `CHECK`, `FOREIGN KEY` or `STRICT`. `v1` and `m1` are already there. One difference from the console: if a primary key is repeated, the database says `UNIQUE` and this program shows it as `PRIMARY KEY`. That’s why `m1` expects that.
 
 The clinic already has what you see in `base.sql`: chairs `S1` and `S2`, patients 12, 13 and 14, and two appointments. Each of your rows is tested against that data, in a freshly built database: they don’t get in each other’s way.
 
@@ -141,7 +141,7 @@ The clinic already has what you see in `base.sql`: chairs `S1` and `S2`, patient
 5. In that same console, turn the keys on. Did patient 99’s appointment disappear? Look for it with `PRAGMA foreign_key_check;`, delete it with `DELETE FROM turno WHERE paciente = 99;` and look again.
 6. Write in two sentences what you’d ask of whoever made the web page and whoever made the agent, and what test would convince you that they did it.
 
-If `PRAGMA foreign_keys;` answers 1 in a console you’ve just opened, your SQLite is configured differently. Note it, type `PRAGMA foreign_keys = OFF;` and continue from step 4. If it was cut off halfway or you don’t know what’s stored, `python3 turnos.py crear` builds the file again.
+If `PRAGMA foreign_keys;` answers 1 in a console you’ve just opened, your SQLite is configured differently. Note it, and in step 4 type `PRAGMA foreign_keys = OFF;` as soon as you open the console. If it was cut off halfway or you don’t know what’s stored, `python3 turnos.py crear` builds the file again.
 
 **To pick up later:** save what each console answered and your two sentences.
 

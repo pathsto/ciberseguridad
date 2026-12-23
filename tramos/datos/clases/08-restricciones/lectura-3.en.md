@@ -1,5 +1,5 @@
 ---
-original: 57007129c73a
+original: ac309d28572b
 ---
 # It has to exist on the other side
 
@@ -43,7 +43,7 @@ sqlite> PRAGMA foreign_key_check;
 visita|2|piano|0
 ```
 
-It went in. The table says `REFERENCES`, and anyone who reads its definition will believe it’s protected. Turning the keys on afterwards doesn’t fix what already got in either: you have to look for it with `PRAGMA foreign_key_check`, which shows the table, the row’s internal number, which table it points to and which of its foreign keys it is, counting from 0. If it shows nothing, there are no rows like that **right now**.
+It went in. The table says `REFERENCES`, and anyone who reads its definition will believe it’s protected. Turning the keys on afterwards doesn’t fix what already got in either: you have to look for it with `PRAGMA foreign_key_check`, which shows the table, the row’s internal number, which table it points to and which of its foreign keys it is, counting from 0, not always in the order you wrote them. If it shows nothing, there are no rows like that **right now**.
 
 Two habits follow from this:
 

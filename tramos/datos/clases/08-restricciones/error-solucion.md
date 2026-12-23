@@ -33,7 +33,7 @@ sqlite> INSERT INTO visita (piano, dia, minutos) VALUES ('P-99', '2027-04-07', 6
 sqlite>
 ```
 
-Entró. **Qué hacía falta:** preguntar qué hace el programa de la noche al conectarse. Puede ser que las active; la nota no lo miró. Eso se sabe probando desde ese programa, en una copia.
+Entró. Esta consola hace lo mismo que el programa de la noche: se conecta y no activa nada. **Qué hacía falta:** que el programa active las claves cada vez que se conecta, y comprobarlo desde ese programa, en una copia.
 
 ## Las correctas que se les parecen
 

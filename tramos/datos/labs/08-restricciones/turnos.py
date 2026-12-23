@@ -210,7 +210,17 @@ def probar_reglas(reglas):
             mal += 1
             print(f'Regla {regla}: ' + (f'no entró {que}, y tenía que entrar.' if entra
                                         else f'entró {que}.') + mensaje)
-    print(f'Reglas 1 a 9: {len(casos)} filas probadas, ' + ('todas dieron lo previsto.' if not mal
+    # Con INTEGER PRIMARY KEY la base completa el número: solo es malo si queda guardado NULL.
+    base = armar(reglas)
+    try:
+        base.execute("INSERT INTO paciente (ficha, nombre) VALUES (NULL, 'Sin ficha')")
+    except sqlite3.Error:
+        pass
+    if base.execute('SELECT count(*) FROM paciente WHERE ficha IS NULL').fetchone()[0]:
+        mal += 1
+        print('Regla 2: entró un paciente sin número de ficha.')
+    base.close()
+    print(f'Reglas 1 a 9: {len(casos) + 1} filas probadas, ' + ('todas dieron lo previsto.' if not mal
                                                            else f'{mal} avisos.'))
     return mal
 

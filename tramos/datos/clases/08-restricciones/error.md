@@ -38,7 +38,7 @@ sqlite3 trabajo/pianos.db
 > 5. A un piano cargado sin código la base también le pone uno, porque esa columna es la clave primaria.
 > 6. Cargar los minutos entre comillas, `'90'`, no molesta aunque la tabla sea `STRICT`: queda guardado el número 90.
 > 7. Las reglas valen también para los cambios. Pasar a 300 minutos una visita que ya estaba da error, igual que cargarla así.
-> 8. El lunes activé las claves foráneas en mi consola y `foreign_key_check` no mostró nada. Desde entonces, el programa de la noche no puede cargar visitas a pianos que no existen.
-> 9. La regla «no más de tres visitas por día» no se puede escribir en un `CHECK` de esta tabla. Habría que contar las otras filas, y un `CHECK` no puede tener adentro una consulta. Hay que cuidarla en otro lado.
+> 8. El lunes activé las claves foráneas en mi consola y `foreign_key_check` no mostró nada. Con eso alcanza: desde entonces, el programa de la noche, que no activa nada al conectarse, tampoco puede cargar visitas a pianos que no existen.
+> 9. La regla «no más de tres visitas por día» no se puede escribir en un `CHECK` de esta tabla. Habría que contar las otras filas, y un `CHECK` no puede tener adentro una consulta. Hay que cuidarla en otro lado, por ejemplo en el programa que carga las visitas.
 
 La próxima persona va a trabajar con estas notas: lo que no corrijas, lo va a creer.

@@ -1,5 +1,5 @@
 ---
-original: cf54966487e9
+original: 7b2bb32c8fc3
 ---
 # What each one stops and what it lets through
 
@@ -16,6 +16,8 @@ To choose a constraint it isn’t enough to know what it stops. You also have to
 ## When the value is missing
 
 `NULL` means “not known” or “there isn’t one”. It isn’t zero or an empty text. If you compare something with `NULL`, the answer is neither true nor false: it’s also `NULL`.
+
+The visits table now also has the day, `dia`. The full table is further down.
 
 `CHECK` stops a row **only if the condition is false**. Is “not known” minutes between 30 and 240? It isn’t known. The row goes in:
 
@@ -66,6 +68,8 @@ CREATE TABLE visita (
 `UNIQUE` on each column separately would be a different rule: a single visit per piano ever and a single one per day.
 
 A `CHECK` can also go on its own line and look at several columns **of the same row**. For example, `CHECK (desde < hasta)`, where `desde` is the start and `hasta`, the end.
+
+Two other forms you’ll use: `<>` means “different from”, as in `lugar <> ''`, and `IN` requires one of a list, as in `color IN ('negro', 'blanco')` (black, white). Texts go in single quotes.
 
 SQLite has no type for dates. Here they’re stored as text, with the year first: `'2027-04-06'`. Written that way, the order of the text is the order of the days.
 
