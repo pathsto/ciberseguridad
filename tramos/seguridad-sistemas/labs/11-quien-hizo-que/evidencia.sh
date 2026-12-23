@@ -1,43 +1,84 @@
 #!/usr/bin/env bash
-# Para quien mantiene la clase: exploración dentro de la máquina virtual.
-export LC_ALL=C.UTF-8 PATH=/usr/sbin:/usr/bin:/sbin:/bin
+# Para quien mantiene la clase: hace la práctica como root, dentro de la máquina virtual.
+export LC_ALL=C.UTF-8 PATH=/usr/sbin:/usr/bin:/sbin:/bin PS4='$ '
 cd /laboratorio
 mkdir -p /salida
-explorar() {
+P=/srv/fundicion/aleaciones.txt
+practica() {
+echo '== versiones'; uname -r; cat /etc/debian_version
+dpkg-query -W systemd auditd sudo openssh-server util-linux
+echo '== crear'
+bash caso.sh crear | tee /tmp/crear
+clave=$(sed -n 's/^Listo. Contraseña de maia: //p' /tmp/crear)
+bash caso.sh crear && echo 'MAL: crear pisó un caso que ya estaba'
+echo '== una cuenta sin sesión'
 set -x
-uname -r; cat /etc/debian_version; dpkg-query -W systemd auditd sudo openssh-server util-linux
-systemctl is-system-running; systemctl --no-pager status auditd ssh | cat
-ls -l /etc/audit /etc/audit/rules.d; cat /etc/audit/rules.d/*; cat /etc/audit/audit.rules; auditctl -l; auditctl -s; grep -v '^#' /etc/audit/auditd.conf
-grep -rl loginuid /etc/pam.d
-useradd -m -s /bin/bash maia; echo 'maia:campana-22' | chpasswd
-useradd -m -s /bin/bash bruno; echo 'bruno:campana-33' | chpasswd
-install -d -m 755 /srv/fundicion
-echo 'campana chica: 78 cobre, 22 estano' > /srv/fundicion/aleaciones.txt
-echo 'maia ALL=(root) /usr/bin/tee -a /srv/fundicion/aleaciones.txt' > /etc/sudoers.d/fundicion; chmod 440 /etc/sudoers.d/fundicion; visudo -c
-auditctl -a always,exit -F arch=b64 -F path=/srv/fundicion/aleaciones.txt -F perm=wa -F key=aleaciones
-auditctl -l
-cat /proc/1/loginuid /proc/self/loginuid; echo
-S='ssh -o StrictHostKeyChecking=no maia@127.0.0.1'
-printf 'password:\tmal\npassword:\tmal2\npassword:\tmal3\n' | python3 teclado.py "$S"
-printf '%s\t%s\n' 'password:' 'campana-22' '$ ' 'cat /proc/self/loginuid /proc/self/sessionid; echo; id' '$ ' 'echo "campana grande: 80 cobre, 20 estano" | sudo tee -a /srv/fundicion/aleaciones.txt' 'password for' 'campana-22' '$ ' "logger -t sudo 'bruno : TTY=pts/9 ; PWD=/home/bruno ; USER=root ; COMMAND=/usr/bin/tee -a /srv/fundicion/aleaciones.txt'" '$ ' "printf '%s\\n' 'MESSAGE=otra vez' SYSLOG_IDENTIFIER=sudo _UID=0 _COMM=sudo _AUDIT_LOGINUID=0 _PID=1 | logger --journald" '$ ' 'su - bruno' 'Password' 'campana-33' '$ ' 'cat /proc/self/loginuid; echo; logger -t prueba-su hola; exit' '$ ' 'sudo tee -a /srv/fundicion/aleaciones.txt < /dev/null' '$ ' exit > /tmp/g
-python3 teclado.py "$S" < /tmp/g
-sleep 1
-stat /srv/fundicion/aleaciones.txt
-systemd-run --wait --unit=ajuste-aleaciones /bin/sh -c 'echo "campana mediana" >> /srv/fundicion/aleaciones.txt'
+cat /proc/1/loginuid; echo
+auditctl -a always,exit -F arch=b64 -F path=$P -F perm=wa -F key=aleaciones
+auditctl -l | tail -c 80
+date
+{ set +x; } 2> /dev/null
+echo '== la sesión de maia'
+{
+    printf 'password:\tno-es-esta\n'
+    printf 'password:\t%s\n' "$clave"
+    printf '$ \t%s\n' 'id -un; cat /proc/self/loginuid; echo'
+    printf '$ \t%s\n' "echo 'campana grande: molde 9, fundida en julio' | sudo tee -a $P"
+    printf 'password for\t%s\n' "$clave"
+    printf '$ \t%s\n' "sudo tee -a $P < /dev/null"
+    printf '$ \t%s\n' "logger -t sudo 'bruno : TTY=pts/9 ; USER=root ; COMMAND=/usr/bin/tee -a $P'"
+    printf '$ \t%s\n' 'cat falso.txt'
+    printf '$ \t%s\n' 'logger --journald=falso.txt'
+    printf '$ \texit\n'
+} > /tmp/guion
+printf '%s\n' 'MESSAGE=bruno : otro aviso' SYSLOG_IDENTIFIER=sudo _COMM=sudo _UID=0 _AUDIT_LOGINUID=0 > /home/maia/falso.txt
+python3 teclado.py 'ssh -o StrictHostKeyChecking=accept-new maia@127.0.0.1' < /tmp/guion
 sleep 3
-sed -i 's/22/23/' /srv/fundicion/aleaciones.txt
-sleep 3
-journalctl -b --no-pager -t sshd -t sshd-session -t sudo -t su -t prueba-su
-echo; journalctl -b --no-pager -o json-pretty -t sudo
-journalctl -b --no-pager -o json-pretty _COMM=sshd-session
-echo; journalctl -b --no-pager _COMM=sudo
-journalctl -b --no-pager _TRANSPORT=audit | tail -30
+echo '== lo que se busca'
+set -x
+journalctl -b --no-pager -t sshd-session
+journalctl -b --no-pager -t sudo
+journalctl -b --no-pager _COMM=sudo
+journalctl -b --no-pager -t sudo -o json-pretty --output-fields=MESSAGE,SYSLOG_IDENTIFIER,_COMM,_EXE,_UID,_PID,_AUDIT_LOGINUID,_AUDIT_SESSION,_TRANSPORT
 ausearch -i -k aleaciones
-ausearch -i -k aleaciones --format text
-ausearch --start boot -m USER_LOGIN,USER_AUTH,LOGIN,USER_START,USER_CMD,USER_ACCT,USER_END -i
-cat /var/log/audit/audit.log
+ausearch -i --start boot -m USER_LOGIN,LOGIN,USER_CMD
+stat -c '%y  %s bytes' $P
+cat $P
+{ set +x; } 2> /dev/null
+echo '== juntar y revisar'
+runuser -u nobody -- true
+bash preparar.sh
+bash recolectar.sh
+# Las respuestas salen de otras herramientas que las del verificador.
+pid() { journalctl -b --no-pager "${@:2}" | grep -m1 "$1" | sed 's/.*\[\([0-9]*\)\]:.*/\1/'; }
+evento() { sed -n "${1}s/.*audit([^)]*:\([0-9]*\)).*/\1/p"; }
+eventos=$(ausearch --input-logs -k aleaciones --raw | grep 'type=SYSCALL.*comm="tee"')
+cat > trabajo/linea.txt <<FIN
+fallido = journal $(pid 'Failed password' -t sshd-session)
+ingreso = journal $(pid 'Accepted password' -t sshd-session)
+sudo = journal $(pid 'COMMAND=' _COMM=sudo)
+cambio = audit $(evento 1 <<< "$eventos")
+abrio = audit $(evento 2 <<< "$eventos")
+falso = journal $(pid 'bruno' -t sudo)
+sesion = $(sed -n '1s/.* ses=\([0-9]*\) .*/\1/p' <<< "$eventos")
+auid = maia
+uid = root
+FIN
+cat trabajo/linea.txt
+bash check.sh && echo 'VERIFICADOR: bien con registros recién hechos'
+echo '== para las lecturas: su, un servicio y sed'
+set -x
+runuser -l maia -c 'cat /proc/self/loginuid; echo'
+systemd-run --quiet --wait --unit=ajuste-aleaciones /bin/sh -c "echo 'campana de prueba: molde 2' >> $P"
+sleep 3
+ausearch -i -k aleaciones --start recent | grep SYSCALL | tail -n 1
+{ set +x; } 2> /dev/null
+echo '== borrar'
+bash caso.sh borrar
+getent passwd maia bruno; ls -d /srv/fundicion /etc/sudoers.d/fundicion /var/lib/fundicion-laboratorio; auditctl -l
+bash caso.sh crear > /dev/null && bash caso.sh borrar && echo 'CASO: se puede crear y borrar dos veces'
 }
-explorar > /salida/salida.txt 2>&1
-cp /var/log/audit/audit.log /salida/
+practica > /salida/salida.txt 2>&1
+cp trabajo/{journal.json,audit.log,planilla.txt} /salida/
 tar -C /salida -cf /dev/vdb .
 sync
