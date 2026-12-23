@@ -1,5 +1,5 @@
 ---
-original: 743390f8e3bc
+original: f0bdbbb361b7
 ---
 # Two checks for a panel
 
@@ -174,7 +174,7 @@ Hand in:
 
 ## Saved output for the route without installing
 
-This is real output from this lab, run by its `probar.sh` on 23 December 2026 on macOS, with Python 3.12.8 and cryptography 51.0.1.
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3 and cryptography 51.0.1.
 
 **Output A.** First `apendice_b.py --detalle`:
 
@@ -242,37 +242,37 @@ With the previous step added and nothing else, four marks appear: «el mismo có
 **Output C.** `diez_respuestas.py`:
 
 ```text
-El panel espera: desafío WWjvzu… · origen https://panel.anillado.example · RP ID panel.anillado.example
+El panel espera: desafío foRLvX… · origen https://panel.anillado.example · RP ID panel.anillado.example
                  algoritmo -35 · presencia (1) y verificación de la persona (4)
 
-A  tipo webauthn.get · desafío WWjvzu… · banderas 5
+A  tipo webauthn.get · desafío foRLvX… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-B  tipo webauthn.get · desafío WWjvzu… · banderas 5
+B  tipo webauthn.get · desafío foRLvX… · banderas 5
    origen https://pruebas.panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-C  tipo webauthn.get · desafío WWjvzu… · banderas 1
+C  tipo webauthn.get · desafío foRLvX… · banderas 1
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-D  tipo webauthn.get · desafío PU7TyR… · banderas 5
+D  tipo webauthn.get · desafío iHX7HC… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-E  tipo webauthn.get · desafío WWjvzu… · banderas 29
+E  tipo webauthn.get · desafío foRLvX… · banderas 29
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-F  tipo webauthn.get · desafío WWjvzu… · banderas 5
+F  tipo webauthn.get · desafío foRLvX… · banderas 5
    origen https://panel.anillado.example · RP ID anillado.example
    algoritmo -35 · la firma pasa
-G  tipo webauthn.get · desafío WWjvzu… · banderas 5
+G  tipo webauthn.get · desafío foRLvX… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma NO pasa
-H  tipo webauthn.create · desafío WWjvzu… · banderas 5
+H  tipo webauthn.create · desafío foRLvX… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
-I  tipo webauthn.get · desafío WWjvzu… · banderas 5
+I  tipo webauthn.get · desafío foRLvX… · banderas 5
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -7 · la firma pasa
-J  tipo webauthn.get · desafío WWjvzu… · banderas 4
+J  tipo webauthn.get · desafío foRLvX… · banderas 4
    origen https://panel.anillado.example · RP ID panel.anillado.example
    algoritmo -35 · la firma pasa
 ```
@@ -301,7 +301,7 @@ In order, after the letters, the cases are: a correct response; made on another 
 
 ```text
 Con un código
-  Nadia escribe 085819 en https://panel-anillado.example
+  Nadia escribe 987986 en https://panel-anillado.example
   8 segundos después, ese código llega al panel desde otra computadora: acepta
   2 segundos después, Nadia lo escribe en el panel verdadero: rechaza
 Con una passkey
