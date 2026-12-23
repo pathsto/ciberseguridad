@@ -10,11 +10,11 @@ maia=$(id -u maia)
 journalctl -b --no-pager -o json \
     --output-fields=MESSAGE,SYSLOG_IDENTIFIER,_PID,_UID,_COMM,_EXE,_CMDLINE,_AUDIT_SESSION,_AUDIT_LOGINUID,_SYSTEMD_UNIT,_TRANSPORT,_HOSTNAME,_SOURCE_REALTIME_TIMESTAMP \
     SYSLOG_IDENTIFIER=sshd + SYSLOG_IDENTIFIER=sshd-session + SYSLOG_IDENTIFIER=sudo + _UID="$maia" \
-    > trabajo/journal.json
+    > trabajo/journal.jsonl
 ausearch --input-logs --start boot --raw > trabajo/audit.log
 # Última modificación, tamaño y nombre.
 stat -c '%.Y %s %n' /srv/fundicion/aleaciones.txt > trabajo/planilla.txt
-if [[ -n ${SUDO_UID:-} ]]; then chown "$SUDO_UID:$SUDO_GID" trabajo/{journal.json,audit.log,planilla.txt}; fi
-chmod 600 trabajo/{journal.json,audit.log}
-wc -l trabajo/journal.json trabajo/audit.log
+if [[ -n ${SUDO_UID:-} ]]; then chown "$SUDO_UID:$SUDO_GID" trabajo/{journal.jsonl,audit.log,planilla.txt}; fi
+chmod 600 trabajo/{journal.jsonl,audit.log}
+wc -l trabajo/journal.jsonl trabajo/audit.log
 echo 'Listo. Son registros de tu máquina: no los publiques.'

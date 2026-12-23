@@ -1,6 +1,6 @@
 """Compara tu línea de tiempo con los registros que juntaste. Lo usa check.sh.
 
-Busca cada hecho en journal.json, audit.log y planilla.txt. Si un hecho quedó en varios
+Busca cada hecho en journal.jsonl, audit.log y planilla.txt. Si un hecho quedó en varios
 registros, vale cualquiera de ellos. Uso: revisar.py CARPETA
 """
 import json
@@ -55,7 +55,7 @@ class Registros:
         self.sesion_de = {r["pid"]: r["ses"] for r in campos if r["type"] == "LOGIN" and r.get("auid") == self.numero}
         self.modificada = float((carpeta / "planilla.txt").read_text(encoding="utf-8").split()[0])
         self.hechos = {nombre: {"journal": {}, "audit": {}} for nombre in CITAS}
-        for e in leer_journal(carpeta / "journal.json"):
+        for e in leer_journal(carpeta / "journal.jsonl"):
             hora = int(e.get("_SOURCE_REALTIME_TIMESTAMP") or e["__REALTIME_TIMESTAMP"]) / 1e6
             for nombre in self.que_mensaje_es(e):
                 sesion = self.sesion_de.get(e["_PID"]) if nombre == "ingreso" else e.get("_AUDIT_SESSION")

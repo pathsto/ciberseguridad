@@ -79,6 +79,6 @@ getent passwd maia bruno; ls -d /srv/fundicion /etc/sudoers.d/fundicion /var/lib
 bash caso.sh crear > /dev/null && bash caso.sh borrar && echo 'CASO: se puede crear y borrar dos veces'
 }
 practica > /salida/salida.txt 2>&1
-cp trabajo/{journal.json,audit.log,planilla.txt} /salida/
+cp trabajo/{journal.jsonl,audit.log,planilla.txt} /salida/
 tar -C /salida -cf /dev/vdb .
 sync
