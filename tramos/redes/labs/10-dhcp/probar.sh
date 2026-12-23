@@ -163,7 +163,8 @@ echo "fallas que salieron:$(tr ' ' '\n' <<< "$vistas" | sort | uniq -c | tr -s '
 echo '== la red del centro'
 red_queda() {
     # Aplica unas ediciones de sed a la red original y mira si la reparación se acepta.
-    local esperado=$1 salida estado=0; shift
+    # Lo que dijo el comprobador queda en «salida».
+    local esperado=$1 estado=0; shift
     sed "$@" redes/centro.txt > trabajo/centro.txt
     salida=$(bash check.sh red) || estado=1
     [[ "$estado" == "$esperado" ]] || falla "se esperaba $esperado con: $* → $salida"
@@ -172,8 +173,24 @@ rango='s/172.22.8.120 172.22.8.121/172.22.8.120 172.22.8.220/'
 dns='s/^  dns .*/  dns 172.22.8.5/'
 renovar='/^tiene/d'
 red_queda 0 -e "$rango" -e "$dns" -e "$renovar"
-red_queda 0 -e 's/^  rango .*/  rango 172.22.9.100 172.22.9.110/' -e "$dns" -e "$renovar"
+if grep -q '^Ojo' <<< "$salida"; then falla "avisa de algo que no sobra: $salida"; fi
+red_queda 0 -e 's/^  rango .*/  rango 172.22.8.100 172.22.8.240/' -e "$dns" -e "$renovar"
 red_queda 0 -e "$rango" -e 's/^  dns .*/  dns 172.22.8.254 172.22.8.5/' -e 's/24h/2h/' -e "$renovar"
+tiene "$salida" 'Ojo: en «dns» también se entrega 172.22.8.254,'
+red_queda 0 -e "$rango" -e "$dns" -e "$renovar" -e 's/^  router .*/  router 172.22.8.1 172.22.8.254/'
+tiene "$salida" 'Ojo: en «router» también se entrega 172.22.8.254,'
+red_queda 1 -e "$rango" -e "$dns" -e "$renovar" -e 's/^  router .*/  router 172.22.8.254 172.22.8.1/'
+# Corregir el servidor no alcanza: hay que hacer pedir a los dos que ya tenían dirección.
+red_queda 1 -e "$rango" -e "$dns" -e '/^tiene mesa/d'
+tiene "$salida" 'aula1 no llega a 1 de los destinos con lo que recibió antes'
+red_queda 1 -e "$rango" -e "$dns" -e '/^tiene aula1/d'
+tiene "$salida" 'mesa no llega a 3 de los destinos con lo que recibió antes'
+# Afuera de lo que la consigna da por libre no se sabe qué hay.
+for otro in '172.22.9.100 172.22.9.110' '172.22.8.6 172.22.9.39' '172.22.8.122 172.22.8.254' '172.22.8.99 172.22.8.200'; do
+    red_queda 1 -e "s/^  rango .*/  rango $otro/" -e "$dns" -e "$renovar"
+    tiene "$salida" 'no se sabe si están libres; se sabe de 172.22.8.100 a 172.22.8.240'
+done
+red_queda 1 -e "$rango" -e "$dns" -e "$renovar" -e 's/^libres .*/libres 172.22.8.1 172.22.9.250/'
 red_queda 1 -e "$dns" -e "$renovar"
 red_queda 1 -e "$rango" -e "$renovar"
 red_queda 1 -e "$rango" -e "$dns"
@@ -220,6 +237,15 @@ ajenas=$(grep -vxF 'ip netns list' "$REGISTRO" \
     | grep -vE '^ip (-n|netns (add|del|exec|pids)) rd10-(switch|recepcion|servidor|router)( |$)' \
     | grep -vE '^(rm -rf|mkdir -m 755) /run/rd10-lab$|^rm -f /var/lib/dhcpcd/rd10c\.lease$' || true)
 [[ -z "$ajenas" ]] || falla "hay una orden fuera de lo suyo: $ajenas"
+# Con el dhcpcd general de la máquina andando, se niega antes de tocar nada.
+sed "s|/run/dhcpcd/sock|general.sock|" laboratorio.sh > con-general.sh
+python3 -c 'import socket; socket.socket(socket.AF_UNIX).bind("general.sock")'
+: > "$REGISTRO"
+for orden in armar pedir; do
+    if PATH="$tmp/falso:$PATH" bash con-general.sh "$orden" > /dev/null 2> aviso; then falla "$orden corrió con el dhcpcd de la máquina andando"; fi
+    grep -q 'ya usa dhcpcd' aviso || falla "$orden se cortó por otra cosa: $(cat aviso)"
+done
+[[ ! -s "$REGISTRO" ]] || falla "tocó algo antes de negarse: $(cat "$REGISTRO")"
 if FALLAR=1 con_falso armar 2> /dev/null; then falla 'armar no avisa si se corta'; fi
 [[ $(cat "$NETNS") == otra-red ]] || falla 'armar cortado a medias dejó restos'
 echo 'Todo bien.'

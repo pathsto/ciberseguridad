@@ -60,6 +60,7 @@ class Red:
         self.afuera = {}       # nombre: dirección en otra red
         self.nombres = {}      # nombre de DNS: dirección
         self.resuelven = []    # quiénes contestan consultas de nombres
+        self.libres = None     # entre qué direcciones se sabe que no hay ninguna puesta a mano
         self.servidor = None   # dirección del servidor DHCP, o None si nadie contesta
         self.entrega = {}      # lo que está escrito en la sección del servidor
         self.tienen = {}       # cliente: configuración que recibió antes
@@ -107,6 +108,8 @@ def leer_red(ruta):
                 red.nombres[datos[0]] = ip(datos[1])
             elif clave == "resuelve" and len(datos) == 1:
                 red.resuelven.append(ip(datos[0]))
+            elif clave == "libres" and len(datos) == 2:
+                red.libres = (ip(datos[0]), ip(datos[1]))
             elif clave == "dhcp" and len(datos) == 1:
                 red.servidor = ip(datos[0])
             elif clave == "rango" and len(datos) == 2 and ip(datos[0]) <= ip(datos[1]):
@@ -550,10 +553,9 @@ def comprobar_red():
     if any(usa != original.tienen.get(nombre) for nombre, usa in red.tienen.items()):
         problemas.append("una línea «tiene» se borra, no se edita: muestra lo que el cliente ya había recibido")
     if red.servidor:
-        desde, hasta = red.entrega["rango"]
-        if desde not in red.prefijo or hasta not in red.prefijo or desde == red.prefijo[0] or hasta == red.prefijo[-1]:
-            problemas.append("el rango tiene direcciones que no se le pueden dar a un equipo de esta red")
-        problemas += [f"el rango incluye la dirección de {n}" for n, d in red.equipos.items() if desde <= d[0] <= hasta]
+        (desde, hasta), (primera, ultima) = red.entrega["rango"], original.libres
+        if desde < primera or hasta > ultima:
+            problemas.append(f"el rango incluye direcciones que no se sabe si están libres; se sabe de {primera} a {ultima}")
         if red.entrega["mascara"] != red.prefijo.prefixlen:
             problemas.append("el prefijo que se entrega no es el de esta red")
     for nombre in red.clientes:
@@ -569,6 +571,11 @@ def comprobar_red():
         print(f"Red: {problema}")
     if not problemas:
         print("Red: los tres clientes reciben lo que necesitan.")
+        # No se rechaza: el cliente llega con el otro. Pero ese dato sobra.
+        for clave, sirven in (("router", [d[0] for d in red.equipos.values() if d[2]]), ("dns", red.resuelven)):
+            for sobra in red.entrega.get(clave, []):
+                if sobra not in sirven:
+                    print(f"Ojo: en «{clave}» también se entrega {sobra}, que no cumple esa función en esta red.")
     return not problemas
 
 

@@ -145,6 +145,13 @@ case "${1:-}" in
 esac
 [[ "$(uname -s)" == Linux ]] || { echo 'Va dentro de una máquina virtual Linux.' >&2; exit 2; }
 [[ "$(id -u)" == 0 ]] || { echo 'Hace falta sudo, dentro de tu máquina virtual.' >&2; exit 2; }
+# Un dhcpcd en modo general atiende órdenes en este socket (dhcpcd(8), «FILES»).
+# Es un archivo y el namespace de red no lo separa: el cliente del laboratorio le
+# pasaría la orden al de la máquina. Por eso se corta acá, antes de tocar nada.
+if [[ "$1" == armar || "$1" == pedir ]] && [[ -S /run/dhcpcd/sock ]]; then
+    echo 'Esta máquina ya usa dhcpcd para su propia red: seguí por la vía sin máquina virtual.' >&2
+    exit 1
+fi
 if [[ "$1" != armar && "$1" != borrar ]]; then
     for nombre in "${NOMBRES[@]}"; do
         existe "$nombre" || { echo "No está $nombre: corré «armar»." >&2; exit 1; }

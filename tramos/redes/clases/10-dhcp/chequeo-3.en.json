@@ -1,14 +1,14 @@
 {
-  "original": "dbaf5ade948e",
+  "original": "5c8001530865",
   "preguntas": {
     "c3-1": {
-      "enunciado": "At the plant nursery, the DHCP server lends for 12 hours and has been off since 10:00. `riego` received its address at 08:00. It’s 15:00. What has happened to it and what lies ahead?",
+      "enunciado": "At the laundry, the DHCP server lends for 12 hours and has been off since 10:00. `planchado` received its address at 08:00. It’s 15:00. What has happened to it and what lies ahead?",
       "opciones": [
         "It lost the address at 14:00, when it asked to renew and got no answer",
         "It asked to renew at 14:00 with no answer, and it can use the address until 20:00",
         "Nothing: as long as it isn’t unplugged, it doesn’t talk to the server again"
       ],
-      "explicacion": "It received the lease at 08:00, so T1 was at 14:00 and it expires at 20:00. From T1 on it keeps trying, and meanwhile it goes on using the address. That’s why `riego` works and that proves nothing about the server. The first option confuses T1 with the expiry. The third leaves out the renewal: if no one fixes the server, `riego` will also be left without a network in the evening."
+      "explicacion": "It received the lease at 08:00, so T1 was at 14:00 and it expires at 20:00. From T1 on it keeps trying, and meanwhile it goes on using the address. That’s why `planchado` works and that proves nothing about the server. The first option confuses T1 with the expiry. The third leaves out the renewal: if no one fixes the server, `planchado` will also be left without a network in the evening."
     },
     "c3-2": {
       "enunciado": "Fictional case. At 09:00, `mostrador` (the counter) received a wrong router, with an 8-hour lease. At 11:00 you correct the setting on the server. At 11:05, `mostrador` still has no way out. What do you do?",

@@ -6,8 +6,8 @@ El servidor tiene una cantidad limitada de direcciones. Si una notebook se va si
 
 Quien sigue conectado no espera al vencimiento. Pide renovar antes, en dos momentos:
 
-- **T1, a la mitad del plazo.** Le manda un REQUEST a **su** servidor, directo. Ya tiene dirección, así que ese pedido no va a todos.
-- **T2, a los siete octavos (87,5 %).** Si su servidor no contestó, el REQUEST va a **todos**: le sirve cualquier servidor que pueda extender el préstamo.
+- **T1, a la mitad del plazo.** Le manda un REQUEST a **su** servidor, directo y desde su propia dirección, que todavía es suya.
+- **T2, a los siete octavos (87,5 %).** Si su servidor no contestó, el REQUEST va a **todos**, también desde su propia dirección: le sirve cualquier servidor que pueda extender el préstamo.
 
 Son los valores por defecto. El servidor puede mandar otros, en las opciones 58 y 59.
 
@@ -39,19 +39,22 @@ Un servidor encendido también puede callar. Si todas las direcciones del rango 
 
 ## Un segundo servidor
 
-El cliente acepta lo que le ofrecen, sin comprobar quién lo ofrece: por eso un servidor DHCP que no corresponde puede entregar datos malos, y se lo detecta comparando el servidor (opción 54) y la dirección física de cada oferta con los del propio, y se lo evita con switches que dejan pasar respuestas de DHCP solo desde los puertos autorizados.
+El cliente no comprueba quién le ofrece. Un servidor DHCP que no corresponde puede entregarle datos malos.
+
+- **Para detectarlo**, capturá en el equipo que pide y compará, en cada oferta, el servidor (opción 54) y la dirección física de origen con los del tuyo. Si el servidor está en otra red, la dirección física es la del *relay agent*. Si algo no coincide, averiguá quién contestó. Que coincida no lo descarta: esos datos los escribe quien contesta.
+- **Para evitarlo**, hay switches que dejan pasar respuestas de DHCP solo desde los puertos autorizados.
 
 ## Para decidir sin ayuda
 
-Caso ficticio. En un vivero, el servidor DHCP presta direcciones por 12 horas. Alguien lo apagó a las 10:00 y nadie se dio cuenta. A las 15:00, `riego` anda perfecto y `cajas`, que se acaba de enchufar, no llega a ningún lado. Quien atiende dice: «si fuera el servidor, tampoco andaría `riego`. Es el cable de `cajas`».
+Caso ficticio. En una lavandería, el servidor DHCP presta direcciones por 12 horas. Alguien lo apagó a las 10:00 y nadie se dio cuenta. A las 15:00, `planchado` anda perfecto y `cajas`, que se acaba de enchufar, no llega a ningún lado. Quien atiende dice: «si fuera el servidor, tampoco andaría `planchado`. Es el cable de `cajas`».
 
 Antes del chequeo, escribí qué está mal en ese razonamiento y qué mirarías para decidir entre el cable y el servidor. La lectura no lo resuelve.
 
 ## Para llevarte
 
-- El pedido sale de `0.0.0.0` hacia todos, porque el equipo no sabe quién es ni a quién pedirle. La dirección es suya recién con el ACK.
+- El primer pedido sale de `0.0.0.0` hacia todos, porque el equipo no sabe quién es ni a quién pedirle. La dirección es suya recién con el ACK.
 - Una dirección no es toda la configuración. La máscara, el router y el DNS fallan por separado, y cada uno deja un síntoma distinto.
 - «No recibió nada» y «recibió un dato malo» se investigan en lugares distintos.
 - Lo entregado dura. Un servidor caído y una corrección en el servidor tardan en notarse en los que ya estaban conectados.
 
-> **Fuente:** el préstamo, T1, T2 y qué hace el cliente al vencer, de los §§2.2 y 4.4.5 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); las esperas del que empieza, de su §4.1; que un servidor sin direcciones libres puede limitarse a avisarle a quien lo administra, del §4.3.1; que un servidor no autorizado puede dar datos falsos, del §7. Que un switch puede aceptar respuestas de DHCP solo de los puertos autorizados, del §4.2.2 de [RFC 7513](https://www.rfc-editor.org/rfc/rfc7513.html). Todo eso solo se enlaza. Los casos y la tabla son propios.
+> **Fuente:** el préstamo, T1, T2 y qué hace el cliente al vencer, de los §§2.2 y 4.4.5 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); las esperas del que empieza, de su §4.1; que un servidor sin direcciones libres puede limitarse a avisarle a quien lo administra, del §4.3.1; que un servidor no autorizado puede dar datos falsos, del §7. Que un switch puede aceptar respuestas de DHCP solo de los puertos autorizados, del §4.2.2 de [RFC 7513](https://www.rfc-editor.org/rfc/rfc7513.html). Todo eso solo se enlaza. La forma de detectar un segundo servidor, los casos y la tabla son propios.

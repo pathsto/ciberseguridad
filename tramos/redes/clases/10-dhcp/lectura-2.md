@@ -48,7 +48,7 @@ El tercero es fácil de provocar. `dnsmasq`, un servidor DHCP muy usado, entrega
 | | No recibió nada | Recibió un dato malo |
 | --- | --- | --- |
 | Dirección | Ninguna, o una `169.254.x.x` | Una de esta red |
-| Vecinos | No llega a los que tienen direcciones de esta red | En general, llega |
+| Vecinos | En general, no llega a los que tienen direcciones de esta red | En general, llega |
 | En una captura del cliente | DISCOVER que se repite, sin ACK | El intercambio completo |
 | Dónde seguir | Si el pedido llega al servidor, y si le quedan direcciones | Qué dice cada opción del ACK |
 
@@ -66,4 +66,4 @@ Caso ficticio. La red es `10.60.4.0/23`, de `10.60.4.0` a `10.60.5.255`. El rout
 
 Completá las dos que faltan. Para `reparto`, escribí primero qué direcciones cree que están en su red, y después compará eso con cada destino.
 
-> **Fuente:** los campos y las opciones, de los §§2 y 4.3.1 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html) y de los §§3.2, 3.3, 3.5, 3.8, 9.2 y 9.7 de [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). Qué entrega `dnsmasq` por defecto, de `--dhcp-option` en [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). El rango `169.254.0.0/16`, de los §§1 y 2.7 de [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). El error cuando no hay ruta, de [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html). Todo eso solo se enlaza. Los casos y las tablas son propios.
+> **Fuente:** los campos y las opciones, de los §§2 y 4.3.1 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html) y de los §§3.2, 3.3, 3.5, 3.8, 9.2 y 9.7 de [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). Qué entrega `dnsmasq` por defecto, de `--dhcp-option` en [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). El rango `169.254.0.0/16`, de los §§1, 2.6.2 y 2.7 de [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). El error cuando no hay ruta, de [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html). Todo eso solo se enlaza. Los casos y las tablas son propios.

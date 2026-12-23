@@ -1,5 +1,5 @@
 ---
-original: abe1f29fae54
+original: 98ab20b1b23d
 ---
 # With an address, but no way out
 
@@ -51,7 +51,7 @@ The third one is easy to cause. `dnsmasq`, a widely used DHCP server, delivers *
 | | It received nothing | It received a wrong setting |
 | --- | --- | --- |
 | Address | None, or a `169.254.x.x` one | One on this network |
-| Neighbors | Can’t reach those with addresses on this network | Usually reaches them |
+| Neighbors | Usually can’t reach those with addresses on this network | Usually reaches them |
 | In a capture on the client | A DISCOVER that repeats, with no ACK | The complete exchange |
 | Where to go next | Whether the request reaches the server, and whether it has addresses left | What each option in the ACK says |
 
@@ -69,4 +69,4 @@ Fictional case. The network is `10.60.4.0/23`, from `10.60.4.0` to `10.60.5.255`
 
 Fill in the two that are missing. For `reparto`, first write which addresses it believes are on its network, and then compare that with each destination.
 
-> **Source:** the fields and the options, from §§2 and 4.3.1 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html) and §§3.2, 3.3, 3.5, 3.8, 9.2 and 9.7 of [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). What `dnsmasq` delivers by default, from `--dhcp-option` in [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). The `169.254.0.0/16` range, from §§1 and 2.7 of [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). The error when there is no route, from [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html). All of that is only linked. The cases and the tables are our own.
+> **Source:** the fields and the options, from §§2 and 4.3.1 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html) and §§3.2, 3.3, 3.5, 3.8, 9.2 and 9.7 of [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). What `dnsmasq` delivers by default, from `--dhcp-option` in [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). The `169.254.0.0/16` range, from §§1, 2.6.2 and 2.7 of [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). The error when there is no route, from [ip-route(8)](https://man7.org/linux/man-pages/man8/ip-route.8.html). All of that is only linked. The cases and the tables are our own.

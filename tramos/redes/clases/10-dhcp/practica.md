@@ -2,7 +2,7 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, las páginas de manual y la fuente de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la respuesta hecha. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
-Son 175 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Son 175 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar». Si la hacés en dos veces, el mejor corte es después de la parte 3.
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
@@ -53,8 +53,8 @@ En `clase/mensajes.txt` están los cuatro mensajes de `recepcion`. Este es el fi
 
 Los bytes `63 82 53 63` son una marca fija: después de ella empiezan las opciones. Los ceros del final son relleno.
 
-1. **A mano**, separá las opciones: código, largo y valor. Empezá por `35 01 05`. Copiá los pares de a dos cifras en un solo renglón antes de cortar: una opción puede seguir en el renglón de abajo.
-2. Pasá los valores a decimal. `35` es la opción 53, el tipo de mensaje, y `05` es ACK. Los otros códigos son 54, 51, 58, 59, 1, 3 y 6. La duración son cuatro bytes: `0x7080` es 7 × 4096 + 0 × 256 + 8 × 16 + 0.
+1. **A mano**, separá las opciones: código, largo y valor. La primera es `35 01 05`: código 53, largo 1, valor 5. La que sigue empieza en `36`. Copiá los pares de a dos cifras en un solo renglón antes de cortar: una opción puede seguir en el renglón de abajo.
+2. Pasá los valores a decimal. La opción 53 es el tipo de mensaje, y su valor 5 es ACK. Los otros códigos son 54, 51, 58, 59, 1, 3 y 6. La duración son cuatro bytes: `0x7080` es 7 × 4096 + 0 × 256 + 8 × 16 + 0.
 3. La dirección entregada no es una opción. Está en el campo `yiaddr`, en las posiciones `0x3a` a `0x3d`. Buscala en `clase/mensajes.txt`.
 4. Compará con `python3 dhcp.py leer clase/mensajes.txt 4`. Si no coincide, buscá en qué opción te corriste. Casi siempre es un largo.
 5. La red es `10.40.0.0/24` y su router es `10.40.0.1`. ¿Qué dato no corresponde? ¿A quién señala? Con la lectura 2, explicá cómo pudo haberse escrito solo.
@@ -101,7 +101,7 @@ Un equipo recibe su ACK con un préstamo de 24 horas. El servidor calla desde 11
 
 ### Con máquina virtual
 
-**Este laboratorio todavía no se corrió.** El script se escribió con las páginas de manual. No hay una salida de referencia: vale lo que veas en tu máquina. Leé `laboratorio.sh` antes de darle `sudo`. Hacen falta los paquetes `dnsmasq-base`, `dhcpcd-base` y `tcpdump`. Los dos primeros traen el programa sin dejar un servicio andando, y no hay que activar ninguno: el laboratorio arranca los suyos.
+**Este laboratorio todavía no se corrió.** El script se escribió con las páginas de manual. No hay una salida de referencia: vale lo que veas en tu máquina. Leé `laboratorio.sh` antes de darle `sudo`. Hacen falta los paquetes `dnsmasq-base`, `dhcpcd-base` y `tcpdump`. Los dos primeros traen el programa sin dejar un servicio andando, y no hay que activar ninguno: el laboratorio arranca los suyos. Instalar los paquetes y leer el script puede sumar unos 20 minutos la primera vez; es una estimación. Si tu máquina virtual ya usa `dhcpcd` para su propia red, el script se niega a correr: seguí por la otra vía.
 
 El laboratorio trabaja en una red que no tiene ningún cable a la tuya. **No corras un servidor DHCP en una red que compartís con otros.**
 
@@ -178,7 +178,7 @@ Entregá:
 - a qué hora se habría arreglado sola `mesa`, si nadie la tocaba después de corregir el servidor;
 - qué haría que tires tu explicación a la basura y qué no podés saber con estos datos.
 
-Recién entonces hacé los cambios en `trabajo/centro.txt`, que preparaste en la parte 2. Se tocan solo las líneas de la entrega y la que empieza con `tiene`, que es lo que `mesa` ya había recibido. Comprobá con `bash check.sh red` o `python3 dhcp.py comprobar red`: hay más de una reparación buena. Si dice que un equipo no llega, miralo con `python3 dhcp.py probar trabajo/centro.txt` y su nombre.
+Recién entonces hacé los cambios en `trabajo/centro.txt`, que preparaste en la parte 2. Se tocan solo las líneas de la entrega y las dos que empiezan con `tiene`, que son lo que `mesa` y `aula1` ya habían recibido. Comprobá con `bash check.sh red` o `python3 dhcp.py comprobar red`: hay más de una reparación buena. Si dice que un equipo no llega, miralo con `python3 dhcp.py probar trabajo/centro.txt` y su nombre.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

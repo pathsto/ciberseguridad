@@ -19,7 +19,7 @@ Write, in your own words and without copying the reading, what a machine does fr
 
 Write up a clean copy of:
 
-- the option you used in part 4;
+- the path you used in part 4;
 - the eight options in the ACK and your round, with the ones you corrected and why you lost your place;
 - the table of the five variants and your order of tests;
 - the renewal calculations and the predictions from part 4, with their results;

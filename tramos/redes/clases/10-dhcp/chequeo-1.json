@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c1-1",
-      "enunciado": "Caso ficticio. `caja` y `recepcion` están en el mismo switch. En `caja` se captura todo lo que llega mientras `recepcion` pide su configuración. Se ven un DISCOVER y un REQUEST, y ninguna respuesta. ¿Qué se puede afirmar?",
+      "enunciado": "Caso ficticio. `caja` y `recepcion` están en el mismo switch. En `caja` se captura todo lo que llega mientras `recepcion` pide su configuración. Se ven un DISCOVER y, enseguida después, un REQUEST, y ninguna respuesta. ¿Qué se puede afirmar?",
       "tipo": "opcion",
       "opciones": [
         "Que ningún servidor contestó: si hubiera un OFFER, la captura lo mostraría",
@@ -29,12 +29,12 @@
       "enunciado": "Dos servidores DHCP le contestan al mismo cliente, cada uno con su OFFER. El cliente elige uno. ¿Cómo se entera el otro de que no fue elegido?",
       "tipo": "opcion",
       "opciones": [
+        "Por el REQUEST, que va a todos y lleva escrito a qué servidor se eligió",
         "No se entera: su dirección queda ocupada hasta que se cumpla el plazo que ofreció",
-        "Se lo dice el servidor elegido, que le manda una copia del ACK",
-        "Por el REQUEST, que va a todos y lleva escrito a qué servidor se eligió"
+        "Se lo dice el servidor elegido, que le manda una copia del ACK"
       ],
-      "correcta": 2,
-      "explicacion": "Por el REQUEST. Va a `255.255.255.255`, así que lo reciben los dos, y nombra al elegido. Si fuera solo al elegido, el otro no sabría si el cliente aceptó, se arrepintió o se apagó. La primera opción describe lo que podría pasar sin ese aviso, y exagera: una oferta no ocupa la dirección por todo el plazo. La segunda le da a un servidor un trabajo que no tiene: nada los obliga a conocerse."
+      "correcta": 0,
+      "explicacion": "Por el REQUEST. Va a `255.255.255.255`, así que lo reciben los dos, y nombra al elegido. Si fuera solo al elegido, el otro no sabría si el cliente aceptó, se arrepintió o se apagó. La segunda opción describe lo que podría pasar sin ese aviso, y exagera: una oferta no ocupa la dirección por todo el plazo. La tercera le da a un servidor un trabajo que no tiene: nada los obliga a conocerse."
     }
   ]
 }

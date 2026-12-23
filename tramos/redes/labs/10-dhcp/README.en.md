@@ -1,5 +1,5 @@
 ---
-original: 4c0f28629563
+original: ce85aed4730d
 ---
 # DHCP · local practice
 
@@ -34,12 +34,13 @@ A network is a text file:
 | `afuera NAME IP` | A destination on another network (“outside”) |
 | `nombre NAME IP` | A name and its address |
 | `resuelve IP` | Who answers name lookups |
+| `libres IP IP` | Between which addresses it’s known that none was set by hand (“free”) |
 | `dhcp IP` | The server. Below it go `rango` (range), `mascara` (mask), `router`, `dns` and `duracion` (duration): what it delivers |
 | `tiene CLIENT IP/PREFIX router IP dns IP` | What a client received earlier and is still using (“has”) |
 
 In this program, if the `router` line is missing, the server doesn’t deliver that setting. `dnsmasq` does something else: it delivers its own address.
 
-It isn’t a complete simulator. It has no filters or machines that are off, it assumes the way back works, and addresses are handed out in the order the clients are listed. `check.sh` is for practicing, not for proving who wrote the answers.
+It isn’t a complete simulator. It has no filters or machines that are off, a client that receives nothing doesn’t give itself a `169.254.x.x` address, it assumes the way back works, and addresses are handed out in the order the clients are listed. `check.sh` is for practicing, not for proving who wrote the answers.
 
 The program’s output is in Spanish:
 
@@ -61,6 +62,9 @@ The program’s output is in Spanish:
 | `sin respuesta, sigue usando la dirección` | no answer, it keeps using the address |
 | `a su servidor`, `a todos`, `Renueva hasta` | to its server, to everyone, renews until |
 | `vence. Deja de usar la dirección` | it expires. It stops using the address |
+| `el rango incluye direcciones que no se sabe si están libres; se sabe de … a …` | the range includes addresses not known to be free; those from … to … are |
+| `no llega a … de los destinos con lo que recibió antes` | doesn’t reach … of the destinations with what it received earlier |
+| `Ojo: en «router» también se entrega …, que no cumple esa función en esta red` | Note: under `router`, … is also delivered, which doesn’t do that job on this network |
 | `sin contestar`, `revisala`, `no se entiende` | not answered, check it again, can’t be understood |
 
 ## With network namespaces
@@ -79,10 +83,12 @@ You need `dnsmasq-base`, `dhcpcd-base`, `tcpdump`, `iproute2`, `iputils-ping` an
 
 The machines are the namespaces `rd10-switch`, `rd10-recepcion`, `rd10-servidor` and `rd10-router`. There’s no cable to the machine’s network: the DHCP server can hear only the lab’s client. What gets written to disk is `/run/rd10-lab` and the files `dhcpcd` keeps for the interface `rd10c`. If you already use any of those names for something else, don’t run it: `armar` and `borrar` delete them. Read the script before giving it `sudo`.
 
+**If your virtual machine already uses `dhcpcd` for its own network, don’t run it.** That program takes commands on `/run/dhcpcd/sock`, a file that a network namespace doesn’t separate: the lab’s client could pass the command on to your machine’s. The script checks this before touching anything and refuses. The path comes from [dhcpcd(8)](https://manpages.debian.org/trixie/dhcpcd-base/dhcpcd.8.en.html). The refusal is tested with a fake socket; it was not tested with a machine’s real `dhcpcd`. The message is `Esta máquina ya usa dhcpcd para su propia red` (this machine already uses dhcpcd for its own network).
+
 **Don’t run a DHCP server on a network you share with others:** the other machines could take their configuration from it.
 
 ## Maintenance
 
-`bash probar.sh`, as a regular user, reads the messages again with different code and checks their checksums, the variants, the renewal, forty random rounds and several repairs of the part 5 network, good and bad. For `laboratorio.sh` it only checks, with a fake `ip`, that the commands name those four namespaces and that it can be repeated.
+`bash probar.sh`, as a regular user, reads the messages again with different code and checks their checksums, the variants, the renewal, forty random rounds and several repairs of the part 5 network, good and bad. For `laboratorio.sh` it only checks, with a fake `ip`, that the commands name those four namespaces, that it can be repeated and that it refuses if it finds the `dhcpcd` socket.
 
 `python3 dhcp.py guardar redes/variante-a.txt recepcion clase` builds the files in `clase/` again. If the bytes change, the ones in part 2 of the practice have to change too.

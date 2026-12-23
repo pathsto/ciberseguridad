@@ -1,5 +1,5 @@
 ---
-original: c236f39573d9
+original: 805853c9f50c
 ---
 # A reference solution
 
@@ -62,7 +62,7 @@ The round is different every time. If `check.sh` says “revisala” (check it a
 
 **With a virtual machine**, this is what to expect:
 
-- **The exchange:** four messages. The ACK carries `Default-Gateway` with `10.40.0.2`, and the client’s default route points there.
+- **The exchange:** four different messages. The DISCOVER may repeat: before allocating an address, `dnsmasq` checks with a `ping` whether someone is using it. The ACK carries `Default-Gateway` with `10.40.0.2`, and the client’s default route points there.
 - **The `ping` tests:** `10.40.0.1` replies, because it’s a neighbor. `10.40.7.20` doesn’t: the packet goes to `10.40.0.2`, which doesn’t forward.
 - **After correcting the server:** the route stays wrong until the client renews, about a minute after the last ACK. The capture shows a REQUEST and an ACK, with no DISCOVER or OFFER, and the REQUEST goes from `10.40.0.114` to `10.40.0.2`. That it changes by itself is the point: the new setting travels in the renewal.
 - **With the server off:** it keeps the address until it expires, two minutes after the last ACK. Near the end, the REQUEST goes to everyone. Then it goes back to the DISCOVERs.
@@ -102,9 +102,9 @@ The round is different every time. If `check.sh` says “revisala” (check it a
 | 2. DNS `172.22.8.5` | The configuration the server delivers | **On the computers nothing changes yet** |
 | 3. Make `mesa` and `aula1` ask again. Also `aula2`, if it had already received the old DNS | The router and the DNS on each one, and then the archive by name | Router `172.22.8.1`, DNS `172.22.8.5`, and the archive opens |
 
-It’s best to make changes 1 and 2 together: that way no one else receives the old DNS. The order between them doesn’t matter. What can’t go first is 3: they would receive the wrong settings again.
+It’s best to make changes 1 and 2 together: that way no one else receives the old DNS. The order between them doesn’t matter. What can’t go first is 3: they would receive the wrong settings again. In `trabajo/centro.txt`, 3 means deleting the two `tiene` lines. If the one for `aula1` stays, the checker rejects it: it still has the old DNS.
 
-Other repairs are valid. The range can be a different one, if it’s big enough and doesn’t overlap addresses in use. Listing both DNS servers, the old and the new, passes the checker, but each lookup may first wait for the one that’s no longer there. Shortening the lease fixes nothing today, and helps the next time a setting changes.
+Other repairs are valid. The range can be a different one, if it’s big enough and stays between `172.22.8.100` and `172.22.8.240`. Outside that, nobody knows what’s there. Leaving `172.22.8.254` in as well, as a second router or another DNS server, passes the checker with a warning: that device is no longer there, and a machine that uses it will wait for a reply that doesn’t come. Shortening the lease fixes nothing today, and helps the next time a setting changes.
 
 **`mesa` by itself.** It received 24 hours at 08:00: T1 is at 20:00. It would have renewed then and received the new settings.
 
@@ -112,4 +112,4 @@ Other repairs are valid. The range can be a different one, if it’s big enough 
 
 **What can’t be known from this information.** Whether there are other machines with the old router, connected before 10:00. Whether the archive is on: `aula1` never tried it by its number. And whether, besides the range, `aula2` has another problem.
 
-> **Source:** the messages, the mandatory options and the renewal, from §§3.1, 4.3.1, 4.3.2 and 4.4.5 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html). The codes, from [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). The router delivered by default, from [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). `169.254.0.0/16`, from [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). All of that is only linked. The rest is our own.
+> **Source:** the messages, the mandatory options and the renewal, from §§3.1, 4.3.1, 4.3.2 and 4.4.5 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html). The codes, from [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). The router delivered by default and the `ping` beforehand, from `--dhcp-option` and `--no-ping` in [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). That the client applies the new settings when it renews, from [dhcpcd(8)](https://manpages.debian.org/trixie/dhcpcd-base/dhcpcd.8.en.html). `169.254.0.0/16`, from [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). All of that is only linked. The rest is our own.

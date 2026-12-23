@@ -1,11 +1,11 @@
 ---
-original: cabdfca45b47
+original: 1d6429db2936
 ---
 # Reading what a machine received
 
 **Allowed help: documentation** in parts 1 to 4: the class texts, the manual pages and the source in part 1. It’s for looking up how something is written, not for getting the answer already made. In part 5, **no help**. Everything is free and needs no account.
 
-It’s 175 minutes in five parts. You can stop at the end of any of them and go on another day with what you saved in “To pick up later.”
+It’s 175 minutes in five parts. You can stop at the end of any of them and go on another day with what you saved in “To pick up later.” If you do it in two sittings, the best place to stop is after part 3.
 
 **Before checking**, write what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
@@ -18,7 +18,7 @@ python3 dhcp.py
 
 The last command shows the ones you’re going to use. `dhcp.py` builds and reads DHCP messages written in files, and calculates what a machine reaches with what it received. **It doesn’t open connections or look at your computer’s network.** Its output is in Spanish: `LLEGA` is “arrives,” `NO LLEGA` is “doesn’t arrive” and `opción` is “option.” The table in the lab’s `README.en.md` has the rest of the messages.
 
-**Choose an option** for part 4 and write it down. The other parts are the same for both:
+**Choose a path** for part 4 and write it down. The other parts are the same for both:
 
 - **With a virtual machine:** your own, with Linux and `sudo`. A real DHCP server and client, on an isolated network.
 - **Without a virtual machine:** the same network in a file. Next to each result write “calculated by a program,” not “observed.”
@@ -28,7 +28,7 @@ The last command shows the ones you’re going to use. `dhcp.py` builds and read
 - If `python3` isn’t found, install Python from your system’s packages or from python.org.
 - If `dhcp.py` names a line (`línea`) in a file, that line is written wrong. Correct it or copy the original again.
 - If `preparar.sh` says there is already a `trabajo/` folder, rename the one that’s there.
-- If `laboratorio.sh` stops, run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, continue with the option without a virtual machine.
+- If `laboratorio.sh` stops, run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, continue on the path without a virtual machine.
 
 ## 1. The four messages in the source (20 min)
 
@@ -56,8 +56,8 @@ If the page doesn’t open, answer points 1 to 3 with reading 1 and note that th
 
 The bytes `63 82 53 63` are a fixed mark: the options start after it. The zeros at the end are padding.
 
-1. **By hand**, separate the options: code, length and value. Start at `35 01 05`. Copy the pairs of two digits onto a single line before cutting: an option may continue on the row below.
-2. Convert the values to decimal. `35` is option 53, the message type, and `05` is ACK. The other codes are 54, 51, 58, 59, 1, 3 and 6. The duration is four bytes: `0x7080` is 7 × 4096 + 0 × 256 + 8 × 16 + 0.
+1. **By hand**, separate the options: code, length and value. The first is `35 01 05`: code 53, length 1, value 5. The next one starts at `36`. Copy the pairs of two digits onto a single line before cutting: an option may continue on the row below.
+2. Convert the values to decimal. Option 53 is the message type, and its value 5 is ACK. The other codes are 54, 51, 58, 59, 1, 3 and 6. The duration is four bytes: `0x7080` is 7 × 4096 + 0 × 256 + 8 × 16 + 0.
 3. The address delivered isn’t an option. It’s in the `yiaddr` field, at positions `0x3a` to `0x3d`. Find it in `clase/mensajes.txt`.
 4. Compare with `python3 dhcp.py leer clase/mensajes.txt 4`. If it doesn’t match, find the option where you lost your place. It’s almost always a length.
 5. The network is `10.40.0.0/24` and its router is `10.40.0.1`. Which setting doesn’t belong? Who does it point to? With reading 2, explain how it could have written itself.
@@ -95,7 +95,7 @@ If you have `tcpdump`, `tcpdump -nn -v -r clase/mensajes.pcap` shows the same me
 
 ## 4. Correct and wait (45 min)
 
-### The renewal, for both options
+### The renewal, for both paths
 
 A machine receives its ACK with a 24-hour lease. The server is silent from 11 hours later until 13 hours later. If no one answers between T1 and T2, RFC 2131 recommends waiting half of what is left until T2 before trying again.
 
@@ -104,7 +104,7 @@ A machine receives its ACK with a 24-hour lease. The server is silent from 11 ho
 
 ### With a virtual machine
 
-**This lab has not been run yet.** The script was written from the manual pages. There’s no reference output: what counts is what you see on your machine. Read `laboratorio.sh` before giving it `sudo`. You need the packages `dnsmasq-base`, `dhcpcd-base` and `tcpdump`. The first two bring the program without leaving a service running, and you don’t have to enable any: the lab starts its own.
+**This lab has not been run yet.** The script was written from the manual pages. There’s no reference output: what counts is what you see on your machine. Read `laboratorio.sh` before giving it `sudo`. You need the packages `dnsmasq-base`, `dhcpcd-base` and `tcpdump`. The first two bring the program without leaving a service running, and you don’t have to enable any: the lab starts its own. Installing the packages and reading the script may add about 20 minutes the first time; that’s an estimate. If your virtual machine already uses `dhcpcd` for its own network, the script refuses to run: take the other path.
 
 The lab works on a network that has no cable to yours. **Don’t run a DHCP server on a network you share with others.**
 
@@ -181,7 +181,7 @@ Hand in:
 - at what time `mesa` would have been fixed by itself, if no one touched it after correcting the server;
 - what would make you throw your explanation away and what you can’t know from this information.
 
-Only then make the changes in `trabajo/centro.txt`, which you prepared in part 2. You change only the lines that say what is delivered and the one that starts with `tiene`, which is what `mesa` had already received. Check with `bash check.sh red` or `python3 dhcp.py comprobar red`: there is more than one good repair. If it says a machine doesn’t arrive, look at it with `python3 dhcp.py probar trabajo/centro.txt` and its name.
+Only then make the changes in `trabajo/centro.txt`, which you prepared in part 2. You change only the lines that say what is delivered and the two that start with `tiene`, which are what `mesa` and `aula1` had already received. Check with `bash check.sh red` or `python3 dhcp.py comprobar red`: there is more than one good repair. If it says a machine doesn’t arrive, look at it with `python3 dhcp.py probar trabajo/centro.txt` and its name.
 
 **To pick up later:** save your verdict before opening the solution.
 

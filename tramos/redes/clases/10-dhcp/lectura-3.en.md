@@ -1,5 +1,5 @@
 ---
-original: 94c5b31f229e
+original: cb39e7c75d3a
 ---
 # A borrowed address
 
@@ -9,8 +9,8 @@ The server has a limited number of addresses. If a laptop leaves without saying 
 
 A machine that is still connected doesn’t wait for the lease to expire. It asks to renew earlier, at two moments:
 
-- **T1, halfway through the lease.** It sends a REQUEST to **its** server, directly. It already has an address, so that request doesn’t go to everyone.
-- **T2, at seven eighths (87.5%).** If its server didn’t answer, the REQUEST goes to **everyone**: any server that can extend the lease will do.
+- **T1, halfway through the lease.** It sends a REQUEST to **its** server, directly and from its own address, which is still its own.
+- **T2, at seven eighths (87.5%).** If its server didn’t answer, the REQUEST goes to **everyone**, also from its own address: any server that can extend the lease will do.
 
 These are the default values. The server can send others, in options 58 and 59.
 
@@ -42,19 +42,22 @@ A server that is on can also stay silent. If all the addresses in the range are 
 
 ## A second server
 
-The client accepts what it’s offered without checking who is offering it: that’s why a DHCP server that doesn’t belong there can deliver wrong settings, and you detect it by comparing the server (option 54) and the physical address in each offer with those of your own, and you prevent it with switches that let DHCP replies through only from authorized ports.
+The client doesn’t check who is making the offer. A DHCP server that doesn’t belong there can deliver wrong settings to it.
+
+- **To detect it**, capture on the machine that asks and compare, in each offer, the server (option 54) and the source physical address with those of yours. If the server is on another network, the physical address is the *relay agent*’s. If something doesn’t match, find out who answered. If it matches, that doesn’t rule it out: whoever answers writes those values.
+- **To prevent it**, there are switches that let DHCP replies through only from authorized ports.
 
 ## Decide without help
 
-Fictional case. At a plant nursery, the DHCP server lends addresses for 12 hours. Someone turned it off at 10:00 and no one noticed. At 15:00, `riego` (watering) works perfectly and `cajas` (checkouts), which has just been plugged in, can’t reach anything. The person on support says: “if it were the server, `riego` wouldn’t work either. It’s the cable on `cajas`.”
+Fictional case. At a laundry, the DHCP server lends addresses for 12 hours. Someone turned it off at 10:00 and no one noticed. At 15:00, `planchado` (ironing) works perfectly and `cajas` (checkouts), which has just been plugged in, can’t reach anything. The person on support says: “if it were the server, `planchado` wouldn’t work either. It’s the cable on `cajas`.”
 
 Before the check, write what’s wrong with that reasoning and what you’d look at to decide between the cable and the server. The reading doesn’t solve it.
 
 ## Take with you
 
-- The request goes from `0.0.0.0` to everyone, because the machine doesn’t know who it is or who to ask. The address is its own only with the ACK.
+- The first request goes from `0.0.0.0` to everyone, because the machine doesn’t know who it is or who to ask. The address is its own only with the ACK.
 - An address isn’t the whole configuration. The mask, the router and DNS fail separately, and each one leaves a different symptom.
 - “It received nothing” and “it received a wrong setting” are investigated in different places.
 - What was delivered lasts. A server outage and a correction on the server both take time to show on machines that were already connected.
 
-> **Source:** the lease, T1, T2 and what the client does when it expires, from §§2.2 and 4.4.5 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); the waits of a machine that is starting, from its §4.1; that a server with no free addresses may just notify whoever administers it, from §4.3.1; that an unauthorized server can give false settings, from §7. That a switch can accept DHCP replies only from authorized ports, from §4.2.2 of [RFC 7513](https://www.rfc-editor.org/rfc/rfc7513.html). All of that is only linked. The cases and the table are our own.
+> **Source:** the lease, T1, T2 and what the client does when it expires, from §§2.2 and 4.4.5 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); the waits of a machine that is starting, from its §4.1; that a server with no free addresses may just notify whoever administers it, from §4.3.1; that an unauthorized server can give false settings, from §7. That a switch can accept DHCP replies only from authorized ports, from §4.2.2 of [RFC 7513](https://www.rfc-editor.org/rfc/rfc7513.html). All of that is only linked. The way to detect a second server, the cases and the table are our own.

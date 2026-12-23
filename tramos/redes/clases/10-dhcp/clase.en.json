@@ -1,5 +1,5 @@
 {
-  "original": "421a858cd44a",
+  "original": "0d3ad84a1c76",
   "titulo": "How a machine receives its configuration: DHCP",
   "objetivos": [
     "Follow the four DHCP messages and explain who sends them, to which address and when the delivered address can be used.",
@@ -10,7 +10,8 @@
   "saber_antes": [
     "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
     "Read a log and write down a change with its check, as in class 13 of Architecture.",
-    "Read a number in hexadecimal and a Bash script before running it. What you need about prefixes, routes and broadcast is recalled in the readings."
+    "Say what an ARP request is for and read a routing table, as in classes 3 and 4 of this stage.",
+    "Read a number in hexadecimal and a Bash script before running it. What you need about prefixes, ARP, routes and broadcast is recalled in the readings."
   ],
   "entender": [
     "Why a machine can have an address and no way out, and which setting causes it.",

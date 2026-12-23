@@ -1,5 +1,5 @@
 ---
-original: 3443f8477b19
+original: cf19c0c00ca9
 ---
 # Asking for an address without having one
 
@@ -35,7 +35,7 @@ There are three things to look at slowly.
 
 **Why the REQUEST also goes to everyone.** `recepcion` already knows who the server is, but there may be more than one and it may receive several offers. With a single message for everyone, the chosen server learns that it was chosen and the others, that they can use that address for someone else. The REQUEST says in writing which one was chosen.
 
-**Why the source is still `0.0.0.0`.** An OFFER is an offer, not a delivery. The server isn’t even obliged to hold the address while it waits. Only the ACK confirms it. And before using it, the client should ask with ARP whether someone already has it.
+**Why the source is still `0.0.0.0`.** An OFFER is an offer, not a delivery. The server isn’t even obliged to hold the address while it waits. Only the ACK confirms it. And before using it, the client should ask with **ARP** whether someone already has it. ARP finds out which physical address goes with an IP on the same network: everyone is asked, and whoever has it answers.
 
 **How the replies reach a machine that doesn’t have an address yet.** The server builds the frame with the physical address the client put in its request. It doesn’t need to ask for it with ARP, and no one could answer. Some clients can’t receive a packet addressed to an IP they don’t have yet. They say so in the request, and the server replies to everyone.
 
@@ -47,7 +47,7 @@ Several machines on a network may ask at the same time, and they all listen on p
 
 ## Two normal variations
 
-- **A client that remembers its address** can skip the first two messages and start with a REQUEST: “can I keep this one?” A capture with two messages isn’t incomplete because of that.
+- **A client that remembers its address** can skip the first two messages and start with a REQUEST: “can I keep this one?” If the server can’t accept it, you’d expect a **NAK**, the message that says no, and the client starts from scratch. A capture with two messages isn’t incomplete because of that.
 - **A server on another network.** A router doesn’t pass a broadcast on to another network. To avoid putting a server on each one, a machine on that network, almost always the router, acts as a *relay agent*: it receives the request and forwards it to the server, at the server’s address.
 
 > **Source:** the four messages, who they go to and why the REQUEST tells the others, from §§3.1 and 3.2 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); the ports, the source `0.0.0.0` and delivery with the physical address, from its §4.1; the `xid`, from §4.4.1. The *relay agent* and the fact that a router doesn’t forward that broadcast, from §3.3.7 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), by Larry Peterson and Bruce Davie. All of that is only linked. The case, the table and the program are our own.

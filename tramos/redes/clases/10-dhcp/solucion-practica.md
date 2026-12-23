@@ -59,7 +59,7 @@ La ronda es distinta cada vez. Si `check.sh` dice «revisala», volvé a contar 
 
 **Con máquina virtual**, esto es lo esperable:
 
-- **El intercambio:** cuatro mensajes. El ACK trae `Default-Gateway` con `10.40.0.2`, y la ruta por defecto del cliente apunta ahí.
+- **El intercambio:** cuatro mensajes distintos. El DISCOVER puede repetirse: antes de entregar una dirección, `dnsmasq` prueba con un `ping` si alguien la usa. El ACK trae `Default-Gateway` con `10.40.0.2`, y la ruta por defecto del cliente apunta ahí.
 - **Los `ping`:** `10.40.0.1` contesta, porque es un vecino. `10.40.7.20` no: el paquete va a `10.40.0.2`, que no reenvía.
 - **Después de corregir el servidor:** la ruta sigue mal hasta que el cliente renueva, alrededor de un minuto después del último ACK. En la captura aparecen un REQUEST y un ACK, sin DISCOVER ni OFFER, y el REQUEST sale de `10.40.0.114` hacia `10.40.0.2`. Que cambie sola es el punto: el dato nuevo viaja en la renovación.
 - **Con el servidor apagado:** conserva la dirección hasta que vence, dos minutos después del último ACK. Cerca del final, el REQUEST va a todos. Después vuelve a los DISCOVER.
@@ -99,9 +99,9 @@ La ronda es distinta cada vez. Si `check.sh` dice «revisala», volvé a contar 
 | 2. DNS `172.22.8.5` | La configuración que entrega el servidor | **En las computadoras no cambia nada todavía** |
 | 3. Hacer que `mesa` y `aula1` vuelvan a pedir. También `aula2`, si ya había recibido el DNS viejo | El router y el DNS de cada una, y después el archivo por su nombre | Router `172.22.8.1`, DNS `172.22.8.5`, y el archivo abre |
 
-Conviene hacer juntos los cambios 1 y 2: así nadie más recibe el DNS viejo. El orden entre ellos no importa. Lo que no puede ir primero es el 3: volverían a recibir los datos malos.
+Conviene hacer juntos los cambios 1 y 2: así nadie más recibe el DNS viejo. El orden entre ellos no importa. Lo que no puede ir primero es el 3: volverían a recibir los datos malos. En `trabajo/centro.txt`, el 3 es borrar las dos líneas `tiene`. Si queda la de `aula1`, el comprobador la rechaza: sigue con el DNS viejo.
 
-Valen otras reparaciones. El rango puede ser otro, si alcanza y no pisa direcciones en uso. Poner los dos servidores DNS, el viejo y el nuevo, pasa el comprobador, pero cada consulta puede esperar primero al que ya no está. Acortar el préstamo no arregla nada hoy, y ayuda la próxima vez que se cambie un dato.
+Valen otras reparaciones. El rango puede ser otro, si alcanza y queda entre `172.22.8.100` y `172.22.8.240`. Fuera de ahí no se sabe qué hay. Dejar además el `172.22.8.254`, como segundo router o como otro DNS, pasa el comprobador con un aviso: ese aparato ya no está, y un equipo que lo use va a esperar una respuesta que no llega. Acortar el préstamo no arregla nada hoy, y ayuda la próxima vez que se cambie un dato.
 
 **`mesa` sola.** Recibió 24 horas a las 08:00: T1 es a las 20:00. Ahí habría renovado y recibido los datos nuevos.
 
@@ -109,4 +109,4 @@ Valen otras reparaciones. El rango puede ser otro, si alcanza y no pisa direccio
 
 **Lo que no se puede saber con estos datos.** Si hay otros equipos con el router viejo, conectados antes de las 10:00. Si el archivo está encendido: `aula1` no llegó a probarlo por su número. Y si, además del rango, `aula2` tiene otro problema.
 
-> **Fuente:** los mensajes, las opciones obligatorias y la renovación, de los §§3.1, 4.3.1, 4.3.2 y 4.4.5 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html). Los códigos, de [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). El router que se entrega por defecto, de [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). `169.254.0.0/16`, de [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). Todo eso solo se enlaza. El resto es propio.
+> **Fuente:** los mensajes, las opciones obligatorias y la renovación, de los §§3.1, 4.3.1, 4.3.2 y 4.4.5 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html). Los códigos, de [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html). El router que se entrega por defecto y el `ping` previo, de `--dhcp-option` y `--no-ping` en [dnsmasq(8)](https://manpages.debian.org/trixie/dnsmasq-base/dnsmasq.8.en.html). Que el cliente aplica los datos nuevos al renovar, de [dhcpcd(8)](https://manpages.debian.org/trixie/dhcpcd-base/dhcpcd.8.en.html). `169.254.0.0/16`, de [RFC 3927](https://www.rfc-editor.org/rfc/rfc3927.html). Todo eso solo se enlaza. El resto es propio.

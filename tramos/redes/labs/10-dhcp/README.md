@@ -31,12 +31,13 @@ Una red es un archivo de texto:
 | `afuera NOMBRE IP` | Un destino en otra red |
 | `nombre NOMBRE IP` | Un nombre y su dirección |
 | `resuelve IP` | Quién contesta consultas de nombres |
+| `libres IP IP` | Entre qué direcciones se sabe que no hay ninguna puesta a mano |
 | `dhcp IP` | El servidor. Debajo van `rango`, `mascara`, `router`, `dns` y `duracion`: lo que entrega |
 | `tiene CLIENTE IP/PREFIJO router IP dns IP` | Lo que un cliente recibió antes y sigue usando |
 
 En este programa, si falta la línea `router`, el servidor no entrega ese dato. `dnsmasq` hace otra cosa: entrega su propia dirección.
 
-No es un simulador completo. No tiene filtros ni equipos apagados, supone que la vuelta anda, y las direcciones se entregan en el orden en que están los clientes. `check.sh` sirve para practicar, no para demostrar quién escribió las respuestas.
+No es un simulador completo. No tiene filtros ni equipos apagados, un cliente que no recibe nada no se pone una `169.254.x.x`, supone que la vuelta anda, y las direcciones se entregan en el orden en que están los clientes. `check.sh` sirve para practicar, no para demostrar quién escribió las respuestas.
 
 ## Con network namespaces
 
@@ -54,10 +55,12 @@ Hacen falta `dnsmasq-base`, `dhcpcd-base`, `tcpdump`, `iproute2`, `iputils-ping`
 
 Los equipos son los namespaces `rd10-switch`, `rd10-recepcion`, `rd10-servidor` y `rd10-router`. No hay ningún cable hacia la red de la máquina: el servidor DHCP solo puede oír al cliente del laboratorio. Lo que se escribe en el disco es `/run/rd10-lab` y los archivos que `dhcpcd` guarda para la interfaz `rd10c`. Si ya usás alguno de esos nombres para otra cosa, no lo corras: `armar` y `borrar` los eliminan. Leé el script antes de darle `sudo`.
 
+**Si tu máquina virtual ya usa `dhcpcd` para su propia red, no lo corras.** Ese programa atiende órdenes en `/run/dhcpcd/sock`, un archivo que un network namespace no separa: el cliente del laboratorio podría pasarle la orden al de tu máquina. El script lo mira antes de tocar nada y se niega. La ruta sale de [dhcpcd(8)](https://manpages.debian.org/trixie/dhcpcd-base/dhcpcd.8.en.html). La negativa se prueba con un socket de mentira; con el `dhcpcd` de una máquina no se probó.
+
 **No corras un servidor DHCP en una red que compartís con otros:** los demás equipos podrían tomar su configuración de él.
 
 ## Mantenimiento
 
-`bash probar.sh`, con un usuario común, vuelve a leer los mensajes con otro código, revisa sus checksums, las variantes, la renovación, cuarenta rondas al azar y varias reparaciones de la red de la parte 5, buenas y malas. De `laboratorio.sh` solo mira, con un `ip` de mentira, que las órdenes nombren esos cuatro namespaces y que se pueda repetir.
+`bash probar.sh`, con un usuario común, vuelve a leer los mensajes con otro código, revisa sus checksums, las variantes, la renovación, cuarenta rondas al azar y varias reparaciones de la red de la parte 5, buenas y malas. De `laboratorio.sh` solo mira, con un `ip` de mentira, que las órdenes nombren esos cuatro namespaces, que se pueda repetir y que se niegue si encuentra el socket de `dhcpcd`.
 
 `python3 dhcp.py guardar redes/variante-a.txt recepcion clase` vuelve a armar los archivos de `clase/`. Si cambian los bytes, hay que cambiar también los de la parte 2 de la práctica.

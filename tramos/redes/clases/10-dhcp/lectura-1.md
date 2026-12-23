@@ -32,7 +32,7 @@ Hay tres cosas para mirar despacio.
 
 **Por qué el REQUEST también va a todos.** `recepcion` ya sabe quién es el servidor, pero puede haber más de uno y recibir varias ofertas. Con un solo mensaje para todos, el elegido se entera de que lo eligieron y los demás, de que pueden usar esa dirección para otro. El REQUEST lleva escrito a quién eligió.
 
-**Por qué el origen sigue siendo `0.0.0.0`.** Un OFFER es una oferta, no una entrega. El servidor ni siquiera está obligado a guardar la dirección mientras espera. Recién con el ACK queda confirmada. Y antes de usarla, el cliente tendría que preguntar por ARP si alguien ya la tiene.
+**Por qué el origen sigue siendo `0.0.0.0`.** Un OFFER es una oferta, no una entrega. El servidor ni siquiera está obligado a guardar la dirección mientras espera. Recién con el ACK queda confirmada. Y antes de usarla, el cliente tendría que preguntar por **ARP** si alguien ya la tiene. ARP averigua qué dirección física corresponde a una IP de la misma red: se pregunta a todos y contesta quien la tiene.
 
 **Cómo llegan las respuestas a quien todavía no tiene dirección.** El servidor arma la trama con la dirección física que el cliente puso en su pedido. No necesita preguntarla por ARP, y nadie podría contestarle. Algunos clientes no pueden recibir un paquete dirigido a una IP que todavía no tienen. Esos lo avisan en el pedido, y el servidor les contesta a todos.
 
@@ -44,7 +44,7 @@ En una red pueden pedir varios equipos a la vez, y todos escuchan en el puerto 6
 
 ## Dos variantes normales
 
-- **Un cliente que recuerda su dirección** puede saltear los dos primeros mensajes y empezar con un REQUEST: «¿puedo seguir con esta?». Una captura con dos mensajes no está incompleta por eso.
+- **Un cliente que recuerda su dirección** puede saltear los dos primeros mensajes y empezar con un REQUEST: «¿puedo seguir con esta?». Si el servidor no puede aceptarlo, lo esperable es un **NAK**, el mensaje que dice que no, y el cliente empieza de cero. Una captura con dos mensajes no está incompleta por eso.
 - **Un servidor en otra red.** Un router no pasa un broadcast a otra red. Para no poner un servidor en cada una, un equipo de esa red, casi siempre el router, hace de *relay agent*: recibe el pedido y se lo reenvía al servidor, a su dirección.
 
 > **Fuente:** los cuatro mensajes, a quién van y por qué el REQUEST avisa a los demás, de los §§3.1 y 3.2 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); los puertos, el origen `0.0.0.0` y la entrega con la dirección física, de su §4.1; el `xid`, del §4.4.1. El *relay agent* y que un router no reenvía ese broadcast, del §3.3.7 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/basic-ip.html), de Larry Peterson y Bruce Davie. Todo eso solo se enlaza. El caso, la tabla y el programa son propios.

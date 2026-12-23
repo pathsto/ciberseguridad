@@ -1,8 +1,8 @@
 {
-  "original": "2d1fbe314a97",
+  "original": "1554912f1e4f",
   "preguntas": {
     "c1-1": {
-      "enunciado": "Fictional case. `caja` (the till) and `recepcion` are on the same switch. On `caja`, everything that arrives is captured while `recepcion` asks for its configuration. You see a DISCOVER and a REQUEST, and no reply. What can you state?",
+      "enunciado": "Fictional case. `caja` (the till) and `recepcion` are on the same switch. On `caja`, everything that arrives is captured while `recepcion` asks for its configuration. You see a DISCOVER and, right after it, a REQUEST, and no reply. What can you state?",
       "opciones": [
         "That no server answered: if there had been an OFFER, the capture would show it",
         "That some server made an offer, even though it wasn’t seen from `caja`",
@@ -22,11 +22,11 @@
     "c1-3": {
       "enunciado": "Two DHCP servers answer the same client, each with its own OFFER. The client chooses one. How does the other find out it wasn’t chosen?",
       "opciones": [
+        "From the REQUEST, which goes to everyone and says which server was chosen",
         "It doesn’t: its address stays taken until the time it offered runs out",
-        "The chosen server tells it, by sending it a copy of the ACK",
-        "From the REQUEST, which goes to everyone and says which server was chosen"
+        "The chosen server tells it, by sending it a copy of the ACK"
       ],
-      "explicacion": "From the REQUEST. It goes to `255.255.255.255`, so both receive it, and it names the chosen one. If it went only to the chosen one, the other wouldn’t know whether the client accepted, changed its mind or was turned off. The first option describes what could happen without that notice, and exaggerates: an offer doesn’t take up the address for the whole lease. The second gives a server a job it doesn’t have: nothing forces them to know about each other."
+      "explicacion": "From the REQUEST. It goes to `255.255.255.255`, so both receive it, and it names the chosen one. If it went only to the chosen one, the other wouldn’t know whether the client accepted, changed its mind or was turned off. The second option describes what could happen without that notice, and exaggerates: an offer doesn’t take up the address for the whole lease. The third gives a server a job it doesn’t have: nothing forces them to know about each other."
     }
   }
 }
