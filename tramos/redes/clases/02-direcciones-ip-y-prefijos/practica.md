@@ -130,7 +130,7 @@ Un club de barrio tiene el bloque `172.20.0.0/22`. Este es el plano, que se revi
 
 Esto es lo que tiene configurado cada equipo:
 
-| Equipo | Red que le toca | Dirección | Router por omisión |
+| Equipo | Red que le toca | Dirección | Default gateway |
 | --- | --- | --- | --- |
 | `turnos` | Canchas | `172.20.1.250/23` | `172.20.0.1` |
 | `control` | Canchas | `172.20.0.30/23` | `172.20.0.1` |

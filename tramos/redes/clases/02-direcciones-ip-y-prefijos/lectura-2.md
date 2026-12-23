@@ -7,7 +7,7 @@ Un paquete IP lleva la dirección de quien lo manda y la de quien lo recibe. **N
 1. Toma **su** dirección, la del destino y **su** prefijo.
 2. Compara los primeros bits de las dos, tantos como dice su prefijo.
 3. Si son iguales, el destino está en su red: se lo entrega **directo**.
-4. Si no, se lo entrega a un **router**, un equipo que une redes distintas y lo pasa a la que corresponde. Es el router por omisión (*default gateway*) que tiene configurado. Un equipo puede conocer más de un router; para esta clase alcanza con uno.
+4. Si no, se lo entrega a un **router**, un equipo que une redes distintas y lo pasa a la que corresponde. Es su **default gateway**, el router por defecto que tiene configurado. Un equipo puede conocer más de un router; para esta clase alcanza con uno.
 
 El prefijo del destino no aparece en ningún paso. El equipo no lo conoce y nadie se lo avisa.
 
