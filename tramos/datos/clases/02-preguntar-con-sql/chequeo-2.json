@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un gimnasio tiene dos sedes, Norte y Sur, y guarda sus socios en una base de datos. Para reclamar cuotas, alguien busca con esta condición: `sede = 'Norte' OR sede = 'Sur' AND debe = 'si'`. OR quiere decir «o»; AND, «y». Hay socios al día y socios que deben en las dos sedes. ¿Quiénes salen en la lista?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los que deben, de las dos sedes",
+        "Todos los de Norte, y de Sur solo los que deben",
+        "Todos los de Sur, y de Norte solo los que deben"
+      ],
+      "correcta": 1,
+      "explicacion": "Todos los de Norte, deban o no, y los de Sur que deben. `AND` se agrupa antes que `OR`, así que `debe = 'si'` queda pegado a `sede = 'Sur'`. A la gente de Norte que está al día le llegaría un reclamo. La primera opción es lo que se quiso pedir y lo que se lee de corrido; para eso hacen falta paréntesis: `(sede = 'Norte' OR sede = 'Sur') AND debe = 'si'`. La tercera agrupa bien pero le asigna la condición a la sede equivocada. Para darte cuenta alcanza con probar una fila: alguien de Norte que no debe."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Volvé a tu frase sobre el aviso 6, que es de acceso y está cerrado. ¿Por qué pasa `NOT (tipo = 'acceso' AND estado = 'abierto')`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque adentro del paréntesis falla una de las dos partes, el AND da falso y NOT lo da vuelta",
+        "Porque NOT da vuelta cada parte por separado, y las dos dadas vuelta se cumplen en ese aviso",
+        "Porque el aviso está cerrado, y NOT deja pasar siempre los que no están abiertos"
+      ],
+      "correcta": 0,
+      "explicacion": "Adentro: es de acceso, verdadero; está abierto, falso. AND da falso y NOT lo convierte en verdadero. La segunda opción es el error más común con NOT: si diera vuelta cada parte y dejara el AND, pediría que no sea de acceso, y este aviso lo es. Lo que equivale es `NOT tipo = 'acceso' OR NOT estado = 'abierto'`: el AND pasa a OR. La tercera acierta con este aviso y da un motivo equivocado: el 4 está abierto y también pasa, porque no es de acceso."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un correo tiene una tabla de envíos con una sola columna `destino` por envío. Piden: «Necesito los envíos a Rosario y a Paraná, pero no los que ya se entregaron». ¿Qué condición lo contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "`destino = 'Rosario' AND destino = 'Paraná' AND NOT estado = 'entregado'`",
+        "`destino = 'Rosario' OR destino = 'Paraná' AND NOT estado = 'entregado'`",
+        "`NOT estado = 'entregado' AND (destino = 'Rosario' OR destino = 'Paraná')`"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Un envío sirve si va a cualquiera de las dos ciudades: es `OR`, aunque la frase diga «y». Que no esté entregado vale para los dos destinos, por eso la «o» va entre paréntesis. Que NOT esté escrito primero no cambia nada. La primera traduce la «y» palabra por palabra y no trae ninguna fila: un envío tiene un solo destino. La segunda trae de más: todos los de Rosario, también los entregados."
+    }
+  ]
+}

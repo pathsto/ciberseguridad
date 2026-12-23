@@ -1,0 +1,32 @@
+{
+  "original": "81303f015ead",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A signed order goes through a program that tidies it up: it takes out the extra spaces and doesn’t touch a single word. Whoever receives it verifies the signature over the tidied text. What will happen?",
+      "opciones": [
+        "It doesn’t pass: the bytes are no longer the ones that were signed",
+        "It passes: the order still means the same",
+        "It passes, if the program in between is authorized too"
+      ],
+      "explicacion": "It doesn’t pass. Bytes are what gets signed, and taking out a space changes them. The most likely mistake is the second option: to a person both orders are the same, but the calculation doesn’t read the meaning. The program in between being authorized doesn’t change the bytes either. The solution is to verify the text exactly as it arrived, before tidying it up."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Someone copies from an agent the public key it uses to verify its boss’s orders. What can they do with it?",
+      "opciones": [
+        "Sign new orders, as if they were the boss",
+        "Read the orders, which are hidden without that key",
+        "Verify the boss’s signatures, just like the agent"
+      ],
+      "explicacion": "Verify signatures, and nothing more. Signing takes the private key, and there’s no known practical method for getting it from the public one. The second option confuses signing with encrypting: a signed order can be read without any key. With a MAC the answer would be different: there, the key that verifies is the same one that forges."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An agent that prepares paint receives an order for 400 litres. The usual request is for 40. The signature passes with the manager’s key. Which conclusion is the firmest?",
+      "opciones": [
+        "Someone changed the quantity along the way",
+        "An order for 400 litres was signed with that key",
+        "The manager meant to ask for 400 litres"
+      ],
+      "explicacion": "That that order was signed with that key. If someone had changed 40 to 400 after signing, it wouldn’t pass. The third option goes further than the evidence: the manager may have typed one zero too many, or someone else may have used her key. The signature passes just the same with a mistaken order: an odd number calls for another check, such as a maximum or a query."
+    }
+  }
+}
