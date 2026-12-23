@@ -29,7 +29,7 @@ Hay dos maneras de usarlo:
 | `sudo bash taller.sh crear` | Crea las cuentas `malvina`, `dardo`, `selva`, `elvio` y `agenda`, dos servicios, un temporizador, una tarea de cron, una regla de sudo y un archivo de configuración del journal, que se reinicia. Si algo ya existe con esos nombres, se detiene. |
 | `sudo python3 mirar.py` | Nada. Termina con 0 si todo está igual, con 1 si hay diferencias y con 2 si algo no se pudo comprobar. |
 | `bash check.sh` | Nada. Prueba tu script con fotos que tienen un cambio cada una. |
-| `sudo python3 cambiar.py` | Entre cinco y seis cosas del equipo. Pide que confirmes que es una copia. |
+| `sudo python3 cambiar.py` | Varias cosas del equipo. Pide que confirmes que es una copia. |
 | `sudo python3 cambiar.py respuesta` | Nada. Muestra los cambios, si ya escribiste `trabajo/hallazgos.txt`. |
 | `sudo bash check.sh equipo` | Nada. Mira las quince decisiones, también lo que tu script no ve. |
 | `sudo bash taller.sh borrar` | Saca todo lo que crearon `taller.sh` y `cambiar.py`. Tu carpeta `trabajo` queda. |

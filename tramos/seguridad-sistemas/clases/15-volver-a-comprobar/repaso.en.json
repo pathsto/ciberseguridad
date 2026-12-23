@@ -1,0 +1,32 @@
+{
+  "original": "9e8c599b2e25",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a pencil factory, `sudo journalctl -u mezcladora --since yesterday` shows no messages. Someone writes in the daily report: “The mixer wasn’t used yesterday.” What would you look at first to know whether that sentence holds up?",
+      "opciones": [
+        "Whether the mixer starts without errors today",
+        "Whether that service writes a message when it’s used",
+        "Whether the service is enabled to start with the machine"
+      ],
+      "explicacion": "Whether it writes something when it’s used. A silence says something only when you know that, had it happened, it would have been written down. You check it with a day when it was definitely used. You also have to see whether yesterday’s messages are still kept. That it starts today, or that it’s enabled, says nothing about yesterday."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a flour mill, Tobías’s account is closed. Someone tries to log in again with it, the machine rejects it, and they note: “closed”. What’s left to test?",
+      "opciones": [
+        "Logging in once more, from a different computer",
+        "That the password it had was a long one",
+        "What was already open or handed over before the closure"
+      ],
+      "explicacion": "What was already there: an open session, a ticket still valid. The closure is checked on the way in, and that was already in. You check it by looking for what’s still running with that account and which of its permissions are still valid. Repeating the login from another computer tests the same thing again: that it can’t get in anew."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A heritage tram line uses an agent that draws up the trip schedule. Its permission says read and write in `diagramas` (schedules), and read in `sueldos` (salaries). The gate’s log, which is complete, shows that in three months it never opened `sueldos`. Is the permission right?",
+      "opciones": [
+        "No: it can read something its task doesn’t need",
+        "Yes: the log shows it didn’t abuse it",
+        "Yes, because in `sueldos` it can only read"
+      ],
+      "explicacion": "No. A permission is measured by what it allows, not by what was done. If tomorrow the agent reads a deceptive instruction, `sueldos` is within its reach. The most likely mistake is the second: three months without using it are a reason to remove it, not to leave it."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "ece0f691c06f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a saltworks’ machine, nobody ever wrote down how it was supposed to be. Today someone saves the list of accounts there are, to compare it every month. In August an account had been created without permission, and nobody knows. What will January’s comparison show, if nothing else changes?",
+      "opciones": [
+        "The August account, because nobody authorized it",
+        "The August account, because it’s the newest",
+        "No difference: that account is already on the list"
+      ],
+      "explicacion": "No difference. The list was copied with the account in it, and since then it’s “what’s expected”. The comparison doesn’t know who authorized what: it only looks at whether two lists match. The most likely mistake is the first, because it asks the program for something nobody told it. For it to show up, the list has to come from what was decided: who works there and what for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A weathervane workshop’s decision says: “The `viento` service runs with its own account and starts with the machine. The text of its description is open.” The comparison shows that the unit file’s description changed. What’s the right thing to do?",
+      "opciones": [
+        "Go back to the previous description: every difference gets repaired",
+        "Record the change: it touches nothing that was decided",
+        "Stop looking at that unit file, so it doesn’t get in the way"
+      ],
+      "explicacion": "Record it. The decision says that text is open, so there’s a difference and no broken decision. Changing it back does no harm either, but “every difference gets repaired” is false, and if it’s always applied nobody can touch anything. The third is the worst: over a difference that doesn’t matter, nobody looks any more at which account it runs with."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A row in a sledge factory’s baseline says: “Amparo’s key: check that it’s fine.” What does it need so that someone else, or a program, can check it?",
+      "opciones": [
+        "How it has to be, for example which fingerprint and with what limits",
+        "The date it was last reviewed",
+        "The name of whoever is going to review it"
+      ],
+      "explicacion": "How it has to be. “Fine” can’t be compared with anything: two people can look at the same key and answer differently. The date and the name help you know whether the review was done, not what it should have given. Test your rows like this: if someone who doesn’t know the machine can’t say the same or different, the expected value is missing."
+    }
+  }
+}

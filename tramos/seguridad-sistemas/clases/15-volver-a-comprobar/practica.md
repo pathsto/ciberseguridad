@@ -74,7 +74,7 @@ La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquie
    | `ActiveState` `active`, `inactive` | Está corriendo, o en espera. Un servicio que hace una tarea y termina queda `inactive` |
    | `NeedDaemonReload` `no` | systemd ya leyó la última versión del archivo |
 
-   La copia corre a las 2:30. Escribí la hora como la usa el temporizador: `*-*-* 02:30:00`, es decir, todos los días a esa hora. La fila de cron es `0 6 * * 1 agenda /usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/semana.csv`: a las 6:00, el día 1 de la semana, con la cuenta `agenda`.
+   La copia corre a las 2:30. Escribí la hora como la usa el temporizador: `*-*-* 02:30:00`, es decir, todos los días a esa hora. La fila de cron es `0 6 * * 1 agenda /usr/bin/cp /srv/tornavira/agenda.csv /var/lib/copias-agenda/semana.csv`: a las 6:00, el día 1 de la semana, con la cuenta `agenda`. La fila que dice si `agenda` deja registro lleva `sí` o `no`.
 3. Unas comillas adentro de un valor se escriben `\"`. Hacen falta en la clave de Selva: `"restrict,command=\"/usr/local/bin/ver-agenda\""`.
 4. Al lado, en tus notas, escribí **qué queda libre** en cada área. Lo vas a necesitar en la parte 5.
 5. Comprobá que el JSON esté bien escrito. Muestra el archivo, o el renglón del error:
@@ -130,7 +130,7 @@ La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquie
    ```
 
    Con la foto: `python3 mirar.py --foto foto/equipo.json | tee trabajo/informe-0.txt`.
-3. En tu máquina puede haber filas distintas que son **tuyas**: tu cuenta, `root`, una clave que ya usabas, otro archivo de cron. El caso no las decidió, las decidís vos. Si son como querés, agregalas a `decidido.json` con tu motivo. Para un archivo de cron, `dpkg -S` y su ruta dicen qué paquete lo trajo. En la foto no hay ninguna.
+3. En tu máquina puede haber filas distintas que son **tuyas**: tu cuenta, `root`, una clave que ya usabas, otro archivo de cron. El caso no las decidió, las decidís vos. `decidido.json` llama `estudiante` a la cuenta que administra: poné la tuya en esa fila y en `grupo sudo`. Las demás, si son como querés, agregalas a `decidido.json` con tu motivo. Para un archivo de cron, `dpkg -S` y su ruta dicen qué paquete lo trajo. En la foto no hay ninguna.
 4. Queda una diferencia que no es tuya. ¿Qué decisión rompe? El renglón de esa clave tiene un comentario que da una pista: miralo con `sudo python3 equipo.py leer /home/dardo/.ssh/authorized_keys`. Con la foto, `python3 equipo.py --foto foto/equipo.json leer` y la misma ruta. ¿Qué habría pasado si copiabas la línea de base de lo que había?
 5. Reparala. Abrí el archivo con `sudo nano /home/dardo/.ssh/authorized_keys`, borrá **ese renglón** y guardá con Ctrl+O, Enter y Ctrl+X. Con la foto, escribí qué borrarías y corré `python3 cambiar.py --foto reparar claves`, que deja el resultado en `trabajo/foto.json`.
 6. Corré todo de nuevo. Desde ahora, con la foto usá siempre `--foto trabajo/foto.json`. Tiene que decir `Distintas: 0. Áreas sin comprobar: 0.`
@@ -140,7 +140,7 @@ La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquie
 
 ## 5. Encontrar lo que cambió (40 min)
 
-1. Hacé los cambios. El programa los elige al azar, no dice cuáles y guarda la respuesta aparte:
+1. Hacé los cambios. El programa los elige al azar, no dice cuáles y guarda la respuesta aparte. En la máquina virtual pide que confirmes escribiendo `es una copia`:
 
    ```sh
    sudo python3 cambiar.py

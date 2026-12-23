@@ -1,0 +1,87 @@
+{
+  "original": "691c066986ec",
+  "titulo": "A machine you can check again",
+  "objetivos": [
+    "Turn a decision into a row that can be compared, with what’s left open.",
+    "Write a script that only looks and that tells apart the same, different and I couldn’t check.",
+    "Decide whether a difference breaks a decision, and what gets corrected: the machine, the baseline or the decision.",
+    "Repair one at a time, test both sides and run everything again.",
+    "Say what a clean report doesn’t show and which row it would take to see it."
+  ],
+  "saber_antes": [
+    "Recognize a sudo rule, a key in `authorized_keys` with its limits, a service’s unit file and a journal message, as in classes 4, 5, 6 and 11 of this stage.",
+    "Tell the installed version from the one that’s running, as in class 9.",
+    "Complete a short Python function with `for`, `if` and a dictionary, as in Problem solving and programming. The rest of the program is explained."
+  ],
+  "entender": [
+    "Why what’s expected is written from the decisions and not by copying what’s there.",
+    "Why “I couldn’t check” is an answer, and what a report with no differences really says."
+  ],
+  "construir": {
+    "que": "A baseline in a file, written from fifteen decisions, and a script that compares a Debian 13 with it: accounts, sudo, SSH keys, services, tasks, versions and logs.",
+    "comprobar": "Another program changes the machine at random and saves the answer. First write what you found and which decision each thing breaks; then compare. Run the script without permission too: it has to say what it couldn’t look at. If you only test it with the machine in order, a script that always says “the same” passes too."
+  },
+  "bibliografia": {
+    "anssi-linux": {
+      "para_que": "§§3.1 to 3.3 are the first reading in the practice: three principles that a baseline’s rows come from."
+    },
+    "debian-supervision-es": {
+      "para_que": "The Spanish edition of the same section, with parts in English."
+    },
+    "debian-supervision-en": {
+      "para_que": "§14.3.4 is the second reading in the practice: what comparing files detects and why the reference data is best kept outside."
+    },
+    "python-rutas-es": {
+      "para_que": "The same page in Spanish."
+    },
+    "python-rutas-en": {
+      "para_que": "`os.path.exists`: it can answer that something doesn’t exist when what was missing was permission."
+    },
+    "systemctl-man": {
+      "para_que": "`show`, to read what systemd knows about a unit, and `daemon-reload`, which restarts nothing."
+    },
+    "sshd-config-man": {
+      "para_que": "`AuthorizedKeysFile`: which files the SSH server looks at to accept a key."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“The machine is the way we left it” (8 min)",
+      "texto": "Fictional case. Calesitas Tornavira, a workshop that repairs merry-go-rounds, has a machine with the agenda of jobs. In June someone left it right: three people who log in, one service, one backup a night. Today the manager asks: “Is it still the way we left it?” A technician logs in with an ordinary account, looks for fifteen minutes and answers yes. What should they have compared what they saw with? What should they answer about the parts their account can’t look at? And if everything they looked at was fine, what can they say and what can’t they? Answer without looking anything up. Also note which test would make you change your mind. Save your answer: you’ll go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What’s expected comes from a decision (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What is it compared with? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The same, different, or I couldn’t look (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What wasn’t looked at (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What to do with a difference, and what doesn’t show (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Repairing, and what can be said (5 min)"
+    },
+    "practica": {
+      "titulo": "A machine you can check again (200 min)"
+    },
+    "error": {
+      "titulo": "The guide for the monthly review (16 min)",
+      "pista": "For each statement, ask yourself what the script really looked at, with what permission and when."
+    },
+    "final": {
+      "titulo": "New cases (30 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
