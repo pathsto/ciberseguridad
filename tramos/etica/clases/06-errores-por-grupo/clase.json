@@ -1,0 +1,139 @@
+{
+  "id": "etica/06",
+  "titulo": "Trato desigual: contar los errores por grupo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Reconocer cuándo una conclusión no se sigue de sus premisas, como en la clase 3 de Pensamiento crítico y argumentación.",
+    "Separar lo que está probado de lo que se supone, como en ese mismo tramo.",
+    "Sumar, dividir y calcular un porcentaje a mano o en una planilla. No hace falta programar ni saber estadística.",
+    "No hace falta otra clase de este tramo. Todas las proporciones que se usan están explicadas acá."
+  ],
+  "entender": [
+    "Por qué dos cuentas correctas sobre el mismo sistema pueden dar conclusiones opuestas.",
+    "Por qué a veces hay que elegir qué error se iguala entre dos grupos, y a quién perjudica cada elección."
+  ],
+  "construir": {
+    "que": "Las tablas de aciertos y errores de dos reglas sobre 200 cuentas, por grupo, y una elección de diez líneas que dice qué error iguala, a quién perjudica y qué la haría cambiar.",
+    "comprobar": "Cada grupo suma 100 y cada lote del registro aparece una sola vez por regla. La cantidad de cuentas robadas de un grupo no puede cambiar de una regla a otra: si cambia, hay un lote en la fila equivocada."
+  },
+  "objetivos": [
+    "Armar una tabla de aciertos y errores por grupo y comprobarla con sus totales.",
+    "Calcular tres proporciones y decir qué pregunta contesta cada una.",
+    "Explicar con un ejemplo por qué dos grupos con distinta tasa base no pueden tener las tres iguales si la regla se equivoca.",
+    "Elegir qué error igualar según qué le pasa a cada persona, y decir qué grupo sale perjudicado.",
+    "Separar una diferencia medida de una intención y proponer una causa que se pueda poner a prueba."
+  ],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "propublica-compas",
+      "grupo": "base",
+      "para_que": "En inglés. Las tres primeras tablas con «FP rate», de donde salen los números de la parte 6 de la práctica."
+    },
+    {
+      "ref": "kleinberg",
+      "grupo": "base",
+      "para_que": "En inglés, resumen y sección 1 hasta la 1.1. Las dos posturas sobre COMPAS y por qué tres ideas de trato justo no se cumplen a la vez."
+    },
+    {
+      "ref": "nist-sesgo",
+      "grupo": "base",
+      "para_que": "En inglés, páginas 9 y 20. Errores que aparecen sin intención, y el riesgo de medir una cosa en lugar de otra."
+    },
+    {
+      "ref": "propublica-respuesta",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cita las críticas de la empresa que hizo COMPAS y las contesta. Lo escribe una de las partes: leé cada crítica antes que su respuesta."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Ocho de cada diez (10 min)",
+      "texto": "Caso ficticio. En una feria en línea, un detector marca y suspende las cuentas de vendedores que parecen robadas. De las que marca, 8 de cada 10 eran robadas. Da lo mismo entre quienes viven en la sierra y quienes viven en el puerto, así que la feria dice que el trato es parejo. ¿Estás de acuerdo? ¿Qué otra cuenta pedirías antes de contestar? ¿Qué resultado te haría cambiar de opinión? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un grupo por vez y tres preguntas",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "De qué total se habla (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Por qué a veces no se pueden igualar las tres",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "La mezcla de cada grupo (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué error importa y a quién le toca",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Después del error (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Dos reglas para las mismas 200 cuentas",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las herramientas (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación buscá de qué total habla. Después separá el número de lo que se concluye con él."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu elección y a quién le toca (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

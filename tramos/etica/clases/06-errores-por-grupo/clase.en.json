@@ -1,0 +1,79 @@
+{
+  "original": "4b442256e39a",
+  "titulo": "Unequal treatment: counting the errors by group",
+  "objetivos": [
+    "Build a table of right and wrong results for each group and check it against its totals.",
+    "Work out three proportions and say which question each one answers.",
+    "Explain with an example why two groups with different base rates can’t have all three the same if the rule makes mistakes.",
+    "Choose which error to even out by what happens to each person, and say which group is worse off.",
+    "Separate a measured difference from an intention and propose a cause that can be tested."
+  ],
+  "saber_antes": [
+    "Recognize when a conclusion doesn’t follow from its premises, as in class 3 of Critical thinking and argumentation.",
+    "Separate what’s proved from what’s assumed, as in that same stage.",
+    "Add, divide and work out a percentage by hand or in a spreadsheet. You don’t need to program or know statistics.",
+    "You don’t need any other class in this stage. All the proportions used are explained here."
+  ],
+  "entender": [
+    "Why two correct calculations about the same system can lead to opposite conclusions.",
+    "Why you sometimes have to choose which error to even out between two groups, and who each choice leaves worse off."
+  ],
+  "construir": {
+    "que": "The tables of right and wrong results of two rules on 200 accounts, by group, and a ten-line choice that says which error it evens out, who it leaves worse off and what would change it.",
+    "comprobar": "Each group adds up to 100 and each batch in the record appears only once per rule. The number of stolen accounts in a group can’t change from one rule to the other: if it does, there’s a batch in the wrong row."
+  },
+  "bibliografia": {
+    "propublica-compas": {
+      "para_que": "In English. The first three tables with “FP rate”, where the numbers in part 6 of the practice come from."
+    },
+    "kleinberg": {
+      "para_que": "In English, abstract and section 1 up to 1.1. The two positions on COMPAS and why three ideas of fair treatment can’t all be met at once."
+    },
+    "nist-sesgo": {
+      "para_que": "In English, pages 9 and 20. Errors that appear without intention, and the risk of measuring one thing in place of another."
+    },
+    "propublica-respuesta": {
+      "para_que": "In English. It quotes the criticisms from the company that made COMPAS and answers them. It’s written by one of the parties: read each criticism before its reply."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Eight out of every ten (10 min)",
+      "texto": "Fictional case. At an online fair, a detector flags and suspends sellers’ accounts that look stolen. Of the ones it flags, 8 out of every 10 were stolen. It’s the same for people who live in the highlands and people who live in the port, so the fair says treatment is even. Do you agree? What other calculation would you ask for before answering? What result would make you change your mind? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "One group at a time and three questions"
+    },
+    "chequeo-1": {
+      "titulo": "Which total we’re talking about (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Why you sometimes can’t even out all three"
+    },
+    "chequeo-2": {
+      "titulo": "Each group’s mix (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which error matters and who it falls on"
+    },
+    "chequeo-3": {
+      "titulo": "After the error (6 min)"
+    },
+    "practica": {
+      "titulo": "Two rules for the same 200 accounts"
+    },
+    "error": {
+      "titulo": "The tools report (20 min)",
+      "pista": "In each statement, find which total it’s about. Then separate the number from what’s concluded with it."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your choice and who it falls on (20 min)"
+    }
+  }
+}

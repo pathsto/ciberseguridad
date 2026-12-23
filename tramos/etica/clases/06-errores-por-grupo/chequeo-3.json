@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa marca las bicicletas públicas que parecen tener los frenos gastados. La marcada se cambia por otra en el momento. La que tiene los frenos gastados y no se marca sigue en la calle. Querés saber si un barrio corre más peligro que otro. ¿Qué proporción comparás primero?",
+      "opciones": [
+        "De las marcadas, cuántas tenían los frenos gastados",
+        "De las que estaban bien, cuántas se marcaron por error",
+        "De las que tenían los frenos gastados, cuántas se marcaron"
+      ],
+      "correcta": 2,
+      "explicacion": "De las que tenían los frenos gastados, cuántas se marcaron. El peligro está en las que no se detectan, y esta proporción dice cuántas quedan. Marcar de más acá cuesta poco, porque hay un reemplazo en el momento. La primera le interesa a quien hace los cambios y quiere saber cuánto creerle a la marca. Ninguna es la correcta en general: decide lo que pasa después del error."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un programa marca por error el triple de cuentas buenas en un barrio que en otro. El equipo muestra que el programa no recibe el barrio. ¿Qué se sigue de eso?",
+      "opciones": [
+        "Que falta buscar qué señal o qué dato produce la diferencia",
+        "Que la diferencia no cuenta, porque nadie la buscó",
+        "Que el equipo miente: sin el barrio no habría diferencia"
+      ],
+      "correcta": 0,
+      "explicacion": "Que falta buscar la causa. El programa puede no recibir el barrio y usar algo que cambia de un barrio a otro, como el tipo de conexión. La segunda opción pasa de «sin intención» a «sin problema»: a quien le marcaron la cuenta por error le llega igual. La tercera comete el error contrario y ve una mentira donde alcanza una señal."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Un programa que revisa solicitudes rechaza por error más solicitudes en papel que en línea. Es un caso ficticio. Escribí dos causas posibles que no sean una intención y, para una, el dato que la pondría a prueba.",
+      "respuesta_modelo": "Puede ser que las solicitudes en papel se escaneen y se lean mal, o que el programa se haya armado con pocos ejemplos en papel. Para la primera, miraría cuántas de las rechazadas por error tienen una palabra mal leída y lo compararía con las aceptadas.",
+      "explicacion": "Hay muchas causas válidas. Fijate en tres cosas: que esté escrita como posible, que explique por qué cae más sobre el papel y que el dato pueda darte la contra. Si ningún resultado te haría descartarla, todavía no es una prueba."
+    }
+  ]
+}
