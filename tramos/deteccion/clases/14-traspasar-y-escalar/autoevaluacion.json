@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un coro guarda grabaciones y datos de sus integrantes. Se llama a Mirta si se copiaron datos de integrantes sin un pedido anotado, y a Raúl si la cuenta `sonido` hace algo que no es grabar. Con uno alcanza. Hoy `sonido` copió la lista de integrantes y no hay ningún pedido. ¿A quién llamás?",
+      "tipo": "opcion",
+      "opciones": [
+        "A Raúl: lo primero es saber qué le pasó a la cuenta",
+        "A Mirta: el daño a las personas va antes que la cuenta",
+        "A Mirta y a Raúl: se cumplen los dos criterios"
+      ],
+      "correcta": 2,
+      "explicacion": "A los dos. Que alcance con uno para escalar no quiere decir que los otros se apaguen: cada criterio llama a quien puede hacer algo distinto. Mirta decide qué se hace con los integrantes; Raúl mira la cuenta. Las otras dos opciones suponen un orden que nadie escribió. Si te queda tiempo para una sola llamada, pedile a esa persona que avise a la otra, y anotalo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una distribuidora de té tiene cuatro criterios. Ninguno habla de lo que ves: alguien publicó en un foro una foto del tablero de pedidos. No hay daño medido, ni cuentas tocadas, ni una decisión de la lista, y van diez minutos. Creés que la dueña querría saberlo. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llamarla, decir que ningún criterio lo pide y proponer uno",
+        "No llamarla: para eso están escritos los criterios",
+        "Agregar el criterio que falta con fecha de ayer, y llamarla"
+      ],
+      "correcta": 0,
+      "explicacion": "Llamarla y decirlo. Los criterios marcan cuándo hay que llamar; no prohíben hacerlo cuando algo quedó afuera. Lo que no se hace es acomodar la lista para que parezca que ya estaba: después nadie sabe qué se decidió antes y qué después. El criterio nuevo se escribe con la fecha de hoy y vale desde ahora."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un vivero, los criterios dicen que si una cuenta de administración hace algo raro se llama a Celia, que mantiene los equipos. Hoy la cuenta que cambió permisos a las 3 de la mañana es la de Celia. También figura el teléfono de Darío, el dueño. No podés tocar cuentas. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribirle a Celia a su correo, que es lo que dicen los criterios",
+        "Llamar a Darío, y decirle que la cuenta es la de Celia",
+        "Esperar a que llegue Celia y preguntarle en persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Llamar a Darío. Si otra persona usa la cuenta de Celia, puede leer su correo antes que ella. Y si lo hizo Celia, conviene que lo sepa alguien más. Llamar a otra persona no la acusa: el registro dice qué cuenta fue y no quién. Esperar deja la cuenta como está durante horas. El criterio tendría que decir de antemano qué hacer si el contacto está en el caso."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. A las 18:00 le mandás la nota a Pablo, que sigue desde las 19:00. No contesta. A las 19:40 llega otra alerta del mismo caso. ¿De quién es?",
+      "tipo": "opcion",
+      "opciones": [
+        "De Pablo: su turno empezó a las 19:00",
+        "Todavía tuyo: nadie confirmó que lo tiene",
+        "De quien vea primero la segunda alerta"
+      ],
+      "correcta": 1,
+      "explicacion": "Tuyo. El turno dice quién tendría que estar, y la nota dice qué hay que saber; ninguna de las dos cosas muestra que Pablo la haya leído. Hasta que lo confirme, seguís a cargo: lo llamás y, si no aparece, llamás a quien corresponda. El caso sin responsable es el que se descubre a la mañana siguiente."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Escribís: «Busqué ingresos de la cuenta `taller` al servidor `planos`, el martes de 8:00 a 12:00 UTC. Cero filas. Señales de ese servidor: 4 de 4. La misma consulta sí encuentra un ingreso de prueba del lunes». Cada señal es de una hora. ¿En qué parte de la nota va?",
+      "tipo": "opcion",
+      "opciones": [
+        "En «no se sabe», porque la búsqueda no encontró nada",
+        "En ninguna: si no pasó nada, no hace falta contarlo",
+        "En «se sabe»: no se registró ninguno en ese período"
+      ],
+      "correcta": 2,
+      "explicacion": "En «se sabe». Una búsqueda vacía dice algo cuando la fuente está completa y la consulta sabe encontrar lo que busca: acá están las dos cosas, con el equipo y las horas. Va a «no se sabe» cuando faltan señales. Y conviene escribirla: si no está, la próxima persona la hace de nuevo. Fijate en lo que afirma: que no se registró, en ese servidor y a esas horas."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una regla avisó 40 veces en un mes y 6 avisos eran casos reales. Alguien propone este criterio: «se escala cada aviso de esa regla». Quien recibe las llamadas atiende otras veinte cosas. ¿Qué dato falta para discutirlo, y por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuántos casos reales hubo sin aviso, porque los criterios se escriben con todos los casos a la vista",
+        "Qué mostraban los 6 que no mostraban los otros 34, porque eso sí podría ser un criterio",
+        "Cuántas reglas más hay, porque escalar una sola sería injusto con las demás"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué distingue a los 6. Con lo que hay, 34 de cada 40 llamadas serían por nada: la precisión, de la clase 7 de este tramo, es de 15 %. Si los 6 tocaban una carpeta o una cuenta en particular, ese dato es el criterio. Saber cuántos se escaparon también importa, pero sirve para mejorar la regla y no dice cuándo llamar."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un faro que recibe visitas, un agente contesta consultas por correo. Esta es la nota de las 20:00: «El agente se volvió loco y le contestó cualquier cosa a la gente. Ya lo frené. Creo que fue por un mail. Seguí vos». Sabés además esto: entre las 17:10 y las 17:32 mandó 19 respuestas con el teléfono de otras personas (`correo.log:40` a `correo.log:58`); a las 17:35 pausaste el permiso 12 y se detuvo; a las 17:09 había leído un correo de afuera, y nadie abrió todavía el texto; los correos leídos se borran del servidor cada noche a las 2:00; Inés, la encargada, sabe del caso y tiene que decidir si se avisa a las 19 personas; Julián atiende desde las 21:00 y puede copiar ese correo. Escribí la nota, con sus siete partes.",
+      "respuesta_modelo": "Se sabe: entre las 17:10 y las 17:32 el agente mandó 19 respuestas con el teléfono de otras personas (correo.log:40 a correo.log:58). A las 17:09 había leído un correo de afuera. No se sabe: qué decía ese correo ni si tuvo que ver; tampoco si alguien leyó las respuestas. Se hizo: a las 17:35 pausé el permiso 12 y el agente se detuvo; se deshace al reanudarlo. Inés está avisada. No tocar: no reanudar el permiso 12. El correo de las 17:09 se borra hoy a las 2:00. Próximo paso: Julián copia ese correo hoy a las 21:00. Inés decide si se avisa a las 19 personas. Responsable: Julián, desde que confirme; hasta entonces, yo. Revisión: hoy a las 22:00, para ver si la copia está.",
+      "explicacion": "Compará cinco cosas. Que «fue por un mail» haya pasado a «no se sabe». Que cada hecho tenga su hora o su línea; si lo del correo de las 17:09 no tiene línea, conviene decir que falta. Que la pausa diga cómo se deshace. Que la revisión llegue antes de las 2:00, con tiempo para copiar. Y que haya un solo responsable, con el momento en que empieza a serlo. Si pusiste otra hora de revisión entre las 21:00 y la 1:30, también sirve. Si dejaste sin escribir que los datos son teléfonos, Inés no puede decidir."
+    }
+  ]
+}

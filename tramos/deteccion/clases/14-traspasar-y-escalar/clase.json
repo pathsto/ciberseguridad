@@ -1,0 +1,145 @@
+{
+  "id": "deteccion/14",
+  "titulo": "Traspasar y escalar: que el caso no dependa de quien lo empezó",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una consulta corta de SQL y saber qué diferencia hay entre contar filas y contar valores distintos, como en Datos y bases de datos. Las consultas vienen escritas.",
+    "Usar la terminal para entrar a una carpeta y correr un programa, y editar un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es la señal por hora, un permiso del agente y una línea citada está explicado acá."
+  ],
+  "entender": [
+    "Por qué los criterios para llamar a alguien se escriben antes de tener el caso adelante.",
+    "Por qué una nota completa para quien la escribió puede no servirle a quien la recibe, y cómo se comprueba."
+  ],
+  "construir": {
+    "que": "Cuatro criterios para escalar, la decisión sobre seis casos y una nota de traspaso con la que otra persona puede seguir una investigación abierta.",
+    "comprobar": "Cerrá los registros y tus apuntes, y contestá ocho preguntas solo con la nota y las líneas que cita. Un programa compara cada respuesta con los registros y la busca en la nota: si la pusiste de memoria, te dice que faltaba."
+  },
+  "objetivos": [
+    "Escribir criterios para escalar que dos personas apliquen igual, antes de ver los casos.",
+    "Decidir en un caso si se escala, por qué criterio y a quién.",
+    "Reconocer cuándo frenar algo antes de llamar, y qué deja sin resolver esa pausa.",
+    "Escribir una nota que separe lo que se sabe, con su línea, de lo que se supone.",
+    "Comprobar una nota contestando solo con ella."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "sre-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Clear, Live Handoff» y «When to Declare an Incident». Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, DE.AE-08, RS.MA-04 y RS.AN-06. Cuándo se declara un incidente, qué es sumar recursos o subirlo a la dirección y por qué se registra lo que se hace."
+    },
+    {
+      "ref": "guardia-gravedad",
+      "grupo": "base",
+      "para_que": "En inglés. De ahí sale qué hacer cuando dudás entre dos niveles. Son los niveles de una empresa: sirven para comparar."
+    },
+    {
+      "ref": "ncsc-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, «The blurry line between alerts and incidents». Pide caminos claros para escalar y más de un contacto por sistema."
+    },
+    {
+      "ref": "guardia-cultura",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Escalating Beyond Your Team». Qué hacer cuando el caso pasa a otro equipo que usa otras palabras y otras herramientas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Las siete de la tarde (10 min)",
+      "texto": "Caso ficticio. Atendés las alertas de una biblioteca. A las 17:30 viste que alguien cambió los títulos de catorce libros con una cuenta que comparten tres personas. No se perdió nada: se puede volver atrás. Son las 19:00, probaste varias explicaciones y no sabés quién fue ni por qué. Tu turno termina a las 20:00 y mañana sigue otra persona. La directora y quien mantiene los equipos tienen teléfono, y pidieron que los llamen «si es importante». ¿Llamás a alguien? ¿A quién, y qué dato te hace decidir? ¿Qué cinco cosas le dejarías escritas a quien sigue mañana? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cuándo un caso deja de ser solo tuyo",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se llama? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué hacés mientras llamás",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Frenar y contar (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una nota que se pueda seguir",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Plazos, sospechas y pruebas (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "De seis alertas a una nota",
+      "archivo": "practica.md",
+      "lab": "labs/14-traspaso",
+      "verifica": "labs/14-traspaso/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para la reunión (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación buscá qué criterio o qué registro la sostiene, y si ese registro alcanza."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tus criterios y una nota que se sostiene (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
