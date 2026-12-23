@@ -1,0 +1,1 @@
+alert http 10.12.1.0/24 any -> 10.12.2.20 any (msg:"C: respaldo viejo"; flow:established,to_server; http.uri; content:"/interno/respaldo"; startswith; sid:1000003; rev:1;)
