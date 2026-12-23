@@ -1,11 +1,11 @@
 # Una resolución de referencia
 
-Tus frases pueden ser otras. Los números de las partes 3 a 8 tienen que coincidir, salvo por el redondeo.
+Tus frases pueden ser otras. Los números de las partes 3 a 8 tienen que coincidir, salvo por el redondeo. En la parte 8, tu valor límite puede ser de otro dato.
 
 ## 1. La lista y las definiciones
 
 1. Por ejemplo: migración de datos, soporte técnico, auditorías, seguros, y desmantelamiento. Valen otros cinco de la lista.
-2. De esos, la ficha tiene el desmantelamiento (retirarlo) y, en parte, el soporte, adentro del mantenimiento. No nombra auditorías ni seguros. La línea 6 dice que no hay otros costos, así que para este ejercicio valen cero. En un caso real, por la migración preguntaría a quien lleva hoy la planilla; por el seguro, a quien lo contrató.
+2. De esos, la ficha tiene el desmantelamiento (retirarlo) y, en parte, el soporte, adentro del mantenimiento. No nombra auditorías ni seguros. La migración no aparece aparte: puede estar dentro de las horas para dejarlo andando, y por eso conviene preguntarlo. La línea 6 dice que no hay otros costos, así que para este ejercicio valen cero. En un caso real, por la migración preguntaría a quien lleva hoy la planilla; por el seguro, a quien lo contrató.
 3. De capital: lo que se gasta al comienzo. De operación: lo que cuesta tenerlo funcionando. De mantenimiento: lo que hace falta para que siga funcionando y no aparezcan otros costos.
 4. Las 60 horas, de capital. Los 40 de servidor, de operación. Las 14 horas, de mantenimiento.
 5. Salir. El Green Book lo pide en otro lugar: al hablar del plazo, dice que hay que cubrir también el cierre.
@@ -99,11 +99,14 @@ Un resultado parecido no quiere decir que dé igual. Si el equipo tiene poca gen
 
 Si sumaste la hora mensual para abrir las copias, te da 5400 y 4680. También está bien: es igual en las dos y la diferencia no cambia. Para pedir las horas hay que sumarla.
 
-**Con «mientras».** Sirve cualquiera de estos valores límite, si lo comprobaste:
+**Con «mientras».** Sirve el valor límite de cualquier dato, si al ponerlo en la cuenta los dos totales quedan iguales. Por ejemplo:
 
 - **Plazo.** Lo que se paga una vez es 1800 en A y 600 en B: 1200 de diferencia. A recupera 20 por mes y empata a los 60 meses, con 9600 en las dos. «Conviene B mientras se use menos de 60 meses». Acá son 24.
 - **Cobro por llevarse las fotos.** A sin ese cobro cuesta 3720, y hasta 4200 faltan 480. «Conviene B mientras A cobre más de 480 por la salida». Hoy cobra 1200.
 - **Cuota de B.** Hasta 4920 faltan 720, que en 24 meses son 30 por mes. «Conviene B mientras su cuota no llegue a 160».
+- **Mantenimiento.** Los mismos 720 son 1,5 horas por mes: 720 ÷ (20 × 24). «Conviene B mientras mantenerlo lleve menos de 2,5 horas por mes», y ahí las dos cuestan 4920. Hoy estimamos 1. También vale del otro lado: «mientras mantener A lleve más de media hora por mes».
+
+Hay datos sin valor límite. Con cualquier valor de la hora conviene B, porque A pide más horas y también más plata en facturas.
 
 **Qué preguntaría:** a A, si el cobro de salida depende de cuántas fotos haya dentro de dos años; a B, si la cuota queda fija los 24 meses y en qué formato devuelve las imágenes.
 

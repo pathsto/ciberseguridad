@@ -1,14 +1,14 @@
 ---
-original: 7074ba81f28e
+original: 16df43768a82
 ---
 # A reference solution
 
-Your sentences may be different. The numbers in parts 3 to 8 have to match, apart from rounding.
+Your sentences may be different. The numbers in parts 3 to 8 have to match, apart from rounding. In part 8, your switching value may be for a different figure.
 
 ## 1. The list and the definitions
 
-1. For example: data migration, technical support, audits, insurance and decommissioning. Any other five from the list are fine.
-2. Of those, the fact sheet has decommissioning (retiring it) and, in part, support, inside the maintenance. It doesn’t mention audits or insurance. Line 6 says there are no other costs, so for this exercise they’re worth zero. In a real case, about migration I’d ask whoever looks after the spreadsheet today; about insurance, whoever took it out.
+1. For example: data migration, information technology personnel, audits, insurance and decommissioning. Any other five from the list are fine.
+2. Of those, the fact sheet has decommissioning (retiring it) and, in part, personnel, inside the maintenance. It doesn’t mention audits or insurance. Migration isn’t listed separately: it may be inside the hours to get it running, which is why it’s worth asking. Line 6 says there are no other costs, so for this exercise they’re worth zero. In a real case, about migration I’d ask whoever looks after the spreadsheet today; about insurance, whoever took it out.
 3. Capital: what’s spent at the start. Operating: what it costs to have it running. Maintenance: what’s needed so that it keeps working and other costs don’t appear.
 4. The 60 hours, capital. The 40 for the server, operating. The 14 hours, maintenance.
 5. Leaving. The Green Book asks for it somewhere else: when it talks about the time horizon, it says that winding down has to be covered as well.
@@ -102,11 +102,14 @@ A similar result doesn’t mean it makes no difference. If the team is short of 
 
 If you added the monthly hour for opening the copies, you get 5,400 and 4,680. That’s fine too: it’s the same in both and the difference doesn’t change. To ask for the hours, it has to be added.
 
-**With “as long as”.** Any of these switching values works, if you checked it:
+**With “as long as”.** The switching value of any figure works, if putting it into the calculation makes the two totals equal. For example:
 
 - **Period.** What’s paid once is 1,800 in A and 600 in B: a difference of 1,200. A recovers 20 per month and ties at 60 months, with 9,600 in both. “B is better as long as it’s used for less than 60 months.” Here it’s 24.
 - **Charge for taking the photos away.** Without that charge A costs 3,720, and there are 480 left to reach 4,200. “B is better as long as A charges more than 480 for leaving.” Today it charges 1,200.
 - **B’s fee.** There are 720 left to reach 4,920, which over 24 months is 30 per month. “B is better as long as its fee stays below 160.”
+- **Maintenance.** The same 720 are 1.5 hours per month: 720 ÷ (20 × 24). “B is better as long as maintaining it takes less than 2.5 hours per month”, and at that point both cost 4,920. Today we estimate 1. The other side works too: “as long as maintaining A takes more than half an hour per month”.
+
+Some figures have no switching value. B is better whatever an hour is worth, because A needs more hours and also more money in invoices.
 
 **What I’d ask:** A, whether the charge for leaving depends on how many photos there are two years from now; B, whether the fee stays fixed for the 24 months and in what format it gives the images back.
 

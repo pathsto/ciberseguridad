@@ -33,7 +33,7 @@ Podés cortar al final de la parte 4 y seguir otro día. Guardá la hoja, la fic
 
 3. Escribí cada definición con tus palabras, en una línea.
 4. Clasificá estos tres renglones del programa libre: las 60 horas para dejarlo andando, los 40 de servidor y las 14 horas por mes.
-5. ¿Cuál de los cinco momentos de la lectura 1 no nombra ninguna de las tres?
+5. Ubicá los cinco momentos de la lectura 1 en esas definiciones. ¿Cuál no entra en ninguna de las tres?
 
 **Si una página no abre,** anotalo y seguí con esto. De la lista: migración de datos, soporte técnico, copias de seguridad, auditorías, seguros, capacitación, caídas del sistema, reemplazo o desmantelamiento. De las definiciones: costos de capital, los del comienzo; de operación, los de tenerlo funcionando; de mantenimiento, los que hacen falta para que siga funcionando y dando beneficios.
 

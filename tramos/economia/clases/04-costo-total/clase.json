@@ -14,7 +14,7 @@
   ],
   "construir": {
     "que": "Una hoja de cálculo con el costo total de dos herramientas a 36 y a 12 meses, un renglón por concepto, y una frase «conviene esta mientras…» con el valor que daría vuelta la decisión.",
-    "comprobar": "Poné en la hoja el valor límite sin redondear: los dos totales tienen que quedar iguales. Para saber si tu hoja detecta un error, borrá el renglón de salir de una de las dos: el empate se tiene que romper justo por ese monto. Si no se mueve, el total no está sumando ese renglón."
+    "comprobar": "Poné en la hoja el valor límite sin redondear: los dos totales tienen que quedar iguales. Para saber si tu hoja detecta un error, poné 0 en el importe de salir de una de las dos, sin eliminar la fila: el empate se tiene que romper justo por ese monto. Después volvé a poner la fórmula. Si no se mueve, el total no está sumando ese renglón."
   },
   "objetivos": [
     "Listar lo que cuesta una herramienta desde que se instala hasta que se retira, con las horas incluidas.",

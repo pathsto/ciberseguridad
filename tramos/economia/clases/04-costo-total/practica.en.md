@@ -1,5 +1,5 @@
 ---
-original: f4196f07e3ea
+original: 2e9db0bff356
 ---
 **Help allowed:** no help. Use a spreadsheet, paper and this class’s readings. In part 1 you open two pages. Write each prediction before checking it.
 
@@ -36,9 +36,9 @@ You can stop at the end of part 4 and carry on another day. Save the sheet, the 
 
 3. Write each definition in your own words, in one line.
 4. Classify these three rows of the free software: the 60 hours to get it running, the 40 for the server and the 14 hours per month.
-5. Which of the five moments in reading 1 is not named by any of the three?
+5. Place the five moments from reading 1 in those definitions. Which one doesn’t fit any of the three?
 
-**If a page doesn’t open,** write that down and carry on with this. From the list: data migration, technical support, backups, audits, insurance, training, downtime, replacement or decommissioning. From the definitions: capital costs, the ones at the start; operating costs, the ones for keeping it running; maintenance costs, the ones needed so that it keeps working and bringing benefits.
+**If a page doesn’t open,** write that down and carry on with this. From the list: data migration, information technology personnel, backups, audits, insurance, training, downtime, replacement or decommissioning. From the definitions: capital costs, the ones at the start; operating costs, the ones for keeping it running; maintenance costs, the ones needed so that it keeps working and bringing benefits.
 
 ## 2. Before the calculation (6 min)
 

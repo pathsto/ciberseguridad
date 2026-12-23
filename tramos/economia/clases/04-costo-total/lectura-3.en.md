@@ -1,5 +1,5 @@
 ---
-original: 927cc2752f65
+original: b49f182929b7
 ---
 # This one is better as long as… (9 min)
 
@@ -44,7 +44,7 @@ Both are right if you state the date. “200” isn’t right for either.
 The price paid on the day is called the **nominal price**. The one with inflation already removed, the **real price**. In practice three habits are enough:
 
 1. **Next to each price, write down the currency and the date.**
-2. **Move them all to the same date before adding up.** Multiply by the price index for the date you’re moving to and divide by the one for the date of the price.
+2. **Move them all to the same date before adding up.** Multiply by the price index for the date you’re moving to and divide by the one for the date of the price. A **price index** is a number that tracks what things cost in general. In the example, if it stood at 100 in January, it would stand at 125 in December: 100 × 125 ÷ 100 = 125.
 3. **If you can, ask for the price again.** The index is about prices in general. Your provider’s may have gone up more or less.
 
 Over long periods another adjustment is used as well, **discounting**, which gives less weight to what is paid later. We don’t use it in this class.

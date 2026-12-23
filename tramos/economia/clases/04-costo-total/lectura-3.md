@@ -41,7 +41,7 @@ Las dos son correctas si decís la fecha. «200» no lo es en ninguna.
 El precio que se paga ese día se llama **precio nominal**. El que ya tiene descontada la inflación, **precio real**. En la práctica alcanza con tres hábitos:
 
 1. **Al lado de cada precio, anotá la moneda y la fecha.**
-2. **Llevá todos a la misma fecha antes de sumar.** Se multiplica por el índice de precios de la fecha a la que vas y se divide por el de la fecha del precio.
+2. **Llevá todos a la misma fecha antes de sumar.** Se multiplica por el índice de precios de la fecha a la que vas y se divide por el de la fecha del precio. Un **índice de precios** es un número que sigue cuánto cuestan las cosas en general. En el ejemplo, si marcara 100 en enero, en diciembre marcaría 125: 100 × 125 ÷ 100 = 125.
 3. **Si podés, pedí el precio de nuevo.** El índice habla de los precios en general. El de tu proveedor pudo subir más o menos.
 
 En plazos largos se usa además otro ajuste, el **descuento** (*discounting*), que le da menos peso a lo que se paga más tarde. En esta clase no lo usamos.

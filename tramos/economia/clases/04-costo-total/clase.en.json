@@ -1,5 +1,5 @@
 {
-  "original": "f84a350e6000",
+  "original": "2c6983a61e40",
   "titulo": "What a tool costs until it is retired",
   "saber_antes": [
     "Write formulas in a spreadsheet that use the value of other cells, as in class 9 of Probability and statistics.",
@@ -12,7 +12,7 @@
   ],
   "construir": {
     "que": "A spreadsheet with the total cost of two tools over 36 and 12 months, one row per item, and a sentence “this one is better as long as…” with the value that would flip the decision.",
-    "comprobar": "Put the unrounded switching value into the sheet: the two totals have to be equal. To know whether your sheet catches a mistake, delete the row for leaving in one of the two: the tie has to break by exactly that amount. If nothing moves, the total isn’t adding that row."
+    "comprobar": "Put the unrounded switching value into the sheet: the two totals have to be equal. To know whether your sheet catches a mistake, put 0 in the amount for leaving in one of the two, without deleting the row: the tie has to break by exactly that amount. Then put the formula back. If nothing moves, the total isn’t adding that row."
   },
   "objetivos": [
     "List what a tool costs from the day it’s installed until it’s retired, including the hours.",
