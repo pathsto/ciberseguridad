@@ -1,5 +1,5 @@
 ---
-original: 0ce897348a9c
+original: 05461a875316
 ---
 # How far the agent’s host gets
 
@@ -113,7 +113,7 @@ The goal: that from `agente` **`copias` can’t be reached, either directly or t
 5. Run `bash check.sh plan`, or `python alcance.py comprobar plan`. Each line with `REVISAR` (look again) is a task that was cut off or a path to `copias`.
 
    Correct **one thing at a time**. If a path appears, follow it with your finger and ask yourself which of its arrows is a task and which one can be turned round. If after three tries it’s still the same, go back to “Who opens the connection,” in reading 2.
-6. When it says “Todo bien” (all good), compare your list with the line that begins “Con estas tareas” (with these tasks): it’s the minimum that can be reached. If your plan reaches more, decide whether you shrink it or why you accept it. There are many plans that work. The program doesn’t tell you if there’s a rule too many: check that each one has its task next to it.
+6. When it says “Todo bien” (all good), compare your list with the line that begins “Con estas tareas” (with these tasks): it’s the minimum that can be reached. If your plan reaches more, decide whether you shrink it or why you accept it. There are many plans that work. The program only warns you if a rule joins hosts in the same zone. If another one isn’t needed, it doesn’t say so: check that each one has its task next to it.
 7. Repeat the count from `copias`:
 
    ```sh

@@ -1,3 +1,6 @@
+---
+original: 1eb9a58581b6
+---
 # How far a compromised host gets
 
 Fictional case. A sound archive wants its agent’s host not to reach the backups, without cutting off the work. Here you have its network as it is today, the list of tasks and a program that counts what can be reached. Everything is a text file: the program doesn’t open connections, doesn’t look at your network and changes nothing in it.

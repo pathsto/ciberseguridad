@@ -110,7 +110,7 @@ La meta: que desde `agente` **no se alcance `copias`, ni directo ni pasando por 
 5. Corré `bash check.sh plan`, o `python alcance.py comprobar plan`. Cada línea con `REVISAR` es una tarea cortada o un camino hasta `copias`.
 
    Corregí **una cosa por vez**. Si aparece un camino, seguilo con el dedo y preguntate cuál de sus flechas es una tarea y cuál se puede dar vuelta. Si después de tres intentos sigue igual, volvé a «Quién abre la conexión», en la lectura 2.
-6. Cuando diga «Todo bien», compará tu lista con la línea que empieza con «Con estas tareas»: es lo mínimo que se puede alcanzar. Si tu plan alcanza más, decidí si lo achicás o por qué lo aceptás. Hay muchos planes que sirven. El programa no avisa si sobra una regla: comprobá que cada una tenga su tarea al lado.
+6. Cuando diga «Todo bien», compará tu lista con la línea que empieza con «Con estas tareas»: es lo mínimo que se puede alcanzar. Si tu plan alcanza más, decidí si lo achicás o por qué lo aceptás. Hay muchos planes que sirven. El programa solo avisa si una regla une equipos de la misma zona. Si sobra otra, no lo dice: comprobá que cada una tenga su tarea al lado.
 7. Repetí la cuenta desde `copias`:
 
    ```sh
