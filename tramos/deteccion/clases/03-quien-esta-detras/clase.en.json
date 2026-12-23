@@ -1,0 +1,86 @@
+{
+  "original": "72800370ffc3",
+  "titulo": "Who is behind each name: joining by identity",
+  "objetivos": [
+    "Complete an identity table with source, name, start and end from account openings and closings, address leases and permissions.",
+    "Decide whether an event has one identity, none or stays doubtful, and name the piece of data that decides it.",
+    "Tell apart, in an AI agent’s event, who acted and at whose request.",
+    "Write in SQL the join by source, name and period, without losing or repeating events.",
+    "Check the join with a control count and say which mistake it doesn’t show."
+  ],
+  "saber_antes": [
+    "Join two tables with `LEFT JOIN` and say how many rows are expected, as in class 4 of Data and databases.",
+    "Predict what an SQL condition does with a `NULL`, as in class 3 of Data and databases.",
+    "Use address leases (DHCP) to say which machine had an address at a certain time, as in class 9 of Network security and monitoring.",
+    "Open a terminal, move between folders and edit a text file. You don’t need to have done another class in this stage: the table of events comes already loaded."
+  ],
+  "entender": [
+    "Why the same name can lead to two people depending on the source and the time.",
+    "Why leaving an event with no identity, or as doubtful, is an answer and not a half-finished job.",
+    "What a join’s control count finds and which mistake gets past it."
+  ],
+  "construir": {
+    "que": "An identity table with dates, made by hand from three papers, and an SQL query that joins each event with whoever acted and whoever requested it, with its control count.",
+    "comprobar": "`check.sh` reviews the table and tries your query with the class’s events and with another 40 made-up databases. Then change the time at which an account went from one person to another: the control count has to keep adding up, even though one event ends up in the wrong person’s name."
+  },
+  "bibliografia": {
+    "nist-forense": {
+      "para_que": "In English. “DHCP Servers”, in §6.4.2.1, is the reading for part 1 of the practice. §3.3 admits that sometimes no conclusion can be reached yet."
+    },
+    "nist-controles": {
+      "para_que": "In English. Control IA-4 asks for names not to be reused for a period; AC-2(9) and IA-2(5) deal with shared accounts."
+    },
+    "ecs-usuarios": {
+      "para_que": "In English. How a schema in real use keeps whoever requests a privilege change and the account it is made with."
+    },
+    "delegacion-rfc": {
+      "para_que": "In English, §4.1. The fields that separate who acts from the person on whose behalf they act."
+    },
+    "sqlite-select": {
+      "para_que": "In English, §2.1. Which row a `LEFT JOIN` adds when it finds no match."
+    },
+    "sqlite-expresiones": {
+      "para_que": "In English, §6. Why `BETWEEN` includes both ends."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Who deleted reservation 52? (10 min)",
+      "texto": "Fictional case. The Biblioteca Rodante Amancay lends books from a bus and has a main building. Irene Paz, Tomás Luna and Rocío Vera work there. On Thursday, reservation 52 is missing. Tomás puts together four lines from different logs: `rocio` deleted the reservation in the database; `fichas` signed in to the bus’s computer; `mostrador` signed in to the one in the main building; and the address `10.6.1.20` connected to a website. Tomás writes: “`rocio` is Rocío. So is `fichas`, because that account is hers. She’s the one who staffs `mostrador`, the front desk. And that address belongs to the bus’s computer, where she was. That’s four pieces of evidence: it was Rocío.” Which part is proven and which part is assumed? Which papers would you ask for before talking to her, and what would each one have to say for you to change your mind? Answer without looking anything up. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "A name holds in one source and between two dates"
+    },
+    "chequeo-1": {
+      "titulo": "Whose name was it? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "When there isn’t enough to join"
+    },
+    "chequeo-2": {
+      "titulo": "Join, leave empty or doubt (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Writing the join and counting"
+    },
+    "chequeo-3": {
+      "titulo": "What the count says (5 min)"
+    },
+    "practica": {
+      "titulo": "Amancay’s identity table"
+    },
+    "error": {
+      "titulo": "The report on the three days (18 min)",
+      "pista": "In each statement separate what the table says from what was added, and ask yourself whether the output it cites would have been different if it were false."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your table and your answer, revised (20 min)"
+    }
+  }
+}

@@ -65,6 +65,18 @@
       "titulo": "RFC 8693: OAuth 2.0 Token Exchange",
       "por_que": "Class 3. Read: §4.1. The act field names who acts and sub names the person they act for: that is where an agent’s two columns come from. Link only."
     },
+    "nist-controles": {
+      "titulo": "SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations",
+      "por_que": "Class 3. Read: controls IA-4, AC-2(9) and IA-2(5). It asks for account names not to be used again for a period, and explains the risk of shared accounts and how to lower it."
+    },
+    "sqlite-select": {
+      "titulo": "SQLite: SELECT",
+      "por_que": "Class 3. Read: §2.1. It says that a LEFT JOIN adds, with NULL, the rows on the left that found no match."
+    },
+    "sqlite-expresiones": {
+      "titulo": "SQLite: SQL Language Expressions",
+      "por_que": "Class 3. Read: §6, “The BETWEEN operator”. It says that BETWEEN includes both ends."
+    },
     "sqlite-ventanas": {
       "titulo": "SQLite: “Window Functions”",
       "por_que": "Class 4. Read: §§2.2.1 and 2.2.2. It explains the difference between counting rows (ROWS) and counting by value (RANGE), which allows a ten-minute window, and what falls on the edge."

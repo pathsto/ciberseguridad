@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un museo tiene 500 eventos. La unión con la tabla de identidades da 504 filas, con 500 id distintos. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Algunos eventos encontraron más de una identidad",
+        "Cuatro líneas estaban repetidas en los registros",
+        "Se perdieron cuatro eventos que no tenían identidad"
+      ],
+      "correcta": 0,
+      "explicacion": "Algún evento encontró más de una fila que valía a esa hora: hay períodos que se pisan, o falta comparar la fuente. Pueden ser cuatro eventos con dos parejas o uno con cinco. Una línea repetida en el registro tiene su propio id, así que ya está contada en los 500. Y si se hubieran perdido eventos, los id distintos serían menos. No se arregla sacando filas del resultado: se corrige la tabla o la consulta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Alguien escribe la unión con `LEFT JOIN`, deja en `ON` la fuente y el nombre, y pasa las dos condiciones de horas a `WHERE`. ¿Qué pasa con los eventos que no tienen ninguna identidad?",
+      "tipo": "opcion",
+      "opciones": [
+        "Salen igual, con `NULL`",
+        "Salen más de una vez",
+        "No salen"
+      ],
+      "correcta": 2,
+      "explicacion": "No salen. El `LEFT JOIN` los conserva con `NULL` en `desde`, y después `WHERE` pregunta si `desde <= hora`. Con `NULL` eso no da verdadero, y la fila se va. El resultado queda prolijo, y faltan justo los eventos que nadie puede explicar. Se descubre comparando los id distintos con el total de eventos. Las condiciones que deciden la pareja van en `ON`."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una radio une 900 eventos: 840 con una identidad, 40 sin identidad y 20 dudosos. Salen 900 filas, con 900 id distintos. ¿Qué queda probado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los 840 tienen la identidad que corresponde",
+        "Que cada evento salió una vez y está en un grupo",
+        "Que en la tabla no hay períodos que se pisen"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que no se perdió ni se repitió ningún evento. Si alguien anotó mal la hora de un cambio de dueño, los eventos de ese rato van a la persona equivocada y los números no cambian. Y puede haber períodos pisados sin que ningún evento caiga ahí: aparecerán el día que caiga uno. La cuenta es necesaria y barata; lo demás se comprueba con los papeles y comparando la tabla con ella misma."
+    }
+  ]
+}
