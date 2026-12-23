@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La tabla `llaves` de un museo tiene cuatro filas, con las columnas `id`, `puerta`, `persona` y `dias`, los días que faltan para devolver la llave:\n\n- 1, `deposito`, `lena`, 30\n- 2, `patio`, `raul`, 7\n- 3, `deposito`, `raul`, 6\n- 4, `archivo`, `lena`, 7\n\n¿Qué muestra `SELECT persona FROM llaves WHERE dias < 7;`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`raul`, una vez: solo la fila 3 tiene menos de 7",
+        "`raul`, `raul` y `lena`: las filas 2, 3 y 4 tienen hasta 7",
+        "La fila 3 completa, con su puerta y sus días"
+      ],
+      "correcta": 0,
+      "explicacion": "`raul`, una vez. La condición se evalúa en cada fila: 30 < 7, no; 7 < 7, no; 6 < 7, sí; 7 < 7, no. Pasa solo la fila 3, y de ella se muestra lo que pide SELECT: la persona. La segunda opción es el error más probable: trata `<` como `<=`. El borde se decide mirando el valor justo, 7. La tercera filtra bien y se olvida de que SELECT elige las columnas; para verlas todas haría falta `SELECT *`."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una tabla `prestamos` hay 40 filas, una por préstamo. `SELECT socio FROM prestamos WHERE devuelto = 'no';` muestra tres renglones: `iris`, `teo`, `iris`. ¿Qué dice esa salida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la tabla tiene una fila repetida por error y conviene borrarla",
+        "Que hay tres préstamos sin devolver, y dos de ellos son de Iris",
+        "Que hay tres socios con préstamos sin devolver, uno por renglón"
+      ],
+      "correcta": 1,
+      "explicacion": "Tres préstamos sin devolver, dos de Iris. Cada renglón de la salida viene de una fila que pasó la condición, y acá una fila es un préstamo. Se repite el nombre porque se muestra solo esa columna: con el `id` del préstamo al lado se verían dos hechos distintos. La primera opción es peligrosa: propone borrar un dato bueno por mirar una sola columna. La tercera cuenta socios, pero las filas no son socios. Antes de contar renglones, decí qué representa cada uno."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En la tabla `equipos` de una radio, la columna `piso` guarda textos: `alto` o `bajo`. Alguien escribe `SELECT nombre FROM equipos WHERE piso = alto;`. SQLite contesta `no such column: alto`. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "No hay ningún equipo en el piso alto, y por eso no encuentra el valor",
+        "Falta mostrar `piso` en SELECT: no se puede filtrar por una columna que no se muestra",
+        "Sin comillas simples, `alto` se lee como el nombre de una columna y no como un texto"
+      ],
+      "correcta": 2,
+      "explicacion": "Faltan las comillas: `piso = 'alto'`. Sin ellas, SQLite entiende que tiene que comparar dos columnas, `piso` y `alto`, y la segunda no existe. La primera opción confunde dos respuestas distintas: si no hubiera equipos en ese piso, la consulta bien escrita no daría un error, sino ninguna fila. La segunda inventa una regla: la condición mira la fila completa, se muestre lo que se muestre."
+    }
+  ]
+}

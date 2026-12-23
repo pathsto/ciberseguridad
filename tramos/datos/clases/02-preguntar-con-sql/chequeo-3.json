@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé a la consulta de Bruno. Querían el último aviso que sigue abierto. Los abiertos son el 1 (2 de marzo), el 3 (5 de marzo) y el 4 (9 de marzo), y la consulta termina con `ORDER BY fecha LIMIT 1`. ¿La aceptás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: ordena por fecha y se queda con uno, que es el último de los abiertos",
+        "No: sale el 1, el más viejo. Falta `DESC` para que el más nuevo quede arriba",
+        "No: LIMIT corta antes de ordenar, así que sale un aviso cualquiera"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Sin `DESC`, `ORDER BY fecha` va de la más vieja a la más nueva, y el primero es el aviso 1. Con `ORDER BY fecha DESC LIMIT 1` sale el 4. La primera opción lee la intención en lugar del resultado: «ordena por fecha» no dice en qué sentido. La tercera da vuelta los pasos: LIMIT se aplica al final, sobre las filas ya ordenadas. Buscar en la tabla qué fila tenía que salir, antes de correrla, alcanza para descubrirlo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una escuela de oficios da tres becas según un puntaje. Los cinco más altos son 90, 88, 85, 85 y 80. Para elegir usan `ORDER BY puntaje DESC LIMIT 3`. ¿Qué podés asegurar de la lista que sale?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que están el de 90, el de 88 y uno de los dos de 85, sin que la consulta diga cuál",
+        "Que están el de 90, el de 88 y el de 85 que se cargó primero en la tabla",
+        "Que salen cuatro filas, porque los dos de 85 comparten el tercer lugar"
+      ],
+      "correcta": 0,
+      "explicacion": "Uno de los dos de 85, sin decidir cuál. La consulta ordena por puntaje y ellos tienen el mismo: su orden no está definido. La segunda opción es la más tentadora, porque muchas veces se ve así, pero nada lo promete. La tercera le atribuye a LIMIT algo que no hace: cuenta filas, no puestos, y nunca pasa de tres. Hace falta una regla de la escuela para el empate, y escribirla en el ORDER BY, o avisar que hay dos personas para una beca."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una bodega corre todos los días `SELECT tanque FROM lecturas LIMIT 4;`. Durante dos meses salieron los mismos cuatro tanques y hoy salieron otros. Nadie anotó qué cambió en la base. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien borró o cambió lecturas: si los datos fueran los mismos, la salida también",
+        "Que la base está dañada: dos meses de resultados iguales muestran cuál era el orden correcto",
+        "Que todavía no se sabe: sin ORDER BY puede cambiar qué filas salen aunque los datos sean los mismos"
+      ],
+      "correcta": 2,
+      "explicacion": "Todavía no se sabe. Pudieron cambiar los datos o pudo cambiar la forma de leerlos: la consulta no pide ningún orden. La primera opción descarta la segunda causa sin mirarla. La segunda toma una repetición por una regla. Para saber si cambiaron los datos hay que comparar los datos, por ejemplo todas las filas en un orden fijo contra una copia de antes. Y para el informe diario hay que decidir qué cuatro tanques interesan y pedirlos."
+    }
+  ]
+}
