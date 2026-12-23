@@ -1,5 +1,5 @@
 {
-  "original": "9a624efa5a60",
+  "original": "f9c9058e944f",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -157,6 +157,38 @@
       "titulo": "icacls",
       "por_que": "Class 8. Read: the letters for permissions and inheritance. Useful for reading the sample listings."
     },
+    "windows-tokens": {
+      "titulo": "Access tokens",
+      "por_que": "Class 8. Read: what a token contains and when it is built."
+    },
+    "windows-sid-atributos": {
+      "titulo": "SID Attributes in an Access Token",
+      "por_que": "Class 8. Read in full. Defines which SIDs count for allowing and which count only for denying."
+    },
+    "windows-dacl-vacia": {
+      "titulo": "Null DACLs and Empty DACLs",
+      "por_que": "Class 8. Read in full. Separates a file with no list, open to anyone, from one with an empty list, open to nobody."
+    },
+    "windows-permisos-archivo": {
+      "titulo": "File security and access rights",
+      "por_que": "Class 8. Read: the generic access rights, the warning about denials and the backup privileges."
+    },
+    "windows-integridad": {
+      "titulo": "Mandatory Integrity Control mechanism",
+      "por_que": "Class 8. Read in full. Explains the check that happens before the permission list is looked at."
+    },
+    "windows-algoritmo": {
+      "titulo": "[MS-DTYP] §2.5.3.2, Access Check Algorithm Pseudocode",
+      "por_que": "Class 8. Read: the overview and the allow and deny cases. Shows that a denial is compared with the rights still pending. Link only."
+    },
+    "windows-uac-tokens": {
+      "titulo": "Getting to Know User Account Control",
+      "por_que": "Class 8. Read: “Creating the Standard User Token”. Tells why the administrative groups stay in the standard token only for denying. It is from the Windows Vista era. Link only."
+    },
+    "windows-proteccion-admin": {
+      "titulo": "Administrator protection",
+      "por_que": "Class 8. Read: the requirements and how it works. It is the Windows 11 mode that elevates with a hidden account. The licence could not be checked. Link only."
+    },
     "debian-autenticidad-es": {
       "titulo": "The Debian Administrator’s Handbook, §6.6, “Checking Package Authenticity” (Debian 11 edition, in Spanish)",
       "por_que": "Class 9. Read: the whole section. Follows the chain from the index’s signature to each package’s hash. This card opens the Spanish edition."
@@ -247,7 +279,7 @@
     },
     "oidc-core": {
       "titulo": "OpenID Connect Core 1.0, §3.1.3.7, ID Token Validation",
-      "por_que": "Class 13. Read: §3.1.3.7. It is the list of what an application checks before accepting an identity token. Link only."
+      "por_que": "Class 13. Read: §§2, 3.1.1, 3.1.3.7 and 5.7. §3.1.3.7 is the list of what an application checks before accepting an identity token. Link only."
     },
     "oauth-seguridad-rfc": {
       "titulo": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
@@ -255,7 +287,7 @@
     },
     "jwt-rfc": {
       "titulo": "RFC 7519: JSON Web Token (JWT)",
-      "por_que": "Class 13. Read: §§4.1.3 and 4.1.4. Says what to do when the audience does not match and how the expiry is read. Link only."
+      "por_que": "Class 13. Read: §§4.1.3, 4.1.4 and 5.1. Says what to do when the audience does not match and how the expiry is read. Link only."
     },
     "jwt-practicas-rfc": {
       "titulo": "RFC 8725: JSON Web Token Best Current Practices",
@@ -263,11 +295,27 @@
     },
     "token-acceso-rfc": {
       "titulo": "RFC 9068: JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens",
-      "por_que": "Class 13. Read: §2.1. Defines the at+jwt type, which goes in the header and lets you tell an access token from an identity token. Link only."
+      "por_que": "Class 13. Read: §§2.1 and 4. Defines the at+jwt type, which goes in the header and lets you tell an access token from an identity token. Link only."
+    },
+    "oauth-marco-rfc": {
+      "titulo": "RFC 6749: The OAuth 2.0 Authorization Framework",
+      "por_que": "Class 13. Read: §§1.4 and 4.1.2. Says what an access token represents and that the code is used only once. Link only."
+    },
+    "mdn-redirecciones": {
+      "titulo": "Redirections in HTTP",
+      "por_que": "Class 13. Read: “Principle”. Explains what the browser does when the response sends it to another address. It has no Spanish edition."
+    },
+    "mdn-cookies-es": {
+      "titulo": "HTTP cookies (in Spanish)",
+      "por_que": "Class 13. Read: the introduction. Explains that HTTP keeps no state and that the cookie lets a session be recognised."
+    },
+    "mdn-cookies-en": {
+      "titulo": "Using HTTP cookies",
+      "por_que": "Class 13. Read: the introduction. It is the English edition of the same page."
     },
     "pyjwt-uso": {
       "titulo": "PyJWT: Usage Examples",
-      "por_que": "Classes 13 and 14. Partly read: decode with the list of algorithms, and expiry with leeway. It has to be compared with the version in Debian 13."
+      "por_que": "Classes 13 and 14. Read: decode with the list of algorithms, the issuer, the audience, the expiry and the required claims. Class 13’s lab also runs with 2.10.1, the one in Debian 13."
     },
     "delegacion-rfc": {
       "titulo": "RFC 8693: OAuth 2.0 Token Exchange",

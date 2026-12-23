@@ -1,0 +1,179 @@
+{
+  "id": "seguridad-sistemas/13",
+  "titulo": "Entrar con otra cuenta: identidad federada",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, diccionarios y `return`, como en Resolución de problemas y programación. Las excepciones, los tokens y HTTP están explicados.",
+    "Distinguir factores de autenticación y reconocer cuándo dos cuentas dependen de una misma, como en la clase 5 de Introducción a la seguridad.",
+    "Decir qué protege TLS y achicar un permiso a lo que una tarea necesita, como en las clases 6 y 14 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué un token auténtico puede no servirle a tu aplicación.",
+    "Qué diferencia hay entre saber quién entró y tener permiso para pedir algo."
+  ],
+  "construir": {
+    "que": "Una función en Python que decide si una aplicación acepta un token de identidad: comprueba firma, algoritmo, emisor, destinatario y vencimiento con PyJWT, y compara el nonce y el tipo por su cuenta.",
+    "comprobar": "Antes de correr nada, decidí los ocho tokens a mano. Después corré `python check.py`: tiene que aceptar los válidos y rechazar los demás, cada uno por su motivo. Si solo probás que entra una persona con un token bueno, una función que acepte todo también pasa."
+  },
+  "objetivos": [
+    "Distinguir el token que dice quién entró del que permite usar un recurso, y decir quién comprueba cada uno.",
+    "Ordenar los mensajes entre la persona, la aplicación y el proveedor.",
+    "Decidir si se aceptan ocho tokens y señalar el campo que lo decide.",
+    "Escribir la comprobación en Python y mostrar qué le falta a la biblioteca."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/14"
+  ],
+  "minutos": 287,
+  "bibliografia": [
+    {
+      "ref": "oidc-core",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.1.3.7 es la primera lectura de la práctica: la lista de lo que comprueba una aplicación. Los pasos del ingreso están en el §3.1.1, y qué campos identifican a una persona, en el §5.7."
+    },
+    {
+      "ref": "oauth-seguridad-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.3 es la segunda lectura de la práctica: a quién sirve un token de acceso y para qué."
+    },
+    {
+      "ref": "oauth-marco-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §1.4 dice qué es un token de acceso; el §4.1, cómo se cambia un código por tokens."
+    },
+    {
+      "ref": "jwt-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§4.1.3, 4.1.4 y 5.1: el destinatario, el vencimiento y el tipo."
+    },
+    {
+      "ref": "jwt-practicas-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.8 y 3.12: la clave tiene que ser del emisor, y un token de una clase no tiene que servir en lugar de otro."
+    },
+    {
+      "ref": "token-acceso-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2.1 y 4: el tipo `at+jwt` y qué comprueba una API."
+    },
+    {
+      "ref": "pyjwt-uso",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se piden el algoritmo, el emisor, el destinatario y los campos obligatorios, y qué excepción da cada uno."
+    },
+    {
+      "ref": "mdn-redirecciones",
+      "grupo": "base",
+      "para_que": "En inglés. El comienzo, «Principle»: qué hace un navegador cuando recibe una redirección."
+    },
+    {
+      "ref": "mdn-cookies-es",
+      "grupo": "base",
+      "para_que": "En español. La introducción: por qué un sitio necesita una cookie para reconocer una sesión."
+    },
+    {
+      "ref": "mdn-cookies-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y más completa."
+    },
+    {
+      "ref": "nist-poscuantica",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El aviso que pide apurar el paso a la criptografía poscuántica: por qué P-384 es una elección por ahora."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un mensaje que dice «es Nadia» (8 min)",
+      "texto": "Caso ficticio. Una federación de remo tiene una aplicación, `botes`, para reservar embarcaciones. Para entrar, Nadia toca «Entrar con la cuenta de la federación», pone su contraseña en la página de la federación y vuelve a `botes`. A `botes` le llega un mensaje: «esta persona es la socia 2071». Trae una firma, y la firma es de verdad de la federación. ¿Alcanza para dejarla entrar? Escribí todo lo que comprobarías además de la firma, y qué podría salir mal si no lo hicieras. Y otra cosa: ¿`botes` necesitó ver la contraseña de Nadia? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos tokens para dos preguntas (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién entró o qué se puede pedir? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Quién lo hizo y para quién (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Auténtico no quiere decir para vos (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "De qué intento y de qué tipo (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que falta comparar (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/13-ocho-tokens",
+      "verifica": "labs/13-ocho-tokens/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Ocho tokens para una aplicación (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué se comprobó de verdad: lo que el token dice, quién lo firmó o para qué se hizo.",
+      "titulo": "La guía para sumar otra aplicación (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

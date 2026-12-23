@@ -1,0 +1,16 @@
+# Lo que la fonoteca necesita. No es un plan: es lo que tiene que seguir andando.
+equipos agente, oficina, impresora, admin, catalogo, archivo, copias, cabina
+desde agente
+proteger copias
+
+agente -> catalogo 443     | leer las fichas y proponer cambios
+oficina -> catalogo 443    | consultar y corregir fichas
+oficina -> impresora 631   | imprimir etiquetas
+catalogo -> archivo 8443   | mostrar una grabación en su ficha
+cabina -> archivo 445      | guardar cada cinta digitalizada
+admin -> catalogo 22       | administrar el servidor
+admin -> archivo 22        | administrar el servidor
+admin -> copias 22         | administrar el equipo de copias
+# En una copia hay dos sentidos posibles: el servidor la manda, o copias la va a buscar.
+copia catalogo 22          | copia de seguridad de cada noche
+copia archivo 22           | copia de seguridad de cada noche

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Rocío usa contraseñas distintas y largas en su banco, su correo y una tienda. En los tres sitios, «Olvidé mi contraseña» manda un enlace a ese mismo correo. ¿Qué cuenta conviene proteger mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "La del banco: es la que tiene la plata",
+        "La del correo: con ella se pueden cambiar las otras claves",
+        "Las tres por igual: cada una tiene su propia clave"
+      ],
+      "correcta": 1,
+      "explicacion": "La del correo. Es la dependencia que comparten, como en la clase 5 de Introducción a la seguridad: quien entre ahí puede pedir enlaces nuevos para las otras. El error más probable es el primero, porque mira qué cuenta duele más y no por dónde se llega. Hoy esa dependencia se arma a propósito: una sola cuenta abre varias aplicaciones, y por eso importa qué comprueba cada una."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El navegador muestra que la conexión con `turnos.example` usa TLS y no da ningún aviso. ¿Qué sabe el sitio sobre la persona que está del otro lado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quién es, porque la conexión está cifrada",
+        "Que es alguien autorizado: si no, habría un aviso",
+        "Nada todavía: TLS no le dijo quién es"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada todavía. En la web de todos los días, TLS protege lo que viaja y le permite al navegador comprobar con qué sitio habla, como viste en la clase 6 de Introducción a la seguridad. Al revés no: el sitio no sabe quién es la persona. El error más probable es el primero, que confunde un canal privado con una identidad. Para saber quién entró hace falta otra cosa, y es lo de hoy."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa arma cada lunes un gráfico con las reservas de una cancha. Para eso usa un permiso que deja leer, crear y borrar reservas. Alguien copia ese permiso. ¿Qué habría achicado más lo que puede hacer con él?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el permiso dejara solo leer reservas",
+        "Que el gráfico se armara una vez por mes",
+        "Que el programa avisara al terminar"
+      ],
+      "correcta": 0,
+      "explicacion": "Que dejara solo leer. Es el privilegio mínimo de la clase 14 de Introducción a la seguridad: quien copia el permiso recibe lo que el permiso trae, no lo que el programa hacía con él. Armar el gráfico menos seguido no cambia el permiso, y un aviso al terminar no limita a nadie. Hoy el permiso va a tener forma de token."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "original": "3724910fdebd",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the `repuestos.txt` exercise: 1) allows `R` to Ramiro; 2) inherited, denies `RD`, `WD` and `AD` to `Aprendices`; 3) inherited, allows `M` to `Taller`. What happens if Ramiro asks to read, and if Ramiro asks to read and change?",
+      "opciones": [
+        "Read: allowed by 1. Read and change: allowed by 3",
+        "Read: denied by 2. Read and change: denied by 2",
+        "Read: allowed by 1. Read and change: denied by 2"
+      ],
+      "explicacion": "Allowed by 1 and denied by 2. In the first request, entry 1 gives `RD` and nothing is missing: the walk ends. In the second, after entry 1 `WD` and `AD` are missing, and entry 2 denies them. The first option skips that denial. The second is the most common: it looks for the denial first, instead of following the order."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program left two files in a bad state: `socios.txt` was left with no permission list and `cuotas.txt`, with an empty list. Which is urgent, if the worry is someone reading what they shouldn’t?",
+      "opciones": [
+        "`socios.txt`: with no list, anyone is allowed everything",
+        "`cuotas.txt`: nothing in its list forbids reading it",
+        "Both equally: neither has rules"
+      ],
+      "explicacion": "`socios.txt`. With no list there’s no control. In `cuotas.txt` the walk ends at once, everything is missing and it’s denied: it annoys whoever needs it, but it doesn’t expose it. The other two options assume that what isn’t forbidden is allowed. In a Windows list it’s the other way round: what nobody grants is denied."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In Linux, `partes.txt` is `-rw-r--rw-`, of the `banda` group. In Windows, the list of another `partes.txt` is: 1) `Banda:(R)`; 2) `Everyone:(W)`, where `W` includes `WD` and `AD`. Inés is in the group and isn’t the owner. In which of the two can Inés change the file, and why isn’t it the same?",
+      "respuesta_modelo": "In Windows yes and in Linux no. In Linux a single class applies, the group’s, which is `r--`. In Windows both entries are walked: entry 1 doesn’t give `WD` or `AD`, entry 2 does, because `Everyone` is also in the token, and nothing denies them before.",
+      "explicacion": "The lines seem to say the same, and the rule that reads them is different. Linux chooses a class and sticks with it. Windows gathers what all the entries for your token grant until the request is complete. The most likely mistake is to answer that it’s possible in both, or in neither, by looking only at the letters. To get in Windows what Linux does, `WD` and `AD` would have to be denied to `Banda` before entry 2."
+    }
+  }
+}

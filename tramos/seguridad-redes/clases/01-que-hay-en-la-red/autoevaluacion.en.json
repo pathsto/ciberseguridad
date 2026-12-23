@@ -1,0 +1,55 @@
+{
+  "original": "bebc06a613a2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A theatre is checking a server. These are its TCP lines: `127.0.0.53%lo:53`, `[::]:9090`, `[::1]:25` and `127.0.0.1:9000`. Which should you look at first, if the question is what can be reached from another host?",
+      "opciones": [
+        "`127.0.0.53%lo:53`, because it’s another address, not `127.0.0.1`",
+        "`[::1]:25`, because it’s an IPv6 address",
+        "`[::]:9090`, because it listens at every IPv6 address"
+      ],
+      "explicacion": "`[::]:9090`. It’s the only one that doesn’t stay on the machine itself. `127.0.0.53` looks different, but everything starting with `127.` is loopback, and `%lo` names that internal interface. `[::1]` is the IPv6 loopback. That the office only uses IPv4 doesn’t settle it: hosts on the same network usually have IPv6 addresses too, and that’s a way in."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On a bakery’s network, the plan has five hosts. The router’s neighbour table shows six, and the sixth is `REACHABLE`. It isn’t in the DHCP leases. Which conclusion holds up?",
+      "opciones": [
+        "That there’s a host not on the plan, and its address didn’t come from the leases you can see",
+        "That it’s an error in the table: without a lease, a host on that network can’t have an address",
+        "That it’s the router itself, which lists itself among its neighbours"
+      ],
+      "explicacion": "There’s a host not on the plan. `REACHABLE` means it was confirmed very recently that it was there. Its absence from DHCP says something about how it got its address: someone may have set it by hand. The second option believes you can only be on the network with a lease. The third confuses the one looking with the ones it sees: the router isn’t in its own table."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a music school, the owner of three services confirmed who uses them. A accepts connections from the whole network and accounting uses it once a year. B listens at `127.0.0.1` and nobody uses it. C accepts connections from the whole network and nobody uses it. In what order do you act?",
+      "opciones": [
+        "I turn off A, then C; B stays, because it’s local",
+        "I turn off C, then B; for A, I think about who has to reach it",
+        "I turn off B and C together; A, I turn off until next year"
+      ],
+      "explicacion": "C, then B, and A stays. C isn’t needed and is exposed: it’s the one where turning it off gains the most. B isn’t needed either; being local makes it less urgent, and that’s no reason to leave it. A has a task. Being used rarely isn’t being unnecessary, and what comes next is limiting who gets there. The third option is tempting: turning it off for most of the year may work if accounting and the owner agree, but nobody said so, and you don’t decide that from a listing."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At 9, `ss` on a server shows a program at `0.0.0.0:5000`. At 11, from another host, the attempt on 5000 says `Connection refused`. What do you do before concluding anything?",
+      "opciones": [
+        "I note that `ss` got it wrong: if it refuses, nobody was listening",
+        "I repeat `ss` and the attempt, one right after the other",
+        "I note that the service is local: that’s why it refuses"
+      ],
+      "explicacion": "I repeat both together. Between 9 and 11 the program may have closed, and then both observations are true. There may also be a filter that refuses instead of dropping. The first option compares two different moments as if they were one. The third contradicts what was seen: `0.0.0.0` isn’t local. If they still don’t agree side by side, look for the filter."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A community radio station has a server, `audio`, and a console, `mesa`, on the same subnet. The plan lists those two, with their MACs. On `audio`, `ss` shows: `0.0.0.0:22` (sshd), `*:8000` (icecast2), `127.0.0.1:3306` (mariadbd) and `172.20.4.10:2049` (no program shown). The tasks, checked for a year: the broadcast is listened to on 8000 from the whole station; the schedule program uses the database; Uma administers over SSH. There are two DHCP leases: `mesa`, with a different address from the plan’s and the same MAC, and one called `mesa-2`, with a MAC that isn’t written down. The second one is also among the router’s neighbours. From the office, which is another subnet, 2049 doesn’t answer. Someone writes: “2049 can’t be reached and has no program, so it’s nothing. `mesa-2` is the spare console”. Write what holds up and what doesn’t, what you put in the inventory for 2049 and for the two hosts, and what you do, in what order. Say which fact would change your mind.",
+      "respuesta_modelo": "Neither statement holds up. 2049 listens at an address on the network. The office getting no answer says nothing about `mesa` or other hosts on the same subnet, which don’t go through the router. That no program is shown is a missing fact. Since the listing does show `sshd` and `mariadbd`, it looks like it was run with `sudo`; I confirm that. If it’s still empty, it’s still something that listens: it may be a part of the system itself, and I look for what opened it. In the inventory goes: `audio`, tcp/2049, network, tasks: none written down, program: not found out. `mesa` is the console on the plan with another address, by its MAC: I correct the plan. `mesa-2` is a host not on the plan, shown by the leases and the neighbours; the name doesn’t prove what it is. First I find out what `mesa-2` is, by asking and looking for its port on the switch, and what’s on 2049, by asking whoever is in charge of `audio`. If nobody needs 2049, I note how to go back, turn it off and look at `ss` on `audio`. I don’t touch SSH, the broadcast or the database, which have tasks. I’d change my mind if someone shows me the `mesa-2` device with that MAC, or if a task turns up that uses 2049.",
+      "explicacion": "The note joins two silences and takes them for answers: the one from the office’s attempt and the one from the empty column. A similar mistake is to treat a host as identified by its name. Check whether you put 2049 as `red` (network), whether you left it in the inventory even without knowing what it is, and whether you asked before turning it off. If you proposed a rule on the router for 2049, check which hosts don’t go through it. 2049 is usually the port for NFS, for sharing folders; knowing that helps you search, and it doesn’t prove which program is there either."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. You’re making the inventory of a doctor’s office, with written permission from its owner for the office’s hosts. The network belongs to the building and is shared with other offices. Among the neighbours you see an address you don’t know. What do you do?",
+      "opciones": [
+        "I try its ports: it’s on the network where I was allowed to work",
+        "I ask whose it is, without testing it: the permission doesn’t cover it",
+        "I note it as an intruder and ask for its access to be cut"
+      ],
+      "explicacion": "I ask without testing it. As in class 4 of Introduction to security, what allows you is an authorisation from someone who can give it, and it says for which hosts. The owner of the doctor’s office can’t authorise tests on another office’s host. Being on the same network doesn’t change that. The third option concludes it’s an intruder with no data at all, and may cut off a neighbour’s work."
+    }
+  }
+}

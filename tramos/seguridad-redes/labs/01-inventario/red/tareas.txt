@@ -1,0 +1,10 @@
+# Tareas que usan algo del galpón. Lista inventada para la clase.
+# Irma, Hugo y Celia la revisaron el 1 de diciembre de 2026: cubre los últimos doce meses.
+# tarea | quién | cada cuánto | equipo | qué usa
+T1 | la computadora de la oficina | todos los días | archivos | las carpetas compartidas (smbd)
+T2 | sensor-1 y sensor-2 | cada minuto | sondas | el programa que recibe las lecturas (mosquitto)
+T3 | Hugo y Celia; a las 7, el asistente de la oficina, un agente de IA que arma el parte | todos los días | sondas | el panel, http://192.168.60.10:8080
+T4 | el panel de sondas | cada minuto | sondas | la base de datos (postgres)
+T5 | Celia, al cerrar un lote | una vez por mes | balanza | las pesadas, http://192.168.60.30:5000
+T6 | Irma | cuando hay que actualizar | router, sondas, archivos, balanza | la administración por SSH (sshd)
+T7 | todos los equipos del galpón | todo el día | router | las direcciones y los nombres (dnsmasq)

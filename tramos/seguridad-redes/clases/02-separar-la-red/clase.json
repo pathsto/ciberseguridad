@@ -1,0 +1,153 @@
+{
+  "id": "seguridad-redes/02",
+  "titulo": "Separar la red para limitar hasta dónde llega un equipo comprometido",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir por dónde va el tráfico entre dos equipos de la misma subred y cuándo pasa por el router, como en las clases 3 y 4 de Redes de datos.",
+    "Leer reglas de un filtro con estado, donde las respuestas vuelven solas, como en la clase 14 de Redes de datos.",
+    "Explicar por qué un agente puede obedecer un texto ajeno y qué es el privilegio mínimo, como en las clases 13 y 14 de Introducción a la seguridad.",
+    "Correr un programa de Python desde la terminal. No hace falta escribir código ni tener un inventario hecho: el laboratorio trae uno."
+  ],
+  "entender": [
+    "Por qué una segmentación se mide por lo que alcanza un equipo comprometido y no por la cantidad de subredes.",
+    "Por qué las reglas del router no deciden entre dos equipos de la misma subred, y por qué importa quién abre la conexión."
+  ],
+  "construir": {
+    "que": "Un plan de zonas y reglas para una red inventada, donde el equipo de un agente no alcanza las copias de seguridad y el trabajo sigue.",
+    "comprobar": "Contá a mano, antes y después, qué se alcanza desde el equipo del agente. Después corré `check.sh plan`: las copias no se tienen que alcanzar ni pasando por otros equipos, y todas las tareas tienen que seguir. Un plan que corta todo también deja las copias fuera del alcance: por eso se miran las dos cosas."
+  },
+  "objetivos": [
+    "Contar qué alcanza un equipo comprometido, directo y pasando por otros, a partir de las zonas y las reglas.",
+    "Decir qué conexiones puede frenar una regla del router y cuáles no pasan por él.",
+    "Repartir equipos en zonas y permitir solo las tareas necesarias, sin cortar ninguna.",
+    "Elegir quién abre la conexión en una copia de seguridad y decir qué costo tiene.",
+    "Escribir qué demuestra una cuenta de alcance y qué queda sin saber."
+  ],
+  "requiere": [
+    "intro-seguridad/13",
+    "intro-seguridad/14",
+    "redes/03",
+    "redes/04",
+    "redes/14"
+  ],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "nist-zero-trust",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.1, páginas 6 y 7: el lugar en la red, por sí solo, no da confianza. Es la lectura de la parte 1."
+    },
+    {
+      "ref": "ncsc-movimiento-lateral",
+      "grupo": "base",
+      "para_que": "En inglés. «What is lateral movement?», el punto 4, sobre el firewall de cada equipo, y el 6, sobre dividir la red."
+    },
+    {
+      "ref": "sa-vlan",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2.5: cómo una VLAN divide un switch en varias redes."
+    },
+    {
+      "ref": "bridge-aislado",
+      "grupo": "base",
+      "para_que": "En inglés. La opción `isolated`: aislar puertos de un switch hecho con Linux."
+    },
+    {
+      "ref": "cisa-segmentacion",
+      "grupo": "profundizar",
+      "para_que": "En inglés, una página. Compara una red sin separar con otra separada, en una planta industrial. Fijate qué dice de los equipos que más importan."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La propuesta de las tres redes (8 min)",
+      "texto": "Caso ficticio. Una fonoteca, una biblioteca de grabaciones, digitaliza cintas viejas. En una de sus computadoras trabaja un agente de IA que lee los mensajes de los oyentes y propone cambios en el catálogo. Alguien teme que un mensaje lo engañe y pide proteger las grabaciones y sus copias de seguridad. La propuesta es dividir la red en tres: una para las computadoras de trabajo, otra para los servidores y las copias, y otra para la sala donde se pasan las cintas. Entre ellas va un router que deja pasar solo unas pocas conexiones; una es la del agente con el catálogo. «Con tres redes, el agente llega al catálogo y a nada más», dice. ¿Le creés? ¿Qué más necesitás saber para decidirlo? ¿Cómo medirías si la red quedó bien separada? Contestá sin buscar y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Contar lo que se alcanza (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Hasta dónde llega? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Separar sin cortar el trabajo (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué cambio sirve (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El borde y lo que la tabla no ve (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién lo frena (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/02-separar-la-red",
+      "verifica": "labs/02-separar-la-red/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Hasta dónde llega el equipo del agente (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate dos cosas: si los equipos comparten subred y quién abre la conexión. Después hacé la cuenta de nuevo con el cambio que propone.",
+      "titulo": "La nota para quien siga (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

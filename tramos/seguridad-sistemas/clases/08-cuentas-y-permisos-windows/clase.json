@@ -1,0 +1,185 @@
+{
+  "id": "seguridad-sistemas/08",
+  "titulo": "Cuentas y permisos en Windows",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Predecir qué puede leer o escribir una cuenta en un archivo de Linux, como en la clase 9 de Arquitectura de computadoras y sistemas operativos.",
+    "Leer una función corta de Python con un bucle, un `if` y un diccionario, como en Resolución de problemas y programación. Los conjuntos se explican acá.",
+    "No hace falta tener Windows ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué una cuenta administradora recibe «Acceso denegado» en un archivo que su grupo puede usar.",
+    "Por qué una negación a veces corta y a veces no, según el orden de la lista y lo que pide el programa."
+  ],
+  "construir": {
+    "que": "Una tabla de seis decisiones de acceso con la entrada que definió cada una, y una función de Python que aplica la misma regla a cualquier token y cualquier lista.",
+    "comprobar": "Decidí los seis pedidos a mano antes de correr la función y compará. Uno tiene que quedar negado sin que ninguna entrada lo niegue. Si tu función da permitido ahí, o da lo mismo con el token común de la administradora y con uno sin ese grupo, le falta una parte de la regla."
+  },
+  "objetivos": [
+    "Relacionar cada cuenta y cada grupo de un token con su SID, y decir si cuenta para permitir, para negar o para las dos cosas.",
+    "Recorrer una lista de permisos en orden y señalar la entrada que define un pedido, o que ninguna alcanza.",
+    "Predecir en qué cambia una decisión entre el token común y el elevado de la misma persona.",
+    "Escribir y probar una función que aplique esa regla.",
+    "Elegir el cambio más chico que resuelve un acceso denegado y comprobar que no abre de más."
+  ],
+  "minutos": 279,
+  "bibliografia": [
+    {
+      "ref": "windows-accesscheck",
+      "grupo": "base",
+      "para_que": "En inglés, con edición en español. La regla que recorre la lista. Es la primera lectura de la práctica, y su figura muestra dos pedidos sobre la misma lista."
+    },
+    {
+      "ref": "windows-uac",
+      "grupo": "base",
+      "para_que": "En inglés, con edición en español. «Sign in process» explica los dos tokens de una cuenta administradora. Es la segunda lectura de la práctica."
+    },
+    {
+      "ref": "windows-sid",
+      "grupo": "base",
+      "para_que": "En inglés, con edición en español. Qué partes tiene un SID, por qué no se reutiliza y cuáles son iguales en todas las máquinas."
+    },
+    {
+      "ref": "windows-tokens",
+      "grupo": "base",
+      "para_que": "En inglés. Qué guarda un token y cuándo se arma."
+    },
+    {
+      "ref": "windows-icacls",
+      "grupo": "base",
+      "para_que": "En inglés. Las letras de los permisos, las marcas de herencia y los comandos para agregar o sacar una entrada."
+    },
+    {
+      "ref": "windows-orden-ace",
+      "grupo": "base",
+      "para_que": "En inglés. El orden que usan las herramientas de Windows y por qué las heredadas quedan al final."
+    },
+    {
+      "ref": "windows-dacl-vacia",
+      "grupo": "base",
+      "para_que": "En inglés, dos párrafos. La diferencia entre una lista vacía y no tener lista."
+    },
+    {
+      "ref": "windows-sid-atributos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué significa que un SID esté habilitado o sirva solo para negar."
+    },
+    {
+      "ref": "windows-uac-tokens",
+      "grupo": "base",
+      "para_que": "En inglés, «Creating the Standard User Token». Cuenta con un ejemplo por qué el grupo de administración queda en el token común solo para negar. Es de la época de Windows Vista."
+    },
+    {
+      "ref": "windows-algoritmo",
+      "grupo": "base",
+      "para_que": "En inglés, §2.5.3.2. El recorrido completo en pseudocódigo. De ahí sale que una negación se compara con lo que todavía falta."
+    },
+    {
+      "ref": "windows-permisos-archivo",
+      "grupo": "base",
+      "para_que": "En inglés. Qué piden los programas al leer y al escribir, y por qué negar la escritura entera también puede frenar la lectura."
+    },
+    {
+      "ref": "windows-integridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El control que Windows hace antes de mirar la lista, y que la función de la práctica deja afuera."
+    },
+    {
+      "ref": "windows-proteccion-admin",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El modo nuevo de Windows 11, que eleva con una cuenta oculta. Sirve para ver qué parte de esta clase cambia si está activado."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La dueña no puede abrir la caja (10 min)",
+      "texto": "Caso ficticio. Un taller que restaura bandoneones comparte una computadora con Windows. Nélida, la dueña, tiene una cuenta administradora. Hace doble clic en `caja.txt` y Windows contesta «Acceso denegado». La lista de permisos del archivo nombra a Celeste, que lleva las cuentas, y al grupo de administradores, con permiso para todo. Ramiro, el aprendiz, está en dos grupos: en la lista de `encargos.txt`, a uno se le niega cambiar el archivo y al otro se le permite leerlo y cambiarlo. Contestá sin buscar nada: ¿por qué pensás que a Nélida no se le abre la caja? ¿Qué va a poder hacer Ramiro con los encargos? ¿Qué cambiarías para que Nélida lea la caja todos los días, y qué probarías después? Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Una cuenta es un número y una lista decide",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Quién pide y qué entrada decide (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La lista se recorre hasta que algo la corta",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que todavía falta (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una persona, dos tokens",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "El arreglo más chico (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Decidir a mano y después con una función",
+      "archivo": "practica.md",
+      "lab": "labs/08-cuentas-y-permisos-windows",
+      "verifica": "labs/08-cuentas-y-permisos-windows/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La hoja del taller (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación armá el caso más chico que la haría fallar: un token, dos entradas y un pedido."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

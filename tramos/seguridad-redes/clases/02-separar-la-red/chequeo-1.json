@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un acuario tiene doce equipos en una sola red. Para que un equipo tomado por otra persona haga menos daño, alguien la divide en cuatro redes, unidas por un router que deja pasar todo. ¿Con qué equipos puede abrir ahora una conexión el equipo tomado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con los mismos que antes de dividirla",
+        "Solo con los que quedaron en su red",
+        "Con menos: el router frena una parte"
+      ],
+      "correcta": 0,
+      "explicacion": "Con los mismos. Dividir crea un lugar donde se podría frenar el tráfico, y acá nadie frena nada: el router deja pasar todo. El error más probable es el segundo, que cuenta redes en lugar de contar equipos alcanzados. La tercera supone que un router frena algo por el solo hecho de estar. Un router une redes: lo que frena son sus reglas, y faltan las que dejen pasar solo lo necesario."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una heladería, `totem` y `caja` están en la misma subred. En el router se agrega la regla «prohibir todo de `totem` a `caja`». ¿Qué pasa si `totem` intenta abrir una conexión con `caja`?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla la frena, porque nombra a los dos equipos",
+        "La regla la frena solo si está primera en la lista",
+        "La regla no la ve: ese tráfico no pasa por el router"
+      ],
+      "correcta": 2,
+      "explicacion": "La regla no la ve. Entre dos equipos de la misma subred, el tráfico va por el switch. El orden de las reglas, que sí importa para lo que cruza el router, acá no decide nada. Lo engañoso es que la regla está bien escrita y nombra lo correcto, así que al leerla parece que protege. Para frenar esa conexión hay que separarlos en dos subredes, aislar sus puertos en el switch o usar el firewall de `caja`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Tres equipos están en tres subredes distintas. El router permite `kiosco -> pedidos 443` y `pedidos -> stock 5432`, y nada más. ¿Qué se puede decir de `stock` si alguien toma `kiosco`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Está fuera del alcance: ninguna regla va de `kiosco` a `stock`",
+        "Queda al alcance pasando por `pedidos`, si `pedidos` también cae",
+        "Ya está comprometido: hay un camino de reglas que llega hasta él"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda al alcance pasando por `pedidos`. La primera opción mira solo las conexiones directas, que es el error más común al revisar reglas de a una. La tercera va más lejos que los datos: un camino dice adónde se podría intentar llegar, no que ya haya pasado. Para eso `pedidos` tendría que caer, y después `stock`. La cuenta supone que puede ocurrir para saber qué está en juego."
+    }
+  ]
+}

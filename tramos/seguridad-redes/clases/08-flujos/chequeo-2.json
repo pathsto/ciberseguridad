@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una bomba de riego manda paquetes de 80 bytes, con los mismos cinco datos, a las 10:00:00, 10:00:15, 10:00:30, 10:01:40 y 10:01:55. Pasás el silencio de 60 a 90 segundos. ¿Qué cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "De dos flujos pasa a uno, y los bytes siguen siendo 400",
+        "De dos flujos pasa a uno, y los bytes bajan de 400 a 240",
+        "Nada: ninguna de las pausas llega a los 90 segundos"
+      ],
+      "correcta": 0,
+      "explicacion": "Las pausas son de 15, 15, 70 y 15. Con 60, la de 70 corta: un flujo de 3 paquetes y otro de 2. Con 90 no corta ninguna y queda uno de 5 paquetes, 400 bytes. La segunda opción cree que al desaparecer un renglón se van sus paquetes, y lo que pasa es que se suman al otro. La tercera mira solo el valor nuevo y se olvida de que con el anterior había un corte."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "En el renglón de Zeek de la lectura, `192.168.4.76` puerto 36844 consulta a `192.168.4.1` puerto 53. Tiene `orig_ip_bytes` 118, `resp_ip_bytes` 197 y `resp_bytes` 141. ¿Cómo queda el flujo de la vuelta?",
+      "tipo": "opcion",
+      "opciones": [
+        "De 192.168.4.1:53 a 192.168.4.76:36844, con 141 bytes",
+        "De 192.168.4.76:36844 a 192.168.4.1:53, con 197 bytes",
+        "De 192.168.4.1:53 a 192.168.4.76:36844, con 197 bytes"
+      ],
+      "correcta": 2,
+      "explicacion": "La vuelta sale de quien contesta, así que origen y destino se dan vuelta con sus puertos, y sus bytes de IP son los 197 de `resp_ip_bytes`. La primera tiene bien el sentido y usa los datos solos, 141. La segunda toma el número correcto y lo deja en el sentido de la ida. Son los dos cambios que hay que hacer siempre para comparar los dos formatos."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un informe dice: «Ayer hubo 900 flujos y hoy 1.500: el tráfico creció mucho». Las dos cuentas salen de la misma red. ¿Qué dos cosas mirarías antes de aceptarlo?",
+      "respuesta_modelo": "Si las dos cuentas usan el mismo silencio y la misma forma de armar los renglones, porque con un silencio más corto los mismos paquetes dan más flujos. Y los totales de paquetes y de bytes, que no dependen de eso: si son parecidos, no creció el volumen, aunque haya más renglones.",
+      "explicacion": "Contar renglones no es contar tráfico. También suma preguntar si el sensor estaba en el mismo lugar y miró la misma cantidad de horas. Si los bytes son parecidos y el silencio es el mismo, todavía puede haber algo real para mirar: más conexiones, pero más chicas."
+    }
+  ]
+}
