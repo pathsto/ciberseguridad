@@ -1,5 +1,5 @@
 ---
-original: 2e23dba270cb
+original: 30fd72ea7052
 ---
 # Three tests and six changes
 
@@ -182,7 +182,7 @@ def test_falta_el_nombre(self):
 Hand in:
 
 - for each change, which tests fail, and the line of the test or of the code that explains it;
-- the lines you’d change in the tests so that they warn about what slips through today, and nothing but those;
+- the lines you’d change in the tests so that they warn about the changes on this list that slip through today, and nothing but those;
 - in C, which one you’d correct, the application or the test, and why;
 - a verdict on this sentence of Lorena’s: “There’s a test for the nine bicycles and it passes, so that rule is guarded”.
 

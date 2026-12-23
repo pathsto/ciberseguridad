@@ -179,7 +179,7 @@ Cuatro cambios, cada uno en su copia:
 Entregá:
 
 - para cada cambio, qué pruebas fallan, y la línea de la prueba o del código que lo explica;
-- las líneas que cambiarías en las pruebas para que avisen de lo que hoy se escapa, y nada más que esas;
+- las líneas que cambiarías en las pruebas para que avisen de los cambios de esta lista que hoy se escapan, y nada más que esas;
 - en el C, qué corregirías, la aplicación o la prueba, y por qué;
 - un dictamen de esta frase de Lorena: «Hay una prueba de las nueve bicicletas y pasa, así que esa regla está cuidada».
 

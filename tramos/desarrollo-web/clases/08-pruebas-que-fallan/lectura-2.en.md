@@ -1,5 +1,5 @@
 ---
-original: ad42c425b93e
+original: aab032dcfff5
 ---
 # What it answered and what was left
 
@@ -70,6 +70,7 @@ class PruebasDeEncargos(unittest.TestCase):
 ```
 
 - **`setUp`** runs before **each** test. With ten tests, it runs ten times and builds ten databases.
+- **`Path(carpeta.name) / "prueba.db"`** builds the path to a file inside that folder. Here the slash joins parts of a path; it doesn’t divide.
 - **`addCleanup`** notes down what to do at the end, whether it passes or fails: here, delete the folder.
 - **`create_app({...})`** creates an application that uses **that** database. That’s why the path to the database isn’t written inside the code: whoever creates the application passes it in.
 - **`"TESTING": True`** lets an error in your code reach the test, with its cause. Without it, Flask turns it into a page with code 500.

@@ -30,7 +30,7 @@ Por eso el resultado no se puede leer solo. Primero hay que contestar otra pregu
 - Si es distinto y nada falla, hay un comportamiento **sin mirar**. Se escribe la prueba que falta y se comprueba que pasa con el código bueno y falla con el cambio.
 - Si no es distinto y algo falla, la prueba está atada a **cómo está escrito** el código. Va a molestar cada vez que alguien lo ordene, y a la larga nadie le va a creer.
 
-La guía de Google para revisar cambios hace esa misma pregunta: si las pruebas van a fallar de verdad cuando el código se rompa. También recuerda que a las pruebas nadie las prueba, así que alguien tiene que asegurarse de que sirven.
+La guía de Google para revisar cambios hace esa misma pregunta: si las pruebas van a fallar de verdad cuando el código se rompa. También recuerda que las pruebas no se prueban solas y que rara vez se escriben pruebas para ellas, así que alguien tiene que asegurarse de que sirven.
 
 ## Por dónde se mira
 

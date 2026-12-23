@@ -1,5 +1,5 @@
 ---
-original: 9ed885f01cf1
+original: ea0db3b96578
 ---
 # Testing the test
 
@@ -33,7 +33,7 @@ That’s why the result can’t be read on its own. First you have to answer ano
 - If it’s different and nothing fails, there’s a behavior **nobody is looking at**. You write the missing test and check that it passes with the good code and fails with the change.
 - If it isn’t different and something fails, the test is tied to **how the code is written**. It’ll get in the way every time someone tidies it up, and in the long run nobody will believe it.
 
-Google’s guide for reviewing changes asks that same question: whether the tests will actually fail when the code is broken. It also points out that nobody tests the tests, so someone has to make sure they’re any good.
+Google’s guide for reviewing changes asks that same question: whether the tests will actually fail when the code is broken. It also points out that tests don’t test themselves and that people rarely write tests for them, so someone has to make sure they’re any good.
 
 ## Which way you look
 

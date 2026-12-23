@@ -54,7 +54,7 @@ Para cada una, decidí si es correcta. Para las equivocadas, escribí **la evide
 >
 > 1. Si el máximo pasa de 21 a 30 días, las tres siguen pasando: ninguna pide un número entre esos dos.
 > 2. Si `prestar` pierde la línea `base.commit()`, `test_prestar` falla: el préstamo no queda confirmado.
-> 3. Si `devolver` pierde el `WHERE` y marca todos los préstamos, ninguna avisa: en cada prueba hay uno solo.
+> 3. Si `devolver` pierde el `WHERE`, junto con su valor `(libro,)`, y marca todos los préstamos, ninguna avisa: en cada prueba hay uno solo.
 > 4. Si `prestar` guarda siempre 1 en `dias`, `test_prestar` falla: compara lo que quedó en la base.
 > 5. Si `prestados` cambia de nombre en `prestamos.py`, no llega a correr ninguna de las tres: el archivo de pruebas se frena al importarlo.
 > 6. El orden en que corren no cambia el resultado: `setUp` crea una base nueva para cada una.

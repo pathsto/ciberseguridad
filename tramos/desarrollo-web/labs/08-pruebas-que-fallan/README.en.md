@@ -82,6 +82,6 @@ It doesn’t look at how they’re written or at whether you did them without he
 
 ## Maintenance
 
-`bash probar.sh` needs Linux or macOS and an internet connection: it sets up an environment in a temporary folder, installs what `requirements.txt` says and runs the code the class publishes, in both languages. It tests the reviewer with valid and invalid versions and compares the published output with the run’s.
+`bash probar.sh` needs Linux or macOS and an internet connection: it sets up an environment in a temporary folder, installs what `requirements.txt` says and runs the code the class publishes, in both languages. It tests `revisar` with valid and invalid versions and compares the published output with the run’s.
 
 The hashes in `requirements.txt` are the ones PyPI publishes for those versions’ files, without the ones that are only for Python 3.9.

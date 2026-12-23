@@ -4,7 +4,7 @@ Tus pruebas pueden tener otros nombres, otros datos y otro orden. Lo que tiene q
 
 ## 1. Leer y preparar
 
-1. `setUp()` corre una vez por cada prueba: «will be called once per test». Una falla es una comprobación que no se cumple; cualquier otra excepción es un error: «Any other exceptions will be treated as errors».
+1. `setUp()` corre una vez por cada prueba: «llamará para cada prueba que se ejecute» o, más abajo y sin traducir, «will be called once per test». Una falla es una comprobación que no se cumple; cualquier otra excepción es un error: «Any other exceptions will be treated as errors».
 2. `response.text`, o `response.get_data(as_text=True)`. `response.data` da lo mismo en bytes.
 
 La lista sale de la consulta de `ver_lista`. El 303, el 422 y `creado_por` están en `cargar_arreglo`. Las reglas y el recorte de los espacios, en `reglas.py`. El estado `nuevo` lo pone la base: está en `esquema.sql`.

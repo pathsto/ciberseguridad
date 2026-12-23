@@ -1,5 +1,5 @@
 ---
-original: a6bc466aaabc
+original: 768c428bff81
 ---
 # The notes about the loans
 
@@ -57,7 +57,7 @@ For each one, decide whether it’s right. For the wrong ones, write **the evide
 >
 > 1. If the maximum goes from 21 to 30 days, all three still pass: none asks for a number between those two.
 > 2. If `prestar` loses the line `base.commit()`, `test_prestar` fails: the loan isn’t confirmed.
-> 3. If `devolver` loses the `WHERE` and marks every loan, none warns: in each test there’s only one.
+> 3. If `devolver` loses the `WHERE`, along with its value `(libro,)`, and marks every loan, none warns: in each test there’s only one.
 > 4. If `prestar` always stores 1 in `dias`, `test_prestar` fails: it compares what was left in the database.
 > 5. If `prestados` changes its name in `prestamos.py`, none of the three gets to run: the test file stops when importing it.
 > 6. The order they run in doesn’t change the result: `setUp` creates a new database for each one.

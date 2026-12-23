@@ -67,6 +67,7 @@ class PruebasDeEncargos(unittest.TestCase):
 ```
 
 - **`setUp`** corre antes de **cada** prueba. Con diez pruebas, corre diez veces y arma diez bases.
+- **`Path(carpeta.name) / "prueba.db"`** arma la ruta de un archivo adentro de esa carpeta. Acá la barra une partes de una ruta; no divide.
 - **`addCleanup`** anota qué hacer al terminar, pase o falle: acá, borrar la carpeta.
 - **`create_app({...})`** crea una aplicación que usa **esa** base. Por eso la ruta de la base no está escrita adentro del código: se la pasa quien la crea.
 - **`"TESTING": True`** hace que un error de tu código llegue hasta la prueba, con su causa. Sin eso, Flask lo convierte en una página con código 500.
