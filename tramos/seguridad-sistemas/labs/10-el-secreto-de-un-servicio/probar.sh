@@ -13,8 +13,9 @@ if [[ $(id -u) != 0 ]]; then
 fi
 python3 -B probar.py
 
-# systemd necesita ser el proceso 1 y armar montajes: por eso --privileged. Solo en el CI, donde la máquina se descarta.
-if [[ ${GITHUB_ACTIONS:-} != true ]] || ! command -v docker > /dev/null; then
+# systemd necesita ser el proceso 1 y armar montajes: por eso --privileged. Solo en una máquina de GitHub, que se descarta:
+# GITHUB_ACTIONS sola no alcanza, porque también vale true en un runner propio y en act.
+if [[ ${GITHUB_ACTIONS:-} != true || ${RUNNER_ENVIRONMENT:-} != github-hosted ]] || ! command -v docker > /dev/null; then
     echo 'Sin probar acá: la práctica con systemd. La hace el CI.'
     exit 0
 fi
