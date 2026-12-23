@@ -1,0 +1,32 @@
+{
+  "original": "af013f7c3f3d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a button factory, a rule looks for the path `/moldes/borrar` over unencrypted HTTP. In a month it raised no alert. Which explanation still stands even if the rule is well written and the sensor sees the whole network?",
+      "opciones": [
+        "That it was requested on a port other than 80",
+        "That it was requested over HTTPS",
+        "That it was requested from another zone"
+      ],
+      "explicacion": "Over HTTPS. The request goes past the sensor, but the path is encrypted and the rule can’t read it, as in class 12 of this stage. The port isn’t enough of an explanation: Suricata recognizes HTTP by what travels, unless the rule names a port. And if the sensor sees the whole network, it also sees the other zones. The most likely mistake is forgetting that you can see a packet without being able to read it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A sensor is on the router’s interface that faces the internet, after NAT. Which question can it answer?",
+      "opciones": [
+        "Which office computer talked to `198.51.100.9`",
+        "Whether two office computers talked to each other",
+        "Whether anyone on the network talked to `198.51.100.9`"
+      ],
+      "explicacion": "The third. The internet address is visible there, but every computer goes out with the router’s address: you know someone talked, not who. What goes from one computer to another doesn’t even cross that interface. It’s the idea from class 7 of this stage: a location answers if everything needed goes through it and can be read."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An alert says that `depósito` runs an outdated program. The calendar says: “update `depósito`, 20 January”. That’s three weeks away and nothing shows it has got worse. What do you do with the alert?",
+      "opciones": [
+        "You leave it waiting, with the date",
+        "You close it and cite the calendar",
+        "You handle it before everything else"
+      ],
+      "explicacion": "It stays waiting. The calendar says the problem is known, not that it’s solved, as in class 14 of this stage. If it’s closed, on 21 January nobody notices that the update wasn’t done. It doesn’t go first because nothing shows that waiting makes it worse. The most likely mistake is confusing “I know what it is” with “it’s over”."
+    }
+  }
+}

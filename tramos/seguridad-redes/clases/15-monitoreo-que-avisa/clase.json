@@ -1,0 +1,168 @@
+{
+  "id": "seguridad-redes/15",
+  "titulo": "Comprobar que el monitoreo sigue mirando y repasar todo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "requiere": [
+    "seguridad-redes/01",
+    "seguridad-redes/02",
+    "seguridad-redes/03",
+    "seguridad-redes/04",
+    "seguridad-redes/05",
+    "seguridad-redes/06",
+    "seguridad-redes/07",
+    "seguridad-redes/08",
+    "seguridad-redes/09",
+    "seguridad-redes/10",
+    "seguridad-redes/11",
+    "seguridad-redes/12",
+    "seguridad-redes/13",
+    "seguridad-redes/14"
+  ],
+  "saber_antes": [
+    "Leer un filtro de `nftables` y comparar lo que permite con lo que tendría que permitir, como en las clases 2 a 4 de este tramo.",
+    "Decir qué se ve y qué no desde cada interfaz de un router, y leer una captura, como en la clase 7.",
+    "Leer una regla de Suricata y una alerta de `eve.json`, como en la clase 12.",
+    "Usar la terminal y editar un archivo de texto."
+  ],
+  "entender": [
+    "Por qué una lista de avisos vacía puede querer decir que no pasó nada o que nadie estaba mirando.",
+    "Por qué una prueba que llega demuestra un solo camino: su zona, su regla y su hora.",
+    "Por qué un contador de paquetes perdidos en cero no prueba que la captura esté completa."
+  ],
+  "construir": {
+    "que": "Un sensor de prueba con un script que pasa las alertas a una lista y dice cuándo falta el evento de prueba, y el arreglo de una red inventada con tres fallas, con la evidencia de cada una.",
+    "comprobar": "Apagá el sensor o cambialo de interfaz: el script tiene que escribir `FALLA` de la zona que dejó de ver. En la red inventada, `check.sh arreglo` vuelve a pasar los accesos permitidos, los prohibidos y un evento por alerta, y apaga cada sensor. Después mirá la lista sin correr el script: no cambia nada, y alguien tiene que notarlo por la hora."
+  },
+  "objetivos": [
+    "Explicar, con la documentación en inglés, qué cuentan los paquetes que perdió el kernel y qué queda afuera de ese número.",
+    "Seguir un evento de prueba por el filtro, el sensor, la regla, el registro y el aviso, y citar la evidencia de cada paso.",
+    "Ubicar el primer paso en el que se corta un pedido, repitiendo un solo paso cuando hace falta.",
+    "Proponer el arreglo de una regla de más, de un sensor que no ve una zona y de una alerta que no llega.",
+    "Comprobar un arreglo con los accesos permitidos, los prohibidos, un evento por alerta y el sensor apagado."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "suricata-estadisticas",
+      "grupo": "base",
+      "para_que": "En inglés, §§11.6.1.1 y 11.6.2. Qué cuenta `kernel_drops` y por qué no es toda la historia. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "suricata-perdidas",
+      "grupo": "base",
+      "para_que": "En inglés, §11.11.2. Debajo de qué pérdida conviene estar y qué se pierde si es más alta. También se lee en la parte 1."
+    },
+    {
+      "ref": "suricata-opciones",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-r`, `-S`, `-l` y `-k` que usa la práctica."
+    },
+    {
+      "ref": "tcpdump-perdidos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué quieren decir los tres contadores que muestra `tcpdump` al terminar."
+    },
+    {
+      "ref": "nist-ids",
+      "grupo": "base",
+      "para_que": "En inglés, §3.3.2.2 y su nota 13. Por qué hay que comprobar cada tanto que el sistema procesa eventos y avisa, con cuidado de no interrumpir la red de trabajo. Es de 2007."
+    },
+    {
+      "ref": "zeek-perdidas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otra manera de medir lo que el sensor no vio: contar los huecos en las conexiones TCP."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres semanas sin avisos (8 min)",
+      "texto": "Caso ficticio. En una fábrica de silbatos, un programa mira la red y avisa si alguien pide la página donde se cambian los precios. Hace tres semanas que la lista de avisos está vacía. La dueña pregunta: «¿Podemos quedarnos tranquilos?». ¿Qué le contestás? Nombrá por lo menos dos explicaciones distintas para esa lista vacía. ¿Qué harías hoy, sin esperar a que alguien pida la página de verdad, para saber cuál es? Contestá sin buscar nada y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cero avisos puede querer decir dos cosas",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Alguien está mirando? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Seguir un pedido y ver dónde se corta",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "En qué paso se cortó (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué prueba una prueba, y qué no",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Después del arreglo (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Tu sensor, y una red con tres fallas",
+      "archivo": "practica.md",
+      "lab": "labs/15-monitoreo-que-avisa",
+      "verifica": "labs/15-monitoreo-que-avisa/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota de cierre del taller de hojalata (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación preguntate qué paso, qué zona y qué hora muestra la evidencia, y quién escribió ese renglón."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos de todo el tramo (30 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu monitoreo, con sus límites (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
