@@ -70,9 +70,9 @@ def probar_servidor(programa):
     with Servidor(programa) as srv, udp() as uno, udp() as otro:
         primera = pedir(uno, srv.puerto, f"{a} 2 pizzas", 5)
         informar(van(primera) == 1, "servidor: un pedido nuevo se anota y la respuesta termina en 1")
-        informar(primera is not None and pedir(uno, srv.puerto, f"{a} 2 pizzas", 5) == primera,
-                 "servidor: el mismo identificador recibe la misma respuesta")
-        informar(primera is not None and pedir(otro, srv.puerto, f"{a} 2 pizzas", 5) == primera,
+        informar(van(pedir(uno, srv.puerto, f"{a} 2 pizzas", 5)) == 1,
+                 "servidor: el mismo identificador se contesta y no se anota de nuevo")
+        informar(van(pedir(otro, srv.puerto, f"{a} 2 pizzas", 5)) == 1,
                  "servidor: también si el reintento llega desde otro puerto")
         informar(van(pedir(uno, srv.puerto, f"{b} 2 pizzas", 5)) == 2,
                  "servidor: el mismo texto con otro identificador es otro pedido")

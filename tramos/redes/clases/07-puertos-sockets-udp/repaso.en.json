@@ -1,0 +1,32 @@
+{
+  "original": "c81c6a03c549",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a virtual machine, `ss -Hltn` shows a single line, with `127.0.0.1:8080`. From another computer on the same network, a request to port 8080 of the virtual machine fails. What explains it?",
+      "opciones": [
+        "The server accepts only requests made from the machine itself: it listens on `127.0.0.1`",
+        "The server is stopped: if it were running, it would answer anyone who reaches the port",
+        "Port 8080 is too high: only those below 1024 can be seen from another machine"
+      ],
+      "explicacion": "It listens on `127.0.0.1`, which can only be reached from the same machine. It’s what you saw in class 13 of the Architecture stage with the hardware store’s site. The second option contradicts the output: `ss` shows that something is listening. The third makes up a rule: the number doesn’t decide where it can be reached from. You had to look at the address that goes with the port. Today both programs use `127.0.0.1` for the same reason: nothing leaves your machine."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. `avisar.py` catches all its exceptions, writes “no se pudo avisar” (couldn’t notify) and finishes normally. A Bash script does `if python3 avisar.py; then echo \"aviso enviado\"; fi` (notice sent). The notice fails. What do you see?",
+      "opciones": [
+        "Only “no se pudo avisar”: Bash reads the text the program wrote and takes the error branch",
+        "“no se pudo avisar” and “aviso enviado”: the program failed at its job, but exited with status 0",
+        "Nothing: a caught exception stops both programs before they get to write anything"
+      ],
+      "explicacion": "Both sentences. `if` looks at the exit status, not the text, and a Python program that reaches the end exits with 0. For Bash to find out, the program has to exit with another status, for example with `sys.exit(1)`. The first option assumes Bash interprets the message. The third confuses catching an exception with letting it escape. Today your client has to tell “I got an answer” from “I don’t know what happened”, and it’ll say so with that status."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program opens a file, writes half the data and the process is cut off. It’s started again. What’s left of the variables it had in memory?",
+      "opciones": [
+        "The ones it had already used: the kernel gives them back to the new process if it’s the same program",
+        "All of them: the program is the same file, and its variables are stored with it on the disk",
+        "None: it’s another process, with its own memory; only what was written outside remains"
+      ],
+      "explicacion": "None. A program is a file; a process is an execution, with its own memory, and when it ends that memory is lost. What remains is whatever reached a file. The other two options confuse the program with the process: starting the same file again recovers nothing. Today you’re going to write a server that remembers orders in a variable, and it’s good to know from the start when it forgets them."
+    }
+  }
+}

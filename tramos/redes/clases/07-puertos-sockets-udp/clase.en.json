@@ -1,0 +1,112 @@
+{
+  "original": "bcdd380a916c",
+  "titulo": "Ports, sockets and UDP",
+  "objetivos": [
+    "Explain what a UDP port identifies and where each side gets the other’s from.",
+    "Predict what a UDP client sees if nobody’s listening, depending on the system and on whether the socket is connected, and check it.",
+    "Say what an answer, a refusal and a timeout do and don’t support.",
+    "Show with two records that a lost request and a lost reply look the same from the client.",
+    "Change a server so a retry isn’t executed twice, and name a failure that change doesn’t solve."
+  ],
+  "saber_antes": [
+    "Read and write a short Python program, with a loop, a `try` and command-line arguments.",
+    "Say what it means for a service to listen on `127.0.0.1:8080` and see it with `ss`, as in class 13 of the Architecture stage.",
+    "Tell a program from a process, and read an exit status from the terminal."
+  ],
+  "entender": [
+    "What a port identifies, who chooses each number and why it doesn’t prove which program answers.",
+    "Why the same problem can look like a refusal or like silence, depending on the system and the socket.",
+    "Why a client can’t tell a lost request from a lost reply, and what it takes to retry without executing twice."
+  ],
+  "construir": {
+    "que": "A UDP client and server in Python that talk to each other inside your machine. The client retries, and the server simulates losses with a fixed rule and recognizes the retries.",
+    "comprobar": "Count the orders in the server’s terminal, not the client’s, and compare them with the ones you asked for. Run the checker, which uses its own client and its own server. The case that exposes a badly made version is `pierde-respuesta`: if a single order is noted twice, or if the retry gets no answer, something’s missing."
+  },
+  "bibliografia": {
+    "sa-udp": {
+      "para_que": "In English. §5.1, for what a port identifies, how client and server find each other, and the message queue. It’s the reading for part 1."
+    },
+    "sa-rpc": {
+      "para_que": "In English. §5.3.1, for message identifiers, “at most once” and idempotent operations."
+    },
+    "udp-rfc": {
+      "para_que": "In English. It’s three pages: the header fields and the sentence that says what isn’t guaranteed."
+    },
+    "udp-uso-rfc": {
+      "para_que": "In English. §3.3, what the program has to solve: losses, copies and disorder. §5.2, why ICMP notices shouldn’t be relied on."
+    },
+    "icmp-rfc": {
+      "para_que": "In English. “Destination Unreachable”, for the port unreachable notice."
+    },
+    "equipos-rfc": {
+      "para_que": "In English. §4.1.3, for when that notice should be sent and what’s done with a wrong checksum."
+    },
+    "man-udp": {
+      "para_que": "In English. The part on errors. Compare what it says about an unconnected socket with what you saw in part 3."
+    },
+    "man-connect": {
+      "para_que": "In English. The paragraph on `SOCK_DGRAM`: what `connect` does on a UDP socket."
+    },
+    "kernel-udp": {
+      "para_que": "In English. C code, for anyone who wants to see the condition that decides whether the error reaches the program."
+    },
+    "winsock-recvfrom": {
+      "para_que": "In English. The `WSAECONNRESET` error, for what can happen on Windows."
+    },
+    "man-ss": {
+      "para_que": "In English. The options `-u`, `-l`, `-n` and `-p`, to see who’s listening."
+    },
+    "socket-python-es": {
+      "para_que": "In Spanish, with parts in English. `bind`, `connect`, `sendto`, `recvfrom` and `settimeout`. The English edition is the next entry."
+    },
+    "socket-python-en": {
+      "para_que": "In English. The same reference."
+    },
+    "udp-python-es": {
+      "para_que": "In Spanish. A UDP server and client written with another module, to compare with yours."
+    },
+    "udp-python-en": {
+      "para_que": "In English. The same example."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“I sent the order and they don’t answer” (10 min)",
+      "texto": "Fictional case. In a takeaway, the program at the counter sends each order to the one in the kitchen in a message over the network, and the kitchen answers “noted”. One Friday, the counter sends “2 pizzas”, waits two seconds and nothing arrives. The attendant presses “send” again and now “noted” does appear. What may have happened to the first message? Write every possibility you can think of. How many pizzas may the kitchen end up making? Would anything change if, instead of silence, “connection refused” had appeared the first time? Answer without looking anything up and explain why. Also write down what you’d look at to know what really happened. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from the Architecture stage (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who each message is for (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What a port says (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Silence or refusal (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What a notice is about (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "It got lost, but what got lost? (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Sending again (6 min)"
+    },
+    "practica": {
+      "titulo": "Two programs, one port and messages that get lost (180 min)"
+    },
+    "error": {
+      "titulo": "The guide for the next shift (17 min)",
+      "pista": "For each statement, ask yourself whether whoever says it could see it from where they are. Then look for a case where the first thing holds and the second doesn’t."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

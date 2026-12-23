@@ -1,0 +1,55 @@
+{
+  "original": "fa32b0c604f9",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A game sends each character’s position over UDP, numbered, twenty times a second. Sometimes one is lost or arrives late. What should the receiving program do?",
+      "opciones": [
+        "Ask again for every missing position and stop until it has them all in order",
+        "Use each position as soon as it arrives: the last to arrive is always the newest",
+        "Keep the one with the highest number and discard older ones that arrive later"
+      ],
+      "explicacion": "Keep the newest. The next position arrives in an instant and replaces the lost one: recovering an old one only delays the game. The first option is good for another problem, such as a file, where every part is needed. The second confuses the order of arrival with the order of sending: if 81 arrives after 82, the character would jump backwards. That’s just what the number is for. What to do about a loss depends on what the data is worth when it arrives late."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On a Linux machine, a container with its own network has a UDP server listening on `127.0.0.1:5300`. A **connected** UDP client, running on the machine, outside the container, sends a message to `127.0.0.1:5300`. Outside, nobody uses that port. What does it see?",
+      "opciones": [
+        "Refused: the `127.0.0.1` outside is another one, and nobody’s listening on that port there",
+        "An answer: the address and the port are the same ones the server uses",
+        "A timeout: the server gets the message and can’t answer to the outside"
+      ],
+      "explicacion": "Refused. As you saw in class 10 of the Architecture stage, a container with its own network has its own interfaces, including the `127.0.0.1` one, and its own ports. The message doesn’t leave the machine: the kernel looks for a socket in that network, doesn’t find one and gives notice. The client sees it because it’s connected. The second option compares the numbers without looking at which host they hold for. The third assumes the message reached the container. The pair is port and host, and here there are two hosts."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A monitoring tool uses an unconnected UDP socket on Linux. It queries a server in the office and gives a timeout. You have access to that server. Which test separates “the program is closed” from “the program receives and doesn’t answer”?",
+      "opciones": [
+        "Repeat the query with a wait of thirty seconds instead of three",
+        "Look on the server, with `ss -lunp`, for a UDP socket on that port",
+        "Repeat the query ten times and count how many give a timeout"
+      ],
+      "explicacion": "Look on the server. If there’s no socket on that port, the program isn’t listening; if there is, it’s open and you have to find out why the answer doesn’t arrive. The other two repeat the same observation: with that client, closed and quiet give the same thing in three seconds, in thirty and in ten attempts. A longer wait would help to discover a **slow** program, which is another question. A test is useful if its possible results are different for each cause."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A club sells tickets over UDP. The app keeps unconfirmed orders on disk, with their identifier, which is unique. The server remembers each order by the pair **source port and identifier**. The app sends `v8 entrada`, gets no answer, closes, opens and sends `v8 entrada` again. What can happen?",
+      "opciones": [
+        "A single ticket is sold: the identifier is the same and the server recognizes it",
+        "None is sold: the server discards both because they come from different ports",
+        "Two are sold: on opening again, the app may leave from another port"
+      ],
+      "explicacion": "Two may be sold. The app did its part well: it kept the identifier. But on opening it asks for a new socket, and the kernel can give it another port. For the server, the pair is another one and the order looks new. The first option would be right if it compared only the identifier, which in this case is unique. The second has no reason: an order with an unknown pair is handled. The port says where to answer now, not which order it is."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a car park, the exit reader sends the charging program `cobrar PATENTE 3000` (charge PLATE 3000) over UDP. It makes up to three attempts, from a connected socket and with no identifier. The charging program charges as soon as it receives each message. With one car, the reader sees: attempt 1, timeout; attempt 2, timeout; attempt 3, refused. Say how many times it may have been charged, and why. Someone proposes: “if all three fail, charge by hand.” What’s the risk? Change the design so a retry doesn’t overcharge, and say which failure it still has. What evidence would make you change your mind about how many times it was charged?",
+      "respuesta_modelo": "It may have been charged zero, one or two times. The first two attempts ended in silence: each one may have been lost, or charged without the reply arriving. The third wasn’t charged, because the refusal says that by then there was nobody to receive it. Charging by hand may add one more charge: up to three. The charging program’s record has to be looked at first. The change: the reader creates one identifier per exit, not per attempt, for example `s481 cobrar PATENTE 3000`, and keeps it until it has an answer. The charging program writes to disk which identifiers it charged and what it answered; if a repeated one arrives, it doesn’t charge and repeats the reply. What remains is that all three attempts may be lost and nothing is charged, or that the charging program is cut off right between charging and writing it down. The plate doesn’t work as an identifier: the same car can leave twice in a day. What would change my mind is the charging program’s record: if it lists no charge for that plate at that time and it’s written before answering, it was zero.",
+      "explicacion": "The refusal is the most visible thing, and it tempts you to say “it wasn’t charged”. But it’s about the third attempt. Each attempt has to be looked at separately: silence is doubt, and there were two. The other common mistake is fixing it with a longer wait, which lowers the number of cases and solves none, or with more attempts, which without an identifier adds possible charges. The fix comes from who knows what: the reader knows that the three attempts are a single exit, and the charging program can’t know unless someone tells it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. To record a server’s changes, someone saves the list of ports before and after with `ss -Hltn`, as in class 13 of the Architecture stage. They install a service, compare, and the two lists are the same. They write: “the new service doesn’t listen on the network.” What’s missing?",
+      "opciones": [
+        "Nothing: if it listened on some port, it would have to be in the second list",
+        "Looking at UDP sockets: the `-t` option shows only TCP, and the service may use UDP",
+        "Repeating the comparison after a reboot: `ss` shows only what was there at boot"
+      ],
+      "explicacion": "Looking at UDP. In `-Hltn`, the `t` chooses TCP. A service that listens on UDP doesn’t show up, and the lists are the same even if there’s a new port receiving messages. With `ss -Hlun` you see it. The first option takes a partial list for a complete one. The third is false: `ss` shows the state at this moment. It’s the idea of that class with another case: a comparison without differences only speaks of what that comparison can see."
+    }
+  }
+}

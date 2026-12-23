@@ -1,33 +1,36 @@
-# A quién le toca cada mensaje
+---
+original: e9005017ab9e
+---
+# Who each message is for
 
-## Una dirección no alcanza
+## An address isn’t enough
 
-Caso ficticio. En una rotisería, el programa del mostrador le manda los pedidos al programa de la cocina. La dirección IP lleva el paquete hasta la computadora de la cocina. Pero ahí corren muchos programas a la vez: ¿a cuál se lo entrega el kernel (el núcleo del sistema operativo)?
+Fictional case. In a takeaway, the program at the counter sends orders to the program in the kitchen. The IP address carries the packet to the kitchen computer. But many programs run there at once: which one does the kernel (the core of the operating system) deliver it to?
 
-Para eso el mensaje lleva un segundo dato, el **puerto**: un número de 16 bits, entre 0 y 65535. UDP (*User Datagram Protocol*) agrega eso y poco más. Su cabecera tiene cuatro campos de dos bytes. Se llama **datagrama** (*datagram*) al conjunto de cabecera y datos:
+For that, the message carries a second piece of data, the **port**: a 16-bit number, between 0 and 65535. UDP (*User Datagram Protocol*) adds that and little else. Its header has four fields of two bytes. Header and data together are called a **datagram**:
 
-| Campo | Qué dice | En un envío de `a1 2 pizzas` |
+| Field | What it says | In a send of `a1 2 pizzas` |
 | --- | --- | --- |
-| Source Port | De qué puerto sale | 50000, por ejemplo |
-| Destination Port | A qué puerto va | 20007 |
-| Length | Cuántos bytes ocupan la cabecera y los datos | 8 + 11 = 19 |
-| Checksum | Una cuenta para detectar datos dañados | el que resulte |
+| Source Port | Which port it leaves from | 50000, for example |
+| Destination Port | Which port it goes to | 20007 |
+| Length | How many bytes the header and the data take | 8 + 11 = 19 |
+| Checksum | A sum to detect damaged data | whatever it comes to |
 
-Las direcciones IP no están ahí: van en la cabecera de IP, la que envuelve a esta.
+The IP addresses aren’t there: they go in the IP header, the one that wraps this one.
 
-## Qué identifica un puerto
+## What a port identifies
 
-Un programa que quiere usar la red le pide al kernel un **socket**: un objeto que el kernel guarda y por el que el programa manda y recibe. Con `bind`, el programa le asocia una dirección y un puerto. Desde ahí, el kernel pone en la cola de ese socket los datagramas que lleguen a esa dirección y ese puerto.
+A program that wants to use the network asks the kernel for a **socket**: an object the kernel keeps and through which the program sends and receives. With `bind`, the program ties an address and a port to it. From then on, the kernel puts the datagrams that arrive at that address and port in that socket’s queue.
 
-El puerto identifica, entonces, **un lugar de entrega en un equipo**, no un programa. Tres consecuencias:
+So a port identifies **a place of delivery on a host**, not a program. Three consequences:
 
-- **El número solo no alcanza.** El 20007 de la cocina y el 20007 del mostrador son dos lugares distintos. Hace falta el par: dirección y puerto.
-- **Cada protocolo tiene los suyos.** El 20007 de UDP y el 20007 de TCP se pueden usar a la vez, en dos programas que no se conocen.
-- **El programa puede cambiar.** Si la cocina se cierra, otro programa puede pedir el 20007. Que un servicio suela estar en cierto puerto, como DNS en el 53, es una costumbre publicada: no prueba qué programa contesta en ese equipo.
+- **The number alone isn’t enough.** The kitchen’s 20007 and the counter’s 20007 are two different places. It takes the pair: address and port.
+- **Each protocol has its own.** UDP 20007 and TCP 20007 can be in use at the same time, in two programs that know nothing of each other.
+- **The program can change.** If the kitchen closes, another program can ask for 20007. That a service is usually on a certain port, like DNS on 53, is a published custom: it doesn’t prove which program answers on that host.
 
-## Un caso resuelto: cocina y mostrador
+## A worked case: kitchen and counter
 
-Este es el programa de la cocina, que en esta charla hace de **servidor**: espera pedidos y contesta.
+This is the kitchen’s program, which acts here as the **server**: it waits for orders and answers. The programs write in Spanish: `escucho en el puerto` is “listening on port”, `anotados` is “orders noted” and `cierro` is “closing”.
 
 ```python
 # servidor_1.py
@@ -53,7 +56,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         print("cierro")
 ```
 
-Y este, el del mostrador, que hace de **cliente**: pregunta y espera.
+And this is the counter’s, which acts as the **client**: it asks and waits. `envié desde el puerto` is “sent from port”; `contestó el puerto`, “port … answered”; `tiempo agotado: no llegó ninguna respuesta`, “timed out: no answer arrived”, and `rechazado`, “refused”.
 
 ```python
 # cliente_1.py
@@ -76,16 +79,16 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         print("rechazado:", error)
 ```
 
-Paso a paso:
+Step by step:
 
-1. `SOCK_DGRAM` pide un socket UDP. `AF_INET`, direcciones IPv4.
-2. El servidor hace `bind` a un puerto **fijo**, porque el cliente tiene que saberlo de antemano. Con `127.0.0.1` solo recibe lo que sale de la misma máquina.
-3. El cliente no hace `bind`. Al primer `sendto`, el kernel le da un puerto libre.
-4. `recvfrom` devuelve dos cosas: los datos y **de dónde vinieron**. Con eso contesta el servidor: no tiene una lista de clientes, lee el origen de cada mensaje.
-5. `settimeout` pone un límite a la espera. Sin él, `recvfrom` se puede quedar esperando para siempre.
+1. `SOCK_DGRAM` asks for a UDP socket. `AF_INET`, for IPv4 addresses.
+2. The server binds to a **fixed** port, because the client has to know it beforehand. With `127.0.0.1` it only receives what comes from the same machine.
+3. The client doesn’t call `bind`. On the first `sendto`, the kernel gives it a free port.
+4. `recvfrom` returns two things: the data and **where they came from**. That’s what the server answers with: it has no list of clients, it reads the source of each message.
+5. `settimeout` puts a limit on the wait. Without it, `recvfrom` can go on waiting forever.
 
-Nadie abrió una conexión. El servidor se entera de que el cliente existe cuando llega el primer datagrama.
+Nobody opened a connection. The server finds out that the client exists when the first datagram arrives.
 
-Una advertencia: el puerto y la dirección de origen los escribe quien manda. Sirven para saber adónde contestar, no para probar quién es. En esta clase todo pasa dentro de tu máquina. En una red, un servidor UDP que toma decisiones necesita otra comprobación.
+A warning: the source port and address are written by whoever sends. They tell you where to answer, they don’t prove who it is. In this class everything happens inside your machine. On a network, a UDP server that makes decisions needs some other check.
 
-> **Fuente:** qué identifica un puerto, cómo sabe cada parte el del otro y la cola de mensajes, de [§5.1 de Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/udp.html), de Larry Peterson y Bruce Davie. Los campos de la cabecera, de [RFC 768](https://www.rfc-editor.org/rfc/rfc768.html). `bind`, `sendto`, `recvfrom` y `settimeout`, de la [documentación de socket](https://docs.python.org/es/3/library/socket.html) de Python. Solo se enlazan. El caso, los programas y la cuenta son propios.
+> **Source:** what a port identifies, how each side learns the other’s and the message queue, from [§5.1 of Computer Networks: A Systems Approach](https://book.systemsapproach.org/e2e/udp.html), by Larry Peterson and Bruce Davie. The header fields, from [RFC 768](https://www.rfc-editor.org/rfc/rfc768.html). `bind`, `sendto`, `recvfrom` and `settimeout`, from Python’s [socket documentation](https://docs.python.org/3/library/socket.html). They are only linked. The case, the programs and the sum are our own.

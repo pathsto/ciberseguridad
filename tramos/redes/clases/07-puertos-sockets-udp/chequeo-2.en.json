@@ -1,0 +1,32 @@
+{
+  "original": "d75abfbab3b3",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A Linux program uses an **unconnected** UDP socket. It sends a message to `127.0.0.1`, to a port where nobody’s listening, and waits three seconds. What does the program see?",
+      "opciones": [
+        "A connection refused error while waiting for the answer: the kernel knows there’s nobody",
+        "An error when sending: the send doesn’t finish properly without a socket to receive it",
+        "A timeout: the kernel gets the notice, but doesn’t pass it to an unconnected socket"
+      ],
+      "explicacion": "A timeout. The *Port Unreachable* notice exists, and the kernel gets it, but on Linux it only passes it to the program if the socket is connected or if it asked for those notices with an option. The first option describes what a connected socket would see, and it’s what many people expect of both. The second asks for something UDP doesn’t do: the send waits for nobody. On another system the result may be different: that’s why the question says which one it is."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A connected UDP client sent an order at 10:00:00 and got no answer. At 10:00:05 it sent the same again and saw “refused”. The attendant says: “then the order wasn’t done.” What do you answer?",
+      "opciones": [
+        "That the second wasn’t delivered, but the first may have been done before the server closed",
+        "That they’re right: the refusal covers every message that socket sent to that port",
+        "That it was surely done: had the first not been delivered, a refusal would have shown at once"
+      ],
+      "explicacion": "That the first is still in doubt. The refusal says that, for one message, there was nobody to receive it. With the first there was silence, and that silence allows for it having been done and the reply lost. The second option stretches the notice to messages it isn’t about. The third also promises too much: the notice for the first may have been lost or filtered, so its absence doesn’t prove delivery. To settle the doubt you have to look at the server’s record."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. What does `s.connect((\"192.0.2.20\", 9000))` do on a newly created UDP socket, before any other operation?",
+      "opciones": [
+        "It sends an empty message to find out if there’s anyone, and fails if nobody answers in time",
+        "It writes down the destination on your own system: the other host hasn’t heard anything yet",
+        "It reserves port 9000 on the other host, so that nobody else can use it in the meantime"
+      ],
+      "explicacion": "It writes down the destination, and nothing more. That’s why it finishes fine even if the other host is off: `connect` not failing proves nothing about it. The other two options give the word “connect” the sense it has in TCP, where there is an exchange, or an even stronger one. In UDP, the first message that can bring any news is the one you send."
+    }
+  }
+}

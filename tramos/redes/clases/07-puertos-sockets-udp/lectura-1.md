@@ -27,7 +27,7 @@ El puerto identifica, entonces, **un lugar de entrega en un equipo**, no un prog
 
 ## Un caso resuelto: cocina y mostrador
 
-Este es el programa de la cocina, que en esta charla hace de **servidor**: espera pedidos y contesta.
+Este es el programa de la cocina, que acá hace de **servidor**: espera pedidos y contesta.
 
 ```python
 # servidor_1.py

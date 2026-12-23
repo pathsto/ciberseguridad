@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "d601e883ed49",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -71,7 +71,7 @@
     },
     "icmp-rfc": {
       "titulo": "RFC 792: Internet Control Message Protocol",
-      "por_que": "Class 5. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
+      "por_que": "Classes 5 and 7. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
     },
     "ipv6-direcciones-rfc": {
       "titulo": "RFC 4291: IP Version 6 Addressing Architecture",
@@ -228,6 +228,46 @@
     "udp-python-en": {
       "titulo": "socketserver: UDPServer Example",
       "por_que": "Class 7. Read: “socketserver.UDPServer Example”. It is the English edition of the same example."
+    },
+    "sa-rpc": {
+      "titulo": "Computer Networks: A Systems Approach, §5.3 Remote Procedure Call",
+      "por_que": "Class 7. Read: §5.3.1. Explains how to match a reply with its request, what “at most once” means and why an operation that can be repeated doesn’t need that guarantee."
+    },
+    "udp-rfc": {
+      "titulo": "RFC 768: User Datagram Protocol",
+      "por_que": "Class 7. Read: all of it. Defines the header fields in three pages and says that neither delivery nor protection against duplicates is guaranteed. Link only."
+    },
+    "udp-uso-rfc": {
+      "titulo": "RFC 8085: UDP Usage Guidelines",
+      "por_que": "Class 7. Read: §§3.3 and 5.2. Says what a program that uses UDP has to solve and why it shouldn’t rely on ICMP notices. Link only."
+    },
+    "equipos-rfc": {
+      "titulo": "RFC 1122: Requirements for Internet Hosts - Communication Layers",
+      "por_que": "Class 7. Read: §§4.1.3.1, 4.1.3.3 and 4.1.3.4. Sets what a host should do if nobody is listening on a UDP port and what it does with a wrong checksum. Link only."
+    },
+    "man-udp": {
+      "titulo": "udp(7)",
+      "por_que": "Class 7. Read: error handling and ECONNREFUSED. It says errors are passed even when the socket isn’t connected. The kernel 6.12 code and the class test show they aren’t, unless IP_RECVERR is enabled. Link only."
+    },
+    "man-connect": {
+      "titulo": "connect(2)",
+      "por_que": "Class 7. Read: the description. Says what connect does on a datagram socket: it sets the destination and the only source it receives from. Link only."
+    },
+    "kernel-udp": {
+      "titulo": "Linux 6.12, net/ipv4/udp.c",
+      "por_que": "Class 7. Read: the function __udp4_lib_err. Shows when an ICMP notice becomes an error for the program: if the socket is connected or if it enabled IP_RECVERR."
+    },
+    "winsock-recvfrom": {
+      "titulo": "recvfrom function (winsock.h)",
+      "por_que": "Class 7. Read: the WSAECONNRESET error. Says that on a UDP socket it indicates that a previous send produced a port unreachable notice. Link only."
+    },
+    "socket-python-es": {
+      "titulo": "socket: low-level networking interface (in Spanish)",
+      "por_que": "Class 7. Read: bind, connect, sendto, recvfrom, settimeout and the socket.timeout exception, in the Spanish edition. It is the reference for what the class programs use. Part of it is still in English."
+    },
+    "socket-python-en": {
+      "titulo": "socket — Low-level networking interface",
+      "por_que": "Class 7. Read: the same parts. It is the English edition of the same reference."
     },
     "mtu-camino-rfc": {
       "titulo": "RFC 1191: Path MTU Discovery",

@@ -9,6 +9,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 lab = Path(sys.argv[1])
@@ -48,16 +49,17 @@ with tempfile.TemporaryDirectory() as tmp:
         p.send_signal(signal.SIGINT)
         return primera + p.communicate(timeout=10)[0]
 
-    def correr(*args):
+    def correr(*args, codigo=False):
         r = subprocess.run([sys.executable, *args], cwd=dir_, text=True, timeout=60,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-        return r.stdout + f"código de salida: {r.returncode}\n"
+        return r.stdout + (f"código de salida: {r.returncode}\n" if codigo else "")
 
     salidas = []
 
-    def mostrar(titulo, texto):
+    def mostrar(titulo, texto, publicada=True):
         print(f"\n--- {titulo}\n{texto}", end="", flush=True)
-        salidas.append((titulo, texto))
+        if publicada:
+            salidas.append((titulo, texto))
 
     print(sys.version, flush=True)
     subprocess.run(["uname", "-srm"])
@@ -65,8 +67,8 @@ with tempfile.TemporaryDirectory() as tmp:
     # Dos programas que hablan.
     p, primera = arrancar("servidor_1.py", PUERTO)
     for i in range(3):
-        mostrar(f"cliente_1, vez {i + 1}", correr("cliente_1.py", PUERTO, "a1 2 pizzas"))
-    mostrar("segundo servidor", correr("servidor_1.py", PUERTO).splitlines()[-2] + "\n")
+        mostrar(f"cliente_1, vez {i + 1}", correr("cliente_1.py", PUERTO, "a1 2 pizzas"), i == 0)
+    mostrar("segundo servidor", correr("servidor_1.py", PUERTO).splitlines()[-1] + "\n")
     mostrar("ss", subprocess.run(["ss", "-Hlun", f"sport = :{PUERTO}"], text=True, capture_output=True).stdout)
     with socket.socket() as tcp:
         tcp.bind(("127.0.0.1", int(PUERTO)))
@@ -81,16 +83,17 @@ with tempfile.TemporaryDirectory() as tmp:
         mostrar(f"{cliente}, no contestan", correr(cliente, PUERTO, "a1 2 pizzas"))
         cerrar(p, primera)
         p, primera = arrancar("servidor_2.py", PUERTO)
-        mostrar(f"{cliente}, contestan", correr(cliente, PUERTO, "a1 2 pizzas"))
+        mostrar(f"{cliente}, contestan", correr(cliente, PUERTO, "a1 2 pizzas"), False)
         cerrar(p, primera)
 
     # Reintentos.
     for servidor in ("servidor_2.py", "servidor_3.py"):
         for regla in ("normal", "pierde-pedido", "pierde-respuesta"):
+            publicada = servidor == "servidor_2.py" or regla == "pierde-respuesta"
             p, primera = arrancar(servidor, PUERTO, regla)
-            mostrar(f"cliente_3 con {servidor} {regla}", correr("cliente_3.py", PUERTO, "a1 2 pizzas"))
-            mostrar(f"{servidor} {regla}", cerrar(p, primera))
-    mostrar("cliente_3, nadie escucha", correr("cliente_3.py", PUERTO, "a1 2 pizzas"))
+            mostrar(f"cliente_3 con {servidor} {regla}", correr("cliente_3.py", PUERTO, "a1 2 pizzas", codigo=True), publicada)
+            mostrar(f"{servidor} {regla}", cerrar(p, primera), publicada and regla != "normal")
+    mostrar("cliente_3, nadie escucha", correr("cliente_3.py", PUERTO, "a1 2 pizzas", codigo=True))
 
     for archivo in ("solucion-practica.md", "solucion-practica.en.md"):
         texto = normal((clase / archivo).read_text("utf-8"))
@@ -106,10 +109,7 @@ with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run(["sh", str(lab / "check.sh"), otra], text=True, capture_output=True, timeout=200)
             return r.returncode, r.stdout + r.stderr
 
-    codigo, salida = check({})
-    print("\n--- check.sh con la solución\n" + salida)
-    assert codigo == 0
-    for motivo, cambios in {
+    malas = {
         "servidor sin memoria": {"servidor_3.py": es["servidor_2.py"]},
         "cliente sin reintentos": {"cliente_3.py": es["cliente_2.py"]},
         "cliente que cambia el mensaje": {"cliente_3.py": es["cliente_3.py"].replace(
@@ -117,9 +117,18 @@ with tempfile.TemporaryDirectory() as tmp:
         "servidor que mira el texto": {"servidor_3.py": es["servidor_3.py"].replace(
             'ident, _, pedido = datos.decode(errors="replace").partition(" ")',
             '_, _, ident = datos.decode(errors="replace").partition(" "); pedido = ident')},
-    }.items():
+    }
+    for motivo, cambios in malas.items():
         assert all(cambios[n] != es[n] for n in cambios), motivo
-        codigo, salida = check(cambios)
+    # Cada corrida usa puertos libres propios: van todas a la vez.
+    with ThreadPoolExecutor() as a_la_vez:
+        buena = a_la_vez.submit(check, {})
+        corridas = {motivo: a_la_vez.submit(check, cambios) for motivo, cambios in malas.items()}
+    codigo, salida = buena.result()
+    print("\n--- check.sh con la solución\n" + salida)
+    assert codigo == 0
+    for motivo, corrida in corridas.items():
+        codigo, salida = corrida.result()
         assert codigo != 0 and "FALLA" in salida, motivo
         print("check.sh rechaza:", motivo, flush=True)
 
