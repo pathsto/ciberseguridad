@@ -1,0 +1,194 @@
+{
+  "id": "riesgo-derecho/07",
+  "titulo": "Encontrar y leer la norma de tu país",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "objetivos": [
+    "Llegar al texto oficial de una norma y anotar qué versión se leyó y cuándo",
+    "Encontrar la frase que dice desde cuándo vale un artículo y distinguirla de la publicación, de un cartel y de un resumen",
+    "Sacar de un artículo a quién obliga, a qué, con qué excepción y qué pasa si no se cumple, y señalar dónde dice cada cosa",
+    "Escribir como pregunta lo que el texto no contesta"
+  ],
+  "saber_antes": [
+    "Buscar un artículo en una página oficial y comparar un pedido con un texto, como en la clase 4 de Introducción a la seguridad.",
+    "Distinguir lo que consta de lo que no consta, como en la clase 12 de ese tramo.",
+    "Completar una tabla. No hace falta saber derecho."
+  ],
+  "entender": [
+    "Por qué una ley publicada puede no obligar todavía.",
+    "Por qué los artículos de una misma norma pueden empezar a valer en fechas distintas.",
+    "Por qué la respuesta sobre un artículo suele estar repartida en otros tres o cuatro."
+  ],
+  "construir": {
+    "que": "Cuatro fichas de normas, de Chile, la Unión Europea, Argentina y tu país, con enlace oficial, versión, fecha de consulta y el artículo de donde sale cada respuesta.",
+    "comprobar": "Compará las tres primeras con la solución. En la tuya, tapá tus respuestas y volvé a la página oficial con el número de artículo que anotaste: si la frase no está ahí, esa línea se corrige o pasa a ser una pregunta. Después buscá una línea que hayas escrito de memoria. Si no podés señalar su artículo, la ficha todavía no está."
+  },
+  "requiere": [
+    "intro-seguridad/04",
+    "intro-seguridad/12"
+  ],
+  "minutos": 283,
+  "bibliografia": [
+    {
+      "ref": "cl-21719",
+      "grupo": "base",
+      "para_que": "En español. El artículo primero transitorio, con la fecha, y los artículos 14 quinquies, 14 septies, 34 ter y 35 del texto nuevo."
+    },
+    {
+      "ref": "cl-21855",
+      "grupo": "base",
+      "para_que": "En español. Una página. El número 2 del artículo único muestra qué frase salió y cuál entró."
+    },
+    {
+      "ref": "cl-19628",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 1, 2, 11 y 23 y el 1 transitorio: la ficha resuelta de la segunda lectura."
+    },
+    {
+      "ref": "reglamento-ia-es",
+      "grupo": "base",
+      "para_que": "En español. El aviso del comienzo y los artículos 3, 50, 99, 111 y 113, para la segunda ficha."
+    },
+    {
+      "ref": "reglamento-ia-en",
+      "grupo": "base",
+      "para_que": "El mismo texto en inglés, con los mismos números de artículo."
+    },
+    {
+      "ref": "ley-25326",
+      "grupo": "base",
+      "para_que": "En español. Los artículos 1, 2, 9 y 31, para la tercera ficha."
+    },
+    {
+      "ref": "ar-1558",
+      "grupo": "base",
+      "para_que": "En español. El artículo 1 del decreto que reglamenta la Ley 25.326: aclara qué archivos privados entran."
+    },
+    {
+      "ref": "ar-ccyc",
+      "grupo": "base",
+      "para_que": "En español. El artículo 5 del código: desde cuándo rige en Argentina una ley que no dice su fecha."
+    },
+    {
+      "ref": "aaip-47",
+      "grupo": "profundizar",
+      "para_que": "En español. Abrila después de la práctica de Argentina: aprueba medidas para el artículo 9 y las llama recomendadas."
+    },
+    {
+      "ref": "es-3-2018",
+      "grupo": "profundizar",
+      "para_que": "En español. Buscá al comienzo el aviso sobre el valor del texto consolidado y comparalo con el de la Unión Europea."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Ya rige, lo leí ayer» · 6 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una compañera de trabajo te dice: «Salió una ley nueva de datos personales. Ya rige, lo leí ayer en una nota, y nos obliga a cifrar todo». Sin buscar nada, escribí: 1) qué tres cosas de esa frase querrías comprobar; 2) dónde mirarías cada una; 3) qué le contestarías si hoy hay que decidir y todavía no encontraste el texto. Guardá tu respuesta: al final vas a volver a ella."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que dice y lo que no dice · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "La frase que decide · 8 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Ya vale? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Una ficha para un artículo · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Dónde lo dice? · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué vale la página que abriste · 7 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Respuesta o pregunta? · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "chile",
+      "tipo": "practica",
+      "titulo": "Chile: seguí el cambio hasta la fecha · 35 min",
+      "archivo": "chile.md",
+      "entrega": true,
+      "solucion": "chile-solucion.md"
+    },
+    {
+      "id": "europa",
+      "tipo": "practica",
+      "titulo": "Unión Europea: una norma, varias fechas · 45 min",
+      "archivo": "europa.md",
+      "entrega": true,
+      "solucion": "europa-solucion.md"
+    },
+    {
+      "id": "argentina",
+      "tipo": "practica",
+      "titulo": "Argentina: la ficha con menos ayuda · 35 min",
+      "archivo": "argentina.md",
+      "entrega": true,
+      "solucion": "argentina-solucion.md"
+    },
+    {
+      "id": "tu-pais",
+      "tipo": "practica",
+      "titulo": "Una norma de tu país · 50 min",
+      "archivo": "tu-pais.md",
+      "entrega": true
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen de la ley de entradas · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada · 20 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
