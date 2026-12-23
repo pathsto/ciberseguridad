@@ -1,5 +1,6 @@
 """Arma un taller de prueba con una base temporal, y separa el HTML de una respuesta en elementos."""
 import json
+import re
 import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
@@ -90,5 +91,8 @@ class Pagina(HTMLParser):
         for script in self.buscar("script"):
             _, marca, resto = script["texto"].partition("const REPARACION =")
             if marca:
+                # {numero: 3} vale en JavaScript y no en JSON: acá se le ponen las comillas al nombre.
+                resto = re.sub(r'("(?:\\.|[^"\\])*")|([A-Za-z_]\w*)(?=\s*:)|,(?=\s*})',
+                               lambda m: m[1] or (f'"{m[2]}"' if m[2] else ""), resto)
                 return json.JSONDecoder().raw_decode(resto.lstrip())[0]
         return None

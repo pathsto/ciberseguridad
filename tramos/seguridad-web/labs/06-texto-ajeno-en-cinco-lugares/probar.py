@@ -135,6 +135,12 @@ mostrar("antes.txt, los renglones que importan",
         "".join(re.findall(r"^(?:FAIL|ERROR|AssertionError|Ran|OK).*\n|^FAILED.*\n", rojo, re.M)))
 pedir("ERROR" not in rojo, "antes del arreglo fallan por comparación")
 mostrar("despues.txt", sin_tiempo(unittest(buena)))
+# «Rompelo»: qué pruebas se enteran si vuelve cada falla.
+for lugar, esperadas in {"titulo": {"test_el_titulo_se_ve_como_texto", "test_los_textos_comunes_se_ven_igual"},
+                         "comentario": set()}.items():
+    rota = unittest(armar(f"rota_{lugar}", [c for l, cs in LUGARES.items() if l != lugar for c in cs], PRUEBAS))
+    fallan = set(re.findall(r"^(?:FAIL|ERROR): (\w+)", rota, re.M))
+    pedir(fallan == esperadas and "Ran 9 tests" in rota, f"si vuelve la falla de {lugar}, fallan {sorted(esperadas)}")
 mostrar("explorar.py, con el arreglo", correr(buena, "explorar.py"))
 texto = (inicial / "borrar_no_alcanza.py").read_text("utf-8")
 EJEMPLOS = bloque("solucion-practica", "EJEMPLOS = {")
@@ -190,75 +196,83 @@ def usar_taller(carpeta, tarea):
         proceso.wait(20)
 
 
-def mirar(nombre, arreglada):
+def mirar(nav, arreglada):
+    nombre = nav.nombre
+
     def tarea(clave, paginas):
-        nav = Navegador(nombre)
-        try:
-            print(f"     {nombre} {nav.version}")
-            nav.abrir(RAIZ + "/ingresar")
-            nav.escribir("input[name=nombre]", "carla")
-            nav.escribir("input[name=clave]", clave)
-            nav.tocar("form button")
-            for _ in range(50):
-                if nav.titulo() == "Reparaciones":
-                    break
-                time.sleep(0.1)
+        print(f"     {nombre} {nav.version}")
+        nav.abrir(RAIZ + "/ingresar")
+        nav.escribir("input[name=nombre]", "carla")
+        nav.escribir("input[name=clave]", clave)
+        nav.tocar("form button")
+        for _ in range(50):
+            if nav.titulo() == "Reparaciones":
+                break
+            time.sleep(0.1)
 
-            def titulo_despues():
-                limite = time.time() + 2.5
-                while time.time() < limite and nav.titulo() != "cambiado":
-                    time.sleep(0.1)
-                return nav.titulo()
-
-            visto = {}
-            for lugar, direccion in paginas.items():
-                nav.abrir(direccion)
-                if lugar == "apellido":
-                    antes = nav.titulo()
-                    nav.tocar("input[name=apellido]")
-                    pedir(antes != "cambiado", f"{nombre}: en apellido no cambia nada hasta tocar el campo")
-                if lugar == "foto":
-                    if nav.correr("return [...document.querySelectorAll('a')].some(a => a.textContent === 'Ver la foto')"):
-                        nav.correr("[...document.querySelectorAll('a')].find(a => a.textContent === 'Ver la foto').id = 'foto'")
-                        nav.tocar("#foto")
-                    else:
-                        visto[lugar] = "no hay enlace"
-                        continue
-                visto[lugar] = titulo_despues()
-                if arreglada and lugar == "comentario":
-                    pedir("<img src=x" in nav.correr("return document.querySelector('#comentarios li').textContent"),
-                          f"{nombre}: con el arreglo el comentario se lee entero")
-                if arreglada and lugar == "equipo":
-                    pedir("</script><script>" in nav.correr("return document.querySelector('#etiqueta').textContent"),
-                          f"{nombre}: con el arreglo la etiqueta se lee entera")
-            nav.abrir(RAIZ + "/resumen")
-            visto["resumen"] = titulo_despues()
-            nav.abrir(RAIZ + "/reparaciones/2")
-            campo = nav.correr("return document.querySelector('input[name=apellido]').value")
-            visto["De la Fuente"] = f"se lee «{campo}»"
-            # La variante del título, cargada como comentario.
-            nav.escribir("textarea", "<script>document.title = 'cambiado'</script>")
-            nav.correr("document.querySelector('textarea').form.querySelector('button').id = 'comentar'")
-            nav.tocar("#comentar")
-            for _ in range(50):
-                if nav.correr("return document.querySelectorAll('#comentarios li').length"):
-                    break
+        def titulo_despues():
+            limite = time.time() + 2.5
+            while time.time() < limite and nav.titulo() != "cambiado":
                 time.sleep(0.1)
-            visto["variante del título en un comentario"] = titulo_despues()
-            pedir(nav.correr("return document.querySelectorAll('#comentarios li').length") == 1,
-                  f"{nombre}: el comentario quedó en la lista")
-            return visto
-        finally:
-            nav.cerrar()
+            return nav.titulo()
+
+        visto = {}
+        for lugar, direccion in paginas.items():
+            nav.abrir(direccion)
+            if lugar == "apellido":
+                antes = nav.titulo()
+                nav.tocar("input[name=apellido]")
+                pedir(antes != "cambiado", f"{nombre}: en apellido no cambia nada hasta tocar el campo")
+            if lugar == "foto":
+                if nav.correr("return [...document.querySelectorAll('a')].some(a => a.textContent === 'Ver la foto')"):
+                    nav.correr("[...document.querySelectorAll('a')].find(a => a.textContent === 'Ver la foto').id = 'foto'")
+                    nav.tocar("#foto")
+                else:
+                    visto[lugar] = "no hay enlace"
+                    continue
+            visto[lugar] = titulo_despues()
+            if arreglada and lugar == "comentario":
+                pedir("<img src=x" in nav.correr("return document.querySelector('#comentarios li').textContent"),
+                      f"{nombre}: con el arreglo el comentario se lee entero")
+            if arreglada and lugar == "equipo":
+                pedir("</script><script>" in nav.correr("return document.querySelector('#etiqueta').textContent"),
+                      f"{nombre}: con el arreglo la etiqueta se lee entera")
+        nav.abrir(RAIZ + "/resumen")
+        visto["resumen"] = titulo_despues()
+        nav.abrir(RAIZ + "/reparaciones/2")
+        campo = nav.correr("return document.querySelector('input[name=apellido]').value")
+        visto["De la Fuente"] = f"se lee «{campo}»"
+        # La variante del título, cargada como comentario.
+        nav.escribir("textarea", "<script>document.title = 'cambiado'</script>")
+        nav.correr("document.querySelector('textarea').form.querySelector('button').id = 'comentar'")
+        nav.tocar("#comentar")
+        for _ in range(50):
+            if nav.correr("return document.querySelectorAll('#comentarios li').length"):
+                break
+            time.sleep(0.1)
+        visto["variante del título en un comentario"] = titulo_despues()
+        pedir(nav.correr("return document.querySelectorAll('#comentarios li').length") == 1,
+              f"{nombre}: el comentario quedó en la lista")
+        return visto
     return tarea
 
 
 vistos = {}
-for nombre in ("chrome", "firefox"):
+# Un navegador nuevo por corrida. Chrome y Firefox arrancan a la vez, que es lo que más tarda.
+for carpeta, arreglada in ((vieja, False), (buena, True)):
+    with ThreadPoolExecutor(2) as grupo:
+        abiertos = {nombre: grupo.submit(Navegador, nombre) for nombre in ("chrome", "firefox")}
     try:
-        vistos[nombre] = (usar_taller(vieja, mirar(nombre, False)), usar_taller(buena, mirar(nombre, True)))
-    except FileNotFoundError:
-        print(f"aviso: no hay {nombre} con su programa WebDriver. Esa parte no se probó.")
+        for nombre, abierto in abiertos.items():
+            try:
+                vistos.setdefault(nombre, []).append(usar_taller(carpeta, mirar(abierto.result(), arreglada)))
+            except FileNotFoundError:
+                print(f"aviso: no hay {nombre} con su programa WebDriver. Esa parte no se probó.")
+                vistos.pop(nombre)
+    finally:
+        for abierto in abiertos.values():
+            if not abierto.exception():
+                abierto.result().cerrar()
 tablas = []
 for nombre, (antes, despues) in vistos.items():
     tablas.append("".join(f"{lugar}: {antes[lugar]} -> {despues[lugar]}\n" for lugar in antes))

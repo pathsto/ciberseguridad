@@ -70,9 +70,10 @@ def leer_datos(pagina):
         como_json = re.sub(r'("(?:\\.|[^"\\])*")|([A-Za-z_]\w*)(?=\s*:)|,(?=\s*})',
                            lambda m: m[1] or (f'"{m[2]}"' if m[2] else ""), resto)
         try:
-            return json.JSONDecoder().raw_decode(como_json)[0]
+            datos = json.JSONDecoder().raw_decode(como_json)[0]
         except ValueError:
             return None
+        return datos if isinstance(datos, dict) else None  # un texto ya armado no es el objeto
     return None
 
 
