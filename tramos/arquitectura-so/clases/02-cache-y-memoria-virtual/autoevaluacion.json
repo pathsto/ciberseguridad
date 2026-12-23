@@ -10,11 +10,11 @@
         "En el 37"
       ],
       "correcta": 2,
-      "explicacion": "En el 37. La vuelta usa las líneas 0 a 4, por la última cifra de los buzones 20 a 24. El 37 va a la línea 7, que la vuelta no usa: después del primer fallo, el dato acierta siempre. El 31 va a la línea 1, la misma que la instrucción del 21, y el 44 va a la línea 4, la misma que la del 24: en cada vuelta, dato e instrucción se echarían entre sí. Lo que decide no es si el buzón está cerca o lejos de la vuelta, sino qué línea le toca."
+      "explicacion": "En el 37. La vuelta usa las líneas 0 a 4, por la última cifra de los buzones 20 a 24. El 37 va a la línea 7, que la vuelta no usa: después del primer miss, el dato da hit siempre. El 31 va a la línea 1, la misma que la instrucción del 21, y el 44 va a la línea 4, la misma que la del 24: en cada vuelta, dato e instrucción se echarían entre sí. Lo que decide no es si el buzón está cerca o lejos de la vuelta, sino qué línea le toca."
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. Una caché tarda 2 ciclos y la memoria, 50. ¿Qué porcentaje de aciertos hace falta para que el tiempo medio de acceso sea de 7 ciclos?",
+      "enunciado": "Caso ficticio. Una caché tarda 2 ciclos y la memoria, 50. ¿Qué porcentaje de hits hace falta para que el tiempo medio de acceso sea de 7 ciclos?",
       "tipo": "opcion",
       "opciones": [
         "90 %",
@@ -22,7 +22,7 @@
         "10 %"
       ],
       "correcta": 0,
-      "explicacion": "90 %. Con $t_{\\text{medio}} = 2 + f \\cdot 50 = 7$, queda $f \\cdot 50 = 5$ y $f = 0{,}1$: falla el 10 % de los accesos y acierta el 90 %. Quien elige 86 % hizo $7/50 = 0{,}14$ sin restar los 2 ciclos de la caché, que se pagan en todos los accesos. Quien elige 10 % calculó bien $f$, pero contestó la fracción de fallos cuando la pregunta era la de aciertos."
+      "explicacion": "90 %. Con $t_{\\text{medio}} = 2 + f \\cdot 50 = 7$, queda $f \\cdot 50 = 5$ y $f = 0{,}1$: da miss el 10 % de los accesos y da hit el 90 %. Quien elige 86 % hizo $7/50 = 0{,}14$ sin restar los 2 ciclos de la caché, que se pagan en todos los accesos. Quien elige 10 % calculó bien $f$, pero contestó la fracción de misses cuando la pregunta era la de hits."
     },
     {
       "id": "final-3",
@@ -34,7 +34,7 @@
         "1024"
       ],
       "correcta": 1,
-      "explicacion": "64. Los 10 bits de abajo son el desplazamiento, así que quedan $16 - 10 = 6$ bits para el número de página: hay $2^6 = 64$ páginas virtuales y la tabla tiene una entrada por cada una. 1024 es la cantidad de lugares dentro de una página, no la cantidad de páginas. 16 es el largo de la dirección en bits: confunde cuántos bits hay con cuántas combinaciones dan."
+      "explicacion": "64. Los 10 bits de abajo son el offset, así que quedan $16 - 10 = 6$ bits para el número de página: hay $2^6 = 64$ páginas virtuales y la tabla tiene una entrada por cada una. 1024 es la cantidad de lugares dentro de una página, no la cantidad de páginas. 16 es el largo de la dirección en bits: confunde cuántos bits hay con cuántas combinaciones dan."
     },
     {
       "id": "final-4",
@@ -45,22 +45,22 @@
     },
     {
       "id": "final-5",
-      "enunciado": "Caso ficticio. Los programas M y N tienen su página 3 en el marco 26, con permiso de leer y ejecutar en las dos tablas: es el código de una biblioteca que usan los dos. M quiere cambiar una instrucción de esa página para que N haga otra cosa. ¿Puede?",
+      "enunciado": "Caso ficticio. Los programas M y N tienen su página 3 en el frame 26, con permiso de leer y ejecutar en las dos tablas: es el código de una biblioteca que usan los dos. M quiere cambiar una instrucción de esa página para que N haga otra cosa. ¿Puede?",
       "tipo": "opcion",
       "opciones": [
         "No: ninguna de las dos tablas da permiso de escribir en esa página",
-        "Sí: como comparten el marco, lo que M escriba lo va a ejecutar N",
-        "No: cada programa tiene en la caché su propia copia del marco 26"
+        "Sí: como comparten el frame, lo que M escriba lo va a ejecutar N",
+        "No: cada programa tiene en la caché su propia copia del frame 26"
       ],
       "correcta": 0,
-      "explicacion": "No: ninguna de las dos tablas da permiso de escribir en esa página. Si M intenta escribir en su página 3, la MMU ve que falta el permiso de escritura y lanza una excepción. Es cierto que comparten el marco: si M pudiera escribir, N ejecutaría el cambio. Por eso el sistema operativo comparte el código sin permiso de escritura. La caché no separa programas: guarda copias por dirección física, y los dos usan la misma física en ese marco."
+      "explicacion": "No: ninguna de las dos tablas da permiso de escribir en esa página. Si M intenta escribir en su página 3, la MMU ve que falta el permiso de escritura y lanza una excepción. Es cierto que comparten el frame: si M pudiera escribir, N ejecutaría el cambio. Por eso el sistema operativo comparte el código sin permiso de escritura. La caché no separa programas: guarda copias por dirección física, y los dos usan la misma física en ese frame."
     },
     {
       "id": "final-6",
       "enunciado": "Caso ficticio. Una compañera dice: «Mi programa anda muy lento. Voy a comprar un disco más grande, así entra todo en la memoria virtual y va a andar rápido». Su programa usa a cada rato más páginas de las que entran en la memoria principal, y el disco trabaja sin parar. ¿Tiene razón? ¿Qué medida ayudaría y qué evidencia la sostiene?",
       "tipo": "abierta",
-      "respuesta_modelo": "No tiene razón. El problema no es el tamaño del disco, sino que las páginas que el programa usa a la vez no entran en la memoria principal: el sistema operativo saca páginas que se vuelven a necesitar enseguida, hay fallos de página todo el tiempo y cada uno va al disco, que es unas 100 000 veces más lento que la DRAM. Eso es hiperpaginación. Ayudaría más memoria principal o que el programa use menos páginas a la vez. La evidencia es el disco trabajando sin parar: muchos fallos de página.",
-      "explicacion": "No tiene razón. El disco ya alcanza para guardar todas las páginas; el problema es que las que el programa usa a la vez no entran en la memoria principal. Entonces el sistema operativo saca una página que se vuelve a necesitar enseguida, hay un fallo de página, la trae del disco, y así todo el tiempo: es la hiperpaginación. Cada fallo cuesta un viaje al disco, unas 100 000 veces más lento que la DRAM, así que el tiempo medio se dispara. Ayuda más memoria principal o un programa que use menos páginas a la vez, que es lo mismo que pasaba con la caché y el dato mal ubicado: lo que importa es que lo que se usa junto entre junto. La evidencia es el disco trabajando sin parar; con un disco más grande, seguiría igual."
+      "respuesta_modelo": "No tiene razón. El problema no es el tamaño del disco, sino que las páginas que el programa usa a la vez no entran en la memoria principal: el sistema operativo saca páginas que se vuelven a necesitar enseguida, hay page faults todo el tiempo y cada uno va al disco, que es unas 100 000 veces más lento que la DRAM. Eso es thrashing. Ayudaría más memoria principal o que el programa use menos páginas a la vez. La evidencia es el disco trabajando sin parar: muchos page faults.",
+      "explicacion": "No tiene razón. El disco ya alcanza para guardar todas las páginas; el problema es que las que el programa usa a la vez no entran en la memoria principal. Entonces el sistema operativo saca una página que se vuelve a necesitar enseguida, hay un page fault, la trae del disco, y así todo el tiempo: es el thrashing. Cada page fault cuesta un viaje al disco, unas 100 000 veces más lento que la DRAM, así que el tiempo medio se dispara. Ayuda más memoria principal o un programa que use menos páginas a la vez, que es lo mismo que pasaba con la caché y el dato mal ubicado: lo que importa es que lo que se usa junto entre junto. La evidencia es el disco trabajando sin parar; con un disco más grande, seguiría igual."
     }
   ]
 }

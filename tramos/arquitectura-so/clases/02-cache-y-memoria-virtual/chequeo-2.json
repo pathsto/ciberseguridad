@@ -4,8 +4,8 @@
       "id": "c2-1",
       "enunciado": "Completá lo que quedó pendiente en la lectura, con la tabla del programa A: ¿a qué dirección física va su dirección virtual 18? ¿Y qué pasa cuando lee su dirección 27?",
       "tipo": "abierta",
-      "respuesta_modelo": "La 18 está en la página 1, desplazamiento 8. La página 1 está en el marco 07, así que la física es 7 × 10 + 8 = 078. La 27 está en la página 2, que no está en la memoria: no hay marco para traducirla. La MMU no puede completar el acceso y avisa al sistema operativo, que tiene que traer la página del disco.",
-      "explicacion": "La 18 va a la 078: página 1, desplazamiento 8, marco 07, y $7 \\times 10 + 8 = 78$. Los errores más comunes son 018, que deja la dirección sin traducir, y 088, que suma la dirección virtual entera al comienzo del marco ($70 + 18$) en lugar de solo el desplazamiento. La 27 está en la página 2, que no está en la memoria principal: la tabla no da marco, así que no hay dirección física. La MMU avisa al sistema operativo con una excepción, que se llama **fallo de página**. Si contestaste que la 27 da error y el programa termina, es una predicción razonable: la lectura siguiente muestra qué hace en cambio el sistema operativo cuando la página está en el disco."
+      "respuesta_modelo": "La 18 está en la página 1, offset 8. La página 1 está en el frame 07, así que la física es 7 × 10 + 8 = 078. La 27 está en la página 2, que no está en la memoria: no hay frame para traducirla. La MMU no puede completar el acceso y avisa al sistema operativo, que tiene que traer la página del disco.",
+      "explicacion": "La 18 va a la 078: página 1, offset 8, frame 07, y $7 \\times 10 + 8 = 78$. Los errores más comunes son 018, que deja la dirección sin traducir, y 088, que suma la dirección virtual entera al comienzo del frame ($70 + 18$) en lugar de solo el offset. La 27 está en la página 2, que no está en la memoria principal: la tabla no da frame, así que no hay dirección física. La MMU avisa al sistema operativo con una excepción, que se llama **page fault** (fallo de página). Si contestaste que la 27 da error y el programa termina, es una predicción razonable: la lectura siguiente muestra qué hace en cambio el sistema operativo cuando la página está en el disco."
     },
     {
       "id": "c2-2",
@@ -17,11 +17,11 @@
         "18"
       ],
       "correcta": 2,
-      "explicacion": "18. Con páginas de $2^{14}$ bytes, los 14 bits de abajo son el desplazamiento, y quedan $32 - 14 = 18$ bits para el número de página: hay $2^{18}$ páginas virtuales y la tabla tiene $2^{18}$ entradas. Quien elige 14 contó los bits del desplazamiento, no los del número de página. Quien elige 32 tomó la dirección entera: eso sería una tabla con una entrada por byte, justo lo que las páginas evitan."
+      "explicacion": "18. Con páginas de $2^{14}$ bytes, los 14 bits de abajo son el offset, y quedan $32 - 14 = 18$ bits para el número de página: hay $2^{18}$ páginas virtuales y la tabla tiene $2^{18}$ entradas. Quien elige 14 contó los bits del offset, no los del número de página. Quien elige 32 tomó la dirección entera: eso sería una tabla con una entrada por byte, justo lo que las páginas evitan."
     },
     {
       "id": "c2-3",
-      "enunciado": "Caso ficticio. En el modelo decimal de la clase, la tabla de páginas del programa B dice que su página 4 está en el marco 23. ¿A qué dirección física va su dirección virtual 46?",
+      "enunciado": "Caso ficticio. En el modelo decimal de la clase, la tabla de páginas del programa B dice que su página 4 está en el frame 23. ¿A qué dirección física va su dirección virtual 46?",
       "tipo": "opcion",
       "opciones": [
         "236",
@@ -29,7 +29,7 @@
         "046"
       ],
       "correcta": 0,
-      "explicacion": "Va a la 236. La 46 está en la página 4, desplazamiento 6; el marco es el 23, y $23 \\times 10 + 6 = 236$. Quien elige 276 sumó la dirección virtual entera al comienzo del marco ($230 + 46$): el número de página ya se usó para elegir el marco, y solo el desplazamiento pasa a la física. Quien elige 046 no tradujo: la memoria física nunca recibe la dirección virtual. Fijate que la física termina en 6, igual que la virtual: el desplazamiento se conserva."
+      "explicacion": "Va a la 236. La 46 está en la página 4, offset 6; el frame es el 23, y $23 \\times 10 + 6 = 236$. Quien elige 276 sumó la dirección virtual entera al comienzo del frame ($230 + 46$): el número de página ya se usó para elegir el frame, y solo el offset pasa a la física. Quien elige 046 no tradujo: la memoria física nunca recibe la dirección virtual. Fijate que la física termina en 6, igual que la virtual: el offset se conserva."
     }
   ]
 }

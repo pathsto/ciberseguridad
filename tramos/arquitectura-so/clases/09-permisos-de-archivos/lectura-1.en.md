@@ -1,5 +1,5 @@
 ---
-original: 16d4a416a6fb
+original: 2a5cded89d82
 ---
 # Ten characters and a single rule
 

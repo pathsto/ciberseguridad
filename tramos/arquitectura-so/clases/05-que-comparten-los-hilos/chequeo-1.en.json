@@ -1,5 +1,5 @@
 {
-  "original": "956c360548e8",
+  "original": "6c3bfb8380e3",
   "preguntas": {
     "c1-1": {
       "enunciado": "Here’s a fictional case. A library program handles loan requests that arrive at the same time. Each request is handled by a separate task, and all of them read and change the same list of borrowed books, which is in memory. Is it better to set up the tasks as threads of one process or as separate processes of the same program?",

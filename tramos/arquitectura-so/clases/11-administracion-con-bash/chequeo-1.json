@@ -10,7 +10,7 @@
         "Los dos corren: para un script alcanza con la `r`, y la `x` solo la piden los programas compilados"
       ],
       "correcta": 1,
-      "explicacion": "El primero corre y el segundo no. Con `bash /usr/local/bin/turnos.sh`, Ana ejecuta `/bin/bash`, que tiene `x`, y Bash abre el script para leerlo: alcanza con la `r` de las demás cuentas. Con la ruta sola, Ana le pide al núcleo que ejecute el archivo, y el núcleo exige la `x`, que nadie tiene: «Permission denied», y Bash informa 126, «lo encontré, pero no lo pude ejecutar». La primera opción no distingue ejecutar de leer. La tercera dice al revés lo que pasa: el núcleo exige la `x` a cualquier archivo que se ejecute, script o no. Quitarle la `x` a un script no impide que alguien que puede leerlo lo corra con `bash`."
+      "explicacion": "El primero corre y el segundo no. Con `bash /usr/local/bin/turnos.sh`, Ana ejecuta `/bin/bash`, que tiene `x`, y Bash abre el script para leerlo: alcanza con la `r` de las demás cuentas. Con la ruta sola, Ana le pide al kernel que ejecute el archivo, y el kernel exige la `x`, que nadie tiene: «Permission denied», y Bash informa 126, «lo encontré, pero no lo pude ejecutar». La primera opción no distingue ejecutar de leer. La tercera dice al revés lo que pasa: el kernel exige la `x` a cualquier archivo que se ejecute, script o no. Quitarle la `x` a un script no impide que alguien que puede leerlo lo corra con `bash`."
     },
     {
       "id": "c1-2",
@@ -31,10 +31,10 @@
       "opciones": [
         "Bash, antes de lanzar `ls`: recibe las rutas de `agenda.txt` y de `fichas`, y no la de `.copia-agenda`",
         "`ls`, que recibe el asterisco y lo reemplaza por todo lo que hay en la carpeta, `.copia-agenda` incluida",
-        "El núcleo, cuando `ls` abre la carpeta: le devuelve todas las entradas y `ls` muestra las que no están ocultas"
+        "El kernel, cuando `ls` abre la carpeta: le devuelve todas las entradas y `ls` muestra las que no están ocultas"
       ],
       "correcta": 0,
-      "explicacion": "Bash, antes de lanzar `ls`. La expansión de nombres la hace la shell: lee la lista de la carpeta, arma los nombres que coinciden y se los pasa a `ls` ya separados, como si los hubieras escrito. Un nombre que empieza con punto no coincide con `*`, así que `.copia-agenda` no llega. Eso importa en un informe: un archivo oculto no aparece aunque tenga los permisos más abiertos de la carpeta. La segunda opción describe lo que muchos suponen, pero con esos nombres `ls` no ve el asterisco. La tercera mezcla dos cosas: es verdad que leer la lista de la carpeta pasa por el núcleo, pero quien elige los nombres y arma los argumentos es Bash."
+      "explicacion": "Bash, antes de lanzar `ls`. El globbing lo hace la shell: lee la lista de la carpeta, arma los nombres que coinciden y se los pasa a `ls` ya separados, como si los hubieras escrito. Un nombre que empieza con punto no coincide con `*`, así que `.copia-agenda` no llega. Eso importa en un informe: un archivo oculto no aparece aunque tenga los permisos más abiertos de la carpeta. La segunda opción describe lo que muchos suponen, pero con esos nombres `ls` no ve el asterisco. La tercera mezcla dos cosas: es verdad que leer la lista de la carpeta pasa por el kernel, pero quien elige los nombres y arma los argumentos es Bash."
     }
   ]
 }

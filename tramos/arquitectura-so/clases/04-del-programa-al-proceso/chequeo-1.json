@@ -22,7 +22,7 @@
         "Cambia solo si las dos copias se están ejecutando en el mismo momento, en dos CPU"
       ],
       "correcta": 1,
-      "explicacion": "No cambia. Cada copia es un proceso, con su propia tabla de páginas: la misma dirección virtual lleva, en cada uno, a un marco de datos distinto, como la 15 de `contador`, que va a la 055 en un proceso y a la 085 en el otro. El error más común es pensar que «mismo programa» quiere decir «misma memoria»: lo que se comparte, cuando conviene, son las instrucciones, que no cambian y no se pueden escribir. Que corran al mismo tiempo no importa: los marcos no dependen de cuándo se ejecuta cada uno."
+      "explicacion": "No cambia. Cada copia es un proceso, con su propia tabla de páginas: la misma dirección virtual lleva, en cada uno, a un frame de datos distinto, como la 15 de `contador`, que va a la 055 en un proceso y a la 085 en el otro. El error más común es pensar que «mismo programa» quiere decir «misma memoria»: lo que se comparte, cuando conviene, son las instrucciones, que no cambian y no se pueden escribir. Que corran al mismo tiempo no importa: los frames no dependen de cuándo se ejecuta cada uno."
     },
     {
       "id": "c1-3",
@@ -30,11 +30,11 @@
       "tipo": "opcion",
       "opciones": [
         "La MMU no hace la escritura: la página 0 no tiene permiso de escribir, y salta al sistema operativo",
-        "Escribe en la física 127 y cambia también las instrucciones del proceso 2301, que usa ese marco",
-        "Escribe en una copia de las instrucciones que es solo suya, porque cada proceso tiene su marco"
+        "Escribe en la física 127 y cambia también las instrucciones del proceso 2301, que usa ese frame",
+        "Escribe en una copia de las instrucciones que es solo suya, porque cada proceso tiene su frame"
       ],
       "correcta": 0,
-      "explicacion": "La MMU no la hace. La 07 está en la página 0, la de las instrucciones, que está en el marco 12 con permiso de leer y ejecutar, pero no de escribir: la MMU salta al sistema operativo, como en la clase 2. Si la escritura pasara, sí cambiaría las instrucciones del 2301, porque el marco 12 es de los dos: por eso ese marco no tiene permiso de escritura. Y no hay una copia privada de las instrucciones: las dos tablas llevan la página 0 al mismo marco."
+      "explicacion": "La MMU no la hace. La 07 está en la página 0, la de las instrucciones, que está en el frame 12 con permiso de leer y ejecutar, pero no de escribir: la MMU salta al sistema operativo, como en la clase 2. Si la escritura pasara, sí cambiaría las instrucciones del 2301, porque el frame 12 es de los dos: por eso ese frame no tiene permiso de escritura. Y no hay una copia privada de las instrucciones: las dos tablas llevan la página 0 al mismo frame."
     }
   ]
 }

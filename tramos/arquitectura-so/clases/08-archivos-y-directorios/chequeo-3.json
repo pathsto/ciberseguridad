@@ -7,29 +7,29 @@
       "opciones": [
         "Porque `df` tarda en actualizarse; la línea dice que el archivo ya está borrado, con 0 bytes, y en un rato se ve el espacio libre",
         "Porque `rm` falló sin avisar; la línea dice que el archivo todavía tiene su nombre y ocupa 18 GB en `/var/log`",
-        "Porque `caja` todavía tiene el archivo abierto: el inodo 131090 ya no tiene nombres (0 enlaces), pero sigue existiendo con unos 18 GB"
+        "Porque `caja` todavía tiene el archivo abierto: el inode 131090 ya no tiene nombres (0 enlaces), pero sigue existiendo con unos 18 GB"
       ],
       "correcta": 2,
-      "explicacion": "`rm` quitó el único nombre, así que el número de enlaces llegó a 0, pero `caja` tiene el archivo abierto en su descriptor 3: el núcleo no libera el inodo ni sus bytes hasta que se cierre el último descriptor. La línea de `stat -L` lo muestra: inodo 131090, 0 enlaces y 18 253 611 008 bytes, unos 18 GB, lo que falta en el disco. `df` no está atrasado: dice lo que dice el sistema de archivos, y para el sistema de archivos esos bloques siguen ocupados. Y `rm` no falló: si el nombre siguiera, `ls -l /proc/812/fd` no mostraría `(deleted)` y el número de enlaces sería 1."
+      "explicacion": "`rm` quitó el único nombre, así que el número de enlaces llegó a 0, pero `caja` tiene el archivo abierto en su descriptor 3: el kernel no libera el inode ni sus bytes hasta que se cierre el último descriptor. La línea de `stat -L` lo muestra: inode 131090, 0 enlaces y 18 253 611 008 bytes, unos 18 GB, lo que falta en el disco. `df` no está atrasado: dice lo que dice el sistema de archivos, y para el sistema de archivos esos bloques siguen ocupados. Y `rm` no falló: si el nombre siguiera, `ls -l /proc/812/fd` no mostraría `(deleted)` y el número de enlaces sería 1."
     },
     {
       "id": "c3-2",
       "enunciado": "¿Por qué `du -sh /var/log` dice 41M si el archivo de 18 GB sigue ocupando el disco?",
       "tipo": "opcion",
       "opciones": [
-        "Porque `du` no cuenta los archivos que son de root, y `caja` corre como root y es dueño del registro",
+        "Porque `du` no cuenta los archivos que son de root, y `caja` corre como root y es dueño del log",
         "Porque `du` suma lo que encuentra recorriendo directorios, y el archivo ya no tiene ningún nombre",
         "Porque `du` redondea los tamaños, y con archivos tan grandes el redondeo se come los gigas"
       ],
       "correcta": 1,
-      "explicacion": "`du` llega a cada archivo recorriendo directorios: lee las entradas de `/var/log` y sus subdirectorios y suma lo que ocupa cada inodo que encuentra. El inodo 131090 ya no está en ninguna entrada de ningún directorio, así que `du` no tiene cómo llegar a él. `df`, en cambio, pregunta al sistema de archivos cuántos bloques tiene ocupados, y esos bloques siguen ocupados. Por eso, cuando `df` y `du` no coinciden por mucho, una causa posible es un archivo borrado que sigue abierto. `du` corrió con `sudo`, así que pudo leer todas las carpetas: no es un problema de permisos, y tampoco de redondeo."
+      "explicacion": "`du` llega a cada archivo recorriendo directorios: lee las entradas de `/var/log` y sus subdirectorios y suma lo que ocupa cada inode que encuentra. El inode 131090 ya no está en ninguna entrada de ningún directorio, así que `du` no tiene cómo llegar a él. `df`, en cambio, pregunta al sistema de archivos cuántos bloques tiene ocupados, y esos bloques siguen ocupados. Por eso, cuando `df` y `du` no coinciden por mucho, una causa posible es un archivo borrado que sigue abierto. `du` corrió con `sudo`, así que pudo leer todas las carpetas: no es un problema de permisos, y tampoco de redondeo."
     },
     {
       "id": "c3-3",
       "enunciado": "¿Qué harías para recuperar el espacio, qué mirarías antes y qué no prueban estas salidas? Decí también qué resultado te haría cambiar de idea.",
       "tipo": "abierta",
-      "respuesta_modelo": "El espacio vuelve cuando `caja` cierre el descriptor 3: reiniciando `caja` (o pidiéndole que reabra su registro, si tiene esa opción) o, si no se puede cortar ahora, vaciando el archivo por su descriptor, por ejemplo con `: > /proc/812/fd/3`, que lo deja en 0 bytes sin cerrarlo. Antes miraría si en ese archivo hay ventas que hagan falta: mientras `caja` lo tenga abierto, todavía se puede copiar desde `/proc/812/fd/3`; después de cerrarlo, se pierden. También miraría cómo se reinicia `caja` sin cortar una venta a la mitad. Y hay que pensar adónde va a escribir después: al volver a abrir `/var/log/caja.log` creará un archivo nuevo, pero mientras no lo reabra va a seguir escribiendo en el inodo sin nombre. Después de actuar, comprobaría con `df -h /` que el uso bajó unos 18 GB. Las salidas no prueban que no haya otros archivos borrados y abiertos en otros procesos, ni por qué el registro creció tanto, ni que no vaya a volver a pasar: falta una rotación del registro. Cambiaría de idea si, después de reiniciar `caja`, `df` siguiera en 100 %: habría otro proceso con el archivo abierto, o la causa sería otra.",
-      "explicacion": "Lo que decide es la regla de `unlink`: el archivo se libera cuando no le quedan nombres **ni** descriptores abiertos. El `rm` resolvió la primera mitad; falta la segunda, y la tiene `caja`. Una respuesta que propone borrar más archivos libera algo, pero no los 18 GB. Una que reinicia `caja` sin mirar qué había en el registro puede perder las ventas del día. Y una que no vuelve a medir con `df` no comprueba nada."
+      "respuesta_modelo": "El espacio vuelve cuando `caja` cierre el descriptor 3: reiniciando `caja` (o pidiéndole que reabra su log (archivo de registro), si tiene esa opción) o, si no se puede cortar ahora, vaciando el archivo por su descriptor, por ejemplo con `: > /proc/812/fd/3`, que lo deja en 0 bytes sin cerrarlo. Antes miraría si en ese archivo hay ventas que hagan falta: mientras `caja` lo tenga abierto, todavía se puede copiar desde `/proc/812/fd/3`; después de cerrarlo, se pierden. También miraría cómo se reinicia `caja` sin cortar una venta a la mitad. Y hay que pensar adónde va a escribir después: al volver a abrir `/var/log/caja.log` creará un archivo nuevo, pero mientras no lo reabra va a seguir escribiendo en el inode sin nombre. Después de actuar, comprobaría con `df -h /` que el uso bajó unos 18 GB. Las salidas no prueban que no haya otros archivos borrados y abiertos en otros procesos, ni por qué el log creció tanto, ni que no vaya a volver a pasar: falta una rotación del log. Cambiaría de idea si, después de reiniciar `caja`, `df` siguiera en 100 %: habría otro proceso con el archivo abierto, o la causa sería otra.",
+      "explicacion": "Lo que decide es la regla de `unlink`: el archivo se libera cuando no le quedan nombres **ni** descriptores abiertos. El `rm` resolvió la primera mitad; falta la segunda, y la tiene `caja`. Una respuesta que propone borrar más archivos libera algo, pero no los 18 GB. Una que reinicia `caja` sin mirar qué había en el log puede perder las ventas del día. Y una que no vuelve a medir con `df` no comprueba nada."
     }
   ]
 }

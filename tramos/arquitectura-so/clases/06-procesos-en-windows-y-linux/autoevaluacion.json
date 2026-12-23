@@ -10,7 +10,7 @@
         "Sí, pero solo con una CPU: con varias, cada hilo corre en la suya y las sumas no se pisan"
       ],
       "correcta": 0,
-      "explicacion": "No tiene razón. El contexto de un hilo en Windows son sus registros, sus pilas y su bloque de entorno, no los datos globales: esos están en el espacio de direcciones del proceso, que todos sus hilos comparten. Es la condición de carrera de la clase 5: cargar, sumar y guardar son tres instrucciones, y que cada hilo tenga sus registros es justamente lo que permite que dos hilos carguen el mismo valor y guarden el mismo resultado. Con varias CPU no se arregla, se agrava: los dos hilos pueden estar en la sección crítica al mismo tiempo. Lo que falta, en Windows y en Linux, es exclusión mutua."
+      "explicacion": "No tiene razón. El contexto de un hilo en Windows son sus registros, sus pilas y su bloque de entorno, no los datos globales: esos están en el espacio de direcciones del proceso, que todos sus hilos comparten. Es la race condition (condición de carrera) de la clase 5: cargar, sumar y guardar son tres instrucciones, y que cada hilo tenga sus registros es justamente lo que permite que dos hilos carguen el mismo valor y guarden el mismo resultado. Con varias CPU no se arregla, se agrava: los dos hilos pueden estar en la sección crítica al mismo tiempo. Lo que falta, en Windows y en Linux, es exclusión mutua."
     },
     {
       "id": "final-2",

@@ -37,7 +37,7 @@ Arrancá la máquina virtual con Debian de la clase 3. Hace falta `sudo`; si tu 
    ```
 
    Para tu computadora: si es Linux o macOS, `uname -r` en una terminal; si es Windows, `ver` en el Símbolo del sistema, que muestra la versión de Windows. `head -2 /etc/os-release` sirve solo si tu computadora es Linux: en macOS ese archivo no existe (la versión la muestra `sw_vers`), y en Windows no existen ni el archivo ni el comando `head`; en esos casos, anotá «no existe» en la casilla. Compará cada casilla con tu predicción.
-5. **El dibujo.** Dibujá en papel la pila de tu computadora, como el diagrama de la lectura 1: el hardware, el sistema de tu computadora, VirtualBox, la máquina virtual y los dos contenedores. En cada capa anotá qué núcleo atiende a los programas de esa capa y de dónde salen sus archivos de sistema, con la salida que lo respalda al lado. Distinguí lo que muestra una salida de lo que sabés por cómo está armado cada lugar: un `uname -r` igual en dos capas no prueba por sí solo que sea el mismo núcleo, y un `/etc/os-release` igual no dice quién atiende a los programas. Marcá en el dibujo qué cambia y qué queda igual cuando la misma tarea, `uname -r; head -2 /etc/os-release`, se corre en cada lugar.
+5. **El dibujo.** Dibujá en papel la pila de tu computadora, como el diagrama de la lectura 1: el hardware, el sistema de tu computadora, VirtualBox, la máquina virtual y los dos contenedores. En cada capa anotá qué kernel atiende a los programas de esa capa y de dónde salen sus archivos de sistema, con la salida que lo respalda al lado. Distinguí lo que muestra una salida de lo que sabés por cómo está armado cada lugar: un `uname -r` igual en dos capas no prueba por sí solo que sea el mismo kernel, y un `/etc/os-release` igual no dice quién atiende a los programas. Marcá en el dibujo qué cambia y qué queda igual cuando la misma tarea, `uname -r; head -2 /etc/os-release`, se corre en cada lugar.
 
 **Para retomar:** guardá la tabla con predicciones y resultados, las salidas y el dibujo.
 
@@ -51,7 +51,7 @@ Arrancá la máquina virtual con Debian de la clase 3. Hace falta `sudo`; si tu 
 
    **Antes de mirar**, anotá: qué PID esperás que tenga `sleep` adentro y afuera, con qué cuenta esperás que figure en la máquina virtual y qué nombre de máquina va a mostrar `hostname` adentro.
 2. Comprobalo con `sudo docker top prueba -o pid,ppid,user,args`, con `ps -o pid,ppid,user,args -p <PID>` (el PID que dio `docker top`), con `sudo docker exec prueba ps` y con `hostname` adentro (`sudo docker exec prueba hostname`) y afuera.
-3. Compará los espacios de nombres: `readlink /proc/self/ns/pid /proc/self/ns/uts` en la máquina virtual, `sudo docker exec prueba readlink /proc/1/ns/pid` y `sudo readlink /proc/<PID>/ns/pid` desde la máquina virtual. ¿Qué dos coinciden y qué te dice eso?
+3. Compará los namespaces: `readlink /proc/self/ns/pid /proc/self/ns/uts` en la máquina virtual, `sudo docker exec prueba readlink /proc/1/ns/pid` y `sudo readlink /proc/<PID>/ns/pid` desde la máquina virtual. ¿Qué dos coinciden y qué te dice eso?
 4. **Una señal al PID 1.** Anotá qué esperás que pase con el contenedor si le mandás desde la máquina virtual la señal de terminar: `sudo kill <PID>`. Probalo y mirá `sudo docker ps`. Después medí cuánto tarda en pararse: `time sudo docker stop prueba`. Buscá en [pid_namespaces(7)](https://man7.org/linux/man-pages/man7/pid_namespaces.7.html), en «The namespace init process», y en [docker container stop](https://docs.docker.com/reference/cli/docker/container/stop/), qué explica lo que viste.
 5. **Los topes.** Antes de cada comando, anotá qué esperás de cada línea:
 
@@ -68,7 +68,7 @@ Arrancá la máquina virtual con Debian de la clase 3. Hace falta `sudo`; si tu 
    sudo docker run --rm --memory 64m alpine:3.22 sh -c 'head -c 200m /dev/zero | tail > /dev/null'; echo "salida: $?"
    ```
 
-   Buscá en la sección «Memory Interface Files» de [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html), en `memory.max`, qué hace el núcleo cuando un grupo llega a su tope.
+   Buscá en la sección «Memory Interface Files» de [Control Group v2](https://docs.kernel.org/admin-guide/cgroup-v2.html), en `memory.max`, qué hace el kernel cuando un grupo llega a su tope.
 
 Al final, `sudo docker ps -a` no tiene que mostrar ningún contenedor: con `--rm`, cada uno se borró al terminar.
 
@@ -94,7 +94,7 @@ Vas a usar el árbol `/srv/ferreteria` y las cuentas de la clase 9. Si ya no est
 
 Caso ficticio. El sobrino probó el programa de etiquetas en la máquina virtual de la ferretería y le dejó a Marta este informe:
 
-«1. El contenedor usa Debian completo, núcleo incluido: corrí `uname -r` en el contenedor de `debian:trixie` y dio un núcleo de la serie 6.12, que es el de Debian 13.
+«1. El contenedor usa Debian completo, kernel incluido: corrí `uname -r` en el contenedor de `debian:trixie` y dio un kernel de la serie 6.12, que es el de Debian 13.
 2. Lo corrí con `--cpus 0.5` para que no le saque CPU a lo demás, pero no sirvió: adentro `nproc` dio lo mismo que en la máquina virtual.
 3. `docker stop` tardó diez segundos porque el contenedor tiene que apagar su sistema, como una máquina virtual cuando se apaga.
 4. Los sueldos están a salvo aunque monte `/srv/ferreteria` entero: `sueldos.txt` está en 600 y es de Marta, y el contenedor no es Marta.»
@@ -105,4 +105,4 @@ Entregá tu dictamen sobre cada afirmación, el `docker run` que firmarías para
 
 **Para retomar:** guardá tu predicción, la evidencia y el dictamen antes de abrir la solución.
 
-> **Fuente:** [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/), de Docker, y el resto de la documentación de Docker solo se enlazan (Apache 2.0). [Containers vs. virtual machines](https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm), de Microsoft, tiene licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es); acá solo se enlaza. El paquete `docker.io` es el de [Debian 13](https://packages.debian.org/trixie/docker.io). Las páginas de manual y la documentación del núcleo solo se enlazan. El caso y el informe del sobrino son propios.
+> **Fuente:** [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/), de Docker, y el resto de la documentación de Docker solo se enlazan (Apache 2.0). [Containers vs. virtual machines](https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm), de Microsoft, tiene licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es); acá solo se enlaza. El paquete `docker.io` es el de [Debian 13](https://packages.debian.org/trixie/docker.io). Las páginas de manual y la documentación del kernel solo se enlazan. El caso y el informe del sobrino son propios.

@@ -29,13 +29,13 @@ write(2, "open: No such file or directory\n", 32open: No such file or directory
 
 Pidió una explicación y recibió esta, ordenada y segura. **Tiene tres afirmaciones equivocadas.**
 
-1. `openat` devuelve 3 porque el proceso ya tenía abiertos el 0, el 1 y el 2, y el núcleo da el descriptor libre de número más bajo.
-2. El tercer `read` devuelve 4 porque solo quedaban 4 bytes: no es un error, y después de esa lectura el desplazamiento queda en 24.
-3. El cuarto `read` devuelve 0 porque el núcleo no pudo leer más: si hubiera llegado al final del archivo, habría devuelto -1 con `ENOENT`.
+1. `openat` devuelve 3 porque el proceso ya tenía abiertos el 0, el 1 y el 2, y el kernel da el descriptor libre de número más bajo.
+2. El tercer `read` devuelve 4 porque solo quedaban 4 bytes: no es un error, y después de esa lectura el offset queda en 24.
+3. El cuarto `read` devuelve 0 porque el kernel no pudo leer más: si hubiera llegado al final del archivo, habría devuelto -1 con `ENOENT`.
 4. Cada `write(1, ...)` escribe en la salida estándar, que el proceso ya tenía abierta al arrancar, los bytes que trajo el `read` anterior.
-5. Cada línea de la traza es una llamada al sistema: la CPU pasa a modo núcleo, el núcleo atiende el pedido y la CPU vuelve a modo usuario con el resultado.
-6. Quien escribió `leer` no puso ninguna instrucción de trampa: `open`, `read`, `write` y `close` son funciones de la biblioteca de C, y son ellas las que la ejecutan.
-7. Con `stok.txt`, el núcleo devuelve -1 con `ENOENT`, y el texto `open: No such file or directory` lo escribe `leer` con `perror`, a partir del error guardado en `errno`.
+5. Cada línea de la traza es una llamada al sistema: la CPU pasa a modo kernel, el kernel atiende el pedido y la CPU vuelve a modo usuario con el resultado.
+6. Quien escribió `leer` no puso ninguna instrucción trap: `open`, `read`, `write` y `close` son funciones de la biblioteca de C, y son ellas las que la ejecutan.
+7. Con `stok.txt`, el kernel devuelve -1 con `ENOENT`, y el texto `open: No such file or directory` lo escribe `leer` con `perror`, a partir del error guardado en `errno`.
 8. Con `stok.txt`, `leer` sigue adelante con el descriptor -1, y el `read` siguiente falla por un descriptor inválido; por eso el programa termina con error.
 9. Con 5 bytes por lectura, `stock.txt` necesitaría 5 llamadas a `read`: 24 entre 5, redondeado hacia arriba, da 5, y la última trae los 4 bytes que quedan.
 

@@ -17,7 +17,7 @@
   },
   "objetivos": [
     "Identificar qué parte del estado de un proceso es propia (identificador, registros, memoria de datos, archivos abiertos) y qué puede compartir con otra copia del mismo programa.",
-    "Traducir la misma dirección virtual en dos procesos y explicar por qué una llega al mismo marco y otra no.",
+    "Traducir la misma dirección virtual en dos procesos y explicar por qué una llega al mismo frame y otra no.",
     "Trazar a mano los estados en ejecución, listo y bloqueado de dos procesos y calcular cuánto tiempo trabaja la CPU.",
     "Comprobar en Linux, con ps y /proc, los identificadores, el padre, el estado y los recursos de dos copias de un programa propio.",
     "Decidir qué orden y qué regla de cambio aprovechan mejor la CPU cuando un proceso espera entrada y salida."
@@ -55,7 +55,7 @@
     {
       "ref": "pid-wiki",
       "grupo": "base",
-      "para_que": "En castellano. Qué es el identificador de proceso y cómo lo asigna el núcleo."
+      "para_que": "En castellano. Qué es el identificador de proceso y cómo lo asigna el kernel."
     },
     {
       "ref": "paginas-man-procesos",

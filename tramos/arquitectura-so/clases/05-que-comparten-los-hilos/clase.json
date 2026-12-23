@@ -16,8 +16,8 @@
     "comprobar": "Antes de correr cada comando, anotá qué esperás que muestre para cada hilo y compará. Antes de pedirle al simulador la respuesta, escribí la traza entera. Si tu traza dice que un hilo carga un valor que el otro todavía no guardó, o que un hilo usa el registro del otro, hay un error: buscalo antes de mirar."
   },
   "objetivos": [
-    "Identificar qué comparten los hilos de un proceso (instrucciones, datos globales, montón, archivos abiertos y PID) y qué tiene propio cada uno (registros, contador de programa y pila).",
-    "Traducir direcciones de dos hilos con la tabla de su proceso y explicar por qué una variable global llega al mismo marco y una local no.",
+    "Identificar qué comparten los hilos de un proceso (instrucciones, datos globales, heap, archivos abiertos y PID) y qué tiene propio cada uno (registros, contador de programa y pila).",
+    "Traducir direcciones de dos hilos con la tabla de su proceso y explicar por qué una variable global llega al mismo frame y una local no.",
     "Trazar a mano la intercalación de dos hilos que suman en una variable compartida y calcular cuántas sumas se pierden.",
     "Comprobar en Linux, con ps -L y /proc/[pid]/task, los hilos, los archivos abiertos y las regiones de memoria de un programa propio.",
     "Decidir entre hilos y procesos según qué datos tienen que compartir las tareas y qué riesgo trae compartirlos."
@@ -55,7 +55,7 @@
     {
       "ref": "condicion-carrera-wiki",
       "grupo": "profundizar",
-      "para_que": "En castellano. Ejemplos de condiciones de carrera fuera de un programa de prueba, como dos reservas de la misma butaca, y por qué pueden ser un problema de seguridad."
+      "para_que": "En castellano. Ejemplos de race conditions fuera de un programa de prueba, como dos reservas de la misma butaca, y por qué pueden ser un problema de seguridad."
     },
     {
       "ref": "multithreading-computerphile",

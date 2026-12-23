@@ -37,15 +37,15 @@ Tres filas en un listado, una en el otro. ¿Es el mismo programa armado de otra 
 
 ## Qué es un proceso para Windows
 
-La documentación de Windows separa las dos cosas con claridad. Un **proceso** reúne los recursos que hacen falta para ejecutar un programa: un espacio de direcciones virtual, el código ejecutable, *handles* abiertos a objetos del sistema, un contexto de seguridad, un identificador de proceso único, variables de entorno, una clase de prioridad, un tamaño mínimo y máximo de su conjunto de trabajo, y **al menos un hilo**. Todo proceso arranca con un solo hilo, el **hilo principal** (*primary thread*), y cualquiera de sus hilos puede crear otros.
+La documentación de Windows separa las dos cosas con claridad. Un **proceso** reúne los recursos que hacen falta para ejecutar un programa: un espacio de direcciones virtual, el código ejecutable, *handles* abiertos a objetos del sistema, un contexto de seguridad, un identificador de proceso único, variables de entorno, una clase de prioridad, un tamaño mínimo y máximo de su working set (conjunto de trabajo), y **al menos un hilo**. Todo proceso arranca con un solo hilo, el **hilo principal** (*primary thread*), y cualquiera de sus hilos puede crear otros.
 
-Un **hilo** es lo que el sistema elige para ejecutar: el que corre es el hilo, no el proceso. Todos los hilos de un proceso comparten su espacio de direcciones y sus recursos. Cada hilo tiene, además, sus manejadores de excepciones, su prioridad, su almacenamiento local, un identificador de hilo único y su **contexto**: sus registros, una pila en modo núcleo y una pila de usuario dentro del espacio de direcciones del proceso.
+Un **hilo** es lo que el sistema elige para ejecutar: el que corre es el hilo, no el proceso. Todos los hilos de un proceso comparten su espacio de direcciones y sus recursos. Cada hilo tiene, además, sus exception handlers (manejadores de excepciones), su prioridad, su almacenamiento local, un identificador de hilo único y su **contexto**: sus registros, una pila en modo kernel (núcleo) y una pila de usuario dentro del espacio de direcciones del proceso.
 
 Es el mismo reparto de la clase 5: los registros y la pila son de cada hilo; la memoria y lo abierto, del proceso. Un **handle** es la forma en que un proceso usa un objeto del sistema: un archivo, pero también un hilo, otro proceso o un evento. Cada handle es una entrada en una tabla que el sistema mantiene, y `HandleCount` dice cuántos tiene abiertos el proceso.
 
 ## Qué es un proceso para Linux
 
-El núcleo de Linux cuenta la historia de otra manera, aunque llega al mismo lugar. Un hilo se crea con la llamada `clone` y una opción, `CLONE_THREAD`, que lo pone en el **grupo de hilos** de quien lo crea. Todos los hilos de un grupo comparten un PID, que adentro del núcleo se llama **TGID** (*thread group identifier*), y `getpid` devuelve ese número. Cada hilo tiene además su **TID**, único en todo el sistema, que en `ps` es la columna `LWP`. El primer hilo del grupo tiene un TID igual al PID.
+El kernel de Linux cuenta la historia de otra manera, aunque llega al mismo lugar. Un hilo se crea con la llamada `clone` y una opción, `CLONE_THREAD`, que lo pone en el **grupo de hilos** de quien lo crea. Todos los hilos de un grupo comparten un PID, que adentro del kernel se llama **TGID** (*thread group identifier*), y `getpid` devuelve ese número. Cada hilo tiene además su **TID**, único en todo el sistema, que en `ps` es la columna `LWP`. El primer hilo del grupo tiene un TID igual al PID.
 
 Por eso la página de manual de `clone` llama «procesos» a los hilos de un grupo, y `ps` sin `-L` muestra uno solo: lo que hace un proceso, para las herramientas y para quien usa el sistema, es compartir el PID.
 

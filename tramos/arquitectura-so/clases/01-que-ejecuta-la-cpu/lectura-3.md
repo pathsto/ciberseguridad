@@ -13,7 +13,7 @@ Por eso quien programa tiene que cuidar que el contador de programa nunca llegue
 
 ## Por qué importa en seguridad
 
-Si un programa guarda lo que entra por la bandeja de entrada en un buzón al que después llega el contador de programa, ese número se ejecuta. Quien escribe la entrada elige, sin saberlo o a propósito, una instrucción que la CPU va a ejecutar. Hay software malicioso que busca justamente eso en computadoras reales: meter su propio código en la zona de datos de otro programa y lograr que se ejecute, por ejemplo con un [desbordamiento de búfer](https://es.wikipedia.org/wiki/Desbordamiento_de_b%C3%BAfer).
+Si un programa guarda lo que entra por la bandeja de entrada en un buzón al que después llega el contador de programa, ese número se ejecuta. Quien escribe la entrada elige, sin saberlo o a propósito, una instrucción que la CPU va a ejecutar. Hay software malicioso que busca justamente eso en computadoras reales: meter su propio código en la zona de datos de otro programa y lograr que se ejecute, por ejemplo con un [buffer overflow](https://es.wikipedia.org/wiki/Desbordamiento_de_b%C3%BAfer).
 
 Para prevenirlo, muchas CPU pueden marcar zonas de la memoria como solo para datos, con el [bit NX](https://es.wikipedia.org/wiki/Bit_NX) (*No eXecute*, no ejecutar): lo que está ahí no se puede ejecutar como instrucción. Cómo lo usa el sistema operativo es tema de las clases siguientes del tramo.
 

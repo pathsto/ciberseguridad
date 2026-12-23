@@ -4,7 +4,7 @@ Un directorio tiene los mismos diez caracteres, pero lo que se lee, se escribe o
 
 ## Qué protege cada letra
 
-En la clase 8 viste que un directorio es una lista de pares (nombre, número de inodo). Las tres letras hablan de esa lista:
+En la clase 8 viste que un directorio es una lista de pares (nombre, número de inode). Las tres letras hablan de esa lista:
 
 | Letra | En un directorio permite | Comando que la necesita |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ En la clase 8 viste que un directorio es una lista de pares (nombre, número de 
 | `w` | Cambiar la lista: crear, borrar o renombrar entradas (junto con `x`) | `touch`, `rm`, `mv` |
 | `x` | Buscar un nombre en la lista y pasar a lo que nombra: también se llama permiso de **búsqueda** (*search*) | `cd` y cualquier ruta que pase por ahí |
 
-Al resolver una ruta, el núcleo busca cada componente en el directorio donde está parado. Para buscar ahí, necesita la `x` de ese directorio, con la clase que le toque a la cuenta. Si falta, el recorrido se corta con `EACCES`, aunque el archivo del final tenga todos los permisos. Es el tercer motivo para que una ruta se corte, después de `ENOENT` y `ENOTDIR`.
+Al resolver una ruta, el kernel busca cada componente en el directorio donde está parado. Para buscar ahí, necesita la `x` de ese directorio, con la clase que le toque a la cuenta. Si falta, el recorrido se corta con `EACCES`, aunque el archivo del final tenga todos los permisos. Es el tercer motivo para que una ruta se corte, después de `ENOENT` y `ENOTDIR`.
 
 ## Un caso resuelto: pasar sin mirar
 
@@ -68,12 +68,12 @@ $ sudo -u tomas strace -e trace=unlinkat rm -f /srv/ferreteria/pedidos/proveedor
 unlinkat(AT_FDCWD, "/srv/ferreteria/pedidos/proveedor.txt", 0) = 0
 ```
 
-El archivo es del grupo `marta`, así que para Tomás cuentan los permisos de las demás: `---`. No puede leerlo ni escribirlo. Pero `pedidos` le da `rwx` con el grupo, y borrar cambia `pedidos`, no `proveedor.txt`. (Sin `-f`, y si se lo corre desde una terminal, `rm` pregunta antes de borrar un archivo sin permiso de escritura; es una pregunta de `rm`, no un control del núcleo.)
+El archivo es del grupo `marta`, así que para Tomás cuentan los permisos de las demás: `---`. No puede leerlo ni escribirlo. Pero `pedidos` le da `rwx` con el grupo, y borrar cambia `pedidos`, no `proveedor.txt`. (Sin `-f`, y si se lo corre desde una terminal, `rm` pregunta antes de borrar un archivo sin permiso de escritura; es una pregunta de `rm`, no un control del kernel.)
 
-Por eso existe la `t` de `/tmp`, que es `drwxrwxrwt`: todas las cuentas pueden crear archivos ahí, pero esa última letra, el **bit pegajoso** (*sticky bit*), hace que un archivo de esa carpeta solo lo puedan borrar o renombrar su dueño, el dueño de la carpeta o root.
+Por eso existe la `t` de `/tmp`, que es `drwxrwxrwt`: todas las cuentas pueden crear archivos ahí, pero esa última letra, el **sticky bit** (bit pegajoso), hace que un archivo de esa carpeta solo lo puedan borrar o renombrar su dueño, el dueño de la carpeta o root.
 
 ## Ahora completalo vos
 
 En papel, sin seguir leyendo. Marta cambia `precios` a `drwxr-x---` (750). Lucía intenta `cat /srv/ferreteria/precios/lista.txt`; Tomás intenta `cat` de la misma lista y después `rm -f /srv/ferreteria/precios/lista.txt`. Recorré la ruta de cada uno, componente por componente, y anotá qué funciona y qué no, y por qué letra. Va al chequeo.
 
-> **Fuente:** qué permiten `r`, `w` y `x` en un directorio y la `t` de `/tmp` se adaptaron de §9.3.1, «Propietarios y permisos», de [El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.rights-management.html), de Raphaël Hertzog y Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es); cambios: resumen con palabras propias, tabla y ejemplos propios. Que la `x` de un directorio permite entrar con `cd` y, junto con la `w`, crear archivos adentro, de §39.16 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), que solo se enlaza (sin licencia abierta). La búsqueda en cada directorio de la ruta y el `EACCES`, de [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html), «Step 2» y «Permissions»; que borrar pide escribir en el directorio que contiene el archivo y lo que hace el bit pegajoso, de [unlink(2)](https://man7.org/linux/man-pages/man2/unlink.2.html), sección «Errors», y de [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html), sección «The file type and mode»; la salida de `namei -l`, de [namei(1)](https://man7.org/linux/man-pages/man1/namei.1.html), y cuándo pregunta `rm`, de [rm(1)](https://man7.org/linux/man-pages/man1/rm.1.html), sección «Description». Las páginas de manual solo se enlazan y se resumen con palabras propias. El caso y las salidas (de pruebas propias en Debian 13) son propios.
+> **Fuente:** qué permiten `r`, `w` y `x` en un directorio y la `t` de `/tmp` se adaptaron de §9.3.1, «Propietarios y permisos», de [El manual del Administrador de Debian](https://debian-handbook.info/browse/es-ES/stable/sect.rights-management.html), de Raphaël Hertzog y Roland Mas, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.es); cambios: resumen con palabras propias, tabla y ejemplos propios. Que la `x` de un directorio permite entrar con `cd` y, junto con la `w`, crear archivos adentro, de §39.16 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), que solo se enlaza (sin licencia abierta). La búsqueda en cada directorio de la ruta y el `EACCES`, de [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html), «Step 2» y «Permissions»; que borrar pide escribir en el directorio que contiene el archivo y lo que hace el sticky bit, de [unlink(2)](https://man7.org/linux/man-pages/man2/unlink.2.html), sección «Errors», y de [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html), sección «The file type and mode»; la salida de `namei -l`, de [namei(1)](https://man7.org/linux/man-pages/man1/namei.1.html), y cuándo pregunta `rm`, de [rm(1)](https://man7.org/linux/man-pages/man1/rm.1.html), sección «Description». Las páginas de manual solo se enlazan y se resumen con palabras propias. El caso y las salidas (de pruebas propias en Debian 13) son propios.

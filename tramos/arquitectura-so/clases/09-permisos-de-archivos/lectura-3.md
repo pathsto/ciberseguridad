@@ -1,6 +1,6 @@
-# El registro que no se crea
+# El log que no se crea
 
-En la clase 7, la traza de `agenda`, el programa de turnos del consultorio de Sofía, terminaba con un `EACCES` que quedó pendiente. Este bloque te da cuatro herramientas y tres datos para decidir vos qué pasó y cómo arreglarlo.
+En la clase 7, la traza de `agenda`, el programa de turnos del consultorio de Sofía, terminaba con un `EACCES` al abrir su log (archivo de registro) que quedó pendiente. Este bloque te da cuatro herramientas y tres datos para decidir vos qué pasó y cómo arreglarlo.
 
 ## Cuatro herramientas
 
@@ -46,7 +46,7 @@ Y piensa en tres arreglos:
 
 En papel, sin seguir leyendo, anotá:
 
-- por qué el núcleo contestó `EACCES` y no `ENOENT`, si el archivo no existe, y qué letra de qué componente lo decide;
+- por qué el kernel contestó `EACCES` y no `ENOENT`, si el archivo no existe, y qué letra de qué componente lo decide;
 - cuál de los tres arreglos elegís y qué hace cada uno con las demás cuentas y los demás programas de la máquina;
 - cómo comprobarías que tu arreglo funcionó;
 - qué no prueban estas salidas.
@@ -56,7 +56,7 @@ Decidilo solo, sin ayuda: el chequeo pregunta por estos puntos.
 ## Para llevarte
 
 - `ls -l` muestra el tipo y tres grupos de tres permisos: dueño, grupo y demás. Cada grupo es un número de 0 a 7: lectura 4, escritura 2, ejecución 1.
-- El núcleo le aplica a cada cuenta **una sola** clase: la del dueño si es la dueña, la del grupo si está en el grupo del archivo, y si no, la de las demás. Las clases no se suman.
+- El kernel le aplica a cada cuenta **una sola** clase: la del dueño si es la dueña, la del grupo si está en el grupo del archivo, y si no, la de las demás. Las clases no se suman.
 - En un directorio, `r` lee la lista de nombres, `w` la cambia y `x` deja buscar un nombre y pasar. Cada carpeta de una ruta necesita su `x`; si falta, `EACCES`.
 - Lo que cambia los bytes de un archivo lo decide el archivo; lo que cambia la lista de nombres lo decide la carpeta, y la `t` agrega que hay que ser el dueño.
 

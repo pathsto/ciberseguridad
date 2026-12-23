@@ -6,7 +6,7 @@
   "saber_antes": [
     "Predecir qué puede hacer una cuenta con un archivo según su clase en cada carpeta del camino, y distinguir un `EACCES` de un `ENOENT`, con el árbol `/srv/ferreteria` y las cuentas de la clase 9 de este tramo.",
     "Explicar que root pasa los controles de permisos de archivos pero no un montaje en solo lectura, como en la clase 10.",
-    "Explicar que lanzar un programa crea un proceso hijo con su propia carpeta actual, como en las clases 4 y 6, y que el núcleo atiende cada llamada al sistema, como en la clase 7."
+    "Explicar que lanzar un programa crea un proceso hijo con su propia carpeta actual, como en las clases 4 y 6, y que el kernel atiende cada llamada al sistema, como en la clase 7."
   ],
   "entender": [
     "Cómo convierte Bash una línea en un comando: qué reemplaza antes de lanzarlo (variables, `*`), por qué una variable sin comillas puede cambiar de qué archivo se habla y qué código de salida deja un script.",
@@ -19,7 +19,7 @@
   "objetivos": [
     "Escribir un script de Bash que reciba una carpeta como argumento, la compruebe antes de usarla y devuelva un código de salida que diga la verdad.",
     "Predecir qué recibe un comando cuando una variable va con comillas o sin ellas, y cuando un `*` encuentra nombres o no encuentra ninguno.",
-    "Distinguir lo que significa un falso de `-d` o de `-r` según el error que da el núcleo, y comprobarlo con `stat` y `namei`.",
+    "Distinguir lo que significa un falso de `-d` o de `-r` según el error que da el kernel, y comprobarlo con `stat` y `namei`.",
     "Decidir con qué cuenta correr un informe de permisos y dónde instalar el script para que esa cuenta pueda ejecutarlo sin poder modificarlo."
   ],
   "requiere": [
@@ -143,7 +143,7 @@
       "tipo": "error_plantado",
       "archivo": "error.md",
       "solucion": "error-solucion.md",
-      "pista": "Para cada afirmación, preguntate quién hace lo que se describe: Bash antes de lanzar el comando, el comando mismo o el núcleo, y para qué cuenta. Después fijate si el dato que da es cierto y si la conclusión sale de ese dato.",
+      "pista": "Para cada afirmación, preguntate quién hace lo que se describe: Bash antes de lanzar el comando, el comando mismo o el kernel, y para qué cuenta. Después fijate si el dato que da es cierto y si la conclusión sale de ese dato.",
       "titulo": "La guía rápida del sobrino (17 min)"
     },
     {

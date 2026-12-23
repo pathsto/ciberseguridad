@@ -1,5 +1,5 @@
 ---
-original: 7e18350ed36b
+original: e2f133060561
 ---
 # A small desk next to the CPU
 

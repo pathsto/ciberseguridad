@@ -5,7 +5,7 @@
 Copiá tu respuesta a la pregunta previa sin cambiarla. Después contestá:
 
 - Mi primera respuesta fue… Ahora respondería…
-- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, el mismo número de inodo en `stock.txt` y `respaldo.txt`, el número de enlaces que bajó de 2 a 1 o el `unlinkat` de la traza de `rm`).
+- La prueba que cambió mi respuesta, o la que la sostuvo, fue… (por ejemplo, el mismo número de inode en `stock.txt` y `respaldo.txt`, el número de enlaces que bajó de 2 a 1 o el `unlinkat` de la traza de `rm`).
 - La revisaría si…
 
 Escribí, con tus palabras y sin copiar la lectura, qué pasa desde que un programa pide abrir `pedidos/../stock.txt` hasta que recibe un descriptor: dónde arranca la búsqueda, qué se busca en cada directorio y en qué casos falla con `ENOENT` o con `ENOTDIR`.

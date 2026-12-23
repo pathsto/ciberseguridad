@@ -1,5 +1,5 @@
 ---
-original: 140d221d8b16
+original: 42c4c0b2be73
 ---
 # Solution: the report on the Delta machine
 

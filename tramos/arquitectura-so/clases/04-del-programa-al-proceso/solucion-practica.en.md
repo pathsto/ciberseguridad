@@ -1,5 +1,5 @@
 ---
-original: e626d01d1729
+original: a6ac396bdb42
 ---
 # Reference solution: two copies of your program
 

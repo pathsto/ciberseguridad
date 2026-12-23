@@ -10,7 +10,7 @@
         "Hilos: como cada uno tiene su pila y sus registros, cada hilo trabaja sobre su copia de la lista y ninguno pisa los cambios de otro"
       ],
       "correcta": 1,
-      "explicacion": "Hilos. Las tareas tienen que compartir muchos datos, la lista, y los hilos de un proceso traducen con la misma tabla de páginas: la lista está una sola vez y un cambio de un hilo lo ve el otro, como `total` en `sumador`. El precio es el del programa de la suma: si dos hilos la cambian a la vez, se pueden perder cambios, y eso se cuida aparte. Quien elige procesos traslada mal la clase 4: dos procesos del mismo programa usan las mismas direcciones virtuales, pero cada uno tiene su tabla, y la misma dirección lleva a marcos distintos, como la 15 de `contador`, que iba a la 055 en uno y a la 085 en el otro. Quien piensa que cada hilo tiene su copia confunde la pila, que sí es de cada hilo y guarda sus variables locales, con los datos del proceso, que son de todos. Para tareas separadas, que comparten poco, el libro prefiere procesos."
+      "explicacion": "Hilos. Las tareas tienen que compartir muchos datos, la lista, y los hilos de un proceso traducen con la misma tabla de páginas: la lista está una sola vez y un cambio de un hilo lo ve el otro, como `total` en `sumador`. El precio es el del programa de la suma: si dos hilos la cambian a la vez, se pueden perder cambios, y eso se cuida aparte. Quien elige procesos traslada mal la clase 4: dos procesos del mismo programa usan las mismas direcciones virtuales, pero cada uno tiene su tabla, y la misma dirección lleva a frames distintos, como la 15 de `contador`, que iba a la 055 en uno y a la 085 en el otro. Quien piensa que cada hilo tiene su copia confunde la pila, que sí es de cada hilo y guarda sus variables locales, con los datos del proceso, que son de todos. Para tareas separadas, que comparten poco, el libro prefiere procesos."
     },
     {
       "id": "c1-2",
@@ -22,7 +22,7 @@
         "El nuevo: los hilos de un proceso comparten la memoria de datos"
       ],
       "correcta": 2,
-      "explicacion": "El nuevo. Los dos hilos son del mismo proceso y traducen con la misma tabla de páginas: la misma dirección virtual lleva al mismo marco, como la 15 de `sumador`, que va a la 055 en los dos hilos. El error más común es trasladar lo de la clase 4: dos procesos del mismo programa tienen cada uno su tabla y sus datos, y ahí el otro no ve el cambio. Con hilos, lo que es de cada uno son los registros, el contador de programa y la pila, no los datos globales. Y la CPU donde corre cada hilo no cambia a qué marco llega la dirección."
+      "explicacion": "El nuevo. Los dos hilos son del mismo proceso y traducen con la misma tabla de páginas: la misma dirección virtual lleva al mismo frame, como la 15 de `sumador`, que va a la 055 en los dos hilos. El error más común es trasladar lo de la clase 4: dos procesos del mismo programa tienen cada uno su tabla y sus datos, y ahí el otro no ve el cambio. Con hilos, lo que es de cada uno son los registros, el contador de programa y la pila, no los datos globales. Y la CPU donde corre cada hilo no cambia a qué frame llega la dirección."
     },
     {
       "id": "c1-3",
@@ -34,7 +34,7 @@
         "Escribe en la 234, su propia variable, porque cada hilo traduce con su propia tabla"
       ],
       "correcta": 0,
-      "explicacion": "La escritura se hace. Hay una sola tabla, la del proceso: la 24 está en la página 2, en el marco 17, con permiso de leer y escribir, así que llega a la 174 y pisa la variable del hilo 1. La MMU solo mira la tabla y sus permisos, y la tabla no dice de qué hilo es cada página: que la página 2 sea la pila del hilo 1 es una forma de usarla, no una protección. Por eso no hay salto al sistema operativo. Y no hay una tabla por hilo: la 24 lleva al mismo marco para los dos. Entre procesos, la tabla de cada uno separa los datos; entre hilos de un proceso, nada los separa."
+      "explicacion": "La escritura se hace. Hay una sola tabla, la del proceso: la 24 está en la página 2, en el frame 17, con permiso de leer y escribir, así que llega a la 174 y pisa la variable del hilo 1. La MMU solo mira la tabla y sus permisos, y la tabla no dice de qué hilo es cada página: que la página 2 sea la pila del hilo 1 es una forma de usarla, no una protección. Por eso no hay salto al sistema operativo. Y no hay una tabla por hilo: la 24 lleva al mismo frame para los dos. Entre procesos, la tabla de cada uno separa los datos; entre hilos de un proceso, nada los separa."
     }
   ]
 }

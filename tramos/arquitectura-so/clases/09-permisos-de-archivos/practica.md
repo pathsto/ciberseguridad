@@ -61,7 +61,7 @@ Arrancá la máquina virtual con Debian de la clase 3. Vas a crear cuentas: hace
 
 Antes de cada comando, escribí qué esperás. Después de cada punto, devolvé lo que cambiaste a como estaba en el tramo 2.
 
-1. **Una sola clase.** Como Marta, sacale la escritura a la dueña: `sudo -u marta chmod u-w /srv/ferreteria/stock.txt`. Probá agregar una línea como Marta y como Tomás. Explicá el resultado con la regla del núcleo. Después probá `sudo -u marta chmod u+w /srv/ferreteria/stock.txt`: ¿por qué funciona, si Marta no podía escribir el archivo?
+1. **Una sola clase.** Como Marta, sacale la escritura a la dueña: `sudo -u marta chmod u-w /srv/ferreteria/stock.txt`. Probá agregar una línea como Marta y como Tomás. Explicá el resultado con la regla del kernel. Después probá `sudo -u marta chmod u+w /srv/ferreteria/stock.txt`: ¿por qué funciona, si Marta no podía escribir el archivo?
 2. **Leer sin pasar y pasar sin leer.** Poné `precios` en 754 y probá como Lucía `ls`, `ls -l` y `cat` de `precios/lista.txt`. Después poné `precios` en 751 y repetí. Armá una tabla de qué permitió la `r` sola y qué permitió la `x` sola.
 3. **Borrar sin poder escribir.** Como Marta, creá `pedidos/proveedor.txt` y dejalo en 440:
 

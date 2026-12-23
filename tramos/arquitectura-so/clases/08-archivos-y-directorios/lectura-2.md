@@ -1,10 +1,10 @@
 # Dos nombres, un archivo
 
-Si el nombre está en el directorio y no en el inodo, nada impide que dos entradas apunten al mismo inodo. Este bloque muestra qué pasa entonces, qué hace de verdad `rm` y un caso para completar.
+Si el nombre está en el directorio y no en el inode, nada impide que dos entradas apunten al mismo inode. Este bloque muestra qué pasa entonces, qué hace de verdad `rm` y un caso para completar.
 
 ## Un enlace duro
 
-La lista de precios de la ferretería, `precios/lista.txt`, tiene 45 bytes. La dueña quiere verla también desde `pedidos`. Con `ln`, sin opciones, se crea un **enlace duro** (*hard link*): una entrada nueva, en otro directorio o en el mismo, que apunta al inodo que ya existía. `stat -c '%i %h %s %n'` muestra el número de inodo, la cantidad de enlaces, el tamaño y el nombre. En la prueba propia:
+La lista de precios de la ferretería, `precios/lista.txt`, tiene 45 bytes. La dueña quiere verla también desde `pedidos`. Con `ln`, sin opciones, se crea un **enlace duro** (*hard link*): una entrada nueva, en otro directorio o en el mismo, que apunta al inode que ya existía. `stat -c '%i %h %s %n'` muestra el número de inode, la cantidad de enlaces, el tamaño y el nombre. En la prueba propia:
 
 ```text
 $ strace -e trace=linkat ln precios/lista.txt pedidos/lista.txt
@@ -14,8 +14,8 @@ $ stat -c '%i %h %s %n' precios/lista.txt pedidos/lista.txt
 10812067 2 45 pedidos/lista.txt
 ```
 
-1. **Un solo inodo.** Los dos nombres muestran el 10812067. No se copió ningún byte: `ln` le pidió al núcleo, con la llamada `linkat`, una entrada nueva en `pedidos` que apunta a ese inodo.
-2. **Dos enlaces.** El inodo cuenta cuántos nombres apuntan a él: el **número de enlaces** (*link count*). Ahora es 2, y es el mismo número visto desde cualquiera de los dos nombres, porque está en el inodo.
+1. **Un solo inode.** Los dos nombres muestran el 10812067. No se copió ningún byte: `ln` le pidió al kernel, con la llamada `linkat`, una entrada nueva en `pedidos` que apunta a ese inode.
+2. **Dos enlaces.** El inode cuenta cuántos nombres apuntan a él: el **número de enlaces** (*link count*). Ahora es 2, y es el mismo número visto desde cualquiera de los dos nombres, porque está en el inode.
 3. **No hay original.** Para el sistema de archivos, los dos nombres valen lo mismo. Si se agrega una línea por uno de ellos, se ve por el otro:
 
 ```text
@@ -29,7 +29,7 @@ serrucho 7100
 
 ## Lo que hace `rm`
 
-¿Y si se borra un nombre? `rm` no usa una llamada «borrar archivo»: usa `unlinkat`, que **quita una entrada** de un directorio y le resta 1 al número de enlaces del inodo.
+¿Y si se borra un nombre? `rm` no usa una llamada «borrar archivo»: usa `unlinkat`, que **quita una entrada** de un directorio y le resta 1 al número de enlaces del inode.
 
 ```text
 $ strace -e trace=unlinkat rm precios/lista.txt
@@ -38,7 +38,7 @@ $ stat -c '%i %h %s %n' pedidos/lista.txt
 10812067 1 59 pedidos/lista.txt
 ```
 
-El archivo sigue ahí, con sus 59 bytes (los 45 de antes más los 14 de `serrucho 7100` y su fin de línea), y ahora con un solo enlace. El núcleo libera el inodo y sus bytes recién cuando se cumplen **dos** condiciones: que el número de enlaces llegue a 0 **y** que ningún proceso tenga el archivo abierto. Mientras un proceso lo tenga abierto, el archivo sigue existiendo aunque ya no tenga nombre, y el espacio sigue ocupado hasta que se cierre el último descriptor que lo usa.
+El archivo sigue ahí, con sus 59 bytes (los 45 de antes más los 14 de `serrucho 7100` y su fin de línea), y ahora con un solo enlace. El kernel libera el inode y sus bytes recién cuando se cumplen **dos** condiciones: que el número de enlaces llegue a 0 **y** que ningún proceso tenga el archivo abierto. Mientras un proceso lo tenga abierto, el archivo sigue existiendo aunque ya no tenga nombre, y el espacio sigue ocupado hasta que se cierre el último descriptor que lo usa.
 
 ## Los enlaces de un directorio
 
@@ -62,7 +62,7 @@ $ stat -c '%i %h %n' . precios pedidos pedidos/enero
 
 ## Un enlace simbólico
 
-Hay otro tipo de enlace, el **enlace simbólico** (*symbolic link*), que se crea con `ln -s`. No es otra entrada al mismo inodo: es un archivo nuevo, de otro tipo, cuyo contenido es **una ruta**. Al abrirlo, el núcleo lee esa ruta y la resuelve. Si la ruta es relativa, la resuelve desde el directorio donde está el enlace:
+Hay otro tipo de enlace, el **enlace simbólico** (*symbolic link*), que se crea con `ln -s`. No es otra entrada al mismo inode: es un archivo nuevo, de otro tipo, cuyo contenido es **una ruta**. Al abrirlo, el kernel lee esa ruta y la resuelve. Si la ruta es relativa, la resuelve desde el directorio donde está el enlace:
 
 ```text
 $ ln -s ../pedidos/lista.txt precios/atajo
@@ -70,7 +70,7 @@ $ stat -c '%i %h %F %s %N' precios/atajo
 10812068 1 symbolic link 20 'precios/atajo' -> '../pedidos/lista.txt'
 ```
 
-Otro inodo, el 10812068, de tipo *symbolic link*, con 20 bytes: los 20 caracteres de `../pedidos/lista.txt`. El número de enlaces de `lista.txt` no cambió, porque el enlace simbólico apunta a un nombre, no a un inodo. Si ese nombre desaparece o se mueve, el enlace queda **colgado** (*dangling*): sigue existiendo, pero abrirlo da `ENOENT`. A cambio, un enlace simbólico puede apuntar a un directorio y a otro sistema de archivos, algo que un enlace duro no puede, porque los números de inodo solo son únicos dentro de un mismo sistema de archivos.
+Otro inode, el 10812068, de tipo *symbolic link*, con 20 bytes: los 20 caracteres de `../pedidos/lista.txt`. El número de enlaces de `lista.txt` no cambió, porque el enlace simbólico apunta a un nombre, no a un inode. Si ese nombre desaparece o se mueve, el enlace queda **colgado** (*dangling*): sigue existiendo, pero abrirlo da `ENOENT`. A cambio, un enlace simbólico puede apuntar a un directorio y a otro sistema de archivos, algo que un enlace duro no puede, porque los números de inode solo son únicos dentro de un mismo sistema de archivos.
 
 ## Ahora completalo vos
 

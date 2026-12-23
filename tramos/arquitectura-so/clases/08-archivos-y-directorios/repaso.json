@@ -7,10 +7,10 @@
       "opciones": [
         "El 5; devuelve 100, 100 y 50, y el cuarto da -1 porque ya no quedaban bytes en el archivo",
         "El 3; devuelve 100, 100, 50 y 0, porque después de los 50 que quedaban `read` llegó al final",
-        "El 3; devuelve 100, 100, 100 y 0, porque el núcleo completa la última lectura hasta los 100 bytes pedidos"
+        "El 3; devuelve 100, 100, 100 y 0, porque el kernel completa la última lectura hasta los 100 bytes pedidos"
       ],
       "correcta": 1,
-      "explicacion": "El 3, y 100, 100, 50 y 0. `a.txt` recibió el 3 y `b.txt` el 4; al cerrar `a.txt`, el 3 quedó libre, y `open` da el descriptor libre de número más bajo. Las dos primeras lecturas traen 100 bytes cada una y dejan el desplazamiento en 200; la tercera trae los 50 que quedan, y la cuarta devuelve 0, que es como `read` dice «llegaste al final». Quien elige el 5 piensa en un contador que solo sube. Quien espera -1 al final confunde el final del archivo con un error: -1 es error, 0 es final. Y el núcleo no inventa bytes: si quedan 50, devuelve 50."
+      "explicacion": "El 3, y 100, 100, 50 y 0. `a.txt` recibió el 3 y `b.txt` el 4; al cerrar `a.txt`, el 3 quedó libre, y `open` da el descriptor libre de número más bajo. Las dos primeras lecturas traen 100 bytes cada una y dejan el offset (desplazamiento) en 200; la tercera trae los 50 que quedan, y la cuarta devuelve 0, que es como `read` dice «llegaste al final». Quien elige el 5 piensa en un contador que solo sube. Quien espera -1 al final confunde el final del archivo con un error: -1 es error, 0 es final. Y el kernel (núcleo) no inventa bytes: si quedan 50, devuelve 50."
     },
     {
       "id": "rep-2",
@@ -19,7 +19,7 @@
       "opciones": [
         "`read` devuelve -1 con `EBADF`: los descriptores son del proceso, así que el `close` de A también cerró el 3 para B",
         "B lee normalmente, porque cada hilo tiene su propia tabla de descriptores y el 3 de B sigue abierto",
-        "B lee desde el principio del archivo: el `close` de A solo borró el desplazamiento, no el descriptor"
+        "B lee desde el principio del archivo: el `close` de A solo borró el offset, no el descriptor"
       ],
       "correcta": 0,
       "explicacion": "`read` falla con `EBADF`, «descriptor inválido». Los hilos de un proceso comparten los descriptores abiertos, como viste en la clase 5: cada hilo tiene sus registros y su pila, pero la tabla de archivos abiertos es del proceso. Cuando A cierra el 3, deja de estar abierto para todos los hilos. Quien cree que cada hilo tiene su tabla confunde hilos con procesos: dos procesos creados con `fork` sí tienen cada uno su copia. Y el caso dice que nadie abrió nada en el medio: si otro `open` hubiera recibido el 3, B leería, sin darse cuenta, otro archivo. Por eso la página de `close` advierte que no conviene cerrar un descriptor que otro hilo puede estar usando."
@@ -30,11 +30,11 @@
       "tipo": "opcion",
       "opciones": [
         "Que `/proc/2210/fd` es una carpeta del disco donde el proceso 2210 guarda una copia de cada archivo que abre",
-        "Que los números 0 a 3 son los números de inodo de esos archivos, que Linux muestra en orden",
+        "Que los números 0 a 3 son los números de inode de esos archivos, que Linux muestra en orden",
         "Que el proceso 2210 tiene cuatro descriptores abiertos: 0, 1 y 2 van a la terminal, y el 3 es `ventas.csv`"
       ],
       "correcta": 2,
-      "explicacion": "Cada entrada de `/proc/<PID>/fd` es un descriptor abierto del proceso, con el nombre del número y un enlace a lo que tiene abierto, como viste en la clase 6. Los tres primeros son la entrada, la salida y la salida de errores, que acá van a la terminal; el 3 es el primer archivo que abrió, el descriptor libre más bajo, como en la clase 7. `/proc` no es una carpeta del disco: es un sistema de archivos que arma el núcleo para mostrar el estado de los procesos, y ahí no se copia nada. Y los números no son inodos: son descriptores, propios de cada proceso, que van del 0 en adelante. En esta clase vas a usar esta carpeta para encontrar un archivo que ya no tiene nombre."
+      "explicacion": "Cada entrada de `/proc/<PID>/fd` es un descriptor abierto del proceso, con el nombre del número y un enlace a lo que tiene abierto, como viste en la clase 6. Los tres primeros son la entrada, la salida y la salida de errores, que acá van a la terminal; el 3 es el primer archivo que abrió, el descriptor libre más bajo, como en la clase 7. `/proc` no es una carpeta del disco: es un sistema de archivos que arma el kernel para mostrar el estado de los procesos, y ahí no se copia nada. Y los números no son inodes: son descriptores, propios de cada proceso, que van del 0 en adelante. En esta clase vas a usar esta carpeta para encontrar un archivo que ya no tiene nombre."
     }
   ]
 }

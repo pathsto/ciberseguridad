@@ -149,7 +149,7 @@
       "url": "https://es.wikipedia.org/wiki/Cach%C3%A9_%28inform%C3%A1tica%29",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
-      "por_que": "Define acierto y fallo de caché, explica la ubicación directa, asociativa y por conjuntos, y clasifica los fallos en forzosos, de capacidad y de conflicto.",
+      "por_que": "Define hit y miss de caché, explica la ubicación directa (direct-mapped), asociativa y por conjuntos, y clasifica los misses en compulsory, capacity y conflict.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -160,7 +160,7 @@
       "url": "https://es.wikipedia.org/wiki/Memoria_virtual",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
-      "por_que": "Explica la traducción de direcciones virtuales a físicas por la MMU, la excepción cuando la página no está en memoria, el TLB, la protección por tipo de acceso y la hiperpaginación.",
+      "por_que": "Explica la traducción de direcciones virtuales a físicas por la MMU, la excepción cuando la página no está en memoria, el TLB, la protección por tipo de acceso y el thrashing.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -171,7 +171,7 @@
       "url": "https://es.wikipedia.org/wiki/Paginaci%C3%B3n_de_memoria",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
-      "por_que": "Describe páginas y marcos, la tabla de páginas de cada proceso, la división de la dirección en número de página y desplazamiento, y los pasos para atender un fallo de página.",
+      "por_que": "Describe páginas y frames, la tabla de páginas de cada proceso, la división de la dirección en número de página y offset, y los pasos para atender un page fault.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -220,7 +220,7 @@
       "url": "https://en.wikipedia.org/wiki/Popek_and_Goldberg_virtualization_requirements",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Resume el trabajo de 1974 de Popek y Goldberg: las tres propiedades de un hipervisor, la clasificación de instrucciones privilegiadas y sensibles, y la técnica de atrapar y emular.",
+      "por_que": "Resume el trabajo de 1974 de Popek y Goldberg: las tres propiedades de un hipervisor, la clasificación de instrucciones privilegiadas y sensibles, y la técnica de trap-and-emulate.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -231,7 +231,7 @@
       "url": "https://en.wikipedia.org/wiki/Second_Level_Address_Translation",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Explica la doble traducción de direcciones en una máquina virtual, las tablas sombra y la traducción de segundo nivel por hardware (EPT, RVI y las tablas de etapa 2 de ARM).",
+      "por_que": "Explica la doble traducción de direcciones en una máquina virtual, las shadow page tables y la traducción de segundo nivel por hardware (EPT, RVI y las tablas de etapa 2 de ARM).",
       "tipo": "articulo",
       "revisado": null
     },
@@ -242,7 +242,7 @@
       "url": "https://www.virtualbox.org/manual/",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "El manual del hipervisor de la práctica: cómo crear una máquina virtual, qué significan la memoria base y la cantidad de CPU, y qué combinaciones de anfitrión e invitado admite. El programa base de VirtualBox tiene licencia GPL 3; el manual, no: solo se enlaza.",
+      "por_que": "El manual del hipervisor de la práctica: cómo crear una máquina virtual, qué significan la memoria base y la cantidad de CPU, y qué combinaciones de host y guest admite. El programa base de VirtualBox tiene licencia GPL 3; el manual, no: solo se enlaza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -335,7 +335,7 @@
       "url": "https://es.wikipedia.org/wiki/Identificador_de_proceso",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
-      "por_que": "Qué es el PID y cómo lo asigna el núcleo con un contador que vuelve a empezar al llegar a un límite.",
+      "por_que": "Qué es el PID y cómo lo asigna el kernel con un contador que vuelve a empezar al llegar a un límite.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -413,7 +413,7 @@
       "url": "https://es.wikipedia.org/wiki/Condici%C3%B3n_de_carrera",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
-      "por_que": "Qué es una condición de carrera, ejemplos como dos personas que reservan la misma butaca o una cuenta con dos movimientos a la vez, y por qué puede terminar en un problema de seguridad.",
+      "por_que": "Qué es una race condition, ejemplos como dos personas que reservan la misma butaca o una cuenta con dos movimientos a la vez, y por qué puede terminar en un problema de seguridad.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -435,7 +435,7 @@
       "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "La documentación oficial de procesos e hilos en Windows: qué tiene un proceso y qué tiene un hilo («About Processes and Threads»), sus identificadores («Process Handles and Identifiers» y «Thread Handles and Identifiers»), cómo se crea un proceso («Create processes»), qué heredan los hijos y qué tipos de handle hay («Inheritance»), qué termina un proceso o un hilo («Terminating a Process» y «Terminating a Thread») y qué es el conjunto de trabajo («Process Working Set»). El texto se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/win32 de GitHub, y los ejemplos de código, con licencia MIT.",
+      "por_que": "La documentación oficial de procesos e hilos en Windows: qué tiene un proceso y qué tiene un hilo («About Processes and Threads»), sus identificadores («Process Handles and Identifiers» y «Thread Handles and Identifiers»), cómo se crea un proceso («Create processes»), qué heredan los hijos y qué tipos de handle hay («Inheritance»), qué termina un proceso o un hilo («Terminating a Process» y «Terminating a Thread») y qué es el working set («Process Working Set»). El texto se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/win32 de GitHub, y los ejemplos de código, con licencia MIT.",
       "tipo": "documento",
       "revisado": null
     },
@@ -468,7 +468,7 @@
       "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/pslist",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "La página de PsList, una herramienta de línea de comandos gratuita, sin cuenta, que lista los procesos de Windows con sus hilos (Thd), handles (Hnd) y conjunto de trabajo (WS); con -d muestra cada hilo y con -t, el árbol de procesos. La página se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/sysinternals de GitHub; la herramienta en sí tiene la licencia de Sysinternals, que no es abierta, y se baja del sitio de Microsoft.",
+      "por_que": "La página de PsList, una herramienta de línea de comandos gratuita, sin cuenta, que lista los procesos de Windows con sus hilos (Thd), handles (Hnd) y working set (WS); con -d muestra cada hilo y con -t, el árbol de procesos. La página se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/sysinternals de GitHub; la herramienta en sí tiene la licencia de Sysinternals, que no es abierta, y se baja del sitio de Microsoft.",
       "tipo": "documento",
       "revisado": null
     },
@@ -482,7 +482,7 @@
       "subtitulos": [
         "en"
       ],
-      "por_que": "Video de trece minutos en el que una persona muestra en pantalla qué es una llamada al sistema: lee syscalls(2), usa strace para ver que printf termina en write, sigue el código de la biblioteca hasta la instrucción syscall y explica por qué un programa en modo usuario no puede elegir adónde salta. Después recorre código del núcleo. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Tiene una pista de subtítulos en inglés que no es automática y sigue lo que se oye, y una en turco; no tiene pista en castellano que no sea automática.",
+      "por_que": "Video de trece minutos en el que una persona muestra en pantalla qué es una llamada al sistema: lee syscalls(2), usa strace para ver que printf termina en write, sigue el código de la biblioteca hasta la instrucción syscall y explica por qué un programa en modo usuario no puede elegir adónde salta. Después recorre código del kernel. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Tiene una pista de subtítulos en inglés que no es automática y sigue lo que se oye, y una en turco; no tiene pista en castellano que no sea automática.",
       "tipo": "video",
       "embebible": true,
       "revisado": null
@@ -511,12 +511,12 @@
     },
     {
       "id": "modos-windows",
-      "titulo": "User mode and kernel mode (documentación de controladores de Windows)",
+      "titulo": "User mode and kernel mode (documentación de drivers de Windows)",
       "autor": "Microsoft, en Microsoft Learn",
       "url": "https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Una página corta sobre los dos modos de la CPU en Windows: las aplicaciones en modo usuario, cada una con su espacio de direcciones privado y su tabla de handles, y el núcleo y la mayoría de los controladores en modo núcleo, que comparten un solo espacio de direcciones. Se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/windows-driver-docs de GitHub.",
+      "por_que": "Una página corta sobre los dos modos de la CPU en Windows: las aplicaciones en modo usuario, cada una con su espacio de direcciones privado y su tabla de handles, y el kernel y la mayoría de los drivers en modo kernel, que comparten un solo espacio de direcciones. Se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/windows-driver-docs de GitHub.",
       "tipo": "documento",
       "revisado": null
     },
@@ -527,7 +527,7 @@
       "url": "https://lwn.net/Kernel/LDD3/",
       "licencia": "CC-BY-SA-2.0",
       "idioma": "en",
-      "por_que": "El libro clásico sobre cómo se escribe un controlador para el núcleo de Linux. En el capítulo 3, «Char Drivers», la sección «read and write» explica cómo el código del núcleo que atiende read y write copia los datos desde y hacia el espacio de direcciones del proceso. Es de 2005: los detalles del núcleo cambiaron, la idea no. LWN publica los capítulos en PDF con licencia CC BY-SA 2.0.",
+      "por_que": "El libro clásico sobre cómo se escribe un driver para el kernel de Linux. En el capítulo 3, «Char Drivers», la sección «read and write» explica cómo el código del kernel que atiende read y write copia los datos desde y hacia el espacio de direcciones del proceso. Es de 2005: los detalles del kernel cambiaron, la idea no. LWN publica los capítulos en PDF con licencia CC BY-SA 2.0.",
       "tipo": "documento",
       "revisado": null
     },
@@ -549,7 +549,7 @@
       "url": "https://man7.org/linux/man-pages/man7/path_resolution.7.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Las páginas de manual sobre nombres y archivos en Linux: cómo resuelve el núcleo una ruta, componente por componente, y qué errores da; qué hace unlink con un archivo que sigue abierto; qué son un enlace duro y uno simbólico y por qué el duro no cruza de un sistema de archivos a otro; qué cuenta el número de enlaces de un inodo; qué pasa con los descriptores abiertos cuando se renombra un archivo; cómo se leen las entradas de un directorio, y los enlaces de /proc/<PID>/fd. Las licencias son las de cada página: solo se enlazan.",
+      "por_que": "Las páginas de manual sobre nombres y archivos en Linux: cómo resuelve el kernel una ruta, componente por componente, y qué errores da; qué hace unlink con un archivo que sigue abierto; qué son un enlace duro y uno simbólico y por qué el duro no cruza de un sistema de archivos a otro; qué cuenta el número de enlaces de un inode; qué pasa con los descriptores abiertos cuando se renombra un archivo; cómo se leen las entradas de un directorio, y los enlaces de /proc/<PID>/fd. Las licencias son las de cada página: solo se enlazan.",
       "tipo": "documento",
       "revisado": null
     },
@@ -571,7 +571,7 @@
       "url": "https://man7.org/linux/man-pages/man8/logrotate.8.html",
       "licencia": "GPL-2.0 (programa; solo enlace)",
       "idioma": "en",
-      "por_que": "La página de manual de logrotate, la herramienta que rota los registros en muchas distribuciones de Linux. La opción copytruncate explica por qué existe: un programa que no puede cerrar su registro sigue escribiendo en el archivo viejo después de renombrarlo. Solo se enlaza.",
+      "por_que": "La página de manual de logrotate, la herramienta que rota los logs en muchas distribuciones de Linux. La opción copytruncate explica por qué existe: un programa que no puede cerrar su log sigue escribiendo en el archivo viejo después de renombrarlo. Solo se enlaza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -585,7 +585,7 @@
       "subtitulos": [
         "en"
       ],
-      "por_que": "Video de casi siete minutos en el que una persona muestra en la terminal cómo encontrar qué llenó un disco de Linux: confirma con df que un sistema de archivos está al 100 %, encuentra con du y sort un archivo de registro de 36 GB, lo borra y ve con df que el uso baja al 10 %; después muestra otras dos búsquedas, con du y con find. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. La pista de subtítulos en inglés no es automática; no tiene pista en castellano que no sea automática.",
+      "por_que": "Video de casi siete minutos en el que una persona muestra en la terminal cómo encontrar qué llenó un disco de Linux: confirma con df que un sistema de archivos está al 100 %, encuentra con du y sort un archivo de log de 36 GB, lo borra y ve con df que el uso baja al 10 %; después muestra otras dos búsquedas, con du y con find. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. La pista de subtítulos en inglés no es automática; no tiene pista en castellano que no sea automática.",
       "tipo": "video",
       "embebible": true,
       "revisado": null
@@ -704,7 +704,7 @@
       "url": "https://man7.org/linux/man-pages/man7/path_resolution.7.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Las páginas de manual sobre permisos en Linux: qué grupo de tres bits usa el núcleo según la cuenta y los grupos del proceso y qué saltea root; cuándo open, unlink y rename devuelven EACCES o EPERM, también por la t de un directorio; quién puede cambiar permisos, dueño y grupo; dónde guarda el inodo el modo y el bit pegajoso; con qué cuenta y grupos corre un proceso y cómo se heredan, y qué capacidades saltean los controles. Las licencias son las de cada página: solo se enlazan.",
+      "por_que": "Las páginas de manual sobre permisos en Linux: qué grupo de tres bits usa el kernel según la cuenta y los grupos del proceso y qué saltea root; cuándo open, unlink y rename devuelven EACCES o EPERM, también por la t de un directorio; quién puede cambiar permisos, dueño y grupo; dónde guarda el inode el modo y el sticky bit; con qué cuenta y grupos corre un proceso y cómo se heredan, y qué capabilities saltean los controles. Las licencias son las de cada página: solo se enlazan.",
       "tipo": "documento",
       "revisado": null
     },
@@ -729,7 +729,7 @@
       "subtitulos": [
         "en"
       ],
-      "por_que": "Video de tres minutos y medio en el que una persona de Docker presenta un contenedor como un proceso aislado, lo compara con las aplicaciones de un celular y muestra en pantalla nginx y MySQL corriendo sin estar instalados, y una aplicación de cinco servicios con Docker Compose. No dice de quién es el núcleo que atiende a esos programas. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. La pista de subtítulos en inglés (Estados Unidos) la subió el canal y no es automática; no tiene pista en castellano que no sea automática.",
+      "por_que": "Video de tres minutos y medio en el que una persona de Docker presenta un contenedor como un proceso aislado, lo compara con las aplicaciones de un celular y muestra en pantalla nginx y MySQL corriendo sin estar instalados, y una aplicación de cinco servicios con Docker Compose. No dice de quién es el kernel que atiende a esos programas. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. La pista de subtítulos en inglés (Estados Unidos) la subió el canal y no es automática; no tiene pista en castellano que no sea automática.",
       "tipo": "video",
       "embebible": true,
       "revisado": null
@@ -741,7 +741,7 @@
       "url": "https://learn.microsoft.com/en-us/virtualization/windowscontainers/about/containers-vs-vm",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Una tabla que compara máquinas virtuales y contenedores en aislamiento, sistema operativo, compatibilidad, actualizaciones, almacenamiento y red. Dice que un contenedor corre la parte del sistema que funciona en modo usuario sobre el núcleo del anfitrión y una máquina virtual un sistema completo con su núcleo, y cuándo hace falta la frontera más fuerte. El texto está en el repositorio público MicrosoftDocs/Virtualization-Documentation, con licencia CC BY 4.0: se puede adaptar con atribución.",
+      "por_que": "Una tabla que compara máquinas virtuales y contenedores en aislamiento, sistema operativo, compatibilidad, actualizaciones, almacenamiento y red. Dice que un contenedor corre la parte del sistema que funciona en modo usuario sobre el kernel del host y una máquina virtual un sistema completo con su kernel, y cuándo hace falta la frontera más fuerte. El texto está en el repositorio público MicrosoftDocs/Virtualization-Documentation, con licencia CC BY 4.0: se puede adaptar con atribución.",
       "tipo": "documento",
       "revisado": null
     },
@@ -752,7 +752,7 @@
       "url": "https://docs.docker.com/engine/security/",
       "licencia": "Apache-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Las páginas de referencia de Docker Engine: qué espacios de nombres y grupos de control crea para cada contenedor y por qué solo las cuentas de confianza deberían controlarlo; las opciones de docker run (--user, --group-add) y las capacidades que deja por defecto, entre ellas DAC_OVERRIDE; cómo se monta una carpeta y en solo lectura; qué fijan --memory, --cpus y --cpuset-cpus; el aviso de que el grupo docker da privilegios de nivel root, y qué señales manda docker stop y cuánto espera. Licencia Apache 2.0: solo se enlaza.",
+      "por_que": "Las páginas de referencia de Docker Engine: qué namespaces y cgroups crea para cada contenedor y por qué solo las cuentas de confianza deberían controlarlo; las opciones de docker run (--user, --group-add) y las capabilities que deja por defecto, entre ellas DAC_OVERRIDE; cómo se monta una carpeta y en solo lectura; qué fijan --memory, --cpus y --cpuset-cpus; el aviso de que el grupo docker da privilegios de nivel root, y qué señales manda docker stop y cuánto espera. Licencia Apache 2.0: solo se enlaza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -763,18 +763,18 @@
       "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Las páginas de manual sobre lo que hace el núcleo con un contenedor: las clases de espacios de nombres y el directorio /proc/pid/ns; el PID 1 de un espacio de procesos, qué señales recibe y qué pasa cuando termina; qué devuelve uname y qué identifica /etc/os-release; qué cuenta nproc y qué informa /proc/meminfo; qué saltea CAP_DAC_OVERRIDE, y cuándo open devuelve EACCES o EROFS. Las licencias son las de cada página: solo se enlazan.",
+      "por_que": "Las páginas de manual sobre lo que hace el kernel con un contenedor: las clases de namespaces y el directorio /proc/pid/ns; el PID 1 de un PID namespace, qué señales recibe y qué pasa cuando termina; qué devuelve uname y qué identifica /etc/os-release; qué cuenta nproc y qué informa /proc/meminfo; qué saltea CAP_DAC_OVERRIDE, y cuándo open devuelve EACCES o EROFS. Las licencias son las de cada página: solo se enlazan.",
       "tipo": "documento",
       "revisado": null
     },
     {
       "id": "cgroup-v2",
       "titulo": "Control Group v2",
-      "autor": "Tejun Heo y colaboradores; documentación del núcleo Linux",
+      "autor": "Tejun Heo y colaboradores; documentación del kernel Linux",
       "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
-      "licencia": "GPL-2.0 (documentación del núcleo; solo enlace)",
+      "licencia": "GPL-2.0 (documentación del kernel; solo enlace)",
       "idioma": "en",
-      "por_que": "La documentación oficial de los grupos de control de Linux, versión 2. Las secciones «CPU Interface Files» y «Memory Interface Files» explican el formato de cpu.max (cuota y período) y de memory.max (tope de memoria) y qué hace el núcleo cuando un grupo llega a su tope. La documentación del núcleo se distribuye con la GPL 2: solo se enlaza.",
+      "por_que": "La documentación oficial de los cgroups de Linux, versión 2. Las secciones «CPU Interface Files» y «Memory Interface Files» explican el formato de cpu.max (cuota y período) y de memory.max (tope de memoria) y qué hace el kernel cuando un grupo llega a su tope. La documentación del kernel se distribuye con la GPL 2: solo se enlaza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -785,7 +785,7 @@
       "url": "https://www.debian.org/releases/trixie/release-notes/whats-new.en.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Las novedades de Debian 13. En §2.2.10, «Desktops and well known packages», una tabla con las versiones de los paquetes más conocidos en Debian 12 y en Debian 13, entre ellas la del núcleo Linux: la serie 6.12. Las notas de publicación tienen licencia GPL 2: solo se enlazan.",
+      "por_que": "Las novedades de Debian 13. En §2.2.10, «Desktops and well known packages», una tabla con las versiones de los paquetes más conocidos en Debian 12 y en Debian 13, entre ellas la del kernel Linux: la serie 6.12. Las notas de publicación tienen licencia GPL 2: solo se enlazan.",
       "tipo": "documento",
       "revisado": null
     },
@@ -818,7 +818,7 @@
       "url": "https://learn.microsoft.com/en-us/virtualization/windowscontainers/manage-containers/hyperv-container",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Los dos modos de aislamiento de los contenedores de Windows: el de procesos, en el que los contenedores comparten el núcleo del anfitrión, como en Linux, y el de Hyper-V, en el que cada contenedor corre en una máquina virtual muy liviana con su propio núcleo. El texto está en el repositorio público MicrosoftDocs/Virtualization-Documentation, con licencia CC BY 4.0: se puede adaptar con atribución.",
+      "por_que": "Los dos modos de aislamiento de los contenedores de Windows: el de procesos, en el que los contenedores comparten el kernel del host, como en Linux, y el de Hyper-V, en el que cada contenedor corre en una máquina virtual muy liviana con su propio kernel. El texto está en el repositorio público MicrosoftDocs/Virtualization-Documentation, con licencia CC BY 4.0: se puede adaptar con atribución.",
       "tipo": "documento",
       "revisado": null
     },
@@ -873,7 +873,7 @@
       "url": "https://man7.org/linux/man-pages/man2/access.2.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Las páginas de manual de lo que hace el núcleo con un script y de las herramientas de la práctica: cómo trata execve un archivo que empieza con `#!`; que access contesta por la cuenta del proceso que pregunta y devuelve EROFS en un sistema de archivos de solo lectura; que root pasa los controles de permisos («Bypassing permission checks»); cómo elige find con `-perm`; que adduser de Debian 13 crea las carpetas personales con 0700 (manpages.debian.org/trixie/adduser/adduser.conf.5.en.html), y que el núcleo monta por defecto con `relatime`. Las licencias son las de cada página: solo se enlazan.",
+      "por_que": "Las páginas de manual de lo que hace el kernel con un script y de las herramientas de la práctica: cómo trata execve un archivo que empieza con `#!`; que access contesta por la cuenta del proceso que pregunta y devuelve EROFS en un sistema de archivos de solo lectura; que root pasa los controles de permisos («Bypassing permission checks»); cómo elige find con `-perm`; que adduser de Debian 13 crea las carpetas personales con 0700 (manpages.debian.org/trixie/adduser/adduser.conf.5.en.html), y que el kernel monta por defecto con `relatime`. Las licencias son las de cada página: solo se enlazan.",
       "tipo": "documento",
       "revisado": null
     },

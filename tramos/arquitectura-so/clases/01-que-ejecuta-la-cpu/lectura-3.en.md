@@ -1,5 +1,5 @@
 ---
-original: 6bb20d64463d
+original: 4cbd03a95632
 ---
 # One mailbox, two ways to read it
 

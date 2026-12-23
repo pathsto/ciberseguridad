@@ -1,26 +1,26 @@
 {
   "id": "arquitectura-so/03",
-  "titulo": "Una máquina virtual propia: qué CPU y qué memoria recibe un sistema invitado",
+  "titulo": "Una máquina virtual propia: qué CPU y qué memoria recibe un sistema guest",
   "version": "0.1.0",
   "estado": "borrador",
   "saber_antes": [
-    "Traducir una dirección virtual a una física con una tabla de páginas y distinguir un fallo de página de un acceso sin permiso, como en la clase 2 de este tramo.",
+    "Traducir una dirección virtual a una física con una tabla de páginas y distinguir un page fault (fallo de página) de un acceso sin permiso, como en la clase 2 de este tramo.",
     "Seguir el ciclo de búsqueda y ejecución de la CPU, como en la clase 1 de este tramo."
   ],
   "entender": [
     "Quién ejecuta las instrucciones de un sistema que corre en una máquina virtual y en qué casos interviene el hipervisor.",
-    "Cómo llega una dirección de un programa invitado a la memoria real del anfitrión, y qué decide cuánta CPU y memoria conviene darle a una máquina virtual."
+    "Cómo llega una dirección de un programa guest (de adentro de la máquina virtual) a la memoria real del host (la computadora real), y qué decide cuánta CPU y memoria conviene darle a una máquina virtual."
   ],
   "construir": {
     "que": "Una máquina virtual con Debian sin escritorio, con la CPU y la memoria elegidas por cuentas y comprobadas desde adentro, un cuadro de máquina virtual contra contenedor y la traducción en papel de los accesos de dos máquinas virtuales.",
     "comprobar": "Antes de instalar, anotá qué van a mostrar `nproc`, `free -m` y `systemd-detect-virt`, y compará. Cambiá la cantidad de CPU con la máquina apagada y comprobá que `nproc` cambia. Si tu traducción del tramo 4 no pasa por la tabla del hipervisor, las direcciones reales no van a coincidir con la solución."
   },
   "objetivos": [
-    "Clasificar operaciones de un sistema invitado según las ejecute la CPU real o salten al hipervisor.",
-    "Traducir una dirección de un programa invitado a una real con las dos tablas y decidir quién atiende cada fallo.",
-    "Calcular cuántas CPU virtuales y cuánta memoria asignar según el anfitrión, y predecir qué pasa si se asigna de más.",
+    "Clasificar operaciones de un sistema guest según las ejecute la CPU real o salten al hipervisor.",
+    "Traducir una dirección de un programa guest a una real con las dos tablas y decidir quién atiende cada page fault.",
+    "Calcular cuántas CPU virtuales y cuánta memoria asignar según el host, y predecir qué pasa si se asigna de más.",
     "Instalar Debian en una máquina virtual propia y comprobar desde adentro la CPU y la memoria asignadas.",
-    "Distinguir qué comparten con el anfitrión una máquina virtual y un contenedor."
+    "Distinguir qué comparten con el host una máquina virtual y un contenedor."
   ],
   "requiere": [
     "arquitectura-so/02"
@@ -40,12 +40,12 @@
     {
       "ref": "popek-goldberg-wiki",
       "grupo": "base",
-      "para_que": "En inglés. Las tres propiedades de un hipervisor y la condición para atrapar y emular."
+      "para_que": "En inglés. Las tres propiedades de un hipervisor y la condición para trap-and-emulate."
     },
     {
       "ref": "slat-wiki",
       "grupo": "base",
-      "para_que": "En inglés. La tabla sombra, la traducción de segundo nivel y por qué se duplican los niveles."
+      "para_que": "En inglés. La shadow page table, la traducción de segundo nivel y por qué se duplican los niveles."
     },
     {
       "ref": "ostep",
@@ -55,7 +55,7 @@
     {
       "ref": "virtualbox-manual",
       "grupo": "base",
-      "para_que": "En inglés. Memoria base, CPU, disco del invitado y anfitriones Arm; en la práctica, para crear tu máquina virtual."
+      "para_que": "En inglés. Memoria base, CPU, disco del guest y hosts Arm; en la práctica, para crear tu máquina virtual."
     },
     {
       "ref": "debian-instalacion",
@@ -130,7 +130,7 @@
       "tipo": "autoevaluacion",
       "archivo": "chequeo-2.json",
       "sin_ia": true,
-      "titulo": "Del programa invitado a la memoria real (6 min)"
+      "titulo": "Del programa guest a la memoria real (6 min)"
     },
     {
       "id": "lectura-3",

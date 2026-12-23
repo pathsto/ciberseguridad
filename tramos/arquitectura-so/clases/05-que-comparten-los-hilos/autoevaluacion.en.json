@@ -1,5 +1,5 @@
 {
-  "original": "606a14cf35b6",
+  "original": "009957123f8a",
   "preguntas": {
     "final-1": {
       "enunciado": "Here’s a fictional case, with the pages-of-10 model. The `ledger` program runs as a process with two threads. The process’s table puts page 1, the global data page, in frame 08; page 4, thread 1’s stack, in frame 26; and page 5, thread 2’s stack, in frame 11, all with read and write permission. Both threads read the global variable at virtual address 18, and each one keeps a local variable 4 positions from the start of its stack. Which physical addresses do those addresses go to?",

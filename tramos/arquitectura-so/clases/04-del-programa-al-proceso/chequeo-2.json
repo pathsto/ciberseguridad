@@ -29,7 +29,7 @@
         "Se guarda en el bloque de control del 2301, y se carga de nuevo en el registro cuando le vuelva a tocar"
       ],
       "correcta": 2,
-      "explicacion": "Se guarda en el bloque de control del 2301. Es el primer paso del cambio de contexto: copiar los registros del que sale, incluido el contador de programa. Cuando el planificador vuelva a elegir al 2301, el sistema carga esos valores y el proceso sigue en la instrucción que tenía pendiente, sin enterarse de la pausa. Si se descartara, ningún proceso podría compartir la CPU sin empezar de nuevo. Y con una CPU hay un solo contador de programa real: por eso hay que guardarlo; la «CPU propia» de cada proceso es la ilusión que arma el tiempo compartido."
+      "explicacion": "Se guarda en el bloque de control del 2301. Es el primer paso del cambio de contexto: copiar los registros del que sale, incluido el contador de programa. Cuando el scheduler vuelva a elegir al 2301, el sistema carga esos valores y el proceso sigue en la instrucción que tenía pendiente, sin enterarse de la pausa. Si se descartara, ningún proceso podría compartir la CPU sin empezar de nuevo. Y con una CPU hay un solo contador de programa real: por eso hay que guardarlo; la «CPU propia» de cada proceso es la ilusión que arma el tiempo compartido."
     }
   ]
 }

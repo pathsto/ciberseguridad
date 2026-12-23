@@ -9,8 +9,8 @@ Compará con lo tuyo tramo por tramo. Lo que importa es que cada conclusión sal
 - **Figura 26.1:** un proceso de un solo hilo tiene una pila; uno de dos hilos tiene dos pilas, repartidas en el espacio de direcciones. Lo que va en la pila de un hilo es su almacenamiento local (*thread-local storage*).
 - **§26.1:** paralelismo, para repartir el trabajo entre varias CPU, y no quedar trabado por una entrada y salida lenta, superponiéndola con otras tareas del mismo programa. Para tareas separadas que comparten pocos datos, los procesos son la opción más firme.
 - **§26.3:** dos hilos suman 1 diez millones de veces cada uno; el valor esperado es 20 000 000. A veces da eso, y otras veces 19 345 221 o 19 221 041: cada corrida, otro.
-- **§26.4, figura 26.7:** `counter` vale 50; el hilo 1 carga y suma (su `eax` vale 51), un cambio de contexto guarda sus registros, el hilo 2 hace las tres instrucciones y guarda 51, y el hilo 1 retoma y guarda 51. Los cuatro términos: sección crítica, condición de carrera, indeterminado y exclusión mutua.
-- **Comparación:** Wikipedia y el libro coinciden en lo propio de cada hilo: contador de programa, registros y pila. El libro pone el acento en que comparten el espacio de direcciones y en el costo de eso, las condiciones de carrera; Wikipedia agrega que comparten los archivos abiertos y que el proceso existe mientras quede un hilo.
+- **§26.4, figura 26.7:** `counter` vale 50; el hilo 1 carga y suma (su `eax` vale 51), un cambio de contexto guarda sus registros, el hilo 2 hace las tres instrucciones y guarda 51, y el hilo 1 retoma y guarda 51. Los cuatro términos: sección crítica, race condition, indeterminado y exclusión mutua.
+- **Comparación:** Wikipedia y el libro coinciden en lo propio de cada hilo: contador de programa, registros y pila. El libro pone el acento en que comparten el espacio de direcciones y en el costo de eso, las race conditions; Wikipedia agrega que comparten los archivos abiertos y que el proceso existe mientras quede un hilo.
 
 ## 2. Dos hilos en tu máquina virtual
 
@@ -21,7 +21,7 @@ Tus números van a ser otros. Lo que se espera:
 | `&total` en A y en B | Igual | Es una variable global: una sola dirección, en los datos del proceso |
 | `&propias` en A y en B | Distinta | Cada hilo tiene su pila, y `propias` es local |
 | `propias` al final | La cantidad de vueltas, en los dos | Nadie más escribe en la pila de cada hilo |
-| `total` al final | Con varias CPU, casi siempre menos de lo esperado, y otro número en cada corrida. Con una sola CPU, puede dar lo esperado con un millón de vueltas y menos con cien millones | Es la condición de carrera de la segunda lectura. Con una CPU solo se pierde una suma si el cambio de hilo cae adentro de la sección crítica, y un ciclo corto puede terminar sin ningún cambio en el medio |
+| `total` al final | Con varias CPU, casi siempre menos de lo esperado, y otro número en cada corrida. Con una sola CPU, puede dar lo esperado con un millón de vueltas y menos con cien millones | Es la race condition de la segunda lectura. Con una CPU solo se pierde una suma si el cambio de hilo cae adentro de la sección crítica, y un ciclo corto puede terminar sin ningún cambio en el medio |
 | Filas de `ps -L` | Tres, con el mismo PID, NLWP 3 y STAT `Sl` | El hilo principal más A y B. La `l` marca varios hilos; la `S`, que esperan (`sleep`) |
 | `Threads` y `Tgid` | 3, y el PID | Un proceso, tres hilos |
 | `fd` de cada hilo | 0, 1 y 2, hacia la misma terminal, en las tres carpetas | Los archivos abiertos son del proceso |
@@ -32,7 +32,7 @@ En nuestra prueba, en una computadora con Linux de 16 CPU, `./hilos 1000000` dio
 
 - **Contra la clase 4:** las dos copias de `espera.sh` tenían PID distintos, su propia memoria de datos y, en nuestra prueba, direcciones virtuales distintas para `/usr/bin/bash`. Acá los hilos tienen el mismo PID, el mismo `maps` y la misma `&total`.
 - **El `kill`:** desaparecen las tres filas. La señal va al proceso, y la acción por omisión de la que manda `kill`, terminar, termina el proceso entero, con todos sus hilos.
-- **Lo que no se puede saber con esta salida:** en qué marcos físicos está cada página, ni en qué orden se intercalaron los hilos en cada corrida. Que se perdieron sumas sí se sabe; cuáles y cuándo, no.
+- **Lo que no se puede saber con esta salida:** en qué frames físicos está cada página, ni en qué orden se intercalaron los hilos en cada corrida. Que se perdieron sumas sí se sabe; cuáles y cuándo, no.
 
 ## 3. Trazas con el simulador
 
@@ -48,7 +48,7 @@ En nuestra prueba, en una computadora con Linux de 16 CPU, `./hilos 1000000` dio
 
 No lo firmaría. Las tres afirmaciones:
 
-- **«Lo probé cincuenta veces y nunca se repitió»:** no demuestra que no se repita. La suma de los turnos es una sección crítica sin exclusión mutua: es la misma condición de carrera que la del tramo 3. En el simulador, con cinco turnos por mostrador y cambios al azar, la 2000 termina en 10 solo con algunas semillas: con `-a bx=5 -i 20 -r`, 7 de las semillas 0 a 49; con las otras queda entre 5 y 9 (un turno perdido es un número que se da dos veces). En la máquina virtual, `hilos` con una CPU dio el valor esperado con un millón de vueltas y no con cien millones: que una prueba pase no muestra que el error no esté, sino que no cayó un cambio en el lugar justo.
+- **«Lo probé cincuenta veces y nunca se repitió»:** no demuestra que no se repita. La suma de los turnos es una sección crítica sin exclusión mutua: es la misma race condition que la del tramo 3. En el simulador, con cinco turnos por mostrador y cambios al azar, la 2000 termina en 10 solo con algunas semillas: con `-a bx=5 -i 20 -r`, 7 de las semillas 0 a 49; con las otras queda entre 5 y 9 (un turno perdido es un número que se da dos veces). En la máquina virtual, `hilos` con una CPU dio el valor esperado con un millón de vueltas y no con cien millones: que una prueba pase no muestra que el error no esté, sino que no cayó un cambio en el lugar justo.
 - **«Cada hilo tiene sus propios registros»:** es cierto, y es justo el problema. Cada hilo carga el turno en su registro, suma y guarda; si el otro hilo carga el mismo valor antes del guardado, los dos guardan el mismo número. Los registros propios no protegen la variable compartida: la copian.
 - **«Lo paso a dos procesos»:** lo empeora. Cada proceso tendría su propia variable `turno`, como el `contador` de la clase 4: los dos mostradores darían 1, 2, 3… y el número se repetiría siempre, no a veces.
 

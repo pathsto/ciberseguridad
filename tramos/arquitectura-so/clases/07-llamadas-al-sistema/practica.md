@@ -1,4 +1,4 @@
-# Tu archivo en el registro de Linux
+# Tu archivo en el log de Linux
 
 **Ayuda permitida: documentación** en los tramos 1 a 3: el libro y las páginas de manual de Linux (`man 2 read`, `man strace` o man7.org). En el tramo 4, **sin ayuda**: lo que juntaste en los tramos anteriores y lo que viste en la clase. Todo es gratis y sin cuenta: el libro está abierto en la web y todo lo demás corre en tu máquina virtual.
 
@@ -7,8 +7,8 @@
 ## 1. El libro (25 min)
 
 1. **Antes de abrir nada**, escribí con tus palabras por qué un programa no puede leer el disco por su cuenta, qué número creés que recibe el primer archivo que abre y qué devuelve `read` cuando no queda nada por leer.
-2. Abrí el capítulo 6 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf), «Mechanism: Limited Direct Execution», y leé §6.2, «Problem #1: Restricted Operations». Anotá, con la página: qué pasa si un proceso en modo usuario intenta una entrada y salida; quién arma la tabla de trampas y cuándo; por qué el programa pide un número de llamada y no una dirección; qué hace el núcleo con un argumento que apunta a su propia memoria (el recuadro «Tip: Be wary of user inputs in secure systems»).
-3. Abrí el capítulo 39, «[Interlude: Files and Directories](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf)». En §39.3 y §39.4, buscá qué es un descriptor de archivo y por qué el primer `open` devuelve 3. En §39.5, copiá la primera tabla de llamadas, con sus valores de retorno y el desplazamiento. En §39.7, copiá qué le promete `write` a un programa y qué agrega `fsync`.
+2. Abrí el capítulo 6 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-mechanisms.pdf), «Mechanism: Limited Direct Execution», y leé §6.2, «Problem #1: Restricted Operations». Anotá, con la página: qué pasa si un proceso en modo usuario intenta una entrada y salida; quién arma la tabla de traps y cuándo; por qué el programa pide un número de llamada y no una dirección; qué hace el kernel con un argumento que apunta a su propia memoria (el recuadro «Tip: Be wary of user inputs in secure systems»).
+3. Abrí el capítulo 39, «[Interlude: Files and Directories](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf)». En §39.3 y §39.4, buscá qué es un descriptor de archivo y por qué el primer `open` devuelve 3. En §39.5, copiá la primera tabla de llamadas, con sus valores de retorno y el offset. En §39.7, copiá qué le promete `write` a un programa y qué agrega `fsync`.
 4. Compará con tu respuesta del punto 1: marcá qué se sostuvo, qué cambió y con qué frase del libro.
 
 **Para retomar:** dejá juntas tu respuesta de antes, las notas con su sección y página, y la tabla de §39.5.
@@ -52,7 +52,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con **tu usuario,
    strace -e trace=openat ./leer cerrado.txt 10
    ```
 
-   Explicá qué diferencia hay entre los dos errores. Si corrés el segundo como root, ¿qué pasa? Probalo con `sudo ./leer cerrado.txt 10` solo si usás `sudo`, y explicá el resultado con lo que viste en el chequeo 1 sobre root y el modo núcleo. Al final, borrá `cerrado.txt`.
+   Explicá qué diferencia hay entre los dos errores. Si corrés el segundo como root, ¿qué pasa? Probalo con `sudo ./leer cerrado.txt 10` solo si usás `sudo`, y explicá el resultado con lo que viste en el chequeo 1 sobre root y el modo kernel. Al final, borrá `cerrado.txt`.
 
 **Para retomar:** guardá tus predicciones, `traza-b.txt` de los dos tamaños y las salidas de los errores, con tus explicaciones.
 
