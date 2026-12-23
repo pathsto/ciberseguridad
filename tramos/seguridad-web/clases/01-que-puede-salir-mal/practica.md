@@ -1,6 +1,6 @@
 # El taller, ruta por ruta
 
-La práctica suma 200 minutos en siete partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 205 minutos en siete partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 6: los textos de la clase, el README del laboratorio y las páginas enlazadas. Sirve para buscar cómo se usa algo, no para que te den el resultado. En la parte 7, **sin ayuda**. Todo es gratis y sin cuenta en ningún lado. El agente es simulado: no usa ningún modelo.
 
@@ -55,7 +55,7 @@ Sin instalar: usá la **salida A**.
 
 **Para retomar:** guardá tus respuestas.
 
-## 3. Leer el código, ruta por ruta (40 min)
+## 3. Leer el código, ruta por ruta (45 min)
 
 El README nombra doce rutas. No des por hecho que son todas.
 
@@ -102,7 +102,7 @@ A mano, en papel o donde te resulte cómodo.
 2. El agente va aparte. ¿Quién le da los datos? ¿Abre la base?
 3. Buscá lo que se guarda. Hay tres lugares, y uno solo es la base. `create_app` dice dónde están.
 4. Uní las piezas con flechas rotuladas con datos, no con botones. Una flecha por cada sentido.
-5. Marcá los límites con línea cortada y poneles nombre. Fijate en `/exportar`: ¿de qué lado de cada límite está hoy, según el código? ¿De cuál tendría que estar?
+5. Marcá los límites con línea cortada y poneles nombre. Fijate en `/exportar`. Un dato del taller que el código no dice: ese listado se hizo para coordinación. ¿De qué lado de cada límite está hoy, según el código? ¿De cuál tendría que estar?
 6. Al lado, anotá por lo menos una **pregunta abierta**: algo que el código no contesta.
 
 **Para retomar:** guardá el dibujo, aunque te parezca desprolijo.

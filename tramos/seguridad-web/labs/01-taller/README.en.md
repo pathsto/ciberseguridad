@@ -63,6 +63,28 @@ The code and its messages are in Spanish. These are the ones you need:
 | `exigir_rol`, `buscar`, `visibles` | require a role, find, the ones they can see |
 | `nadie` | nobody: someone who has not signed in |
 | `pidio`, `hizo` | who asked, who did it |
+| `clave`, `correo` | password, email address |
+| `huella`, `vence`, `usado` | fingerprint of a token, when it expires, already used |
+| `quien_entro`, `conectar`, `texto` | who has signed in, connect to the database, read a text field from the form |
+| `cuenta_con_clave`, `abrir_sesion` | the account with that password, open a session |
+| `debe_esperar`, `anotar_fallo`, `FALLOS` | has to wait, note a failed attempt, the failed attempts |
+| `PUBLICAS` | public: the routes that don’t ask for a session |
+| `BASE`, `REGISTRO`, `MENSAJES` | database, log, messages |
+
+This is what `rutas.py` may say after `REVISAR` (review). `renglón` is the line number:
+
+| Message | Meaning |
+| --- | --- |
+| `sin requisito` | this route has no requirement |
+| `nadie se ocupa de` | no requirement names this “who” |
+| `hay … requisitos completos; hacen falta 12` | that many are complete; 12 are needed |
+| `falta «no puede» con la acción y el dato` | “cannot”, with the action and the data, is missing |
+| `falta «y se nota porque» con un resultado…` | “and it shows because”, with a result, is missing |
+| `no conozco a` | this “who” is not one of the five |
+| `no nombra ninguna ruta` | it names no route; if it holds for all of them, write `all` |
+| `la aplicación no tiene la ruta` | the application has no such route |
+| `tiene que tener tres partes` | the line needs three parts separated by `\|` |
+| `es la misma frase que en el renglón` | it’s the same sentence as on that line |
 
 ## Installing it
 

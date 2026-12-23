@@ -25,7 +25,7 @@ Ana ve una sola reparación, la 1. Las otras dos son de Beto. Pedir la lista no 
 
 ## 3. Las catorce rutas
 
-Todas cruzan el límite entre una persona y el programa (L1). En la columna de límites va lo que se suma a eso: haber entrado (L2) y ser de coordinación (L3).
+Todas cruzan el límite entre una persona y el programa (L1). En la columna de límites va lo que se suma a eso: haber entrado (L2) y ser de coordinación (L3). El paso a cliente o a personal técnico, en `nueva`, `tomar` y `estado`, no tiene límite propio en el dibujo: acá figura en la última columna. Si lo anotaste como límite, igual que en el ejemplo de `tomar`, está bien.
 
 | Ruta | Quién la usa | Qué datos toca | Límites | Qué comprueba el código |
 | --- | --- | --- | --- | --- |
@@ -71,7 +71,7 @@ Una línea con dos puntas son dos flujos, uno en cada sentido.
 - **El agente** está adentro de L2 y no toca la base. Los comentarios que lee los escribió otra persona.
 - **Preguntas abiertas:** ¿quién puede leer el archivo de mensajes, que tiene enlaces vigentes? ¿Quién puede cambiar o borrar el registro? ¿Cuánto tiempo se guarda? El código no lo dice.
 
-Vale agrupar distinto, si dentro de cada proceso todas las rutas tienen la misma regla de entrada.
+Vale agrupar distinto. P2 junta rutas que piden solo haber entrado con otras que piden además un rol, para que el dibujo sea chico. Si las separaste por rol, el tuyo es más preciso.
 
 ## 5. Quince requisitos
 
@@ -144,7 +144,7 @@ No conviene aceptar lo de `/exportar`: el daño no se deshace y el arreglo son d
 
 ## 7. Los telescopios
 
-1. **Sirve.** Faltando la regla, vería el préstamo en lugar del 404.
+1. **Sirve.** Faltando la regla, vería el préstamo en lugar del 404. Si notaste que `/prestamos/atrasados` muestra parte de ese dato por otro camino, lo viste bien: el 1 sirve para su ruta, y para la otra hay que escribir otro, que está más abajo.
 2. **Se reescribe.** El botón puede faltar y la ruta aceptar igual el pedido. «…y se nota porque recibe un 403 y el préstamo sigue pendiente». El código exige el rol, así que tendría que cumplirse.
 3. **Se reescribe.** «Romper» no es una acción y «anda bien» no distingue nada. Una versión: «Quien no entró no puede ver quién tiene cada telescopio, y se nota porque la lista trae solo marca y modelo».
 4. **Sirve.** Mira la respuesta y también el dato.

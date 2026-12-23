@@ -1,5 +1,5 @@
 ---
-original: 3aa9bd3e7cb3
+original: fa727edcb17b
 ---
 # A reference solution
 
@@ -28,7 +28,7 @@ Ana sees a single repair, number 1. The other two are Beto’s. Requesting the l
 
 ## 3. The fourteen routes
 
-They all cross the boundary between a person and the program (L1). The boundaries column shows what is added to that: having signed in (L2) and belonging to coordination (L3).
+They all cross the boundary between a person and the program (L1). The boundaries column shows what is added to that: having signed in (L2) and belonging to coordination (L3). The step to client or to technician, in `nueva`, `tomar` and `estado`, has no boundary of its own in the drawing: here it appears in the last column. If you noted it as a boundary, as in the `tomar` example, that’s right.
 
 | Route | Who uses it | What data it touches | Boundaries | What the code checks |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ A line with two arrowheads is two flows, one in each direction.
 - **The agent** is inside L2 and doesn’t touch the database. The comments it reads were written by someone else.
 - **Open questions:** who can read the messages file, which has valid links? Who can change or delete the log? How long is it kept? The code doesn’t say.
 
-Grouping differently is fine, if all the routes inside each process have the same entry rule.
+Grouping differently is fine. P2 puts routes that ask only for having signed in together with others that also ask for a role, to keep the drawing small. If you separated them by role, yours is more precise.
 
 ## 5. Fifteen requirements
 
@@ -147,7 +147,7 @@ Accepting the `/exportar` one is not a good idea: the harm can’t be undone and
 
 ## 7. The telescopes
 
-1. **It works.** With the rule missing, they would see the loan instead of the 404.
+1. **It works.** With the rule missing, they would see the loan instead of the 404. If you noticed that `/prestamos/atrasados` shows part of that data by another path, you’re right: 1 works for its route, and the other route needs a requirement of its own, which is below.
 2. **Rewrite.** The button may be missing and the route may still accept the request. “…and it shows because they get a 403 and the loan is still pending”. The code requires the role, so it should be met.
 3. **Rewrite.** “Break” isn’t an action and “works well” tells nothing apart. One version: “Someone who has not signed in cannot see who has each telescope, and it shows because the list brings only make and model”.
 4. **It works.** It looks at the answer and at the data too.

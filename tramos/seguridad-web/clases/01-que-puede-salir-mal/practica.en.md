@@ -1,9 +1,9 @@
 ---
-original: f38aaa27b709
+original: ac0282939de2
 ---
 # The workshop, route by route
 
-The practice adds up to 200 minutes in seven parts. You can stop at the end of any of them: the “To pick up again” note says what to keep. If you do it in two sessions, the best break is at the end of part 3.
+The practice adds up to 205 minutes in seven parts. You can stop at the end of any of them: the “To pick up again” note says what to keep. If you do it in two sessions, the best break is at the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 6: the class texts, the lab’s README and the linked pages. It’s for looking up how something is used, not for being given the result. In part 7, **no help**. Everything is free and needs no account anywhere. The agent is simulated: it uses no model.
 
@@ -60,7 +60,7 @@ Without installing: use **output A**.
 
 **To pick up again:** keep your answers.
 
-## 3. Read the code, route by route (40 min)
+## 3. Read the code, route by route (45 min)
 
 The README names twelve routes. Don’t assume they are all of them.
 
@@ -107,7 +107,7 @@ By hand, on paper or wherever suits you.
 2. The agent goes separately. Who gives it the data? Does it open the database?
 3. Look for what is stored. There are three places, and only one is the database. `create_app` says where they are.
 4. Join the pieces with arrows labelled with data, not with buttons. One arrow for each direction.
-5. Mark the boundaries with a dashed line and name them. Look at `/exportar`: which side of each boundary is it on today, according to the code? Which side should it be on?
+5. Mark the boundaries with a dashed line and name them. Look at `/exportar`. A fact about the workshop that the code doesn’t tell you: that list was made for coordination. Which side of each boundary is it on today, according to the code? Which side should it be on?
 6. Beside it, note at least one **open question**: something the code doesn’t answer.
 
 **To pick up again:** keep the drawing, even if it looks messy to you.

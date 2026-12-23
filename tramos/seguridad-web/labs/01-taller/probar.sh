@@ -227,7 +227,7 @@ PY
     pedir 'respuesta: 200' 'ana@clientes.example' 'beto@clientes.example' -- cora GET /exportar
     # Una ruta que alguien suma mañana.
     requisitos_es > requisitos.txt
-    sed -i.bak 's/^    app.add_url_rule("\/salud".*/&\n    app.add_url_rule("\/pendientes", view_func=lambda: "3", endpoint="pendientes")/' informes.py
+    sed -i.bak 's/^    app.add_url_rule("\/salud".*/&\n    app.add_url_rule("\/pendientes", view_func=salud, endpoint="pendientes")/' informes.py
     revisar 1 'con una ruta nueva' 'sin requisito: /pendientes'
 
     echo '== los avisos de pedir.py'
