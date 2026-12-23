@@ -1,0 +1,129 @@
+{
+  "id": "etica/02",
+  "titulo": "Daños y beneficios: quién gana y quién carga con el costo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Distinguir lo que dice un texto de lo que suponés, como en la clase 1 de Pensamiento crítico y argumentación.",
+    "Reconocer cuándo una conclusión no se sigue de sus premisas, como en la clase 3 de ese mismo tramo.",
+    "Sumar, multiplicar y dividir a mano o con calculadora. No hace falta programar.",
+    "No hace falta otra clase de este tramo: la idea de persona afectada se recuerda acá."
+  ],
+  "entender": [
+    "Por qué un promedio puede mejorar mientras un grupo sale perdiendo.",
+    "Por qué dos personas pueden mirar los mismos datos y elegir distinto, y qué se le puede pedir a cada una."
+  ],
+  "construir": {
+    "que": "Una tabla con lo que gana y lo que pierde cada grupo con tres opciones para ordenar pedidos de ayuda, una elección de diez líneas y el dato que la haría cambiar.",
+    "comprobar": "Las casas de los tres grupos suman 400 en las tres opciones, y cada promedio queda entre la espera más corta y la más larga de su opción. Si el promedio de la opción 2 te dio más que el de hoy, promediaste los tres grupos como si tuvieran la misma cantidad de casas."
+  },
+  "objetivos": [
+    "Comparar opciones con una fila por grupo: qué gana, qué pierde, cuántas personas son, qué tan grave y probable es y si se puede deshacer.",
+    "Calcular el promedio de grupos de distinto tamaño y decir qué deja de mostrar.",
+    "Escribir «no se sabe» donde falta un dato, con la manera de averiguarlo.",
+    "Encontrar la opción con menor promedio y la que deja mejor al grupo peor parado.",
+    "Elegir una opción, decir a quién perjudica y revisar la elección cuando cambia un dato."
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "menlo",
+      "grupo": "base",
+      "para_que": "En inglés, de 2012, y archivado por el organismo que lo publicó. Los §§C.3 y C.4, páginas 12 a 15: mirar daños y beneficios de todas las partes, y cómo se reparten. Está escrito para investigaciones."
+    },
+    {
+      "ref": "libro-verde",
+      "grupo": "base",
+      "para_que": "En inglés. «Business as usual», «Distributional analysis» y «Sensitivity analysis and switching values»: seguir como hoy también es una opción, qué le toca a cada grupo y qué dato daría vuelta la elección. Está escrito para el gobierno del Reino Unido."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Dos días menos (8 min)",
+      "texto": "Caso ficticio. Un municipio recibe 400 pedidos por mes para arreglar casas de gente que no puede pagarlo. Hoy los ordenan dos empleados. Si los ordenara un agente, un programa que lee cada pedido y decide el orden, la espera promedio bajaría de casi diez días a siete y medio. ¿Lo pondrías a trabajar? ¿Qué preguntarías antes de contestar? ¿Qué respuesta te haría decidir lo contrario? Contestá sin buscar y guardá lo que escribiste: lo vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que un promedio no muestra (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué dice un promedio (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Seis preguntas para cada grupo (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que se sabe y lo que falta (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Elegir y decir quién paga (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Con qué criterio (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Tres maneras de ordenar los pedidos (150 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las reparaciones (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Fijate de cuántos es cada número. Y si una afirmación habla de lo que pasa hoy, buscá la línea que lo cuenta."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu elección y quién la paga (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
