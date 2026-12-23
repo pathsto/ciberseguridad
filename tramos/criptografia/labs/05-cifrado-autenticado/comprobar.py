@@ -14,6 +14,12 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 NOMBRES = ["Ilda", "Alda", "Tomasa", "Tomasina", "Remo", "Nemo", "Zulma", "Úrsula"]
+AVISOS = []
+
+
+def sin_datos(clave, persona, registro):
+    """Abre sin datos asociados: si funciona, el registro no los usa."""
+    return AESGCM(clave).decrypt(registro["nonce"], registro["cifrado"], None)
 
 
 def intentar(abrir, clave, persona, registro):
@@ -56,15 +62,24 @@ def revisar(guardar, abrir):
                     f"Dio {propios[0]}. ¿guardar y abrir usan los mismos datos asociados?"))
 
     cambiados = [intentar(abrir, clave, una, de_otra), intentar(abrir, clave, otra, de_una)]
+    # Lo mismo, pero dejando en su lugar cualquier etiqueta suelta: quien escribe en la carpeta puede hacerlo.
+    cambiados += [
+        intentar(abrir, clave, una, {**de_una, "nonce": de_otra["nonce"], "cifrado": de_otra["cifrado"]}),
+        intentar(abrir, clave, otra, {**de_otra, "nonce": de_una["nonce"], "cifrado": de_una["cifrado"]}),
+    ]
     formas = {forma for forma, _ in cambiados}
-    if texto_una in cambiados[1] or texto_otra in cambiados[0]:
+    textos = [texto for forma, texto in cambiados if forma == "abre"]
+    if texto_una in textos or texto_otra in textos:
         pista = "Abrió el registro de otra persona. ¿Qué sabe abrir sobre a quién busca, y de dónde lo saca?"
     elif "abre" in formas:
         pista = "abrir devolvió algo en lugar de dejar pasar la excepción InvalidTag."
     else:
-        pista = ("Lo rechaza tu programa y no la biblioteca. Si comparás siempre, también protege; "
-                 "la consigna pide que lo haga AES-GCM con los datos asociados.")
-    pruebas.append(("intercambiados, se rechazan los dos", formas == {"InvalidTag"}, pista))
+        pista = "Falló con otro error. Mirá primero la prueba de arriba."
+    paso = formas == {"InvalidTag"} or (bien and "abre" not in formas)
+    if paso and intentar(sin_datos, clave, una, de_una)[0] == "abre":
+        AVISOS.append("Tu programa compara el nombre, y eso protege mientras no se olvide de comparar. "
+                      "Falta practicar lo que pide la consigna: pasarlo en los datos asociados, para que rechace AES-GCM.")
+    pruebas.append(("intercambiados, se rechazan los dos", paso, pista))
 
     alterados = [intentar(abrir, clave, una, cambiar_byte(de_una, lugar)) for lugar in (0, 6, -1)]
     pruebas.append(("con un byte cambiado, se rechaza", {forma for forma, _ in alterados} == {"InvalidTag"},
@@ -94,3 +109,5 @@ if __name__ == "__main__":
     if fallas:
         sys.exit(1)
     print("Todo pasa.")
+    for aviso in AVISOS:
+        print("Aviso:", aviso)

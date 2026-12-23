@@ -4,7 +4,7 @@ Las salidas son del laboratorio, corrido en macOS con Python 3.12.8 y cryptograp
 
 ## 1. Leer la norma
 
-1. La clave K, el nonce N, el texto P y los datos asociados A. La secreta es K, y el texto es lo que se quiere mantener secreto. A se autentica y no se cifra: *“authenticated, but not encrypted”*.
+1. La clave K, el nonce N, el texto P y los datos asociados A. La secreta es K, y el texto es lo que se quiere mantener secreto. A se autentica y no se cifra: *“authenticated, but not encrypted”*. El nonce tampoco se cifra: puede ir a la vista. Si lo marcaste, está bien.
 2. El texto P o FAIL: *“either a plaintext value P or a special symbol FAIL”*. No hay una tercera.
 3. No. El §2.1 dice que el nonce ya se autentica adentro del algoritmo. Se puede incluir si le sirve a la aplicación.
 4. Direcciones, puertos, números de secuencia y versiones del protocolo: lo que hace falta leer para llevar o procesar el mensaje.
@@ -65,7 +65,7 @@ El verificador termina en «Todo pasa».
 
 **La propuesta de guardar el nombre en el registro.** Con `registro["persona"]`, `intercambiar` vuelve a mostrar los montos cruzados. El registro de Tomasa llega con su nombre, se abre con su nombre y la comprobación da bien. La pregunta era por Ilda, y nadie la hizo. El nombre puede guardarse al lado, pero para abrir hay que usar el de la persona que se busca, o comparar los dos.
 
-**Otra solución que protege:** escribir el nombre dentro del texto y compararlo después de descifrar. Funciona si nadie se olvida de comparar. El verificador la marca con «REVISAR», porque la consigna pedía datos asociados, y lo aclara.
+**Otra solución que protege:** escribir el nombre dentro del texto y compararlo después de descifrar. Funciona si nadie se olvida de comparar. El verificador la acepta con un aviso, porque la consigna pedía datos asociados. En cambio, comparar un nombre guardado al lado que no entró en los datos asociados no protege: quien escribe en la carpeta también puede cambiar ese nombre.
 
 **Lo que esto no demuestra:** que el monto sea correcto. Quien tiene la clave puede cifrar cualquier cosa para Ilda.
 
@@ -89,14 +89,14 @@ También vale «romper un registro»: se nota, pero ese pago no se puede leer.
 1. **Correcto.** La cámara es parte de los datos asociados (B), y el receptor usa la que viene en el mensaje (C). Con `camara=3` el tag no coincide.
 2. **Equivocado.** Es el más tentador, porque se parece a la propuesta de la parte 4. La diferencia es que el receptor no buscaba una cámara en particular: llegan mensajes de las tres en cualquier orden y usa la etiqueta para saber dónde anotar. Un mensaje de la 2 con su etiqueta va al renglón de la 2 (C), y con otra etiqueta se rechaza.
 3. **Equivocado.** La hora viaja a la vista (A) y no está en los datos asociados (B). Se puede cambiar y el mensaje abre igual, anotado a otra hora.
-4. **Sin sustento.** Los tres equipos tienen la misma clave (E). Cualquiera puede cifrar con `camara=2`. Lo que se sabe es que lo hizo alguien con la clave.
+4. **Sin sustento.** Los tres equipos tienen la misma clave (E). Cualquiera puede cifrar con `camara=2`. Lo que se sabe es que lo hizo alguien con la clave. También está bien «equivocado», si citás E: como regla es falsa, porque otro equipo puede hacer un mensaje que abra igual. Lo que no se sabe es si pasó con un mensaje en particular.
 5. **Equivocado.** Los mensajes arruinados se descartan sin aviso (D), y queda a la vista el último número bueno.
 
 **Dos cambios para empezar:**
 
 | Cambio | Por qué primero | Prueba que hoy falla |
 | --- | --- | --- |
-| Que el tablero avise cuando una cámara lleva más de diez minutos sin una lectura válida, y que los rechazos queden anotados | Una cámara puede calentarse mientras el tablero muestra −18 | Arruinar un byte de cada mensaje de la 2: tiene que aparecer el aviso |
+| Que el tablero avise cuando una cámara lleva más de veinte minutos sin una lectura válida, y que los rechazos queden anotados | Una cámara puede calentarse mientras el tablero muestra −18 | Arruinar un byte de cada mensaje de la 2: tiene que aparecer el aviso |
 | Agregar la hora a los datos asociados, y rechazar las que no sean posteriores a la última de esa cámara | Sin eso, una lectura vieja pasa por nueva | Cambiar la hora de un mensaje: se tiene que rechazar. Repetir uno viejo sin tocarlo: también |
 
 La segunda necesita las dos mitades. Con la hora en los datos asociados y sin mirar si es nueva, un mensaje viejo repetido entero sigue abriendo.

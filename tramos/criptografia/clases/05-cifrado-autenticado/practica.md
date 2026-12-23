@@ -154,7 +154,7 @@ En la libreta de noviembre hay un registro para Ilda y otro para Tomasa, los dos
    ```
 
    Prueba tu copia con otros nombres y otros montos. Si dice «REVISAR», muestra qué prueba no pasó.
-6. Otra persona propone que `guardar` agregue el nombre al registro, `{"nonce": …, "cifrado": …, "persona": persona}`, y que `abrir` use como datos asociados `registro["persona"]`. ¿Qué daría `intercambiar` con ese cambio? Razonalo primero. Si querés, probalo en otra copia.
+6. Otra persona propone que `guardar` agregue el nombre al registro, `{"nonce": …, "cifrado": …, "persona": persona}`, y que `abrir` use como datos asociados `registro["persona"].encode()`. ¿Qué daría `intercambiar` con ese cambio? Razonalo primero. Si querés, probalo en otra copia.
 
 Sin instalar: para los puntos 2 y 3, **salidas C**. Escribí en papel las líneas que cambiarías y contestá el 6. Vas a comparar con la solución después de guardar tu resultado.
 

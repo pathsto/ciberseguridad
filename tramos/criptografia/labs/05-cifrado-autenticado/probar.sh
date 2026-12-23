@@ -57,14 +57,17 @@ practica() {
     echo '== el verificador'
     for vez in $(seq 20); do "$python" comprobar.py "$tmp/registros.py" > "$tmp/salida" || { cat "$tmp/salida"; falla "la solución no pasó en la vuelta $vez"; }; done
     PYTHON=$python bash check.sh "$tmp/registros.py"
-    "$python" mantenimiento.py con-etiqueta "$tmp/variante.py"
-    correr 0 comprobar.py "$tmp/variante.py"
+    no_tiene 'Aviso:'
+    acepta() { "$python" mantenimiento.py "$1" "$tmp/variante.py"; echo "variante: $1"; correr 0 comprobar.py "$tmp/variante.py"; tiene 'Todo pasa.'; }
+    acepta con-etiqueta; no_tiene 'Aviso:'
+    acepta etiqueta-comparada; no_tiene 'Aviso:'
+    acepta nombre-en-el-texto; tiene 'Aviso: Tu programa compara el nombre'
     rechaza() { "$python" mantenimiento.py "$1" "$tmp/variante.py"; echo "variante: $1"; correr 1 comprobar.py "$tmp/variante.py"; tiene "REVISAR $2"; }
     rechaza solo-guardar 'cada registro abre en su lugar'
     rechaza etiqueta-del-registro 'intercambiados'
+    rechaza etiqueta-suelta 'intercambiados'; tiene 'de otra persona'
     rechaza nonce-fijo 'cada cifrado usa un nonce nuevo'
     rechaza tapa-el-error 'con un byte cambiado'; tiene 'abrir devolvió algo'; no_tiene 'de otra persona'
-    rechaza nombre-en-el-texto 'intercambiados'; tiene 'también protege'
     "$python" mantenimiento.py sin-encode "$tmp/variante.py"
     correr 1 comprobar.py "$tmp/variante.py"; tiene 'guardar falló con TypeError'
     correr 1 comprobar.py "$tmp/no-existe.py"; tiene 'No encuentro'

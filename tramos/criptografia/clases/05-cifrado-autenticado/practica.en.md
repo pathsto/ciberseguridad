@@ -1,5 +1,5 @@
 ---
-original: 249aa8632e6e
+original: 504db070f031
 ---
 # Change a payment without the key, and make it get noticed
 
@@ -43,6 +43,10 @@ The payments and the people are made up. **AES-CTR appears only as a demonstrati
 | `con un byte cambiado, se rechaza` | with one byte changed, it's rejected |
 | `cada cifrado usa un nonce nuevo` | each encryption uses a new nonce |
 | `el monto no queda a la vista` | the amount isn't left in plain view |
+| `¿guardar y abrir usan los mismos datos asociados?` | do `guardar` and `abrir` use the same associated data? |
+| `Abrió el registro de otra persona. ¿Qué sabe abrir sobre a quién busca, y de dónde lo saca?` | it opened someone else's record. What does `abrir` know about who it's looking for, and where does it get that from? |
+| `abrir devolvió algo en lugar de dejar pasar la excepción InvalidTag` | `abrir` returned something instead of letting the `InvalidTag` exception through |
+| `Aviso: Tu programa compara el nombre…` | notice: your program compares the name, and that protects as long as it never forgets to; you still have to practice what the task asks, passing it as associated data so that AES-GCM does the rejecting |
 
 ## 1. Read the standard and install (45 min)
 
@@ -181,7 +185,7 @@ In the November ledger there's one record for Ilda and another for Tomasa, both 
    ```
 
    It tests your copy with other names and other amounts. If it says “REVISAR,” it shows which test didn't pass.
-6. Someone else proposes that `guardar` add the name to the record, `{"nonce": …, "cifrado": …, "persona": persona}`, and that `abrir` use `registro["persona"]` as associated data. What would `intercambiar` give with that change? Reason it out first. If you like, try it in another copy.
+6. Someone else proposes that `guardar` add the name to the record, `{"nonce": …, "cifrado": …, "persona": persona}`, and that `abrir` use `registro["persona"].encode()` as associated data. What would `intercambiar` give with that change? Reason it out first. If you like, try it in another copy.
 
 Without installing: for steps 2 and 3, **output C**. Write on paper the lines you'd change and answer 6. You'll compare with the solution after saving your result.
 

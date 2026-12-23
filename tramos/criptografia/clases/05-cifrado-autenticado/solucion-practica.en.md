@@ -1,5 +1,5 @@
 ---
-original: e1f3dc30e363
+original: ac657c29d1eb
 ---
 # A reference solution
 
@@ -7,7 +7,7 @@ The output is from the lab, run on macOS with Python 3.12.8 and cryptography 51.
 
 ## 1. Read the standard
 
-1. The key K, the nonce N, the text P and the associated data A. The secret one is K, and the text is what you want to keep secret. A is authenticated and not encrypted: *“authenticated, but not encrypted”*.
+1. The key K, the nonce N, the text P and the associated data A. The secret one is K, and the text is what you want to keep secret. A is authenticated and not encrypted: *“authenticated, but not encrypted”*. The nonce isn't encrypted either: it can be in plain view. If you marked it, that's fine.
 2. The text P or FAIL: *“either a plaintext value P or a special symbol FAIL”*. There's no third one.
 3. No. §2.1 says that the nonce is already authenticated inside the algorithm. It may be included if that's useful to the application.
 4. Addresses, ports, sequence numbers and protocol versions: what has to be read to carry or process the message.
@@ -68,7 +68,7 @@ The checker ends with “Todo pasa.”
 
 **The proposal to store the name in the record.** With `registro["persona"]`, `intercambiar` shows the crossed amounts again. Tomasa's record arrives with her name, is opened with her name and the check comes out fine. The question was about Ilda, and nobody asked it. The name can be stored alongside, but to open you have to use the name of the person you're looking for, or compare the two.
 
-**Another solution that protects:** writing the name inside the text and comparing it after decrypting. It works if nobody forgets to compare. The checker marks it with “REVISAR,” because the task asked for associated data, and says so.
+**Another solution that protects:** writing the name inside the text and comparing it after decrypting. It works if nobody forgets to compare. The checker accepts it with a notice, because the task asked for associated data. By contrast, comparing a name stored alongside that didn't go into the associated data doesn't protect: whoever writes to the folder can change that name too.
 
 **What this doesn't prove:** that the amount is right. Whoever has the key can encrypt anything for Ilda.
 
@@ -92,14 +92,14 @@ With that, someone can still:
 1. **Correct.** The room is part of the associated data (B), and the receiver uses the one that comes in the message (C). With `camara=3` the tag doesn't match.
 2. **Wrong.** It's the most tempting one, because it resembles the proposal in part 4. The difference is that the receiver wasn't looking for a particular room: messages from all three arrive in any order and it uses the label to know where to write. A message from room 2 with its label goes to room 2's row (C), and with another label it's rejected.
 3. **Wrong.** The time travels in plain view (A) and isn't in the associated data (B). It can be changed and the message still opens, written down at another time.
-4. **Unsupported.** The three devices have the same key (E). Any of them can encrypt with `camara=2`. What's known is that someone with the key did it.
+4. **Unsupported.** The three devices have the same key (E). Any of them can encrypt with `camara=2`. What's known is that someone with the key did it. “Wrong” is fine too, if you cite E: as a rule it's false, because another device can make a message that opens just the same. What isn't known is whether that happened with a particular message.
 5. **Wrong.** Corrupted messages are discarded without warning (D), and the last good number stays in view.
 
 **Two changes to start with:**
 
 | Change | Why first | Test that fails today |
 | --- | --- | --- |
-| Have the board warn when a room has gone more than ten minutes without a valid reading, and have rejections recorded | A room can warm up while the board shows −18 | Corrupt one byte of every message from room 2: the warning has to appear |
+| Have the board warn when a room has gone more than twenty minutes without a valid reading, and have rejections recorded | A room can warm up while the board shows −18 | Corrupt one byte of every message from room 2: the warning has to appear |
 | Add the time to the associated data, and reject times that aren't later than the last one for that room | Without that, an old reading passes for a new one | Change the time of a message: it has to be rejected. Repeat an old one untouched: that too |
 
 The second one needs both halves. With the time in the associated data and nobody checking whether it's new, an old message repeated whole still opens.
