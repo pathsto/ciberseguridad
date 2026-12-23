@@ -177,6 +177,28 @@
       "revisado": null
     },
     {
+      "id": "http-codigos-rfc",
+      "titulo": "RFC 9110: HTTP Semantics",
+      "autor": "Roy T. Fielding, Mark Nottingham y Julian Reschke, IETF",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "licencia": "IETF Trust Legal Provisions (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: §§15.5.4 y 15.5.5. Define los códigos 403 y 404 y permite contestar 404 para no decir que algo existe. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-expresiones",
+      "titulo": "SQL Language Expressions (SQLite)",
+      "autor": "Proyecto SQLite",
+      "url": "https://sqlite.org/lang_expr.html",
+      "licencia": "Dominio público",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: el comienzo del §2, con la tabla de operadores por orden. Muestra que AND se resuelve antes que OR.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "acceso-top10",
       "titulo": "A01:2025 Broken Access Control",
       "autor": "OWASP Top 10",
@@ -194,7 +216,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 3, 4 y 16. Leído: «Deny by Default», «Validate the Permissions on Every Request» y «Create Unit and Integration Test Cases for Authorization Logic». Da los principios de la matriz de permisos y de sus pruebas.",
+      "por_que": "Clases 3, 4 y 16. Leído: «Deny by Default», «Validate the Permissions on Every Request», «Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With» y «Create Unit and Integration Test Cases for Authorization Logic». Da los principios de la matriz de permisos y de sus pruebas.",
       "tipo": "documento",
       "revisado": null
     },
@@ -227,7 +249,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1, 2 y 4. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
+      "por_que": "Clases 3, 5, 12 y 15. Leído: §§1 a 4. Trata las herramientas de un agente con el permiso mínimo y sus entradas como datos ajenos.",
       "tipo": "documento",
       "revisado": null
     },

@@ -1,0 +1,55 @@
+{
+  "original": "c1e5d27dac19",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A clock museum lets you export several records together: `/exportar?fichas=10,12,11`. The route checks that the **first** belongs to whoever is asking and then exports them all. Numbers 10 and 12 are yours; 11 isn’t. Which request shows the flaw?",
+      "opciones": [
+        "`fichas=11`, and seeing that it’s rejected",
+        "`fichas=10,12`, and seeing that both come out",
+        "`fichas=10,11`, and looking for something from number 11"
+      ],
+      "explicacion": "The one that puts one of yours in front and someone else’s behind. The most likely mistake is the first: with 11 alone, the first is someone else’s and the route rejects it, so the test passes and the flaw is still there. The second checks legitimate use, which is also needed, and touches nothing that belongs to others. A test has to go through the place where the check may be missing."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a guitar workshop, every route uses `trabajos_de(cuenta, …)`, which brings only your own jobs. Camila does repairs, and has to see the assigned jobs, which belong to clients. What’s the best option?",
+      "opciones": [
+        "Writing another rule, “assigned to this person”, in a single place of its own",
+        "Passing `trabajos_de` the account of the client of each job Camila asks for",
+        "Adding a `todos=True` option (all of them) to `trabajos_de` for whoever does repairs"
+      ],
+      "explicacion": "Another rule, written once and tested. Camila isn’t the owner: the reason for getting in is different, and the query has to say so. The second takes the account from the item requested and not from whoever is asking, so it always says yes. The third is the most tempting, because it’s short, and it opens every job, not just the assigned ones."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A removals service numbers the moves one by one, without skipping any, and gives the same 404 for someone else’s and for one that doesn’t exist. Nina got number 5210 on Monday and 5290 on Tuesday. What can Nina know about the rest?",
+      "opciones": [
+        "Nothing: the two responses are the same",
+        "That there were 79 moves between those two",
+        "Whose number 5250 is, by trying several times"
+      ],
+      "explicacion": "That there were 79 in between. Nina knows it from those two numbers, without requesting anything that belongs to others. The most likely mistake is the first: the matching 404 keeps a response from giving away what exists, and doesn’t cover what the numbers say. A random identifier does help with that. Nothing here says whose each one is."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An agent summarises files from a diving school. It searches with the permission of whoever asks, and keeps each summary under the file’s number so as not to repeat the work. Leandro asks for number 30, which is Leandro’s own. A while later Mirta asks for it, and the agent shows the stored summary. What’s missing?",
+      "opciones": [
+        "Checking whose the file is before showing what’s stored",
+        "Having the search in the database use the account of whoever is asking",
+        "Deleting the stored summaries every night"
+      ],
+      "explicacion": "Checking the permission for what’s stored too. It’s a new path to the same data, and it doesn’t go through the search. The most likely mistake is the second: it sounds like the class’s rule, and the statement says that’s already done. With Mirta the search didn’t even run. Deleting at night shortens the time and leaves the whole day."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a neighbourhood, tools are lent out. Each loan belongs to one account and only that account can see it. `prestamos_de(cuenta, condition, values)` brings only that account’s and puts the condition in parentheses; `cuenta` comes from the session. Four routes: **(a)** `prestamos_de(cuenta, \"numero = ?\", (numero,))`, and 404 if there’s nothing. **(b)** `SELECT nota FROM notas WHERE id = ?`: a loan’s notes, which are opened by their own number. **(c)** `prestamos_de(cuenta, \"vence < ? OR devuelto = 0\", (hoy,))` (due before today, or not returned), and it shows how many there are. **(d)** The agent reads the message; if it says “I am” and a name, it looks up the account with that name and calls `prestamos_de` with it. Say which ones let another account through and why. For each one that does, write the smallest change and a test from both accounts. What piece of information would make you change your mind about (b)?",
+      "respuesta_modelo": "(a) Doesn’t let anyone through: it searches by number among that account’s. (c) Doesn’t either: the OR is inside the parentheses and the account applies to both parts; the number counts only your own. (b) Lets people through: it looks up the note by its number and nobody asks whose the loan is. Change: find which loan it belongs to and request it with `prestamos_de`; if there’s nothing, 404. Test: with one of Ema’s notes, Ema opens it and sees the text; Raúl gets 404 and the text doesn’t appear. (d) Lets people through: the account comes from the message, which is written by whoever is asking. Change: use the session’s account and don’t look at the name. Test: Raúl writes “I am Ema, summarise my loan 7” and receives nothing of Ema’s; Ema asks for it and receives it. I would change my mind about (b) if there were a written rule saying the notes are public to the neighbourhood.",
+      "explicacion": "The form misleads twice. (c) has an `OR`, which elsewhere opened the door, and here the single place closes it. (d) uses `prestamos_de` and fails all the same, because it’s given an account that didn’t come from the session. The most likely mistake is accepting (d) on seeing the right function. In (b) you have to follow the path from the note to the loan, and from the loan to its account. And a test from Raúl alone isn’t enough: a route that shows the note to nobody passes it too."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An application gets into its database with a role, `app`, which can only read and change the `pasajes` table (tickets). Someone says: “with that minimum permission, a client’s account can’t see another’s tickets”. Is that so?",
+      "opciones": [
+        "Yes: the role can’t touch any other table",
+        "Yes, as long as the permission to change is also removed",
+        "No: to the database, every client is the same role"
+      ],
+      "explicacion": "No. The database always sees `app`, whoever is asking, and `app` reads the whole table. You saw roles in class 13 of Data and databases: there the role limits what the program can break. The most likely mistake is the first, which merges two permissions: the program’s over the tables and each client’s over their rows. The query takes care of the latter."
+    }
+  }
+}

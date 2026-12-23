@@ -65,13 +65,21 @@
       "titulo": "Insecure Direct Object Reference Prevention Cheat Sheet",
       "por_que": "Class 3. Read: “Identifier complexity”, “Verifying access controls” and “Mitigation”. It shows the query limited by account and explains why an identifier that is hard to guess does not replace the permission."
     },
+    "http-codigos-rfc": {
+      "titulo": "RFC 9110: HTTP Semantics",
+      "por_que": "Class 3. Read: §§15.5.4 and 15.5.5. It defines codes 403 and 404 and allows answering 404 so as not to say that something exists. Link only."
+    },
+    "sqlite-expresiones": {
+      "titulo": "SQL Language Expressions (SQLite)",
+      "por_que": "Class 3. Read: the start of §2, with the table of operators in order. It shows that AND is resolved before OR."
+    },
     "acceso-top10": {
       "titulo": "A01:2025 Broken Access Control",
       "por_que": "Classes 3 and 4. Read: “Description” and “How to prevent”. It gathers the commonest forms of this flaw, so you can check whether your own table missed one."
     },
     "autorizacion-owasp": {
       "titulo": "Authorization Cheat Sheet",
-      "por_que": "Classes 3, 4 and 16. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It gives the principles behind the permission matrix and its tests."
+      "por_que": "Classes 3, 4 and 16. Read: “Deny by Default”, “Validate the Permissions on Every Request”, “Ensure Lookup IDs are Not Accessible Even When Guessed or Cannot Be Tampered With” and “Create Unit and Integration Test Cases for Authorization Logic”. It gives the principles behind the permission matrix and its tests."
     },
     "autorizacion-owasp-es": {
       "titulo": "Enforce Access Controls (OWASP Developer Guide, in Spanish)",
@@ -83,7 +91,7 @@
     },
     "agente-owasp": {
       "titulo": "AI Agent Security Cheat Sheet",
-      "por_que": "Classes 3, 5, 12 and 15. Read: §§1, 2 and 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
+      "por_que": "Classes 3, 5, 12 and 15. Read: §§1 to 4. It gives an agent’s tools the least permission and treats its inputs as someone else’s data."
     },
     "subtest-python": {
       "titulo": "unittest: Distinguishing test iterations using subtests",

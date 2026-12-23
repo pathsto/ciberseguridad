@@ -51,6 +51,7 @@
     {
       "numero": 3,
       "titulo": "¿De quién es esta reparación? El permiso sobre cada dato",
+      "carpeta": "03-de-quien-es-esta-reparacion",
       "practica": "Qué se aprende: comprobar en cada consulta que el dato le corresponde a quien lo pide. Leer «Mitigation» en la guía de OWASP sobre referencias directas inseguras a objetos (IDOR), y 8.2.2 y 8.3.3 de ASVS 5.0, en inglés. Con dos cuentas inventadas de clientes, armar una tabla de caminos hacia una misma reparación: verla, editarla, abrir su foto, exportarla, encontrarla en la lista, contarla y pedirle un resumen al agente. Predecir cuáles dejan pasar a la cuenta que no es dueña y comprobarlo con pruebas. Arreglar la consulta para que busque por reparación y por cuenta a la vez, en un solo lugar que usen todas las rutas. Quien repara y quien coordina entra por otra regla, que se escribe en la clase 4. El agente consulta con el permiso de quien se lo pidió, no con uno propio más amplio. Decidir si se contesta 404 o 403 y anotar qué revela cada uno. Cambiar los números por identificadores al azar en una copia sin el arreglo y comprobar que quien conoce el enlace todavía entra. Resultado: la tabla con cada camino probado desde las dos cuentas. Se apoya en la clase 2; si se hace sola, recuerda cómo se escribe una prueba con el cliente de Flask."
     },
     {
