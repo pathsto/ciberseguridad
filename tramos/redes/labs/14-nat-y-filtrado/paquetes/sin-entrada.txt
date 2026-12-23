@@ -1,0 +1,4 @@
+# Tres paquetes que no contestan a nada. Se usa con reglas/nat.nft, que no filtra.
+fuera tcp 198.51.100.44:39200 > 203.0.113.5:5432 S
+fuera tcp 203.0.113.77:39300 > 192.168.30.20:5432 S   # llega por el cable de afuera
+dentro tcp 192.168.30.20:5432 > 203.0.113.77:39300 S.

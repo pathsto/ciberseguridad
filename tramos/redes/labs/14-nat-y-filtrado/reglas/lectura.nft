@@ -1,0 +1,21 @@
+# El ejemplo de la lectura 2. No se cargó en ningún equipo.
+table ip nat {
+    chain prerouting {
+        type nat hook prerouting priority dstnat; policy accept;
+        iifname "fuera" ip daddr 203.0.113.5 tcp dport 443 dnat to 192.168.30.80
+    }
+    chain postrouting {
+        type nat hook postrouting priority srcnat; policy accept;
+        oifname "fuera" masquerade
+    }
+}
+
+table inet filtro {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+        ct state invalid drop
+        iifname "dentro" oifname "fuera" tcp dport 443 accept
+        iifname "fuera" ip daddr 192.168.30.80 tcp dport 443 accept
+    }
+}

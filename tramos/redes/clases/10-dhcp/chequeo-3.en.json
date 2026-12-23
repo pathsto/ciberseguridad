@@ -1,0 +1,32 @@
+{
+  "original": "5c8001530865",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "At the laundry, the DHCP server lends for 12 hours and has been off since 10:00. `planchado` received its address at 08:00. It’s 15:00. What has happened to it and what lies ahead?",
+      "opciones": [
+        "It lost the address at 14:00, when it asked to renew and got no answer",
+        "It asked to renew at 14:00 with no answer, and it can use the address until 20:00",
+        "Nothing: as long as it isn’t unplugged, it doesn’t talk to the server again"
+      ],
+      "explicacion": "It received the lease at 08:00, so T1 was at 14:00 and it expires at 20:00. From T1 on it keeps trying, and meanwhile it goes on using the address. That’s why `planchado` works and that proves nothing about the server. The first option confuses T1 with the expiry. The third leaves out the renewal: if no one fixes the server, `planchado` will also be left without a network in the evening."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At 09:00, `mostrador` (the counter) received a wrong router, with an 8-hour lease. At 11:00 you correct the setting on the server. At 11:05, `mostrador` still has no way out. What do you do?",
+      "opciones": [
+        "Undo the change: if that were the cause, `mostrador` would already have a way out",
+        "Wait until 17:00, because the settings are updated when the lease expires",
+        "Make `mostrador` ask again and only then see whether it gets out"
+      ],
+      "explicacion": "You have to make it ask again. The server doesn’t go out and announce it: `mostrador` keeps what it received at 09:00. If no one touches it, it will ask to renew at 13:00, and that’s when the new setting reaches it. The first option does the most damage: it throws out a good fix because it was looked at too soon. The second is right that you have to wait for something, and picks the wrong moment: the renewal comes before the expiry."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A computer shows the address `169.254.80.12`. On that network, the DHCP server hands out `10.7.0.x` addresses. Someone concludes: “the DHCP server is off.” What do you reply?",
+      "opciones": [
+        "That the computer gave it to itself; why it got no other is still unknown",
+        "That the server works, but it delivered an address from a range that isn’t its own",
+        "That they’re right: that address appears only when there is no server on the network"
+      ],
+      "explicacion": "It says the computer didn’t get its configuration, not the cause. The server may be off, may have no free addresses or may not have received the request, for example because of a cable. The second option looks for a mistake on the server, but no one hands out `169.254.x.x`: the machine gives it to itself. The third turns one possible cause into the only one. The next step is to see whether the DISCOVER reaches the server."
+    }
+  }
+}

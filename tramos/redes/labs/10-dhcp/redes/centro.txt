@@ -1,0 +1,27 @@
+# La red del centro de jubilados, el martes a las 11:10. Caso ficticio.
+red 172.22.8.0/23
+# Entre estas dos no hay direcciones puestas a mano.
+libres 172.22.8.100 172.22.8.240
+equipo router    172.22.8.1  00:00:5e:00:53:01 reenvia
+equipo servidor  172.22.8.5  00:00:5e:00:53:05
+equipo impresora 172.22.9.40 00:00:5e:00:53:40
+afuera archivo 172.22.30.7
+afuera sitio   198.51.100.20
+nombre archivo.centro.test 172.22.30.7
+resuelve 172.22.8.5
+cliente mesa  00:00:5e:00:53:61
+cliente aula1 00:00:5e:00:53:62
+cliente aula2 00:00:5e:00:53:63
+
+# Lo que mesa recibió a las 08:00 y aula1 a las 10:50, y siguen usando.
+# Borrá la línea de un equipo para simular que volvió a pedir su configuración.
+tiene mesa  172.22.8.120/23 router 172.22.8.254 dns 172.22.8.254
+tiene aula1 172.22.8.121/23 router 172.22.8.1 dns 172.22.8.254
+
+# Lo que entrega el servidor DHCP desde las 10:30.
+dhcp 172.22.8.5
+  rango 172.22.8.120 172.22.8.121
+  mascara 255.255.254.0
+  router 172.22.8.1
+  dns 172.22.8.254
+  duracion 24h

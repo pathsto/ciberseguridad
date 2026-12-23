@@ -1,0 +1,55 @@
+{
+  "original": "6991e94a223d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a cooperative, the network is `10.9.1.0/24`, the router is `10.9.1.1` and names are answered by `10.9.1.7`. A computer received `10.9.1.60/24`, router `10.9.1.1` and DNS `10.9.1.70`. What will the person using it notice?",
+      "opciones": [
+        "That it can’t reach anything outside the cooperative, by name or by number",
+        "That names fail, and that by number it reaches both inside and outside",
+        "That it doesn’t print on the local network, because the name server is there too"
+      ],
+      "explicacion": "Names fail. The address, the mask and the router match the network, so by number it reaches everywhere. The DNS says `.70` where `.7` belongs. The first option is what the person on support usually says, because almost everything is opened by name, but a test by number rules it out. The third mixes two things: the server being a neighbor doesn’t make the other neighbors depend on it. If the printer is configured by name, it can indeed fail, and once again it’s because of the name."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A school opens a new floor, with its own network behind a router. The DHCP server is on the ground floor’s network and already has a range set up for the new floor. On the ground floor everything works. On the new floor, no computer receives an address, and no request from there shows up in the server’s log. What is most likely missing?",
+      "opciones": [
+        "A machine on the new floor that forwards the requests to the server",
+        "A range with more addresses: if they are all on loan, the server stays silent",
+        "The default route on the new floor’s computers, so that their request gets out of that network"
+      ],
+      "explicacion": "The *relay agent* is missing. The DISCOVER goes to everyone on its network and doesn’t cross it. Someone on that side, almost always the router itself, has to receive it and send it to the server. The second option is a possible cause of silence, but then the request would be in the log, and it isn’t. The third asks for something impossible: the default route is part of what the computers haven’t received yet. Besides, even if they had it, the router wouldn’t pass a request to `255.255.255.255` on to another network."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A club’s DHCP server lends for 12 hours. `cantina` (the snack bar) received its address at 07:00. The server broke down at 12:00 and was working again at 13:30, with the same settings. At 13:15, how is `cantina` doing?",
+      "opciones": [
+        "Without an address, because it asked to renew at 13:00 and got no answer",
+        "With its address, and without having tried to talk to the server yet",
+        "With its address, after one request with no answer, and it will keep trying"
+      ],
+      "explicacion": "T1 is at 13:00, half of 12 hours. It asked, the server was down and there was no answer. The address expires at 19:00, so it goes on using it and keeps trying. When the server comes back, one of those attempts renews and no one noticed anything. The first option takes the first silence for the expiry. The second gets the outcome right and the calculation wrong: at 13:15, T1 has already passed."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a publishing house, `correccion` (proofreading) received its address over DHCP, `10.3.1.44/24`, with the right mask, router and DNS. It reaches every machine on other networks except one: `prensa` (the press), `10.3.2.15`, whose configuration was set by hand. A capture on `prensa` shows that the requests from `correccion` come in and that no reply goes out. `prensa` replies to the machines on its own network. There are no filters. What do you check first?",
+      "opciones": [
+        "The router set on `prensa`: it may have no one to hand the reply to",
+        "The router DHCP delivered to `correccion`: it may not know how to reach `10.3.2.15`",
+        "The lease of `correccion`: it may have expired, and `prensa` no longer replies to it"
+      ],
+      "explicacion": "The way back. The requests reach `prensa`, so the whole way there works, and with it the router of `correccion`. What doesn’t go out is the reply. `prensa` replies to its neighbors without a router; for `10.3.1.44` it needs one. As in class 4 of this stage, the way back is decided separately, with the table at the other end. The second option follows the topic of this class and not the evidence. The third doesn’t fit: with the lease expired, `correccion` would have to stop using that address, and it wouldn’t reach the other machines."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a guesthouse, the network is `192.168.72.0/24`, the router is `192.168.72.1` and the server `192.168.72.3` hands out addresses for 24 hours and answers names. It doesn’t forward packets. The range goes from `192.168.72.20` to `192.168.72.45`. At 10:00 someone saw that the server was delivering `192.168.72.3` as the router and corrected it. It’s 10:30. `recepcion`, connected at 06:00, has `192.168.72.20`, prints and can’t reach any outside site. `cocina` (the kitchen), which was turned on at 10:20, has `169.254.9.31` and can’t reach anything. Yesterday twenty-five guests left; they had connected their phones in the afternoon. The server’s log shows the requests from `cocina`, with no reply. The person on support says: “the 10:00 change broke everything, let’s go back.” Explain what is happening to each machine, what evidence supports it, what you would do and in which order, and which observation would make you change your mind.",
+      "respuesta_modelo": "They are two different faults. `recepcion` has an address on the network and prints, so it did receive its configuration, at 06:00, when the server was still delivering `192.168.72.3` as the router. That machine doesn’t forward, and that’s why it can’t get out. The 10:00 change is right and hasn’t reached it yet. I make it ask for its configuration again and expect it to show the router `192.168.72.1` and reach the outside by number. If no one touches it, it would receive it when it renews, at 18:00. `cocina` received nothing: it gave itself `169.254.9.31`. The server receives its request and doesn’t reply, so it’s not the cable, nor is the server off. The range has 26 addresses. `recepcion` uses one, and yesterday’s phones may be holding the other 25 until their 24 hours are up, even though they are gone. I look at the list of addresses on loan to confirm it. If none is free, I extend the range with addresses no one uses. Shortening the lease helps from now on; it doesn’t free the ones already lent. Going back would make the next machines receive the wrong router. I would change my mind if `recepcion` still couldn’t get out with the right router, or if the list had free addresses while the server still didn’t reply to `cocina`.",
+      "explicacion": "What misleads is the time: the change was at 10:00 and at 10:30 there are two machines without a network. But `recepcion` was already wrong before, and what happens to `cocina` has nothing to do with the router. That the range is full is a suspicion until you look at the list: the count fits exactly, but a phone may have given its address back when it left. One easy mistake is looking for a single cause. Another is writing off the fix because `recepcion` is still the same. An answer that proposes restarting the server has to say what it expects to change: if the list is saved, the leases are still there."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. In a capture made on `archivo` (the archive), which has just been turned on, you see this, in order: a DISCOVER, an OFFER with `192.168.40.33`, and then a REQUEST that is repeated several times. There’s nothing else. Which conclusion holds?",
+      "opciones": [
+        "That there is no DHCP server on the network, because the exchange never finished",
+        "That `archivo` can already use `192.168.40.33`, and all that’s missing is a notice",
+        "That a server answered the DISCOVER and the ACK isn’t reaching `archivo`"
+      ],
+      "explicacion": "The OFFER proves that a server heard the request and that a reply from it reaches `archivo`. What’s missing is the ACK. You don’t know whether the server didn’t receive the REQUEST or its reply was cut off in between. If it couldn’t confirm, you’d expect a NAK, the message that says no, and it isn’t there either. Its log comes next. The first option overlooks the OFFER. The second uses an address no one confirmed, and that the server can give to another machine. The capture was made on the client itself, so here you can’t argue that the reply was for another machine."
+    }
+  }
+}

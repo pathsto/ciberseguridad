@@ -1,0 +1,32 @@
+{
+  "original": "56eb609132b8",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On a bar’s wifi, you open `https://turnos.clinica.test/dermatologia` with TLS 1.3 and no ECH. Someone on the same network copies the packets. What can they read?",
+      "opciones": [
+        "The name `turnos.clinica.test`, but not the path or the response",
+        "The name and the path `/dermatologia`, but not the response",
+        "None of that: the name, the path and the response are encrypted"
+      ],
+      "explicacion": "The name, and nothing else out of those three. It goes in the `ClientHello`, before there are any keys. The path is part of the HTTP request, which travels afterwards and encrypted. The most likely mistake is the last option: “https” sounds as if nothing can be seen. The addresses, the times and the sizes are in plain view too."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. You have the complete capture of a TLS 1.3 connection that ended well, from the first packet. You look for the server’s certificate and can’t find it. The client had never met the server before. Which explanation is the strongest?",
+      "opciones": [
+        "The server didn’t send it: in TLS 1.3 the certificate is optional for a website",
+        "The client had it stored: the server only sends a note saying which one to use",
+        "The server sent it encrypted: in TLS 1.3 it travels after the `ServerHello`"
+      ],
+      "explicacion": "It sent it encrypted. After the `ServerHello` both sides already have keys, and from there on the whole handshake is encrypted. The first option comes from reading the RFC’s figure too quickly, as it marks the message as optional: it’s left out when the server doesn’t identify itself with a certificate, for example when resuming an earlier session, and here the client had never met it. In a TLS 1.2 capture you would have found it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone connects to a bank’s site, keeps the certificate they receive and puts it on a server of their own. Why doesn’t a client that verifies accept it as the bank?",
+      "opciones": [
+        "Because the certificate states the bank’s IP address, and the other server’s is different",
+        "Because they don’t have the private key, and without it they can’t sign the handshake",
+        "Because the authority finds out about the copy and cancels the certificate"
+      ],
+      "explicacion": "They don’t have the private key. The certificate is public: it’s shown to anyone. What proves who the server is is `CertificateVerify`, a signature made on the spot with the key that pairs with the one in the certificate. The first option is reasonable, but web certificates commonly carry names, not addresses, and the client doesn’t compare the address it connected to. And no authority finds out that someone kept a copy."
+    }
+  }
+}

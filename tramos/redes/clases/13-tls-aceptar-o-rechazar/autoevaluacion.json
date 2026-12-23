@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un panadero corre `curl` contra `https://pedidos.horno.test/`. Sale con 60, y `time_connect` dice 0.003. ¿Qué queda descartado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el servidor esté apagado o que falte la ruta para llegar",
+        "Que el certificado esté mal: un 60 aparece cuando no hubo conexión",
+        "Que el problema esté en el equipo del panadero: el 60 lo manda el servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "Que esté apagado o que falte la ruta. La conexión TCP se abrió a los 0,003 segundos: hubo camino de ida y de vuelta y algo aceptaba conexiones. Lo que falló viene después, al comprobar el certificado. La segunda opción está al revés: sin conexión, `curl` habría salido con 7 o con 28. Y la tercera confunde dos códigos: el de salida lo pone `curl`, no el servidor. El equipo del panadero no queda descartado: su reloj o su lista de autoridades pueden ser la causa."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El certificado de un invernadero vale para `invernadero.test` y `www.invernadero.test`. Agregan `visitas.invernadero.test`, que atiende el mismo servidor, y los clientes lo rechazan. Los otros dos nombres andan. ¿Cuál es el arreglo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hacer que DNS dé para `visitas` la misma dirección que para `www`",
+        "Renovar el certificado con los mismos nombres y una fecha más lejana",
+        "Emitir un certificado que incluya `visitas` y hacer que el servidor lo cargue"
+      ],
+      "correcta": 2,
+      "explicacion": "Emitir uno que incluya el nombre nuevo, y cargarlo. El cliente compara el nombre que pidió con la lista del certificado, y `visitas` no está. Cambiar DNS no ayuda: el servidor ya es el mismo, y la dirección no entra en la comparación. Renovar con los mismos nombres deja la misma falla. Que los otros dos nombres anden muestra que la autoridad y las fechas están bien para esos clientes."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Detrás de `radar.puerto.test` hay tres máquinas iguales, y cada conexión le toca a una al azar. Ayer renovaron el certificado en las tres. Hoy, desde un mismo equipo, más o menos uno de cada tres intentos dice «venció». ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el reloj del equipo cambia de hora entre un intento y otro",
+        "Si una de las tres máquinas sigue presentando el certificado viejo",
+        "Si la autoridad que firmó los certificados está en la lista del equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Si una sigue con el viejo. El cliente es siempre el mismo y el resultado cambia, así que lo que cambia es quién contesta. Una máquina que tiene el archivo nuevo pero no lo cargó da exactamente eso. Un reloj que saltara haría fallar en rachas, según la hora, y no uno de cada tres. Si faltara la autoridad, el mensaje sería otro y fallarían todos los intentos. Se comprueba pidiendo a cada máquina por separado y mirando qué fechas presenta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una persona usa un navegador con ECH para entrar a un sitio. La dirección de destino, 203.0.113.20, es de un servidor que atiende **un solo** sitio, y eso se sabe. Quien copia los paquetes, ¿puede saber qué sitio visitó?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: con ECH el nombre va cifrado, y era el último dato que lo delataba",
+        "Sí, es muy probable: la dirección sigue a la vista y lleva a un solo sitio",
+        "Sí: el nombre aparece igual en el certificado que manda el servidor"
+      ],
+      "correcta": 1,
+      "explicacion": "Es muy probable. ECH cifra el nombre del `ClientHello`, pero la dirección de destino tiene que seguir a la vista para que el paquete llegue. Si ahí hay un solo sitio, la dirección lo delata. ECH ayuda cuando muchos sitios comparten dirección. La última opción no corre: ECH se usa con TLS 1.3, donde el certificado va cifrado. Y una dirección se puede compartir o cambiar: es un indicio fuerte, no una prueba."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela publica los legajos en `legajos.escuela.test`, con un certificado de la autoridad propia de la escuela. A la misma hora, tres equipos prueban contra el mismo servidor. **Dirección** entra bien. **Biblioteca** dice que el certificado todavía no empezó a valer; su reloj marca 2019. **Guardia**, instalado ayer, dice que no conoce la autoridad. Los tres usan un cliente que informa solo la primera falla. Alguien propone configurar los tres para que no verifiquen. Decí la causa más probable en cada uno, qué arreglás y dónde, si tocás el servidor, qué se perdería con la propuesta y qué observación te haría cambiar de idea.",
+      "respuesta_modelo": "El servidor no se toca: Dirección lo acepta, así que para ese equipo pasan la autoridad, la fecha y el nombre. En Biblioteca, la causa más probable es el reloj: se corrige la hora y se prueba de nuevo. En Guardia falta la autoridad de la escuela en su lista: se suma, después de confirmar por otro camino que es la de la escuela. Hay que volver a probar en los dos, porque cada uno mostró solo su primera falla. Con la propuesta, los tres mandarían legajos a cualquiera que contestara por ese nombre, y Dirección perdería algo que hoy anda. Me haría cambiar de idea que Biblioteca siguiera fallando con la hora corregida, o que Guardia, con la autoridad puesta, mostrara otro error. También, que otros equipos con la hora y la lista en orden rechazaran al servidor: ahí sí miraría el certificado.",
+      "explicacion": "La clave es que el mismo servidor da tres resultados, y lo que cambia es el cliente. Un error fácil de cometer es emitir otro certificado, que no arregla ni un reloj ni una lista. Otro es dar por cerrado cada caso con el primer mensaje: un cliente que informa una falla puede estar callando otra. La propuesta parece rápida porque hace desaparecer los dos mensajes, y lo que hace es dejar de preguntar quién contesta, justo en un servicio con datos de alumnos."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Alguien renueva el certificado de un servidor web y lo reinicia. Ahora `curl -v` sale con 7 enseguida y dice `Connection refused`. Antes del cambio decía que el certificado había vencido. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las fechas del certificado nuevo: puede haberse emitido ya vencido",
+        "La lista de autoridades de tu equipo: el certificado nuevo es de otra",
+        "Si el servidor arrancó: qué dice su registro y si escucha en el puerto"
+      ],
+      "correcta": 2,
+      "explicacion": "Si el servidor arrancó. `Connection refused` es de un momento anterior a TLS: en ese puerto no hay nadie. No se llegó a ver ningún certificado, así que ni sus fechas ni quién lo firmó pueden dar ese mensaje. Lo más probable es que el programa no haya podido abrir, por ejemplo porque el certificado nuevo quedó junto a la clave vieja, que no forma pareja con él. El caso junta dos cosas: en qué momento falla cada mensaje y qué hace un servidor con sus archivos al arrancar."
+    }
+  ]
+}

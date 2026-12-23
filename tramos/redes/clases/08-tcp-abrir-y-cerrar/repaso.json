@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En Linux, un cliente UDP conectado manda tres veces el mismo pedido y ve: timeout, rechazado, rechazado. ¿Se hizo el pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: dos rechazos alcanzan para saber que el servidor estaba cerrado desde el principio",
+        "No se sabe: del primer envío solo hubo silencio, y pudo hacerse sin que llegara la respuesta",
+        "Sí: si el primero no hubiera llegado, también habría vuelto un aviso de rechazo"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe. Como en la clase 7, cada rechazo habla de un envío, y hay dos rechazos para tres envíos. El que falta pudo perderse, o pudo hacerse y perderse la respuesta antes de que el servidor se cerrara. La primera opción estira los avisos a un envío del que no hablan. La tercera supone que el aviso siempre vuelve, y puede perderse o filtrarse. Hoy vas a ver qué cambia cuando los dos lados acuerdan algo antes de mandar datos, y qué duda sigue igual."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Desde `caja`, el `ping` a `deposito`, que está en otra red, no tiene respuesta. En la interfaz de `deposito`, una captura muestra que los pedidos entran y que no sale nada. En `deposito` no hay filtros y contesta bien a los equipos de su propia red. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tabla de rutas de `deposito`: puede no tener una fila para contestarle a la red de `caja`",
+        "La tabla de rutas de `caja`: puede no tener una fila para llegar a la red de `deposito`",
+        "El reenvío del router: puede estar apagado y no dejar pasar los pedidos hacia `deposito`"
+      ],
+      "correcta": 0,
+      "explicacion": "La tabla de `deposito`. Como en la clase 4, la respuesta es un paquete nuevo y su ruta la decide quien contesta. A los de su red los alcanza por la fila conectada; para `caja` necesita otra. Las otras dos opciones hablan de la ida, y la captura la da por buena: los pedidos llegan. Hoy la misma falta le va a pasar a una conexión TCP, y vas a ver qué se nota en cada extremo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un servicio abre un archivo por cada pedido y no lo cierra nunca. Anda bien durante semanas y un día empieza a fallar cada vez que intenta abrir algo. Al reiniciarlo, vuelve a andar. ¿Cuál es la explicación más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "El disco se llenó con los archivos abiertos, y al reiniciar el servicio el sistema los borra",
+        "Los archivos quedaron dañados de tanto usarlos, y al reiniciar el servicio se reparan",
+        "El proceso llegó a su máximo de descriptores, y al terminar el kernel los cerró todos"
+      ],
+      "correcta": 2,
+      "explicacion": "Se quedó sin descriptores. Como en la clase 7 de Arquitectura, cada archivo abierto ocupa un número en la tabla del proceso, y esa tabla tiene un máximo. Cuando el proceso termina, el kernel cierra lo que quedó abierto, y por eso el reinicio parece arreglarlo. Abrir un archivo no ocupa más disco ni lo daña. Un socket también ocupa un descriptor: hoy vas a ver la misma falla con conexiones."
+    }
+  ]
+}

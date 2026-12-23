@@ -1,0 +1,32 @@
+{
+  "original": "0dfc13ca99a8",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On Linux, a program with a connected UDP socket sends a query to port 53 of `10.0.7.53` and immediately gets “connection refused”. What does that result support?",
+      "opciones": [
+        "That the machine read the query and chose not to answer it: the name requested doesn’t exist",
+        "That a notice arrived saying the query wasn’t delivered: no one answered about that name",
+        "That the query was lost on the way: with UDP, a loss shows up as a connection refused"
+      ],
+      "explicacion": "That a notice arrived. As in class 7 of this stage, if no socket has that port, the other machine’s kernel may report it, and a filter along the way may send that notice too. No program read the query, so nothing is known about the name: the first option turns a delivery failure into an answer. The third describes silence: a loss gives no notice. Today you’ll keep separating “someone told me no” from “no one answered me”."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At an estate agent’s, `ventas` (sales) sends queries over UDP to a server on another network and always ends in a timeout. A capture on the server’s interface shows each query coming in and its reply going out towards `ventas`. Where do you keep looking?",
+      "opciones": [
+        "In the server’s program: if it were answering properly, `ventas` would have its reply",
+        "On the way there: a timeout means that the query didn’t reach its destination",
+        "Along what the reply travels after leaving the server, all the way to `ventas`"
+      ],
+      "explicacion": "On the way back. The capture shows that the way there worked and that the server answered; what’s missing is what happens between the server and `ventas`. It’s the criterion from class 4 of this stage: the reply is another packet, with another destination, and the route it uses is decided separately. The second option reads more into the timeout than it says, because from `ventas` a lost query and a lost reply look the same. The first ignores what the capture showed."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Someone corrects an address in a web server’s configuration file and saves it. `cat` shows the new address, but the server keeps using the old one. What explains both things without either of them lying?",
+      "opciones": [
+        "The process read the file when it started and works with what it stored in memory",
+        "The file wasn’t saved: `cat` shows what is in the editor and not what is on disk",
+        "The web server reads the file on every request, but it takes a while to notice"
+      ],
+      "explicacion": "The process has a copy. As in class 13 of Computer architecture and operating systems, a change being written to disk doesn’t mean it’s in use: the service has to read it again. The second option can’t be, because `cat` reads the file and not the editor. The third invents a delay: if the server read it on every request, it would use the new data on the next one. Today you’ll see another copy that stays in use after the original changed, with one difference: it comes with how long it’s valid for."
+    }
+  }
+}

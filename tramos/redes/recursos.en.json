@@ -1,5 +1,5 @@
 {
-  "original": "4c16320d814d",
+  "original": "95b559c28eca",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -27,7 +27,7 @@
     },
     "sa-tcp": {
       "titulo": "Computer Networks: A Systems Approach, §5.2 Reliable Byte Stream (TCP)",
-      "por_que": "Classes 1, 8 and 9. Read: §§5.2.2 and 5.2.3 and the start of §5.2.6. Gives the header format, with the field that states its length, and follows the three opening messages, the closing states and the idea of waiting according to the round-trip time."
+      "por_que": "Classes 1, 8 and 9. Read: §§5.2.2 to 5.2.6 and the extensions in §5.2.8. Gives the header format, with the field that states its length, and follows the three opening messages, the closing states and the idea of waiting according to the round-trip time. Explains the receive window, the factor that enlarges it and SACK."
     },
     "sa-congestion": {
       "titulo": "Computer Networks: A Systems Approach, §6.3 TCP Congestion Control",
@@ -95,27 +95,115 @@
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 1, 8, 12 and 16. Read: §§3.1 and 3.5.2. States where the field with the header length is and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+      "por_que": "Classes 1, 8, 12 and 16. Read: §§3.1, 3.3.2, 3.4, 3.4.1, 3.4.2, 3.5, 3.5.1, 3.5.2, 3.6 and 3.6.1. States where the field with the header length is, what takes up a sequence number, what each state means, how a connection opens and closes, and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+    },
+    "tcp-rfc-llegada": {
+      "titulo": "RFC 9293, §3.10.7: what is done with each segment that arrives",
+      "por_que": "Class 8, to go deeper. Read: §§3.10.7.1 to 3.10.7.4. States, state by state, what TCP answers to each segment and which state it moves to. Link only."
+    },
+    "man-listen": {
+      "titulo": "listen(2)",
+      "por_que": "Class 8. Read: the notes. States in which order a server gets ready and that the listen queue holds connections already open, waiting for an accept. Link only."
+    },
+    "kernel-tcp-entrada": {
+      "titulo": "Linux 6.12: net/ipv4/tcp_input.c",
+      "por_que": "Classes 8 and 9. Read: tcp_conn_request, for class 8, and tcp_rtt_estimator, for class 9. It is C code: it shows that, with no route to answer a SYN, Linux discards the attempt without storing it, which is why ss does not show it; and that the 200 ms minimum applies to the margin of the timeout and not to the total. Link only."
+    },
+    "kernel-tcp-ipv4": {
+      "titulo": "Linux 6.12: net/ipv4/tcp_ipv4.c",
+      "por_que": "Class 8. Read: tcp_v4_err and tcp_req_err. It is C code: it shows that an ICMP notice saying there is no route deletes an attempt in SYN-RECV and ends one in SYN-SENT. Link only."
+    },
+    "kernel-tcp-constantes": {
+      "titulo": "Linux 6.12: include/net/tcp.h",
+      "por_que": "Class 8. Read: TCP_TIMEWAIT_LEN and TCP_FIN_TIMEOUT. It is C code: it sets how long a TIME-WAIT lasts on Linux to 60 seconds. Link only."
+    },
+    "kernel-tcp-diag": {
+      "titulo": "Linux 6.12: net/ipv4/tcp_diag.c",
+      "por_que": "Class 8. Read: tcp_diag_get_info. It is C code: it shows where ss gets the Recv-Q column from. On a listening socket it is waiting connections; on the others, the numbers received that the program has not read, and the FIN's counts. Link only."
+    },
+    "kernel-tcp-bind": {
+      "titulo": "Linux 6.12: net/ipv4/inet_connection_sock.c",
+      "por_que": "Class 8. Read: inet_bind_conflict. It is C code: it shows that SO_REUSEADDR only lets a port in TIME-WAIT be used again if the socket that left that connection had asked for it too. Link only."
+    },
+    "reuseaddr-python-es": {
+      "titulo": "socket: examples, and SO_REUSEADDR (in Spanish)",
+      "por_que": "Class 8. Read: the end of “Example” in the Spanish edition, which is partly in English. Shows the Address already in use error, says it is caused by a TIME_WAIT from the previous run, and how to avoid it."
+    },
+    "reuseaddr-python-en": {
+      "titulo": "socket: examples, and SO_REUSEADDR",
+      "por_que": "Class 8. Read: the end of “Example”. It is the English edition of the same example."
     },
     "rto-rfc": {
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
-      "por_que": "Class 9. Read: §§2 and 5. Gives the calculation for how long TCP waits before repeating a segment and why the wait doubles. It recommends a one-second minimum; the Linux one is 200 ms: the calculation explains the shape of the wait, not the number in the capture. Link only."
+      "por_que": "Class 9. Read: §§2, 3 and 5. Gives the calculation for how long TCP waits before repeating a segment and why the wait doubles. It recommends a one-second minimum; the Linux one is 200 ms: the calculation explains the shape of the wait, not the number in the capture. Link only."
+    },
+    "congestion-rfc": {
+      "titulo": "RFC 5681: TCP Congestion Control",
+      "por_que": "Class 9. Read: §§3.1, 3.2 and 4.2. Defines the congestion window and the receive window, how a transfer grows and why three duplicate ACKs are needed to resend without waiting. It also says that the receiver usually acknowledges every two segments. It is the classic version: Linux uses CUBIC by default and also detects losses by time. Link only."
+    },
+    "newreno-rfc": {
+      "titulo": "RFC 6582: The NewReno Modification to TCP's Fast Recovery Algorithm",
+      "por_que": "Class 9. Read: §3.2. Says what the sender does if, when one gap is filled, the acknowledgment shows another from the same batch: it resends it at once. It is the rule the class simulator uses. Link only."
     },
     "dhcp-rfc": {
       "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
-      "por_que": "Class 10. Read: §3.1, the message table, the diagram and the steps up to the server’s confirmation. Link only."
+      "por_que": "Class 10. Read: §§2, 2.2, 3.1, 3.2, 4.1, 4.3.1 to 4.3.3, 4.4.1, 4.4.5 and 7. The four messages, who sends them and to which address, what is mandatory in each reply, the renewal and what happens on expiry. Link only."
+    },
+    "dhcp-opciones-rfc": {
+      "titulo": "RFC 2132: DHCP Options and BOOTP Vendor Extensions",
+      "por_que": "Class 10. Read: §§2, 3.1 to 3.3, 3.5, 3.8, 9.1, 9.2, 9.6 to 9.8, 9.11 and 9.12. The code, the length and the value of the options that are read byte by byte in the practice. Link only."
+    },
+    "link-local-ipv4-rfc": {
+      "titulo": "RFC 3927: Dynamic Configuration of IPv4 Link-Local Addresses",
+      "por_que": "Class 10. Read: §§1, 2.1, 2.6.2 and 2.7. What a 169.254.x.x address means, which the machine gives itself, how it reaches another one on the same cable and why a router doesn’t forward it. Link only."
+    },
+    "dhcp-switch-rfc": {
+      "titulo": "RFC 7513: Source Address Validation Improvement (SAVI) Solution for DHCP",
+      "por_que": "Class 10. Read: §4.2.2. A switch accepts DHCP replies only from the ports marked as trusted: it’s the way to prevent a server that doesn’t belong. The rest of the document isn’t needed. Link only."
     },
     "dns-rfc": {
       "titulo": "RFC 1034: Domain Names - Concepts and Facilities",
-      "por_que": "Class 11. Read: §4.3.1. Separates the query where the server looks things up for you from the one that sends you to ask another server. Link only."
+      "por_que": "Class 11. Read: §§3.6, 4.2, 4.3.1 and 5.3.3. Explains the TTL, how the tree is shared out in zones and what glue records are for, and separates the query where the server looks things up for you from the one that sends you to ask another server. Link only."
     },
     "dns-terminos-rfc": {
       "titulo": "RFC 9499: DNS Terminology",
-      "por_que": "Class 11. Read: the definitions of NXDOMAIN, NODATA, stub resolver, recursive resolver and authoritative server. Use it to tell a name that does not exist from one without that record type. Link only."
+      "por_que": "Class 11. Read: the definitions of NXDOMAIN, NODATA, SERVFAIL, stub resolver, recursive resolver and authoritative server. Use it to tell a name that does not exist from one without that record type. Link only."
+    },
+    "dns-mensajes-rfc": {
+      "titulo": "RFC 1035: Domain Names - Implementation and Specification",
+      "por_que": "Class 11. Read: §§3.2.1 and 4.2. Defines the TTL as the time during which a copy may be used, and says which port and transport queries travel over. Link only."
+    },
+    "dns-negativa-rfc": {
+      "titulo": "RFC 2308: Negative Caching of DNS Queries (DNS NCACHE)",
+      "por_que": "Class 11. Read: §§2 to 5 and 7. Tells apart NXDOMAIN, NODATA and a referral, and says how long a “no” is stored: the smaller of the SOA’s TTL and its MINIMUM field. Link only."
+    },
+    "dns-vencidas-rfc": {
+      "titulo": "RFC 8767: Serving Stale Data to Improve DNS Resiliency",
+      "por_que": "Class 11. Read: the abstract and §§4 and 5. Says in which case a resolver may use an expired answer. Link only."
+    },
+    "dns-fallas-rfc": {
+      "titulo": "RFC 9520: Negative Caching of DNS Resolution Failures",
+      "por_que": "Class 11. Read: the abstract, §2 and §3.2. Says what SERVFAIL and REFUSED mean and who gives them, and how long a resolver remembers that it could not get an answer: between one second and five minutes. Link only."
+    },
+    "man-getaddrinfo": {
+      "titulo": "getaddrinfo(3)",
+      "por_que": "Class 11. Read: the list of errors. Says that a program may learn that the name is not known, that it exists without addresses, or that there was a temporary failure. It does not say which DNS answer leads to each. Link only."
+    },
+    "glibc-resolver": {
+      "titulo": "glibc 2.41 source code: resolv/res_query.c",
+      "por_que": "Class 11. Read: the function __res_context_query, together with nss/getaddrinfo.c. Shows that NXDOMAIN ends up as “the name is not known”, and that SERVFAIL or getting no answer end up as a temporary failure. Link only."
+    },
+    "bind-referencia": {
+      "titulo": "BIND 9 Administrator Reference Manual, chapter 8: Configuration Reference",
+      "por_que": "Class 11. Read: recursion, allow-recursion, allow-query-cache, qname-minimization and resolver-query-timeout. Says for whom a server looks names up, which part of the name it shows and how long it waits before giving up. Link only."
+    },
+    "dnsmasq-cambios": {
+      "titulo": "dnsmasq changelog (Debian 13 package 2.91)",
+      "por_que": "Class 11. Read: version 2.61. Says that it does not cache data from servers that do not offer recursion. In the 2.91 code that condition seems to be always met: the lab offers recursion and checks the TTL so as not to depend on it. Link only."
     },
     "nombres-de-prueba-rfc": {
       "titulo": "RFC 6761: Special-Use Domain Names",
-      "por_que": "Classes 11, 12 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
+      "por_que": "Classes 11, 12, 13 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. It recommends that a caching DNS server answer that they do not exist unless configured otherwise. Link only."
     },
     "debian-red-es": {
       "titulo": "Debian Reference, chapter 5: Network setup (in Spanish)",
@@ -147,19 +235,75 @@
     },
     "tls-rfc": {
       "titulo": "RFC 9846: The Transport Layer Security (TLS) Protocol Version 1.3",
-      "por_que": "Class 13. Read: §2, without its subsections. The diagram marks which messages are encrypted and which are not, and when the certificate is presented. Replaces RFC 8446 since July 2026. Link only."
+      "por_que": "Class 13. Read: §2, without its subsections, §4.5.1 up to the order of the chain, the start of §4.5.2 and appendices C.2, E.4 and F.3. The diagram marks which messages are encrypted and which are not, and when the certificate is presented. Replaces RFC 8446 since July 2026. Link only."
     },
     "identidad-tls-rfc": {
       "titulo": "RFC 9525: Service Identity in TLS",
-      "por_que": "Class 13. Read: §§6.1.1, 6.1.2 and 6.3, and the start of §6.2. States how the client compares the name it asked for with those in the certificate and what a wildcard covers. Link only."
+      "por_que": "Class 13. Read: the end of §2, §§6.1.1, 6.1.2 and 6.3, and §6.2. States how the client compares the name it asked for with those in the certificate and what a wildcard covers. Link only."
+    },
+    "x509-rfc": {
+      "titulo": "RFC 5280: Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "por_que": "Class 13. Read: §3.3, §4.1.2.5, the start of §6 and §6.1.3 up to the name checks. Defines a certificate’s two dates and what is checked on each one in the chain, including revocation, which the class mentions and does not practise. Link only."
+    },
+    "sni-rfc": {
+      "titulo": "RFC 6066: Transport Layer Security (TLS) Extensions: Extension Definitions",
+      "por_que": "Class 13. Read: §3. Explains why the client states the server’s name in its first message, and that an IP address does not go there. Link only."
+    },
+    "ech-rfc": {
+      "titulo": "RFC 9849: TLS Encrypted Client Hello",
+      "por_que": "Class 13. Read: §1. States that the requested name is the most sensitive thing TLS 1.3 leaves in view, how it is encrypted and where it can still be seen: DNS and the server’s address. Link only."
+    },
+    "python-ssl-es": {
+      "titulo": "ssl — TLS/SSL wrapper for socket objects (documentación en español)",
+      "por_que": "Class 13. Read: `create_default_context`, `SSLCertVerificationError`, `CERT_NONE`, `VERIFY_DEFAULT`, `check_hostname` and the section on verifying certificates. States what the lab’s client checks and what happens if nothing is checked. Part of it is still in English."
+    },
+    "python-ssl-en": {
+      "titulo": "ssl — TLS/SSL wrapper for socket objects",
+      "por_que": "Class 13. Read: the same parts as in the Spanish edition. The link always leads to the latest version."
+    },
+    "man-ca": {
+      "titulo": "openssl-ca(1)",
+      "por_que": "Class 13. Read: -startdate, -enddate, -days and -selfsign. These are the options the script signs with, including the expired certificate, and they exist in OpenSSL 3.0 too."
+    },
+    "curl-certificados": {
+      "titulo": "SSL CA Certificates",
+      "por_que": "Class 13. Read: from “Verification” to “Modify the CA store”. States what curl checks on its own, how to give it an authority of your own and why skipping verification is not advisable. Link only."
     },
     "nat-rfc": {
       "titulo": "RFC 3022: Traditional IP Network Address Translator (Traditional NAT)",
       "por_que": "Class 14. Read: §2.2 up to the translation of ICMP. Follows a packet there and back with its addresses and ports before and after the router. Link only."
     },
+    "nat-udp-rfc": {
+      "titulo": "RFC 4787: Network Address Translation (NAT) Behavioral Requirements for Unicast UDP",
+      "por_que": "Class 14. Read: §5. With UDP, some routers let anyone write to a port that is in use and others only whoever was already in the conversation. Link only."
+    },
+    "man-estados": {
+      "titulo": "iptables-extensions(8)",
+      "por_que": "Class 14. Read: the “conntrack” states. It is another tool’s manual, but the states are the same ones “ct state” names in nftables, and here they are defined."
+    },
+    "kernel-conntrack": {
+      "titulo": "The Linux Kernel documentation: Netfilter Conntrack Sysfs variables",
+      "por_que": "Class 14. Read: the TCP and UDP timeouts. States how long an unused entry lasts. It describes the newest kernel: check your own machine’s values with sysctl."
+    },
+    "linux-nat": {
+      "titulo": "Linux 6.12: net/netfilter/nf_nat_core.c",
+      "por_que": "Class 14. Read: how the port is chosen when translating. It tries to keep the one the machine used and, if it is taken, looks for another from a random starting point."
+    },
+    "linux-conntrack-tcp": {
+      "titulo": "Linux 6.12: net/netfilter/nf_conntrack_proto_tcp.c",
+      "por_que": "Class 14. Read: what happens with the first TCP packet that has no entry. A SYN-ACK nobody asked for is invalid."
+    },
+    "linux-conntrack-icmpv6": {
+      "titulo": "Linux 6.12: net/netfilter/nf_conntrack_proto_icmpv6.c",
+      "por_que": "Class 14. Read: the list of messages that are not tracked. The neighbour ones and the router advertisement ones are left as “untracked”."
+    },
+    "linux-vecinos-ipv6": {
+      "titulo": "Linux 6.12: net/ipv6/ndisc.c",
+      "por_que": "Class 14. Read: what a machine writes down when it receives a router advertisement or a neighbour solicitation. It stores the physical address as “STALE”, unconfirmed."
+    },
     "nist-firewalls": {
       "titulo": "SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
-      "por_que": "Classes 14 and 15. Read: §2.1.2, and from the start of §4.1 to §4.1.2. Gives an example of a state table and explains why only what is necessary is allowed, on IPv6 too. It dates from 2009: use it for the criteria, not the products."
+      "por_que": "Classes 14 and 15. Read: §§2.1.2, 2.4 and 3.2, and from the start of §4.1 to §4.1.2. Gives an example of a state table, says NAT is not a type of firewall and explains why only what is necessary is allowed, on IPv6 too. It dates from 2009: use it for the criteria, not the products."
     },
     "man-netns": {
       "titulo": "ip-netns(8): network namespace management",
@@ -167,7 +311,7 @@
     },
     "man-veth": {
       "titulo": "veth(4): Virtual Ethernet Device",
-      "por_que": "Classes 3, 4 and 5. Read: the full description. Explains the virtual cable that joins two simulated hosts."
+      "por_que": "Classes 3, 4, 5, 8, 9 and 14. Read: the full description. Explains the virtual cable that joins two simulated hosts."
     },
     "man-tcpdump": {
       "titulo": "tcpdump(1)",
@@ -193,13 +337,17 @@
       "titulo": "tc-netem(8): Network Emulator",
       "por_que": "Class 9. Read: the description and the delay, loss, rate and seed options. Lets you cause delay and loss separately, and repeat the same losses with the seed."
     },
+    "man-ethtool": {
+      "titulo": "ethtool(8)",
+      "por_que": "Class 9. Read: the -K option. Lets you turn off tso, gso and gro, which join several segments into one large one and change what a capture shows."
+    },
     "wireshark-tcp-analisis": {
       "titulo": "Wireshark User’s Guide, §7.5 TCP Analysis",
       "por_que": "Class 9. Read: the introduction and the flags up to “TCP Spurious Retransmission”. Makes clear that each flag is deduced by Wireshark from what it sees and is not a value carried in the packet."
     },
     "man-dnsmasq": {
       "titulo": "dnsmasq(8)",
-      "por_que": "Classes 10, 11 and 15. Read: the --no-daemon, --address, --log-dhcp, --dhcp-leasefile and --enable-ra options, and the IPv6 modes of --dhcp-range. It serves DHCP and advertises the IPv6 prefix on the isolated network; for the host to build its address you have to ask for the slaac mode. It does not delegate zones: use it for forwarding and caching, not as a root."
+      "por_que": "Classes 10, 11 and 15. Read: the --no-daemon, --address, --log-dhcp, --dhcp-leasefile, --dhcp-option, --no-ping, --server, --min-cache-ttl and --enable-ra options, and the IPv6 modes of --dhcp-range. It serves DHCP and advertises the IPv6 prefix on the isolated network; for the host to build its address you have to ask for the slaac mode. If nobody writes a router with --dhcp-option, it hands out its own address. Before handing out an address it checks with a ping whether anyone is using it, unless --no-ping is set. --server chooses who it forwards queries to, and --min-cache-ttl lengthens the short TTLs of cached copies. It does not delegate zones: use it for forwarding and caching, not as a root."
     },
     "man-dig": {
       "titulo": "dig(1): DNS lookup utility",
@@ -215,7 +363,7 @@
     },
     "man-nft": {
       "titulo": "nft(8)",
-      "por_que": "Classes 5, 14 and 15. Read: chain policy, “Conntrack expressions”, “Reject statement” and “NAT statements”. It is the reference for writing the rules of your own router. The program is GPL-2.0, but its documentation is CC BY-SA 4.0: it can be adapted."
+      "por_que": "Classes 5, 14 and 15. Read: table families, chains and their policy, “Conntrack expressions”, “Reject statement” and “NAT statements”. It is the reference for writing the rules of your own router. The program is GPL-2.0, but its documentation is CC BY-SA 4.0: it can be adapted."
     },
     "sa-ethernet": {
       "titulo": "Computer Networks: A Systems Approach, §2.6 Multi-Access Networks",
@@ -243,7 +391,7 @@
     },
     "kernel-tcp": {
       "titulo": "The Linux Kernel documentation: IP Sysctl",
-      "por_que": "Classes 3, 4, 5, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, whether neighbours are forgotten when an interface loses its link, which TTL packets leave with, what limit ICMP notices have and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+      "por_que": "Classes 3, 4, 5, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, ip_default_ttl, icmp_ratelimit, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts, tcp_fin_timeout, tcp_early_retrans, tcp_recovery and tcp_rmem. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, whether neighbours are forgotten when an interface loses its link, which TTL packets leave with, what limit ICMP notices have and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It also states how long a connection no program uses any more stays in FIN-WAIT-2, how the probe that goes out before the timeout is turned on, and between which sizes the receive buffer moves. It describes the newest kernel: check the values on your own machine with sysctl."
     },
     "man-bridge": {
       "titulo": "bridge(8)",
@@ -251,7 +399,7 @@
     },
     "man-dhcpcd": {
       "titulo": "dhcpcd(8): a DHCP client",
-      "por_que": "Class 10. Read: the description and the --nohook, --oneshot, --ipv4only and --timeout options. It is the DHCP client. By default it writes to resolv.conf: with --nohook resolv.conf it leaves it alone."
+      "por_que": "Class 10. Read: the description and the --nohook, --script, --option, --oneshot, --ipv4only, --noipv4ll and --timeout options. It is the DHCP client. By default it writes to resolv.conf: with --nohook resolv.conf it leaves it alone, and --script changes the program that makes those changes. --option asks the server for an item, and --noipv4ll stops the machine from giving itself a 169.254.x.x address."
     },
     "bind-zonas": {
       "titulo": "BIND 9 Administrator Reference Manual, chapter 3: Configurations and Zone Files",
@@ -259,7 +407,7 @@
     },
     "man-req": {
       "titulo": "openssl-req(1)",
-      "por_que": "Class 13. Read: -x509, -CA, -CAkey, -addext, -days, -not_before and -not_after. Lets you read the script that creates the test authority and its certificates, including the expired one."
+      "por_que": "Class 13. Read: -x509, -newkey, -noenc, -days, -not_before and -not_after. Lets you read the script that creates the test authority and builds the signing request. The last two are not in OpenSSL 3.0: that is why the expired certificate is signed with openssl-ca."
     },
     "debian-ipv6-es": {
       "titulo": "The Debian Administrator’s Handbook, §10.6, “IPv6” (Debian 11 edition, in Spanish)",

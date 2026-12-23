@@ -1,0 +1,192 @@
+{
+  "id": "redes/13",
+  "titulo": "TLS: por qué un cliente acepta o rechaza a un servidor",
+  "version": "0.1.1",
+  "estado": "publicada",
+  "saber_antes": [
+    "Hacer un pedido con `curl` y leer su código de salida con `$?`, como en las clases 11 y 13 de Arquitectura de computadoras y sistemas operativos.",
+    "Distinguir una falla del nombre, de la conexión y de la respuesta, como en la clase 12 de este tramo.",
+    "Leer un script de Bash antes de correrlo y correr un programa corto de Python. No hace falta saber criptografía ni haber hecho Introducción a la seguridad: lo mínimo de TLS está en la primera lectura."
+  ],
+  "entender": [
+    "Por qué el mismo servidor puede ser aceptado por un cliente y rechazado por otro.",
+    "Por qué apagar la verificación deja cifrada la conexión y no arregla nada."
+  ],
+  "construir": {
+    "que": "Una tabla de cinco certificados con la decisión que va a tomar el cliente, comprobada contra servidores propios en `127.0.0.1`, y el arreglo de cada rechazo por su causa. Sin Linux, lo mismo a partir de las salidas guardadas.",
+    "comprobar": "Escribí la tabla antes de conectarte. Al final los cinco servidores tienen que ser aceptados por el mismo cliente del principio, sin opciones nuevas ni autoridades agregadas. Si renovaste un certificado y el cliente sigue diciendo que venció, o si en `doble` anotaste una sola falla, hay un error: buscá qué está presentando el servidor y qué comprobación quedó sin mirar."
+  },
+  "objetivos": [
+    "Ubicar qué mensajes del handshake de TLS 1.3 van cifrados y decir qué puede leer quien mira la red.",
+    "Leer un certificado y predecir si un cliente lo acepta, con sus tres comprobaciones: autoridad, fecha y nombre.",
+    "Encontrar la causa de un rechazo y corregirla donde está, sin desactivar la verificación.",
+    "Comprobar desde un cliente qué certificado presenta un servidor, y distinguirlo del que está en el disco."
+  ],
+  "requiere": [
+    "redes/12"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "tls-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §2, con su figura: qué mensajes del handshake van cifrados y cuáles no. Es la lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "identidad-tls-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§6.1.1, 6.2 y 6.3: con qué nombre compara el cliente y qué cubre un comodín."
+    },
+    {
+      "ref": "x509-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.3 para la revocación, el §4.1.2.5 para las dos fechas y el §6.1.3 para lo que se comprueba en cada certificado de la cadena."
+    },
+    {
+      "ref": "sni-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3: por qué el cliente dice el nombre que busca en su primer mensaje."
+    },
+    {
+      "ref": "ech-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §1: qué esconde ECH y qué sigue a la vista."
+    },
+    {
+      "ref": "python-ssl-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. `create_default_context`, los errores de verificación y «Verificación de certificados»: qué comprueba el cliente del laboratorio."
+    },
+    {
+      "ref": "python-ssl-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y completa."
+    },
+    {
+      "ref": "curl-certificados",
+      "grupo": "base",
+      "para_que": "En inglés. Qué comprueba `curl` por su cuenta y cómo darle una autoridad propia con `--cacert`."
+    },
+    {
+      "ref": "man-verificacion-tls",
+      "grupo": "base",
+      "para_que": "En inglés. «Trust Anchors» y «Certification Path Building»: cómo se arma la cadena hasta una autoridad conocida."
+    },
+    {
+      "ref": "man-req",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones con las que `autoridad.sh` crea la autoridad y `emitir.sh` arma el pedido de firma."
+    },
+    {
+      "ref": "man-ca",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones con las que `emitir.sh` firma, también las que fijan las dos fechas."
+    },
+    {
+      "ref": "nombres-de-prueba-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §6.2 reserva los nombres terminados en `.test`, que usa toda la práctica."
+    },
+    {
+      "ref": "cnp3-tls",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «The TLS handshake»: el intercambio anterior a TLS 1.3, para compararlo con lo que viste con `--tls12`."
+    },
+    {
+      "ref": "man-s-client",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Un cliente de TLS para diagnosticar. Ojo: sin `-verify_return_error` sigue aunque el certificado no valga."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La tablet del muelle (10 min)",
+      "texto": "Caso ficticio. En un club de remo, una tablet muestra los botes libres. Se los pide a `https://reservas.remo.test` por el wifi que usan todos los socios. Desde el lunes no muestra nada: el programa dice que el certificado del servidor venció. Quien lo mantiene propone una línea que le hace ignorar los problemas del certificado: «total, la conexión sigue cifrada». Otra persona ya copió un certificado nuevo en el servidor, y la tablet sigue igual. ¿Qué se pierde con esa línea, si es que se pierde algo? ¿Por qué puede seguir fallando con el certificado nuevo ya copiado? Y cuando todo anda bien, ¿qué puede ver un socio que mira los paquetes del wifi? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué protege TLS y qué queda a la vista (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo que se lee desde afuera (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres comprobaciones (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Acepta o rechaza? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Arreglar la causa (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué cambiar y dónde (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/13-tls-aceptar-o-rechazar",
+      "verifica": "labs/13-tls-aceptar-o-rechazar/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Predecir un rechazo y arreglar su causa (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién lo sabe: el que mira la red, el cliente, el servidor que está andando o el archivo en el disco. Después fijate si el dato alcanza para lo que se concluye.",
+      "titulo": "La guía para el próximo encargado (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (27 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

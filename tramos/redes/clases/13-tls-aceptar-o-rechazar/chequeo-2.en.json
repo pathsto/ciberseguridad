@@ -1,0 +1,32 @@
+{
+  "original": "d07711e98e79",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A client asks for `pagos.feria.test`. The server presents a certificate that’s in date, signed by an authority on the client’s list, for `puestos.feria.test`. DNS gives the same address for both names. What does the client do?",
+      "opciones": [
+        "It accepts: the authority is known and the dates are fine",
+        "It accepts: both names lead to the same address",
+        "It rejects: the name it asked for isn’t in the certificate"
+      ],
+      "explicacion": "It rejects. All three checks have to pass, and the name fails. The second option is the most tempting, because the server may be the right one. But the client doesn’t use what DNS says to decide: if it did, whoever could tamper with that answer could pass one name off as another. The fix is for the certificate to include `pagos.feria.test` as well."
+    },
+    "c2-2": {
+      "enunciado": "A certificate carries a single name: `*.feria.test`. Which of these requests does it cover?",
+      "opciones": [
+        "`Puestos.Feria.test`",
+        "`feria.test`",
+        "`norte.puestos.feria.test`"
+      ],
+      "explicacion": "`Puestos.Feria.test`. The wildcard covers a single part, the first one, and capital letters don’t count. In `feria.test` there’s no part in the asterisk’s place: it’s an easy one to miss when asking for a certificate, and that’s why it’s worth including both names. In `norte.puestos.feria.test` there are two parts where the asterisk covers one."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A client reports “the name doesn’t match.” Another certificate is issued with the right name and **the same dates** as the previous one, and the server already presents it. Now the client says “expired.” What happened?",
+      "opciones": [
+        "The change of name cancelled the dates, and it has to be signed again",
+        "It had already expired, and the client had reported only the first failure",
+        "The client’s clock went back between one test and the other"
+      ],
+      "explicacion": "It had already expired. The dates didn’t change, so the failure was there from before, covered by the other one. A certificate doesn’t lose its dates by having another name: each one is a new document, with everything signed together. And a slow clock would do the opposite: something expired could look in date. To avoid fixing them one at a time, look at the three checks before issuing. In the reading’s table, the answers are: accepts; name and authority; date."
+    }
+  }
+}

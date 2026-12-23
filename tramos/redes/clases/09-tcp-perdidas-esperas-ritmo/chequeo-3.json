@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un quiosco manda miles de avisos muy cortos por día. Puede elegir entre dos enlaces. Uno tarda 200 ms en ida y vuelta y no pierde nada. El otro tarda 20 ms y pierde 2 de cada 100 mensajes, que se mandan de nuevo. ¿Qué va a notar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el primero, todos tardan más. Con el segundo, casi todos vuelan y unos pocos se traban",
+        "Con el primero, todos tardan más. Con el segundo, todos tardan un poco más de lo normal",
+        "Con los dos nota lo mismo: un aviso tan corto no llega a sufrir demoras ni pérdidas"
+      ],
+      "correcta": 0,
+      "explicacion": "La demora la paga cada aviso. La pérdida la pagan solo los que pierden algo, y ese precio es alto: en un envío corto no suele haber otros segmentos detrás del perdido que lo delaten, así que hay que esperar. Con las reglas clásicas, el timeout entero; Linux suele esperar menos, pero espera. La segunda opción reparte la pérdida entre todos, que es lo que hace un promedio y no lo que vive cada aviso. La tercera olvida que hasta un aviso mínimo necesita su ida y vuelta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un vivero sube miles de fotos a un servidor y tarda horas. Ningún envío se pierde. En cada respuesta, el servidor avisa que le entran 6 mensajes a la vez. Quien sube manda 6, espera a que le contesten y sigue. ¿Qué cambio puede acelerar la subida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contratar un enlace que pierda menos: en una subida tan larga, cada pérdida pesa mucho",
+        "Lograr que el servidor acepte más a la vez: más memoria o un programa que lea más rápido",
+        "Esperar menos antes de repetir un envío, para que los mensajes salgan más seguido"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el servidor acepte más a la vez. Siempre hay 6 en viaje, y 6 es lo que anuncia: ese es el límite. En TCP, ese aviso es la ventana del receptor. La primera opción arregla algo que no falla: no se perdió nada. La tercera confunde dos cosas: el timeout decide cuándo se **repite**, y acá no se repite nada. También ayudaría acortar la ida y vuelta: con 6 por vuelta, cada vuelta más corta rinde más. Si la contestaste antes de leer, compará qué razón diste."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Dos transferencias iguales, con las reglas del RFC 5681, tienen 40 segmentos en viaje y cada una pierde uno. La A se entera por tres confirmaciones repetidas. La B, porque venció el timeout. ¿Con qué ventana de congestión siguen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos con 20: lo que cuenta es que hubo una pérdida, no cómo se detectó",
+        "La A con 40 y la B con 20: si llegaron repetidas, la red anda y no se frena",
+        "La A con 20 y la B desde 1: el timeout vencido se toma como una señal peor"
+      ],
+      "correcta": 2,
+      "explicacion": "20 y 1. Si llegan repetidas, otros segmentos están pasando: se baja a la mitad. Si venció el timeout, no llegó nada útil en todo ese tiempo, y se empieza otra vez desde un segmento. La primera opción ignora esa diferencia. La segunda acierta en que la red sigue andando, pero una pérdida siempre se toma como señal de red llena. En Linux, con CUBIC, la A bajaría a cerca de 28."
+    }
+  ]
+}

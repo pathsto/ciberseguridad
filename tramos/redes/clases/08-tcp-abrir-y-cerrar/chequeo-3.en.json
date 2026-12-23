@@ -1,0 +1,32 @@
+{
+  "original": "93b56c4c0ead",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A pharmacy’s server has 500 connections in `CLOSE-WAIT` and every hour there are more. Where’s the fault?",
+      "opciones": [
+        "In the clients, which cut off without closing the connection as they should",
+        "In the server’s kernel, which waits too long before releasing each one",
+        "In the server’s program, which receives the closes and doesn’t close its side"
+      ],
+      "explicacion": "In the server’s program. `CLOSE-WAIT` appears when the other side’s FIN has arrived: the clients closed properly. What’s missing is the `close` from whoever has that state. The first option is the most tempting, because “waiting for a close” sounds like waiting for the other one. The kernel can’t solve it on its own: it doesn’t know whether the program still has something to send. That’s why there’s no time limit."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A server closes each connection as soon as it answers; the clients wait for that close and close afterwards. The server is stopped and started again straight away: `bind` gives `Address already in use`, and `ss -tlnp` shows nobody on that port. What’s going on?",
+      "opciones": [
+        "There are connections left in `TIME-WAIT` with the server’s port, because it closed first",
+        "Another program took the port in that second and `ss` hasn’t got round to showing it yet",
+        "The clients didn’t close, and the kernel keeps the port for them until they do"
+      ],
+      "explicacion": "It’s the server’s own `TIME-WAIT`. It closed first, so the wait stayed on its side and with its port. `ss -tlnp` doesn’t show it because `-l` picks only those listening: with `ss -tan` you see it. It goes away in a minute, and it’s avoided if the server always asks for `SO_REUSEADDR` before `bind`. If another program were listening there, `-l` would show it. The third option can’t be, because the clients did close: a `TIME-WAIT` doesn’t wait for them, it waits for time to pass."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A program calls `recv` and receives zero bytes. What should it do?",
+      "opciones": [
+        "Call `recv` again until data arrives, because that message came empty",
+        "Finish sending whatever it has to send and close: nothing more will arrive from the other side",
+        "Treat it as a network error and open another connection to repeat the request"
+      ],
+      "explicacion": "Finish and close. Zero bytes is the kernel’s way of telling you that the FIN arrived and that you’ve already read everything. TCP doesn’t deliver empty messages: with the first option, `recv` returns zero again, at once and for ever. It isn’t a fault: it’s an orderly close, and repeating the request could carry it out twice. If the program doesn’t close, its side stays in `CLOSE-WAIT`."
+    }
+  }
+}
