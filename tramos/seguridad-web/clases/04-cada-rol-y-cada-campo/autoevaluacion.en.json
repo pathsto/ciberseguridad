@@ -1,5 +1,5 @@
 {
-  "original": "39db40d14601",
+  "original": "12d79c88bc19",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a health centre, the permissions function looks up the rule by address. The rule for `/turnos` (appointments) says: reception and patients. With `GET`, that address shows the appointments of whoever asks. With `POST`, it blocks a whole day of the schedule, something only reception does. What happens if a patient sends the `POST`?",
@@ -15,9 +15,9 @@
       "opciones": [
         "The “yes” cells: each role doing what it has to be able to do",
         "More “no” cells, with accounts and addresses that were missing",
-        "The same “no” cells, but accepting `403` and not `401`"
+        "The same “no” cells, but also checking that the database has not changed"
       ],
-      "explicacion": "The “yes” cells. An application that rejects everything meets every refusal, however many are added. The third option would have failed that Monday, and it also fails every other day with whoever has not signed in, who has to get `401`. It does not say what broke, either. The “yes” cells are the ones that show the application can be used for work."
+      "explicacion": "The “yes” cells. An application that rejects everything meets every refusal, however many are added. Looking at the database as well gives no warning either: nothing changed that Monday, which is what those cells expect. The “yes” cells are the ones that show the application can be used for work."
     },
     "final-3": {
       "enunciado": "Fictional case. An accounting firm adds an agent that answers its clients’ questions. The agent queries the application with an account of its own, with the role `contador` (accountant), which sees everything. A client asks it how much another client invoiced, and the agent tells them. Which change goes to the cause?",

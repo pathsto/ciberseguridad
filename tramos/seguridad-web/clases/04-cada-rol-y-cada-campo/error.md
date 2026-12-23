@@ -11,7 +11,7 @@ Decidí si cada una es correcta. Para cada una que marques como equivocada, escr
 > 3. Que un cliente no asigne quedó resuelto en la regla de `asignar`. Aunque mañana alguien sume `tecnico_id` a sus campos editables, no va a poder.
 > 4. Bruno recibe `404` con la reparación de Alma. Eso no sale de `REGLAS`, que a los clientes les permite editar: sale de la consulta que busca la reparación.
 > 5. `matriz.py` y `REGLAS` dicen casi lo mismo. Conviene que la matriz se arme leyendo `REGLAS`: hay una sola tabla que mantener, y si alguien se equivoca en ella las pruebas avisan.
-> 6. `guardar` comprueba que el costo sea un número entero, y `EDITABLES` decide quién lo pone. Sin la primera, coordinación podría guardar `-5`; sin la segunda, un cliente podría guardar `1`.
+> 6. `guardar` comprueba que el costo sea un número entero de 0 en adelante, y `EDITABLES` decide quién lo pone. Sin la primera, coordinación podría guardar `-5`; sin la segunda, un cliente podría guardar `1`.
 > 7. Después de quitarle el rol a Cora, su sesión sigue abierta. Igual no ve los costos, porque en cada pedido se mira el rol que tiene ahora.
 > 8. La cookie de sesión va firmada y nadie la puede cambiar. Por eso `autorizar` podría usar el rol guardado ahí y ahorrar una consulta, con el mismo resultado.
 > 9. `test_campos` mira la base y no el código de la respuesta. Si mañana se decide ignorar los campos que no están permitidos en lugar de rechazar el pedido, esa prueba sirve sin cambios.

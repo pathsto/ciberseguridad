@@ -1,5 +1,5 @@
 ---
-original: 56f97e66ae3d
+original: 37aa5dd26352
 ---
 # Solution: the whole matrix, cell by cell
 
@@ -189,6 +189,8 @@ With the fix, `Ran 4 tests`, `OK`. And `explorar.py`, rejecting:
 5. POST /perfil con {'rol': 'coordinacion'} contesta 403. En la base, rol: cliente -> cliente
 6. GET /costos contesta 403
 ```
+
+If you chose to ignore, lines 3 and 5 answer `400`: without the forbidden field none is left, and `guardar` does not accept an empty form. The database does not change either. If an allowed field arrives as well, the answer is `200`.
 
 **Break it.** With `"costo"` among the customer’s fields a single cell fails, `campo='costo', rol='cliente'`. The matrix did not change, and that is why it notices.
 

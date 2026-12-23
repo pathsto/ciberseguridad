@@ -1,5 +1,5 @@
 ---
-original: a50c7f7e2c75
+original: 4e2271255238
 ---
 # The whole matrix, cell by cell
 
@@ -7,7 +7,7 @@ original: a50c7f7e2c75
 
 **Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence shows and something it does not.
 
-The practice adds up to 175 minutes in six parts. You can stop at the end of any of them and carry on another day.
+The practice adds up to 175 minutes in six parts. You can stop at the end of any of them and carry on another day. Downloading the files and installing Flask is not included.
 
 **If in Software and web development you have already written and tested a permissions table**, use it as a model for the routes in part 1 and start with the fields: the second table in `matriz.py`, and `EDITABLES` in part 4.
 

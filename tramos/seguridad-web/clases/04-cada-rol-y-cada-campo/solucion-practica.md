@@ -187,6 +187,8 @@ Con el arreglo, `Ran 4 tests`, `OK`. Y `explorar.py`, rechazando:
 6. GET /costos contesta 403
 ```
 
+Si elegiste ignorar, los renglones 3 y 5 contestan `400`: sin el campo prohibido no queda ninguno, y `guardar` no acepta un formulario vacío. La base tampoco cambia. Si llega además un campo permitido, contesta `200`.
+
 **Rompelo.** Con `"costo"` entre los campos del cliente falla una sola celda, `campo='costo', rol='cliente'`. La matriz no cambió, y por eso lo nota.
 
 ## 5. Lo que todavía no existe, y lo que dejó de valer

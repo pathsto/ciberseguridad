@@ -253,6 +253,25 @@ niega='    if not set(cambios) <= EDITABLES[tabla].get(cuenta_actual()["rol"], s
 con 0 'los campos prohibidos se ignoran' 'Todo coincide.' "$niega" \
     '    puede = EDITABLES[tabla].get(cuenta_actual()["rol"], set())
     return {campo: valor for campo, valor in cambios.items() if campo in puede}'
+# lo que la solución cuenta de esta variante, y el -5 de la nota 6 del error plantado
+"$PYTHON" explorar.py > "$tmp/ignorar"
+grep -E '^[35]\.' "$tmp/ignorar" > "$tmp/salida"
+diff "$tmp/salida" - <<'TXT' || falla 'cambió lo que se ve al ignorar los campos'
+3. POST /reparaciones/1/editar con {'costo': '1'} contesta 400. En la base, costo: 12000 -> 12000
+5. POST /perfil con {'rol': 'coordinacion'} contesta 400. En la base, rol: cliente -> cliente
+TXT
+"$PYTHON" - <<'PY' || falla 'cambió lo que pasa con dos campos o con un costo negativo'
+from apoyo import ALMA, CORA, Taller
+with Taller() as t:
+    dos = t.entrar(ALMA).post("/reparaciones/1/editar", data={"titulo": "Otro", "costo": "1"}).status_code
+    fila = t.leer("reparaciones", 1)
+    print("ignorar, con un campo permitido y otro que no:", dos, fila["titulo"], fila["costo"])
+    assert (dos, fila["titulo"], fila["costo"]) == (200, "Otro", 12000)
+    menos = t.entrar(CORA).post("/reparaciones/1/editar", data={"costo": "-5"}).status_code
+    ahora = t.leer("reparaciones", 1)["costo"]
+    print("coordinación manda costo -5:", menos, ahora)
+    assert (menos, ahora) == (400, 12000)
+PY
 con 0 'los campos prohibidos contestan 400' 'Todo coincide.' "$niega" "${niega/abort(403)/abort(400)}"
 con 0 '404 cuando no hay permiso, salvo sin entrar' 'Todo coincide.' "$niega" "${niega/abort(403)/abort(404)}"
 con 0 'niega también lo que no existe' 'Todo coincide.' '        return  # ninguna ruta coincide: Flask contesta 404 o 405' '        abort(403)'

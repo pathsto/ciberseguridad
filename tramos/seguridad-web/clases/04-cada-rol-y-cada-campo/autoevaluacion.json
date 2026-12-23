@@ -19,10 +19,10 @@
       "opciones": [
         "Las celdas «sí»: cada rol haciendo lo que tiene que poder",
         "Más celdas «no», con cuentas y direcciones que faltaban",
-        "Las mismas celdas «no», pero aceptando `403` y no `401`"
+        "Las mismas celdas «no», pero mirando además que la base no haya cambiado"
       ],
       "correcta": 0,
-      "explicacion": "Las celdas «sí». Una aplicación que rechaza todo cumple todas las negativas, por más que se agreguen. La tercera opción habría fallado ese lunes, y también falla los demás días con quien no entró, que tiene que recibir `401`. Además no dice qué se rompió. Las celdas «sí» son las que muestran que la aplicación sirve para trabajar."
+      "explicacion": "Las celdas «sí». Una aplicación que rechaza todo cumple todas las negativas, por más que se agreguen. Mirar además la base tampoco avisa: ese lunes nada cambió, que es lo que esas celdas esperan. Las celdas «sí» son las que muestran que la aplicación sirve para trabajar."
     },
     {
       "id": "final-3",

@@ -4,7 +4,7 @@
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
-La práctica suma 175 minutos en seis partes. Podés cortar al terminar cualquiera y seguir otro día.
+La práctica suma 175 minutos en seis partes. Podés cortar al terminar cualquiera y seguir otro día. Bajar los archivos e instalar Flask va aparte.
 
 **Si en Desarrollo de software y web ya escribiste y probaste una tabla de permisos**, usala de modelo para las rutas de la parte 1 y empezá por los campos: la segunda tabla de `matriz.py`, y `EDITABLES` en la parte 4.
 
