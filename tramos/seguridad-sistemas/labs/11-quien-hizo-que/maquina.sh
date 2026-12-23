@@ -5,11 +5,14 @@
 set -euo pipefail
 case $1 in
     preparar)
+        # Reemplaza /etc/fstab: no lo corras en tu máquina.
+        [[ ${EQUIPO_DESCARTABLE:-} == si && $(id -u) == 0 ]] || { echo 'Solo al armar la imagen del Dockerfile.' >&2; exit 1; }
         cat > /etc/systemd/system/evidencia.service <<'FIN'
 [Unit]
 Description=Practica de la clase
 After=auditd.service ssh.service systemd-logind.service systemd-user-sessions.service
 [Service]
+Environment=EQUIPO_DESCARTABLE=si
 ExecStart=/bin/bash /laboratorio/evidencia.sh
 ExecStopPost=/usr/bin/systemctl poweroff --no-block
 [Install]

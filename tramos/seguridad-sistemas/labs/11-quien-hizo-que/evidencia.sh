@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Para quien mantiene la clase: hace la práctica como root, dentro de la máquina virtual.
+# Al final escribe sobre el segundo disco (/dev/vdb): no lo corras en tu máquina.
+[[ ${EQUIPO_DESCARTABLE:-} == si && $(id -u) == 0 ]] || { echo 'Solo dentro de la máquina virtual de prueba.' >&2; exit 1; }
 export LC_ALL=C.UTF-8 PATH=/usr/sbin:/usr/bin:/sbin:/bin PS4='$ '
 cd /laboratorio
 mkdir -p /salida

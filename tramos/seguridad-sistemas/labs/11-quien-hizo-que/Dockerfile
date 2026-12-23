@@ -6,7 +6,7 @@ RUN apt-get update \
         openssh-server openssh-client python3 procps zstd linux-image-cloud-amd64 initramfs-tools \
     && rm -rf /var/lib/apt/lists/* /var/cache/apt/*
 COPY . /laboratorio/
-RUN bash /laboratorio/maquina.sh preparar
+RUN EQUIPO_DESCARTABLE=si bash /laboratorio/maquina.sh preparar
 
 FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 AS corrida
 RUN apt-get update \

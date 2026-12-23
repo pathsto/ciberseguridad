@@ -1,5 +1,5 @@
 {
-  "original": "6254c5985c55",
+  "original": "fe96c922c2c9",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -359,7 +359,7 @@
     },
     "journalctl-man": {
       "titulo": "journalctl(1)",
-      "por_que": "Class 10. Read: “Description”. Says which groups can read the log of the whole system. Link only."
+      "por_que": "Classes 10 and 11. Read: “Description”, the options -b, -t, -n, -o and --output-fields, and searching by field. It is the program that queries the journal, and it says which groups can read the log of the whole system. Link only."
     },
     "github-datos-sensibles": {
       "titulo": "Removing sensitive data from a repository",
@@ -380,10 +380,6 @@
     "pam-loginuid-man": {
       "titulo": "pam_loginuid(8)",
       "por_que": "Class 11. Read: the whole page. Says where the auid is written and why that module does not belong in sudo or su. Link only."
-    },
-    "journalctl-man": {
-      "titulo": "journalctl(1)",
-      "por_que": "Class 11. Read: the options -b, -t, -n, -o and --output-fields, and searching by field. It is the program that queries the journal. Link only."
     },
     "nist-registros": {
       "titulo": "Guide to Computer Security Log Management, SP 800-92",
