@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block titulo %}Elegir otra contraseña{% endblock %}
+{% block cuerpo %}
+  <form method="post">
+    <p><label>Contraseña nueva, de 15 caracteres o más
+      <input name="clave" type="password" minlength="15" maxlength="200" required autocomplete="new-password"></label></p>
+    <p><button>Guardar</button></p>
+  </form>
+{% endblock %}

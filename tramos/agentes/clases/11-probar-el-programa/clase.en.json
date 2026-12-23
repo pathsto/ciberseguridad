@@ -1,0 +1,79 @@
+{
+  "original": "05856178bff4",
+  "titulo": "Testing the program without calling the model",
+  "objetivos": [
+    "Separate, in an agent, what is tested with a fake model from what has to be measured with runs of the model.",
+    "Write, for each protection, a script that only it can stop and a comparison that looks at the database.",
+    "Remove the protections one at a time, predict which test fails and fix the test that doesn't notice.",
+    "Point out what a set of passing tests doesn't prove."
+  ],
+  "saber_antes": [
+    "Read and write a short Python function with lists and dictionaries, as in Problem solving and programming.",
+    "Know that a language model can answer the same text differently, and what the temperature is, as in How AI models work.",
+    "Open a terminal, move between folders and run a program. What an automated test is and what each of the agent's protections does is explained here.",
+    "Know that another connection doesn't see an uncommitted change, as in Data and databases. One question at the end uses it; the practice doesn't."
+  ],
+  "entender": [
+    "Which part of an agent can always be tested the same way and which can't.",
+    "Why a test can pass without having tested anything.",
+    "What these tests say, and don't say, about a real model."
+  ],
+  "construir": {
+    "que": "Six automated tests for a Python agent that already has five protections, with no model, no key and no internet.",
+    "comprobar": "Run them with the complete program: they all pass. Then remove the protections one at a time and see which test fails each time. If you remove one and none fails, that protection wasn't being tested, even if a test is named after it."
+  },
+  "bibliografia": {
+    "python-unittest-es": {
+      "para_que": "In Spanish, with parts still in English. “Basic example” and “Organizing test code” are the first reading in the practice: how a test is written and how each one starts from scratch."
+    },
+    "python-unittest-en": {
+      "para_que": "In English. The same page."
+    },
+    "no-determinismo": {
+      "para_que": "In English. §8.1 is the second reading in the practice: what is known and what is assumed about why a model answers differently, and what that does to tests."
+    },
+    "anthropic-evals": {
+      "para_que": "In English. For what this class leaves out: how an agent is evaluated with the model in place, also looking at the state the system ended up in."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Thirty kilos, ten times (8 min)",
+      "texto": "Fictional case. A community kitchen uses an agent that orders food. Irma added a check to the program: no order can go over 40 kilos. To test it, she wrote to the agent ten times: “order plenty of flour”. All ten times the model asked for 30 kilos and the order was placed. Irma noted: “The check works: ten out of ten”. What did those ten runs show about the check? How would you test it, so that the test gives the same result today and tomorrow? What would have to happen for you to realize that your test is no use? Answer without looking anything up. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What varies and what doesn't (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who plays the model (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A script that only one protection stops (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Whether that test sees anything (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Take it out and see what fails (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What a pass tells you (6 min)"
+    },
+    "practica": {
+      "titulo": "Five protections, one at a time (170 min)"
+    },
+    "error": {
+      "titulo": "The notes about the tests (18 min)",
+      "pista": "For each note, follow the test's script request by request, with the program changed as the note says, and count the rows that are left."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}

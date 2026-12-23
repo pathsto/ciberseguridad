@@ -1,0 +1,28 @@
+{
+  "original": "38e0045ce9c8",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A queue is ordered by score alone. Two cases have 14 points. In the morning, M comes out before N; in the afternoon, with the same data loaded in another order, N comes out before M. What do you fix?",
+      "opciones": [
+        "You add the start time and the identifier to the key",
+        "You add a point to one of the two, so they no longer tie",
+        "Nothing: if they tie, it doesn’t matter which goes first"
+      ],
+      "explicacion": "The key. With the time and the identifier, the same data always give the same order, also in the ties you haven’t seen yet. Adding a point to one fixes this pair and brings in a number nobody can explain. The third sounds reasonable, but when the cut-off falls between the two, one gets dealt with and the other doesn’t, and the reason would be the order a file was loaded in."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Four cases fit in a shift. With all the weights you tried, the first three are the same, and F and G take turns in fourth place. What do you write?",
+      "opciones": [
+        "The criterion is no use: changing a weight changes the queue",
+        "The fourth is F, because it’s the one the original weights give",
+        "The first three hold; the fourth is undecided"
+      ],
+      "explicacion": "The third. It says what holds and what doesn’t, and that’s what whoever will deal with them needs. The first throws away a criterion that ordered three out of four places well. The second hides what you just saw: someone chose the original weights too. To decide between F and G, look for one more piece of data about those two cases."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The last place in the shift goes to a case with 16? points. It isn’t known whether its problem is still going on, and that gap counts as the highest value. Two people argue about whether to lower the weight of waiting. What would you do before going on with that argument, and what could happen to the queue?",
+      "respuesta_modelo": "I’d find out whether the problem is still going on: look at that machine’s log or ask its owner. If it is, the score stays the same, without the mark, and the place is better justified. If it’s over and waiting changes nothing, it drops and another case may come in. Either way the queue is better than before, without touching the weights.",
+      "explicacion": "First the value, then the weight. That case’s place depends on something you can go and look at. Changing the weight would also move all the others, to settle a gap in just one. If you wrote that you’d look at the log and said what happens with each answer, that’s fine. If you only wrote “investigate it”, you still have to say which value you’re looking for."
+    }
+  }
+}

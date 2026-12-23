@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una clienta le paga a una agencia de viajes una excursión que el chat de la agencia le confirmó. La excursión no existe más. El chat funciona con un agente que la agencia le alquila a otra empresa. La clienta nunca trató con esa empresa. ¿A quién le puede pedir hoy que le devuelva la plata?",
+      "opciones": [
+        "A la empresa del agente, porque el dato falso salió de su programa",
+        "A la agencia, que le cobró y le contestó con ese chat",
+        "A nadie hasta que se sepa cuál de las dos se equivocó"
+      ],
+      "correcta": 1,
+      "explicacion": "A la agencia: le cobró, y el chat es su manera de atender. Después la agencia puede discutir con la otra empresa quién paga cada parte. La primera opción pasa de «qué lo causó» a «quién repara», como si fueran la misma pregunta. La tercera deja a la clienta esperando una discusión en la que no participa. Qué puede exigir por ley depende de cada país: acá miramos con quién trató y quién tiene su plata."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una florería, un agente apagó la cámara fría una noche y se arruinaron los ramos de tres casamientos. ¿Cuál de estas frases contesta «quién repara»?",
+      "opciones": [
+        "El agente leyó que esa noche la cámara estaba vacía",
+        "Iván tenía que anotar qué equipos no se apagan nunca",
+        "La florería compró ramos nuevos para las tres parejas"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: dice quién arregla lo que perdieron las parejas. La primera cuenta una causa. La segunda dice a quién le tocaba prevenirlo. Las tres pueden ser ciertas a la vez, porque contestan preguntas distintas. El error más común es dar por terminada la discusión con la primera."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Alguien escribe: «En el caso de Air Canada ya se resolvió: las empresas siempre pagan por lo que hagan sus agentes». ¿Qué corregís?",
+      "respuesta_modelo": "Fue una decisión de un tribunal de reclamos menores de una provincia de Canadá, sobre la información que dio un chatbot en el sitio de una empresa. No dice qué pasa en otros países, ni con cualquier agente, ni siempre.",
+      "explicacion": "La frase estira un caso hasta hacerlo una regla. Lo que sí muestra es que ahí no sirvió contestar que el chatbot respondía por su cuenta. Tu corrección está bien si dice quién decidió, sobre qué, y saca el «siempre»."
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "original": "364e5a78798e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A chess club is going to use a program for 18 months. The first one charges nothing for the first 6 months and then 80 pesos per month. The second charges 50 pesos per month from the start. Everything else costs the same. Which one costs less?",
+      "opciones": [
+        "The first",
+        "The second",
+        "They both cost the same"
+      ],
+      "explicacion": "The second: 50 times 18 is 900. The first charges 12 months at 80, 960. Over 12 months it was the other way round, 480 against 600. A free start weighs a lot in a short period and fades in a long one. That’s why you have to look at what’s paid afterwards and for how many months."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. For a greenhouse, system A costs 900 pesos to install and remove, plus 20 per month. System B costs 300 to install and remove, plus 50 per month. With how many months of use do they cost the same? Write the sentence with “as long as” and say how you check it.",
+      "respuesta_modelo": "With 20 months: A costs 600 more once and saves 30 per month, and 600 divided by 30 is 20. B is better as long as it’s used for less than 20 months; if it’s used for longer, A is better. I check it with 20 months: 900 plus 400 is 1,300, and 300 plus 1,000 is too.",
+      "explicacion": "The figure that flips the decision can be any of them, including the period. Writing the sentence the other way round is fine: A is better as long as it’s used for more than 20 months. The check is always the same: with the switching value, the two totals are equal."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A contract charges 100 pesos per month for 12 months, with no adjustments. Prices in general are expected to rise every month. Someone multiplies and says: “In today’s pesos, that’s 1,200”. What’s wrong with that calculation?",
+      "opciones": [
+        "It’s too high: the last payments are equivalent to fewer of today’s pesos",
+        "It’s too low: the last payments are equivalent to more of today’s pesos",
+        "Nothing: if the fee doesn’t change, it doesn’t change in today’s pesos either"
+      ],
+      "explicacion": "It’s too high. 1,200 pesos will leave the till, but the ones paid in the last month buy less than today’s. Moved to today’s pesos, they add up to less than 1,200. The third option confuses the nominal price, which doesn’t change, with the real one, which falls. It would be the other way round if the fee rose faster than prices in general."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a travel agency someone says: “I’m not putting the cost of leaving in the calculation for the new service, because we don’t plan to leave”. What do you answer? What two things would you ask the provider to estimate it?",
+      "respuesta_modelo": "That the tool will be left some day: the provider may close, raise the price, or what we need may change. If it isn’t included, the comparison favours whichever is easy to hire and hard to leave. I’d ask in what format they give the data back and whether they charge for handing it over.",
+      "explicacion": "Other questions work too, such as how much notice you have to give or how long they keep the data afterwards. What matters is that they help you put hours or money in that row. If leaving costs almost the same in every option, it doesn’t change the choice, but you have to have found that out."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A year ago, a publishing house paid 900 pesos to install a tool. Now the fee is going up and it’s comparing one more year with moving to another tool. Which number must not go into the calculation?",
+      "opciones": [
+        "The hours to install the other tool",
+        "The new fees for the next twelve months",
+        "The 900 pesos it cost to install the first one"
+      ],
+      "explicacion": "The 900. They’ve been spent and won’t come back, whether it stays or changes. The hours to install the other one and the new fees still depend on what it decides. A year ago, before hiring it, the 900 did go in: what changed is the moment of the decision."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Over a 24-month period, the free software is better as long as it needs, in total, less than 216 hours of maintenance. They tried it for five months, which are similar to the ones to come, and it took 5, 6, 6, 7 and 26 hours. What’s the better choice?",
+      "opciones": [
+        "The other option, because the estimated total goes above 216 hours",
+        "The free software, because an ordinary month needs 6 hours",
+        "The free software, because four of the five months needed less than 9"
+      ],
+      "explicacion": "The other option. The switching value is stated as a total, and to estimate a total you use the mean: 50 hours over 5 months is 10, and over 24 months that’s 240. The median, 6, would give 144 and would leave out the heavy months. It’s true that four out of five months need less than 9, but the fifth needs 26 and that’s work too. With five months the estimate is weak: if the choice matters a lot, it’s worth measuring for longer."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A watch workshop is comparing two programs for 12 months. One costs 6,000 pesos in total. The other costs 240 dollars in total, and each dollar is worth 22 pesos today: it’s an invented exchange rate. Both are paid today and already include everything. Which one is better? At what value of the dollar do they tie? Write the sentence and what you’d note next to each price.",
+      "respuesta_modelo": "Today the second one is better: 240 times 22 is 5,280 pesos. They tie with the dollar at 25, because 6,000 divided by 240 is 25. The second one is better as long as the dollar is below 25 pesos. Next to each price I note the currency, the date and, for the second one, the exchange rate I used.",
+      "explicacion": "It’s the same switching value calculation with a figure that hadn’t appeared in the class. At 25, both cost 6,000. As everything is paid today, there’s no need to guess what the dollar will be worth. If it were paid in instalments, that would be the most doubtful figure, and the sentence with “as long as” would leave it in plain sight."
+    }
+  }
+}

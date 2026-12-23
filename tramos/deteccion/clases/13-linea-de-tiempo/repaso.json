@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una imprenta, la cuenta `prensa` fue de Raúl hasta el 3 de junio a las 14:00 y desde esa hora es de Inés. En la tabla de identidades, «desde» entra y «hasta» no. Hay un ingreso de `prensa` justo a las 14:00:00. ¿A nombre de quién queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "De Raúl, porque su período termina a esa hora",
+        "De los dos, y el evento queda como dudoso",
+        "De Inés, porque su período empieza a esa hora"
+      ],
+      "correcta": 2,
+      "explicacion": "De Inés. Es la regla de la clase 3: «desde» entra y «hasta» no, y así cada segundo tiene un solo dueño. Dudoso sería si la cuenta fuera compartida, o si no se supiera la hora del cambio. Hoy vas a usar la misma regla con otra cosa que vale entre dos horas: el error de un reloj."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un registro tiene dos horas por línea: `hora`, 09:10:00, y `hora_llegada`, 09:50:00. Un informe de las 09:30 no menciona ese hecho. ¿Qué dicen las dos horas sobre el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que a las 09:30 el hecho ya había pasado y la línea no estaba",
+        "Que quien escribió el informe pasó por alto una línea",
+        "Que el hecho pasó después del informe"
+      ],
+      "correcta": 0,
+      "explicacion": "La `hora` dice cuándo pasó y la `hora_llegada`, desde cuándo se podía ver, como en la clase 4. A las 09:30 la línea no estaba, así que no se la pudo pasar por alto. La tercera opción lee la llegada como si fuera el hecho. Separar las dos horas te va a hacer falta al final de esta práctica."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una cooperativa, una consulta busca si la cuenta `tesoreria` borró recibos en abril y da cero filas. El registro anota los borrados y no le falta ninguna hora. Antes de escribir «no borró», ¿qué probás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la misma consulta encuentre un borrado que se sabe que existe",
+        "Que la consulta dé cero también en marzo y en mayo",
+        "Que `tesoreria` haya entrado al sistema en abril"
+      ],
+      "correcta": 0,
+      "explicacion": "Un nombre mal escrito también da cero, y sin ningún aviso. La prueba de control, de la clase 5, muestra que la consulta sabe encontrar lo que busca. Que dé cero en otros meses no la prueba: una consulta rota da cero siempre. Y que la cuenta haya entrado o no contesta otra pregunta."
+    }
+  ]
+}

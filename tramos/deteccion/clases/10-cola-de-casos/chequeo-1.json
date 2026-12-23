@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Con la regla de la lectura, `omar` tiene cuatro alertas en el equipo `caja`: 09:00, 09:25, 09:50 y 10:21. ¿Cuántos casos son?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno",
+        "Dos",
+        "Tres"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos. De 09:00 a 09:25 y de 09:25 a 09:50 hay 25 minutos: van juntas. De 09:50 a 10:21 hay 31, y abre otro. Quien contesta tres está midiendo desde la primera del caso: 09:50 quedaría a 50 minutos de 09:00. La regla mide desde la anterior. Quien contesta uno mira que es la misma persona en la misma mañana y se olvida del plazo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un taller de encuadernación, `ema` y `raul` usan la misma computadora, cada uno con su cuenta. A las 10:00, `ema` cambia precios en `pedidos`. A las 10:05, `raul` borra pedidos ahí mismo. Un programa agrupa por dirección. ¿Qué error comete, según la regla de la lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "Junta en un caso alertas de dos identidades distintas",
+        "Ninguno: es la misma computadora y pasaron cinco minutos",
+        "Separa en dos casos algo que hizo una sola identidad"
+      ],
+      "correcta": 0,
+      "explicacion": "Junta de más. Las dos traen la dirección de la computadora compartida, y son dos cuentas haciendo cosas distintas. La segunda acepta la dirección como si fuera una identidad. La tercera es el error contrario, y también pasa: cuando una misma persona cambia de computadora. Si más tarde aparece algo que los une, se anota en los dos casos."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Dos alertas del equipo `horno`, a un minuto una de otra, no traen identidad. ¿Qué hacés con ellas, según la regla de la lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un solo caso: a las dos les falta lo mismo y pasaron juntas",
+        "Se dejan afuera hasta saber de quién son",
+        "Dos casos, y en los dos se ve que falta la identidad"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos casos, con el dato que falta a la vista. Que falte en las dos no dice que sean de la misma persona. Es una decisión con un costo: si eran lo mismo, alguien las lee por separado, y lo va a notar porque tienen el mismo equipo y casi la misma hora. Dejarlas afuera es peor, porque nadie las mira. En el programa hay que escribirlo: para Python, dos textos vacíos son iguales."
+    }
+  ]
+}

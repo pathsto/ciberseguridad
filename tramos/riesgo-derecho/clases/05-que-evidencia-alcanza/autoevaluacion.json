@@ -1,0 +1,73 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Se revisa si un hostal cambió la clave del wifi todos los meses, de enero a noviembre. Entregan una regla que lo pide, firmada el 10 de diciembre. ¿Qué muestra ese papel sobre marzo?",
+      "opciones": [
+        "Que en marzo la medida ya estaba escrita",
+        "Nada: se firmó después",
+        "Que en marzo la clave no se cambiaba"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada sobre marzo. La regla está escrita desde el 10 de diciembre. Pudo haber otra anterior, o pudo cambiarse la clave sin que ningún papel lo pidiera: la hoja no lo dice. La tercera opción convierte la falta de un papel en un hecho. Mirá siempre la fecha de la evidencia y comparala con el período."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un control dice que a cada persona que entra al sistema de una inmobiliaria se le pide un segundo factor. Entregan un informe: «Se pidió 300 veces en junio y las 300 se completaron». ¿Qué falta para saber si se cumplió?",
+      "opciones": [
+        "La lista de todas las entradas de junio",
+        "Una prueba hecha hoy con dos cuentas",
+        "La regla firmada que pide el segundo factor"
+      ],
+      "correcta": 0,
+      "explicacion": "La lista de todas las entradas. El informe cuenta las veces que se pidió. Una entrada donde no se pidió no figura ahí, y es justo la que hay que encontrar. La prueba de hoy muestra que la medida existe, no qué pasó en junio. La regla muestra que está escrita."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. De 20 compras de una orquesta se sortean 2. Una tiene las dos firmas que pide la regla y la otra tiene una sola. ¿Qué podés afirmar de las 20?",
+      "opciones": [
+        "Que cerca de la mitad tiene una sola firma",
+        "Que 19 tienen las dos firmas",
+        "Que al menos una tiene una sola firma"
+      ],
+      "correcta": 2,
+      "explicacion": "Que al menos una tiene una sola firma. Eso ya hace falsa la frase «se cumple siempre». Con dos compras no se puede estimar cuántas más hay: podría ser esa sola o podrían ser diecinueve. La primera opción lleva la proporción de dos casos a los veinte. La segunda supone que lo que no se miró está bien."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Le pedís a un agente que revise si 30 cuentas de un club tienen segundo factor. Contesta en el chat: «Revisé las 30 y todas cumplen». No entrega nada más. ¿Cómo tomás esa respuesta?",
+      "opciones": [
+        "Como un relato: falta el dato de cada cuenta",
+        "Como una prueba de hoy sobre las 30 cuentas",
+        "Como un registro completo, porque miró todas"
+      ],
+      "correcta": 0,
+      "explicacion": "Como un relato. Es lo que el agente dice que hizo, y no hay nada que puedas volver a mirar. Pedile la lista: cada cuenta, qué encontró, cuándo y de dónde lo sacó. Después elegí vos algunas y miralas en el sistema. Que haya contestado con seguridad y con un número no cambia lo que entregó."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un refugio de animales entregó 8 llaves en el año y una no volvió. Se sortean 3 para revisar. ¿En cuántos de los tríos posibles no aparece la que falta? Mostrá la cuenta y decí qué cambia si los 3 los elige quien guarda las llaves.",
+      "respuesta_modelo": "Todos los tríos: 8 × 7 × 6 = 336, y 336 ÷ 6 = 56. Sin la que falta quedan 7 llaves: 7 × 6 × 5 = 210, y 210 ÷ 6 = 35. No aparece en 35 de 56, unas 63 de cada 100. Si los elige quien guarda las llaves, esa cuenta no vale: no hubo sorteo y no hay porcentaje para dar.",
+      "explicacion": "Se divide por 6 porque cada trío se puede ordenar de 3 × 2 × 1 maneras. Si te dio 210 de 336, la proporción está bien, pero contaste cada trío seis veces. También se puede pensar así: de las 8 llaves quedan 5 sin mirar, y la que falta está entre esas en 5 de cada 8 sorteos, que es la misma proporción."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una radio tiene esta regla: el programa grabado se guarda en dos lugares el mismo día. Las dos listas de septiembre están completas. La grilla muestra 21 programas grabados. La lista del segundo lugar muestra 19 de esos programas guardados el mismo día y 1 guardado al día siguiente. Escribí la conclusión con sus cinco partes.",
+      "respuesta_modelo": "Cada programa grabado se guarda en dos lugares el mismo día. Del 1 al 30 de septiembre. Se miraron 21 de 21 programas. En el segundo lugar, 19 se guardaron el mismo día, 1 al día siguiente y 1 no figura. No se sabe si están en el primer lugar, si los archivos se pueden escuchar ni por qué falta uno.",
+      "explicacion": "19 más 1 son 20: el programa que falta no aparece en la segunda lista, y solo se ve al compararla con la grilla. En lo que no se sabe hay varias respuestas buenas. La que más pesa es que la regla habla de dos lugares y las listas muestran uno solo."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El 10 de diciembre, un estudio de arquitectura restaura la copia del 3 de diciembre de su lista de obras. Abre y coincide con lo que había ese día. Alguien escribe: «Las copias funcionan. Si hoy se arruina la lista, no perdemos nada». ¿Qué muestra esa prueba? ¿Qué parte de la frase no se sostiene? Usá lo que viste sobre restaurar copias en la clase 3 de Introducción a la seguridad.",
+      "respuesta_modelo": "Muestra que el 10 de diciembre se pudo restaurar una copia, la del 3. No dice nada de las otras copias. Y si esa fuera la última, se perdería lo cargado después del 3 de diciembre, salvo que esté en otro lado. «No perdemos nada» no se sostiene.",
+      "explicacion": "Se mezclan dos temas. Uno es de esta clase: una copia probada un día no habla de todas. El otro es de aquella: restaurar devuelve los datos con la fecha de la copia. Si solo viste el primero, preguntate de qué día son los datos que volvieron."
+    }
+  ]
+}

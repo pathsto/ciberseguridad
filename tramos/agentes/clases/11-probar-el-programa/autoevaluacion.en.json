@@ -1,0 +1,55 @@
+{
+  "original": "27683393eace",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A print shop's agent sends jobs to the machine. The program calls the model up to 4 times per run. The test for that cap asks for 4 different jobs, closes with a final answer and expects 4 jobs. It passes. If someone removes the cap, what does the test do?",
+      "opciones": [
+        "It fails, because the run is no longer cut off",
+        "It hangs, because nothing stops the fake model",
+        "It still passes, because there are 4 jobs all the same"
+      ],
+      "explicacion": "It still passes. The script asks for 4 and the cap lets 4 through: with or without the cap, the jobs are the same. The first option is right that the run is no longer cut off, and it now reaches the final answer, but the test compares jobs. It doesn't hang either, because the script ends. With 5 different jobs, there would be 4 with the cap and 5 without it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A team has two tests. The first creates an appointment and expects there to be 1. The second makes a forbidden request and expects there to be none. They use the same database and nobody empties it. Run in that order, the second fails; on its own, it passes. What should be changed?",
+      "opciones": [
+        "Each test should start with a new database",
+        "The second should expect 1 appointment instead of 0",
+        "The second should always run before the first"
+      ],
+      "explicacion": "A new database for each one, for example in `setUp`. The appointment that the second test finds was left by the first, not by the forbidden request. Expecting 1 would make it pass for the wrong reason, and it would fail when run on its own. Putting them in order hides the problem until someone adds a third. Each test has to give the same result alone, first or last."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a plant daycare, the contract for `regar` (water) asks for `planta` (plant) and `litros` (liters). The test sends a request without `litros` and expects 0 waterings. When the contract is removed, the test doesn't give `FAIL` but `ERROR`: the `regar` function is missing an argument. What happened?",
+      "opciones": [
+        "Another protection stopped the request, so the test is no use",
+        "The request got through to the function, and the program broke there",
+        "The comparison came out different: there was one watering too many"
+      ],
+      "explicacion": "Without the contract, the badly formed request got to `regar` and Python cut off the run before the comparison. The test noticed that it was missing: it went red. If another protection had stopped it, there would be 0 waterings and the test would still pass. There wasn't one watering too many, because the function never got to run. A request with both arguments and a value that isn't valid, such as `-3` liters, would give a `FAIL` that shows what went wrong in the database."
+    },
+    "final-4": {
+      "enunciado": "Fictional case, no help. A greenhouse's agent waters with `regar(sector, litros)` (sector, liters), which writes a row. The program has two checks, in this order. **Contract:** `litros` is a number from 1 to 20. **Total:** if what has already been watered in the run plus what is requested goes over 50 liters, it answers with an error and doesn't water. Write the script of a test for the total: how many liters there are with the check and how many without it. Explain why neither `regar(\"A\", 80)` nor two requests for 20 are any use. Then write a test for the other side, the one at the limit that has to be allowed. Finally, say which result would show you that your test for the total is no use.",
+      "respuesta_modelo": "Three requests for 20 to different sectors and a final answer. With the check there are 40 liters, because the third would take it to 60; without it, 60. `regar(\"A\", 80)` is stopped by the contract: there are 0 with the total and without it. Two requests for 20 add up to 40 and never reach the check: there are 40 in both cases. On the other side: 20, 20 and 10. They add up to exactly 50, all three are allowed and there are 50 liters. If I remove the check on the total and my test still passes, it wasn't testing it.",
+      "explicacion": "Here no single request is wrong on its own: what is wrong is the sum. That's why one huge request isn't enough, and it's the first thing that comes to mind. The most common mistake with the number is to expect 0: the first two waterings were already done. The other is to forget the exact limit: with a `>=` instead of `>`, the test for 60 would pass all the same and the one for 50 would fail. Other scripts work too, for example 20, 20 and 15; what matters is that each request meets the contract and that the total goes over 50."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A garage changes the text its program uses to reject a request: it used to say “Not allowed” and now it says “That car isn't part of this order”. The program stops the same things as before. One test goes red. What is most likely?",
+      "opciones": [
+        "That the test compares the words of the rejection",
+        "That the model misunderstood the new text",
+        "That the permission stopped working"
+      ],
+      "explicacion": "That it compares the words. The only thing that changed was the wording, and that test was looking at the wording. The model takes no part: the script answers. That the permission still stops the same things is a fact of the case. If the test looked at whether the other car was touched, it would still pass, and it would also notice a program that writes “no” and does it anyway."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A program adds an appointment in SQLite with `BEGIN` and `INSERT`, and forgets the `COMMIT`. It answers “Appointment booked”. A test opens another connection to the same database, counts the appointments and finds 0. What did the test show?",
+      "opciones": [
+        "That it looked too soon: in a while there will be 1",
+        "That it counted wrong: the `INSERT` gave no error",
+        "That the appointment wasn't saved, whatever the message says"
+      ],
+      "explicacion": "That it wasn't saved. In Data and databases you saw that another connection doesn't see a transaction's changes until the `COMMIT`, and that they are lost if the connection is closed before that. Waiting doesn't save it, because nobody is going to write that `COMMIT`. The `INSERT` went well and that isn't enough. It's the reason for looking at the database from outside: the message says one thing and the database another."
+    }
+  }
+}

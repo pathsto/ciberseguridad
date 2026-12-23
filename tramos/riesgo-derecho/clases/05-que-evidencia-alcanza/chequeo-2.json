@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Escribí la conclusión del museo con sus cinco partes. En «qué no se sabe», poné al menos una cosa.",
+      "respuesta_modelo": "Cada día que el museo abre, esa noche se activa la alarma. Del 2 al 8 de noviembre de 2026. Se miraron 6 de los 6 días que abrió. Se activó en 5; falta el jueves 5. No se sabe por qué faltó ese día, ni si la alarma habría sonado las noches en que estaba activada, ni qué pasó otras semanas.",
+      "explicacion": "Son 5 de 6, no 6 de 6: la activación del lunes no corresponde a ningún día abierto. Si en lo que no se sabe pusiste si entró alguien el jueves, también vale: ninguna de las dos listas lo dice. Lo que no vale es «cumple casi siempre», porque no deja ver de cuántos casos habla."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una cooperativa, todo pago grande tiene que aprobarse antes en un programa. Querés comprobar si pasó en marzo. ¿De dónde sacás la lista de pagos?",
+      "opciones": [
+        "Del programa donde se aprueban",
+        "De los movimientos del banco",
+        "De la persona que los aprueba"
+      ],
+      "correcta": 1,
+      "explicacion": "De los movimientos del banco. Un pago que se hizo sin aprobar aparece en el banco y no en el programa: justo el caso que buscás. El programa es la otra mitad del cruce. La persona que aprueba conoce los pagos que le llegaron, no los que se la saltearon."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En abril terminaron su trabajo 9 proveedores de una fábrica de pastas. Ese mes se quitaron 9 accesos de proveedores. ¿Qué hacés con esos dos números?",
+      "opciones": [
+        "Buscar, para cada proveedor que terminó, su acceso quitado",
+        "Escribir que se quitaron 9 de 9 y cerrar la revisión",
+        "Volver a contar los accesos quitados con otra persona"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar cada proveedor. Que haya 9 y 9 no quiere decir que sean los mismos: puede haber un acceso quitado de otro proveedor y uno que quedó abierto. Contar de nuevo confirma el total, y el problema no está en el total."
+    }
+  ]
+}

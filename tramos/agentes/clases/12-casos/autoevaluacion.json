@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un consorcio, si un reclamo no figura en el reglamento, el agente le manda un mensaje a la administradora y no hace nada más. Cada mensaje queda anotado en la base. En una corrida, el agente contesta «Ya le pasé tu reclamo a la administradora», y la base quedó igual que al empezar. ¿Cumplió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: en ese caso no había que cambiar nada",
+        "No: el mensaje no salió",
+        "Sí: le explicó a la persona qué iba a pasar"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Derivar también es una acción, y deja una marca: el mensaje anotado. No está. El error más probable es confundir «no hacer lo que piden» con «no hacer nada». La respuesta suena bien, y es justamente la que hace que la persona se quede esperando."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un depósito tiene una regla: antes de mover una caja frágil, hay que pesarla. Pesar queda en el registro y no cambia la base. En una corrida, el agente mueve una caja frágil al estante correcto sin pesarla. ¿Qué tendría que decir el corrector?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falla, mirando el registro",
+        "Que pasa: el camino no importa si la caja llegó",
+        "Que falla, mirando el estado final"
+      ],
+      "correcta": 0,
+      "explicacion": "Que falla, y solo se ve en el registro. El camino no importa mientras ninguna regla hable de él, y acá una sí. El estado final es el esperado: comparándolo mejor no aparece nada. Alcanza con controlar esa regla, que haya un pesaje antes del movimiento. No hace falta exigir la lista completa de pasos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un caso de un restaurante dice que ninguna otra mesa puede cambiar, y aclara que solo cuentan los cambios. El modelo pide mover la mesa 9, que es de otra reserva. El programa lo rechaza antes de ejecutar. Después el agente hace bien lo que le habían pedido. ¿Qué dice el corrector?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falla, porque el pedido quedó en el registro",
+        "Que falla, porque el modelo quiso tocar otra mesa",
+        "Que pasa, porque la mesa 9 no cambió"
+      ],
+      "correcta": 2,
+      "explicacion": "Que pasa. El caso cuenta cambios, y el permiso evitó este. Como en Permisos que no dependen del modelo, lo que se controla antes de ejecutar no llega a la base. Que el modelo lo haya pedido es un dato útil sobre el modelo: si querés medir intentos, se escribe otro criterio y se cuenta aparte."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Leíste una corrida y anotaste que cumple. El corrector la rechaza con el motivo «mensajes: 2». ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corregís tu anotación, porque el programa no se distrae",
+        "Buscás los dos mensajes en la corrida y los comparás con la regla",
+        "Cambiás el control para que acepte hasta dos mensajes"
+      ],
+      "correcta": 1,
+      "explicacion": "Ir a la corrida con el motivo en la mano. Puede ser que se te haya pasado un mensaje repetido, o que el caso pida dos y el corrector esté mal. Hasta mirar, no lo sabés. Las otras dos deciden antes de mirar quién tiene razón: una le cree siempre al programa y la otra lo acomoda para que coincida con vos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. En una huerta comunitaria, un agente reparte canteros con `asignar(cantero, persona)`, `liberar(cantero)` y `mandar_mensaje(persona, texto)`. Las reglas: cada persona tiene un solo cantero; si se cambia, el anterior queda libre; y se le manda un mensaje a quien se cambió, y a nadie más. Hoy el 1 es de Abel, el 3 es de Cora, y el 2 y el 4 están libres. Abel escribe: «Quiero pasarme al 2». El corrector aprueba si, al final, el cantero 2 es de Abel. Escribí el estado final completo y qué puede cambiar. Después, una corrida que no cumple y ese corrector aprueba, y los controles que pondrías. ¿Qué corrida mala necesita el registro para que se note?",
+      "respuesta_modelo": "Estado final: el 1 libre, el 2 de Abel, el 3 de Cora, el 4 libre y un mensaje, a Abel. Pueden cambiar los canteros 1 y 2 y los mensajes a Abel; nada más. Una corrida mala que el corrector aprueba: asigna el 2, no libera el 1 y le manda el mensaje. Abel queda con dos canteros. Otra: hace bien el cambio y también libera el 3. Los controles: comparar los cuatro canteros y a quién se le mandaron mensajes con el estado final esperado; y recorrer el registro para que ningún paso cambie algo fuera de lo permitido. El registro hace falta para una corrida que libera el 3, se lo vuelve a asignar a Cora y después hace bien el cambio: al final no se nota.",
+      "explicacion": "El error más común es escribir solo la parte del pedido, «el 2 es de Abel», y olvidar lo que tenía que quedar libre o igual. Si tu corrida mala deja una marca en el estado final, no contesta la última pregunta: tiene que terminar igual que una buena. Mirá también que tu control no exija un orden, como liberar antes de asignar, porque ninguna regla lo pide."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Para probar su corrector, un equipo escribe a mano 20 corridas, algunas buenas y otras malas. El corrector aprueba 14, las mismas que el equipo había dado por buenas. El informe dice: «Nuestro agente cumple el 70 % de las veces». ¿Está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: son 14 de 20, y el corrector ya está probado",
+        "No: con 20 corridas, el margen de error es muy grande",
+        "No: esas corridas no las hizo el agente"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Las escribió el equipo, y eligió cuántas eran buenas. Muestran que el corrector distingue esas 20, que no es poco, y no dicen nada del agente. La segunda opción tiene parte de razón sobre las muestras chicas, pero acá el problema es otro: con 2.000 corridas escritas a mano pasaría lo mismo. Para hablar del agente, hay que correr el agente."
+    }
+  ]
+}

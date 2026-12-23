@@ -1,0 +1,29 @@
+n,dia,hora_utc,equipo,origen,puerto,pedido,respuesta,caso
+1,lun 04/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+2,lun 04/10,09:12:40,cuentas,10.93.1.12,80,GET /exportar/facturas,200,-
+3,lun 04/10,10:31:07,ventas,10.93.1.11,80,GET /ayuda/exportar-planillas,200,-
+4,mar 05/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+5,mar 05/10,14:02:19,ventas,10.93.1.11,80,GET /ayuda/exportar-planillas,200,-
+6,mar 05/10,16:10:00,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=1,200,J1
+7,mar 05/10,16:11:01,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=2,200,J1
+8,mar 05/10,16:12:02,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=3,200,J1
+9,mar 05/10,16:13:03,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=4,200,J1
+10,mar 05/10,16:14:04,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=5,200,J1
+11,mar 05/10,16:15:05,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=6,200,J1
+12,mar 05/10,16:16:06,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=7,200,J1
+13,mar 05/10,16:17:07,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=8,200,J1
+14,mar 05/10,16:18:08,envasado,10.93.1.21,8080,GET /exportar/clientes?pagina=9,200,J1
+15,mié 06/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+16,mié 06/10,09:20:11,cuentas,10.93.1.12,8080,GET /exportar/facturas,200,-
+17,mié 06/10,11:48:50,envasado,10.93.1.21,80,GET /ayuda/exportar-planillas,200,-
+18,mié 06/10,13:27:15,ventas,10.93.1.11,80,GET /buscar?texto=/exportar/clientes,200,-
+19,jue 07/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+20,jue 07/10,11:20:48,ventas,10.93.1.11,80,GET /exportar/facturas,200,J2
+21,jue 07/10,15:22:36,ventas,10.93.1.11,80,GET /ayuda/exportar-planillas,200,-
+22,jue 07/10,16:40:21,envasado,10.93.1.21,80,GET /novedades,200,-
+23,vie 08/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+24,vie 08/10,09:05:33,cuentas,10.93.1.12,80,GET /exportar/facturas,200,-
+25,vie 08/10,10:10:04,ventas,10.93.1.11,80,GET /ayuda/exportar-planillas,200,-
+26,vie 08/10,18:03:30,prensa,10.93.1.22,8443,cifrado,cifrado,J3
+27,sáb 09/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
+28,dom 10/10,05:00:02,tablero,10.93.1.30,80,GET /exportar/lotes,200,-
