@@ -1,9 +1,9 @@
 ---
-original: a9cd08574fe4
+original: 3740ef31bad8
 ---
 # Five failures and a sign-in, in ten minutes
 
-The practice adds up to 195 minutes in seven parts. You can stop at the end of any of them: “To pick it up again” says what to save. If you do it in two sessions, the best place to stop is the end of part 4.
+The practice adds up to 205 minutes in seven parts. You can stop at the end of any of them: “To pick it up again” says what to save. If you do it in two sessions, the best place to stop is the end of part 4.
 
 **Help allowed: documentation** in parts 1 and 3 to 6: the class texts, the lab’s README and the SQLite pages. It’s for looking up how to write something, not for being given the result. In parts 2 and 7, **no help**. Everything is free and needs no account.
 
@@ -79,6 +79,8 @@ ingresos.log:18  2026-11-17T14:36:20Z  bibliobus  irene       Irene Paz   éxito
 
 `actor` is the name each system stored; `identidad`, whose name it was. The program has already done that join with the `identidades` table.
 
+`id` is the file and the line number. Lines are numbered as they arrive, not by the time of the event: `ingresos.log:17` is from 14:33:40 and `ingresos.log:16`, from 14:35:05. That’s why the number can’t break a tie either. The full table, `eventos`, also has `origen` (origin): the address the action came from, or `NULL` if the line doesn’t say.
+
 1. On paper, draw one timeline per identity, from 13:55 to 14:40, and place the twenty events. Mark the failed ones, the successful ones and the one with a value in `repite` differently.
 2. Circle each successful sign-in. From there, measure ten minutes back and count the certain failures and the possible ones.
 3. Open `trabajo/a-mano.txt` with a text editor and write one line for each successful sign-in: its `id` and `avisa`, `dudoso` or `no`.
@@ -109,7 +111,7 @@ ingresos.log:18  2026-11-17T14:36:20Z  bibliobus  irene       Irene Paz   éxito
 
 **To pick it up again:** save the query and the two explanations.
 
-## 4. Second way: a window that moves (40 min)
+## 4. Second way: a window that moves (50 min)
 
 1. Write the rule in `trabajo/regla.sql`. It has to return `id`, the successful sign-in’s, and `veredicto` (verdict), which says `avisa` or `dudoso`. Start from the nursery example, in the second reading, and change what’s needed. It helps to go step by step, and to run each one:
    - the rows of `ingresos` with the time in seconds;

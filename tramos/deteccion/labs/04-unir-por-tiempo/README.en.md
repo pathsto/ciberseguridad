@@ -1,5 +1,5 @@
 ---
-original: 7db5c95459c0
+original: e4e5ace9ec33
 ---
 # Joining by time
 
@@ -55,6 +55,7 @@ To start again, rename `trabajo/` and run `preparar` once more.
 - **`near "PARTITION": syntax error`** or **`RANGE with offset PRECEDING/FOLLOWING requires one ORDER BY expression`**: check the brackets and the order: `PARTITION BY`, `ORDER BY` with a single term, `RANGE`. The message from `preparar` gives your SQLite version, which has to be 3.28.0 or later.
 - **“no tendría que salir”** (it shouldn’t come out) or **“falta”** (missing): look for that sign-in with `mostrar` and count by hand. If it says it fails with other records, they’re in `trabajo/otra.db`: use `--base otra`.
 - **A case of exactly 600 seconds doesn’t come out**: it may be the conversion. `julianday` returns fractions of a day and decimals get lost when you subtract; with `strftime('%s', …)` they’re whole seconds.
+- **`(0 filas)` (0 rows) and no error**: check that `'éxito'` has its accent and `'señal'` its ñ, because `'exito'` is a different text. If they do, check that the seconds are numbers: `strftime` returns text, so you need the `CAST`.
 
 ## Maintenance
 

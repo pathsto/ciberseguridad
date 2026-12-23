@@ -154,6 +154,10 @@ regla 'AND CURRENT ROW' 'AND 1 PRECEDING'; mal 'el empate descartado' 'falta: in
 regla 'posibles >= 5' 'seguros >= 5'; mal 'sin la lista de dudosos' 'falta: ingresos.log:18 | dudoso' veinte
 regla "strftime('%s', hora)" "strftime('%s', hora_llegada)"; mal 'la ventana por hora de llegada' 'falta: ingresos.log:122 | avisa' bordes
 regla 'AND 1 PRECEDING' 'AND 600 FOLLOWING' 'AND CURRENT ROW' 'AND 600 FOLLOWING'; mal 'sin mirar el orden' 'no tendría que salir' bordes
+# Estas dos no dan error: devuelven cero filas, como avisa el README.
+vacia() { python3 taller.py correr trabajo/regla.sql > salida 2>&1 || falla "$1 dio error"; tiene salida '(0 filas)'; }
+regla "'éxito'" "'exito'"; vacia 'exito sin tilde'; mal 'exito sin tilde' 'falta: ingresos.log:6 | avisa' veinte
+regla "CAST(strftime('%s', hora) AS INTEGER)" "strftime('%s', hora)"; vacia 'los segundos como texto'; mal 'los segundos como texto' 'falta: ingresos.log:6 | avisa' veinte
 printf "SELECT 'ingresos.log:6' AS id, 'avisa' AS veredicto UNION ALL SELECT 'ingresos.log:18', 'dudoso'\n" > trabajo/regla.sql
 mal 'las respuestas escritas a mano' 'falta: ingresos.log:92' bordes
 cat > trabajo/regla.sql <<'SQL'

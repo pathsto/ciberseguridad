@@ -1,6 +1,6 @@
 # Cinco fallos y un ingreso, en diez minutos
 
-La práctica suma 195 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 4.
+La práctica suma 205 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 4.
 
 **Ayuda permitida: documentación** en las partes 1 y 3 a 6: los textos de la clase, el README del laboratorio y las páginas de SQLite. Sirve para buscar cómo se escribe algo, no para que te den el resultado. En las partes 2 y 7, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -76,6 +76,8 @@ ingresos.log:18  2026-11-17T14:36:20Z  bibliobus  irene       Irene Paz   éxito
 
 `actor` es el nombre que guardó cada sistema; `identidad`, de quién era ese nombre. El programa ya hizo esa unión con la tabla `identidades`.
 
+`id` es el archivo y el número de línea. Las líneas se numeran a medida que llegan, no por la hora del hecho: `ingresos.log:17` es de las 14:33:40 y `ingresos.log:16`, de las 14:35:05. Por eso el número tampoco sirve para desempatar. En la tabla completa, `eventos`, está también `origen`: la dirección desde la que se actuó, o `NULL` si la línea no la dice.
+
 1. En papel, dibujá una línea de tiempo por identidad, de las 13:55 a las 14:40, y poné los veinte eventos. Marcá distinto los fallidos, los correctos y el que tiene `repite`.
 2. Rodeá cada ingreso correcto. Desde ahí, medí diez minutos hacia atrás y contá los fallos seguros y los posibles.
 3. Abrí `trabajo/a-mano.txt` con un editor de texto y escribí un renglón por cada ingreso correcto: su `id` y `avisa`, `dudoso` o `no`.
@@ -106,7 +108,7 @@ ingresos.log:18  2026-11-17T14:36:20Z  bibliobus  irene       Irene Paz   éxito
 
 **Para retomar:** guardá la consulta y las dos explicaciones.
 
-## 4. Segunda forma: una ventana que se mueve (40 min)
+## 4. Segunda forma: una ventana que se mueve (50 min)
 
 1. Escribí la regla en `trabajo/regla.sql`. Tiene que devolver `id`, el del ingreso correcto, y `veredicto`, que dice `avisa` o `dudoso`. Partí del ejemplo del vivero, en la segunda lectura, y cambiá lo que haga falta. Conviene ir por pasos, y correr cada uno:
    - las filas de `ingresos` con la hora en segundos;

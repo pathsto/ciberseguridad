@@ -50,6 +50,7 @@ Para empezar de nuevo, cambiale el nombre a `trabajo/` y corré `preparar` otra 
 - **`near "PARTITION": syntax error`** o **`RANGE with offset PRECEDING/FOLLOWING requires one ORDER BY expression`**: revisá los paréntesis y el orden: `PARTITION BY`, `ORDER BY` con un solo dato, `RANGE`. El mensaje de `preparar` dice tu versión de SQLite, que tiene que ser 3.28.0 o posterior.
 - **«no tendría que salir»** o **«falta»**: buscá ese ingreso con `mostrar` y contá a mano. Si dice que falla con otros registros, están en `trabajo/otra.db`: usá `--base otra`.
 - **Un caso de exactamente 600 segundos no sale**: puede ser la conversión. `julianday` devuelve fracciones de día y al restar se pierden decimales; con `strftime('%s', …)` son segundos enteros.
+- **`(0 filas)` y ningún error**: revisá que `'éxito'` lleve tilde y `'señal'`, eñe, porque `'exito'` es otro texto. Si están bien, revisá que los segundos sean números: `strftime` devuelve texto y hace falta el `CAST`.
 
 ## Mantenimiento
 
