@@ -21,7 +21,7 @@ sudo apparmor_parser -r /etc/apparmor.d/etiquetas
 
 `-r` reemplaza el que ya estaba. `sudo aa-status` muestra qué perfiles hay en el kernel y en qué modo.
 
-**Complain no protege.** Anota y deja pasar. Es para una prueba corta, no para quedarse ahí.
+**Complain no protege.** Anota y deja pasar. Es para una prueba corta, no para quedarse ahí. La guía de la agencia francesa de ciberseguridad (ANSSI) pide en R45 que, donde se usa AppArmor, los perfiles estén en enforce.
 
 ## Leer un renglón
 
@@ -64,4 +64,4 @@ Por eso se trabaja por vueltas: correr, agregar lo que hace falta, cargar y corr
 | `/srv/velas/etiquetas/ayer.txt` | `d` | ______ | Borra la etiqueta del día anterior, y esa carpeta no la limpia nadie más |
 | `/srv/velas/sueldos.csv` | `r` | ______ | ______ |
 
-> **Fuente:** los modos, qué hace `deny` y el límite de avisos, de [apparmor(7)](https://manpages.debian.org/trixie/apparmor/apparmor.7.en.html); la carga, de [apparmor_parser(8)](https://manpages.debian.org/trixie/apparmor/apparmor_parser.8.en.html). Solo se enlazan. `aa-logprof`, de [El manual del Administrador de Debian, §14.4.3](https://debian-handbook.info/browse/es-ES/stable/sect.apparmor.html), CC BY-SA 3.0, resumido. Los diez avisos cada cinco segundos, los tres renglones por archivo y `c` cubierta por `w` salen de pruebas propias con las herramientas de Debian 13. El caso es propio.
+> **Fuente:** los modos, qué hace `deny` y el límite de avisos, de [apparmor(7)](https://manpages.debian.org/trixie/apparmor/apparmor.7.en.html); la carga, de [apparmor_parser(8)](https://manpages.debian.org/trixie/apparmor/apparmor_parser.8.en.html). Solo se enlazan. R45, de §6.3.2 de [Configuration Recommendations of a GNU/Linux System](https://messervices.cyber.gouv.fr/documents-guides/linux_configuration-en-v2.pdf), de ANSSI, [Licencia Abierta 2.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/); cambios: resumen en español. `aa-logprof`, de [El manual del Administrador de Debian, §14.4.3](https://debian-handbook.info/browse/es-ES/stable/sect.apparmor.html), CC BY-SA 3.0, resumido. Los diez avisos cada cinco segundos, los tres renglones por archivo y `c` cubierta por `w` salen de pruebas propias con las herramientas de Debian 13. El caso es propio.

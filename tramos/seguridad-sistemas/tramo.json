@@ -68,6 +68,7 @@
     {
       "numero": 7,
       "titulo": "Una regla que no decide el dueño: AppArmor",
+      "carpeta": "07-una-regla-del-sistema",
       "practica": "Qué se aprende: distinguir el permiso que da el dueño de un archivo del que impone el sistema a un programa, también cuando corre como root. Leer §14.4 de El manual del Administrador de Debian. Escribir a mano un perfil de AppArmor para un programa propio que lee una carpeta y escribe un informe. Cargarlo en modo complain, juntar del registro del kernel lo que hubiera bloqueado y decidir qué agregar y qué no. Pasarlo a enforce y comprobar con root que el programa no abre un archivo que root sí puede abrir por su cuenta. Copiar el programa a otra ruta y explicar por qué el perfil no lo sigue. Resultado: el perfil, el estado que muestra aa-status y las pruebas en los dos modos. Se apoya en la clase 6 para comparar; si se hace sola, recuerda en dos frases qué limita systemd."
     },
     {

@@ -6,7 +6,7 @@ Para cada una que marques, escribí **qué la refuta** y **la prueba mínima** q
 
 > **AppArmor en este equipo**
 >
-> 1. Aunque corra como root, `grilla.py` no puede abrir un archivo que su perfil no nombra.
+> 1. Aunque corra como root, `grilla.py` no puede abrir un archivo que no nombran ni su perfil ni las abstracciones que incluye.
 > 2. Si algún día le falta leer un archivo, alcanza con que su dueño lo abra a todas las cuentas con `chmod`.
 > 3. Que el perfil nombre un archivo tampoco asegura que se pueda leer: el dueño también tiene que permitirlo.
 > 4. Para agregarle algo, lo pasamos un rato a complain. En ese rato, lo que está con `deny` sigue frenado.

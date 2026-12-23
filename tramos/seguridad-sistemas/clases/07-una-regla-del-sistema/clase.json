@@ -1,0 +1,168 @@
+{
+  "id": "seguridad-sistemas/07",
+  "titulo": "Una regla que no decide el dueño: AppArmor",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Predecir qué puede leer o escribir una cuenta en un archivo, y por qué root puede casi siempre, como en la clase 9 de Arquitectura de computadoras y sistemas operativos.",
+    "Administrar una máquina virtual con Debian 13 propia y usar `sudo`, como en las clases 3 y 13 de ese tramo. Sin máquina virtual, la clase se puede hacer con salidas guardadas.",
+    "Leer un programa corto en Python. Qué limita systemd en un servicio se recuerda acá: no hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un programa que corre como root puede recibir «Permission denied» en un archivo que root lee sin problema.",
+    "Por qué un perfil cargado y en enforce puede no estar limitando nada."
+  ],
+  "construir": {
+    "que": "Un perfil de AppArmor escrito a mano para un programa que corre como root, con la razón de cada regla y las pruebas en complain y en enforce.",
+    "comprobar": "Corré el programa como root: el informe tiene que salir y los nidos no se tienen que leer. Después leé ese mismo archivo con `sudo cat`: tiene que andar. Si las dos cosas fallan, frenó el permiso del archivo y no tu perfil. Si el programa lee los nidos, el perfil está en complain o no se aplicó."
+  },
+  "objetivos": [
+    "Distinguir el permiso que da el dueño de un archivo del que impone el sistema a un programa, y decir cuál frenó un pedido.",
+    "Escribir a mano un perfil de AppArmor y justificar cada regla con la tarea del programa.",
+    "Leer en el registro del kernel lo que un perfil hubiera frenado, y decidir qué agregar y qué no.",
+    "Comprobar como root, en enforce, lo que el programa puede y lo que no.",
+    "Predecir si un perfil se aplica según cómo se arranca el programa."
+  ],
+  "requiere": [
+    "arquitectura-so/09"
+  ],
+  "minutos": 283,
+  "bibliografia": [
+    {
+      "ref": "debian-apparmor-es",
+      "grupo": "base",
+      "para_que": "En español, con una parte en inglés. El §14.4 es la lectura de la práctica: qué es un perfil, los dos modos y cómo se arma uno."
+    },
+    {
+      "ref": "debian-apparmor-en",
+      "grupo": "base",
+      "para_que": "La misma sección, completa en inglés."
+    },
+    {
+      "ref": "apparmor-man",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se escribe cada regla: las letras, los asteriscos, la barra de las carpetas, `deny` y los modos. Se consulta, no se lee entera."
+    },
+    {
+      "ref": "apparmor-general-man",
+      "grupo": "base",
+      "para_que": "En inglés. A qué procesos llega un perfil, qué hace `deny` en complain, cómo es un renglón del registro y por qué se pueden perder avisos."
+    },
+    {
+      "ref": "apparmor-parser-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones que cargan, reemplazan y sacan un perfil."
+    },
+    {
+      "ref": "linux-apparmor",
+      "grupo": "base",
+      "para_que": "En inglés, una página. Qué agrega AppArmor a los permisos comunes de Linux."
+    },
+    {
+      "ref": "anssi-linux",
+      "grupo": "base",
+      "para_que": "En inglés, §6.3.2, dos páginas. Qué es un control que decide una autoridad y no el programa, y por qué pide los perfiles en enforce (R45)."
+    },
+    {
+      "ref": "capabilities-man",
+      "grupo": "base",
+      "para_que": "En inglés. `CAP_DAC_OVERRIDE` y `CAP_DAC_READ_SEARCH`: los poderes con los que root saltea los permisos del dueño."
+    },
+    {
+      "ref": "systemd-exec-man",
+      "grupo": "profundizar",
+      "para_que": "En inglés. `AppArmorProfile=`, para que una unidad nombre su perfil, y las otras restricciones de un servicio, para comparar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Un archivo que no tiene que salir de ahí (8 min)",
+      "texto": "Caso ficticio. Una estación de anillado de aves tiene un equipo con Linux. Cada noche, un programa lee las planillas del día y escribe un informe. Lo instalaron para que corra como root, porque así nunca le falta permiso. En el mismo equipo está el archivo con el lugar de los nidos de una especie amenazada, que solo puede leer root. El programa no lo necesita. Contestá sin buscar nada: ¿alcanza con los permisos de ese archivo para que el programa no lo lea? Si no alcanza, ¿qué otra cosa podría frenarlo, sin impedir que quien administra el equipo lo lea? ¿Quién tendría que decidirlo, y con qué prueba sabrías que funciona? Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Dos permisos para el mismo archivo",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Quién tiene que decir que sí? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Primero mirar, después frenar",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué hizo y qué necesita (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que el perfil no sigue",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Quién lo frenó? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Un perfil para el programa de los informes",
+      "archivo": "practica.md",
+      "lab": "labs/07-perfil-de-apparmor",
+      "verifica": "labs/07-perfil-de-apparmor/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota de traspaso (16 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación preguntate tres cosas: quién decide, qué ruta se ejecuta y qué no se vería en el registro."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

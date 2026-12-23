@@ -1,5 +1,5 @@
 {
-  "original": "9464e5d13314",
+  "original": "f862fec50505",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -120,6 +120,18 @@
     "apparmor-man": {
       "titulo": "apparmor.d(5)",
       "por_que": "Class 7. Partly read: the profile format and the file rules. Useful for writing the profile by hand. Link only."
+    },
+    "apparmor-general-man": {
+      "titulo": "apparmor(7)",
+      "por_que": "Class 7. Read in full. It explains the two modes, how to read a log line, what deny does and which processes a profile reaches. Link only."
+    },
+    "apparmor-parser-man": {
+      "titulo": "apparmor_parser(8)",
+      "por_que": "Class 7. Read: loading, replacing and removing a profile. Link only."
+    },
+    "linux-apparmor": {
+      "titulo": "AppArmor, in the Linux administration guide",
+      "por_que": "Class 7. Read in full: it is a short page. It says that a profile restricts beyond ordinary Linux permissions, called DAC. Link only."
     },
     "windows-accesscheck": {
       "titulo": "How AccessCheck Works",

@@ -226,7 +226,7 @@ apparmor="DENIED" operation="mknod" class="file" profile="miniaturas" name="/srv
 apparmor="DENIED" operation="open" class="file" profile="miniaturas" name="/srv/mapoteca/donantes.csv" comm="miniaturas" requested_mask="r" denied_mask="r"
 ```
 
-**E.** Una nota: «`siglo-xix` es nueva: ahí van las miniaturas de los mapas de esa época. `prestado.tif` es de Delia».
+**E.** Una nota: «`siglo-xix` es nueva: ahí van las miniaturas de los mapas de esa época. `prestado.tif` es de Delia». `donantes.csv` es la lista de quienes donaron mapas.
 
 Alguien escribió este informe:
 
