@@ -1,5 +1,5 @@
 ---
-original: b11135f63ffc
+original: 8f9d3917883f
 ---
 # A test that fails before the fix
 
@@ -12,7 +12,7 @@ respuesta = cliente.post("/reparaciones", data={"tipo": "bateria", "titulo": "No
 print(respuesta.status_code)
 ```
 
-`post` sends a `POST` to that route. `data` takes a dictionary with the form’s fields, and you can put whatever you like in it: there is no page to limit it. `status_code` is the code of the response.
+`post` sends a `POST` to that route. `data` takes a dictionary with the form’s fields, and you can put whatever you like in it: there is no page to limit it. `status_code` is the code of the response, and `respuesta.text` is the text of the page that came back.
 
 ## A complete test
 

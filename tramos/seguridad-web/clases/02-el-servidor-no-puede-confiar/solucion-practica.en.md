@@ -1,5 +1,5 @@
 ---
-original: fc9d64e6864a
+original: 144e29e1ca79
 ---
 # Solution: four submissions the screen does not offer
 
@@ -158,6 +158,13 @@ def crear():
 ```
 
 `request.form` is used in two places: to check, and to give the person back what they wrote. Only `valores` reach the database. The cost comes from `COSTOS[tipo]`, and if one came in the submission it is not looked at.
+
+If you chose to reject, add this before `if errores:`. What arrives is a text, and that is why it is compared with `str(...)`:
+
+```python
+    if tipo in COSTOS and "costo" in datos and datos["costo"] != str(COSTOS[tipo]):
+        errores.append("El costo cambió: revisalo y volvé a cargar.")
+```
 
 With the fix, the same seven tests pass. These are the ones added, also inside `Crear`:
 

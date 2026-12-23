@@ -1,5 +1,5 @@
 ---
-original: 70a3c353a78a
+original: 0b3ec1682220
 ---
 # Rules on the server, and what they do not fix
 
@@ -51,7 +51,7 @@ An application that rejects everything passes any rejection test. That is why yo
 - `No carga 🔋` (does not charge) has an emoji. It is a title.
 - `Li` has two letters. It is a surname too.
 
-“Only letters from A to Z” leaves out the first two, and “at least three letters”, the last one. Neither of those rules makes the application any safer. For free text it is enough that it is not missing and has a maximum length. If some field needs a stricter rule, it has to come from that field, not from fear of a character.
+“Only letters from A to Z” leaves out the first two, and “at least three letters”, the last one. Neither of those rules fixes the cause of a flaw: if a query pastes the data into its text, the query is what has to change. For free text it is enough that it is not missing and has a maximum length. If some field needs a stricter rule, it has to come from that field, not from fear of a character.
 
 ## What validating does not fix
 

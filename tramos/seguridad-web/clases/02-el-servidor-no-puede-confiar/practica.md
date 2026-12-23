@@ -61,9 +61,9 @@ Ahora leé `taller/templates/nueva.html`. Lo que está entre `{{ }}` lo completa
 | Campo | Qué límite le pone la página | ¿Lo repite `crear`? |
 | --- | --- | --- |
 
-Para la última columna leé la función `crear`, al final de `taller/reparaciones.py`, y la tabla `reparaciones` en `taller/esquema.sql`.
+Para la última columna leé la función `crear`, al final de `taller/reparaciones.py`, y la tabla `reparaciones` en `taller/esquema.sql`. En `crear`, `pedir_rol("cliente")` corta con 403 si no entró una cuenta de cliente; `abierta()` da la conexión con la base; `cursor.lastrowid` es el número de la fila nueva, y `redirect(url_for(...), 303)` manda a la página de esa reparación. En tu arreglo, las cuatro quedan como están.
 
-Si las páginas no abren, contestá con las lecturas y anotá que no lo cotejaste.
+Si las páginas no abren o no leés en inglés, contestá con las tres lecturas de la clase y anotá que no lo cotejaste. Con eso alcanza para seguir.
 
 **Para retomar:** guardá la tabla.
 
@@ -121,7 +121,7 @@ Estas son las reglas:
 | `titulo` | Obligatorio. Entre 1 y 80 caracteres, sin contar los espacios de las puntas |
 | `apellido` | Obligatorio. Entre 1 y 60 caracteres, sin contar los espacios de las puntas |
 | `fecha` | Obligatoria. Una fecha que exista, desde hoy hasta 90 días después, con los dos extremos incluidos |
-| `costo` | Lo calcula el servidor a partir del tipo. Un envío que no trae este campo también tiene que entrar |
+| `costo` | El que se guarda lo calcula el servidor a partir del tipo. Si llega otro, corregilo o rechazá el envío, según lo que elegiste en la parte 3. Un envío que no trae este campo también tiene que entrar |
 
 Un envío que no cumple contesta 400, no guarda nada y vuelve a mostrar el formulario con lo que hay que corregir. Si preferís el código 422, también sirve: usalo en todos, y en tus pruebas.
 
@@ -129,7 +129,7 @@ Un envío que no cumple contesta 400, no guarda nada y vuelve a mostrar el formu
 2. Usala en `crear`. Para volver a mostrar la página, `formulario(datos, errores)` ya está hecha.
 3. **Predicción.** ¿Cuántas pruebas pasan ahora? Corré las pruebas y guardá la salida en `despues.txt`.
 4. Sumá pruebas de lo que **tiene que seguir entrando**: un apellido con apóstrofo, uno con tilde y un título con un emoji. Comprobá que quede guardado igual que como se mandó.
-5. Sumá los bordes: hoy, 90 días después y 91 días después; un título de 80 caracteres y uno de 81. `"t" * 80` arma el primero.
+5. Sumá los bordes: hoy, 90 días después y 91 días después; un título de 80 caracteres y uno de 81. `"t" * 80` arma el primero. Corré todo otra vez y volvé a guardar la salida en `despues.txt`.
 6. **Rompelo a propósito.** Sacá una de las reglas y corré las pruebas. ¿Falla la que esperabas, y solo esa? Volvé a ponerla.
 7. Corré el verificador desde `taller02`, con el entorno activado:
 

@@ -73,6 +73,7 @@ CUATRO = bloque("solucion-practica", "def test_un_tipo_fuera")
 SUMADAS = bloque("solucion-practica", "def test_los_bordes")
 IMPORT = bloque("solucion-practica", "from datetime import date, timedelta")
 ARREGLO = bloque("solucion-practica", "def revisar(datos, hoy):\n    \"\"\"")
+RECHAZO = bloque("solucion-practica", "\"costo\" in datos")
 
 
 def pruebas(*partes):
@@ -241,8 +242,7 @@ def verificar_varias(carpetas):
 TODAS = pruebas(CUATRO, SUMADAS)
 con_422 = cambiar(ARREGLO, "errores), 400", "errores), 422")
 estricto = cambiar(ARREGLO, "    if errores:\n        return None, errores\n",
-                   "    if \"costo\" in datos and datos[\"costo\"] != str(COSTOS.get(tipo)):\n"
-                   "        errores.append(\"Ese no es el costo.\")\n    if errores:\n        return None, errores\n")
+                   RECHAZO + "    if errores:\n        return None, errores\n")
 pruebas_estrictas = cambiar(TODAS, "        self.assertEqual([fila[\"costo\"] for fila in self.nuevas()], [30000])\n",
                             "        self.assertEqual(self.nuevas(), [])\n")
 con_strptime = cambiar(ARREGLO, "date.fromisoformat(datos.get(\"fecha\", \"\"))",

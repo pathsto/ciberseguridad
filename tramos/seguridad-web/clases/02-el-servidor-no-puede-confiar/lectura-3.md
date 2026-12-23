@@ -48,7 +48,7 @@ Una aplicación que rechaza todo pasa cualquier prueba de rechazo. Por eso hacen
 - `No carga 🔋` lleva un emoji. Es un título.
 - `Li` tiene dos letras. También es un apellido.
 
-«Solo letras de la A a la Z» deja afuera a los dos primeros, y «por lo menos tres letras», al último. Ninguna de esas reglas hace más segura la aplicación. En un texto libre alcanza con que no falte y que tenga un largo máximo. Si algún campo necesita una regla más estricta, tiene que salir de ese campo, no del miedo a un carácter.
+«Solo letras de la A a la Z» deja afuera a los dos primeros, y «por lo menos tres letras», al último. Ninguna de esas reglas arregla la causa de una falla: si una consulta pega el dato en el texto, hay que cambiar la consulta. En un texto libre alcanza con que no falte y que tenga un largo máximo. Si algún campo necesita una regla más estricta, tiene que salir de ese campo, no del miedo a un carácter.
 
 ## Lo que validar no arregla
 

@@ -156,6 +156,13 @@ def crear():
 
 `request.form` se usa en dos lugares: para comprobar y para devolverle a la persona lo que escribió. A la base solo llegan `valores`. El costo sale de `COSTOS[tipo]`, y si vino uno en el envío no se mira.
 
+Si elegiste rechazar, sumá esto antes de `if errores:`. Lo que llega es un texto, y por eso se compara con `str(...)`:
+
+```python
+    if tipo in COSTOS and "costo" in datos and datos["costo"] != str(COSTOS[tipo]):
+        errores.append("El costo cambió: revisalo y volvé a cargar.")
+```
+
 Con el arreglo, las mismas siete pruebas pasan. Estas son las que se suman, también dentro de `Crear`:
 
 ```python

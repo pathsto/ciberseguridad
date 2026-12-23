@@ -1,5 +1,5 @@
 ---
-original: e28987236f1b
+original: fc72b042f430
 ---
 # Four submissions the screen does not offer
 
@@ -66,9 +66,9 @@ Now read `taller/templates/nueva.html`. The server fills in whatever is between 
 | Field | What limit the page gives it | Does `crear` repeat it? |
 | --- | --- | --- |
 
-For the last column read the `crear` function, at the end of `taller/reparaciones.py`, and the `reparaciones` table in `taller/esquema.sql`.
+For the last column read the `crear` function, at the end of `taller/reparaciones.py`, and the `reparaciones` table in `taller/esquema.sql`. In `crear`, `pedir_rol("cliente")` stops with 403 if no client account has signed in; `abierta()` gives the connection to the database; `cursor.lastrowid` is the number of the new row, and `redirect(url_for(...), 303)` sends you to that repair’s page. In your fix, all four stay as they are.
 
-If the pages do not open, answer with the readings and write down that you did not check it against them.
+If the pages do not open, answer with the three readings in this class and write down that you did not check it against them. That is enough to carry on.
 
 **To pick up later:** save the table.
 
@@ -126,7 +126,7 @@ These are the rules:
 | `titulo` | Required. Between 1 and 80 characters, not counting the spaces at both ends |
 | `apellido` | Required. Between 1 and 60 characters, not counting the spaces at both ends |
 | `fecha` | Required. A date that exists, from today up to 90 days later, both ends included |
-| `costo` | The server works it out from the type. A submission that does not bring this field also has to get in |
+| `costo` | The server works out the one that is saved from the type. If a different one arrives, correct it or reject the submission, depending on what you chose in part 3. A submission that does not bring this field also has to get in |
 
 A submission that does not comply answers 400, saves nothing and shows the form again with what has to be corrected. If you prefer code 422, that works too: use it for all of them, and in your tests.
 
@@ -134,7 +134,7 @@ A submission that does not comply answers 400, saves nothing and shows the form 
 2. Use it in `crear`. To show the page again, `formulario(datos, errores)` is already made.
 3. **Prediction.** How many tests pass now? Run the tests and save the output in `despues.txt` (after).
 4. Add tests for what **still has to get in**: a surname with an apostrophe, one with an accent and a title with an emoji. Check that it is saved exactly as it was sent.
-5. Add the edges: today, 90 days later and 91 days later; a title of 80 characters and one of 81. `"t" * 80` builds the first.
+5. Add the edges: today, 90 days later and 91 days later; a title of 80 characters and one of 81. `"t" * 80` builds the first. Run everything again and save the output in `despues.txt` once more.
 6. **Break it on purpose.** Remove one of the rules and run the tests. Does the one you expected fail, and only that one? Put it back.
 7. Run the checker from `taller02`, with the environment active:
 

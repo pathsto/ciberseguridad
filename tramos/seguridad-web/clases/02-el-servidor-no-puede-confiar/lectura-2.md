@@ -9,7 +9,7 @@ respuesta = cliente.post("/reparaciones", data={"tipo": "bateria", "titulo": "No
 print(respuesta.status_code)
 ```
 
-`post` manda un `POST` a esa ruta. En `data` va un diccionario con los campos del formulario, y podés poner lo que quieras: no hay ninguna página que lo limite. `status_code` es el código de la respuesta.
+`post` manda un `POST` a esa ruta. En `data` va un diccionario con los campos del formulario, y podés poner lo que quieras: no hay ninguna página que lo limite. `status_code` es el código de la respuesta, y `respuesta.text`, el texto de la página que volvió.
 
 ## Una prueba completa
 
