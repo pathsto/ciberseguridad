@@ -766,7 +766,7 @@
       "url": "https://www.postgresql.org/docs/17/app-psql.html",
       "licencia": "PostgreSQL License",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: las opciones -1, -U, -X y -w, el estado de salida y las variables ON_ERROR_STOP y SQLSTATE. Es una referencia larga: sirve para buscar una opción, no para leerla entera.",
+      "por_que": "Clases 13 y 14. Leído: las opciones -1, -U, -X, -w y -v, «Exit Status» y las variables ON_ERROR_STOP y SQLSTATE. Dice que psql termina con 0 si llegó al final y con 3 si un error lo cortó con ON_ERROR_STOP. Es una referencia larga: sirve para buscar una opción, no para leerla entera.",
       "tipo": "documento",
       "revisado": null
     },
@@ -800,17 +800,6 @@
       "licencia": "PostgreSQL License",
       "idioma": "en",
       "por_que": "Clase 14. Leído: --roles-only, --no-role-passwords y las notas. Copia los roles con sus contraseñas guardadas, y avisa que el administrador va a dar «role already exists» al restaurar.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "pg-psql",
-      "titulo": "PostgreSQL 17: psql",
-      "autor": "The PostgreSQL Global Development Group",
-      "url": "https://www.postgresql.org/docs/17/app-psql.html",
-      "licencia": "PostgreSQL License",
-      "idioma": "en",
-      "por_que": "Clase 14. Leído: «Exit Status» y las opciones -X, -1 y -v. Dice que psql termina con 0 si llegó al final y con 3 si un error lo cortó con ON_ERROR_STOP.",
       "tipo": "documento",
       "revisado": null
     },

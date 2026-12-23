@@ -1,5 +1,5 @@
 {
-  "original": "de9dd3dc8ca8",
+  "original": "6a0a97ce7005",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -279,7 +279,7 @@
     },
     "pg-psql": {
       "titulo": "PostgreSQL 17: psql",
-      "por_que": "Class 13. Read: options -1, -U, -X and -w, the exit status and the ON_ERROR_STOP and SQLSTATE variables. It’s a long reference: use it to look up an option, not to read it through."
+      "por_que": "Classes 13 and 14. Read: options -1, -U, -X, -w and -v, “Exit Status” and the ON_ERROR_STOP and SQLSTATE variables. It says psql ends with 0 if it reached the end and with 3 if an error stopped it with ON_ERROR_STOP. It’s a long reference: use it to look up an option, not to read it through."
     },
     "pg-dump": {
       "titulo": "PostgreSQL 17, §25.1: SQL Dump",
@@ -292,10 +292,6 @@
     "pg-dump-roles": {
       "titulo": "PostgreSQL 17: pg_dumpall",
       "por_que": "Class 14. Read: --roles-only, --no-role-passwords and the notes. It copies the roles with their stored passwords, and warns that the administrator will give “role already exists” when restoring."
-    },
-    "pg-psql": {
-      "titulo": "PostgreSQL 17: psql",
-      "por_que": "Class 14. Read: “Exit Status” and the options -X, -1 and -v. It says psql ends with 0 if it reached the end and with 3 if an error stopped it with ON_ERROR_STOP."
     },
     "pg-trigger": {
       "titulo": "PostgreSQL 17, §41.10: Trigger Functions",
