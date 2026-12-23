@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un taller de bicicletas tiene la tabla `arreglos` y la tabla `presupuestos`. Querés los arreglos que se hicieron **sin** presupuesto. Uniste `arreglos` con `presupuestos` por el número de arreglo, con un `LEFT JOIN` que empieza por `arreglos`. ¿Qué filas elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las que tienen `NULL` en el número que viene de `presupuestos`",
+        "Las que tienen `NULL` en el número que viene de `arreglos`",
+        "Las que salen repetidas al unir las dos tablas"
+      ],
+      "correcta": 0,
+      "explicacion": "Las que quedaron con `NULL` del lado de `presupuestos`. Como en la clase 4 de Datos y bases de datos, el `LEFT JOIN` conserva todos los arreglos, y el que no encontró pareja lleva `NULL` en las columnas de la otra tabla. Del lado de `arreglos` no falta nada, porque de ahí salen todas las filas. Las repetidas son arreglos con más de un presupuesto. Hoy vas a buscar así lo que no encaja en una lista de cosas permitidas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una veterinaria, tres personas usan la cuenta `recepcion`. El registro dice que `recepcion` borró un turno el viernes a las 17:12. ¿Qué se puede afirmar con ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo borró una de esas tres personas",
+        "Que se borró con la cuenta `recepcion`",
+        "Que lo borró quien atendía a las 17:12"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se borró con esa cuenta, y nada más. Como en la clase 1 de Seguridad de sistemas e identidad, una cuenta compartida corta el camino hasta una persona. La primera opción parece prudente y ya supone algo: que nadie más sabe la clave y que ningún programa la usa. La tercera usa el horario para llenar lo que el registro no dice. Hoy vas a escribir hipótesis sobre cuentas, no sobre personas."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El registro del servidor de nombres (DNS) muestra que la computadora `taller` preguntó por `remates.example` a las 11:04. Alguien anota: «taller entró al sitio de remates». ¿Qué haría falta ver para poder escribir eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una segunda consulta de `taller` por el mismo nombre",
+        "La respuesta que el servidor le dio a esa consulta",
+        "Un registro de la conexión que `taller` hizo después"
+      ],
+      "correcta": 2,
+      "explicacion": "La conexión. Preguntar por un nombre y conectarse son dos hechos, y cada uno deja su rastro en otro registro, como en la clase 9 de Seguridad de redes y monitoreo. Otra consulta prueba que preguntó dos veces. La respuesta prueba que recibió una dirección. Hoy importa la misma pregunta: ¿qué registro guarda la acción que estoy buscando?"
+    }
+  ]
+}

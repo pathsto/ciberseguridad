@@ -1,0 +1,148 @@
+{
+  "id": "deteccion/05",
+  "titulo": "De una sospecha a una hipótesis que se pueda buscar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir una consulta con `WHERE` y `GROUP BY`, unir dos tablas con `LEFT JOIN` y saber qué hace `NULL` en una comparación, como en las clases 2 a 5 de Datos y bases de datos.",
+    "Leer una hora en UTC, como `2026-11-16T15:00:00Z`, y usar una terminal para correr un comando y editar un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo. Lo que se necesita sobre fuentes, señales y la tabla de eventos está explicado acá."
+  ],
+  "entender": [
+    "Por qué conviene escribir qué se vería, y qué se vería si no, antes de mirar los registros.",
+    "Por qué cero filas puede querer decir «no aparece» o «no se puede ver», y qué dos datos lo separan.",
+    "Por qué encontrar una fila fuera de lugar no dice quién la hizo ni para qué."
+  ],
+  "construir": {
+    "que": "Cuatro fichas de búsqueda sobre dos semanas de registros. Cada una tiene la hipótesis escrita antes de mirar, la consulta SQL, el período, los equipos, lo encontrado y lo que no demuestra.",
+    "comprobar": "`check.sh` corre tus consultas y les agrega filas de prueba a una copia de los registros: si la consulta no las encuentra, su «no aparece» no vale. Después buscá en tu ficha de la otra semana si falta un rato de registro: si tu respuesta no lo dice, está mal."
+  },
+  "objetivos": [
+    "Convertir una sospecha en una hipótesis con actor, acción, lugar y plazo.",
+    "Escribir, antes de buscar, las filas que la apoyarían, lo que se vería si no fuera cierta y la explicación habitual que habría que descartar.",
+    "Encontrar con SQL lo que una cuenta hizo fuera de una lista de tareas o de destinos permitidos.",
+    "Distinguir «aparece», «no aparece» y «no se puede ver», con las señales de la fuente y una prueba de control.",
+    "Escribir un resultado que diga dónde y entre qué fechas se buscó, y qué no demuestra."
+  ],
+  "requiere": [
+    "datos/03",
+    "datos/04",
+    "datos/05"
+  ],
+  "minutos": 284,
+  "bibliografia": [
+    {
+      "ref": "attack-cuentas",
+      "grupo": "base",
+      "para_que": "En inglés. Los tres primeros párrafos: por qué una cuenta que existe pasa desapercibida, sobre todo si ya no la usa nadie. Es lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "attack-deteccion",
+      "grupo": "base",
+      "para_que": "En inglés, la parte de Linux (AN1544). Qué registros hacen falta para notar esa técnica y qué hay que ajustar en cada lugar. Es lectura de la parte 1 de la práctica."
+    },
+    {
+      "ref": "ncsc-enfoques",
+      "grupo": "base",
+      "para_que": "En inglés, «Custom detection use-cases» y «Threat hunting». La diferencia entre una regla que corre sola y una búsqueda que hace una persona."
+    },
+    {
+      "ref": "ncsc-registros",
+      "grupo": "base",
+      "para_que": "En inglés, el paso D. Por qué hay que vigilar que los registros sigan llegando, que es lo que permite escribir «no aparece»."
+    },
+    {
+      "ref": "playbook-hipotesis",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Una búsqueda publicada con hipótesis, contexto, datos y consulta. El caso es de Windows: mirá la forma y qué secciones quedaron vacías."
+    }
+  ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Fijate si alguien usa el permiso del agente» (10 min)",
+      "texto": "Caso ficticio. La Biblioteca Rodante Amancay tiene un agente de IA con su propia cuenta, `asistente-catalogo`, que corrige fichas de libros cuando se lo piden. Rocío te escribe: «Me parece que alguien usa el permiso del agente para otra cosa. Fijate en los registros de la semana y decime si es cierto». Hay registros de quién entra a cada equipo, de los cambios en la base y de lo que hace el agente. Sin buscar nada, contestá: ¿qué fila buscarías, con qué datos?, ¿qué esperarías ver si no pasó nada raro? y, si no encontrás nada, ¿qué le contestarías a Rocío? Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Decir qué se vería",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "De la sospecha a la hipótesis (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Aparece, no aparece o no se puede ver",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué quiere decir cero (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que sobra y lo que no queda probado",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Hasta dónde llega una fila (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Tres sospechas y una semana de registros",
+      "archivo": "practica.md",
+      "lab": "labs/05-hipotesis",
+      "verifica": "labs/05-hipotesis/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la semana (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación buscá la palabra que dice más que los registros, y preguntate si otra explicación dejaría las mismas filas."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu informe para Rocío (20 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
