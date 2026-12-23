@@ -1,5 +1,5 @@
 ---
-original: X
+original: c905ffe2abb3
 ---
 # Solution: the guide for the sign on the other bank
 
@@ -9,9 +9,9 @@ The wrong ones are **2**, **5** and **7**.
 
 **2. A single command doesn't need a terminal.** The first half is true: `restrict` denies the terminal. The second doesn't follow from the first. **Evidence and smallest test:** in part 3, with row C, `ssh … esclusa 'echo hola'` answers `hola`. **What was needed:** `command`, which is the option that decides what gets run.
 
-**5. Expiry is checked on getting in.** The `sshd(8)` page says that after that date the key isn't accepted. It says nothing about open sessions. **Evidence and smallest test:** get in with a key that expires within a few seconds, for example with an `expiry-time` down to the second, and wait. The session keeps answering, and a new entry is rejected. We tested it in the lab. It's the same as what happened in part 5 when you deleted the tablet's line. **What was needed:** finding the session and closing it.
+**5. Expiry is checked on getting in.** The `sshd(8)` page says that after that date the key isn't accepted. It says nothing about open sessions. **Evidence and smallest test:** get in with a key without `command` that expires within a few seconds, for example with an `expiry-time` down to the second, and wait. The session keeps answering, and a new entry is rejected. We tested it in the lab. It's the same as what happened in part 5 when you deleted the tablet's line. **What was needed:** finding the session and closing it.
 
-**7. `sshd -T` reads the files.** It shows what would apply if the server read them now. The running one uses what it read when it started or at the last reload. **Evidence and smallest test:** change `PasswordAuthentication` and run `sshd -T` without reloading: it already shows the new value, and a client still gets the previous treatment. **What was needed:** reloading and testing with a client. `sshd -T` is for finding out which file wins.
+**7. `sshd -T` reads the files.** It shows what would apply if the server read them now. The running one uses what it read when it started or at the last reload. **Evidence and smallest test:** change `PasswordAuthentication` in the file that wins and run `sshd -T` without reloading: it already shows the new value, and a client still gets the previous treatment. **What was needed:** reloading and testing with a client. `sshd -T` is for finding out which file wins.
 
 ## The correct ones that look like them
 

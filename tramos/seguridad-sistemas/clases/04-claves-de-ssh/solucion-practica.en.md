@@ -1,5 +1,5 @@
 ---
-original: X
+original: a95af0b58d72
 ---
 # A reference solution
 
@@ -7,7 +7,7 @@ The output is from the lab, run by its `probar.sh` in the CI with Debian 13's Op
 
 ## 1. Meet the server and get in
 
-The fingerprint has 384 at the start and `(ECDSA)` at the end. `renata` has the permissions `-rw-------`: only your user reads it. `renata.pub` ends up like that too in this practice, because the scripts and you work with the same account; if others read it nothing would happen, because it's public. Your `ls` may show `-rw-r--r--` for it.
+The fingerprint has 384 at the start and `(ECDSA)` at the end. `renata` has the permissions `-rw-------`: only your user reads it. `renata.pub` usually ends up as `-rw-r--r--`: anyone can read it, and that's fine, because it's public. The tablets' public keys, and all the ones in the saved output, have `-rw-------`, because the lab's scripts use `umask 077`: only your user can read what they create. It's the `umask` from class 9 of Computer architecture.
 
 `ssh` asks first about the server's fingerprint and then for the passphrase. The order matters: before using your key, it wants to know who it's talking to. The second time it asks only for the passphrase, because the server's key was saved in `trabajo/known_hosts`.
 
@@ -108,7 +108,7 @@ The third row shows something to improve: the tablet can do much more than it ne
 2. **Wrong.** Line 2 has `restrict` and doesn't have `command`. Without a terminal a single command can be run, for example one that deletes a file.
 3. **Correct.** It expired on 1 December, and on the 10th it was rejected (line 4 and C).
 4. **Wrong.** The line was deleted at 11:40 (E), and a new entry doesn't get through. What's there at 12:05 is the 11:20 session, which started before (D, F).
-5. **Unsupported.** Someone got in who answered what the server asked. On a Debian without other changes, that's the `cupula` password. There's a single account for everyone, so the log doesn't say who it was. The address is from outside the planetarium, and Orlando could have been at home.
+5. **Unsupported.** Someone got in who answered what the server asked. Here that's the `cupula` password. There's a single account for everyone, so the log doesn't say who it was. The address is from outside the planetarium, and Orlando could have been at home.
 
 **The lines:**
 

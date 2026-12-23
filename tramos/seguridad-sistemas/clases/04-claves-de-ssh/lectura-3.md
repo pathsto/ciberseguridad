@@ -33,7 +33,7 @@ Entonces, si un archivo de esa carpeta dice `PasswordAuthentication yes`, escrib
 sudo sshd -T | grep -E '^(password|kbdinteractive|pubkey)authentication'
 ```
 
-**`sshd -T`** lee todos los archivos y muestra qué valor queda para cada opción. Muestra lo que dicen los archivos **ahora**. El servidor que está andando usa lo que leyó cuando arrancó o cuando lo recargaron. Por eso hace falta también probar desde un cliente.
+**`sshd -T`** lee todos los archivos y muestra qué valor queda para cada opción. Muestra lo que dicen los archivos **ahora**. Si hay reglas para un usuario o una dirección, en bloques que empiezan con `Match`, no las aplica solo: hay que decirle para quién, por ejemplo con `-C user=renata,host=casa,addr=192.0.2.10`. El servidor que está andando usa lo que leyó cuando arrancó o cuando lo recargaron. Por eso hace falta también probar desde un cliente.
 
 ## El orden importa
 

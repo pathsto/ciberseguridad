@@ -67,6 +67,7 @@ HUELLA=$(ssh-keygen -lf $S/clave_host.pub | cut -d' ' -f2)
 export HUELLA
 mostrar 0 'adentro' "${con[@]}" -i trabajo/renata esclusa 'echo adentro; echo $SSH_CONNECTION'
 preguntas
+echo "afuera de la sesión: [${SSH_CONNECTION:-}]"
 mostrar 0 'kex: algorithm: (mlkem768x25519-sha256|sntrup761x25519-sha512)' "${con[@]}" -v -i trabajo/renata esclusa true
 grep -E 'kex: |Server host key' "$tmp/salida"
 grep -q 'host key algorithm: ecdsa-sha2-nistp384' "$tmp/salida" || falla 'la clave del servidor no es P-384'

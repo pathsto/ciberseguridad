@@ -1,5 +1,5 @@
 {
-  "original": "X",
+  "original": "e23e8e0d21e9",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A librarian gets into the catalogue server every day. Today `ssh` warns that the server's key has changed and stops. In the corridor people say a disk was replaced yesterday. What should they do?",
@@ -20,16 +20,16 @@
       "explicacion": "Any command of that account. `sshd` does its part: it runs `tarea.sh` and nothing else. What opens the door is the script, which takes the client's request and runs it. The most likely mistake is the first option, because the line is well written. A limit is worth as much as the program left inside. `restrict` denies the terminal and forwarding, and doesn't look at that variable."
     },
     "final-3": {
-      "enunciado": "Fictional case. On a theatre cooperative's server, `sshd -T` shows `passwordauthentication no` and `kbdinteractiveauthentication no`. A client that only offers a password is still asked to type it. What's the firmest explanation?",
+      "enunciado": "Fictional case. On a theatre cooperative's server, `sshd -T` shows `passwordauthentication no` and `kbdinteractiveauthentication no`. The configuration has no separate rules for any user or address. A client that only offers a password is still asked to type it. What's the firmest explanation?",
       "opciones": [
         "The files changed and the server wasn't reloaded",
         "Another configuration file says `yes` and wins",
         "That client's key has expired, and it uses the password"
       ],
-      "explicacion": "It wasn't reloaded. `sshd -T` reads the files as they are now; the server that's answering uses the ones it read before. If another file won, `sshd -T` would show that `yes`: that's why the second option, the most tempting one, doesn't fit what's seen. With an expired key the client could try a password, but the server only asks for it if it accepts it. You reload and test again."
+      "explicacion": "It wasn't reloaded. `sshd -T` reads the files as they are now; the server that's answering uses the ones it read before. With no separate rules, if another file won, `sshd -T` would show that `yes`: that's why the second option, the most tempting one, doesn't fit what's seen. With an expired key the client could try a password, but the server only asks for it if it accepts it. You reload and test again."
     },
     "final-4": {
-      "enunciado": "Fictional case. On a vivarium's server, a key has `restrict,command=\"/srv/luz.sh\"` and gets in with the account `luces`. Every account on the machine can traverse `/srv`. `ls -l` shows `-rwxr-xrwx 1 luces luces 210 Nov 30 08:00 /srv/luz.sh`. Who can change what that key does?",
+      "enunciado": "Fictional case. On a vivarium's server, a key has `restrict,command=\"/srv/luz.sh\"` and gets in with the account `luces`. Every account on the machine can traverse `/srv`. `ls -l` shows `-rwxr-xrwx 1 luces luces 210 Nov 30 08:00 /srv/luz.sh`. The group `luces` has no other account in it. Who can change what that key does?",
       "opciones": [
         "Any account on that machine",
         "Only whoever administers `authorized_keys`",

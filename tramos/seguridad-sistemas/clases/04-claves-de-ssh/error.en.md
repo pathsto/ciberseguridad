@@ -1,5 +1,5 @@
 ---
-original: X
+original: 067dbf484cc5
 ---
 # The guide for the sign on the other bank
 

@@ -4,7 +4,7 @@ Las salidas son del laboratorio, corrido por su `probar.sh` en el CI con el Open
 
 ## 1. Conocer al servidor y entrar
 
-La huella tiene 384 al principio y `(ECDSA)` al final. `renata` tiene permisos `-rw-------`: la lee solo tu usuario. `renata.pub` también queda así en esta práctica, porque los scripts y vos trabajan con la misma cuenta; si otros la leyeran no pasaría nada, porque es pública. Tu `ls` puede mostrar `-rw-r--r--` para ella.
+La huella tiene 384 al principio y `(ECDSA)` al final. `renata` tiene permisos `-rw-------`: la lee solo tu usuario. `renata.pub` suele quedar `-rw-r--r--`: la puede leer cualquiera, y no pasa nada, porque es pública. Las públicas de las tablets, y todas las de las salidas guardadas, tienen `-rw-------`, porque los scripts del laboratorio usan `umask 077`: lo que crean lo lee solo tu usuario. Es la `umask` de la clase 9 de Arquitectura.
 
 `ssh` pregunta primero por la huella del servidor y después por la frase. El orden importa: antes de usar tu clave, quiere saber con quién habla. La segunda vez pide solo la frase, porque la clave del servidor quedó en `trabajo/known_hosts`.
 
@@ -105,7 +105,7 @@ La tercera fila muestra algo para mejorar: la tablet puede mucho más de lo que 
 2. **Equivocado.** El renglón 2 tiene `restrict` y no tiene `command`. Sin terminal se puede correr un comando suelto, por ejemplo uno que borre un archivo.
 3. **Correcto.** Venció el 1 de diciembre, y el 10 se la rechazó (renglón 4 y C).
 4. **Equivocado.** El renglón se borró a las 11:40 (E), y una entrada nueva no pasa. Lo que hay a las 12:05 es la sesión de las 11:20, que empezó antes (D, F).
-5. **Sin sustento.** Entró alguien que contestó lo que pedía el servidor. En un Debian sin otros cambios, es la contraseña de `cupula`. La cuenta es una sola para todos, así que el registro no dice quién fue. La dirección es de afuera del planetario, y Orlando pudo estar en su casa.
+5. **Sin sustento.** Entró alguien que contestó lo que pedía el servidor. Acá es la contraseña de `cupula`. La cuenta es una sola para todos, así que el registro no dice quién fue. La dirección es de afuera del planetario, y Orlando pudo estar en su casa.
 
 **Los renglones:**
 

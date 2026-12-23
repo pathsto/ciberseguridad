@@ -246,7 +246,7 @@ El proyector de un planetario se maneja con una computadora con Debian. Se entra
 4  restrict,command="/srv/copiar-funciones",expiry-time="20261201" ecdsa-sha2-nistp384 AAAA…k4 empresa-copias
 ```
 
-La boletería y la pantalla de la entrada solo tienen que ver la próxima función. La empresa de copias trabajó hasta el 30 de noviembre.
+La boletería y la pantalla de la entrada solo tienen que ver la próxima función. La empresa de copias trabajó hasta el 30 de noviembre. Nadie cambió PAM: como en la prueba de la lectura 3, lo único que pregunta es la contraseña de la cuenta.
 
 | | Constancia |
 | --- | --- |

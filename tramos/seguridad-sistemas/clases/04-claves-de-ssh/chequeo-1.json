@@ -19,10 +19,10 @@
       "opciones": [
         "Cambiar la frase de la clave desde otra computadora",
         "Nada urgente: sin la frase, el archivo no sirve",
-        "Borrar la clave pública del servidor y crear un par nuevo"
+        "Borrar su clave pública de `authorized_keys`, en el servidor, y crear un par nuevo"
       ],
       "correcta": 2,
-      "explicacion": "Borrar la pública del servidor y crear un par nuevo. La frase da tiempo, porque hay que adivinarla. Quien tiene el archivo puede probar frases en su propia computadora, sin que el servidor se entere. Cambiar la frase no ayuda: cambia el archivo que vos tenés, y la copia robada sigue con la vieja. El manual de Debian recomienda lo mismo: deshabilitar la clave en los equipos donde se instaló y reemplazarla."
+      "explicacion": "Borrar su clave pública de `authorized_keys`, en el servidor, y crear un par nuevo. La frase da tiempo, porque hay que adivinarla. Quien tiene el archivo puede probar frases en su propia computadora, sin que el servidor se entere. Cambiar la frase no ayuda: cambia el archivo que vos tenés, y la copia robada sigue con la vieja. El manual de Debian recomienda lo mismo: deshabilitar la clave en los equipos donde se instaló y reemplazarla."
     },
     {
       "id": "c1-3",

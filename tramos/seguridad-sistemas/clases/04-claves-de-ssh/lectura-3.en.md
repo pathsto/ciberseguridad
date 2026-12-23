@@ -1,5 +1,5 @@
 ---
-original: X
+original: de69c12bba17
 ---
 # Closing the password without locking yourself out
 
@@ -36,7 +36,7 @@ So if a file in that folder says `PasswordAuthentication yes`, writing `no` in t
 sudo sshd -T | grep -E '^(password|kbdinteractive|pubkey)authentication'
 ```
 
-**`sshd -T`** reads all the files and shows which value each option ends up with. It shows what the files say **now**. The running server uses what it read when it started or when it was reloaded. That's why you also need to test from a client.
+**`sshd -T`** reads all the files and shows which value each option ends up with. It shows what the files say **now**. If there are rules for a user or an address, in blocks that start with `Match`, it doesn't apply them by itself: you have to tell it for whom, for example with `-C user=renata,host=home,addr=192.0.2.10`. The running server uses what it read when it started or when it was reloaded. That's why you also need to test from a client.
 
 ## Order matters
 

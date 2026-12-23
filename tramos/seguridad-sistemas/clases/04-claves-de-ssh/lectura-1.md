@@ -11,7 +11,7 @@ En cada conexión hay dos preguntas, y conviene no mezclarlas:
 | Pregunta | Quién la contesta | Con qué |
 | --- | --- | --- |
 | ¿Este servidor es la cabina, u otro equipo en el medio? | El servidor | Su propia clave |
-| ¿Quién quiere entrar tiene permiso? | El cliente | Una contraseña o una clave |
+| ¿Quien quiere entrar tiene permiso? | El cliente | Una contraseña o una clave |
 
 ## Entrar con una clave
 

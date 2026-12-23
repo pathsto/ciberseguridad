@@ -1,5 +1,5 @@
 ---
-original: X
+original: 67b4cbe94e5f
 ---
 # A key that's good for one thing only
 

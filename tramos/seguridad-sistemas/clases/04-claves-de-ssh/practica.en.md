@@ -1,5 +1,5 @@
 ---
-original: X
+original: af633f1bef53
 ---
 # Who gets into the cabin
 
@@ -31,7 +31,7 @@ The lab's names and messages are in Spanish. These are the ones you'll see:
 | `El servidor volvió a leer su configuración.` | The server read its configuration again. |
 | `La configuración tiene un error: no cambié nada.` | The configuration has an error: I changed nothing. |
 | `bien`, `REVISAR` | fine, look at this one again |
-| `Puntos para revisar: 3 de 9` | points to look at again: 3 of 9 |
+| `Puntos para revisar: 3 de 8` | points to look at again: 3 of 8 |
 | `Todo coincide` | everything matches |
 
 ## 1. Meet the server and get in (40 min)
@@ -265,7 +265,7 @@ A planetarium's projector is operated by a computer running Debian. People get i
 4  restrict,command="/srv/copiar-funciones",expiry-time="20261201" ecdsa-sha2-nistp384 AAAA…k4 empresa-copias
 ```
 
-The box office (`boleteria`) and the entrance screen (`pantalla-entrada`) only have to see the next show (`proxima-funcion`). The copying company (`empresa-copias`) worked until 30 November.
+The box office (`boleteria`) and the entrance screen (`pantalla-entrada`) only have to see the next show (`proxima-funcion`). The copying company (`empresa-copias`) worked until 30 November. Nobody changed PAM: as in the test in reading 3, the only thing it asks for is the account's password.
 
 | | Record |
 | --- | --- |

@@ -33,7 +33,7 @@ Son ECDSA P-384. Las usamos por ahora, porque el OpenSSH de Debian 13 no trae fi
 - **«El puerto 2222 está ocupado»**: usá otro con `PUERTO=2223 bash crear.sh`. En la práctica, donde dice 2222, poné ese número.
 - **«Otras cuentas pueden cambiar la carpeta…»**: `sshd` no confía en una lista de claves que otra cuenta pueda cambiar. Seguí lo que dice el mensaje.
 - **`Permission denied (publickey…)`** cuando tenía que entrar, o si pide una contraseña: el registro dice por qué. Corré `grep -E 'expired|bad' trabajo/servidor/registro.txt | tail -n 3`. Si dice `bad key options`, hay un error en las opciones del renglón: una coma con espacio, una comilla sin cerrar o un nombre mal escrito. Si dice `expired`, la fecha ya pasó. Si no dice nada de eso, la clave pública no está en `authorized_keys` o quedó partida en dos renglones.
-- **`Host key verification failed`**: la huella que pegaste no es la del servidor. Copiala otra vez, desde `SHA256:` y sin el tamaño ni el nombre.
+- **`Please type 'yes', 'no' or the fingerprint`**: lo que pegaste no es igual a la huella del servidor. Copiala otra vez, desde `SHA256:` y sin el tamaño ni el nombre.
 - **`Connection refused`**: el servidor está apagado. Corré `bash servidor.sh iniciar`.
 - **«La configuración tiene un error»**: el mensaje de arriba dice el archivo y la línea. El servidor sigue andando con lo anterior.
 - **Olvidaste la frase**: no se puede recuperar. Borrá `trabajo/renata` y `trabajo/renata.pub`, sacá su renglón de `authorized_keys` y creá otra.

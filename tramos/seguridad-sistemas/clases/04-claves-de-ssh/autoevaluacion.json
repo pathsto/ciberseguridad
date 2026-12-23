@@ -26,7 +26,7 @@
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. En el servidor de una cooperativa de teatro, `sshd -T` muestra `passwordauthentication no` y `kbdinteractiveauthentication no`. Un cliente que solo ofrece contraseña todavía recibe el pedido de escribirla. ¿Cuál es la explicación más firme?",
+      "enunciado": "Caso ficticio. En el servidor de una cooperativa de teatro, `sshd -T` muestra `passwordauthentication no` y `kbdinteractiveauthentication no`. La configuración no tiene reglas aparte para ningún usuario ni dirección. Un cliente que solo ofrece contraseña todavía recibe el pedido de escribirla. ¿Cuál es la explicación más firme?",
       "tipo": "opcion",
       "opciones": [
         "Los archivos cambiaron y el servidor no se recargó",
@@ -34,11 +34,11 @@
         "La clave de ese cliente está vencida, y usa la contraseña"
       ],
       "correcta": 0,
-      "explicacion": "No se recargó. `sshd -T` lee los archivos de ahora; el servidor que atiende usa los que leyó antes. Si otro archivo ganara, `sshd -T` mostraría ese `yes`: por eso la segunda opción, que es la más tentadora, no va con lo que se ve. Con una clave vencida el cliente podría intentar con contraseña, pero el servidor la pide solo si la acepta. Se recarga y se prueba otra vez."
+      "explicacion": "No se recargó. `sshd -T` lee los archivos de ahora; el servidor que atiende usa los que leyó antes. Sin reglas aparte, si otro archivo ganara, `sshd -T` mostraría ese `yes`: por eso la segunda opción, que es la más tentadora, no va con lo que se ve. Con una clave vencida el cliente podría intentar con contraseña, pero el servidor la pide solo si la acepta. Se recarga y se prueba otra vez."
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. En el servidor de un vivarium, una clave tiene `restrict,command=\"/srv/luz.sh\"` y entra con la cuenta `luces`. Todas las cuentas del equipo pueden recorrer `/srv`. `ls -l` muestra `-rwxr-xrwx 1 luces luces 210 Nov 30 08:00 /srv/luz.sh`. ¿Quién puede cambiar lo que hace esa clave?",
+      "enunciado": "Caso ficticio. En el servidor de un vivarium, una clave tiene `restrict,command=\"/srv/luz.sh\"` y entra con la cuenta `luces`. Todas las cuentas del equipo pueden recorrer `/srv`. `ls -l` muestra `-rwxr-xrwx 1 luces luces 210 Nov 30 08:00 /srv/luz.sh`. En el grupo `luces` no hay ninguna otra cuenta. ¿Quién puede cambiar lo que hace esa clave?",
       "tipo": "opcion",
       "opciones": [
         "Cualquier cuenta de ese equipo",
