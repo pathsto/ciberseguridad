@@ -1,0 +1,55 @@
+{
+  "original": "c1aa340e9b1d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A takeaway’s script works out the total of an order. Commit A added a function to it, `con_descuento`. Commit B, later, uses it in another part of the file. You undo A with `git revert`, and Git reports no conflict. What do you know?",
+      "opciones": [
+        "That A’s lines went out; whether the script works has to be tested",
+        "That the script works: if B depended on A, Git would have reported a conflict",
+        "That B was undone too, because it used what A added"
+      ],
+      "explicacion": "That the lines went out, and nothing else. B is still there and calls a function that no longer exists: the script will fail when it reaches that line. A conflict appears when the same lines or neighboring ones are touched, not when one part depends on another. Git compares text. That’s why, after undoing, you test again."
+    },
+    "final-2": {
+      "enunciado": "You ran `git add .` and, when looking at `git diff --staged`, you see a new line with a token in `ajustes.txt`, a file that was never in a commit. You haven’t saved anything yet. What’s enough to keep the token out of this commit?",
+      "opciones": [
+        "Listing `ajustes.txt` in `.gitignore` and making the commit",
+        "Running `git restore --staged ajustes.txt` and looking again",
+        "Making the commit and then undoing it with `git revert`"
+      ],
+      "explicacion": "Taking it out of the staging area. The file goes back to being untracked, and then it does make sense to list it in `.gitignore` for next time. `.gitignore` alone isn’t enough: the file is already staged, and that rule doesn’t take it out. With the third option the token stays in the history, in the commit that was undone. This is the cheap moment: there’s no commit that has it yet."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a bakery’s database, on Monday someone ran `precios.sql`, a new file with an `UPDATE` that raises the prices, and saved it in a commit. On Tuesday they’re asked to go back to the earlier prices. They undo the commit with `git revert` and do nothing else. What happens to the prices in the database?",
+      "opciones": [
+        "They go back to the earlier ones, because the `UPDATE` was undone along with the commit",
+        "They stay high until someone runs `precios.sql` again",
+        "They stay high: the file went back, and the database wasn’t touched"
+      ],
+      "explicacion": "They stay high. `git revert` changes files in the repository. The `UPDATE` had already been carried out in the database, which is something else. You need another change in the database and, as in class 6 of Data and databases, the values from before: they come from a copy, not from the statement. Running `precios.sql` again is no use: the revert took it out of the folder, and what it did was raise them. Two histories meet here, the file’s and the data’s, and undoing one doesn’t undo the other."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On a branch, the first commit adds `clave.txt` and the second takes it out. Meanwhile nobody saved anything on `main`. The branch is merged with `git merge` and Git answers `Fast-forward`. What does `main` have?",
+      "opciones": [
+        "Both commits: the file isn’t seen in the folder, but it’s in the history",
+        "A single commit, with the result: since the file didn’t stay in the folder, there’s no trace",
+        "Both commits, and the file again in the folder of whoever merges the branch"
+      ],
+      "explicacion": "Both commits. `Fast-forward` moves `main` up to the last commit of the branch, and all the earlier ones come with it. The folder ends up as in the last one, without the file, and that’s more reassuring than it should be: `git show` of the first one shows it. The second option describes another way of merging, which joins everything into one and isn’t the one that was used."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An AI agent worked on a branch of a doctor’s office page and left one commit: “Correct a spelling mistake in Contact”. Nobody has merged the branch or published the change. `git show` shows two files: in one, “adress” becomes “address”; in the other, the email address that receives the appointments changes. What do you do first?",
+      "opciones": [
+        "I accept it: the message is clear, and the correction is well done and is the one it names",
+        "I find out why the email changed, because the message doesn’t say so",
+        "I undo the whole commit, so that neither of the two stays"
+      ],
+      "explicacion": "Find out about the email. The lines say what was done; the message, what someone tells you. It may be a legitimate request nobody wrote down, or appointments with patient data that would go somewhere else. The well-done correction says nothing about the other change. Since nobody has published it, there’s time to ask. Undoing everything right away doesn’t find anything out and takes the correction away too. If it were already published, the first thing would be to go back to the earlier address. The same goes if a person did it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. The notice board of a seniors’ center has this history, from oldest to newest: **1)** “Write the notice board”; **2)** “April changes”, which moves lunch from 12:00 to 13:00 and corrects the infirmary’s phone number; **3)** “Add the memory workshop”. They ask for lunch to go back to 12:00. Without looking at the class, write: what `git diff --staged` will show after `git revert --no-commit` of commit 2; what you do before saving; what message you write; how many commits are left; and what observation would make you doubt your answer.",
+      "respuesta_modelo": "It will show two opposite changes: lunch goes from 13:00 to 12:00 and the infirmary’s phone number goes back to the wrong one. The memory workshop doesn’t appear, because it belongs to another commit. Before saving I write the correct phone number in the file again, stage it with `git add` and look once more: only the lunch line should be left. `git revert --abort` and changing that single line by hand is also valid. Message: “Move lunch back to 12:00: they asked for it”, with whatever reason I was given. Four commits are left: none is erased. I’d doubt it if `git diff --staged` showed the workshop, if the phone number still appeared after correcting it, or if `git show` of commit 2 had another line the message doesn’t name.",
+      "explicacion": "The most likely mistake is assuming only lunch goes back, because it’s the only thing that was asked for. `git revert` undoes the whole commit, and “April changes” didn’t warn that it was two things. The second mistake is correcting the phone number in the file and saving without `git add`: what’s staged still has the wrong one. If you answered that two or three commits are left, go back to the central idea: undoing adds. And if your message only says “Revert April changes”, it’s missing the reason."
+    }
+  }
+}

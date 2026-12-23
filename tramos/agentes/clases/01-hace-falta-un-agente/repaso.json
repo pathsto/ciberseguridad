@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. A un modelo de lenguaje le preguntan a qué hora abre el museo de un pueblo. No tiene ese dato, y contesta: «De martes a domingo, de 10 a 18». ¿Qué explica mejor esa respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscó el horario y lo leyó mal",
+        "Armó una continuación que suena como un horario",
+        "Se equivocó porque la pregunta era demasiado corta"
+      ],
+      "correcta": 1,
+      "explicacion": "Armó un texto que suena como los horarios que vio. Un modelo escribe continuaciones probables: que una frase sea probable no la hace cierta. Es lo que muestra la clase 15 de Cómo funcionan los modelos de IA. El error más probable es el primero: el caso no dice que tuviera dónde buscar. Una pregunta más larga tampoco le daría el dato. Hoy vas a leer respuestas así, y vas a tener que notar qué afirman sin haberlo leído."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa reconoce estampillas raras. Lo ajustaron con 200 fotos y lo probaron con esas mismas 200: acertó todas. ¿Qué muestra ese resultado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que va a acertar con casi todas las que lleguen",
+        "Que con 200 fotos alcanza para este trabajo",
+        "Que resuelve lo que ya vio, y falta probarlo con otras"
+      ],
+      "correcta": 2,
+      "explicacion": "Que resuelve lo que ya vio. Puede haber aprendido a reconocer estampillas o tener anotadas esas 200: con esta prueba no se distinguen. Es la clase 8 de Cómo funcionan los modelos de IA. El error más probable es el primero, porque un 200 de 200 impresiona. Hace falta un grupo que no se haya usado al ajustar. Hoy el programa lo escribís vos, y corre el mismo riesgo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una función clasifica encomiendas. Primero: `if peso > 5: return \"grande\"`. Después: `if fragil: return \"a mano\"`. Todo lo frágil tiene que ir a mano. Llega un jarrón frágil que pesa 8. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Devuelve «grande»: la segunda condición no se mira",
+        "Devuelve «a mano»: las dos se cumplen y vale la última",
+        "Devuelve las dos, porque las dos se cumplen"
+      ],
+      "correcta": 0,
+      "explicacion": "Devuelve «grande». `return` termina la función, así que lo frágil ni se mira. Se arregla poniendo primero la condición que tiene que ganar. El error más probable es el segundo: pensar que el programa revisa todo y elige al final. Hoy el orden de las reglas cambia el resultado."
+    }
+  ]
+}

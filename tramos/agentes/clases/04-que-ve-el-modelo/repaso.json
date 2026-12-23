@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una ventana de contexto admite 1.000 tokens, contando lo que se manda y lo que el modelo escribe. En cada turno el programa manda toda la charla. El pedido que sigue ya lleva 950 y la respuesta suele ocupar 200. ¿Qué va a pasar si nadie hace nada?",
+      "tipo": "opcion",
+      "opciones": [
+        "La ventana se agranda sola, porque la charla es una sola",
+        "No va a haber lugar para una respuesta de ese largo",
+        "Nada: los 950 ya se contaron en los turnos anteriores"
+      ],
+      "correcta": 1,
+      "explicacion": "No va a haber lugar: 950 más 200 da 1.150. Como en Cómo funcionan los modelos de IA, la ventana es un máximo fijo y se cuenta en cada llamada, con todo lo que se vuelve a mandar. El error más probable es el tercero: lo anterior no queda «pagado», porque viaja otra vez entero. Hoy vas a decidir qué dejar afuera para que entre."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "En Python, `dias = [\"lun\", \"mar\", \"mié\", \"jue\", \"vie\"]`. ¿Qué da `dias[2:]`?",
+      "tipo": "opcion",
+      "opciones": [
+        "`[\"mié\", \"jue\", \"vie\"]`: saltea los dos primeros",
+        "`[\"mar\", \"mié\", \"jue\", \"vie\"]`: empieza por el segundo",
+        "`[\"lun\", \"mar\"]`: se queda con los dos primeros"
+      ],
+      "correcta": 0,
+      "explicacion": "Saltea los dos primeros y trae el resto. Las posiciones empiezan en 0, así que la 2 es «mié». Si creés que empieza por el segundo, contaste desde 1. Para los dos primeros se escribe `dias[:2]`. Hoy vas a usar esta forma para tomar los mensajes que siguen a los ya resumidos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A un modelo le preguntan a qué hora abre la biblioteca de un barrio. En lo que recibió no figura ningún horario, y no puede buscarlo. Contesta: «Abre a las 9». ¿Cómo tomás ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como cierto, porque un modelo avisa cuando no sabe",
+        "Como falso, porque lo que no recibió no puede acertarlo",
+        "Como sin comprobar: hay que buscarlo en otra parte"
+      ],
+      "correcta": 2,
+      "explicacion": "Sin comprobar. Como en Cómo funcionan los modelos de IA, un modelo continúa el texto de una forma probable y puede escribir algo falso con seguridad. Eso no lo hace falso siempre: las 9 es una hora común, y puede acertar. El segundo error es más fino que el primero: que no tuviera el dato quita el motivo para creerle, pero no prueba lo contrario."
+    }
+  ]
+}

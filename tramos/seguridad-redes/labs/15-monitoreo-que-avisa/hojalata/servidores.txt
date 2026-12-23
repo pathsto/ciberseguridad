@@ -1,0 +1,8 @@
+13:00:02  planos    10.16.1.11  :80  GET /prueba-del-sensor?ronda=7  200
+13:00:03  catalogo  10.16.2.21  :80  GET /prueba-del-sensor?ronda=7  200
+13:01:10  catalogo  10.16.2.21  :80  PUT /precios/12  200
+13:02:25  planos    10.16.1.12  :80  DELETE /planos/7  200
+13:03:40  catalogo  10.16.3.31  :80  GET /clientes  200
+13:04:15  cobros    10.16.3.31  :8080  GET /saldos  200
+13:06:30  planos    10.16.1.12  :80  GET /planos/7  200
+13:07:10  cobros    10.16.2.22  :8080  GET /saldos  200

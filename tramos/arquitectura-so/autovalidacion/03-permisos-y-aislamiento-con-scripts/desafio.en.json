@@ -1,0 +1,10 @@
+{
+  "original": "9cb685bfc8ba",
+  "titulo": "Control file permissions and isolation with Bash and PowerShell scripts",
+  "objetivos": [
+    "Decide what each account can do with a file, also from a container, and name the rule that decides it",
+    "Fix a Bash script so that it reports what other accounts can write and never says it checked everything if it could not",
+    "Fix a PowerShell script so that it returns objects and warns when data is missing",
+    "Close what is open and give a container only what it needs, saying what it still shares"
+  ]
+}

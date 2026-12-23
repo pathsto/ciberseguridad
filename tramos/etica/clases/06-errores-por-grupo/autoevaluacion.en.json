@@ -1,0 +1,55 @@
+{
+  "original": "b9de1f816f3c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A program flags incomplete registrations for a camp. At the North site there were 30 incomplete and 70 complete ones: it flagged 24 and 7. At the South site, 60 incomplete and 40 complete: it flagged 48 and 12. Who ran a higher risk of having a complete registration flagged?",
+      "opciones": [
+        "The North site: 7 out of 31 against 12 out of 60",
+        "The South site: 12 out of 40 against 7 out of 70",
+        "Both the same: 24 out of 30 and 48 out of 60"
+      ],
+      "explicacion": "The South: 30% against 10%. The question is about the complete registrations, so you divide by each site’s complete ones. The first option divides by the flagged ones, and there the North comes out slightly worse (23% against 20%): it’s a correct calculation that answers another question. The third is the share of the incomplete ones it found, 80% at both."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A program flags doubtful invoices from two suppliers. From one, 5 out of every 100 are doubtful and from the other, 25 out of every 100. It finds most of them and sometimes flags one that’s fine. Management asks for the three proportions to come out the same. What do you answer?",
+      "opciones": [
+        "That more invoices have to be collected until all three match",
+        "That the supplier’s name has to be removed and measured again",
+        "That they choose which one isn’t evened out, knowing who it harms"
+      ],
+      "explicacion": "That they choose which one isn’t evened out. With different base rates and a program that finds cases and is sometimes wrong when it flags, all three can’t match. More invoices may bring the mistakes down, but as long as any are left the clash goes on. Removing the name doesn’t change each supplier’s mix. What can be done is to say who loses with each option."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A program finds 9 out of every 10 stolen accounts and flags by mistake 5 out of every 100 that are fine. 2 out of every 1000 are stolen. Someone publishes: “If it flagged your account, it’s almost certainly been stolen.” What share of the flagged ones are stolen?",
+      "opciones": [
+        "About 3 out of every 100",
+        "About 90 out of every 100",
+        "About 95 out of every 100"
+      ],
+      "explicacion": "About 3 out of every 100. In 10,000 accounts there are 20 stolen ones and it flags 18. Of the other 9980 it flags 499. That’s 18 out of 517: 3.5%. The 90% is the share of the stolen ones it finds, and the 95%, the share of the good ones it leaves alone. When what you’re looking for is rare, a few mistakes in every 100 swamp the right flags."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A fun run uses a program that flags registrations that look duplicated. A flagged one is deleted without notice, and whoever had signed up finds out on arrival. A duplicate that isn’t flagged leaves one race number too many. You want to compare the harm between younger and older people. Which proportion do you look at first?",
+      "opciones": [
+        "Of the duplicates, how many were flagged",
+        "Of the ones that were fine, how many were flagged",
+        "Of the flagged ones, how many were duplicates"
+      ],
+      "explicacion": "Of the ones that were fine, how many were flagged. The serious harm is missing the race because of a mistake, and it falls on whoever signed up properly. A duplicate getting through costs one number too many. The third is useful to the organizers for knowing how far to believe the flag, but it can be the same in both groups while each person’s risk is different. With the bicycles in the class another proportion weighed more, because there the serious thing was not detecting."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A report includes the tables for one month’s 500 cases, correctly counted, and concludes: “The program flagged by mistake twice the share of good applications made by phone as on the web: 20% against 10%. Whoever programmed it wanted to harm the people who call.” Which part is supported by the tables?",
+      "opciones": [
+        "Both: double is too much to be chance",
+        "Neither: without knowing the intention you can’t talk about a difference",
+        "That month’s difference, and the intention not yet"
+      ],
+      "explicacion": "The difference is measured and the intention isn’t. The tables count results. Even if it isn’t chance, that wouldn’t prove an intention: it can come from a signal that works less well on calls. The second option makes the opposite mistake: the difference can be measured and corrected without knowing what anyone wanted. It’s the same care as in Critical thinking: separating what’s proved from the explanation you add to it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A water cooperative uses a program that flags the meters with a possible leak. A flagged one is visited that week. If there’s a leak and it isn’t flagged, the bill keeps going up until the next review, six months later. In houses there were 100 meters, 10 with a leak: it flagged 9 of those and 9 that were fine. In apartment buildings there were 100, 40 with a leak: it flagged 20 of those and 6 that were fine. All of them were reviewed afterwards. The cooperative says: “It works better in apartment buildings, because the flag is right more often.” Work out the three proportions for each group, say who’s worse off, name a possible cause and the piece of data that would test it.",
+      "respuesta_modelo": "Houses: of the flagged ones, 9 out of 18 had a leak (50%); of the leaks, it flagged 9 out of 10 (90%); of the ones that were fine, it flagged 9 out of 90 (10%). Apartment buildings: 20 out of 26 (77%), 20 out of 40 (50%) and 6 out of 60 (10%). It’s true that the flag is right more often in apartment buildings, but half of the leaks get past it there. The people who live in apartment buildings are worse off: 20 leaks go on for six months, against 1 in houses. One visit too many costs little next to that. A possible cause is that a building’s meter covers many apartments and a leak shows up less in the total. I’d compare the size of the leaks that were missed with each building’s total consumption.",
+      "explicacion": "The calculations have only one answer. The cause doesn’t: another one is fine if it’s written as possible and you said which piece of data could rule it out. Look at two things. First, that “the flag is right more often” and “it finds fewer” can both be true: here there are more leaks in apartment buildings, and that raises the first proportion. Second, that you chose which error weighs more by what happens to people, not by the highest percentage."
+    }
+  }
+}

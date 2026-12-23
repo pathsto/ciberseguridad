@@ -1,5 +1,5 @@
 {
-  "original": "d7fa0743508c",
+  "original": "3c48d55232eb",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -195,7 +195,7 @@
     },
     "systemd-exec-man": {
       "titulo": "systemd.exec(5)",
-      "por_que": "Classes 6, 7 and 10. Read: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
+      "por_que": "Classes 6, 7 and 10. Read: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter, Environment and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
     },
     "debian-systemd-es": {
       "titulo": "The Debian Administrator's Handbook, §9.1.1, “El sistema de inicio systemd” (Debian 11 edition, in Spanish)",
@@ -363,7 +363,15 @@
     },
     "owasp-secretos": {
       "titulo": "Secrets Management Cheat Sheet",
-      "por_que": "Class 10. Read: §§2.7, 5.1 and 9.2. Puts a secret’s life in order: creating, rotating, revoking and expiring it."
+      "por_que": "Class 10. Read: §§2.4.1, 2.7, 5.1 and 9.2. Puts a secret’s life in order: creating, rotating, revoking and expiring it."
+    },
+    "journalctl-man": {
+      "titulo": "journalctl(1)",
+      "por_que": "Classes 10, 11 and 15. Read: “Description”, the options -b, -t, -n, -o, -q and --output-fields, and searching by field. It is the program that queries the journal, and it says which groups can read the log of the whole system. Link only."
+    },
+    "github-datos-sensibles": {
+      "titulo": "Removing sensitive data from a repository",
+      "por_que": "Class 10. Read: what to do first, the side effects of rewriting history and which copies stay out of reach. Explains why you rotate before cleaning up."
     },
     "journal-campos-man": {
       "titulo": "systemd.journal-fields(7)",
@@ -376,6 +384,10 @@
     "ausearch-man": {
       "titulo": "ausearch(8)",
       "por_que": "Class 11. Read: the options for searching by key, account and time. It is the program that queries the audit log. Link only."
+    },
+    "pam-loginuid-man": {
+      "titulo": "pam_loginuid(8)",
+      "por_que": "Class 11. Read: the whole page. Says where the auid is written and why that module does not belong in sudo or su. Link only."
     },
     "nist-registros": {
       "titulo": "Guide to Computer Security Log Management, SP 800-92",
@@ -395,7 +407,7 @@
     },
     "kerberos-rfc": {
       "titulo": "RFC 4120: The Kerberos Network Authentication Service (V5)",
-      "por_que": "Class 12. Read: §§1.1 and 1.6. Describes the exchange of tickets and what it depends on: well-kept keys, clocks that roughly agree and passwords that cannot be guessed. Link only."
+      "por_que": "Class 12. Read: §§1.1, 1.4, 1.6, 3.3.3, 3.3.3.1 and 5.2.7.2. Describes the exchange of tickets and what it depends on: well-kept keys, clocks that roughly agree and passwords that cannot be guessed. Link only."
     },
     "mit-tickets": {
       "titulo": "Ticket management",
@@ -412,6 +424,38 @@
     "mit-kvno": {
       "titulo": "kvno",
       "por_que": "Class 12. Read in full. Asks for a service’s ticket and, with that service’s key, checks that it can be opened."
+    },
+    "mit-krb5-conf": {
+      "titulo": "krb5.conf",
+      "por_que": "Class 12. Read: clockskew, dns_canonicalize_hostname, dns_lookup_kdc and ticket_lifetime. Says that an expired ticket is still accepted for as long as the clock tolerance allows."
+    },
+    "mit-keytab": {
+      "titulo": "keytab",
+      "por_que": "Class 12. Read in full. Defines the file where a service keeps its key and what each line holds."
+    },
+    "windows-kerberos": {
+      "titulo": "Kerberos authentication overview in Windows Server",
+      "por_que": "Class 12. Read in full. Describes the same exchange with Active Directory’s names: the KDC runs on every domain controller and uses the AD DS database."
+    },
+    "windows-kile": {
+      "titulo": "[MS-KILE] §3.3.5.7.1, Check Account Policy for Every Session Ticket Request",
+      "por_que": "Class 12. Read: §3.3.5.7.1. Shows that an Active Directory KDC, depending on its configuration and on the age of the initial ticket, looks at the account again before issuing another ticket. Link only."
+    },
+    "windows-spn": {
+      "titulo": "Service principal names",
+      "por_que": "Class 12. Read in full. Defines the name Active Directory uses to identify a service and tie it to an account."
+    },
+    "windows-adds": {
+      "titulo": "Active Directory Domain Services overview",
+      "por_que": "Class 12. Read in full. Says what the directory stores and that each domain controller has a copy."
+    },
+    "debian-ldap-es": {
+      "titulo": "The Debian Administrator’s Handbook, §11.7, “LDAP Directory” (Debian 11 edition, in Spanish)",
+      "por_que": "Class 12. Read: the introduction to §11.7. Explains what a directory is for: managing accounts and their permissions in a single place. This card opens the Spanish edition."
+    },
+    "debian-ldap-en": {
+      "titulo": "The Debian Administrator’s Handbook, §11.7, “LDAP Directory” (Debian 11 edition)",
+      "por_que": "Class 12. Read: the introduction to §11.7, the same section in English."
     },
     "oidc-core": {
       "titulo": "OpenID Connect Core 1.0, §3.1.3.7, ID Token Validation",

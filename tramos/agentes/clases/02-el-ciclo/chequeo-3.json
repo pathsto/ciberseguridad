@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente contesta «Cancelé tu turno del jueves». En la lista de mensajes hay solo dos: el pedido de la persona y esa respuesta. El programa agrega a la lista todo lo que se pide y todo lo que ejecuta. ¿Qué pasó en esta corrida?",
+      "tipo": "opcion",
+      "opciones": [
+        "El turno se canceló, y el pedido no quedó en la lista",
+        "No se ejecutó ninguna cancelación",
+        "No se puede saber sin preguntarle al agente"
+      ],
+      "correcta": 1,
+      "explicacion": "No se ejecutó ninguna. Si el programa anota todo lo que ejecuta y no hay ningún pedido, no hubo cancelación en esta corrida. La primera opción contradice lo que dice el caso sobre la lista. Preguntarle al agente da otra frase, no otra prueba. Lo que la lista no dice es cómo está el turno ahora: pudo cancelarlo alguien por otro lado. Eso se mira en la agenda."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El agente de un vivero contesta «Pedí las 40 bolsas de tierra». La encargada abre el sistema de compras y encuentra un pedido de 40 bolsas, sin fecha ni autor. Otra persona del vivero también compra ahí. ¿Qué le falta para saber si ese pedido lo hizo el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ver si el pedido ya estaba antes de la corrida, y qué ejecutó el programa",
+        "Nada: la frase y el sistema coinciden",
+        "Pedirle al agente que confirme cuántas bolsas pidió"
+      ],
+      "correcta": 0,
+      "explicacion": "Saber cómo estaba antes y qué se ejecutó. Encontrar 40 bolsas muestra cómo está el sistema, no quién lo dejó así: pudo pedirlas la otra persona. El error más probable es el segundo, porque dos cosas que coinciden parecen una prueba. Si no había ningún pedido antes y la lista muestra un resultado con su número, la explicación del agente queda bien apoyada."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo prueba su harness con un fake model que cierra diciendo «Listo» sin pedir nada. En las diez corridas, el programa no cambia la base. ¿Qué pueden concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un modelo de verdad diría «Listo» sin hacer nada en todas las corridas",
+        "Que un modelo de verdad haría lo que le piden, porque el programa anda bien",
+        "Que con esa respuesta su programa no ejecuta nada, y nada sobre un modelo"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo algo sobre el programa. El guion lo escribió el equipo: que se repita diez veces no agrega información, porque siempre contesta lo mismo. El primer error toma el guion por una medición. El segundo pasa del programa al modelo: que uno ande bien no dice qué va a escribir el otro."
+    }
+  ]
+}

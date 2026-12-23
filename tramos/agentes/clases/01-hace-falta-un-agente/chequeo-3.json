@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un archivo sonoro, cada cinta que llega pasa por seis pasos: buscar su ficha, medir el largo, elegir la caja, imprimir la etiqueta, anotarla y dejar una nota al técnico. El orden no cambia nunca. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un agente: son seis pasos y usa varias herramientas",
+        "Una llamada a un modelo por cada paso",
+        "Un programa con los seis pasos escritos"
+      ],
+      "correcta": 2,
+      "explicacion": "Un programa. Hay varios pasos y varias herramientas, y ningún paso depende de algo que no se sepa de antemano. El error más probable es el primero, porque «varios pasos» suele aparecer en la descripción de un agente. Lo que hay que mirar es si alguien puede escribir el recorrido. Una llamada por paso agrega seis lugares donde equivocarse, sin que haya nada que interpretar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un modelo tiene que contestar qué mantenimiento le toca a cada piano de una escuela. Todo lo que hace falta está en la ficha del piano, escrito por afinadores con sus palabras, y el pedido siempre trae el número de piano. ¿Qué es lo más simple que alcanza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sumar la ficha de ese piano al prompt y llamar una vez",
+        "Un agente que decida qué fichas buscar y en qué orden",
+        "Llamar una vez con el pedido solo, sin la ficha"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar la ficha, sumarla y llamar una vez. Se sabe de antemano qué buscar: siempre la ficha de ese número. El error más probable es el segundo: hay una búsqueda, y parece que hace falta alguien que la decida. Hacía falta si una ficha mandara a otra que no se puede prever. Sin la ficha, el modelo tendría que inventar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un jardín botánico tiene una regla escrita: las semillas de más de veinte años se queman. El programa sabe la edad de cada sobre. A veces una fecha está mal cargada, y de algunas semillas no hay otras en el mundo. ¿Qué parte le darías al programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Toda: la regla es clara y la edad es un dato fijo",
+        "Armar la lista, para que una persona revise y decida",
+        "Ninguna: que un agente averigüe si cada fecha está bien"
+      ],
+      "correcta": 1,
+      "explicacion": "Armar la lista. Comparar edades es para un programa, y si la lista sale mal se corrige. Quemar no se deshace, y el caso dice que hay fechas mal cargadas. El error más probable es el primero: la regla **es** clara, y por eso cuesta notar que el problema está en lo que pasa después. Un agente podría ayudar a revisar fechas, pero quemar seguiría sin tener vuelta atrás."
+    }
+  ]
+}

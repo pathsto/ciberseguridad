@@ -1,0 +1,143 @@
+{
+  "id": "agentes/01",
+  "titulo": "¿Hace falta un agente?",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, listas, diccionarios y `return`, como en Resolución de problemas y programación.",
+    "Saber que un modelo de lenguaje recibe un texto y devuelve otro, y por qué puede escribir algo falso con seguridad, como en la clase 15 de Cómo funcionan los modelos de IA. Qué es un agente, una herramienta y un prompt está explicado."
+  ],
+  "entender": [
+    "Cuándo alcanza con reglas o con una sola llamada a un modelo, y cuándo el paso siguiente depende de lo que se va encontrando.",
+    "Por qué hay pedidos fáciles de leer que igual le tocan a una persona."
+  ],
+  "construir": {
+    "que": "Un programa de reglas en Python para doce pedidos de una mesa de ayuda ficticia, y una tabla que dice quién resuelve cada uno y qué dato cambiaría esa decisión.",
+    "comprobar": "Escribí primero el resultado correcto de cada pedido y cuántos va a resolver tu programa. Después corré `python3 correr.py` y `python3 correr.py formas`: no tiene que haber ningún «mal», tampoco con las formas que no miraste al escribir. Si solo probás con los doce, un programa que los tiene anotados enteros también pasa."
+  },
+  "objetivos": [
+    "Escribir el resultado correcto de cada pedido antes de probar una solución.",
+    "Escribir un programa de reglas, predecir qué resuelve y contar aparte lo que hace mal y lo que deja sin contestar.",
+    "Decidir entre reglas, una llamada a un modelo, un agente o una persona con un orden fijo de preguntas.",
+    "Reconocer cuándo un trabajo de varios pasos no necesita un agente.",
+    "Decir qué dato cambiaría cada decisión."
+  ],
+  "requiere": [
+    "programacion/13",
+    "modelos-ia/15"
+  ],
+  "minutos": 267,
+  "bibliografia": [
+    {
+      "ref": "anthropic-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «When (and when not) to use agents» y el párrafo «When to use agents» son la primera lectura de la práctica: empezar por lo más simple y qué hace falta para que convenga un agente."
+    },
+    {
+      "ref": "ms-intro-agentes-es",
+      "grupo": "base",
+      "para_que": "En español, con traducción automática. «Cuándo usar agentes de IA» es la segunda lectura de la práctica: tres situaciones para comparar con las preguntas de la clase."
+    },
+    {
+      "ref": "ms-intro-agentes-en",
+      "grupo": "base",
+      "para_que": "El original en inglés de esa lección, que es el que vale si la traducción no se entiende."
+    },
+    {
+      "ref": "anthropic-evals",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Para seguir con la idea de escribir el resultado antes: cómo se arman los casos con los que se prueba un agente."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un agente para todo (7 min)",
+      "texto": "Caso ficticio. La mesa de ayuda de una cooperativa recibe pedidos por escrito: que se terminó el tóner, que una balanza no manda los datos, que avisen algo a todos, que si se pueden llevar una notebook a casa. Alguien propone poner un agente, un programa donde un modelo de lenguaje elige solo los pasos, para que atienda todo. ¿Qué le dejarías a ese agente, qué a un programa común sin ningún modelo y qué a una persona? Escribí qué mirarías en cada pedido para decidirlo. Contestá sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cuatro maneras de resolver un pedido (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo más simple que alcanza (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "¿Alcanza con palabras fijas? (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Bien, mal o nada (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuándo el paso siguiente depende (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Pasos, fichas y errores (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/01-hace-falta-un-agente",
+      "verifica": "labs/01-hace-falta-un-agente/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Doce pedidos y un programa de reglas (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de dónde sale el dato y si alguien lo tiene.",
+      "titulo": "La propuesta para el mes que viene (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

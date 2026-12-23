@@ -1,0 +1,84 @@
+{
+  "original": "8e321fb3cb6e",
+  "titulo": "The loop: the model asks, the program acts",
+  "objetivos": [
+    "Point out who writes, who runs things and who stops the loop at each step of an agent's work.",
+    "Complete in Python the loop that calls the model, runs the requests and keeps the messages.",
+    "Predict the list of messages of a three-turn task and compare it with the run.",
+    "Check in the database whether what a final answer says was done was in fact done."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with lists, dictionaries, `for` and `if`, as in Problem solving and programming. `**` and functions stored in a dictionary are explained here.",
+    "Know that a language model receives a text on each request and that it can write something false with confidence, as in How AI models work. The review recalls it.",
+    "Open a terminal, move between folders and run a program. Of SQL, it's enough to know that a table has rows."
+  ],
+  "entender": [
+    "What the model does and what the program around it does at each step of a task.",
+    "What the model receives on each turn and why the whole list has to be sent.",
+    "Why an answer that says “I've done it” doesn't prove it was done, and where to look."
+  ],
+  "construir": {
+    "que": "An agent's loop in Python: it calls a fake model, which is a function with answers written in advance, runs the tools it asks for and keeps the list of messages. It runs on your computer, with no key and no internet.",
+    "comprobar": "Write the six messages of a three-turn task beforehand and compare. Then run the script that says “I have created the task” without asking for it and look at the database with another program: there must be zero tasks. If you only read the final answer, a version that runs nothing looks finished."
+  },
+  "bibliografia": {
+    "hf-ciclo-es": {
+      "para_que": "In Spanish. The same page as the next entry."
+    },
+    "hf-ciclo-en": {
+      "para_que": "In English. It's the first reading of the practice: the components, the cycle and the weather example."
+    },
+    "react": {
+      "para_que": "In English. §2 is the second reading of the practice: what the context contains and why thinking changes nothing outside. The main model it uses is from 2022."
+    },
+    "hf-herramientas-es": {
+      "para_que": "In Spanish. The same page as the next entry."
+    },
+    "hf-herramientas-en": {
+      "para_que": "In English. “How do tools work?” explains that the model writes the request and the application's code runs it."
+    },
+    "anthropic-agentes": {
+      "para_que": "In English. “Agents” shows the same loop in larger systems and asks for each step to be checked against what the environment returns."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Done, I've written it down (8 min)",
+      "texto": "Fictional case. At a neighborhood hall, Delia uses an assistant built on a language model. She writes: “Write down that we need 60 chairs on Saturday”. A few seconds later she reads: “Done, I've written it down”. The shopping list is in a spreadsheet the assistant can change. Between Delia's request and that “Done”, which steps had to happen for the spreadsheet to change? Write them in order and, next to each one, who did it: Delia, the model, a program or something else. Could the same “Done” have come out without the spreadsheet changing? If you think so, describe how. Finally, what would you look at before going out to buy? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Who does what (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "From the request to the deed (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The list of messages (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What the model receives (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Saying isn't doing (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Where to look (6 min)"
+    },
+    "practica": {
+      "titulo": "The program that does what the model asks for (160 min)"
+    },
+    "error": {
+      "titulo": "The notes for whoever maintains the agent (18 min)",
+      "pista": "For each note, ask yourself on which line of the program that happens and what that line looks at. Then look for the script that would give something else."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

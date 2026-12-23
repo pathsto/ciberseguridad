@@ -1,0 +1,15 @@
+{
+  "id": "redes/desafio-03",
+  "titulo": "Recuperar un servicio de la red sin permitir tráfico de más",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "validacion": "agente",
+  "clases": ["redes/10", "redes/11", "redes/12", "redes/13", "redes/14"],
+  "objetivos": [
+    "Encontrar las fallas que se tapan entre sí al abrir un servicio y el permiso que sobra",
+    "Escribir reglas que dejen pasar todo lo previsto y nada más, por IPv4 y por IPv6",
+    "Arreglar cada causa donde está, sin apagar la comprobación del certificado",
+    "Predecir qué se ve en cada momento y probar lo permitido y lo prohibido"
+  ],
+  "minutos": 105
+}

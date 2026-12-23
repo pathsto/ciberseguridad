@@ -1,0 +1,68 @@
+{
+  "id": "etica/05",
+  "titulo": "El mismo dato en otro lugar: privacidad",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar las premisas y la conclusión de un argumento, y buscar un caso que lo rompa, como en las clases 2 y 3 de Pensamiento crítico y argumentación.",
+    "Contar y sumar a mano. No hace falta programar ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un dato que circula bien en un lugar puede estar mal en otro, aunque sea cierto y no sea un secreto.",
+    "Por qué sacar los nombres de una planilla no alcanza, y por qué que las filas se repitan tampoco protege siempre."
+  ],
+  "construir": {
+    "que": "Una tabla con seis usos de datos de una clínica ficticia y la pieza que cambió tu decisión en cada uno, y una planilla de 24 filas achicada para que ninguna combinación quede sola.",
+    "comprobar": "En la tabla, cada cambio toca una sola pieza y todas las demás siguen como estaban. En la planilla, los grupos suman 24 y el más chico tiene tres filas o más. Después buscá un grupo con un solo diagnóstico: si tu conclusión dice que ahí nadie puede saber nada porque la fila se repite, hay un error."
+  },
+  "objetivos": [
+    "Describir un uso de datos con cinco piezas y señalar cuál cambia la decisión.",
+    "Achicar un pedido de datos a lo que hace falta para su propósito.",
+    "Contar qué combinaciones de una planilla sin nombres aparecen una sola vez.",
+    "Agrupar una planilla hasta un mínimo de repeticiones y decir qué pregunta se pierde.",
+    "Explicar por qué un grupo que se repite puede revelar igual un dato sensible."
+  ],
+  "requiere": [],
+  "minutos": 240,
+  "bibliografia": [
+    { "ref": "integridad-contextual", "grupo": "base", "para_que": "En inglés. «Parameters» trae las cinco piezas con las que se describe un uso de datos." },
+    { "ref": "ley-25326", "grupo": "base", "para_que": "En español. El artículo 4: datos no excesivos, para qué se pueden usar y cuándo hay que destruirlos." },
+    { "ref": "aepd-k-anonimidad", "grupo": "base", "para_que": "En español. La sección III explica cómo contar repeticiones; la V, qué no protege esa cuenta." },
+    { "ref": "sweeney", "grupo": "profundizar", "para_que": "En inglés. El resumen y la introducción, para ver cuánto señalan tres datos comunes en un país entero." }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Una planilla sin nombres (8 min)",
+      "texto": "Caso ficticio. Una clínica quiere darle a la municipalidad una planilla para organizar charlas de salud. Le sacó los nombres y dejó el año de nacimiento, el barrio, el turno y el diagnóstico de cada paciente. Alguien dice: «Sin nombres, ya no hay problema». ¿La entregarías así? ¿Qué cambiarías? ¿Y si la pidiera una empresa que vende seguros? Contestá sin buscar y explicá por qué. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    { "id": "repaso", "tipo": "autoevaluacion", "archivo": "repaso.json", "sin_ia": true, "titulo": "Lo que ya traés (5 min)" },
+    { "id": "lectura", "tipo": "lectura", "archivo": "lectura-1.md", "titulo": "Cinco piezas para describir un uso (10 min)" },
+    { "id": "chequeo-1", "tipo": "autoevaluacion", "archivo": "chequeo-1.json", "sin_ia": true, "titulo": "¿Qué pieza cambió? (5 min)" },
+    { "id": "lectura-2", "tipo": "lectura", "archivo": "lectura-2.md", "titulo": "Pedir solo lo que hace falta (9 min)" },
+    { "id": "chequeo-2", "tipo": "autoevaluacion", "archivo": "chequeo-2.json", "sin_ia": true, "titulo": "¿Para qué lo querés? (5 min)" },
+    { "id": "lectura-3", "tipo": "lectura", "archivo": "lectura-3.md", "titulo": "Sin nombre no quiere decir sin persona (11 min)" },
+    { "id": "chequeo-3", "tipo": "autoevaluacion", "archivo": "chequeo-3.json", "sin_ia": true, "titulo": "Contar y volver a mirar (5 min)" },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Los datos de una clínica (125 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, volvé a la tabla o al aviso y buscá el renglón que la sostiene. Fijate si habla de la fila, del motivo o de quién recibe la planilla.",
+      "titulo": "El informe sobre las becas (17 min)"
+    },
+    { "id": "final", "tipo": "autoevaluacion", "archivo": "autoevaluacion.json", "sin_ia": true, "titulo": "Casos nuevos (20 min)" },
+    { "id": "entrega", "tipo": "entrega", "plantilla": "entrega.md", "va_a": "progreso", "titulo": "Tu decisión revisada (20 min)" }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. `ls -l /etc/faro` muestra `-rw-r----- 1 root faro codigo.txt`. La cuenta `radio` no está en el grupo `faro`. Puede entrar en la carpeta. ¿Qué pasa si intenta leer el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo lee, porque puede entrar en la carpeta",
+        "No lo lee: le tocan los permisos de los demás",
+        "Lo lee, pero no lo puede modificar"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo lee. Como viste en Permisos de archivos, el kernel elige una sola clase: `radio` no es root ni está en `faro`, así que le tocan los tres últimos caracteres, `---`. La primera opción confunde entrar en la carpeta con abrir lo que hay adentro: hacen falta las dos cosas. La tercera sería cierta con `r--` al final. Hoy vas a hacer esta misma cuenta con el archivo donde vive una clave."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un servidor cambian una línea del archivo de configuración de un programa y lo guardan. El programa sigue andando como antes, sin errores. `cat` muestra la línea nueva. ¿Qué explica mejor las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "El cambio está escrito en el disco y el programa no lo volvió a leer",
+        "El programa leyó la línea nueva y la descartó por inválida",
+        "`cat` muestra lo que tiene el programa en memoria"
+      ],
+      "correcta": 0,
+      "explicacion": "Está escrito y no cargado, como en El servidor Linux de base. Muchos programas leen su configuración una vez, al arrancar. La segunda opción es posible, pero supone un error que nadie vio cuando la explicación simple ya alcanza; se descarta reiniciando y mirando el registro. La tercera se equivoca con `cat`: lee el disco. Con una clave pasa lo mismo, y ahí el olvido puede cortar el servicio."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A una persona le roban la contraseña del correo. La cambia, y el correo le funciona con la nueva. ¿Con qué prueba mostraría que la robada ya no sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrar otra vez con la nueva desde otro equipo",
+        "Mirar que la nueva sea más larga que la anterior",
+        "Intentar entrar con la anterior y ver que la rechaza"
+      ],
+      "correcta": 2,
+      "explicacion": "Hay que probar la vieja. Como viste en Defensa en capas, un permiso se comprueba de los dos lados: que pueda quien tiene que poder y que no pueda quien no. Entrar con la nueva repite el primer lado, y daría igual si el sitio aceptara las dos. El largo no dice nada sobre la anterior. Hoy vas a hacer las dos pruebas con la clave de un servicio."
+    }
+  ]
+}

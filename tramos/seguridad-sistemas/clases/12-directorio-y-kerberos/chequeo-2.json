@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Celia usa `planillas` con su ticket. Alguien copia todo lo que hay en el disco del equipo donde corre `planillas`. ¿Está ahí la contraseña de Celia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el servicio la necesitó para comprobar quién era",
+        "No: al servicio le llegó un ticket, no la contraseña",
+        "Sí, cifrada adentro del ticket"
+      ],
+      "correcta": 1,
+      "explicacion": "No está. La contraseña se usó en la computadora de Celia para pedir el ticket inicial. El error más probable es el primero: el servicio comprueba con **su** clave. Igual es un problema serio, porque en ese disco está el keytab. Con esa clave se puede abrir lo que llega a `planillas` y también fabricar tickets para ese servicio. Hay que cambiarla."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. A las 11 se apaga el equipo del KDC. Omar tiene desde las 9 un ticket inicial y uno para `planillas`; los dos valen hasta las 17. ¿Qué puede hacer a las 11:10?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrar a `planillas` y pedir el ticket de `boyas`",
+        "Nada: sin KDC ningún servicio puede comprobarlo",
+        "Entrar a `planillas`, pero no pedir el de `boyas`"
+      ],
+      "correcta": 2,
+      "explicacion": "Entrar a `planillas` y nada nuevo. Ese servicio comprueba el ticket con su propia clave, sin preguntar. Para `boyas` hace falta un ticket que todavía no tiene, y solo lo entrega el KDC. El error más probable es el segundo, que imagina una consulta en cada ingreso. El primero olvida que el ticket inicial sirve para **pedirle al KDC**."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un ticket para `planillas` se le manda por error a `boyas`. ¿Qué hace `boyas`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No lo puede abrir: va cifrado con la clave de otro servicio",
+        "Lo acepta: es del mismo reino y está vigente",
+        "Le pregunta al KDC si es bueno"
+      ],
+      "correcta": 0,
+      "explicacion": "No lo puede abrir. Va cifrado con la clave de `planillas`, y `boyas` solo tiene la suya. El error más probable es el segundo: un ticket no es una entrada para todo el reino. Hay uno por servicio. Y al KDC no le pregunta nada."
+    }
+  ]
+}

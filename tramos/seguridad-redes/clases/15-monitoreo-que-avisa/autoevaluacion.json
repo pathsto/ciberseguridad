@@ -1,0 +1,95 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una montaña rusa, un sensor avisa si alguien entra a la página de los frenos. La prueba sale cada hora de la red de boletería y hoy llegó siempre. El sensor está en la interfaz de boletería. Preguntan si alguien entró a esa página desde la red de talleres. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no: el sensor funcionó todo el día y no avisó",
+        "Que con ese sensor no se sabe: lo de talleres no pasa por ahí",
+        "Que probablemente sí: si no hay avisos, algo está fallando"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe. La prueba demuestra el camino de boletería, y nada más. La primera le hace decir de más a una prueba que salió bien, y es el error más probable. La tercera convierte el silencio en evidencia de lo contrario. Podés buscar en el registro del servidor de la página, y después sumar un sensor y una prueba en talleres."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una colección de plumas de aves, el equipo de un agente de IA tiene que llegar solo a `fichas`, puerto 443. `fichas` guarda en `imagenes` por el 443, y `copias` va a buscar los archivos a los dos. Nada más está permitido. ¿A qué llega alguien que controla el agente, directo o pasando por otros?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo a `fichas`: es lo único que le abre el filtro",
+        "A `fichas` y, si la compromete, a `imagenes`",
+        "A los tres: `copias` está conectada con todos"
+      ],
+      "correcta": 1,
+      "explicacion": "A `fichas` y, desde ahí, a `imagenes`. A `copias` no se llega, porque es ella la que abre las conexiones: nadie tiene permiso para empezar una hacia ella. La primera cuenta solo el paso directo. La tercera mira que haya un cable y no para qué lado se abre la conexión, como en la clase 2."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un taller de marcos revisa su filtro. Una regla tiene el contador en cero desde hace 20 días. Su comentario dice: «motivo: balance trimestral; dueño: contaduría; revisar: 2027-02-01». Hoy es 10 de enero. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La sacás: en 20 días nadie la usó",
+        "La dejás para siempre: tiene dueño y motivo",
+        "La dejás y le preguntás a contaduría cuándo se usa"
+      ],
+      "correcta": 2,
+      "explicacion": "La dejás y preguntás. Veinte días no alcanzan para ver una tarea de cada tres meses, así que el cero no prueba que sobre. Tampoco el comentario prueba que siga haciendo falta: por eso tiene dueño y fecha. El error más probable es tomar el cero como una respuesta. Se parece al silencio de un sensor: hay que saber si hubo ocasión de contar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una cooperativa de lavanda, un equipo preguntó por `subir.ramos.example`, recibió `203.0.113.40` y mandó 700 MB cifrados a esa dirección. La mediana de ese equipo son 20 MB por día. ¿Qué frase va en «observado»?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Alguien subió las planillas de socios a un sitio ajeno»",
+        "«Es la copia de seguridad: por eso manda más que otros días»",
+        "«Mandó 700 MB a la dirección que recibió por ese nombre»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Se apoya en la consulta y en el flujo, y no dice qué iba adentro, porque va cifrado. El desvío es un motivo para preguntar, no una explicación. Las otras dos eligen una historia, una mala y una buena, con los mismos datos. Las dos pueden ir a «no se sabe», con el registro que las separaría: qué programa abrió esa conexión."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una regla da 100 avisos por semana y sirven 4. Un cambio la deja en 10 avisos, y sirven 3. Los 4 útiles de antes eran de cuatro problemas distintos. ¿Qué falta saber para decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué problema quedó sin aviso y cuánto importa",
+        "Cuántos de los avisos inútiles siguen apareciendo",
+        "Nada: pasó de servir el 4 % a servir el 30 %"
+      ],
+      "correcta": 0,
+      "explicacion": "Qué se dejó de ver. Se perdió uno de cuatro problemas: puede ser un equipo de prueba o el servidor de sueldos. La tercera mira solo la mitad que mejoró, y es el error más probable. La segunda ya se sabe: 10 menos 3, siete. Si el cambio queda, se anota qué ya no avisa, con motivo y fecha de revisión."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una imprenta de tarjetas aparece una segunda respuesta de ARP: la dirección del router figura con otra MAC. Esa mañana cambiaron el router. El sensor de avisos anduvo bien toda la mañana. ¿Qué dato separa mejor un reemplazo de un equipo que se hace pasar por el router?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que después del cambio no haya llegado ningún otro aviso",
+        "La MAC de la etiqueta del router nuevo",
+        "Que la red siga andando con la MAC nueva"
+      ],
+      "correcta": 1,
+      "explicacion": "La etiqueta: es una fuente que no depende de lo que dice la red. Si coincide, el cambio se explica por el reemplazo. Que la red ande no separa nada, porque un equipo que se hace pasar por el router también puede reenviar el tráfico. Tampoco sirve que no haya más avisos: ARP no comprueba quién contesta, y los dos casos se verían igual."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. Un agente de IA lee los avisos de una fábrica de persianas y arma el resumen del día. Hoy escribió: «Sin novedades: 0 avisos». La lista de avisos está vacía, sin ninguna línea de prueba. ¿Qué tendría que haber dicho?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Sin novedades», porque no hay ningún aviso que contar",
+        "«Hubo un ataque: alguien borró la lista de avisos»",
+        "«Falta la prueba de hoy: no se sabe si alguien miraba»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. En una lista sana hay por lo menos renglones de prueba. Una lista vacía del todo dice que se cortó algo, no que hubo calma. El resumen no inventó nada y aun así tranquiliza sin motivo: por eso conviene mirar la lista y no solo el resumen. La segunda salta a una causa entre muchas."
+    },
+    {
+      "id": "final-8",
+      "enunciado": "Caso ficticio. Un estudio de grabado entra a su red por un túnel. La prueba del sensor no llega desde ayer. Quien pide la página de prueba recibe un 200. En la captura de hoy está el pedido. Suricata a mano, sobre esa captura, no da ninguna alerta. Ayer alguien cambió la página de prueba de `/prueba` a `/control`. Decí en qué paso se corta, qué evidencia te lo dice, cómo lo arreglás y qué volverías a probar.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Se corta en la regla: el pedido está en la captura, y ni repitiendo ese paso a mano hay una alerta. La explicación más simple es que la regla busca `/prueba` y ahora se pide `/control`. Haría que coincidan, en la regla o en quien genera la prueba, y subiría `rev` si cambio la regla. Después repetiría Suricata sobre la misma captura, para ver que ahora avisa, y la tabla entera: lo permitido, lo prohibido, un evento por alerta y el sensor apagado.",
+      "explicacion": "Lo que decide es la prueba a mano: separa la regla de lo que viene después. Si dijiste «el túnel», fijate que el pedido llegó y está en la captura. Si arreglás la regla y corrés otra vez sobre la **misma** captura, cambiaste una sola cosa. Si no la habías anotado como hipótesis, conviene leer la regla antes de tocarla: el cambio de ayer es una pista, no una prueba."
+    }
+  ]
+}

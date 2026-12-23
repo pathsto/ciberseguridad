@@ -1,5 +1,5 @@
 {
-  "original": "691c066986ec",
+  "original": "b9ab08b4bfaa",
   "titulo": "A machine you can check again",
   "objetivos": [
     "Turn a decision into a row that can be compared, with what’s left open.",
@@ -42,6 +42,9 @@
     },
     "sshd-config-man": {
       "para_que": "`AuthorizedKeysFile`: which files the SSH server looks at to accept a key."
+    },
+    "journalctl-man": {
+      "para_que": "`-q`: which warnings it silences, among them the one about the messages an ordinary account can’t read."
     }
   },
   "pasos": {
