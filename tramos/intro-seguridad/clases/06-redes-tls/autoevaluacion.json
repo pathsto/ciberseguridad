@@ -10,14 +10,14 @@
         "Recupera la medida por retransmisión TLS"
       ],
       "correcta": 1,
-      "explicacion": "Si falla la autenticación del registro, el receptor termina la conexión (RFC 9846, §5.2). Conservar el tamaño no valida el contenido y TLS no reconstruye automáticamente la medida. Repaso previsto: clase 11."
+      "explicacion": "Si falla la autenticación del registro, el receptor termina la conexión (RFC 9846, §5.2). Conservar el tamaño no valida el contenido y TLS no reconstruye automáticamente la medida."
     },
     {
       "id": "final-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un portal de turnos registra un cambio indebido desde una cuenta que usan tres personas. La conexión fue por HTTPS con el certificado del portal verificado. Para decidir quién hizo el cambio, ¿qué revisarías primero: el canal o la autenticación de la cuenta? Justificá tu elección y pedí una prueba concreta.",
       "respuesta_modelo": "Revisaría la autenticación. Verificar el portal no identifica a quien usó la cuenta compartida. Pediría una constancia de confirmación individual vinculada a ese cambio.",
-      "explicacion": "Para atribuir el cambio importa cómo se autenticó la persona (clase 05). HTTPS permite verificar el portal y protege el trayecto, pero la cuenta compartida no distingue a sus tres usuarios. Buscá, por ejemplo, una confirmación personal de esa operación. Sin ella u otra prueba equivalente, dejá la autoría abierta. El cambio por sí solo no demuestra que haya fallado ninguno de los dos controles. Repaso previsto: clase 09."
+      "explicacion": "Para atribuir el cambio importa cómo se autenticó la persona (clase 05). HTTPS permite verificar el portal y protege el trayecto, pero la cuenta compartida no distingue a sus tres usuarios. Buscá, por ejemplo, una confirmación personal de esa operación. Sin ella u otra prueba equivalente, dejá la autoría abierta. El cambio por sí solo no demuestra que haya fallado ninguno de los dos controles."
     },
     {
       "id": "final-3",
@@ -29,21 +29,21 @@
         "Qué franja reúne más recorridos"
       ],
       "correcta": 2,
-      "explicacion": "El caso relaciona una salida con el inicio de una conexión. No proporciona identidades ni recuentos de pasajeros por destino. Repaso previsto: clase 11."
+      "explicacion": "El caso relaciona una salida con el inicio de una conexión. No proporciona identidades ni recuentos de pasajeros por destino."
     },
     {
       "id": "final-4",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En una revista, la conexión HTTPS verificada termina en el programa que arma la edición. Días después se publica por error un borrador guardado. ¿Es evidencia de que falló HTTPS? Indicá un control que revisarías y dónde.",
       "respuesta_modelo": "No. Revisaría los permisos de publicación del repositorio de borradores tras la recepción.",
-      "explicacion": "La publicación posterior pertenece al manejo de las copias. Para sostener una falla del canal haría falta evidencia del trayecto. Repaso previsto: clase 11."
+      "explicacion": "La publicación posterior pertenece al manejo de las copias. Para sostener una falla del canal haría falta evidencia del trayecto."
     },
     {
       "id": "final-5",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Dos puestos de una feria enviaron comprobantes desde la misma dirección al mismo destino. En el mismo intervalo usaron puertos de origen 50210 y 50410, respectivamente. Un acta anota 50410 como puerto de destino, sin dato de origen. ¿A cuál imputarías el envío? Escribí la comprobación mínima.",
       "respuesta_modelo": "A ninguno todavía. Pediría el puerto de origen de ese envío en el intervalo y lo cruzaría con los puestos.",
-      "explicacion": "Con ese dato no podés imputar el envío a ningún puesto. Buscá el puerto de origen en el acta corregida o en el log completo de ese intervalo y comparalo con los de ambos puestos. El número de destino no lo reemplaza. Repaso previsto: clase 10."
+      "explicacion": "Con ese dato no podés imputar el envío a ningún puesto. Buscá el puerto de origen en el acta corregida o en el log completo de ese intervalo y comparalo con los de ambos puestos. El número de destino no lo reemplaza."
     }
   ]
 }

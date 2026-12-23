@@ -1,5 +1,5 @@
 {
-  "original": "9061001e09b9",
+  "original": "ed4d8a75a192",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A label is represented by 43 41 4c. A reader allows one control byte before the label and another after it. Which five-byte payload keeps it intact between the two control bytes?",
@@ -8,17 +8,17 @@
         "00 43 41 4c 01",
         "00 01 43 41 4c"
       ],
-      "explicacion": "The sequence appears in all three payloads. Only in the second one are both ends free for the control bytes. Planned review: class 07."
+      "explicacion": "The sequence appears in all three payloads. Only in the second one are both ends free for the control bytes."
     },
     "c2-2": {
       "enunciado": "Fictional case. Two printers receive 61 62 61 and 61 61 62. The technician counted two 61 groups and one 62 group in each and wrote down “identical payloads”. What minimal check would you do to review that note?",
       "respuesta_modelo": "I would compare the second position: in one it is 62 and in the other 61.",
-      "explicacion": "Counting occurrences loses the order. A single differing position is enough to refute the equality. Planned review: class 07."
+      "explicacion": "Counting occurrences loses the order. A single differing position is enough to refute the equality."
     },
     "c2-3": {
       "enunciado": "Fictional case. A report measures 49 bytes in total and lists two headers of 20 bytes each, with no other parts besides the payload. What would you write down as the payload, and how do you check it?",
       "respuesta_modelo": "Nine bytes: 49 minus 40. I add up 20, 20 and 9 again.",
-      "explicacion": "If you wrote down 29, you subtracted only one header: the payload is 49 − 20 − 20 = 9 bytes. Check it by adding the two headers and the payload: 20 + 20 + 9 = 49. Planned review: class 07."
+      "explicacion": "If you wrote down 29, you subtracted only one header: the payload is 49 − 20 − 20 = 9 bytes. Check it by adding the two headers and the payload: 20 + 20 + 9 = 49."
     }
   }
 }

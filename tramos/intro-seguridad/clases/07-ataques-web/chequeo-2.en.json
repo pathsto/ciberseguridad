@@ -1,5 +1,5 @@
 {
-  "original": "11b98fbea899",
+  "original": "82913eda6463",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A membership register counts members by where they live. At each branch a town is chosen, the same count is run and the same table is presented. What should be sent as a parameter in that job?",
@@ -8,17 +8,17 @@
         "The counting operation",
         "The type of presentation"
       ],
-      "explicacion": "The place of residence changes. The count and the type of report are part of the job that is already fixed. Planned review: class 10."
+      "explicacion": "The place of residence changes. The count and the type of report are part of the job that is already fixed."
     },
     "c2-2": {
       "enunciado": "Fictional case. A bookshop has two parameterized queries. One counts a publisher's copies and the other adds up its sales. The report says that, because they receive the same name, both give the database the same instruction. What would you correct, and with what fact?",
       "respuesta_modelo": "The name may be the same, but one query counts copies and the other adds up sales. I would compare the operations fixed in each template.",
-      "explicacion": "The value is the same, not the job. The template determines whether the database counts or adds; the publisher's name does not choose between those operations. In the hardware store, the allowed length does not show that the name is delivered as a parameter either. Planned review: class 11."
+      "explicacion": "The value is the same, not the job. The template determines whether the database counts or adds; the publisher's name does not choose between those operations. In the hardware store, the allowed length does not show that the name is delivered as a parameter either."
     },
     "c2-3": {
       "enunciado": "Fictional case. An archive documents a parameterized query for private receipts. Is that enough to let a visitor read a receipt? Justify your answer.",
       "respuesta_modelo": "No. It is still to be established whether the visitor has permission to read that receipt.",
-      "explicacion": "It is not enough: keeping a value separate from an instruction does not decide who may receive the result. Planned review: class 10."
+      "explicacion": "It is not enough: keeping a value separate from an instruction does not decide who may receive the result."
     }
   }
 }

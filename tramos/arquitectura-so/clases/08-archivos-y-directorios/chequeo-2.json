@@ -26,7 +26,7 @@
     },
     {
       "id": "c2-3",
-      "enunciado": "Caso ficticio. La dueña tiene `stock.txt` en su carpeta personal y un pendrive montado en `/media/usb`, que es otro sistema de archivos. Quiere un nombre en el pendrive que lleve a ese mismo archivo, sin copiarlo. Corre `ln ~/ferreteria/stock.txt /media/usb/stock.txt` y falla. ¿Por qué, y qué alternativa tiene?",
+      "enunciado": "Caso ficticio. La dueña tiene `stock.txt` en su carpeta personal y un pendrive con formato ext4 montado en `/media/usb`, que es otro sistema de archivos. Quiere un nombre en el pendrive que lleve a ese mismo archivo, sin copiarlo. Corre `ln ~/ferreteria/stock.txt /media/usb/stock.txt` y falla. ¿Por qué, y qué alternativa tiene?",
       "tipo": "opcion",
       "opciones": [
         "Porque `ln` sin opciones solo funciona dentro de una misma carpeta; con `ln` y una ruta relativa funcionaría",
@@ -34,7 +34,7 @@
         "Porque el pendrive no tiene inodes; tiene que copiar el archivo con `cp`, no hay otra forma de nombrarlo"
       ],
       "correcta": 1,
-      "explicacion": "Un enlace duro es una entrada de directorio que guarda un número de inode, y el mismo número puede existir en otro sistema de archivos para otro archivo: por eso `link` falla con `EXDEV` si el nombre viejo y el nuevo están en sistemas de archivos distintos. Un enlace simbólico guarda una ruta, así que puede cruzar de un sistema de archivos a otro: `ln -s ~/ferreteria/stock.txt /media/usb/stock.txt`. Pero ojo: si el pendrive se lleva a otra máquina, esa ruta no lleva a nada. Un enlace duro sí puede estar en otra carpeta, siempre que sea del mismo sistema de archivos. Y que el pendrive no se pueda enlazar no dice nada de si tiene inodes: dice que son de otro sistema de archivos."
+      "explicacion": "Un enlace duro es una entrada de directorio que guarda un número de inode, y el mismo número puede existir en otro sistema de archivos para otro archivo: por eso `link` falla con `EXDEV` si el nombre viejo y el nuevo están en sistemas de archivos distintos. Un enlace simbólico guarda una ruta, así que puede cruzar de un sistema de archivos a otro: `ln -s ~/ferreteria/stock.txt /media/usb/stock.txt`. Pero ojo: si el pendrive se lleva a otra máquina, esa ruta no lleva a nada. Un enlace duro sí puede estar en otra carpeta, siempre que sea del mismo sistema de archivos. Y que el pendrive no se pueda enlazar no dice nada de si tiene inodes: dice que son de otro sistema de archivos. En un pendrive con FAT o exFAT, `ln -s` también fallaría, porque Linux no permite crear enlaces simbólicos ahí: quedaría copiar."
     }
   ]
 }

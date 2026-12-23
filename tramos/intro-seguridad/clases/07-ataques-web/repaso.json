@@ -5,14 +5,14 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un formulario encierra un campo entre 7b y 7d. Esperás 31 32 adentro. Recibís dos filas: 7b 32 31 7d y 7b 31 32 7d. ¿Cuál aceptás y qué comparación descarta la otra?",
       "respuesta_modelo": "La segunda. En la primera el dato inicial es 32, no 31.",
-      "explicacion": "La segunda conserva límites y orden. La primera tiene los mismos grupos pero en otro orden. Repaso previsto: clase 10."
+      "explicacion": "La segunda conserva límites y orden. La primera tiene los mismos grupos pero en otro orden."
     },
     {
       "id": "rep-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una ficha suma 73 bytes entre dos cabeceras de 20 y 24 bytes y un payload (la carga). No hay otras partes. ¿Cuánto mide el payload? Comprobalo.",
       "respuesta_modelo": "29 bytes. 20 + 24 + 29 = 73.",
-      "explicacion": "Quedan 29 bytes al descontar ambas cabeceras. El total por sí solo incluye más que el payload. Repaso previsto: clase 10."
+      "explicacion": "Quedan 29 bytes al descontar ambas cabeceras. El total por sí solo incluye más que el payload."
     },
     {
       "id": "rep-3",
@@ -24,7 +24,7 @@
         "El total de legajos de la sala"
       ],
       "correcta": 1,
-      "explicacion": "El total de cajas de la sala. Las otras respuestas requieren examinar el contenido, que quedó fuera del acuerdo. Repaso previsto: clase 08."
+      "explicacion": "El total de cajas de la sala. Las otras respuestas requieren examinar el contenido, que quedó fuera del acuerdo."
     }
   ]
 }

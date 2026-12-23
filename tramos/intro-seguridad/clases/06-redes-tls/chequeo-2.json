@@ -10,21 +10,21 @@
         "00 01 43 41 4c"
       ],
       "correcta": 1,
-      "explicacion": "En los tres payloads se encuentra la secuencia. Solo en el segundo quedan libres los dos extremos para los controles. Repaso previsto: clase 07."
+      "explicacion": "En los tres payloads se encuentra la secuencia. Solo en el segundo quedan libres los dos extremos para los controles."
     },
     {
       "id": "c2-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Dos impresoras reciben 61 62 61 y 61 61 62. El técnico contó dos grupos 61 y un grupo 62 en cada una y anotó «payloads iguales». ¿Qué control mínimo harías para revisar esa nota?",
       "respuesta_modelo": "Compararía la segunda posición: en una es 62 y en la otra 61.",
-      "explicacion": "Contar apariciones pierde el orden. Una sola posición diferente alcanza para refutar la igualdad. Repaso previsto: clase 07."
+      "explicacion": "Contar apariciones pierde el orden. Una sola posición diferente alcanza para refutar la igualdad."
     },
     {
       "id": "c2-3",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un informe mide 49 bytes en total y detalla dos cabeceras de 20 bytes cada una, sin otras partes salvo el payload. ¿Cuánto anotarías como payload y cómo lo comprobás?",
       "respuesta_modelo": "Nueve bytes: 49 menos 40. Vuelvo a sumar 20, 20 y 9.",
-      "explicacion": "Si anotaste 29, restaste una sola cabecera: el payload mide 49 − 20 − 20 = 9 bytes. Comprobalo sumando las dos cabeceras y el payload: 20 + 20 + 9 = 49. Repaso previsto: clase 07."
+      "explicacion": "Si anotaste 29, restaste una sola cabecera: el payload mide 49 − 20 − 20 = 9 bytes. Comprobalo sumando las dos cabeceras y el payload: 20 + 20 + 9 = 49."
     }
   ]
 }

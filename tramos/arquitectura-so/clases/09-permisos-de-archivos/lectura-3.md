@@ -1,6 +1,6 @@
 # El log que no se crea
 
-En la clase 7, la traza de `agenda`, el programa de turnos del consultorio de Sofía, terminaba con un `EACCES`, al abrir su log (archivo de registro), que quedó pendiente. Este bloque te da cuatro herramientas y tres datos para decidir vos qué pasó y cómo arreglarlo.
+En la clase 7, la traza de `agenda`, el programa de turnos del consultorio de Sofía, incluía un `EACCES`, al abrir su log (archivo de registro), que quedó pendiente. Este bloque te da cuatro herramientas y tres datos para decidir vos qué pasó y cómo arreglarlo.
 
 ## Cuatro herramientas
 
@@ -19,7 +19,7 @@ En la clase 7, la traza de `agenda`, el programa de turnos del consultorio de So
 
 ## Un caso para decidir
 
-Caso ficticio, el de la clase 7. Sofía corre `agenda` con su cuenta. La última línea de la traza era esta:
+Caso ficticio, el de la clase 7. Sofía corre `agenda` con su cuenta. La línea que quedó pendiente es esta:
 
 ```text
 openat(AT_FDCWD, "/var/log/agenda.log", O_WRONLY|O_CREAT|O_APPEND, 0644) = -1 EACCES (Permission denied)

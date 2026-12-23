@@ -1,5 +1,5 @@
 {
-  "original": "b6b916e2b0f2",
+  "original": "0a03b9c3fb38",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A theater lets the cast read the calendar, production change schedules and direction assign rooms. Lía acts, Omar directs and Ana produces. Each of them has only that role. Lía asks to move their rehearsal one hour without changing rooms. Who should edit the slot?",
@@ -8,12 +8,12 @@
         "Ana, for managing the schedule",
         "Lía, for taking part in the rehearsal"
       ],
-      "explicacion": "Ana. Production may change schedules. Assigning the room or taking part in the rehearsal does not authorize that edit. Planned review: class 10."
+      "explicacion": "Ana. Production may change schedules. Assigning the room or taking part in the rehearsal does not authorize that edit."
     },
     "final-2": {
       "enunciado": "Fictional case. An observatory receives two notices of the same length. A summary records the time and size of each one, without the content. An operator claims they are the same notice, duplicated. What would you accept, and what comparison could refute her?",
       "respuesta_modelo": "The times and the equal size are on record, not equal content. One different byte at the same position in the two payloads would refute that they are identical.",
-      "explicacion": "Accept that the sizes match, not the contents. With the same number of bytes, both the values and their order can change. Planned review: class 11."
+      "explicacion": "Accept that the sizes match, not the contents. With the same number of bytes, both the values and their order can change."
     },
     "final-3": {
       "enunciado": "Fictional case. A library counts loans by language in an SQL database. What decision protects the counting operation when the reader chooses another language?",
@@ -22,22 +22,22 @@
         "Fix the format and adapt the text to its use",
         "Fix a profile and reserve the data for the group"
       ],
-      "explicacion": "Fixing the query and using a parameter for the language prevents SQL injection through that value. The format and the profile solve different problems. Planned review: class 13."
+      "explicacion": "Fixing the query and using a parameter for the language prevents SQL injection through that value. The format and the profile solve different problems."
     },
     "final-4": {
       "enunciado": "Fictional case. A clinic sent a report over a verified TLS 1.3 channel to the intended portal. The portal logged a read by an on-call profile. The regulations only allow the team on shift for that patient to read it. Before deciding whether there was improper access, would you prioritize reviewing the channel or the on-call assignment? Justify what you would cross-check and what TLS contributes.",
       "respuesta_modelo": "I would prioritize the assignment. I would identify the reader and check their assignment to the patient at that time. TLS protects the path; it does not attest to that assignment.",
-      "explicacion": "Contrast identity, patient and shift. The generic profile does not show the relationship, and a protected channel does not grant permissions either. Planned review: class 10."
+      "explicacion": "Contrast identity, patient and shift. The generic profile does not show the relationship, and a protected channel does not grant permissions either."
     },
     "final-5": {
       "enunciado": "Fictional case. In a tournament, a referee's browser ran unexpected code that came from a team's nickname. The committee proposes changing who can register teams. What risk does the incident show, and why is that measure not enough? If the nickname must appear as text in a paragraph, what would you change first?",
       "respuesta_modelo": "It is consistent with XSS when the nickname is published. Restricting registrations does not decide how the text is presented. I would require encoding for HTML text when composing the paragraph.",
-      "explicacion": "Deal first with outputting the nickname as HTML text to prevent XSS. Even nicknames supplied by authorized teams need that treatment. Planned review: class 09."
+      "explicacion": "Deal first with outputting the nickname as HTML text to prevent XSS. Even nicknames supplied by authorized teams need that treatment."
     },
     "final-6": {
       "enunciado": "Fictional case. A radio station reports that it refused a change to its program schedule. Its only backing is a rule that forbids changing it outside the shift. What would you state today, and what evidence would make you revise the report?",
       "respuesta_modelo": "Only the prohibition is on record. I would ask for the log of the decision for that request and its result. If the change was applied, I would withdraw the claim that it was refused.",
-      "explicacion": "There is a rule, not an established result. The outcome of that request is needed, and it could also contradict the report. Planned review: class 14."
+      "explicacion": "There is a rule, not an established result. The outcome of that request is needed, and it could also contradict the report."
     }
   }
 }
