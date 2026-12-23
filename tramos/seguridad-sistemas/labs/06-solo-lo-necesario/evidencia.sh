@@ -67,6 +67,7 @@ titulo '2. El punto de partida'
 mostrar curl -i http://127.0.0.1/
 mostrar ps -o user,pid,args -C python3
 mostrar ls -l /var/lib/turnos
+mostrar cat /var/lib/turnos/consultas.txt
 paso 'como llegó' 200
 if grep -q ' no  ' /tmp/paso-0.txt; then falla 'root no pudo algo'; fi
 
@@ -92,6 +93,9 @@ paso 'PrivateTmp' 200 ver-tmp-ajeno
 agregar 'InaccessiblePaths=/srv/vivero-quintral/pagos'
 paso 'InaccessiblePaths' 200 leer-pagos
 mostrar systemd-analyze security --no-pager turnos.service
+echo '$ ls -l /etc'; ls -l /etc | grep -E ' (debian_version|gshadow|hostname)$'
+puede=$(for f in debian_version hostname gshadow; do if runuser -u turnos -- cat "/etc/$f" > /dev/null 2>&1; then echo sí; else echo no; fi; done | paste -sd' ')
+exigir 'qué lee la cuenta turnos en /etc' 'sí sí no' "$puede"
 cp trabajo/turnos.service /tmp/referencia.service
 mostrar bash check.sh; bash check.sh > /dev/null || falla 'check rechazó la referencia'
 agregar 'ProtectHome=yes'
