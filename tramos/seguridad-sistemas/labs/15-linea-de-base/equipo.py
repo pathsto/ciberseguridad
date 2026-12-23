@@ -14,6 +14,7 @@ También se puede usar solo, para ver lo mismo que ve el script:
 """
 import base64
 import datetime
+import glob
 import hashlib
 import json
 import os
@@ -70,9 +71,18 @@ class Maquina:
         except (OSError, subprocess.TimeoutExpired) as error:
             raise NoPude(f"{orden[0]}: {error}") from None
         queja = " ".join(p.stderr.split())
+        if orden[0] == "journalctl" and not queja:
+            queja = self._journal_ajeno()
         if queja or p.returncode:
             raise NoPude(f"{' '.join(orden)}: {queja or f'terminó con {p.returncode}'}")
         return p.stdout
+
+    def _journal_ajeno(self):
+        """journalctl puede terminar bien y sin avisos aunque la cuenta no vea los mensajes de otras."""
+        for ruta in glob.glob("/var/log/journal/*/system.journal") + glob.glob("/run/log/journal/*/system.journal"):
+            if not os.access(ruta, os.R_OK):
+                return "esta cuenta no puede leer los mensajes de los servicios"
+        return ""
 
     def permisos(self, ruta):
         """Los permisos, el dueño y el grupo: «644 root root». None si no existe."""

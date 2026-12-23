@@ -24,8 +24,8 @@ Caso ficticio. Malvina Roca, la encargada, y vos, que administrás el equipo, es
 
 | Cuenta | Huella | Límites |
 | --- | --- | --- |
-| `malvina` | `SHA256:zKEbmuPt+6ynIri/e9EX9e8N6F6/wBRAFNu5hgfwiOw` | Sin límites |
-| `dardo` | `SHA256:IIJEO6fxqNISAS5lXoNk6kDlJK0PjQ6+VnP3qPoDBf0` | Sin límites |
+| `malvina` | `SHA256:zKEbmuPt+6ynIri/e9EX9e8N6F6/wBRAFNu5hgfwiOw` | Sin límites: escribí `sin límites` |
+| `dardo` | `SHA256:IIJEO6fxqNISAS5lXoNk6kDlJK0PjQ6+VnP3qPoDBf0` | Sin límites: escribí `sin límites` |
 | `selva` | `SHA256:c8u/kFiLO9iyPSp1xVHGfPXksELuNLB4wN0YuXWuW4c` | Los de la decisión 8 |
 
 Son claves ECDSA P-384, por ahora: P-384 no es poscuántica y habrá que reemplazarlas.

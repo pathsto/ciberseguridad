@@ -134,6 +134,12 @@ def main():
             exigir("la ronda se ve", codigo == 1 and "sin comprobar: 0" in texto, texto)
             codigo, _ = correr(bueno, "bash", "check.sh", "foto")
             exigir("check foto rechaza sin reparar", codigo == 1)
+            for area in sorted({c["area"] for c in CAMBIOS.values()}):
+                cambiar(bueno, "reparar", area)
+            codigo, texto = mirar(bueno, "--foto", "trabajo/foto.json")
+            exigir("reparado lo que se ve, el informe da todo igual", codigo == 0, texto)
+            codigo, texto = correr(bueno, "bash", "check.sh", "foto")
+            exigir("y queda una decisión rota, la que no se ve", codigo == 1 and texto.count("REVISAR") == 1, texto)
             (bueno / "trabajo/hallazgos.txt").unlink(missing_ok=True)
             codigo, texto = cambiar(bueno, "respuesta")
             exigir("no muestra la respuesta sin hallazgos", codigo != 0 and "Fueron" not in texto, texto)

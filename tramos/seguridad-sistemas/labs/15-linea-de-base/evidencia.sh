@@ -44,6 +44,8 @@ cat /tmp/comun.txt
 titulo 'Con journalctl -q, sin sudo'
 runuser -u estudiante -- journalctl -q -u agenda.service -n 1 -o cat; echo "(salida: $?)"
 runuser -u estudiante -- journalctl -u agenda.service -n 1 -o cat; echo "(salida: $?)"
+echo '-- por qué'; runuser -u estudiante -- id; ls -ld /var/log/journal /var/log/journal/* /var/log/journal/*/* /run/log/journal 2>&1
+runuser -u estudiante -- journalctl -n 2 --no-pager; runuser -u estudiante -- env SYSTEMD_LOG_LEVEL=debug journalctl -u agenda.service -n 1 2>&1 | head -40
 echo '-- y si se pregunta si existe el archivo de otra cuenta'
 runuser -u estudiante -- python3 -c 'import os; print("python:", os.path.exists("/home/dardo/.ssh/authorized_keys"))'
 runuser -u estudiante -- bash -c '[[ -f /home/dardo/.ssh/authorized_keys ]] && echo "bash: existe" || echo "bash: no existe"'

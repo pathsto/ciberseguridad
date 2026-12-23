@@ -129,7 +129,9 @@ def main():
         reparados = TRABAJO / "reparados"
         ya = reparados.read_text().split() if reparados.exists() else []
         toca = [n for n in ["clave-vieja"] + hechos if n not in ya
-                and (n == "clave-vieja" and argumentos[1] == "claves" or n in CAMBIOS and CAMBIOS[n]["area"] == argumentos[1])]
+                and (n == "clave-vieja" and argumentos[1] == "claves" or n in CAMBIOS and CAMBIOS[n]["area"] == argumentos[1]
+                                         # Lo que mirar.py no ve se repara recién cuando se conoce.
+                                         and (CAMBIOS[n]["se_ve"] or mostrada.exists()))]
         for nombre in toca:
             aplicar(datos["ve"], parches[nombre], al_reves=nombre != "clave-vieja")
         actual.write_text(json.dumps(datos, ensure_ascii=False, indent=1), encoding="utf-8")
