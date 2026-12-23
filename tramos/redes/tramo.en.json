@@ -1,0 +1,108 @@
+{
+  "original": "8a6127995947",
+  "titulo": "Data networks",
+  "saber_antes": [
+    "Administer your own Linux virtual machine: install a program, read its log and undo a change, as in the Computer architecture and operating systems stage.",
+    "Write a Bash script that looks at the current state before changing it, and read a short Python program."
+  ],
+  "entender": [
+    "How to locate the point on the path where communication breaks, and which observation rules out the other causes.",
+    "What a capture shows depending on where it was taken, and what cannot be claimed from it.",
+    "Why a network lets a packet through or stops it: which route, which translation and which rule decide."
+  ],
+  "construir": {
+    "que": "A small network inside your own virtual machine, with three subnets, a router, DHCP, DNS and an HTTPS service, built with scripts and accompanied by a table of what may talk to what.",
+    "comprobar": "Write the table before the rules. Build the network on a clean virtual machine and test each row from the matching subnet, over IPv4 and over IPv6, including the rows that have to fail. Compare each result with a capture on the router. If the rules filter only IPv4, a forbidden row will work over IPv6; if you test everything from the router, you will not notice."
+  },
+  "objetivo": "Follow a request from the program that makes it to the one that answers it, show with evidence where it breaks, and build a small network that lets through only what is planned.",
+  "contenidos": [
+    "Layers and encapsulation",
+    "Addresses, prefixes and routes in IPv4 and IPv6",
+    "Local network: Ethernet, switches and ARP",
+    "ICMP, TTL and MTU",
+    "Ports, sockets, UDP and TCP",
+    "DHCP and DNS",
+    "HTTP and TLS seen from the network",
+    "NAT, stateful filtering and segmentation",
+    "Captures and diagnosis with tcpdump and Wireshark"
+  ],
+  "proyecto": "A small network for a fictional organization, inside your own virtual machine: one subnet for work, another for services and another for guests, joined by a router. It has to supply configuration through DHCP, resolve its own names, publish an internal HTTPS service and allow only the planned traffic, over IPv4 and over IPv6. Everything is built with scripts on a clean machine and does not touch anyone else’s networks. Publish in a repository the network plan, the table of what may talk to what, the scripts and a verification report with the evidence for each row, without private keys or captures of personal traffic. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. It is reviewed by two peers who have already passed the stage and by whoever maintains the path.",
+  "evaluacion_sin_ia": "Live practical exam, without assistance and on an offline virtual machine: diagnose and repair a network that has more than one fault, stating before each change what you expect to observe. In the oral exam without assistance, read a new capture, solve part of a randomly chosen challenge with a new instance, explain a decision, predict the effect of a change and check it. The oral exam includes questions from two previous stages.",
+  "clases": {
+    "1": {
+      "titulo": "From a request to the bytes that travel",
+      "practica": "Read “Encapsulation” in Computer Networks: A Systems Approach, §1.3.2. Open a capture already saved from the lab, mark where each header starts and ends, and use the length fields to check that no byte is missing or left over."
+    },
+    "2": {
+      "titulo": "IP addresses and prefixes",
+      "practica": "Follow in Computer Networks: A Systems Approach, §3.3.5, how the network part of an address is separated. Divide a private block by hand among three networks of different sizes, with no overlap, and compare the result with Python’s ipaddress module."
+    },
+    "3": {
+      "titulo": "The local network: the switch and ARP",
+      "practica": "Look up in Computer Networks: A Systems Approach, §§3.2.1 and 3.3.6, how a switch learns and what ARP asks. On your own virtual machine, connect three simulated hosts, predict who receives each frame, and check it with tcpdump and the neighbour table."
+    },
+    "4": {
+      "titulo": "From one network to another: the routing table",
+      "practica": "Find the longest-match rule in Computer Networks: A Systems Approach, at the end of §3.3.5. Build two networks joined by a router on the virtual machine, predict which route each packet takes on the way there and on the way back, and repair a reply that does not return."
+    },
+    "5": {
+      "titulo": "When a packet does not arrive: ICMP, TTL and MTU",
+      "practica": "Tell “Destination Unreachable” apart from “Time Exceeded” in RFC 792. Cause four failures on your own network, predict which host reports each one and with which message, and explain a case where a small message gets through and a large one does not."
+    },
+    "6": {
+      "titulo": "IPv6 on the same network",
+      "practica": "Read §4 of RFC 4862 to follow how a host builds its address. Add IPv6 to the network from class 4, identify what each address on an interface is for, and check what still works when IPv4 is removed."
+    },
+    "7": {
+      "titulo": "Ports, sockets and UDP",
+      "practica": "Find in Computer Networks: A Systems Approach, §5.1, what a port identifies. Write a UDP client and server in Python that talk within your own machine, predict what happens when nobody is listening or a message is lost, and check it."
+    },
+    "8": {
+      "titulo": "TCP: opening and closing a connection",
+      "practica": "Follow how a connection opens and closes in Computer Networks: A Systems Approach, §5.2.3. On your own network, capture a connection that is accepted, one that is refused and one that gets no reply, and state what the program sees in each case and which state ss shows."
+    },
+    "9": {
+      "titulo": "TCP: losses, waits and pace",
+      "practica": "Read §§2 and 5 of RFC 6298 to learn when a segment is sent again. Add delay and loss to your own network with netem, predict how long a small and a large transfer take, and point out in the capture what slowed them down."
+    },
+    "10": {
+      "titulo": "How a host gets its configuration: DHCP",
+      "practica": "Locate the four messages in §3.1 of RFC 2131. Start a DHCP server inside the isolated network, follow the exchange in a capture, and find which supplied value leaves a host with an address but no way out."
+    },
+    "11": {
+      "titulo": "DNS: from the name to the address",
+      "practica": "Follow a resolution in Computer Networks: A Systems Approach, §9.3.1. With your own servers and names ending in .test, walk through the delegation with dig, predict how long an old answer stays in the cache, and tell a name that does not exist from a server that does not reply."
+    },
+    "12": {
+      "titulo": "HTTP over a connection",
+      "practica": "Compare the shape of a request and a response in “HTTP messages” on MDN. Write a request by hand to your own server, separate the messages that share a connection, and decide whether an error comes from the network, the connection or the server."
+    },
+    "13": {
+      "titulo": "TLS: why a client accepts or rejects a server",
+      "practica": "Locate in §2 of RFC 8446 which handshake messages travel encrypted. Create your own test authority, predict how the client responds to a name that does not match, an expired certificate and an unknown authority, and check it without turning verification off."
+    },
+    "14": {
+      "titulo": "NAT and stateful filtering",
+      "practica": "Follow the translation of addresses and ports in §2.2 of RFC 3022. On your own router, add NAT and rules that accept only what is planned, predict which rule decides each packet, and check that what is closed on IPv4 is not left open on IPv6."
+    },
+    "15": {
+      "titulo": "A small network you can check",
+      "practica": "Use §4.1 of NIST SP 800-41 to justify each rule. First write down what may talk to what, then build the three networks of the project with scripts and test every row of that table, including the ones that have to fail."
+    },
+    "16": {
+      "titulo": "Integrative review",
+      "practica": "Review §3.5.2 of RFC 9293 and explain a refused connection in a new capture. Interleave questions from every unit with new cases, repair a network with more than one fault, and rehearse the oral exam without help on another instance."
+    }
+  },
+  "desafios": {
+    "1": {
+      "titulo": "Find out why two networks cannot communicate and repair the path"
+    },
+    "2": {
+      "titulo": "Use a capture to explain why a connection fails or is slow"
+    },
+    "3": {
+      "titulo": "Restore a network service without allowing extra traffic"
+    }
+  }
+}

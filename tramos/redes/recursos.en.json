@@ -1,0 +1,221 @@
+{
+  "original": "401a752ae24c",
+  "recursos": {
+    "sa-capas": {
+      "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
+      "por_que": "Class 1. Read: §1.3.2 and the start of §1.3.3. Shows how each protocol adds its header and which value says who should receive what is inside. The book is published under CC BY 4.0, but its “About” page asks to talk before making derivative works, so it is only linked."
+    },
+    "sa-rendimiento": {
+      "titulo": "Computer Networks: A Systems Approach, §1.5 Performance",
+      "por_que": "Class 9. Read: §§1.5.1 and 1.5.2. Separates latency from bandwidth and shows when each one dominates, with calculations you can redo."
+    },
+    "sa-switch": {
+      "titulo": "Computer Networks: A Systems Approach, §3.2 Switched Ethernet",
+      "por_que": "Classes 3 and 15. Read: §§3.2.1 and 3.2.4, and §3.2.5 up to the header format. Explains how a switch learns where each host is, what it does with an unknown one, and how a VLAN separates networks over the same equipment."
+    },
+    "sa-ip": {
+      "titulo": "Computer Networks: A Systems Approach, §3.3 Internet (IP)",
+      "por_que": "Classes 2, 3, 4, 5 and 10. Read: §§3.3.4 to 3.3.8. It is the main source for the first unit: forwarding with the routing table, prefixes and the longest-match rule, ARP, DHCP and ICMP error messages."
+    },
+    "sa-ipv6": {
+      "titulo": "Computer Networks: A Systems Approach, §4.2 IP Version 6",
+      "por_que": "Class 6. Read: §§4.2.1 and 4.2.2. Explains why the address space was enlarged and how IPv6 addresses are written and allocated."
+    },
+    "sa-udp": {
+      "titulo": "Computer Networks: A Systems Approach, §5.1 Simple Demultiplexor (UDP)",
+      "por_que": "Class 7. Read: §5.1 up to the checksum. Explains what a port identifies, how the client knows which one to use, and what UDP does not promise."
+    },
+    "sa-tcp": {
+      "titulo": "Computer Networks: A Systems Approach, §5.2 Reliable Byte Stream (TCP)",
+      "por_que": "Classes 8 and 9. Read: §5.2.3 and the start of §5.2.6. Follows the three opening messages, the closing states and the idea of waiting according to the round-trip time."
+    },
+    "sa-congestion": {
+      "titulo": "Computer Networks: A Systems Approach, §6.3 TCP Congestion Control",
+      "por_que": "Class 9. Read: §6.3.1 and the start of §6.3.3. Explains why TCP slows down when it loses a packet and what it does after three duplicate acknowledgements."
+    },
+    "sa-dns": {
+      "titulo": "Computer Networks: A Systems Approach, §9.3 Infrastructure Applications",
+      "por_que": "Class 11. Read: §9.3.1, from the domain hierarchy to the end. Follows a query from server to server and explains records, caching and the TTL."
+    },
+    "sa-firewalls": {
+      "titulo": "Computer Networks: A Systems Approach, §8.5 Example Systems",
+      "por_que": "Classes 14 and 15. Read: §8.5.6 up to “Strengths and Weaknesses of Firewalls”. Explains why a rule that looks at each packet in isolation is not enough and what an intermediate zone is for."
+    },
+    "cnp3-tls": {
+      "titulo": "Computer Networking: Principles, Protocols and Practice (3rd edition), Transport Layer Security",
+      "por_que": "Class 13. Read: “The TLS handshake”. Explains why the client sends the server name and where trust in a certificate comes from. The exchange it draws belongs to versions before TLS 1.3: the current order is taken from RFC 8446."
+    },
+    "ipaddress-es": {
+      "titulo": "Introduction to the ipaddress module (in Spanish)",
+      "por_que": "Class 2. Read: from “Host Interfaces” to the end, in the Spanish edition. Use it to check a prefix calculation done by hand: network, mask, number of addresses and membership."
+    },
+    "ipaddress-en": {
+      "titulo": "An introduction to the ipaddress module",
+      "por_que": "Class 2. Read: “Defining Networks”. It is the English edition of the same guide and explains why the module rejects a network with host bits set."
+    },
+    "direcciones-especiales": {
+      "titulo": "IANA IPv4 Special-Purpose Address Space",
+      "por_que": "Classes 2 and 14. Read: the explanation of the columns and the start of the table. States which blocks are private, local or reserved, and whether they can travel beyond one organization."
+    },
+    "privadas-rfc": {
+      "titulo": "RFC 1918: Address Allocation for Private Internets",
+      "por_que": "Classes 2 and 14. Read: §3. Defines the three private blocks and what is lost by using them. Link only."
+    },
+    "arp-rfc": {
+      "titulo": "RFC 826: An Ethernet Address Resolution Protocol",
+      "por_que": "Class 3. Read: “Packet Generation” and “Packet Reception”. Shows that a host stores what it is told before checking whether it was a reply. Link only."
+    },
+    "cidr-rfc": {
+      "titulo": "RFC 4632: Classless Inter-domain Routing (CIDR)",
+      "por_que": "Class 4. Read: §5.1. Sets the longest-match rule and 0.0.0.0/0 as the default route. Link only."
+    },
+    "icmp-rfc": {
+      "titulo": "RFC 792: Internet Control Message Protocol",
+      "por_que": "Class 5. Read: “Destination Unreachable Message” and “Time Exceeded Message”. States which codes a router sends and which ones the destination host sends. Link only."
+    },
+    "ipv6-direcciones-rfc": {
+      "titulo": "RFC 4291: IP Version 6 Addressing Architecture",
+      "por_que": "Class 6. Read: §§2.2 to 2.4. Gives the rules for shortening an address and the prefixes that show its type. Link only."
+    },
+    "ipv6-vecinos-rfc": {
+      "titulo": "RFC 4861: Neighbor Discovery for IP version 6 (IPv6)",
+      "por_que": "Class 6. Read: §3, the messages and how they work. Use it to compare how a host finds its neighbour in IPv6 and with ARP. Link only."
+    },
+    "ipv6-autoconfig-rfc": {
+      "titulo": "RFC 4862: IPv6 Stateless Address Autoconfiguration",
+      "por_que": "Class 6. Read: all of §4 except §4.1. Orders the steps a host follows to build its address and check that nobody else is using it. Link only."
+    },
+    "sockets-es": {
+      "titulo": "Socket Programming HOWTO (in Spanish)",
+      "por_que": "Classes 7 and 8. Read: from “Using a Socket” to the end, in the Spanish edition. Explains why one read may return only part of the message and what receiving zero bytes means. It presents HTTP with a single response per connection: class 12 shows that connections are now reused."
+    },
+    "sockets-en": {
+      "titulo": "Socket Programming HOWTO",
+      "por_que": "Classes 7 and 8. Read: the example in “Using a Socket”. It is the English edition of the same guide."
+    },
+    "tcp-rfc": {
+      "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
+      "por_que": "Classes 8 and 16. Read: §3.5.2. States when a host answers with RST, which a program sees as a refused connection. Link only."
+    },
+    "rto-rfc": {
+      "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
+      "por_que": "Class 9. Read: §§2 and 5. Gives the calculation for how long TCP waits before repeating a segment and why the wait doubles. Link only."
+    },
+    "dhcp-rfc": {
+      "titulo": "RFC 2131: Dynamic Host Configuration Protocol",
+      "por_que": "Class 10. Read: §3.1, the message table, the diagram and the steps up to the server’s confirmation. Link only."
+    },
+    "dns-rfc": {
+      "titulo": "RFC 1034: Domain Names - Concepts and Facilities",
+      "por_que": "Class 11. Read: §4.3.1. Separates the query where the server looks things up for you from the one that sends you to ask another server. Link only."
+    },
+    "dns-terminos-rfc": {
+      "titulo": "RFC 9499: DNS Terminology",
+      "por_que": "Class 11. Read: the definitions of NXDOMAIN, NODATA, stub resolver, recursive resolver and authoritative server. Use it to tell a name that does not exist from one without that record type. Link only."
+    },
+    "nombres-de-prueba-rfc": {
+      "titulo": "RFC 6761: Special-Use Domain Names",
+      "por_que": "Classes 11 and 15. Read: §6.2. Reserves names ending in .test, which the labs use so they never query other people’s domains. Link only."
+    },
+    "debian-red-es": {
+      "titulo": "Debian Reference, chapter 5: Network setup (in Spanish)",
+      "por_que": "Classes 4 and 11. Read: §§5.1.1, 5.5.1 and 5.5.2, in the Spanish edition. Explains the order in which the system looks up a name and which command shows each part of the network without changing it."
+    },
+    "mdn-http-es": {
+      "titulo": "An overview of HTTP (in Spanish)",
+      "por_que": "Class 12. Read: from the architecture to the HTTP flow, in the Spanish edition. Places HTTP over TCP or TLS and shows the steps of a request. The Spanish edition is less up to date than the English one."
+    },
+    "mdn-http-en": {
+      "titulo": "An overview of HTTP",
+      "por_que": "Class 12. Read: from the components to how HTTP relates to connections. It is the English edition of the same page."
+    },
+    "mdn-mensajes-es": {
+      "titulo": "HTTP messages (in Spanish)",
+      "por_que": "Class 12. Read: the introduction, the start line and headers of a request, and responses, in the Spanish edition. Shows the parts of a message so you can write one by hand."
+    },
+    "mdn-mensajes-en": {
+      "titulo": "HTTP messages",
+      "por_que": "Class 12. Read: the shape of a message, requests and responses. It is the English edition of the same page."
+    },
+    "http-rfc": {
+      "titulo": "RFC 9110: HTTP Semantics",
+      "por_que": "Class 12. Read: §§9.2.1 and 9.2.2 and the start of §15. States what the first digit of the status code tells you and when an interrupted request may be repeated. Link only."
+    },
+    "http11-rfc": {
+      "titulo": "RFC 9112: HTTP/1.1",
+      "por_que": "Class 12. Read: §2.1 and the rules in §6.3 for knowing where a message ends. Needed to separate two responses that travel over the same connection. Link only."
+    },
+    "tls-rfc": {
+      "titulo": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "por_que": "Class 13. Read: §2, without its subsections. The diagram marks which messages are encrypted and which are not, and when the certificate is presented. Link only."
+    },
+    "identidad-tls-rfc": {
+      "titulo": "RFC 9525: Service Identity in TLS",
+      "por_que": "Class 13. Read: §§6.1.1, 6.1.2 and 6.3, and the start of §6.2. States how the client compares the name it asked for with those in the certificate and what a wildcard covers. Link only."
+    },
+    "nat-rfc": {
+      "titulo": "RFC 3022: Traditional IP Network Address Translator (Traditional NAT)",
+      "por_que": "Class 14. Read: §2.2 up to the translation of ICMP. Follows a packet there and back with its addresses and ports before and after the router. Link only."
+    },
+    "nist-firewalls": {
+      "titulo": "SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+      "por_que": "Classes 14 and 15. Read: §2.1.2, and from the start of §4.1 to §4.1.2. Gives an example of a state table and explains why only what is necessary is allowed, on IPv6 too. It dates from 2009: use it for the criteria, not the products."
+    },
+    "man-netns": {
+      "titulo": "ip-netns(8): network namespace management",
+      "por_que": "Classes 3 to 15. Read: the description and the add, attach and delete commands. A network namespace is a separate copy of the network inside the same machine: it is how the simulated hosts are built."
+    },
+    "man-veth": {
+      "titulo": "veth(4): Virtual Ethernet Device",
+      "por_que": "Classes 3 and 4. Read: the full description. Explains the virtual cable that joins two simulated hosts."
+    },
+    "man-tcpdump": {
+      "titulo": "tcpdump(1)",
+      "por_que": "Classes 1, 3 and 8. Read: the -r, -w, -n and -e options and the start of “TCP Packets”. Use it to read a saved capture and understand each field in a TCP line."
+    },
+    "man-vecinos": {
+      "titulo": "ip-neighbour(8)",
+      "por_que": "Classes 3 and 6. Read: the states of an entry. Lets you tell a neighbour that answered from one that never appeared."
+    },
+    "man-rutas": {
+      "titulo": "ip-route(8)",
+      "por_que": "Class 4. Read: selection by prefix and “ip route get”. That command shows which route the kernel would use, to compare with your prediction."
+    },
+    "man-tracepath": {
+      "titulo": "tracepath(8)",
+      "por_que": "Class 5. Read: the description, the output and the error codes. Shows the hops and the path MTU without administrator privileges."
+    },
+    "man-ss": {
+      "titulo": "ss(8)",
+      "por_que": "Classes 7 and 8. Read: the options for choosing a protocol and the states. Lets you see which program is listening and the state of each connection."
+    },
+    "man-netem": {
+      "titulo": "tc-netem(8): Network Emulator",
+      "por_que": "Class 9. Read: the description and the delay, loss and rate options. Lets you cause all three on your own network, one at a time."
+    },
+    "wireshark-tcp-analisis": {
+      "titulo": "Wireshark User’s Guide, §7.5 TCP Analysis",
+      "por_que": "Class 9. Read: the introduction and the flags up to “TCP Spurious Retransmission”. Makes clear that each flag is deduced by Wireshark from what it sees and is not a value carried in the packet."
+    },
+    "man-dnsmasq": {
+      "titulo": "dnsmasq(8)",
+      "por_que": "Classes 10 and 11. Read: the --no-daemon, --address, --log-dhcp and --dhcp-leasefile options. It is a small DHCP and DNS server for the isolated network."
+    },
+    "man-dig": {
+      "titulo": "dig(1): DNS lookup utility",
+      "por_que": "Class 11. Read: “Simple Usage” and the +trace and +recurse options. Use it to ask a chosen server and see its answer without intermediaries."
+    },
+    "man-s-client": {
+      "titulo": "openssl-s_client(1)",
+      "por_que": "Class 13. Read: -connect, -servername, -showcerts, -verify and -verify_return_error. Makes clear that without the last option the program carries on even if the certificate is not valid."
+    },
+    "man-verificacion-tls": {
+      "titulo": "openssl-verification-options(1)",
+      "por_que": "Class 13. Read: how the chain is built, -attime and -verify_hostname. Lets you test a certificate with another date without touching the machine’s clock."
+    },
+    "man-nft": {
+      "titulo": "nft(8)",
+      "por_que": "Classes 14 and 15. Read: chain policy, “Conntrack expressions”, “Reject statement” and “NAT statements”. It is the reference for writing the rules of your own router."
+    }
+  }
+}

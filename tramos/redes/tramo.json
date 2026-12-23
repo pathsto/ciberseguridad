@@ -1,0 +1,132 @@
+{
+  "id": "redes",
+  "titulo": "Redes de datos",
+  "version": "0.1.0",
+  "saber_antes": [
+    "Administrar una máquina virtual Linux propia: instalar un programa, leer su registro y deshacer un cambio, como en el tramo Arquitectura de computadoras y sistemas operativos.",
+    "Escribir un script de Bash que mire el estado antes de cambiarlo y leer un programa corto en Python."
+  ],
+  "entender": [
+    "Cómo ubicar en qué punto del recorrido se corta una comunicación y qué observación descarta las otras causas.",
+    "Qué demuestra una captura según el lugar donde se tomó y qué no se puede afirmar con ella.",
+    "Por qué una red deja pasar o frena un paquete: qué ruta, qué traducción y qué regla lo deciden."
+  ],
+  "construir": {
+    "que": "Una red chica dentro de una máquina virtual propia, con tres subredes, un router, DHCP, DNS y un servicio HTTPS, armada con scripts y acompañada por una tabla de qué puede hablar con qué.",
+    "comprobar": "Escribí la tabla antes que las reglas. Armá la red en una máquina virtual limpia y probá cada fila desde la subred que corresponde, por IPv4 y por IPv6, también las que tienen que fallar. Compará cada resultado con una captura en el router. Si las reglas filtran solo IPv4, una fila prohibida va a funcionar por IPv6; si probás todo desde el router, no te vas a dar cuenta."
+  },
+  "objetivo": "Seguir un pedido desde el programa que lo hace hasta el que lo contesta, mostrar con evidencia en qué punto se corta y armar una red chica que deje pasar solo lo previsto.",
+  "contenidos": [
+    "Capas y encapsulamiento",
+    "Direcciones, prefijos y rutas en IPv4 e IPv6",
+    "Red local: Ethernet, switches y ARP",
+    "ICMP, TTL y MTU",
+    "Puertos, sockets, UDP y TCP",
+    "DHCP y DNS",
+    "HTTP y TLS vistos desde la red",
+    "NAT, filtrado con estado y segmentación",
+    "Capturas y diagnóstico con tcpdump y Wireshark"
+  ],
+  "horas": 80,
+  "proyecto": "Una red chica para una organización ficticia, dentro de una máquina virtual propia: una subred para el trabajo, otra para los servicios y otra para invitados, unidas por un router. Tiene que entregar la configuración por DHCP, resolver nombres propios, publicar un servicio HTTPS interno y permitir solo el tráfico previsto, por IPv4 y por IPv6. Todo se arma con scripts en una máquina limpia y no toca redes ajenas. Publicá en un repositorio el plano, la tabla de qué puede hablar con qué, los scripts y un informe de verificación con la evidencia de cada fila, sin claves privadas ni capturas de tráfico personal. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron el tramo y quien mantiene el camino.",
+  "evaluacion_sin_ia": "Práctica en vivo, sin asistencia y en una máquina virtual sin conexión: diagnosticar y reparar una red que tiene más de una falla, y decir antes de cada cambio qué se espera observar. En el oral sin asistencia, leer una captura nueva, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos tramos anteriores.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "De un pedido a los bytes que viajan",
+      "practica": "Leer «Encapsulation» en Computer Networks: A Systems Approach en inglés, §1.3.2. Abrir una captura ya guardada del laboratorio, marcar dónde empieza y termina cada cabecera y comprobar con los campos de longitud que no sobra ni falta ningún byte."
+    },
+    {
+      "numero": 2,
+      "titulo": "Direcciones IP y prefijos",
+      "practica": "Seguir en Computer Networks: A Systems Approach en inglés, §3.3.5, cómo se separa la parte de red de una dirección. Repartir a mano un bloque privado entre tres redes de distinto tamaño, sin que se pisen, y contrastar el reparto con el módulo ipaddress de Python."
+    },
+    {
+      "numero": 3,
+      "titulo": "La red local: el switch y ARP",
+      "practica": "Consultar en Computer Networks: A Systems Approach en inglés, §§3.2.1 y 3.3.6, cómo aprende un switch y qué pregunta ARP. En la máquina virtual propia, unir tres equipos simulados, predecir a quién le llega cada trama y comprobarlo con tcpdump y la tabla de vecinos."
+    },
+    {
+      "numero": 4,
+      "titulo": "De una red a otra: la tabla de rutas",
+      "practica": "Buscar la regla del prefijo más largo en Computer Networks: A Systems Approach en inglés, al final del §3.3.5. Armar dos redes unidas por un router en la máquina virtual, predecir qué ruta usa cada paquete a la ida y a la vuelta y reparar una respuesta que no vuelve."
+    },
+    {
+      "numero": 5,
+      "titulo": "Cuando un paquete no llega: ICMP, TTL y MTU",
+      "practica": "Distinguir en el RFC 792 en inglés «Destination Unreachable» de «Time Exceeded». Provocar en la red propia cuatro fallas, predecir qué equipo avisa y con qué mensaje, y explicar un caso en el que un envío chico pasa y uno grande no."
+    },
+    {
+      "numero": 6,
+      "titulo": "IPv6 en la misma red",
+      "practica": "Leer en inglés el §4 del RFC 4862 para seguir cómo un equipo arma su dirección. Sumar IPv6 a la red de la clase 4, identificar para qué sirve cada dirección de una interfaz y comprobar qué sigue funcionando si se quita IPv4."
+    },
+    {
+      "numero": 7,
+      "titulo": "Puertos, sockets y UDP",
+      "practica": "Buscar en Computer Networks: A Systems Approach en inglés, §5.1, qué identifica un puerto. Escribir en Python un cliente y un servidor UDP que hablen en la propia máquina, predecir qué pasa si nadie escucha o si se pierde un mensaje y comprobarlo."
+    },
+    {
+      "numero": 8,
+      "titulo": "TCP: abrir y cerrar una conexión",
+      "practica": "Seguir la apertura y el cierre en Computer Networks: A Systems Approach en inglés, §5.2.3. Capturar en la red propia una conexión aceptada, una rechazada y una que no recibe respuesta, y nombrar qué ve el programa en cada caso y qué estado muestra ss."
+    },
+    {
+      "numero": 9,
+      "titulo": "TCP: pérdidas, esperas y ritmo",
+      "practica": "Leer en inglés los §§2 y 5 del RFC 6298 para saber cuándo se vuelve a enviar un segmento. Agregar demora y pérdida a la red propia con netem, predecir cuánto tarda una transferencia chica y una grande y señalar en la captura qué la demoró."
+    },
+    {
+      "numero": 10,
+      "titulo": "Cómo recibe su configuración un equipo: DHCP",
+      "practica": "Ubicar los cuatro mensajes del §3.1 del RFC 2131 en inglés. Levantar un servidor DHCP dentro de la red aislada, seguir el intercambio en una captura y encontrar qué dato entregado deja a un equipo con dirección pero sin salida."
+    },
+    {
+      "numero": 11,
+      "titulo": "DNS: del nombre a la dirección",
+      "practica": "Seguir una resolución en Computer Networks: A Systems Approach en inglés, §9.3.1. Con servidores propios y nombres terminados en .test, recorrer la delegación con dig, predecir cuánto dura una respuesta vieja en caché y distinguir un nombre que no existe de un servidor que no contesta."
+    },
+    {
+      "numero": 12,
+      "titulo": "HTTP sobre una conexión",
+      "practica": "Comparar la forma de un pedido y una respuesta en «Mensajes HTTP» de MDN. Escribir un pedido a mano contra un servidor propio, separar los mensajes que comparten una conexión y decidir si un error viene de la red, de la conexión o del servidor."
+    },
+    {
+      "numero": 13,
+      "titulo": "TLS: por qué un cliente acepta o rechaza a un servidor",
+      "practica": "Ubicar en el §2 del RFC 8446 en inglés qué mensajes del handshake viajan cifrados. Crear una autoridad de prueba propia, predecir cómo responde el cliente ante un nombre que no coincide, un certificado vencido y una autoridad desconocida, y comprobarlo sin desactivar la verificación."
+    },
+    {
+      "numero": 14,
+      "titulo": "NAT y filtrado con estado",
+      "practica": "Seguir la traducción de direcciones y puertos en el §2.2 del RFC 3022 en inglés. En el router propio, agregar NAT y reglas que acepten solo lo previsto, predecir qué regla decide cada paquete y comprobar que lo que se cierra en IPv4 no quede abierto en IPv6."
+    },
+    {
+      "numero": 15,
+      "titulo": "Una red chica que se puede comprobar",
+      "practica": "Usar el §4.1 de la guía SP 800-41 del NIST en inglés para justificar cada regla. Escribir primero qué puede hablar con qué, armar con scripts las tres redes del proyecto y probar cada fila de esa tabla, también las que tienen que fallar."
+    },
+    {
+      "numero": 16,
+      "titulo": "Repaso integrador",
+      "practica": "Repasar en inglés el §3.5.2 del RFC 9293 y explicar una conexión rechazada en una captura nueva. Intercalar preguntas de todas las unidades con casos nuevos, reparar una red con más de una falla y ensayar el oral sin ayuda con otra instancia."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Encontrar por qué dos redes no se comunican y reparar el camino",
+      "clases": [1, 2, 3, 4, 5]
+    },
+    {
+      "numero": 2,
+      "titulo": "Explicar con una captura por qué una conexión falla o se demora",
+      "clases": [6, 7, 8, 9]
+    },
+    {
+      "numero": 3,
+      "titulo": "Recuperar un servicio de la red sin permitir tráfico de más",
+      "clases": [10, 11, 12, 13, 14]
+    }
+  ]
+}
