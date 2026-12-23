@@ -38,7 +38,7 @@ bash check.sh
 
 `bash preparar.sh 3` always sets up round 3. To start another one, rename `trabajo/`.
 
-`check.sh` says “Todo coincide” when everything matches and “Todavía no coincide” when something is still wrong. “Situación A: revisala” means review situation A; “falta”, that it’s missing; “está dos veces”, that it’s there twice, and “No entiendo”, that it can’t read that line.
+`check.sh` says “Todo coincide” when everything matches and “Todavía no coincide” when something is still wrong. “Situación A: revisala” means review situation A, and it’s followed by two questions: did whoever made the change write the list being used? If not, was it computed before or after? “Falta” means it’s missing; “está dos veces”, that it’s there twice, and “No entiendo”, that it can’t read that line.
 
 ## If something fails
 

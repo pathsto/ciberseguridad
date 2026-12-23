@@ -1,6 +1,6 @@
 # Una huella compara, no opina (7 min)
 
-Una **función hash** (*hash function*) recibe datos de cualquier largo y devuelve un resultado de largo fijo. Ese resultado se llama **huella** o **hash**. Con SHA-256 son 256 bits, que se escriben como 64 dígitos hexadecimales: del 0 al 9 y de la `a` a la `f`.
+Una **función hash** (*hash function*) recibe datos de cualquier largo y devuelve un resultado de largo fijo. Ese resultado se llama **huella** o **hash**. Con SHA-256 son 256 bits (un bit vale 0 o 1), que se escriben como 64 dígitos hexadecimales: del 0 al 9 y de la `a` a la `f`.
 
 Tres cosas de SHA-256 alcanzan para empezar:
 

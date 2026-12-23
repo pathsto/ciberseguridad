@@ -1,5 +1,5 @@
 ---
-original: 04aa751aff7d
+original: 78e4064d45a1
 ---
 # Count attempts and fool your own check
 
@@ -68,7 +68,8 @@ Don’t correct these answers later: write what came out next to them.
 
 ## 3. Count (40 min)
 
-1. Open `intentos.py` and read `recortada` and `buscar_par`. The rest of the program measures the time and shows the results: you don’t need to understand it. Three new things:
+1. Open `intentos.py` and read `recortada` and `buscar_par`. The rest of the program measures the time and shows the results: you don’t need to understand it. Four new things:
+   - `while True` repeats forever: `return` is what gets you out of that loop.
    - `texto.encode()` converts a text into bytes.
    - `f"Plantilla de prueba {ronda}-{intentos}"` builds a string with the value of those variables inside.
    - `return intentos, vistas[huella], texto` returns three results together.
@@ -166,7 +167,7 @@ Without Linux or macOS: **output C**.
 2. In each one, someone runs the check with the list the text says. Write in `trabajo/respuestas.txt` one line per situation, with the letter and one of these words:
    - `warns`: at least one file gives `FAILED`.
    - `reach`: everything says `OK`, because whoever made the change also wrote the list being used.
-   - `late`: everything says `OK`, because the list was computed when the file was already changed, even though whoever changed it didn’t touch the list.
+   - `late`: everything says `OK`, and whoever made the change didn’t write the list being used. Another person or a program computed it when the file was already changed.
 
    Open the file with your editor, or in the terminal with `nano trabajo/respuestas.txt`: Ctrl-O and Enter save, Ctrl-X exits.
 3. **Before checking**, note which one gives you the most doubt and why. Run `bash check.sh`. It says what to review, not the answer.

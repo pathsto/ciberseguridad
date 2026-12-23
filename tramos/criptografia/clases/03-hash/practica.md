@@ -65,7 +65,8 @@ No corrijas estas respuestas después: anotá al lado lo que dio.
 
 ## 3. Contar (40 min)
 
-1. Abrí `intentos.py` y leé `recortada` y `buscar_par`. El resto del programa mide el tiempo y muestra los resultados: no hace falta entenderlo. Tres cosas nuevas:
+1. Abrí `intentos.py` y leé `recortada` y `buscar_par`. El resto del programa mide el tiempo y muestra los resultados: no hace falta entenderlo. Cuatro cosas nuevas:
+   - `while True` repite sin fin: de ese bucle se sale con `return`.
    - `texto.encode()` convierte un texto en bytes.
    - `f"Plantilla de prueba {ronda}-{intentos}"` arma un string con el valor de esas variables adentro.
    - `return intentos, vistas[huella], texto` devuelve tres resultados juntos.
@@ -163,7 +164,7 @@ Sin Linux ni macOS: **salidas C**.
 2. En cada una, alguien corre el control con la lista que dice el texto. Escribí en `trabajo/respuestas.txt` una línea por situación, con la letra y una de estas palabras:
    - `avisa`: al menos un archivo da `FAILED`.
    - `alcance`: da todo `OK`, porque quien hizo el cambio también escribió la lista que se usa.
-   - `tarde`: da todo `OK`, porque la lista se calculó cuando el archivo ya estaba cambiado, aunque quien lo cambió no la haya tocado.
+   - `tarde`: da todo `OK`, y quien hizo el cambio no escribió la lista que se usa. Otra persona o un programa la calculó cuando el archivo ya estaba cambiado.
 
    Abrí el archivo con tu editor, o en la terminal con `nano trabajo/respuestas.txt`: Ctrl-O y Enter guardan, Ctrl-X sale.
 3. **Antes de comprobar**, anotá cuál te da más dudas y por qué. Corré `bash check.sh`. Dice qué revisar, no la respuesta.

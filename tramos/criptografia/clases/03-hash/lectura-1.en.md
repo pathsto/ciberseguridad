@@ -1,9 +1,9 @@
 ---
-original: 40ec5f5beba2
+original: 9c7820565b1a
 ---
 # A hash compares, it has no opinions (7 min)
 
-A **hash function** takes data of any length and returns a result of fixed length. That result is called a **hash**, or a fingerprint. With SHA-256 it’s 256 bits, written as 64 hexadecimal digits: from 0 to 9 and from `a` to `f`.
+A **hash function** takes data of any length and returns a result of fixed length. That result is called a **hash**, or a fingerprint. With SHA-256 it’s 256 bits (a bit is 0 or 1), written as 64 hexadecimal digits: from 0 to 9 and from `a` to `f`.
 
 Three things about SHA-256 are enough to start:
 

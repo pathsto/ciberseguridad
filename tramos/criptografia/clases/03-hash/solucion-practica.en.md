@@ -1,5 +1,5 @@
 ---
-original: f5c7f57a9a95
+original: ddb549ec2473
 ---
 # A reference solution
 
@@ -90,7 +90,7 @@ F is the most confusing one: a `FAILED` doesn’t accuse the file. It says the t
 
 **Verdict:**
 
-1. **Unsupported.** C compares with a list the agent regenerated on 6 March (E), so it describes the files as they were that day. Besides, D contradicts it for `sur.cfg`.
+1. **Unsupported.** C compares with a list the agent regenerated on 6 March (E), so it describes the files as they were that day. Besides, D contradicts it for `sur.cfg`. “Wrong” is fine too, if you based it on D.
 2. **Correct.** B and D support it: the letter was written on 3 March, Iván has it and it carries the full hashes. It doesn’t say whether they changed in between and came back, and to load them today you don’t need to know.
 3. **Unsupported.** It could have: it has the account (A) and it was in the folder (E). But Ruth uses the same account, and the log doesn’t say it changed any content. It may be a correction by Ruth after the letter.
 4. **Wrong.** The account `publicar` writes on the whole server (A). Another folder is still within reach of the same ones.

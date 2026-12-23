@@ -159,7 +159,7 @@ def verificar(carpeta):
         renglones = [linea.strip() for linea in archivo if linea.strip() and not linea.startswith("#")]
     tuyas, bien = {}, True
     for renglon in renglones:
-        partes = [parte for parte in re.split(r"[\s,;:.)]+", renglon) if parte]
+        partes = [parte for parte in re.split(r"[\s,;:.)-]+", renglon) if parte]
         if len(partes) != 2 or partes[0].upper() not in situaciones or partes[1].lower() not in PALABRAS:
             print(f"No entiendo «{renglon}»: va la letra y después avisa, alcance o tarde.")
             bien = False
@@ -173,7 +173,8 @@ def verificar(carpeta):
             print(f"Situación {letra}: falta.")
             bien = False
         elif tuyas[letra] != simular(situacion[0]):
-            print(f"Situación {letra}: revisala. ¿Quién escribió la lista que se usa, y antes o después del cambio?")
+            print(f"Situación {letra}: revisala. Primero: ¿la lista que se usa la escribió quien hizo el cambio? "
+                  "Si no, ¿se calculó antes o después?")
             bien = False
     print("Todo coincide." if bien else "Todavía no coincide.")
     return 0 if bien else 1

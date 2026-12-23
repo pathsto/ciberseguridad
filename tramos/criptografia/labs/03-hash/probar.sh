@@ -114,6 +114,14 @@ PY
     if bash check.sh > caso; then falla "aceptó una respuesta equivocada en la ronda $ronda"; fi
     tiene caso 'Situación A: revisala'
 done
+# En la ronda 3, «tarde» no vale donde quien hizo el cambio escribió la lista, y la raya entre letra y palabra sí.
+export TRABAJO=ronda-3
+printf 'A - tarde\nB - tarde\nC - tarde\nD - avisa\nE - tarde\nF - avisa\n' > "$TRABAJO/respuestas.txt"
+if bash check.sh > caso; then falla 'aceptó «tarde» en lugar de «alcance»'; fi
+cat caso
+[[ $(grep -c 'revisala' caso) == 2 && $(grep -c '^Situación [BC]: revisala' caso) == 2 ]] || falla 'tenía que marcar solo B y C'
+printf 'A - late\nB - reach\nC - reach\nD - warns\nE - late\nF - warns\n' > "$TRABAJO/respuestas.txt"
+bash check.sh || falla 'no aceptó la ronda 3 bien resuelta, en inglés y con raya'
 echo '42 rondas resueltas; con una respuesta cambiada, ninguna pasa.'
 if bash preparar.sh 3 2> /dev/null; then falla 'pisó una ronda que ya estaba'; fi
 echo 'Todo bien.'

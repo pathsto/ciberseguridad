@@ -87,7 +87,7 @@ La F es la que más confunde: un `FAILED` no acusa al archivo. Dice que los dos 
 
 **Dictamen:**
 
-1. **Sin sustento.** C compara con una lista que el agente regeneró el 6 de marzo (E), así que describe los archivos como estaban ese día. Además, D lo contradice para `sur.cfg`.
+1. **Sin sustento.** C compara con una lista que el agente regeneró el 6 de marzo (E), así que describe los archivos como estaban ese día. Además, D lo contradice para `sur.cfg`. También vale «equivocado», si lo apoyaste en D.
 2. **Correcto.** Lo sostienen B y D: la carta se escribió el 3 de marzo, la tiene Iván y trae las huellas enteras. No dice si en el medio cambiaron y volvieron, y para cargarlos hoy no hace falta saberlo.
 3. **Sin sustento.** Pudo hacerlo: tiene la cuenta (A) y estuvo en la carpeta (E). Pero Ruth usa la misma cuenta, y el registro no dice que haya cambiado un contenido. Puede ser una corrección de Ruth posterior a la carta.
 4. **Equivocado.** La cuenta `publicar` escribe en todo el servidor (A). Otra carpeta sigue al alcance de los mismos.

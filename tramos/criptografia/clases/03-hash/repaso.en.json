@@ -1,5 +1,5 @@
 {
-  "original": "5e2055f6fc59",
+  "original": "60c1669a22fc",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A club checks its folder with `sha256sum -c lista.txt`. The list has two lines, `socios.csv` and `cuotas.csv`, and both say OK. The folder also has a file `becas.csv`. What do you know about `becas.csv`?",
@@ -11,7 +11,7 @@
       "explicacion": "Nothing. As in class 2 of Introduction to security, the check goes through the names in the list, not the files in the folder. The absence of a FAILED doesn’t count as a match. The second option is a possible hypothesis, but the file may also have been there before and been left out by oversight. Today the question will be a different one: what happens if the list itself isn’t trustworthy."
     },
     "rep-2": {
-      "enunciado": "Follow this program without running it:\n\n```python\nvistas = {}\nintentos = 0\nfor letra in [\"p\", \"c\", \"m\", \"c\", \"p\"]:\n    intentos = intentos + 1\n    if letra in vistas:\n        print(intentos, vistas[letra])\n        break\n    vistas[letra] = intentos\n```\n\nWhat does it print?",
+      "enunciado": "Follow this program without running it:\n\n```python\nvistas = {}\nintentos = 0\nfor letra in [\"p\", \"c\", \"m\", \"c\", \"p\"]:\n    intentos = intentos + 1\n    if letra in vistas:\n        print(intentos, vistas[letra])\n        break\n    vistas[letra] = intentos\n```\n\n`break` ends the loop right there. What does it print?",
       "opciones": [
         "`4 2`",
         "`5 1`",

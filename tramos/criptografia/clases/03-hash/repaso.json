@@ -14,7 +14,7 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Seguí este programa sin correrlo:\n\n```python\nvistas = {}\nintentos = 0\nfor letra in [\"p\", \"c\", \"m\", \"c\", \"p\"]:\n    intentos = intentos + 1\n    if letra in vistas:\n        print(intentos, vistas[letra])\n        break\n    vistas[letra] = intentos\n```\n\n¿Qué muestra?",
+      "enunciado": "Seguí este programa sin correrlo:\n\n```python\nvistas = {}\nintentos = 0\nfor letra in [\"p\", \"c\", \"m\", \"c\", \"p\"]:\n    intentos = intentos + 1\n    if letra in vistas:\n        print(intentos, vistas[letra])\n        break\n    vistas[letra] = intentos\n```\n\n`break` termina el bucle en ese momento. ¿Qué muestra?",
       "tipo": "opcion",
       "opciones": [
         "`4 2`",
