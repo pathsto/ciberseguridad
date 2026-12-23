@@ -1,0 +1,32 @@
+{
+  "original": "de050b2e041e",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A stolen device has a remote session open on a map archive's server. It got in with a key the server has on record. The person in charge deletes that key from the server. What happens to the session that was already open?",
+      "opciones": [
+        "It's cut: the server no longer recognises that key",
+        "It stays open: the key is checked on getting in",
+        "It's cut as soon as whoever stole the device types something"
+      ],
+      "explicacion": "It stays open. The key is checked on getting in, and that entry has already happened. Deleting it prevents the next one. The most likely mistake is the first option: “withdrawing access” sounds as if it also cut what's under way. You have to find that key's sessions and close them. Then, look at what was done from there, in case another key was added."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. On a publisher's server, `/etc/ssh/sshd_config` first includes the files in `sshd_config.d/`. One says `PasswordAuthentication yes`. Further down, the main file says `PasswordAuthentication no`. What does `sshd -T` show?",
+      "opciones": [
+        "`no`: the main file has the last word",
+        "An error: there are two values for the same option",
+        "`yes`: it's the first value read"
+      ],
+      "explicacion": "`yes`. In `sshd_config` the first value read for each option applies, and the `Include` is at the start. The most likely mistake is the first option, because in many programs the last thing written wins. `sshd` doesn't complain about there being two. That's why you look at `sshd -T` instead of reading a single file."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The person in charge of a recycling plant turned off remote passwords and reloaded. In the terminal they had open from before, everything answers fine. They say: “It works, I can close it.” What's missing?",
+      "opciones": [
+        "Getting in with the key on a new connection, without closing the old one",
+        "Closing the old one and getting in again, to see whether the key works",
+        "Running more commands in the old terminal, to be sure"
+      ],
+      "explicacion": "A new connection, with the old one still open. The old terminal got in before the change: its answering doesn't say whether anyone can get in now, and running more commands there adds nothing. Closing first and testing afterwards is the same trial without a net: if the key fails, there's nowhere left to fix it from. It's also still to be tested that a client with a password is left out."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un taller de relojes de sol, el router hace NAT con una sola dirección pública. Dos computadoras abren a la vez una página del mismo servidor. ¿Qué ve el servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos conexiones desde la misma dirección, con puertos distintos",
+        "Dos conexiones desde dos direcciones, con el mismo puerto",
+        "Una sola conexión, que las dos computadoras comparten"
+      ],
+      "correcta": 0,
+      "explicacion": "Dos conexiones desde la dirección del router, con puertos de origen distintos. Como en la clase 14 de Redes de datos, el NAT reemplaza la dirección de adentro, y el puerto permite separar las respuestas. La segunda opción se olvida del NAT: las direcciones de adentro no salen. La tercera confunde compartir la dirección con compartir la conexión. Hoy vas a mirar ese cambio desde los dos lados del router."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "En una captura, `10.2.1.8` manda un `SYN` al puerto 8443 de un servidor. Vuelve un paquete con `RST` y `ACK`. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor aceptó, y falta que `10.2.1.8` confirme",
+        "Algo recibió el pedido y lo rechazó",
+        "El pedido se perdió antes de llegar"
+      ],
+      "correcta": 1,
+      "explicacion": "Hubo un rechazo. Como en la clase 8 de Redes de datos, si nadie atiende ese puerto lo habitual es que vuelva un `RST`. Aceptar se ve distinto: `SYN` y `ACK`. Y si el pedido se hubiera perdido, no habría vuelto nada, que se parece más a un filtro que descarta sin avisar. Hoy una de las preguntas depende de poder ver ese flag."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un club de ajedrez, los registros de la red quedan en una carpeta. ¿Qué acceso sigue el privilegio mínimo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los lea todo el equipo, así cualquiera puede avisar",
+        "Que no los lea nadie, porque hablan de personas",
+        "Que los lea quien revisa las fallas y no los pueda borrar"
+      ],
+      "correcta": 2,
+      "explicacion": "Quien tiene la tarea recibe el permiso que esa tarea necesita, y no más. Como en la clase 14 de Introducción a la seguridad, leer y borrar son permisos distintos. Dárselos a todos suma personas que no los necesitan. No dárselos a nadie vuelve inútil haberlos guardado. Hoy vas a escribir quién lee cada registro."
+    }
+  ]
+}

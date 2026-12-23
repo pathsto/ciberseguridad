@@ -1,0 +1,81 @@
+{
+  "id": "seguridad-sistemas/05",
+  "titulo": "Un permiso prestado: sudo y setuid",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Trabajar en la terminal de una máquina virtual con Debian y manejar un servicio con `systemctl`, como en las clases 3 y 13 de Arquitectura de computadoras y sistemas operativos. Sin máquina virtual, la clase trae salidas guardadas.",
+    "Decir qué puede hacer una cuenta con un archivo y con la carpeta que lo contiene, como en la clase 9 de ese tramo.",
+    "Probar los dos lados de un permiso, como en la clase 14 de Introducción a la seguridad.",
+    "No hace falta haber escrito una regla de sudo: la clase empieza por la primera."
+  ],
+  "entender": [
+    "Por qué una regla corta puede entregar mucho más que la tarea para la que se escribió, y cómo darse cuenta al leerla.",
+    "En qué se diferencia un permiso que está en una regla de uno que está en el archivo de un programa."
+  ],
+  "construir": {
+    "que": "Una regla de sudo para una tarea de dos pasos, con las pruebas de lo que deja y de lo que no, y una lista de los programas setuid de una máquina con el origen y el motivo de cada uno.",
+    "comprobar": "Antes de instalar la regla, escribí qué va a contestar sudo a cada uno de los diez pedidos. Después hacelos con la cuenta de la persona. Si probaste solo los dos que tienen que salir, no sabés si la regla es chica: una que permite todo también los pasa. `bash check.sh` y `sudo bash check.sh instalada` comparan tu regla con la tarea."
+  },
+  "objetivos": [
+    "Escribir una regla de sudo con la cuenta de destino, el comando y los argumentos que pide una tarea, y revisarla antes de instalarla.",
+    "Predecir y comprobar, con la cuenta de la persona, qué pedidos deja pasar una regla y cuáles rechaza.",
+    "Detectar en una regla ya escrita lo que entrega de más, y corregirla.",
+    "Listar los programas setuid de una máquina y justificar cada uno por su origen y por su uso."
+  ],
+  "requiere": [
+    "intro-seguridad/14",
+    "arquitectura-so/09",
+    "arquitectura-so/13"
+  ],
+  "minutos": 278,
+  "bibliografia": [
+    { "ref": "anssi-linux", "grupo": "base", "para_que": "En inglés. Las recomendaciones R39 a R44, sobre sudo, y R56, sobre setuid, son la primera lectura de la práctica." },
+    { "ref": "debian-sudo-es", "grupo": "base", "para_que": "En español. El §8.9.4 presenta sudo y dónde van sus reglas en Debian." },
+    { "ref": "debian-sudo-en", "grupo": "base", "para_que": "La misma sección, en inglés." },
+    { "ref": "sudoers-man", "grupo": "base", "para_que": "En inglés. La referencia de las reglas: argumentos, comodines, orden y los límites de la negación." },
+    { "ref": "sudo-man", "grupo": "base", "para_que": "En inglés. Qué hace `sudoedit` paso por paso, y `sudo -l`." },
+    { "ref": "visudo-man", "grupo": "base", "para_que": "En inglés. Las opciones `-c` y `-f`, para revisar una regla antes de instalarla." },
+    { "ref": "execve-man", "grupo": "base", "para_que": "En inglés. Qué cambia el bit setuid cuando se ejecuta un programa." },
+    { "ref": "dpkg-query-man", "grupo": "base", "para_que": "En inglés. La opción `-S`, que dice qué paquete trae un archivo." },
+    { "ref": "dpkg-man", "grupo": "base", "para_que": "En inglés. La opción `-V`, y por qué no alcanza como control de seguridad." },
+    { "ref": "capabilities-man", "grupo": "profundizar", "para_que": "En inglés. La otra forma de prestarle a un programa una parte de lo que puede root. Alcanza con el comienzo." }
+  ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Lo que necesita Teo (8 min)",
+      "texto": "Caso ficticio. En Vivero Quintral, Teo carga los avisos de riego. Para eso tiene que corregir un archivo y después reiniciar el servicio que lo muestra. Su cuenta no puede hacer ninguna de las dos cosas, y hoy se las pide a Irupé, la encargada. Hay tres propuestas: darle la contraseña de root, ponerlo en el grupo que administra el equipo, o autorizarlo a correr como administrador un script que él mismo escribió y guarda en su carpeta. ¿Qué le darías, y por qué? ¿Qué más podría hacer Teo con cada propuesta, además de su tarea? ¿Cómo comprobarías que le diste solo lo que necesita? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    { "id": "repaso", "tipo": "autoevaluacion", "archivo": "repaso.json", "sin_ia": true, "titulo": "Lo que ya traés (5 min)" },
+    { "id": "lectura", "tipo": "lectura", "archivo": "lectura-1.md", "titulo": "Quién, dónde, como quién y qué (8 min)" },
+    { "id": "chequeo-1", "tipo": "autoevaluacion", "archivo": "chequeo-1.json", "sin_ia": true, "titulo": "Leer la regla (5 min)" },
+    { "id": "lectura-2", "tipo": "lectura", "archivo": "lectura-2.md", "titulo": "Lo que una regla entrega de más (9 min)" },
+    { "id": "chequeo-2", "tipo": "autoevaluacion", "archivo": "chequeo-2.json", "sin_ia": true, "titulo": "¿Qué más puede hacer? (5 min)" },
+    { "id": "lectura-3", "tipo": "lectura", "archivo": "lectura-3.md", "titulo": "Cuando el permiso está en el archivo (8 min)" },
+    { "id": "chequeo-3", "tipo": "autoevaluacion", "archivo": "chequeo-3.json", "sin_ia": true, "titulo": "¿Quién lo puso y para qué? (5 min)" },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/05-un-permiso-prestado",
+      "verifica": "labs/05-un-permiso-prestado/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Una regla para Teo (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate dónde está el permiso, en una regla o en un archivo, y qué pasa con lo que la regla no dice.",
+      "titulo": "La guía de permisos del vivero (17 min)"
+    },
+    { "id": "final", "tipo": "autoevaluacion", "archivo": "autoevaluacion.json", "sin_ia": true, "titulo": "Casos nuevos (23 min)" },
+    { "id": "entrega", "tipo": "entrega", "plantilla": "entrega.md", "va_a": "progreso", "titulo": "Tu decisión revisada (20 min)" }
+  ]
+}

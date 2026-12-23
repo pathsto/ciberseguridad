@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un agente, un programa que trabaja solo, riega dos invernaderos según órdenes firmadas. El nombre del invernadero viaja al lado de la orden, sin firmar. Alguien lo cambió en el camino y se regó el que no era. ¿Qué cambio alcanza para que se note?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar al lado también un hash del nombre",
+        "Poner el nombre adentro de lo que se firma",
+        "Cifrar el nombre con la clave pública del agente"
+      ],
+      "correcta": 1,
+      "explicacion": "Ponerlo adentro de lo que se firma. Así, cambiar el nombre hace que la firma no pase, sin ninguna pieza nueva. Falta que el agente lea ese nombre y no otro que haya quedado afuera. El hash al lado lo vuelve a calcular quien cambió el nombre. Cifrarlo con la clave pública tampoco frena: esa clave puede tenerla cualquiera, que cifra el nombre que quiera. El error más probable es sumar algo donde alcanzaba con mover un dato."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un cine, la boletería y la cafetería le mandan pedidos al depósito. Los tres comparten una clave y cada pedido lleva un MAC. Adentro de lo autenticado va el campo `emisor`. Llega un pedido enorme que dice `emisor: boletería`, y el MAC pasa. En la boletería juran que no lo mandaron. ¿Mover algún dato permitiría saber quién fue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: poner también la hora adentro de lo autenticado",
+        "Sí: poner el nombre de quien recibe en lugar del de quien manda",
+        "No: cualquiera de los tres pudo escribir ese campo"
+      ],
+      "correcta": 2,
+      "explicacion": "No. El campo ya está adentro, y el MAC dice que lo escribió alguien con la clave. La tienen los tres. Ningún dato puede distinguir a personas que usan la misma clave. Acá sí hay que cambiar algo: una clave distinta entre el depósito y cada uno, o una firma por área. Con claves separadas, el depósito sabe cuál fue. Si además tiene que mostrárselo a otra persona, hace falta la firma."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un museo de mapas recibe archivos firmados enteros, y comprueba la firma con una clave de su lista. Al lado viaja además el SHA-256 del archivo, sin firmar, y el programa también lo comprueba. ¿Qué hacés con ese hash?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo saco: la firma ya detecta esos cambios",
+        "Lo cambio por SHA-512, que es más largo",
+        "Lo firmo aparte, para que nadie lo pueda reemplazar"
+      ],
+      "correcta": 0,
+      "explicacion": "Sacarlo. Todo lo que detecta el hash lo detecta también la firma, incluso un archivo dañado al copiarlo. Y quien cambie el archivo a propósito vuelve a calcular el hash. Uno más largo tiene el mismo problema, porque el defecto es dónde está. Firmarlo aparte no está roto, pero agrega otra firma para decir lo que la primera ya decía. Una comprobación que no agrega nada confunde a quien lee el programa."
+    }
+  ]
+}

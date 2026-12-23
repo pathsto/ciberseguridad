@@ -1,0 +1,32 @@
+{
+  "original": "21951bde0890",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A herbarium uses the two rules `required pam_unix.so`, one `auth` and the other `account`. A person’s account expired yesterday. Today they type their right password. Which rule keeps them out?",
+      "opciones": [
+        "The `account` one",
+        "The `auth` one",
+        "Both"
+      ],
+      "explicacion": "The `account` one. The password is the right one, so `auth` says yes. The other one looks at the date. The most likely mistake is to think that an expired account no longer has a password: the hash is still there and still matches."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Someone left a chess club. To close their access to the server, only their password was locked, with `usermod --lock`. What’s left to look at?",
+      "opciones": [
+        "Nothing: without a password there’s no way to prove who they are",
+        "Whether they can get in some other way, because the account hasn’t expired",
+        "Whether the hash is still in the file, because it can be used to get in"
+      ],
+      "explicacion": "Whether there’s another way in. `--lock` makes no password match, and it doesn’t touch the date: for the `account` rule, the account is still in order. An SSH key, for example, doesn’t go through the password. The most likely mistake is the first. As for the third: the hash can’t be typed in place of the password."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In an invented `/etc/shadow` file, the hashes for `alba` and `simon` both begin with `$y$j9T$` and then go on differently. What can be said?",
+      "opciones": [
+        "That they have different passwords",
+        "That they were made with the same method and the same parameters",
+        "That they have the same salt, because the beginning matches"
+      ],
+      "explicacion": "The same method, yescrypt, and the same parameters. The salt comes next, and it doesn’t match. The most likely mistake is the first: with different salts, the same password also gives different results, so you can’t tell by looking whether they chose the same one."
+    }
+  }
+}

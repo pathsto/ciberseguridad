@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una persona entra a un servidor con Debian 13, con la configuración de SSH que trae, usando una clave guardada en su computadora. Deja el trabajo y alguien corre `sudo passwd -l` con su cuenta, sin tocar nada más. ¿Puede seguir entrando?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la clave pide la contraseña de la cuenta para abrir",
+        "No: ese comando cierra la cuenta entera",
+        "Sí: la clave no usa la contraseña de la cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. `passwd -l` bloquea la contraseña, y la clave es otra entrada. La segunda opción es el error más común, y lo comete quien ve la `L` y da la baja por hecha. La primera confunde dos cosas: una clave puede estar protegida con una frase, pero esa frase vive en la computadora de la persona y el servidor nunca la ve. Falta vencer la cuenta."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. `sudo passwd -S olga` muestra `P` en la segunda columna. `sudo chage -l olga` dice `Account expires : Mar 10, 2025`. Hoy es una fecha de 2026. ¿Olga puede entrar con su contraseña?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la contraseña es buena y la cuenta ya venció",
+        "Sí: la `P` dice que la contraseña sirve",
+        "Sí, pero el sistema le va a pedir que la cambie"
+      ],
+      "correcta": 0,
+      "explicacion": "No puede. La contraseña contesta quién es, y la cuenta vencida no deja pasar. Es el caso opuesto al de la `L` con una clave: acá la contraseña se ve bien y la puerta está cerrada. La segunda opción mira un solo comando. La tercera describe lo que pasa cuando vence la contraseña, `Password expires`, que es otro renglón."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un becario trabaja hasta el viernes 15 de enero inclusive, de 9 a 17. Le crean la cuenta con vencimiento, para no depender de que alguien se acuerde. ¿Qué fecha va en `chage -E`?",
+      "tipo": "opcion",
+      "opciones": [
+        "La del 14 de enero, el último día completo antes de irse",
+        "La del 15 de enero, su último día de trabajo",
+        "La del 16 de enero, el primer día sin acceso"
+      ],
+      "correcta": 2,
+      "explicacion": "La del 16. La fecha es el primer día en que la cuenta ya no se puede usar. Con la del 15, el viernes a la mañana no entra. Ese es el error más probable, porque «vence el 15» se lee en castellano como «sirve hasta el 15». Con la del 14 pierde dos días. Conviene probar una vez con una cuenta de prueba, como en la práctica, y no confiar en cómo suena."
+    }
+  ]
+}
