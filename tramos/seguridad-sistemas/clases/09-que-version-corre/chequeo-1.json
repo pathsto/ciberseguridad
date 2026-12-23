@@ -5,7 +5,7 @@
       "enunciado": "Caso ficticio. Alguien cambia un paquete en un espejo de Debian. También corrige la lista `Packages` para que el hash coincida, y deja `InRelease` como estaba. ¿Dónde se nota?",
       "tipo": "opcion",
       "opciones": [
-        "En la firma de `InRelease`, que deja de verificar",
+        "En la firma de `InRelease`, que deja de verificar con esos cambios",
         "En el hash de `Packages`, que no es el que dice `InRelease`",
         "En el hash del paquete, que no es el que dice `Packages`"
       ],
@@ -19,7 +19,7 @@
       "opciones": [
         "Que se comprobó mal: un paquete con ese fallo no puede verificar",
         "Que alguien cambió el paquete después de que Debian lo publicara",
-        "Que hizo su trabajo: dice de dónde vino, no si el programa tiene fallos"
+        "Que hizo su trabajo: dice de dónde vino, no si tiene fallos"
       ],
       "correcta": 2,
       "explicacion": "Que hizo su trabajo. La firma dice quién publicó la lista y que lo que bajaste es lo que esa lista nombra. Un fallo que ya estaba en el programa llega intacto, igual que todo lo demás. La segunda opción es la más tentadora, porque busca un culpable en el camino; pero si alguien lo hubiera cambiado en el camino, algún hash no coincidiría. Para el fallo hay otra pregunta: si la versión instalada trae el arreglo."

@@ -19,7 +19,7 @@
       "opciones": [
         "Que el archivo es el del autor: para cambiarlo habría que romper el hash",
         "Que el archivo tiene un problema: un sitio tomado no puede dar un hash correcto",
-        "Que el archivo es el que describe ese `.txt`, y nada sobre quién escribió los dos"
+        "Que el archivo es el que describe ese `.txt`, y nada sobre quién lo hizo"
       ],
       "correcta": 2,
       "explicacion": "Que coincide con ese `.txt`. Como en la clase 2 de Introducción a la seguridad, un hash compara contenidos. Quien controla el sitio puede cambiar el archivo, calcular el hash nuevo y cambiar también el `.txt`: no hay nada que romper. La segunda opción exagera: que hayan entrado no prueba que hayan cambiado este archivo. Hoy vas a ver cómo se corta ese problema: la lista de hashes va firmada."

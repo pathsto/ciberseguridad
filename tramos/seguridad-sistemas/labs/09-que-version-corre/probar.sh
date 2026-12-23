@@ -114,7 +114,7 @@ probar_copia() { # CODIGO TEXTO, y la copia por la entrada
     cat > "$indice/alterado"
     espera "$1" "$2" firma
 }
-sed 's/^Suite: stable$/Suite: oldstable/' "$indice/InRelease" | probar_copia 0 'tu copia alterada no'
+sed 's/^Suite: stable/Suite: oldstable/' "$indice/InRelease" | probar_copia 0 'tu copia alterada no'
 sed '/^Suite: /d' "$indice/InRelease" | probar_copia 0 'tu copia alterada no'
 sed 's/$/\r/; s/^Label: Debian/Label: Debiam/' "$indice/InRelease" | probar_copia 0 'tu copia alterada no'
 probar_copia 1 'todavía verifica' < "$indice/InRelease"

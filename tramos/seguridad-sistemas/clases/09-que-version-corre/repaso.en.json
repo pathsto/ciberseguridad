@@ -1,0 +1,32 @@
+{
+  "original": "ae1c5b0c1b4f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a library they edit the configuration file of a web server that’s running. The new file is written correctly. Nobody touches anything else. Which configuration does the server answer with a minute later?",
+      "opciones": [
+        "With the new one: the file on disk has already changed and is written correctly",
+        "With the old one: it’s the one it loaded, and nobody asked it to read again",
+        "With neither: when the file changes, the server stops answering"
+      ],
+      "explicacion": "With the old one. As in class 13 of Architecture, what’s written on disk and what’s loaded are two different states, and each is checked separately. The most likely mistake is the first: looking at the file and taking it for granted that it’s in use. It took a `reload` and then a test. The same difference comes back today, but with the whole program instead of its configuration."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A file is downloaded from a site together with a `.txt` that has its hash. The hash you calculate matches. Later you find out that someone had taken control of that site. What does the match tell you?",
+      "opciones": [
+        "That the file is the author’s: to change it you’d have to break the hash",
+        "That the file has a problem: a taken-over site can’t give a correct hash",
+        "That the file is the one that `.txt` describes, not who wrote it"
+      ],
+      "explicacion": "That it matches that `.txt`. As in class 2 of Introduction to security, a hash compares contents. Whoever controls the site can change the file, calculate the new hash and change the `.txt` too: there’s nothing to break. The second option exaggerates: someone getting in doesn’t prove that they changed this file. Today you’ll see how that problem is cut off: the list of hashes is signed."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. You open the same drawing program twice and start a different drawing in each window. How many programs and how many processes are there?",
+      "opciones": [
+        "One program and two processes",
+        "Two programs and two processes",
+        "Two programs and one process"
+      ],
+      "explicacion": "One program and two processes. It’s class 4 of Architecture: the program is the file on disk, and each time it’s run there’s a new process, with its own memory and number. Counting two programs mixes up the file with what’s running. Today that difference decides whether an update already helps: the file is changed, and the processes that were already there carry on."
+    }
+  }
+}

@@ -31,7 +31,7 @@
       "opciones": [
         "Que está al día: si no, algún archivo aparecería como borrado",
         "Que `/proc` falla: un equipo así tiene que mostrar archivos borrados",
-        "Que usa los archivos que hay ahora en el disco, sean de la versión que sean"
+        "Que usa los archivos que hay ahora, de la versión que sean"
       ],
       "correcta": 2,
       "explicacion": "Que usa lo que hay en el disco. `(deleted)` aparece cuando el archivo fue reemplazado o borrado, y acá nadie reemplazó nada. La respuesta a la tercera pregunta está bien, y la de la segunda puede estar mal: falta ver si esa versión trae el arreglo. La primera opción es el error más peligroso, porque termina en «todo en orden» con un programa de hace un año."

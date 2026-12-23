@@ -5,8 +5,8 @@
       "enunciado": "Caso ficticio. Tadeo tiene Debian 13 y un paquete en la versión `2.4.1-3+deb13u2`. El proyecto original avisa: «corregido en la 2.5.0». En el rastreador, la tabla de arreglos tiene una sola fila: `(unstable)`, con `2.4.1-3`. ¿El fallo alcanza a la versión de Tadeo?",
       "tipo": "opcion",
       "opciones": [
-        "No: su versión es posterior a la que trae el arreglo",
-        "Sí: la 2.4.1 es anterior a la 2.5.0 del aviso",
+        "No: es posterior a la que trae el arreglo",
+        "Sí: la 2.4.1 es anterior a la 2.5.0 que nombra el aviso",
         "No se sabe: falta una fila que diga `trixie`"
       ],
       "correcta": 0,
@@ -31,7 +31,7 @@
       "opciones": [
         "Nada: si la función no se usa, el fallo no está en esa versión",
         "Reinstalar la misma versión, para que el informe deje de marcarla",
-        "Comprobar que no se usa, anotarlo y actualizar cuando haya arreglo"
+        "Comprobarlo, anotarlo y actualizar cuando haya arreglo"
       ],
       "correcta": 2,
       "explicacion": "Comprobarlo, dejarlo escrito y actualizar cuando se pueda. No usar una función baja la urgencia. No saca el código: el fallo sigue en esa versión, y mañana alguien puede prender la función o instalar otro programa que la use. La primera opción mezcla «alcanza a la versión» con «se puede aprovechar en este equipo». La segunda no cambia nada: es la misma versión."
