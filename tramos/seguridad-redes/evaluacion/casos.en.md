@@ -1,5 +1,5 @@
 ---
-original: 9bae57af609e
+original: 20731b57f64d
 ---
 
 # Cases to validate yourself in Network security and monitoring
@@ -22,7 +22,7 @@ Each case has six questions, one per criterion on the checklist. In the first pa
 **What holds for all four cases**
 
 - **The filter** is the `forward` chain of `r1`, the router that joins the zones. It is read from top to bottom, the first rule that matches decides and, if none matches, the `drop` policy discards without telling anyone. In the tables, “no answer” means that 3 seconds went by and nothing came back.
-- **The sensor** is `tcpdump`. After `-i` comes the interface of `r1` where it watches, and after `-w`, the file where it saves.
+- **The sensor** is `tcpdump`. After `-i` comes the interface of `r1` where it watches, and after `-w`, the file where it saves. It starts again in each round.
 - **Suricata** compares what the sensor saw with its rules and writes each alert in `eve.json`. A script reads that file and writes the notices, which are the only thing anyone looks at.
 - **The sensor test** is a request for `/prueba` (“test”) made on purpose, with the round number (`ronda`). If its alert is there, the script writes `TEST` and the zone.
 - **The incident records** are complete and have the right time, unless the case says otherwise. The `Z` or “UTC” is the reference time; `-03:00` means three hours behind UTC.
@@ -287,7 +287,7 @@ T2  8 December, 23:51:00  it ends: 340 files scanned
    - a) “Since none of the 340 names exists, none of them left the network.”
    - b) “At 02:51:31, `10.122.1.15` began to exchange packets with the address it had received for `avisos.huellas.test`.”
    - c) “The antivirus made the 340 queries.”
-   - d) “The antivirus scan started almost three hours before the queries.”
+   - d) “The antivirus scan started three hours before the queries.”
    - e) “The antivirus licence has expired.”
 6. **Two earlier stages.** **(a)** From *Data networks*: someone wants the filter to answer with an RST instead of discarding in silence. Which packets would you see at `box0` if `taller` tries to open `turnos`, TCP 80, with `drop` and with the RST? If `taller` gets an RST, can it be sure that no program is listening on `turnos`? **(b)** From *Introduction to security*: defence in depth combines preventing, detecting and responding. Which layer is each of the pieces that failed in round 1, and which one is still missing if nobody knows what to do when “A booking is deleted” arrives?
 

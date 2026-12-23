@@ -18,7 +18,7 @@ Cada caso trae seis preguntas, una por criterio de la lista. En la primera parte
 **Lo que vale para los cuatro casos**
 
 - **El filtro** es la cadena `forward` de `r1`, el router que une las zonas. Se lee de arriba abajo, decide la primera regla que coincide y, si no coincide ninguna, la política `drop` descarta sin avisar. En las tablas, «sin respuesta» quiere decir que pasaron 3 segundos y no volvió nada.
-- **El sensor** es `tcpdump`. Después de `-i` va la interfaz de `r1` donde mira, y después de `-w`, el archivo donde guarda.
+- **El sensor** es `tcpdump`. Después de `-i` va la interfaz de `r1` donde mira, y después de `-w`, el archivo donde guarda. Arranca de nuevo en cada ronda.
 - **Suricata** compara lo que vio el sensor con sus reglas y escribe cada alerta en `eve.json`. Un script lee ese archivo y escribe los avisos, que son lo único que alguien mira.
 - **La prueba del sensor** es un pedido a `/prueba` que se hace a propósito, con el número de ronda. Si su alerta está, el script escribe `PRUEBA` y la zona.
 - **Los registros del incidente** están completos y tienen la hora bien puesta, salvo que el caso diga otra cosa. La `Z` o «UTC» es la hora de referencia; `-03:00` quiere decir tres horas detrás de UTC.
@@ -283,7 +283,7 @@ T2  8 de diciembre, 23:51:00  termina: 340 archivos revisados
    - a) «Como ninguno de los 340 nombres existe, ninguno salió de la red.»
    - b) «A las 02:51:31, `10.122.1.15` empezó a intercambiar paquetes con la dirección que había recibido por `avisos.huellas.test`.»
    - c) «Las 340 consultas las hizo el antivirus.»
-   - d) «La revisión del antivirus empezó casi tres horas antes que las consultas.»
+   - d) «La revisión del antivirus empezó tres horas antes que las consultas.»
    - e) «La licencia del antivirus está vencida.»
 6. **Dos tramos anteriores.** **(a)** De *Redes de datos*: alguien quiere que el filtro conteste con un RST en lugar de descartar en silencio. ¿Qué paquetes se verían en `box0` si `taller` intenta abrir `turnos`, TCP 80, con `drop` y con el RST? Si a `taller` le llega un RST, ¿puede asegurar que en `turnos` no hay ningún programa escuchando? **(b)** De *Introducción a la seguridad*: la defensa en capas combina prevenir, detectar y responder. ¿Qué capa es cada una de las piezas que fallaron en la ronda 1, y cuál sigue faltando si nadie sabe qué hacer cuando llega «Borran un turno»?
 
