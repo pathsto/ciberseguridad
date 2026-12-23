@@ -1,0 +1,130 @@
+{
+  "id": "economia/09",
+  "titulo": "El riesgo en dinero, con un rango",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Calcular un valor esperado: cada resultado por su probabilidad, y sumar.",
+    "Encontrar una mediana y un percentil en una lista ordenada. La clase los recuerda con un ejemplo.",
+    "Multiplicar probabilidades de cosas que no se influyen, como que no pase nada en doce meses seguidos.",
+    "Copiar una fórmula en una hoja de cálculo, o correr un programa de Python que ya está escrito. Hay una salida para quien no pueda usar ninguna de las dos cosas."
+  ],
+  "entender": [
+    "Por qué un promedio bien calculado puede no parecerse a ningún año.",
+    "Por qué el percentil 95 no es lo peor que puede pasar.",
+    "Por qué simular más años achica la diferencia entre corridas y no lo que no se sabe."
+  ],
+  "construir": {
+    "que": "Una hoja o un programa que simula mil años de incidentes con tres probabilidades, y dos frases que dicen el riesgo con su rango, su origen y lo que no se sabe.",
+    "comprobar": "Los años sin pérdidas tienen que rondar 0,97 elevado a 12, unos 694 de cada mil, y el promedio, 12 por 0,03 por 20 000, 7200. Para saber si la hoja detecta un error, poné antes la probabilidad en 0: los mil años tienen que dar cero. Después ponela en 1: ninguno puede dar cero, y el promedio tiene que rondar 240 000."
+  },
+  "objetivos": [
+    "Leer una distribución de pérdidas por año con el promedio, la mediana, el percentil 95 y la probabilidad de pasar un monto.",
+    "Pedir una estimación con tres valores y anotar de dónde sale.",
+    "Simular mil años de incidentes y comprobar el resultado con una cuenta aparte.",
+    "Separar lo que cambia por el sorteo de lo que cambia porque no se conoce la probabilidad.",
+    "Escribir un riesgo en dos frases: qué puede pasar y cada cuánto, de dónde sale y qué no se sabe."
+  ],
+  "minutos": 256,
+  "bibliografia": [
+    {
+      "ref": "nist-8286a",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.3.2.2, sobre estimar con tres valores, y el §2.3.2.4, sobre simular: las dos ideas de la clase. En la práctica se comprueba una de sus cuentas."
+    },
+    {
+      "ref": "python-random-es",
+      "grupo": "base",
+      "para_que": "Qué hacen `random` y `seed`, las dos funciones que usa el programa de la práctica. La página permite cambiar a inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "El informe y los dos últimos años (8 min)",
+      "texto": "Caso ficticio. Una cadena de heladerías tiene un informe que dice: «Por incidentes informáticos perdemos 6000 por año». Hace dos años hubo un solo incidente y costó 60 000. El año pasado no hubo ninguno. Una persona dice: «El informe exagera». Otra contesta: «Al contrario, se quedó corto». ¿Se puede saber con esos dos años si el informe está mal? ¿Qué le preguntarías a quien lo escribió? ¿Cómo escribirías la frase para que nadie se sorprenda? Contestá sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un promedio que no le pasa a nadie",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Leer una distribución (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "De dónde sale cada número",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Estimar con tres valores (6 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Simular, y saber qué sigue sin saberse",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Sorteo o falta de datos (7 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Mil años de una editorial",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de las mudanzas (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada número, preguntate si habla del año del medio, del total repartido o de los años más caros. Después fijate si cambia por el sorteo o por la probabilidad que alguien escribió."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "El riesgo en dos frases (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

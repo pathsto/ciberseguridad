@@ -1,0 +1,24 @@
+{
+  "original": "902a678e19cb",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In each week there’s a 5% probability that the backup fails. Failing in one doesn’t change the probability in the next. What’s the probability of going 8 weeks without any failure?",
+      "respuesta_modelo": "About 66%: 0.95 multiplied by itself 8 times, 0.663.",
+      "explicacion": "For none to fail, the first has to go well and the second and all the others: you multiply 0.95 eight times. If you got 60%, you subtracted 5 eight times. That calculation counts the cases where more than one week fails too many times, and with 21 weeks it would give less than zero."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Seven requests took 2, 2, 3, 3, 4, 5 and 51 minutes. How long does the request in the middle take? How much time has to be set aside for another 70 like these?",
+      "respuesta_modelo": "The one in the middle, 3 minutes. For 70 you have to set aside about 700 minutes: the seven add up to 70, 10 each on average.",
+      "explicacion": "The median describes an ordinary request, and the average works for a total. With the median you’d set aside 210 minutes, and a single request like the 51 takes almost a quarter of that. Both numbers are correct: they answer different questions."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Automating a task is worth it as long as failures don’t go over 9% and maintenance doesn’t go over 6 hours per month. Failures are estimated at 4%, and could be between 3 and 5. Maintenance is estimated at 5 hours, and could be between 3 and 8. What do you find out before deciding?",
+      "opciones": [
+        "The failures",
+        "The maintenance",
+        "Nothing: with both estimates it’s worth it"
+      ],
+      "explicacion": "The maintenance: it could be 5 and it’s worth it, or 8 and it isn’t. Failures, even at their worst value, 5%, are a long way from 9. Looking only at the estimates leaves out that one of them can cross its threshold."
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa de reparto tiene 500 teléfonos. En un año, cada uno tiene un 10 % de probabilidad de romperse, y que se rompa uno no cambia nada para los otros. Reponerlo cuesta 200. Hay que estimar el gasto total del año. ¿Qué número usás?",
+      "opciones": [
+        "El promedio por teléfono, 20, por 500: 10 000",
+        "El percentil 95 por teléfono, 200, por 500: 100 000",
+        "La mediana por teléfono, 0, por 500: nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Acá el promedio es el número indicado: son muchos casos chicos y separados, y el total va a quedar cerca de 10 000. 100 000 supone que se rompen todos el mismo año. La mediana es correcta para un teléfono, que lo más probable es que no se rompa, pero no sirve para sumar. El promedio engaña cuando pocos casos deciden el resultado, no siempre."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. De mil años simulados, 620 no pierden nada, 310 pierden 2000, 50 pierden 20 000 y 20 pierden 80 000. Calculá el promedio, la mediana, el percentil 95 (el lugar 950) y la probabilidad de perder más de 50 000. ¿Cuál le dirías primero a una organización que no podría pagar 50 000?",
+      "respuesta_modelo": "Promedio, 3220. Mediana, 0. Percentil 95, 20 000. Más de 50 000: 20 de mil, 2 de cada 100 años. Le diría primero ese último.",
+      "explicacion": "Las pérdidas suman 620 000, 1 000 000 y 1 600 000: 3 220 000 entre mil años. Hasta el lugar 930 se pierden 2000 o menos; del 931 al 980, 20 000, y ahí cae el 950. Los otros tres números no avisan que hay años de 80 000."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un modelo supone un 2 % de probabilidad de incidente por mes, uno por mes como máximo. Después aparece un registro completo de los últimos 24 meses: hubo incidentes en 5. Nada cambió en la organización desde entonces. ¿Qué hacés con el modelo?",
+      "opciones": [
+        "Lo dejo: con una probabilidad baja, a veces salen varios seguidos",
+        "Simulo más años, para que el resultado sea más firme",
+        "Reviso la probabilidad: con 2 % se esperaba medio incidente en 24 meses"
+      ],
+      "correcta": 2,
+      "explicacion": "24 por 0,02 es 0,48. Con esa probabilidad, llegar a 5 o más pasa cerca de una vez en diez mil: el azar no alcanza para explicarlo. Cinco de 24 son 21 % de los meses, y con tan pocos datos también lleva su rango. Simular más años con el 2 % repite el mismo supuesto."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En 8 de cada 100 años, una fundación pierde más de lo que puede pagar. Que pase un año no cambia el siguiente. ¿Qué probabilidad hay de que pase al menos una vez en 5 años? Alguien contestó 8 %, porque «es la probabilidad por año». ¿Qué le decís?",
+      "respuesta_modelo": "Cerca de 34 %: que no pase en ninguno es 0,92 elevado a 5, 0,659, y 1 menos eso es 0,341. El 8 % vale para un año solo.",
+      "explicacion": "Se calcula primero que no pase nunca. Sumar cinco veces 8 da 40 % y se pasa, porque cuenta dos veces los casos en que ocurre más de una vez. Una probabilidad siempre va con su plazo: por mes, por año o en cinco años."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una empresa pagó 5000 por un estudio que afina la probabilidad de un incidente. Falta pagar 2000 para terminarlo. Ya se sabe que está entre 2 y 5 % por mes, y que la medida que tienen en vista conviene con cualquier valor de ese rango. Alguien dice: «Con 5000 puestos, hay que terminarlo». ¿Qué conviene?",
+      "respuesta_modelo": "No terminarlo, si solo sirve para esa decisión. Los 5000 ya se gastaron y no vuelven con ninguna de las dos opciones. Los 2000 que faltan comprarían un dato que no cambia lo que van a hacer.",
+      "explicacion": "Hay dos preguntas. Lo ya gastado no decide. Y averiguar algo vale cuando la respuesta puede cambiar la decisión, no cuando solo achica un rango. Si el dato hiciera falta para otra cosa, como elegir un seguro, habría que contarlo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Con la probabilidad mensual que estimó una persona, una simulación de mil años dio 800 sin pérdidas y 40 con más de 20 000. ¿Qué frase se puede poner en el informe?",
+      "opciones": [
+        "«El año que viene vamos a perder entre 0 y 20 000»",
+        "«Si la estimación es correcta, unos 4 de cada 100 años pasan los 20 000»",
+        "«Hay un 80 % de seguridad de que la estimación es correcta»"
+      ],
+      "correcta": 1,
+      "explicacion": "40 de mil son 4 de cada 100, y la frase dice de qué depende. La primera promete algo que los mismos datos contradicen: puede pasar los 20 000. La tercera confunde dos cosas: 80 % es la parte de los años sin pérdidas dentro del modelo, y nada en la simulación mide si la estimación es buena."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un teatro escribió: «Por incidentes perdemos 5295 por año». Simuló mil años con un 1 % por mes y mil con un 3 %. Con 1 %, 883 terminan sin pérdidas, el promedio es 1873 y 21 pasan los 25 000. Con 3 %, 694, 5295 y 71. La probabilidad la estimó la directora técnica; los costos salen de tres facturas. Reescribilo en dos frases.",
+      "respuesta_modelo": "«Entre 7 y 9 de cada 10 años terminan sin pérdidas; entre 2 y 7 de cada 100 pasan los 25 000, y el promedio a la larga está entre 1900 y 5300 por año. Sale de una probabilidad de 1 a 3 % por mes que estimó la directora técnica y de solo tres facturas; no sabemos si un incidente puede costar bastante más que esas».",
+      "explicacion": "Tienen que estar el año común, el año malo con su frecuencia, el rango, de dónde sale y qué no se sabe. Si solo escribiste «entre 1873 y 5295», diste el rango del promedio: falta que la mayoría de los años no pierde nada. Y «5295» promete una exactitud que tres facturas no dan."
+    }
+  ]
+}

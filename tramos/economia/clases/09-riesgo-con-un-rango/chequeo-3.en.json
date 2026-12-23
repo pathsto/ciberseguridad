@@ -1,0 +1,28 @@
+{
+  "original": "b64a3817c88a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The nursery accepts going over 20,000 in 3 out of every 100 years, at most. With 1% per month it was 11 years out of a thousand; with 2%, between 20 and 24; with 5%, 51. What’s best to do first?",
+      "opciones": [
+        "Simulate a hundred thousand years at 2%, so the result is more exact",
+        "Average the five runs and compare that number with the 3%",
+        "Find out how often it really happens, for example from old invoices and emails"
+      ],
+      "explicacion": "Find out the frequency: at 2% it’s within what it accepts and at 5% it isn’t. The three runs at 2% already agree on that, so more years would give the same yes with more decimals. Averaging the five mixes three different answers, and the result depends on how many runs you did of each."
+    },
+    "c3-2": {
+      "enunciado": "With 2% per month, the separate calculation gives about 785 years with no losses out of every thousand. Three runs gave 780, 786 and 773. You redo the sheet and the fourth gives 640. What do you do?",
+      "opciones": [
+        "I look for a mistake in the sheet",
+        "I accept it, because each draw gives something different",
+        "I use the average of the four, 745"
+      ],
+      "explicacion": "Look for a mistake. The other three were within 12 of 785, and this one was 145 away. Chance moves the result, but not that much. Averaging hides the fault inside a number that looks reasonable. The first thing to look at is which probability was left in and whether the formulas take in all twelve months."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A report says: “We simulated a million years, so the probability of losing more than 50,000 is exactly 4.13%”. One person estimated how often incidents happen. Which part holds and how would you write it?",
+      "respuesta_modelo": "What holds is that, with that input data, the result hardly changes from one run to another. “Exactly” doesn’t: if the estimated frequency changes, so does the 4.13. I’d write: “about 4 out of every 100 years, if the frequency one person estimated is correct”, and I’d give the result with a lower one and a higher one.",
+      "explicacion": "A million simulated years don’t add a single observation. The decimals show how much was drawn, not how much is known. The doubt that’s left is in the frequency, and you show it by repeating the calculation with others."
+    }
+  }
+}

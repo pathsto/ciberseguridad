@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un taller, cada año hay 1 posibilidad en 10 de tener un incidente que cuesta 50 000. Nunca hay más de uno por año. En promedio son 5000 por año. ¿Qué va a mostrar el registro de la mayoría de los años?",
+      "opciones": [
+        "Una pérdida cercana a 5000",
+        "Ninguna pérdida",
+        "Una pérdida menor a 5000, pero no cero"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguna pérdida: en 9 de cada 10 años no pasa nada, y en el otro se pierden 50 000. Los 5000 salen de repartir esa pérdida entre los diez años. Ningún año pierde 5000 ni un monto parecido, porque el incidente cuesta 50 000 o no ocurre."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. De mil años posibles, una organización no pierde nada en 700, pierde 4000 en 240, 30 000 en 40 y 90 000 en 20. Puede pagar hasta 10 000 en un año. ¿Qué número dice cada cuánto no le va a alcanzar?",
+      "opciones": [
+        "El promedio, 3960: es menos de 10 000",
+        "La mediana, 0: es menos de 10 000",
+        "La probabilidad de pasar 10 000: 6 de cada 100 años"
+      ],
+      "correcta": 2,
+      "explicacion": "No alcanza en 40 más 20 años de mil, 6 de cada 100. El promedio y la mediana están bien calculados, pero contestan otra cosa: cuánto se va por año a la larga y cómo es el año del medio. Los dos quedan por debajo de 10 000 y ninguno avisa que hay años de 90 000."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "En esa misma organización, alguien ordena los mil años, mira el lugar 950 y escribe: «El percentil 95 es 30 000, así que lo peor que nos puede pasar es perder 30 000». ¿Qué está bien y qué está mal?",
+      "respuesta_modelo": "El percentil está bien: los primeros 940 años pierden 4000 o menos, y del 941 al 980 pierden 30 000. Está mal decir que es lo peor: 20 años de mil pierden 90 000.",
+      "explicacion": "El percentil 95 deja afuera hasta un 5 % de los años, y no dice cuánto se pierde en ellos. Ahí puede estar justo el año que más importa. Por eso conviene agregar cada cuánto se pasa un monto que la organización no podría pagar."
+    }
+  ]
+}

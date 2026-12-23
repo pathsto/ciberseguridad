@@ -87,6 +87,7 @@
     {
       "numero": 9,
       "titulo": "El riesgo en dinero, con un rango",
+      "carpeta": "09-riesgo-con-un-rango",
       "practica": "Qué se aprende: expresar un riesgo como una distribución de pérdidas por año, y no como un número solo que parece exacto. Leer en inglés los §§2.3.2.2 y 2.3.2.4 del NIST IR 8286A, sobre estimar con tres valores y simular. Caso ficticio: cada mes hay entre un 1 % y un 4 % de probabilidad de un incidente, y su costo sale de una lista de diez valores igual de probables, con promedio de 20 000: 2000, 3000, 4000, 5000, 6000, 8000, 12 000, 20 000, 40 000 y 100 000. En una hoja de cálculo, o con un programa corto de Python que da la clase, simular mil años de doce meses con un 3 %. Antes, predecir cuántos años terminan sin pérdidas y cuánto se pierde en el año del medio. Anotar promedio, mediana, percentil 95 y probabilidad de perder más de 30 000. Repetir con 1 % y con 4 %. Reescribir «perdemos 7200 por año» en dos frases que digan el rango, de dónde sale y qué no se sabe. Resultado: la tabla y las dos frases. Se comprueba con una cuenta aparte: los años sin pérdidas tienen que rondar 0,97 elevado a 12, y el promedio, 12 × 0,03 × 20 000; repetir la simulación muestra cuánto varía. Usa valor esperado y percentiles, de Probabilidad y estadística. No necesita otra clase del tramo."
     },
     {
