@@ -38,10 +38,10 @@ En la práctica vas a usar una lista de OWASP para revisar permisos. Una lista a
 
 Te quedan dos cosas, y las validás vos, sin esperar a nadie:
 
-- **El proyecto:** la base de una organización ficticia donde trabajan dos personas y un agente, con sus roles, su registro de cambios y su copia restaurada. La consigna trae un prompt para revisarlo con tu propio agente y una lista para hacerlo sin él.
+- **El proyecto:** la base de una organización ficticia donde trabajan dos personas y un agente, con sus roles, su registro de cambios y su copia restaurada. [Validá tu proyecto](https://github.com/pathsto/ciberseguridad/blob/main/tramos/datos/evaluacion/validar-proyecto.md) trae un prompt para revisarlo con tu propio agente y una lista para hacerlo sin él.
 - **La evaluación sin ayuda:** varios días después, tres tareas al azar sobre una copia restaurada de tu base.
 
-Las dos están en la página del tramo. En todas las tareas se pide lo mismo que hoy: escribir qué esperás ver, hacerlo y decir qué no demuestra el resultado.
+Las dos están en la página del tramo. La [evaluación del tramo](https://github.com/pathsto/ciberseguridad/blob/main/tramos/datos/evaluacion/README.md) tiene además casos en papel para prepararte. En todas las tareas se pide lo mismo que hoy: escribir qué esperás ver, hacerlo y decir qué no demuestra el resultado.
 
 ## Decidí sin ayuda
 
