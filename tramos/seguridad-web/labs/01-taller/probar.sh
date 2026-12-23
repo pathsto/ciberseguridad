@@ -237,7 +237,7 @@ PY
     "$python" -B pedir.py ana GET reparaciones > salida 2>&1 && falla 'aceptó una ruta sin /'
 
     echo '== el servidor de verdad'
-    if command -v curl > /dev/null && command -v ss > /dev/null; then
+    if [[ ${conservidor:-si} == si ]] && command -v curl > /dev/null && command -v ss > /dev/null; then
         "$python" -B app.py > servidor.txt 2>&1 & servidor=$!
         for _ in $(seq 50); do curl -s -o /dev/null http://127.0.0.1:8018/salud && break; sleep 0.2; done
         [[ $(curl -s http://127.0.0.1:8018/salud) == '{"base":"responde"}' ]] || { cat servidor.txt; falla 'el servidor no contesta'; }
@@ -246,7 +246,7 @@ PY
         grep -q 'Debug mode: off' servidor.txt || falla 'quedó en modo debug'
         kill "$servidor"; wait "$servidor" 2>/dev/null || true; servidor=''
     else
-        echo 'Sin curl o ss: no se probó.'
+        echo 'Acá no se probó.'
     fi
     echo "== $2: bien"
 }
@@ -261,10 +261,14 @@ else
         "$tmp/entorno-$1/bin/python" -m pip install --quiet --disable-pip-version-check "$3"
         practica "$tmp/entorno-$1/bin/python" "$1"
     }
-    (entorno nueva python3 'Flask==3.1.*')
+    # A la vez, para que tarde menos. Solo la primera levanta el servidor: el puerto es uno.
     viejo=$(ls -d /opt/hostedtoolcache/Python/3.10.*/x64/bin/python3 2>/dev/null | tail -n 1 || true)
     if [[ -n $viejo ]]; then
-        (entorno python310 "$viejo" 'Flask==3.1.0') > "$tmp/viejo.txt" 2>&1 || { cat "$tmp/viejo.txt"; falla 'con Python 3.10'; }
+        (conservidor=no; entorno python310 "$viejo" 'Flask==3.1.0') > "$tmp/viejo.txt" 2>&1 & otro=$!
+    fi
+    (entorno nueva python3 'Flask==3.1.*')
+    if [[ -n $viejo ]]; then
+        wait "$otro" || { cat "$tmp/viejo.txt"; falla 'con Python 3.10'; }
         sed -n '1p;$p' "$tmp/viejo.txt"
     else
         echo 'Sin Python 3.10: no se probó.'

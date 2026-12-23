@@ -155,6 +155,7 @@ def mismo_origen():
 
 
 def antes():
+    request.host  # Si no es uno de TRUSTED_HOSTS, corta acá con un 400.
     if request.method not in ("GET", "HEAD", "OPTIONS") and not mismo_origen():
         abort(403)
     if request.endpoint not in current_app.config["PUBLICAS"] and quien_entro() is None:
