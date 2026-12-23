@@ -37,10 +37,10 @@ for nombre, semilla in (("buscar: una semilla del medio", medio),
                         ("buscar: la primera", desde),
                         ("buscar: la última", hasta)):
     esperado = (semilla, semilla - desde + 1)
-    revisar(nombre, buscar, (con_semilla(semilla), desde, hasta), lambda r: r == esperado,
+    revisar(nombre, buscar, (con_semilla(semilla), desde, hasta), lambda r: r in (esperado, list(esperado)),
             "Tiene que devolver la semilla y los intentos, en ese orden, apenas la encuentra.")
 revisar("buscar: un token que no está", buscar, (con_secrets(), desde, hasta),
-        lambda r: r == (None, hasta - desde + 1),
+        lambda r: r in ((None, hasta - desde + 1), [None, hasta - desde + 1]),
         "Tiene que probar todas las semillas y devolver None y cuántas probó.")
 
 for _ in range(3):

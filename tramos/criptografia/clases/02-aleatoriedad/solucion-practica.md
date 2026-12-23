@@ -108,9 +108,9 @@ El orden cambia si cambia lo que sabe quien ataca. Si pide la recuperación él 
 - **Los 10.000 enlaces al azar** muestran que no entra quien prueba a ciegas. Nadie que conozca el formato va a cambiar la parte que ya sabe. La prueba no se parece a lo que haría quien ataca.
 - **Lo que está bien:** `secrets`, el vencimiento, el uso único y el tope. No hay que tocarlo.
 
-**El cambio más chico.** Hay dos caminos correctos:
+**El cambio más chico.** Vale cualquiera que cumpla la regla. Los más cortos:
 
-1. Tratarlo como código junto con la reparación: sumar una letra da 26⁵ = 11.881.376 valores y cumple la regla, con el tope que ya tiene. Se sigue pudiendo leer por teléfono. Con seis letras en total, 309 millones, queda más lejos de quien prueba en muchas reparaciones.
+1. Tratarlo como código junto con la reparación. Se puede, aunque vaya en un enlace, porque el enlace dice de qué reparación es y hay dónde contar los fallos. Alcanza con dejar cuatro caracteres y elegirlos entre 26 letras y 10 dígitos: 36⁴ = 1.679.616 valores. O con sumar una letra: 26⁵ = 11.881.376. Los dos cumplen, con el tope que ya tiene, y se siguen pudiendo leer por teléfono. Con seis letras en total, 309 millones, queda más lejos de quien prueba en muchas reparaciones.
 2. Tratarlo como enlace: reemplazar las cuatro letras por `secrets.token_urlsafe(16)`. Ya no se lee por teléfono.
 
 **Lo que no se puede saber con lo que hay:** si la página de verdad corta a los 100 fallos y anula el enlace usado. Está escrito en la propuesta; habría que probarlo en el sistema propio.

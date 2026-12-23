@@ -1,5 +1,5 @@
 ---
-original: b5656805714a
+original: 3598c6c74523
 ---
 # A reference solution
 
@@ -111,9 +111,9 @@ The order changes if what the attacker knows changes. If they request the recove
 - **The 10,000 random links** show that someone trying blindly doesn’t get in. Nobody who knows the format is going to change the part they already know. The test isn’t like what an attacker would do.
 - **What’s right:** `secrets`, the expiry, the single use and the cap. No need to touch them.
 
-**The smallest change.** There are two correct ways:
+**The smallest change.** Any change that meets the rule is valid. The shortest ones:
 
-1. Treat it as a code together with the repair: adding one letter gives 26⁵ = 11,881,376 values and meets the rule, with the cap it already has. It can still be read out over the phone. With six letters in total, 309 million, it’s further from someone who tries on many repairs.
+1. Treat it as a code together with the repair. That works even though it goes in a link, because the link says which repair it’s for and there’s somewhere to count the failures. It’s enough to keep four characters and choose them from 26 letters and 10 digits: 36⁴ = 1,679,616 values. Or to add one letter: 26⁵ = 11,881,376. Both meet the rule, with the cap it already has, and can still be read out over the phone. With six letters in total, 309 million, it’s further from someone who tries on many repairs.
 2. Treat it as a link: replace the four letters with `secrets.token_urlsafe(16)`. It can no longer be read out over the phone.
 
 **What can’t be known from what’s there:** whether the page really stops at 100 failures and cancels the used link. It’s written in the proposal; it would have to be tested on their own system.

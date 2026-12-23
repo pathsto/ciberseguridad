@@ -39,7 +39,7 @@ After `MAL` you may see:
 ## If something fails
 
 - **`No such file or directory` or `No module named 'fabrica'`:** the terminal is in another folder. Go back to the lab’s folder with `cd`.
-- **`IndentationError`:** a line has too many or too few spaces. The `if` lines up with the line `intentos = intentos + 1`, and the `return` goes four spaces further in.
+- **`IndentationError` or `TabError`:** a line has too many or too few spaces, or you used the Tab key. Type spaces. The `if` lines up with the line `intentos = intentos + 1`, and the `return` goes four spaces further in.
 - **`NameError`:** a name is misspelled. The message says which one and on what line.
 - **`<desde> y <hasta> tienen que ser números enteros`** (they have to be whole numbers): write them with no points or commas: `1798047000`.
 - **`No apareció` with a `segundos` token:** check that `python3 comprobar.py` says `bien` for `buscar` and that `desde` and `hasta` come from that token’s approximate time.

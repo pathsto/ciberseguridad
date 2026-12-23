@@ -1,5 +1,5 @@
 ---
-original: f0817e84b1cf
+original: 80eec0840f1a
 ---
 # Is it enough for recovering an account?
 
@@ -21,7 +21,7 @@ To recover an account, a token has to meet all three:
    - a link that carries only the token: 128 bits or more.
 3. **It’s used only once and it expires.** If it goes by email, in 24 hours at most.
 
-Where do the numbers come from? The six digits, the limit and the 24 hours, from NIST SP 800-63B-4, which binds United States federal agencies and is a reference for everyone else. The 128 bits are this class’s decision: OWASP’s guide to recovering passwords says “sufficiently long”, without a number, and we take the minimum that another OWASP guide gives for a session token stored on the server. Python’s documentation goes further and talks about 256. Another organization can set another number; what it can’t do is skip counting.
+Where do the numbers come from? The six digits, the limit and the 24 hours, from NIST SP 800-63B-4, which binds United States federal agencies and is a reference for everyone else. The 128 bits are this class’s decision, stricter than NIST, which also allows a six-digit code to be sent in a link if there’s a cap on failures. A link that carries only the token has no account to charge the failures to. Why 128? OWASP’s guide to recovering passwords says “sufficiently long”, without a number, and we take the minimum that another OWASP guide gives for a session token stored on the server. Python’s documentation goes further and talks about 256. Another organization can set another number; what it can’t do is skip counting.
 
 ## What size doesn’t fix
 

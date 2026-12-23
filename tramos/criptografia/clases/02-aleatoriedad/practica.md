@@ -30,10 +30,10 @@ Si la página no abre, seguí con la parte 2 y anotá que ese punto quedó sin h
 
 Si ya usaste la terminal y `import`, hacé los pasos igual: son cortos.
 
-1. **Abrí una terminal**, la ventana donde se escriben órdenes. En macOS es la aplicación Terminal; en Windows, PowerShell; en Linux, Terminal. Escribí `python3 --version` y Enter. Tiene que contestar `Python 3.` y un número desde 8. En Windows puede ser `py --version`; si es así, usá `py` donde acá dice `python3`. Si no lo encuentra, o si Windows abre una tienda, se baja de [python.org](https://www.python.org/downloads/).
+1. **Abrí una terminal**, la ventana donde se escriben órdenes. En macOS es la aplicación Terminal; en Windows, PowerShell; en Linux, Terminal. Escribí `python3 --version` y Enter. Tiene que contestar `Python 3.` y un número desde 8. En Windows puede ser `py --version`; si es así, usá `py` donde acá dice `python3`. Si no lo encuentra, o si Windows abre una tienda, se baja de [python.org](https://www.python.org/downloads/). Si macOS te ofrece instalar herramientas de desarrollo, cancelá y bajalo también de ahí. Después de instalarlo, abrí una terminal nueva.
 2. **Conseguí el laboratorio.** En [github.com/pathsto/ciberseguridad](https://github.com/pathsto/ciberseguridad), el botón «Code» ofrece «Download ZIP». Descomprimilo. Si usás Git, alcanza con `git clone --depth 1 https://github.com/pathsto/ciberseguridad`.
 3. **Entrá en la carpeta** del laboratorio. La orden `cd` cambia de carpeta. Escribí `cd` y un espacio, arrastrá a la terminal la carpeta `tramos/criptografia/labs/02-tokens-que-no-se-adivinan` y apretá Enter. Comprobalo con `ls`, que muestra los archivos: tiene que estar `fabrica.py`.
-4. **Leé `fabrica.py`** con tu editor. Tiene dos funciones. `import random` pide el módulo y `random.Random(semilla)` arma un generador que parte de esa semilla. No hace falta entender `format`: escribe el número con dígitos hexadecimales. ¿Qué función recibe un dato y cuál no? ¿Qué te dice eso?
+4. **Leé `fabrica.py`** con tu editor. No le hagas doble clic: abrí primero el editor y buscá el archivo desde ahí. Tiene dos funciones. `import random` pide el módulo y `random.Random(semilla)` arma un generador que parte de esa semilla. No hace falta entender `format`: escribe el número con dígitos hexadecimales. ¿Qué función recibe un dato y cuál no? ¿Qué te dice eso?
 5. **La predicción.** Vas a llamar tres veces a `con_semilla`, con 5, con 5 y con 6. ¿Cuáles van a ser iguales? ¿El de 6 se va a parecer al de 5?
 6. Escribí `python3` y Enter, sin nada más. Aparece `>>>`: ahora cada línea que escribas es Python y se ejecuta al apretar Enter.
 
@@ -114,7 +114,7 @@ https://cuenta.taller.test/recuperar?t=BDN-20261223-04817-QXZM
 - `BDN` es fijo. `20261223` es la fecha del pedido. `04817` es el número de reparación: está impreso en el ticket que se lleva cada cliente.
 - `QXZM` son cuatro letras mayúsculas, de 26 posibles, elegidas con `secrets`.
 - El enlace vence a las 24 horas y sirve una sola vez.
-- La página acepta hasta 100 fallos por cada número de reparación y después anula el enlace.
+- La página acepta hasta 100 fallos por cada número de reparación y después anula el enlace. Pedir otro enlace no reinicia esa cuenta.
 
 Quien lo revisó escribió: «El token tiene 23 caracteres. Probé 10.000 enlaces al azar, cambiando todos los caracteres, y no entró ninguno. Usa `secrets`, vence y sirve una vez. Aprobado».
 

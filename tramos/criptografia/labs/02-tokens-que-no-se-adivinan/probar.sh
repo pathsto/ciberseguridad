@@ -44,6 +44,15 @@ esperar 1 'en ese orden' python3 comprobar.py
 cp plantilla.py trabajo/busqueda.py
 agregar "$en_buscar" $'        if con_semila(semilla) == token:\n            return semilla, intentos'
 esperar 1 'Python se detuvo con NameError' python3 comprobar.py
+cp plantilla.py trabajo/busqueda.py
+agregar "$en_buscar" $'\tif con_semilla(semilla) == token:\n\t\treturn semilla, intentos'
+esperar 1 'TabError' python3 comprobar.py
+# Una lista funciona igual que dos valores separados por una coma.
+cp plantilla.py trabajo/busqueda.py
+agregar "$en_buscar" $'        if con_semilla(semilla) == token:\n            return [semilla, intentos]'
+sed 's/return None, intentos/return [None, intentos]/' trabajo/busqueda.py > lista.py
+mv lista.py trabajo/busqueda.py
+esperar 1 'Para revisar: 3' python3 comprobar.py
 
 echo '3. La práctica resuelta'
 cp plantilla.py trabajo/busqueda.py

@@ -1,5 +1,5 @@
 ---
-original: d67d65a3062f
+original: ddb716a08520
 ---
 # The seed decides
 
@@ -14,7 +14,7 @@ import secrets
 
 **`random` does a calculation.** It starts from a number, the **seed**, and works out from it a very long list of values that look disordered. They aren’t: the same seed gives the same list. For a simulation or a game that’s an advantage, because you can repeat it. For a token it’s the flaw: whoever gets the seed gets the token.
 
-**`secrets` asks the operating system for the value.** Windows, macOS and Linux have a source designed for this: it mixes data from the machine so that nobody outside can reconstruct the result. There’s no seed for you to choose or for someone else to try.
+**`secrets` asks the operating system for the value.** Windows, macOS and Linux have a source designed for this: it mixes data from the machine so that nobody outside can reconstruct the result. There’s no seed for you to choose or for someone else to try. `secrets.token_hex(16)`, for example, asks it for 16 bytes. A byte is 8 bits: that gives 128 bits, written with 32 hexadecimal digits.
 
 Python’s documentation says it plainly: `random` is for modeling and simulation; for passwords, tokens and secrets, `secrets`.
 

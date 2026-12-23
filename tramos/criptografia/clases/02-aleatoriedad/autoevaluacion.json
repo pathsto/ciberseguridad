@@ -42,7 +42,7 @@
       "tipo": "opcion",
       "opciones": [
         "Subir el tope de 10 fallos a 50, porque hay gente que se equivoca al escribir",
-        "Mandarlo dentro de un enlace, para que nadie tenga que escribir el documento",
+        "Mandar solo el código dentro de un enlace, sin el documento, para que nadie tenga que escribirlo",
         "Escribirlo en dos grupos de 4 caracteres, con un guion fijo en el medio"
       ],
       "correcta": 1,
@@ -52,8 +52,8 @@
       "id": "final-5",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un vivero manda enlaces de recuperación que llevan solo un UUID versión 7, un identificador de 128 bits. Se reparten así: 48 bits con la hora en milisegundos, 6 fijos y 74 que el programa puede llenar al azar. Vence en una hora y sirve una vez. Quien lo hizo dice: «Tiene 128 bits, cumple la regla». La norma que define los UUID dice que no hay que suponer que son difíciles de adivinar, y prohíbe usarlos como un permiso que vale solo por tenerlo. Sin ayuda: ¿cumple la regla de la clase? Mostrá la cuenta, decí qué cambio pedirías y qué dato te haría cambiar una parte de tu respuesta.",
-      "respuesta_modelo": "No cumple. De los 128 bits, los 6 fijos se conocen y los 48 de la hora se pueden averiguar: quien pide la recuperación en nombre de otra persona sabe la hora casi exacta. Quedan 74 bits como mucho, y la regla pide 128 para un enlace que trae solo el token. Aunque 74 bits son muchos, hay dos problemas más: no sé si el programa llena los 74 al azar ni si usa un generador para secretos, y la norma prohíbe este uso. Pediría reemplazar el UUID por secrets.token_urlsafe(16) y dejar el vencimiento y el uso único como están. Si el código mostrara que los 74 bits salen de un generador para secretos, dejaría de decir que el azar está en duda; el tamaño y la norma seguirían en contra.",
-      "explicacion": "La cuenta es la del token de la hora: largo escrito, menos lo fijo, menos lo que se puede averiguar. 128 − 6 − 48 = 74. El error más probable es quedarse con el 128. El segundo es pasarse para el otro lado y decir que se adivina en un rato: 74 bits al azar no se recorren probando enlaces en una página. No cumple una regla con margen, que es distinto de estar roto. Está bien si llegaste al mismo dictamen por la norma o por la cuenta, siempre que hayas dicho qué falta averiguar."
+      "respuesta_modelo": "No cumple. De los 128 bits, los 6 fijos se conocen y los 48 de la hora se pueden averiguar: quien pide la recuperación en nombre de otra persona sabe la hora casi exacta. Quedan 74 bits. Si no sabe el milisegundo y duda de un segundo, son 1.000 horas posibles, unos 10 bits más: alrededor de 84. La regla pide 128 para un enlace que trae solo el token. Aunque 74 bits son muchos, hay dos problemas más: no sé si el programa llena los 74 al azar ni si usa un generador para secretos, y la norma prohíbe este uso. Pediría reemplazar el UUID por secrets.token_urlsafe(16) y dejar el vencimiento y el uso único como están. Si el código mostrara que los 74 bits salen de un generador para secretos, dejaría de decir que el azar está en duda; el tamaño y la norma seguirían en contra.",
+      "explicacion": "La cuenta es la del token de la hora: largo escrito, menos lo fijo, menos lo que se puede averiguar. 128 − 6 − 48 = 74. Si sumaste los milisegundos que no se conocen y te dio unos 84, también está bien. El error más probable es quedarse con el 128. El segundo es pasarse para el otro lado y decir que se adivina en un rato: 74 bits al azar no se recorren probando enlaces en una página. No cumple una regla con margen, que es distinto de estar roto. Está bien si llegaste al mismo dictamen por la norma o por la cuenta, siempre que hayas dicho qué falta averiguar."
     },
     {
       "id": "final-6",

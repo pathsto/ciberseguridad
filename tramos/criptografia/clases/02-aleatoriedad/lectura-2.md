@@ -11,7 +11,7 @@ import secrets
 
 **`random` hace una cuenta.** Parte de un número, la **semilla** (*seed*), y calcula a partir de él una lista larguísima de valores que parecen desordenados. No lo son: con la misma semilla sale la misma lista. Para una simulación o un juego es una ventaja, porque se puede repetir. Para un token es la falla: quien consigue la semilla consigue el token.
 
-**`secrets` le pide el valor al sistema operativo.** Windows, macOS y Linux tienen una fuente pensada para esto: mezcla datos del equipo para que nadie de afuera pueda reconstruir el resultado. No hay una semilla que vos elijas ni que otro pueda probar.
+**`secrets` le pide el valor al sistema operativo.** Windows, macOS y Linux tienen una fuente pensada para esto: mezcla datos del equipo para que nadie de afuera pueda reconstruir el resultado. No hay una semilla que vos elijas ni que otro pueda probar. `secrets.token_hex(16)`, por ejemplo, le pide 16 bytes. Un byte son 8 bits: da 128 bits, escritos con 32 dígitos hexadecimales.
 
 La documentación de Python lo dice sin vueltas: `random` es para modelar y simular; para contraseñas, tokens y secretos, `secrets`.
 

@@ -1,5 +1,5 @@
 ---
-original: 12e00e7caff1
+original: 2c25b5740747
 ---
 # Searching for your own token
 
@@ -35,10 +35,10 @@ If the page doesn’t open, go on to part 2 and note that this item was left und
 
 If you’ve already used the terminal and `import`, do the steps anyway: they’re short.
 
-1. **Open a terminal**, the window where you type commands. On macOS it’s the Terminal application; on Windows, PowerShell; on Linux, Terminal. Type `python3 --version` and Enter. It has to answer `Python 3.` and a number from 8 up. On Windows it may be `py --version`; if so, use `py` wherever this says `python3`. If it isn’t found, or if Windows opens a store, download it from [python.org](https://www.python.org/downloads/).
+1. **Open a terminal**, the window where you type commands. On macOS it’s the Terminal application; on Windows, PowerShell; on Linux, Terminal. Type `python3 --version` and Enter. It has to answer `Python 3.` and a number from 8 up. On Windows it may be `py --version`; if so, use `py` wherever this says `python3`. If it isn’t found, or if Windows opens a store, download it from [python.org](https://www.python.org/downloads/). If macOS offers to install developer tools, cancel and download it from there too. After installing it, open a new terminal.
 2. **Get the lab.** On [github.com/pathsto/ciberseguridad](https://github.com/pathsto/ciberseguridad), the “Code” button offers “Download ZIP”. Unzip it. If you use Git, `git clone --depth 1 https://github.com/pathsto/ciberseguridad` is enough.
 3. **Go into the lab’s folder.** The `cd` command changes folder. Type `cd` and a space, drag the folder `tramos/criptografia/labs/02-tokens-que-no-se-adivinan` onto the terminal and press Enter. Check it with `ls`, which shows the files: `fabrica.py` has to be there.
-4. **Read `fabrica.py`** in your editor. It has two functions. `import random` asks for the module and `random.Random(semilla)` sets up a generator that starts from that seed. You don’t need to understand `format`: it writes the number with hexadecimal digits. Which function receives a piece of data and which doesn’t? What does that tell you?
+4. **Read `fabrica.py`** in your editor. Don’t double-click it: open the editor first and find the file from there. It has two functions. `import random` asks for the module and `random.Random(semilla)` sets up a generator that starts from that seed. You don’t need to understand `format`: it writes the number with hexadecimal digits. Which function receives a piece of data and which doesn’t? What does that tell you?
 5. **The prediction.** You’re going to call `con_semilla` three times, with 5, with 5 and with 6. Which ones will be equal? Will the one for 6 look like the one for 5?
 6. Type `python3` and Enter, with nothing else. `>>>` appears: now each line you type is Python and runs when you press Enter.
 
@@ -119,7 +119,7 @@ https://cuenta.taller.test/recuperar?t=BDN-20261223-04817-QXZM
 - `BDN` is fixed. `20261223` is the date of the request. `04817` is the repair number: it’s printed on the ticket each customer takes home.
 - `QXZM` are four capital letters, out of 26 possible ones, chosen with `secrets`.
 - The link expires after 24 hours and works only once.
-- The page accepts up to 100 failures for each repair number and then cancels the link.
+- The page accepts up to 100 failures for each repair number and then cancels the link. Requesting another link doesn’t reset that count.
 
 The person who reviewed it wrote: “The token has 23 characters. I tried 10,000 random links, changing all the characters, and none got in. It uses `secrets`, expires and works once. Approved”.
 

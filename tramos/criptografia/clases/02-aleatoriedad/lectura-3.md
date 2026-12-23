@@ -18,7 +18,7 @@ Para recuperar una cuenta, un token tiene que cumplir las tres:
    - enlace que trae solo el token: 128 bits o más.
 3. **Se usa una sola vez y vence.** Si va por correo, en 24 horas como mucho.
 
-¿De dónde salen los números? Los seis dígitos, el límite y las 24 horas, de la SP 800-63B-4 del NIST, que obliga a organismos federales de Estados Unidos y para los demás es una referencia. Los 128 bits son una decisión de esta clase: la guía de OWASP para recuperar contraseñas dice «suficientemente largo», sin un número, y tomamos el mínimo que otra guía de OWASP da para un token de sesión guardado en el servidor. La documentación de Python va más lejos y habla de 256. Otra organización puede fijar otro número; lo que no puede es dejar de contarlo.
+¿De dónde salen los números? Los seis dígitos, el límite y las 24 horas, de la SP 800-63B-4 del NIST, que obliga a organismos federales de Estados Unidos y para los demás es una referencia. Los 128 bits son una decisión de esta clase, más exigente que el NIST, que también permite mandar un código de seis dígitos en un enlace si hay tope de fallos. Un enlace que trae solo el token no tiene a qué cuenta anotarle los fallos. ¿Por qué 128? La guía de OWASP para recuperar contraseñas dice «suficientemente largo», sin un número, y tomamos el mínimo que otra guía de OWASP da para un token de sesión guardado en el servidor. La documentación de Python va más lejos y habla de 256. Otra organización puede fijar otro número; lo que no puede es dejar de contarlo.
 
 ## Lo que el tamaño no arregla
 

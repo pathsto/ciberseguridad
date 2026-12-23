@@ -30,7 +30,7 @@ python3 preparar.py
 ## Si algo falla
 
 - **`No such file or directory` o `No module named 'fabrica'`:** la terminal está en otra carpeta. Volvé a la del laboratorio con `cd`.
-- **`IndentationError`:** una línea tiene espacios de más o de menos. El `if` va alineado con la línea `intentos = intentos + 1`, y el `return`, cuatro espacios más adentro.
+- **`IndentationError` o `TabError`:** una línea tiene espacios de más o de menos, o usaste la tecla Tab. Escribí espacios. El `if` va alineado con la línea `intentos = intentos + 1`, y el `return`, cuatro espacios más adentro.
 - **`NameError`:** hay un nombre mal escrito. El mensaje dice cuál y en qué línea.
 - **`<desde> y <hasta> tienen que ser números enteros`:** escribilos sin puntos ni comas: `1798047000`.
 - **`No apareció` con un token de `segundos`:** revisá que `python3 comprobar.py` dé `bien` en `buscar` y que `desde` y `hasta` salgan de la hora aproximada de ese token.
