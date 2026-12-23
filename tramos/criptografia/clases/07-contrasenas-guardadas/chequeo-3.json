@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una app de alquiler de kayaks quiere pasar 500 registros a un costo mayor. ¿Qué le falta para dejarlos hoy mismo iguales a los de un alta nueva?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las contraseñas: la tabla no las tiene, y solo pasan por el programa cuando alguien ingresa",
+        "Los salts: se borran después del alta, y hay que pedir que cada persona se registre de nuevo",
+        "Nada: con el resultado viejo y el costo nuevo se obtiene el mismo registro que daría un alta"
+      ],
+      "correcta": 0,
+      "explicacion": "Las contraseñas. Un alta calcula con la contraseña, el salt y el costo; los otros dos están, la contraseña no. Por eso se espera a que la persona ingrese. La segunda opción es falsa: el salt se guarda siempre, porque sin él no se podría comprobar ningún ingreso. La tercera confunde envolver con recalcular: usar el resultado viejo como entrada es una salida válida, pero deja un registro de dos pasos, distinto del de un alta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. `mora` tiene un registro con costo viejo. Escribe mal su contraseña e intenta entrar. ¿Qué tiene que hacer el programa con el registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Subirlo al costo nuevo con lo que escribió, y avisarle que revise la contraseña",
+        "Dejarlo exactamente como está, y contestar que no",
+        "Borrarlo, porque el costo viejo ya no es seguro, y pedirle que se registre de nuevo"
+      ],
+      "correcta": 1,
+      "explicacion": "Dejarlo como está. Lo que se escribió no coincidió, así que no se sabe de quién viene: puede ser `mora` o cualquiera. La primera opción haría el registro nuevo con una contraseña errada. Desde ahí, la que vale es la errada: `mora` queda afuera y quien la escribió, adentro. La tercera deja que cualquiera borre cuentas con solo equivocarse. Primero se comprueba; recién después se cambia."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un club de ajedrez subió el costo en marzo y para abril todos habían entrado. En mayo se descubre que alguien tiene una copia de la tabla de febrero. ¿Qué logró el cambio de marzo contra esa copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los registros copiados dejen de servir, porque los salts ya son otros",
+        "Que probar contra la copia cueste más, porque el costo que rige ahora es mayor",
+        "Nada: la copia conserva los registros viejos, y las contraseñas son las mismas"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. La copia es un archivo en manos de otro: tiene los salts, los costos y los resultados de febrero, y con eso alcanza para probar. Las dos primeras opciones imaginan que un cambio en la tabla de hoy llega hasta la copia. Lo que le quita valor es que cada persona cambie la contraseña: lo que se encuentre en la copia ya no abre la cuenta, salvo que la hayan repetido en otro sitio. Subir el costo protege de la próxima copia."
+    }
+  ]
+}

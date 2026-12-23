@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un coro usa un sitio para repartir partituras. Una cantante, registrada hace un año, toca «olvidé mi contraseña» y le llega un correo con la misma que eligió. ¿Qué muestra eso sobre cómo la guardan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la guardan de una manera que permite leerla, sea como texto o cifrada con una clave que el sitio tiene",
+        "Que la guardan con una función lenta, y el sitio la calculó de vuelta porque conoce el salt y el costo",
+        "Nada: el problema es mandar una contraseña por correo, y cómo la guardan es otra cuestión"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se puede leer. Un año después, el sitio pudo escribir la contraseña exacta: o la tiene como texto, o la tiene cifrada junto con la clave para abrirla. Quien se lleve la tabla, y la clave en el segundo caso, las lee todas. Con una función como Argon2id, conocer el salt y el costo permite comprobar una candidata, no obtener la contraseña. La tercera opción señala otro problema real, y por eso tienta, pero el correo sí es evidencia: nadie manda lo que no puede leer. Un sitio bien hecho ofrece elegir una nueva."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un programa usa Argon2id con el costo de la guía y un único salt para todas las cuentas, «largo, al azar y guardado en secreto». Alguien consigue la tabla y también ese salt. ¿Qué perdió el programa por no usar uno por cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, mientras el costo sea el de la guía: cada cálculo sigue siendo igual de lento",
+        "Que cada cálculo valga para una sola cuenta: ahora una prueba sirve contra todas a la vez",
+        "Que el programa pueda comprobar los ingresos: con un solo salt, no distingue a una persona de otra"
+      ],
+      "correcta": 1,
+      "explicacion": "Que cada prueba valga para una sola cuenta. Con el mismo salt, se calcula una vez cada candidata y se busca en toda la tabla; con mil cuentas, eso es mil veces menos trabajo. Además, las contraseñas iguales se ven iguales. La primera opción mira solo el costo de un cálculo y olvida cuántos hacen falta. La tercera es falsa: los ingresos funcionan bien, y por eso la falla pasa inadvertida. Que el salt fuera secreto no reemplaza que sea distinto."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un camping mide Argon2id en su servidor, que tiene procesador de sobra y 1 GiB de memoria libre. A la hora pico entran 30 personas en el mismo instante. Las tres opciones cumplen la guía y tardan menos de un segundo. ¿Cuál es la más costosa para quien ataca que el servidor aguanta?",
+      "tipo": "opcion",
+      "opciones": [
+        "19 MiB y 2 pasadas: 20 ms",
+        "19 MiB y 6 pasadas: 60 ms",
+        "64 MiB y 3 pasadas: 95 ms"
+      ],
+      "correcta": 1,
+      "explicacion": "La de 19 MiB y 6 pasadas. Treinta cálculos juntos ocupan 570 MiB, que entran, y cada prueba cuesta el triple que con 2 pasadas. La de 64 MiB sería mejor si hubiera lugar: 30 × 64 son 1.920 MiB, casi el doble de lo libre. La primera también entra, y es un mínimo aceptable, pero la pregunta pide la más costosa que se pueda sostener. El dato que descarta es la memoria con todos a la vez, no el tiempo de un ingreso."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una radio comunitaria descubre que en marzo alguien copió su tabla de cuentas, con las contraseñas en SHA-256. Desde abril usa Argon2id y pasa cada registro al ingresar. Con los datos de la copia, ¿a cuál de estas cuentas de la radio ya no se puede entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de Lucía, que entró en mayo, y su registro ya está en Argon2id",
+        "La de Ema, que no entra desde febrero, y su registro sigue en SHA-256",
+        "La de Joel, que en mayo eligió una contraseña nueva, sin relación con la anterior"
+      ],
+      "correcta": 2,
+      "explicacion": "La de Joel. Lo que se encuentre en la copia es la contraseña de marzo, y la suya ya es otra. A Lucía le cambió el registro, no la contraseña: si la encuentran en la copia, abre la cuenta igual, y el registro nuevo la va a dar por correcta. Ema está en la misma situación, con un registro que además sigue siendo débil. Había que separar dos cosas que cambian por separado: cómo se guarda y qué se guarda. Si Joel usaba la vieja en otro sitio, ahí sigue sirviendo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un asistente entregó este ingreso para un club de observación de aves. `alta` y `calcular` están bien: hacen lo mismo que en la práctica. La única prueba que trae pasa: una persona con registro viejo entra con su contraseña y el registro queda con el costo nuevo.\n\n```python\ndef ingresar(tabla, usuario, contrasena, costo_actual):\n    if usuario not in tabla:\n        return False\n    if tabla[usuario][\"costo\"] != costo_actual:\n        alta(tabla, usuario, contrasena, costo_actual)\n    registro = tabla[usuario]\n    salt = bytes.fromhex(registro[\"salt\"])\n    resultado = calcular(contrasena, salt, registro[\"costo\"])\n    return hmac.compare_digest(resultado.hex(), registro[\"resultado\"])\n```\n\nDecí qué pasa si alguien escribe una contraseña cualquiera en una cuenta con registro viejo, y qué pasa después con la persona dueña de la cuenta. Escribí la prueba que tendría que fallar y qué cambiarías. ¿Con qué registros este programa funciona bien, y qué observación te haría cambiar de idea?",
+      "respuesta_modelo": "Entra. Como el costo es viejo, el programa llama a `alta` con lo que se escribió y reemplaza el registro. Después calcula con esa misma contraseña y ese registro recién hecho: coincide siempre y devuelve `True`. La dueña queda afuera, porque su contraseña ya no corresponde al registro. La prueba: dar de alta una cuenta con el costo viejo, ingresar con una contraseña errada y el costo actual, y esperar `False` y el registro sin cambios. Con este programa da `True` y el registro cambia. El arreglo es mover el cambio al final: calcular con el salt y el costo guardados, comparar, devolver `False` si no coincide, y recién entonces llamar a `alta` si el costo es viejo. Con los registros que ya tienen el costo actual funciona bien, y por eso las cuentas nuevas no muestran la falla. Cambiaría de idea si al correr esa prueba diera `False` con el registro intacto.",
+      "explicacion": "La prueba que venía pasa porque usa la contraseña correcta, y con la correcta el orden no se nota. El error está en creerle a lo que se escribió antes de comprobarlo. Si te quedaste en «le falta algo de seguridad», seguí el programa renglón por renglón con una contraseña errada, como en una traza: ahí se ve que compara el dato consigo mismo. Un caso que tiene que ser rechazado dice más que diez que tienen que pasar."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una inmobiliaria, alguien descubrió la contraseña de una empleada y ayer entró a su cuenta desde otra ciudad. Hoy ella elige una contraseña nueva, y queda bien guardada, con su salt y Argon2id. ¿Se puede dar por cerrado el acceso de ayer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: la contraseña de ayer ya no coincide con el registro, así que esa persona quedó afuera",
+        "No hasta comprobar que se cerraron las sesiones que ya estaban abiertas",
+        "No hasta comprobar que el costo de Argon2id alcanza para la velocidad de esa persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta comprobar las sesiones. La contraseña se controla al entrar; quien ya entró sigue reconocido por su sesión, que puede no depender del registro nuevo. Hace falta una constancia de que se cerraron las anteriores al cambio, como en la clase 5 de Introducción a la seguridad. La primera opción es correcta para los ingresos que vengan, no para el que ya ocurrió. La tercera aplica lo de hoy donde no corresponde: el costo importa si alguien tiene la tabla, y acá la contraseña ya se conocía."
+    }
+  ]
+}

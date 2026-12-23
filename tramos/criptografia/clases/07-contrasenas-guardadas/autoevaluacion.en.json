@@ -1,0 +1,55 @@
+{
+  "original": "ced4d247c782",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A choir uses a site to share sheet music. A singer, who signed up a year ago, taps “I forgot my password” and gets an email with the very one she chose. What does that show about how it’s stored?",
+      "opciones": [
+        "That it’s stored in a way that lets it be read, either as text or encrypted with a key the site has",
+        "That it’s stored with a slow function, and the site calculated it back because it knows the salt and the cost",
+        "Nothing: the problem is sending a password by email, and how it’s stored is another matter"
+      ],
+      "explicacion": "That it can be read. A year later, the site was able to write the exact password: either it has it as text, or it has it encrypted together with the key to open it. Whoever takes the table, and the key in the second case, reads them all. With a function like Argon2id, knowing the salt and the cost lets you check a candidate, not obtain the password. The third option points at another real problem, and that’s why it’s tempting, but the email is evidence: nobody sends what they can’t read. A well-made site offers to choose a new one."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A program uses Argon2id with the guide’s cost and a single salt for all the accounts, “long, random and kept secret”. Someone gets the table and that salt too. What did the program lose by not using one per account?",
+      "opciones": [
+        "Nothing, as long as the cost is the guide’s: each calculation is still just as slow",
+        "Each calculation counting for a single account: now one try works against all of them at once",
+        "The program being able to check sign-ins: with a single salt, it can’t tell one person from another"
+      ],
+      "explicacion": "Each try counting for a single account. With the same salt, you calculate each candidate once and look for it in the whole table; with a thousand accounts, that’s a thousand times less work. Besides, equal passwords look equal. The first option looks only at the cost of one calculation and forgets how many are needed. The third is false: the sign-ins work fine, and that’s why the flaw goes unnoticed. The salt being secret doesn’t replace its being different."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A campsite measures Argon2id on its server, which has processor to spare and 1 GiB of free memory. At peak time 30 people sign in at the same instant. All three options meet the guide and take less than a second. Which is the most expensive for an attacker that the server can take?",
+      "opciones": [
+        "19 MiB and 2 passes: 20 ms",
+        "19 MiB and 6 passes: 60 ms",
+        "64 MiB and 3 passes: 95 ms"
+      ],
+      "explicacion": "The one with 19 MiB and 6 passes. Thirty calculations together take 570 MiB, which fit, and each try costs three times as much as with 2 passes. The 64 MiB one would be better if there were room: 30 × 64 is 1,920 MiB, almost twice what’s free. The first one also fits, and it’s an acceptable minimum, but the question asks for the most expensive one that can be sustained. What rules one out is the memory with everyone at once, not the time of one sign-in."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A community radio station discovers that in March someone copied its table of accounts, with the passwords in SHA-256. Since April it has used Argon2id and moves each record at sign-in. With the data in the copy, which of these accounts at the station can no longer be entered?",
+      "opciones": [
+        "Lucía’s: she signed in in May, and her record is now in Argon2id",
+        "Ema’s: she hasn’t signed in since February, and her record is still in SHA-256",
+        "Joel’s: in May he chose a new password, unrelated to the previous one"
+      ],
+      "explicacion": "Joel’s. What can be found in the copy is March’s password, and his is now another. Lucía’s record changed, not her password: if they find it in the copy, it still opens the account, and the new record will accept it as correct. Ema is in the same situation, with a record that’s still weak as well. You had to separate two things that change separately: how it’s stored and what’s stored. If Joel used the old one on another site, it still works there."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An assistant delivered this sign-in for a birdwatching club. `alta` and `calcular` are fine: they do the same as in the practice. The only test it comes with passes: a person with an old record signs in with their password and the record ends up with the new cost.\n\n```python\ndef ingresar(tabla, usuario, contrasena, costo_actual):\n    if usuario not in tabla:\n        return False\n    if tabla[usuario][\"costo\"] != costo_actual:\n        alta(tabla, usuario, contrasena, costo_actual)\n    registro = tabla[usuario]\n    salt = bytes.fromhex(registro[\"salt\"])\n    resultado = calcular(contrasena, salt, registro[\"costo\"])\n    return hmac.compare_digest(resultado.hex(), registro[\"resultado\"])\n```\n\nSay what happens if someone types any password at all for an account with an old record, and what happens afterwards to the person who owns the account. Write the test that should fail and what you’d change. With which records does this program work properly, and which observation would make you change your mind?",
+      "respuesta_modelo": "They get in. Since the cost is old, the program calls `alta` with what was typed and replaces the record. Then it calculates with that same password and that freshly made record: it always matches and returns `True`. The owner is locked out, because their password no longer corresponds to the record. The test: sign up an account with the old cost, sign in with a wrong password and the current cost, and expect `False` and the record unchanged. With this program it gives `True` and the record changes. The fix is to move the change to the end: calculate with the stored salt and cost, compare, return `False` if it doesn’t match, and only then call `alta` if the cost is old. With records that already have the current cost it works properly, and that’s why new accounts don’t show the flaw. I’d change my mind if running that test gave `False` with the record intact.",
+      "explicacion": "The test it came with passes because it uses the correct password, and with the correct one the order doesn’t show. The mistake is believing what was typed before checking it. If you stopped at “it’s missing some security”, follow the program line by line with a wrong password, as in a trace: there you can see it compares the data with itself. One case that has to be rejected says more than ten that have to pass."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At an estate agency, someone found out an employee’s password and yesterday got into her account from another city. Today she chooses a new password, and it’s stored properly, with its salt and Argon2id. Can yesterday’s access be considered closed?",
+      "opciones": [
+        "Yes: yesterday’s password no longer matches the record, so that person is out",
+        "Not until it’s checked that the sessions already open were closed",
+        "Not until it’s checked that the Argon2id cost is enough for that person’s speed"
+      ],
+      "explicacion": "The sessions still have to be checked. The password is checked on the way in; whoever’s already in is still recognized by their session, which may not depend on the new record. You need confirmation that the ones before the change were closed, as in class 5 of Introduction to security. The first option is right for sign-ins still to come, not for the one that already happened. The third applies today’s idea where it doesn’t belong: the cost matters if someone has the table, and here the password was already known."
+    }
+  }
+}

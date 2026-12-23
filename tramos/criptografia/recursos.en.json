@@ -135,7 +135,11 @@
     },
     "contrasenas-owasp": {
       "titulo": "Password Storage Cheat Sheet",
-      "por_que": "Class 7. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: check them when writing the class."
+      "por_que": "Class 7. Read: from the introduction to “PBKDF2”. It covers the salt, the cost, how to raise it when the person signs in again, and minimum values for Argon2id and scrypt. The values change: the ones in the class were checked on 23 December 2026."
+    },
+    "contrasenas-nist": {
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "por_que": "Class 7. Read: §3.1.1.2 and, in appendix A, the part on length. It asks for each password to be stored with a salt, a function with a cost and the data needed to raise it later, and explains why nobody limits the attempts against a copy."
     },
     "argon2-rfc": {
       "titulo": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
