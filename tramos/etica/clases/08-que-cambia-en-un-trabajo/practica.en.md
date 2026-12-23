@@ -1,5 +1,5 @@
 ---
-original: e35af5e09c37
+original: 3f4b1918abef
 ---
 **Help allowed: documentation** in parts 1 and 6: the two linked texts and a translator. In the others, **no help**: only your notes, the readings and what the instructions show. Paper and a calculator are enough, or a spreadsheet. Everything is free and needs no account.
 
@@ -100,7 +100,7 @@ For each week write:
 
 1. Make a list of decisions: choosing the agent, choosing which tasks it does, making the team smaller (week A) and using the hours on the backlog (week B). Next to each one, who makes it and which line says so.
 2. For each week, write down who gains and who loses out. Look outside the desk too. Anything that isn’t in the fact sheet is marked “I’m assuming”.
-3. Someone new joins in six months. Write how they learn what used to be learned with tasks 1, 2 and 4: what they do by hand, how many minutes a week, who goes over it with them and how you can tell they’ve learned. Subtract those minutes from what’s left free in each week. Is it still enough?
+3. In six months someone new joins in place of another person: the number of people doesn’t change. Write how they learn what used to be learned with tasks 1, 2 and 4: what they do by hand, how many minutes a week, who goes over it with them and how you can tell they’ve learned. Subtract those minutes from what’s left free in each week. Is it still enough?
 4. In one line: which of the two weeks would you choose, and what fact would make you change? There’s no expected choice.
 
 ## 6. What each study says about this desk (10 min)

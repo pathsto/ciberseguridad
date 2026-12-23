@@ -1,5 +1,5 @@
 ---
-original: 02abd7d248f1
+original: b52e373a2eef
 ---
 # From a list of tasks to the hours in a week (8 min)
 
@@ -15,7 +15,7 @@ To know how far it can go in a task, ask three questions in this order:
 
 1. **Was it tried, and could it do it?** If not, it stays out. Maybe later.
 2. **If it gets it wrong, can that be undone?** If not, it helps at most. Someone has to decide first, because reviewing afterwards comes too late.
-3. **Is there any time left free after reviewing?** If not, it stays out.
+3. **Is there any time left free after reviewing?** Answer it with the minutes for the place question 2 left you with: from the task’s minutes, subtract what a person still does and what reviewing takes. If nothing is left, it stays out.
 
 These questions set a **cap**. Whoever decides can stay below it and give their reason, for example that they prefer certain people to be answered by a person. Going over the cap isn’t allowed.
 

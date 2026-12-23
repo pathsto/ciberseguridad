@@ -12,7 +12,7 @@ Para saber hasta dónde puede llegar en una tarea, hacé tres preguntas en este 
 
 1. **¿Se probó y pudo?** Si no, no entra. Quizás más adelante.
 2. **Si se equivoca, ¿se puede deshacer?** Si no, como mucho ayuda. Alguien tiene que decidir antes, porque revisar después llega tarde.
-3. **¿Queda tiempo libre después de revisar?** Si no, no entra.
+3. **¿Queda tiempo libre después de revisar?** Contestala con los minutos del lugar que te dejó la pregunta 2: a los de la tarea restales lo que sigue haciendo una persona y lo que lleva revisar. Si no queda nada, no entra.
 
 Estas preguntas ponen un **tope**. Quien decide puede quedarse más abajo y dar su razón, por ejemplo que prefiere que a cierta gente le conteste una persona. Pasarse del tope no.
 

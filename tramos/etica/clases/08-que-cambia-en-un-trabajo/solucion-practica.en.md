@@ -1,5 +1,5 @@
 ---
-original: b7a73fdd074d
+original: 71e04ce40aad
 ---
 # Reference solution: a help desk’s week
 
@@ -25,7 +25,7 @@ The caps, the sums and the answers about the studies can be compared. The place 
 | 5 | Helps | 2: can’t be undone | 260 | 100 | 120 |
 | 6 | Stays out | 1: not tried | 900 | 0 | 0 |
 | 7 | Helps | 2: can’t be undone | 400 | 80 | 240 |
-| 8 | Stays out | 2 and 3 | 840 | 0 | 0 |
+| 8 | Stays out | 3: question 2 leaves it at “helps”, and with help no time is left | 840 | 0 | 0 |
 | 9 | Stays out | 1: not tried | 480 | 0 | 0 |
 | 10 | Does it | Passes all three | 0 | 120 | 180 |
 | 11 | Does it | Passes all three | 0 | 40 | 140 |

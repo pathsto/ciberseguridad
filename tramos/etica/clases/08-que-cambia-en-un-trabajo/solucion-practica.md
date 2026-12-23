@@ -22,7 +22,7 @@ Los topes, las sumas y las respuestas sobre los estudios se comparan. El lugar q
 | 5 | Ayuda | 2: no se deshace | 260 | 100 | 120 |
 | 6 | No entra | 1: no se probó | 900 | 0 | 0 |
 | 7 | Ayuda | 2: no se deshace | 400 | 80 | 240 |
-| 8 | No entra | 2 y 3 | 840 | 0 | 0 |
+| 8 | No entra | 3: la 2 la deja en «ayuda», y ayudando no queda tiempo | 840 | 0 | 0 |
 | 9 | No entra | 1: no se probó | 480 | 0 | 0 |
 | 10 | La hace | Pasa las tres | 0 | 120 | 180 |
 | 11 | La hace | Pasa las tres | 0 | 40 | 140 |

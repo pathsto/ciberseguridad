@@ -97,7 +97,7 @@ Para cada semana escribí:
 
 1. Hacé una lista de decisiones: elegir el agente, elegir qué tareas hace, achicar el equipo (semana A) y usar las horas en el pendiente (semana B). Al lado de cada una, quién la toma y qué línea lo dice.
 2. Para cada semana, anotá quién gana y quién pierde. Buscá también fuera de la mesa. Lo que no sale de la ficha lleva «lo supongo».
-3. Entra alguien nuevo dentro de seis meses. Escribí cómo aprende lo que antes se aprendía con las tareas 1, 2 y 4: qué hace a mano, cuántos minutos por semana, quién lo acompaña y cómo se sabe que aprendió. Restá esos minutos de lo que queda libre en cada semana. ¿Sigue alcanzando?
+3. Dentro de seis meses entra alguien nuevo en lugar de otra persona: la cantidad de gente no cambia. Escribí cómo aprende lo que antes se aprendía con las tareas 1, 2 y 4: qué hace a mano, cuántos minutos por semana, quién lo acompaña y cómo se sabe que aprendió. Restá esos minutos de lo que queda libre en cada semana. ¿Sigue alcanzando?
 4. En una línea: ¿cuál de las dos semanas elegirías y qué dato te haría cambiar? No hay una elección esperada.
 
 ## 6. Qué dice cada estudio de esta mesa (10 min)
