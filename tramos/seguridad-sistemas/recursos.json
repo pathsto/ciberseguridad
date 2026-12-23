@@ -7,7 +7,7 @@
       "url": "https://messervices.cyber.gouv.fr/documents-guides/linux_configuration-en-v2.pdf",
       "licencia": "Licence Ouverte / Open Licence 2.0 (Etalab)",
       "idioma": "en",
-      "por_que": "Clases 1, 2, 5, 6, 7, 9, 10, 12 y 16. Leído: §§3.1 a 3.3, 4.2 a 4.4, 5.1, 6.2, 6.3.1 (R38 a R44), 6.3.2, 6.4.3, 6.5, 6.6, 7.2.1 y 7.2.3. Es la guía que recorre casi todo el tramo: da cada recomendación con su motivo y su nivel de exigencia. Algunos detalles de auditd son de versiones anteriores a la de Debian 13.",
+      "por_que": "Clases 1, 2, 5, 6, 7, 9, 11 y 15. Leído: §§3.1 a 3.3, 6.2, 6.3.1 (R38 a R44), 6.3.2, 6.4.3, 6.5, 6.6, 7.2.1 y 7.2.3. Es la guía que recorre casi todo el tramo: da cada recomendación con su motivo y su nivel de exigencia. Algunos detalles de auditd son de versiones anteriores a la de Debian 13.",
       "tipo": "documento",
       "revisado": null
     },
@@ -161,7 +161,7 @@
       "url": "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 3, 4, 14 y 15. Leído completo; es del 3 de diciembre de 2026. Pide apurar el paso a la criptografía poscuántica y anuncia un calendario de retiro más corto. No nombra una curva ni da ninguna por rota. Hay que volver a mirarlo antes de escribir cada clase.",
+      "por_que": "Clases 3, 4, 13 y 14. Leído completo; es del 3 de diciembre de 2026. Pide apurar el paso a la criptografía poscuántica y anuncia un calendario de retiro más corto. No nombra una curva ni da ninguna por rota. Usamos lo que ya trae Debian estable: ML-KEM para acordar claves y ML-DSA para firmar cuando la herramienta la incluye; si no, P-384 por ahora. P-384 no es poscuántica: habrá que reemplazarla. El NIST pidió apurar ese cambio y todavía no publicó las fechas nuevas. Hay que volver a mirarlo antes de escribir cada clase.",
       "tipo": "documento",
       "revisado": null
     },
@@ -271,7 +271,7 @@
       "url": "https://manpages.debian.org/trixie/systemd/systemd.exec.5.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 6 y 11. Leído: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, SystemCallFilter y «Credentials». Es la referencia de cada restricción. Solo enlace.",
+      "por_que": "Clases 6 y 10. Leído: DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter y «Credentials». Es la referencia de cada restricción y distingue solo lectura de inaccesible. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -463,57 +463,13 @@
       "revisado": null
     },
     {
-      "id": "unattended-man",
-      "titulo": "unattended-upgrade(8)",
-      "autor": "Debian Manpages, con los autores de cada programa",
-      "url": "https://manpages.debian.org/trixie/unattended-upgrades/unattended-upgrade.8.en.html",
-      "licencia": "varias, una por página (solo enlace)",
-      "idioma": "en",
-      "por_que": "Clase 9. Leído: las opciones. --dry-run muestra qué haría sin instalar nada. Solo enlace.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
       "id": "nist-discos",
       "titulo": "Guide to Storage Encryption Technologies for End User Devices, SP 800-111",
       "autor": "Karen Scarfone, Murugiah Souppaya y Matt Sexton, NIST",
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-111.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 10. Leído: §3.2. Explica contra qué protege cifrar el disco entero y por qué deja de proteger cuando el equipo ya arrancó. Es de 2007: sirve por la idea, no por los productos.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "cryptsetup-faq",
-      "titulo": "Cryptsetup Frequently Asked Questions",
-      "autor": "Proyecto cryptsetup",
-      "url": "https://gitlab.com/cryptsetup/cryptsetup/-/raw/main/FAQ.md",
-      "licencia": "Sin licencia abierta verificada; solo enlace",
-      "idioma": "en",
-      "por_que": "Clase 10. Leído: los puntos 1.2, 2.6, 6.1 y 6.2. Muestra cómo usar un archivo como contenedor y advierte que una copia vieja de la cabecera conserva las frases viejas.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "debian-secure-boot",
-      "titulo": "Guía de instalación de Debian, §3.6.4, «Secure boot»",
-      "autor": "Equipo del instalador de Debian",
-      "url": "https://www.debian.org/releases/stable/amd64/ch03s06.es.html",
-      "licencia": "GPL-2.0 (solo enlace)",
-      "idioma": "es",
-      "por_que": "Clase 10. Leído: §3.6.4. Dice qué firma comprueba el firmware antes de arrancar Debian. La edición en inglés está en https://www.debian.org/releases/stable/amd64/ch03s06.en.html.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "mokutil-man",
-      "titulo": "mokutil(1)",
-      "autor": "Debian Manpages, con los autores de cada programa",
-      "url": "https://manpages.debian.org/trixie/mokutil/mokutil.1.en.html",
-      "licencia": "varias, una por página (solo enlace)",
-      "idioma": "en",
-      "por_que": "Clase 10. Leído: --sb-state. Muestra si Secure Boot está activo. Solo enlace.",
+      "por_que": "Clase 10. Leído: §3.2. Explica contra qué protege cifrar el disco entero y por qué deja de proteger cuando el equipo ya arrancó. Acompaña una sola frase de la clase: cifrar el disco no cuida el secreto mientras el servicio corre. Es de 2007: sirve por la idea, no por los productos.",
       "tipo": "documento",
       "revisado": null
     },
@@ -524,7 +480,7 @@
       "url": "https://systemd.io/CREDENTIALS/",
       "licencia": "LGPL-2.1-or-later (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: la introducción y «Configuring per-Service Credentials». Explica por qué una variable de entorno se filtra y cómo recibe el servicio un archivo que las demás cuentas no leen.",
+      "por_que": "Clase 10. Leído: la introducción y «Configuring per-Service Credentials». Explica por qué una variable de entorno se filtra y cómo recibe el servicio un archivo que las demás cuentas no leen.",
       "tipo": "documento",
       "revisado": null
     },
@@ -535,7 +491,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: §§2.7, 5.1 y 9.2. Ordena la vida de un secreto: crearlo, rotarlo, retirarlo y vencerlo.",
+      "por_que": "Clase 10. Leído: §§2.7, 5.1 y 9.2. Ordena la vida de un secreto: crearlo, rotarlo, retirarlo y vencerlo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -546,7 +502,7 @@
       "url": "https://manpages.debian.org/trixie/systemd/systemd.journal-fields.7.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: «TRUSTED JOURNAL FIELDS». Los campos que empiezan con guion bajo los agrega el sistema y el programa no puede elegirlos. Solo enlace.",
+      "por_que": "Clase 11. Leído: «TRUSTED JOURNAL FIELDS». Los campos que empiezan con guion bajo los agrega el sistema y el programa no puede elegirlos. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -557,7 +513,7 @@
       "url": "https://manpages.debian.org/trixie/auditd/auditctl.8.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: las reglas sobre archivos y el campo auid. Explica qué es la cuenta de ingreso que se conserva después de sudo. Solo enlace.",
+      "por_que": "Clase 11. Leído: las reglas sobre archivos y el campo auid. Explica qué es la cuenta de ingreso que se conserva después de sudo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -568,7 +524,7 @@
       "url": "https://manpages.debian.org/trixie/auditd/ausearch.8.en.html",
       "licencia": "varias, una por página (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: las opciones de búsqueda por clave, cuenta y hora. Es el programa que consulta el registro de auditoría. Solo enlace.",
+      "por_que": "Clase 11. Leído: las opciones de búsqueda por clave, cuenta y hora. Es el programa que consulta el registro de auditoría. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -579,7 +535,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-92.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: §§2.3.1 y 2.3.2. Reúne los problemas de comparar registros: relojes, formatos y copias que alguien pudo cambiar. Es de 2006 y sigue sirviendo por esas preguntas.",
+      "por_que": "Clase 11. Leído: §§2.3.1 y 2.3.2. Reúne los problemas de comparar registros: relojes, formatos y copias que alguien pudo cambiar. Es de 2006 y sigue sirviendo por esas preguntas.",
       "tipo": "documento",
       "revisado": null
     },
@@ -590,7 +546,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: «Data to exclude», «Protection» y «Attacks on Logs». Dice qué no tiene que quedar en un registro y cómo cuidarlo.",
+      "por_que": "Clase 11. Leído: «Data to exclude», «Protection» y «Attacks on Logs». Dice qué no tiene que quedar en un registro y cómo cuidarlo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -601,7 +557,7 @@
       "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4624",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: la descripción de los campos. Sirve para encontrar el tipo de ingreso y la cuenta en un evento de ejemplo. No se pudo comprobar la licencia. Solo enlace.",
+      "por_que": "Clase 11. Leído: la descripción de los campos. Sirve para encontrar el tipo de ingreso y la cuenta en un evento de ejemplo. No se pudo comprobar la licencia. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -612,7 +568,7 @@
       "url": "https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4625",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 12. Leído: la descripción de los campos. Sirve para encontrar el motivo del rechazo en un evento de ejemplo. No se pudo comprobar la licencia. Solo enlace.",
+      "por_que": "Clase 11. Leído: la descripción de los campos. Sirve para encontrar el motivo del rechazo en un evento de ejemplo. No se pudo comprobar la licencia. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -623,7 +579,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc4120.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: §§1.1 y 1.6. Cuenta el intercambio de tickets y de qué depende: claves cuidadas, relojes parecidos y contraseñas que no se adivinen. Solo enlace.",
+      "por_que": "Clase 12. Leído: §§1.1 y 1.6. Cuenta el intercambio de tickets y de qué depende: claves cuidadas, relojes parecidos y contraseñas que no se adivinen. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -634,7 +590,7 @@
       "url": "https://web.mit.edu/kerberos/krb5-latest/doc/user/tkt_mgmt.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "en",
-      "por_que": "Clase 13. Leído completo. Muestra kinit, klist y kdestroy con sus salidas.",
+      "por_que": "Clase 12. Leído completo. Muestra kinit, klist y kdestroy con sus salidas.",
       "tipo": "documento",
       "revisado": null
     },
@@ -645,7 +601,7 @@
       "url": "https://web.mit.edu/kerberos/krb5-latest/doc/admin/install_kdc.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: la creación del reino y de las primeras cuentas. Sirve para escribir el script; la clase deja todo dentro de la máquina virtual.",
+      "por_que": "Clase 12. Leído: la creación del reino y de las primeras cuentas. Sirve para escribir el script; la clase deja todo dentro de la máquina virtual.",
       "tipo": "documento",
       "revisado": null
     },
@@ -656,7 +612,7 @@
       "url": "https://web.mit.edu/kerberos/krb5-latest/doc/admin/admin_commands/kadmin_local.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "en",
-      "por_que": "Clase 13. Leído: modify_principal y allow_tix. Impide emitir tickets nuevos; lo que pasa con los ya entregados se comprueba en la práctica.",
+      "por_que": "Clase 12. Leído: modify_principal y allow_tix. Impide emitir tickets nuevos; lo que pasa con los ya entregados se comprueba en la práctica.",
       "tipo": "documento",
       "revisado": null
     },
@@ -667,7 +623,7 @@
       "url": "https://web.mit.edu/kerberos/krb5-latest/doc/user/user_commands/kvno.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "en",
-      "por_que": "Clase 13. Leído completo. Pide el ticket de un servicio y, con la clave de ese servicio, comprueba que lo puede abrir.",
+      "por_que": "Clase 12. Leído completo. Pide el ticket de un servicio y, con la clave de ese servicio, comprueba que lo puede abrir.",
       "tipo": "documento",
       "revisado": null
     },
@@ -678,7 +634,7 @@
       "url": "https://openid.net/specs/openid-connect-core-1_0.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: §3.1.3.7. Es la lista de lo que comprueba una aplicación antes de aceptar un token de identidad. Solo enlace.",
+      "por_que": "Clase 13. Leído: §3.1.3.7. Es la lista de lo que comprueba una aplicación antes de aceptar un token de identidad. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -689,7 +645,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído: §2.3. Pide limitar cada token de acceso a un destinatario y a lo que hace falta. Solo enlace.",
+      "por_que": "Clases 13 y 14. Leído: §2.3. Pide limitar cada token de acceso a un destinatario y a lo que hace falta. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -700,7 +656,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc7519.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: §§4.1.3 y 4.1.4. Dice qué hacer cuando el destinatario no coincide y cómo se lee el vencimiento. Solo enlace.",
+      "por_que": "Clase 13. Leído: §§4.1.3 y 4.1.4. Dice qué hacer cuando el destinatario no coincide y cómo se lee el vencimiento. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -711,7 +667,18 @@
       "url": "https://www.rfc-editor.org/rfc/rfc8725.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 14. Leído: §§3.8, 3.9 y 3.12. Explica por qué un token de una clase no tiene que servir en lugar de otro. Solo enlace.",
+      "por_que": "Clase 13. Leído: §§3.8, 3.9 y 3.12. Explica por qué un token de una clase no tiene que servir en lugar de otro. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "token-acceso-rfc",
+      "titulo": "RFC 9068: JSON Web Token (JWT) Profile for OAuth 2.0 Access Tokens",
+      "autor": "V. Bertocci",
+      "url": "https://www.rfc-editor.org/rfc/rfc9068.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: §2.1. Define el tipo at+jwt, que va en la cabecera y permite distinguir un token de acceso de uno de identidad. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -722,7 +689,7 @@
       "url": "https://pyjwt.readthedocs.io/en/stable/usage.html",
       "licencia": "MIT (programa; solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 14 y 15. Leído en parte: decode con la lista de algoritmos y el vencimiento con leeway. Hay que comparar con la versión que trae Debian 13.",
+      "por_que": "Clases 13 y 14. Leído en parte: decode con la lista de algoritmos y el vencimiento con leeway. Hay que comparar con la versión que trae Debian 13.",
       "tipo": "documento",
       "revisado": null
     },
@@ -733,7 +700,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc8693.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: §§1.1 y 4.1. Separa actuar en nombre de alguien de hacerse pasar por esa persona, y define act. Solo enlace.",
+      "por_que": "Clase 14. Leído: §§1.1 y 4.1. Separa actuar en nombre de alguien de hacerse pasar por esa persona, y define act. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -744,7 +711,7 @@
       "url": "https://www.nist.gov/blogs/cybersecurity-insights/design-tenets-agent-identity-management-systems",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: los principios 01 a 08. Los cuatro primeros piden identidad propia, delegación que solo se achica, permiso mínimo y autorización corta que se puede retirar. Es una propuesta inicial, no una norma.",
+      "por_que": "Clase 14. Leído: los principios 01 a 08. Los cuatro primeros piden identidad propia, delegación que solo se achica, permiso mínimo y autorización corta que se puede retirar. Es una propuesta inicial, no una norma.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -755,7 +722,7 @@
       "url": "https://openid.net/wp-content/uploads/2025/10/Identity-Management-for-Agentic-AI.pdf",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: §§2.8, 2.11 y 3.2. Muestra por qué un registro tiene que nombrar a la persona y al agente. No declara licencia. Solo enlace.",
+      "por_que": "Clase 14. Leído: §§2.8, 2.11 y 3.2. Muestra por qué un registro tiene que nombrar a la persona y al agente. No declara licencia. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -766,7 +733,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: §1 y «Coding Agents: Pre-Execution Hooks». Propone permisos por herramienta y una comprobación fuera del modelo.",
+      "por_que": "Clase 14. Leído: §1 y «Coding Agents: Pre-Execution Hooks». Propone permisos por herramienta y una comprobación fuera del modelo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -777,7 +744,7 @@
       "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: las medidas de prevención 1 a 8. Ayuda a decidir qué funciones y permisos le sobran al agente.",
+      "por_que": "Clase 14. Leído: las medidas de prevención 1 a 8. Ayuda a decidir qué funciones y permisos le sobran al agente.",
       "tipo": "documento",
       "revisado": null
     },
@@ -788,7 +755,7 @@
       "url": "https://spiffe.io/docs/latest/spiffe-about/spiffe-concepts/",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 15. Leído: SPIFFE ID, SVID y Workload API. Muestra cómo un servicio recibe una identidad sin guardar antes un secreto. Es lectura: la práctica no lo instala. Solo enlace.",
+      "por_que": "Clase 14. Leído: SPIFFE ID, SVID y Workload API. Muestra cómo un servicio recibe una identidad sin guardar antes un secreto. Es lectura: la práctica no lo instala. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -799,7 +766,7 @@
       "url": "https://debian-handbook.info/browse/es-ES/stable/sect.supervision.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "es",
-      "por_que": "Clase 16. Leído: §14.3.4. Compara los archivos con los del paquete y explica por qué no alcanza una base guardada en el mismo equipo. Una parte sigue en inglés.",
+      "por_que": "Clase 15. Leído: §14.3.4. Compara los archivos con los del paquete y explica por qué no alcanza una base guardada en el mismo equipo. Una parte sigue en inglés.",
       "tipo": "documento",
       "revisado": null
     },
@@ -810,7 +777,7 @@
       "url": "https://debian-handbook.info/browse/en-US/stable/sect.supervision.html",
       "licencia": "CC-BY-SA-3.0",
       "idioma": "en",
-      "por_que": "Clase 16. Leído: §14.3.4. Es la edición en inglés de la misma sección.",
+      "por_que": "Clase 15. Leído: §14.3.4. Es la edición en inglés de la misma sección.",
       "tipo": "documento",
       "revisado": null
     }
