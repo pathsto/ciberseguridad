@@ -1,5 +1,5 @@
 {
-  "original": "8df9e59fc287",
+  "original": "c85803bfd9b0",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A program counts visits to a museum in a variable that holds 10. Two threads add 1 each, with no protection. To add, each thread loads the value, adds 1 and stores it. Which values can the variable end with?",
@@ -20,13 +20,13 @@
       "explicacion": "That something doesn't balance. Free plus lent has to give 4 and it gives 5. It's a control count, like the one in class 4 of this stage. It doesn't say where the failure is: there may be a loan too many, or a new table that nobody added. The second option picks a cause with no evidence. The third looks at each number separately, and that way both seem reasonable. Today this count will find a failure that no message reports."
     },
     "rep-3": {
-      "enunciado": "What does this Python program show?\n\n```python\nestante = {\"casco\": 3}\nquedan = estante[\"casco\"]\nestante[\"casco\"] = estante[\"casco\"] - 1\nprint(quedan)\n```",
+      "enunciado": "What does this Python program show?\n\n```python\ncascos = 3\nquedan = cascos\ncascos = cascos - 1\nprint(quedan)\n```",
       "opciones": [
-        "2, because `quedan` follows what the dictionary says",
+        "2, because `quedan` follows the changes in `cascos`",
         "3, because `quedan` keeps the number there was when it was read",
         "2 the first time and 1 if the program is run again"
       ],
-      "explicacion": "It shows 3. The second line copies the number into a variable, and whatever happens to the dictionary afterwards doesn't change it. The first option assumes that the variable and the dictionary stay linked. The third forgets that each run starts again with 3. If you hesitated, trace it line by line, as in the Programming stage. A number read from a database behaves the same way: it's a copy of what was there at that moment."
+      "explicacion": "It shows 3. The second line copies the number into `quedan`, and whatever happens to `cascos` afterwards doesn't change it. The first option assumes that the two variables stay linked. The third forgets that each run starts again with 3. If you hesitated, trace it line by line, as in the Programming stage. A number read from a database behaves the same way: it's a copy of what was there at that moment."
     }
   }
 }

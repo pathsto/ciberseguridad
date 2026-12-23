@@ -27,14 +27,14 @@
     {
       "id": "rep-3",
       "tipo": "opcion",
-      "enunciado": "¿Qué muestra este programa de Python?\n\n```python\nestante = {\"casco\": 3}\nquedan = estante[\"casco\"]\nestante[\"casco\"] = estante[\"casco\"] - 1\nprint(quedan)\n```",
+      "enunciado": "¿Qué muestra este programa de Python?\n\n```python\ncascos = 3\nquedan = cascos\ncascos = cascos - 1\nprint(quedan)\n```",
       "opciones": [
-        "2, porque `quedan` sigue a lo que dice el diccionario",
+        "2, porque `quedan` sigue los cambios de `cascos`",
         "3, porque `quedan` guarda el número que había al leerlo",
         "2 la primera vez y 1 si se vuelve a correr el programa"
       ],
       "correcta": 1,
-      "explicacion": "Muestra 3. La segunda línea copia el número en una variable, y lo que pase después con el diccionario no la cambia. La primera opción supone que la variable y el diccionario quedan unidos. La tercera olvida que cada corrida empieza otra vez con 3. Si dudaste, hacé el seguimiento línea por línea, como en el tramo de Programación. Un número leído de una base se comporta igual: es una copia de lo que había en ese momento."
+      "explicacion": "Muestra 3. La segunda línea copia el número en `quedan`, y lo que pase después con `cascos` no lo cambia. La primera opción supone que las dos variables quedan unidas. La tercera olvida que cada corrida empieza otra vez con 3. Si dudaste, hacé el seguimiento línea por línea, como en el tramo de Programación. Un número leído de una base se comporta igual: es una copia de lo que había en ese momento."
     }
   ]
 }
