@@ -49,10 +49,14 @@ archivo = Path("cuatro_avisos.py")
 texto = archivo.read_text(encoding="utf-8")
 marca = "]\n\nfor nombre"
 assert texto.count(marca) == 1
-renglon = """casos.append(("5 otro orden", b'{"pan":"figaza","sucursal":"puerto","bandejas":4}', bueno))"""
+renglon = """casos.append(("5 otro orden", b'{"pan":"figaza","sucursal":"puerto","bandejas":4}', bueno))
+con_numero = b'{"sucursal":"puerto","numero":101,"hora":1796893200,"pan":"figaza","bandejas":4}'
+su_mac = calcular(CLAVE_COMUN, con_numero)
+casos.append(("6 con numero", con_numero, su_mac))
+casos.append(("7 otro numero", con_numero.replace(b"101", b"102"), su_mac))"""
 archivo.write_text(texto.replace(marca, f"]\n{renglon}\n\nfor nombre"), encoding="utf-8")
 PY
-muestra python3 cuatro_avisos.py;            espera 'sí no no sí no'
+muestra python3 cuatro_avisos.py;            espera 'sí no no sí no sí no'
 
 echo '== parte 4: quién pudo hacerlo'
 muestra python3 quien_fue.py;                espera 'sí sí sí no sí no sí no'

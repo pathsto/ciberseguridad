@@ -11,7 +11,7 @@ La práctica suma 170 minutos en seis partes. Podés cortar al terminar cualquie
 - **Con Python:** en Linux, macOS o Windows, con Python 3.9 o posterior. No se instala nada más.
 - **Sin Python:** leés los mismos programas, escribís las mismas predicciones y usás las salidas guardadas del final. Junto a cada resultado anotá «leído», no «ejecutado».
 
-No abras las salidas guardadas antes de escribir tu predicción. Las claves son de prueba y los avisos, inventados. Nada usa la red después de bajar el laboratorio.
+No abras las salidas guardadas antes de escribir tu predicción. Las claves son de prueba y los avisos, inventados. Los programas no usan la red. Solo hace falta para bajar el laboratorio y abrir las páginas de las partes 1 y 2.
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje, y mirá «Si algo falla» en el README. Si a los 15 minutos no sale, usá las salidas guardadas de esa parte.
 
@@ -76,12 +76,20 @@ Contestá con tus palabras:
    ```
 
    ¿Qué fila cambió? ¿Qué tenía quien alteró el aviso para lograrlo con el hash, y qué le faltó con el MAC?
-4. ¿En qué fila «pasa» y «hay que hornear» no coinciden? ¿Qué dato del aviso le permitiría a la cuadra darse cuenta?
-5. Con `--acomodar`, el programa lee el JSON y lo vuelve a escribir **antes** de comprobar. Predecí qué filas cambian y corré `python3 cuatro_avisos.py --acomodar`. La fila 3 llegó escrita igual que como la deja el programa. ¿Por qué tampoco pasa?
+4. ¿En qué fila «pasa» y «hay que hornear» no coinciden? ¿Qué dato le falta al aviso para que la cuadra se dé cuenta?
+5. Con `--acomodar`, el programa lee el JSON y lo vuelve a escribir **antes** de comprobar. Predecí qué filas cambian y corré `python3 cuatro_avisos.py --acomodar`. Mirá la fila 3: llegó escrita igual que como la deja el programa. Explicá su resultado.
 6. Agregá un caso. En `cuatro_avisos.py`, debajo de la lista `casos`, escribí este renglón, con los mismos datos en otro orden. Predecí y corré sin opciones:
 
    ```python
    casos.append(("5 otro orden", b'{"pan":"figaza","sucursal":"puerto","bandejas":4}', bueno))
+   ```
+7. Ahora poné un número y una hora adentro. Debajo de lo anterior, escribí estos renglones. El último aviso es una copia a la que alguien sin la clave le cambió el número. Predecí y corré sin opciones:
+
+   ```python
+   con_numero = b'{"sucursal":"puerto","numero":101,"hora":1796893200,"pan":"figaza","bandejas":4}'
+   su_mac = calcular(CLAVE_COMUN, con_numero)
+   casos.append(("6 con numero", con_numero, su_mac))
+   casos.append(("7 otro numero", con_numero.replace(b"101", b"102"), su_mac))
    ```
 
 Sin Python: **salidas B**.
@@ -112,7 +120,7 @@ Sin Python: **salidas C**.
    - `numero in lista` dice si está, y `lista.append(numero)` lo agrega. La lista ya existe y se llama `aceptados`: agregá ahí, no crees otra.
    - Las respuestas tienen que ser exactamente `"fuera de hora"` y `"repetido"`.
 
-   Después del paso 3 la cantidad de marcas no baja. ¿Por qué?
+   Si después de alguno la cantidad de marcas no baja, explicá por qué.
 4. Cuando diga «Todo coincide», escribí **un aviso que tu receptor acepta y que igual sería un problema**. ¿Qué control haría falta para frenarlo?
 5. `aceptados` vive en la memoria del programa. La cuadra acepta el 101 a las 9:00, el programa se reinicia a las 9:02 y a las 9:03 llega una copia exacta. ¿Qué contesta? ¿Y si la copia llega a las 9:10? ¿Qué cambiarías?
 6. Otra persona propone mandar `numero` al lado del aviso, sin que lo cubra el MAC, «para no tener que abrir el JSON». Escribí los pasos de alguien que copió un aviso y no tiene la clave.
@@ -209,6 +217,13 @@ El renglón que agrega el punto 6:
 
 ```text
 5 otro orden NO PASA  {"pan":"figaza","sucursal":"puerto","bandejas":4}
+```
+
+Los dos que agrega el punto 7:
+
+```text
+6 con numero PASA     {"sucursal":"puerto","numero":101,"hora":1796893200,"pan":"figaza","bandejas":4}
+7 otro numero NO PASA  {"sucursal":"puerto","numero":102,"hora":1796893200,"pan":"figaza","bandejas":4}
 ```
 
 **Salidas C.** `quien_fue.py`:

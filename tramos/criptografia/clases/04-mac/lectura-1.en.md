@@ -1,5 +1,5 @@
 ---
-original: 57e20b3d028c
+original: 7861ccbebb3d
 ---
 # A code that needs a key
 
@@ -19,7 +19,7 @@ How does the bakehouse know that nobody changed the 4 to a 40 along the way? A h
 
 A **MAC** (*message authentication code*) is a short code calculated from two things: the message and a **secret key**. The sender calculates it and puts it next to the message. The receiver does the same calculation with its own copy of the key and compares.
 
-**HMAC** is a standard way of making a MAC with a hash function. With SHA-256 it’s called HMAC-SHA-256 and gives 32 bytes, which are written as 64 hexadecimal digits. You don’t have to program the calculation: Python includes it in the `hmac` module.
+**HMAC** is a standard way of making a MAC with a hash function. With SHA-256 it’s called HMAC-SHA-256 and gives 32 bytes, which are written as 64 hexadecimal digits (0 to 9 and `a` to `f`, two per byte). You don’t have to program the calculation: Python includes it in the `hmac` module.
 
 This MAC has nothing to do with the MAC address of a network card. They only share the initials.
 

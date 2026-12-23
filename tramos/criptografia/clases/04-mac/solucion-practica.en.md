@@ -1,5 +1,5 @@
 ---
-original: 804411cff455
+original: 762b9d0d33a7
 ---
 # Reference solution: notices for the bakehouse
 
@@ -43,6 +43,8 @@ In row 3, the notice says the same thing and the bakehouse can’t know that bef
 **Point 5.** None of them pass. Rows 1 and 4 stop passing: the program adds spaces to them and verifies different bytes. Row 3 stays as it arrived, but its MAC was calculated over the notice without spaces. It’s a real mistake and a confusing one, because the key is fine.
 
 **Point 6.** “5 otro orden” (another order) doesn’t pass. For a dictionary the order doesn’t matter; for the MAC, it does.
+
+**Point 7.** “6 con numero” (with a number) passes: it’s a new notice, with its MAC. “7 otro numero” (another number) doesn’t pass: the number is inside, so changing it changes the bytes. An exact copy of 6 would still pass; what gives it away is that the bakehouse has already written down 101.
 
 ## 4. Which of them was it?
 

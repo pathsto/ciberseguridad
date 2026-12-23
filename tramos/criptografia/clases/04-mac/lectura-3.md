@@ -33,7 +33,7 @@ La guía de OWASP recomienda guardar los números al menos el doble del margen: 
 ## Los detalles que hacen fallar un receptor
 
 - **El margen va para los dos lados.** Una hora muy adelantada también se rechaza. Si no, quien manda por error un aviso con fecha de mañana deja una copia que va a servir todo el día.
-- **Un reintento lleva el mismo número y una hora nueva**, así que también tiene otro MAC. Por eso se compara el número y no el MAC. Como los reintentos pueden seguir durante horas, para reconocerlos hay que recordar los números más de diez minutos. La cuadra los guarda todo el día.
+- **Un reintento lleva el mismo número y una hora nueva**, así que también tiene otro MAC. Por eso se compara el número y no el MAC. Como los reintentos pueden seguir durante horas, para reconocerlos hay que recordar los números más de diez minutos. La cuadra los guarda todo el día. La guía separa dos registros: uno corto contra las copias y otro largo contra los reintentos. Acá una sola lista hace las dos cosas, porque un día alcanza para las copias y para los reintentos de estas sucursales, que duran horas.
 - **Los avisos pueden llegar desordenados.** Que llegue el 103 después del 104 no lo vuelve repetido.
 - **Se anota solo lo que se acepta.** Si alguien manda un aviso falso que dice «102» y la cuadra lo anota, después rechaza el 102 verdadero.
 - **A un repetido se le contesta «ya lo tengo»**, no «error». Si no, la sucursal sigue reintentando.

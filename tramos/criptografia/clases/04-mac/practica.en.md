@@ -1,5 +1,5 @@
 ---
-original: b74eddc8cba6
+original: bf6fe11c8a7a
 ---
 # Notices for the bakehouse
 
@@ -14,7 +14,7 @@ The practice adds up to 170 minutes in six parts. You can stop at the end of any
 - **With Python:** on Linux, macOS or Windows, with Python 3.9 or later. Nothing else is installed.
 - **Without Python:** you read the same programs, write the same predictions and use the saved output at the end. Next to each result write “read”, not “run”.
 
-Don’t open the saved output before writing your prediction. The keys are for testing and the notices are made up. Nothing uses the network after you download the lab.
+Don’t open the saved output before writing your prediction. The keys are for testing and the notices are made up. The programs don’t use the network. You only need it to download the lab and open the pages in parts 1 and 2.
 
 **If something fails, don’t go on to the next step.** Write down the command and the message, and look at “If something fails” in the README. If it isn’t working after 15 minutes, use the saved output for that part.
 
@@ -38,7 +38,7 @@ The **terminal** is a window where you type a command, press Enter and read the 
    | `.hex()` | Writes those bytes as 64 hexadecimal digits |
    | `.decode()` | From bytes to text |
 
-5. Run `python3 primer_mac.py`. `coincide` means it matches. Does it?
+5. Run `python3 primer_mac.py`. `coincide` means it matches. `dio` is what your program got and `esperado`, the expected value. Does it?
 6. Code of your own can always give the same answer and be wrong. That’s why you compare it with a result published by someone else. Open [§4.3 of RFC 4231](https://www.rfc-editor.org/rfc/rfc4231.html#section-4.3), case 2. An RFC is a public document with rules that let programs understand each other.
 7. Add that case to `primer_mac.py`, below the line that says `Agregá acá el caso 2` (add case 2 here). The RFC gives the key and the message in two ways, in hexadecimal and as text in quotes: use the text, with the `b` in front. The message is split over two lines, and so is the HMAC-SHA-256 result: join them. Copy the shape of case 1, with its parentheses and commas.
 8. Run it. Both have to match. If one doesn’t, look for the difference in what you copied: a space counts.
@@ -81,12 +81,20 @@ Answer in your own words:
    ```
 
    Which row changed? What did whoever altered the notice have that let them do it with the hash, and what were they missing with the MAC?
-4. In which row do “it passes” and “they should bake” not match? What piece of data in the notice would let the bakehouse realize?
-5. With `--acomodar` (tidy up), the program reads the JSON and writes it again **before** verifying. Predict which rows change and run `python3 cuatro_avisos.py --acomodar`. Row 3 arrived written just the way the program leaves it. Why doesn’t it pass either?
+4. In which row do “it passes” and “they should bake” not match? What piece of data is the notice missing that would let the bakehouse realize?
+5. With `--acomodar` (tidy up), the program reads the JSON and writes it again **before** verifying. Predict which rows change and run `python3 cuatro_avisos.py --acomodar`. Look at row 3: it arrived written just the way the program leaves it. Explain its result.
 6. Add a case. In `cuatro_avisos.py`, below the list `casos`, write this line, with the same data in another order. Predict and run without options:
 
    ```python
    casos.append(("5 otro orden", b'{"pan":"figaza","sucursal":"puerto","bandejas":4}', bueno))
+   ```
+7. Now put a number and a time inside. Below the previous line, write these. The last notice is a copy whose number was changed by someone without the key. Predict and run without options:
+
+   ```python
+   con_numero = b'{"sucursal":"puerto","numero":101,"hora":1796893200,"pan":"figaza","bandejas":4}'
+   su_mac = calcular(CLAVE_COMUN, con_numero)
+   casos.append(("6 con numero", con_numero, su_mac))
+   casos.append(("7 otro numero", con_numero.replace(b"101", b"102"), su_mac))
    ```
 
 Without Python: **output B**.
@@ -96,7 +104,7 @@ Without Python: **output B**.
 ## 4. Which of them was it? (20 min)
 
 1. Read `quien_fue.py`. In every line, the notice says it comes from the port. What changes is who writes it and with which key.
-2. **The prediction.** Write down the eight results, four with a single key and four with one key per shop. Run `python3 quien_fue.py` and compare. `lo escribe` is “written by”: `puerto`, the port; `centro`, downtown; `la cuadra`, the bakehouse; `alguien más`, someone else.
+2. **The prediction.** Write down the eight results, four with a single key and four with one key per shop. Run `python3 quien_fue.py` and compare. `lo escribe` is “written by”: `puerto`, the port; `centro`, downtown; `la cuadra`, the bakehouse; `alguien más`, someone else. The first half uses a single key for both shops and the bakehouse; the second, one key per shop, and the bakehouse has both.
 3. Cover the `lo escribe` column in the first half. With the results alone, can you say which is the port’s line?
 4. The port says: “I never asked for nine trays”. With one key per shop, what can the bakehouse claim for itself? And what can it prove to the bakery’s owner? What are you assuming in each case?
 5. Someone photographed the port’s key. Write down, in order, what the bakehouse does today and what the port does.
@@ -146,7 +154,7 @@ Without Python: **output C**.
    - `numero in lista` says whether it’s there, and `lista.append(numero)` adds it. The list already exists and it’s called `aceptados`: add to that one, don’t create another.
    - The answers have to be exactly `"fuera de hora"` and `"repetido"`.
 
-   After step 3 the number of marks doesn’t go down. Why?
+   If the number of marks doesn’t go down after one of them, explain why.
 4. When it says `Todo coincide` (everything matches), write down **a notice your receiver accepts and that would still be a problem**. What control would be needed to stop it?
 5. `aceptados` lives in the program’s memory. The bakehouse accepts 101 at 9:00, the program restarts at 9:02 and at 9:03 an exact copy arrives. What does it answer? And if the copy arrives at 9:10? What would you change?
 6. Someone else suggests sending `numero` next to the notice, not covered by the MAC, “so we don’t have to open the JSON”. Write down the steps of someone who copied a notice and doesn’t have the key.
@@ -245,6 +253,13 @@ The line added in point 6, with the fields in another order:
 
 ```text
 5 otro orden NO PASA  {"pan":"figaza","sucursal":"puerto","bandejas":4}
+```
+
+The two added in point 7, with a number and with another number:
+
+```text
+6 con numero PASA     {"sucursal":"puerto","numero":101,"hora":1796893200,"pan":"figaza","bandejas":4}
+7 otro numero NO PASA  {"sucursal":"puerto","numero":102,"hora":1796893200,"pan":"figaza","bandejas":4}
 ```
 
 **Output C.** `quien_fue.py`. The first half is a single key for both shops and the bakehouse; the second, one key per shop, and the bakehouse has both. `lo escribe` is “written by”, and `alguien más`, “someone else”:

@@ -41,6 +41,8 @@ En la fila 3, el aviso dice lo mismo y la cuadra no puede saberlo antes de compr
 
 **Punto 6.** «5 otro orden» no pasa. Para un diccionario el orden no importa; para el MAC, sí.
 
+**Punto 7.** «6 con numero» pasa: es un aviso nuevo, con su MAC. «7 otro numero» no pasa: el número está adentro, así que cambiarlo cambia los bytes. Una copia exacta del 6 seguiría pasando; lo que la delata es que la cuadra ya anotó el 101.
+
 ## 4. ¿Cuál de ellos fue?
 
 Con una sola clave pasan el puerto, el centro y la cuadra. Con una por sucursal pasan el puerto y la cuadra. Quien no tiene ninguna no pasa nunca.

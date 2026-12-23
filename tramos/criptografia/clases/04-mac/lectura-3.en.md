@@ -1,5 +1,5 @@
 ---
-original: cc0676940311
+original: d077dddcff44
 ---
 # Authentic doesn’t mean new
 
@@ -36,7 +36,7 @@ OWASP’s guide recommends keeping the numbers for at least twice the margin: te
 ## The details that make a receiver fail
 
 - **The margin goes both ways.** A time that’s too far ahead is rejected too. Otherwise, a sender that by mistake sends a notice with tomorrow’s date leaves behind a copy that will work all day.
-- **A retry carries the same number and a new time**, so it also has a different MAC. That’s why you compare the number and not the MAC. Since retries can go on for hours, to recognize them you have to remember the numbers for more than ten minutes. The bakehouse keeps them all day.
+- **A retry carries the same number and a new time**, so it also has a different MAC. That’s why you compare the number and not the MAC. Since retries can go on for hours, to recognize them you have to remember the numbers for more than ten minutes. The bakehouse keeps them all day. The guide keeps two records: a short one against copies and a long one against retries. Here a single list does both jobs, because a day is enough for the copies and for these shops’ retries, which last hours.
 - **Notices can arrive out of order.** Number 103 arriving after 104 doesn’t make it a repeat.
 - **Only write down what you accept.** If someone sends a fake notice that says “102” and the bakehouse writes it down, it will then reject the real 102.
 - **The answer to a repeat is “I already have it”**, not “error”. Otherwise the shop keeps retrying.

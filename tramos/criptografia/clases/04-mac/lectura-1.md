@@ -16,7 +16,7 @@ Está escrito en **JSON**, una manera común de poner datos en un texto: nombres
 
 Un **MAC** (*message authentication code*, código de autenticación de mensaje) es un código corto que se calcula con dos cosas: el mensaje y una **clave secreta**. Quien manda lo calcula y lo pone al lado. Quien recibe hace la misma cuenta con su copia de la clave y compara.
 
-**HMAC** es una manera normalizada de hacer un MAC con una función hash. Con SHA-256 se llama HMAC-SHA-256 y da 32 bytes, que se escriben como 64 dígitos hexadecimales. No hay que programar la cuenta: Python la trae en el módulo `hmac`.
+**HMAC** es una manera normalizada de hacer un MAC con una función hash. Con SHA-256 se llama HMAC-SHA-256 y da 32 bytes, que se escriben como 64 dígitos hexadecimales (del 0 al 9 y de la `a` a la `f`, dos por byte). No hay que programar la cuenta: Python la trae en el módulo `hmac`.
 
 Este MAC no tiene nada que ver con la dirección MAC de una placa de red. Solo comparten las siglas.
 
