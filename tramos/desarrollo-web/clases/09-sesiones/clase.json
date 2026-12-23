@@ -1,0 +1,195 @@
+{
+  "id": "desarrollo-web/09",
+  "titulo": "Sesiones: recordar quién entró",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Consultar y cambiar una base SQLite desde Python, con `?` y confirmando los cambios, como en la clase 12 de Datos y bases de datos.",
+    "Reconocer el método, la ruta, las cabeceras y el código de un pedido HTTP, como en la clase 12 de Redes de datos.",
+    "Leer una función de una aplicación web en Python que recibe un formulario y devuelve una página. La práctica trae la aplicación andando, con todo lo que no es de esta clase.",
+    "No hace falta saber de criptografía ni haber usado `unittest`: la clase explica qué es un hash y muestra dos pruebas hechas."
+  ],
+  "entender": [
+    "Por qué borrar la cookie no termina una sesión, y qué tiene que cambiar en el servidor.",
+    "Por qué de la contraseña y del token se guarda un hash, y por qué no es el mismo."
+  ],
+  "construir": {
+    "que": "La entrada y la salida de una aplicación chica en Flask: un comando que crea cuentas, una tabla de sesiones con vencimiento y un botón que las corta en el servidor. Con tres pruebas y una tabla de nueve casos, con lo previsto y lo observado.",
+    "comprobar": "Escribí primero qué esperás en cada caso. Después salí y mandá otra vez el mismo token: no tiene que entrar. Quitá un momento la línea que borra la fila y corré tu prueba: tiene que fallar. `python ../laboratorio.py revisar` repite todo con otras cuentas y rompe tres partes a propósito, para ver si tus pruebas avisan. Si comprobás la salida solo desde el navegador, no vas a notar una sesión que sigue abierta en el servidor."
+  },
+  "objetivos": [
+    "Crear cuentas que guardan un hash de la contraseña, y comprobarlo en la base.",
+    "Abrir una sesión con un token nuevo, y guardar su hash, la persona y el vencimiento.",
+    "Reconocer en cada pedido quién es, y rechazar un token que falta, cambió, venció o se cerró.",
+    "Escribir una prueba que mande el mismo token antes y después de salir, y mostrar que falla si la fila no se borra.",
+    "Decir qué falta antes de abrir la aplicación a otras personas, y por qué."
+  ],
+  "requiere": [
+    "datos/12",
+    "redes/12"
+  ],
+  "minutos": 314,
+  "bibliografia": [
+    {
+      "ref": "mdn-cookies-es",
+      "grupo": "base",
+      "para_que": "En español. «Cookies Secure y HttpOnly» es la lectura de la práctica. Es más vieja que la edición en inglés."
+    },
+    {
+      "ref": "mdn-cookies-en",
+      "grupo": "base",
+      "para_que": "En inglés, más al día. «Block access to your cookies»: qué limita cada atributo, y la excepción de `localhost`, que Safari no hace."
+    },
+    {
+      "ref": "mdn-set-cookie",
+      "grupo": "base",
+      "para_que": "En inglés: la edición en español está incompleta. Cuándo viaja una cookie `Lax`, y qué no evita `HttpOnly`."
+    },
+    {
+      "ref": "owasp-sesiones",
+      "grupo": "base",
+      "para_que": "En inglés: no hay edición en español. «Server-Side Session Token Storage» y «Logout Button» son la lectura de la práctica."
+    },
+    {
+      "ref": "owasp-autenticacion",
+      "grupo": "base",
+      "para_que": "En inglés. «Authentication and Error Messages»: el mismo mensaje, y por qué el tiempo también cuenta."
+    },
+    {
+      "ref": "owasp-claves",
+      "grupo": "base",
+      "para_que": "En inglés. «Introduction», «Salting» y «scrypt»: por qué el hash de una contraseña es lento y lleva un valor al azar."
+    },
+    {
+      "ref": "owasp-csrf",
+      "grupo": "base",
+      "para_que": "En inglés. «Limitations of SameSite»: por qué `SameSite` es una capa más y no la defensa completa."
+    },
+    {
+      "ref": "werkzeug-claves",
+      "grupo": "base",
+      "para_que": "En inglés. «Security Helpers»: las dos funciones para contraseñas que llegan con Flask."
+    },
+    {
+      "ref": "python-secrets-es",
+      "grupo": "base",
+      "para_que": "En español, con partes sin traducir. `token_urlsafe` y cuántos bytes al azar usa."
+    },
+    {
+      "ref": "python-secrets-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "flask-inicio",
+      "grupo": "base",
+      "para_que": "En inglés. «Cookies»: leer una con `request.cookies` y mandar otra con `set_cookie`. «Sessions»: la sesión que trae Flask, que acá no se usa."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. «Sending Requests with the Test Client»: pedirle cosas a la aplicación sin levantar un servidor."
+    },
+    {
+      "ref": "werkzeug-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace `use_cookies` en el cliente de pruebas."
+    },
+    {
+      "ref": "flask-seguridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué deja sin resolver Flask: por ejemplo, la defensa contra CSRF. Sirve para completar tu lista de pendientes."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Salió, y alguien siguió adentro (8 min)",
+      "texto": "Caso ficticio. En la biblioteca de un barrio, la gente renueva sus libros desde una página, con su cuenta y su contraseña. Selva la usa en una computadora que comparte con otras personas. A las 18 toca «Salir», la página vuelve a pedirle la contraseña y se va. Al día siguiente encuentra una renovación a su nombre, hecha a las 19:40. Selva no la hizo y no le contó la contraseña a nadie. Quien mantiene la página responde: «No puede ser desde tu sesión. Recién probé el botón: salís, y la página te pide entrar de nuevo». ¿Qué comprobó esa prueba y qué no? Escribí dos explicaciones posibles para lo de las 19:40, y qué mirarías para separarlas. ¿Qué tendría que pasar cuando alguien toca «Salir»? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un número que vuelve en cada pedido (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién lo decide? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que queda guardado (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Hashes y horas (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Salir de verdad (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Terminó la sesión? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/09-sesiones",
+      "verifica": "labs/09-sesiones/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Entrar y salir (200 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién la hace cumplir: el navegador, la función o la fila que está en la base. Después buscá en la práctica un pedido que la ponga a prueba.",
+      "titulo": "La nota sobre las sesiones (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

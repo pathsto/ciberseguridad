@@ -1,0 +1,32 @@
+{
+  "original": "281dc0517f44",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. On signing in to a choir’s page, the server sends `Set-Cookie: cuenta=mora; HttpOnly; SameSite=Lax`. In each request it reads that cookie and shows that account’s data. What stops someone from seeing another person’s data?",
+      "opciones": [
+        "`HttpOnly`: the cookie can’t be changed",
+        "`SameSite=Lax`: only what this site sent is valid",
+        "Nothing"
+      ],
+      "explicacion": "Nothing. Whoever builds a request writes whatever `Cookie` header they want, for example `cuenta=julia`, and the server believes it. The two attributes are requests to the browser: one doesn’t show it to JavaScript, the other doesn’t send it from other sites. Neither checks the value. What to look at: whether the piece of data can be made up. That’s why a random token travels, and who the person is stays on the server’s side."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An application generates a long, random token when the account is created, and always sends that same one each time the person signs in. What is lost?",
+      "opciones": [
+        "Nothing, if the token can’t be guessed",
+        "Being able to close one session without touching the others",
+        "That the browser keeps it: it doesn’t accept the same value twice"
+      ],
+      "explicacion": "Closing just one. If the phone and the computer have the same token, for the server they’re the same session: cancelling it throws both out. And if the person signs in again, an old copy works again. That it can’t be guessed is necessary, but not enough: a token can also be copied. The browser does accept receiving the same value again."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A library’s session cookie carries `HttpOnly`. A script on the page itself requests `/prestamos` with `fetch`, to the same site and with no special options. Does the cookie travel in that request?",
+      "opciones": [
+        "Yes: the browser adds it",
+        "No: the script can’t read it",
+        "Only if the script copies it into a header first"
+      ],
+      "explicacion": "Yes. `HttpOnly` prevents the script from **reading** the cookie, not the browser from sending it. That’s why a page with JavaScript keeps working with the session. The most common mistake is to understand “inaccessible to JavaScript” as “not used if JavaScript makes the request”. It also marks the limit: if someone else’s script manages to run on your page, it doesn’t see the token, but it can make requests with it."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "b3ae53425af8",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Someone takes a copy of a gym’s database. It has the passwords stored with `generate_password_hash` and, in the open sessions, the SHA-256 of tokens of 32 random bytes. What is it worth their while to try?",
+      "opciones": [
+        "Sending in the cookie what `hash_token` says",
+        "Trying common passwords against the accounts’ hashes",
+        "Trying random tokens until a SHA-256 matches"
+      ],
+      "explicacion": "Trying common passwords. They’re texts that people chose, and one may be on a list. The salt and the slowness make each attempt cost and count for a single account, but they don’t prevent it. With `hash_token` they don’t get in: the server calculates the hash of what arrives again, and it gives a different one. And with 32 random bytes there’s no list to start from. That’s why a fast hash is enough for the token, and not for the password."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. To check the password, a program does `generate_password_hash(clave) == fila[\"hash_clave\"]`. In the database, the hashes were stored with the same function. What happens when someone types their correct password?",
+      "opciones": [
+        "They get in: the same text always gives the same hash",
+        "They get in, but it takes twice as long",
+        "They don’t get in"
+      ],
+      "explicacion": "They don’t get in. Each call to `generate_password_hash` picks a new salt, so it gives a different text even if the password is the same. The first option is true of SHA-256 alone, without salt. `check_password_hash` reads the salt that is in the stored hash, redoes the calculation with that one and compares. This fault is noticed straight away, because nobody gets in; one that let too many people in would be worse."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Tadeo’s session expires at 13:30 according to `vence_en`, and `quien` checks it. The cookie says it lasts until 18:00. At 15:00, with the browser open, Tadeo requests the list. What happens?",
+      "opciones": [
+        "The server sends them to sign in",
+        "They see the list: the cookie still lasts",
+        "They see the list if they didn’t close the browser"
+      ],
+      "explicacion": "It sends them to sign in. At 15:00 the browser still has the cookie and sends it, but the server looks at its own expiry time and says no. The cookie’s duration only decides until when the browser keeps it. If it were the other way round, with `vence_en` at 18:00 and the cookie until 13:30, the browser would stop sending it, but someone with a copy of the token would get in until 18:00. The server is in charge."
+    }
+  }
+}

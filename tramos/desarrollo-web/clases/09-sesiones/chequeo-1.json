@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Al entrar en la página de un coro, el servidor manda `Set-Cookie: cuenta=mora; HttpOnly; SameSite=Lax`. En cada pedido lee esa cookie y muestra los datos de esa cuenta. ¿Qué le impide a alguien ver los datos de otra persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "`HttpOnly`: la cookie no se puede cambiar",
+        "`SameSite=Lax`: solo vale lo que mandó este sitio",
+        "Nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Quien arma un pedido escribe la cabecera `Cookie` que quiera, por ejemplo `cuenta=julia`, y el servidor le cree. Los dos atributos son pedidos al navegador: uno no se la muestra al JavaScript, el otro no la manda desde otros sitios. Ninguno comprueba el valor. Qué había que mirar: si el dato se puede inventar. Por eso viaja un token al azar, y quién es la persona queda del lado del servidor."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una aplicación genera un token largo y al azar cuando se crea la cuenta, y manda siempre ese mismo cada vez que la persona entra. ¿Qué se pierde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, si el token no se puede adivinar",
+        "Poder cerrar una sesión sin tocar las otras",
+        "Que el navegador lo guarde: no acepta dos veces el mismo valor"
+      ],
+      "correcta": 1,
+      "explicacion": "Cerrar una sola. Si el teléfono y la computadora tienen el mismo token, para el servidor son la misma sesión: anularlo saca a los dos. Y si la persona vuelve a entrar, una copia vieja vuelve a servir. Que no se pueda adivinar es necesario, pero no alcanza: un token también se copia. El navegador sí acepta recibir el mismo valor otra vez."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La cookie de sesión de una biblioteca lleva `HttpOnly`. Un script de la propia página pide `/prestamos` con `fetch`, al mismo sitio y sin opciones especiales. ¿Viaja la cookie en ese pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: la agrega el navegador",
+        "No: el script no puede leerla",
+        "Solo si el script la copia antes en una cabecera"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. `HttpOnly` evita que el script **lea** la cookie, no que el navegador la mande. Por eso una página con JavaScript sigue andando con la sesión. El error más común es entender «inaccesible para JavaScript» como «no se usa si el pedido lo hace JavaScript». También marca el límite: si un script ajeno logra correr en tu página, no ve el token, pero puede hacer pedidos con él."
+    }
+  ]
+}

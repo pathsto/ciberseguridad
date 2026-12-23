@@ -84,6 +84,7 @@
     {
       "numero": 9,
       "titulo": "Sesiones: recordar quién entró",
+      "carpeta": "09-sesiones",
       "practica": "Qué se aprende: reconocer a la misma persona entre un pedido y otro, y hacer que salir valga también en el servidor. Leer «Cookies Secure y HttpOnly» en la guía de cookies de MDN, y «Server-Side Session Token Storage» y «Logout Button» en la hoja de sesiones de OWASP, en inglés. Crear dos cuentas inventadas con un comando que pide la contraseña y guarda su hash con la función de Werkzeug. Al entrar, generar un token nuevo con secrets, mandarlo en una cookie con HttpOnly y SameSite=Lax y guardar en la base su SHA-256, la persona y el vencimiento. Salir es un POST que borra esa fila. Escribir la prueba de la salida con una cuenta propia: el mismo token entra antes de salir y no entra después. Quitar un momento la línea que borra la fila y ver que esa prueba falla. Probar también una sesión vencida, y que el mensaje sea el mismo si falla la cuenta o la contraseña. Queda anotado lo que falta antes de abrirla a otros: HTTPS y una defensa completa contra CSRF. Partir de una sesión que no se puede cortar y arreglarla es de Seguridad web 9. Resultado: la entrada, la salida y la tabla de casos. Se apoya en las clases 7 y 8, y recuerda por qué no se guarda la contraseña."
     },
     {

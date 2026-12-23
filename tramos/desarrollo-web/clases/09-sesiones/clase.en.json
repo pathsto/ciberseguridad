@@ -1,0 +1,109 @@
+{
+  "original": "adc5579648b5",
+  "titulo": "Sessions: remembering who signed in",
+  "objetivos": [
+    "Create accounts that store a hash of the password, and check it in the database.",
+    "Open a session with a new token, and store its hash, the person and the expiry.",
+    "Recognise who is asking in each request, and reject a token that is missing, changed, expired or was closed.",
+    "Write a test that sends the same token before and after signing out, and show that it fails if the row isn’t deleted.",
+    "Say what is missing before opening the application to other people, and why."
+  ],
+  "saber_antes": [
+    "Query and change a SQLite database from Python, with `?` and committing the changes, as in class 12 of Data and databases.",
+    "Recognise the method, the path, the headers and the code of an HTTP request, as in class 12 of Computer networks.",
+    "Read a function of a web application in Python that receives a form and returns a page. The practice brings the application working, with everything that isn’t from this class.",
+    "You don’t need to know cryptography or to have used `unittest`: the class explains what a hash is and shows two finished tests."
+  ],
+  "entender": [
+    "Why deleting the cookie doesn’t end a session, and what has to change on the server.",
+    "Why a hash is stored for both the password and the token, and why it isn’t the same one."
+  ],
+  "construir": {
+    "que": "Signing in and out of a small Flask application: a command that creates accounts, a table of sessions that expire and a button that ends them on the server. With three tests and a table of nine cases, with what you expected and what you observed.",
+    "comprobar": "First write what you expect in each case. Then sign out and send the same token again: it mustn’t get in. Remove for a moment the line that deletes the row and run your test: it has to fail. `python ../laboratorio.py revisar` repeats everything with other accounts and breaks three parts on purpose, to see whether your tests warn. If you check signing out only from the browser, you won’t notice a session that is still open on the server."
+  },
+  "bibliografia": {
+    "mdn-cookies-es": {
+      "para_que": "In Spanish. “Cookies Secure y HttpOnly” is the reading for the practice in Spanish. It’s older than the English edition."
+    },
+    "mdn-cookies-en": {
+      "para_que": "In English, more up to date. “Block access to your cookies” is the practice’s reading: what each attribute limits, and the exception for `localhost`, which Safari doesn’t make."
+    },
+    "mdn-set-cookie": {
+      "para_que": "In English: the Spanish edition is incomplete. When a `Lax` cookie travels, and what `HttpOnly` doesn’t prevent."
+    },
+    "owasp-sesiones": {
+      "para_que": "In English: there is no Spanish edition. “Server-Side Session Token Storage” and “Logout Button” are the practice’s reading."
+    },
+    "owasp-autenticacion": {
+      "para_que": "In English. “Authentication and Error Messages”: the same message, and why time counts too."
+    },
+    "owasp-claves": {
+      "para_que": "In English. “Introduction”, “Salting” and “scrypt”: why a password’s hash is slow and carries a random value."
+    },
+    "owasp-csrf": {
+      "para_que": "In English. “Limitations of SameSite”: why `SameSite` is one more layer and not the full defence."
+    },
+    "werkzeug-claves": {
+      "para_que": "In English. “Security Helpers”: the two functions for passwords that come with Flask."
+    },
+    "python-secrets-es": {
+      "para_que": "In Spanish, with untranslated parts. `token_urlsafe` and how many random bytes it uses."
+    },
+    "python-secrets-en": {
+      "para_que": "The same page, in English."
+    },
+    "flask-inicio": {
+      "para_que": "In English. “Cookies”: reading one with `request.cookies` and sending another with `set_cookie`. “Sessions”: the session Flask brings, which isn’t used here."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. “Sending Requests with the Test Client”: asking the application for things without starting a server."
+    },
+    "werkzeug-pruebas": {
+      "para_que": "In English. What `use_cookies` does in the test client."
+    },
+    "flask-seguridad": {
+      "para_que": "In English. What Flask leaves unsolved: for example, the defence against CSRF. It’s useful for completing your list of pending items."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "They signed out, and someone was still in (8 min)",
+      "texto": "Fictional case. At a neighbourhood library, people renew their books from a page, with their account and their password. Selva uses it on a computer they share with other people. At 18:00 they click “Sign out”, the page asks for the password again and they leave. The next day they find a renewal in their name, made at 19:40. Selva didn’t make it and told nobody the password. Whoever maintains the page answers: “It can’t have been from your session. I’ve just tried the button: you sign out, and the page asks you to sign in again”. What did that test check, and what didn’t it? Write two possible explanations for what happened at 19:40, and what you’d look at to tell them apart. What should happen when someone clicks “Sign out”? Answer without looking anything up and explain why. Also note which test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "A number that comes back in every request (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who decides it? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What stays stored (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Hashes and times (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Really signing out (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Did the session end? (5 min)"
+    },
+    "practica": {
+      "titulo": "Signing in and out (200 min)"
+    },
+    "error": {
+      "titulo": "The note about sessions (17 min)",
+      "pista": "For each statement, ask yourself who enforces it: the browser, the function or the row in the database. Then look in the practice for a request that puts it to the test."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (18 min)"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Cuando alguien entra en la página de un cine, el servidor le da al navegador una cookie: un dato al azar que vuelve en cada pedido y con el que reconoce a la persona. Al tocar «Salir», la página le pide al navegador que borre esa cookie, y no hace nada más. Otro programa tenía una copia del dato y lo manda un minuto después. ¿Qué contesta el servidor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo atiende como si fuera esa persona",
+        "Lo rechaza: al borrarse la cookie, el dato dejó de valer",
+        "Lo rechaza: el dato solo sirve en el navegador que lo recibió"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo atiende. El servidor no se enteró de nada: sigue teniendo anotado de quién es ese dato y lo reconoce. Borrar la cookie cambia lo que manda **un** navegador, no lo que el servidor acepta. Tampoco sabe desde dónde llega un pedido más que por lo que trae escrito. Qué había que mirar: dónde se decide si el dato vale. Para salir de verdad hay que anularlo ahí."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una prueba usa el cliente de Flask con sus cookies prendidas: entra, sale, pide `/turnos` y recibe 303. Querés que la prueba avise si algún día la fila de la sesión deja de borrarse. ¿Qué le agregás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que revise si la respuesta de `/salir` trae el pedido de borrar la cookie",
+        "Que pida dos páginas distintas después de salir, y no una",
+        "Que mande, después de salir, el token que tenía antes"
+      ],
+      "correcta": 2,
+      "explicacion": "Mandar el token de antes. Es lo único que le hace al servidor la pregunta que importa: ¿este token todavía vale? La primera comprueba el lado del navegador, que puede andar bien con la fila todavía en la base. Pedir dos páginas repite la misma pregunta vacía: los dos pedidos van sin token. La forma de saber si quedó bien es quitar la línea que borra y ver que la prueba falla."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En la página de una cooperadora, el aviso es siempre «La cuenta o la contraseña no coinciden». Si la cuenta existe, el código es 422; si no existe, 404. ¿Qué puede averiguar alguien de afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el texto es el mismo",
+        "Qué cuentas existen",
+        "La contraseña de las cuentas que existen"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué cuentas existen. El navegador no muestra el código en la página, pero viaja en cada respuesta, y un programa lo lee sin esfuerzo. Igual el texto y distinto el código es lo mismo que decirlo. La contraseña no se averigua así, pero saber qué cuentas hay es el primer paso para probarlas. Tienen que coincidir el texto, el código y, en lo posible, el tiempo que tarda."
+    }
+  ]
+}
