@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un edificio guarda la fecha de la última revisión de cada ascensor. `SELECT id FROM ascensores WHERE revision < '2026-01-01';` no trae nada. El informe dice: «Todos se revisaron este año». ¿Qué consulta trae los ascensores que podrían desmentirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "`SELECT id FROM ascensores WHERE revision = NULL;`",
+        "`SELECT id FROM ascensores WHERE revision IS NULL;`",
+        "`SELECT id FROM ascensores WHERE NOT (revision < '2026-01-01');`"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Un ascensor sin fecha no sale en la consulta del informe, y es justo el que nadie puede asegurar que se revisó. La primera pregunta lo mismo de una manera que no trae nada nunca. La tercera trae los que sí tienen una fecha de este año: son los que apoyan el informe. Además, un ascensor sin fecha tampoco sale ahí, porque negar algo desconocido da desconocido."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un museo revisa sus vitrinas con `WHERE cerrada = 'no' OR sala = 'archivo'`. Hay cuatro:\n\n| Vitrina | `cerrada` | `sala` |\n| --- | --- | --- |\n| P | NULL | archivo |\n| Q | NULL | patio |\n| R | sí | patio |\n| S | no | patio |\n\n¿Cuáles salen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo la S",
+        "La P, la Q y la S",
+        "La P y la S"
+      ],
+      "correcta": 2,
+      "explicacion": "La P y la S. La S tiene la primera parte verdadera. En la P la primera es desconocida, pero la segunda es verdadera, y un verdadero decide el `OR`. En la Q queda desconocido `OR` falso: depende del dato que falta y no sale. En la R las dos son falsas. Quien elige solo la S descarta toda fila que tenga un NULL. Quien suma la Q trata «no se sabe si está cerrada» como «está abierta». Si el museo quiere revisar también la Q, tiene que pedirla: `OR cerrada IS NULL`."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una empresa busca las cuentas que siguen vigentes con `SELECT usuario FROM cuentas WHERE usuario NOT IN (SELECT usuario FROM bajas);`. Anduvo durante meses. Hoy no trae nada. Sabés que `ana` trabaja ahí, tiene su cuenta y no está en `bajas`. ¿Qué pudo pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien cargó en `bajas` una fila sin completar el usuario",
+        "Todas las cuentas están en `bajas`, así que no queda ninguna vigente",
+        "Alguien vació `bajas`, y no hay con qué comparar cada cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Una fila de `bajas` con el usuario en NULL alcanza: desde ese momento, para `ana` la condición da desconocido y deja de salir. La segunda opción explicaría un resultado vacío, pero la contradice lo que sabés de `ana`. La tercera daría lo contrario: `ana` no está en una lista vacía, así que saldría, y las demás también. Nadie tocó la consulta: cambió un dato. Se comprueba con `SELECT * FROM bajas WHERE usuario IS NULL;` y se corrige sacando los NULL de la lista de adentro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una tabla de préstamos, `autorizo <> 'Marta'` traía 8 filas, y en otras 5 la columna era NULL. Para que no quede nada sin completar, alguien escribe el texto «desconocido» en esas 5. ¿Qué trae ahora la misma consulta?",
+      "tipo": "opcion",
+      "opciones": [
+        "8 filas: «desconocido» no es una persona y la base no la cuenta",
+        "13 filas: «desconocido» es un texto distinto de «Marta»",
+        "Ninguna: ahora hay un valor desconocido en la comparación"
+      ],
+      "correcta": 1,
+      "explicacion": "Trae 13. Para la base, «desconocido» es un texto como cualquier otro, y es distinto de «Marta». Quien lea «13 las autorizó otra persona» se equivoca en 5. La primera opción supone que la base entiende la palabra. La tercera confunde el texto con el valor desconocido de la lógica, que es NULL. Escribir un texto en lugar de NULL no está prohibido, y a veces ya viene así, pero cada consulta tiene que acordarse de excluirlo. Y la suma de los grupos seguiría dando el total: ese control no lo ve."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un script recorre un servidor con una cuenta común y guarda cada archivo en una tabla. La columna `abierto` dice «sí» si cualquiera puede escribir el archivo, «no» si no, y queda en NULL si el script no pudo mirarlo. `WHERE abierto = 'sí'` no trae nada. Hay 40 filas en NULL: están en una carpeta donde esa cuenta no tiene el permiso `x`. ¿Qué ponés en el informe sobre esos 40?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que están protegidos: si esa cuenta no puede entrar a la carpeta, las demás tampoco",
+        "Que están abiertos: si el script no los pudo mirar, conviene contarlos como un problema",
+        "Que no se sabe: el script no llegó a leer sus permisos, y hay que mirarlos con otra cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. Como en la clase 9 de Arquitectura, sin la `x` de la carpeta no se llega a los archivos que tiene adentro, y el script no leyó nada de ellos. NULL es la manera correcta de guardarlo. La primera opción pasa de una cuenta a todas: el dueño o alguien del grupo puede tener esa `x`. La segunda es prudente como prioridad, pero escribe un hallazgo que nadie vio. Se corre de nuevo con una cuenta que pueda entrar, y hasta entonces el informe dice cuántos quedaron sin mirar."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un vivero comunitario tiene una tabla con sus 30 voluntarios y una columna `capacitacion`, que dice «hecha», «pendiente» o NULL. Para usar la chipeadora hay que tener la capacitación hecha. Te piden dos listas: quiénes pueden usarla y a quiénes hay que llamar. Escribí la condición de cada una, qué hacés con los NULL y por qué, qué cuenta de control hacés y qué error no detectaría esa cuenta.",
+      "respuesta_modelo": "Pueden usarla: `capacitacion = 'hecha'`. Los NULL quedan afuera, porque no consta que la hicieron y la máquina es peligrosa. A llamar: `capacitacion <> 'hecha' OR capacitacion IS NULL`. Los NULL entran, porque hay que averiguar. Control: las dos listas tienen que sumar 30. No detecta una fila mal clasificada, por ejemplo un texto vacío o «Hecha» con mayúscula, que caería entre los que hay que llamar, ni que alguien haya anotado «hecha» sin que sea cierto.",
+      "explicacion": "Lo que se evalúa es que el mismo NULL se trate distinto en cada lista, por lo que se va a hacer con ella. En la primera, el daño de equivocarse es que alguien use la máquina sin saber. En la segunda, que nadie lo llame. Quien usa solo `capacitacion <> 'hecha'` para la segunda pierde a los que no tienen dato, y la suma lo muestra: da menos de 30. También vale separar tres listas, con los NULL aparte: ahí la suma es de tres. Si escribiste `NOT (capacitacion = 'hecha')`, tenés el mismo problema: negar no trae lo desconocido."
+    }
+  ]
+}
