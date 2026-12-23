@@ -1,0 +1,200 @@
+{
+  "id": "redes/11",
+  "titulo": "DNS: del nombre a la dirección",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Leer un archivo de configuración y un programa corto en Python, y correrlos desde la terminal.",
+    "Decir qué quiere decir que un programa escuche en una dirección y un puerto, como en la clase 13 de Arquitectura.",
+    "Separar en UDP un rechazo de un silencio, y saber que un pedido puede llegar y su respuesta perderse en la vuelta. Son temas de las clases 7 y 4 de este tramo, y el repaso los recuerda."
+  ],
+  "entender": [
+    "Quién le pregunta a quién para pasar de un nombre a una dirección, y qué guarda cada uno.",
+    "Por qué dos personas pueden recibir direcciones distintas para el mismo nombre sin que nada esté roto, y hasta cuándo.",
+    "Por qué «el nombre no existe», «no pude averiguarlo» y «nadie contestó» llevan a buscar en lugares distintos."
+  ],
+  "construir": {
+    "que": "Un plan con horas para mudar un nombre a otra dirección, sin que nadie llegue a un servidor apagado, y el dictamen de una mudanza que salió mal.",
+    "comprobar": "Tomá, para cada cambio, a alguien que preguntó un segundo antes, y seguí su copia hasta que vence. Si alguna copia de la dirección vieja sobrevive al servidor viejo, el plan falla. `check.sh` hace esa cuenta; el dictamen lo comparás con la solución."
+  },
+  "objetivos": [
+    "Recorrer una resolución desde la raíz, y decir qué contesta cada servidor y por qué.",
+    "Ubicar una falla de delegación y repararla con el cambio más chico.",
+    "Calcular hasta qué hora puede usarse una respuesta guardada, sea una dirección o un «no existe».",
+    "Distinguir NXDOMAIN, NODATA, SERVFAIL y silencio, y elegir a quién preguntarle después.",
+    "Planear un cambio de dirección con las horas en que vence cada copia."
+  ],
+  "requiere": [
+    "redes/04",
+    "redes/07"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "sa-dns",
+      "grupo": "base",
+      "para_que": "En inglés. §9.3.1, desde la jerarquía de dominios hasta el final: el recorrido de servidor en servidor. Es la lectura de la parte 1."
+    },
+    {
+      "ref": "dns-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §4.3.1, la diferencia entre buscar por otro y derivar. §4.2, las zonas y las direcciones de ayuda. §3.6, el TTL. §5.3.3, qué hace el resolver si un servidor no contesta."
+    },
+    {
+      "ref": "dns-mensajes-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.2.1, la definición del TTL. §4.2, el puerto y el transporte."
+    },
+    {
+      "ref": "dns-terminos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Para consultar los nombres de cada rol y de cada resultado."
+    },
+    {
+      "ref": "dns-negativa-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §2, cómo se separan NXDOMAIN, NODATA y una derivación. §5, cuánto se guarda un «no»."
+    },
+    {
+      "ref": "dns-vencidas-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §§4 y 5: cuándo se puede usar una respuesta que ya venció."
+    },
+    {
+      "ref": "dns-fallas-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.2, cuánto se recuerda una falla."
+    },
+    {
+      "ref": "nombres-de-prueba-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §6.2: por qué los ejemplos terminan en `.test` y qué se recomienda que contesten los resolvers."
+    },
+    {
+      "ref": "debian-red-es",
+      "grupo": "base",
+      "para_que": "En castellano. §5.1.1, el orden en que el sistema busca un nombre y el archivo `/etc/hosts`."
+    },
+    {
+      "ref": "man-dig",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se le pregunta a un servidor elegido, y la opción `+recurse`, que se apaga con `+norecurse`."
+    },
+    {
+      "ref": "bind-zonas",
+      "grupo": "base",
+      "para_que": "En inglés. §3.2, un servidor que contesta solo por sus zonas, y el comienzo del §3.3, para leer los archivos de `zonas/`."
+    },
+    {
+      "ref": "man-dnsmasq",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `--server` y `--min-cache-ttl`. Reenvía y guarda copias; no recorre la delegación."
+    },
+    {
+      "ref": "man-netns",
+      "grupo": "base",
+      "para_que": "En inglés. Qué separa un network namespace, para el laboratorio."
+    },
+    {
+      "ref": "debian-dns-es",
+      "grupo": "profundizar",
+      "para_que": "En castellano, con partes en inglés. Zonas de BIND en un caso de administración. El ejemplo 10.13 tiene un error: pone una dirección donde va un nombre."
+    },
+    {
+      "ref": "debian-dns-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La misma sección, con el mismo error."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una cooperativa de bicicletas atiende los turnos en `turnos.bicis.test`. A las 17:00 pasa esa página a un servidor nuevo, con otra dirección, y cambia el dato en su DNS. A las 17:05, la oficina ya entra al servidor nuevo y una socia, desde su casa, sigue llegando al viejo. Un socio cuenta algo más raro: antes de las 17:00 probó `fichas.bicis.test`, que todavía no existía. A las 17:00 lo crearon, y a él le sigue diciendo que no existe. Nadie tocó nada en esas computadoras. ¿Por qué cada uno recibe algo distinto? ¿A quién le preguntó cada computadora? ¿Hasta cuándo va a durar? ¿Qué habrías hecho antes de las 17:00? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«A mí me anda» (10 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Quién le pregunta a quién (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Seguir una delegación (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuánto dura una respuesta (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Hasta qué hora (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuatro maneras de quedarse sin dirección (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién dijo que no (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/11-dns",
+      "verifica": "labs/11-dns/check.sh",
+      "titulo": "De la raíz al nombre, y de la copia al cambio (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién tiene ese dato en ese momento y desde cuándo. Después seguí a un resolver que preguntó justo antes.",
+      "titulo": "La guía de nombres de la cooperativa (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (26 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

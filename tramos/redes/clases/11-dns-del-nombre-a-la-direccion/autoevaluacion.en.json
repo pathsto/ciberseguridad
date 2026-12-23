@@ -1,0 +1,55 @@
+{
+  "original": "8290ef8b7a6f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Since yesterday, `clases.yoga.test` (*clases*, classes) has given SERVFAIL on every resolver you tried, and so have the other names in `yoga.test`. You ask `203.0.113.61`, the server for that zone, directly, and it answers with the correct address. What do you check?",
+      "opciones": [
+        "What the `test.` servers answer when they’re asked about `yoga.test`",
+        "What TTL the `clases.yoga.test` record has, to know how long is left",
+        "Whether the `clases.yoga.test` record is spelled right in its zone"
+      ],
+      "explicacion": "The delegation. Whoever knows where to go gets there and receives the answer: the server and the record are fine. Resolvers don’t know that address beforehand; they learn it from `test.`. If the glue record is missing there or points to another machine, they never get there, and it happens to all of them and with every name. The second option waits for something that won’t expire: SERVFAIL isn’t a copy of that record. The third was ruled out by the direct query."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A plant nursery’s record has TTL 7200. The address changes today at exactly 20:00 and the old server is switched off at 20:05. What is the latest time to lower the TTL to 300 so that at 20:05 no old copy is left, on resolvers that respect it?",
+      "opciones": [
+        "19:55, because the new TTL is five minutes",
+        "18:05, because the TTL there is now is two hours",
+        "20:00, along with the change of address"
+      ],
+      "explicacion": "18:05. A copy stored just before the TTL is lowered lasts 7200 seconds: if it’s from 18:05, it expires at 20:05. The short copies, stored up to 20:00, also expire at 20:05 at the latest. The first option uses the new TTL for a copy that was stored with the old one: with that time there would be copies until 21:55. The third is later still, until 22:00. In practice more margin is wise: this calculation doesn’t leave a second to spare."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. On a Linux computer, `dig` asks the resolver for `stock.libreria.test` (*librería*, bookshop) and gives `203.0.113.45`, the correct address. On the same computer, `curl` goes to `203.0.113.9`, which was the one from a year ago. The TTL is ten minutes and no one restarted anything. What should you look at?",
+      "opciones": [
+        "The resolver’s cache, which may have stored both of the addresses",
+        "The delegation of `libreria.test`, which may point to the old server",
+        "That computer’s `/etc/hosts` file, which is looked at before the DNS"
+      ],
+      "explicacion": "`/etc/hosts`. `dig` asks the DNS server; `curl` asks the system for the name, and the system may look at that file first. An old line there has no TTL: it stays until someone deletes it. The other two options happen before reaching the computer, and there the answer is correct: `dig` showed it. What separates the cases is that two programs on the same machine, at the same moment, receive different things."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A school installs a resolver on `aula` (`10.4.0.9`). From `aula` itself, asking `127.0.0.1` works. From the other computers, `10.4.0.9` resolves no names. On `aula`, `ss -lunp` shows it listening on `127.0.0.1:53`. There are no filters and `10.4.0.9` answers `ping`. What is the cause?",
+      "opciones": [
+        "The cache on `aula` stored a “no” for each name the others asked it for",
+        "The program accepts only what comes from its own machine: it listens on `127.0.0.1`",
+        "The other computers have no delegation to `aula`, and that’s why they can’t find it"
+      ],
+      "explicacion": "The address it listens on. With `127.0.0.1:53`, the kernel doesn’t hand it what arrives at `10.4.0.9`, as you saw in class 13 of Computer architecture and operating systems with a web server and in class 7 of this stage with UDP. The first option can’t be: those queries didn’t reach the program, and a stored “no” would be an answer. The third mixes two things: a delegation says who has a zone, and a resolver isn’t found by delegation, it’s configured by its address. Not every name failure is a DNS failure."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A choir has `coro.test`. The record `ensayos.coro.test` `A` has TTL 3600, and the SOA, TTL 1800 and `MINIMUM` 600. The zone’s only server goes down at 12:10 and comes back at 13:40. Three resolvers respect the TTLs and don’t use expired answers. **North** queried `ensayos` at 11:30. **South** never queried anything. **East** queried `gira.coro.test` (*gira*, tour), which doesn’t exist, at 12:05. At 12:20, each one receives a query for `ensayos.coro.test` `A`, and at 12:40, another identical one. East is also asked for `gira.coro.test` at 12:12 and at 12:20. Predict what each one answers and why. Then say what you would conclude if you only had North’s result at 12:20, and which query you would make so as not to be mistaken.",
+      "respuesta_modelo": "**North:** at 12:20 it answers with the address, because its copy is valid until 12:30. At 12:40 it has expired and the server is down: SERVFAIL. **South:** SERVFAIL both times, because it has no copy. **East:** for `ensayos`, SERVFAIL both times: having asked for `gira` didn’t give it that data. For `gira`, at 12:12 it answers NXDOMAIN, because it stored the “no” for 600 seconds, the smaller of the two numbers, until 12:15. At 12:20 it had expired, so SERVFAIL: now it doesn’t know whether it exists. With only North’s result at 12:20 I would say the domain works, and that’s false: that answer is from 11:30. I would ask the `coro.test` server directly, or ask North for a name in that zone it can’t have stored. If the direct query gets no answer, the problem is happening now, even if North still gives the address.",
+      "explicacion": "There are three different expiries and none is counted from the outage. The most common mistake is to take the service as working because one resolver answers: a copy proves that the server worked when it was stored. The second is reading the change in `gira`, from NXDOMAIN to SERVFAIL, as if the name had changed. What changed is what is known about it. The third is using 1800 for the “no”: it would give until 12:35, and at 12:20 NXDOMAIN would still come out. If the resolvers could use expired answers, North might go on answering after 12:30: that’s why the question rules it out."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. `taller.test` has two NS records, each with its glue record, in two buildings. The power goes out in one and that server stops answering. What does someone get when they query a name in `taller.test` that their resolver doesn’t have stored?",
+      "opciones": [
+        "The address, perhaps with a delay: if one doesn’t answer, the resolver tries the other",
+        "A SERVFAIL half of the time: the resolver picks one of the two and sticks with that one",
+        "An NXDOMAIN until the power is back: with one server fewer, the zone is incomplete"
+      ],
+      "explicacion": "The address. The NS records are alternatives, and the resolver goes through the list until one answers: that’s why there’s more than one. The delay may come from waiting for the one that’s down. The second option leaves out that second attempt; SERVFAIL appears when they all fail. The third confuses “doesn’t answer” with “doesn’t exist”: besides, each server has the whole zone, not half of it."
+    }
+  }
+}

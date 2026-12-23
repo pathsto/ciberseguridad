@@ -1,0 +1,8 @@
+; test. delega bicis.test. en otro servidor.
+$TTL 3600
+test.                IN SOA ns.test. admin.test. ( 1 3600 600 86400 900 )
+test.         86400  IN NS  ns.test.
+ns.test.      86400  IN A   198.51.100.53
+ns-raiz.test. 86400  IN A   192.0.2.53
+bicis.test.   86400  IN NS  ns.bicis.test.
+ns.bicis.test. 86400 IN A   203.0.113.53

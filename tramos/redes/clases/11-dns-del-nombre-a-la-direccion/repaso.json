@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En Linux, un programa con un socket UDP conectado manda una consulta al puerto 53 de `10.0.7.53` y recibe «conexión rechazada» enseguida. ¿Qué sostiene ese resultado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese equipo leyó la consulta y no quiso contestarla: el nombre pedido no existe",
+        "Que llegó un aviso de que la consulta no se entregó: nadie respondió por ese nombre",
+        "Que la consulta se perdió en el camino: con UDP, una pérdida se ve como un rechazo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que llegó un aviso. Como en la clase 7 de este tramo, si ningún socket tiene ese puerto, el kernel del otro equipo puede avisarlo, y un filtro del camino también puede mandar ese aviso. Ningún programa leyó la consulta, así que no se sabe nada del nombre: la primera opción convierte una falla de entrega en una respuesta. La tercera describe el silencio: una pérdida no avisa. Hoy vas a separar todo el tiempo «alguien me dijo que no» de «no me contestó nadie»."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una inmobiliaria, `ventas` le manda consultas por UDP a un servidor de otra red y siempre termina en timeout. Una captura en la interfaz del servidor muestra que cada consulta entra y que sale su respuesta hacia `ventas`. ¿Dónde seguís buscando?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el programa del servidor: si contestara bien, `ventas` tendría su respuesta",
+        "En el camino de ida: un timeout quiere decir que la consulta no llegó a destino",
+        "En lo que recorre la respuesta después de salir del servidor, hasta `ventas`"
+      ],
+      "correcta": 2,
+      "explicacion": "En la vuelta. La captura muestra que la ida llegó y que el servidor contestó; falta ver qué pasa entre el servidor y `ventas`. Es el criterio de la clase 4 de este tramo: la respuesta es otro paquete, con otro destino, y la ruta que usa se decide aparte. La segunda opción lee en el timeout más de lo que dice, porque desde `ventas` una consulta perdida y una respuesta perdida se ven igual. La primera ignora lo que mostró la captura."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Alguien corrige una dirección en el archivo de configuración de un servidor web y guarda. `cat` muestra la dirección nueva, pero el servidor sigue usando la vieja. ¿Qué explica las dos cosas sin que ninguna mienta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El proceso leyó el archivo al arrancar y trabaja con lo que guardó en su memoria",
+        "El archivo no se guardó: `cat` muestra lo que está en el editor y no en el disco",
+        "El servidor web lee el archivo en cada pedido, pero tarda un rato en enterarse"
+      ],
+      "correcta": 0,
+      "explicacion": "El proceso tiene una copia. Como en la clase 13 de Arquitectura, que un cambio esté escrito en el disco no quiere decir que esté en uso: hace falta que el servicio vuelva a leerlo. La segunda opción no puede ser, porque `cat` lee el archivo y no el editor. La tercera inventa una demora: si lo leyera en cada pedido, usaría el dato nuevo en el siguiente. Hoy vas a ver otra copia que sigue en uso después de que cambió el original, con una diferencia: trae escrito hasta cuándo vale."
+    }
+  ]
+}

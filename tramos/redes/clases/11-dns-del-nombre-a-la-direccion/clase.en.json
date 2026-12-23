@@ -1,0 +1,112 @@
+{
+  "original": "524353bef478",
+  "titulo": "DNS: from the name to the address",
+  "objetivos": [
+    "Walk through a resolution from the root, and say what each server answers and why.",
+    "Locate a delegation fault and repair it with the smallest change.",
+    "Calculate until what time a stored answer may be used, whether it’s an address or a “doesn’t exist”.",
+    "Tell NXDOMAIN, NODATA, SERVFAIL and silence apart, and choose whom to ask next.",
+    "Plan an address change with the times when each copy expires."
+  ],
+  "saber_antes": [
+    "Read a configuration file and a short Python program, and run them from the terminal.",
+    "Say what it means for a program to listen on an address and a port, as in class 13 of Computer architecture and operating systems.",
+    "Tell, in UDP, a refusal from silence, and know that a request can arrive and its reply get lost on the way back. They’re topics from classes 7 and 4 of this stage, and the review recalls them."
+  ],
+  "entender": [
+    "Who asks whom to get from a name to an address, and what each one stores.",
+    "Why two people can get different addresses for the same name without anything being broken, and until when.",
+    "Why “the name doesn’t exist”, “I couldn’t find out” and “no one answered” lead you to look in different places."
+  ],
+  "construir": {
+    "que": "A plan with times for moving a name to another address, without anyone reaching a server that’s switched off, and the assessment of a move that went wrong.",
+    "comprobar": "For each change, take someone who asked one second earlier, and follow their copy until it expires. If any copy of the old address outlives the old server, the plan fails. `check.sh` does that calculation; you compare the assessment with the solution."
+  },
+  "bibliografia": {
+    "sa-dns": {
+      "para_que": "In English. §9.3.1, from the domain hierarchy to the end: the walk from server to server. It’s the reading for part 1."
+    },
+    "dns-rfc": {
+      "para_que": "In English. §4.3.1, the difference between looking something up for someone and referring them. §4.2, zones and glue records. §3.6, the TTL. §5.3.3, what the resolver does if a server doesn’t answer."
+    },
+    "dns-mensajes-rfc": {
+      "para_que": "In English. §3.2.1, the definition of the TTL. §4.2, the port and the transport."
+    },
+    "dns-terminos-rfc": {
+      "para_que": "In English. For looking up the names of each role and each result."
+    },
+    "dns-negativa-rfc": {
+      "para_que": "In English. §2, how NXDOMAIN, NODATA and a referral are told apart. §5, how long a “no” is stored."
+    },
+    "dns-vencidas-rfc": {
+      "para_que": "In English. §§4 and 5: when an answer that has already expired may be used."
+    },
+    "dns-fallas-rfc": {
+      "para_que": "In English. §3.2, how long a failure is remembered."
+    },
+    "nombres-de-prueba-rfc": {
+      "para_que": "In English. §6.2: why the examples end in `.test` and what resolvers are recommended to answer."
+    },
+    "debian-red-es": {
+      "para_que": "§5.1.1 of the Debian Reference, the order in which the system looks up a name and the `/etc/hosts` file. The link opens the Spanish edition; the page also exists in English."
+    },
+    "man-dig": {
+      "para_que": "In English. How to ask a chosen server, and the `+recurse` option, which is turned off with `+norecurse`."
+    },
+    "bind-zonas": {
+      "para_que": "In English. §3.2, a server that answers only for its own zones, and the start of §3.3, for reading the files in `zonas/`."
+    },
+    "man-dnsmasq": {
+      "para_que": "In English. The `--server` and `--min-cache-ttl` options. It forwards and stores copies; it doesn’t follow the delegation."
+    },
+    "man-netns": {
+      "para_que": "In English. What a network namespace separates, for the lab."
+    },
+    "debian-dns-es": {
+      "para_que": "In Spanish, with parts in English. BIND zones in an administration case. Example 10.13 has a mistake: it puts an address where a name goes."
+    },
+    "debian-dns-en": {
+      "para_que": "In English. The same section, with the same mistake."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It works for me” (10 min)",
+      "texto": "Fictional case. A bicycle co-op takes bookings at `turnos.bicis.test`. At 17:00 it moves that page to a new server, with another address, and changes the data in its DNS. At 17:05, the office already gets into the new server and a member, from home, still reaches the old one. Another member reports something stranger: before 17:00 they tried `fichas.bicis.test`, which didn’t exist yet. At 17:00 it was created, and they are still told that it doesn’t exist. No one touched anything on those computers. Why does each one get something different? Whom did each computer ask? How long is it going to last? What would you have done before 17:00? Answer without looking anything up and explain why. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who asks whom (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Follow a delegation (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "How long an answer lasts (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Until what time (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Four ways to end up without an address (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who said no (6 min)"
+    },
+    "practica": {
+      "titulo": "From the root to the name, and from the copy to the change (175 min)"
+    },
+    "error": {
+      "titulo": "The co-op’s guide to its names (20 min)",
+      "pista": "For each statement, ask yourself who has that data at that moment and since when. Then follow a resolver that asked just before."
+    },
+    "final": {
+      "titulo": "New cases (26 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

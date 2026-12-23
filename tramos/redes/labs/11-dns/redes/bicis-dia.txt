@@ -1,0 +1,20 @@
+# Un día de la cooperativa, para la parte 3. «oficina» y «casa» son dos resolvers
+# distintos, cada uno con su caché, que empieza vacía.
+10:00:00 oficina pregunta turnos.bicis.test A
+10:01:00 cambia ns-bicis turnos.bicis.test 300 A 203.0.113.80
+10:02:00 oficina pregunta turnos.bicis.test A
+10:02:30 casa pregunta turnos.bicis.test A
+10:03:00 casa pregunta fichas.bicis.test A
+10:04:00 cambia ns-bicis fichas.bicis.test 300 A 203.0.113.90
+10:04:30 casa pregunta fichas.bicis.test A
+10:04:40 oficina pregunta fichas.bicis.test A
+10:06:00 oficina pregunta turnos.bicis.test A
+10:06:10 casa pregunta fichas.bicis.test A
+10:07:00 calla ns-bicis
+10:07:20 casa pregunta turnos.bicis.test A
+10:09:00 oficina pregunta turnos.bicis.test A
+10:09:10 casa pregunta turnos.bicis.test A
+10:09:30 oficina pregunta turnos.bicis.test AAAA
+10:15:00 contesta ns-bicis
+10:16:00 casa pregunta turnos.bicis.test A
+10:16:10 oficina pregunta turnos.bicis.test AAAA
