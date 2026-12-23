@@ -10,7 +10,7 @@
         "No se sabe: falta un permiso, sobre el archivo o sobre una carpeta del camino; se arregla con permisos, no creándolo"
       ],
       "correcta": 2,
-      "explicacion": "Falta un permiso, y el arreglo va por ahí. Si el kernel (núcleo) no hubiera encontrado algún componente de la ruta, la traza diría `ENOENT`, como en la clase 7. `EACCES` dice que algo no lo dejó pasar: puede ser el archivo, que existe pero no se puede leer con esa cuenta, o una carpeta del camino, `/srv` o `/srv/datos`, que no deja buscar adentro. En el segundo caso el kernel ni siquiera llegó a buscar `informe.txt`, así que la traza sola no prueba que exista. En esta clase vas a ver cómo se distingue un caso del otro. Y un archivo vacío no da error: `read` devuelve 0."
+      "explicacion": "Falta un permiso, y el arreglo va por ahí. Si el kernel no hubiera encontrado algún componente de la ruta, la traza diría `ENOENT`, como en la clase 7. `EACCES` dice que algo no lo dejó pasar: puede ser el archivo, que existe pero no se puede leer con esa cuenta, o una carpeta del camino, `/srv` o `/srv/datos`, que no deja buscar adentro. En el segundo caso el kernel ni siquiera llegó a buscar `informe.txt`, así que la traza sola no prueba que exista. En esta clase vas a ver cómo se distingue un caso del otro. Y un archivo vacío no da error: `read` devuelve 0."
     },
     {
       "id": "rep-2",

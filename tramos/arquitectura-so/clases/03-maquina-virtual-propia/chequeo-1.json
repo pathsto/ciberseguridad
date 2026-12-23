@@ -5,16 +5,16 @@
       "enunciado": "En el video, ¿qué hace el hipervisor de las máquinas virtuales? Si usaste la alternativa en texto, contestá con lo que confirmaste en la primera lectura.",
       "tipo": "opcion",
       "opciones": [
-        "Arranca un solo sistema operativo y reparte su kernel entre varias aplicaciones, cada una en su espacio",
+        "Arranca un solo sistema operativo y reparte su kernel (el núcleo del sistema operativo) entre varias aplicaciones, cada una en su espacio",
         "Crea procesadores, memoria, almacenamiento y placas de red virtuales, y arma con eso varias máquinas",
         "Copia el disco del servidor varias veces, para que cada usuario trabaje con su propia copia de todo"
       ],
       "correcta": 1,
-      "explicacion": "El hipervisor crea instancias virtuales de procesadores, RAM, almacenamiento y placas de red, y con eso hace que un servidor parezca muchas máquinas; quien usa una no necesariamente sabe que está en una máquina virtual. Compartir el kernel (núcleo) del sistema operativo es lo que el video dice de los contenedores: virtualización a nivel del sistema operativo, no del hardware. Y copiar archivos no arma una máquina: faltan la CPU y la memoria."
+      "explicacion": "El hipervisor crea instancias virtuales de procesadores, RAM, almacenamiento y placas de red, y con eso hace que un servidor parezca muchas máquinas; quien usa una no necesariamente sabe que está en una máquina virtual. Compartir el kernel es lo que el video dice de los contenedores: virtualización a nivel del sistema operativo, no del hardware. Y copiar archivos no arma una máquina: faltan la CPU y la memoria."
     },
     {
       "id": "c1-2",
-      "enunciado": "Un programa que corre dentro de una máquina virtual hace millones de sumas. ¿Quién ejecuta esas sumas?",
+      "enunciado": "Un programa que corre en el guest (el sistema de adentro de una máquina virtual; el host es la computadora real) hace millones de sumas. ¿Quién ejecuta esas sumas?",
       "tipo": "opcion",
       "opciones": [
         "El hipervisor: traduce cada suma a instrucciones del host y las ejecuta él",
@@ -30,11 +30,11 @@
       "tipo": "opcion",
       "opciones": [
         "La CPU no hace el acceso: salta al hipervisor, que manda los datos por la placa de red del host",
-        "La CPU manda los datos directo por la placa real, porque el Linux guest tiene su propio driver",
+        "La CPU manda los datos directo por la placa real, porque el Linux guest tiene su propio driver (el programa que maneja la placa)",
         "No sale nada: una máquina virtual tiene CPU y memoria propias, pero no tiene placa de red"
       ],
       "correcta": 0,
-      "explicacion": "Salta al hipervisor. La placa de red del guest es virtual, como su disco: tocar hardware es una operación privilegiada, y el hipervisor controla los accesos al hardware real. Atrapa el acceso, usa la placa real del host y deja seguir al guest. El driver (el programa que maneja la placa) del Linux guest le habla a la placa virtual que el hipervisor le muestra. Y la máquina virtual sí tiene placa de red: el video la nombra entre lo que el hipervisor virtualiza."
+      "explicacion": "Salta al hipervisor. La placa de red del guest es virtual, como su disco: tocar hardware es una operación privilegiada, y el hipervisor controla los accesos al hardware real. Atrapa el acceso, usa la placa real del host y deja seguir al guest. El driver del Linux guest le habla a la placa virtual que el hipervisor le muestra. Y la máquina virtual sí tiene placa de red: el video la nombra entre lo que el hipervisor virtualiza."
     }
   ]
 }

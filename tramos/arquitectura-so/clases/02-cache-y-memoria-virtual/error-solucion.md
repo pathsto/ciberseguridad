@@ -21,5 +21,5 @@ Las correctas y su respaldo:
 - **A:** página 1, frame 05: $5 \times 10 + 7 = 57$, la física 057.
 - **C:** página 0, frame 21: $21 \times 10 + 3 = 213$.
 - **D:** el 04 va a la física $21 \times 10 + 4 = 214$, que va a la línea 4. La caché guarda direcciones, no páginas: buscar el 03 dejó en la caché la 213, en la línea 3, y nada llevó la 214 a la línea 4. Tampoco el 25: al repetirse, su física termina en 5 y va a la línea 5. La línea 4 sigue vacía y es un miss.
-- **G:** la lectura del 17 dejó la 057 en la línea 7; la escritura va a la misma física y da hit.
+- **G:** la lectura del 17 dejó la 057 en la línea 7; la escritura va a la misma física y es un hit.
 - **H:** la 07 va a la $21 \times 10 + 7 = 217$ y la 17, a la 057. Las dos terminan en 7 y van a la línea 7. La traducción conserva el offset, que acá es la última cifra, así que dos direcciones virtuales con la misma última cifra siempre comparten línea. Suena raro, porque están en frames distintos, y por eso hay que comprobarla en vez de descartarla.

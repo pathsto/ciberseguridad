@@ -9,15 +9,15 @@
   ],
   "entender": [
     "Qué es una llamada al sistema, por qué un programa no puede hacer entrada y salida por su cuenta y cómo pasa la CPU de modo usuario a modo kernel y vuelve.",
-    "Cómo se lee un log (registro) de `strace`: qué llamada se hizo, con qué argumentos, qué devolvió y qué línea explica una falla."
+    "Cómo se lee una traza de `strace`: qué llamada se hizo, con qué argumentos, qué devolvió y qué línea explica una falla."
   ],
   "construir": {
-    "que": "El log de `strace` de un programa propio que abre, lee y cierra un archivo propio, con cada línea relacionada con lo que hace el programa, la cuenta de lecturas que esperabas y lo que pasa cuando el archivo falta o no se puede leer.",
+    "que": "La traza de `strace` de un programa propio que abre, lee y cierra un archivo propio, con cada línea relacionada con lo que hace el programa, la cuenta de lecturas que esperabas y lo que pasa cuando el archivo falta o no se puede leer.",
     "comprobar": "Antes de cada traza, anotá qué llamadas esperás, en qué orden y qué número va a devolver cada una. Si tu predicción dice que el primer archivo que abrís recibe el descriptor 0, o que la última lectura devuelve -1 al llegar al final, hay un error: buscá qué página de manual lo contradice antes de seguir."
   },
   "objetivos": [
     "Explicar por qué un programa en modo usuario necesita una llamada al sistema para leer un archivo y qué hace la CPU cuando la ejecuta.",
-    "Identificar en un log de `strace` la llamada, sus argumentos y lo que devolvió, y relacionar cada línea con una instrucción del programa.",
+    "Identificar en una traza de `strace` la llamada, sus argumentos y lo que devolvió, y relacionar cada línea con una instrucción del programa.",
     "Predecir qué descriptor recibe un archivo que se abre y cuántas lecturas hacen falta para leerlo entero con un tamaño dado.",
     "Distinguir en una traza un error que explica una falla de los errores esperables, y decir qué no prueba la traza.",
     "Comprobar en la máquina virtual qué llamadas hace un programa propio al abrir, leer y cerrar un archivo propio, también cuando el archivo falta o no tiene permiso."
@@ -141,7 +141,7 @@
       "archivo": "practica.md",
       "entrega": true,
       "solucion": "solucion-practica.md",
-      "titulo": "Tu archivo en el log de Linux (155 min)"
+      "titulo": "Tu archivo en la traza de `strace` (155 min)"
     },
     {
       "id": "error",

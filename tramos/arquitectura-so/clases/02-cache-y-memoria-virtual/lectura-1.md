@@ -34,7 +34,7 @@ flowchart LR
 
 Es el programa del club de la clase anterior: ocupa los buzones 00 a 07 y guarda los dos números en el 08 y el 09. Entran 30 y 18. La caché empieza vacía.
 
-Mi predicción: como el programa no repite nada, casi todo va a ser miss. Ahora anoto **todos** los accesos en orden, no solo las instrucciones. Cada búsqueda de instrucción es un acceso, y STA, LDA y SUB suman otro:
+Mi predicción: como el programa no repite nada, casi todos los accesos van a ser misses. Ahora anoto **todos** los accesos en orden, no solo las instrucciones. Cada búsqueda de instrucción es un acceso, y STA, LDA y SUB suman otro:
 
 | # | Acceso | Buzón | Línea | Qué había en la línea | Resultado |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ Tres misses, aunque las otras nueve líneas estén vacías. El 18 echó al 08, y
 
 ## Cuánto se gana
 
-¿Vale la pena una caché si a veces da miss? Depende de cuántas veces. Si la caché tarda $t_c$, un miss agrega el tiempo de ir a la memoria, $t_m$, y $f$ es la fracción de accesos que dan miss, el tiempo medio de acceso es
+¿Vale la pena una caché si a veces hay un miss? Depende de cuántas veces. Si la caché tarda $t_c$, un miss agrega el tiempo de ir a la memoria, $t_m$, y $f$ es la fracción de accesos que son misses, el tiempo medio de acceso es
 
 $$
 t_{\text{medio}} = t_c + f \cdot t_m
@@ -75,7 +75,7 @@ $$
 
 En inglés se llama *average memory access time* (AMAT). Siempre se paga la caché, porque se la mira primero; la memoria solo se paga en los misses.
 
-Un ejemplo del curso del MIT de la bibliografía: la caché tarda 4 ciclos y la memoria, 100. Si da hit en 9 de cada 10 accesos, $f = 0{,}1$ y el tiempo medio es $4 + 0{,}1 \cdot 100 = 14$ ciclos, contra 100 sin caché. Con el programa del club, $f = 10/12$, y la caché casi no ayuda: $4 + \frac{10}{12} \cdot 100 \approx 87$ ciclos.
+Un ejemplo del curso del MIT de la bibliografía: la caché tarda 4 ciclos y la memoria, 100. Si hay un hit en 9 de cada 10 accesos, $f = 0{,}1$ y el tiempo medio es $4 + 0{,}1 \cdot 100 = 14$ ciclos, contra 100 sin caché. Con el programa del club, $f = 10/12$, y la caché casi no ayuda: $4 + \frac{10}{12} \cdot 100 \approx 87$ ciclos.
 
 Una caché sirve cuando un programa vuelve a usar los mismos buzones. En la práctica vas a ver qué pasa con un programa que repite.
 

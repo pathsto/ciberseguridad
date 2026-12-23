@@ -21,7 +21,7 @@ Linux muestra la ruta que tenía el archivo y le agrega ` (deleted)`.
 
 ## Un caso para decidir
 
-Caso ficticio. La máquina de la ferretería corre `caja`, el programa del punto de venta, que escribe cada venta en `/var/log/caja.log`. Un día aparece «No space left on device». El sobrino de la dueña hace lo mismo que en el video y borra el archivo grande, pero el disco sigue lleno. Quien mantiene la máquina junta esto (salidas armadas para el caso, con el formato de las de una prueba propia):
+Caso ficticio. La máquina de la ferretería corre `caja`, el programa del punto de venta, que escribe cada venta en su log (archivo de registro), `/var/log/caja.log`. Un día aparece «No space left on device». El sobrino de la dueña hace lo mismo que en el video y borra el archivo grande, pero el disco sigue lleno. Quien mantiene la máquina junta esto (salidas armadas para el caso, con el formato de las de una prueba propia):
 
 ```text
 $ df -h /

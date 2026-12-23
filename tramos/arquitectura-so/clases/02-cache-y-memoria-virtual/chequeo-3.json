@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c3-1",
-      "enunciado": "Caso ficticio. Dos programas corren a la vez en la misma computadora. El sistema operativo anotó que la página 4 del primero, con sus direcciones 40 a 49, está en el frame 18, y que la página 7 del segundo, con sus direcciones 70 a 79, también está en el frame 18. El primero guarda 123 en su dirección 40. ¿Qué lee el segundo en su dirección 70?",
+      "enunciado": "Caso ficticio. Dos programas corren a la vez en la misma computadora. El sistema operativo anotó que la página 4 del primero, con sus direcciones 40 a 49, está en el frame (marco) 18, y que la página 7 del segundo, con sus direcciones 70 a 79, también está en el frame 18. El primero guarda 123 en su dirección 40. ¿Qué lee el segundo en su dirección 70?",
       "tipo": "opcion",
       "opciones": [
         "123",
@@ -19,7 +19,7 @@
       "opciones": [
         "El programa termina con un error, porque pidió una dirección que no está en la memoria.",
         "La CPU lee el dato directamente del disco y sigue con la instrucción siguiente.",
-        "El sistema operativo trae la página a un frame, actualiza la tabla y se repite la LDA."
+        "El sistema operativo trae la página a memoria, actualiza la tabla y se repite la LDA."
       ],
       "correcta": 2,
       "explicacion": "El sistema operativo trae la página a un frame, actualiza la tabla y se repite la LDA. La MMU no encuentra frame para la página 6 y lanza un page fault. El sistema operativo elige un frame (si hace falta, desocupa uno y guarda en el disco lo que había, si estaba modificado), copia la página 6, anota el frame en la tabla y vuelve al programa en la misma instrucción. Esta vez la traducción funciona. Que termine con error es lo que pasa con una página sin asignar, si el sistema operativo así lo decide, no con una que está en el disco. Y la CPU no lee del disco en medio de una instrucción: el disco es unas 100 000 veces más lento que la DRAM, por eso la página se copia entera a la memoria."

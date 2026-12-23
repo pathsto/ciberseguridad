@@ -17,7 +17,7 @@ tuercas 25
 Si cualquier programa pudiera darle órdenes al disco, podría leerlo entero, también los archivos de otras personas, y ningún permiso serviría de nada. Por eso la CPU tiene, por lo menos, dos modos de trabajo:
 
 - En **modo usuario** (*user mode*) corren los programas. Lo que pueden hacer está limitado: si una instrucción intenta, por ejemplo, darle una orden de entrada y salida a un dispositivo, la CPU genera una excepción y el sistema operativo probablemente termina el proceso.
-- En **modo kernel** (*kernel mode*) corre el sistema operativo, el **kernel** (núcleo). Ahí se puede todo: dar órdenes a los dispositivos y ejecutar las instrucciones restringidas.
+- En **modo kernel** (*kernel mode*) corre el **kernel** (el núcleo del sistema operativo). Ahí se puede todo: dar órdenes a los dispositivos y ejecutar las instrucciones restringidas.
 
 Windows funciona igual. Su documentación dice que las aplicaciones corren en modo usuario y los componentes centrales del sistema, en modo kernel; que cada aplicación recibe su propio espacio de direcciones virtual y su propia tabla de handles, como viste en la clase 6; y que un proceso en modo usuario no puede usar las direcciones virtuales reservadas para el sistema operativo.
 

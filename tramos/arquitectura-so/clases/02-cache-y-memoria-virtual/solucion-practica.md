@@ -36,7 +36,7 @@ $$
 (4n + 4) + n = 5n + 4
 $$
 
-accesos. Los misses son los compulsory: el programa toca 8 buzones distintos (00 a 07) y ninguno comparte línea con otro, así que después de la primera vez siempre dan hit. Para $n \geq 1$ hay 8 misses y $5n - 4$ hits. Con $n = 1$: 9 accesos, 8 misses, 1 hit (el BRZ que salta). Con $n = 0$ no hay vuelta y los 4 accesos dan miss, por eso la fórmula empieza en 1.
+accesos. Los misses son todos compulsory misses: el programa toca 8 buzones distintos (00 a 07) y ninguno comparte línea con otro, así que después de la primera vez siempre hay un hit. Para $n \geq 1$ hay 8 misses y $5n - 4$ hits. Con $n = 1$: 9 accesos, 8 misses, 1 hit (el BRZ que salta). Con $n = 0$ no hay vuelta y los 4 accesos son misses, por eso la fórmula empieza en 1.
 
 **Tiempo medio.** Con $n = 3$, $f = 8/19$ y el tiempo medio es $4 + \frac{8}{19} \cdot 100 \approx 46$ ciclos. Con $n = 100$ hay 504 accesos y siguen siendo 8 misses: $4 + \frac{8}{504} \cdot 100 \approx 5{,}6$ ciclos. Cuantas más vueltas, más se reparte el costo de los compulsory misses.
 
@@ -56,15 +56,15 @@ accesos. Los misses son los compulsory: el programa toca 8 buzones distintos (00
 | 18 | buscar BRZ (salta) | 02 | 2 | H |
 | 19 | buscar HLT | 06 | 6 | M |
 
-Doce misses y siete hits. Para $n \geq 1$: los 8 compulsory más 2 por cada vuelta después de la primera, $8 + 2(n - 1) = 2n + 6$ misses. Con $n = 100$ son 206 de 504: $4 + \frac{206}{504} \cdot 100 \approx 44{,}9$ ciclos, unas 8 veces más que los 5,6 de la versión original. Mover un solo dato cambió el tiempo medio por 8, sin cambiar ninguna instrucción ni la salida.
+Doce misses y siete hits. Para $n \geq 1$: los 8 compulsory misses más 2 por cada vuelta después de la primera, $8 + 2(n - 1) = 2n + 6$ misses. Con $n = 100$ son 206 de 504: $4 + \frac{206}{504} \cdot 100 \approx 44{,}9$ ciclos, unas 8 veces más que los 5,6 de la versión original. Mover un solo dato cambió el tiempo medio por 8, sin cambiar ninguna instrucción ni la salida.
 
 **Dónde va el dato.** La vuelta usa las líneas 2, 3, 4 y 5 una y otra vez. Un dato en un buzón que termine en 2, 3, 4 o 5 (12, 13, 14, 15, 22...) choca con la vuelta. En uno que termine en 7, 8 o 9 no choca con nada. Uno que termine en 0, 1 o 6 (10, 11, 16) tampoco agrega misses: comparte línea con el 00, el 01 o el 06, que se buscan una sola vez, al principio o al final. Lo comprobé con trazas para 10, 16 y 17: 8 misses con $n = 3$.
 
-**Lo que no demuestra.** Esta caché guarda un buzón por línea. Las reales traen bloques de varias palabras, tienen varias líneas posibles por dirección y varios niveles. La idea, que la caché da hit cuando el programa repite y da miss cuando dos direcciones se pelean una línea, se mantiene; los números no.
+**Lo que no demuestra.** Esta caché guarda un buzón por línea. Las reales traen bloques de varias palabras, tienen varias líneas posibles por dirección y varios niveles. La idea, que hay hits cuando el programa repite y misses cuando dos direcciones se pelean una línea, se mantiene; los números no.
 
 ## 2. Caché y memoria virtual en otra fuente
 
-1. Con la fórmula: $4 + f \cdot 100 = 5$, así que $f = 0{,}01$: hace falta dar hit en el 99 % de los accesos. Es lo que dice la diapositiva. El texto cuenta que en una simulación con el benchmark SPEC CPU2000, una caché de primer nivel de tamaño estándar dio hit en el 97,5 % de unos 10 billones de accesos.
+1. Con la fórmula: $4 + f \cdot 100 = 5$, así que $f = 0{,}01$: hace falta que haya un hit en el 99 % de los accesos. Es lo que dice la diapositiva. El texto cuenta que en una simulación con el benchmark SPEC CPU2000, en una caché de primer nivel de tamaño estándar hubo un hit en el 97,5 % de unos 10 billones de accesos.
 2. En el ejemplo, cambiar unas pocas direcciones hace que el porcentaje de hits baje del 100 % al 0 %, y el texto dice que el programa correría 10 veces más lento. Es lo mismo que el dato en el 13: las direcciones de la vuelta y del dato van a la misma línea y se echan entre sí, con la caché casi vacía.
 3. El acceso al disco tarda unas 100 000 veces más que a la DRAM. De ahí el texto saca tres decisiones: mucha libertad para ubicar una página en cualquier frame (alta asociatividad), bloques grandes (las páginas) y escribir en el disco solo cuando se reemplaza una página modificada. Los hits los resuelve el hardware y los misses, el software: con un disco tan lento, ejecutar miles de instrucciones para atender un miss sigue siendo rápido en comparación.
 4. Un cuadro posible:
@@ -109,7 +109,7 @@ Un recorrido posible:
 ```mermaid
 flowchart TD
   accTitle: El recorrido de un acceso a memoria, de la dirección virtual a la caché
-  accDescr: La CPU produce una dirección virtual. Si el TLB tiene la traducción, se usa; si no, la MMU lee la tabla de páginas. Si la página no está, hay un page fault y el sistema operativo la trae del disco y se repite la instrucción. Si falta el permiso, hay una excepción y decide el sistema operativo. Con la dirección física, la caché da hit y responde, o da miss y se lee la memoria principal.
+  accDescr: La CPU produce una dirección virtual. Si el TLB tiene la traducción, se usa; si no, la MMU lee la tabla de páginas. Si la página no está, hay un page fault y el sistema operativo la trae del disco y se repite la instrucción. Si falta el permiso, hay una excepción y decide el sistema operativo. Con la dirección física, si hay un hit responde la caché, y si hay un miss se lee la memoria principal.
   A[CPU: dirección virtual] --> B{¿El TLB tiene la página?}
   B -->|sí| E{¿Alcanza el permiso?}
   B -->|no| C[MMU: leer la tabla de páginas]
@@ -120,7 +120,7 @@ flowchart TD
   G --> E
   E -->|no| H[Excepción: decide el sistema operativo]
   E -->|sí| I[Dirección física]
-  I --> J{¿La caché da hit?}
+  I --> J{¿Hay un hit en la caché?}
   J -->|sí| K[Responde la caché]
   J -->|no| L[Leer la memoria principal y copiar en la línea]
 ```
@@ -131,12 +131,12 @@ Los tres accesos de P:
 
 | Acceso | TLB | Física | Línea 5 antes | Caché | TLB y línea 5 después |
 | --- | --- | --- | --- | --- | --- |
-| leer 15 | da miss: solo tiene la página 0; la tabla da el frame 17 | 175 | la 175 | da hit | TLB con las páginas 0 y 1; línea 5 con la 175 |
-| leer 05 | da hit: página 0, frame 04; el permiso L alcanza | 045 | la 175 | da miss | línea 5 con la 045 |
-| leer 15 | da hit: página 1, frame 17 | 175 | la 045 | da miss | línea 5 con la 175 |
+| leer 15 | miss: solo tiene la página 0; la tabla da el frame 17 | 175 | la 175 | hit | TLB con las páginas 0 y 1; línea 5 con la 175 |
+| leer 05 | hit: página 0, frame 04; el permiso L alcanza | 045 | la 175 | miss | línea 5 con la 045 |
+| leer 15 | hit: página 1, frame 17 | 175 | la 045 | miss | línea 5 con la 175 |
 
-**Por qué da miss el tercero.** La traducción conserva el offset, y en este modelo el offset es la última cifra, que es la que elige la línea de la caché. Por eso toda dirección virtual terminada en 5 va a parar a una física terminada en 5 y a la línea 5, sea cual sea su página. La 05 y la 15 de P se pelean la misma línea, aunque estén en frames distintos. El curso del MIT aprovecha esto mismo al revés: si los bits que eligen la línea están dentro del offset, la caché puede empezar a buscar mientras la MMU traduce.
+**Por qué el tercero es un miss.** La traducción conserva el offset, y en este modelo el offset es la última cifra, que es la que elige la línea de la caché. Por eso toda dirección virtual terminada en 5 va a parar a una física terminada en 5 y a la línea 5, sea cual sea su página. La 05 y la 15 de P se pelean la misma línea, aunque estén en frames distintos. El curso del MIT aprovecha esto mismo al revés: si los bits que eligen la línea están dentro del offset, la caché puede empezar a buscar mientras la MMU traduce.
 
-**Qué ve P.** Nada de esto: P solo ve sus direcciones virtuales y los valores que lee. No ve el TLB, ni la tabla, ni la caché, ni las físicas. Si mide cuánto tarda cada acceso, puede sospechar que uno fue un miss en algún nivel, porque tardó más. No puede saber, solo con eso, en qué nivel dio miss ni por qué.
+**Qué ve P.** Nada de esto: P solo ve sus direcciones virtuales y los valores que lee. No ve el TLB, ni la tabla, ni la caché, ni las físicas. Si mide cuánto tarda cada acceso, puede sospechar que uno fue un miss en algún nivel, porque tardó más. No puede saber, solo con eso, en qué nivel hubo un miss ni por qué.
 
 > **Fuente:** que la caché trabaje con direcciones físicas y que pueda buscar la línea en paralelo con la traducción cuando los bits de la línea están en el offset sale de la [unidad 16 de Computation Structures](https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/c16/c16s1/) (diapositivas «Using Caches with Virtual Memory» y «Best of Both Worlds: Overlapped Operation»), de Chris Terman, MIT OpenCourseWare, que solo se enlaza ([CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)). El diagrama, las tablas y las trazas son propios.

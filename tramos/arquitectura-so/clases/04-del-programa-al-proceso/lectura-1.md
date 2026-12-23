@@ -16,7 +16,7 @@ Para describir un proceso en un momento dado hay que hacer el inventario de lo q
 - **Sus registros**: entre ellos el contador de programa de la clase 1, que dice qué instrucción sigue, y el puntero de pila (*stack pointer*).
 - **Sus archivos abiertos**: en los sistemas tipo Unix, todo proceso arranca con tres, la entrada estándar, la salida estándar y la salida de errores, que le permiten leer del teclado y escribir en la pantalla.
 
-Además, el sistema operativo le da un número que lo identifica mientras existe, el **identificador de proceso** (*process ID*, **PID**). El kernel (núcleo) usa un contador que sube con cada proceso nuevo; cuando llega a un límite, vuelve a empezar y busca números que ningún proceso esté usando.
+Además, el sistema operativo le da un número que lo identifica mientras existe, el **identificador de proceso** (*process ID*, **PID**). El kernel (el núcleo del sistema operativo) usa un contador que sube con cada proceso nuevo; cuando llega a un límite, vuelve a empezar y busca números que ningún proceso esté usando.
 
 ## Del disco a la CPU
 

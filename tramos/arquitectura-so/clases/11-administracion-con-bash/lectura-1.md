@@ -24,7 +24,7 @@ stat -c '%A %a %U %G %n' "$carpeta" "$carpeta"/*
 
 Línea por línea:
 
-1. **`#!/bin/bash`** es la línea del intérprete (*shebang*). Cuando le pedís al kernel (núcleo) que ejecute el archivo, con la llamada `execve` de la clase 7, el kernel ve que empieza con `#!` y lanza `/bin/bash` pasándole el archivo. Sin esa línea, quién lo interpreta depende de desde dónde se lance.
+1. **`#!/bin/bash`** es la línea del intérprete (*shebang*). Cuando le pedís al kernel que ejecute el archivo, con la llamada `execve` de la clase 7, el kernel ve que empieza con `#!` y lanza `/bin/bash` pasándole el archivo. Sin esa línea, quién lo interpreta depende de desde dónde se lance.
 2. **`#`** empieza un comentario: Bash ignora el resto de la línea. Sirve para que quien lo lea después sepa qué hace.
 3. **`carpeta="$1"`** guarda en la variable `carpeta` el primer argumento. Los argumentos de un script se llaman **parámetros posicionales** (*positional parameters*): `$1` es el primero, `$2` el segundo, y así; `$0` es el nombre con que se lanzó el script y `$#`, cuántos argumentos recibió, sin contar `$0`. Alrededor del `=` no va ningún espacio: `carpeta = "$1"` haría que Bash buscara un programa llamado `carpeta`.
 4. **`echo`** escribe una línea de encabezado. Entre comillas dobles, `$carpeta` se reemplaza por su valor; entre comillas simples, no.

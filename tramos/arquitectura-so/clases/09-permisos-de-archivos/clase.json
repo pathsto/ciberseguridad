@@ -8,7 +8,7 @@
     "Leer una línea de `strace` y distinguir `ENOENT` de `EACCES`, como en la clase 7, y trabajar en la terminal de la máquina virtual con Debian de la clase 3."
   ],
   "entender": [
-    "Cómo decide el kernel (núcleo) si una cuenta puede leer, escribir o ejecutar un archivo, o entrar en un directorio: qué clase de permisos le toca y qué bit mira en cada componente de la ruta.",
+    "Cómo decide el kernel (el núcleo del sistema operativo) si una cuenta puede leer, escribir o ejecutar un archivo, o entrar en un directorio: qué clase de permisos le toca y qué bit mira en cada componente de la ruta.",
     "Por qué escribir un archivo y borrarlo dependen de permisos distintos, y cómo se arregla un «Permission denied» con el cambio más chico, sin abrir todo."
   ],
   "construir": {

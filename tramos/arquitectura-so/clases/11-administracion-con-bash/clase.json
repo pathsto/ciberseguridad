@@ -6,7 +6,7 @@
   "saber_antes": [
     "Predecir qué puede hacer una cuenta con un archivo según su clase en cada carpeta del camino, y distinguir un `EACCES` de un `ENOENT`, con el árbol `/srv/ferreteria` y las cuentas de la clase 9 de este tramo.",
     "Explicar que root pasa los controles de permisos de archivos pero no un montaje en solo lectura, como en la clase 10.",
-    "Explicar que lanzar un programa crea un proceso hijo con su propia carpeta actual, como en las clases 4 y 6, y que el kernel atiende cada llamada al sistema, como en la clase 7."
+    "Explicar que lanzar un programa crea un proceso hijo con su propia carpeta actual, como en las clases 4 y 6, y que el kernel (el núcleo del sistema operativo) atiende cada llamada al sistema, como en la clase 7."
   ],
   "entender": [
     "Cómo convierte Bash una línea en un comando: qué reemplaza antes de lanzarlo (variables, `*`), por qué una variable sin comillas puede cambiar de qué archivo se habla y qué código de salida deja un script.",

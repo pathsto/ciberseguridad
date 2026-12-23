@@ -1,12 +1,12 @@
 {
-  "original": "5ad6846bec11",
+  "original": "582f931721cf",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A program asks the computer for the processes whose name starts with “respal.” The computer answers with an empty list and no error. What can be concluded?",
       "opciones": [
         "That the query failed: a query that goes well always returns at least one result",
         "That at that moment no process had such a name; about earlier or other names, it says nothing",
-        "That the backup program isn’t installed: if it were, it would appear even if it were closed"
+        "That the `respaldo` program isn’t installed: if it were, it would appear even if it were closed"
       ],
       "explicacion": "That at that moment there was none starting that way. An empty list is a valid answer to “which ones start like this?” In PowerShell, `Get-Process -Name respal*` does exactly that: nothing, and no error. The first option expects an error where there isn’t one; the error appears with an exact name, without `*`. The third confuses installed with running: a process listing shows only what’s being executed. It doesn’t say whether it ran last night or whether the program has another name either, and a good report makes that clear."
     },

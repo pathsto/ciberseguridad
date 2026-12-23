@@ -22,7 +22,7 @@
         "El programa mismo, si corre como root: los programas de root leen el disco directamente, sin pasar por el kernel"
       ],
       "correcta": 0,
-      "explicacion": "El kernel (núcleo). Como viste en la clase 7, un programa en modo usuario no puede leer el disco ni saltar al código del kernel: hace una llamada al sistema, la CPU pasa a modo kernel y el kernel resuelve la ruta, mira los permisos y devuelve un descriptor o un error, como `ENOENT` o `EACCES`. La biblioteca de C solo prepara la llamada. Y root también hace llamadas al sistema: la diferencia es que el kernel le saltea algunos controles, no que el programa toque el disco. Hoy vas a usar esto para saber qué kernel atiende a un programa que corre en un contenedor."
+      "explicacion": "El kernel. Como viste en la clase 7, un programa en modo usuario no puede leer el disco ni saltar al código del kernel: hace una llamada al sistema, la CPU pasa a modo kernel y el kernel resuelve la ruta, mira los permisos y devuelve un descriptor o un error, como `ENOENT` o `EACCES`. La biblioteca de C solo prepara la llamada. Y root también hace llamadas al sistema: la diferencia es que el kernel le saltea algunos controles, no que el programa toque el disco. Hoy vas a usar esto para saber qué kernel atiende a un programa que corre en un contenedor."
     },
     {
       "id": "rep-3",

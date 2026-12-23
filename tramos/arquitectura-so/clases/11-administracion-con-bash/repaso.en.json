@@ -1,5 +1,5 @@
 {
-  "original": "0b4d5c734504",
+  "original": "05473107761d",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. In a virtual machine, `/srv/caja` is `drwxr-xr-x` and `/srv/caja/arqueo.txt` is `-rw-rw-r--`, owned by account 1001 and group 1001. A container runs with `--user 1002:1002 -v /srv/caja:/datos:ro`. Inside, can it read `/datos/arqueo.txt`? Can it append a line to it?",

@@ -1,6 +1,6 @@
 # El log que no se crea
 
-En la clase 7, la traza de `agenda`, el programa de turnos del consultorio de Sofía, terminaba con un `EACCES` al abrir su log (archivo de registro) que quedó pendiente. Este bloque te da cuatro herramientas y tres datos para decidir vos qué pasó y cómo arreglarlo.
+En la clase 7, la traza de `agenda`, el programa de turnos del consultorio de Sofía, terminaba con un `EACCES`, al abrir su log (archivo de registro), que quedó pendiente. Este bloque te da cuatro herramientas y tres datos para decidir vos qué pasó y cómo arreglarlo.
 
 ## Cuatro herramientas
 

@@ -10,7 +10,7 @@
         "Da un error por `turnos`, que no existe, y copia `marzo.txt`, que es otro archivo, sin copiar el pedido"
       ],
       "correcta": 2,
-      "explicacion": "Da un error por `turnos` y copia `marzo.txt`. Dentro del script, `$1` vale `turnos marzo.txt`, pero sin comillas se separa en palabras y `cp` recibe tres argumentos: `turnos`, `marzo.txt` y `/srv/respaldo/`. Copia lo que puede (`marzo.txt`) y avisa de lo que no encuentra (`turnos`). El archivo que se quería respaldar no se copia, y en el backup (copia de respaldo) aparece otro. Es el mismo defecto de la lectura 1 con `precios viejos`, ahora en un comando que escribe. La primera opción es el error de creer que las comillas de afuera protegen la variable adentro. La segunda le atribuye a `cp` un problema con los espacios: `cp` copia sin problema un nombre con espacios si le llega en un solo argumento, con `\"$1\"`."
+      "explicacion": "Da un error por `turnos` y copia `marzo.txt`. Dentro del script, `$1` vale `turnos marzo.txt`, pero sin comillas se separa en palabras y `cp` recibe tres argumentos: `turnos`, `marzo.txt` y `/srv/respaldo/`. Copia lo que puede (`marzo.txt`) y avisa de lo que no encuentra (`turnos`). El archivo que se quería respaldar no se copia, y en el backup aparece otro. Es el mismo defecto de la lectura 1 con `precios viejos`, ahora en un comando que escribe. La primera opción es el error de creer que las comillas de afuera protegen la variable adentro. La segunda le atribuye a `cp` un problema con los espacios: `cp` copia sin problema un nombre con espacios si le llega en un solo argumento, con `\"$1\"`."
     },
     {
       "id": "final-2",

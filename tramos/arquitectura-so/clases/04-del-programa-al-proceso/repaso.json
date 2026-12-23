@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio, con páginas de 10. La tabla de un programa P pone su página 7 en el frame (marco) del guest 2, y la tabla del hipervisor pone el frame del guest 2 en el frame real 16. ¿A qué dirección real va la dirección virtual 79 de P?",
+      "enunciado": "Caso ficticio, con páginas de 10. La tabla de un programa P pone su página 7 en el frame (marco) 2 del guest (el sistema que corre dentro de la máquina virtual), y la tabla del hipervisor pone el frame del guest 2 en el frame real 16. ¿A qué dirección real va la dirección virtual 79 de P?",
       "tipo": "opcion",
       "opciones": [
         "239",
@@ -10,7 +10,7 @@
         "169"
       ],
       "correcta": 2,
-      "explicacion": "Va a la 169: página 7, offset (desplazamiento) 9; física del guest (el sistema que corre dentro de la máquina virtual) $2 \\times 10 + 9 = 29$; real $16 \\times 10 + 9 = 169$. Quien elige 29 se quedó en la tabla del guest; quien elige 239 sumó la dirección virtual entera al comienzo del frame real ($160 + 79$). En esta clase vas a traducir la misma dirección virtual en dos procesos distintos."
+      "explicacion": "Va a la 169: página 7, offset (desplazamiento) 9; física del guest $2 \\times 10 + 9 = 29$; real $16 \\times 10 + 9 = 169$. Quien elige 29 se quedó en la tabla del guest; quien elige 239 sumó la dirección virtual entera al comienzo del frame real ($160 + 79$). En esta clase vas a traducir la misma dirección virtual en dos procesos distintos."
     },
     {
       "id": "rep-2",

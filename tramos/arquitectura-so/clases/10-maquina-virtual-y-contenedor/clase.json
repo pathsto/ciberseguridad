@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "estado": "borrador",
   "saber_antes": [
-    "Explicar que una máquina virtual arranca su propio kernel y comprobarlo con `uname -r`, en la máquina virtual con Debian de la clase 3 de este tramo.",
+    "Explicar que una máquina virtual arranca su propio kernel (el núcleo del sistema operativo) y comprobarlo con `uname -r`, en la máquina virtual con Debian de la clase 3 de este tramo.",
     "Explicar que una llamada al sistema la atiende el kernel, como en la clase 7, y reconocer procesos por su PID y su padre, como en las clases 4 y 6.",
     "Predecir qué puede hacer una cuenta con un archivo según su número, su grupo y los permisos de cada carpeta del camino, con el árbol `/srv/ferreteria` de la clase 9."
   ],
@@ -93,7 +93,7 @@
       "tipo": "pregunta_previa",
       "sin_ia": true,
       "titulo": "¿Otro sistema adentro? (10 min)",
-      "texto": "Caso ficticio. En la computadora de la ferretería, con Windows, corre la máquina virtual con Debian 13 de la clase 3. El sobrino de Marta quiere instalar Docker en esa máquina virtual y correr un programa de etiquetas de precios en un contenedor hecho con una imagen de Alpine Linux. Dice: «Adentro corre otro sistema, Alpine, así que queda tan separado como una máquina virtual. Y para que no falle, le monto `/srv/ferreteria` entero». ¿Qué kernel (el núcleo del sistema operativo) va a atender al programa de etiquetas: el de Alpine, el de Debian o el de Windows? ¿Qué podría leer y modificar ese programa de `/srv/ferreteria`, donde está `sueldos.txt`, que solo puede leer Marta? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+      "texto": "Caso ficticio. En la computadora de la ferretería, con Windows, corre la máquina virtual con Debian 13 de la clase 3. El sobrino de Marta quiere instalar Docker en esa máquina virtual y correr un programa de etiquetas de precios en un contenedor hecho con una imagen de Alpine Linux. Dice: «Adentro corre otro sistema, Alpine, así que queda tan separado como una máquina virtual. Y para que no falle, le monto `/srv/ferreteria` entero». ¿Qué kernel va a atender al programa de etiquetas: el de Alpine, el de Debian o el de Windows? ¿Qué podría leer y modificar ese programa de `/srv/ferreteria`, donde está `sueldos.txt`, que solo puede leer Marta? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
     },
     {
       "id": "repaso",

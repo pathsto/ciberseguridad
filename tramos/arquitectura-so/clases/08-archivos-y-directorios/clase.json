@@ -8,7 +8,7 @@
     "Mirar los archivos abiertos de un proceso en `/proc/<PID>/fd`, como en la clase 6, y trabajar en la terminal de la máquina virtual con Debian de la clase 3."
   ],
   "entender": [
-    "Qué es un nombre de archivo para Linux: una entrada de un directorio que apunta a un número de inode, y cómo el kernel resuelve una ruta componente por componente.",
+    "Qué es un nombre de archivo para Linux: una entrada de un directorio que apunta a un número de inode (inodo, la estructura que describe al archivo), y cómo el kernel (el núcleo del sistema operativo) resuelve una ruta componente por componente.",
     "Por qué borrar un nombre no siempre borra el archivo ni libera su espacio, y qué evidencia permite saberlo."
   ],
   "construir": {

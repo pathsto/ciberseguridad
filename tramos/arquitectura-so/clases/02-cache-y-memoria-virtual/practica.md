@@ -86,10 +86,10 @@ Si hace falta traer una página del disco, el sistema operativo usa el frame 28,
 
 ## 4. Del programa a la caché, paso a paso (45 min)
 
-Ahora juntamos todo. La CPU produce una dirección virtual; el TLB guarda traducciones recientes; si no la tiene, la MMU lee la tabla de páginas; la caché recibe la **dirección física**, y su línea es la última cifra de esa dirección. Si la caché da miss, se lee la memoria principal; si la página no estaba, interviene el sistema operativo y el disco.
+Ahora juntamos todo. La CPU produce una dirección virtual; el TLB guarda traducciones recientes; si no la tiene, la MMU lee la tabla de páginas; la caché recibe la **dirección física**, y su línea es la última cifra de esa dirección. Si hay un miss en la caché, se lee la memoria principal; si la página no estaba, interviene el sistema operativo y el disco.
 
-1. Dibujá el recorrido de un acceso con todas sus bifurcaciones: el TLB da hit o da miss, la página está o no, el permiso alcanza o no, la caché da hit o da miss. Al lado de cada paso, anotá quién lo resuelve: un circuito (TLB, MMU, caché) o el sistema operativo. Podés hacerlo en papel.
-2. Usá las tablas del tramo 3. Al empezar, el TLB tiene lugar para varias traducciones, pero solo guarda la de la página 0 de P (frame 04) y la caché tiene en la línea 5 la copia de la física 175. P hace estos tres accesos, en orden: lee 15, lee 05 y vuelve a leer 15. Antes de seguirlos, anotá para cada uno qué esperás en el TLB, qué dirección física sale y si la caché da hit.
+1. Dibujá el recorrido de un acceso con todas sus bifurcaciones: en el TLB hay un hit o un miss, la página está o no, el permiso alcanza o no, en la caché hay un hit o un miss. Al lado de cada paso, anotá quién lo resuelve: un circuito (TLB, MMU, caché) o el sistema operativo. Podés hacerlo en papel.
+2. Usá las tablas del tramo 3. Al empezar, el TLB tiene lugar para varias traducciones, pero solo guarda la de la página 0 de P (frame 04) y la caché tiene en la línea 5 la copia de la física 175. P hace estos tres accesos, en orden: lee 15, lee 05 y vuelve a leer 15. Antes de seguirlos, anotá para cada uno qué esperás en el TLB, qué dirección física sale y si en la caché hay un hit.
 3. Seguí los tres accesos en tu dibujo, caja por caja, y anotá cómo quedan el TLB y la línea 5 después de cada uno.
 4. El tercer acceso tiene un resultado que quizás no esperabas. Explicá por qué pasa, usando lo que la traducción hace con el offset.
 5. Escribí qué partes de este recorrido puede ver el programa P y cuáles no. Si P solo puede medir cuánto tarda cada acceso, ¿qué podría deducir, y qué no?

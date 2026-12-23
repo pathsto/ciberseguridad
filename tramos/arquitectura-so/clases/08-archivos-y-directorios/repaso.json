@@ -10,7 +10,7 @@
         "El 3; devuelve 100, 100, 100 y 0, porque el kernel completa la última lectura hasta los 100 bytes pedidos"
       ],
       "correcta": 1,
-      "explicacion": "El 3, y 100, 100, 50 y 0. `a.txt` recibió el 3 y `b.txt` el 4; al cerrar `a.txt`, el 3 quedó libre, y `open` da el descriptor libre de número más bajo. Las dos primeras lecturas traen 100 bytes cada una y dejan el offset (desplazamiento) en 200; la tercera trae los 50 que quedan, y la cuarta devuelve 0, que es como `read` dice «llegaste al final». Quien elige el 5 piensa en un contador que solo sube. Quien espera -1 al final confunde el final del archivo con un error: -1 es error, 0 es final. Y el kernel (núcleo) no inventa bytes: si quedan 50, devuelve 50."
+      "explicacion": "El 3, y 100, 100, 50 y 0. `a.txt` recibió el 3 y `b.txt` el 4; al cerrar `a.txt`, el 3 quedó libre, y `open` da el descriptor libre de número más bajo. Las dos primeras lecturas traen 100 bytes cada una y dejan el offset (desplazamiento) en 200; la tercera trae los 50 que quedan, y la cuarta devuelve 0, que es como `read` dice «llegaste al final». Quien elige el 5 piensa en un contador que solo sube. Quien espera -1 al final confunde el final del archivo con un error: -1 es error, 0 es final. Y el kernel no inventa bytes: si quedan 50, devuelve 50."
     },
     {
       "id": "rep-2",

@@ -14,15 +14,15 @@
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. Dos máquinas virtuales corren en el mismo núcleo del host. Un programa de la primera lee una y otra vez un dato que está en la dirección real 184, y uno de la segunda, otro dato en la dirección real 254. Se turnan muchas veces. La caché es la de 10 líneas de la clase anterior, que usa la dirección real y elige la línea por la última cifra. ¿Qué pasa con esas lecturas?",
+      "enunciado": "Caso ficticio. Dos máquinas virtuales corren en el mismo núcleo del host. Un programa de la primera lee una y otra vez un dato que está en la dirección real 184, y uno de la segunda, otro dato en la dirección real 254. Se turnan muchas veces. La caché es la de 10 líneas de la clase anterior, que usa la dirección real y elige la línea por la última cifra. ¿Esas lecturas son hits (aciertos) o misses (fallos) de la caché?",
       "tipo": "opcion",
       "opciones": [
-        "Se echan entre sí de la línea 4, así que dan miss aunque las otras líneas estén libres",
-        "Dan hit casi siempre, porque cada máquina virtual tiene su propia caché, separada de la otra",
-        "Dan hit casi siempre, porque están en frames reales distintos y la caché las guarda aparte"
+        "Se echan entre sí de la línea 4, así que hay misses aunque las otras líneas estén libres",
+        "Hay hits casi siempre, porque cada máquina virtual tiene su propia caché, separada de la otra",
+        "Hay hits casi siempre, porque están en frames reales distintos y la caché las guarda aparte"
       ],
       "correcta": 0,
-      "explicacion": "Se echan entre sí. La caché usa direcciones reales, y la 184 y la 254 terminan en 4: las dos van a la línea 4, y cada turno da miss (fallo de caché) y saca a la otra, como el dato y la instrucción que compartían línea en la clase anterior. La caché no sabe de máquinas virtuales: lo que corre en el mismo núcleo usa la misma. Que los frames sean distintos no importa: la línea la decide la última cifra de la dirección real, que es el offset."
+      "explicacion": "Se echan entre sí. La caché usa direcciones reales, y la 184 y la 254 terminan en 4: las dos van a la línea 4, y en cada turno hay un miss y una saca a la otra, como el dato y la instrucción que compartían línea en la clase anterior. La caché no sabe de máquinas virtuales: lo que corre en el mismo núcleo usa la misma. Que los frames sean distintos no importa: la línea la decide la última cifra de la dirección real, que es el offset."
     },
     {
       "id": "final-3",

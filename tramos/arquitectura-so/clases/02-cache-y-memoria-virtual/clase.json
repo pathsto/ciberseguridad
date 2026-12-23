@@ -8,7 +8,7 @@
     "Calcular cuántos lugares se nombran con una dirección de n bits, como en la clase 1 de este tramo."
   ],
   "entender": [
-    "Por qué una memoria chica y rápida cerca de la CPU da hit (acierta) casi siempre, y cuándo da miss (falla) aunque tenga lugar libre.",
+    "Por qué en una memoria chica y rápida cerca de la CPU casi siempre hay un hit (acierto), y cuándo hay un miss (fallo) aunque tenga lugar libre.",
     "Cómo se traduce una dirección virtual a una física, qué pasa cuando la página no está en memoria y por qué un programa no puede nombrar la memoria de otro."
   ],
   "construir": {
@@ -17,7 +17,7 @@
   },
   "objetivos": [
     "Decidir si cada acceso de una traza es un hit o un miss en una caché direct-mapped (de correspondencia directa) y calcular el tiempo medio de acceso.",
-    "Explicar por qué un programa con repeticiones tiene muchos más hits en la caché, y por qué dos direcciones que comparten línea dan miss aunque haya lugar libre.",
+    "Explicar por qué un programa con repeticiones tiene muchos más hits en la caché, y por qué hay misses entre dos direcciones que comparten línea aunque haya lugar libre.",
     "Traducir una dirección virtual a una física con una tabla de páginas y detectar un page fault (fallo de página) o un acceso sin permiso.",
     "Justificar con las tablas de páginas por qué la misma dirección virtual en dos programas no nombra el mismo lugar de la memoria física."
   ],

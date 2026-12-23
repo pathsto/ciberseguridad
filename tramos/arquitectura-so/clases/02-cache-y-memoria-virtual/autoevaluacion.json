@@ -10,7 +10,7 @@
         "En el 37"
       ],
       "correcta": 2,
-      "explicacion": "En el 37. La vuelta usa las líneas 0 a 4, por la última cifra de los buzones 20 a 24. El 37 va a la línea 7, que la vuelta no usa: después del primer miss, el dato da hit siempre. El 31 va a la línea 1, la misma que la instrucción del 21, y el 44 va a la línea 4, la misma que la del 24: en cada vuelta, dato e instrucción se echarían entre sí. Lo que decide no es si el buzón está cerca o lejos de la vuelta, sino qué línea le toca."
+      "explicacion": "En el 37. La vuelta usa las líneas 0 a 4, por la última cifra de los buzones 20 a 24. El 37 va a la línea 7, que la vuelta no usa: después del primer miss, siempre hay un hit para el dato. El 31 va a la línea 1, la misma que la instrucción del 21, y el 44 va a la línea 4, la misma que la del 24: en cada vuelta, dato e instrucción se echarían entre sí. Lo que decide no es si el buzón está cerca o lejos de la vuelta, sino qué línea le toca."
     },
     {
       "id": "final-2",
@@ -22,7 +22,7 @@
         "10 %"
       ],
       "correcta": 0,
-      "explicacion": "90 %. Con $t_{\\text{medio}} = 2 + f \\cdot 50 = 7$, queda $f \\cdot 50 = 5$ y $f = 0{,}1$: da miss el 10 % de los accesos y da hit el 90 %. Quien elige 86 % hizo $7/50 = 0{,}14$ sin restar los 2 ciclos de la caché, que se pagan en todos los accesos. Quien elige 10 % calculó bien $f$, pero contestó la fracción de misses cuando la pregunta era la de hits."
+      "explicacion": "90 %. Con $t_{\\text{medio}} = 2 + f \\cdot 50 = 7$, queda $f \\cdot 50 = 5$ y $f = 0{,}1$: el 10 % de los accesos son misses y el 90 %, hits. Quien elige 86 % hizo $7/50 = 0{,}14$ sin restar los 2 ciclos de la caché, que se pagan en todos los accesos. Quien elige 10 % calculó bien $f$, pero contestó la fracción de misses cuando la pregunta era la de hits."
     },
     {
       "id": "final-3",

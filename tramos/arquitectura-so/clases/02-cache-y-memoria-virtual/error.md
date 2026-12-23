@@ -18,7 +18,7 @@ Alguien pidió una explicación de lo que pasa en estos accesos y recibió esta,
 - **C.** La dirección virtual 03 va a la física 213.
 - **D.** La búsqueda de la instrucción del 04 es un miss de caché, aunque el 04 esté en la misma página que el 03.
 - **E.** Como la página 2 no está en la memoria, leer el 25 es un error del programa, y el sistema operativo lo termina.
-- **F.** Si la caché pasara de dar hit en el 90 % de los accesos al 95 %, con 4 ciclos de caché y 100 de memoria, el tiempo medio bajaría a la mitad.
+- **F.** Si los hits de la caché pasaran del 90 % de los accesos al 95 %, con 4 ciclos de caché y 100 de memoria, el tiempo medio bajaría a la mitad.
 - **G.** La escritura en el 17, justo después de leerlo, es un hit de caché: la física 057 ya está en la línea 7.
 - **H.** Las direcciones virtuales 07 y 17 de R se pelean la misma línea de la caché, aunque estén en páginas y frames distintos.
 

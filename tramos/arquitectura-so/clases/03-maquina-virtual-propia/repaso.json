@@ -19,7 +19,7 @@
       "opciones": [
         "Los programas leen sus datos del disco, sin pasar por la memoria, y por eso van más lentos",
         "El disco funciona como más memoria principal y los programas andan casi tan rápido como antes",
-        "El sistema operativo saca páginas que se vuelven a pedir enseguida: hay page faults sin parar"
+        "El sistema operativo saca páginas que se vuelven a pedir enseguida, y las trae del disco sin parar"
       ],
       "correcta": 2,
       "explicacion": "Es thrashing (hiperpaginación). Lo que los programas usan a la vez no entra en la memoria: el sistema operativo saca una página, al rato se necesita, hay un page fault (fallo de página), la trae del disco y saca otra, y pasa más tiempo moviendo páginas que ejecutando. La CPU no lee datos del disco en medio de una instrucción: la página se copia entera a un frame. Y el disco no es «más memoria» gratis: cada página que se necesita de ahí hay que esperarla. En esta clase vas a ver cómo una máquina virtual con demasiada memoria puede llevar al host (la computadora real) a esto."

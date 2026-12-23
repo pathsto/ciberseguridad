@@ -1,4 +1,4 @@
-# Tu archivo en el log de Linux
+# Tu archivo en la traza de `strace`
 
 **Ayuda permitida: documentación** en los tramos 1 a 3: el libro y las páginas de manual de Linux (`man 2 read`, `man strace` o man7.org). En el tramo 4, **sin ayuda**: lo que juntaste en los tramos anteriores y lo que viste en la clase. Todo es gratis y sin cuenta: el libro está abierto en la web y todo lo demás corre en tu máquina virtual.
 
