@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "opcion",
+      "enunciado": "La escuela pide un paso de 2 minutos por día a 90 docentes, durante 200 días. ¿Cuántas horas por año son?",
+      "opciones": [
+        "300",
+        "36 000",
+        "600"
+      ],
+      "correcta": 2,
+      "explicacion": "600: 2 × 90 × 200 da 36 000 minutos, y dividido 60 son 600 horas. Si elegiste 300, contaste un minuto en lugar de dos. Si elegiste 36 000, faltó pasar los minutos a horas."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "El equipo de sistemas de la escuela dice: «No cuesta nada, ya teníamos la licencia». El paso pide 600 horas de docentes por año. ¿Qué le contestás?",
+      "opciones": [
+        "Que cuesta 600 horas, y falta ver cuánto evita para saber si conviene",
+        "Que cuesta 600 horas, así que conviene sacarlo cuanto antes",
+        "Que tiene razón, porque los sueldos se pagan igual con el paso o sin él"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cuesta 600 horas y falta la otra mitad de la cuenta. Si evita 1000 horas de problemas, conviene; si evita 50, no. La segunda opción decide con el costo solo. La tercera parte de algo cierto, que los sueldos no cambian, pero esas horas dejan de usarse en otra cosa."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Alguien propone: «Saquemos el paso y con las 600 horas ahorradas prescindimos de una persona». ¿Qué problema tiene esa frase?",
+      "respuesta_modelo": "Las 600 horas están repartidas en 90 personas, de a 2 minutos por día. Nadie queda libre: a cada una le vuelven menos de 7 horas en el año. Además, falta contar lo que el paso evitaba.",
+      "explicacion": "600 dividido 90 da 6,7 horas por persona en todo el año. El tiempo vale, pero no se junta en un puesto. Que una suma dé un número grande no quiere decir que esa plata se pueda recuperar."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "economia/08",
+  "titulo": "Quién paga el daño: externalidades",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Encontrar el número que falta para que dos cuentas den lo mismo, como al comparar costos en la clase 8 de Probabilidad y estadística.",
+    "Calcular cuánto se paga en promedio cuando algo pasa 1 de cada tantas veces, como en la clase 7 de ese tramo. Se usa con las multas."
+  ],
+  "entender": [
+    "Por qué alguien puede calcular bien, no corregir una falla y dejarles a otros la mayor parte del daño.",
+    "Por qué pagar una compensación no agranda el daño total, y cómo puede evitarlo.",
+    "Por qué un minuto por día de cada persona es un costo que nadie ve en su presupuesto."
+  ],
+  "construir": {
+    "que": "Una tabla de quién decide, quién paga y qué lo cambiaría, para una falla que un proveedor no corrige y para un control interno, con la compensación mínima que haría cambiar al proveedor y las horas que pide el control.",
+    "comprobar": "Probá la compensación con dos números enteros: con el de abajo del empate, al proveedor no le tiene que convenir corregir; con el de arriba, sí. Después suponé que paga el de abajo y no corrige: el total de todos juntos tiene que ser el mismo que sin compensación. Si te da más, contaste el pago como un daño nuevo."
+  },
+  "objetivos": [
+    "Hacer dos cuentas de una misma decisión, la de quien decide y la de todos juntos, y señalar qué costo falta en la primera.",
+    "Calcular la compensación mínima que cambia una decisión y comprobarla con un número menor y uno mayor.",
+    "Distinguir un pago que cambia de manos de un daño nuevo.",
+    "Comparar una compensación, una norma y un aviso según si cambian la decisión y si bajan el daño total.",
+    "Pasar a horas por año el tiempo que un control le pide a cada persona y compararlo con lo que evita."
+  ],
+  "minutos": 262,
+  "bibliografia": [
+    {
+      "ref": "core-externalidades-es",
+      "grupo": "base",
+      "para_que": "En español. Es la primera lectura de la práctica: el costo de quien decide comparado con el costo de todos, con el caso de las plantaciones y la pesca."
+    },
+    {
+      "ref": "core-externalidades-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    },
+    {
+      "ref": "anderson-incentivos",
+      "grupo": "base",
+      "para_que": "En inglés. Los dos primeros párrafos de la introducción: a quién le tocaba probar un fraude en cajeros y qué bancos se cuidaron mejor."
+    },
+    {
+      "ref": "herley-externalidades",
+      "grupo": "base",
+      "para_que": "En inglés. §7.3: la cuenta del minuto por día y por qué el tiempo de quien recibe un consejo no es gratis."
+    },
+    {
+      "ref": "core-remedios-es",
+      "grupo": "base",
+      "para_que": "En español. §12.3: regular, cobrar un impuesto u obligar a compensar, quién gana y quién pierde con cada uno, y por qué es difícil medir el daño."
+    },
+    {
+      "ref": "core-remedios-en",
+      "grupo": "base",
+      "para_que": "La misma sección, en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "¿La van a corregir? (8 min)",
+      "texto": "Caso ficticio. Una empresa vende un programa de turnos a 25 peluquerías. Encontró una falla de seguridad. Corregirla le cuesta 5000. Si no la corrige, ella pierde 1000 y cada peluquería, 300. El contrato no dice quién paga eso. ¿La va a corregir? ¿Debería? Si estuviera en tus manos cambiar una sola cosa para que le convenga corregirla, ¿qué cambiarías? Respondé sin buscar nada y guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (7 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Una cuenta bien hecha que deja a otros afuera",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Dos cuentas, dos respuestas (6 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Tres formas de mover la cuenta",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "La multa, el aviso y el pago (7 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un minuto de cada persona",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Las horas de la escuela (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La falla y el minuto",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota de las alarmas (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, fijate primero de quién es la cuenta: de la empresa sola o de todos juntos. Si hay un pago, seguí la plata hasta la mano donde termina."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Quién decide y quién paga (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "original": "44e94d91de2d",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The school asks 90 teachers for a step that takes 2 minutes a day, over 200 days. How many hours a year is that?",
+      "opciones": [
+        "300",
+        "36,000",
+        "600"
+      ],
+      "explicacion": "600: 2 × 90 × 200 is 36,000 minutes, and divided by 60 that’s 600 hours. If you chose 300, you counted one minute instead of two. If you chose 36,000, you still had to turn the minutes into hours."
+    },
+    "c3-2": {
+      "enunciado": "The school’s IT team says: “It costs nothing, we already had the licence”. The step asks teachers for 600 hours a year. What do you answer?",
+      "opciones": [
+        "That it costs 600 hours, and we still need to see how much it prevents to know if it’s worth it",
+        "That it costs 600 hours, so it’s better to remove it as soon as possible",
+        "That they’re right, because salaries are paid just the same with the step or without it"
+      ],
+      "explicacion": "That it costs 600 hours and the other half of the calculation is missing. If it prevents 1,000 hours of problems, it’s worth it; if it prevents 50, it isn’t. The second option decides with the cost alone. The third starts from something true, that salaries don’t change, but those hours stop being used for something else."
+    },
+    "c3-3": {
+      "enunciado": "Someone suggests: “Let’s remove the step and, with the 600 hours saved, do without one person”. What’s the problem with that sentence?",
+      "respuesta_modelo": "The 600 hours are spread over 90 people, 2 minutes a day each. Nobody is freed up: each one gets back less than 7 hours in the year. Also, it leaves out what the step prevented.",
+      "explicacion": "600 divided by 90 is 6.7 hours per person over the whole year. The time is worth something, but it doesn’t add up to one job. A sum that gives a large number doesn’t mean that money can be recovered."
+    }
+  }
+}
