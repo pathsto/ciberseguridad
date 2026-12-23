@@ -1,0 +1,93 @@
+{
+  "original": "ca96d5b49004",
+  "titulo": "Algorithms that age: inventory and replacement",
+  "saber_antes": [
+    "Say what authenticated encryption, such as AES-GCM, hides and what it detects, as in class 5 of this stage.",
+    "Explain what a passing signature states, who has each key and why the list of allowed keys is kept apart, as in class 11 of this stage.",
+    "Read and complete a short Python function with `if`, as in Problem solving and programming. The terminal and everything else the lab uses is recalled here. You don’t need to know how a quantum computer works."
+  ],
+  "entender": [
+    "Why encryption that nobody can open today may be the first thing that has to be changed.",
+    "Why adding a new algorithm isn’t enough if the receiver still accepts the old one."
+  ],
+  "construir": {
+    "que": "An inventory of a fictional organization’s algorithms, with a decision, a date and an owner for each use, and a program that moves a file format from version 1 to version 2 and stops accepting version 1.",
+    "comprobar": "In the inventory, each decision has to come from the rule and name the fact that supports it. In the program, run `python check.py`: with only version 2 allowed, a version 1 record with a good signature has to be rejected because of its version. If you only test that a new record gets in, a program that accepts both passes too."
+  },
+  "objetivos": [
+    "Build an inventory that says where each algorithm is, what it protects and how long that has to last.",
+    "Apply a rule to decide what’s replaced now, what’s planned and what’s noted and left.",
+    "Tell deprecated from disallowed, and say who asks for each deadline and whom it binds.",
+    "Separate what an agency states from what someone infers or recommends.",
+    "Complete a program that moves a format from version 1 to version 2 and rejects version 1 once it’s no longer allowed."
+  ],
+  "bibliografia": {
+    "transicion-nist": {
+      "para_que": "In English. The definitions on page 14 and tables 2 and 4, pages 15 to 17: what’s deprecated, what’s disallowed and from when. It’s the main reading in part 1."
+    },
+    "comunicado-nist": {
+      "para_que": "In English. The whole of it, half a page: it announces a more aggressive timeline. It’s the first thing you look at in the practice."
+    },
+    "agilidad-nist": {
+      "para_que": "In English. §3.2.3, pages 11 and 12: why the choice of algorithm has to be protected."
+    },
+    "poscuantica-owasp": {
+      "para_que": "In English. Stages 1 and 2: what goes into an inventory, how changes are put in order and why this guide retires P-256 now."
+    },
+    "aviso-nsa": {
+      "para_que": "In English. Action 1, on the first page: which algorithms it asks to be recorded. It’s used in part 3 to see what it says and what it doesn’t."
+    },
+    "lectura-valsorda": {
+      "para_que": "In English. The summary at the start: a specialist’s inference, to tell it apart from an official statement."
+    },
+    "declaracion-conjunta": {
+      "para_que": "In English. Complete and short: what the two companies state and what they leave unsaid."
+    },
+    "md5-rfc": {
+      "para_que": "In English. The start of §2: why MD5 is no good in a signature and removing HMAC-MD5 wasn’t urgent in 2011."
+    },
+    "cryptography-mldsa": {
+      "para_que": "In English. How to sign and verify with ML-DSA in the lab’s library."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A week before the field season (8 min)",
+      "texto": "Fictional case. A paleontology team looks for fossils. The coordinates of what it hasn’t dug up yet have to stay secret for many years: if they become known, someone may go and loot the place. There’s a week to go before setting out and there’s time to change just one thing. There are four candidates: (a) the connection the camp uses to send the coordinates to the base every night; (b) the website’s certificate, which is renewed every 90 days; (c) the humidity station, which protects its readings with an algorithm from the nineties; (d) the signature on the records of each find, which are public. Except for the station, everything uses algorithms that a large quantum computer could break. That computer doesn’t exist yet. What would you change first and why? If another country’s standards agency deprecates those algorithms after 2030, what does that tell you? And when there’s a new format for the records, what would you do with the ones that keep arriving in the old one? Answer without looking anything up and note down what fact would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Where it is, what it protects and until when (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What goes first? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who asks for the deadline and whom it binds (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What was said and what was understood (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Changing version and closing the old one (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is the old version accepted? (5 min)"
+    },
+    "practica": {
+      "titulo": "The inventory and the records (185 min)"
+    },
+    "error": {
+      "titulo": "The plan an assistant put together (18 min)",
+      "pista": "For each statement, ask yourself what that measure really changes: what has already happened, what’s going to happen or only what’s written down."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
