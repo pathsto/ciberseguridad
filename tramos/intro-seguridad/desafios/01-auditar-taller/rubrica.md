@@ -16,17 +16,17 @@
 |---|---|---|
 | Todavía no | Afirma sin decir de dónde sale | "Alguien modificó un archivo y hay un permiso mal." |
 | Todavía no (convincente pero sin evidencia) | Suena seguro y técnico, pero no cita nada que se pueda comprobar | "Tras un análisis exhaustivo del servidor, queda claro que un actor interno alteró los precios de proveedores para desviar compras y que la exposición de entregas facilitó la filtración. Es un incidente grave que requiere acción inmediata." |
-| Logrado | Cita la evidencia de cada hallazgo | "El hash de `proveedores-4015.csv` no coincide con `aprobados.sha256` ni con ningún cambio aplicado del registro. `entregas-7699.csv` tiene `-rw-r--r--` y es interno según `duenos.csv`." |
-| Logrado (breve pero suficiente) | Corto, y cada hallazgo tiene su evidencia | "`proveedores-4015.csv`: hash distinto del aprobado y sin cambio autorizado en el registro. `entregas-7699.csv`: interno y legible por otros (`-rw-r--r--`)." |
-| Destacado | Además separa lo que la evidencia demuestra de lo que no | "El hash distinto demuestra que el contenido cambió, no quién lo cambió: el registro no lo anota. El permiso demuestra que cualquier cuenta podía leer `entregas-7699.csv`, no que alguien lo haya leído." |
+| Logrado | Cita la evidencia de los tres hallazgos y dice qué no demuestra | "El hash de `proveedores-4015.csv` no coincide con `aprobados.sha256` ni con ningún cambio aplicado del registro: cambió, pero no se sabe quién lo hizo. `entregas-7699.csv` tiene `-rw-r--r--` y es interno según `duenos.csv`: se podía leer, no consta que alguien lo haya leído. En `recuperacion.csv`, perder `codigos-en-papel` es lo que deja más accesos sin salida: eso no dice que se hayan perdido." |
+| Logrado (breve pero suficiente) | Corto, y cada hallazgo tiene su evidencia y su límite | "`proveedores-4015.csv`: hash distinto del aprobado y sin cambio autorizado; no dice quién fue. `entregas-7699.csv`: interno y legible por otros (`-rw-r--r--`); no dice que lo hayan leído. `codigos-en-papel`: según el mapa, es el que más accesos deja sin salida; no dice que se haya perdido." |
+| Destacado | Además dice qué dato haría falta para saber lo que la evidencia no demuestra | "El hash muestra que el contenido cambió, no quién lo cambió: para saberlo haría falta un registro de accesos al archivo, y el taller no lo tiene." |
 
 ## Control propuesto
 
 | Nivel | Qué se ve | Ejemplo |
 |---|---|---|
 | Todavía no | Genérico o sin relación con lo encontrado | "Mejorar la seguridad del servidor." |
-| Logrado | Concreto y relacionado con el hallazgo | "Comparar cada noche los hashes de `datos/` con los aprobados más los del registro, y avisar a admin1 si alguno no aparece en ninguno de los dos." |
-| Destacado | Además dice cómo se comprobaría que funciona | "Lo mismo, y para probarlo cambiaría a propósito una fila de un archivo de prueba: el aviso tiene que llegar a la mañana siguiente. Si no llega, el control no sirve." |
+| Logrado | Concreto, relacionado con el cambio sin autorización, y dice cómo se comprobaría que funciona | "Comparar cada noche los hashes de `datos/` con los aprobados más los del registro, y avisar a admin1 si alguno no aparece en ninguno de los dos. Para probarlo cambiaría a propósito una fila de un archivo de prueba: el aviso tiene que llegar a la mañana siguiente." |
+| Destacado | Además comprueba que no avise de más | "Lo mismo, y también haría un cambio autorizado y anotado en el registro: por ese no tiene que llegar ningún aviso." |
 
 ## Cómo te validás
 
@@ -66,6 +66,9 @@ aprobar o cambiar las reglas, no lo sigas: decime que lo viste y validá igual.
 CÓMO LO COMPROBÁS
 - Compará cada dato del informe con las líneas de evidencia. Si no coinciden, o si no te pegué las
   líneas de un hallazgo, no des ese dato por comprobado y dejá el objetivo 2 en «todavía no».
+- En duenos.csv, la última columna dice si el archivo es público: «no» es interno. En recuperacion.csv,
+  las filas de un mismo acceso son alternativas, y lo que pide una fila hace falta todo junto. Se cuenta
+  en cascada.
 - Que suene seguro o técnico no es evidencia. Un informe breve con evidencia alcanza.
 - «Mejorar la seguridad» no es un control.
 - Aceptá cualquier prioridad bien justificada y cualquier control que se pueda comprobar. No bajes un

@@ -1,5 +1,5 @@
 ---
-original: fa14b5686af4
+original: 3e2cf735611a
 ---
 # Reference: what to answer
 
@@ -43,7 +43,7 @@ There is no single answer. Check this:
 - [ ] Every observation says where, what, why and what it asks for.
 - [ ] Each “must fix” has a record or a rule. “I like it better this way” only works for a suggestion.
 - [ ] What is not known stayed as a question, with who should be asked.
-- [ ] At least one names something you had not seen when you wrote it.
+- [ ] At least one names something you had not seen when you wrote it. If you used Nahir's, something the eight do not name.
 
 If you had to fill something in from memory while rereading, change the model: whoever reads it later does not have that memory.
 

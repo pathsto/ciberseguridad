@@ -1,5 +1,5 @@
 ---
-original: f8630166fcc0
+original: 35b3b7331164
 ---
 # One answer for the rehearsal
 
@@ -73,4 +73,4 @@ You need a network that fails for a reason you don’t know. **With someone else
 
 With your project built, the closest thing to the final practice is to break two things on your virtual machine, on a copy, chosen with a die or by someone else, if you like.
 
-When no line is left empty with a new case, the oral is done. You decide. All the material is our own.
+With another case, use only the rows of the list that apply to it: the ones about `seq 0` and the RST, for example, don’t apply if none came back. When none of the rows that apply is left empty, the oral is done. You decide. All the material is our own.

@@ -1,5 +1,5 @@
 ---
-original: 9c41f9caedab
+original: 7004de606fe5
 ---
 # Validate your project
 
@@ -122,3 +122,4 @@ Let a day go by and read your work as if someone else had written it. Tick a box
 - [ ] **Report.** Each result has beside it what I ran and what came out. What is still to be run is stated.
 - [ ] **Help.** If I got help, it says what I asked for, what I discarded and why, and how I checked what I accepted.
 - [ ] **To show.** I read every file and there are no real keys, addresses or names.
+- [ ] **Published.** It is somewhere another person can open it, with its report.

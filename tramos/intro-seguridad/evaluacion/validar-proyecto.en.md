@@ -1,5 +1,5 @@
 ---
-original: 87654ac0371a
+original: edfe8aacd3e6
 ---
 # Validate your project
 
@@ -124,3 +124,4 @@ Let a day go by and read your work as if someone else had written it. Tick a box
 - [ ] **Controls.** Each one says which threat or leaf it changes and how you would check it.
 - [ ] **Report.** It separates what was checked, what someone said and what is not known, and does not promise that everything is there.
 - [ ] **To show.** There is nobody's data and no test done on someone else's system without written authorization.
+- [ ] **Published.** It is somewhere another person can open it, with its report.

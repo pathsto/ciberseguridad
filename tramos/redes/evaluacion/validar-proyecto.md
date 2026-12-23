@@ -69,7 +69,8 @@ CÓMO LO COMPROBÁS
 - Objetivo 4: armá la lista de filas por dos, IPv4 e IPv6, y marcá cuáles tienen salida. Una prueba hecha
   desde el router no muestra lo que ve una subred. Que algo falle no alcanza para decir que lo frenó el
   router: tiene que verse que el servicio andaba. En una captura, un paquete descartado aparece en la
-  interfaz de entrada y no en la de salida.
+  interfaz de entrada y no en la de salida. La fila «todo lo demás, no» no lleva prueba propia: se mira
+  en el objetivo 3.
 - Objetivo 5: si una fila no se probó y el informe lo dice, el que queda en «todavía no» es el 4. Si no
   dice nada sobre ayuda, preguntámelo y no supongas.
 - Leer reglas no prueba que la red funcione. Si no podés armarla en un entorno aislado, decilo.
@@ -122,6 +123,7 @@ Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una 
 - [ ] **Plano y tabla.** Los prefijos no se pisan, y cada sentido entre las tres subredes está decidido.
 - [ ] **Scripts.** En una máquina limpia arman las subredes, el router, DHCP, los anuncios de IPv6, los nombres y HTTPS, sin pasos a mano que no estén escritos.
 - [ ] **Reglas.** Pasé cada fila de la tabla por las reglas, por IPv4 y por IPv6, y dan lo previsto. También miré qué pasa con lo que ninguna regla nombra.
-- [ ] **Evidencia.** Cada fila tiene su salida por IPv4 y por IPv6, hecha desde la subred que corresponde. En las que fallan, se ve que el servicio andaba.
+- [ ] **Evidencia.** Cada fila, salvo «todo lo demás, no», tiene su salida por IPv4 y por IPv6, hecha desde la subred que corresponde. En las que fallan, se ve que el servicio andaba.
 - [ ] **Informe.** Une cada resultado con su evidencia, dice qué falta probar y, si hubo ayuda, qué pedí, qué descarté y por qué, y cómo comprobé lo que acepté.
 - [ ] **Para mostrar.** No hay claves privadas ni tráfico personal, y ninguna prueba salió de mi máquina virtual.
+- [ ] **Publicado.** Está en un lugar que otra persona puede abrir, con su informe.

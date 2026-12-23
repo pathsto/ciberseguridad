@@ -40,7 +40,7 @@ No hay una respuesta única. Revisá esto:
 - [ ] Cada observación dice dónde, qué, por qué y qué pide.
 - [ ] Cada «hay que corregir» tiene una constancia o una regla. «Me gusta más así» sirve solo para una sugerencia.
 - [ ] Lo que no se sabe quedó como pregunta, con a quién habría que hacérsela.
-- [ ] Al menos una nombra algo que no habías visto al escribirlo.
+- [ ] Al menos una nombra algo que no habías visto al escribirlo. Si usaste el de Nahir, algo que las ocho no nombran.
 
 Si al releer tuviste que completar algo de memoria, cambiá el modelo: quien lo lea después no tiene esa memoria.
 

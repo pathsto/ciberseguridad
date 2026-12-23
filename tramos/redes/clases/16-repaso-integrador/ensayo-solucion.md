@@ -70,4 +70,4 @@ Necesitás una red que falle por algo que no sepas. **Con otra persona:** que co
 
 Con tu proyecto armado, lo más parecido a la práctica final es romper dos cosas en tu máquina virtual, sobre una copia, elegidas con un dado o por otra persona, si querés.
 
-Cuando con un caso nuevo no te quede ningún renglón vacío, el oral está. Lo decidís vos. Todo el material es propio.
+Con otro caso, usá de la lista solo los renglones que valgan para ese caso: los de `seq 0` y los del RST, por ejemplo, no valen si no volvió ninguno. Cuando no te quede vacío ninguno de los que valen, el oral está. Lo decidís vos. Todo el material es propio.

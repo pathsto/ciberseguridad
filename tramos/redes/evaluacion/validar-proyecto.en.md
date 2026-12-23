@@ -1,5 +1,5 @@
 ---
-original: 7755644886a4
+original: 4c97b13f3de7
 ---
 # Validate your project
 
@@ -74,7 +74,8 @@ HOW YOU CHECK IT
 - Objective 4: list the rows times two, IPv4 and IPv6, and mark which ones have an output. A test done from
   the router does not show what a subnet sees. Something failing is not enough to say the router stopped
   it: it has to be visible that the service was working. In a capture, a dropped packet shows up on the
-  incoming interface and not on the outgoing one.
+  incoming interface and not on the outgoing one. The row "everything else, no" does not need a test of
+  its own: it is looked at in objective 3.
 - Objective 5: if a row was not tested and the report says so, the one that stays at "not yet" is 4. If it
   says nothing about help, ask me and do not assume.
 - Reading rules does not prove that the network works. If you cannot build it in an isolated environment,
@@ -128,6 +129,7 @@ Let a day go by and read your work as if someone else had written it. Tick a box
 - [ ] **Network plan and table.** The prefixes do not overlap, and every direction between the three subnets is decided.
 - [ ] **Scripts.** On a clean machine they build the subnets, the router, DHCP, the IPv6 advertisements, the names and HTTPS, with no manual steps that are not written down.
 - [ ] **Rules.** I ran each row of the table through the rules, over IPv4 and over IPv6, and they give what is intended. I also looked at what happens to whatever no rule names.
-- [ ] **Evidence.** Each row has its output over IPv4 and over IPv6, taken from the matching subnet. In the ones that fail, it is visible that the service was working.
+- [ ] **Evidence.** Each row, except “everything else, no”, has its output over IPv4 and over IPv6, taken from the matching subnet. In the ones that fail, it is visible that the service was working.
 - [ ] **Report.** It links each result to its evidence, says what is still to be tested and, if there was help, what I asked for, what I discarded and why, and how I checked what I accepted.
 - [ ] **To show.** There are no private keys or personal traffic, and no test left my virtual machine.
+- [ ] **Published.** It is somewhere another person can open it, with its report.

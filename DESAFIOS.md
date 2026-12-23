@@ -251,8 +251,8 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 | Criterio | Todavía no | Logrado | Destacado |
 |---|---|---|---|
 | Prioridad | No elige o no justifica | Elige y justifica por el impacto en el taller | Además compara con la alternativa y dice qué cambiaría su decisión |
-| Evidencia | Afirma sin evidencia | Cita la evidencia de cada hallazgo | Además separa lo que demuestra de lo que no |
-| Control propuesto | Genérico ("mejorar la seguridad") | Concreto y relacionado con el hallazgo | Además dice cómo se comprobaría que funciona |
+| Evidencia | Afirma sin evidencia | Cita la evidencia de los tres hallazgos y dice qué no demuestra | Además dice qué dato haría falta para saberlo |
+| Control propuesto | Genérico ("mejorar la seguridad") | Concreto, relacionado con el cambio sin autorización, y dice cómo se comprobaría que funciona | Además comprueba que no avise de más |
 
 ## 9. Lista para quien revisa un desafío
 

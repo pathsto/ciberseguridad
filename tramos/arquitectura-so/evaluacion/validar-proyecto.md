@@ -116,3 +116,4 @@ Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una 
 - [ ] **Informe.** Cada resultado tiene al lado qué corrí y qué salió. Lo que falta correr está dicho.
 - [ ] **Ayuda.** Si recibí ayuda, dice qué pedí, qué descarté y por qué, y cómo comprobé lo que acepté.
 - [ ] **Para mostrar.** Leí cada archivo y no hay claves, direcciones ni nombres reales.
+- [ ] **Publicado.** Está en un lugar que otra persona puede abrir, con su informe.

@@ -121,3 +121,4 @@ Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una 
 - [ ] **Controles.** Cada uno dice qué amenaza u hoja cambia y cómo se comprobaría.
 - [ ] **Informe.** Separa lo comprobado, lo que alguien contó y lo que no se sabe, y no promete que esté todo.
 - [ ] **Para mostrar.** No hay datos de nadie ni pruebas hechas en un sistema ajeno sin autorización escrita.
+- [ ] **Publicado.** Está en un lugar que otra persona puede abrir, con su informe.
