@@ -19,17 +19,26 @@ cd "$tmp/taller04"
 "$PYTHON" -c 'import sys, sqlite3; from importlib.metadata import version; print("Python", sys.version.split()[0], "· Flask", version("flask"), "· SQLite", sqlite3.sqlite_version)'
 
 # espera CUANTOS NOMBRE [TEXTO...]: check.sh tiene que marcar esa cantidad y mostrar esos textos.
+# Cada caso corre aparte, sobre una copia de la carpeta como está ahora, y varios a la vez.
+total=0
+juntos=$(getconf _NPROCESSORS_ONLN 2> /dev/null || echo 2)
 espera() {
-    local cuantos=$1 nombre=$2 dio=0 texto
-    shift 2
-    sh "$lab/check.sh" . > "$tmp/salida" 2>&1 || dio=$?
-    echo "-- check.sh, $nombre: $(grep -c '^REVISAR' "$tmp/salida" || true) para revisar"
-    if [[ $cuantos == 0 ]]; then
-        [[ $dio == 0 ]] || { cat "$tmp/salida"; falla "$nombre: tenía que pasar"; }
-    else
-        [[ $dio == 1 && $(grep -c '^REVISAR' "$tmp/salida") == "$cuantos" ]] || { cat "$tmp/salida"; falla "$nombre: se esperaban $cuantos"; }
+    total=$((total + 1))
+    cp -R . "$tmp/caso-$total"
+    while (( $(jobs -rp | wc -l) >= juntos )); do sleep 0.1; done
+    revisar_caso "$tmp/caso-$total" "$@" > "$tmp/informe-$total" 2>&1 &
+}
+revisar_caso() {
+    local carpeta=$1 cuantos=$2 nombre=$3 dio=0 texto marcas
+    shift 3
+    sh "$lab/check.sh" "$carpeta" > "$carpeta/salida" 2>&1 || dio=$?
+    marcas=$(grep -c '^REVISAR' "$carpeta/salida" || true)
+    echo "-- check.sh, $nombre: $marcas para revisar"
+    if [[ $cuantos == 0 && $dio != 0 || $cuantos != 0 && $dio != 1 || $marcas != "$cuantos" ]]; then
+        cat "$carpeta/salida"; falla "$nombre: se esperaban $cuantos"
     fi
-    for texto; do grep -qF -- "$texto" "$tmp/salida" || { cat "$tmp/salida"; falla "$nombre: falta «$texto»"; }; done
+    for texto; do grep -qF -- "$texto" "$carpeta/salida" || { cat "$carpeta/salida"; falla "$nombre: falta «$texto»"; }; done
+    touch "$carpeta/bien"
 }
 
 # cambiar ARCHIVO VIEJO NUEVO...: cada texto viejo tiene que estar una sola vez.
@@ -195,8 +204,8 @@ with Taller() as t:
     boton = "sí" if "Asignar" in cora.get("/reparaciones/1").text else "no"
     print("Cora pasa a reparar. ¿Ve el botón?", boton, "- Si lo usa:", cora.post("/reparaciones/1/asignar", data={"tecnico": TERE}).status_code)
 PY
-espera 0 'todo resuelto' 'Todo coincide.'
-cat "$tmp/salida"
+sh "$lab/check.sh" . | tee "$tmp/salida"
+grep -qx 'Todo coincide.' "$tmp/salida" || falla 'lo resuelto tenía que pasar'
 
 echo '== Otras respuestas válidas: se aceptan'
 # parte de lo resuelto y cambia taller.py; el resto son los argumentos de espera
@@ -386,4 +395,12 @@ F -> 200
 G -> 200
 H -> 200 {'multa': 900} -> {'multa': 900}
 TXT
+echo '== check.sh en cada caso'
+wait
+mal=0
+for ((i = 1; i <= total; i++)); do
+    cat "$tmp/informe-$i"
+    [[ -f $tmp/caso-$i/bien ]] || mal=$((mal + 1))
+done
+[[ $mal == 0 ]] || falla "$mal de $total casos no dieron lo esperado"
 echo '== todo bien'

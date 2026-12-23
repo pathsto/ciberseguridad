@@ -1,4 +1,5 @@
 """Arma un taller de prueba con una base nueva. Todo es inventado. No hace falta cambiarlo."""
+import functools
 import sqlite3
 import tempfile
 from pathlib import Path
@@ -65,17 +66,27 @@ VALORES = {
 }
 
 
+@functools.lru_cache(maxsize=8)
+def base_nueva(cuentas, reparaciones):
+    """El contenido del archivo de la base. Se arma una vez y cada taller recibe su copia."""
+    with tempfile.TemporaryDirectory() as carpeta:
+        ruta = Path(carpeta) / "nueva.db"
+        con = sqlite3.connect(ruta)
+        con.executescript(TABLAS)
+        con.executemany("INSERT INTO cuentas VALUES (?, ?, ?, ?)", cuentas)
+        con.executemany("INSERT INTO reparaciones VALUES (?, ?, ?, ?, ?, ?, ?)", reparaciones)
+        con.commit()
+        con.close()
+        return ruta.read_bytes()
+
+
 class Taller:
     """Una aplicación con su propia base, que se borra al cerrar."""
 
     def __init__(self, cuentas=CUENTAS, reparaciones=REPARACIONES):
         self.carpeta = tempfile.TemporaryDirectory()
         self.ruta = Path(self.carpeta.name) / "taller.db"
-        self.escribir(lambda con: (
-            con.executescript(TABLAS),
-            con.executemany("INSERT INTO cuentas VALUES (?, ?, ?, ?)", cuentas),
-            con.executemany("INSERT INTO reparaciones VALUES (?, ?, ?, ?, ?, ?, ?)", reparaciones),
-        ))
+        self.ruta.write_bytes(base_nueva(tuple(cuentas), tuple(reparaciones)))
         self.app = taller.create_app({"TESTING": True, "BASE": str(self.ruta)})
 
     def cerrar(self):
