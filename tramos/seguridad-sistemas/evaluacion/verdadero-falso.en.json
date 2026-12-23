@@ -1,0 +1,581 @@
+{
+  "original": "e1a789762b75",
+  "preguntas": {
+    "vf-cue-01": {
+      "enunciado": "At a plant nursery, Dalia stopped working there. `passwd -S dalia` shows an `L`. That is enough to say she can no longer log in with her SSH key.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The `L` is about the password. The SSH key is another path, and it is closed by expiring the account or removing the key. Class 1."
+    },
+    "vf-cue-02": {
+      "enunciado": "An account expired yesterday and has a program running since last week. The program still being there does not mean the expiry failed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Expiry is checked at login. Whatever was already running is stopped separately. Class 1."
+    },
+    "vf-cue-03": {
+      "enunciado": "In `auth`, a `sufficient` rule that says yes can keep a rule further down from being read, even if that is the one that asks for the second factor.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. If nothing failed before it, a `sufficient` that says yes stops there. The order of the lines decides. Class 2."
+    },
+    "vf-cue-04": {
+      "enunciado": "In `auth`, the first line is `required` and it fails. PAM stops at that line and does not run the modules further down.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. With `required` the failure is noted and PAM goes on; in the end the login is still refused. The one that stops right away is `requisite`. Class 2."
+    },
+    "vf-cue-05": {
+      "enunciado": "The account with UID 1007 is deleted and some of its files remain in `/srv`. If a new account later gets 1007, those files still have no owner.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The file stores the number, not the name. The new account becomes the owner. That is why you look for them before deleting. Class 1."
+    },
+    "vf-cue-06": {
+      "enunciado": "Someone types the right password and the machine does not let them in. The reason may be in `account`, with nothing having failed in `auth`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `auth` asks who it is; `account`, whether that account may log in now. An expired account passes the first and not the second. Class 2."
+    },
+    "vf-cue-07": {
+      "enunciado": "An account has `/usr/sbin/nologin` as its shell. That fact is not enough to say that no program runs as that account.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It prevents opening a terminal. A service can still run as that account, which is the usual case for service accounts. Class 1."
+    },
+    "vf-cue-08": {
+      "enunciado": "After a PAM file was changed, the person who should get in got in. That test also shows that a wrong password is refused.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A rule that says yes without looking at the password would pass the same test. You also have to try someone who should stay out. Class 2."
+    },
+    "vf-seg-01": {
+      "enunciado": "A six-digit code that changes every 30 seconds can be stolen: all it takes is for the person to type it into a fake page and for someone to use it right away.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The code does not know which page it was typed into. While it is valid, it works for whoever has it. Class 3."
+    },
+    "vf-seg-02": {
+      "enunciado": "A passkey created for `biblio.test` also answers on `biblio-ingreso.test`, if the person does not notice that the address is different.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The passkey is tied to the name of the site, and that check is not made by the person. On another name it is not offered. Class 3."
+    },
+    "vf-seg-03": {
+      "enunciado": "In `authorized_keys`, a key has only `command=\"/usr/bin/uptime\"`. With that, whoever uses it cannot open a port forward either.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `command` sets the command and nothing else. Forwarding and the terminal are removed by `restrict`. Class 4."
+    },
+    "vf-seg-04": {
+      "enunciado": "An `sshd` file says `MaxAuthTries 3` on line 20 and `MaxAuthTries 6` on line 70, both outside a `Match` block. Nothing else sets that value. The value is 3.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. In `sshd` the first value read is the one that counts. You check it with `sshd -T`. Class 4."
+    },
+    "vf-seg-05": {
+      "enunciado": "The first time you connect, the client shows the server's fingerprint and asks whether to go on. Answering yes checks that it is the right machine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Answering yes stores it. To check it, you have to compare it with one that reached you by another path. Class 4."
+    },
+    "vf-seg-06": {
+      "enunciado": "An account asks for a passkey and, if it is lost, sends a link by email. Whoever controls that mailbox can get in without the passkey.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The account is only as protected as the weakest path that stays open. Class 3."
+    },
+    "vf-seg-07": {
+      "enunciado": "A key is deleted from `authorized_keys` while someone is connected with it. The next login fails, and the open connection may go on.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The file is read at login. Whatever was already open is closed separately. Class 4."
+    },
+    "vf-seg-08": {
+      "enunciado": "A server checks that a passkey's signature is valid. Once that is done, looking at the challenge and the origin adds nothing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A valid signature may be the answer to another challenge or come from another site. You check that they are the expected ones. Class 3."
+    },
+    "vf-sud-01": {
+      "enunciado": "The rule `ana ALL=(root) /usr/bin/du` names the program without arguments. So `sudo du -sh /root` is refused.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. A command written without arguments accepts any. To accept none, you write `\"\"` at the end. Class 5."
+    },
+    "vf-sud-02": {
+      "enunciado": "A `sudo` rule allows running a single script as `root`, with no arguments. If the person who uses it can write to that script, the rule gives them everything.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. They put any command they like in the script and run it as `root`. Who can change the file matters too. Class 5."
+    },
+    "vf-sud-03": {
+      "enunciado": "A service has `ProtectSystem=strict`. It can still read a file in `/etc`, if its account's permissions allow it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `strict` makes almost everything read-only. What it must not read is named separately, for instance with `InaccessiblePaths=`. Class 6."
+    },
+    "vf-sud-04": {
+      "enunciado": "A service runs as an ordinary account. `CapabilityBoundingSet=CAP_NET_BIND_SERVICE` gives it permission to open port 443.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. That directive is a ceiling: it says how far it can go. The one that grants the permission is `AmbientCapabilities=`. Class 6."
+    },
+    "vf-sud-05": {
+      "enunciado": "`visudo -c` says a file is written correctly. That same file may contain a rule that allows too much.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It checks the syntax, not what the rule allows. You test that from both sides. Class 5."
+    },
+    "vf-sud-06": {
+      "enunciado": "A service that starts with the machine is stopped with `systemctl stop`. As long as nobody turns it back on by hand, it stays off after a restart.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Stopping is for now. To keep it from starting with the machine you use `disable`. They are two things. Class 6."
+    },
+    "vf-sud-07": {
+      "enunciado": "A setuid program runs with the permissions of whoever executes it. So who uses it matters more than who owns it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is the other way round: it runs with its owner's permissions, whoever executes it. Class 5."
+    },
+    "vf-sud-08": {
+      "enunciado": "A service with `PrivateTmp=yes` saves a file in `/tmp`. Another account, without `sudo`, looks in `/tmp` and does not find it, even though the file exists.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The service has its own `/tmp`, separate from the one other accounts see. Class 6."
+    },
+    "vf-apa-01": {
+      "enunciado": "A program runs as `root` with an AppArmor profile in enforce mode. It may fail to read a file that `root` reads without trouble from a terminal.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Both permissions are needed: the account's and the profile's. What the profile does not name is denied, for `root` too. Class 7."
+    },
+    "vf-apa-02": {
+      "enunciado": "`aa-status` shows a program's profile loaded, in enforce mode. That proves the process already running has it applied.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Loaded does not mean applied: a process that started earlier, or through another path, still has no profile. You look at the process. Class 7."
+    },
+    "vf-apa-03": {
+      "enunciado": "On Windows the account `caja` is deleted and another is created with the same name. The new one gets the permissions the old one had on files.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Windows compares SIDs, not names. The new account has a different SID. Class 8."
+    },
+    "vf-apa-04": {
+      "enunciado": "An AppArmor profile in complain mode blocks what it does not name and logs it, so that the profile can be fixed later.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In complain mode it logs and lets it through. The one that blocks is enforce. Class 7."
+    },
+    "vf-apa-05": {
+      "enunciado": "Someone in the Windows administrators group opens a program without elevating it. In that token, the group counts only for denying.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. With UAC, the ordinary token carries the group marked that way. To use its permissions you have to elevate. Class 8."
+    },
+    "vf-apa-06": {
+      "enunciado": "The owner of a file gives read access to every account with `chmod`. A program with a profile in enforce mode may still be unable to read it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The owner decides per account; the profile, per program. If the profile does not name the file, `chmod` is not enough. Class 7."
+    },
+    "vf-apa-07": {
+      "enunciado": "The permission list of a Windows file names neither a person nor their groups. Since no entry denies it, they can read it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. If the list ends and part of the request is still missing, it is denied. An entry has to allow it. Class 8."
+    },
+    "vf-apa-08": {
+      "enunciado": "On Windows, one entry gives read to a group and another gives write to a different one. Someone in both can read and write, if nothing denies it first.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Permissions from several entries add up. In ordinary Linux permissions only one class is used. Class 8."
+    },
+    "vf-ver-01": {
+      "enunciado": "`apt` checked the signature and the hashes of what it installed. That says where the package comes from; it does not say the program has no flaws.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The signature vouches for the origin. You look for flaws by comparing the version with the one that carries the fix. Class 9."
+    },
+    "vf-ver-02": {
+      "enunciado": "An advisory says a project fixed a flaw in its version 5.3. Your Debian has 5.1. That is enough to know that package has the flaw.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Debian often carries the fix back to the version it already had. You compare the package version with the row for your Debian. Class 9."
+    },
+    "vf-ver-03": {
+      "enunciado": "A service's key was rotated and everything works with the new one. That test shows the old key is now refused.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. They are two tests. Until it is retired, the old one may keep working next to the new one. Class 10."
+    },
+    "vf-ver-04": {
+      "enunciado": "A process's `maps` shows a library marked `(deleted)`. That process still has the earlier copy, even though the package is already updated.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The new file is on disk and the process has the old one open. Restarting it fixes that. Class 9."
+    },
+    "vf-ver-05": {
+      "enunciado": "A unit passes a key with `Environment=`. An ordinary account on the machine can see it with `systemctl show`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The unit and its options can be queried. `LoadCredential=` writes down the path, not the key. Class 10."
+    },
+    "vf-ver-06": {
+      "enunciado": "In a Debian repository, the signature `apt` checks is inside each package, and looking at the package is enough to verify it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What is signed is the repository's list. From there, hashes lead to the package. Class 9."
+    },
+    "vf-ver-07": {
+      "enunciado": "A key was published in a repository for an hour and then the file was deleted. You have to issue another and retire the one that was seen.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Deleting it does not retire it: whoever copied it still has it. Class 10."
+    },
+    "vf-ver-08": {
+      "enunciado": "A service receives its key through `LoadCredential=`. With that, not even `root` can read it on that machine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It hands it only to the service and keeps it out of reach of ordinary accounts. `root` can read the source file. Class 10."
+    },
+    "vf-reg-01": {
+      "enunciado": "A journal line has `SYSLOG_IDENTIFIER=cron`. That field proves it was written by the program `cron`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. That name is chosen by whoever writes. The ones the system adds start with an underscore, such as `_COMM` and `_UID`. Class 11."
+    },
+    "vf-reg-02": {
+      "enunciado": "Someone logs in with their account and runs a command with `sudo`. In the audit log, for the program that command started, `uid` says `root` and `auid` still says their account.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The `auid` is set at login and does not change with `sudo`. It says the account, not the person. Class 11."
+    },
+    "vf-reg-03": {
+      "enunciado": "A service that uses Kerberos receives a ticket. It can check it with its own key, without asking the KDC anything at that moment.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The ticket comes encrypted with the service's key. That is why closing the account in the KDC does not reach it by itself. Class 12."
+    },
+    "vf-reg-04": {
+      "enunciado": "When someone gets into a service with Kerberos, the service receives their password and compares it with the one the directory stores.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The service receives a ticket. The password does not travel to it. Class 12."
+    },
+    "vf-reg-05": {
+      "enunciado": "A machine sends a copy of its logs to another. If someone gets `root` on the first, the lines that arrive afterwards are still reliable.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The copy preserves what had already arrived. From then on, whoever has `root` can send anything. Class 11."
+    },
+    "vf-reg-06": {
+      "enunciado": "An account is closed in the directory. At that moment, the tickets it already had stop working in every service.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What was handed out lasts until it expires, unless the service has another way to cut it. Class 12."
+    },
+    "vf-reg-07": {
+      "enunciado": "An audit rule watches only writes in a folder. Having no lines today is compatible with someone having read all its files.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Silence speaks only about what the rule records. Reads were left out. Class 11."
+    },
+    "vf-reg-08": {
+      "enunciado": "A machine's clock is twenty minutes fast. With the default settings, Kerberos may refuse it even though the password is right.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Tickets carry times. By default a difference of five minutes is tolerated. Class 12."
+    },
+    "vf-tok-01": {
+      "enunciado": "An application uses an access token to decide who logged in. That is a mistake, even if the provider's signature is correct.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. An access token lets you request something. Who logged in is what the identity token says. Class 13."
+    },
+    "vf-tok-02": {
+      "enunciado": "An identity token says `aud: fichas`. Another application of the same provider, `turnero`, can accept it, because the signature is from the same issuer.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It was made for `fichas`. A good signature does not turn it into a token for `turnero`. Class 13."
+    },
+    "vf-tok-03": {
+      "enunciado": "An agent acts on behalf of someone who can delete reports. So it can delete them too, even though its permission says only `informes:leer`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Lending a permission is not lending the account. What goes is what the permission says, and nothing more. Class 14."
+    },
+    "vf-tok-04": {
+      "enunciado": "A signed permission expires at 18:00 and is revoked at 17:30. For it to stop working at that time, the gate has to find out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The signature and the expiry are still fine. The gate has to look at a list of revoked permissions, or ask. Class 14."
+    },
+    "vf-tok-05": {
+      "enunciado": "Two identity tokens arrive from two different providers, both with `sub: 4471`. They belong to the same person, because `sub` is not repeated.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `sub` is not repeated within one issuer. `iss` and `sub` identify together. Class 13."
+    },
+    "vf-tok-06": {
+      "enunciado": "A program shows the gate a current permission whose `act` names a different program. The gate has to refuse it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A permission can be copied. `act` says who it was made for, and it is compared with the caller. Class 14."
+    },
+    "vf-tok-07": {
+      "enunciado": "The application stores the nonce before sending the person to the provider. If it does not, when the token comes back it has nothing to compare it with.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What is expected comes from the session, not from the token. Without it you do not know which attempt it answers. Class 13."
+    },
+    "vf-tok-08": {
+      "enunciado": "An agent works with Julia's account. If the log says `julia` on every action, that is enough to separate what she did from what the agent did.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Both look the same. That is why the agent has its own identity, and the log, both names. Class 14."
+    },
+    "vf-com-01": {
+      "enunciado": "To build a baseline, someone copies what the machine has today. A mistake that was already there may then end up as expected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What is expected is written from the decisions. Then it is compared with what is there. Class 15."
+    },
+    "vf-com-02": {
+      "enunciado": "The checking script lacked permission to read a file. Since it found no difference, that row is recorded as the same.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It goes down as “I couldn’t check it”. That answer is never rounded to “fine”. Class 15."
+    },
+    "vf-com-03": {
+      "enunciado": "One row comes out different and breaks a decision that still stands. Changing the baseline so that it matches repairs the machine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It only silences the warning. If the decision still stands, the machine is what you change. Class 15."
+    },
+    "vf-com-04": {
+      "enunciado": "A service's file says the right thing and the service does something else. It can happen because it started before the file was changed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. What is written and what is running are two things. You check both. Class 15."
+    },
+    "vf-com-05": {
+      "enunciado": "Last night's check came out all the same. That report shows that the machine meets its table at this moment too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It speaks about what it looked at, at the time it looked. It may have changed since. Class 15."
+    },
+    "vf-com-06": {
+      "enunciado": "The baseline is only on the same machine that is being checked. Whoever gets `root` there can change the machine and also what is expected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. That is why it is worth keeping another copy out of its reach. Class 15."
+    },
+    "vf-com-07": {
+      "enunciado": "`dpkg --verify` shows nothing. That confirms there are no programs on the machine that were added by hand.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It compares files that come from packages. About a program that came in none, it says nothing. Class 15."
+    },
+    "vf-com-08": {
+      "enunciado": "After a repair, everything allowed works. The forbidden rows still have to be tested: an extra permission would pass that same test.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A machine that allows everything also meets the allowed rows. Class 15."
+    }
+  }
+}
