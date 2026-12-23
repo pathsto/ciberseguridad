@@ -8,7 +8,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 >
 > 1. Que `sendto` termine sin error no confirma que el pedido haya llegado: el sistema lo aceptó para enviarlo, y nada más.
 > 2. Si un cliente **conectado** ve «rechazado» en su primer envío, en ese momento ningún socket UDP recibía en esa dirección y ese puerto.
-> 3. Si un cliente **sin conectar** ve «tiempo agotado», la cocina está abierta: cerrada, habría dado «rechazado».
+> 3. Si un cliente **sin conectar** ve «timeout», la cocina está abierta: cerrada, habría dado «rechazado».
 > 4. Un servidor web puede usar el puerto 20007 de TCP mientras la cocina usa el 20007 de UDP, sin que se molesten.
 > 5. La cocina no necesita una lista con los puertos de los mostradores: contesta al origen que trae cada mensaje.
 > 6. El checksum de UDP le permite a la cocina reconocer un pedido que ya le había llegado y descartarlo.

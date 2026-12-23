@@ -1,5 +1,5 @@
 ---
-original: 21f6527c3e07
+original: d944702b4faa
 ---
 # Two programs, one port and messages that get lost
 
@@ -17,7 +17,7 @@ The practice adds up to 200 minutes in six parts. You can stop at the end of any
 
 - `Address already in use`: another program has the port. See whether you left a kitchen open and close it with Ctrl+C. If it isn’t yours, use another number between 20000 and 30000 in both terminals.
 - `IndentationError` or `SyntaxError`: look at the line it points to and the one before.
-- The client ends in “tiempo agotado” (timed out) when you expected an answer: check that the kitchen is still open and that the port is the same. The kitchen closes by itself after ten minutes without messages.
+- The client ends in “timeout” when you expected an answer: check that the kitchen is still open and that the port is the same. The kitchen closes by itself after ten minutes without messages.
 - To start clean, close the kitchen with Ctrl+C and open it again: the count starts from zero.
 
 ## 1. What a port identifies (25 min)

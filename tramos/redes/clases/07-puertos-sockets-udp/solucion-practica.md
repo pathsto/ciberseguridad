@@ -73,7 +73,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         datos = s.recv(1024)
         print("contestó:", datos.decode())
     except TimeoutError:
-        print("tiempo agotado: no llegó ninguna respuesta")
+        print("timeout: no llegó ninguna respuesta")
     except ConnectionError as error:
         print("rechazado:", error)
 ```
@@ -82,15 +82,15 @@ El envío va adentro del `try` porque el error habla de un envío anterior y apa
 
 | Situación | `cliente_1.py`, sin conectar | `cliente_2.py`, conectado |
 | --- | --- | --- |
-| La cocina está cerrada | tiempo agotado | rechazado |
-| `pierde-pedido`, primer mensaje | tiempo agotado | tiempo agotado |
+| La cocina está cerrada | timeout | rechazado |
+| `pierde-pedido`, primer mensaje | timeout | timeout |
 | `normal` | respuesta | respuesta |
 
 La primera fila, tal como salió. `cliente_1.py`:
 
 ```text
 envié desde el puerto PUERTO
-tiempo agotado: no llegó ninguna respuesta
+timeout: no llegó ninguna respuesta
 ```
 
 `cliente_2.py`:
@@ -102,7 +102,7 @@ rechazado: [Errno 111] Connection refused
 
 Solo cambia la primera fila. Con `cliente_1.py` no se separa «no hay nadie» de «hay alguien que no contestó». En la máquina de la cocina lo separa `ss -lun`: si el puerto no figura, nadie escucha.
 
-La primera casilla le da la razón al código del kernel: el socket sin conectar no recibió el error. Vale para ese Linux y para `127.0.0.1`. En una prueba en macOS (Darwin 25.4.0, Python 3.14.3), con la cocina cerrada, dio lo mismo: tiempo agotado sin conectar y rechazado conectado, con otro número, `[Errno 61]`. **Si en tu sistema `cliente_1.py` dijo «rechazado», también es un resultado válido:** quiere decir que ese sistema pasa el aviso aunque el socket no esté conectado. Lo que estaría mal es anotar el resultado sin decir en qué sistema fue.
+La primera casilla le da la razón al código del kernel: el socket sin conectar no recibió el error. Vale para ese Linux y para `127.0.0.1`. En una prueba en macOS (Darwin 25.4.0, Python 3.14.3), con la cocina cerrada, dio lo mismo: timeout sin conectar y rechazado conectado, con otro número, `[Errno 61]`. **Si en tu sistema `cliente_1.py` dijo «rechazado», también es un resultado válido:** quiere decir que ese sistema pasa el aviso aunque el socket no esté conectado. Lo que estaría mal es anotar el resultado sin decir en qué sistema fue.
 
 ## 4. Pedido perdido, respuesta perdida
 
@@ -125,7 +125,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
             print(f"intento {intento}: {datos.decode()}")
             sys.exit(0)
         except TimeoutError:
-            print(f"intento {intento}: tiempo agotado")
+            print(f"intento {intento}: timeout")
         except ConnectionError:
             print(f"intento {intento}: rechazado")
             time.sleep(1)
@@ -179,7 +179,7 @@ código de salida: 0
 Con `pierde-pedido`, el mostrador y la cocina:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado, van 1
 código de salida: 0
 ```
@@ -194,7 +194,7 @@ cierro
 Con `pierde-respuesta`:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado, van 2
 código de salida: 0
 ```
@@ -216,7 +216,7 @@ Con 3 segundos de espera, `pierde-respuesta` da lo mismo que con 1: la respuesta
 Con `pierde-pedido` y otro mostrador que manda `b7` durante la espera, `cliente_3.py` escribió:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado, van 2
 código de salida: 0
 ```
@@ -243,7 +243,7 @@ sin respuesta: no sé si el pedido quedó anotado
 código de salida: 1
 ```
 
-Acá sabés más de lo que el programa dice: hubo un rechazo por cada envío, así que ninguno encontró a la cocina. Con «tiempo agotado» en uno solo de los tres, ya no podrías decirlo: ese pudo haberse anotado.
+Acá sabés más de lo que el programa dice: hubo un rechazo por cada envío, así que ninguno encontró a la cocina. Con «timeout» en uno solo de los tres, ya no podrías decirlo: ese pudo haberse anotado.
 
 ## 5. Sin ayuda: el servidor que recuerda
 
@@ -289,7 +289,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
 Con `pierde-respuesta`:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado a1, van 1
 código de salida: 0
 ```

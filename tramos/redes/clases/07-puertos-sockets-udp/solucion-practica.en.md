@@ -1,5 +1,5 @@
 ---
-original: d7d3b6405944
+original: 12692893073a
 ---
 # Solution: two programs, one port and messages that get lost
 
@@ -76,7 +76,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         datos = s.recv(1024)
         print("contestó:", datos.decode())
     except TimeoutError:
-        print("tiempo agotado: no llegó ninguna respuesta")
+        print("timeout: no llegó ninguna respuesta")
     except ConnectionError as error:
         print("rechazado:", error)
 ```
@@ -93,7 +93,7 @@ The first row, just as it came out. `cliente_1.py`:
 
 ```text
 envié desde el puerto PUERTO
-tiempo agotado: no llegó ninguna respuesta
+timeout: no llegó ninguna respuesta
 ```
 
 `cliente_2.py`:
@@ -128,7 +128,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
             print(f"intento {intento}: {datos.decode()}")
             sys.exit(0)
         except TimeoutError:
-            print(f"intento {intento}: tiempo agotado")
+            print(f"intento {intento}: timeout")
         except ConnectionError:
             print(f"intento {intento}: rechazado")
             time.sleep(1)
@@ -184,7 +184,7 @@ código de salida: 0
 With `pierde-pedido`, the counter and the kitchen:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado, van 1
 código de salida: 0
 ```
@@ -199,7 +199,7 @@ cierro
 With `pierde-respuesta`:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado, van 2
 código de salida: 0
 ```
@@ -221,7 +221,7 @@ With a 3-second wait, `pierde-respuesta` gives the same as with 1: the reply nev
 With `pierde-pedido` and another counter sending `b7` during the wait, `cliente_3.py` wrote:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado, van 2
 código de salida: 0
 ```
@@ -294,7 +294,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
 With `pierde-respuesta`:
 
 ```text
-intento 1: tiempo agotado
+intento 1: timeout
 intento 2: anotado a1, van 1
 código de salida: 0
 ```

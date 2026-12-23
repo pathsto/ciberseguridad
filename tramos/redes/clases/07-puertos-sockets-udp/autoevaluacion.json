@@ -19,19 +19,19 @@
       "opciones": [
         "Rechazado: el `127.0.0.1` de afuera es otro, y ahí nadie escucha en ese puerto",
         "Una respuesta: la dirección y el puerto son los mismos que usa el servidor",
-        "Tiempo agotado: el servidor recibe el mensaje y no puede contestar hacia afuera"
+        "Timeout: el servidor recibe el mensaje y no puede contestar hacia afuera"
       ],
       "correcta": 0,
       "explicacion": "Rechazado. Como viste en la clase 10 de Arquitectura, un contenedor con su propia red tiene sus propias interfaces, también la de `127.0.0.1`, y sus propios puertos. El mensaje no sale de la máquina: el kernel busca un socket en esa red, no lo encuentra y avisa. El cliente lo ve porque está conectado. La segunda opción compara los números sin mirar en qué equipo valen. La tercera supone que el mensaje llegó al contenedor. El par es puerto y equipo, y acá los equipos son dos."
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. Una herramienta de monitoreo usa un socket UDP sin conectar en Linux. Le pregunta a un servidor de la oficina y da «tiempo agotado». Tenés acceso a ese servidor. ¿Qué prueba separa «el programa está cerrado» de «el programa recibe y no contesta»?",
+      "enunciado": "Caso ficticio. Una herramienta de monitoreo usa un socket UDP sin conectar en Linux. Le pregunta a un servidor de la oficina y da «timeout». Tenés acceso a ese servidor. ¿Qué prueba separa «el programa está cerrado» de «el programa recibe y no contesta»?",
       "tipo": "opcion",
       "opciones": [
         "Repetir la pregunta con una espera de treinta segundos en lugar de tres",
         "Mirar en el servidor, con `ss -lunp`, si hay un socket UDP en ese puerto",
-        "Repetir la pregunta diez veces y contar cuántas dan «tiempo agotado»"
+        "Repetir la pregunta diez veces y contar cuántas dan «timeout»"
       ],
       "correcta": 1,
       "explicacion": "Mirar en el servidor. Si no hay un socket en ese puerto, el programa no está escuchando; si lo hay, está abierto y hay que buscar por qué no llega la respuesta. Las otras dos repiten la misma observación: con ese cliente, cerrado y callado dan lo mismo en tres segundos, en treinta y en diez intentos. Una espera más larga ayudaría a descubrir un programa **lento**, que es otra pregunta. Una prueba sirve si sus resultados posibles son distintos para cada causa."
@@ -51,7 +51,7 @@
     {
       "id": "final-5",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. En un estacionamiento, el lector de la salida le manda por UDP al cobrador `cobrar PATENTE 3000`. Hace hasta tres intentos, desde un socket conectado y sin identificador. El cobrador descuenta en cuanto recibe cada mensaje. Con un auto, el lector ve: intento 1, tiempo agotado; intento 2, tiempo agotado; intento 3, rechazado. Decí cuántas veces se le pudo cobrar, y por qué. Alguien propone: «si los tres fallan, que cobre a mano». ¿Qué riesgo tiene? Cambiá el diseño para que un reintento no cobre de más, y decí qué falla le queda. ¿Qué evidencia te haría cambiar de idea sobre cuántas veces se cobró?",
+      "enunciado": "Caso ficticio. En un estacionamiento, el lector de la salida le manda por UDP al cobrador `cobrar PATENTE 3000`. Hace hasta tres intentos, desde un socket conectado y sin identificador. El cobrador descuenta en cuanto recibe cada mensaje. Con un auto, el lector ve: intento 1, timeout; intento 2, timeout; intento 3, rechazado. Decí cuántas veces se le pudo cobrar, y por qué. Alguien propone: «si los tres fallan, que cobre a mano». ¿Qué riesgo tiene? Cambiá el diseño para que un reintento no cobre de más, y decí qué falla le queda. ¿Qué evidencia te haría cambiar de idea sobre cuántas veces se cobró?",
       "respuesta_modelo": "Se le pudo cobrar cero, una o dos veces. El rechazo dice que uno de los envíos no se entregó: lo más probable es que sea el tercero, aunque podría ser un aviso demorado del segundo. De los otros dos no se sabe nada: cada uno pudo perderse, o cobrarse sin que llegara la respuesta. Si además contaste que la red puede entregar una copia de un mismo mensaje, el máximo es mayor, y también está bien. Cobrar a mano puede sumar un cobro más. Antes hay que mirar el registro del cobrador. El cambio: el lector crea un identificador por salida, no por intento, por ejemplo `s481 cobrar PATENTE 3000`, y lo guarda hasta tener respuesta. El cobrador anota en el disco qué identificadores cobró y qué contestó; si llega uno repetido, no cobra y repite la respuesta. Le queda que los tres intentos se pierdan y no se cobre, o que el cobrador se corte justo entre cobrar y anotar. La patente no sirve como identificador: el mismo auto puede salir dos veces en un día. Me haría cambiar de idea el registro del cobrador: si no figura ningún cobro para esa patente a esa hora, y el cobrador anota antes de cobrar, fueron cero.",
       "explicacion": "El rechazo es lo más visible, y tienta a decir «no se cobró». Pero habla de un solo envío, y fueron tres. De los otros dos solo hay silencio, y el silencio es duda. El otro error común es arreglarlo con una espera más larga, que baja la cantidad de casos y no resuelve ninguno, o con más intentos, que sin identificador suma cobros posibles. El arreglo nace de quién sabe qué: el lector sabe que los tres intentos son una misma salida, y el cobrador no puede saberlo si nadie se lo dice."
     },

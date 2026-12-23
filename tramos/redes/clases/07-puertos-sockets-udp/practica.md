@@ -14,7 +14,7 @@ La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquie
 
 - `Address already in use`: otro programa tiene el puerto. Fijate si dejaste una cocina abierta y cerrala con Ctrl+C. Si no es tuya, usá otro número entre 20000 y 30000 en las dos terminales.
 - `IndentationError` o `SyntaxError`: mirá la línea que indica y la anterior.
-- El cliente queda en «tiempo agotado» cuando esperabas una respuesta: mirá si la cocina sigue abierta y si el puerto es el mismo. La cocina se cierra sola después de diez minutos sin mensajes.
+- El cliente queda en «timeout» cuando esperabas una respuesta: mirá si la cocina sigue abierta y si el puerto es el mismo. La cocina se cierra sola después de diez minutos sin mensajes.
 - Para empezar limpio, cerrá la cocina con Ctrl+C y volvé a abrirla: la cuenta arranca de cero.
 
 ## 1. Qué identifica un puerto (25 min)
@@ -77,7 +77,7 @@ La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquie
    ```
 
    El datagrama sí llegó: el servidor lo tira. Para el mostrador es igual que si se hubiera perdido en el camino.
-3. **Predicción.** Completá la tabla antes de probar, con «respuesta», «rechazado» o «tiempo agotado» en cada casilla, y por qué:
+3. **Predicción.** Completá la tabla antes de probar, con «respuesta», «rechazado» o «timeout» en cada casilla, y por qué:
 
    | Situación | `cliente_1.py`, sin conectar | `cliente_2.py`, conectado |
    | --- | --- | --- |
@@ -114,7 +114,7 @@ La práctica suma 200 minutos en seis partes. Podés cortar al terminar cualquie
    Después probá con otro mostrador. Abrí de nuevo la cocina, con `pierde-pedido`. En una tercera terminal dejá escrito `python3 cliente_1.py 20007 "b7 1 empanada"`, sin correrlo. Corré `cliente_3.py` con `a1 2 pizzas` y, mientras espera, corré el otro. Si no llegás a tiempo, volvé a abrir la cocina y repetí con una espera más larga.
 
    Compará lo que escribió `cliente_3.py` en las dos corridas y cuántas veces quedó anotado `a1` en cada una. Volvé a dejar la espera en 1.
-7. Con la cocina cerrada, corré `cliente_3.py` y después `echo $?`. ¿Qué sabés en este caso sobre el pedido que no sabías con tres «tiempo agotado»?
+7. Con la cocina cerrada, corré `cliente_3.py` y después `echo $?`. ¿Qué sabés en este caso sobre el pedido que no sabías con tres «timeout»?
 
 **Para retomar:** guardá los dos programas, la tabla y las dos salidas del paso 6. Cerrá la cocina.
 
@@ -145,13 +145,13 @@ Un teléfono le manda a un controlador `ID regar 5`, que riega cinco minutos má
 
 ```text
 TELÉFONO
-08:00:00  desde 41001  r1 regar 5   intento 1: tiempo agotado
+08:00:00  desde 41001  r1 regar 5   intento 1: timeout
 08:00:01  desde 41001  r1 regar 5   intento 2: respuesta
 08:10:00  desde 41001  r2 regar 5   intento 1: respuesta
-08:20:00  desde 41001  r3 regar 5   intento 1: tiempo agotado
+08:20:00  desde 41001  r3 regar 5   intento 1: timeout
 08:20:01  la encargada cierra la aplicación y la abre de nuevo
 08:20:30  desde 52310  r4 regar 5   intento 1: respuesta
-08:30:00  desde 52310  r5 regar 5   intento 1: tiempo agotado
+08:30:00  desde 52310  r5 regar 5   intento 1: timeout
 08:30:01  desde 52310  r5 regar 5   intento 2: rechazado
 08:30:02  la encargada anota: «lo rechazó, así que no regó»
 

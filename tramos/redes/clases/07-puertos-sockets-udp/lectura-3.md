@@ -23,7 +23,7 @@ El mostrador manda `2 pizzas`, espera un segundo, no recibe nada y manda lo mism
 ```text
 mostrador                          cocina
    |---- 2 pizzas ------X             |   no se entera
-   |     (tiempo agotado)             |
+   |     (timeout)                    |
    |---- 2 pizzas ------------------->|   anota: van 1
    |<--- anotado ---------------------|
 ```
@@ -34,7 +34,7 @@ mostrador                          cocina
 mostrador                          cocina
    |---- 2 pizzas ------------------->|   anota: van 1
    |             X------ anotado -----|
-   |     (tiempo agotado)             |
+   |     (timeout)                    |
    |---- 2 pizzas ------------------->|   anota: van 2
    |<--- anotado ---------------------|
 ```

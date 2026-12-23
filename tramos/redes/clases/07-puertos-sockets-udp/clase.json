@@ -20,7 +20,7 @@
   "objetivos": [
     "Explicar qué identifica un puerto UDP y de dónde saca cada parte el del otro.",
     "Predecir qué ve un cliente UDP si nadie escucha, según el sistema y si el socket está conectado, y comprobarlo.",
-    "Decir qué sostiene y qué no una respuesta, un rechazo y un tiempo agotado.",
+    "Decir qué sostiene y qué no una respuesta, un rechazo y un timeout (se cumplió el plazo de espera y no llegó nada).",
     "Mostrar con dos registros que un pedido perdido y una respuesta perdida se ven igual desde el cliente.",
     "Cambiar un servidor para que un reintento no se ejecute dos veces, y nombrar una falla que ese cambio no resuelve."
   ],
@@ -82,7 +82,7 @@
     {
       "ref": "man-iptables",
       "grupo": "base",
-      "para_que": "En inglés. La acción `REJECT`: por omisión contesta con un aviso de puerto inalcanzable. Solo para saber que un filtrado también puede rechazar."
+      "para_que": "En inglés. La acción `REJECT`: por defecto contesta con un aviso de puerto inalcanzable. Solo para saber que un filtrado también puede rechazar."
     },
     {
       "ref": "man-ss",

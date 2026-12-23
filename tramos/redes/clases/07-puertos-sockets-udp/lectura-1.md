@@ -71,7 +71,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         datos, origen = s.recvfrom(1024)
         print(f"contestó el puerto {origen[1]}: {datos.decode()}")
     except TimeoutError:
-        print("tiempo agotado: no llegó ninguna respuesta")
+        print("timeout: no llegó ninguna respuesta")
     except ConnectionError as error:
         print("rechazado:", error)
 ```
@@ -82,7 +82,7 @@ Paso a paso:
 2. El servidor hace `bind` a un puerto **fijo**, porque el cliente tiene que saberlo de antemano. Con `127.0.0.1` solo recibe lo que sale de la misma máquina.
 3. El cliente no hace `bind`. Al primer `sendto`, el kernel le da un puerto libre.
 4. `recvfrom` devuelve dos cosas: los datos y **de dónde vinieron**. Con eso contesta el servidor: no tiene una lista de clientes, lee el origen de cada mensaje.
-5. `settimeout` pone un límite a la espera. Sin él, `recvfrom` se puede quedar esperando para siempre.
+5. `settimeout` pone un límite a la espera. Sin él, `recvfrom` se puede quedar esperando para siempre. Si el plazo se cumple y no llegó nada, hay un **timeout**: Python lanza `TimeoutError` y el programa lo escribe.
 
 Nadie abrió una conexión. El servidor se entera de que el cliente existe cuando llega el primer datagrama.
 

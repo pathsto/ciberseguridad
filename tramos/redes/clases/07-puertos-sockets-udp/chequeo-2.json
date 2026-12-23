@@ -7,10 +7,10 @@
       "opciones": [
         "Un error de conexión rechazada al esperar la respuesta: el kernel sabe que no hay nadie",
         "Un error al mandar: el envío no termina bien si no hay un socket que reciba del otro lado",
-        "Tiempo agotado: el kernel recibe el aviso, pero no se lo pasa a un socket sin conectar"
+        "Timeout: el kernel recibe el aviso, pero no se lo pasa a un socket sin conectar"
       ],
       "correcta": 2,
-      "explicacion": "Tiempo agotado. El aviso *Port Unreachable* existe, y el kernel lo recibe, pero en Linux solo se lo pasa al programa si el socket está conectado o si pidió esos avisos con una opción. La primera opción describe lo que vería un socket conectado, y es lo que muchos esperan de los dos. La segunda pide algo que UDP no hace: el envío no espera a nadie. En otro sistema el resultado puede ser distinto: por eso el enunciado dice cuál es."
+      "explicacion": "Timeout. El aviso *Port Unreachable* existe, y el kernel lo recibe, pero en Linux solo se lo pasa al programa si el socket está conectado o si pidió esos avisos con una opción. La primera opción describe lo que vería un socket conectado, y es lo que muchos esperan de los dos. La segunda pide algo que UDP no hace: el envío no espera a nadie. En otro sistema el resultado puede ser distinto: por eso el enunciado dice cuál es."
     },
     {
       "id": "c2-2",

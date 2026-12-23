@@ -1,10 +1,10 @@
 {
-  "original": "3b7f78a8ff96",
+  "original": "76343600c747",
   "titulo": "Ports, sockets and UDP",
   "objetivos": [
     "Explain what a UDP port identifies and where each side gets the other’s from.",
     "Predict what a UDP client sees if nobody’s listening, depending on the system and on whether the socket is connected, and check it.",
-    "Say what an answer, a refusal and a timeout do and don’t support.",
+    "Say what an answer, a refusal and a timeout (the waiting time ran out and nothing arrived) do and don’t support.",
     "Show with two records that a lost request and a lost reply look the same from the client.",
     "Change a server so a retry isn’t executed twice, and name a failure that change doesn’t solve."
   ],

@@ -1,5 +1,5 @@
 ---
-original: 2a5d1e12e562
+original: b0f334f50d7f
 ---
 # Silence or refusal
 
@@ -52,7 +52,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         datos = ____              # receive, without asking for the source
         print("contestó:", datos.decode())
     except TimeoutError:
-        print("tiempo agotado: no llegó ninguna respuesta")
+        print("timeout: no llegó ninguna respuesta")
     except ConnectionError as error:
         print("rechazado:", error)
 ```

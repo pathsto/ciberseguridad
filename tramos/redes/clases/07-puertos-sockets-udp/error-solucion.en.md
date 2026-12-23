@@ -1,5 +1,5 @@
 ---
-original: 2fe5c49b8cbc
+original: 94d798660e4a
 ---
 # Solution: the guide for the next shift
 

@@ -4,7 +4,7 @@ Las equivocadas son la **3**, la **6** y la **8**.
 
 ## Las tres equivocadas
 
-**3. El silencio no dice que la cocina esté abierta.** En Linux, un socket sin conectar no recibe el aviso de que nadie escucha, así que cerrada también da «tiempo agotado». **Evidencia:** la primera fila de la tabla de la parte 3. **Prueba mínima:** cerrar la cocina y correr `cliente_1.py`; se espera «tiempo agotado». **Qué hacía falta para darse cuenta:** preguntar si ese cliente podía ver un rechazo. La ausencia de un aviso solo dice algo si el aviso te habría llegado.
+**3. El silencio no dice que la cocina esté abierta.** En Linux, un socket sin conectar no recibe el aviso de que nadie escucha, así que cerrada también da «timeout». **Evidencia:** la primera fila de la tabla de la parte 3. **Prueba mínima:** cerrar la cocina y correr `cliente_1.py`; se espera «timeout». **Qué hacía falta para darse cuenta:** preguntar si ese cliente podía ver un rechazo. La ausencia de un aviso solo dice algo si el aviso te habría llegado.
 
 **6. El checksum no reconoce copias.** Detecta datos dañados. Una copia exacta trae la misma cuenta, igual de correcta, y pasa. **Evidencia:** la cabecera de UDP no tiene ningún campo que numere los mensajes. **Prueba mínima:** abrir `servidor_2.py` con `pierde-respuesta` y correr `cliente_3.py`. Los dos envíos salen del mismo puerto con los mismos datos, así que llevan el mismo checksum, y se esperan dos pedidos anotados. **Qué hacía falta:** separar «llegó sano» de «llegó una sola vez».
 

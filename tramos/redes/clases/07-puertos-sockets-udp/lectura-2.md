@@ -49,7 +49,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         datos = ____              # recibir, sin pedir el origen
         print("contestó:", datos.decode())
     except TimeoutError:
-        print("tiempo agotado: no llegó ninguna respuesta")
+        print("timeout: no llegó ninguna respuesta")
     except ConnectionError as error:
         print("rechazado:", error)
 ```
@@ -62,7 +62,7 @@ El envío quedó adentro del `try`. ¿Por qué hace falta acá, si en `cliente_1
 | --- | --- | --- |
 | Una respuesta | Que algo contestó desde esa dirección y ese puerto | Qué programa era |
 | Rechazo | Que llegó un aviso: un envío anterior no se entregó | Que el programa esté cerrado, que siga así ahora o que ningún envío haya llegado |
-| Tiempo agotado | Que en ese plazo no llegó nada | Cuál fue la causa |
+| Timeout | Que en ese plazo no llegó nada | Cuál fue la causa |
 
 La última fila es la que más se lee mal. Detrás del mismo silencio puede haber un pedido perdido, una respuesta perdida, un programa lento o trabado, un aviso filtrado o, en Linux, un socket sin conectar que no se enteró del rechazo.
 

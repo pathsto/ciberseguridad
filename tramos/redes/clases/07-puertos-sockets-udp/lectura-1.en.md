@@ -1,5 +1,5 @@
 ---
-original: e9005017ab9e
+original: b5c00701dc8a
 ---
 # Who each message is for
 
@@ -56,7 +56,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         print("cierro")
 ```
 
-And this is the counter’s, which acts as the **client**: it asks and waits. `envié desde el puerto` is “sent from port”; `contestó el puerto`, “port … answered”; `tiempo agotado: no llegó ninguna respuesta`, “timed out: no answer arrived”, and `rechazado`, “refused”.
+And this is the counter’s, which acts as the **client**: it asks and waits. `envié desde el puerto` is “sent from port”; `contestó el puerto`, “port … answered”; `timeout: no llegó ninguna respuesta`, “timeout: no answer arrived”, and `rechazado`, “refused”.
 
 ```python
 # cliente_1.py
@@ -74,7 +74,7 @@ with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
         datos, origen = s.recvfrom(1024)
         print(f"contestó el puerto {origen[1]}: {datos.decode()}")
     except TimeoutError:
-        print("tiempo agotado: no llegó ninguna respuesta")
+        print("timeout: no llegó ninguna respuesta")
     except ConnectionError as error:
         print("rechazado:", error)
 ```
@@ -85,7 +85,7 @@ Step by step:
 2. The server binds to a **fixed** port, because the client has to know it beforehand. With `127.0.0.1` it only receives what comes from the same machine.
 3. The client doesn’t call `bind`. On the first `sendto`, the kernel gives it a free port.
 4. `recvfrom` returns two things: the data and **where they came from**. That’s what the server answers with: it has no list of clients, it reads the source of each message.
-5. `settimeout` puts a limit on the wait. Without it, `recvfrom` can go on waiting forever.
+5. `settimeout` puts a limit on the wait. Without it, `recvfrom` can go on waiting forever. If the time runs out and nothing has arrived, there’s a **timeout**: Python raises `TimeoutError` and the program writes it.
 
 Nobody opened a connection. The server finds out that the client exists when the first datagram arrives.
 
