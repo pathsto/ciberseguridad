@@ -144,6 +144,8 @@ ACEPTA = {
     "primero llamar": ({}, {"primer_paso": "P06, interno 12"}),
     "un solo equipo y su dueña": ({"equipo": "planos", "dueño": "Ruth"}, {}),
     "la dirección en lugar del nombre": ({"equipo": "10.7.1.40", "dueño": "nelida"}, {"equipo": "10.7.1.12"}),
+    "un equipo que también es una palabra": ({}, {"equipo": "oficina, con presupuestos, contratos y nombres de clientes"}),
+    "lo mismo, en inglés": ({}, {"equipo": "oficina, sends files to a web address"}),
     "un flujo como prueba": ({"registros": "F43"}, {"registros": "F34"}),
     "un rango con palabras": ({"registros": "R03 a R11"}, {}),
     "una hora después de un registro": ({"observado": "R03 a las 14:52 y sigue"}, {}),

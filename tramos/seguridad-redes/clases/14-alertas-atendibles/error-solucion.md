@@ -4,7 +4,7 @@ Las equivocadas son la **4**, la **6** y la **9**.
 
 ## Las tres equivocadas
 
-**4. `allowed` habla del sensor, no del servidor.** Quiere decir que Suricata no bloqueó el pedido. **Evidencia:** W02 muestra que `web` contestó 404, y E03 dice que ahí no hay WordPress. **Prueba mínima:** buscar en `web.csv` los pedidos de `203.0.113.60`. Si alguno tuviera un 200, habría que mirarlo. No hay ninguno. **Qué hacía falta:** preguntarse quién escribió cada campo y sobre qué.
+**4. `allowed` habla del sensor, no del servidor.** Quiere decir que esa regla no bloqueó el pedido. **Evidencia:** W02 muestra que `web` contestó 404, y E03 dice que ahí no hay WordPress. **Prueba mínima:** buscar en `web.csv` los pedidos de `203.0.113.60`. Si alguno tuviera un 200, habría que mirarlo. No hay ninguno. **Qué hacía falta:** preguntarse quién escribió cada campo y sobre qué.
 
 **6. Lo que guarda un equipo no es lo que manda.** **Evidencia:** los renglones F33 a F57 traen direcciones, horas y bytes. La conexión va al puerto 443 y ningún archivo muestra el contenido. **Prueba mínima:** preguntarle a Celeste y mirar en `oficina` qué programa abrió esa conexión y qué archivos leyó. Podrían ser contratos o un video. **Qué hacía falta:** separar lo que está en juego, que justifica atenderlo ya, de lo que pasó.
 

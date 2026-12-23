@@ -1,5 +1,5 @@
 ---
-original: 939ad814ef0b
+original: 4ecad77e7075
 ---
 # Solution: the 15:10 report
 
@@ -7,7 +7,7 @@ The wrong ones are **4**, **6** and **9**.
 
 ## The three wrong ones
 
-**4. `allowed` is about the sensor, not the server.** It means that Suricata didn’t block the request. **Evidence:** W02 shows that `web` answered 404, and E03 says there’s no WordPress there. **Minimum test:** look in `web.csv` for the requests from `203.0.113.60`. If any had a 200, it would need checking. There’s none. **What it took:** asking who wrote each field and about what.
+**4. `allowed` is about the sensor, not the server.** It means that this rule didn’t block the request. **Evidence:** W02 shows that `web` answered 404, and E03 says there’s no WordPress there. **Minimum test:** look in `web.csv` for the requests from `203.0.113.60`. If any had a 200, it would need checking. There’s none. **What it took:** asking who wrote each field and about what.
 
 **6. What a host keeps isn’t what it sends.** **Evidence:** lines F33 to F57 carry addresses, times and bytes. The connection goes to port 443 and no file shows the content. **Minimum test:** ask Celeste, and check on `oficina` which program opened that connection and which files it read. They could be contracts or a video. **What it took:** separating what’s at stake, which justifies handling it now, from what happened.
 

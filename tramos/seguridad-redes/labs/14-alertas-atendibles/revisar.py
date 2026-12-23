@@ -81,7 +81,9 @@ def problemas_de(ficha, registros, avisos):
     equipos = [fila for nombre, _, fila in registros.values() if nombre.startswith("equipos")]
     nombrados = [e for e in equipos if re.search(rf"\b{e[1]}\b", simple(ficha["equipo"])) or
                  re.search(rf"(?<![\d.]){re.escape(e[2])}(?![\d.]*\d)", ficha["equipo"])]
-    if not any(e[2] in (evento["src_ip"], evento["dest_ip"]) for e in nombrados):
+    # Solo los del aviso: «web», «copias» o «nombres» también son palabras corrientes.
+    nombrados = [e for e in nombrados if e[2] in (evento["src_ip"], evento["dest_ip"])]
+    if not nombrados:
         mal.append("«equipo» no nombra a ninguno de los equipos del aviso.")
     for e in nombrados:
         if not re.search(rf"\b{simple(e[4])}\b", simple(ficha["dueno"])):

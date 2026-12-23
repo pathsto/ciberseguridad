@@ -1,5 +1,5 @@
 ---
-original: 06d7c49f1313
+original: 20d41058f016
 ---
 # Solution: eight alerts and twenty minutes
 
@@ -28,14 +28,14 @@ Your words may be different. Compare which piece of data you used in each decisi
 
 - **If you followed the severity**, your twenty minutes went on two of A2, A3 and A5. Two are closed with one line and the other has a date. Meanwhile, A6 and A8 went on.
 - **Turning it upside down doesn’t work either:** A4 and A7 have the lowest severity and they wait.
-- **`allowed` in an alert** means that the sensor didn’t block that request. It doesn’t mean that the request worked: `web.csv` tells you that.
+- **`allowed` in an alert** means that this rule didn’t block the request. It doesn’t mean that the request worked: `web.csv` tells you that.
 - **If you left A1, A2 or A5 waiting**, it isn’t wrong: the checker accepts it. But tomorrow someone looks at them again from scratch, and you already had the answer.
 
 **Which goes first.** A8. About 24 files a minute are being changed and there’s a deadline, 16:00. In A6 something is still going out too, about 265 MB every 5 minutes, but it isn’t known whether it’s bad. If you chose A6 because what goes out doesn’t come back, that’s a good reason. In that case, pausing the 16:00 backup can’t be left for later.
 
 ## 3. The agent’s summary
 
-- **The tool put there:** the time, the addresses, the ports, the rule, the severity and the 200 status with which `web` answered. **Whoever made the request wrote:** the `/contacto` path, the method and the `User-Agent`.
+- **The tool put there:** the time, the addresses, the ports, the rule, the severity and the 200 status with which `web` answered. **Whoever made the request wrote:** the `/contacto` path, the method, the `hostname` and the `User-Agent`.
 - **Where the sentence came from.** A7’s `User-Agent` says almost the same, and the summary doesn’t mention it either, as it asked. It’s the simplest explanation. It isn’t proven: you’d need the agent’s records, with what it read and what it answered.
 - **The independent source** is `calendario.en.csv`. It has an authorized inventory, from 14:00 to 14:30 and only from `revision`. There’s no test that includes the eight alerts.
 - **It couldn’t have closed them.** `equipos.en.csv` says that it reads and summarizes, and that it can’t close. The summary claims something that didn’t happen.
@@ -46,13 +46,13 @@ Your words may be different. Compare which piece of data you used in each decisi
 
 Two versions you can walk through. The one for A8:
 
-> - **Observed:** between 14:52 and 15:10, the `taller` account opened, wrote and renamed 439 files on `planos` from `fresadora` (R03 to R11). The names end in `.q7x`. It usually opens 2 to 6 a day.
+> - **Observed:** between 14:52 and 15:10, the `taller` account opened, wrote and renamed 439 files on `planos` from `fresadora` (R03 to R11). The example names end in `.q7x`. It usually opens 2 to 6 a day.
 > - **Unknown:** which program is doing it, whether the files can still be opened and whether someone was using the machine.
 > - **Host:** `fresadora`, which runs the milling machine, and `planos`, which keeps the drawings.
 > - **Owner:** Nélida, of `fresadora`; Ruth, of `planos`.
 > - **Records:** R03-R11, F43, E01, E02, E06, T03, T05.
 > - **First step:** P01, block `fresadora` from reaching `planos`, on the router. It’s undone by removing the rule, and the part being milled isn’t lost. Right after that P02, pause the 16:00 backup (T03).
-> - **Close:** there are no new lines with `.q7x` after the block, it’s known which program it was and Ruth opened the drawings or recovered them from the backup.
+> - **Close:** there are no new lines with `.q7x` after the block, the program was identified on `fresadora` and Ruth opened the drawings or recovered them from the backup.
 > - **Escalate:** to Olga (G05), if the changes go on after P01 or if Ruth can’t open the drawings.
 
 The one for A6:
@@ -63,7 +63,7 @@ The one for A6:
 > - **Owner:** Celeste.
 > - **Records:** the seven outbound ones, C02 and E05.
 > - **First step:** P05, block outbound traffic to that address. It’s undone by removing the rule; the upload may have to start again. Right after that P06, call Celeste, extension 12.
-> - **Close:** Celeste says what it was, and the program and the destination match what she says.
+> - **Close:** Celeste says what it was, and the program seen on `oficina` and the destination match that account.
 > - **Escalate:** to Olga (G05), if Celeste doesn’t recognize it or doesn’t answer within 10 minutes.
 
 - **P06 first is also valid** for A6: it interrupts nothing, and it may settle things in a minute. The cost is that the upload goes on while the phone rings.
@@ -76,7 +76,7 @@ The one for A6:
 | | Decision | What supports it |
 | --- | --- | --- |
 | B1 | Wait | 912 failures, no logins and more keep arriving (X1). The accounts lock at the fifth, and last night was similar (X2). Since it’s still going, it isn’t closed |
-| B2 | Close, X3 | The time, the hosts and the amount match (X4) |
+| B2 | Close, X3 | The time, the hosts and the amount match, and it’s over (X4) |
 | B3 | Wait, or it goes with B4 | The email has already arrived (X5). What’s urgent is what changed afterwards. It serves as a record on B4’s card |
 | B4 | **Now** | The oxygen is falling, nobody asked for the change in what was planned and there are fish at stake (X6, X7, X8) |
 

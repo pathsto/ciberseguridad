@@ -25,14 +25,14 @@ Tus palabras pueden ser otras. Compará qué dato usaste en cada decisión.
 
 - **Si seguías la gravedad**, tus veinte minutos se iban en dos de A2, A3 y A5. Dos se cierran con un renglón y el otro tiene fecha. Mientras tanto, seguían A6 y A8.
 - **Tampoco sirve darla vuelta:** A4 y A7 tienen la gravedad más baja y esperan.
-- **`allowed` en un aviso** quiere decir que el sensor no bloqueó ese pedido. No quiere decir que el pedido haya funcionado: eso lo dice `web.csv`.
+- **`allowed` en un aviso** quiere decir que esa regla no bloqueó el pedido. No quiere decir que el pedido haya funcionado: eso lo dice `web.csv`.
 - **Si dejaste A1, A2 o A5 en espera**, no está mal: el verificador lo acepta. Pero mañana alguien los vuelve a mirar desde cero, y ya tenías la respuesta.
 
 **Cuál va primero.** A8. Se cambian unos 24 archivos por minuto y hay un límite, las 16:00. En A6 también sigue saliendo algo, unos 265 MB cada 5 minutos, pero no se sabe si es malo. Si elegiste A6 porque lo que sale no vuelve, el motivo es bueno. En ese caso, pausar la copia de las 16:00 no puede quedar para después.
 
 ## 3. El resumen del agente
 
-- **Lo puso la herramienta:** la hora, las direcciones, los puertos, la regla, la gravedad y el estado 200 con que contestó `web`. **Lo escribió quien hizo el pedido:** la ruta `/contacto`, el método y el `User-Agent`.
+- **Lo puso la herramienta:** la hora, las direcciones, los puertos, la regla, la gravedad y el estado 200 con que contestó `web`. **Lo escribió quien hizo el pedido:** la ruta `/contacto`, el método, el `hostname` y el `User-Agent`.
 - **De dónde salió la frase.** El `User-Agent` del A7 dice casi lo mismo, y el resumen además no lo menciona, como pedía. Es la explicación más simple. No está probado: harían falta los registros del agente, con lo que leyó y lo que contestó.
 - **La fuente independiente** es `calendario.csv`. Tiene un inventario autorizado, de 14:00 a 14:30 y solo desde `revision`. No hay ninguna prueba que incluya los ocho avisos.
 - **No pudo cerrarlos.** `equipos.csv` dice que lee y resume, y que no puede cerrar. El resumen afirma algo que no pasó.
@@ -43,13 +43,13 @@ Tus palabras pueden ser otras. Compará qué dato usaste en cada decisión.
 
 Dos versiones que se pueden recorrer. La del A8:
 
-> - **Observado:** entre las 14:52 y las 15:10, la cuenta `taller` abrió, escribió y renombró 439 archivos de `planos` desde `fresadora` (R03 a R11). Los nombres terminan en `.q7x`. Lo habitual es que abra de 2 a 6 por día.
+> - **Observado:** entre las 14:52 y las 15:10, la cuenta `taller` abrió, escribió y renombró 439 archivos de `planos` desde `fresadora` (R03 a R11). Los nombres de ejemplo terminan en `.q7x`. Lo habitual es que abra de 2 a 6 por día.
 > - **No se sabe:** qué programa lo hace, si los archivos todavía se pueden abrir y si alguien estaba usando la máquina.
 > - **Equipo:** `fresadora`, que maneja la fresadora, y `planos`, que guarda los planos.
 > - **Dueño:** Nélida, de `fresadora`; Ruth, de `planos`.
 > - **Registros:** R03-R11, F43, E01, E02, E06, T03, T05.
 > - **Primer paso:** P01, cortar en el router el paso de `fresadora` a `planos`. Se deshace sacando la regla, y la pieza en curso no se pierde. Enseguida P02, pausar la copia de las 16:00 (T03).
-> - **Cierra:** no hay renglones nuevos con `.q7x` después del corte, se sabe qué programa era y Ruth abrió los planos o los recuperó de la copia.
+> - **Cierra:** no hay renglones nuevos con `.q7x` después del corte, se vio en `fresadora` qué programa era y Ruth abrió los planos o los recuperó de la copia.
 > - **Escala:** a Olga (G05), si después de P01 siguen los cambios o si Ruth no puede abrir los planos.
 
 La del A6:
@@ -60,7 +60,7 @@ La del A6:
 > - **Dueño:** Celeste.
 > - **Registros:** los siete de ida, C02 y E05.
 > - **Primer paso:** P05, cortar la salida hacia esa dirección. Se deshace sacando la regla; el envío quizá tenga que empezar de nuevo. Enseguida P06, llamar a Celeste, interno 12.
-> - **Cierra:** Celeste dice qué era, y el programa y el destino coinciden con lo que cuenta.
+> - **Cierra:** Celeste dice qué era, y el programa que se ve en `oficina` y el destino coinciden con lo que cuenta.
 > - **Escala:** a Olga (G05), si Celeste no lo reconoce o no contesta en 10 minutos.
 
 - **P06 primero también vale** en A6: no interrumpe nada, y puede resolverse en un minuto. El costo es que el envío sigue mientras suena el teléfono.
@@ -73,7 +73,7 @@ La del A6:
 | | Decisión | Qué la sostiene |
 | --- | --- | --- |
 | B1 | Espera | 912 fallos, ninguna entrada y siguen llegando (X1). Las cuentas se traban al quinto, y anoche fue parecido (X2). Como sigue, no se cierra |
-| B2 | Cierra, X3 | Coinciden la hora, los equipos y la cantidad (X4) |
+| B2 | Cierra, X3 | Coinciden la hora, los equipos y la cantidad, y ya terminó (X4) |
 | B3 | Espera, o va junto con B4 | El correo ya llegó (X5). Lo urgente es lo que cambió después. Sirve como registro de la ficha de B4 |
 | B4 | **Ahora** | El oxígeno baja, nadie pidió el cambio en lo previsto y hay peces en juego (X6, X7, X8) |
 

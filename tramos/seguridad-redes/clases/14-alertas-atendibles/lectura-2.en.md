@@ -1,5 +1,5 @@
 ---
-original: 902b94ac248e
+original: b1bb65ed9e4b
 ---
 # The card: so that someone else can carry on (8 min)
 
@@ -39,7 +39,7 @@ At the start you know little, and it’s easy to get it wrong. That’s why the 
 
 “Close” is missing. Before going on, write a version. It has to name **something you can go and look at**, not a feeling. “When everything is calm” leaves the decision to the reader’s mood.
 
-A quick test for any part: give it to someone who wasn’t there. If they ask “which one?”, “who?” or “how much is a lot?”, a piece of data is still missing.
+A quick test for any part: read it as if you hadn’t been there. If you ask yourself “which one?”, “who?” or “how much is a lot?”, a piece of data is still missing.
 
 > **Source:** tracking the status of each incident, with its summary and the next steps, and the difference between adding resources and going up a level come from [SP 800-61r3](https://doi.org/10.6028/NIST.SP.800-61r3), RS.MA, R3, and RS.MA-04, by NIST, public domain in the United States. Changes: summary. Here we use “escalate” for both things. The parts of the card and the case are our own.
 >

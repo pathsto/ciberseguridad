@@ -36,7 +36,7 @@ Al principio se sabe poco, y es fácil equivocarse. Por eso el primer paso es un
 
 Falta «Cierra». Antes de seguir, escribí una versión. Tiene que nombrar **algo que se pueda ir a mirar**, no una sensación. «Cuando esté todo tranquilo» deja la decisión en el humor de quien lee.
 
-Una prueba rápida para cualquier parte: dásela a alguien que no estuvo. Si pregunta «¿cuál?», «¿quién?» o «¿cuánto es mucho?», todavía falta un dato.
+Una prueba rápida para cualquier parte: leela como si no hubieras estado. Si te preguntás «¿cuál?», «¿quién?» o «¿cuánto es mucho?», todavía falta un dato.
 
 > **Fuente:** seguir el estado de cada incidente, con su resumen y los pasos que vienen, y la diferencia entre sumar recursos y subir de nivel salen de [SP 800-61r3](https://doi.org/10.6028/NIST.SP.800-61r3), RS.MA, R3, y RS.MA-04, del NIST, dominio público en Estados Unidos. Cambios: síntesis en español. Acá usamos «escalar» para las dos cosas. Las partes de la ficha y el caso son propios.
 >
