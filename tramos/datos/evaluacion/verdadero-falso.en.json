@@ -1,0 +1,581 @@
+{
+  "original": "60fd8a3f258b",
+  "preguntas": {
+    "vf-cla-01": {
+      "enunciado": "A table of canoes has the key `numero`. The fact that the database accepted a row with number 14 shows that the canoe exists.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The key only ensures that no other row has 14. Whether the canoe exists is for someone who went to look to say. Class 1."
+    },
+    "vf-cla-02": {
+      "enunciado": "With `WHERE zona = 'este' OR zona = 'oeste' AND rota = 'si'`, a canoe in the east (`este`) that is not broken (`rota`) comes out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `AND` is resolved before `OR`. For the ones in the east the first part is enough, and `rota` is only required of those in the west. Class 2."
+    },
+    "vf-cla-03": {
+      "enunciado": "At a bowling alley, lane 3 was booked twice on the same Saturday, at different times. That is enough to rule out the key (lane, day).",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. They are two true bookings that match in both columns: with that key, the second one would not get in. Class 1."
+    },
+    "vf-cla-04": {
+      "enunciado": "A query with `LIMIT 3` and no `ORDER BY` returned the same rows ten times. As long as the table does not change, it will return those three.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Without `ORDER BY`, the database may pick another three even if the data is the same. Ten equal results are not a promise. Class 2."
+    },
+    "vf-cla-05": {
+      "enunciado": "At a shoe shop, the same pair was entered twice. The key is the row number, which the database assigns, so the second entry is rejected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Each entry gets a different number, and that is all this key compares. Both rows stay. Class 1."
+    },
+    "vf-cla-06": {
+      "enunciado": "`SELECT talle FROM medias WHERE color = 'rojo'` shows `38` three times. There are three rows of red socks in that size (`talle`).",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. One line comes out for each row that matches, even if what it shows is the same. Repeated does not mean wrong. Class 2."
+    },
+    "vf-cla-07": {
+      "enunciado": "In a table, no pair (street, number) is repeated. In those same rows, (street, number, floor) cannot be repeated either.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Two rows equal in all three columns would also be equal in the first two, and there are none of those. Class 1."
+    },
+    "vf-cla-08": {
+      "enunciado": "In a table of socks, `WHERE NOT (color = 'rojo' OR talle = 38)` lets through a red one in size 40, because it is not size 38.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is red: the first part of the `OR` is already true, and `NOT` flips it. To get through it must be neither red nor size 38. Class 2."
+    },
+    "vf-uni-01": {
+      "enunciado": "Nine orders are joined with `INNER JOIN` to a customers table that does not repeat numbers. The result has 9 rows at most.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Each order finds one customer or none. Some may be missing, and none can come out twice. Class 4."
+    },
+    "vf-uni-02": {
+      "enunciado": "At an optician's, `WHERE retirado <> 'si'` returns the glasses that say `no` and also the ones that have `NULL` in `retirado`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Comparing with `NULL` gives unknown, and `WHERE` lets through only what is true. To include them you have to add `OR retirado IS NULL`. Class 3."
+    },
+    "vf-uni-03": {
+      "enunciado": "A `LEFT JOIN` that starts from a table of 12 workshops gives 12 rows, whichever table it is joined to.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It gives at least 12. A workshop that finds two matches comes out in two rows. Class 4."
+    },
+    "vf-uni-04": {
+      "enunciado": "`WHERE codigo NOT IN (3, 5, NULL)` returns no rows, not even the one with code 8.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 8 is neither 3 nor 5, and with `NULL` it is unknown. So the condition does not become true for any row. Class 3."
+    },
+    "vf-uni-05": {
+      "enunciado": "A table has 25 orders, and joining it to the customers table gives 25 rows. That shows that each order appears once.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. One may be missing and another come out twice: the total stays the same. You have to look separately for missing and repeated ones. Class 4."
+    },
+    "vf-uni-06": {
+      "enunciado": "A row has no price, and its `oferta` column says `si`. The condition `precio > 10 OR oferta = 'si'` lets it through.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The first part gives unknown and the second, true. One true part is enough for an `OR`. Class 3."
+    },
+    "vf-uni-07": {
+      "enunciado": "`FROM canillas AS c LEFT JOIN arreglos AS a ON a.canilla = c.id WHERE a.canilla IS NULL` returns the taps (`canillas`) with no repair (`arreglos`) recorded.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The `LEFT JOIN` keeps every tap, and the ones that found no match are left with `NULL` in the columns of `arreglos`. Class 4."
+    },
+    "vf-uni-08": {
+      "enunciado": "Of 20 key rings, 12 satisfy `peso < 50`. The other 8, then, satisfy `peso >= 50`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Some may have `NULL` as their weight (`peso`), and those satisfy neither. They have to be counted separately. Class 3."
+    },
+    "vf-cam-01": {
+      "enunciado": "Four rows had to change and the `UPDATE` replied that it changed 4. That number shows that it changed the right ones.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. They may have been another 4. To find out you have to look at which ones they are, for example with `RETURNING`. Class 6."
+    },
+    "vf-cam-02": {
+      "enunciado": "On the same table, `COUNT(*)` gives 18 and `COUNT(patente)` gives 15. That tells you that 3 rows have no plate (`patente`).",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `COUNT(*)` counts rows and `COUNT(patente)` only those with a value there. The difference is the ones with `NULL`. Class 5."
+    },
+    "vf-cam-03": {
+      "enunciado": "A `SELECT` with the same condition as the `DELETE` shows beforehand which rows will be deleted, if nobody changes the data in between.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Both statements choose rows with the same condition. That is why it pays to read that list before deleting. Class 6."
+    },
+    "vf-cam-04": {
+      "enunciado": "To see only the ice cream shops with more than 5 complaints, `COUNT(*) > 5` goes in `WHERE`, so they are discarded before grouping.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `WHERE` looks row by row, when there is no count yet. A condition on a group goes in `HAVING`. Class 5."
+    },
+    "vf-cam-05": {
+      "enunciado": "An invoice is joined to its three lines and `total`, a column of the invoice, is added up. That total goes in three times.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. After joining, a row is one line, and the invoice total is copied onto each of them. Class 5."
+    },
+    "vf-cam-06": {
+      "enunciado": "An `UPDATE` without `WHERE` gives an error, because the database does not know which rows it has to change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is a valid statement and it changes every row. The database cannot know that the condition was missing. Class 6."
+    },
+    "vf-cam-07": {
+      "enunciado": "A column has `rojo`, `rojo` and `azul`. `COUNT(DISTINCT color)` gives 1, because only one colour is not repeated.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It gives 2: it counts how many different values there are, `rojo` and `azul`, whether repeated or not. Class 5."
+    },
+    "vf-cam-08": {
+      "enunciado": "On a table with no triggers, an `UPDATE` with `WHERE id = 12` replies that it changed 0 rows. That shows it found none with that `id`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The statement was valid and there was nothing to change. That is why no error appears: you have to look at the count. Class 6."
+    },
+    "vf-dis-01": {
+      "enunciado": "A row with `NULL` in `edad` gets into a table that has `CHECK (edad >= 18)` and no other rule.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The comparison gives unknown, and `CHECK` rejects only what is false. If the age (`edad`) is required, `NOT NULL` is needed. Class 8."
+    },
+    "vf-dis-02": {
+      "enunciado": "A spreadsheet repeats the supplier's phone on every purchase. Correcting it in a single row leaves it with two phones for the same supplier.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The same fact is written in several places. In a suppliers table it would be there only once. Class 7."
+    },
+    "vf-dis-03": {
+      "enunciado": "In 50 rows, each employee appears with a single shift. That is enough to store the shift only once per employee.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The rows do not contradict it, and that does not make it a rule. You have to ask whether someone can have two shifts. Class 7."
+    },
+    "vf-dis-04": {
+      "enunciado": "In SQLite, with the default options, a column with `REFERENCES` rejects the numbers that are not in the other table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Foreign keys have to be turned on in each connection with `PRAGMA foreign_keys = ON`. Otherwise, the number gets in. Class 8."
+    },
+    "vf-dis-05": {
+      "enunciado": "“No course has more than 12 people enrolled” needs to count other rows, and a `CHECK` on the enrolments table is not made for that.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `CHECK` looks at the row coming in. The program takes care of that rule, inside a transaction, and a query checks it. Class 8."
+    },
+    "vf-dis-06": {
+      "enunciado": "A table has the key (boat, day) and the column `eslora`, the boat's length. It meets the second normal form, because there is one value per cell.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The length depends only on the boat, one part of the key. It belongs in a table of boats. Class 7."
+    },
+    "vf-dis-07": {
+      "enunciado": "It pays to store the price charged in the sale, even though the list price is in another table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. They are two different facts: the list price may change tomorrow, and what was charged that day will not. Class 7."
+    },
+    "vf-dis-08": {
+      "enunciado": "A members table has `UNIQUE` on the `correo` (email) column. If one person already has `NULL` there, the database rejects the second.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. By default, two `NULL`s do not count as equal, in either SQLite or PostgreSQL. Both get in. Class 8."
+    },
+    "vf-tra-01": {
+      "enunciado": "In PostgreSQL, a plain `SELECT` on a row that another session changed and has not committed waits until that session ends.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It does not wait: it shows the last committed value. What waits is another `UPDATE` on that same row. Class 10."
+    },
+    "vf-tra-02": {
+      "enunciado": "In SQLite, the second change in a transaction violates a `CHECK`. If the program goes on and runs `COMMIT`, the first one is saved.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The error undoes only that statement and the transaction stays open. To save nothing, `ROLLBACK` is needed. Class 9."
+    },
+    "vf-tra-03": {
+      "enunciado": "A program crashes after two `UPDATE`s and before the `COMMIT`. When the database is opened again, the first change is there and the second is missing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Without `COMMIT`, neither of them stays. That is what putting them in the same transaction is for. Class 9."
+    },
+    "vf-tra-04": {
+      "enunciado": "One raffle ticket is left. Two tills run the same `UPDATE … WHERE id = 4 AND quedan > 0` at once. One changes a row and the other, none.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The first one subtracts and commits. The second one waits and looks at the condition again with the new value, 0. The program has to read that count. Class 10."
+    },
+    "vf-tra-05": {
+      "enunciado": "A program moves 20 points from one card to another between `BEGIN` and `COMMIT`. If the second card does not exist, the database gives an error and undoes the subtraction.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. An `UPDATE` that finds no rows is not an error. The subtraction is saved and the points are lost, if the program does not look at the count. Class 9."
+    },
+    "vf-tra-06": {
+      "enunciado": "One session locks a row with `SELECT … FOR UPDATE`. Another can still read it with a plain `SELECT`, and decide using a value that is about to change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `FOR UPDATE` makes whoever wants to change or lock that row wait. It does not stop whoever only reads it. Class 10."
+    },
+    "vf-tra-07": {
+      "enunciado": "In SQLite, a single `UPDATE` reaches 40 rows and one violates a constraint. Without `BEGIN`, none of the 40 ends up changed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A statement is carried out whole or not at all. `BEGIN` is needed to join several. Class 9."
+    },
+    "vf-tra-08": {
+      "enunciado": "With PostgreSQL's default mode, reading a row after `BEGIN` stops another session from changing it until the `COMMIT`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Reading it with a plain `SELECT` does not lock it. Another session can change it and commit in between. Class 10."
+    },
+    "vf-pro-01": {
+      "enunciado": "An index on `(marca, anio)` lets you go straight to the motorbikes of one brand (`marca`), even if the query does not name the year (`anio`).",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The index is sorted by brand first, so the ones of the same brand are together. Class 11."
+    },
+    "vf-pro-02": {
+      "enunciado": "A program runs `SELECT titulo FROM discos ORDER BY ?` and passes `anio` as the parameter. The list comes out sorted by the year.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The parameter is a value, the text `anio`, the same for every row. The column is chosen from a list of your own. Class 12."
+    },
+    "vf-pro-03": {
+      "enunciado": "An index is created, and a query without `ORDER BY` returns the same rows in another order. That shows that the index altered the data.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The data is the same, and that order had never been asked for. If it matters, you have to write `ORDER BY`. Class 11."
+    },
+    "vf-pro-04": {
+      "enunciado": "With the surname passed as a parameter, searching for `O'Connor` does not break the statement: the database compares it like any other text.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The statement and the data travel separately, so the apostrophe cannot close anything. Class 12."
+    },
+    "vf-pro-05": {
+      "enunciado": "In Python, a `with con:` block records a payment and is then cut off by a division by zero nobody catches. The payment is not kept.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The block ended with an exception, and the `sqlite3` module runs `ROLLBACK`. It does not matter that the error did not come from the database. Class 12."
+    },
+    "vf-pro-06": {
+      "enunciado": "With an index on every column, searches gain and adding rows costs the same as before, because the table does not change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Each new row is written to the table and to every index. That means more writes and more space. Class 11."
+    },
+    "vf-pro-07": {
+      "enunciado": "An agent opens the SQLite database with `mode=ro`. That shows that the account it runs under cannot change the file.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `mode=ro` limits that connection. Another program on the same account can open the file for writing, if the permissions allow it. Class 12."
+    },
+    "vf-pro-08": {
+      "enunciado": "In SQLite, a plan that says `SEARCH` may end up reading almost the whole table, if almost every row meets the condition.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `SEARCH` says it goes to one part, not how big that part is. It pays to measure. Class 11."
+    },
+    "vf-per-01": {
+      "enunciado": "A restored backup has the same rows as the original in every table. So each role can do the same as before.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Permissions are not in the rows and may not have travelled. You have to log in with each role and test. Class 14."
+    },
+    "vf-per-02": {
+      "enunciado": "A role has `INSERT` on a table and nothing else. It can add a row and cannot read the one it has just added.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Adding and reading are different permissions, and each one is granted separately. Class 13."
+    },
+    "vf-per-03": {
+      "enunciado": "To find out what the role `caja` can do, it is enough to run the attempts as `postgres`, which reaches every table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `postgres` is a superuser and bypasses permissions. The attempts are made by logging in as `caja`. Class 13."
+    },
+    "vf-per-04": {
+      "enunciado": "For a `pg_dump` backup to bring back owners and permissions on a new server, the roles have to exist before restoring.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The backup names the roles and does not create them. If they are missing, those commands fail and the rows still get in. Class 14."
+    },
+    "vf-per-05": {
+      "enunciado": "An attempt to read as `visor` gives `42P01`: that table does not exist. You still have to try with the right name to know whether it has permission.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The attempt failed because of the name, before reaching the permission. It says nothing about what `visor` can read. Class 13."
+    },
+    "vf-per-06": {
+      "enunciado": "An SQLite database in use was copied with `cp`, and the copy opens with no warnings. That is enough to know it has everything that was committed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Changes that were in the `-wal` file may be missing, and the copy opens all the same. `VACUUM INTO` avoids that risk. Class 14."
+    },
+    "vf-per-07": {
+      "enunciado": "An error set the prices to zero on Tuesday at 15:00. To see the earlier ones, Tuesday's 03:00 backup works, even if there is one from Wednesday.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Wednesday's was made after the error. The last one from before the error is the one that works. Class 14."
+    },
+    "vf-per-08": {
+      "enunciado": "The role `visor` can read and change the table `hojas`. To let it only read, you have to run `GRANT SELECT ON hojas TO visor`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `GRANT` adds and does not remove. To take away the one for changing you need `REVOKE UPDATE`. Class 13."
+    },
+    "vf-reg-01": {
+      "enunciado": "One entry says a price went from 30 to 45, and the next one, from 38 to 50. That tells you that a change is missing or that someone touched the log.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Between the two, the price had to go from 45 to 38, and that is not there. It does not say which of the two things happened. Class 15."
+    },
+    "vf-reg-02": {
+      "enunciado": "A query that looks for repeated payments returns nothing. That shows that, if there were one, it would find it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It may be badly written and come out empty with any table. You test it on a copy that has a repeated payment on purpose. Class 16."
+    },
+    "vf-reg-03": {
+      "enunciado": "A trigger records the changes to a table, and there is nothing about card 22. That tells you nobody read it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Reading does not change any row, so it leaves no entry. That log says nothing about reads. Class 15."
+    },
+    "vf-reg-04": {
+      "enunciado": "The role `caja` can delete receipts, and one is missing. That shows a possibility: to say that it deleted it you need other evidence.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A permission says what was possible. A change log may tell what happened, if there is one. Class 16."
+    },
+    "vf-reg-05": {
+      "enunciado": "Three people use the role `ventas`. If the log stores only the role, there is no way to know which of the three made a change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The log stores the database account. To tell people apart, each one needs their own. Class 15."
+    },
+    "vf-reg-06": {
+      "enunciado": "A role had its permission to delete taken away, and now deleting gives `42501`. That test tells you that everything else still works for it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It tests what was taken away. You still have to run what that role needs for its work, which may have broken. Class 16."
+    },
+    "vf-reg-07": {
+      "enunciado": "With a trigger that records every change, not even the table's owner can change a row without it being recorded.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The owner can turn the trigger off, change the row and turn it back on. The log works against those who are not owners. Class 15."
+    },
+    "vf-reg-08": {
+      "enunciado": "Two rows have the same receipt number. The table alone does not say whether there was one payment or two: you have to look outside, for example at the paper.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Both possibilities leave the same rows. Deleting one without finding out may remove a true payment. Class 16."
+    }
+  }
+}
