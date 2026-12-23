@@ -1,0 +1,73 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On a funicular, a sensor raises an alert if someone opens the brakes page. The test leaves every hour from the ticket-office network and today it always arrived. The sensor is on the ticket-office interface. They ask whether anyone opened that page from the workshop network. What do you answer?",
+      "opciones": [
+        "No: the sensor worked all day and raised no alert",
+        "That sensor can’t tell: workshop traffic doesn’t go through there",
+        "Probably yes: if there are no alerts, something is failing"
+      ],
+      "explicacion": "It isn’t known. The test proves the ticket-office path, and nothing else. The first makes a successful test say too much, and it’s the most likely mistake. The third turns silence into evidence of the opposite. You can look in the log of the server that holds the page, and then add a sensor and a test for the workshops."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a herbarium, an AI agent’s host only has to reach `fichas`, port 443. `fichas` saves to `imagenes` on 443, and `copias` fetches the files from both. Nothing else is allowed. What can someone who controls the agent reach, directly or through other hosts?",
+      "opciones": [
+        "Only `fichas`: it’s all the filter opens for it",
+        "`fichas` and, if they compromise it, `imagenes`",
+        "All three: `copias` is connected to everything"
+      ],
+      "explicacion": "`fichas` and, from there, `imagenes`. `copias` can’t be reached, because it’s the one that opens the connections: nobody has permission to start one towards it. The first counts only the direct step. The third looks at whether there’s a cable and not at which side opens the connection, as in class 2."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A framing workshop reviews its filter. One rule’s counter has been at zero for 20 days. Its comment says: “reason: quarterly balance; owner: accounting; review: 2027-02-01”. Today is 10 January. What do you do?",
+      "opciones": [
+        "Remove it: nobody used it in 20 days",
+        "Keep it for good: it has an owner and a reason",
+        "Keep it and ask accounting when it’s used"
+      ],
+      "explicacion": "You keep it and ask. Twenty days isn’t enough to see a task that runs every three months, so the zero doesn’t prove it’s unneeded. The comment doesn’t prove it’s still needed either: that’s why it has an owner and a date. The most likely mistake is taking the zero as an answer. It’s like a sensor’s silence: you need to know whether there was a chance to count."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a honey cooperative, a host asked for `subir.panal.example`, got `203.0.113.40` and sent 700 encrypted MB to that address. That host’s median is 20 MB per day. Which sentence goes under “observed”?",
+      "opciones": [
+        "“Someone uploaded the members’ spreadsheets to an outside site”",
+        "“It’s the backup: that’s why it sends more than on other days”",
+        "“It sent 700 MB to the address it got for that name”"
+      ],
+      "explicacion": "The third. It rests on the lookup and the flow, and doesn’t say what was inside, because it’s encrypted. The deviation is a reason to ask, not an explanation. The other two pick a story, a bad one and a good one, with the same data. Both can go under “not known”, with the record that would tell them apart: which program opened that connection."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A rule raises 100 alerts per week and 4 are useful. A change leaves it at 10 alerts, 3 of them useful. The 4 useful ones from before were four different problems. What do you still need to know to decide?",
+      "opciones": [
+        "Which problem was left without an alert and how much it matters",
+        "How many of the useless alerts still show up",
+        "Nothing: it went from 4% useful to 30% useful"
+      ],
+      "explicacion": "What is no longer seen. One in four problems was lost: it could be a test host or the payroll server. The third looks only at the half that improved, and it’s the most likely mistake. The second is already known: 10 minus 3, seven. If the change stays, you write down what no longer raises an alert, with a reason and a review date."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a card printer’s, a second ARP reply shows up: the router’s address appears with another MAC. That morning they replaced the router. The alert sensor worked fine all morning. Which piece of data best tells a replacement apart from a host posing as the router?",
+      "opciones": [
+        "That no other alert arrived after the change",
+        "The MAC on the new router’s label",
+        "That the network keeps working with the new MAC"
+      ],
+      "explicacion": "The label: it’s a source that doesn’t depend on what the network says. If it matches, the replacement explains the change. The network working tells you nothing, because a host posing as the router can also forward the traffic. No further alerts doesn’t help either: ARP doesn’t check who answers, and both cases would look the same."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. An AI agent reads a sawmill’s notices and writes the day’s summary. Today it wrote: “Nothing new: 0 alerts”. The list of notices is empty, with no test line. What should it have said?",
+      "opciones": [
+        "“Nothing new”, because there’s no alert to report",
+        "“There was an attack: someone deleted the list of notices”",
+        "“Today’s test is missing: it isn’t known whether anyone was watching”"
+      ],
+      "explicacion": "The third. A healthy list has at least test lines. A completely empty list says something was cut, not that things were calm. The summary made nothing up and still reassures without reason: that’s why it’s worth looking at the list and not only at the summary. The second jumps to one cause among many."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. An engraving studio gets into its network through a tunnel. The sensor’s test hasn’t arrived since yesterday. Whoever requests the test page gets a 200. The request is in today’s capture. Suricata by hand, over that capture, gives no alert. Yesterday someone changed the test page from `/prueba` to `/control`. Say at which step it’s cut, what evidence tells you, how you fix it and what you’d test again.",
+      "respuesta_modelo": "It’s cut at the rule: the request is in the capture, and not even repeating that step by hand gives an alert. The simplest explanation is that the rule looks for `/prueba` and now `/control` is requested. I’d make them match, in the rule or in whatever generates the test, and raise `rev` if I change the rule. Then I’d run Suricata again over the same capture, to see it now raises an alert, and the whole table: what’s allowed, what’s forbidden, one event per alert and the sensor turned off.",
+      "explicacion": "What decides it is the test by hand: it separates the rule from what comes after. If you said “the tunnel”, notice that the request arrived and is in the capture. If you fix the rule and run it again over the **same** capture, you changed only one thing. If you hadn’t written it down as a hypothesis, read the rule before touching it: yesterday’s change is a clue, not proof."
+    }
+  }
+}

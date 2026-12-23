@@ -1,0 +1,23 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A program watches the network and raises an alert if someone requests a forbidden page. It has raised nothing for a month. What tells you the most about whether the alert would still arrive?",
+      "opciones": [
+        "Seeing that the program is still running with no error messages",
+        "Making a harmless request that has to raise an alert",
+        "Asking everyone whether anyone requested the page"
+      ],
+      "explicacion": "The harmless request: it goes all the way, from the network to the list of notices. Seeing the program running looks like enough, and it’s the most likely mistake. It can be running and watching another interface, or writing to a file nobody reads. Asking helps you know whether there were requests, not whether the alert would arrive."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a map archive, the 11:00 test didn’t reach the notices. Whoever sent it got a 200, and the server’s log has it. What do you look at next?",
+      "opciones": [
+        "The rule: if there was no alert, it didn’t match the request",
+        "The filter: it may have cut the request too early",
+        "The capture: it’s the step after the last one that worked"
+      ],
+      "explicacion": "The capture. The server got the request, so the filter let it through. The next step is the sensor. Going straight to the rule skips that step: if the request isn’t in the capture, the rule had nothing to compare and changing it fixes nothing."
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa mira la red y avisa si alguien pide una página prohibida. Hace un mes que no avisa nada. ¿Qué te dice más sobre si el aviso todavía llegaría?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ver que el programa sigue abierto y sin mensajes de error",
+        "Hacer un pedido inofensivo que tenga que avisar",
+        "Preguntarles a todos si alguien pidió la página"
+      ],
+      "correcta": 1,
+      "explicacion": "El pedido inofensivo: recorre el camino entero, de la red a la lista de avisos. Ver el programa abierto parece suficiente y es el error más probable. Puede estar abierto y mirar otra interfaz, o avisar en un archivo que nadie lee. Preguntar sirve para saber si hubo pedidos, no si el aviso llegaría."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un archivo de mapas, la prueba de las 11:00 no llegó a los avisos. Quien la mandó recibió un 200, y el registro del servidor la tiene. ¿Qué mirás ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla: si no hubo aviso, es que no coincidió con el pedido",
+        "El filtro: puede haber cortado el pedido antes de tiempo",
+        "La captura: es el paso que sigue al último que anduvo"
+      ],
+      "correcta": 2,
+      "explicacion": "La captura. El servidor recibió el pedido, así que el filtro lo dejó pasar. El paso siguiente es el sensor. Ir directo a la regla saltea ese paso: si el pedido no está en la captura, la regla no tuvo nada que comparar y cambiarla no arregla nada."
+    }
+  ]
+}

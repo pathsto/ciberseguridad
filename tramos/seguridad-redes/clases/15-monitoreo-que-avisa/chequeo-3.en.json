@@ -1,0 +1,28 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "At the diving school it’s 9:40 UTC and the last pass is from 08:00:08. There’s one round per hour. Which line shows that something was cut?",
+      "opciones": [
+        "None: there’s no `FALLA`",
+        "The missing one, from the 9:00 round",
+        "The one from 8:00, which took 8 seconds"
+      ],
+      "explicacion": "The missing one. At 9:00 there had to be a new pass, with `bien` (fine) or with `FALLA` (failure). If there’s neither, the script didn’t run or couldn’t write. It’s the mistake the reading shows: expecting the program that went down to tell you it went down. “Nobody requested the files” doesn’t hold either: the test only comes from `aulas` and says nothing about the other zones or that alert."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A network had one access too many. They remove it and test that it now fails. That’s all they test. Which problem can stay hidden?",
+      "opciones": [
+        "That the change cut a necessary access or the sensor’s test",
+        "That the extra access is still open from that same host",
+        "That the filter now has one rule fewer than before"
+      ],
+      "explicacion": "The first. A filter that cuts everything also passes that test. That’s why, after a fix, you go through what’s allowed, what’s forbidden, one event per alert and the sensor turned off. The second is exactly what they tested. The third is true and isn’t a problem: it was the goal."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A script sends an email if the test is missing. Someone suggests: “Have it also send an email if the script goes down.” What’s the problem, and what would you do?",
+      "respuesta_modelo": "If the script goes down, it can’t send anything. I’d have it leave a line with the time on every pass, also when everything is fine, and have something else check that time: a person at 9 or a program on another host.",
+      "explicacion": "What watches has to be outside what is watched. If you suggested a second script on the same host, it helps if only the first one goes down, and not if the host is turned off. It’s worth saying which failure your idea covers and which it doesn’t."
+    }
+  }
+}

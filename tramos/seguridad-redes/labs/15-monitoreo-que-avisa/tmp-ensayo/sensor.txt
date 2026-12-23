@@ -1,4 +1,0 @@
-# Los sensores corren en r1. Suricata lee después toda la carpeta captura/.
-tcpdump -i taller0 -U -w captura/taller.pcap
-tcpdump -i ofi0 -U -w captura/oficina.pcap
-tcpdump -i agente0 -U -w captura/agente.pcap

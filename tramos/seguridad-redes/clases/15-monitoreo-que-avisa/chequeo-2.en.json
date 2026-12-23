@@ -1,0 +1,23 @@
+{
+  "original": "000000000000",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "At the spinning-top factory, the test from `ventas` is in the capture and Suricata, run by hand, gives an alert with `ronda=42`. The `eve.json` the script reads ends at `ronda=41`. At which step was it cut?",
+      "opciones": [
+        "Log: today’s alert isn’t in the file being read",
+        "Rule: with no alert in `eve.json`, nothing matched",
+        "Notice: the script should have passed on `ronda=41`"
+      ],
+      "explicacion": "At the log. By hand it raises an alert, so the rule matches. The file the script reads stayed at the previous round: Suricata didn’t run, or wrote to another folder. The second option is the most likely mistake, because it only looks at `eve.json`. And the script was right not to use 41: that was the test from another hour."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. When you stop a capture, `tcpdump` shows `50000 packets captured` and `150 packets dropped by kernel`. You look for a request and it isn’t there. What do you write?",
+      "opciones": [
+        "“There was no request: less than 1% was lost”",
+        "“It isn’t in the capture, and at least 150 packets are missing”",
+        "“The request was among the 150 that were lost”"
+      ],
+      "explicacion": "The second says what is known. 150 out of 50,150 is 0.3%, a low loss for the sensor, but nobody knows what was in those packets. The first uses a good percentage to deny a fact, and it’s the most likely mistake. The third claims the opposite with the same lack of evidence. The server’s log could settle it."
+    }
+  }
+}

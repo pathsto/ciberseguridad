@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En la escuela de buceo son las 9:40 UTC y la última pasada es de las 08:00:08. Hay una ronda por hora. ¿Qué renglón muestra que algo se cortó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: no hay ninguna `FALLA`",
+        "El que falta, el de la ronda de las 9:00",
+        "El de las 8:00, que tardó 8 segundos"
+      ],
+      "correcta": 1,
+      "explicacion": "El que falta. A las 9:00 tenía que haber una pasada nueva, con `bien` o con `FALLA`. Si no hay ninguna de las dos, el script no corrió o no pudo escribir. Es el error que muestra la lectura: esperar que el programa que se cayó avise que se cayó. Tampoco se sostiene «nadie pidió los legajos»: la prueba sale solo de `aulas` y no dice nada de las otras zonas ni de esa alerta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una red había un acceso de más. Lo sacan y prueban que ahora falla. Es lo único que prueban. ¿Qué problema puede quedar escondido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el cambio haya cortado un acceso necesario o la prueba del sensor",
+        "Que el acceso de más siga abierto desde ese mismo equipo",
+        "Que el filtro tenga ahora una regla menos que antes"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Un filtro que corta todo también pasa esa prueba. Por eso, después de un arreglo se vuelve a pasar lo permitido, lo prohibido, un evento por alerta y el sensor apagado. La segunda es justo lo que probaron. La tercera es cierta y no es un problema: era lo que se buscaba."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un script manda un correo si falta la prueba. Alguien propone: «Que también mande un correo si el script se cae». ¿Qué problema tiene, y qué harías?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Si el script se cae, no puede mandar nada. Haría que deje un renglón con la hora en cada pasada, también cuando está todo bien, y que otra cosa revise esa hora: una persona a las 9 o un programa en otro equipo.",
+      "explicacion": "Lo que vigila tiene que estar afuera de lo vigilado. Si propusiste un segundo script en el mismo equipo, ayuda si se cae solo el primero, y no si se apaga el equipo. Conviene decir qué falla cubre tu idea y cuál no."
+    }
+  ]
+}
