@@ -1,7 +1,9 @@
 ---
-original: 9c791b388fff
+original: b44144f84055
 ---
 # A handwritten request and eight failures
+
+The practice adds up to 175 minutes in five parts. You can stop at the end of any of them: the “To pick up later” note says what to keep so you can carry on another day.
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the lab’s README, `man curl` and the linked pages. It’s for looking up how something is written, not for being given the result. In part 5, **no help**. Everything is free and needs no account.
 
@@ -18,6 +20,23 @@ The lab listens only on `127.0.0.1`. The only lookup that may leave your machine
 
 **If something fails, don’t go on to the next step.** Write down the command and the message, and look at “If something fails” in the README. You can close the server with Ctrl-C and open it again whenever you like: it stores nothing.
 
+**A short glossary.** There’s a single lab for both languages, so its paths and messages stay in Spanish. These are the ones you’ll need to read:
+
+| In the lab | Meaning |
+| --- | --- |
+| `/precio`, `/horario`, `/lista` | price, opening hours, list |
+| `/lenta`, `/cortada` | slow, cut off |
+| `/deposito`, `/falla` | warehouse, failure |
+| `ferreteria`, `mostrador` | hardware store, counter |
+| `mando`, `llegaron` | I’m sending, arrived |
+| `último byte`, `fin de la conexión` | last byte, end of the connection |
+| `abierta`, `pedido` | opened, request |
+| `la cerró el servidor`, `la cierra el servidor` | closed by the server |
+| `la cerró el cliente` | closed by the client |
+| `no pudo hablar con el puerto` | couldn’t talk to port |
+| `conexión: … s`, `salida` (in part 4) | connection time in seconds, exit code |
+| `conexiones nuevas` | new connections |
+
 ## 1. A handwritten request (30 min)
 
 1. **From memory**, draw a request and a response with their parts. Then read, in [HTTP messages](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages), the introduction, “HTTP requests” and “HTTP responses.” Write down what they have in common, what changes in the first line and which part may be missing. Correct your drawing.
@@ -32,8 +51,6 @@ The lab listens only on `127.0.0.1`. The only lookup that may leave your machine
 
 4. **The prediction.** For each file, write down which code the server is going to answer and whether it’s going to take long.
 5. Check with `python3 enviar.py uno.txt`, and do the same with the other two. `enviar.py` doesn’t know HTTP: it sends the file as it is and reads until the server closes. With `uno.txt`, compare when the last byte arrived and when the connection ended. Who should have noticed that the response was already complete, and from which piece of data?
-
-   The lab’s output is in Spanish. In `enviar.py`, “último byte” is the last byte, “fin de la conexión” is the end of the connection, and “la cerró el servidor” means the server closed it. In the server’s log, “abierta” is opened, “pedido” is request, “la cierra el servidor” means the server closes it, and “la cerró el cliente” means the client closed it.
 
 Without Linux: **output A**.
 
@@ -84,7 +101,7 @@ pedir() {
 }
 ```
 
-On 8012 there’s the hardware store; on 8013, the counter, which is an intermediary; 8014 doesn’t answer, and on 8015 there’s nobody. 8014 relies on a Linux behaviour: on another system it may give something else. In the output, “conexión” is the connection time and “salida” is the exit code.
+On 8012 there’s the hardware store; on 8013, the counter, which is an intermediary; 8014 doesn’t answer, and on 8015 there’s nobody. 8014 relies on a Linux behaviour: on another system it may give something else.
 
 **Before you start**, `pedir 8012 /precio` has to give 200 and exit code 0. If it gives 7, the server is closed: it closes on its own after 90 minutes. Open it again. If you stop and open another terminal, define `pedir` again.
 

@@ -1,5 +1,7 @@
 # Un pedido a mano y ocho fallas
 
+La práctica suma 175 minutos en cinco partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar para seguir otro día.
+
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, el README del laboratorio, `man curl` y las páginas enlazadas. Sirve para buscar cómo se escribe algo, no para que te den el resultado. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
