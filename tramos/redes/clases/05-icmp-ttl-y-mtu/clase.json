@@ -1,7 +1,7 @@
 {
   "id": "redes/05",
   "titulo": "Cuando un paquete no llega: ICMP, TTL y MTU",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "borrador",
   "saber_antes": [
     "Leer el número de error que devuelve el kernel cuando una llamada falla, como en la clase 7 de Arquitectura de computadoras y sistemas operativos.",
@@ -24,7 +24,7 @@
     "Leer una traza con asteriscos sin afirmar más de lo que muestra."
   ],
   "requiere": [
-    "arquitectura-so/13"
+    "redes/04"
   ],
   "minutos": 300,
   "bibliografia": [

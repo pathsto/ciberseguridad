@@ -1,5 +1,5 @@
 {
-  "original": "78f065ec1b53",
+  "original": "7c131119be80",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -243,7 +243,7 @@
     },
     "kernel-tcp": {
       "titulo": "The Linux Kernel documentation: IP Sysctl",
-      "por_que": "Classes 3, 4, 6, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+      "por_que": "Classes 3, 4, 6, 8 and 9. Read: arp_evict_nocarrier, ip_forward, IPv6 conf/all/forwarding and forwarding, rp_filter, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled, that in IPv6 it is a different setting and makes the machine ignore announcements from other routers unless accept_ra is 2, whether neighbours are forgotten when an interface loses its link, and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
     },
     "man-bridge": {
       "titulo": "bridge(8)",
@@ -343,7 +343,7 @@
     },
     "man-ip-link": {
       "titulo": "ip-link(8)",
-      "por_que": "Classes 3 and 6. Read: address, netns, the bridge (stp_state, mcast_snooping) and veth types, master, fdb_flush and addrgenmode. These are the commands the labs use to build switches and cables."
+      "por_que": "Classes 3 and 6. Read: address, netns, the bridge (stp_state, mcast_snooping) and veth types, master, fdb_flush and addrgenmode. These are the commands the labs use to build switches and cables, empty what the switch learned on a port and choose how the final part of an IPv6 address is formed."
     },
     "man-arpwatch": {
       "titulo": "arpwatch(8)",

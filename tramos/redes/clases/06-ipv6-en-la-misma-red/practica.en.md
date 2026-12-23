@@ -1,5 +1,5 @@
 ---
-original: b410e812d8e1
+original: cbbfb79144c4
 ---
 # Where it comes from and how far it reaches
 
@@ -132,7 +132,7 @@ It’s two halves of 25 minutes. With a virtual machine, the first takes about 4
    In the capture, look at what comes just before the first `echo request`. **Since it hasn’t been run, we can’t guarantee which of these two cases you’ll see:**
 
    - **The question appears:** a `neighbor solicitation` from `caja` and a `neighbor advertisement` from `r1`. Write down which address the question goes to and compare its ending with the one you were looking for.
-   - **It doesn’t appear:** `caja` already knew `r1`’s physical address. Look further up for a message sent by `r1`, such as a `neighbor solicitation` or a `router advertisement`: it may have carried it. Write down which one it was and repeat the command once.
+   - **It doesn’t appear:** `caja` already knew `r1`’s physical address. Look further up for a message sent by `r1`, such as a `neighbor solicitation`: it may have carried it. This lab’s `router advertisement` messages don’t. Write down which one it was and repeat the command once.
 
    In both cases, `sudo ip -n rd6-caja -6 neigh` has to show `r1` with its MAC, `00:00:5e:00:53:01`. They go in a single command so that nothing arrives in between.
 4. Predict and test three more: `2001:db8:20::30`, `192.168.20.30` and `fe80::200:5eff:fe00:5330%eth0`.

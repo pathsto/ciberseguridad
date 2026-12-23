@@ -107,7 +107,7 @@ Son dos mitades de 25 minutos. Con máquina virtual, la primera lleva unos 45, s
    Mirá en la captura lo que hay justo antes del primer `echo request`. **Como no se corrió, no podemos asegurarte cuál de estos dos casos vas a ver:**
 
    - **Aparece la pregunta:** un `neighbor solicitation` de la caja y un `neighbor advertisement` de `r1`. Anotá a qué dirección va la pregunta y compará su final con la que buscabas.
-   - **No aparece:** la caja ya conocía la dirección física de `r1`. Buscá más arriba un mensaje que haya mandado `r1`, como un `neighbor solicitation` o un `router advertisement`: pudo traerla. Anotá cuál fue y repetí la orden una vez.
+   - **No aparece:** la caja ya conocía la dirección física de `r1`. Buscá más arriba un mensaje que haya mandado `r1`, como un `neighbor solicitation`: pudo traerla. Los `router advertisement` de este laboratorio no la llevan. Anotá cuál fue y repetí la orden una vez.
 
    En los dos casos, `sudo ip -n rd6-caja -6 neigh` tiene que mostrar a `r1` con su MAC, `00:00:5e:00:53:01`. Van en una sola orden para que no llegue nada en el medio.
 4. Predecí y probá otras tres: `2001:db8:20::30`, `192.168.20.30` y `fe80::200:5eff:fe00:5330%eth0`.

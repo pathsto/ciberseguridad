@@ -1,7 +1,7 @@
 {
   "id": "redes/02",
   "titulo": "Direcciones IP y prefijos: quién está en mi red",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "estado": "borrador",
   "saber_antes": [
     "Separar una dirección de memoria en número de página y offset, como en la clase 2 del tramo Arquitectura de computadoras y sistemas operativos.",
@@ -23,7 +23,7 @@
     "Encontrar en un plano qué equipo tiene mal la dirección o el prefijo, y justificarlo con evidencia."
   ],
   "requiere": [
-    "arquitectura-so/16"
+    "redes/01"
   ],
   "minutos": 300,
   "bibliografia": [

@@ -1,3 +1,6 @@
+---
+original: f9eb19552215
+---
 # Dividing a block of addresses
 
 A short Python program that says whether an address plan meets a case's conditions. It opens no connections, doesn't change your machine's network and needs neither administrator permissions nor internet access. Both cases are fictional.
