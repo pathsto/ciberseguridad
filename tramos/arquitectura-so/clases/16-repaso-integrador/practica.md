@@ -351,7 +351,7 @@ Ahora sí, abrí `rotura.txt` (en papel, la solución) y compará el número con
 
 **Esto es un ensayo.** No reemplaza la evaluación, donde otra persona repregunta sobre algo que no preparaste, ni a los dos pares que revisan el proyecto. Una lista propia puede marcar de más. Lo que te dice es si estás para pedir el oral.
 
-**Para aprobar el tramo también cuentan los desafíos.** Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad. El plan prevé tres, además del proyecto y del oral. No hay ninguno publicado: hoy nadie puede aprobar todavía el tramo. El ensayo y el proyecto los podés preparar igual.
+**Para aprobar el tramo también cuentan los desafíos.** Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad. El plan prevé tres, además del proyecto, de la práctica en vivo y del oral, que toma parte de uno de esos desafíos. No hay ninguno publicado: hoy nadie puede aprobar todavía el tramo. El ensayo y el proyecto los podés preparar igual.
 
 ### En tu máquina virtual (aparte, unos 30 minutos)
 

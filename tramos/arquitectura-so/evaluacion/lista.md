@@ -10,7 +10,8 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 1. Antes de comparar, anotá tu confianza de 1 (muy poca) a 5 (mucha) en cada criterio.
 2. Marcá una casilla solo si podés copiar, al lado y en tu hoja, **la frase o la cuenta tuya que la muestra**. Una casilla sin frase no cuenta. Lo que se dijo en general, sin usar el caso, tampoco.
 3. Si tu respuesta es otra y se sostiene con los datos del caso, vale. «Para comparar» trae una respuesta de referencia, no la única.
-4. Después de marcar, compará con tu confianza: ¿dónde creías saber más de lo que mostraste?
+4. Si la frase dice un hecho o una cuenta que los datos del caso o «Para comparar» desmienten, no marca la casilla, aunque esté bien escrita. Tampoco la marca si otra frase tuya sobre lo mismo la contradice. Corregirla sirve para aprender; para marcarla, volvé a mostrarlo en otro caso. La predicción es la excepción: puede no haberse cumplido, si la escribiste antes y decís qué suposición falló.
+5. Después de marcar, compará con tu confianza: ¿dónde creías saber más de lo que mostraste?
 
 No se suma por estilo, largo ni fluidez.
 
@@ -36,11 +37,11 @@ Logrado:
 
 - [ ] Comparé por lo menos dos causas que darían el mismo síntoma en este caso.
 - [ ] Elegí una salida que da distinto según cuál sea la causa, y dije qué daría con cada una.
-- [ ] Nombré la causa que queda en pie y el dato del caso que la sostiene.
+- [ ] Nombré la causa que queda en pie y el dato del caso que la sostiene. Si el caso pide una cuenta, la hice y cierra con los datos.
 
 Destacado:
 
-- [ ] Dije qué dato, si apareciera, me haría cambiar de causa.
+- [ ] Agregué una causa posible que ni las preguntas ni las propuestas del caso nombran, y dije qué dato la descarta o la deja abierta.
 
 ## 3. Reparar · esencial
 
@@ -53,7 +54,7 @@ Logrado:
 
 Destacado:
 
-- [ ] Dije qué precio tiene mi arreglo, o qué otro arreglo también serviría.
+- [ ] Dije cómo volvería atrás si mi arreglo sale mal, o cómo me enteraría si la falla vuelve.
 
 ## 4. Explicar el mecanismo · esencial
 

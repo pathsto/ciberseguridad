@@ -1,5 +1,5 @@
 ---
-original: 17286e2cace6
+original: 0c42ebeaed35
 ---
 
 # Checklist for Computer Architecture and Operating Systems
@@ -14,7 +14,8 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 1. Before comparing, write down your confidence from 1 (very little) to 5 (a lot) for each criterion.
 2. Tick a box only if you can copy, next to it on your sheet, **the sentence or calculation of yours that shows it**. A box without a sentence does not count. Neither does something said in general, without using the case.
 3. If your answer is a different one and the facts of the case support it, it counts. “To compare” has a reference answer, not the only one.
-4. After ticking, compare with your confidence: where did you think you knew more than you showed?
+4. If the sentence states a fact or a calculation that the case's data or “To compare” contradicts, it does not tick the box, however well written it is. Nor does it if another sentence of yours on the same point contradicts it. Correcting it helps you learn; to tick it, show it again in another case. The prediction is the exception: it may not have come true, as long as you wrote it beforehand and say which assumption failed.
+5. After ticking, compare with your confidence: where did you think you knew more than you showed?
 
 Style, length and fluency earn nothing.
 
@@ -40,11 +41,11 @@ Achieved:
 
 - [ ] I compared at least two causes that would give the same symptom in this case.
 - [ ] I chose an output that comes out different depending on the cause, and said what it would give with each one.
-- [ ] I named the cause left standing and the fact from the case that supports it.
+- [ ] I named the cause left standing and the fact from the case that supports it. If the case asks for a calculation, I did it and it fits the data.
 
 Outstanding:
 
-- [ ] I said which fact, if it appeared, would make me change to another cause.
+- [ ] I added a possible cause that neither the questions nor the proposals in the case name, and said which fact rules it out or leaves it open.
 
 ## 3. Repair · essential
 
@@ -57,7 +58,7 @@ Achieved:
 
 Outstanding:
 
-- [ ] I said what price my fix has, or which other fix would also work.
+- [ ] I said how I would go back if my fix goes wrong, or how I would find out if the failure comes back.
 
 ## 4. Explain the mechanism · essential
 

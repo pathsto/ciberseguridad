@@ -1,5 +1,5 @@
 ---
-original: 5d8ab32b2d16
+original: 0fcf9d239980
 ---
 
 # Computer Architecture and Operating Systems assessment
@@ -21,9 +21,9 @@ It covers classes 1 to 16. It does not replace what the path requires to pass th
 
 - **The three planned challenges.** A challenge is a problem without steps or hints, which shows whether you have mastered a unit. None have been published yet.
 - **The project**, a server set up with scripts, which two peers review.
-- **The live practice and the oral without help**, with another person: diagnosing and repairing a real system, defending a decision and answering questions from two previous stages.
+- **The live practice and the oral without help**, with another person. In the practice, diagnosing and repairing a system that does not work, on a virtual machine without a connection. In the oral, solving part of a challenge chosen at random with a new instance, explaining a decision, predicting the effect of a change and checking it, and answering questions from two previous stages.
 
-**“Passed for you” and passing the stage are two different things.** The first is the rule on this page: you mark it yourself, with evidence, and it can be met today. The second is decided by the path, with the challenges, the project and the oral. Since the challenges have not been published, nobody can pass the stage yet.
+**“Passed for you” and passing the stage are two different things.** The first is the rule on this page: you mark it yourself, with evidence, and it can be met today. The second is decided by the path, with the challenges, the project, the live practice and the oral. Since the challenges have not been published, nobody can pass the stage yet.
 
 ## The criteria
 
@@ -65,6 +65,8 @@ When both things hold at the same time:
 - **All five criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
 - **The true or false test passed** (26 points or more out of 32, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the cases do not ask for cache calculations, page tables, Windows or PowerShell, and only the test deals with those.
 
+Once there are published challenges, a third is added: their automatic tests have to pass.
+
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 
 **The thresholds are design decisions, not research results.** They are the 26 points out of 32 (81 %, similar to the other kits), the minimum of 2 per criterion, the 4 statements per criterion and the one-day wait. They will be adjusted when there is data from the people taking the stage.
@@ -83,27 +85,33 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 - When the attempt closes, the score per criterion is shown, along with each statement and its answer. The explanation appears for the ones you got wrong or left at “I don't know”, and names the class to review.
 - If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has 8 statements and 4 are drawn: on the second attempt you have already seen, on average, half of the ones you get, and on the third, three out of four. If you try again straight away, you may pass by remembering what you saw.
 
-**Why guessing does not pay.** With +1 and −1, guessing adds 0 on average, and “I don't know” always adds 0. Probability of reaching the total score (26 or more) depending on how many of the 32 you know, if you guess the rest or say “I don't know”:
+**Is it better to guess or to say “I don't know”?** A correct answer adds 1, a wrong one takes away 1 and “I don't know” adds 0. Guessing adds 0 on average.
 
-| You know | Guessing the rest | “I don't know” for the rest |
-|---|---|---|
-| 0 | 1.3 in a million | 0 |
-| 20 | 7.3 % | 0 |
-| 22 | 17.2 % | 0 |
-| 24 | 36.3 % | 0 |
-| 25 | 50 % | 0 |
-| 26 | 65.6 % | 100 % |
-| 28 | 93.8 % | 100 % |
-| 30 | 100 % | 100 % |
+- **If you know 26 or more, and at least 2 in each criterion, it pays to say “I don't know” for the rest:** you are sure to pass. Guessing can make you fail. For example, you know 30 and the 2 you are missing are in the same criterion: if you get both wrong, you score 28, but that criterion ends up at 0 and you do not pass.
+- **If you are missing either of those two things, you do not pass with “I don't know”.** By guessing you may pass by luck, at most half the time. That result does not say you know the subject. “I don't know” shows you what to review before another attempt.
 
-The numbers come from the binomial distribution with probability 1/2 per guessed statement, and they look only at the total: the minimum per criterion makes it harder. If you know 26 or more, it pays to say “I don't know” for what you do not know. If you are close, guessing is sometimes enough: someone who knows 24 reaches the total one time in three. That is why the test does not decide on its own.
+This is the probability of passing, with the minimum per criterion included, if you guess all the ones you do not know:
+
+| You know | Probability of passing by guessing the rest |
+|---|---|
+| 0 | 1 in a million |
+| 20 | between 3 % and 6 % |
+| 22 | between 7 % and 15 % |
+| 24 | between 10 % and 36 % |
+| 25 | between 16 % and 50 % |
+| 26 | between 23 % and 66 % |
+| 28 | between 31 % and 94 % |
+| 30 | between 75 % and 100 % |
+
+The lowest number applies when the ones you do not know are gathered in as few criteria as possible. The highest, when they are spread as evenly as possible across the eight. The calculations assume that each guessed statement comes out right half the time and that you get none of the ones you know wrong. The values are rounded.
 
 **How the bank is written.**
 
 - 32 true statements and 32 false ones: 4 and 4 in each criterion, 2 and 2 in each class.
-- True and false statements are of similar length, and none depends on a word like “always” or “never”.
+- True and false statements are of similar length. None depends on a word like “always” or “never”, and there are true ones that say “enough”, “proves” or “because”, and false ones that say “can” or “is what you would expect”, so that they cannot be answered by their form.
 - When the answer changes with the system, the statement names it: Linux, Windows, Debian, Bash or PowerShell.
 - The bank does not use the situations in [`casos.md`](casos.md) or give away their cause.
+- Several statements take up an idea from the classes with different data: having done the self-assessments helps, and remembering their answers is not enough.
 - The situations are fictional. What they state comes from the stage's classes and their sources.
 
 ## Sources
@@ -113,7 +121,7 @@ The numbers come from the binomial distribution with probability 1/2 per guessed
 - Cap on descriptors per process and on threads per account: [getrlimit(2)](https://man7.org/linux/man-pages/man2/getrlimit.2.html), [open(2)](https://man7.org/linux/man-pages/man2/open.2.html), [proc_pid_fd(5)](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html) and [proc_pid_limits(5)](https://man7.org/linux/man-pages/man5/proc_pid_limits.5.html). What happens when a process ends: [_exit(2)](https://man7.org/linux/man-pages/man2/_exit.2.html).
 - Attaching to a process and cutting off one that takes too long: [strace(1)](https://manpages.debian.org/trixie/strace/strace.1.en.html) and [timeout(1)](https://manpages.debian.org/trixie/coreutils/timeout.1.en.html), from Debian 13. A read that waits for a device: [termios(3)](https://man7.org/linux/man-pages/man3/termios.3.html).
 - Names, inodes and links: [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html), [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html), [symlink(7)](https://man7.org/linux/man-pages/man7/symlink.7.html) and [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html).
-- Mounts in containers: [mount(2)](https://man7.org/linux/man-pages/man2/mount.2.html), and Docker's [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) and [Start containers automatically](https://docs.docker.com/engine/containers/start-containers-automatically/). That the mount of a single file stays tied to its inode is described in [moby/moby, issue 15793](https://github.com/moby/moby/issues/15793). That the symbolic link is followed when mounting is deduced from mount(2) and path_resolution(7): the Docker documentation we read does not say it in those words.
+- Mounts in containers: [mount(2)](https://man7.org/linux/man-pages/man2/mount.2.html), and Docker's [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) and [Start containers automatically](https://docs.docker.com/engine/containers/start-containers-automatically/). That the mount of a single file stays tied to its inode is described in [moby/moby, issue 15793](https://github.com/moby/moby/issues/15793). That `docker restart` follows the symbolic link again is not in the Docker documentation we read: it comes from its code. It stores the path as text ([linux_parser.go](https://github.com/moby/moby/blob/v28.5.1/volume/mounts/linux_parser.go#L370)) and sets up the mounts again on every start ([start.go](https://github.com/moby/moby/blob/v28.5.1/daemon/start.go#L154-L161)), in version 28.5.1. We did not run it.
 
 **For the way of assessing:**
 

@@ -17,9 +17,9 @@ Cubre las clases 1 a 16. No reemplaza lo que el camino pide para aprobar el tram
 
 - **Los tres desafíos previstos.** Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad. Todavía no hay ninguno publicado.
 - **El proyecto**, un servidor montado con scripts, que revisan dos pares.
-- **La práctica en vivo y el oral sin ayuda**, con otra persona: diagnosticar y reparar un sistema de verdad, defender una decisión y contestar preguntas de dos tramos anteriores.
+- **La práctica en vivo y el oral sin ayuda**, con otra persona. En la práctica, diagnosticar y reparar un sistema que no funciona, en una máquina virtual sin conexión. En el oral, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo, y contestar preguntas de dos tramos anteriores.
 
-**«Aprobado para vos» y aprobar el tramo son dos cosas distintas.** La primera es la regla de esta página: la corregís vos, con evidencia, y hoy se puede cumplir. La segunda la decide el camino, con los desafíos, el proyecto y el oral. Como los desafíos no están publicados, hoy nadie puede aprobar todavía el tramo.
+**«Aprobado para vos» y aprobar el tramo son dos cosas distintas.** La primera es la regla de esta página: la corregís vos, con evidencia, y hoy se puede cumplir. La segunda la decide el camino, con los desafíos, el proyecto, la práctica en vivo y el oral. Como los desafíos no están publicados, hoy nadie puede aprobar todavía el tramo.
 
 ## Los criterios
 
@@ -61,6 +61,8 @@ Cuando se cumplen las dos cosas a la vez:
 - **Los cinco criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
 - **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell, y de eso solo se ocupa el examen.
 
+Cuando haya desafíos publicados, se suma una tercera: que pasen sus pruebas automáticas.
+
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
 **Los umbrales son decisiones de diseño, no resultados de una investigación.** Son los 26 puntos de 32 (el 81 %, parecido al de los otros kits), el mínimo de 2 por criterio, las 4 afirmaciones por criterio y el día de espera. Se van a ajustar cuando haya datos de quienes cursen.
@@ -79,27 +81,33 @@ No se promedia: un criterio en «todavía no» no se compensa con otro en «dest
 - Al cerrar el intento se muestran el puntaje por criterio y cada afirmación con su respuesta. La explicación aparece en las que fallaste o dejaste en «No sé», y nombra la clase para repasar.
 - Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 afirmaciones y se sortean 4: en el segundo intento ya viste, en promedio, la mitad de las que te tocan, y en el tercero, tres de cada cuatro. Si intentás enseguida, podés aprobar por recordar lo que viste.
 
-**Por qué no conviene adivinar.** Con +1 y −1, adivinar suma 0 en promedio, y «No sé» suma 0 siempre. Probabilidad de alcanzar el puntaje total (26 o más) según cuántas de las 32 sabés, si adivinás el resto o si decís «No sé»:
+**¿Conviene adivinar o decir «No sé»?** Un acierto suma 1, un error resta 1 y «No sé» suma 0. Adivinar suma 0 en promedio.
 
-| Sabés | Adivinando el resto | Con «No sé» en el resto |
-|---|---|---|
-| 0 | 1,3 en un millón | 0 |
-| 20 | 7,3 % | 0 |
-| 22 | 17,2 % | 0 |
-| 24 | 36,3 % | 0 |
-| 25 | 50 % | 0 |
-| 26 | 65,6 % | 100 % |
-| 28 | 93,8 % | 100 % |
-| 30 | 100 % | 100 % |
+- **Si sabés 26 o más, y al menos 2 de cada criterio, te conviene decir «No sé» en el resto:** aprobás seguro. Adivinar puede hacerte perder. Por ejemplo, sabés 30 y las 2 que faltan son del mismo criterio: si errás las dos, sumás 28, pero ese criterio queda en 0 y no aprobás.
+- **Si te falta alguna de las dos cosas, con «No sé» no aprobás.** Adivinando podés aprobar por suerte, como mucho la mitad de las veces. Ese resultado no dice que sepas el tema. «No sé» te muestra qué repasar antes de otro intento.
 
-Los números salen de la distribución binomial con probabilidad 1/2 por afirmación adivinada, y miran solo el total: el mínimo por criterio lo hace más difícil. A quien sabe 26 o más le conviene decir «No sé» en lo que no sabe. A quien está cerca, adivinar a veces le alcanza: quien sabe 24 llega al total una vez de cada tres. Por eso el examen no decide solo.
+Esta es la probabilidad de aprobar, con el mínimo por criterio incluido, si adivinás todas las que no sabés:
+
+| Sabés | Probabilidad de aprobar adivinando el resto |
+|---|---|
+| 0 | 1 en un millón |
+| 20 | entre 3 % y 6 % |
+| 22 | entre 7 % y 15 % |
+| 24 | entre 10 % y 36 % |
+| 25 | entre 16 % y 50 % |
+| 26 | entre 23 % y 66 % |
+| 28 | entre 31 % y 94 % |
+| 30 | entre 75 % y 100 % |
+
+El número más bajo vale cuando las que no sabés se juntan en la menor cantidad posible de criterios. El más alto, cuando están repartidas lo más parejo posible entre los ocho. Las cuentas suponen que cada afirmación adivinada sale bien la mitad de las veces y que no errás ninguna de las que sabés. Los valores están redondeados.
 
 **Cómo está escrito el banco.**
 
 - 32 afirmaciones verdaderas y 32 falsas: 4 y 4 en cada criterio, 2 y 2 en cada clase.
-- Las verdaderas y las falsas tienen un largo parecido, y ninguna depende de una palabra como «siempre» o «nunca».
+- Las verdaderas y las falsas tienen un largo parecido. Ninguna depende de una palabra como «siempre» o «nunca», y hay verdaderas que dicen «alcanza», «prueba» o «porque», y falsas que dicen «puede» o «es lo esperable», para que no se respondan por la forma.
 - Cuando la respuesta cambia según el sistema, la afirmación lo nombra: Linux, Windows, Debian, Bash o PowerShell.
 - El banco no usa las situaciones de [`casos.md`](casos.md) ni adelanta su causa.
+- Varias afirmaciones retoman una idea de las clases con otros datos: haber hecho las autoevaluaciones ayuda, y acordarse de sus respuestas no alcanza.
 - Las situaciones son ficticias. Lo que afirman sale de las clases del tramo y de sus fuentes.
 
 ## Fuentes
@@ -109,7 +117,7 @@ Los números salen de la distribución binomial con probabilidad 1/2 por afirmac
 - Tope de descriptores por proceso y de hilos por cuenta: [getrlimit(2)](https://man7.org/linux/man-pages/man2/getrlimit.2.html), [open(2)](https://man7.org/linux/man-pages/man2/open.2.html), [proc_pid_fd(5)](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html) y [proc_pid_limits(5)](https://man7.org/linux/man-pages/man5/proc_pid_limits.5.html). Qué pasa cuando un proceso termina: [_exit(2)](https://man7.org/linux/man-pages/man2/_exit.2.html).
 - Engancharse a un proceso y cortar uno que tarda: [strace(1)](https://manpages.debian.org/trixie/strace/strace.1.en.html) y [timeout(1)](https://manpages.debian.org/trixie/coreutils/timeout.1.en.html), de Debian 13. Una lectura que espera a un dispositivo: [termios(3)](https://man7.org/linux/man-pages/man3/termios.3.html).
 - Nombres, inodes y enlaces: [rename(2)](https://man7.org/linux/man-pages/man2/rename.2.html), [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html), [symlink(7)](https://man7.org/linux/man-pages/man7/symlink.7.html) y [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html).
-- Montajes en contenedores: [mount(2)](https://man7.org/linux/man-pages/man2/mount.2.html), [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) y [Start containers automatically](https://docs.docker.com/engine/containers/start-containers-automatically/), de Docker. Que el montaje de un archivo suelto queda atado a su inode está descrito en [moby/moby, issue 15793](https://github.com/moby/moby/issues/15793). Que el enlace simbólico se siga al montar se deduce de mount(2) y path_resolution(7): la documentación de Docker que leímos no lo dice con esas palabras.
+- Montajes en contenedores: [mount(2)](https://man7.org/linux/man-pages/man2/mount.2.html), [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) y [Start containers automatically](https://docs.docker.com/engine/containers/start-containers-automatically/), de Docker. Que el montaje de un archivo suelto queda atado a su inode está descrito en [moby/moby, issue 15793](https://github.com/moby/moby/issues/15793). Que `docker restart` vuelva a seguir el enlace simbólico no está en la documentación de Docker que leímos: sale de su código. Guarda la ruta como texto ([linux_parser.go](https://github.com/moby/moby/blob/v28.5.1/volume/mounts/linux_parser.go#L370)) y en cada inicio vuelve a armar los montajes ([start.go](https://github.com/moby/moby/blob/v28.5.1/daemon/start.go#L154-L161)), en la versión 28.5.1. No lo corrimos.
 
 **De la forma de evaluar:**
 

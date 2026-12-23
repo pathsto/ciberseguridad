@@ -1,5 +1,5 @@
 ---
-original: a51741f164a8
+original: 1eaa8c843b5e
 ---
 # Your revised decision
 
@@ -27,7 +27,7 @@ Write up a clean copy of:
 
 Next to each result, say whether you **ran** it, whether it was **with the imitator** or whether you **predicted** it.
 
-Then choose one: **I’m ready to ask for the oral** or **not yet**, and copy the two pieces of evidence you rely on. The oral, the live practice, the two peers’ review and the three planned challenges are still pending: this class doesn’t replace them. No challenges have been published yet, so nobody can pass the stage yet.
+Then choose one: **I’m ready to ask for the oral** or **not yet**, and copy the two pieces of evidence you rely on. The project with the two peers’ review, the live practice, the oral and the three planned challenges are still pending: this class doesn’t replace them. No challenges have been published yet, so nobody can pass the stage yet.
 
 ## Verification report (5 min)
 

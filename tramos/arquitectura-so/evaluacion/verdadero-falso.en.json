@@ -1,5 +1,5 @@
 {
-  "original": "2018152cd303",
+  "original": "b3887cd7a9c2",
   "preguntas": {
     "vf-cpu-01": {
       "enunciado": "In the Little Man Computer, the accumulator holds 9 and mailbox 30 contains 004. ADD 30 runs, and the accumulator ends up at 13.",
@@ -20,7 +20,7 @@
       "explicacion": "LDA reads mailbox 40 as data: the accumulator becomes 902 and nothing is output. That number would run as OUT only if the program counter reached 40. Class 1."
     },
     "vf-cpu-03": {
-      "enunciado": "In the Little Man Computer, the accumulator holds 25 and STA 60 runs. The number moves to mailbox 60, so the accumulator ends up at 0.",
+      "enunciado": "In the Little Man Computer, the accumulator holds 25 and STA 60 runs. The number moves to mailbox 60, and the accumulator ends up at 0.",
       "opciones": [
         "True",
         "False",
@@ -38,16 +38,16 @@
       "explicacion": "With n bits you can name 2 to the power of n locations: 512 with 9 bits and 1024 with 10. Each extra bit doubles the amount. Class 1."
     },
     "vf-cpu-05": {
-      "enunciado": "A cache takes 2 cycles and each miss adds 50 cycles of memory. With one miss every 10 accesses, the average access time is 5 cycles.",
+      "enunciado": "A cache takes 3 cycles and each miss adds 40 cycles of memory. With one miss every 8 accesses, the average access time is 5 cycles.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The cache is paid for on every access: 2 + 0.1 × 50 = 7 cycles. The 5 cycles are only the share of the misses. Class 2."
+      "explicacion": "The cache is paid for on every access: 3 + 40 ÷ 8 = 8 cycles. The 5 cycles are only the share of the misses. Class 2."
     },
     "vf-cpu-06": {
-      "enunciado": "In a direct-mapped cache with 10 lines, empty except for mailbox 16, a program asks for mailbox 76. It is a miss and it replaces 16, even though there are lines to spare.",
+      "enunciado": "In a direct-mapped cache with 10 lines, empty except for mailbox 16, a program asks for mailbox 76. It is a miss and it replaces 16, because both of them go in the same line.",
       "opciones": [
         "True",
         "False",
@@ -101,13 +101,13 @@
       "explicacion": "There are two tables. The guest's leads to an address the guest believes is physical, and the hypervisor's leads from there to real memory. Class 3."
     },
     "vf-vir-04": {
-      "enunciado": "In a virtual machine that uses the CPU's virtualization extensions, a program adds two registers. The real CPU does that addition, without the hypervisor stepping in.",
+      "enunciado": "On an x86-64 computer with Linux, VirtualBox runs a Windows that is also x86-64. A program in that Windows does calculations without anyone translating each instruction, because they belong to the same CPU.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Ordinary instructions run directly on the real CPU. Privileged operations, such as touching a disk, are the ones that jump to the hypervisor. Class 3."
+      "explicacion": "Ordinary instructions run directly on the real CPU. Privileged operations, such as touching a disk, are the ones that jump to the hypervisor. Translation is needed when the guest is for another architecture. Class 3."
     },
     "vf-vir-05": {
       "enunciado": "A machine with Ubuntu runs Docker Engine, with its factory settings, and a container with openSUSE files. Inside, `uname -r` shows the same kernel version as outside.",
@@ -119,22 +119,22 @@
       "explicacion": "The container is a process of the machine and Ubuntu's kernel handles its calls. The image brings files, not a kernel. Class 10."
     },
     "vf-vir-06": {
-      "enunciado": "On a machine with Linux and 16 GB, a Docker container runs with `--memory 512m`. Inside, `free -m` shows 512 in the total column.",
+      "enunciado": "On Linux, two Docker containers come from the same image and neither has any folders mounted. A file created in one showing up in the other is what you would expect.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "`free` reads the machine's memory as the kernel reports it, and shows close to 16 GB. The cap is set by the cgroup and is read in `/sys/fs/cgroup/memory.max`. Class 10."
+      "explicacion": "Each container has its own view of the files. Both start from what the image brings, and what one creates stays in its own. To share, you have to mount something in both. Class 10."
     },
     "vf-vir-07": {
-      "enunciado": "On Linux, with Docker Engine, a program is PID 1 inside a container. Because it is in another PID namespace, `ps -e` on the machine does not show it.",
+      "enunciado": "On Linux, two Docker containers are running, with the factory settings. Inside the first one, `ps -e` can show the processes of the second.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "From the machine you can see every process, including the ones in containers. It is the same process, with another number outside. What gets cut down is the view from inside. Class 10."
+      "explicacion": "Each container runs in its own PID namespace and sees only the processes in that group. The processes of both can be seen from the machine, with other numbers. Class 10."
     },
     "vf-vir-08": {
       "enunciado": "On Linux, a container runs with account 1500, with no account remapping, and has a folder of the machine mounted. That folder's permissions apply to the number 1500, even if it has no name.",
@@ -173,25 +173,25 @@
       "explicacion": "`S` means sleeping while waiting for something: a key, a request, a timer. It is what most processes do most of the time. Class 4."
     },
     "vf-pro-04": {
-      "enunciado": "A program counts visits in a global variable and is opened twice. The two copies use the same virtual address, so each one sees what the other adds.",
+      "enunciado": "Someone opens the same program twice. One of the copies closes because of a memory error. The other closes too, because both run the same instructions.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "They are two processes, each with its own page table and data. The virtual address is the same; the place in physical memory is not. Class 4."
+      "explicacion": "They are two processes, each with its own page table and data. They may share the instructions, which neither can write to. One of them ending does not touch the other's memory. Class 4."
     },
     "vf-pro-05": {
-      "enunciado": "Two threads each add 500 times to the same variable, with nothing to coordinate them. One run gave 1000, and that proves the program has no race condition.",
+      "enunciado": "Two threads add to the same global variable, with nothing to coordinate them. On a machine with a single CPU one thread runs at a time, and that is enough for no addition to be lost.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "A run that comes out right is consistent with a race condition: the result depends on when the system switches from one thread to the other. Another run may lose additions. Class 5."
+      "explicacion": "The system can switch threads between reading the variable and saving it. The other one adds to the old value and one of the additions is lost, even though the two never run at once. Class 5."
     },
     "vf-pro-06": {
-      "enunciado": "On Linux, one of a process's three threads opens a file and gets descriptor 4. That descriptor also works for another thread of the same process to read from.",
+      "enunciado": "On Linux, one of a process's three threads opens a file and gets descriptor 4. Another thread of the process also reads with 4, because open files belong to all three.",
       "opciones": [
         "True",
         "False",
@@ -200,13 +200,13 @@
       "explicacion": "Open files belong to the process and are shared by all its threads. What each thread has of its own is its registers, program counter and stack. Class 5."
     },
     "vf-pro-07": {
-      "enunciado": "On Linux, `ps -L` shows four rows with the same PID, and each one says 3000 under RSS. The program therefore takes up 12,000 KiB of physical memory.",
+      "enunciado": "On Linux, a program works with four threads. One that is not the main thread calls `exit`. The other three carrying on until they finish their work is what you would expect.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "They are four threads of a single process and the four rows repeat the process's memory: 3000 KiB in total. Class 5."
+      "explicacion": "`exit` ends the whole process, whichever thread calls it, and all its threads end with it. Class 5."
     },
     "vf-pro-08": {
       "enunciado": "Two threads run the same function at the same time, and it keeps a count in a local variable. When one adds, the other's count stays as it was.",
@@ -245,7 +245,7 @@
       "explicacion": "The working set includes shared pages, such as those of the program itself and its libraries. The ones the first copy still uses are not freed. Class 6."
     },
     "vf-sis-04": {
-      "enunciado": "On Windows, a process has three threads, and none of the three identifiers matches the PID. That is what you would expect on that system.",
+      "enunciado": "On Windows, a process has three threads. None of the three identifiers matching the PID is what you would expect on that system.",
       "opciones": [
         "True",
         "False",
@@ -290,13 +290,13 @@
       "explicacion": "The trace shows what the program asked for and what the kernel returned. What it did with those values afterwards happens inside the program and does not appear there. Class 7."
     },
     "vf-arc-01": {
-      "enunciado": "On Linux, `ls -li` shows two names in a folder with the same inode number. When you append a line to one, it can be seen in the other too.",
+      "enunciado": "On Linux, `ls -i` gives the same inode number for `coro/lista.txt` and `archivo/copia.txt`, two ordinary files in the same file system. That is enough to know that they are a single file with two names.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "They are two entries that lead to the same file: there is a single set of bytes, with two names. Class 8."
+      "explicacion": "They are two entries that lead to the same inode: there is a single set of bytes, with two names. That is why a line appended to one shows up in the other. Class 8."
     },
     "vf-arc-02": {
       "enunciado": "On Linux, a symbolic link leads to `notas.txt`, in the same folder. Someone renames the file to `viejas.txt`, and it can still be opened through the link.",
@@ -317,7 +317,7 @@
       "explicacion": "If `c.txt` were missing, the error would be `ENOENT`. `ENOTDIR` says that a component that had to be a folder, `a` or `b`, is not one. Class 8."
     },
     "vf-arc-04": {
-      "enunciado": "On Linux, on ext4, `stat` shows that a folder has 5 links. From that number it follows that there are 3 subfolders inside.",
+      "enunciado": "On Linux, on ext4, `stat` shows that a folder has 5 links. That number is enough to know that there are 3 subfolders inside.",
       "opciones": [
         "True",
         "False",
@@ -326,13 +326,13 @@
       "explicacion": "Two links are its entry in the folder above and its own `.`. Each subfolder adds one, with its `..`: 5 − 2 = 3. Class 8."
     },
     "vf-arc-05": {
-      "enunciado": "On Linux, `actas.txt` is `-r--rw-r--`. Irma, who is not root, is its owner and is also in its group, so Irma can write to it with the group's permission.",
+      "enunciado": "On Linux, `actas.txt` is `----rw-r--`. Irma, who is not root, is its owner and is also in its group, so Irma can read it with the group's permission.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The kernel applies a single class, the first one that fits. Irma is the owner: `r--` applies, and it looks no further. Class 9."
+      "explicacion": "The kernel applies a single class, the first one that fits. Irma is the owner: `---` applies, and it looks no further. Class 9."
     },
     "vf-arc-06": {
       "enunciado": "On Linux, a folder is `drwx--x--x` and inside there is a file `-rw-r--r--`. Another account is kept from listing the folder, but it gets to read the file if it knows the name.",
@@ -353,31 +353,31 @@
       "explicacion": "A process inherits its groups from whoever launched it. The shell that was already open does not find out: the new group counts from the next session on. Class 9."
     },
     "vf-arc-08": {
-      "enunciado": "On Linux, an ordinary folder, with no sticky bit, gives Omar `rwx`. Inside there is another account's file set to `-r--r--r--`, and because of that permission Omar cannot delete it.",
+      "enunciado": "On Linux, the folder `turnos` belongs to Omar, with `rwx` and no sticky bit. Inside there is another account's file set to `-rw-------`. Omar cannot change its name.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Deleting removes a name from the folder, and the folder decides: Omar has `w` and `x` there. The file's permissions do not count for deleting it. Class 9."
+      "explicacion": "Changing a name means changing the folder's list, and the folder decides: Omar has `w` and `x` there. The file's permissions decide who reads it or writes to it. Class 9."
     },
     "vf-scr-01": {
-      "enunciado": "In Bash, the variable `ruta` holds `/srv/menu del dia`. With the usual settings, `ls $ruta` receives a single path, because the variable stores a single text.",
+      "enunciado": "In Bash, the variable `nombre` holds `acta de mayo`. `mkdir \"$nombre\"`, with double quotes, creates three folders.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Without quotes, Bash splits the value at the spaces and `ls` receives three arguments: `/srv/menu`, `del` and `dia`. With `\"$ruta\"` it arrives whole. Class 11."
+      "explicacion": "Inside double quotes, the value arrives whole, with its spaces: a single folder is created, `acta de mayo`. Without the quotes, Bash splits it and `mkdir` receives three names. Class 11."
     },
     "vf-scr-02": {
-      "enunciado": "On Linux, your script `informe.sh` is `-rw-r--r--`. `./informe.sh` gives “Permission denied”, and `bash informe.sh` still runs it.",
+      "enunciado": "In Bash, someone runs `ls /no-existe`, which fails. Then they run `date`, which works, and finally `echo $?`. A 0 appears, because `$?` holds the code of the last command.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "With `./`, the kernel asks for the `x`, which is missing. With `bash informe.sh`, the program being executed is `bash`, and the script is only read. Class 11."
+      "explicacion": "Each command that ends overwrites the value of `$?`. To know how `ls` did, you had to look at it, or save it, right afterwards. Class 11."
     },
     "vf-scr-03": {
       "enunciado": "On Linux, a check run with `sudo` read every file in a folder without trouble. That does not tell you whether Elsa, who has an ordinary account, has permission to read them.",
@@ -389,13 +389,13 @@
       "explicacion": "The test answers for the account that runs it. Root skips read permissions; to know about Elsa you have to test with Elsa's account or read the permissions. Class 11."
     },
     "vf-scr-04": {
-      "enunciado": "A Bash script has only two commands: `cp datos.txt /respaldo/` and then `echo \"fin\"`. If the copy fails, the script exits with a code other than 0.",
+      "enunciado": "On Linux, `revisar.sh` is a Bash script with permissions `-rwx--x--x`. Another ordinary account can run it with `./revisar.sh`.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Without `exit`, the script leaves the code of the last command, and `echo` exits with 0. The failed copy is covered up. Class 11."
+      "explicacion": "It takes two permissions: the `x`, which the kernel asks for to launch it, and the `r`, so that Bash can read the commands. The other account is missing the `r`. Class 11."
     },
     "vf-scr-05": {
       "enunciado": "In PowerShell, with factory settings and no `zeta` process, `try { Get-Process -Name zeta } catch { 'no está' }` writes “no está” (not there).",
@@ -434,13 +434,13 @@
       "explicacion": "Seeing the modules of other accounts' processes takes an elevated session. `Select-Object` leaves the cell empty and gives no warning, so the report has to say so. Class 12."
     },
     "vf-srv-01": {
-      "enunciado": "On Debian, someone changes the nginx configuration and `nginx -t` says it is valid. From that moment on, nginx serves with the new configuration.",
+      "enunciado": "On Debian, nginx is enabled to start with the machine, and someone runs `systemctl stop nginx`. After turning the machine off and on, nginx is still stopped.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "`nginx -t` only reads the files and says whether it understands them. The running process keeps what it loaded, until a `reload` or a restart. Class 13."
+      "explicacion": "`stop` stops what is running now and does not change what happens at boot. To keep it from starting then too, it takes `disable`. Class 13."
     },
     "vf-srv-02": {
       "enunciado": "On Debian, nginx answers fine and `systemctl is-enabled nginx` says `disabled`. Its running now does not guarantee that it will start when the machine is turned on.",
@@ -452,7 +452,7 @@
       "explicacion": "Running now and starting with the machine are stored separately. `disabled` says that systemd will not start it on its own at the next boot. Class 13."
     },
     "vf-srv-03": {
-      "enunciado": "On Linux, the nginx workers run as `www-data`. Someone requests a file that exists, belongs to another account and is set to `-rw-------`: a 403 is what you would expect.",
+      "enunciado": "On Linux, the nginx workers run as `www-data`. Someone requests a file that exists, belongs to another account and is set to `-rw-------`. The answer being a 403 is what you would expect.",
       "opciones": [
         "True",
         "False",
@@ -479,13 +479,13 @@
       "explicacion": "Bash carries on with the next line, which works on something that was not done. To stop you have to ask for it, for example with `|| exit 1`. Class 14."
     },
     "vf-srv-06": {
-      "enunciado": "A script runs twice without errors, and the second run leaves a repeated line in a file. That script is not idempotent.",
+      "enunciado": "Every time it runs, a script creates a new file, with the date and time in its name, and leaves the earlier ones. That proves it is not idempotent.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Idempotent is about the state the machine ends up in: it has to be the same after one run or several. The absence of errors does not show it. Class 14."
+      "explicacion": "Idempotent is about the state the machine ends up in: it has to be the same after one run or several. Here each run leaves one more file. Class 14."
     },
     "vf-srv-07": {
       "enunciado": "A script creates a folder with `mkdir`. The second run gives an error because the folder already exists, and that shows the machine ended up different from how it was.",
@@ -515,22 +515,22 @@
       "explicacion": "The clone already has everything the first machine had, including what nobody wrote down. To know whether what is written is enough you need a new installation. Class 15."
     },
     "vf-dia-02": {
-      "enunciado": "In Bash, `./montar.sh` answers `bash: ./montar.sh: Permission denied` and leaves exit code 126. Not one line of that script got to run.",
+      "enunciado": "On a freshly installed machine, someone follows the sheet to the letter. A script stops because a user account that no step creates is missing. That proves that what is written is not enough yet.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Bash sets the 126: it found the file and could not execute it. The message is about the script itself, not about something it touched. Class 15."
+      "explicacion": "The new machine has nothing that is not on the sheet or in the scripts. If something is missing, someone did it on the first one and did not write it down. Class 15."
     },
     "vf-dia-03": {
-      "enunciado": "While setting up a second machine, a permission is missing. Someone sets it by hand and the rest goes well, and that proves the installation sheet is complete.",
+      "enunciado": "In Bash, someone writes `./datos.sh && ./sitio.sh` to set up a machine, and `datos.sh` exits with 1. Bash runs `sitio.sh` anyway.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "What was done by hand is not on the sheet, and it will be missing again on the third machine. You fix the sheet or the script and start from scratch. Class 15."
+      "explicacion": "`&&` runs the second one only if the first exited with 0. With `;`, by contrast, it would run anyway, on top of something left undone. Class 15."
     },
     "vf-dia-04": {
       "enunciado": "Two Debian servers, installed separately, have different `/etc/machine-id` values. When comparing the two machines, that difference is what you would expect even if the setup was done right.",
