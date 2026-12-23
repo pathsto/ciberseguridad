@@ -1,9 +1,9 @@
 ---
-original: e6399e8a21a9
+original: 9e92f55f216b
 ---
 # The school that did not know what it depended on
 
-The practice adds up to 150 minutes in seven parts. You can stop at the end of any of them: “To pick it up again” says what to save. If you do it over two days, the best place to stop is after part 3.
+The practice adds up to 170 minutes in seven parts. You can stop at the end of any of them: “To pick it up again” says what to save. If you do it over two days, the best place to stop is after part 3.
 
 **Help allowed: documentation** in part 1: the linked texts, the readings and a dictionary. In parts 2 to 7, **no help**: only your notes, the readings and what the instructions show. Paper is enough; a spreadsheet is more convenient for part 4. Everything is free and needs no account.
 
@@ -106,7 +106,7 @@ Choose the **three surprises** that worry you most: things that management’s f
 
 **To pick it up again:** save the list of destinations and the three surprises.
 
-## 4. Build the inventory (30 min)
+## 4. Build the inventory (45 min)
 
 Put everything into a table with these columns:
 
@@ -137,7 +137,7 @@ Now follow the arrows and check the six cells. For each one name someone who **c
 2. Can the people who work there get into the platform that day?
 3. If what is missing is not the mail but the domain, what changes on the 12th?
 
-## 6. Check the inventory (5 min)
+## 6. Check the inventory (10 min)
 
 Before opening the solution:
 
@@ -166,4 +166,4 @@ Answer with the lines in view:
 - What happens on Saturday if the mail is down from Friday night until Sunday?
 - What happens on Saturday if the agent did not work all week?
 
-When you finish, save in the practice field the destinations, the surprises, the inventory, the table for the day without mail and this last case. Only then does the solution open.
+When you finish, save in the practice field the destinations, the surprises, the inventory, the table for the day without mail and this last case. If you worked on paper, you do not need to copy everything: write the three surprises and the table for the day without mail, and note where the rest is. Only then does the solution open.

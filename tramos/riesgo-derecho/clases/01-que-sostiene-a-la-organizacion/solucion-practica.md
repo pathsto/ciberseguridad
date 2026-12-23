@@ -50,9 +50,9 @@ También valen `impresora@` (C7), que pidió alguien que ya no está, y que Dar�
 
 | Qué es | Para qué se usa | Qué datos toca | De qué depende | Si falta, qué pasa | Responsable | De dónde salió |
 | --- | --- | --- | --- | --- | --- | --- |
-| Plataforma de inscripciones | Inscribir y cobrar | Datos, grupos y pagos de estudiantes | Alojamiento y su proveedor, datos de estudiantes, correo, dominio, pasarela, identidad | No se inscribe; el día 5 no salen los enlaces de pago | Tomás | 2, 3, 5, 6, 8, 9; F1, C6, C8 |
+| Plataforma de inscripciones | Inscribir y cobrar | Datos, grupos y pagos de estudiantes | Alojamiento y su proveedor, datos de estudiantes, correo, dominio, pasarela, identidad | No se inscribe; el día 5 no salen los enlaces de pago | Tomás, propuesto; confirma Elvira | 2, 3, 5, 6, 8, 9; F1, C6, C8 |
 | Datos de estudiantes | Inscribir y cobrar | Los que carga cada persona y quién pagó | Alojamiento | No se sabe quién es quién ni quién pagó | Tomás | 2, 6, 8; F1, C6 |
-| Correo | Mandar los enlaces, consultas | Mensajes con datos de estudiantes | Su proveedor, dominio; identidad, para que la gente entre | Ver la parte 5 | Darío | 2, 3, 5, 7, 8; F2, C1, C2, C4, C8 |
+| Correo | Mandar los enlaces, consultas | Mensajes con datos de estudiantes | Su proveedor, dominio; identidad, para que la gente entre | No se confirman inscripciones ni llegan enlaces de sala nuevos; el día 5 no salen los de pago. Las clases en marcha siguen | Darío | 2, 3, 5, 7, 8; F2, C1, C2, C4, C8 |
 | Sistema de identidad | Entrar a todo lo anterior y a las videollamadas | Las cuentas de quienes trabajan | Su proveedor, la aplicación del teléfono, Darío | Quien no había entrado no entra: no se abren salas ni se asignan grupos | Darío | 4, 7; F3, C1, C5 |
 | Pasarela de cobros | Cobrar | Pagos; qué guarda, no lo dice | Su proveedor | No se cobra | Nora | 5, 6; F4 |
 | Programa de contabilidad | Cargar los totales | Totales del mes | Su proveedor, Administración | Los tres servicios siguen | Nora | 6; F5 |
@@ -67,17 +67,17 @@ También valen `impresora@` (C7), que pidió alguien que ya no está, y que Dar�
 
 F11 y F12 no tienen fila en esta versión: las razones están en la parte 3.
 
-**Lo que tiene que coincidir:** los veinte números con destino; la pizarra, el agente y el dominio con su fila; y los responsables que el organigrama ya decide. **Donde vale más de una respuesta:** por la plataforma puede responder Darío si escribís que tiene a cargo su funcionamiento, y por el dominio puede quedar propuesta Elvira. **No vale** poner a Lucía por la pizarra solo porque la paga: con qué se da clase lo decide Bruno.
+**Lo que tiene que coincidir:** los veinte números con destino; la pizarra, el agente y el dominio con su fila; y los responsables que el organigrama ya decide. **Donde vale más de una respuesta:** el organigrama no nombra la plataforma ni el dominio, así que en las dos filas va «propuesto», con la razón y quién lo confirma. Por la plataforma puede ir Tomás, que decide cómo se inscribe y sobre los datos, o Elvira, que decide sobre contratos y lo que no tiene área. Por el dominio, Darío, que decide sobre el correo y los accesos, o Elvira, por la misma razón que antes. Que Darío tenga la cuenta de administración de la plataforma muestra que puede cambiarla, no que decida para qué se usa: con esa sola razón no alcanza. **No vale** poner a Lucía por la pizarra solo porque la paga: con qué se da clase lo decide Bruno.
 
 ## 5. Un día sin correo
 
 | | Día 5 | Día 12 |
 | --- | --- | --- |
 | Inscribir | Se detiene: quien llena el formulario no recibe el enlace para confirmar (2) | Se detiene, por lo mismo |
-| Dar clase | Sigue: los grupos en marcha ya tienen su enlace (3 y 4) | Sigue, por lo mismo |
-| Cobrar | Se detiene: no salen los enlaces, y los del mes anterior ya vencieron (5) | Sigue: los enlaces llegaron el 5 y la pasarela avisa sin correo (5 y 6) |
+| Dar clase | Sigue igual: los grupos en marcha ya tienen su enlace (3 y 4) | Sigue igual, por lo mismo |
+| Cobrar | Se detiene: no salen los enlaces, y los del mes anterior ya vencieron (5) | Sigue igual: los enlaces llegaron el 5 y la pasarela avisa sin correo (5 y 6) |
 
-También vale «sigue en parte» si nombraste a alguien que lo justifique. En **inscribir**, quien ya tenía el enlace puede confirmar, aunque no le va a llegar el de la sala. En **dar clase**, a quien le asignan el grupo ese día no le llega el enlace. En **cobrar**, el día 12, alguien que perdió el mensaje. Lo que no vale es «se detiene» en dar clase o en cobrar el día 12.
+También vale «sigue en parte» si nombraste a alguien que lo justifique. En **inscribir**, quien ya tenía el enlace puede confirmar, aunque no le va a llegar el de la sala. En **dar clase**, a quien le asignan el grupo ese día no le llega el enlace. En **cobrar**, el día 12, alguien que perdió el mensaje. Lo que no vale es «se detiene» en dar clase o en cobrar el día 12, ni «sigue igual» en inscribir o en cobrar el día 5. En cobrar el día 5 tampoco vale «sigue en parte»: ese día nadie recibe el enlace, y el caso no dice que los mensajes salgan después.
 
 1. Las casillas que más se confunden son dar clase y cobrar el día 12: el correo se usó antes, no ese día.
 2. Sí: el código sale de una aplicación del teléfono, no del correo (7).

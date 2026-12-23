@@ -1,5 +1,5 @@
 ---
-original: b4c60ac93ced
+original: a2aadf6b7db3
 ---
 # One solution to compare with
 
@@ -53,9 +53,9 @@ Also valid are `printer@` (A7), requested by someone who is no longer there, and
 
 | What it is | What it is used for | What data it touches | What it depends on | If it is missing, what happens | Person responsible | Where it came from |
 | --- | --- | --- | --- | --- | --- | --- |
-| Enrolment platform | Enrolling and collecting payments | Students’ data, groups and payments | Hosting and its supplier, student data, mail, domain, gateway, identity | Nobody enrols; on the 5th the payment links do not go out | Tomás | 2, 3, 5, 6, 8, 9; P1, A6, A8 |
+| Enrolment platform | Enrolling and collecting payments | Students’ data, groups and payments | Hosting and its supplier, student data, mail, domain, gateway, identity | Nobody enrols; on the 5th the payment links do not go out | Tomás, proposed; Elvira confirms | 2, 3, 5, 6, 8, 9; P1, A6, A8 |
 | Student data | Enrolling and collecting payments | What each person enters and who has paid | Hosting | Nobody knows who is who or who has paid | Tomás | 2, 6, 8; P1, A6 |
-| Mail | Sending the links, enquiries | Messages with student data | Its supplier, domain; identity, for people to get in | See part 5 | Darío | 2, 3, 5, 7, 8; P2, A1, A2, A4, A8 |
+| Mail | Sending the links, enquiries | Messages with student data | Its supplier, domain; identity, for people to get in | Enrolments are not confirmed and new room links do not arrive; on the 5th the payment links do not go out. Classes already running continue | Darío | 2, 3, 5, 7, 8; P2, A1, A2, A4, A8 |
 | Identity system | Getting into all of the above and the video calls | The accounts of those who work there | Its supplier, the phone app, Darío | Anyone who was not already in cannot get in: rooms are not opened and groups are not assigned | Darío | 4, 7; P3, A1, A5 |
 | Payment gateway | Collecting payments | Payments; what it keeps, does not say | Its supplier | No payments are collected | Nora | 5, 6; P4 |
 | Accounting program | Entering the totals | The month’s totals | Its supplier, Administration | The three services continue | Nora | 6; P5 |
@@ -70,17 +70,17 @@ Also valid are `printer@` (A7), requested by someone who is no longer there, and
 
 P11 and P12 have no row in this version: the reasons are in part 3.
 
-**What has to match:** the twenty numbers with a destination; the whiteboard, the agent and the domain with their row; and the people responsible that the organization chart already settles. **Where more than one answer is valid:** Darío can answer for the platform if you write that he is in charge of keeping it running, and Elvira can be proposed for the domain. **It is not valid** to put Lucía for the whiteboard just because she pays for it: Bruno decides what is used to teach.
+**What has to match:** the twenty numbers with a destination; the whiteboard, the agent and the domain with their row; and the people responsible that the organization chart already settles. **Where more than one answer is valid:** the organization chart does not name the platform or the domain, so both rows say “proposed”, with the reason and who confirms it. For the platform it can be Tomás, who decides how people enrol and about student data, or Elvira, who decides about contracts and anything that has no area. For the domain, Darío, who decides about mail and access, or Elvira, for the same reason as before. Darío having the platform’s administration account shows that he can change it, not that he decides what it is used for: that reason alone is not enough. **It is not valid** to put Lucía for the whiteboard just because she pays for it: Bruno decides what is used to teach.
 
 ## 5. A day without mail
 
 | | The 5th | The 12th |
 | --- | --- | --- |
 | Enrolling | It stops: whoever fills in the form does not get the link to confirm (2) | It stops, for the same reason |
-| Teaching | It continues: the groups already running have their link (3 and 4) | It continues, for the same reason |
-| Collecting payments | It stops: the links do not go out, and the previous month’s have already expired (5) | It continues: the links arrived on the 5th and the gateway reports without email (5 and 6) |
+| Teaching | It continues as usual: the groups already running have their link (3 and 4) | It continues as usual, for the same reason |
+| Collecting payments | It stops: the links do not go out, and the previous month’s have already expired (5) | It continues as usual: the links arrived on the 5th and the gateway reports without email (5 and 6) |
 
-“Continues in part” is also valid if you named someone who justifies it. In **enrolling**, whoever already had the link can confirm, although they will not get the one for the room. In **teaching**, someone assigned to a group that day does not get the link. In **collecting payments**, on the 12th, someone who lost the message. What is not valid is “it stops” for teaching, or for collecting payments on the 12th.
+“Continues in part” is also valid if you named someone who justifies it. In **enrolling**, whoever already had the link can confirm, although they will not get the one for the room. In **teaching**, someone assigned to a group that day does not get the link. In **collecting payments**, on the 12th, someone who lost the message. What is not valid is “it stops” for teaching, or for collecting payments on the 12th, nor “it continues as usual” for enrolling, or for collecting payments on the 5th. For collecting payments on the 5th, “continues in part” is not valid either: nobody gets the link that day, and the case does not say the messages go out later.
 
 1. The cells most often confused are teaching and collecting payments on the 12th: the mail was used earlier, not on that day.
 2. Yes: the code comes from a phone app, not from the mail (7).

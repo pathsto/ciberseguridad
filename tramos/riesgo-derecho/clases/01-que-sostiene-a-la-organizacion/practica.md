@@ -1,6 +1,6 @@
 # La academia que no sabía de qué dependía
 
-La práctica suma 150 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos días, el mejor corte es después de la parte 3.
+La práctica suma 170 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos días, el mejor corte es después de la parte 3.
 
 **Ayuda permitida: documentación** en la parte 1: los textos enlazados, las lecturas y un diccionario. En las partes 2 a 7, **sin ayuda**: solo tus notas, las lecturas y lo que muestra la consigna. Alcanza con papel; una planilla es más cómoda para la parte 4. Todo es gratis y sin cuenta.
 
@@ -103,7 +103,7 @@ Elegí las **tres sorpresas** que más te preocupen: cosas que la ficha de la di
 
 **Para retomar:** guardá la lista de destinos y las tres sorpresas.
 
-## 4. Armar el inventario (30 min)
+## 4. Armar el inventario (45 min)
 
 Pasá todo a una tabla con estas columnas:
 
@@ -134,7 +134,7 @@ Ahora sí, seguí las flechas y comprobá las seis casillas. Para cada una nombr
 2. ¿Quienes trabajan ahí pueden entrar ese día a la plataforma?
 3. Si lo que falta no es el correo sino el dominio, ¿qué cambia el día 12?
 
-## 6. Comprobar el inventario (5 min)
+## 6. Comprobar el inventario (10 min)
 
 Antes de abrir la solución:
 
@@ -163,4 +163,4 @@ Contestá con las líneas a la vista:
 - ¿Qué pasa el sábado si el correo no anda desde el viernes a la noche hasta el domingo?
 - ¿Qué pasa el sábado si el agente no anduvo en toda la semana?
 
-Al terminar, guardá en el campo de la práctica los destinos, las sorpresas, el inventario, la tabla del día sin correo y este último caso. Recién ahí se abre la solución.
+Al terminar, guardá en el campo de la práctica los destinos, las sorpresas, el inventario, la tabla del día sin correo y este último caso. Si trabajaste en papel, no hace falta pasar todo: escribí las tres sorpresas y la tabla del día sin correo, y anotá dónde quedó el resto. Recién ahí se abre la solución.
