@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una biblioteca busca con `con.execute(\"SELECT titulo FROM libros WHERE autor = ?\", (autor,))`. Alguien busca `O'Brien`, que tiene dos libros cargados. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Da un error, porque el apóstrofo cierra el texto de la consulta",
+        "Vuelven los dos libros: el valor viaja aparte de la consulta",
+        "No vuelve ninguno, porque el parámetro saca el apóstrofo"
+      ],
+      "correcta": 1,
+      "explicacion": "Vuelven los dos. La consulta llega completa, con el `?`, y `O'Brien` llega aparte, como un valor para comparar. Nadie lo lee como SQL y nadie le saca nada. El error de la primera opción aparece cuando el apellido se pega en el texto de la consulta. Hoy vas a ver qué hacer con lo que no puede ir como parámetro."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un script de Bash, `carpeta` vale `fotos viejas`, con un espacio. El script hace `ls $carpeta`, sin comillas. ¿Qué recibe `ls`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un argumento, `fotos viejas`, con el espacio adentro",
+        "Un argumento, `$carpeta`, porque sin comillas no se reemplaza",
+        "Dos argumentos, `fotos` y `viejas`, y busca cada uno"
+      ],
+      "correcta": 2,
+      "explicacion": "Dos. Sin comillas, Bash reemplaza la variable y después corta el valor en los espacios. Con `\"$carpeta\"` llegaría uno solo. Importa para hoy por dos motivos: el shell lee y separa antes de llamar al programa, y un programa recibe una lista de argumentos, no un renglón."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un informe entra a la base con un rol que solo puede leer dos tablas. Alguien descubre que una consulta de ese programa pega un texto ajeno. ¿Qué logra ese rol?",
+      "tipo": "opcion",
+      "opciones": [
+        "Limita lo que se puede hacer; la consulta se sigue pudiendo cambiar",
+        "Arregla la falla: sin permiso de escritura, no hay inyección",
+        "Nada: los permisos no cuentan cuando la consulta está mal armada"
+      ],
+      "correcta": 0,
+      "explicacion": "Limita el daño. Con ese rol, la base no deja escribir ni leer otras tablas, aunque la consulta cambie. Pero cambia igual, y puede mostrar filas de esas dos tablas que el informe no debía mostrar. La tercera opción se equivoca para el otro lado: la base revisa los permisos en cada consulta. Son dos defensas, y conviene tener las dos: la causa se arregla en el programa."
+    }
+  ]
+}

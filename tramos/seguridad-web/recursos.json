@@ -309,6 +309,83 @@
       "revisado": null
     },
     {
+      "id": "sql-owasp",
+      "titulo": "SQL Injection Prevention Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: «Introduction» y «Primary Defenses». Dice qué partes de una consulta no aceptan parámetros, cómo elegirlas de una lista propia y que lo ya guardado se trata igual.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-python-es",
+      "titulo": "sqlite3: Cómo usar marcadores de posición para vincular valores en consultas SQL",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 5. Leído: esa sección. Muestra una consulta armada pegando texto y la misma con marcadores. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite3-python-en",
+      "titulo": "sqlite3: How to use placeholders to bind values in SQL queries",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/sqlite3.html#how-to-use-placeholders-to-bind-values-in-sql-queries",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: esa sección. Es la misma página en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "argparse-python-es",
+      "titulo": "argparse: Argumentos conteniendo -",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/argparse.html#arguments-containing",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 5. Leído: esa sección. Dice cuándo un argumento que empieza con guion se toma como opción y qué hace `--`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "argparse-python-en",
+      "titulo": "argparse: Arguments containing -",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/argparse.html#arguments-containing",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: esa sección. Es la misma página en inglés. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sql-portswigger",
+      "titulo": "SQL injection: Second-order SQL injection",
+      "autor": "PortSwigger",
+      "url": "https://portswigger.net/web-security/sql-injection",
+      "licencia": "Sin licencia abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: solo «Second-order SQL injection». Explica por qué un dato guardado con cuidado puede volverse una orden después. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "inyeccion-top10",
+      "titulo": "A05:2025 Injection",
+      "autor": "OWASP",
+      "url": "https://top10.owasp.org/2025/A05_2025-Injection/",
+      "licencia": "CC-BY-3.0",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: «Description» y «How to prevent». Reúne los intérpretes donde aparece la misma falla y recomienda leer el código además de probar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "xss-owasp",
       "titulo": "Cross Site Scripting Prevention Cheat Sheet",
       "autor": "Equipo de OWASP Cheat Sheet Series",

@@ -1,0 +1,177 @@
+{
+  "id": "seguridad-web/05",
+  "titulo": "Cuando un dato se vuelve una orden: inyección",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una consulta con `SELECT`, `WHERE`, `AND`, `OR` y `ORDER BY`, y pasarle un valor con `?`, como en las clases 2 y 12 de Datos y bases de datos. La primera lectura lo recuerda.",
+    "Leer y cambiar un programa corto en Python, con funciones, listas, diccionarios e `if`, como en Resolución de problemas y programación.",
+    "Correr un programa con argumentos en una terminal y saber para qué van las comillas, como en la clase 11 de Arquitectura. El repaso lo recuerda.",
+    "Flask, las pruebas y `subprocess` se explican acá."
+  ],
+  "entender": [
+    "Por qué un dato que viaja pegado a una orden puede cambiarla, y por qué limpiarlo no arregla la causa.",
+    "Qué partes de una orden no pueden viajar como parámetro, y cómo se eligen.",
+    "Por qué sacar el shell no alcanza cuando el programa que se llama también lee opciones."
+  ],
+  "construir": {
+    "que": "Cinco funciones de una aplicación en Flask que mantienen separados los datos ajenos de las órdenes, con las pruebas que lo cuidan y una tabla que une dato, orden, arreglo y prueba.",
+    "comprobar": "Antes del arreglo, los textos de prueba cambian cuántas filas vuelven o qué hace el programa de etiquetas; después, no. El caso que descubre un trabajo mal hecho es deshacer un arreglo: si ninguna prueba falla, ese renglón de la tabla no estaba cuidado. Comprobá también que `D'Ávila` se encuentre y que `Pantalla de 6\" partida` se imprima tal cual."
+  },
+  "objetivos": [
+    "Identificar en un programa quién lee una orden, qué parte escribió otra persona y dónde se juntan.",
+    "Separar un valor con parámetros, y elegir de una lista propia lo que no puede serlo.",
+    "Arreglar donde se usa un dato que ya estaba guardado o que propuso un agente.",
+    "Llamar a otro programa con una lista de argumentos, sin shell, y con `--` antes de un dato ajeno.",
+    "Escribir para cada causa una prueba que falle sin el arreglo, sin romper el uso común."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "inyeccion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Injection Prevention Rules» es la primera lectura de la parte 1: interfaz segura, validar y, si no queda otra, escapar."
+    },
+    {
+      "ref": "comandos-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Argument Injection» muestra que un dato puede cambiar un programa sin llamar a otro. Las defensas incluyen `--`."
+    },
+    {
+      "ref": "subprocess-python-es",
+      "grupo": "base",
+      "para_que": "En castellano, con esta sección en inglés. Qué cambia con `shell=True` y la excepción de los archivos `.bat` en Windows."
+    },
+    {
+      "ref": "subprocess-python-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma documentación."
+    },
+    {
+      "ref": "sql-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Primary Defenses»: qué partes de una consulta no aceptan parámetros y cómo se eligen de una lista propia."
+    },
+    {
+      "ref": "sqlite3-python-es",
+      "grupo": "base",
+      "para_que": "En castellano. Los marcadores de posición, con el ejemplo de lo que no hay que hacer."
+    },
+    {
+      "ref": "sqlite3-python-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma documentación."
+    },
+    {
+      "ref": "argparse-python-es",
+      "grupo": "base",
+      "para_que": "En castellano. «Argumentos conteniendo -»: qué hace un programa con un argumento que empieza con guion, y para qué sirve `--`."
+    },
+    {
+      "ref": "argparse-python-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma documentación."
+    },
+    {
+      "ref": "sql-portswigger",
+      "grupo": "base",
+      "para_que": "En inglés. Solo «Second-order SQL injection», que explica el caso del dato guardado. El resto de la página enseña a atacar y no hace falta para esta clase."
+    },
+    {
+      "ref": "inyeccion-top10",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otros intérpretes donde pasa lo mismo, y cómo buscar esta falla leyendo el código."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una escuela de música tiene una página donde cada familia ve los recibos de sus hijos. Se puede buscar por el nombre de la clase. Una madre buscó `Coro d'inverno`, el nombre de un taller, y la página dio un error. Otro día, alguien escribió un texto raro en ese casillero y vio recibos de otras familias. Alguien propone prohibir los apóstrofos. ¿Por qué pudo pasar cada cosa? ¿Son dos problemas o uno? ¿Qué cambiarías, y qué pasaría con `Coro d'inverno`? ¿En qué otras partes de una aplicación buscarías lo mismo? Contestá sin buscar y explicá por qué. Guardá la respuesta: la vas a revisar al final.",
+      "titulo": "El casillero que mostró de más (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cuándo un dato pasa a ser orden (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Junto o separado (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que no puede ir como parámetro (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Columnas y datos guardados (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un programa también recibe órdenes (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién más lee el dato (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-cuando-un-dato-se-vuelve-una-orden",
+      "verifica": "labs/05-cuando-un-dato-se-vuelve-una-orden/check.sh",
+      "titulo": "Cinco datos que se vuelven orden (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate quién lee ese dato y en qué momento se arma la orden. Si propone cambiar un arreglo por otro, preguntate si esa parte es un valor o es parte de la orden.",
+      "titulo": "Las notas para la próxima función (17 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

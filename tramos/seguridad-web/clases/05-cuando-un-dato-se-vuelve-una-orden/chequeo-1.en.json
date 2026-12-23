@@ -1,0 +1,32 @@
+{
+  "original": "a1b25f4a6b8a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A fictional case. A program looks up members by pasting the surname someone types into the middle of an instruction for the database. It turns out that certain texts make it show too many members. What should be changed?",
+      "opciones": [
+        "Reject surnames with signs that the database could read as instructions",
+        "Send the database the instruction on one side and the surname on the other",
+        "Check the result and show only the first row that appears"
+      ],
+      "explicacion": "Send them separately. That way the database never reads the surname as part of the instruction, whatever it contains. Rejecting signs leaves out D'Ávila and forces you to guess every text that might work. Showing a single row hides the effect: the instruction is still changed and that row may be someone else’s. The most common mistake is to look for what to ban, when what fails is that the data and the instruction travel together."
+    },
+    "c1-2": {
+      "enunciado": "A fictional case. A query ends like this: `\"WHERE local = ? AND estado = '\" + estado + \"'\"`. The `local` (shop) comes from the account that signed in and `estado` (status), from the page’s address. What can be stated?",
+      "opciones": [
+        "It is fine: what decides whose data it is goes as a parameter",
+        "The shop should be pasted too, so that the query is consistent",
+        "With a certain `estado`, rows from another shop can come back"
+      ],
+      "explicacion": "Rows from another shop can come back. The `?` protects only the value that goes through it. What is pasted afterwards can add an `OR`, and then the shop condition is no longer enough. It is the case of the workshop’s search. Seeing a `?` in a query is reassuring, and what you have to look at is whether any of someone else’s text is still pasted."
+    },
+    "c1-3": {
+      "enunciado": "A fictional case. A Python program has `mensaje = \"Hola, \" + nombre`, and uses `mensaje` only to count how many letters it has, with `len(mensaje)`. Is there an injection like the ones in this reading?",
+      "opciones": [
+        "No: the text is counted, and nobody interprets it as a command",
+        "Yes: whenever someone else’s data is pasted into a text there is an injection",
+        "Yes, unless the apostrophes are taken out of `nombre` first"
+      ],
+      "explicacion": "There is not. The first piece is missing: someone who reads that text as SQL, as a shell command or as a page. Pasting texts is an everyday thing. It becomes a problem depending on who receives it. If tomorrow that message were put into a web page or a command, the three questions would have to be asked again."
+    }
+  }
+}
