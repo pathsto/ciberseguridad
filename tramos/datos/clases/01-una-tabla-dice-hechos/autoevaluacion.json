@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un faro que se visita anota sus recorridos, en este orden: A) torre, 10:00, Olga; B) sótano, 10:00, Olga; C) torre, 11:00, Olga; D) torre, 10:00, Raúl; E) sótano, 10:00, Raúl; F) torre, 12:00, Raúl. Las columnas son lugar, hora y guía. Se cargan con la clave (lugar, hora). ¿Cuántas filas quedan?",
+      "tipo": "opcion",
+      "opciones": [
+        "2",
+        "3",
+        "4"
+      ],
+      "correcta": 2,
+      "explicacion": "4: entran A, B, C y F. D repite «torre, 10:00» y E repite «sótano, 10:00». El 2 sale de sacar todas las filas que participan en una repetición, A, B, D y E: pero la primera de cada valor ya había entrado y se queda. El 3 sale de contar solo las horas distintas. Que el guía sea otro no salva a D ni a E, porque no está en la clave."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un archivo tiene 500 intentos de acceso fallidos. Se carga en una tabla con la clave (cuenta, minuto). La consola muestra 40 avisos de `UNIQUE constraint failed` y quedan 460 filas. Una compañera anota: «Hubo 460 intentos; los otros 40 estaban repetidos en el archivo». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: la clave está para sacar las copias, y la cuenta de 460 más 40 cierra",
+        "Que pueden faltar intentos reales: una misma cuenta puede fallar dos veces en un minuto",
+        "Que hay que cargar otra vez el archivo en esa tabla, hasta que no aparezca ningún aviso"
+      ],
+      "correcta": 1,
+      "explicacion": "Que pueden faltar intentos reales. El aviso dice que se repitieron la cuenta y el minuto, no la fila entera. Alguien que prueba contraseñas falla muchas veces por minuto, y esa clave borra justo lo que se quería ver. La primera opción se apoya en que 460 y 40 suman 500: esa cuenta dice cuántas se rechazaron, no por qué. La tercera daría 500 avisos, porque todo lo que entró ya está. Hay que mirar las 40 filas y revisar la clave."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un estacionamiento proponen la clave (patente, día) para la tabla de ingresos. ¿Qué dato alcanza para descartarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una camioneta que entró a las 9, salió, y volvió a entrar a las 17 del mismo día",
+        "Un mes entero de ingresos cargado sin que la base rechazara ninguna fila",
+        "Dos autos distintos que entraron a las 9 en punto de un mismo día"
+      ],
+      "correcta": 0,
+      "explicacion": "La camioneta: son dos ingresos verdaderos con la misma patente y el mismo día. Un solo caso posible alcanza. El mes sin rechazos no la descarta, y tampoco la prueba: dice que en ese mes no pasó. Los dos autos coinciden en el día y en la hora, pero no en la patente, así que la clave los distingue bien."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un invernadero guarda mediciones en una tabla `STRICT` con tres columnas: `sensor TEXT NOT NULL`, `hora TEXT NOT NULL` y `grados INTEGER NOT NULL`. La clave es (sensor, hora) y ya hay una fila: 'norte', '08:00', 21. Se intenta cargar cada una de estas, por separado. ¿Cuál entra?",
+      "tipo": "opcion",
+      "opciones": [
+        "'norte', '08:00', 24",
+        "'norte', '09:00', 'frío'",
+        "'norte', '09:00', 900"
+      ],
+      "correcta": 2,
+      "explicacion": "La de 900 grados. Es un entero y su clave, «norte, 09:00», no estaba: la base no tiene ninguna razón para rechazarla, aunque el dato sea absurdo. La primera repite la clave: que los grados sean otros no la salva. La segunda trae un texto en una columna de enteros. La base frena lo que le pediste que frene, ni más ni menos. Que una fila haya entrado no dice que sea verdadera."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un centro cultural guarda las inscripciones de todos los años en una tabla con cuatro columnas: número, persona, taller y año. Las filas: A) 1, Abril, cerámica, 2025; B) 2, Abril, tango, 2025; C) 3, Dante, tango, 2025; D) 1, Abril, cerámica, 2026; E) 2, Dante, cerámica, 2026. Reglas: los nombres no se repiten; una persona puede anotarse en varios talleres, pero una sola vez por año en cada uno; el número vuelve a empezar desde el 1 cada año y no se repite dentro del año. Proponen cuatro claves: `número`, (persona, taller), (persona, año) y (número, año). Para cada una, da dos filas que la descarten o la regla que la respalda. Después elegí la clave que haga que la base rechace a quien se anota dos veces en el mismo taller y el mismo año, aunque no esté en la lista. Mostrá una fila nueva que esa clave acepte y otra que rechace, y decí qué haría (número, año) con la segunda.",
+      "respuesta_modelo": "`número`: la descartan A y D, que tienen el 1. (persona, taller): también A y D, «Abril, cerámica». (persona, año): A y B, «Abril, 2025». (número, año): ningún par la descarta y la respalda una regla: el número no se repite dentro del año. Pero no frena una inscripción repetida, porque la segunda llevaría otro número. La que lo hace es (persona, taller, año), respaldada por «una sola vez por año en cada uno». No está en la lista. Fila que acepta: 3, Dante, tango, 2026. Fila que rechaza: 4, Dante, cerámica, 2026, porque E ya tiene «Dante, cerámica, 2026». Con (número, año), esa segunda fila entraría: «4, 2026» no estaba. Valen otras filas si cumplen lo mismo.",
+      "explicacion": "Hay dos preguntas distintas. Una es qué combinación identifica cada fila: (número, año) y (persona, taller, año) lo hacen, cada una con su regla. La otra es qué error querés que la base frene, y ahí solo sirve la segunda. Si elegiste (persona, taller), tu clave rechazaría D, una inscripción verdadera de otro año. Si agregaste el número, (número, persona, taller, año), la hiciste más tolerante: la inscripción repetida entraría con un número nuevo. Revisá también tu fila rechazada: tiene que coincidir en las tres columnas con una que ya esté."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. La tabla `empleados` de un comercio tiene la clave `legajo`. Alguien sin permiso cambia el puesto del legajo 7, de «caja» a «gerencia». La base no muestra ningún aviso. ¿Qué se afectó, y falló la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "La integridad. La clave no falló: el legajo 7 sigue sin repetirse",
+        "La integridad. La clave falló: tenía que rechazar ese cambio",
+        "La confidencialidad. La clave no falló: el puesto no es parte de ella"
+      ],
+      "correcta": 0,
+      "explicacion": "La integridad, y la clave no falló. Un dato cambió sin autorización: es la integridad, como en la clase 1 de Introducción a la seguridad. La clave solo promete que no haya dos filas con el mismo legajo, y eso se sigue cumpliendo. La segunda opción le pide a la clave algo que no hace: quién puede cambiar qué se controla con permisos. La tercera acierta sobre la clave y se equivoca de propiedad: el problema del caso es que cambió un dato, no que alguien lo leyó."
+    }
+  ]
+}
