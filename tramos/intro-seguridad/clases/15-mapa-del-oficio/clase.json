@@ -1,0 +1,217 @@
+{
+  "id": "intro-seguridad/15",
+  "titulo": "El mapa del oficio: roles de NICE y ECSF y el recorrido del camino",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Reconocer a qué roles de NICE y de ECSF se parece un trabajo mirando sus tareas, y decir qué queda afuera",
+    "Ubicar en uno de esos roles lo que practicaste en el camino, con el trabajo que lo muestra, su límite y lo que falta",
+    "Revisar un modelo de amenazas ajeno con observaciones que digan dónde, qué, por qué y qué se pide, sin usar datos de nadie",
+    "Contestar las observaciones de dos revisiones y resolver un desacuerdo con una constancia o con una decisión escrita"
+  ],
+  "saber_antes": [
+    "Leer un diagrama de flujo de datos con sus constancias (clase 10), una lista de amenazas con STRIDE (clase 11) y un árbol de ataque con sus estados (clase 12), y reconocer qué cubre una autorización (clase 4)."
+  ],
+  "entender": [
+    "Por qué el nombre de un puesto no dice qué rol cubre una persona, y por qué dos marcos no se corresponden uno a uno.",
+    "Por qué entre dos revisiones que no coinciden decide una constancia, y qué hacer cuando ninguna alcanza."
+  ],
+  "construir": {
+    "que": "Un mapa de lo que practicaste frente a un rol, siete observaciones sobre el modelo de El Banco Largo y una tabla de respuestas a dos revisiones.",
+    "comprobar": "Compará tus observaciones con la referencia: tiene que aparecer la empresa de mensajes, que recibe teléfonos y no está en el diagrama. Si no la encontraste, buscá qué constancia del proyecto no aparece en ningún flujo."
+  },
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07",
+    "intro-seguridad/08",
+    "intro-seguridad/09",
+    "intro-seguridad/10",
+    "intro-seguridad/11",
+    "intro-seguridad/12",
+    "intro-seguridad/13",
+    "intro-seguridad/14"
+  ],
+  "minutos": 320,
+  "bibliografia": [
+    {
+      "ref": "nice-marco",
+      "grupo": "base",
+      "para_que": "En inglés, sección 3.4. Buscá por qué el nombre de un rol no es el de un puesto y cómo se juntan varios roles en un trabajo."
+    },
+    {
+      "ref": "nice-componentes",
+      "grupo": "base",
+      "para_que": "En inglés. Es la página de la versión vigente: abrí la planilla, elegí un rol y leé sus tareas. Fijate en la fecha antes de citarlo."
+    },
+    {
+      "ref": "nice-historial",
+      "grupo": "base",
+      "para_que": "En inglés. Mirá qué cambió entre 2017 y hoy, y en qué versión se sacaron dos categorías."
+    },
+    {
+      "ref": "nice-novedades",
+      "grupo": "base",
+      "para_que": "En inglés. Muestra qué se está por cambiar. Lo que está en consulta todavía no es parte del marco."
+    },
+    {
+      "ref": "nice-2017",
+      "grupo": "base",
+      "para_que": "En inglés, sección 2.1.1. Es la edición vieja: sirve para reconocer de dónde salen las siete categorías que citan otros textos."
+    },
+    {
+      "ref": "ecsf-perfiles",
+      "grupo": "base",
+      "para_que": "En inglés. Una o dos páginas por perfil. Compará la misión y las tareas del perfil que elegiste con las de un rol de NICE."
+    },
+    {
+      "ref": "ecsf-futuro",
+      "grupo": "base",
+      "para_que": "En inglés, presentación de noviembre de 2026. Muestra qué va a cambiar en ECSF 2.0 y en qué etapa está."
+    },
+    {
+      "ref": "modelado-owasp-hoja",
+      "grupo": "base",
+      "para_que": "En inglés, sección «Review and Validation». De ahí salen las preguntas para revisar un modelo de amenazas."
+    },
+    {
+      "ref": "comentarios-google",
+      "grupo": "base",
+      "para_que": "En inglés, pensado para revisar código. Leé cómo se explica el porqué y para qué sirven las etiquetas."
+    },
+    {
+      "ref": "desacuerdos-google",
+      "grupo": "base",
+      "para_que": "En inglés, partes «Principles» y «Resolving Conflicts». Buscá qué pesa más que una opinión y dónde se anota el acuerdo."
+    },
+    {
+      "ref": "ecsf-manual",
+      "grupo": "profundizar",
+      "para_que": "En inglés, ejemplo I de la sección 3.1. Después de la clase, mirá cómo una empresa chica busca entre su propia gente quién puede cubrir cada rol."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Un comentario y un trabajo · 6 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una vecina te muestra el modelo de amenazas que hizo para la página de su feria. En una fila dice: «Los pedidos se pueden perder, pero está controlado porque hay un backup», es decir, una copia para recuperarlos. Nadie probó recuperar nada desde ese backup. Sin buscar nada, escribí el comentario que le dejarías. Después contestá: si alguien te dice que «trabaja en seguridad», ¿qué tres cosas distintas podría estar haciendo todos los días? Conservá esta primera versión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres papeles sobre la mesa · 6 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un rol no es un puesto · 10 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué dice el aviso? · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dos mapas que no calzan · 10 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Decir lo justo · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una observación que se pueda usar · 10 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Esto le sirve a quien lo recibe? · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "roles",
+      "tipo": "practica",
+      "titulo": "Los encargos de Grafo Sur · 35 min",
+      "archivo": "roles.md",
+      "entrega": true,
+      "solucion": "roles-solucion.md"
+    },
+    {
+      "id": "recorrido",
+      "tipo": "practica",
+      "titulo": "Tu recorrido en el mapa · 25 min",
+      "archivo": "recorrido.md",
+      "entrega": true,
+      "solucion": "recorrido-solucion.md"
+    },
+    {
+      "id": "revisar",
+      "tipo": "practica",
+      "titulo": "El modelo de El Banco Largo · 45 min",
+      "archivo": "revisar.md",
+      "entrega": true,
+      "solucion": "revisar-solucion.md"
+    },
+    {
+      "id": "devolucion",
+      "tipo": "practica",
+      "titulo": "Dos devoluciones · 60 min",
+      "archivo": "devolucion.md",
+      "entrega": true,
+      "solucion": "devolucion-solucion.md"
+    },
+    {
+      "id": "caso-nuevo",
+      "tipo": "practica",
+      "titulo": "El aviso de Lomo Ancho · 30 min",
+      "archivo": "caso-nuevo.md",
+      "entrega": true,
+      "solucion": "caso-nuevo-solucion.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de Hilo Once · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu mapa y tus revisiones · 20 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

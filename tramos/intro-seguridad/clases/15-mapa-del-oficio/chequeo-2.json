@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Un compañero está comparando Vulnerability Analysis, de NICE, con Penetration Tester, de ECSF. ¿Cuál de estas notas es correcta?",
+      "opciones": [
+        "Coinciden en probar con permiso; el resto de sus tareas no es igual.",
+        "Son el mismo rol: cada marco lo traduce con un nombre propio.",
+        "No se pueden comparar, porque los nombres no tienen nada en común."
+      ],
+      "correcta": 0,
+      "explicacion": "Coinciden en probar con permiso; el resto de sus tareas no es igual. Vulnerability Analysis incluye esa prueba (T1091) junto con otras, como evaluar las políticas de la organización. Penetration Tester gira alrededor de la prueba. Si los tomás por iguales, perdés esa diferencia. Que los nombres no se parezcan no impide comparar: se comparan las tareas."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "En la clase 9 armaste la línea de tiempo de un incidente público. ¿En qué se parece a una parte de Incident Response y por qué no alcanza para decir que cubrís ese rol?",
+      "respuesta_modelo": "Se parece porque investigar un incidente pide ordenar qué pasó, cuándo y con qué respaldo. No alcanza porque trabajé con un informe ya terminado, en papel y sin apuro: no atendí un incidente en curso, no reuní la evidencia ni ayudé a volver a trabajar.",
+      "explicacion": "Se parece porque investigar un incidente pide ordenar qué pasó, cuándo y con qué respaldo. No alcanza porque trabajé con un informe ya terminado, en papel y sin apuro: no atendí un incidente en curso, no reuní la evidencia ni ayudé a volver a trabajar. El error más común es escribir solo la primera mitad. La otra tentación es decir que no sirvió de nada: es una parte del trabajo, y la podés mostrar."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Ciro terminó la clase 12 y quiere contar en una línea lo que hizo. ¿Qué línea puede sostener con su trabajo?",
+      "opciones": [
+        "Tengo experiencia en gestión de riesgos de organizaciones.",
+        "Elegí qué arreglar primero en un caso ficticio y expliqué por qué.",
+        "Cubro el perfil Cybersecurity Risk Manager del marco ECSF."
+      ],
+      "correcta": 1,
+      "explicacion": "Elegí qué arreglar primero en un caso ficticio y expliqué por qué. Dice qué hizo y con qué límite, y su árbol lo muestra. Las otras dos toman una tarea y la convierten en experiencia o en un rol entero. Si alguien le pide que lo muestre, solo puede mostrar el caso."
+    }
+  ]
+}

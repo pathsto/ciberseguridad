@@ -1,0 +1,107 @@
+{
+  "original": "a41b1cd3bfda",
+  "titulo": "The map of the trade: NICE and ECSF roles and the learning path",
+  "objetivos": [
+    "Recognize which NICE and ECSF roles a piece of work resembles by looking at its tasks, and say what is left out",
+    "Place what you practiced on the path in one of those roles, with the work that shows it, its limit and what is missing",
+    "Review someone else's threat model with observations that say where, what, why and what is asked for, without using anyone's data",
+    "Answer the observations from two reviews and settle a disagreement with a record or with a written decision"
+  ],
+  "saber_antes": [
+    "Read a data flow diagram with its records (class 10), a STRIDE threat list (class 11) and an attack tree with its states (class 12), and recognize what an authorization covers (class 4)."
+  ],
+  "entender": [
+    "Why a job title does not say which role a person covers, and why two frameworks do not match one to one.",
+    "Why a record settles it when two reviews disagree, and what to do when no record is enough."
+  ],
+  "construir": {
+    "que": "A map of what you practiced against one role, seven observations about the El Banco Largo model and a table of answers to two reviews.",
+    "comprobar": "Compare your observations with the reference: the messaging company, which receives phone numbers and is not in the diagram, has to appear. If you did not find it, look for which of the project's records does not appear in any flow."
+  },
+  "bibliografia": {
+    "nice-marco": {
+      "para_que": "Section 3.4. Look for why the name of a role is not the name of a job and how several roles combine in one job."
+    },
+    "nice-componentes": {
+      "para_que": "This is the page for the current version: open the spreadsheet, choose a role and read its tasks. Check the date before citing it."
+    },
+    "nice-historial": {
+      "para_que": "See what changed between 2017 and today, and in which version two categories were removed."
+    },
+    "nice-novedades": {
+      "para_que": "It shows what is about to change. What is open for comment is not part of the framework yet."
+    },
+    "nice-2017": {
+      "para_que": "Section 2.1.1. This is the old edition: it helps you recognize where the seven categories cited by other texts come from."
+    },
+    "ecsf-perfiles": {
+      "para_que": "One or two pages per profile. Compare the mission and tasks of the profile you chose with those of a NICE role."
+    },
+    "ecsf-futuro": {
+      "para_que": "A presentation from November 2026. It shows what will change in ECSF 2.0 and what stage it is at."
+    },
+    "modelado-owasp-hoja": {
+      "para_que": "Section “Review and Validation”. The questions for reviewing a threat model come from there."
+    },
+    "comentarios-google": {
+      "para_que": "Meant for reviewing code. Read how the reason is explained and what the labels are for."
+    },
+    "desacuerdos-google": {
+      "para_que": "Parts “Principles” and “Resolving Conflicts”. Look for what weighs more than an opinion and where the agreement is written down."
+    },
+    "ecsf-manual": {
+      "para_que": "Example I in section 3.1. After the class, see how a small company looks among its own people for who can cover each role."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A comment and a job · 6 min",
+      "texto": "Fictional case. A neighbor shows you the threat model she made for her street market's page. One row says: “The orders can be lost, but it is under control because there is a backup”, that is, a copy to recover them from. Nobody has tested recovering anything from that backup. Without looking anything up, write the comment you would leave. Then answer: if someone tells you they “work in security”, what three different things could they be doing every day? Keep this first version."
+    },
+    "repaso": {
+      "titulo": "Three papers on the table · 6 min"
+    },
+    "lectura": {
+      "titulo": "A role is not a job · 10 min"
+    },
+    "chequeo-1": {
+      "titulo": "What does the ad say? · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "Two maps that do not line up · 10 min"
+    },
+    "chequeo-2": {
+      "titulo": "Saying just enough · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "An observation someone can use · 10 min"
+    },
+    "chequeo-3": {
+      "titulo": "Is this useful to whoever receives it? · 6 min"
+    },
+    "roles": {
+      "titulo": "The jobs at Grafo Sur · 35 min"
+    },
+    "recorrido": {
+      "titulo": "Your progress on the map · 25 min"
+    },
+    "revisar": {
+      "titulo": "The El Banco Largo model · 45 min"
+    },
+    "devolucion": {
+      "titulo": "Two sets of comments · 60 min"
+    },
+    "caso-nuevo": {
+      "titulo": "The Lomo Ancho ad · 30 min"
+    },
+    "error": {
+      "titulo": "The Hilo Once report · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Your map and your reviews · 20 min"
+    }
+  }
+}
