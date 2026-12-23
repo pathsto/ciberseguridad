@@ -1,5 +1,5 @@
 ---
-original: 9729cf50b694
+original: e2bc5d080b9d
 ---
 # What a yes doesn’t prove
 
@@ -49,7 +49,7 @@ A question is justified if a no would prevent some harm. To remove the ones that
 
 Two shortcuts bring the count down without making the actions any safer: letting each yes last all day, or asking for a general yes in the morning. Both separate the yes from the action.
 
-Do people read better with fewer questions? Maybe, but don’t take it for granted. In the same study, the group that set rules beforehand saw fewer questions and stopped **fewer** out-of-scope actions than the one that answered all of them. What you gain for certain is the time of the questions you removed.
+Do people read better with fewer questions? Maybe, but don’t take it for granted. In the same study, one group answered all 18 questions and another set rules beforehand and answered about 11. Of the out-of-scope actions they were shown, the first group approved 40% and the second, 67%. With fewer questions, it stopped a smaller share of what it saw. The study can’t say why, and the groups differed in more than the number of questions. What you gain for certain is the time of the questions you removed.
 
 ## When they say no
 
@@ -63,4 +63,4 @@ A no is an answer, and the program gives it back to the model as an error that s
 - Everything that decides the effect is shown, next to what was asked for.
 - That there’s a yes doesn’t prove that someone read it, and that it’s used doesn’t prove that it was done.
 
-> **Sources:** showing the complete parameters next to what was asked for is adapted from “Human-in-the-Loop Controls”, in the [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), by the OWASP Cheat Sheet Series team, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The study is [Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?](https://arxiv.org/abs/2608.27443), by Ting Yan (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the percentages come from table 4 and the limits, from §9.6. Changes: summary and our own examples. The club is fictional.
+> **Sources:** showing the complete parameters next to what was asked for is adapted from “Human-in-the-Loop Controls”, in the [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), by the OWASP Cheat Sheet Series team, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The study is [Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?](https://arxiv.org/abs/2608.27443), by Ting Yan (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the percentages come from table 4; the number of questions, from §8.6; and the limits, from §9.6. Changes: summary and our own examples. The club is fictional.

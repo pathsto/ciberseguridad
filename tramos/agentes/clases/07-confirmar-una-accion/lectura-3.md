@@ -46,7 +46,7 @@ Una pregunta se justifica si un no evitaría un daño. Para sacar las que sobran
 
 Dos atajos bajan la cuenta sin que las acciones sean más seguras: hacer que cada sí dure todo el día, o pedir un sí general a la mañana. Los dos separan el sí de la acción.
 
-¿Con menos preguntas se lee mejor? Puede ser, pero no lo des por hecho. En el mismo estudio, el grupo que fijó reglas de antemano vio menos preguntas y frenó **menos** acciones de más que el que contestó todas. Lo que ganás seguro es el tiempo de las preguntas que sacaste.
+¿Con menos preguntas se lee mejor? Puede ser, pero no lo des por hecho. En el mismo estudio, un grupo contestó las 18 preguntas y otro fijó reglas de antemano y contestó unas 11. De las acciones de más que le mostraron, el primero aprobó el 40 % y el segundo, el 67 %. Con menos preguntas, frenó una parte menor de lo que vio. El estudio no puede decir por qué, y los grupos se diferenciaban en más cosas que la cantidad. Lo que ganás seguro es el tiempo de las preguntas que sacaste.
 
 ## Cuando dice que no
 
@@ -60,4 +60,4 @@ Un no es una respuesta, y el programa se la devuelve al modelo como un error que
 - Se muestra todo lo que decide el efecto, al lado de lo que se pidió.
 - Que haya un sí no demuestra que alguien lo haya leído, y que esté usado no demuestra que se haya hecho.
 
-> **Fuentes:** mostrar los parámetros completos al lado de lo que se pidió está adaptado de «Human-in-the-Loop Controls», en [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), del equipo de OWASP Cheat Sheet Series, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El estudio es [Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?](https://arxiv.org/abs/2608.27443), de Ting Yan (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es): los porcentajes salen de la tabla 4 y los límites, del §9.6. Cambios: traducción, resumen y ejemplos propios. El club es ficticio.
+> **Fuentes:** mostrar los parámetros completos al lado de lo que se pidió está adaptado de «Human-in-the-Loop Controls», en [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), del equipo de OWASP Cheat Sheet Series, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El estudio es [Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?](https://arxiv.org/abs/2608.27443), de Ting Yan (2026), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es): los porcentajes salen de la tabla 4; la cantidad de preguntas, del §8.6; y los límites, del §9.6. Cambios: traducción, resumen y ejemplos propios. El club es ficticio.

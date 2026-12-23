@@ -1,5 +1,5 @@
 ---
-original: 2bfcea399bdf
+original: 7d8baf10635c
 ---
 # The notes for cancelling a visit
 
@@ -13,7 +13,7 @@ The tool is `cancelar_visita` (“cancel visit”), with two arguments, `visita`
 >
 > 1. If the action was shown at 10:00 and the person said yes at 10:08, at 10:12 that confirmation is no longer good.
 > 2. If after the yes the agent changes the `motivo` and leaves the same `visita`, the confirmation is still good.
-> 3. If the agent asks for the same thing again with the arguments in another order, the confirmation is good.
+> 3. If the agent asks for the same with the arguments in another order, a yes that’s current and unused is good.
 > 4. Even though the visit can be put back into the calendar with the same data, the cancellation has to wait for a person.
 > 5. A confirmation marked as used shows that the people enrolled received the message.
 > 6. A confirmation used at 10:03 isn’t good for cancelling again at 10:04.

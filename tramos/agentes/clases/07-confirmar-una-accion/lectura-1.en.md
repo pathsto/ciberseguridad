@@ -1,5 +1,5 @@
 ---
-original: 33e2719b30b9
+original: 305acd64cabb
 ---
 # Which actions wait for a person
 
@@ -55,6 +55,6 @@ Tomorrow someone adds a tool and forgets to decide whether it asks. What does th
 
 The prudent thing is for it to **wait**. You write the list of what goes ahead without asking, and everything that isn’t on it asks. If the list were of dangerous things, an oversight would let the action through without anyone finding out. With the other one, the oversight costs one extra question, and that gets noticed.
 
-OWASP asks for the same in other words: if risk classification or the permission check fails, the action isn’t run. The term is *fail closed*.
+OWASP asks for the same in other words: if risk classification or the check of the approval fails, the action isn’t run. The term is *fail closed*.
 
 > **Source:** the actions that need approval, the code example and *fail closed* are adapted from “Human-in-the-Loop Controls” and “High-Impact Action Integrity Controls”, in the [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), by the OWASP Cheat Sheet Series team, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary and our own examples. The two-question table and the neighbourhood centre are our own.

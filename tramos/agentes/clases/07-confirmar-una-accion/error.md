@@ -10,7 +10,7 @@ La herramienta es `cancelar_visita`, con dos argumentos, `visita` y `motivo`. Al
 >
 > 1. Si la acción se mostró a las 10:00 y la persona dijo que sí a las 10:08, a las 10:12 esa confirmación ya no sirve.
 > 2. Si después del sí el agente cambia el `motivo` y deja la misma `visita`, la confirmación sigue sirviendo.
-> 3. Si el agente vuelve a pedir lo mismo con los argumentos en otro orden, la confirmación sirve.
+> 3. Si el agente pide lo mismo con los argumentos en otro orden, un sí vigente y sin usar sirve.
 > 4. Aunque la visita se pueda volver a cargar en el calendario con los mismos datos, la cancelación tiene que esperar a una persona.
 > 5. Una confirmación marcada como usada muestra que los inscriptos recibieron el mensaje.
 > 6. Una confirmación usada a las 10:03 no sirve para cancelar otra vez a las 10:04.

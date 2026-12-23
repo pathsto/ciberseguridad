@@ -52,6 +52,6 @@ Mañana alguien suma una herramienta y se olvida de decidir si pregunta. ¿Qué 
 
 Lo prudente es que **espere**. Se escribe la lista de lo que sigue sin preguntar, y todo lo que no figura ahí pregunta. Si la lista fuera la de lo peligroso, un olvido dejaría pasar la acción sin que nadie se entere. Con la otra, el olvido cuesta una pregunta de más, y esa se nota.
 
-OWASP pide lo mismo con otras palabras: si falla la clasificación del riesgo o la comprobación del permiso, la acción no se ejecuta. En inglés se dice *fail closed*.
+OWASP pide lo mismo con otras palabras: si falla la clasificación del riesgo o la comprobación del sí, la acción no se ejecuta. En inglés se dice *fail closed*.
 
 > **Fuente:** las acciones que piden aprobación, el ejemplo de código y *fail closed* están adaptados de «Human-in-the-Loop Controls» y «High-Impact Action Integrity Controls», en [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), del equipo de OWASP Cheat Sheet Series, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: traducción, resumen y ejemplos propios. La tabla de dos preguntas y el centro vecinal son propios.
