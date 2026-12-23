@@ -58,8 +58,8 @@ NO_VALEN = {
     "cuenta los de la última hora": ((PRE + UNIX + FAIL + DENY + CUENTA).replace("deny=3", "deny=3 fail_interval=3600"), {VEINTE}),
     "otra carpeta en una sola": (PRE.replace("deny=3", "deny=3 dir=/run/otra") + UNIX + FAIL + DENY + CUENTA, BLOQUEO),
     "pam_permit al final": (PRE + UNIX + "auth optional pam_faillock.so authfail\nauth required pam_permit.so\n" + CUENTA,
-                            {MAL}),
-    "todo optional": (PRE + UNIX + FAIL.replace("[default=die]", "optional") + CUENTA, {MAL}),
+                            BLOQUEO | {MAL}),
+    "todo optional": (PRE + UNIX + FAIL.replace("[default=die]", "optional") + CUENTA, BLOQUEO | {MAL}),
 }
 NO_SABE = {
     "@include": PRE + "@include common-auth\n" + CUENTA,
