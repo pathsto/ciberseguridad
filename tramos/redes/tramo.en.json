@@ -1,5 +1,5 @@
 {
-  "original": "05651e06ad03",
+  "original": "13627b00ead3",
   "titulo": "Data networks",
   "saber_antes": [
     "Administer your own Linux virtual machine: install a program, read its log and undo a change, as in the Computer architecture and operating systems stage.",
@@ -104,6 +104,20 @@
     },
     "3": {
       "titulo": "Restore a network service without allowing extra traffic"
+    }
+  },
+  "evaluacion": {
+    "verdadero_falso": {
+      "criterios": {
+        "vf-tra": { "nombre": "Bytes, headers and prefixes" },
+        "vf-loc": { "nombre": "Local network and routes" },
+        "vf-icm": { "nombre": "ICMP, MTU and IPv6" },
+        "vf-tcp": { "nombre": "Ports, UDP and TCP connections" },
+        "vf-con": { "nombre": "Losses, pace and HTTP" },
+        "vf-nom": { "nombre": "DHCP and DNS" },
+        "vf-fil": { "nombre": "TLS, NAT and filtering" },
+        "vf-dia": { "nombre": "Checking a network and diagnosing" }
+      }
     }
   }
 }

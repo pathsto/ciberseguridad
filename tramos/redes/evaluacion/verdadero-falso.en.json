@@ -1,0 +1,581 @@
+{
+  "original": "cc8aaf016287",
+  "preguntas": {
+    "vf-tra-01": {
+      "enunciado": "The total length of an IPv4 packet says 640. With 20 bytes of IP header and 32 of TCP, the data is 574 bytes, because the 14 of Ethernet are subtracted too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The total length counts from the IP header: the Ethernet one is outside and is not subtracted. That gives 640 − 20 − 32 = 588 bytes of data. Class 1."
+    },
+    "vf-tra-02": {
+      "enunciado": "A router that does not translate addresses forwards a packet. It takes off the IP header the packet had and puts on a new one, with its own address as the source.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What is built again on each link is the frame. The IP packet keeps the same source and destination addresses; the router subtracts one from the TTL. Class 1."
+    },
+    "vf-tra-03": {
+      "enunciado": "An Ethernet frame carries 60 bytes, not counting the final check. Inside is an IPv4 packet with a total length of 33. So 13 of those bytes are padding.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The Ethernet header is 14 bytes long and the packet ends at 14 + 33 = 47. Up to 60 there are 13 left over. The IPv4 total length says where what was sent ends. Class 1."
+    },
+    "vf-tra-04": {
+      "enunciado": "The field that gives the length of the TCP header counts in units of 4 bytes. If its value is 8, the header is 32 bytes long, and 12 of them are options.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. 8 × 4 = 32. The minimum header is 20 bytes long, so the options take up the other 12. Class 1."
+    },
+    "vf-tra-05": {
+      "enunciado": "The network `192.168.44.64/26` has 64 addresses. That is why it can hold 64 machines with an address of their own, counting the router.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. There are 64 addresses, but the first one names the network and the last is the broadcast address. That leaves 62, and the router uses one of those. Class 2."
+    },
+    "vf-tra-06": {
+      "enunciado": "The network `10.11.4.0/22` goes up to `10.11.7.255`. The address `10.11.7.200` is inside and `10.11.8.1` is outside.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. /22 leaves 10 bits for the machines: 1024 addresses, that is, four values of the third number, from 4 to 7. Class 2."
+    },
+    "vf-tra-07": {
+      "enunciado": "The mask `255.255.252.0` is the same as /22. With it, `10.13.5.9` and `10.13.9.5` are on the same network.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The equivalence is right, but the blocks go in fours: `10.13.5.9` falls in the one from 4 to 7 and `10.13.9.5` in the one from 8 to 11. Class 2."
+    },
+    "vf-tra-08": {
+      "enunciado": "`172.18.5.120/25` and `172.18.5.130/25` are on different networks. Going from one to the other takes a router.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Their first three numbers are the same, but with /25 the cut falls at 128: the first is in `172.18.5.0/25` and the second in `172.18.5.128/25`. Class 2."
+    },
+    "vf-loc-01": {
+      "enunciado": "A switch receives a frame for a physical address that is not in its table. It sends it out of the other ports, so a machine can receive frames that are not meant for it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It does not know which port the destination is on, so it sends the frame out of all of them except the one it came in on. Receiving a frame does not prove you are its recipient. Class 3."
+    },
+    "vf-loc-02": {
+      "enunciado": "A computer sends a packet to a server on another network. On its own cable, the frame carries the physical address of the server and the packet carries the IP of the router.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is the other way round: the frame goes to the physical address of the router, which is the next step, and the packet carries the IP of the server, the final destination. Class 3."
+    },
+    "vf-loc-03": {
+      "enunciado": "To choose which port to send a frame out of, an ordinary switch looks up the packet's destination IP in a table that links each IP to a port.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Its table links physical addresses to ports, and it looks at the destination physical address of the frame. The table linking IPs to physical addresses is kept by each machine, through ARP. Class 3."
+    },
+    "vf-loc-04": {
+      "enunciado": "A switch learns from the source address of each frame that reaches it. A connected machine that sends nothing can be absent from its table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It learns where each one is when it speaks. If a machine has never sent anything, or its entry has expired, the switch does not know which port it is on. Class 3."
+    },
+    "vf-loc-05": {
+      "enunciado": "A router has rows for `10.0.0.0/8`, `10.20.0.0/16` and `0.0.0.0/0`. A packet for `10.21.3.4` uses the first, because the second does not include it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `10.20.0.0/16` only includes what starts with `10.20`. Of the other two, `/8` is more specific than `/0`. Class 4."
+    },
+    "vf-loc-06": {
+      "enunciado": "A `ping` to another network gets no reply. That is compatible with the request having arrived and the machine that answers having no route back.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The way there and the way back are decided separately, with each machine's own tables. To know whether it arrived, you have to look at the other end. Class 4."
+    },
+    "vf-loc-07": {
+      "enunciado": "In a routing table, `10.20.0.0/16` is written before `10.20.30.0/24`. A packet for `10.20.30.7` follows the first, because it is the first one that includes it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In routes, the longest prefix that includes the destination wins, whatever the order. It follows the /24. Order decides in the rules of a filter. Class 4."
+    },
+    "vf-loc-08": {
+      "enunciado": "A router has its two connected networks and a default route. That is not enough to forward a packet to a network that is not listed in its table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is enough. The default route, `0.0.0.0/0`, includes any destination, and is used if no other row includes it. Without it, the router would discard the packet. Class 4."
+    },
+    "vf-icm-01": {
+      "enunciado": "In a trace, hop 4 does not answer and hops 5 and 6 do. That shows that the router at hop 4 is discarding the traffic that goes through it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. For 5 and 6 to answer, the probes had to get past hop 4. That router did not send the notice, or the notice was lost. Class 5."
+    },
+    "vf-icm-02": {
+      "enunciado": "A packet leaves with TTL 3 and its destination is behind two routers: it arrives. If there were a third router on the way, that one would discard it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The first leaves it at 2 and the second at 1, and the destination subtracts nothing. A third would leave it at 0 and would not forward it. Class 5."
+    },
+    "vf-icm-03": {
+      "enunciado": "Short messages get through a path and long ones do not. It makes sense to discard all ICMP on the routers, because its size notices are what holds up the long ones.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Those notices tell the sender what size fits. Without them it does not find out, keeps sending large packets and they get lost with no explanation. Class 5."
+    },
+    "vf-icm-04": {
+      "enunciado": "A link on the path accepts packets of 1330 bytes. With 20 of IPv4 header and 20 of TCP, each segment can carry up to 1290 bytes of data.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The MTU counts the whole IP packet: 1330 − 20 − 20 = 1290. The Ethernet header is not part of that calculation. Class 5."
+    },
+    "vf-icm-05": {
+      "enunciado": "Two different networks can each have a router with the address `fe80::1`. When you use that address you have to say which interface to go out of.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Link-local addresses are valid only on their own network, and the same one can be repeated on another. The interface says which of the two you mean. Class 6."
+    },
+    "vf-icm-06": {
+      "enunciado": "`2001:db8:0:5::9` and `2001:0db8:0:0005:0:0:0:9` are the same address, written in two ways.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Leading zeros in each group can be dropped, and `::` replaces a run of zero groups, once only. Here there are three. Class 6."
+    },
+    "vf-icm-07": {
+      "enunciado": "In IPv6, a machine that needs the physical address of a neighbour asks for it with a broadcast, just like ARP, but written in ICMPv6.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It does use ICMPv6, but there is no broadcast in IPv6: the question goes to a multicast group worked out from the address being looked for. Class 6."
+    },
+    "vf-icm-08": {
+      "enunciado": "A machine has only IPv6, and nothing on its network translates between versions. It can open a site that has only an A record in DNS.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The A record gives an IPv4 address, and that machine has no way to use it. It would need the name to have an AAAA and the server to answer over IPv6. Class 6."
+    },
+    "vf-tcp-01": {
+      "enunciado": "A client opens two TCP connections to port 443 on the same server. The source port tells them apart, because it is different in each one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A connection is identified by the two addresses and the two ports. Here three of those are the same and the client's port changes. Class 7."
+    },
+    "vf-tcp-02": {
+      "enunciado": "A program sends a UDP datagram and the send gives no error. That alone is not enough to say that someone received it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The system accepted it for sending. UDP does not confirm arrival: if you need to know, the program at the other end has to answer. Class 7."
+    },
+    "vf-tcp-03": {
+      "enunciado": "A program uses UDP port 5300 on a server. While it stays open, no other program on that machine can listen on TCP port 5300.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. UDP ports and TCP ports are two separate sets. Number 5300 in one does not take up number 5300 in the other. Class 7."
+    },
+    "vf-tcp-04": {
+      "enunciado": "A program sends two requests over UDP and nothing comes back. Both were lost on the way, because UDP confirms each datagram that arrives.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. UDP confirms nothing. They may have arrived and the reply been lost, or reached a program that does not answer. Silence does not separate those cases. Class 7."
+    },
+    "vf-tcp-05": {
+      "enunciado": "A SYN to port 6480 on a server comes back with an RST. That proves that no program on that server is listening on 6480.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It is one possible cause. A filter on the way could also have sent the RST, or there could be a program listening on another address of that machine. You look on the server. Class 8."
+    },
+    "vf-tcp-06": {
+      "enunciado": "A client sends a SYN with `seq` 7000 and receives an RST with `ack` 7001. Those numbers are not enough to know whether the server or a filter on the way sent it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Anyone who refuses that SYN uses the same numbers. To know who it was, you have to look at whether the SYN reached the server. Class 8."
+    },
+    "vf-tcp-07": {
+      "enunciado": "A client finishes sending and closes its direction of the connection with a FIN. The server can still send it data over that connection.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Each direction is closed separately. The FIN says “I am not sending any more”, not “I am not receiving any more”. Class 8."
+    },
+    "vf-tcp-08": {
+      "enunciado": "A client sends 200 bytes starting at `seq` 501. The server receives them all and acknowledges them with `ack` 700, the number of the last byte.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. They take up 501 to 700, and the `ack` says which one it expects next: 701. Class 8."
+    },
+    "vf-con-01": {
+      "enunciado": "A copy uses half of a link, and its window is always full. If the speed of the link is doubled, without changing the delay, the copy goes twice as fast.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The limit is the window, not the link, which already had room to spare. The copy stays the same and now uses a quarter of it. Class 9."
+    },
+    "vf-con-02": {
+      "enunciado": "With at most 40,000 bytes in flight and a 100 ms round trip, a connection does not go above 400,000 bytes per second, even if the link offers more.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It sends one window per round trip: 40,000 / 0.1 = 400,000. To go faster it needs a larger window or less delay. Class 9."
+    },
+    "vf-con-03": {
+      "enunciado": "One segment is lost and the ones after it arrive. The receiver repeats the same acknowledgement, and with that the sender can resend before the timeout expires.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Each segment that arrives after the gap repeats the request for the missing one. They are a faster sign of loss than waiting. Class 9."
+    },
+    "vf-con-04": {
+      "enunciado": "In the sender's capture, a segment appears twice. So the first one did not arrive, because TCP only repeats what was lost.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. TCP repeats what was not acknowledged in time. It may have arrived and the acknowledgement been lost, or taken longer than the wait. Class 9."
+    },
+    "vf-con-05": {
+      "enunciado": "A client receives a `503`. That code says that the TCP connection with the machine that answers could not be opened.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The code travels in an HTTP response: to read it there had to be a connection, a request and a response. It says that whoever answered could not serve the request at that moment. Class 12."
+    },
+    "vf-con-06": {
+      "enunciado": "Two requests go one after the other over an HTTP/1.1 connection. If the second response is ready earlier, the server sends it first and the client recognizes it by the `Host`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. In HTTP/1.1 responses go in the order of the requests. `Host` goes in the request and says which site is wanted, not which request each response belongs to. Class 12."
+    },
+    "vf-con-07": {
+      "enunciado": "An HTTP/1.1 response says `Content-Length: 120` and the connection stays open. Reading 120 bytes of body is enough for the client to have all of it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The length says where the body ends. There is no need to wait for the connection to close, and it can be used for another request. Class 12."
+    },
+    "vf-con-08": {
+      "enunciado": "A client receives a `502` from an intermediary. That shows that its request got that far, and that the problem is between the intermediary and the server behind it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `502` comes from whoever acts as an intermediary when it did not get a valid response from the server it passed the request to. Class 12."
+    },
+    "vf-nom-01": {
+      "enunciado": "A machine received its address an hour ago, with an eight-hour lease. The DHCP server is switched off. The machine can keep using that address until the lease expires.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The lease is valid for the time agreed. The machine will try to renew, and only if it expires without managing to does it have to give the address up. Class 10."
+    },
+    "vf-nom-02": {
+      "enunciado": "The first message from a DHCP client goes from `0.0.0.0` to `255.255.255.255`: it has no address yet and does not know who hands them out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The DISCOVER goes to every machine on its network because the client does not know the server, and `0.0.0.0` says it has no address of its own. Class 10."
+    },
+    "vf-nom-03": {
+      "enunciado": "A machine asks to go on with the address it already had and receives a NAK. That message confirms the address, and it can use it until the lease expires.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The NAK says no. The machine gives up that address and starts from scratch, with a DISCOVER. The one that confirms is the ACK. Class 10."
+    },
+    "vf-nom-04": {
+      "enunciado": "DHCP gives the right address, prefix and router, and the wrong DNS. The machine can talk to those on its own network, and not to those on another, even if the destination's IP is typed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. To reach an IP, the address, the prefix and the router are enough. DNS is needed to go from a name to an address. Class 10."
+    },
+    "vf-nom-05": {
+      "enunciado": "An A record with TTL 3600 changes at 10:00. A server that stored it at 9:50 can keep giving the old value until 10:50.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It keeps the answer for 3600 seconds from when it received it, and does not learn about the change. Only at 10:50 does it ask again. Class 11."
+    },
+    "vf-nom-06": {
+      "enunciado": "A DNS server answers `NXDOMAIN` for `turnos.patio.test`. It may be because the name exists and the machine it points to is switched off.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `NXDOMAIN` says that the name does not exist. DNS gives the record without looking at whether the machine is on. Class 11."
+    },
+    "vf-nom-07": {
+      "enunciado": "`dig` shows the right address for a name. The program that fails may be using another one, because it does not have to get it from the same place.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. `dig` asks a DNS server. The program may have a stored answer, read `/etc/hosts` or ask a different one. Class 11."
+    },
+    "vf-nom-08": {
+      "enunciado": "A record had a TTL of one day. It is changed and, at the same moment, given a TTL of one minute. Those who already had it stored will see the new value within a minute.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Those who stored it received the one-day TTL and go by that. For it to help, it has to be lowered beforehand, waiting for the old one to expire. Class 11."
+    },
+    "vf-fil-01": {
+      "enunciado": "The browser accepts a site's certificate. That proves that whoever runs it is honest and that the page can be used with confidence.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It proves that you connected to whoever controls that name. It says nothing about their intentions or what the page does. Class 13."
+    },
+    "vf-fil-02": {
+      "enunciado": "A certificate that is in date and signed by a known authority says `tienda.club.test`. A client that checks it rejects it if it asked for `socios.club.test`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Authority, dates and name are checked separately, and all three have to hold. Here the name fails. Class 13."
+    },
+    "vf-fil-03": {
+      "enunciado": "Someone captures a TLS 1.3 connection without having the keys. They can see which IP is being spoken to and how many bytes go by, but not the HTTP response code.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Addresses, ports and sizes are in plain view. The request, the code and the body travel encrypted. Class 13."
+    },
+    "vf-fil-04": {
+      "enunciado": "A client stops checking the certificate so that the connection works. Since the data is still encrypted, it still knows that it is talking to the right server.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. Encryption protects what travels, but without checking the certificate it may be encrypting for anyone who has got in the middle. Class 13."
+    },
+    "vf-fil-05": {
+      "enunciado": "A router translates IPv4 addresses. Even if its machines also have global IPv6, that translation stops connections being opened to them from the internet over IPv6.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. IPv4 translation does not touch what arrives over IPv6, where each machine has its own address. What stops it is a rule in the filter. Class 14."
+    },
+    "vf-fil-06": {
+      "enunciado": "Six machines go out to the internet with a single public address. The router knows which one to return each reply to by the ports it wrote down in its table.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. On the way out, each conversation is written down with its port. The reply comes back to that port and the router looks up whose it is. Class 14."
+    },
+    "vf-fil-07": {
+      "enunciado": "In a chain, rule 2 discards TCP 22 and rule 3 accepts TCP 22 coming from `10.4.0.9`. A SYN from `10.4.0.9` to port 22 is discarded.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It matches rule 2, which decides, and rule 3 is never looked at. For it to work, rule 3 has to go first. Class 14."
+    },
+    "vf-fil-08": {
+      "enunciado": "A filter with a `drop` policy accepts `established` traffic and new connections from `oficina` to 443. It still has to accept what arrives from port 443, so that the replies come back.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The replies belong to a connection the filter has already seen, and the `established` rule accepts them. The other one would let in new connections from anyone using that source port. Class 14."
+    },
+    "vf-dia-01": {
+      "enunciado": "A row in the table says that `patio` cannot reach `archivo`, and the request fails. To put that down to the filter you need a control, such as repeating the request without the rules.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It would also fail if `archivo` were switched off or nobody were listening. If it works without the rules, the difference is the filter. You do this on a network of your own. Class 15."
+    },
+    "vf-dia-02": {
+      "enunciado": "The service on `archivo` opens from the router itself. That checks the row that allows the same request from the `patio` network.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. What the router creates does not come in through `patio` or go through the `forward` chain. Each row is tested from the network it names. Class 15."
+    },
+    "vf-dia-03": {
+      "enunciado": "A packet comes in through one interface of the router and does not appear on the way out. That places the break at the router, and does not say whether a rule or a route caused it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Both give the same observation. To separate them you have to look at the routing table and the rules, or repeat without the filter. Class 15."
+    },
+    "vf-dia-04": {
+      "enunciado": "The rules on a router are in a table of the `ip` family, with a `drop` policy. They also discard what is not planned over IPv6.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. An `ip` table sees only IPv4. What crosses over IPv6 does not go through those rules. The `inet` family is there for both versions, and you have to test over both. Class 15."
+    },
+    "vf-dia-05": {
+      "enunciado": "A route, a DNS record and a rule are changed together, and the page opens. That result shows that all three things were wrong.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. One may have been enough. With all three changes at once you do not know which one repaired it, or whether any of them left something open that should not be. Class 16."
+    },
+    "vf-dia-06": {
+      "enunciado": "A fault is repaired and the error message is still the same. That proves that the repair was wrong, and it has to be undone.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. There may be another fault that gives the same message. Before undoing it, you have to look at whether the request now gets further. Class 16."
+    },
+    "vf-dia-07": {
+      "enunciado": "After a change, the error goes from “no answer” to “certificate rejected”. That proves that a connection was now opened with someone who answers.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. To receive a certificate there had to be a connection: the request gets further. The fault you see now was hidden by the previous one. Class 16."
+    },
+    "vf-dia-08": {
+      "enunciado": "There are two possible causes and a test that gives the same with either of them. Doing it does not help you choose, even if it goes well.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A test separates causes if its result changes depending on which one it is. It helps to write down beforehand what it would give with each. Class 16."
+    }
+  }
+}
