@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Alguien publica: «Hay una falla grave en los recordatorios de este programa de turnos. Todavía no puedo contar más». Nadie la estaba usando. No hay arreglo, los recordatorios no se pueden apagar y no existe otra medida. ¿A quién le sirve ese mensaje?",
+      "opciones": [
+        "A quienes usan el programa: ya pueden protegerse",
+        "A quien quiera aprovecharla: ya sabe dónde buscar",
+        "A nadie: sin los detalles, el mensaje no dice nada"
+      ],
+      "correcta": 1,
+      "explicacion": "A quien quiera aprovecharla: ya sabe dónde buscar. Quienes usan el programa se preocupan y no tienen nada para hacer. La tercera opción es el error más común: parece que sin detalles no se contó nada, pero el nombre de la función achica mucho la búsqueda. Una advertencia vale la pena cuando trae una medida."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "En el caso de los clubes y las canchas, ¿qué podía hacer un club con cada uno de los dos textos, y qué hacía que el segundo valiera la pena?",
+      "respuesta_modelo": "Con el primero, nada concreto. Con el segundo, apagar las reservas por internet y anotarlas en papel. Los dos le dicen a quien ataca que mire las reservas. El segundo valía la pena porque ya la estaban usando y daba una medida.",
+      "explicacion": "Los dos nombran la función, así que los dos dan una pista. La diferencia está en lo que recibe el club. Si pusiste que el segundo no le dice nada a quien ataca, revisalo: también tiene un costo, y se acepta porque hay algo para hacer ese mismo día."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Salió el arreglo de una falla y casi todos lo instalaron. Quien la encontró quiere publicar los pasos. ¿Qué ganan con esos pasos quienes ya instalaron el arreglo?",
+      "opciones": [
+        "Pueden comprobar que en su equipo ya no se repite",
+        "Nada: los pasos solo les sirven a quienes atacan",
+        "Quedan protegidos también de las próximas fallas"
+      ],
+      "correcta": 0,
+      "explicacion": "Pueden comprobar que en su equipo ya no se repite. Por eso publicar los pasos no es solo un problema: los usa también quien se defiende. La segunda opción se olvida de ese grupo. La tercera promete algo que ningún arreglo da."
+    }
+  ]
+}

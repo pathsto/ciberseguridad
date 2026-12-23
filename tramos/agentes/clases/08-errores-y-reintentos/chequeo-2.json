@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. ¿Cuál de estos pedidos se puede repetir después de un timeout sin consultar nada, porque hacerlo dos veces deja lo mismo que una?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Sumá 10 litros al tanque»",
+        "«Dejá el termostato en 21 grados»",
+        "«Agregá una silla a la lista»"
+      ],
+      "correcta": 1,
+      "explicacion": "El termostato. La segunda vez ya estaba en 21, y queda en 21: el pedido dice cómo tiene que quedar. Los otros dos dicen cuánto agregar, y cada repetición agrega de nuevo. Una pista para reconocerlos: preguntate cómo queda todo si el pedido se hace dos veces, no cuántas veces se manda."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un agente le pide a una lavandería que retire una bolsa y hay timeout. La lavandería no acepta claves. Tiene una página con los retiros anotados, y ahí todavía no hay ninguno. El programa quiere pedirlo otra vez. ¿Qué dato hace falta antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuánto puede tardar un pedido en aparecer en la página",
+        "Cuántas veces se intentó hasta ahora",
+        "Si el modelo está seguro de haberlo pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "Cuánto puede tardar en aparecer. «No está» quiere decir «no está ahora»: si los pedidos pueden aparecer una hora después, repetir ya puede mandar dos camionetas. Con ese dato se sabe cuándo «no está» quiere decir «no se hizo». Los intentos sirven para el tope, no para saber qué pasó. Y el modelo solo sabe lo que el programa le contó."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un programa pide un turno y recibe, en este orden: timeout, ocupado, ocupado, ocupado. «Ocupado» promete que ese intento no hizo nada. Llegó al tope, y la herramienta no permite consultar. ¿Qué le dice a la persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No pude sacar el turno: estaba ocupado»",
+        "«Saqué el turno en el primer intento»",
+        "«No sé si el turno quedó sacado»"
+      ],
+      "correcta": 2,
+      "explicacion": "«No sé si quedó sacado». Los tres últimos intentos seguro no hicieron nada. El primero, no se sabe, y ningún aviso posterior habla de él. El error más probable es mirar solo la última respuesta. Con la primera frase, la persona sacaría otro turno y podría terminar con dos."
+    }
+  ]
+}

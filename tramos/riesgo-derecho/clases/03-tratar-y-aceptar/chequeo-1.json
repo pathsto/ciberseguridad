@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un hotel, porque la tarjeta de la habitación se borra al lado del teléfono, un huésped no puede entrar y tiene que esperar 15 minutos a que le graben otra. Desde ahora, Recepción guarda una segunda tarjeta ya grabada de cada habitación y la entrega en un minuto. ¿Qué parte del escenario cambia?",
+      "opciones": [
+        "La causa",
+        "El hecho",
+        "La consecuencia"
+      ],
+      "correcta": 2,
+      "explicacion": "La consecuencia. Las tarjetas se siguen borrando y el huésped se sigue quedando afuera; lo que baja es cuánto espera. Cambiaría la causa una tarjeta que no se borre con el teléfono. Cambiaría el hecho otra manera de abrir, como un código: la tarjeta se borra y la persona entra igual. El error más común es contestar «la causa» porque la medida también es una tarjeta."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A una imprenta se le traba una máquina 6 veces por año y cada vez pierde 10 horas. Con un repuesto nuevo se traba 2 veces por año y el arreglo lleva lo mismo. La próxima vez que se trabe, ¿cuántas horas se pierden?",
+      "opciones": [
+        "10 horas",
+        "Unas 3 horas",
+        "Ninguna"
+      ],
+      "correcta": 0,
+      "explicacion": "10 horas. El repuesto hace que pase menos, no que cueste menos. «Unas 3» reparte la mejora entre todas las veces: es útil para el total del año, que baja de 60 a 20, pero ninguna vez va a costar 3. Por eso lo que queda se escribe con dos números: 2 veces por año, 10 horas cada vez."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Volvé a la veterinaria. Proponen que el programa no deje borrar más de diez turnos por día, salvo desde la computadora de la encargada. ¿Qué parte del escenario cambia? ¿Qué sigue siendo posible?",
+      "respuesta_modelo": "Cambia el hecho: la contraseña filtrada sigue sirviendo para entrar, y los turnos del mes ya no se pueden borrar de una vez. Sigue siendo posible que alguien de afuera entre y borre hasta diez turnos por día.",
+      "explicacion": "No cambia la causa, porque la contraseña sigue repetida y filtrada. Si contestaste «la consecuencia» porque ahora se rehacen diez turnos y no todos, también se sostiene: decí que el hecho del escenario, borrar el mes, no llega a ocurrir y que ocurre otro más chico. Lo que no puede faltar es lo que sigue siendo posible."
+    }
+  ]
+}

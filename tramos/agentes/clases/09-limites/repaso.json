@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El modelo de un agente contesta: «Terminé, no me llames más». El programa que lo rodea tiene un error y no reconoce esa respuesta como final. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La corrida termina, porque el modelo decidió parar",
+        "El programa vuelve a llamarlo, y el modelo contesta otra vez",
+        "El modelo queda en silencio, porque ya cerró la tarea"
+      ],
+      "correcta": 1,
+      "explicacion": "El programa vuelve a llamarlo. Como en la clase 2, el modelo solo escribe texto: puede decir que terminó, pero el que deja de llamarlo es el programa. El error más probable es el primero, porque parece que la decisión es del modelo. Hoy vas a escribir las condiciones con las que el programa corta aunque el modelo no cierre."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "En Python, `saldo = 10` y después `while saldo != 0: saldo = saldo - 3`. ¿Qué pasa al correrlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue sin parar: el saldo pasa de 1 a -2 y nunca es 0",
+        "Para cuando el saldo queda en 1, porque no se puede restar más",
+        "Para con un error cuando el saldo se hace negativo"
+      ],
+      "correcta": 0,
+      "explicacion": "Sigue sin parar. El saldo va 10, 7, 4, 1, -2, -5… y nunca vale justo 0. Cada vuelta avanza, y aun así no llega. Python resta sin problema hasta números negativos, así que tampoco hay error. En Resolución de problemas y programación, `while` repite mientras la condición se cumpla. Hoy vas a ver una corrida que hace algo nuevo en cada vuelta y tampoco llega."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un cartel dice «Copia terminada» y la carpeta de destino tiene 3 de los 5 archivos. Nadie más la usa. ¿Qué anotás en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la copia terminó, y que los dos que faltan se van a ver después",
+        "Que no se sabe nada hasta volver a copiar todo",
+        "Que hay 3 copiados y faltan 2, diga lo que diga el cartel"
+      ],
+      "correcta": 2,
+      "explicacion": "Que hay 3 y faltan 2. El cartel cuenta lo que el programa quiso decir; la carpeta muestra lo que quedó. Volver a copiar todo antes de anotar borra la pista de qué pasó. En la clase 2 se comparaba la frase del modelo con la base, y es la misma idea. Hoy el programa va a armar ese informe solo: qué hay y qué falta."
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 ---
-original: a7d4b18273c4
+original: d26efea1ee2c
 ---
 # Solution: Chile
 
@@ -22,7 +22,7 @@ Accessed on **23 December 2026**. If your date is different, compare the version
 | To do what? | To adopt security measures appropriate to the risk. They have to ensure confidentiality, integrity, availability and resilience, and prevent alteration, loss or unauthorised access. It names examples «en su caso» (where appropriate), such as encrypting or being able to restore | 14 quinquies |
 | Since when? | 15 October 2027 | First transitional article, as changed by Law 21.855 |
 | With which exception? | The article has none. The law does not apply to processing done to give opinions and to inform, or to what a person does in their personal activities. 14 septies **does not exempt anyone**: it allows the minimum conditions to vary by size, activity and data | Article 1; 14 septies |
-| What happens if it is not met? | It is a serious infringement («grave»), with a fine of up to 10,000 *unidades tributarias mensuales* (monthly tax units). If it is repeated, it can be higher | 34 ter, letter j); 35, letter b) and the final paragraphs |
+| What happens if it is not met? | It is a serious infringement («grave»), with a fine of up to 10,000 *unidades tributarias mensuales* (monthly tax units). If it is repeated, it can be higher. For a smaller company, during the first twelve months the agency may apply a written warning | 34 ter, letter j); 35, letter b) and the final paragraphs; sixth transitional article |
 | What does it not answer? | Which minimum conditions the agency will ask of an organization of 22 people: it sets them by general instruction. Nor how much a monthly tax unit is worth in pesos | 14 septies and 35: questions |
 
 **Your two sentences.** “Today, 23 December 2026, this article is published and not yet in force.” “What applies today about looking after data is article 11 of Law 19.628, in its earlier text.”

@@ -1,0 +1,154 @@
+{
+  "id": "seguridad-web/01",
+  "titulo": "Qué puede salir mal en esta aplicación",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Dibujar un diagrama de flujo de datos con sus límites y hacerle las preguntas de STRIDE, como en las clases 10 y 11 de Introducción a la seguridad. La primera lectura recuerda las dos ideas.",
+    "Leer una función corta de Python con parámetros, `if` y `return`, como en Resolución de problemas y programación. Lo propio de Flask está explicado.",
+    "Reconocer el método y el código de una respuesta HTTP, como en la clase 12 de Redes de datos. La segunda lectura recuerda los que se usan."
+  ],
+  "entender": [
+    "Qué tiene que decir un requisito para que otra persona lo pueda probar.",
+    "Por qué que cada ruta tenga un requisito no quiere decir que la aplicación los cumpla."
+  ],
+  "construir": {
+    "que": "El modelo de amenazas de una aplicación chica: una tabla con cada ruta que atiende, un diagrama con sus límites de confianza, doce requisitos o más que se pueden probar, los tres primeros en orden y un riesgo aceptado con su motivo.",
+    "comprobar": "Contá las rutas a mano antes de correr `python rutas.py`: si te falta alguna, buscá por qué no la viste. Corré `python rutas.py requisitos.txt` hasta que diga «Completo» y, después, pedí `/exportar` con la cuenta de Ana. Si recibe datos ajenos con la tabla completa, ya viste el límite del script: mira tu lista, no la aplicación."
+  },
+  "objetivos": [
+    "Listar las rutas de una aplicación desde su código y señalar cuáles no estaban anotadas.",
+    "Identificar en cada ruta quién la usa, qué datos toca, qué límites cruza y dónde se comprueba el permiso.",
+    "Escribir requisitos con quién, acción, dato y un resultado que cambie si la regla falta.",
+    "Ordenar los requisitos y justificar cuáles se prueban primero.",
+    "Anotar un riesgo aceptado con su motivo y con lo que haría cambiar la decisión."
+  ],
+  "requiere": [
+    "intro-seguridad/10",
+    "intro-seguridad/11"
+  ],
+  "minutos": 312,
+  "bibliografia": [
+    {
+      "ref": "amenazas-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «System Modeling» y «Threat Identification» son la primera lectura de la práctica. «Response and Mitigations» trae las cuatro respuestas y pide anotar por qué se acepta un riesgo."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. V8.1 es la segunda lectura de la práctica: qué reglas de permisos tienen que estar escritas, por función, por dato y por campo."
+    },
+    {
+      "ref": "proceso-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. De «Data Flow Diagrams» sale qué es un límite de confianza."
+    },
+    {
+      "ref": "flask-rutas",
+      "grupo": "base",
+      "para_que": "En inglés. «Routing» y «HTTP Methods»: cómo se registra una ruta, qué es la parte entre `<` y `>` y cómo se aceptan dos métodos."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. El cliente de prueba con el que `pedir.py` manda pedidos sin abrir un puerto."
+    },
+    {
+      "ref": "modelado-owasp-es",
+      "grupo": "profundizar",
+      "para_que": "En español. El modelado de amenazas completo, con las cuatro preguntas y consejos para hacerlo en grupo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Que sea segura» (8 min)",
+      "texto": "Caso ficticio. Un taller de reparaciones tiene una aplicación web. Quien es cliente carga lo que se rompió y deja su correo; el personal técnico toma las reparaciones; coordinación las asigna y pone el costo; un agente las resume. Te piden revisarla y lo único que te dicen es «que sea segura». Escribí tres cosas que no tienen que poder pasar. Escribilas de modo que otra persona, sin preguntarte nada, pueda probar cada una y contestar sí o no. Y otra cosa: ¿cómo harías para no olvidarte de ninguna página? Contestá sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De una amenaza a una frase que se pueda probar (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Se puede probar? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una ruta por vez, leyendo el código (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Dónde está la regla (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuáles primero, y cuál se acepta (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Ordenar y aceptar (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/01-taller",
+      "verifica": "labs/01-taller/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El taller, ruta por ruta (205 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, separá lo que se observa de lo que se concluye, y preguntate si hay otro camino al mismo dato.",
+      "titulo": "El informe sobre el taller (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

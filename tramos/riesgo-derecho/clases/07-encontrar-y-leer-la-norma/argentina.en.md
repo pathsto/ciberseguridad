@@ -1,5 +1,5 @@
 ---
-original: 3da5606a39e6
+original: e9f63d7dca7d
 ---
 **Help allowed:** documentation. Only the linked official texts and the readings. The texts are in Spanish. A browser translation can help you find a passage; on the sheet, note the article number and copy the original phrase next to your translation.
 
@@ -14,8 +14,8 @@ Open the [updated text of Law 25.326](https://www.argentina.gob.ar/normativa/nac
 1. **Before reading the rest,** write down which of the six questions you think article 9 answers on its own.
 2. Read all of it. It has two points: write what each one does, with its verb.
 3. It names two people who are bound. Look for their definitions in article 2 and write down how they differ.
-4. Read article 1. When it speaks of private files, it sets a condition. Is the school of 22 people, which keeps its students’ data and sells no reports, in or out? Write your doubt.
-5. Now open [Decree 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), which implements that law, and read its article 1. Does it settle your doubt?
+4. Read article 1. When it speaks of private files, it sets a condition. Is a fictional school of 22 people, which keeps its students’ data and sells no reports, in or out? Write your doubt.
+5. Now open [Decree 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), which implements that law, and read article 1 of its annex I. Does it settle your doubt?
 
 **If a page does not load,** look for the law’s number in the [official search](https://www.argentina.gob.ar/normativa). If it does not turn up, write down where you looked and go on with what you have.
 

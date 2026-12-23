@@ -11,8 +11,8 @@ Abrí el [texto actualizado de la Ley 25.326](https://www.argentina.gob.ar/norma
 1. **Antes de leer el resto,** anotá cuáles de las seis preguntas creés que contesta el artículo 9 solo.
 2. Leelo entero. Tiene dos puntos: escribí qué hace cada uno con su verbo.
 3. Nombra a dos obligados. Buscá sus definiciones en el artículo 2 y anotá en qué se diferencian.
-4. Leé el artículo 1. Al hablar de archivos privados, pone una condición. ¿La academia de 22 personas, que guarda datos de sus estudiantes y no vende informes, queda adentro o afuera? Escribí tu duda.
-5. Ahora abrí el [Decreto 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), que reglamenta esa ley, y leé su artículo 1. ¿Resuelve tu duda?
+4. Leé el artículo 1. Al hablar de archivos privados, pone una condición. Una academia ficticia de 22 personas, que guarda datos de sus estudiantes y no vende informes, ¿queda adentro o afuera? Escribí tu duda.
+5. Ahora abrí el [Decreto 1558/2001](https://www.argentina.gob.ar/normativa/nacional/decreto-1558-2001-70368/actualizacion), que reglamenta esa ley, y leé el artículo 1 de su anexo I. ¿Resuelve tu duda?
 
 **Si una página no carga,** buscá el número de la norma en el [buscador oficial](https://www.argentina.gob.ar/normativa). Si no aparece, anotá dónde buscaste y seguí con lo que tengas.
 

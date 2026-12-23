@@ -1,0 +1,32 @@
+{
+  "original": "bbf150819d94",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An agent orders a cake. Its program sends the request, gets a timeout, creates a new key and sends it again. The bakery recognizes the keys it has already used. How many cakes may there be?",
+      "opciones": [
+        "One, because the bakery recognizes the keys",
+        "None, because the first key was left unused",
+        "Up to two, because they are two keys"
+      ],
+      "explicacion": "Up to two. For the bakery, another key is another request, even if it asks for the same thing. Recognizing keys only helps if the program sends the same one on every attempt. The most likely mistake is the first: assuming it's enough for the other side to accept them. Both sides are needed."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a plant nursery, the program uses the plant's name and the quantity as the key: `rosal-3`, for three rose bushes. On Monday a customer asks for 3 rose bushes and on Thursday another customer asks for 3 rose bushes. The order system recognizes keys and doesn't forget them. What happens on Thursday?",
+      "opciones": [
+        "It returns Monday's order, and the second customer goes without rose bushes",
+        "Both are recorded, because they are different people and days",
+        "It rejects Thursday's with an error that explains the repetition"
+      ],
+      "explicacion": "It returns Monday's. The system compares the key, and it's the same: it doesn't look at who is asking or on which day. There isn't even an error to give warning. The most likely mistake is the second, because to us it's obvious that they are two orders. That's what the key has to say: which step it is, not what is being asked for."
+    },
+    "c3-3": {
+      "enunciado": "The publisher from the reading: it ordered 200 books, there was a timeout, and the program comes back after the weekend. The printer forgets keys after 24 hours, and its page shows all the orders taken since last year. What is the first step?",
+      "opciones": [
+        "Repeat with the same key: that's what it was stored for",
+        "Look on the page to see whether Friday's order is there",
+        "Repeat with a new key: the other one has expired"
+      ],
+      "explicacion": "Look on the page. The expired key no longer protects: if the books were printed on Friday, repeating makes 200 more, with either key. The most likely mistake is the first, because the stored key seems to be always enough. It's enough while the other side remembers it, and that period is in its documentation."
+    }
+  }
+}

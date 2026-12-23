@@ -1,0 +1,32 @@
+{
+  "original": "338917aeb916",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a club's agent, the model has just answered `{\"tipo\": \"herramienta\", \"nombre\": \"anotar_socia\", \"argumentos\": {\"nombre\": \"Irma\"}}`, a request to use the tool that registers a member. What has changed in the database up to that moment?",
+      "opciones": [
+        "Irma was added, because the request is complete",
+        "Nothing: the program still has to run it",
+        "Irma was added, and the model still has to confirm it"
+      ],
+      "explicacion": "Nothing. In the loop, the model asks and the program does. The request is a text that names a function and its data. Only when the program runs it can the tool change something, or answer with an error. The most common mistake is to take a well-written request for something done. Today you'll look at what was run and how everything ended up."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A plant nursery's program has a table with what its agent may use, and rejects everything else. When they put it together they forgot `anotar_riego`, which records a watering and which the job needs. The model asks for it. What happens?",
+      "opciones": [
+        "It's rejected, and the omission shows because the watering isn't recorded",
+        "It's run, because nobody wrote down that it was forbidden",
+        "It's run the first time and gets added to the table"
+      ],
+      "explicacion": "It's rejected. That's the advantage of listing what is allowed: an omission stops something good and shows straight away. When you list what is forbidden, an omission lets something bad through and shows late. That's what the second mistake describes. Today you'll use the same idea to say what may change in each case."
+    },
+    "rep-3": {
+      "enunciado": "In Python, `a = [\"pan\", \"pan\", \"sal\"]` and `b = [\"sal\", \"pan\"]`. What do `sorted(a) == sorted(b)` and `set(a) == set(b)` give, in that order?",
+      "opciones": [
+        "`True` and `True`",
+        "`True` and `False`",
+        "`False` and `True`"
+      ],
+      "explicacion": "`False` and `True`. `sorted` sorts and keeps the repeated ones: three items are left against two. A `set` keeps each value only once, so both end up with `pan` and `sal`. If what matters is how many times something happened, the `set` hides it. Today that decides whether you can see a notice that was sent twice."
+    }
+  }
+}

@@ -19,7 +19,7 @@ Consulta del **23 de diciembre de 2026**. Si tu fecha es otra, compará primero 
 | ¿A qué? | A adoptar medidas de seguridad adecuadas al riesgo. Tienen que asegurar confidencialidad, integridad, disponibilidad y resiliencia, y evitar la alteración, la pérdida o el acceso no autorizado. Nombra ejemplos «en su caso», como cifrar o poder restaurar | 14 quinquies |
 | ¿Desde cuándo? | 15 de octubre de 2027 | Artículo primero transitorio, según la Ley 21.855 |
 | ¿Con qué excepción? | El artículo no trae ninguna. La ley no se aplica al tratamiento hecho para opinar e informar ni al que hace una persona en sus actividades personales. El 14 septies **no exime**: permite que las condiciones mínimas cambien según el tamaño, la actividad y los datos | Artículo 1; 14 septies |
-| ¿Qué pasa si no se cumple? | Es una infracción grave, con multa de hasta 10.000 unidades tributarias mensuales. Si hay reincidencia, puede ser mayor | 34 ter, letra j); 35, letra b) y los párrafos finales |
+| ¿Qué pasa si no se cumple? | Es una infracción grave, con multa de hasta 10.000 unidades tributarias mensuales. Si hay reincidencia, puede ser mayor. Si es una empresa de menor tamaño, durante los primeros doce meses la agencia puede aplicar una amonestación escrita | 34 ter, letra j); 35, letra b) y los párrafos finales; sexto transitorio |
 | ¿Qué no contesta? | Qué condiciones mínimas va a pedir la agencia a una organización de 22 personas: las fija por instrucción general. Tampoco cuánto vale en pesos una unidad tributaria mensual | 14 septies y 35: preguntas |
 
 **Tus dos frases.** «Hoy, 23 de diciembre de 2026, este artículo está publicado y todavía no rige». «Lo que vale hoy sobre cuidar los datos es el artículo 11 de la Ley 19.628, en su texto anterior».

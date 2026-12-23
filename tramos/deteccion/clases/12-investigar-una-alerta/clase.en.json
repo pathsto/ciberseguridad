@@ -1,0 +1,85 @@
+{
+  "original": "0fc515f7371a",
+  "titulo": "Investigating an alert: which explanation is left standing",
+  "saber_antes": [
+    "Writing a query with `WHERE`, `LIKE` and `ORDER BY`, and predicting what a `NULL` does in a comparison, as in classes 2 and 3 of Data and databases.",
+    "Saying what a line in a log proves and what it doesn’t, and telling a person apart from the agent that acts with a permission, as in classes 11 and 14 of Systems security and identity.",
+    "Reading a time in UTC, such as `2027-01-19T14:00:00Z`, and using a terminal to run a command and edit a text file.",
+    "Reading about twelve pages in English, with a dictionary if needed.",
+    "You don’t need to have done any other class in this stage. What you need about signals, complete sources and the events table is recalled here."
+  ],
+  "entender": [
+    "Why collecting evidence in favour of the first explanation isn’t enough.",
+    "What the difference is between an explanation with no evidence and one that has been ruled out.",
+    "Why two alerts with the same text can end differently.",
+    "Why what a log says is data, even when it contains an order."
+  ],
+  "construir": {
+    "que": "The investigation of three alerts with the same text. Each has its investigation log of queries, a table of evidence by explanation and a closing with the outcome, the evidence and what would change it.",
+    "comprobar": "`check.sh` looks up each event cited and repeats each search with no results on a copy with what it should have found. Then, in `C2`, change the folder `/socios/` to `/socio/`: it still gives zero rows, and `check.sh` has to say that this zero doesn’t count."
+  },
+  "objetivos": [
+    "Write several explanations for an alert and compare them in a table with the evidence in the rows.",
+    "Choose the next query by how well it separates the explanations and write it down with its time and its result.",
+    "Rule out an explanation with an event that contradicts it or with a search with no results in a complete source.",
+    "Close an alert with one of four outcomes, its evidence and what would change it.",
+    "Treat outside text that appears in a log as data, not as an order."
+  ],
+  "bibliografia": {
+    "heuer-hipotesis": {
+      "para_que": "Steps 1 to 7 of chapter 8. It is the method of the class and the reading for part 1 of the practice. The examples are military: what matters is the form."
+    },
+    "nist-forense": {
+      "para_que": "The “Alternative Explanations” point in section 3.4. It asks you to consider each possible explanation and admits that sometimes you can’t reach a definitive one."
+    },
+    "ncsc-incidentes": {
+      "para_que": "“Triage quality”. Why what is done when reviewing an alert gets recorded."
+    },
+    "inyeccion-ncsc": {
+      "para_que": "Why a model doesn’t reliably separate instructions from data, and how someone else’s text ends up treated as an order."
+    },
+    "alarmas-soc": {
+      "para_que": "Section 6. How people who handle alerts every day tell the false alarm from the one that was right about something allowed."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "340 files it does not usually read (10 min)",
+      "texto": "Fictional case. The Biblioteca Rodante Amancay has an AI agent with its own account, `asistente-catalogo`, that corrects book records when someone gives it a permission. This alert arrives: “asistente-catalogo read 340 files it does not usually read”. There are logs of the permissions, of the agent’s steps, of each file read and of the logins. Without searching for anything, answer: what do you think happened?, what other explanations could there be?, what would you look at first? and what would you have to see to be convinced that your first idea is false? Save your answer: you’ll go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Competing explanations"
+    },
+    "chequeo-1": {
+      "titulo": "Which evidence separates (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Choosing the next query"
+    },
+    "chequeo-2": {
+      "titulo": "What to look at and what to write down (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Closing with an outcome"
+    },
+    "chequeo-3": {
+      "titulo": "Which of the four (7 min)"
+    },
+    "practica": {
+      "titulo": "Two alerts with the same text"
+    },
+    "error": {
+      "titulo": "The report on the two alerts (20 min)",
+      "pista": "A statement can reach a true conclusion with evidence that isn’t enough. Ask yourself how many cases what it cites covers."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your closing of the two alerts (20 min)"
+    }
+  }
+}

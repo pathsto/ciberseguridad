@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "En el hostel ficticio, la regla E dice «Se cuidan los datos de los huéspedes». Un huésped le pide a Zoe el teléfono de otro, para devolverle un cargador. Nada más en la política habla de esto. ¿Cómo choca la regla?",
+      "opciones": [
+        "Falta alguien: tendría que decidirlo Iván, y es sábado",
+        "Se contradice con D, porque el teléfono está en otro programa",
+        "No se nota: darlo o no darlo se puede defender con la misma frase"
+      ],
+      "correcta": 2,
+      "explicacion": "No se nota. Zoe puede no darlo «porque se cuidan los datos», o darlo «con cuidado, porque es para ayudar», y la regla no dice cuál de las dos. Nada dice que lo tenga que decidir Iván, que crea cuentas. Y D habla de qué programas se usan, no de a quién se le da un dato. Una regla que se nota sería: «No se le da a un huésped el dato de otro; recepción le escribe y le pasa el mensaje»."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una distribuidora exige que cada pedido se cargue el mismo día y que lo cargue Ema. Ema estuvo de licencia dos semanas, sin entrar a ningún sistema. En esas dos semanas todos los pedidos figuran cargados el mismo día, con la cuenta de Ema, y nadie avisó de ningún problema. ¿Qué es lo que se sabe?",
+      "opciones": [
+        "Que otra persona o un programa cargó pedidos con la cuenta de Ema",
+        "Que la política funcionó: se cumplieron las dos reglas a pesar de la licencia",
+        "Que la regla del mismo día está de más, porque nadie la necesitó"
+      ],
+      "correcta": 0,
+      "explicacion": "Alguien o algo usó esa cuenta, porque Ema no entró en esas dos semanas. El registro parece perfecto y es justo lo que muestra el problema: la regla necesitaba a una persona que faltaba, y el trabajo se hizo igual. No se cumplieron las dos reglas, porque no los cargó Ema. Y que los pedidos hayan salido en el día no muestra que ese plazo sobre."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una editorial obliga a cambiar todas las contraseñas el primer día de cada mes. Quiere quedarse con una sola regla sobre cuándo cambiarlas, y que siga la guía del NIST que viste. ¿Cuál elige?",
+      "opciones": [
+        "Se cambian cada seis meses, que cansa menos que todos los meses",
+        "Se cambian cuando hay señales de que otra persona tiene la contraseña",
+        "No se cambian nunca, porque la guía descarta los cambios de contraseña"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuando hay señales. La guía descarta el cambio por calendario, así que cada seis meses tampoco la sigue: es el mismo criterio con otro número. La última opción se queda con media frase: la misma guía exige forzar el cambio si hay evidencia de que la contraseña quedó en otras manos."
+    }
+  ]
+}

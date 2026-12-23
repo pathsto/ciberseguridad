@@ -1,5 +1,5 @@
 ---
-original: 21854a7ae2b1
+original: 8e2a7174b652
 ---
 # Solution: European Union
 
@@ -25,6 +25,8 @@ Text consolidated as of 27 July 2026, accessed on **23 December 2026**.
 | Chapter XIII | 2 August 2026 | General rule | Articles 102 to 110: 27 July 2026, point (d) · M1 |
 | Chapters VI, VIII, X and XI | 2 August 2026 | General rule | No |
 
+Points (a), (c) and (d) are under ▼M1. In point (a), the amendment added the exception for Article 5, from 2 December 2026. The date of 2 February 2025 was already in the Regulation published in 2024.
+
 There are **seven dates** of application: 2 February 2025, 2 August 2025, 27 July 2026, 2 August 2026, 2 December 2026, 2 December 2027 and 2 August 2028. Then there is the entry into force, twenty days after publication.
 
 The most common stumble is to leave blank what is not named, or to copy onto the whole of Chapter III the date of its first three sections. Sections 4 and 5 go another way.
@@ -43,7 +45,7 @@ Article 113 is not the only one with dates either. **Article 111** has time limi
 | What happens if it is not met? | A fine of up to EUR 15 million or, if it is a company, up to 3% of its worldwide turnover for the previous year, if that is higher. For an SME, the lower of the two. Member States lay down the rules on penalties | 99(4)(g), 99(6) and 99(1) |
 | What does it not answer? | Whether in a particular conversation it is “obvious” that an AI is answering; which authority deals with it in each country | Questions |
 
-**School or company?** Paragraph 1 speaks to the **provider**. From what the case says, that is the company that made the agent. The school uses it under its own authority: the Regulation calls it a “deployer” (Article 3, point (4)), and paragraphs 3 and 4 of Article 50 speak to whoever has that role in other cases.
+**School or company?** Paragraph 1 speaks to the **provider**. From what the case says, that is the company, which offers the agent under its own brand. The school uses it under its own authority: the Regulation calls it a “deployer” (Article 3, point (4)), and paragraphs 3 and 4 of Article 50 speak to whoever has that role in other cases.
 
 **Which detail would change it.** That the school had had the agent developed and offered it under its own name or trademark. Then it could fall within the definition of provider, and it is worth asking.
 

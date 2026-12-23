@@ -1,5 +1,5 @@
 ---
-original: d800b7eb01bd
+original: be92b0bd4d39
 ---
 **Help allowed:** documentation. Only the linked official text and the readings.
 
@@ -12,7 +12,7 @@ This is not legal advice. You are going to use [Regulation (EU) 2024/1689, the A
 ## 1. What you are reading (10 min)
 
 1. Copy the sentence in the opening notice that says what value this text has. Where does it send you for the authentic version?
-2. Below it there is a list of amendments. The mark **►M1** shows what a later law changed; **►B**, what remains of the basic text; **►C**, a correction. Which law is M1 and on what date was it published?
+2. Below it there is a list of amendments. The mark **►M1** shows what a later law changed; **►B**, what remains of the basic text; **►C**, a correction. Inside the text they usually appear with the arrow pointing down: **▼M1**, **▼B**. Which law is M1 and on what date was it published?
 
 ## 2. The map of dates (15 min)
 
@@ -37,11 +37,11 @@ Copy the table. The first row is done.
 
 **If a part is not named,** reread the first two sentences of the article: that is what the general rule is for. Article 78 is in Chapter IX; Articles 102 to 110, in Chapter XIII.
 
-Next to each date, mark with M1 the ones that come from the amendment.
+Next to each point, write M1 if it is under a ▼M1 mark. The mark says that the text of that point changed, not that all its dates are new.
 
 ## 3. The sheet for Article 50(1) (20 min)
 
-**Fictional case.** A language school hired from a company an agent that answers students’ questions. The director read that “you have to say people are talking to an AI” and wants to know what the law says.
+**Fictional case.** A language school uses an agent that answers students’ questions. It hired it from a company, which offers it under its own brand. The director read that “you have to say people are talking to an AI” and wants to know what the law says.
 
 Fill in the same sheet for **paragraph 1 of Article 50**. This time there is a single clue per row:
 
@@ -55,4 +55,4 @@ Fill in the same sheet for **paragraph 1 of Article 50**. This time there is a s
 | What happens if it is not met? | | | Article 99: look for the 50. Look at paragraph 6 too |
 | What does it not answer? | | | |
 
-Then answer in writing: **according to the text, does paragraph 1 speak to the school or to the company that made the agent?** Which detail of the case could change your answer?
+Then answer in writing: **according to the text, does paragraph 1 speak to the school or to the company that offers the agent?** Which detail of the case could change your answer?

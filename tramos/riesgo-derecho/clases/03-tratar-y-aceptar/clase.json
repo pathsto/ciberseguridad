@@ -1,0 +1,143 @@
+{
+  "id": "riesgo-derecho/03",
+  "titulo": "Tratar un riesgo y saber quién puede aceptarlo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Distinguir reducir, evitar, compartir y aceptar un riesgo, y saber que después de una medida puede quedar algo, como en la clase 3 de Introducción a la seguridad y modelado de amenazas.",
+    "Leer en un permiso escrito qué cubre, hasta cuándo y quién lo firma, como en la clase 4 de ese tramo.",
+    "Sumar y completar una tabla en papel. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué una medida puede hacer que algo pase menos veces y dejar igual el golpe de la próxima vez.",
+    "Qué hace que una aceptación valga, y por qué saber mucho de un sistema no da autoridad para firmarla.",
+    "Por qué varios riesgos chicos con la misma causa pueden ser uno grande."
+  ],
+  "construir": {
+    "que": "El registro de riesgos corregido de una academia ficticia: ocho filas con lo que queda, seis aceptaciones revisadas, una escrita completa y las filas que se reabren cuando cambia un proveedor.",
+    "comprobar": "Tomá cada aceptación corregida y buscá en el cuadro de autoridad el renglón que la permite: área, horas y plazo. Después preguntá, para cada par de filas, si un mismo suceso puede traer las dos; si la respuesta es sí y no están sumadas, hay un error. Un registro donde todas las firmas entran en el límite de a una puede seguir mal."
+  },
+  "objetivos": [
+    "Decir si una medida cambia la causa, el hecho o la consecuencia de un escenario.",
+    "Escribir lo que queda con dos números: cada cuánto pasa y cuántas horas cuesta cada vez.",
+    "Decidir con un cuadro de autoridad si una aceptación vale y señalar la regla que lo muestra.",
+    "Sumar los riesgos que comparten la causa y escribir una sola aceptación completa para ellos.",
+    "Elegir qué filas se reabren cuando llega una novedad y cuáles no."
+  ],
+  "requiere": [
+    "intro-seguridad/03",
+    "intro-seguridad/04"
+  ],
+  "minutos": 251,
+  "bibliografia": [
+    {
+      "ref": "incibe-riesgos",
+      "grupo": "base",
+      "para_que": "En español. §2.3, página 7: qué se puede hacer con un riesgo. §4.2.4, páginas 21 y 22: lo que queda y para qué sirve aceptarlo."
+    },
+    {
+      "ref": "ncsc-riesgo-basico",
+      "grupo": "base",
+      "para_que": "En inglés. El paso 8: las mismas opciones, qué no cubre un seguro y por qué buscar relaciones entre riesgos. Reemplaza a la guía de INCIBE si leés mejor en inglés."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "base",
+      "para_que": "En español. En el apéndice A, GV.RM, página 17: el riesgo que se tolera se escribe y se comunica. ID.RA-06 e ID.RA-07, página 20: seguir lo que se decidió y registrar los cambios."
+    },
+    {
+      "ref": "csf-en",
+      "grupo": "base",
+      "para_que": "La edición original, en inglés. GV.RM está en la página 16 e ID.RA, en la 19."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Ya lo hablamos» (8 min)",
+      "texto": "Caso ficticio. En un centro de jubilados, una sola persona sabe la contraseña de la lista de socios. Quien arregla las computadoras avisó que era un problema y contó después: «Ya lo hablamos y se acepta el riesgo». Nadie escribió nada. Un mes más tarde esa persona se enferma y no se puede cobrar la cuota. Contestá sin buscar: ¿quién tendría que haber decidido, y por qué esa persona? ¿Qué tendría que decir un papel para que esa decisión sirviera? ¿Cuándo habría que haberla mirado de nuevo? Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué cambia una medida y qué queda (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Menos veces o menos horas (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Quién puede aceptar y qué firma (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Vale esa firma? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Sumar lo que viene junto y volver a mirar (7 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Sumar y reabrir (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El registro que ya estaba firmado (140 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "Las notas de la biblioteca (15 min)",
+      "pista": "Para cada nota, buscá primero la causa de la fila y después lo que dice su papel. Una nota puede tener bien el área y las horas y fallar en otra cosa."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu registro revisado (20 min)"
+    }
+  ]
+}

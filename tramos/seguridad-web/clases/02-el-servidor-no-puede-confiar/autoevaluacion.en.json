@@ -1,0 +1,55 @@
+{
+  "original": "e4b21bc72793",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a plant nursery, a test sends a quantity of `0`, checks that the response is 400 and passes. One day orders with quantity 0 appear in the database. In the code, the `INSERT` and its `commit` come before the `if` that answers 400. What is the test missing?",
+      "opciones": [
+        "Also sending a negative quantity and a very large one",
+        "Looking at what ended up saved, as well as the response",
+        "Comparing the full error message and not only the code"
+      ],
+      "explicacion": "Looking at the database. The server answered 400 after saving, and the test believed the response. Other values would repeat the mistake: they would be saved too and would answer 400 too. The full message is another part of the same response. When a rule says “it is not saved”, what has to be looked at is what was saved. The fix is to check before writing."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A shop sends the price in a hidden field and, in another, its SHA-256 hash. The server works out the hash of the price that arrives and compares it. Does it stop someone from paying less?",
+      "opciones": [
+        "No: whoever changes the price can work out the hash of the new price",
+        "Yes: you cannot get back to the price from a hash, so there is no way to change it",
+        "Yes, as long as both fields are hidden and the page uses HTTPS"
+      ],
+      "explicacion": "It does not stop it. Working out a SHA-256 needs no secret: you change the price, work out its hash and the two match. That you cannot go backwards does not matter, because nobody needs to. That they are hidden does not either, because whoever builds the request sees both fields, and HTTPS protects the journey, not what the person at the other end decides to send. A MAC, which uses a key only the server has, would notice the change. But here there is something simpler: looking up the price in the shop’s data."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A club validates surnames: only letters from A to Z and at least 3 of them. All its rejection tests pass. Which test would show a problem?",
+      "opciones": [
+        "Sending a surname with numbers and checking that it is rejected",
+        "Sending an empty surname and checking that it is not saved",
+        "Sending `Ng` and `Muñoz` and checking that they are saved"
+      ],
+      "explicacion": "The one with `Ng` and `Muñoz`. They are surnames that exist, and the rule leaves both out: one for being short and the other for the ñ. The other two options are more rejection tests, and this rule rejects more than enough: it will pass them. A validation goes wrong in two ways, by letting in and by leaving out, and each needs its own tests."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A program with Python 3.12 checks a date with `date.fromisoformat(texto)`, which there accepts `2027-03-15` and also `20270315`. If there is no error, it saves `texto`. The list is sorted by that column, which is text. Someone sends `20270315`. What happens?",
+      "opciones": [
+        "It is rejected, because the hyphens are missing",
+        "It is saved, and in the list it comes after `2027-12-30`",
+        "It is saved, and in the list it comes between 14 and 16 March"
+      ],
+      "explicacion": "It comes after December. When texts are sorted they are compared character by character. In fifth place, one date has a hyphen and the other a `0`, and the hyphen comes first. The validation was fine, but something else was saved: the text that arrived and not the date that was checked. It is fixed by saving `fecha.isoformat()`, which always writes the hyphens. The third option assumes that the database knows that text is a date."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A cultural centre books rooms by the hour. The form has: `sala` (room), a menu with three rooms; `inicio` and `fin` (start and end), hours on the dot between 9 and 21; `personas` (people), between 1 and 40; and `senia` (deposit), hidden, with the deposit for the chosen room. The small room takes 10 people; the other two, 40. Write the rules the server checks, including those that look at more than one field. Say which data you would not take from the submission. Then describe three tests: a control, a rejection that no field on its own would detect and an uncommon case that has to get in. What would those three not test?",
+      "respuesta_modelo": "Rules on one field: `sala` is one of the three; `inicio` and `fin` can be read as hours on the dot and are between 9 and 21; `personas` is a whole number between 1 and 40. Rules on several fields: `fin` is later than `inicio`, and `personas` does not exceed what that room takes. The deposit is not taken from the submission: the server looks it up by the room. Control: large room, from 10 to 12, 20 people; one booking is saved, with the deposit the server has. Rejection: small room, from 10 to 12, 20 people; each piece of data is valid separately, and the combination is not. You check that the database does not change and that the code is the rejection one. Case that has to get in: small room, from 20 to 21, 10 people, which is right on two edges. They do not test the other rules, for example an invented room or an end earlier than the start. Nor that two bookings do not overlap, nor who can book.",
+      "explicacion": "The rule that is most often forgotten is the one that joins the room with the number of people: 20 is a correct number and the small room exists. To find it, it helps to ask, for each pair of fields, whether one changes what is valid for the other. In the rejection test only one thing has to be broken. If the end were also earlier than the start, you would not know what stopped it. That two bookings do not overlap is another kind of rule: it depends on what is already saved and not only on the submission. If you wrote it down, very good."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An agent enters expenses in a system on behalf of an employee. It uses the same route as the form and its owner trusts it. Someone proposes: “let us not validate the agent’s requests, because they are not written by a person”. What do you answer?",
+      "opciones": [
+        "Yes: a program always sends the fields in the correct format",
+        "Yes, if the agent signs in with the employee’s account and permission",
+        "They are validated just the same: the server checks what arrives, wherever it comes from"
+      ],
+      "explicacion": "They are validated just the same. An agent can get a category wrong, make up a field or copy a date badly, and often it will not notice. A program building the request does not guarantee the format or the sense of the data. The second option solves another question: the account and the permission say who can enter an expense, not whether that expense is entered correctly. Having permission and sending correct data are checked separately."
+    }
+  }
+}

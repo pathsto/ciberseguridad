@@ -22,6 +22,8 @@ Texto consolidado al 27 de julio de 2026, consultado el **23 de diciembre de 202
 | Capítulo XIII | 2 de agosto de 2026 | Regla general | Artículos 102 a 110: 27 de julio de 2026, letra d) · M1 |
 | Capítulos VI, VIII, X y XI | 2 de agosto de 2026 | Regla general | No |
 
+Las letras a), c) y d) están bajo ▼M1. En la a), el cambio agregó la excepción del artículo 5, desde el 2 de diciembre de 2026. El 2 de febrero de 2025 ya estaba en el reglamento publicado en 2024.
+
 Son **siete fechas** de aplicación: 2 de febrero de 2025, 2 de agosto de 2025, 27 de julio de 2026, 2 de agosto de 2026, 2 de diciembre de 2026, 2 de diciembre de 2027 y 2 de agosto de 2028. Además está la entrada en vigor, a los veinte días de la publicación.
 
 El tropiezo más común es dejar en blanco lo que no está nombrado, o copiarle al capítulo III entero la fecha de sus tres primeras secciones. Las secciones 4 y 5 van por otro lado.
@@ -40,7 +42,7 @@ El artículo 113 tampoco es el único con fechas. El **111** trae plazos para si
 | ¿Qué pasa si no se cumple? | Multa de hasta 15 millones de euros o, si es una empresa, hasta el 3 % de su volumen de negocios mundial del año anterior, si es mayor. Para una pyme, el menor de los dos. Los Estados establecen el régimen de sanciones | 99.4 g), 99.6 y 99.1 |
 | ¿Qué no contesta? | Si en una conversación concreta es «evidente» que contesta una IA; qué autoridad se ocupa en cada país | Preguntas |
 
-**¿Academia o empresa?** El apartado 1 le habla al **proveedor**. Con lo que cuenta el caso, es la empresa que hizo el agente. La academia lo usa bajo su autoridad: el reglamento la llama «responsable del despliegue» (artículo 3, punto 4), y los apartados 3 y 4 del artículo 50 le hablan a quien cumple ese rol en otros casos.
+**¿Academia o empresa?** El apartado 1 le habla al **proveedor**. Con lo que cuenta el caso, es la empresa, que ofrece el agente con su propia marca. La academia lo usa bajo su autoridad: el reglamento la llama «responsable del despliegue» (artículo 3, punto 4), y los apartados 3 y 4 del artículo 50 le hablan a quien cumple ese rol en otros casos.
 
 **Qué dato lo cambiaría.** Que la academia hubiera hecho desarrollar el agente y lo ofreciera con su propio nombre o marca. Entonces podría entrar en la definición de proveedor, y conviene preguntarlo.
 

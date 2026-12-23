@@ -1,5 +1,5 @@
 {
-  "original": "f6544ee5cb94",
+  "original": "024ed9537eae",
   "titulo": "Detection and security operations",
   "saber_antes": [
     "Query a small database with SQL: filter, group, join two tables without losing or repeating rows, and handle a missing value (NULL), as in the Data and databases stage.",
@@ -80,7 +80,7 @@
     },
     "11": {
       "titulo": "Looking after whoever responds: how many alerts fit in a shift",
-      "practica": "You learn to treat people’s attention as a limited resource and to decide which alert deserves to interrupt. Read “Balance in Quality” and “Operational Overload” in chapter 11 of Site Reliability Engineering. With four invented weeks of alerts and three people taking turns, work out for each shift how many interruptions there were, how many at night, how many repeated the same cause and how many were closed without doing anything. Look at each shift and not only at the average, which hides a bad night. Set a limit per shift and decide for each rule: interrupt, look at it in working hours, group, fix or retire, with a reason, a person responsible and a review date. Run the four weeks again with those changes. You check it with a script: no shift goes over the limit, each real case keeps at least one alert and you can see how much later each one is dealt with. Explain why rewarding fast closing invites people to close without looking. It depends on classes 7 and 10; the lab brings the alerts already grouped."
+      "practica": "You learn to treat people’s attention as a limited resource and to decide which alert deserves to interrupt. Read “Balance in Quality” and “Operational Overload” in chapter 11 of Site Reliability Engineering. With four invented weeks of alerts and three people taking turns, work out for each shift how many interruptions there were, how many at night, how many repeated the same cause and how many were closed without doing anything. Look at each shift and not only at the average, which hides a bad night. Set a limit per shift and decide for each rule: interrupt, look at it in working hours, group, fix or retire, with a reason, a person responsible and a review date. Run the four weeks again with those changes. You check it with a script: no shift goes over the limit, each real case keeps at least one alert and it arrives within the time it could wait. Explain why rewarding fast closing invites people to close without looking. It depends on classes 7 and 10; the lab brings the alerts already grouped."
     },
     "12": {
       "titulo": "Investigating an alert: which explanation is left standing",
