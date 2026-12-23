@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Entrás con tu cuenta en la página de una biblioteca de partituras. La dirección de tu recibo termina en `/recibos/118`. Cambiás el 118 por 119 y ves el recibo de otra persona. ¿Qué cambio arregla la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la página deje de mostrar el número en la dirección",
+        "Que el servidor compruebe, al buscar el recibo, que es de tu cuenta",
+        "Que haga falta escribir la contraseña de nuevo para ver recibos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el servidor compruebe de quién es. El error más probable es esconder el número: el pedido se puede armar igual, y quien reciba esa dirección entra. Pedir la contraseña de nuevo confirma quién sos, y eso ya se sabía. La causa es una pregunta que nadie hizo: si ese recibo es tuyo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Tres versiones de la ruta que muestra un recibo. Las tres piden haber entrado. ¿Cuál lo cuida?",
+      "tipo": "opcion",
+      "opciones": [
+        "`WHERE numero = ? AND cuenta_id = ?`, con la cuenta que guarda la sesión",
+        "`WHERE numero = ? AND cuenta_id = ?`, con la cuenta que viene en un campo oculto",
+        "`WHERE numero = ?`, con el número revisado para que sea un entero positivo"
+      ],
+      "correcta": 0,
+      "explicacion": "La que toma la cuenta de la sesión. El error más probable es la del campo oculto, porque la consulta es idéntica. Cambia de dónde sale el dato: un campo oculto no se ve en la pantalla, pero lo escribe quien manda el pedido. Revisar que el número sea entero ayuda con otros problemas, y el 119 lo cumple."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En la aplicación de una huerta comunitaria, el botón «Editar» aparece solo en los canteros propios. Alguien dice: «entonces nadie puede editar un cantero ajeno». ¿Qué prueba lo pone a prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Recorrer todas las pantallas y confirmar que el botón no aparece en los ajenos",
+        "Pedir ver un cantero ajeno y comprobar que contesta 404",
+        "Mandar el pedido de edición de un cantero ajeno y mirar si cambió en la base"
+      ],
+      "correcta": 2,
+      "explicacion": "Mandar el pedido y mirar la base. El botón es de la pantalla; quien decide es el servidor, y contesta pedidos que no salieron de ningún botón. El error más probable es el segundo: «ver» puede estar bien cuidado y «editar» no, porque son dos rutas. Y conviene mirar la base, además del código que contesta: lo que importa es si algo cambió."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una veterinaria teme «que se arruine la agenda». La agenda está en una planilla que editan cuatro personas a la vez, sin historial de cambios. Escribí un escenario con causa, hecho y consecuencia, y decí cómo sabrías a fin de año si pasó.",
+      "respuesta_modelo": "Porque cuatro personas editan la planilla y no queda historial, una borra turnos que cargó otra, y hay que llamar a los clientes para rearmar el día. Lo sabría si se anota cada vez que hubo que rearmar una agenda.",
+      "explicacion": "Tu escenario puede ser otro. Revisá tres cosas: que diga qué lo deja pasar, que el hecho se pueda ver y que la consecuencia se pueda contar en horas. El error más probable está al final: sin historial, borrar un turno no deja rastro. Si nadie lo anota, el escenario está bien escrito y falta el registro para saber si pasó."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una escuela de cerámica mira su matriz. «Hornos mal programados» salió rojo: pasa 14 veces por año y cuesta 12 horas cada vez. «Pérdida del registro de alumnos» salió amarillo: pasa 0,3 veces por año y cuesta 700 horas. La escuela aguanta 250 horas por un solo hecho. ¿Qué se puede afirmar?",
+      "opciones": [
+        "El rojo va primero con cualquier criterio, porque para eso está el color",
+        "Por año suman 168 y 210 horas, y solo el amarillo pasa el límite de una vez",
+        "El amarillo puede esperar: pasa menos de una vez por año"
+      ],
+      "correcta": 1,
+      "explicacion": "14 × 12 = 168 y 0,3 × 700 = 210. El amarillo suma más por año y además una sola vez pasa las 250 horas. El error más probable es el primero: el rojo sale de que pasa seguido, no de que cueste más. «Menos de una vez por año» tampoco quiere decir que falte mucho: puede pasar mañana."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un camping tiene registros completos de tres años. Reservas mal cargadas: 4, 9 y 6 veces, de 2 a 5 horas cada una. Cortes del sistema de acceso: 2, 1 y 2 veces, de 10 a 30 horas cada uno. Calculá los dos rangos de horas por año, decí cuál va primero y qué dato pedirías.",
+      "respuesta_modelo": "Reservas: de 4 × 2 = 8 a 9 × 5 = 45. Cortes: de 1 × 10 = 10 a 2 × 30 = 60. Se pisan: por horas por año no se sabe cuál va primero. Pediría las horas de cada caso, para sumar lo que costó de verdad cada año.",
+      "explicacion": "Los rangos se pisan entre 10 y 45. El error más probable es elegir los cortes porque 60 es más que 45. Pedir las horas caso por caso achica mucho los rangos: hoy el máximo supone que todos los casos de un año fueron los más caros. Otro dato vale si explicás qué rango achica. Por peor caso sí hay orden: un corte cuesta de 10 a 30 horas y una reserva, de 2 a 5."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una farmacia empezó a usar hace tres semanas un agente que resume recetas para el mostrador. Nadie compara los resúmenes con las recetas. Un informe dice: «Errores del agente: 0 por año». ¿Qué problema de ese número seguiría igual aunque el agente llevara un año trabajando?",
+      "opciones": [
+        "El período es corto para calcular lo que pasa en un año",
+        "Está redondeado: conviene un número bajo, como 1 por año",
+        "Nadie comparó nada, así que no hay un dato para escribir"
+      ],
+      "correcta": 2,
+      "explicacion": "El cero no sale de haber mirado: nadie compara los resúmenes con las recetas. Hay que escribir «sin dato» y pedir una revisión de una muestra. El error más probable es el primero. Tres semanas son pocas, y ese problema se va con el tiempo; el otro no: un año entero sin comparar daría el mismo cero. Poner 1 cambia un número inventado por otro. Y acá hay algo más que horas: un resumen equivocado puede dañar a una persona."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un estudio de danza quiere estimar cuántas horas le costaría perder su lista de alumnos. Tiene cuatro fuentes. ¿Cuál permite escribir un rango y defenderlo?",
+      "opciones": [
+        "«Entre 25 y 40 horas»: quien la lleva cronometró diez fichas y multiplicó por las que hay",
+        "«Muchísimas»: lo dice la dueña, que conoce el estudio desde que abrió",
+        "«32,5 horas»: lo calculó un programa, que no muestra de dónde sale",
+        "«Cero»: la lista nunca se perdió desde que abrió el estudio"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera dice quién estimó, cómo y con qué margen: se puede repetir y discutir. El error más probable es la tercera. Un decimal parece exacto, y sin fuente nadie puede revisarlo. La opinión de la dueña puede servir si dice un mínimo, un máximo y en qué se basa. La última contesta otra pregunta: cuántas veces pasó, no cuánto costaría."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una orquesta teme que alguien se lleve las grabaciones de un concierto sin estrenar. Su árbol de ataque tiene dos ramas, y con cualquiera alcanza: entrar en la carpeta compartida, que hoy se puede, o copiar el disco del estudio, que está en una caja fuerte. No hay ningún caso anotado y nadie revisa los ingresos a la carpeta. La orquesta escribe: «Es posible, así que va a pasar una vez por año». ¿Qué corregís, y qué harías primero para conseguir un número?",
+      "respuesta_modelo": "El árbol muestra que se puede, por la carpeta. No dice cuántas veces por año. Escribiría «sin dato» en la frecuencia. Primero revisaría los ingresos a la carpeta.",
+      "explicacion": "Son dos herramientas distintas. El árbol contesta si hay un camino entero; el rango, cuántas veces pasa y cuánto cuesta. «Posible» no trae un número. El error más probable es ponerle 1 para que la fila quede completa. Que no se sepa la frecuencia tampoco obliga a esperar: la carpeta abierta se puede cerrar hoy, y revisar los ingresos dice si ya pasó, siempre que hayan quedado guardados."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una editorial ordenó sus riesgos solo por horas por año. Quedó última la pérdida de los originales: pasa una vez cada veinte años en editoriales parecidas y cuesta 900 horas. Aguanta 350 por un solo hecho. Primero quedaron las erratas de la página web: 60 veces por año y 1 hora cada una. Escribí qué muestra ese orden, qué no muestra y qué agregarías.",
+      "respuesta_modelo": "Erratas: 60 horas por año. Originales: 900 ÷ 20 = 45. El orden muestra dónde se va más trabajo. No muestra que una sola pérdida de originales pasa las 350 horas. Agregaría el orden por peor caso y la comparación con el límite.",
+      "explicacion": "La cuenta está bien: 60 es más que 45. Lo que falta es la otra pregunta. Una errata cuesta 1 hora y se corrige; perder los originales cuesta más de lo que la editorial aguanta. El error más probable es decir que el orden está mal hecho. Está incompleto: contesta una sola de las dos preguntas. Para decidir hay que escribir con qué criterio se elige."
+    }
+  ]
+}

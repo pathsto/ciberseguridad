@@ -1,0 +1,32 @@
+{
+  "original": "90affe0b61d3",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "In Python, `notas = [\"baja\", \"alta\", \"baja\"]` (“low”, “high”, “low”). A function starts with `total = 0` and does `for n in notas:`, `if n == \"baja\":`, `total = total + 1`. The `return total` ended up with the same indentation as that last line, inside the `if`. What does it return?",
+      "opciones": [
+        "2",
+        "1",
+        "0"
+      ],
+      "explicacion": "It returns 1. On the first pass it finds “baja”, adds one and the function ends right there. The first option is what a `return` outside the loop would give, which is where you think you are reading it. The 0 would come out if it returned before adding. In Python, indentation decides what is inside what. Today you will see a language where the braces decide."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A nursery’s form has `<input id=\"edad\" name=\"edad_nena\">` and is sent to a server. Someone types 4. Under which name does that 4 travel?",
+      "opciones": [
+        "Under `edad`, which is the one that identifies the field",
+        "Under both, one for each of the two attributes",
+        "Under `edad_nena`, which is the one for sending"
+      ],
+      "explicacion": "Under `edad_nena`. The `name` attribute is the name the value travels with. The `id` identifies the field inside the page: the label, the CSS and, from today, your program use it. The first option is the most common mistake, because the two nearly always say the same thing and you do not notice which one is doing the work."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Someone opens a street market’s page and the server answers a `GET`. Then they read the list of stalls for ten minutes, without touching anything. What does the server know about those ten minutes?",
+      "opciones": [
+        "That the page is still open, because the connection is in use",
+        "Nothing, from what the case says: HTTP answers requests and there was no other",
+        "Which stalls they read, because the page sends them as it shows them"
+      ],
+      "explicacion": "Nothing. In HTTP, the browser asks and the server answers; once that request has been answered there is nothing else to look at, as in class 12 of Computer networks. The third option would only be true if the page brought a program that reports back, and those would be other requests. An open connection, if there were one left, would not say what is being read either. Keep it in mind: today the page is going to change a lot without the server finding out."
+    }
+  }
+}

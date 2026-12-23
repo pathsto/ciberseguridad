@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En la página de una huerta, el botón «Anotar» de un formulario suma un renglón a la lista. Quien lo prueba ve aparecer el renglón un instante, y enseguida el navegador muestra otra página, con un error. ¿Qué falta en el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llamar a `reset()` después de agregar",
+        "Llamar a `preventDefault()` en el evento",
+        "Escribir `defer` en el `<script>`"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta `preventDefault()`. El programa hizo su parte, y después el navegador hizo la suya: enviar el formulario y pasar a la respuesta. `reset()` vacía los campos y no frena nada. Sin `defer`, el programa podría no encontrar el formulario, y entonces el renglón no aparecería ni un instante. Que el renglón llegue a verse dice que la función sí corrió."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En la página de una feria de libros, alguien escribe `Atlas <tomo 2>`. En la lista se lee «Atlas». La consola no muestra errores. ¿Qué es lo más probable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el título se ponga con `innerHTML`",
+        "Que el título se ponga con `textContent`",
+        "Que el campo no acepte los signos `<` y `>`"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se ponga con `innerHTML`. El navegador leyó `<tomo 2>` como un tag, no lo conocía y no dibujó nada. Con `textContent` se vería entero. La tercera opción echa la culpa al campo, que acepta cualquier letra: se comprueba mirando `campo.value` en la consola, donde el texto está completo. Nadie avisa que se perdió algo, y por eso hay que probar con signos."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un centro cultural quiere que, en cada comentario, el nombre de quien lo escribió salga en negrita. El nombre lo escribe la persona. ¿Cómo conviene hacerlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con `innerHTML`, uniendo `<strong>`, el nombre y `</strong>`",
+        "Con `textContent`, uniendo `<strong>`, el nombre y `</strong>`",
+        "Creando un `<strong>` y poniéndole el nombre con `textContent`"
+      ],
+      "correcta": 2,
+      "explicacion": "Creando el elemento. Así tu programa decide que hay una negrita, y el nombre es solo texto. La primera se ve bien con «Ana» y deja que quien escribe el nombre meta sus propios elementos. La segunda muestra los signos: se lee `<strong>Ana</strong>`, porque `textContent` no arma elementos. La pregunta que separa las tres es quién escribió cada parte."
+    }
+  ]
+}

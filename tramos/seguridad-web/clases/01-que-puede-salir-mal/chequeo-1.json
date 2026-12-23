@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El sitio de un club de remo guarda fichas médicas. Mañana lo va a revisar alguien que no estuvo en ninguna reunión. ¿Cuál de estas frases puede comprobar sin preguntarle nada a nadie?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las fichas médicas se tratan con el cuidado que corresponde a datos tan delicados",
+        "Quien entrena no puede abrir una ficha de otro grupo: el sitio contesta que no la encuentra",
+        "Nadie sin un motivo válido puede llegar a una ficha médica, ni desde adentro ni desde afuera"
+      ],
+      "correcta": 1,
+      "explicacion": "La de quien entrena. Dice con qué cuenta probar, qué intentar y qué se tiene que ver. La primera no nombra a nadie ni dice qué cuidado es el que corresponde. El error más probable es elegir la tercera, porque suena más estricta: para probarla hay que saber qué motivos son válidos, y no lo dice."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. «Quien no es del club no puede ver el calendario de entrenamientos, y se nota porque…» ¿Qué final permite descubrir que la regla falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "…en el menú no aparece el enlace al calendario",
+        "…con una cuenta del club, el calendario se ve completo",
+        "…al pedir su dirección sin haber entrado, manda a la pantalla de ingreso"
+      ],
+      "correcta": 2,
+      "explicacion": "Pedir la dirección sin haber entrado. Si la regla faltara, se vería el calendario: el resultado cambia. El error más probable es el primero: el enlace puede faltar en el menú y la dirección abrirse igual para quien la escriba. El segundo prueba que el uso legítimo anda, y hace falta, pero daría lo mismo con el calendario abierto a todo el mundo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En el modelo de amenazas del club dice: «Repudiation: quien lleva las cuotas podría borrar un pago y decir que no fue». Borrar pagos es parte de su trabajo. ¿Qué requisito contesta esa amenaza?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quien lleva las cuotas no puede borrar un pago sin que quede su nombre: aparece en el registro",
+        "Quien lleva las cuotas no puede borrar pagos: recibe un 403 y el pago sigue ahí",
+        "Quien rema no puede borrar pagos: recibe un 403 y el pago sigue ahí"
+      ],
+      "correcta": 0,
+      "explicacion": "El que pide que quede su nombre. La amenaza no es que borre, sino que después no haya con qué mostrar quién fue. El error más probable es el segundo: frena la acción, pero le impide hacer su trabajo. El tercero es un buen requisito para otra amenaza, Elevation of privilege: habla de otra persona."
+    }
+  ]
+}

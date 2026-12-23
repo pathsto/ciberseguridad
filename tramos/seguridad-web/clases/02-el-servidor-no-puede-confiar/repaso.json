@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa manda por HTTP un formulario de inscripción y recibe `303 See Other`, con `Location: /inscripciones/41`. ¿Qué te dice esa respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hubo un error y hay que volver a mandar el formulario",
+        "Que la respuesta sigue en otra dirección, y se pide con un `GET`",
+        "Que la inscripción 41 quedó guardada con todos los datos correctos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hay que pedir otra dirección. Los códigos que empiezan con 3 son redirecciones, y el 303 dice que la que sigue se pide con `GET`. No es un error: esos empiezan con 4 o con 5. La tercera opción lee de más. El servidor dice adónde ir, no qué guardó ni si los datos tenían sentido. Hoy vas a comparar varias veces lo que un servidor contesta con lo que quedó en su base."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa en Python recibe `datos = {\"nombre\": \"Iris\"}` y hace `edad = datos.get(\"edad\")`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa se corta en esa línea, porque el diccionario no tiene esa clave",
+        "`edad` queda con un texto vacío, y el programa sigue",
+        "`edad` queda en `None`, y el programa sigue"
+      ],
+      "correcta": 2,
+      "explicacion": "Queda en `None` y sigue. `get` está hecho para preguntar por algo que puede faltar. La que se corta es `datos[\"edad\"]`, con los corchetes. El texto vacío sale solo si lo pedís: `datos.get(\"edad\", \"\")`. La diferencia importa porque un dato que falta puede seguir viaje sin que nadie avise."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una biblioteca guarda socios con `con.execute(\"INSERT INTO socios (apellido) VALUES (?)\", (apellido,))`. Alguien se llama `O'Higgins`. ¿Qué queda en la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "`O'Higgins`, tal como se escribió: el valor viaja aparte de la instrucción",
+        "`OHiggins`, porque el parámetro saca los signos que rompen la instrucción",
+        "Nada: el apóstrofo cierra el texto y la base contesta con un error"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda `O'Higgins`. El `?` marca dónde va el valor, y el valor se entrega aparte, así que nadie lo lee como parte de la instrucción. No se le saca nada: guardar otro apellido sería otro problema. El error de la tercera opción aparece cuando el texto se pega en el medio de la instrucción. Hoy importa porque un dato correcto puede llevar un apóstrofo, y tiene que poder entrar."
+    }
+  ]
+}

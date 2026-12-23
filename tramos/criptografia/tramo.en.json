@@ -1,5 +1,5 @@
 {
-  "original": "bc367dd00e08",
+  "original": "3ba811da97e4",
   "saber_antes": [
     "Write and test a short function in Python, as in Problem solving and programming. Nothing more is needed: class 1 shows how to run a program on your computer, and each practice comes with a program already started and explains whatever it uses of bytes, files or exceptions.",
     "Compute remainders and powers with modular arithmetic, as in classes 9 and 10 of Logic and discrete mathematics.",
@@ -29,7 +29,7 @@
     "Replacing algorithms and post-quantum cryptography",
     "Misuse, and tests that have to fail"
   ],
-  "proyecto": "A backup channel for a fictional organization, with made-up data and on your own computer. An agent (a script playing its part is enough) runs on a server that could fall into someone else's hands. It has to encrypt each backup for the organization without being able to open it, and sign a record with the hash of the encrypted backup, its number, the date and the recipient. Since it cannot open them, to restore one the organization opens it on its own machine and passes the agent the data together with an order. The agent writes them only if the order is signed by a person, addressed to it, current, unused and carries the hash of that data. Use a maintained library and do not write algorithms of your own. Include the key inventory: who holds each one, what for, how it is replaced and what to do if it is exposed. Show a change of the key that signs orders: the new one works, and an order signed with the retired one is rejected. Also write how the records of old backups would be checked if the agent's key changed. Publish in a repository the design, the code, the test table with its results and what your channel does not protect, with no private keys or real data. If you received help, state what you asked for, what you discarded and why, and how you checked what you accepted. You validate it yourself: run the whole table in a clean folder and check that each rejection happens for the reason you wrote down. If you like, ask your assistant: “Read this design and this table. Name one case that should be rejected and is not in the table, and tell me which detail of the design supports it. If you find none, say so. Do not ask me for keys.” Check whatever it proposes yourself.",
+  "proyecto": "A backup channel for a fictional organization, with made-up data and on your own computer. An agent (a script playing its part is enough) runs on a server that could fall into someone else's hands. It has to encrypt each backup for the organization without being able to open it, and sign a record with the hash of the encrypted backup, its number, the date and the recipient. Since it cannot open them, to restore one the organization opens it on its own machine and passes the agent the data together with an order. The agent writes them only if the order is signed by a person, addressed to it, current, unused and carries the hash of that data. Use a maintained library and do not write algorithms of your own. Include the key inventory: who holds each one, what for, how it is replaced and what to do if it is exposed. Show a change of the key that signs orders: the new one works, and an order signed with the retired one is rejected. Also write how the records of old backups would be checked if the agent's key changed. Publish in a repository the design, the code, the test table with its results and what your channel does not protect, with no private keys or real data. If you received help, state what you asked for, what you discarded and why, and how you checked what you accepted. You validate it yourself, with the checklist below: run the whole table in a clean folder and check that each rejection happens for the reason you wrote down.",
   "evaluacion_sin_ia": "Without help, on your own computer, with the tools already installed and the library's documentation: read a short program that encrypts, signs or stores passwords and has more than one fault, say which promise each one breaks and write, before fixing anything, which test should fail. Then, aloud or in writing, choose tools for a new case, explain what is left unprotected, predict the effect of repeating a nonce or exposing a key, and answer questions from two earlier stages. You mark yourself: you run each test before and after the fix and compare the result with what you wrote.",
   "clases": {
     "1": {
@@ -109,6 +109,20 @@
     },
     "4": {
       "titulo": "Change an exposed key and an old algorithm without losing the data"
+    }
+  },
+  "evaluacion": {
+    "verdadero_falso": {
+      "criterios": {
+        "vf-ele": { "nombre": "Choosing the tool, and randomness" },
+        "vf-huy": { "nombre": "Hash and MAC" },
+        "vf-cif": { "nombre": "Authenticated encryption and nonces" },
+        "vf-con": { "nombre": "Passwords and derived keys" },
+        "vf-acu": { "nombre": "Agreeing on a secret and public-key encryption" },
+        "vf-fir": { "nombre": "Signatures and certificates" },
+        "vf-cla": { "nombre": "Key management and changing algorithms" },
+        "vf-pru": { "nombre": "Testing and reviewing a design" }
+      }
     }
   }
 }

@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. A una radio le sobra un servidor que compró hace dos años. No lo puede vender y sirve para una sola cosa por vez. Guardar copias en él ahorraría 60 horas por año; usarlo para probar cambios, 85; ponerlo a manejar las impresoras, 20. Lo quieren usar para las copias. ¿Cuál es el costo de oportunidad?",
+      "opciones": [
+        "105 horas por año",
+        "85 horas por año",
+        "Cero: ya está pago"
+      ],
+      "correcta": 1,
+      "explicacion": "85: el mejor de los otros usos. No hace falta que lo escaso sean horas de trabajo; un equipo que sirve para una sola cosa por vez también se elige. 105 suma dos usos que no se podían dar juntos. «Ya está pago» habla de la compra, que nadie va a deshacer, y no dice en qué conviene usarlo. Con estos números conviene usarlo para probar cambios: ahorra 25 más."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un acuario tiene 50 horas y tres trabajos que se hacen enteros: V, 50 horas y 500 de ahorro por año; W, 30 y 360; X, 20 y 230. Alguien propone «empecemos por el que más ahorra». ¿Qué elegís? Decilo en una frase, con su costo de oportunidad.",
+      "respuesta_modelo": "Elegimos W y X, que ahorran 590 por año. Dejamos V, la mejor alternativa, que ahorraba 500. Empezar por el que más ahorra llevaba a V y perdía 90.",
+      "explicacion": "W y X llevan justo 50 horas y ahorran 590. Fijate si tu frase nombra lo que se deja y su número. Acá elegir por ahorro por hora también llega a W y X, pero eso se sabe después de comparar las combinaciones, no antes."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un teatro tiene 40 horas y tres trabajos que se hacen enteros: el primero lleva 25 y ahorra 280 por año; el segundo, 15 y 150; el tercero, 20 y 190. Le ofrecen un programa sin licencia paga que pide 20 horas. ¿Desde qué ahorro por año conviene?",
+      "opciones": [
+        "Más de 240",
+        "Más de 215",
+        "Más de 190"
+      ],
+      "correcta": 0,
+      "explicacion": "Más de 240. Sin el programa, lo mejor son el primero y el segundo: 40 horas y 430. Con él quedan 20 horas y lo mejor es el tercero, 190. 430 menos 190 da 240. La opción de 190 lo compara con el trabajo que lleva las mismas horas. La de 215 toma el promedio: 430 en 40 horas, por 20."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una empresa de encomiendas alguien escribe: «El programa es gratis y el viernes a la tarde no hay nada en la agenda. Instalarlo no cuesta nada». ¿Qué dos cosas averiguarías antes de darle la razón? ¿Con qué respuestas la tendría?",
+      "respuesta_modelo": "Qué se hace de verdad los viernes a la tarde, aunque no esté en la agenda, y qué trabajo pendiente entraría en esas horas y cuánto daría. Tendría razón si en ese rato no se hace nada que se pierda y no hay ningún pendiente que entre.",
+      "explicacion": "Una agenda vacía no muestra que las horas no tengan otro uso. Puede ser cuando se revisan alertas o se contestan consultas. Tampoco hay que suponer lo contrario: si se busca y no hay nada, el costo de oportunidad es cero. También vale preguntar si el programa pide horas después de instalado."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un observatorio de aves tiene horas para un solo trabajo. Uno ahorra 90 horas por año, seguro. El otro depende de un permiso que se consigue 1 de cada 2 veces: si sale, ahorra 200; si no, nada. Eligen el seguro. ¿Cuánto dejan, en promedio? ¿Quiere decir que eligieron mal?",
+      "respuesta_modelo": "Dejan 100 horas por año en promedio: la mitad de 200. No quiere decir que eligieron mal. Con el otro, la mitad de las veces no ahorran nada, y pueden preferir 90 seguras. Tienen que escribir que aceptan 10 menos en promedio a cambio de no arriesgarse.",
+      "explicacion": "El costo de oportunidad se puede calcular con un valor esperado cuando la alternativa es incierta. El error más común es anotar 200, como si el permiso ya estuviera, o 0, como si no fuera a salir. El promedio no decide solo: dice cuánto cuesta preferir lo seguro."
+    },
+    {
+      "id": "final-6",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una lista completa da dos combinaciones arriba de todo: una ahorraría 510 horas por año y la otra, 500. Son estimaciones, y cada una puede errar por 60 para cualquier lado. ¿Qué conviene escribir?",
+      "opciones": [
+        "Que gana la de 510, porque la lista compara todas",
+        "Que no se puede decidir hasta tener números exactos",
+        "Que están casi empatadas, y con qué otra razón se elige"
+      ],
+      "correcta": 2,
+      "explicacion": "Que están casi empatadas. La lista no se saltea ninguna combinación, pero no mejora los números que recibe: una diferencia de 10 no dice mucho si cada uno puede errar por 60. Tampoco hace falta frenar. Las dos son buenas opciones, y se puede elegir por otra razón, como cuál se deshace más fácil, siempre que quede escrita."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un equipo tiene horas para un solo trabajo y escribe: «Elegimos pasar el correo a otro servicio, que ahorra 300 horas por año. Dejamos el inventario (120), los permisos (260) y las copias (210), así que nos cuesta 590». ¿Eligió bien? ¿Qué corregís?",
+      "respuesta_modelo": "Eligió bien: 300 es más que cualquiera de los otros. Corrijo el costo: es 260, lo que ahorraban los permisos, la mejor alternativa. Como entraba un solo trabajo, nunca se pudieron hacer los tres.",
+      "explicacion": "La elección es buena y la cuenta está mal. Si el costo fuera 590, pasar el correo parecería una pérdida, y lo mismo le pasaría a cualquier otra elección de la lista. Sirve como señal: cuando todas las opciones parecen malas, fijate si sumaste alternativas que no podían hacerse juntas."
+    }
+  ]
+}
