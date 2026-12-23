@@ -173,7 +173,7 @@ Entregá:
 
 - **Por qué el recibido no muestra nada** con este listado y termina con 0.
 - **Tu script** corregido.
-- **Qué devuelve, qué avisa y con qué código termina** en tres casos: el listado de arriba; el mismo sin la fila de `privado`; y un listado que no existe. Si tenés PowerShell, guardá el listado y el script, y corré `pwsh -File revisar.ps1 -Listado accesos.csv`, o `powershell -File` en el que viene con Windows. Si Windows no te deja correrlo, o no lo tenés, seguilo a mano y aclaralo.
+- **Qué devuelve, qué avisa y con qué código termina** en tres casos: el listado de arriba; el mismo sin la fila de `privado`; y un listado que no existe. Si tenés PowerShell, guardá el listado y el script en una carpeta, abrí PowerShell ahí y corré `.\revisar.ps1 -Listado accesos.csv` (en Linux o macOS, `./revisar.ps1 -Listado accesos.csv`). Después escribí `$LASTEXITCODE`, que muestra el código. No lo corras con `-File` para mirar los objetos: el `exit` puede cortar la tabla antes de que aparezca. Si Windows no te deja correrlo, o no lo tenés, seguilo a mano y aclaralo.
 
 ### 4. Cerrar y aislar
 

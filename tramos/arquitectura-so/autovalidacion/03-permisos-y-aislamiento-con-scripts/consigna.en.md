@@ -1,5 +1,5 @@
 ---
-original: 0f269d38f2a7
+original: 692012f283eb
 ---
 
 # Challenge 3 · Control file permissions and isolation with Bash and PowerShell scripts
@@ -177,7 +177,7 @@ Hand in:
 
 - **Why the script as received shows nothing** with this listing and ends with 0.
 - **Your script**, fixed.
-- **What it returns, what it warns about and which code it ends with** in three cases: the listing above; the same one without the row for `private`; and a listing that does not exist. If you have PowerShell, save the listing and the script, and run `pwsh -File check.ps1 -Listing access.csv`, or `powershell -File` with the one that comes with Windows. If Windows does not let you run it, or you do not have it, follow it by hand and say so.
+- **What it returns, what it warns about and which code it ends with** in three cases: the listing above; the same one without the row for `private`; and a listing that does not exist. If you have PowerShell, save the listing and the script in a folder, open PowerShell there and run `.\check.ps1 -Listing access.csv` (on Linux or macOS, `./check.ps1 -Listing access.csv`). Then type `$LASTEXITCODE`, which shows the code. Do not run it with `-File` to look at the objects: the `exit` can cut off the table before it appears. If Windows does not let you run it, or you do not have it, follow it by hand and say so.
 
 ### 4. Close and isolate
 

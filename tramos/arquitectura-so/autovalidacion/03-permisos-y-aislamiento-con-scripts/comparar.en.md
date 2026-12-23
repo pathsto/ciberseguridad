@@ -1,5 +1,5 @@
 ---
-original: 13cafc4a6b06
+original: 664dcde8f779
 ---
 
 # For comparison · Control file permissions and isolation with Bash and PowerShell scripts
@@ -12,7 +12,7 @@ It is for validating without an agent. It also helps you review what an agent an
 
 | Access | Can they? | What decides it |
 | --- | --- | --- |
-| a. `zulma` adds to `route.txt` | **No** | She or he or they own it: `r--` applies. Being in the group does not matter |
+| a. `zulma` adds to `route.txt` | **No** | The account is the owner: `r--` applies. Being in the group does not matter |
 | b. `fede` adds to `route.txt` | **Yes** | The group applies, `rw-`. And the group's `x` lets the account through `/srv/murga` |
 | c. `fede` deletes `route.txt` | **No** | Deleting changes the folder. In `/srv/murga` the group has `r-x`, without `w` |
 | d. `fede` deletes `lyrics/finale.txt` | **Yes** | In `lyrics` the group has `rwx`, and there is no sticky bit. The file's permissions do not count |
@@ -76,7 +76,7 @@ exit 0
 
 `drum.txt` does not belong there: 664 gives the `w` to the group, not to the others.
 
-**If your script is different,** it is fine if it gives this in the five cases and works in three more: a folder that is 777 itself, a path with spaces and two arguments. Look at two things that slip by. With `find … | while read …`, the code you see is the one from `while`, and the variables the loop changes are lost when it ends. With `-type f`, you do not see open folders.
+**If your script is different,** it is fine if it gives this in the five cases and works in three more: a folder that is 777 itself, a path with spaces and two arguments. Look at two things that slip by. With `find … | while read …`, the code you see is the one from `while`, and the variables the loop changes are lost when it ends. With `-type f`, you do not see open folders. And on macOS, `find` gives no warning if a folder has the `r` but not the `x`: there, this script can give 0 without having looked inside.
 
 **The limit.** A 0 says that at that moment no other account had the `w` through the third class. It says nothing about who is in the group, about root or about what changes later. And the other way around, an “open” file may be out of reach, if a folder in the path does not give the `x`. One is enough.
 
@@ -126,7 +126,7 @@ exit 0
 
 The `dues.txt` row is a `Deny`: it denies, it does not open. The `MURGA\fede` one is for an account, not for a broad group.
 
-**We did not run it.** This script was followed by hand with the documentation. If yours gives something else when you run it, believe the run and look at which line they part ways.
+**We did not run it.** This script was followed by hand with the documentation. If you ran it with `-File` and you see the warning and the code but no objects, that is not a fault in your script: the `exit` can cut off the table before it appears. Run it from an open PowerShell, as the challenge says. If it still gives something else, believe the run and look at which line they part ways.
 
 **Objective 3 is “achieved”** if your script gives what is in the table, returns objects and you explained why no row comes out and why the code is 0.
 
@@ -166,4 +166,4 @@ Mounting the whole of `/srv/murga` with `:ro` and another account is not enough:
 
 When you finish, you can delete the new folder you created for the test. First check that there is nothing else in it.
 
-> **Source:** the case and the scripts are our own. The Bash one was run on macOS, with Bash 3.2 and that system's `find`; it was not tried on Debian. That a single class is used, from [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html); that deleting requires writing to the folder, from [unlink(2)](https://man7.org/linux/man-pages/man2/unlink.2.html); `-perm` and the exit code of `find`, from [find(1)](https://man7.org/linux/man-pages/man1/find.1.html); that root gets past permissions with `CAP_DAC_OVERRIDE`, from [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html). The PowerShell operators, from [about_Comparison_Operators](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators); [ConvertFrom-Csv](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-csv), and the rights, from [FileSystemRights](https://learn.microsoft.com/en-us/dotnet/api/system.security.accesscontrol.filesystemrights); by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: summary in our own words. The read-only mount and `--user`, from [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) and [Running containers](https://docs.docker.com/engine/containers/run/), by Docker. The manual pages and Docker's are only linked.
+> **Source:** the case and the scripts are our own. The Bash one was run on macOS, with Bash 3.2 and that system's `find`; it was not tried on Debian. That a single class is used, from [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html); that deleting requires writing to the folder, from [unlink(2)](https://man7.org/linux/man-pages/man2/unlink.2.html); `-perm` and the exit code of `find`, from [find(1)](https://man7.org/linux/man-pages/man1/find.1.html); that root gets past permissions with `CAP_DAC_OVERRIDE`, from [capabilities(7)](https://man7.org/linux/man-pages/man7/capabilities.7.html). The PowerShell operators, from [about_Comparison_Operators](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators); [ConvertFrom-Csv](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-csv), and the rights, from [FileSystemRights](https://learn.microsoft.com/en-us/dotnet/api/system.security.accesscontrol.filesystemrights); by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: summary in our own words. What `exit` does with `-File` and from an open session, from the [PowerShell 7.7.1 source code](https://github.com/PowerShell/PowerShell/blob/v7.7.1/src/System.Management.Automation/engine/ScriptCommandProcessor.cs), under the MIT license, which is only linked. The read-only mount and `--user`, from [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) and [Running containers](https://docs.docker.com/engine/containers/run/), by Docker. The manual pages and Docker's are only linked.
