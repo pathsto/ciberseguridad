@@ -1,0 +1,94 @@
+{
+  "original": "b819a97ff512",
+  "titulo": "Tests that fail when they should",
+  "objetivos": [
+    "Write a test with unittest that builds its own database, makes a request and compares the result with the expected one.",
+    "Check a submission in two places: what the application answered and what was stored.",
+    "Predict which test fails with a given change and explain the difference from what happened.",
+    "Find a behavior no test looks at and write the missing one.",
+    "Tell a change that breaks something from one that only changes how the code is written."
+  ],
+  "saber_antes": [
+    "Write and read Python functions with conditions, lists and dictionaries, as in Programming.",
+    "Recognize the method, the path and the status code of an HTTP request, as in class 12 of Data networks.",
+    "Know that a change in a database is only stored after COMMIT, and pass values to it as parameters from Python, as in classes 9 and 12 of Data and databases.",
+    "You don’t need to know Flask or to have written tests: the class explains what it uses, and the application is already made."
+  ],
+  "entender": [
+    "Why “all the tests pass” can be true even when something is broken.",
+    "Why, with a submission, you have to look at what the application answered and also at what was stored."
+  ],
+  "construir": {
+    "que": "The automated tests for a small web application, which run on your computer with a temporary database each: the list, a submission that gets in and the ones that are rejected. And a table of six changes, with the test each one made fail.",
+    "comprobar": "Apply the class’s six changes one at a time, each in a copy, and write down beforehand which test you expect to fail. The five that break something have to trigger a warning, and the one that only changes a name must not. If one of the five passes, a behavior is going unchecked. `python ../laboratorio.py revisar` runs your tests on each change, compares with your table and checks that the working database is still the same."
+  },
+  "bibliografia": {
+    "python-unittest-es": {
+      "para_que": "The Spanish edition of the same page as the English one listed below, with some paragraphs untranslated."
+    },
+    "python-unittest-en": {
+      "para_que": "“Organizing test code” is the practice’s reading; “Basic example” and “Test Discovery” explain the rest of what’s used."
+    },
+    "flask-pruebas": {
+      "para_que": "“Sending Requests with the Test Client” and “Form Data”: how to make requests to the application without a server. The examples use pytest."
+    },
+    "flask-config": {
+      "para_que": "TESTING: why an error in the code reaches the test instead of ending up in an error page."
+    },
+    "python-tempfile-es": {
+      "para_que": "The Spanish edition of the same page as the English one listed below, with some paragraphs untranslated."
+    },
+    "python-tempfile-en": {
+      "para_que": "TemporaryDirectory: each test’s folder, which deletes itself."
+    },
+    "google-revision": {
+      "para_que": "“Tests”: what to ask about a test before accepting it. The third reading’s question comes from there."
+    },
+    "python-venv-es": {
+      "para_que": "The Spanish edition of the same chapter as the English one listed below."
+    },
+    "python-venv-en": {
+      "para_que": "§12.2: creating and activating the virtual environment on each system, for part 1 of the practice."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Twelve tests and no warning (7 min)",
+      "texto": "Fictional case. A club has a page for signing up as a member. Twelve automated tests run every night, and they all pass. One Tuesday someone finds out that, since Saturday, whoever fills in the form sees “Done, you’re part of the club now” and isn’t recorded anywhere. The twelve tests kept passing. How can that be? What might they have been looking at, and what not? Write down what a test would have to do to warn you that same Saturday, and how you’d make sure that it really does. Answer without looking anything up and explain your reasoning. Also write down which observation would change your mind. Keep your answer: you’re going to revise it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What a test does (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Reading the result (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What it answered and what was left (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where to look (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Testing the test (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What that OK says (5 min)"
+    },
+    "practica": {
+      "titulo": "Three tests and six changes (165 min)"
+    },
+    "error": {
+      "titulo": "The notes about the loans (20 min)",
+      "pista": "For each note, follow the change to the last line of each test: which value gets there, and where it was read from."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revised (15 min)"
+    }
+  }
+}

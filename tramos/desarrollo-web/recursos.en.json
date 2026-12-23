@@ -1,5 +1,5 @@
 {
-  "original": "352f3ef713ff",
+  "original": "9d88943ac40d",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -271,15 +271,23 @@
     },
     "python-unittest-es": {
       "titulo": "unittest — Unit testing framework (in Spanish)",
-      "por_que": "Class 8. Read: the Spanish edition’s basic example, and its parts on organizing test code and on subtests. It comes with Python: there is nothing else to install in order to test."
+      "por_que": "Class 8. Read: the Spanish edition’s basic example, and its parts on test discovery, on organizing test code and on subtests. It comes with Python: there is nothing else to install in order to test."
     },
     "python-unittest-en": {
       "titulo": "unittest — Unit testing framework",
-      "por_que": "Class 8. Read: “Basic example”, “Organizing test code” and “Distinguishing test iterations using subtests”. It comes with Python: there is nothing else to install in order to test."
+      "por_que": "Class 8. Read: “Basic example”, “Test Discovery”, “Organizing test code” and “Distinguishing test iterations using subtests”. It comes with Python: there is nothing else to install in order to test."
     },
     "flask-pruebas": {
       "titulo": "Flask: Testing Flask Applications",
       "por_que": "Class 8. Read: “Sending Requests with the Test Client”, “Form Data” and “JSON Data”. The test client works just the same with unittest; the examples on the page use pytest."
+    },
+    "python-tempfile-es": {
+      "titulo": "tempfile — Generate temporary files and directories (Spanish edition)",
+      "por_que": "Class 8. Read: TemporaryDirectory. It creates a folder that gets deleted at the end; with it each test builds its own database."
+    },
+    "python-tempfile-en": {
+      "titulo": "tempfile — Generate temporary files and directories",
+      "por_que": "Class 8. Read: TemporaryDirectory. It creates a folder that gets deleted at the end; with it each test builds its own database."
     },
     "mdn-cookies-es": {
       "titulo": "Using HTTP cookies (in Spanish)",
@@ -363,7 +371,7 @@
     },
     "flask-config": {
       "titulo": "Flask: Configuration Handling",
-      "por_que": "Classes 7 and 14. Read: MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
+      "por_que": "Classes 7, 8 and 14. Read: TESTING, MAX_CONTENT_LENGTH and the cookie options, “Configuring from Environment Variables” and “Configuration Best Practices”. It shows how to read the configuration from outside the code."
     },
     "doce-config-es": {
       "titulo": "The Twelve-Factor App, III. Config (in Spanish)",

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una copia del programa de un estacionamiento borrás la línea que cobra las horas extra. Corrés las pruebas y pasan todas. ¿Qué aprendiste?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ninguna prueba mira el cobro de las horas extra",
+        "Que esa línea no hacía nada y se puede borrar",
+        "Que las pruebas están rotas y hay que rehacerlas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que ese comportamiento está sin mirar. Quien se quede de más ahora paga menos: algo cambió para alguien. La segunda opción confunde «nada avisó» con «nada cambió». La tercera exagera: las pruebas pueden cuidar bien otras cosas. Falta una, y se comprueba que falla con ese cambio."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Alguien ordena el código de una rifa: divide una función larga en dos. Los números, los premios y las páginas quedan iguales. Fallan cuatro pruebas, que buscaban la función larga por su nombre. ¿Qué te dicen esas fallas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la rifa se rompió en cuatro lugares y hay que volver atrás",
+        "Que esas pruebas miran cómo está escrito, no lo que hace",
+        "Que las pruebas sirven: avisaron de un cambio en el programa"
+      ],
+      "correcta": 1,
+      "explicacion": "Que están atadas a cómo está escrito. Para quien compra un número no cambió nada. La tercera es tentadora: avisar parece bueno. Pero si avisan también cuando nada se rompió, cada vez cuesta más saber si hay que preocuparse. Otra cosa sería que esa función la usaran otros programas: ahí su nombre sí es parte de lo prometido."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Tus pruebas avisaron con los cinco cambios dañinos que probaste. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cualquier cambio dañino va a hacer fallar alguna",
+        "Que la aplicación ya no tiene errores en esas partes",
+        "Que esos cinco se notarían; de otros, todavía no sé"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo tercero. Probaste cinco, y avisan con esos cinco. Un sexto puede tocar algo que nadie mira. Y si una regla estaba mal desde el principio, las pruebas cuidan la regla equivocada: no buscan errores que ya estaban en lo que se pidió."
+    }
+  ]
+}

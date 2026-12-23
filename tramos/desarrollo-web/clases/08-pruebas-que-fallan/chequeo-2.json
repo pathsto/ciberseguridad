@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un formulario para anotarse a un taller contesta «Listo, te anotaste». Querés una comprobación automática que avise si un día la página deja de anotar gente. Después de mandar un formulario de prueba, ¿qué tiene que mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la página conteste «Listo, te anotaste»",
+        "Que la página conteste enseguida y sin errores",
+        "Que esa persona esté en la lista de anotados"
+      ],
+      "correcta": 2,
+      "explicacion": "La lista de anotados. El mensaje es lo que la página **dice**; la lista, lo que **hizo**. Si se rompe el guardado, puede seguir diciendo «Listo» enseguida y sin errores, y con las dos primeras no te enterarías. El mensaje también conviene mirarlo, porque es lo que ve la persona, pero solo no alcanza."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Diez pruebas usan la misma base, y nadie la vacía entre una y otra. Una de ellas anota a Ema y exige que haya **una** fila. Pasa si corre sola y falla si corren todas. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cada prueba arme su propia base en `setUp`",
+        "Que exija once filas, que es lo que hay al correr todas",
+        "Correrla sola, que es como pasa, y sacarla del grupo"
+      ],
+      "correcta": 0,
+      "explicacion": "Una base para cada una. Lo que falla no es la aplicación: la prueba depende de lo que dejaron otras. Con once filas pasaría hoy y se rompería al sumar una prueba o cambiarles el orden. Correrla aparte esconde el problema, y las otras nueve lo siguen teniendo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Una regla de una página pide nombre y un correo con arroba. Querés comprobar que rechaza un correo sin arroba. ¿Qué mandás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nombre vacío y correo `ema.example.org`",
+        "Nombre `Ema` y correo `ema.example.org`",
+        "Nombre `Ema` y correo `ema@example.org`"
+      ],
+      "correcta": 1,
+      "explicacion": "El nombre bien y el correo mal. Así, si llega un rechazo, es por el correo. Con el nombre vacío también llegaría, pero por la otra regla: el día que alguien borre la del correo, la prueba seguiría pasando. El tercero está bien completo, así que no prueba ningún rechazo."
+    }
+  ]
+}

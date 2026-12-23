@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Escribiste la prueba de una función y corriste `python -m unittest`. Contesta esto. ¿Qué pasó?\n\n```text\nE\nERROR: test_total (test_caja.PruebasDeCaja.test_total)\n…\nNameError: name 'totl' is not defined\n```",
+      "tipo": "opcion",
+      "opciones": [
+        "La función devolvió un total distinto del que esperabas",
+        "Algo se frenó antes de comparar: hay un nombre que no existe",
+        "La prueba pasó, con un aviso sobre un nombre mal escrito"
+      ],
+      "correcta": 1,
+      "explicacion": "Se frenó antes de comparar. La `E` es de error, y `NameError` dice que `totl` no existe: parece `total` mal escrito, en la prueba o en la función. Una comprobación que no se cumple sale con `F` y muestra los dos valores. Confundirlas lleva a revisar la cuenta cuando el problema es una letra."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Agregaste una prueba con el nombre `probar_descuento` a una clase que ya tenía dos. Corrés y dice `Ran 2 tests` y `OK`. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la nueva pasó, y se cuenta junto con otra",
+        "Que hay que correrla con `-v` para que se sume",
+        "Que la nueva no corrió: su nombre no empieza con `test`"
+      ],
+      "correcta": 2,
+      "explicacion": "No corrió. `unittest` toma como pruebas las funciones que empiezan con `test`, y no avisa de las otras. `-v` muestra los nombres de las que corren; no agrega ninguna. Por eso conviene mirar el número y no solo el `OK`: si sumaste una prueba, tiene que subir."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una heladería cobra 1000 el kilo y descuenta 200 si se llevan dos o más. Querés probar `cobrar(2)`. ¿De dónde sacás el valor esperado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corro `cobrar(2)`, veo qué devuelve y lo copio en la prueba",
+        "Hago la cuenta con la regla: dos kilos, 2000, menos 200",
+        "Repito en la prueba la misma cuenta que hace la función"
+      ],
+      "correcta": 1,
+      "explicacion": "De la regla: 1800, hecho a mano. Si copiás lo que devuelve la función, la prueba pasa siempre, también si la función está mal: solo dice que hoy hace lo que hace. Repetir su cuenta adentro de la prueba tiene el mismo problema, porque copia también el error."
+    }
+  ]
+}
