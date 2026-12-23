@@ -6,7 +6,7 @@ Una fábrica chica tiene un equipo donde trabaja un agente de IA, y desde ahí s
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), en inglés. El asistente entra recién para validar.
 - **Dónde se hace.** En papel o en un archivo de texto, leyendo salidas guardadas. No necesitás una máquina virtual.
-- **Cuánto lleva.** Entre dos horas y dos horas y media. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
+- **Cuánto lleva.** Entre dos horas y media y tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
 - **No bloquea nada.** Podés seguir con la clase 6 o con el proyecto aunque no lo hayas terminado.
 
 ## El caso

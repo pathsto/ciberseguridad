@@ -1,5 +1,5 @@
 ---
-original: 98e338d730e4
+original: d94498a4b2c0
 ---
 
 # Challenge 1 · Reduce what a compromised host can reach without stopping the work
@@ -10,7 +10,7 @@ A small factory has a host where an AI agent works, and from there you can reach
 
 - **Help allowed: documentation.** The class readings and the [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html) manual are fine. The assistant comes in only to validate.
 - **Where to do it.** On paper or in a text file, by reading saved output. You do not need a virtual machine.
-- **How long it takes.** Between two hours and two and a half. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
+- **How long it takes.** Between two and a half and three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
 - **It blocks nothing.** You can go on to class 6 or to the project even if you have not finished it.
 
 ## The case

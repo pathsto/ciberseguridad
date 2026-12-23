@@ -36,25 +36,25 @@ A. CONEXIONES QUE VIO EL SENSOR "afuera". Hora de r1, en UTC. No se detuvo y no 
    Están todas las del 9 de junio entre las 00:30:00 y las 02:30:00, menos el túnel.
    "nombre a la vista" es el que se lee al comienzo de TLS.
 
-     inicio     fin        origen                destino              subió     bajó    nombre a la vista           ECH
-A1   00:58:02   00:59:30   198.51.100.20:49402   192.0.2.150:443      18800   402100    puerta.nubes.example        sí
-A2   01:33:05   01:36:40   198.51.100.20:50871   203.0.113.88:443  91730000   610300    subir.nubeblanca.example    no
+     inicio     fin        origen                destino              subió     bajó    nombre a la vista              ECH
+A1   00:58:02   00:59:30   198.51.100.20:49402   192.0.2.150:443      18800   402100    puerta.nubes.example           sí
+A2   01:33:05   01:36:40   198.51.100.20:50871   203.0.113.97:443  91730000   610300    deposito.nubeblanca.example    no
 
 
 N. CONSULTAS AL SERVIDOR DE NOMBRES DE r1. Hora de r1, en UTC. Están todas las del 9 de junio entre las 00:30:00 y las 02:30:00.
    TTL es cuántos segundos puede guardar la respuesta quien preguntó.
 
-     hora       cliente       nombre                      respuesta        TTL
-N1   00:50:30   10.92.1.12    subir.nubeblanca.example    203.0.113.88    7200
-N2   01:33:01   10.92.1.40    subir.nubeblanca.example    203.0.113.88    7200
+     hora       cliente       nombre                         respuesta        TTL
+N1   00:50:30   10.92.1.12    deposito.nubeblanca.example    203.0.113.97    7200
+N2   01:33:01   10.92.1.63    deposito.nubeblanca.example    203.0.113.97    7200
 
 
 P. PRÉSTAMOS DE DHCP. Los anota r1, en hora local de la estación (UTC-3).
 
      dirección     equipo            desde                 hasta
 P1   10.92.1.12    gabinete          fija                  fija
-P2   10.92.1.40    tablet-visitas    8 de junio, 14:10     8 de junio, 22:05
-P3   10.92.1.40    notebook-campo    8 de junio, 22:20     9 de junio, 06:20
+P2   10.92.1.63    impresora         8 de junio, 14:10     8 de junio, 22:05
+P3   10.92.1.63    estacion-meteo    8 de junio, 22:20     9 de junio, 06:20
 
 
 S. LO QUE ANOTÓ SSH EN puente. Hora de puente, en UTC: la toma por NTP, igual que r1.

@@ -43,9 +43,9 @@ Hay dos sensores en `r1`, los dos con la hora de `r1`:
 
 - El reloj de `fotos` no anda bien. Calculá cuánto hay que sumarle para tener UTC, con dos pares de renglones que muestren el mismo hecho en `fotos` y en otro registro.
 - Pasá a UTC la conexión que recibió `fotos` desde `puente`, la primera lectura y la última.
-- Decí qué equipo tenía prestada `10.92.1.40` a las 01:33:01 UTC, y la cuenta que hiciste.
+- Decí qué equipo tenía prestada `10.92.1.63` a las 01:33:01 UTC, y la cuenta que hiciste.
 
-**2. La línea de tiempo.** Los pasos en orden, en UTC, cada uno con el identificador que lo sostiene. Tienen que estar, por lo menos: la sesión de SSH con la clave `dario`, la conexión de `puente` a `fotos`, la primera y la última lectura, el momento en que `dentro` se detuvo y el momento en que volvió, la consulta de `10.92.1.40` y la subida grande a internet.
+**2. La línea de tiempo.** Los pasos en orden, en UTC, cada uno con el identificador que lo sostiene. Tienen que estar, por lo menos: la sesión de SSH con la clave `dario`, la conexión de `puente` a `fotos`, la primera y la última lectura, el momento en que `dentro` se detuvo y el momento en que volvió, la consulta de `10.92.1.63` y la subida grande a internet.
 
 **3. Once afirmaciones.** Alguien las escribió en un informe. Poné cada una en una categoría:
 
@@ -57,13 +57,13 @@ Para las dos primeras, citá el renglón. Para la tercera, escribí qué dato fa
 
 1. «A las 01:03 UTC se abrió en `puente` una sesión de SSH con la clave `dario`.»
 2. «Quien abrió esa sesión fue Dario en persona.»
-3. «`fotos` empezó a entregar los archivos antes de que se abriera esa sesión.»
+3. «`fotos` empezó a entregar los 412 archivos antes de que se abriera esa sesión.»
 4. «Las 412 fotos salieron de la estación por esa sesión.»
 5. «Esa noche `puente` no se conectó con `fotos`: el sensor `dentro` no lo vio.»
-6. «Cuando `10.92.1.40` preguntó por `subir.nubeblanca.example`, la dirección estaba prestada a `tablet-visitas`.»
-7. «Antes que `10.92.1.40`, otro equipo de la estación ya había recibido la dirección `203.0.113.88`.»
-8. «Entre las 01:33 y las 01:37 UTC se subieron más de 90 MB desde la estación a `203.0.113.88`.»
-9. «Esa subida la hizo `notebook-campo`.»
+6. «Cuando `10.92.1.63` preguntó por `deposito.nubeblanca.example`, la dirección estaba prestada a `impresora`.»
+7. «Antes de la consulta de las 01:33:01, otro equipo de la estación ya había recibido la dirección `203.0.113.97`.»
+8. «Entre las 01:33 y las 01:37 UTC se subieron más de 90 MB desde la estación a `203.0.113.97`.»
+9. «Esa subida la hizo `estacion-meteo`.»
 10. «En esa subida iban las fotos.»
 11. «A las 00:58 UTC, el sitio que abrió `gabinete` fue `puerta.nubes.example`.»
 
@@ -119,7 +119,7 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 
 - **No encontrás dos renglones del mismo hecho.** Buscá en `fotos` una dirección y un puerto que también estén en F. Volvé a la [lectura 3 de la clase 7](../../clases/07-donde-poner-un-sensor/lectura-3.md).
 - **La lectura de las fotos te da antes que la sesión de `dario`.** Revisá si corregiste solo la zona horaria. También hay minutos.
-- **No sabés de quién era `10.92.1.40`.** Pasá los préstamos a UTC. Volvé a la [lectura 2 de la clase 9](../../clases/09-consultas-de-nombres/lectura-2.md).
+- **No sabés de quién era `10.92.1.63`.** Pasá los préstamos a UTC. Volvé a la [lectura 2 de la clase 9](../../clases/09-consultas-de-nombres/lectura-2.md).
 - **Dudás entre «probada» y «no alcanza».** Buscá la palabra de la frase que ningún renglón muestra. Volvé a la [lectura 1 de la clase 10](../../clases/10-trafico-cifrado/lectura-1.md).
 - **La línea de SSH te da vueltas.** Mirá qué hace y qué no hace cada opción en la [lectura 3 de la clase 6](../../clases/06-acceso-remoto/lectura-3.md).
 - **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la primera parte.

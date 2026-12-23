@@ -1,5 +1,5 @@
 ---
-original: 7ecaaf1640f2
+original: db41b75db1e3
 ---
 
 # Challenge 2 · Reconstruct what happened from logs in several places and say what is unknown
@@ -28,7 +28,7 @@ Fictional case. A mountain station measures how much a glacier moves. It is thre
    fotos      10.92.2.11        +-------------------------+
 ```
 
-- `puente` (bridge) is an SSH server. `mediciones` (measurements) shows the data on TCP 8443. `fotos` (photos) stores the photos on TCP 445. All three are on the same subnet, `servidores` (servers). `gabinete` is the office computer.
+- `puente` (bridge) is an SSH server. `mediciones` (measurements) shows the data on TCP 8443. `fotos` (photos) stores the photos on TCP 445. All three are on the same subnet, `servidores` (servers). `gabinete` is the office computer. `impresora` is the printer and `estacion-meteo`, the weather station.
 - `fotos` lets any host on the `servidores` subnet read with the `lectura` (reading) account, without a password.
 - The filter on `r1` lets `elsa` reach only `mediciones`, TCP 8443, through the tunnel, and `dario`, only `puente`, TCP 22.
 - **`dario`** maintains the glacier’s sensors. Dario gets into the `visitas` (visitors) account on `puente` over SSH and, with port forwarding, looks at `mediciones`, TCP 8443. Dario needs nothing else.
@@ -46,7 +46,7 @@ The notes are in Spanish. This is what you need from the headings:
 | Section | Time | What else it says |
 | --- | --- | --- |
 | T | UTC | What `wg show` answers, saved each minute; only the minutes when something changed. `guardado` is when it was saved; `último saludo`, the last handshake |
-| F | UTC | One line per connection. `subió` and `bajó` are bytes of IP packets, up and down, seen from the host that opened the connection. It has everything noted between 00:30:00 and 02:30:00 on June 9, except the queries to the name server |
+| F | UTC | One line per connection. `subió` and `bajó` are bytes of IP packets, up and down, seen from the host that opened the connection. It has everything noted between 00:30:00 and 02:30:00 on June 9, except the queries to the name server. `inicio` and `fin` are start and end; `origen` and `destino`, source and destination |
 | G | UTC | `empezó a mirar`: it started watching. `se detuvo: reinicio por actualización`: it stopped, restarting for an update. `sigue mirando`: still watching. `Paquetes perdidos por el kernel`: packets dropped by the kernel |
 | A | UTC | It did not stop and lost no packets. It has every connection in those two hours except the tunnel. `nombre a la vista` is the name that can be read at the start of TLS; under ECH, `sí` is yes |
 | N | UTC | Every query in those two hours. TTL is how many seconds whoever asked can keep the answer |
@@ -61,9 +61,9 @@ The notes are in Spanish. This is what you need from the headings:
 
 - The clock of `fotos` is not right. Work out how much has to be added to it to get UTC, with two pairs of lines that show the same event in `fotos` and in another log.
 - Convert to UTC the connection `fotos` received from `puente`, the first read and the last one.
-- Say which host had the lease of `10.92.1.40` at 01:33:01 UTC, and the sum you did.
+- Say which host had the lease of `10.92.1.63` at 01:33:01 UTC, and the sum you did.
 
-**2. The timeline.** The steps in order, in UTC, each one with the identifier that supports it. At least these have to be there: the SSH session with the `dario` key, the connection from `puente` to `fotos`, the first and the last read, the moment `dentro` stopped and the moment it came back, the query from `10.92.1.40` and the big upload to the internet.
+**2. The timeline.** The steps in order, in UTC, each one with the identifier that supports it. At least these have to be there: the SSH session with the `dario` key, the connection from `puente` to `fotos`, the first and the last read, the moment `dentro` stopped and the moment it came back, the query from `10.92.1.63` and the big upload to the internet.
 
 **3. Eleven statements.** Someone wrote them in a report. Put each one in a category:
 
@@ -75,13 +75,13 @@ For the first two, cite the line. For the third, write which fact is missing.
 
 1. “At 01:03 UTC an SSH session was opened on `puente` with the `dario` key.”
 2. “The one who opened that session was Dario in person.”
-3. “`fotos` started handing over the files before that session was opened.”
+3. “`fotos` started handing over the 412 files before that session was opened.”
 4. “The 412 photos left the station through that session.”
 5. “That night `puente` did not connect to `fotos`: the `dentro` sensor did not see it.”
-6. “When `10.92.1.40` asked for `subir.nubeblanca.example`, the address was leased to `tablet-visitas`.”
-7. “Before `10.92.1.40`, another host at the station had already received the address `203.0.113.88`.”
-8. “Between 01:33 and 01:37 UTC more than 90 MB were uploaded from the station to `203.0.113.88`.”
-9. “`notebook-campo` made that upload.”
+6. “When `10.92.1.63` asked for `deposito.nubeblanca.example`, the address was leased to `impresora`.”
+7. “Before the 01:33:01 query, another host at the station had already received the address `203.0.113.97`.”
+8. “Between 01:33 and 01:37 UTC more than 90 MB were uploaded from the station to `203.0.113.97`.”
+9. “`estacion-meteo` made that upload.”
 10. “The photos were in that upload.”
 11. “At 00:58 UTC, the site `gabinete` opened was `puerta.nubes.example`.”
 
@@ -137,7 +137,7 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 
 - **You cannot find two lines for the same event.** Look in `fotos` for an address and a port that are also in F. Go back to [reading 3 of class 7](../../clases/07-donde-poner-un-sensor/lectura-3.en.md).
 - **You get the photos read before the `dario` session.** Check whether you corrected only the time zone. There are minutes too.
-- **You do not know whose `10.92.1.40` was.** Convert the leases to UTC. Go back to [reading 2 of class 9](../../clases/09-consultas-de-nombres/lectura-2.en.md).
+- **You do not know whose `10.92.1.63` was.** Convert the leases to UTC. Go back to [reading 2 of class 9](../../clases/09-consultas-de-nombres/lectura-2.en.md).
 - **You hesitate between “proven” and “not enough”.** Look for the word in the sentence that no line shows. Go back to [reading 1 of class 10](../../clases/10-trafico-cifrado/lectura-1.en.md).
 - **The SSH line has you going round in circles.** See what each option does and does not do in [reading 3 of class 6](../../clases/06-acceso-remoto/lectura-3.en.md).
 - **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the first part.

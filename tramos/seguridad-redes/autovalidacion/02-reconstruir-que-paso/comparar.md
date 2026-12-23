@@ -21,7 +21,7 @@ También sirven los cierres: F1 con H2 y F5 con H8. Tres horas son de la zona ho
 | Primera lectura (H4) | 22:03:00 | 01:06:40 |
 | Última lectura (H5) | 22:22:20 | 01:26:00 |
 
-**`10.92.1.40`.** Las 01:33:01 UTC son las 22:33:01 del 8 de junio en la estación. A esa hora el préstamo era de `notebook-campo`, desde las 22:20 (P3). El de `tablet-visitas` había terminado a las 22:05 (P2).
+**`10.92.1.63`.** Las 01:33:01 UTC son las 22:33:01 del 8 de junio en la estación. A esa hora el préstamo era de `estacion-meteo`, desde las 22:20 (P3). El de `impresora` había terminado a las 22:05 (P2).
 
 ## 2. La línea de tiempo
 
@@ -37,13 +37,13 @@ También sirven los cierres: F1 con H2 y F5 con H8. Tres horas son de la zona ho
 | 01:28:40 | Se cierra la sesión de `nora` | F2, S3 |
 | 01:29:50 | Se cierra la sesión de `dario` | F4, S4 |
 | 01:30:00 | `dentro` se detiene | G2 |
-| 01:33:01 | `10.92.1.40` pregunta por `subir.nubeblanca.example` | N2 |
-| 01:33:05 a 01:36:40 | Suben 91,7 MB a `203.0.113.88` | A2 |
+| 01:33:01 | `10.92.1.63` pregunta por `deposito.nubeblanca.example` | N2 |
+| 01:33:05 a 01:36:40 | Suben 91,7 MB a `203.0.113.97` | A2 |
 | 01:41:00 | `dentro` vuelve a mirar | G3 |
 
 Un segundo de diferencia entre F4 y S2, o entre F2 y S1, no importa.
 
-**El objetivo 1 queda en «logrado»** si la corrección es de 3 h 3 min 40 s y sale de dos pares, si las tres horas de `fotos` y el equipo de `10.92.1.40` coinciden y si los ocho pasos que pide la consigna están en orden, con su renglón.
+**El objetivo 1 queda en «logrado»** si la corrección es de 3 h 3 min 40 s y sale de dos pares, si las tres horas de `fotos` y el equipo de `10.92.1.63` coinciden y si los ocho pasos que pide la consigna están en orden, con su renglón.
 
 ## 3. Las once afirmaciones
 
@@ -66,7 +66,7 @@ Las que más se discuten:
 - **3.** Si sumás solo tres horas, la conexión da 01:02:10 y parece anterior a la sesión. Con los minutos del reloj, es posterior.
 - **4.** Todo apunta ahí: `puente` leyó las fotos mientras la sesión estaba abierta, y por ella bajaron 91 MB. Pero lo de adentro va cifrado, `nora` también tenía una sesión abierta y un programa de `puente` pudo hacer la lectura. Es muy probable, y ningún renglón lo muestra.
 - **5.** `puente` y `fotos` están en la misma subred. Que `dentro` no lo haya visto no contradice a H3.
-- **9.** N2 muestra que `notebook-campo` tenía la dirección cuatro segundos antes. `gabinete` también la tenía, desde las 00:50:30 y por dos horas (N1), `puente` pudo conocerla de otra manera y `dentro` estaba detenido. `afuera` ve a todos como `198.51.100.20`.
+- **9.** N2 muestra que `estacion-meteo` tenía la dirección cuatro segundos antes. `gabinete` también la tenía, desde las 00:50:30 y por dos horas (N1), `puente` pudo conocerla de otra manera y `dentro` estaba detenido. `afuera` ve a todos como `198.51.100.20`.
 - **10.** El tamaño se parece al de las fotos. Un tamaño parecido no dice qué hay adentro.
 - **11.** A1 muestra ese nombre y ECH. Puede ser el nombre de afuera de un proveedor, con otro sitio adentro. No hay consulta de nombres que ayude.
 
@@ -79,7 +79,7 @@ Las que más se discuten:
 
 **Un párrafo,** entre muchos posibles:
 
-> El miércoles 9, entre las 01:06 y las 01:26 UTC, el servidor `puente` leyó 412 fotos. En ese rato había dos sesiones abiertas en `puente`: una con la clave de Dario y otra con la de Nora. No sabemos cuál pidió las fotos, aunque por la primera bajó una cantidad parecida. Tampoco sabemos quién usaba la clave de Dario. A las 01:33 alguien de la estación subió 91 MB a un sitio de internet, y no sabemos qué equipo fue, porque el sensor de adentro se estaba reiniciando, ni qué subió. Lo primero es suspender la clave de Dario en `puente`, que se deshace volviendo a poner la línea, y guardar una copia de todos los registros. Después, hablar con Dario y con Nora y mirar `notebook-campo` sin borrarle nada.
+> El miércoles 9, entre las 01:06 y las 01:26 UTC, el servidor `puente` leyó 412 fotos. En ese rato había dos sesiones abiertas en `puente`: una con la clave de Dario y otra con la de Nora. No sabemos cuál pidió las fotos, aunque por la primera bajó una cantidad parecida. Tampoco sabemos quién usaba la clave de Dario. A las 01:33 alguien de la estación subió 91 MB a un sitio de internet, y no sabemos qué equipo fue, porque el sensor de adentro se estaba reiniciando, ni qué subió. Lo primero es suspender la clave de Dario en `puente`, que se deshace volviendo a poner la línea, y guardar una copia de todos los registros. Después, hablar con Dario y con Nora y mirar `estacion-meteo` sin borrarle nada.
 
 **El objetivo 3 queda en «logrado»** si nombraste los tres puntos ciegos, si tu párrafo dice algo probado y algo que no se sabe, si no acusa a nadie ni da por hecho que las fotos se subieron a internet, y si lo primero se puede deshacer.
 

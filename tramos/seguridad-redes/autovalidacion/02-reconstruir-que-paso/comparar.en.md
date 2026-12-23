@@ -1,5 +1,5 @@
 ---
-original: bb72a3b2a710
+original: 83d74444e340
 ---
 
 # To compare · Reconstruct what happened from logs in several places and say what is unknown
@@ -25,7 +25,7 @@ The closings work too: F1 with H2 and F5 with H8. Three hours come from the time
 | First read (H4) | 22:03:00 | 01:06:40 |
 | Last read (H5) | 22:22:20 | 01:26:00 |
 
-**`10.92.1.40`.** 01:33:01 UTC is 22:33:01 on June 8 at the station. At that time the lease belonged to `notebook-campo`, since 22:20 (P3). The one for `tablet-visitas` had ended at 22:05 (P2).
+**`10.92.1.63`.** 01:33:01 UTC is 22:33:01 on June 8 at the station. At that time the lease belonged to `estacion-meteo`, since 22:20 (P3). The one for `impresora` had ended at 22:05 (P2).
 
 ## 2. The timeline
 
@@ -41,13 +41,13 @@ The closings work too: F1 with H2 and F5 with H8. Three hours come from the time
 | 01:28:40 | The `nora` session is closed | F2, S3 |
 | 01:29:50 | The `dario` session is closed | F4, S4 |
 | 01:30:00 | `dentro` stops | G2 |
-| 01:33:01 | `10.92.1.40` asks for `subir.nubeblanca.example` | N2 |
-| 01:33:05 to 01:36:40 | 91.7 MB go up to `203.0.113.88` | A2 |
+| 01:33:01 | `10.92.1.63` asks for `deposito.nubeblanca.example` | N2 |
+| 01:33:05 to 01:36:40 | 91.7 MB go up to `203.0.113.97` | A2 |
 | 01:41:00 | `dentro` starts watching again | G3 |
 
 A second of difference between F4 and S2, or between F2 and S1, does not matter.
 
-**Objective 1 is “achieved”** if the correction is 3 h 3 min 40 s and comes from two pairs, if the three times of `fotos` and the host at `10.92.1.40` match and if the eight steps the challenge asks for are in order, with their line.
+**Objective 1 is “achieved”** if the correction is 3 h 3 min 40 s and comes from two pairs, if the three times of `fotos` and the host at `10.92.1.63` match and if the eight steps the challenge asks for are in order, with their line.
 
 ## 3. The eleven statements
 
@@ -70,7 +70,7 @@ The ones most often argued over:
 - **3.** If you add only three hours, the connection comes out at 01:02:10 and looks earlier than the session. With the clock’s minutes, it is later.
 - **4.** Everything points there: `puente` read the photos while the session was open, and 91 MB came down through it. But what is inside is encrypted, `nora` had a session open too and a program on `puente` may have done the reading. It is very likely, and no line shows it.
 - **5.** `puente` and `fotos` are on the same subnet. That `dentro` did not see it does not contradict H3.
-- **9.** N2 shows that `notebook-campo` had the address four seconds earlier. `gabinete` had it too, from 00:50:30 and for two hours (N1), `puente` may have learned it some other way and `dentro` was stopped. `afuera` sees everyone as `198.51.100.20`.
+- **9.** N2 shows that `estacion-meteo` had the address four seconds earlier. `gabinete` had it too, from 00:50:30 and for two hours (N1), `puente` may have learned it some other way and `dentro` was stopped. `afuera` sees everyone as `198.51.100.20`.
 - **10.** The size is similar to that of the photos. A similar size does not say what is inside.
 - **11.** A1 shows that name and ECH. It may be a provider’s outer name, with another site inside. There is no name query to help.
 
@@ -83,7 +83,7 @@ The ones most often argued over:
 
 **A paragraph,** among many possible ones:
 
-> On Wednesday the 9th, between 01:06 and 01:26 UTC, the server `puente` read 412 photos. During that time there were two sessions open on `puente`: one with Dario’s key and another with Nora’s. We do not know which one asked for the photos, although a similar amount came down through the first. Nor do we know who was using Dario’s key. At 01:33 someone at the station uploaded 91 MB to a site on the internet, and we do not know which host it was, because the inside sensor was restarting, or what it uploaded. The first thing is to suspend Dario’s key on `puente`, which is undone by putting the line back, and to save a copy of all the logs. After that, talk to Dario and to Nora and look at `notebook-campo` without deleting anything from it.
+> On Wednesday the 9th, between 01:06 and 01:26 UTC, the server `puente` read 412 photos. During that time there were two sessions open on `puente`: one with Dario’s key and another with Nora’s. We do not know which one asked for the photos, although a similar amount came down through the first. Nor do we know who was using Dario’s key. At 01:33 someone at the station uploaded 91 MB to a site on the internet, and we do not know which host it was, because the inside sensor was restarting, or what it uploaded. The first thing is to suspend Dario’s key on `puente`, which is undone by putting the line back, and to save a copy of all the logs. After that, talk to Dario and to Nora and look at `estacion-meteo` without deleting anything from it.
 
 **Objective 3 is “achieved”** if you named the three blind spots, if your paragraph says something that is proved and something that is not known, if it accuses nobody and does not take it for granted that the photos were uploaded to the internet, and if the first thing can be undone.
 
