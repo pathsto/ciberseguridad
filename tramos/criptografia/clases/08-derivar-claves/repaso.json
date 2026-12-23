@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "rep-1",
-      "enunciado": "Caso ficticio. Un vivero guarda las contraseñas con Argon2id y un salt por cuenta. Una clienta eligió `contraseña1`, que está entre las mil más usadas. Alguien se lleva una copia de la tabla. ¿Está a salvo esa contraseña?",
+      "enunciado": "Caso ficticio. Un vivero guarda las contraseñas con Argon2id y un salt por cuenta. Alguien se lleva una copia de la tabla y prueba con una lista que empieza por las más usadas. La contraseña de una clienta está entre las mil primeras de esa lista. ¿Está a salvo esa contraseña?",
       "tipo": "opcion",
       "opciones": [
         "Sí: con Argon2id, cada prueba le cuesta tiempo a quien tiene la copia",
