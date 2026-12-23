@@ -28,7 +28,7 @@ Leé la figura 3-2 (página 16), desde «Maximum Tolerable Downtime» hasta el f
 
 1. Dirección decidió los límites, que valen para cualquier día y hora: **hasta 8 horas** sin inscribir y **hasta 4 horas** de datos perdidos. Justo 8 o justo 4 todavía cumplen.
 2. Un martes a las 16, un error de mantenimiento borra la configuración de cuatro sistemas. Los datos hay que traerlos de la copia.
-3. Quien se inscribe usa la plataforma, que confirma en la pantalla. El correo hace falta más adelante, para mandar el enlace de la sala.
+3. Quien se inscribe usa la plataforma, que confirma en la pantalla. El correo hace falta más adelante, para mandar el enlace de la sala. Es un cambio: en la clase 1, la misma academia confirmaba por correo.
 4. Mientras no hay plataforma, los pedidos se toman por teléfono y se anotan en papel. Cargarlos lleva 2 horas, siempre.
 5. **La inscripción está de vuelta** cuando la plataforma anda y los pedidos en papel están cargados.
 6. Darío hace todo, también la carga, una cosa por vez y sin pausas. Empieza a las 16.

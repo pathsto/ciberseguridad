@@ -1,5 +1,5 @@
 ---
-original: 3aa2e9572da7
+original: cafdef5fa102
 ---
 # Enrolment has to come back
 
@@ -31,7 +31,7 @@ Read figure 3-2 (page 16), from “Maximum Tolerable Downtime” to the end of t
 
 1. Management decided the limits, which apply to any day and time: **up to 8 hours** without enrolling and **up to 4 hours** of lost data. Exactly 8 or exactly 4 still comply.
 2. One Tuesday at 16:00, a maintenance mistake wipes the configuration of four systems. The data has to be brought back from the backup.
-3. People enrol on the platform, which confirms on the screen. Email is needed later, to send the link to the room.
+3. People enrol on the platform, which confirms on the screen. Email is needed later, to send the link to the room. This is a change: in class 1, the same school confirmed by email.
 4. While there is no platform, requests are taken by phone and written on paper. Entering them takes 2 hours, always.
 5. **Enrolment is back** when the platform works and the requests on paper have been entered.
 6. Darío does everything, entering included, one thing at a time and without breaks. He starts at 16:00.
