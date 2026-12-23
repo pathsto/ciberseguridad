@@ -33,6 +33,8 @@ En `trabajo/` escribís vos en `reparar.sql`, `permisos.sql` y `dictamen.txt`. `
 
 `guardado/1/` y `guardado/2/` tienen las salidas de PostgreSQL de esas dos bases, con el comando arriba de cada una:
 
+Se guardaron de una corrida de este laboratorio con PostgreSQL 16. En Debian 13, que trae el 17, el dueño tiene en `1-permisos.txt` una letra más, la `m`; lo demás es igual.
+
 - `1-permisos.txt`: roles, dueños y permisos.
 - `2-intentos.txt`: once intentos, antes de reparar.
 - `3-copia.txt`: la restauración de la copia y su comparación.

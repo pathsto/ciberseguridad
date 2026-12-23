@@ -1,5 +1,5 @@
 ---
-original: 9372bf41297c
+original: e8a8c941bb1c
 ---
 # A database with several faults
 
@@ -35,6 +35,8 @@ In `trabajo/` you write in `reparar.sql`, `permisos.sql` and `dictamen.txt`. `or
 ## Without the virtual machine
 
 `guardado/1/` and `guardado/2/` have the PostgreSQL output for those two databases, with the command above each one:
+
+They were saved from a run of this lab with PostgreSQL 16. On Debian 13, which has version 17, the owner has one more letter in `1-permisos.txt`, the `m`; the rest is the same.
 
 - `1-permisos.txt`: roles, owners and permissions.
 - `2-intentos.txt`: eleven attempts, before the repair.
