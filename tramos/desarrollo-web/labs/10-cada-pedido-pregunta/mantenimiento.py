@@ -399,7 +399,7 @@ def lecturas():
         if espacio["puede"](otra, "ver", reservas[40]) or not espacio["puede"](banda, "pedir") or espacio["puede"](sala, "pedir"):
             falla("la función de la lectura 1 no coincide con su tabla")
         datos = json.loads((CLASE / f"autoevaluacion{final[:-2]}json").read_text(encoding="utf-8"))["preguntas"]
-        abierta = datos["final-5"] if isinstance(datos, dict) else datos[-1]
+        abierta = datos["final-6"] if isinstance(datos, dict) else datos[-1]
         codigo = re.search(r"```python\n(.*?)```", abierta["enunciado"], re.S)[1]
         for nombre, persona, espera in (("Abril", {"id": 1, "rol": "lee"}, 303), ("Bruno", {"id": 2, "rol": "lee"}, 403),
                                         ("Inés", {"id": 3, "rol": "coordina"}, 303)):
@@ -409,8 +409,8 @@ def lecturas():
                           "persona_actual": lambda persona=persona: persona})
             llego = club.test_client().post("/notas/5/borrar").status_code
             if llego != espera or len(borradas) != 1:
-                falla(f"final-5, {nombre}: {llego}, borradas {len(borradas)}")
-            print("bien final-5", final, nombre, llego, "borrada")
+                falla(f"final-6, {nombre}: {llego}, borradas {len(borradas)}")
+            print("bien final-6", final, nombre, llego, "borrada")
 
 
 def error():

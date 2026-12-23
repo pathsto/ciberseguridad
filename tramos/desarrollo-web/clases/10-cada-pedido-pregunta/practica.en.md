@@ -1,5 +1,5 @@
 ---
-original: 26386ee7e591
+original: 772ef9414a97
 ---
 # Who is allowed, on every request
 
@@ -145,7 +145,7 @@ You wrote the table’s columns by hand. What would a test prove if it worked th
            return "\n".join(f"{p['nombre']}: {p['contacto']}" for p in base.filas("SELECT * FROM personas"))
    ```
 
-2. **Predict** what it answers to `nadie`, to `rsolis` and to `taller`, which is maintenance. Run the tests: does any of them warn you? Start the server again and request it:
+2. **Predict** what it answers to `nadie`, to `rsolis` and to `taller`, which is maintenance. Run the tests: apart from the three rows from before, does any of them warn you? Start the server again and request it:
 
    ```sh
    python pedir.py nadie GET /contactos

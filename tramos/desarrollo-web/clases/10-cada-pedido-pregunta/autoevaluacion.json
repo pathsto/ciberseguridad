@@ -14,7 +14,7 @@
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. En una red de bibliotecas, quien lee ve solo sus propias multas y no puede perdonar ninguna. Quien atiende ve todas y puede perdonarlas. Se decidió no revelar qué multas existen. Lena, que lee, manda dos pedidos para perdonar: el de su multa 12 y el de la 90, que es de otra persona. ¿Qué contesta un servidor bien hecho?",
+      "enunciado": "Caso ficticio. En una red de bibliotecas, quien lee ve solo sus propias multas y no puede perdonar ninguna. Quien atiende ve todas y puede perdonarlas. Se decidió no revelar qué multas existen y, mientras eso se cumpla, que la respuesta diga qué pasó. Lena, que lee, manda dos pedidos para perdonar: el de su multa 12 y el de la 90, que es de otra persona. ¿Qué tiene que contestar el servidor?",
       "tipo": "opcion",
       "opciones": [
         "403 a la 12 y 404 a la 90",
@@ -50,6 +50,18 @@
     },
     {
       "id": "final-5",
+      "enunciado": "Caso ficticio. Una aplicación en Flask tiene una ruta para los recibos, `/recibos/<int:numero>`, solo para `GET`. La función busca el recibo y, si no está o la cuenta no puede verlo, contesta el mismo 404. En el registro hay un `\"GET /recibos/88 HTTP/1.1\" 404`. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el recibo 88 no estaba en la base cuando llegó el pedido",
+        "Que esa cuenta no podía ver el recibo 88, o que no estaba",
+        "Que la dirección no coincide con ninguna ruta de la aplicación"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no podía verlo o que no estaba: el registro no distingue. La dirección tiene la forma de la ruta y el método es `GET`, así que el 404 lo decidió la función, como en la clase 5 de este tramo. Ahora esa función tiene dos motivos para decir lo mismo, y es a propósito. La primera opción elige uno de los dos sin tener con qué. Para saber cuál fue hay que mirar la base o un registro propio, que diga el motivo sin mostrárselo a quien pidió."
+    },
+    {
+      "id": "final-6",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un club de lectura guarda notas. Las reglas: cada persona ve y borra las suyas; quien coordina ve todas y no borra ninguna; nadie más puede nada, ni se entera de qué notas existen. Hay tres roles: `lee`, `coordina` y `visita`. El control es el de la clase: niega las rutas que no figuran y manda a la entrada a quien no entró. `buscar` corta con 404 si la nota no está.\n\n```python\nRUTAS = {\"entrar\": PUBLICA, \"ver_notas\": \"ver\", \"borrar_nota\": \"borrar\"}\n\ndef puede(persona, accion, nota):\n    if persona[\"rol\"] == \"coordina\":\n        return True\n    return nota[\"autor_id\"] == persona[\"id\"]\n\n@app.post(\"/notas/<int:numero>/borrar\")\ndef borrar_nota(numero):\n    nota = buscar(numero)\n    borrar(nota)\n    if not puede(persona_actual(), \"borrar\", nota):\n        abort(403)\n    return redirect(\"/notas\", 303)\n```\n\nDecí qué código da y qué queda guardado cuando piden borrar la nota 5, que es de Abril: Abril, que lee; Bruno, que también lee, y Inés, que coordina. Nombrá qué no cumple las reglas, escribí los cambios y decí qué pruebas lo habrían mostrado, y qué evidencia te haría cambiar de idea.",
       "respuesta_modelo": "Hoy la nota se borra en los tres casos, porque `borrar` está antes de la pregunta. Abril recibe 303, y está bien. Bruno recibe 403 y la nota ya no está. Inés recibe 303, y tampoco debería poder. No cumple las reglas: el orden de los renglones; que quien coordina pueda todo, con `return True`; que Bruno reciba 403 y no 404, porque así sabe que la nota existe; y que `puede` acepte a cualquier rol que figure como autor, también `visita`. Cambios: en `puede`, para `coordina`, `return accion == \"ver\"`; para `lee`, `return accion in (\"ver\", \"borrar\") and nota[\"autor_id\"] == persona[\"id\"]`; y al final, `return False`. En la ruta: buscar; si no puede `ver`, 404; si no puede `borrar`, 403; recién después, borrar. Quedan Abril 303 y borrada; Bruno 404 y sigue; Inés 403 y sigue. Las pruebas: una fila por cada caso, mirando el código y si la nota sigue en la base, más una de `visita` con una nota a su nombre. Cambiaría de idea si `borrar` solo la marcara y el cambio se deshiciera al cortar con `abort`: en ese caso, Bruno no la borraría.",

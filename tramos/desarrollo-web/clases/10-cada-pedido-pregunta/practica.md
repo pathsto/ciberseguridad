@@ -140,7 +140,7 @@ Las columnas de la tabla las escribiste a mano. ¿Qué probaría una prueba que 
            return "\n".join(f"{p['nombre']}: {p['contacto']}" for p in base.filas("SELECT * FROM personas"))
    ```
 
-2. **Predecí** qué contesta a `nadie`, a `rsolis` y a `taller`, que es mantenimiento. Corré las pruebas: ¿avisa alguna? Volvé a levantar el servidor y pedila:
+2. **Predecí** qué contesta a `nadie`, a `rsolis` y a `taller`, que es mantenimiento. Corré las pruebas: además de las tres filas de antes, ¿avisa alguna? Volvé a levantar el servidor y pedila:
 
    ```sh
    python pedir.py nadie GET /contactos
