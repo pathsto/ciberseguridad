@@ -1,0 +1,111 @@
+{
+  "original": "5f7b110488db",
+  "titulo": "Remote access is not permission for everything",
+  "objetivos": [
+    "Predict which WireGuard peer each packet goes to and which one is dropped because its inner address isn’t in AllowedIPs.",
+    "Complete a filter that leaves each person on a single service, tying the tunnel’s interface to the address of whoever comes in.",
+    "Remove a lost machine from the running interface, from the file and from the filter, and check that the others can still get in.",
+    "Find which authorized_keys line lets ports be forwarded to any service, limit it with permitopen and explain why the firewall didn’t see it."
+  ],
+  "saber_antes": [
+    "Read nftables rules and say which one decides a packet, as in class 14 of Data networks.",
+    "Write an address with its mask and say whether another one is in that network, over IPv4 and over IPv6, as in Data networks.",
+    "Tell authenticating from authorising, as in class 5 of Introduction to security.",
+    "Know that in a key pair the private key isn’t shared and the public one is. You don’t need to know anything about SSH or WireGuard."
+  ],
+  "entender": [
+    "Why a key says who comes in and not what they can reach, and where that other limit is written.",
+    "Why a filter that opens only the SSH port doesn’t see what travels inside that connection."
+  ],
+  "construir": {
+    "que": "A workshop’s remote access: the filter that leaves each person on a single service, over IPv4 and over IPv6, the removal of a lost laptop, with the command for the running interface, and an authorized_keys line that forwards to a single destination.",
+    "comprobar": "Run the same list of 20 connections before, after and without the lost laptop. The necessary ones have to get through, the others mustn’t and, after the removal, the other two machines have to still get in. If you only look at whether the lost one no longer gets in, cutting everyone off looks like a good removal too."
+  },
+  "bibliografia": {
+    "wireguard-claves": {
+      "para_que": "In English. “Cryptokey Routing” is the reading for part 1: how a public key is tied to the addresses it can use."
+    },
+    "wireguard-articulo": {
+      "para_que": "In English. §§2 and 3, on the table that decides when sending and receiving, and §5.1, on why it doesn’t reply to those it doesn’t know."
+    },
+    "wg-manual": {
+      "para_que": "In English. AllowedIPs, and the commands for looking at the running interface and removing a peer."
+    },
+    "wg-quick-manual": {
+      "para_que": "In English. What the file read on start-up adds, and what SaveConfig does."
+    },
+    "wireguard-allowedips": {
+      "para_que": "In English, C code. How it chooses the more specific network when two overlap."
+    },
+    "nft-acceso-remoto": {
+      "para_que": "In English. The conditions and verdicts the class’s rules use."
+    },
+    "ssh-cliente": {
+      "para_que": "In English. What -L, -N and -R do."
+    },
+    "sshd-claves": {
+      "para_que": "In English. The options on each authorized_keys line: restrict, port-forwarding, permitopen and command."
+    },
+    "sshd-config": {
+      "para_que": "In English. AllowTcpForwarding, and the warning that it isn’t enough if the person still has a terminal."
+    },
+    "ssh-arquitectura-rfc": {
+      "para_que": "In English. §9.5.2: why port forwarding can bypass a firewall."
+    },
+    "nist-acceso-remoto": {
+      "para_que": "In English. §§2.2.1 and 3.2.1: how far a tunnel protects and what the access server should be able to connect to."
+    },
+    "nist-zero-trust": {
+      "para_que": "In English. §2.1: access is given to each resource separately."
+    },
+    "ip-netns-acceso": {
+      "para_que": "In English. How the simulated machines in the optional part are created, used and deleted."
+    },
+    "ip-link-acceso": {
+      "para_que": "In English. The virtual cable and the interface the optional part builds the network with."
+    },
+    "debian-ssh-es": {
+      "para_que": "In Spanish. Port forwarding, with a drawing."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Only those three can get in” (8 min)",
+      "texto": "Fictional case. A cheese dairy installs an encrypted tunnel so that three machines can come in to its network from outside. Each one has its own key. Whoever installed it says: “Now only those three can get in, and everything is encrypted: remote access is sorted”. One of the three is a distributor’s computer, which needs a single service. What do you think it can reach through that tunnel, and what decides it? If that computer is lost tomorrow, what would you do first, and how would you know you hadn’t cut off the other two? Answer without looking anything up and explain your reasoning. Also write down what would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "The key says who it is, not where it can go (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What the tunnel decides (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The other limit, and how a machine is retired (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where the limit goes (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "One connection inside another (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What the router doesn’t see (5 min)"
+    },
+    "practica": {
+      "titulo": "The street organ workshop (180 min)"
+    },
+    "error": {
+      "titulo": "The notes on the change (18 min)",
+      "pista": "For each note, ask yourself who decides: the tunnel, the router’s filter or the SSH server. Then, whether that place sees what the note claims, and who can change it."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

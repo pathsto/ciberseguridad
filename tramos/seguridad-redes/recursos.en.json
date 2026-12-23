@@ -1,5 +1,5 @@
 {
-  "original": "6df1f5230668",
+  "original": "d6a383c37af2",
   "recursos": {
     "ss-inventario": {
       "titulo": "ss(8)",
@@ -75,11 +75,11 @@
     },
     "wireguard-articulo": {
       "titulo": "WireGuard: Next Generation Kernel Network Tunnel",
-      "por_que": "Class 6. Read: §5.1. Explains why the server does not reply to those it does not know, which helps when diagnosing a tunnel that does not come up. Link only."
+      "por_que": "Class 6. Read: §§2, 3 and 5.1. Explains how a single table decides who a packet is sent to and which source is accepted, and why it does not reply to those it does not know. Link only."
     },
     "wg-manual": {
       "titulo": "wg(8)",
-      "por_que": "Class 6. Read: AllowedIPs. Confirms that it limits the source addresses accepted from a peer and decides which one each packet is sent to. Link only."
+      "por_que": "Class 6. Read: AllowedIPs and the show, set, setconf and syncconf commands. Confirms that it limits the source addresses accepted from a peer and decides which one each packet is sent to, and says how to remove a peer from the running interface. Link only."
     },
     "nist-acceso-remoto": {
       "titulo": "NIST SP 800-46 Rev. 2: Guide to Enterprise Telework, Remote Access, and BYOD Security",
@@ -95,7 +95,7 @@
     },
     "sshd-config": {
       "titulo": "sshd_config(5)",
-      "por_que": "Class 6. Read: AllowTcpForwarding, DisableForwarding and PermitOpen. Warns that forbidding forwarding is not enough if the person still has a shell. Link only."
+      "por_que": "Class 6. Read: AllowTcpForwarding, DisableForwarding, PermitListen and PermitOpen. Warns that forbidding forwarding is not enough if the person still has a shell. Link only."
     },
     "ssh-arquitectura-rfc": {
       "titulo": "RFC 4251: The Secure Shell (SSH) Protocol Architecture",
@@ -104,6 +104,30 @@
     "debian-ssh-es": {
       "titulo": "The Debian Administrator’s Handbook, §9.2 Remote Login (in Spanish)",
       "por_que": "Class 6. Read: §9.2.1, in Spanish. Shows port forwarding with a drawing. It corresponds to Debian 11: check the options against the current manuals."
+    },
+    "wg-quick-manual": {
+      "titulo": "wg-quick(8)",
+      "por_que": "Class 6. Read: the description, Address, SaveConfig and the strip command. Says what the file read on start-up does and when it gets overwritten. Link only."
+    },
+    "wireguard-allowedips": {
+      "titulo": "Linux 6.12: drivers/net/wireguard/allowedips.c",
+      "por_que": "Class 6. Read: find_node and lookup. Shows that, if two networks overlap, the more specific one wins. Link only."
+    },
+    "nft-acceso-remoto": {
+      "titulo": "nft(8)",
+      "por_que": "Class 6. Read: “CHAINS”, “META EXPRESSIONS” and “VERDICT STATEMENT”. Says what each condition looks at and what happens when a rule accepts or none matches."
+    },
+    "ssh-cliente": {
+      "titulo": "ssh(1)",
+      "por_que": "Class 6. Read: -D, -L, -N, -R and -W. Defines port forwarding in both directions. Link only."
+    },
+    "ip-netns-acceso": {
+      "titulo": "ip-netns(8): network namespace management",
+      "por_que": "Class 6. Read: the description and the add, delete, exec and pids commands. It’s the basis of the optional part. Link only."
+    },
+    "ip-link-acceso": {
+      "titulo": "ip-link(8): network device configuration",
+      "por_que": "Class 6. Read: ip link add and the bridge and veth types. The optional part joins the simulated machines with them. Link only."
     },
     "nist-ids": {
       "titulo": "NIST SP 800-94: Guide to Intrusion Detection and Prevention Systems (IDPS)",

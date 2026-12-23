@@ -1,0 +1,199 @@
+{
+  "id": "seguridad-redes/06",
+  "titulo": "Un acceso remoto no es permiso para todo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer reglas de nftables y decir cuál decide un paquete, como en la clase 14 de Redes de datos.",
+    "Escribir una dirección con su máscara y decir si otra está en esa red, por IPv4 y por IPv6, como en Redes de datos.",
+    "Distinguir autenticar de autorizar, como en la clase 5 de Introducción a la seguridad.",
+    "Saber que en un par de claves la privada no se comparte y la pública sí. De SSH y de WireGuard no hace falta saber nada."
+  ],
+  "entender": [
+    "Por qué una clave dice quién entra y no a qué puede llegar, y dónde se escribe ese otro límite.",
+    "Por qué un filtro que solo abre el puerto de SSH no ve lo que viaja por adentro de esa conexión."
+  ],
+  "construir": {
+    "que": "El acceso remoto de un taller: el filtro que deja a cada persona en un solo servicio, por IPv4 y por IPv6, la baja de una notebook perdida, con la orden para la interfaz en uso, y una línea de authorized_keys que redirige a un solo destino.",
+    "comprobar": "Corré la misma lista de 20 conexiones antes, después y sin la notebook perdida. Las necesarias tienen que pasar, las demás no y, después de la baja, los otros dos equipos tienen que seguir entrando. Si solo mirás que la perdida ya no entra, cortarles el acceso a todos también parece una buena baja."
+  },
+  "objetivos": [
+    "Predecir a qué peer de WireGuard va cada paquete y cuál se descarta porque su dirección interna no está en AllowedIPs.",
+    "Completar un filtro que deje a cada persona en un solo servicio, uniendo la interfaz del túnel con la dirección de quien entra.",
+    "Dar de baja un equipo perdido en la interfaz en uso, en el archivo y en el filtro, y comprobar que los demás sigan entrando.",
+    "Encontrar qué línea de authorized_keys deja redirigir a cualquier servicio, limitarla con permitopen y explicar por qué el firewall no lo veía."
+  ],
+  "requiere": [
+    "redes/14",
+    "intro-seguridad/05"
+  ],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "wireguard-claves",
+      "grupo": "base",
+      "para_que": "En inglés. «Cryptokey Routing» es la lectura de la parte 1: cómo una clave pública queda unida a las direcciones que puede usar."
+    },
+    {
+      "ref": "wireguard-articulo",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2 y 3, sobre la tabla que decide al mandar y al recibir, y el §5.1, sobre por qué no contesta a quien no conoce."
+    },
+    {
+      "ref": "wg-manual",
+      "grupo": "base",
+      "para_que": "En inglés. AllowedIPs, y las órdenes para ver la interfaz en uso y sacar un peer."
+    },
+    {
+      "ref": "wg-quick-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Qué agrega el archivo que se lee al arrancar, y qué hace SaveConfig."
+    },
+    {
+      "ref": "wireguard-allowedips",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. Cómo elige la red más específica cuando dos se superponen."
+    },
+    {
+      "ref": "nft-acceso-remoto",
+      "grupo": "base",
+      "para_que": "En inglés. Las condiciones y decisiones que usan las reglas de la clase."
+    },
+    {
+      "ref": "ssh-cliente",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hacen -L, -N y -R."
+    },
+    {
+      "ref": "sshd-claves",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones de cada línea de authorized_keys: restrict, port-forwarding, permitopen y command."
+    },
+    {
+      "ref": "sshd-config",
+      "grupo": "base",
+      "para_que": "En inglés. AllowTcpForwarding, y el aviso de que no alcanza si la persona conserva una terminal."
+    },
+    {
+      "ref": "ssh-arquitectura-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §9.5.2: por qué una redirección puede saltear un firewall."
+    },
+    {
+      "ref": "nist-acceso-remoto",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§2.2.1 y 3.2.1: hasta dónde protege un túnel y a qué tendría que poder conectarse el servidor de acceso."
+    },
+    {
+      "ref": "nist-zero-trust",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.1: el acceso se da a cada recurso por separado."
+    },
+    {
+      "ref": "ip-netns-acceso",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crean, se usan y se borran los equipos simulados de la parte optativa."
+    },
+    {
+      "ref": "ip-link-acceso",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual y la interfaz con los que la parte optativa arma la red."
+    },
+    {
+      "ref": "debian-ssh-es",
+      "grupo": "profundizar",
+      "para_que": "En español. La redirección de puertos, con un dibujo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Una quesería instala un túnel cifrado para que tres equipos entren desde afuera a su red. Cada uno tiene su propia clave. Quien lo instaló dice: «Ahora solo entran esos tres, y todo va cifrado: el acceso remoto está resuelto». Una de las tres es la computadora de un distribuidor, que necesita un solo servicio. ¿A qué creés que puede llegar por ese túnel, y qué lo decide? Si mañana esa computadora se pierde, ¿qué harías primero, y cómo sabrías que no cortaste a las otras dos? Contestá sin buscar y explicá tu razonamiento. Anotá también qué te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«Solo entran esos tres» (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "La clave dice quién es, no a dónde va (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué decide el túnel (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "El otro límite, y cómo se retira un equipo (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Dónde va el límite (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una conexión adentro de otra (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que el router no ve (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-acceso-remoto",
+      "verifica": "labs/06-acceso-remoto/check.sh",
+      "titulo": "El taller de organillos (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate quién decide: el túnel, el filtro del router o el servidor de SSH. Después, si ese lugar ve lo que la nota afirma y quién lo puede cambiar.",
+      "titulo": "Las notas del cambio (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
