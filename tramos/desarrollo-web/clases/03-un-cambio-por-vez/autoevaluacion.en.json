@@ -1,11 +1,11 @@
 {
-  "original": "9fe3f1c47962",
+  "original": "51353795f00b",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A takeaway’s script works out the total of an order. Commit A added a function to it, `con_descuento`. Commit B, later, uses it in another part of the file. You undo A with `git revert`, and Git reports no conflict. What do you know?",
       "opciones": [
         "That A’s lines went out; whether the script works has to be tested",
-        "That the script works: if B depended on A, there would be a conflict",
+        "That the script works: if B depended on A, Git would have reported a conflict",
         "That B was undone too, because it used what A added"
       ],
       "explicacion": "That the lines went out, and nothing else. B is still there and calls a function that no longer exists: the script will fail when it reaches that line. A conflict appears when the same lines or neighboring ones are touched, not when one part depends on another. Git compares text. That’s why, after undoing, you test again."
@@ -22,7 +22,7 @@
     "final-3": {
       "enunciado": "Fictional case. In a bakery’s database, on Monday someone ran `precios.sql`, a new file with an `UPDATE` that raises the prices, and saved it in a commit. On Tuesday they’re asked to go back to the earlier prices. They undo the commit with `git revert` and do nothing else. What happens to the prices in the database?",
       "opciones": [
-        "They go back to the earlier ones, because the `UPDATE` was undone",
+        "They go back to the earlier ones, because the `UPDATE` was undone along with the commit",
         "They stay high until someone runs `precios.sql` again",
         "They stay high: the file went back, and the database wasn’t touched"
       ],
@@ -32,7 +32,7 @@
       "enunciado": "Fictional case. On a branch, the first commit adds `clave.txt` and the second takes it out. Meanwhile nobody saved anything on `main`. The branch is merged with `git merge` and Git answers `Fast-forward`. What does `main` have?",
       "opciones": [
         "Both commits: the file isn’t seen in the folder, but it’s in the history",
-        "A single commit, with the result: since the file didn’t stay, there’s no trace",
+        "A single commit, with the result: since the file didn’t stay in the folder, there’s no trace",
         "Both commits, and the file again in the folder of whoever merges the branch"
       ],
       "explicacion": "Both commits. `Fast-forward` moves `main` up to the last commit of the branch, and all the earlier ones come with it. The folder ends up as in the last one, without the file, and that’s more reassuring than it should be: `git show` of the first one shows it. The second option describes another way of merging, which joins everything into one and isn’t the one that was used."
@@ -40,7 +40,7 @@
     "final-5": {
       "enunciado": "Fictional case. An AI agent worked on a doctor’s office page and left one commit: “Correct a spelling mistake in Contact”. `git show` shows two files: in one, “adress” becomes “address”; in the other, the email address that receives the appointments changes. What do you do first?",
       "opciones": [
-        "I accept it: the message is clear and the correction is well done",
+        "I accept it: the message is clear, and the correction is well done and is the one it names",
         "I find out why the email changed, because the message doesn’t say so",
         "I undo the whole commit, so that neither of the two stays"
       ],

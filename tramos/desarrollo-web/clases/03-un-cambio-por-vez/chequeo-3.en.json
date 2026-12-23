@@ -1,5 +1,5 @@
 {
-  "original": "2a17dab6aea5",
+  "original": "ae054d55fcbc",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A choir’s history has three commits: A raises the fee, B corrects the address and C adds a concert. They touch different lines. You undo A with `git revert` and save it. What’s left?",
@@ -23,7 +23,7 @@
       "enunciado": "Fictional case. A club’s second commit has a list with the email addresses of 60 members. Another person already has a copy of the repository. Today they take the file out with `git rm --cached` and save that. Who can read the list?",
       "opciones": [
         "Nobody: the last commit no longer has it",
-        "Only whoever has the loose file in their folder",
+        "Only whoever has the loose file in their folder, outside Git",
         "Whoever has the repository, by looking in the second commit"
       ],
       "explicacion": "Whoever has the repository. `git show`, with that commit’s number and the file name, shows it. The last commit doesn’t have it, but the earlier ones didn’t change. Unlike a password, this list can’t be swapped for another: what’s left is rewriting the history and coordinating with whoever has a copy. Even so, there’s no way to know whether the list has already gone further."

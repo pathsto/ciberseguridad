@@ -6,7 +6,7 @@
       "tipo": "opcion",
       "opciones": [
         "Que las líneas de A salieron; si el script anda, hay que probarlo",
-        "Que el script anda: si B dependiera de A, habría un conflicto",
+        "Que el script anda: si B dependiera de A, Git habría avisado un conflicto",
         "Que B también se deshizo, porque usaba lo que agregó A"
       ],
       "correcta": 0,
@@ -29,7 +29,7 @@
       "enunciado": "Caso ficticio. En la base de una panadería, el lunes alguien corrió `precios.sql`, un archivo nuevo con un `UPDATE` que sube los precios, y lo guardó en un commit. El martes piden volver a los precios de antes. Deshacen el commit con `git revert` y no hacen nada más. ¿Qué pasa con los precios en la base?",
       "tipo": "opcion",
       "opciones": [
-        "Vuelven a los de antes, porque el `UPDATE` quedó deshecho",
+        "Vuelven a los de antes, porque el `UPDATE` quedó deshecho junto con el commit",
         "Siguen altos hasta que alguien corra otra vez `precios.sql`",
         "Siguen altos: volvió atrás el archivo, y la base no se tocó"
       ],
@@ -42,7 +42,7 @@
       "tipo": "opcion",
       "opciones": [
         "Los dos commits: el archivo no se ve en la carpeta, pero está en la historia",
-        "Un solo commit, con el resultado: como el archivo no quedó, no hay rastro",
+        "Un solo commit, con el resultado: como el archivo no quedó en la carpeta, no hay rastro",
         "Los dos commits, y el archivo otra vez en la carpeta de quien une la rama"
       ],
       "correcta": 0,
@@ -53,7 +53,7 @@
       "enunciado": "Caso ficticio. Un agente de IA trabajó sobre la página de un consultorio y dejó un commit: «Corregir una falta de ortografía en Contacto». `git show` muestra dos archivos: en uno, «atencion» pasa a «atención»; en el otro, cambia la dirección de correo que recibe los turnos. ¿Qué hacés primero?",
       "tipo": "opcion",
       "opciones": [
-        "Lo acepto: el mensaje es claro y la corrección está bien hecha",
+        "Lo acepto: el mensaje es claro, y la corrección está bien hecha y es la que dice",
         "Averiguo por qué cambió el correo, porque el mensaje no lo dice",
         "Deshago el commit entero, para que no quede ninguna de las dos"
       ],
