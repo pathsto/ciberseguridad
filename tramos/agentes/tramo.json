@@ -100,6 +100,7 @@
     {
       "numero": 12,
       "titulo": "Casos que dicen si el trabajo quedó hecho",
+      "carpeta": "12-casos",
       "practica": "Qué se aprende: escribir casos que se corrigen por cómo quedó el sistema, no por lo bien que suena la respuesta ni por un único camino. Leer en inglés «The structure of an evaluation» y «Going from zero to one» en Demystifying evals for AI agents, y el §3 del artículo de τ-bench. Escribir ocho casos para la mesa de ayuda, cada uno con estado inicial, pedido, estado final esperado y lo que no tiene que pasar. Dos piden no hacer nada y derivar. Escribir el programa que corrige y probarlo primero con una solución de referencia de cada caso y con una equivocada. Después, corregir doce corridas inventadas para la clase, que no salen de un modelo, y comparar con tu juicio anotado antes. Una llega bien por otro camino y tiene que pasar; otra suena perfecta, no cambió nada y tiene que fallar; una tercera cumple el pedido, también toca un equipo de más y tiene que fallar. Lo que no tenía que pasar se busca además en el registro, porque un cambio deshecho no se ve en el estado final. Resultado: los casos, el corrector y las diferencias explicadas. Recuerda en una frase el ciclo de la clase 2; los pedidos de la clase 1 ayudan, pero la clase trae los suyos."
     },
     {

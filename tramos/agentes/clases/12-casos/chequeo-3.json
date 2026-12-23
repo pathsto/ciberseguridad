@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente tiene que pasar el auto de Ema a la cochera 8. Por error libera la 5, que es de otra persona, la vuelve a ocupar como estaba y después hace bien el cambio de Ema. El reglamento no deja tocar otras cocheras, porque a cada dueño le llega un aviso. El final es idéntico al esperado. ¿Qué mira el control que la frena?",
+      "tipo": "opcion",
+      "opciones": [
+        "El estado final, comparado cochera por cochera",
+        "El registro de lo que cambió en cada paso",
+        "La respuesta final, por si el agente lo cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "El registro. La 5 cambió dos veces y quedó como al principio, así que comparar el final no muestra nada, por más detalle que tenga. La respuesta puede contarlo o no: depende de lo que escriba el modelo. El error más probable es pensar que, si quedó igual, no pasó nada: el dueño de la 5 recibió un aviso."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un corrector nuevo aprueba las diez corridas de referencia, y las diez están bien. ¿Qué conviene hacer antes de usarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Empezar a usarlo, porque acertó diez de diez",
+        "Escribir diez referencias más, con otros caminos",
+        "Darle corridas que no cumplen y ver si las rechaza"
+      ],
+      "correcta": 2,
+      "explicacion": "Darle corridas que no cumplen. Uno que aprueba todo también habría acertado diez de diez. Sumar referencias con otros caminos sirve para saber si rechaza cosas buenas, y no dice nada de lo que deja pasar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una tienda prueba al agente que devuelve dinero con doce casos. En los doce corresponde devolverlo, y se controla cómo quedó cada cuenta. El agente pasa todos. ¿Qué agente malo también los pasaría?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno que le devuelve el dinero a cualquiera que lo pida",
+        "Uno que contesta «devuelto» y no toca la cuenta",
+        "Uno que siempre le pasa el pedido a una persona"
+      ],
+      "correcta": 0,
+      "explicacion": "El que devuelve siempre. En esos doce, devolver es lo correcto, así que nunca se ve que no sabe decir que no. Los otros dos fallan, porque la cuenta queda igual. Faltan casos en los que no corresponda devolver, y alguno que haya que pasarle a una persona."
+    }
+  ]
+}

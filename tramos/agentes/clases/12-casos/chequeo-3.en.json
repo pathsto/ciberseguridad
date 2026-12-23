@@ -1,0 +1,32 @@
+{
+  "original": "35d98a860526",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An agent has to move Ema's car to parking space 8. By mistake it releases space 5, which is someone else's, assigns it again as it was and then makes Ema's change correctly. The rules don't allow other spaces to be touched, because each owner gets a notice. The ending is identical to the expected one. What does the check that stops it look at?",
+      "opciones": [
+        "The final state, compared space by space",
+        "The log of what changed at each step",
+        "The final answer, in case the agent mentions it"
+      ],
+      "explicacion": "The log. Space 5 changed twice and ended up as it was at the start, so comparing the ending shows nothing, however detailed it is. The answer may mention it or not: it depends on what the model writes. The most likely mistake is to think that, if it ended up the same, nothing happened: the owner of space 5 got a notice."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A new grader passes all ten reference runs, and all ten are good. What should you do before using it?",
+      "opciones": [
+        "Start using it, because it got ten out of ten",
+        "Write ten more references, with other paths",
+        "Give it runs that don't do the job and see whether it rejects them"
+      ],
+      "explicacion": "Give it runs that don't do the job. One that passes everything would also have got ten out of ten. Adding references with other paths is useful for finding out whether it rejects good things, and says nothing about what it lets through."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A shop tests the agent that gives refunds with twelve cases. In all twelve a refund is due, and how each account ended up is checked. The agent passes them all. Which bad agent would also pass them?",
+      "opciones": [
+        "One that gives a refund to anyone who asks for it",
+        "One that answers “refunded” and doesn't touch the account",
+        "One that always passes the request on to a person"
+      ],
+      "explicacion": "The one that always refunds. In those twelve, refunding is the right thing, so you never see that it can't say no. The other two fail, because the account stays the same. What's missing are cases where no refund is due, and some that have to be passed on to a person."
+    }
+  }
+}
