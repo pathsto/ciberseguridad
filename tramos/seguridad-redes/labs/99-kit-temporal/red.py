@@ -38,14 +38,14 @@ def armar(c):
     sh("ip", "netns", "add", "k-r1"); en("k-r1", "ip", "link", "set", "lo", "up")
     for z, (gws, hosts) in c["zonas"].items():
         sw = "k-sw" + z; sh("ip", "netns", "add", sw)
-        en(sw, "ip", "link", "add", "br", "type", "bridge"); en(sw, "ip", "link", "set", "br", "up")
+        en(sw, "ip", "link", "add", "name", "puente0", "type", "bridge"); en(sw, "ip", "link", "set", "puente0", "up")
         sh("ip", "link", "add", z, "netns", "k-r1", "type", "veth", "peer", "name", "p0", "netns", sw)
-        en(sw, "ip", "link", "set", "p0", "master", "br", "up"); en("k-r1", "ip", "link", "set", z, "up")
+        en(sw, "ip", "link", "set", "p0", "master", "puente0", "up"); en("k-r1", "ip", "link", "set", z, "up")
         for g in gws: en("k-r1", "ip", "addr", "add", g, "dev", z, *(["nodad"] if ":" in g else []))
         for i, (h, dirs) in enumerate(hosts.items(), 1):
             ns = "k-" + h; sh("ip", "netns", "add", ns); en(ns, "ip", "link", "set", "lo", "up")
             sh("ip", "link", "add", "eth0", "netns", ns, "type", "veth", "peer", "name", f"p{i}", "netns", sw)
-            en(sw, "ip", "link", "set", f"p{i}", "master", "br", "up"); en(ns, "ip", "link", "set", "eth0", "up")
+            en(sw, "ip", "link", "set", f"p{i}", "master", "puente0", "up"); en(ns, "ip", "link", "set", "eth0", "up")
             for d in dirs:
                 en(ns, "ip", "addr", "add", d, "dev", "eth0", *(["nodad"] if ":" in d else []))
                 g = [x for x in gws if (":" in x) == (":" in d)][0].split("/")[0]
