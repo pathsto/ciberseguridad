@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En cada semana hay un 5 % de probabilidad de que falle la copia de respaldo. Que falle en una no cambia la probabilidad de la siguiente. ¿Qué probabilidad hay de pasar 8 semanas sin ninguna falla?",
+      "respuesta_modelo": "Cerca de 66 %: 0,95 multiplicado por sí mismo 8 veces, 0,663.",
+      "explicacion": "Para que no falle ninguna tiene que salir bien la primera y la segunda y todas las demás: se multiplica 0,95 ocho veces. Si te dio 60 %, restaste ocho veces 5. Esa cuenta suma de más las semanas en que falla más de una, y con 21 semanas daría menos que cero."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Siete pedidos llevaron 2, 2, 3, 3, 4, 5 y 51 minutos. ¿Cuánto lleva el pedido del medio? ¿Cuánto tiempo hay que apartar para otros 70 parecidos a estos?",
+      "respuesta_modelo": "El del medio, 3 minutos. Para 70 hay que apartar unos 700 minutos: los siete suman 70, 10 cada uno en promedio.",
+      "explicacion": "La mediana describe un pedido común, y el promedio sirve para un total. Con la mediana apartarías 210 minutos, y un solo pedido como el de 51 se lleva casi la cuarta parte. Los dos números son correctos: contestan preguntas distintas."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Automatizar una tarea conviene mientras las fallas no pasen del 9 % y el mantenimiento no pase de 6 horas por mes. Las fallas se estiman en 4 %, y pueden estar entre 3 y 5. El mantenimiento se estima en 5 horas, y puede estar entre 3 y 8. ¿Qué averiguás antes de decidir?",
+      "opciones": [
+        "Las fallas",
+        "El mantenimiento",
+        "Nada: con las dos estimaciones conviene"
+      ],
+      "correcta": 1,
+      "explicacion": "El mantenimiento: puede ser 5 y conviene, u 8 y no. Las fallas, aun en su peor valor, 5 %, quedan lejos de 9. Mirar solo las estimaciones deja afuera que una de ellas puede cruzar su límite."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "original": "f63c5ece47e0",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a workshop, each year there’s a 1 in 10 chance of an incident that costs 50,000. There’s never more than one per year. On average that’s 5,000 per year. What will the record show for most years?",
+      "opciones": [
+        "A loss close to 5,000",
+        "No loss",
+        "A loss smaller than 5,000, but not zero"
+      ],
+      "explicacion": "No loss: in 9 out of every 10 years nothing happens, and in the other one 50,000 is lost. The 5,000 comes from spreading that loss over the ten years. No year loses 5,000 or anything like it, because the incident costs 50,000 or doesn’t happen."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Out of a thousand possible years, an organisation loses nothing in 700, loses 4,000 in 240, 30,000 in 40 and 90,000 in 20. It can pay up to 10,000 in a year. Which number says how often it won’t have enough?",
+      "opciones": [
+        "The average, 3,960: it’s less than 10,000",
+        "The median, 0: it’s less than 10,000",
+        "The probability of going over 10,000: 6 out of every 100 years"
+      ],
+      "explicacion": "It doesn’t have enough in 40 plus 20 years out of a thousand, 6 out of every 100. The average and the median are worked out correctly, but they answer something else: how much goes per year in the long run and what the year in the middle is like. Both are below 10,000 and neither warns that there are years of 90,000."
+    },
+    "c1-3": {
+      "enunciado": "In that same organisation, someone sorts the thousand years, looks at place 950 and writes: “The 95th percentile is 30,000, so the worst that can happen to us is losing 30,000”. What’s right and what’s wrong?",
+      "respuesta_modelo": "The percentile is right: the first 940 years lose 4,000 or less, and from 941 to 980 they lose 30,000. Saying it’s the worst is wrong: 20 years out of a thousand lose 90,000.",
+      "explicacion": "The 95th percentile leaves out up to 5% of the years, and doesn’t say how much is lost in them. The year that matters most may be right there. That’s why it’s worth adding how often an amount the organisation couldn’t pay is passed."
+    }
+  }
+}

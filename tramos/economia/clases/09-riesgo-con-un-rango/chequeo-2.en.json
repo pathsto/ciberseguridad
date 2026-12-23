@@ -1,0 +1,28 @@
+{
+  "original": "f2961e75688f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "At the printing shop, the person who keeps the accounts said 3,000, 6,000 and 18,000. Which averages come out, first with all three weighing the same and then with the most likely one weighing four times as much?",
+      "opciones": [
+        "9,000 and 7,500",
+        "9,000 and 15,000",
+        "7,500 and 9,000"
+      ],
+      "explicacion": "3,000 plus 6,000 plus 18,000 is 27,000, divided by 3, 9,000. With more weight in the middle it’s 3,000 plus 24,000 plus 18,000, 45,000, divided by 6, 7,500. The second option divides the 45,000 by 3, but there are six parts there: one, four and one. The third swaps them. When the middle value weighs more, the pessimistic one pulls less and the average goes down."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Each year there’s between a 10 and a 20% probability of an incident that costs 100,000, and there’s never more than one per year. A report says: “Per year we lose between 10,000 and 20,000”. What would you correct first?",
+      "opciones": [
+        "I’d put 15,000, the value in the middle, which is easier to understand",
+        "I’d make clear that this is the range of the average: in one year the loss is 0 or 100,000",
+        "Nothing: it already gives a range, and it follows from the data"
+      ],
+      "explicacion": "The calculation is right, but the sentence says “per year we lose”, and no year loses an amount between 10,000 and 20,000. Whoever reads it may set aside 20,000 and believe they’re covered. Changing it to 15,000 also removes the only thing that showed the doubt."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The only person who answered estimates that an incident costs 1,000, 3,000 or 8,000, and adds: “More than 8,000 is impossible”. What would you ask them and what would you write down?",
+      "respuesta_modelo": "Where the 8,000 comes from, whether they know of any worse case, their own or another organisation’s, and what would have to happen to go over it. I’d ask another person the same. I’d write down the three values, who gave them, on what date and what they based them on.",
+      "explicacion": "Nobody having seen anything worse doesn’t prove it can’t happen. There’s no need to throw the estimate away either: you use it, and you write that it comes from just one person. That way, whoever decides knows how much to lean on it."
+    }
+  }
+}

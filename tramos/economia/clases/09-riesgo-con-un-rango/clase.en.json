@@ -1,0 +1,74 @@
+{
+  "original": "d87d08da1b5d",
+  "titulo": "Risk in money, with a range",
+  "saber_antes": [
+    "Work out an expected value: each result times its probability, then add them up.",
+    "Find a median and a percentile in a sorted list. The class recalls them with an example.",
+    "Multiply probabilities of things that don’t influence each other, such as nothing happening in twelve months in a row.",
+    "Copy a formula in a spreadsheet, or run a Python program that’s already written. There’s a way through for anyone who can’t use either."
+  ],
+  "entender": [
+    "Why an average that’s worked out correctly may not look like any year.",
+    "Why the 95th percentile isn’t the worst that can happen.",
+    "Why simulating more years shrinks the difference between runs and not what isn’t known."
+  ],
+  "construir": {
+    "que": "A sheet or a program that simulates a thousand years of incidents with three probabilities, and two sentences that state the risk with its range, its origin and what isn’t known.",
+    "comprobar": "The years with no losses have to be around 0.97 to the power of 12, about 694 out of every thousand, and the average, 12 times 0.03 times 20,000, 7,200. To know whether the sheet catches a mistake, first set the probability to 0: all thousand years have to give zero. Then set it to 1: none can give zero, and the average has to be around 240,000."
+  },
+  "objetivos": [
+    "Read a distribution of losses per year with the average, the median, the 95th percentile and the probability of going over an amount.",
+    "Ask for an estimate with three values and write down where it comes from.",
+    "Simulate a thousand years of incidents and check the result with a separate calculation.",
+    "Separate what changes because of the draw from what changes because the probability isn’t known.",
+    "Write a risk in two sentences: what can happen and how often, where it comes from and what isn’t known."
+  ],
+  "bibliografia": {
+    "nist-8286a": {
+      "para_que": "In English. §2.3.2.2, on estimating with three values, and §2.3.2.4, on simulating: the two ideas of the class. In the practice you check one of its calculations."
+    },
+    "python-random-es": {
+      "para_que": "What `random` and `seed` do, the two functions used by the program in the practice. The link opens the Spanish edition; the page lets you switch to English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The report and the last two years (8 min)",
+      "texto": "Fictional case. An ice cream chain has a report that says: “We lose 6,000 per year to IT incidents”. Two years ago there was a single incident and it cost 60,000. Last year there weren’t any. One person says: “The report exaggerates”. Another answers: “On the contrary, it fell short”. Can you tell from those two years whether the report is wrong? What would you ask the person who wrote it? How would you write the sentence so that nobody is surprised? Answer without looking anything up and keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (6 min)"
+    },
+    "lectura": {
+      "titulo": "An average that never happens to anyone"
+    },
+    "chequeo-1": {
+      "titulo": "Reading a distribution (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where each number comes from"
+    },
+    "chequeo-2": {
+      "titulo": "Estimating with three values (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Simulate, and know what’s still unknown"
+    },
+    "chequeo-3": {
+      "titulo": "The draw or missing data (7 min)"
+    },
+    "practica": {
+      "titulo": "A publisher’s thousand years"
+    },
+    "error": {
+      "titulo": "The removals report (20 min)",
+      "pista": "For each number, ask yourself whether it’s about the year in the middle, the total spread out or the most expensive years. Then look at whether it changes because of the draw or because of the probability someone wrote down."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "The risk in two sentences (18 min)"
+    }
+  }
+}
