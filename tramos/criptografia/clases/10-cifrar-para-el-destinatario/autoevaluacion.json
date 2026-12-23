@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un vivero, un agente riega según los pedidos que le llegan a una dirección abierta. Cada pedido viene cifrado con la clave pública del agente. El programa cumple todo lo que abre bien. ¿Cuál es el problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien puede leer los pedidos mientras viajan",
+        "Que alguien puede cambiar la cantidad de agua de un pedido",
+        "Que alguien puede mandar un pedido propio, y se cumple"
+      ],
+      "correcta": 2,
+      "explicacion": "Que cualquiera puede mandar uno. La clave del agente es pública y la dirección está abierta. El cifrado cumple lo suyo: nadie lee los pedidos en el camino y, si cambian un byte, no abren. Lo que falta es saber quién los manda. Usar «abre bien» como permiso es el mismo error que con el archivo del taller, y acá termina en una acción."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una editorial guarda la segunda copia de su clave privada en un archivo cifrado con la contraseña `Editorial2026`, protegida con una función lenta. Alguien se lleva ese archivo y las copias de los manuscritos, hechas con HPKE y una clave híbrida. ¿Por dónde es más fácil que entre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por la contraseña: puede probar las más comunes sin que nadie lo frene",
+        "Por la mitad X25519, porque es un método anterior al de ML-KEM",
+        "Por los manuscritos más cortos, porque su copia tiene menos bytes"
+      ],
+      "correcta": 0,
+      "explicacion": "Por la contraseña. Es una palabra previsible y un año: está entre las primeras que se prueban, y la función lenta de la clase 7 solo hace más lento cada intento. Con ella sale la clave privada, y con la clave, todos los manuscritos. La mitad X25519 sola no alcanza para abrir, aunque alguien consiguiera romperla. El largo del texto no debilita el cifrado. Una clave fuerte queda tan protegida como el lugar donde se guarda."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una cooperativa de miel hace una copia por noche con HPKE, y el info lleva la fecha. Para recuperar, el programa toma el archivo más nuevo de la carpeta y arma el info con la fecha que figura en su nombre. Alguien que puede escribir en la carpeta borra la copia de hoy. ¿Qué pasa al recuperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "No abre: el info de ayer no coincide con la fecha de hoy",
+        "Abre la de ayer y nada avisa que falta la de hoy",
+        "Abre la de ayer solo si quien borró tenía la clave pública"
+      ],
+      "correcta": 1,
+      "explicacion": "Abre la de ayer, sin aviso. El programa arma el info con lo que dice el archivo que encontró, así que siempre coincide. La primera opción sería cierta si usara la fecha que **espera**. Y para borrar no hace falta ninguna clave. El arreglo es que el programa sepa de su propio registro qué copia tiene que haber, y avise si no está."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Alguien entra a la notebook de una perforadora de pozos y reemplaza el archivo de la clave pública de la empresa por una clave pública suya. No toca nada más. ¿Qué se ve esa noche?",
+      "tipo": "opcion",
+      "opciones": [
+        "El respaldo da error, porque la clave no es la de la empresa",
+        "El respaldo termina bien, y la empresa no puede abrir esa copia",
+        "El respaldo termina bien, y la empresa abre un texto cambiado"
+      ],
+      "correcta": 1,
+      "explicacion": "El respaldo termina bien. La notebook cifra para la clave que tiene y no sabe de quién es. Esa copia la abre quien puso su clave; la empresa ve `InvalidTag`. Si nadie prueba una recuperación, puede pasar meses sin notarse, y mientras tanto la empresa no tiene respaldo. Se evita comparando la huella completa de la clave de la notebook con la que da la empresa por otro canal, y se descubre probando recuperar."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Para no guardar la clave privada, un estudio de danza la arma cada vez: escribe la fecha de fundación y el nombre del estudio, repite ese texto hasta juntar 64 y 32 bytes, y los carga como las dos partes. ¿Qué tiene que probar alguien que conoce la receta y tiene la clave pública?",
+      "tipo": "opcion",
+      "opciones": [
+        "Unas pocas combinaciones de fecha y nombre",
+        "Todas las claves posibles de 96 bytes",
+        "Todas las claves posibles de 32 bytes, porque la mitad corta alcanza"
+      ],
+      "correcta": 0,
+      "explicacion": "Unas pocas combinaciones: la fecha y el nombre se averiguan. Con cada una arma la clave, calcula la pública y compara. Es lo de la clase 2: lo que cuenta es cuántos valores hay que probar, no cuánto mide el resultado. Repetir el texto lo hace más largo y no agrega ninguna posibilidad. Las partes se crean con `generate()`, que usa azar del sistema, y se guardan."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo de faros tiene tres tablets que cada noche cifran el registro de visitas para la oficina, con HPKE en modo Base y la misma clave pública. El info lleva el número de tablet, y la oficina lo arma con la que está buscando. Las tablets borran sus originales a los 7 días. La carpeta de copias la puede leer y cambiar mucha gente. Hay una sola copia de la clave privada. Decí qué pasa en cada caso: **(a)** alguien pone la copia de la tablet 1 en el lugar de la de la tablet 2; **(b)** un visitante que vio la clave pública cifra un registro propio con el info de la tablet 3 y lo pone en su lugar; **(c)** se borra por error la mitad ML-KEM de la clave privada; **(d)** alguien copia la clave privada entera, y la oficina crea un par nuevo ese mismo día. Después elegí el primer cambio que harías y decí qué observación te haría cambiar de idea.",
+      "respuesta_modelo": "(a) No abre: la oficina busca la 2, usa el info de la 2, y esa copia se hizo con el de la 1. (b) Abre: la clave pública y el info alcanzan para hacerla, y nada dice quién fue. (c) Ninguna copia abre más, aunque quede la mitad X25519. Se recupera lo de los últimos 7 días, desde las tablets, y se vuelve a respaldar con un par nuevo. (d) Esa persona sigue abriendo todas las copias anteriores que haya podido bajar; el par nuevo protege las que vengan. Primer cambio: guardar una segunda copia de la clave privada en otro edificio y probar una recuperación, porque (c) es un solo error y pierde todo lo que tenga más de 7 días. Cambiaría de idea si supiera que ya apareció un registro inventado, o que esos datos se usan para decidir algo importante: ahí pondría primero la firma de cada tablet.",
+      "explicacion": "El caso junta cuatro cosas que se parecen: cambiar de lugar, inventar, perder y exponer. El error más probable es resolver (b) con el info: el visitante lo escribe igual de bien que la tablet. El segundo es creer que en (c) queda media protección o media lectura: sin una de las partes no abre nada. El tercero es dar (d) por resuelto con el par nuevo. Sobre el primer cambio puede haber más de una respuesta buena. La firma sirve si preocupa quién manda; cerrar la escritura de la carpeta achica (a) y (b). Lo que importa es que digas qué caso resuelve tu cambio y cuál deja igual."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "60e0b936fa20",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Go back to the toy museum: the pass is `0000` if a file called `modo-prueba` exists in the folder, and if not, it comes from `secrets`. All twenty tests pass. What do you check before trusting the passes?",
+      "opciones": [
+        "That on the computer that issues them that file doesn't exist",
+        "That the twenty tests also pass on the computer that issues them",
+        "That a thousand passes requested on the test computer come out different"
+      ],
+      "explicacion": "That the file isn't there where the passes are issued, and better still, take that door out of the program. The twenty tests pass with the file in place: if it gets copied along with them, they would pass just the same and every pass would be `0000`. A thousand different passes on the test computer don't say what happens on the other one. A shortcut for testing is part of the program, and it's found by reading it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A team runs the 81 `ModifiedTag` cases through its `abrir` function. All of them are rejected and the controls open. What does it know now?",
+      "opciones": [
+        "That the function doesn't accept those changed tags",
+        "That the program uses a different nonce for each message",
+        "That the key is well kept"
+      ],
+      "explicacion": "That it doesn't accept those changed tags, and that it isn't because it rejects everything: the controls open. Each case already comes with the key and the nonce, so it doesn't go through the part of the program that chooses them. The most tempting mistake is to read “it passes the published cases” as “the program is secure.” They show something useful and well defined."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The key to a photo archive was in the code, and the code was shared with another group. It was taken out of there and a new one was put in for photos from now on. What's still pending?",
+      "opciones": [
+        "Nothing: the old key no longer appears anywhere",
+        "Asking the other group to delete the code it received",
+        "The photos that were already encrypted with the old key"
+      ],
+      "explicacion": "The old photos: whoever has the previous key and gets to them can open them. They have to be encrypted again with the new one and the old versions deleted. That doesn't reach the copies someone may already have taken. Asking them to delete the code may be a good idea, but there's no way to check that they did or that nobody wrote it down. Not appearing in the code doesn't make it secret again."
+    }
+  }
+}

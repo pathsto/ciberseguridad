@@ -1,0 +1,32 @@
+{
+  "original": "c26d7bf8fd17",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A notary’s office publishes a public key on its web page so that people can send it encrypted documents. It opens them with its private key, which nobody else has. A document arrives that says it’s from a client and opens without any error. What does the office know?",
+      "opciones": [
+        "That the client sent it: someone else’s document would have given an error",
+        "That the client sent it, or someone who copied the client’s key",
+        "That it was encrypted for the office, and that anyone could have done it"
+      ],
+      "explicacion": "That it was encrypted for the office, and that it could have been anyone. The key on the web page is enough to encrypt. The most likely mistake is the first option: “it opens fine” sounds like “it’s from who it says”. The second confuses encrypting with signing: the client didn’t use any key of their own, so there was nothing to copy from them. To know who it was, it takes something only the client can do, such as signing it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An observatory encrypts its photographic plates with HPKE and puts `placas/v1/` and the number in the info. Someone puts the backup of plate 15 in the place of plate 12. The program looks for 12 and builds the info with that number. What happens?",
+      "opciones": [
+        "It doesn’t open: that backup was made with 15’s info",
+        "It opens and shows 15 as if it were 12",
+        "It opens, and the info it carries inside shows that it’s 15"
+      ],
+      "explicacion": "It doesn’t open. 15 was used when encrypting and 12 when opening: they aren’t the same bytes. The second option would happen if the info didn’t carry the number. The third is the most common confusion: the info doesn’t travel inside the backup, whoever opens it builds it. That’s why it matters that it comes from what’s being looked for and not from what the file says."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A winery receives backups encrypted with HPKE from its bottling machine. A made-up one appeared that opens fine. Whoever made it knows the public key and how the info is built. Which change would let the winery reject the next one?",
+      "opciones": [
+        "Putting the name of the sending machine in the info",
+        "Having the machine sign each backup, and the winery verify the signature",
+        "Creating a new key pair and publishing the public key again"
+      ],
+      "explicacion": "The signature. It takes something only the machine can do, and that the winery verifies with a key it saved on its own. The name in the info can be written by anyone who knows how it’s built. With a new pair the same thing happens as before: the new public key is also in view. The most likely mistake is the first, because the info “says” who’s sending; saying it doesn’t prove it."
+    }
+  }
+}
