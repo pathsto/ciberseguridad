@@ -1,0 +1,32 @@
+{
+  "original": "d6bff1786d78",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Vito gets into a shipyard’s archive of plans with a password and a code. Then Vito opens the plan of someone else’s boat, which should be off limits. Which check is missing?",
+      "opciones": [
+        "One that confirms it’s Vito",
+        "One that decides what Vito can see",
+        "One that asks for the password more often"
+      ],
+      "explicacion": "The one that decides what Vito can see. The system knows perfectly well who it is: two factors were used. They’re two different questions, as in class 5 of Introduction to security. The most likely mistake is the third: asking for the password again confirms what was already known, and the plan opens anyway. Today the second question is asked item by item."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program looks up recipes with `SELECT * FROM recetas WHERE id = ?` and sends the number as a parameter. Someone asks for number 88, which is another person’s private recipe. What does the query do?",
+      "opciones": [
+        "It rejects it: the parameter doesn’t let other people’s data through",
+        "It gives an error, because the program didn’t write the 88",
+        "It brings it: 88 is a number like any other"
+      ],
+      "explicacion": "It brings it. The parameter keeps the value apart from the command, as in class 12 of Data and databases: it stops a text from being read as SQL. An 88 attempts nothing of the kind. The most likely mistake is the first, because parameters are a protection and it’s easy to expect more from them than they give. Nobody asked whose the recipe is."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An application answers `404` to a request. What can be stated, at the least?",
+      "opciones": [
+        "That the server answered, and points at the request",
+        "That the connection was cut before reaching the server",
+        "That the server had an internal error while searching"
+      ],
+      "explicacion": "That it answered and that the code is one of the 4xx, the ones that are about the request. You saw it in class 12 of Data networks. If the connection had been cut there would be no code, and an internal error is one of the 5xx. Today you’ll see another reading of 404: a server that doesn’t want to say whether something exists uses it too."
+    }
+  }
+}

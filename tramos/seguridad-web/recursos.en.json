@@ -1,5 +1,5 @@
 {
-  "original": "1f1ac5ac8f86",
+  "original": "8f88709f3aa7",
   "recursos": {
     "amenazas-owasp": {
       "titulo": "Threat Modeling Cheat Sheet",
@@ -24,6 +24,14 @@
     "idor-owasp": {
       "titulo": "Insecure Direct Object Reference Prevention Cheat Sheet",
       "por_que": "Class 3. Read: “Identifier complexity”, “Verifying access controls” and “Mitigation”. It shows the query limited by account and explains why an identifier that is hard to guess does not replace the permission."
+    },
+    "http-codigos-rfc": {
+      "titulo": "RFC 9110: HTTP Semantics",
+      "por_que": "Class 3. Read: §§15.5.4 and 15.5.5. It defines codes 403 and 404 and allows answering 404 so as not to say that something exists. Link only."
+    },
+    "sqlite-expresiones": {
+      "titulo": "SQL Language Expressions (SQLite)",
+      "por_que": "Class 3. Read: the start of §2, with the table of operators in order. It shows that AND is resolved before OR."
     },
     "acceso-top10": {
       "titulo": "A01:2025 Broken Access Control",

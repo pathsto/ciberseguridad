@@ -1,0 +1,171 @@
+{
+  "id": "seguridad-web/03",
+  "titulo": "¿De quién es esta reparación? El permiso sobre cada dato",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, listas y `return`, como en Resolución de problemas y programación. Lo que es propio de Flask está explicado.",
+    "Escribir una consulta con `WHERE` y parámetros, y decir qué protege un parámetro, como en la clase 12 de Datos y bases de datos.",
+    "Leer un pedido y una respuesta HTTP: método, ruta y código, como en la clase 12 de Redes de datos.",
+    "Distinguir mostrar quién sos de tener permiso para algo, como en la clase 5 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué haber entrado, o conocer un número o un enlace, no da permiso sobre un dato.",
+    "Qué deja saber una respuesta que dice que no."
+  ],
+  "construir": {
+    "que": "Una aplicación donde ocho caminos hacia una reparación pasan por un solo lugar que mira de quién es, también el del agente, con pruebas desde la cuenta dueña y desde la ajena.",
+    "comprobar": "Escribí antes qué recibe cada cuenta por cada camino. Corré tus pruebas sin el arreglo: tienen que fallar seis. Con el arreglo, pasan las ocho y `python check.py` termina en «Todo coincide». Si probás solo desde la cuenta ajena, una aplicación que rechaza a todo el mundo también pasa: `check.py` te lo marca."
+  },
+  "objetivos": [
+    "Encontrar todos los caminos hacia un mismo dato y predecir cuáles dejan pasar a otra cuenta.",
+    "Probar cada camino desde la cuenta dueña y desde la ajena.",
+    "Escribir una sola búsqueda por dato y por cuenta, y hacer que la usen todas las rutas y el agente.",
+    "Elegir entre 403 y 404 según lo que revela cada respuesta.",
+    "Explicar qué mejora y qué no un identificador al azar."
+  ],
+  "requiere": [
+    "intro-seguridad/05",
+    "datos/12",
+    "redes/12"
+  ],
+  "minutos": 301,
+  "bibliografia": [
+    {
+      "ref": "idor-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Mitigation» es la primera lectura de la práctica. «Verifying access controls» explica la prueba con dos cuentas."
+    },
+    {
+      "ref": "asvs-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. Los requisitos 8.2.2 y 8.3.3, en el archivo «V8 Authorization», son la segunda lectura de la práctica."
+    },
+    {
+      "ref": "acceso-top10",
+      "grupo": "base",
+      "para_que": "En inglés. «How to prevent»: escribir el control una vez y usarlo en toda la aplicación."
+    },
+    {
+      "ref": "autorizacion-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Validate the Permissions on Every Request» y «Ensure Lookup IDs are Not Accessible Even When Guessed»: por qué un solo control que falte alcanza."
+    },
+    {
+      "ref": "agente-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. El §3 dice de dónde sale la identidad de quien llama: de la sesión, nunca de un dato del pedido."
+    },
+    {
+      "ref": "flask-pruebas",
+      "grupo": "base",
+      "para_que": "En inglés. «Accessing and Modifying the Session»: cómo escribir la sesión antes de un pedido de prueba."
+    },
+    {
+      "ref": "http-codigos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§15.5.4 y 15.5.5: qué quieren decir 403 y 404, y cuándo se puede usar 404 para no decir que algo existe."
+    },
+    {
+      "ref": "sqlite-expresiones",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla del §2 pone los operadores en orden: `AND` va antes que `OR`."
+    },
+    {
+      "ref": "autorizacion-owasp-es",
+      "grupo": "profundizar",
+      "para_que": "En español. Una lista corta para repasar el control de acceso de una aplicación propia."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La oferta 32 (8 min)",
+      "texto": "Caso ficticio. Un club de trueque tiene una aplicación donde cada integrante guarda sus ofertas: qué le ofreció a quién, con una nota privada. Norma entra con su cuenta, abre una oferta suya y ve que la dirección termina en `/ofertas/31`. La 32 es de otra persona. La aplicación también deja editar una oferta, descargar varias en una planilla, buscar por palabra, ver cuántas ofertas abiertas hay y pedirle un resumen a un agente. ¿Por qué caminos le podría llegar a Norma algo de la 32? ¿Qué tendría que comprobar la aplicación, y en qué lugar? ¿Qué le contestarías si la pide? Contestá sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un dato, una cuenta (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Quién preguntó de quién es? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un solo lugar para todos los caminos (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que trae cada consulta (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El agente, y qué cuenta un «no» (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién entra igual (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/03-de-quien-es-esta-reparacion",
+      "verifica": "labs/03-de-quien-es-esta-reparacion/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Ocho caminos a la misma reparación (190 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate quién más podría recibir ese dato y qué control lo frena.",
+      "titulo": "La guía para sumar los comentarios (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

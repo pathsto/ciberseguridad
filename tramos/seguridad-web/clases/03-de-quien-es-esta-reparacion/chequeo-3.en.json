@@ -1,0 +1,32 @@
+{
+  "original": "2880302534e3",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An agent summarises rental contracts and gets in with an account that reads them all. Julia asks it for number 52, which isn’t hers, and receives it. Where does the fix go?",
+      "opciones": [
+        "In the agent’s instructions: not to summarise other people’s contracts",
+        "In the search: to be done with Julia’s permissions",
+        "In the response: to cover the names before showing it"
+      ],
+      "explicacion": "In the search. If it’s done with Julia’s permissions, number 52 doesn’t reach the agent and there’s nothing to summarise. The most likely mistake is the first: an instruction is a request, and the agent may not follow it. Covering the names lets through the amount, the address and the rest."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A private courier answers 403 if the parcel is someone else’s and 404 if it doesn’t exist. The numbers have six digits. What does someone who tries several learn?",
+      "opciones": [
+        "Which of those numbers correspond to a parcel",
+        "Who each parcel belongs to",
+        "Nothing: in both cases they don’t get to see the parcel"
+      ],
+      "explicacion": "Which ones exist. They see none of them, and even so they tell the used numbers from the free ones. The most likely mistake is the third: it looks only at whether the parcel was opened. No code says whose each one is. If that matters, the two responses have to be the same."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A photography club changes the numbers of its private albums for random texts of 22 characters. The query still doesn’t look at whose the album is. Who no longer gets in?",
+      "opciones": [
+        "Anyone who isn’t the album’s owner",
+        "Nobody: without looking at the account, the change is useless",
+        "Whoever tried numbers, not whoever received the link"
+      ],
+      "explicacion": "Whoever tried numbers. Someone who was forwarded the link only has to open it. The most likely mistake is the first, because “it can’t be guessed” sounds like “you can’t get in”. The second goes to the other extreme: the change closes a real path and adds one more layer. What’s missing is the question about the account."
+    }
+  }
+}

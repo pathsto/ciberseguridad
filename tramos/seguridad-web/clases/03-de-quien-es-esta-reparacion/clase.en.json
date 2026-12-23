@@ -1,0 +1,94 @@
+{
+  "original": "0773d20593dc",
+  "titulo": "Whose repair is this? Permission over each item",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, lists and `return`, as in Problem solving and programming. What’s specific to Flask is explained.",
+    "Write a query with `WHERE` and parameters, and say what a parameter protects, as in class 12 of Data and databases.",
+    "Read an HTTP request and response: method, path and code, as in class 12 of Data networks.",
+    "Tell showing who you are from having permission for something, as in class 5 of Introduction to security."
+  ],
+  "entender": [
+    "Why being signed in, or knowing a number or a link, doesn’t give permission over an item.",
+    "What a response that says no lets people know."
+  ],
+  "construir": {
+    "que": "An application where eight paths to a repair go through a single place that looks at whose it is, the agent’s path included, with tests from the owner’s account and from another one.",
+    "comprobar": "First write down what each account receives through each path. Run your tests without the fix: six have to fail. With the fix, all eight pass and `python check.py` ends in “Todo coincide” (everything matches). If you only test from the account that isn’t the owner, an application that rejects everyone passes too: `check.py` points it out."
+  },
+  "objetivos": [
+    "Find every path to the same item and predict which ones let another account through.",
+    "Test each path from the owner’s account and from another one.",
+    "Write a single search by item and by account, and have every route and the agent use it.",
+    "Choose between 403 and 404 according to what each response reveals.",
+    "Explain what a random identifier improves and what it doesn’t."
+  ],
+  "bibliografia": {
+    "idor-owasp": {
+      "para_que": "In English. “Mitigation” is the first reading in the practice. “Verifying access controls” explains testing with two accounts."
+    },
+    "asvs-owasp": {
+      "para_que": "In English. Requirements 8.2.2 and 8.3.3, in the “V8 Authorization” file, are the second reading in the practice."
+    },
+    "acceso-top10": {
+      "para_que": "In English. “How to prevent”: writing the check once and using it throughout the application."
+    },
+    "autorizacion-owasp": {
+      "para_que": "In English. “Validate the Permissions on Every Request” and “Ensure Lookup IDs are Not Accessible Even When Guessed”: why a single missing check is enough."
+    },
+    "agente-owasp": {
+      "para_que": "In English. §3 says where the caller’s identity comes from: the session, never a value in the request."
+    },
+    "flask-pruebas": {
+      "para_que": "In English. “Accessing and Modifying the Session”: how to write the session before a test request."
+    },
+    "http-codigos-rfc": {
+      "para_que": "In English. §§15.5.4 and 15.5.5: what 403 and 404 mean, and when 404 can be used so as not to say that something exists."
+    },
+    "sqlite-expresiones": {
+      "para_que": "In English. The table in §2 puts the operators in order: `AND` comes before `OR`."
+    },
+    "autorizacion-owasp-es": {
+      "para_que": "In Spanish. A short list for reviewing the access control of an application of your own."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Offer 32 (8 min)",
+      "texto": "Fictional case. A barter club has an application where each member keeps their offers: what they offered to whom, with a private note. Norma signs in, opens one of their own offers and sees that the address ends in `/ofertas/31`. Number 32 is someone else’s. The application also lets you edit an offer, download several in a spreadsheet, search by word, see how many open offers there are and ask an agent for a summary. Through which paths could something from number 32 reach Norma? What would the application have to check, and in what place? What would you answer if Norma asks for it? Answer without looking anything up. Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "One item, one account (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who asked whose it is? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A single place for every path (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What each query brings (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "The agent, and what a “no” tells (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Who still gets in (5 min)"
+    },
+    "practica": {
+      "titulo": "Eight paths to the same repair (190 min)"
+    },
+    "error": {
+      "titulo": "The guide for adding comments (16 min)",
+      "pista": "For each statement, ask yourself who else could receive that data and which check stops them."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}
