@@ -1,0 +1,32 @@
+{
+  "original": "f4a2063ec193",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A theater stores each booking with AES-GCM and uses the show number as associated data. When opening a booking, the program gives `InvalidTag`. What is known?",
+      "opciones": [
+        "That someone without permission modified that booking",
+        "That something used to open doesn't match what was used to encrypt",
+        "That the key is right and the associated data isn't"
+      ],
+      "explicacion": "Only that something doesn't match: the key, the nonce, the ciphertext, the tag or the show number. The message doesn't say which, or whether it was on purpose. The first option is the most common mistake: an attack gives that message, and so does using another year's key by accident. Today you'll work with several keys at once, and `InvalidTag` will appear when one isn't the right one."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A rowing club has a folder and a list with the SHA-256 of each file, made yesterday. The list is on a USB stick that nobody else could touch. Today the hashes are calculated again and only one is different. What does that show?",
+      "opciones": [
+        "That that file changed since yesterday, and the others didn't",
+        "That that file was changed by someone from outside the club",
+        "That the list is no longer any good for the other files"
+      ],
+      "explicacion": "That that file changed. With SHA-256, the same content gives the same hash, and there's no known way to build other content that gives the same one. It holds because the list was out of reach of whoever could change the files: if it had been in the same folder, it could have been redone. It doesn't say who made the change or why. Today you'll use hashes for the opposite: showing that some files did **not** change."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A cat shelter makes the key for each record with the SHA-256 of the record number, from 1 to 900. All the keys are 256 bits long and different. How many does someone who knows the method have to try?",
+      "opciones": [
+        "2²⁵⁶, because that's the size of each key",
+        "900 for each bit of the key",
+        "900 at most"
+      ],
+      "explicacion": "At most 900: one for each record number. The hash changes how the key looks and adds no possibilities. Looking at the length is the most common mistake. For each file to have a key that's truly its own, the bytes have to come from the system's randomness, as `os.urandom` or a library's key generation function does."
+    }
+  }
+}

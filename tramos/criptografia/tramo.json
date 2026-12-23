@@ -103,7 +103,8 @@
     {
       "numero": 13,
       "titulo": "Claves: dónde viven, quién las usa y cómo se cambian",
-      "practica": "Idea: el cifrado traslada el problema a la clave, así que hay que decidir de antemano quién la usa, cómo se reemplaza y qué se hace si se expone. Leer en inglés el §5.5 de la SP 800-57 del NIST y «Cryptoperiods and Rotation» en la guía de claves de OWASP. Armar con AES-GCM un depósito ficticio donde cada archivo tiene su clave de datos, cifrada con una clave maestra y con un identificador (envelope encryption). Cambiar la clave maestra sin tocar los archivos y comprobarlo con sus hashes. Después, suponer que se copió una clave de datos: predecir si cambiar la maestra alcanza y qué pasa con la copia que alguien ya se llevó. Cerrar con dos formas de darle trabajo a un agente, entregarle la clave o dejar que pida la operación a otro programa, y qué queda expuesto en cada una. Se apoya en las clases 5 y 8."
+      "practica": "Idea: el cifrado traslada el problema a la clave, así que hay que decidir de antemano quién la usa, cómo se reemplaza y qué se hace si se expone. Leer en inglés el §5.5 de la SP 800-57 del NIST y «Cryptoperiods and Rotation» en la guía de claves de OWASP. Armar con AES-GCM un depósito ficticio donde cada archivo tiene su clave de datos, cifrada con una clave maestra y con un identificador (envelope encryption). Cambiar la clave maestra sin tocar los archivos y comprobarlo con sus hashes. Después, suponer que se copió una clave de datos: predecir si cambiar la maestra alcanza y qué pasa con la copia que alguien ya se llevó. Cerrar con dos formas de darle trabajo a un agente, entregarle la clave o dejar que pida la operación a otro programa, y qué queda expuesto en cada una. Se apoya en las clases 5 y 8.",
+      "carpeta": "13-claves"
     },
     {
       "numero": 14,

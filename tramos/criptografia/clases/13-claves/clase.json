@@ -1,0 +1,158 @@
+{
+  "id": "criptografia/13",
+  "titulo": "Claves: dónde viven, quién las usa y cómo se cambian",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar cifrado autenticado con AES-GCM: qué son los datos asociados y qué dice un `InvalidTag`, como en la clase 5 de este tramo.",
+    "Leer una función corta de Python, completarla y usar un diccionario, como en Resolución de problemas y programación. La terminal, `import`, los bytes y lo demás que use el programa se explican acá.",
+    "Saber que un hash permite comparar contenidos, como en la clase 2 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué el cifrado traslada el problema a la clave, y qué hay que decidir antes de usarla.",
+    "Por qué se puede cambiar la clave maestra sin tocar los archivos, y por qué eso mismo limita lo que ese cambio arregla.",
+    "Por qué lo que alguien ya copió no se recupera cambiando claves."
+  ],
+  "construir": {
+    "que": "Un depósito ficticio en Python donde cada archivo tiene su clave de datos, envuelta con una clave maestra, y que permite cambiar cualquiera de las dos.",
+    "comprobar": "Después de cambiar la maestra, los hashes de los archivos cifrados tienen que ser los mismos y todos tienen que abrir. Después de cambiar una clave de datos, la que se copió tiene que dar rechazo con el archivo de hoy. Si solo probás que todo abre, un programa que no cambió ninguna clave también pasa."
+  },
+  "objetivos": [
+    "Explicar con qué claves se abre un archivo guardado con envelope encryption, y qué puede leer quien copia cada parte.",
+    "Cambiar una clave maestra sin volver a cifrar los archivos, y comprobarlo con hashes y abriéndolos.",
+    "Decidir qué claves hay que cambiar según lo que se copió, y decir qué ya no se recupera.",
+    "Comparar dos formas de darle trabajo a un agente, con la clave o pidiendo la operación, y decir qué queda expuesto en cada una."
+  ],
+  "requiere": [
+    "criptografia/05"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "claves-nist",
+      "grupo": "base",
+      "para_que": "En inglés. El §5.5 es la lectura de la parte 1: qué se deja de hacer con una clave expuesta y qué lleva un plan de recuperación. De los §§5.3 y 5.3.6 sale el plazo de una maestra."
+    },
+    {
+      "ref": "claves-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Cryptoperiods and Rotation» es la otra lectura de la parte 1. «Storage» y «Escrow and Backup» explican dónde se guardan las claves y por qué hace falta una copia."
+    },
+    {
+      "ref": "almacenamiento-owasp",
+      "grupo": "base",
+      "para_que": "En inglés. «Key Management»: cuándo cambiar una clave, para qué sirve el identificador y cómo se guardan separadas la clave de datos y la maestra."
+    },
+    {
+      "ref": "cryptography-aead",
+      "grupo": "base",
+      "para_que": "En inglés. La parte de `AESGCM`, con la que se cifran los archivos y también las claves."
+    },
+    {
+      "ref": "entorno-virtual-python-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. Qué es un entorno virtual y cómo se crea en cada sistema."
+    },
+    {
+      "ref": "entorno-virtual-python-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y completa."
+    },
+    {
+      "ref": "secretos-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los puntos 7.3 y 7.4: no guardar una clave junto a lo que cifra y dejar las operaciones a un servicio. Sirve para pasar de la ventanilla de esta clase a un sistema real."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Cambiamos la clave y listo» (8 min)",
+      "texto": "Caso ficticio. Una cooperativa que busca trufas guarda 400 archivos cifrados. Cada uno dice dónde está una trufera, el lugar donde crecen, y cuánto dio. Todos usan la misma clave, y la tienen diez personas. Una se va enojada, y nadie sabe si se llevó copias. Alguien dice: «Cambiamos la clave y listo». ¿Qué habría que hacer con los 400 archivos? ¿Contra qué protege ese cambio y contra qué no? Proponé otra manera de repartir las claves, para que la próxima vez sea más fácil. Además, quieren que un agente sume las cosechas del mes: ¿le darías la clave? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una clave para cada archivo, y otra para las claves (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué abre cada cosa (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cambiar la maestra sin tocar los archivos (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué cambió y qué no (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuando una clave se expone, y cuando la usa un agente (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué queda expuesto (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/13-claves",
+      "verifica": "labs/13-claves/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Un depósito que sobrevive a un cambio de clave (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El instructivo de la cooperativa (17 min)",
+      "pista": "Para cada afirmación, seguí el camino: qué clave abre qué cosa, y quién tiene hoy una copia de cada una. Si habla del agente, separá la clave del texto."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (26 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

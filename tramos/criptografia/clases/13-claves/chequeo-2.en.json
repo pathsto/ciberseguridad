@@ -1,0 +1,32 @@
+{
+  "original": "2a4e5765efa0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A winery keeps 300 encrypted recipes, and each one has its own key. Those 300 keys are encrypted with another one, the main key. Someone copied the key to one recipe, and also that encrypted recipe. The winery changes the main key and encrypts the 300 keys again with it. What can whoever has the copy read now?",
+      "opciones": [
+        "Nothing: their key depended on the main one, which has changed",
+        "That recipe, the same as before the change",
+        "Any recipe, until the old main key is deleted"
+      ],
+      "explicacion": "That recipe. The key they copied opens the recipe directly, without going through the main one, and changing the main one doesn't change each recipe's key. The first option is the most common mistake: it supposes that what's renewed at the top is renewed below. The third exaggerates: one recipe's key doesn't open another. If you chose one of those before reading, that's fine: that's what the question was for."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A print shop creates master key `m5`, deletes `m4` and then starts redoing the cards, which say `m4`. There are no copies of `m4`. What happens?",
+      "opciones": [
+        "The cards can't be redone: getting the data key out took `m4`",
+        "It works, and it's safer: `m4` stops existing as soon as possible",
+        "It works if `m5` is written on each card before redoing it"
+      ],
+      "explicacion": "They can't be redone. Redoing a card means opening the data key with the old master key and wrapping it with the new one: without `m4` there's no first step. The files are lost. Writing `m5` on the card changes the label, not what's wrapped. The rush to delete is reasonable when a key was exposed, but it goes last: create, redo, check and only then delete."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A photo archive changed its master key. Someone compares the hashes of the boxes from before and from now: they're all the same. Their conclusion: “the change wasn't made.” What do you answer?",
+      "opciones": [
+        "They're right: if something was encrypted again, the hashes have to change",
+        "They're half right: it was made only in the newest files",
+        "It's what you'd expect: what had to change are the cards"
+      ],
+      "explicacion": "It's what you'd expect. Changing the master key redoes the cards and doesn't touch the boxes. Equal hashes don't show that it was made, or that it wasn't: you have to look at the cards, and open a file with the new master key. The first option would be true if the data key had been changed, because then the box does get encrypted again."
+    }
+  }
+}

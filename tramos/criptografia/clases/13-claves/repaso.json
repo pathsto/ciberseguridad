@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un teatro guarda cada reserva con AES-GCM y pone el número de función como dato asociado. Al abrir una reserva, el programa da `InvalidTag`. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien sin permiso modificó esa reserva",
+        "Que algo de lo que se usó para abrir no coincide con lo que se usó para cifrar",
+        "Que la clave es la correcta y el dato asociado no"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que algo no coincide: la clave, el nonce, el texto cifrado, el tag o el número de función. El mensaje no dice cuál, ni si fue a propósito. La primera opción es el error más común: un ataque da ese mensaje, y también lo da usar por equivocación la clave de otro año. Hoy vas a trabajar con varias claves a la vez, y `InvalidTag` va a aparecer cuando una no es la que corresponde."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un club de remo tiene una carpeta y una lista con el SHA-256 de cada archivo, hecha ayer. La lista está en una memoria USB que nadie más pudo tocar. Hoy se vuelven a calcular los hashes y uno solo es distinto. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese archivo cambió desde ayer, y los demás no",
+        "Que ese archivo lo cambió alguien de afuera del club",
+        "Que la lista ya no sirve para los demás archivos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cambió ese archivo. Con SHA-256, el mismo contenido da el mismo hash, y no se conoce manera de armar otro contenido que dé el mismo. Vale porque la lista estaba fuera del alcance de quien pudiera cambiar los archivos: si estuviera en la misma carpeta, se podría haber rehecho. No dice quién hizo el cambio ni para qué. Hoy vas a usar hashes para lo contrario: mostrar que unos archivos **no** cambiaron."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un refugio de gatos hace la clave de cada ficha con el SHA-256 del número de ficha, del 1 al 900. Todas las claves tienen 256 bits y son distintas. ¿Cuántas tiene que probar quien conoce el método?",
+      "tipo": "opcion",
+      "opciones": [
+        "2²⁵⁶, porque ese es el tamaño de cada clave",
+        "900 por cada bit de la clave",
+        "900 como mucho"
+      ],
+      "correcta": 2,
+      "explicacion": "Como mucho 900: una por cada número de ficha. El hash cambia cómo se ve la clave y no agrega ninguna posibilidad. Mirar el largo es el error más común. Para que cada archivo tenga una clave propia de verdad, hay que pedirle los bytes al azar del sistema, como hace `os.urandom` o la función que genera claves de una biblioteca."
+    }
+  ]
+}
