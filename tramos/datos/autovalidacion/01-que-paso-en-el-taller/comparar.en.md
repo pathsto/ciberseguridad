@@ -1,5 +1,5 @@
 ---
-original: 2554f4f8e049
+original: f88b7a17e3e8
 ---
 
 # To compare · Use queries to answer what happened in a fictional organization
@@ -65,7 +65,7 @@ sqlite3 -box -nullvalue NULL otra.db
 | 4 | 2027-10-04, fresa (milling machine), 120 · 2027-10-05, horno (kiln), 101 |
 | 6 | Rita and Saúl |
 
-Uses 21 and 22 are by the same person, on the same day, with the same machine and the same minutes. They are two uses. If you got 60 instead of 120, `SUM(DISTINCT …)` took one away.
+Uses 21 and 22 are by the same person, on the same day, with the same machine and the same minutes. They are two uses. If you got 60 instead of 120, `SUM(DISTINCT …)` took one away. If your query 4 uses `LIMIT`, review it even if it matches: both sets give two rows by chance, and another week can have a different number.
 
 **Objective 1 is “achieved”** if queries 1 and 2 match with both sets. **Objective 2,** if 3 and 4 match.
 
@@ -84,7 +84,7 @@ That the count matches does not prove that each use is in its group: moving one 
 
 **Why nothing came out.** The list inside is 1, 2, 3, 4, 1, `NULL` and 5. For Ema, `NOT IN` gives false. For Zulma it asks “is 6 different from all of them, including one whose value is not known?”, and the answer is unknown. `WHERE` only lets through what is true, so with a `NULL` in the list nobody comes out, with or without a key tag.
 
-**What can be claimed.** Zulma comes out: there is no key tag **recorded** in her name. It cannot be claimed that she does not have one. L6 was used and nobody wrote down who it was given to, and L9 is not even on the list. Nor can it be claimed that either of them is hers.
+**What can be claimed.** Zulma comes out: there is no key tag **recorded** in that name. It cannot be claimed that Zulma does not have one. L6 was used and nobody wrote down who it was given to, and L9 is not even on the list. Nor can it be claimed that either of them is Zulma’s.
 
 **Objective 3 is “achieved”** if your checks are compared with the source data and match, if you explained what the `NULL` causes, if your query returns Zulma with the first data and Rita and Saúl with the other, and if you said at least one thing that cannot be claimed.
 

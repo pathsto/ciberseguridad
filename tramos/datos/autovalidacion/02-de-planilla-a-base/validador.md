@@ -68,9 +68,9 @@ Probá las filas con `PRAGMA foreign_keys = ON`, porque SQLite no lo activa solo
 - Entran, sin inventar otros datos, una paseadora sin salidas y una familia sin perros.
 - La consulta de la parte 2 da **10 filas**. Contra la planilla hay una sola diferencia en cada sentido: la salida de Pampa del 2027-08-02 a la tarde, que en la planilla dice 555-0247 y en la base, 555-0288. Tengo que decir que esa diferencia es a propósito.
 - El cambio de Arce toca **una** fila y se ve en **cuatro**.
-- Si una parte de mi diseño anda con estos diez renglones y no con otros que cumplan las reglas, el objetivo queda en «todavía no». Mostrame ese renglón.
+- Las tablas tienen que servir también para otros datos que cumplan las reglas. Si una anda con estos diez renglones y no con otros, el objetivo queda en «todavía no»: mostrame esa fila, escrita para mis tablas. La carga es distinta: se hace una sola vez, con esta planilla. Vale si deja bien estos datos, aunque el celular de Dávila esté elegido a mano. No agregues renglones a `planilla`.
 
-**Objetivo 2.** Escribí para mis tablas todas estas filas y probalas de a una, cada una sobre la base recién armada.
+**Objetivo 2.** Escribí para mis tablas todas estas filas. Probá las malas de a una, cada una sobre la base recién armada, y las buenas en orden, sobre una misma copia.
 
 Tienen que ser rechazadas:
 

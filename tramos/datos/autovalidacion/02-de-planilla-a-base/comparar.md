@@ -96,7 +96,7 @@ CREATE TABLE familias (
   a_favor INTEGER NOT NULL CHECK (a_favor >= 0)
 ) STRICT;
 CREATE TABLE perros (
-  chapa INTEGER PRIMARY KEY,
+  chapa INT PRIMARY KEY,
   nombre TEXT NOT NULL,
   familia TEXT NOT NULL REFERENCES familias (familia)
 ) STRICT;
@@ -129,7 +129,7 @@ INSERT INTO salidas SELECT DISTINCT dia, turno, paseador, plaza FROM planilla;
 INSERT INTO anotados SELECT dia, turno, paseador, chapa FROM planilla;
 ```
 
-La clave de cada tabla sale de una regla: la familia, de la 1; la chapa, de la 2; el paseador, de la 3; el día, el turno y el paseador juntos, de la 4; y esos tres con la chapa, de la 5.
+La clave de cada tabla sale de una regla: la familia, de la 1; la chapa, de la 2; el paseador, de la 3; el día, el turno y el paseador juntos, de la 4; y esos tres con la chapa, de la 5. La chapa es `INT` y no `INTEGER` a propósito: con `INTEGER PRIMARY KEY`, si falta el número, SQLite inventa uno.
 
 La consulta de la parte 2:
 

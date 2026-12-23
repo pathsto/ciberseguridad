@@ -1,5 +1,5 @@
 ---
-original: 5cbb326d52b4
+original: cc2992de37a0
 ---
 
 # Challenge 2 · Turn a spreadsheet with repeated data into a database that is not left half done when it is changed
@@ -59,7 +59,7 @@ The second command opens the console. If you do not have `sqlite3`, with Python 
 
 ## What to do
 
-**1. The tables.** Write `base.sql`: it creates your tables and fills them from `planilla`. Each fact is kept in one place only. For each table write down its key and which rule supports it. There has to be somewhere to record Vera, a new walker who has not gone out yet, and a family that paid for walks and has not brought its dog yet.
+**1. The tables.** Write `base.sql`: it creates your tables and fills them from `planilla`. That loading is done only once, with this spreadsheet. Each fact is kept in one place only. For each table write down its key and which rule supports it. There has to be somewhere to record Vera, a new walker who has not gone out yet, and a family that paid for walks and has not brought its dog yet.
 
 **2. Back to the spreadsheet.** Write a query that joins your tables and returns the same columns as `planilla`, without `renglon`. Compare it with `planilla` in both directions and count the rows. Explain each difference.
 

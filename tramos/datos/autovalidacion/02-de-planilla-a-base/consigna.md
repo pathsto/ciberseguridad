@@ -55,7 +55,7 @@ La segunda orden abre la consola. Si no tenés `sqlite3`, con Python 3.12 o más
 
 ## Qué hay que hacer
 
-**1. Las tablas.** Escribí `base.sql`: crea tus tablas y las llena a partir de `planilla`. Cada dato queda en un solo lugar. Para cada tabla anotá su clave y qué regla la respalda. Tiene que haber dónde anotar a Vera, una paseadora nueva que todavía no salió, y a una familia que pagó paseos y todavía no trajo a su perro.
+**1. Las tablas.** Escribí `base.sql`: crea tus tablas y las llena a partir de `planilla`. Esa carga se hace una sola vez, con esta planilla. Cada dato queda en un solo lugar. Para cada tabla anotá su clave y qué regla la respalda. Tiene que haber dónde anotar a Vera, una paseadora nueva que todavía no salió, y a una familia que pagó paseos y todavía no trajo a su perro.
 
 **2. Volver a la planilla.** Escribí una consulta que una tus tablas y devuelva las mismas columnas que `planilla`, sin `renglon`. Comparala con `planilla` en los dos sentidos y contá las filas. Explicá cada diferencia.
 

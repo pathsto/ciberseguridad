@@ -1,5 +1,5 @@
 ---
-original: 6d2db1f68636
+original: 542213617404
 ---
 
 # To compare · Turn a spreadsheet with repeated data into a database that is not left half done
@@ -100,7 +100,7 @@ CREATE TABLE familias (
   a_favor INTEGER NOT NULL CHECK (a_favor >= 0)
 ) STRICT;
 CREATE TABLE perros (
-  chapa INTEGER PRIMARY KEY,
+  chapa INT PRIMARY KEY,
   nombre TEXT NOT NULL,
   familia TEXT NOT NULL REFERENCES familias (familia)
 ) STRICT;
@@ -133,7 +133,7 @@ INSERT INTO salidas SELECT DISTINCT dia, turno, paseador, plaza FROM planilla;
 INSERT INTO anotados SELECT dia, turno, paseador, chapa FROM planilla;
 ```
 
-The key of each table comes from a rule: the family, from 1; the tag, from 2; the walker, from 3; the day, the shift and the walker together, from 4; and those three with the tag, from 5.
+The key of each table comes from a rule: the family, from 1; the tag, from 2; the walker, from 3; the day, the shift and the walker together, from 4; and those three with the tag, from 5. The tag is `INT` and not `INTEGER` on purpose: with `INTEGER PRIMARY KEY`, if the number is missing, SQLite makes one up.
 
 The query from part 2:
 

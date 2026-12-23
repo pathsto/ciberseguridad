@@ -1,5 +1,5 @@
 ---
-original: 6ff7d1e1cdb9
+original: bc3975cbce07
 ---
 
 Act as the **validator** of an exercise on databases in SQLite. I am going to paste some tables, some tests and a short program, and you will tell me, objective by objective, whether it is achieved and which specific case shows it. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -72,9 +72,9 @@ Test the rows with `PRAGMA foreign_keys = ON`, because SQLite does not turn it o
 - A walker with no outings and a family with no dogs get in, without making up other data.
 - The query from part 2 gives **10 rows**. Against the spreadsheet there is only one difference in each direction: Pampa’s outing on the afternoon of 2027-08-02, which says 555-0247 in the spreadsheet and 555-0288 in the database. I have to say that this difference is on purpose.
 - The Arce change touches **one** row and can be seen in **four**.
-- If a part of my design works with these ten rows and not with others that follow the rules, the objective stays at “not yet”. Show me that row.
+- The tables also have to work for other data that follows the rules. If one works with these ten rows and not with others, the objective stays at “not yet”: show me that row, written for my tables. Loading is different: it is done only once, with this spreadsheet. It is valid if it leaves this data right, even if Dávila’s cell phone is chosen by hand. Do not add rows to `planilla`.
 
-**Objective 2.** Write all these rows for my tables and try them one at a time, each on the freshly built database.
+**Objective 2.** Write all these rows for my tables. Try the bad ones one at a time, each on the freshly built database, and the good ones in order, on the same copy.
 
 They have to be rejected:
 

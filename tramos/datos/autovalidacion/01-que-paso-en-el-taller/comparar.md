@@ -61,7 +61,7 @@ sqlite3 -box -nullvalue NULL otra.db
 | 4 | 2027-10-04, fresa, 120 · 2027-10-05, horno, 101 |
 | 6 | Rita y Saúl |
 
-Los usos 21 y 22 son de la misma persona, el mismo día, con la misma máquina y los mismos minutos. Son dos usos. Si te quedó 60 en lugar de 120, `SUM(DISTINCT …)` sacó uno.
+Los usos 21 y 22 son de la misma persona, el mismo día, con la misma máquina y los mismos minutos. Son dos usos. Si te quedó 60 en lugar de 120, `SUM(DISTINCT …)` sacó uno. Si tu consulta 4 usa `LIMIT`, revisala aunque coincida: en los dos juegos salen dos filas por casualidad, y otra semana puede tener otra cantidad.
 
 **El objetivo 1 queda en «logrado»** si las consultas 1 y 2 coinciden con los dos juegos. **El objetivo 2,** si coinciden la 3 y la 4.
 
