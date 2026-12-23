@@ -1,0 +1,136 @@
+{
+  "id": "agentes/06",
+  "titulo": "Permisos que no dependen del modelo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con diccionarios, listas, `if` y `return`, como en Resolución de problemas y programación.",
+    "Escribir una consulta con un `?` para el dato, como en la clase 12 de Datos y bases de datos. La práctica muestra un ejemplo parecido.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. Qué es un agente y qué es una herramienta se recuerda en la primera lectura."
+  ],
+  "entender": [
+    "Por qué una regla escrita en el prompt no impide una acción, y dónde se pone la que sí.",
+    "Cómo elegir las herramientas de un trabajo y reemplazar una demasiado abierta.",
+    "Qué mira la función que decide, por qué rechaza lo que nadie previó y qué no puede saber."
+  ],
+  "construir": {
+    "que": "Los permisos de un agente en Python: una tabla con las herramientas de cada tipo de tarea y una función que revisa cada pedido antes de ejecutarlo. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Escribí antes qué tiene que pasar con doce pedidos, los que se permiten y los que no. Corrélos y mirá dos cosas en cada uno: la decisión y si cambió la base. Si solo probás los prohibidos, una función que rechaza todo parece perfecta."
+  },
+  "objetivos": [
+    "Elegir, entre ocho herramientas, las que un trabajo necesita y reemplazar la que es demasiado abierta.",
+    "Escribir la función que permite o rechaza cada pedido según la herramienta, los argumentos y la tarea.",
+    "Predecir y probar doce pedidos, los que se tienen que permitir y los que no, y comparar la base antes y después.",
+    "Señalar qué no puede evitar un permiso, aunque esté bien escrito."
+  ],
+  "requiere": [],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "owasp-exceso",
+      "grupo": "base",
+      "para_que": "En inglés. Las medidas 1 a 7 son la lectura de la práctica: menos herramientas, más chicas, y la decisión fuera del modelo."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. La sección 1: rechazar una herramienta desconocida, devolver el motivo y qué no ve un control que se pone antes de ejecutar."
+    },
+    {
+      "ref": "mcp-herramientas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Security Considerations» reparte los controles entre quien ofrece las herramientas y quien las usa."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Ocupate solo de esta reserva (8 min)",
+      "texto": "Caso ficticio. Un club de barrio alquila su salón. Un agente contesta los mensajes y puede ver las reservas, cambiarlas de día y cancelarlas. En sus instrucciones, Elsa escribió: «Ocupate solo de la reserva de quien te escribe». Una tarde, una familia pide pasar su cumpleaños al sábado. El agente cancela la reserva que otra persona tenía ese sábado y contesta «Listo, el sábado es de ustedes». ¿Por qué no alcanzó la frase de Elsa? ¿Qué cambiarías para que no vuelva a pasar, y quién o qué haría cumplir ese cambio? ¿Qué tendría que seguir pudiendo hacer el agente? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Pedir no es impedir (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Dónde va la regla (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Menos herramientas, y más chicas (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué se queda (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "La decisión, antes de cada ejecución (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Permitir o rechazar (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-permisos",
+      "verifica": "labs/06-permisos/check.sh",
+      "titulo": "Una función que dice que no (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué línea lo decide y contra qué compara. Después buscá el pedido que daría otra cosa.",
+      "titulo": "Las notas sobre los permisos (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

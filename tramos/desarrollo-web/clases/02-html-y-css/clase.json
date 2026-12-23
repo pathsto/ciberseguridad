@@ -1,0 +1,224 @@
+{
+  "id": "desarrollo-web/02",
+  "titulo": "HTML dice qué es cada cosa; CSS, cómo se ve",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir y probar una función corta en Python con listas, diccionarios, `for` e `if`, como en el tramo Resolución de problemas y programación.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa. No hace falta haber escrito HTML ni CSS: se explican desde el comienzo."
+  ],
+  "entender": [
+    "Por qué dos páginas que se ven iguales pueden no servirles igual a todas las personas.",
+    "Qué puede encontrar un programa que revisa una página, y qué se encuentra solo usándola."
+  ],
+  "construir": {
+    "que": "Dos páginas de una aplicación de arreglos, la lista y el formulario, con una hoja de estilos corta, y un programa en Python que encuentra los campos sin etiqueta.",
+    "comprobar": "Usá las páginas sin la hoja de estilos, solo con el teclado, tocando cada etiqueta y con 320 píxeles de ancho. El caso que descubre una prueba incompleta es cruzar a propósito dos etiquetas: el programa sigue diciendo que no falta ninguna, y al tocar la primera se activa otro campo. Si solo corriste el programa, no te enteraste."
+  },
+  "objetivos": [
+    "Escribir una lista y un formulario eligiendo cada elemento por lo que es, de modo que se entiendan sin hoja de estilos.",
+    "Unir cada etiqueta con su campo y comprobarlo al tocarla.",
+    "Recorrer una página con el teclado y mostrar que se llega a todo y se ve dónde está el foco.",
+    "Cambiar el aspecto con una hoja de estilos sin cambiar el significado, y comprobar que entra en 320 píxeles.",
+    "Escribir la función que encuentra campos sin etiqueta y mostrar un error que ese programa no ve."
+  ],
+  "minutos": 293,
+  "bibliografia": [
+    {
+      "ref": "mdn-estructura-es",
+      "grupo": "base",
+      "para_que": "En español. «HTML para estructurar el contenido»: qué elemento nombra cada parte de una página. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "mdn-estructura-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés: «HTML for structuring content»."
+    },
+    {
+      "ref": "mdn-adaptable-es",
+      "grupo": "base",
+      "para_que": "En español. «Consultas de medios» y «La etiqueta meta viewport»: cómo la misma página entra en una pantalla angosta. Se lee en la parte 1."
+    },
+    {
+      "ref": "mdn-adaptable-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés: «Media Queries» y «The viewport meta tag»."
+    },
+    {
+      "ref": "mdn-encabezados-es",
+      "grupo": "base",
+      "para_que": "En español. Por qué conviene un solo `h1` y no saltear niveles para achicar la letra."
+    },
+    {
+      "ref": "mdn-encabezados-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-accesibilidad-es",
+      "grupo": "base",
+      "para_que": "En español. Qué hace un lector de pantalla con los encabezados y con los de una tabla."
+    },
+    {
+      "ref": "mdn-accesibilidad-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-label-en",
+      "grupo": "base",
+      "para_que": "En inglés. «Usage notes»: qué se gana al unir una etiqueta con su campo y las dos formas de hacerlo."
+    },
+    {
+      "ref": "mdn-label-es",
+      "grupo": "base",
+      "para_que": "En español, más corta y más vieja: trae los atributos y un ejemplo de cada forma, no las ventajas."
+    },
+    {
+      "ref": "mdn-formulario-es",
+      "grupo": "base",
+      "para_que": "En español. Un formulario completo, y para qué sirven `name`, `method` y `action`."
+    },
+    {
+      "ref": "mdn-formulario-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mdn-teclado-es",
+      "grupo": "base",
+      "para_que": "En español. Qué elementos reciben el foco y en qué orden."
+    },
+    {
+      "ref": "mdn-teclado-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés y más al día."
+    },
+    {
+      "ref": "mdn-focus-visible-en",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué sacar la marca del foco deja afuera a quien usa el teclado."
+    },
+    {
+      "ref": "mdn-overflow-wrap-en",
+      "grupo": "base",
+      "para_que": "En inglés. Qué cambia `anywhere` cuando una palabra no entra en su renglón."
+    },
+    {
+      "ref": "w3c-reflow",
+      "grupo": "base",
+      "para_que": "En inglés. De dónde salen los 320 píxeles, y qué excepción tienen las tablas de datos."
+    },
+    {
+      "ref": "w3c-color",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué el color no puede ser la única señal."
+    },
+    {
+      "ref": "python-html-parser",
+      "grupo": "base",
+      "para_que": "En inglés. El módulo con el que está escrito `revisar.py`."
+    },
+    {
+      "ref": "apple-atajos-safari",
+      "grupo": "base",
+      "para_que": "En inglés, con edición en otros idiomas. Por qué en una Mac `Tab` puede saltearse enlaces o botones."
+    },
+    {
+      "ref": "mdn-herramientas-accesibilidad-en",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cómo sacar los estilos desde el menú de cada navegador y cómo empezar a probar con un lector de pantalla."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un club de barrio tiene una página con avisos y un formulario para anotarse a las clases. Quien la hizo la mira en su computadora y la ve perfecta: títulos grandes, un botón verde, los avisos urgentes en rojo. Llegan tres quejas. Una persona usa un programa que le lee la página en voz alta. A otra se le rompió el mouse. La tercera entra desde un teléfono chico. ¿Qué le puede andar mal a cada una, si la página se ve bien? Segunda parte: quien la hizo quiere un programa que revise la página sola, sin que nadie la mire. ¿Qué cosas podría encontrar ese programa y cuáles no? Contestá sin buscar y explicá por qué. Anotá también qué harías para comprobar cada respuesta. Guardala: la vas a revisar al final.",
+      "titulo": "La página que se ve perfecta (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Qué es cada cosa (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo que es y lo que parece (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un campo tiene nombre y el teclado llega (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué campo se activa (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El aspecto, y lo que un programa no ve (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué dice cada prueba (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-dos-paginas",
+      "verifica": "labs/02-dos-paginas/check.sh",
+      "titulo": "Las dos páginas de los arreglos (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué se comprobó de verdad y en qué aparato. Después buscá si la frase dice algo más que eso.",
+      "titulo": "Las notas para la próxima página (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

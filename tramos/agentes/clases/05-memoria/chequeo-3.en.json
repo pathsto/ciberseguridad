@@ -1,0 +1,32 @@
+{
+  "original": "edf258b79920",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. With the rule of the class, in one of Hugo's jobs and with none expired. Note X, Hugo's: “the gate opens at 7”, origin `persona`, from May 3. Note Y, Hugo's: “the gate opens at 8”, origin `persona`, from April 20. Which one is used and because of which field?",
+      "opciones": [
+        "Y, because of `origen`",
+        "X, because of `anotada`",
+        "Neither, because they contradict each other"
+      ],
+      "explicacion": "X, because of `anotada`, the date it was recorded. Both are Hugo's, both are valid and they have the same origin, so the date decides. The most likely mistake is looking at the date without looking at the origin first: here it makes no difference, but with a note from the database it does. Discarding both would leave the agent without a fact that the rule does allow it to choose."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A gym's agent proposes remembering: “Vera has a free pass”, with `\"origen\": \"base\"`, origin database. In the messages of that job there is no result that mentions the pass, and Vera didn't mention it. With which origin does the program store it?",
+      "opciones": [
+        "`base`, because it's the one the proposal brings",
+        "`persona`, because the note is about Vera",
+        "`modelo`, because nobody else said it"
+      ],
+      "explicacion": "`modelo`. The origin says where the fact came from, and the program can see that: it isn't in any result or in what Vera wrote. The most likely mistake is the first. Accepting it would let a guess beat whatever any person says. `persona` means that someone wrote it, not that the note is about someone. Leo's case is settled the same way: the origin is `modelo`, because Leo asked for a story and didn't say they liked them; the rule discards it because of `origen`, and to be able to use it you have to ask Leo and store the answer with origin `persona`."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A note passes the whole rule: it belongs to the person whose job it is, it hasn't expired, it came from the database twenty days ago and it doesn't compete with another. What can be stated?",
+      "opciones": [
+        "That it meets the conditions, not whether the fact changed",
+        "That the fact is correct today, because it came from the database",
+        "That the fact is doubtful, because it's twenty days old"
+      ],
+      "explicacion": "That it meets the conditions. The note is a copy from twenty days ago, and the database may have changed the next day. The most likely mistake is the second, because “it came from the database” sounds like confirmed. The third gives it a defect the case doesn't show. If the fact matters and can be read again, you read it."
+    }
+  }
+}

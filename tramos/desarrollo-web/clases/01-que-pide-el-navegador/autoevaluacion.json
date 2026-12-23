@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En la página de un museo, el HTML nombra `museo.css`, `mapa.js` y `entrada.jpg`. Dentro de `museo.css` está el fondo, `piedra.png`. Cuando corre, `mapa.js` pide `salas.json`. Alguien saca del HTML la línea de `mapa.js` y no toca nada más. En una primera visita, ¿qué pedidos desaparecen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo el de `mapa.js`: es la única línea que se sacó",
+        "Los de `mapa.js` y `salas.json`",
+        "Los de `mapa.js`, `salas.json` y `piedra.png`"
+      ],
+      "correcta": 1,
+      "explicacion": "Desaparecen dos. `salas.json` lo pedía el script al correr; si el script no llega, nadie lo pide. `piedra.png` depende de la hoja de estilos, que sigue en el HTML, así que se pide igual. La primera opción mira solo el HTML y se olvida de lo que piden los otros archivos. La tercera supone que todo lo que no está en el HTML cuelga del mismo lado. Dibujar quién nombra a quién lo resuelve."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una terminal de ómnibus cambia `horarios.js` en su servidor. A media mañana, en algunos teléfonos se ven los horarios nuevos y en otros, los de ayer. El registro está completo y muestra 200 para `/horarios.js` en los que ven los nuevos. De los otros teléfonos solo está el pedido de la página. ¿Qué probarías primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reiniciar el servidor, para que entregue la misma versión a todos",
+        "Medir la conexión de los teléfonos con horarios viejos, que reciben con demora",
+        "Abrir la página sin usar copias en uno de los que ven los horarios viejos"
+      ],
+      "correcta": 2,
+      "explicacion": "Abrirla sin copias en uno de esos teléfonos. Si aparecen los nuevos, los viejos salían de su caché. El registro ya da la pista: de esos teléfonos no llegó ningún pedido de `/horarios.js`, así que el servidor no les entregó una versión vieja. Tampoco es demora: una conexión lenta haría esperar, no mostraría datos de ayer. El arreglo de fondo es que el servidor diga por cuánto tiempo sirve cada copia; la prueba muestra que ese es el problema."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una sala de ensayo está libre toda la tarde, y su aplicación tiene dos botones: «Pasar mi turno a las 18» y «Atrasar mi turno media hora». Los dos mandan un `POST`. Con cada uno, la conexión se cortó antes de la respuesta. ¿Cuál se puede tocar de nuevo sin averiguar nada?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de pasar a las 18: haya llegado o no el primero, queda a las 18",
+        "Los dos: si la conexión se cortó, el cambio no se hizo",
+        "Ninguno: un POST no se puede repetir en ningún caso"
+      ],
+      "correcta": 0,
+      "explicacion": "El de pasar a las 18. Dice cómo tiene que quedar, así que una vez o dos dan lo mismo. «Atrasar media hora» depende de cómo estaba: si el primer pedido había llegado, el segundo lo corre una hora en total. Que se corte la conexión no dice si el cambio se hizo. Y la última opción exagera: `POST` no promete que repetir sea inofensivo, pero quien conoce la acción puede saberlo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En la página de una galería, un cuadro se ve cortado por la mitad. El registro del servidor dice `\"GET /cuadro.jpg HTTP/1.1\" 200`. Con `curl` se ve que la respuesta anuncia `Content-Length: 80000`, llegan 41 000 bytes y la conexión se cierra. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El navegador usó una copia vieja y chica que tenía guardada",
+        "La respuesta empezó bien y se cortó: el 200 no asegura que llegue entera",
+        "El nombre está mal escrito en el HTML y llegó otro archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Se cortó. El código viaja al principio, antes que el contenido, y el servidor lo anota aunque después falten bytes. Como en la clase 12 de Redes de datos, lo que dice si está entera es comparar lo anunciado con lo que llegó. Una copia guardada no explica lo que muestra `curl`, que hizo su propio pedido. Con el nombre mal escrito habría un 404. Qué había que mirar: el registro dice cómo salió el pedido, no cuánto llegó."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un salón de fiestas manda a cada invitado un enlace para confirmar: `https://fiesta.example/confirmar?invitado=31`. Al abrirlo, el servidor anota «viene» y muestra «Gracias». Rosa recibió el suyo y lo pegó en un grupo de mensajes para preguntar qué era. No lo abrió, y nadie del grupo tampoco. Un minuto después figuraba como confirmada. El registro del servidor muestra un solo `GET /confirmar?invitado=31`, con 200, hecho por un programa de la aplicación de mensajes que arma una vista previa de cada enlace. Explicá qué pasó y por qué el programa no hizo nada raro. Decí qué cambiarías y qué pasaría si el mismo invitado confirma dos veces. Predecí qué se vería en el registro, después de tu cambio, al pegar otro enlace en el grupo. Decí qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "El programa pidió la página para armar la vista previa, y ese GET hizo que el servidor anotara «viene». Un GET dice que no se pide ningún cambio, así que el programa podía hacerlo tranquilo: el error es de la aplicación, que guarda algo al recibirlo. El cambio: que el enlace muestre una página con un botón «Confirmo», y que el botón mande un POST; el servidor guarda solo con ese POST. Confirmar dos veces deja lo mismo, porque «viene» ya estaba anotado: es un POST que se puede repetir, aunque el método no lo prometa. Después del cambio, al pegar un enlace se vería el mismo GET, con 200, y ninguna confirmación; el POST aparecería solo si alguien toca el botón. Me haría cambiar de idea ver en el registro otro pedido hecho desde un navegador, o que la confirmación tuviera una hora anterior a la del GET.",
+      "explicacion": "Hay que unir tres cosas: quién hizo el pedido, qué promete el método y qué hizo el servidor. La respuesta más tentadora es culpar a la aplicación de mensajes o a alguien del grupo. El registro dice que hubo un solo pedido y quién lo hizo, y pedir una página con `GET` es lo que cualquier programa puede hacer. Otra respuesta incompleta es «que el enlace venza» o «que pida una cuenta»: puede servir para otra cosa, pero mientras un `GET` guarde algo, el próximo programa que lo visite va a confirmar de nuevo. Mirá si tu predicción separa los dos pedidos: el `GET` sigue apareciendo y ya no cambia nada. Si dijiste que el `GET` tiene que desaparecer, revisalo: la vista previa se va a seguir armando."
+    }
+  ]
+}

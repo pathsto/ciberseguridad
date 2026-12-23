@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un vivero resume cada charla antes de seguir. El resumen dice: «El cliente quiere plantas para un balcón y ya eligió las macetas». En la charla había dicho que el balcón no recibe sol. ¿Cómo se descubre lo que falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leyendo el resumen con atención, porque una frase incompleta se nota",
+        "Resumiendo otra vez el resumen, para que quede solo lo importante",
+        "Comparándolo con la charla o con una lista de datos que debían quedar"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparándolo con algo de afuera. El resumen está bien escrito y no muestra ningún hueco: por eso leerlo solo no alcanza, que es el error más probable. Resumirlo otra vez puede sacar más, pero no devuelve lo que ya no está."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En el agente de una cancha de fútbol, el mensaje fijo es «Reservá para 10 personas». Más tarde, el cliente escribe «Al final somos 14». La función manda siempre lo fijo y, si hay lugar, lo más nuevo. ¿Qué conviene hacer con los fijos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Fijar también el mensaje de los 14, porque corrige a un dato fijo",
+        "Dejarlos igual, porque lo nuevo entra solo cuando es importante",
+        "Fijar todos los mensajes del cliente, para no tener que elegir"
+      ],
+      "correcta": 0,
+      "explicacion": "Fijar la corrección. Mientras sea reciente puede entrar por lugar, pero la función mira el tamaño, no la importancia: cuando la charla siga, los 14 pueden quedar afuera y los 10 van a seguir. El primer mensaje hace falta igual, porque trae la tarea. Fijar todo no elige nada: en una charla larga no entra. En el caso de la lectura, el paso 5 es que el 2 no entra, porque llevaría la cuenta a 59. El 1 trae el martes y el 6, el jueves: sin el 6, el modelo leería solo el martes. Con tope 35, el 5 no viaja solo: con su pedido serían 42, así que no entra ninguno de los dos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un programa recorta mensaje por mensaje. A veces manda el resultado `{\"libre\": true}` y deja afuera el pedido `ver_sala`, que decía qué sala y qué día. ¿Qué arreglo evita el problema con cualquier conversación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Subir un poco el tope, hasta que en esta charla entren los dos",
+        "Contar y elegir el pedido y su resultado como un solo bloque",
+        "Sacar del contexto todos los resultados, que son los que sobran"
+      ],
+      "correcta": 1,
+      "explicacion": "Tratarlos como un bloque: entran los dos o ninguno. Subir el tope arregla esta charla y mueve el corte a otro lugar en la próxima. Sacar todos los resultados evita los sueltos, pero deja pedidos que parecen sin hacer y pierde lo que las herramientas averiguaron."
+    }
+  ]
+}

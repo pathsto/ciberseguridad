@@ -57,16 +57,19 @@
     {
       "numero": 4,
       "titulo": "Qué ve el modelo en cada vuelta",
+      "carpeta": "04-que-ve-el-modelo",
       "practica": "Qué se aprende: decidir qué entra en cada llamada, porque el modelo solo cuenta con lo que el programa le manda. Leer «Gestión del Contexto» y «Fallos Comunes de Contexto» en la lección 12 de Agentes de IA para principiantes. Con una conversación guardada de veinte mensajes y un tope de palabras, que acá reemplaza a la cuenta de tokens, escribir la función que arma el contexto. Comparar tres formas de recortar: quedarse con lo último, resumir lo viejo, con un resumen que la clase trae escrito, y conservar siempre la tarea, las reglas y los datos pendientes. Predecir qué se pierde en cada una. Un control revisa cuatro cosas: el tope se respeta, la tarea sigue, ningún resultado queda sin su pedido y el número de equipo que se nombró al principio todavía está. Resultado: la función, la tabla de las tres formas y lo que el control no puede decir: que el dato esté no asegura que un modelo lo use. Recuerda en una frase el ciclo de la clase 2."
     },
     {
       "numero": 5,
       "titulo": "Memoria: qué se guarda y quién lo puede cambiar",
+      "carpeta": "05-memoria",
       "practica": "Qué se aprende: separar el estado de la tarea, que lleva el programa, de las notas que el modelo propone recordar. Leer «Entendiendo la Memoria de los Agentes de IA» en la lección 13 de Agentes de IA para principiantes y, en inglés, el factor 5 de 12-Factor Agents y «Memory & Context Security» en la guía de seguridad de agentes de OWASP. Guardar en SQLite los pasos hechos de una tarea y las notas, cada una con origen, fecha, vencimiento y a quién pertenece. Cortar el programa entre dos pasos, con el primero ya anotado, volver a abrirlo y comprobar que sigue por el paso que faltaba. Después, resolver seis notas guardadas: una vencida, dos que se contradicen (manda la que salió de la base; si las dos tienen el mismo origen, la más nueva), una de otra persona, una que el modelo dedujo sin fuente y una que se puede usar. Resultado: el programa que retoma, la regla para usar o descartar una nota y la decisión de las seis con el campo que la justifica. Recuerda en una frase que el modelo solo ve lo que se le manda; no necesita hecha la clase 4."
     },
     {
       "numero": 6,
       "titulo": "Permisos que no dependen del modelo",
+      "carpeta": "06-permisos",
       "practica": "Qué se aprende: decidir en el programa qué puede hacer el agente en esta tarea. Pedírselo al modelo en el prompt no alcanza. Leer «Prevention and Mitigation Strategies» en LLM03:2026 Excessive Agency, de OWASP, en inglés, puntos 1 a 7. Partir de un agente con ocho herramientas y quedarse con las que su trabajo necesita; una es demasiado abierta y hay que cambiarla por otra que haga una sola cosa. Escribir la función que, antes de cada ejecución, mira herramienta, argumentos y tarea, y rechaza lo que no esté permitido. Predecir y probar los dos lados con doce pedidos: lo que tiene que poder y lo que no, como tocar un equipo que no es el de la tarea. Repetir con un fake model que insiste después del rechazo. Resultado: la tabla de permisos, la función y las doce pruebas; las rechazadas no dejan ningún cambio en la base. La identidad y los tokens del agente se ven en Seguridad de sistemas; acá se usa un nombre fijo. Recuerda en dos frases los contratos de la clase 3."
     },
     {

@@ -1,0 +1,49 @@
+{
+  "original": "c46623693771",
+  "titulo": "The same data somewhere else: privacy",
+  "saber_antes": [
+    "Find the premises and the conclusion of an argument, and look for a case that breaks it, as in classes 2 and 3 of Critical thinking and argumentation.",
+    "Count and add by hand. You don't need to program or to have done any other class in this stage."
+  ],
+  "entender": [
+    "Why data that flows well in one place can be wrong in another, even if it's true and isn't a secret.",
+    "Why taking the names out of a spreadsheet isn't enough, and why having repeated rows doesn't always protect people either."
+  ],
+  "construir": {
+    "que": "A table with six uses of data at a fictional clinic and the piece that changed your decision in each one, and a 24-row spreadsheet cut down so that no combination is left on its own.",
+    "comprobar": "In the table, each change touches a single piece and all the others stay as they were. In the spreadsheet, the groups add up to 24 and the smallest has three rows or more. Then look for a group with a single diagnosis: if your conclusion says nobody can learn anything there because the row repeats, there's a mistake."
+  },
+  "objetivos": [
+    "Describe a use of data with five pieces and point out which one changes the decision.",
+    "Cut a request for data down to what its purpose needs.",
+    "Count which combinations in a spreadsheet without names appear only once.",
+    "Group a spreadsheet up to a minimum number of repetitions and say which question is lost.",
+    "Explain why a group that repeats can still reveal sensitive data."
+  ],
+  "bibliografia": {
+    "integridad-contextual": { "para_que": "In English. “Parameters” has the five pieces used to describe a use of data." },
+    "ley-25326": { "para_que": "In Spanish. Article 4: data that isn't excessive, what it can be used for and when it has to be destroyed." },
+    "aepd-k-anonimidad": { "para_que": "In Spanish. Section III explains how to count repetitions; section V, what that count doesn't protect." },
+    "sweeney": { "para_que": "In English. The abstract and the introduction, to see how much three common pieces of data single people out across a whole country." }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A spreadsheet without names (8 min)",
+      "texto": "Fictional case. A clinic wants to give the municipality a spreadsheet so it can organise health talks. It took out the names and left each patient's year of birth, neighbourhood, time of day and diagnosis. Someone says: “Without names, there's no problem any more.” Would you hand it over like that? What would you change? And what if a company that sells insurance asked for it? Answer without looking anything up and explain why. Also write down what fact would change your mind. Keep your answer: you'll review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (5 min)" },
+    "lectura": { "titulo": "Five pieces to describe a use (10 min)" },
+    "chequeo-1": { "titulo": "Which piece changed? (5 min)" },
+    "lectura-2": { "titulo": "Ask only for what's needed (9 min)" },
+    "chequeo-2": { "titulo": "What do you want it for? (5 min)" },
+    "lectura-3": { "titulo": "Without a name doesn't mean without a person (11 min)" },
+    "chequeo-3": { "titulo": "Count and look again (5 min)" },
+    "practica": { "titulo": "A clinic's data (125 min)" },
+    "error": {
+      "titulo": "The report on the scholarships (17 min)",
+      "pista": "For each statement, go back to the table or the notice and find the line that supports it. Notice whether it talks about the row, the reason or who receives the spreadsheet."
+    },
+    "final": { "titulo": "New cases (20 min)" },
+    "entrega": { "titulo": "Your reviewed decision (20 min)" }
+  }
+}

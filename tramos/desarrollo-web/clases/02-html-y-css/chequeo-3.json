@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Alguien angosta la ventana de su computadora y la página de una feria se acomoda bien. Después la abre en el teléfono y la ve entera, pero diminuta, como de lejos. ¿Qué falta, muy probablemente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una letra más grande en la hoja de estilos",
+        "El `<meta name=\"viewport\">` en el `<head>`",
+        "Una consulta de medios escrita para ese teléfono"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta el `viewport`. Sin él, el teléfono arma la página en un ancho de computadora y la achica para que entre. Los estilos para pantalla angosta existen, porque en la ventana funcionaron, pero no se usan: el teléfono dice que mide más. Agrandar la letra tapa el síntoma en ese teléfono y la agranda también en las demás pantallas. Otra consulta de medios tendría el mismo problema que las que ya hay."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa revisa la página de un taller de bicicletas y dice «6 imágenes, 0 sin `alt`». La foto de una rueda torcida tiene `alt=\"IMG_2041\"`. ¿Qué se puede decir de ese resultado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es cierto, y no dice si los textos describen las fotos",
+        "Que es falso, porque esa foto no está descrita",
+        "Que es cierto, y por eso las seis fotos están bien descritas"
+      ],
+      "correcta": 0,
+      "explicacion": "Es cierto: las seis tienen `alt`, y eso es lo que contó. No mide si el texto sirve. La segunda opción le reprocha al programa algo que no afirmó. La tercera le hace decir más de lo que dijo, y es la que deja pasar el error. Para saber si `IMG_2041` describe una rueda torcida, alguien tiene que mirar la foto."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En la hoja de estilos de una biblioteca hay `outline: none` y, en la misma regla de `:focus-visible`, un fondo amarillo y un borde grueso. ¿Pasa la prueba del foco?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: si se saca el `outline`, el foco deja de verse",
+        "Sí: con `Tab` se llega a los mismos lugares",
+        "Depende de si, con `Tab`, se ve en cada elemento"
+      ],
+      "correcta": 2,
+      "explicacion": "Depende de lo que se vea al recorrerla. `outline` es una manera de marcar el foco, no la única: el fondo y el borde pueden alcanzar. Hay que comprobarlo en cada elemento, porque un fondo amarillo no se nota sobre otro amarillo. La primera opción juzga por una palabra del código. La segunda responde otra pregunta: llegar con el teclado no es lo mismo que ver adónde se llegó."
+    }
+  ]
+}

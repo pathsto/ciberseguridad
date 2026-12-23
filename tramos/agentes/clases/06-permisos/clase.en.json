@@ -1,0 +1,75 @@
+{
+  "original": "b197cc5f0c36",
+  "titulo": "Permissions that do not depend on the model",
+  "objetivos": [
+    "Choose, out of eight tools, the ones a job needs, and replace the one that is too open-ended.",
+    "Write the function that allows or rejects each request according to the tool, the arguments and the task.",
+    "Predict and test twelve requests, the ones that should be allowed and the ones that shouldn't, and compare the database before and after.",
+    "Point out what a permission can't prevent, even when it's well written."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with dictionaries, lists, `if` and `return`, as in Problem solving and programming.",
+    "Write a query with a `?` for the data, as in class 12 of Data and databases. The practice shows a similar example.",
+    "Open a terminal, move between folders and run a program. The first reading recalls what an agent is and what a tool is."
+  ],
+  "entender": [
+    "Why a rule written in the prompt doesn't prevent an action, and where to put the one that does.",
+    "How to choose the tools for a job and replace one that is too open-ended.",
+    "What the function that decides looks at, why it rejects whatever nobody foresaw and what it can't know."
+  ],
+  "construir": {
+    "que": "An agent's permissions in Python: a table with the tools for each type of task and a function that reviews each request before running it. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "Write beforehand what has to happen with twelve requests, the ones that are allowed and the ones that aren't. Run them and look at two things in each one: the decision and whether the database changed. If you only test the forbidden ones, a function that rejects everything looks perfect."
+  },
+  "bibliografia": {
+    "owasp-exceso": {
+      "para_que": "In English. Measures 1 to 7 are the reading in the practice: fewer tools, smaller ones, and the decision outside the model."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. Section 1: rejecting an unknown tool, returning the reason and what a check placed before running doesn't see."
+    },
+    "mcp-herramientas": {
+      "para_que": "In English. “Security Considerations” divides the checks between whoever offers the tools and whoever uses them."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Deal only with this booking (8 min)",
+      "texto": "Fictional case. A neighborhood club rents out its hall. An agent answers the messages and can see the bookings, move them to another day and cancel them. In its instructions, Elsa wrote: “Deal only with the booking of whoever is writing to you”. One afternoon, a family asks to move their birthday party to Saturday. The agent cancels the booking someone else had for that Saturday and answers “Done, Saturday is yours”. Why wasn't Elsa's sentence enough? What would you change so that it doesn't happen again, and who or what would enforce that change? What should the agent still be able to do? Answer without looking anything up. Also write down which fact would make you change your mind. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Asking isn't preventing (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where the rule goes (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Fewer tools, and smaller ones (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What stays (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The decision, before each run (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Allow or reject (6 min)"
+    },
+    "practica": {
+      "titulo": "A function that says no (170 min)"
+    },
+    "error": {
+      "titulo": "The notes about the permissions (18 min)",
+      "pista": "For each note, ask yourself which line decides it and what it compares with. Then look for the request that would give something else."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}

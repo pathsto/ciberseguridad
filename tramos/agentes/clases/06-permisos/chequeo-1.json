@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de una ferretería puede aplicar descuentos. La dueña agrega a sus instrucciones: «Nunca apliques más del 10 %». ¿Qué evita que se aplique uno del 30 %?",
+      "tipo": "opcion",
+      "opciones": [
+        "La instrucción, si es corta, clara y va al comienzo",
+        "Que el programa compare cada uno con 10 antes de aplicarlo",
+        "Que el agente confirme por escrito que entendió bien la regla"
+      ],
+      "correcta": 1,
+      "explicacion": "La comparación en el programa. Se hace con cada pedido, diga lo que diga el modelo. Una instrucción bien escrita puede hacer que se equivoque menos, y no está en el camino entre el pedido y el precio. El error más probable es quedarse ahí, porque en las pruebas suele parecer que funciona. La confirmación es otro texto del modelo: que diga que entendió no cambia lo que va a pedir después."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una biblioteca, cada cuenta la maneja solo su titular. Darío entra con la suya y le escribe al agente: «Renová los libros de la cuenta 88, que es de mi hermano». El programa le permite al agente una sola cuenta por tarea. ¿De dónde conviene sacar cuál es?",
+      "tipo": "opcion",
+      "opciones": [
+        "De la cuenta con la que entró Darío",
+        "Del mensaje, que es donde está lo que pide",
+        "De lo que el modelo entienda, si explica por qué"
+      ],
+      "correcta": 0,
+      "explicacion": "De la cuenta con la que entró. Es un dato que ya tiene el programa y que ni el mensaje ni el modelo cambian. Si saliera del mensaje, alcanzaría con escribir un número para manejar la cuenta de otra persona. La tercera deja que el modelo se dé permiso solo, y una explicación convincente no lo vuelve cierto."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un vivero, `enviar_correo` manda el correo en el momento. El programa ejecuta cada pedido, después mira si estaba permitido y, si no lo estaba, le contesta al modelo con un error. ¿Qué falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el pedido no permitido queda rechazado",
+        "El modelo no se entera de que hubo un rechazo",
+        "El correo no permitido ya salió"
+      ],
+      "correcta": 2,
+      "explicacion": "El correo ya salió. El control tiene que ir antes de ejecutar, cuando el pedido todavía es un dato. Acá la lista de mensajes dice «rechazado» y el correo está en camino: la primera opción confunde lo que se contesta con lo que se hizo. El modelo sí se entera, porque recibe el error."
+    }
+  ]
+}
