@@ -1,5 +1,5 @@
 ---
-original: 9ea899ede43f
+original: 059667615736
 ---
 # A week of logs with gaps
 
@@ -49,12 +49,13 @@ The programs write their messages in Spanish. These are the ones from `check.sh`
 
 | Column | What it holds |
 | --- | --- |
-| `id` | The source and the line number, like `flujos-0271` |
+| `id` | The file and the number of the original line, like `flujos.log:271` |
 | `hora`, `hora_llegada` | When it happened and when it was stored, in UTC |
 | `fuente`, `equipo` | Which log it’s from and which machine sent it |
 | `actor`, `en_nombre_de` | The account that acted and, if it’s the agent, who asked it to |
 | `accion`, `objeto`, `resultado` | What it did, on what and how it turned out. The signal is one more `accion` |
-| `origen`, `original` | The file and the line it came from, and the line as it was |
+| `origen` | The address the action came from, like `10.4.1.21`, if the line says it |
+| `original` | The line as it was |
 | `repite` | If it’s the same as an earlier line from the same source, leaving out the arrival, the `id` of the first |
 
 A piece of data the source doesn’t bring is left as `NULL`.

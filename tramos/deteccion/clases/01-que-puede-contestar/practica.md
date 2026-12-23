@@ -298,17 +298,17 @@ ingresos  puesto-2  2026-11-13T17  0        0
 ```
 
 ```text
-id           hora                  hora_llegada          accion    objeto             repite
-flujos-0271  2026-11-13T15:00:07Z  2026-11-13T15:00:39Z  señal     NULL               NULL
-flujos-0281  2026-11-13T15:00:07Z  2026-11-13T16:20:04Z  señal     NULL               flujos-0271
-flujos-0272  2026-11-13T15:37:04Z  2026-11-13T15:37:20Z  conexión  198.51.100.22:443  NULL
-flujos-0280  2026-11-13T15:37:04Z  2026-11-13T16:20:01Z  conexión  198.51.100.22:443  flujos-0272
-flujos-0273  2026-11-13T15:40:27Z  2026-11-13T15:40:59Z  conexión  192.0.2.15:123     NULL
-flujos-0282  2026-11-13T15:40:27Z  2026-11-13T16:20:04Z  conexión  192.0.2.15:123     flujos-0273
-flujos-0274  2026-11-13T15:55:03Z  2026-11-13T15:55:21Z  conexión  198.51.100.7:443   NULL
-flujos-0283  2026-11-13T15:55:03Z  2026-11-13T16:20:04Z  conexión  198.51.100.7:443   flujos-0274
-flujos-0275  2026-11-13T15:56:28Z  2026-11-13T15:56:32Z  conexión  198.51.100.7:443   NULL
-flujos-0279  2026-11-13T15:56:28Z  2026-11-13T16:20:00Z  conexión  198.51.100.7:443   flujos-0275
+id              hora                  hora_llegada          accion    objeto             repite
+flujos.log:271  2026-11-13T15:00:07Z  2026-11-13T15:00:39Z  señal     NULL               NULL
+flujos.log:281  2026-11-13T15:00:07Z  2026-11-13T16:20:04Z  señal     NULL               flujos.log:271
+flujos.log:272  2026-11-13T15:37:04Z  2026-11-13T15:37:20Z  conexión  198.51.100.22:443  NULL
+flujos.log:280  2026-11-13T15:37:04Z  2026-11-13T16:20:01Z  conexión  198.51.100.22:443  flujos.log:272
+flujos.log:273  2026-11-13T15:40:27Z  2026-11-13T15:40:59Z  conexión  192.0.2.15:123     NULL
+flujos.log:282  2026-11-13T15:40:27Z  2026-11-13T16:20:04Z  conexión  192.0.2.15:123     flujos.log:273
+flujos.log:274  2026-11-13T15:55:03Z  2026-11-13T15:55:21Z  conexión  198.51.100.7:443   NULL
+flujos.log:283  2026-11-13T15:55:03Z  2026-11-13T16:20:04Z  conexión  198.51.100.7:443   flujos.log:274
+flujos.log:275  2026-11-13T15:56:28Z  2026-11-13T15:56:32Z  conexión  198.51.100.7:443   NULL
+flujos.log:279  2026-11-13T15:56:28Z  2026-11-13T16:20:00Z  conexión  198.51.100.7:443   flujos.log:275
 (10 filas)
 ```
 

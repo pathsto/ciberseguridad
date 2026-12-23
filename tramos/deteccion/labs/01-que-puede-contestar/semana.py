@@ -14,12 +14,15 @@ HORAS = 24 * 7
 ESPERADOS = [("ingresos", "archivos", 0), ("ingresos", "bibliobus", 0), ("ingresos", "catalogo", 0),
              ("ingresos", "puesto-1", 0), ("ingresos", "puesto-2", 0), ("flujos", "router", 0),
              ("base", "catalogo", 48), ("agente", "agentes", 0)]
+# Desde qué dirección entra cada cuenta por la red. En los puestos y el ómnibus se entra en el propio equipo: la línea no la dice.
+DIRECCIONES = {"irene": "10.4.1.21", "mostrador": "10.4.1.21", "rocio": "10.4.1.22", "copias": "10.4.1.30",
+               "asistente-catalogo": "10.4.1.40"}
 ESQUEMA = """
 CREATE TABLE esperados (fuente TEXT NOT NULL, equipo TEXT NOT NULL, desde TEXT NOT NULL, PRIMARY KEY (fuente, equipo));
 CREATE TABLE horas (hora TEXT PRIMARY KEY);
 CREATE TABLE eventos (id TEXT PRIMARY KEY, hora TEXT NOT NULL, hora_llegada TEXT NOT NULL, fuente TEXT NOT NULL,
     equipo TEXT NOT NULL, actor TEXT, en_nombre_de TEXT, accion TEXT NOT NULL, objeto TEXT, resultado TEXT,
-    origen TEXT NOT NULL, original TEXT NOT NULL, repite TEXT);
+    origen TEXT, original TEXT NOT NULL, repite TEXT);
 """
 
 
@@ -132,14 +135,15 @@ def armar(ronda=None):
     for llegada, hora, fuente, equipo, actor, en_nombre_de, accion, objeto, resultado in llegados:
         linea[fuente] = linea.get(fuente, 0) + 1
         partes = [texto(hora), equipo, accion]
-        partes += [f"{k}={v}" for k, v in (("cuenta", actor), ("para", en_nombre_de), ("objeto", objeto),
+        origen = DIRECCIONES[actor] if actor and equipo in ("archivos", "catalogo") else None
+        partes += [f"{k}={v}" for k, v in (("cuenta", actor), ("para", en_nombre_de), ("desde", origen), ("objeto", objeto),
                                            ("resultado", resultado)) if v]
         original = " ".join(partes)
-        quien = f"{fuente}-{linea[fuente]:04}"
+        quien = f"{fuente}.log:{linea[fuente]}"
         repite = primeras.get((fuente, original))
         primeras.setdefault((fuente, original), quien)
         filas.append((quien, texto(hora), texto(llegada), fuente, equipo, actor, en_nombre_de, accion, objeto, resultado,
-                      f"{fuente}.log:{linea[fuente]}", original, repite))
+                      origen, original, repite))
     return filas
 
 

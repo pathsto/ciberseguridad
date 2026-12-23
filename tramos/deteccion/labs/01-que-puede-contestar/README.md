@@ -44,12 +44,13 @@ En `nano`, Ctrl-O y Enter guardan, y Ctrl-X sale. `bash preparar.sh 3` arma siem
 
 | Columna | Qué guarda |
 | --- | --- |
-| `id` | La fuente y el número de línea, como `flujos-0271` |
+| `id` | El archivo y el número de la línea original, como `flujos.log:271` |
 | `hora`, `hora_llegada` | Cuándo pasó y cuándo se guardó, en UTC |
 | `fuente`, `equipo` | De qué registro es y qué equipo lo mandó |
 | `actor`, `en_nombre_de` | La cuenta que actuó y, si es el agente, quién se lo pidió |
 | `accion`, `objeto`, `resultado` | Qué hizo, sobre qué y cómo salió. La señal es una `accion` más |
-| `origen`, `original` | El archivo y la línea de donde salió, y la línea tal cual |
+| `origen` | La dirección desde la que se actuó, como `10.4.1.21`, si la línea la dice |
+| `original` | La línea tal cual |
 | `repite` | Si es igual a una línea anterior de la misma fuente, sin contar la llegada, el `id` de la primera |
 
 Un dato que la fuente no trae queda en `NULL`.
