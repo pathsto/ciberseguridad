@@ -10,9 +10,9 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 2. Al pasar esa clave a ML-KEM, quedan protegidas también las copias que alguien se haya llevado antes.
 > 3. La conexión del campamento va antes que la firma de las fichas, aunque las fichas tengan que durar más años.
 > 4. Los plazos del NIST no obligan al equipo, pero sirven de referencia para poner fechas propias.
-> 5. Después de 2030, las normas del NIST ya no van a permitir firmar con Ed25519; hasta ese día está desaconsejado.
+> 5. Según el IR 8547, después de 2030 ya no se permite firmar con Ed25519; hasta ese día está desaconsejado.
 > 6. La estación de humedad puede seguir con HMAC-MD5 por ahora, pero su reemplazo tendría que usar otra cosa.
-> 7. La base lee en cada ficha su versión y comprueba la firma con ese algoritmo: así frena una falsa.
+> 7. Si alguien aprende a falsificar la versión 1, la base lo frena: comprueba cada ficha con el algoritmo de su versión.
 > 8. Una ficha vieja se convierte solo si su firma pasa; si no pasa, se aparta y se busca otra prueba.
 > 9. Antes de sacar la versión 1 de la lista hay que actualizar la tablet vieja, o sus fichas se van a rechazar.
 

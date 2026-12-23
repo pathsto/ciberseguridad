@@ -1,5 +1,5 @@
 ---
-original: 2b187859170a
+original: 90f5757a4905
 ---
 # The inventory and the records
 
@@ -25,7 +25,7 @@ Four terms to keep in mind: *deprecated*, *disallowed*, *key establishment*, whi
 1. **Start with what may have changed.** Read [NIST’s statement of December 3, 2026](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security), which takes up half a page. Which two things does it ask for? What does it announce? Does it give any dates?
 2. Open the [news of NIST’s post-quantum project](https://csrc.nist.gov/projects/post-quantum-cryptography/news) and look for a timeline later than that day. On December 23, 2026, the latest on the timeline was IR 8547, of October 27. Note down the date on which you looked and what you found.
 
-   If there’s a new one, use it: write down the new dates and, in the rule, change 2030 to the first year in which it deprecates. The solution uses 2030; where it doesn’t match, explain why. If the page doesn’t open, note that down and carry on with 2030.
+   If there’s a new one, use it: write down the new dates and, in the rule, change 2030 to the first year in which it deprecates. If it varies by algorithm, use each line’s own year. The solution uses 2030; where it doesn’t match, explain why. If the page doesn’t open, note that down and carry on with 2030.
 3. Open [IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf). Read the four definitions on page 14 (21 in the PDF viewer) and tables 2 and 4 with the text around them, pages 15 to 17 (22 to 24 in the viewer). Answer:
    - Who decides whether a deprecated algorithm carries on being used?
    - P-384 and 4096-bit RSA are bigger than P-256 and 2048-bit RSA. Do they have other dates? Look at the *Parameters* column.

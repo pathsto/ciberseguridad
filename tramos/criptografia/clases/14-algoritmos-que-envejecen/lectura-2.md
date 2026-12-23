@@ -25,7 +25,7 @@ El 3 de diciembre de 2026 el NIST pidió apurar el cambio y anunció que pronto 
 | Quién | Qué pide | A quién obliga |
 | --- | --- | --- |
 | NIST, IR 8547 | El calendario de arriba | A los organismos federales de Estados Unidos. Sus sistemas más importantes tienen plazos anteriores: fines de 2030 para acordar claves y fines de 2031 para firmar |
-| NSA, aviso de diciembre de 2026 | Hacer un inventario y apurar el cambio | Se dirige a los sistemas de seguridad nacional de ese país |
+| NSA, aviso de diciembre de 2026 | Hacer un inventario y apurar el cambio | Se dirige a los sistemas de seguridad nacional de ese país, a su Departamento de Guerra y a las empresas que lo proveen |
 | OWASP, guía poscuántica | Retirar P-256 ya, entre otras cosas | A nadie por sí sola: es la recomendación de una comunidad |
 
 Para el equipo del valle, que no es nada de eso, las tres son una **referencia**. Se vuelven obligación si una ley, un contrato o un cliente las exige.
@@ -34,7 +34,7 @@ Para el equipo del valle, que no es nada de eso, las tres son una **referencia**
 
 ## Un caso resuelto: dos fuentes, un algoritmo
 
-El sitio web del museo local muestra un certificado firmado con ECDSA, sobre la curva P-256. ¿Qué se escribe?
+El sitio web del museo local muestra un certificado firmado con ECDSA, sobre la curva P-256. Un certificado es un archivo firmado que dice de quién es la clave pública del sitio. No oculta nada. ¿Qué se escribe?
 
 1. **La regla.** Es clave pública anterior a la poscuántica y no cifra nada: firma. Va a **planificar**.
 2. **Quién pide menos plazo.** OWASP pide retirar P-256 ya. No obliga al museo.

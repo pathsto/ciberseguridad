@@ -1,5 +1,5 @@
 ---
-original: 358195f44e58
+original: 5ec0b854162b
 ---
 # Who asks for the deadline and whom it binds
 
@@ -28,7 +28,7 @@ On December 3, 2026, NIST asked for the change to be sped up and announced that 
 | Who | What it asks for | Whom it binds |
 | --- | --- | --- |
 | NIST, IR 8547 | The timeline above | United States federal agencies. Their most important systems have earlier deadlines: the end of 2030 for agreeing on keys and the end of 2031 for signing |
-| NSA, December 2026 advisory | Making an inventory and speeding up the change | It’s addressed to that country’s national security systems |
+| NSA, December 2026 advisory | Making an inventory and speeding up the change | It’s addressed to that country’s national security systems, its Department of War and the companies that supply it |
 | OWASP, post-quantum guide | Retiring P-256 now, among other things | Nobody by itself: it’s a community’s recommendation |
 
 For the valley team, which is none of those, all three are a **reference**. They become an obligation if a law, a contract or a client requires them.
@@ -37,7 +37,7 @@ For the valley team, which is none of those, all three are a **reference**. They
 
 ## A worked case: two sources, one algorithm
 
-The local museum’s website shows a certificate signed with ECDSA, on the P-256 curve. What do you write?
+The local museum’s website shows a certificate signed with ECDSA, on the P-256 curve. A certificate is a signed file that says whose the site’s public key is. It hides nothing. What do you write?
 
 1. **The rule.** It’s pre-quantum public key and it encrypts nothing: it signs. It goes to **plan**.
 2. **Who asks for a shorter deadline.** OWASP asks for P-256 to be retired now. It doesn’t bind the museum.

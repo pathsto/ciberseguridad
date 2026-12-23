@@ -20,7 +20,7 @@ Cuatro palabras para leer en inglés: *deprecated* es desaconsejado; *disallowed
 1. **Empezá por lo que pudo cambiar.** Leé el [comunicado del NIST del 3 de diciembre de 2026](https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security), que ocupa media página. ¿Qué dos cosas pide? ¿Qué anuncia? ¿Da alguna fecha?
 2. Abrí las [novedades del proyecto poscuántico del NIST](https://csrc.nist.gov/projects/post-quantum-cryptography/news) y buscá si hay un calendario posterior a ese día. El 23 de diciembre de 2026, lo último sobre el calendario era el IR 8547, del 27 de octubre. Anotá la fecha en que miraste y qué encontraste.
 
-   Si hay uno nuevo, usalo: escribí las fechas nuevas y, en la regla, cambiá 2030 por el primer año que desaconseje. La solución usa 2030; donde no coincida, explicá por qué. Si la página no abre, anotalo y seguí con 2030.
+   Si hay uno nuevo, usalo: escribí las fechas nuevas y, en la regla, cambiá 2030 por el primer año que desaconseje. Si cambia según el algoritmo, usá en cada renglón el año del suyo. La solución usa 2030; donde no coincida, explicá por qué. Si la página no abre, anotalo y seguí con 2030.
 3. Abrí el [IR 8547](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf). Leé las cuatro definiciones de la página 14 (21 en el visor de PDF) y las tablas 2 y 4 con el texto que las rodea, páginas 15 a 17 (22 a 24 en el visor). Contestá:
    - ¿Quién decide si se sigue usando un algoritmo desaconsejado?
    - P-384 y RSA de 4096 bits son más grandes que P-256 y RSA de 2048. ¿Tienen otras fechas? Buscá la columna *Parameters*.

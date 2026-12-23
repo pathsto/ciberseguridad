@@ -52,7 +52,7 @@ Tus fechas pueden ser otras. Sirven si dicen de qué dependen y si ninguna esper
 | 5 | **Afirma** | *found weaknesses in some of the cryptography that protects the internet*. No publican los métodos, así que nadie de afuera lo puede comprobar con ese texto |
 | 6 | **No lo dice** | No nombra ningún algoritmo |
 
-**En el inventario.** OWASP pide retirar P-256 ya (E y F) y desaconseja X25519 y Ed25519 usados solos (A y C). No obliga a nadie por sí misma. El aviso de la NSA pide anotar esos algoritmos, y se dirige a los sistemas de seguridad nacional de Estados Unidos. Al equipo no lo obliga ninguna de las dos. Un buen motivo para adelantar E es que las tablets pasan por la base en febrero: el cambio cuesta poco ese día y mucho después.
+**En el inventario.** OWASP pide retirar P-256 ya (E y F) y desaconseja X25519 y Ed25519 usados solos (A y C). No obliga a nadie por sí misma. El aviso de la NSA pide anotar esos algoritmos, y se dirige a los sistemas de seguridad nacional de Estados Unidos, a su Departamento de Guerra y a las empresas que lo proveen. Al equipo no lo obliga ninguna de las dos. Un buen motivo para adelantar E es que las tablets pasan por la base en febrero: el cambio cuesta poco ese día y mucho después.
 
 **Dos frases para el equipo.** Por ejemplo: «OWASP pide dejar P-256 ya, la NSA pide anotar dónde se usa, y Anthropic y OpenAI dicen que encontraron debilidades en parte de la criptografía de internet, sin decir en cuál». «Ninguna de las fuentes que leímos muestra cómo romper P-256, y ninguna asegura que siga siendo segura.»
 

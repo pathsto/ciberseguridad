@@ -1,5 +1,5 @@
 ---
-original: cd04a314a5eb
+original: edca6315d078
 ---
 # A reference solution
 
@@ -55,7 +55,7 @@ Your dates may be different. They’re good if they say what they depend on and 
 | 5 | **States** it | *found weaknesses in some of the cryptography that protects the internet*. They don’t publish the methods, so nobody outside can check it with that text |
 | 6 | **Doesn’t say it** | It names no algorithm |
 
-**In the inventory.** OWASP asks for P-256 to be retired now (E and F) and deprecates X25519 and Ed25519 used on their own (A and C). It binds nobody by itself. The NSA advisory asks for those algorithms to be recorded, and it’s addressed to the United States’ national security systems. Neither binds the team. A good reason for bringing E forward is that the tablets come through the base in February: the change costs little that day and a lot afterwards.
+**In the inventory.** OWASP asks for P-256 to be retired now (E and F) and deprecates X25519 and Ed25519 used on their own (A and C). It binds nobody by itself. The NSA advisory asks for those algorithms to be recorded, and it’s addressed to the United States’ national security systems, its Department of War and the companies that supply it. Neither binds the team. A good reason for bringing E forward is that the tablets come through the base in February: the change costs little that day and a lot afterwards.
 
 **Two sentences for the team.** For example: “OWASP asks for P-256 to be dropped now, the NSA asks for a record of where it’s used, and Anthropic and OpenAI say they found weaknesses in some of the internet’s cryptography, without saying which”. “None of the sources we read shows how to break P-256, and none of them assures us that it’s still secure.”
 
