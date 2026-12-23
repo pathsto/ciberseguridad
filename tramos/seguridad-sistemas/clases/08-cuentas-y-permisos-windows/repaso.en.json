@@ -1,0 +1,32 @@
+{
+  "original": "678c57fe3a8d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case, in Linux. `ls -l` shows `-rw-r--rw- 1 irma coro 90 May 4 10:00 repertorio.txt`. Bruno isn’t the owner account and is in the `coro` group. Can Bruno write to the file?",
+      "opciones": [
+        "Yes: other accounts can write, and Bruno can’t have less than they do",
+        "No: the group’s permissions apply, which are read only",
+        "Yes: the group’s and the others’ are added together"
+      ],
+      "explicacion": "Bruno can’t. In Linux, the kernel chooses a single class, the first that applies: owner, group or others. Bruno is in the group, so `r--` applies and the search stops there. The other two options assume that permissions are added up or that the best one is chosen. Keep this idea: today you’ll see a system that does gather permissions from several lines."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program tidies up the score sheets of a chess league: it reads one folder and writes to another. To avoid trouble, it’s installed with an administrator account. What would you change first?",
+      "opciones": [
+        "Give it an account of its own that reads one folder and writes to the other",
+        "Leave the account and review every month which files it changed",
+        "Leave the account and give it a longer password"
+      ],
+      "explicacion": "An account of its own with those two permissions. It’s the least privilege of class 14 of Introduction to security: what the task needs and nothing more. If the program fails or someone takes control of it, the damage stays in those folders. A monthly review warns late. A better password makes it harder for someone else to get in, but it doesn’t shrink what the program can do."
+    },
+    "rep-3": {
+      "enunciado": "Follow this program without running it:\n\n```python\nfaltan = [\"pan\", \"sal\"]\nfor bolsa in [[\"sal\"], [\"té\"], [\"pan\", \"miel\"], [\"sal\"]]:\n    for cosa in bolsa:\n        if cosa in faltan:\n            faltan.remove(cosa)\n    print(len(faltan))\n    if len(faltan) == 0:\n        break\n```\n\n`remove` takes an element out of the list. What does it show?",
+      "opciones": [
+        "`1`, `1`, `0`",
+        "`1`, `1`, `0`, `0`",
+        "`1`, `0`"
+      ],
+      "explicacion": "`1`, `1`, `0`. The first bag brings the salt (`sal`) and the bread (`pan`) is missing. The second brings nothing that is missing. The third brings the bread: nothing is missing and `break` cuts, so the fourth isn’t even looked at. `1`, `1`, `0`, `0` forgets the `break`. `1`, `0` forgets that the second round also shows something. In the practice you’ll write a walk with this same shape."
+    }
+  }
+}

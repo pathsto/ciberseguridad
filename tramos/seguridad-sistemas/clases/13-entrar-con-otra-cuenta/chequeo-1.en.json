@@ -1,0 +1,32 @@
+{
+  "original": "b58ccbdf8872",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A recipe application wants to greet each person by their account. The provider handed it an ID token and an access token. Which one does it open the session with?",
+      "opciones": [
+        "The access token: if it lets data be requested, the person has signed in",
+        "Either of the two: the same provider signed them",
+        "The ID token: it’s the one made to tell it who signed in"
+      ],
+      "explicacion": "The ID token. The session needs to know who signed in, and that token was made to answer that for the application. The most likely mistake is the first: having permission to request data doesn’t say who’s on the other side. Both coming from the same provider doesn’t make them equal either. What to look at is what each one was made for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Darío signs in to a postage stamp application with his club’s account. He types the password on the club’s page. Later someone steals the application’s database. Is that password in there?",
+      "opciones": [
+        "No: the application never received it",
+        "Yes: it needed it to check that it was Darío",
+        "Yes, though encrypted: it came inside the token"
+      ],
+      "explicacion": "No. Darío typed it on the provider’s page, and what reached the application was a token. The most likely mistake is the second: the one that checked the password was the club’s page. And a token doesn’t carry it inside. It’s still worth looking at what else they took: if there were stored access tokens that were still valid, they allow things to be requested."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A person comes back from the provider to the application. The address carries `?code=5be1`, a single-use code. The application hasn’t done anything with it yet. What does it know about the person?",
+      "opciones": [
+        "Who they are: if they came back, the provider recognised them",
+        "Nothing yet: it still has to exchange the code for the tokens",
+        "That they have no account: if they did, their name would have arrived"
+      ],
+      "explicacion": "Nothing yet. The code doesn’t carry a name: it’s for the application to ask the provider directly for the tokens. The most likely mistake is the first, because coming back looks like proof of having signed in. Anyone can type that address in a browser. What counts is what the provider answers when it receives the code."
+    }
+  }
+}
