@@ -1,5 +1,5 @@
 ---
-original: 1a47c5659b42
+original: 3c82e7588041
 ---
 **Help allowed:** None. Before starting, you can reread once the closing summary of the readings in your two groups' classes. Then close them.
 
@@ -19,6 +19,6 @@ Solve only the two cases for the groups you chose. The order does not matter. If
 
 For each case write your decision, the fact that supports it and **how it resembles the one you got wrong**. Save everything in the result field before opening the reference.
 
-If you get the same group wrong again, note one of its classes and a day to redo its self-assessment. It does not hold up the project. For classes 1 to 7 you also have the stage assessment, with its true or false questions and its cases.
+If you get the same group wrong again, note one of its classes and a day to redo its self-assessment. It does not hold up the project. You also have the stage assessment, with its true or false questions and its cases.
 
 **To pick up later:** you can stop here. The next session starts with your project.

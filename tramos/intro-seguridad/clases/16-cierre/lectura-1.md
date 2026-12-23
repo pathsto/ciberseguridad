@@ -15,7 +15,7 @@ Esta clase cierra el tramo. Vas a volver sobre lo que más te costó, terminar t
 
 Si ya tenés terminado parte del proyecto, las sesiones 3 y 4 van a ser más cortas.
 
-Completar la clase no aprueba el tramo. Aparte van los desafíos publicados, la revisión del proyecto y el oral.
+Completar la clase no aprueba el tramo. Aparte van los desafíos, la revisión del proyecto y el oral. Un desafío es un problema sin pasos ni pistas, que muestra si dominás una unidad (de tres a cinco clases seguidas). Hoy nadie puede aprobar todavía el tramo: hay un solo desafío publicado, sobre las clases 1 a 3, y falta publicar los de las otras unidades.
 
 Un modelo de amenazas se puede agrandar siempre. Por eso «no se me ocurre nada más» no sirve para saber si está terminado. Tampoco sirve contar filas. En este tramo usamos otra regla: **está terminado cuando otra persona puede seguir cada respuesta hasta una constancia, y lo que no se sabe está escrito**. Terminado no quiere decir que estén todas las amenazas. Eso no lo puede prometer nadie.
 
