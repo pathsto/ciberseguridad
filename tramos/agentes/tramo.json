@@ -64,6 +64,7 @@
     {
       "numero": 6,
       "titulo": "Permisos que no dependen del modelo",
+      "carpeta": "06-permisos",
       "practica": "Qué se aprende: decidir en el programa qué puede hacer el agente en esta tarea. Pedírselo al modelo en el prompt no alcanza. Leer «Prevention and Mitigation Strategies» en LLM03:2026 Excessive Agency, de OWASP, en inglés, puntos 1 a 7. Partir de un agente con ocho herramientas y quedarse con las que su trabajo necesita; una es demasiado abierta y hay que cambiarla por otra que haga una sola cosa. Escribir la función que, antes de cada ejecución, mira herramienta, argumentos y tarea, y rechaza lo que no esté permitido. Predecir y probar los dos lados con doce pedidos: lo que tiene que poder y lo que no, como tocar un equipo que no es el de la tarea. Repetir con un fake model que insiste después del rechazo. Resultado: la tabla de permisos, la función y las doce pruebas; las rechazadas no dejan ningún cambio en la base. La identidad y los tokens del agente se ven en Seguridad de sistemas; acá se usa un nombre fijo. Recuerda en dos frases los contratos de la clase 3."
     },
     {
