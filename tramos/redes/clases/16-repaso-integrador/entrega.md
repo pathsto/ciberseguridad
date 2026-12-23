@@ -43,7 +43,7 @@ Revisá con esta tabla lo que fallaste en el repaso, los tres chequeos y la auto
 - Del ensayo: mi frase más clara fue… La más floja fue… Ahora la diría así…
 - Del proyecto, escribí «listo», «falta» o «todavía no»: el plano; DHCP y anuncios de IPv6; el DNS y la página por HTTPS; la tabla y sus pruebas; los scripts; el informe.
 
-Esta clase no aprueba nada de lo que piden el proyecto, la práctica en vivo y el oral.
+El proyecto, la práctica y el oral van aparte de esta clase. También los validás vos, sin esperar a nadie.
 
 ## Informe de verificación (2 min)
 

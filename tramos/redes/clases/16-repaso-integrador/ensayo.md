@@ -2,7 +2,7 @@
 
 **Ayuda permitida: sin ayuda.** Podés usar papel, la terminal y `diagnostico.py`. Nada de apuntes ni buscadores. No leas «El caso» hasta tener el reloj listo. Es ficticio.
 
-Es un ensayo: te muestra dónde te trabás y no vale como oral del tramo, aunque lo hagas con otra persona. No incluye los desafíos, que todavía no están publicados, ni las preguntas de dos tramos anteriores. Para esas, otro día, elegí una pregunta de la autoevaluación final de dos tramos que ya cursaste y contestala en voz alta.
+Es un ensayo: te muestra dónde te trabás. Podés hacerlo por tu cuenta o con alguien: vale lo mismo. No incluye las preguntas de dos tramos anteriores. Para esas, otro día, elegí una pregunta de la autoevaluación final de dos tramos que ya cursaste y contestala en voz alta.
 
 ## Preparar (5 min)
 
@@ -14,7 +14,7 @@ En la carpeta del laboratorio, corré `bash preparar.sh`. Después elegí cómo 
 
 **Sin Python,** decí igual qué esperás de cada orden. La otra persona te lee la salida, que está en la solución; si no hay nadie, tapá la solución con una hoja y bajala de a un punto.
 
-Este reparto del tiempo es nuestro. Quien tome tu oral puede usar otro.
+Este reparto del tiempo es nuestro. Podés usar otro.
 
 | Minutos | Qué hacés |
 | --- | --- |
@@ -73,4 +73,4 @@ Si te trabás más de un minuto, anotá dónde y pasá al siguiente. A los 20 mi
 1. Sin corregir nada, escribí en una línea qué dijiste en cada punto y dónde te trabaste. Al lado, tu seguridad de 1 a 5.
 2. Guardá esas líneas en el sitio y recién después abrí la solución. Al lado de cada renglón de su lista, copiá la frase que dijiste. Si no hay frase, ese punto falta.
 
-El caso y el reparto del tiempo son propios. Lo que piden la práctica en vivo y el oral sale del [plan del tramo](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json).
+El caso y el reparto del tiempo son propios. Lo que piden la práctica y el oral sale del [plan del tramo](https://github.com/pathsto/ciberseguridad/blob/main/tramos/redes/tramo.json).

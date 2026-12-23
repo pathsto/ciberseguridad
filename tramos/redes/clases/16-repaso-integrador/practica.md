@@ -2,7 +2,7 @@
 
 **Ayuda permitida: documentación.** Tus apuntes, las páginas de las clases, los manuales y el RFC. Sirve para buscar cómo se escribe algo o qué dice una norma, no para que te den el diagnóstico hecho. Todo es gratis y sin cuenta.
 
-**Antes de cada prueba escribí qué esperás.** Después compará y explicá la diferencia. Es lo mismo que te van a pedir en la práctica en vivo.
+**Antes de cada prueba escribí qué esperás.** Después compará y explicá la diferencia. Es lo mismo que pide la práctica final del tramo.
 
 Son 165 minutos en cinco partes. Podés cortar al terminar cualquiera. Los mejores cortes son entre la 2 y la 3, y al terminar la 5.
 

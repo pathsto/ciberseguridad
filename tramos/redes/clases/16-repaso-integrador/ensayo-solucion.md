@@ -21,7 +21,7 @@ Reparación: sacar la que descarta, o pasarla abajo de la que acepta. No sirve a
 10.160.20.14, puerto 7700: conexión rechazada
 ```
 
-Ahora llega. Queda descartado el filtro para este pedido, y el camino de ida y vuelta: el RST volvió. Para saber quién lo mandó, la captura en `camas`:
+El pedido ya no se pierde: volvió un RST. Para saber si llegó a `camas` y quién lo mandó, la captura en `camas`:
 
 ```text
 IP (ttl 63) 10.160.10.21.41000 > 10.160.20.14.7700: Flags [S], seq 1000, length 0
@@ -68,6 +68,6 @@ Los renglones vacíos te dicen qué ensayar de nuevo.
 
 Necesitás una red que falle por algo que no sepas. **Con otra persona:** que copie tu `trabajo/refugio.txt` reparado, cambie dos valores del bloque de `camas` o de las reglas de `r1` y no te diga cuáles. Vos empezás por el pedido. **Sin otra persona:** cambiá vos uno solo, elegido con un dado, y escribí el mensaje exacto y qué se vería en `camas` antes de correr nada: 1 o 2, el prefijo de `camas`, a `/16`; 3 o 4, su ruta por defecto, a `10.160.20.2`; 5 o 6, el puerto de la regla, a 7701. Si acertás el mensaje y no la captura, seguí por ahí.
 
-Con tu proyecto armado, lo más parecido a la práctica en vivo es que otra persona rompa dos cosas en tu máquina virtual, sobre una copia.
+Con tu proyecto armado, lo más parecido a la práctica final es romper dos cosas en tu máquina virtual, sobre una copia, elegidas con un dado o por otra persona, si querés.
 
-Una lista completa tampoco reemplaza el oral. Todo el material es propio.
+Cuando con un caso nuevo no te quede ningún renglón vacío, el oral está. Lo decidís vos. Todo el material es propio.
