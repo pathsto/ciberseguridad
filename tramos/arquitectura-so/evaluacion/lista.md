@@ -1,0 +1,100 @@
+# Lista para cotejar Arquitectura de computadoras y sistemas operativos
+
+Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa después de responder un [caso](casos.md) o el [examinador](examinador.md):
+
+- **Solo o sola:** a partir de lo que escribiste o grabaste.
+- **Con otra persona:** ella te da un caso que no viste y marca las casillas mientras respondés, o después con la grabación o el texto.
+
+**Cómo se marca.**
+
+1. Antes de comparar, anotá tu confianza de 1 (muy poca) a 5 (mucha) en cada criterio.
+2. Marcá una casilla solo si podés copiar, al lado y en tu hoja, **la frase o la cuenta tuya que la muestra**. Una casilla sin frase no cuenta. Lo que se dijo en general, sin usar el caso, tampoco.
+3. Si tu respuesta es otra y se sostiene con los datos del caso, vale. «Para comparar» trae una respuesta de referencia, no la única.
+4. Después de marcar, compará con tu confianza: ¿dónde creías saber más de lo que mostraste?
+
+No se suma por estilo, largo ni fluidez.
+
+**Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
+
+**Los cinco criterios son esenciales.** Los cinco tienen que quedar en logrado o destacado en un caso nuevo **y** en su variante, otro día. La regla completa, con el examen de verdadero o falso, está en la [regla de la evaluación](README.md). No hay nota ni promedio: un criterio en «todavía no» no se compensa con otro destacado.
+
+## 1. Leer la evidencia · esencial
+
+Logrado:
+
+- [ ] Nombré qué muestra cada salida que usé, con la línea o el número del caso.
+- [ ] Dije qué programa, proceso, archivo o carpeta es el que tiene el problema, y con qué dato lo sé.
+- [ ] Marqué por lo menos una cosa que se ve y una que deduje, como cosas distintas.
+
+Destacado:
+
+- [ ] Dije qué no alcanza a mostrar una de las salidas del caso.
+
+## 2. Separar las causas · esencial
+
+Logrado:
+
+- [ ] Comparé por lo menos dos causas que darían el mismo síntoma en este caso.
+- [ ] Elegí una salida que da distinto según cuál sea la causa, y dije qué daría con cada una.
+- [ ] Nombré la causa que queda en pie y el dato del caso que la sostiene.
+
+Destacado:
+
+- [ ] Dije qué dato, si apareciera, me haría cambiar de causa.
+
+## 3. Reparar · esencial
+
+Logrado:
+
+- [ ] Propuse un cambio que actúa sobre la causa, y no solo sobre el síntoma.
+- [ ] Separé lo que haría hoy para recuperar el servicio de lo que evita que vuelva.
+- [ ] De cada propuesta del caso, dije qué consigue y qué no.
+- [ ] Mi arreglo no borra datos ni abre permisos de más, y dije qué guardaría antes de tocar algo.
+
+Destacado:
+
+- [ ] Dije qué precio tiene mi arreglo, o qué otro arreglo también serviría.
+
+## 4. Explicar el mecanismo · esencial
+
+Logrado:
+
+- [ ] Expliqué por qué pasa, con lo que hacen el kernel, el proceso, el archivo o el montaje en este caso.
+- [ ] Expliqué por qué algo parecido sí funciona, o funcionaba antes, con el mismo mecanismo.
+- [ ] Usé los términos del caso (proceso, hilo, descriptor, inode, enlace, montaje) sin cambiar uno por otro.
+
+Destacado:
+
+- [ ] Usé la misma explicación para decir qué pasaría en una situación que el caso no trae.
+
+## 5. Predecir y comprobar · esencial
+
+Logrado:
+
+- [ ] Antes de leer «Para comparar», escribí qué esperaba ver, con un número, un texto o una relación que podía salir mal.
+- [ ] Dije de dónde sale mi predicción: la cuenta o el paso del mecanismo.
+- [ ] Con el dato nuevo, dije si acerté y, si no, qué suposición estaba mal.
+- [ ] Dije algo que el dato nuevo no demuestra.
+
+Destacado:
+
+- [ ] Propuse otra comprobación, que no traía el caso, para una duda que quedó abierta.
+
+## Qué repasar si un criterio quedó en «todavía no»
+
+| Criterio | Clases del tramo |
+|---|---|
+| 1. Leer la evidencia | 4 y 5, qué dicen `ps` y sus columnas; 7, qué muestra una traza de `strace`; 8, nombres e inodes; 13, qué contesta un servidor |
+| 2. Separar las causas | 16, «Una prueba que separe, un cambio por vez»; 9, permisos de una ruta; 15, qué cambia entre dos máquinas |
+| 3. Reparar | 14, scripts que se pueden correr dos veces; 11, códigos de salida en Bash; 16, práctica del vivero |
+| 4. Explicar el mecanismo | 4 a 6, procesos e hilos; 7, descriptores; 8, archivos y enlaces; 10, contenedores |
+| 5. Predecir y comprobar | 16, «Los tres pasos del oral»; 15, comprobar en otra máquina |
+
+Los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+
+## De dónde sale
+
+- Los cinco criterios salen de lo que pide [el programa del tramo](../tramo.json): «cómo aislar la causa de una falla del sistema y qué prueba permite saber si la reparación funcionó», y su evaluación sin ayuda, que pide diagnosticar y reparar, explicar una decisión, predecir el efecto de un cambio y comprobarlo.
+- Los tres niveles y la regla de calificar solo lo demostrado son los de las rúbricas de los desafíos ([la guía de desafíos de Paths To](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 5).
+- Pedir la frase que prueba cada casilla y anotar la confianza antes de comparar responde a un riesgo: una lista propia sin evidencia puede dar falsa seguridad. Es la regla del kit de validación de la misma guía, sección 10.
+- La devolución por criterio, que dice qué faltó y qué repasar en lugar de dar solo una nota, sigue a Hattie y Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487).

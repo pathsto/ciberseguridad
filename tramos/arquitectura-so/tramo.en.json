@@ -1,5 +1,5 @@
 {
-  "original": "66b01217da2c",
+  "original": "36446d83e702",
   "titulo": "Computer architecture and operating systems",
   "saber_antes": [
     "Trace a program by hand, predict its output and use a test to locate an error, as in the Problem solving and programming stage."
@@ -93,5 +93,19 @@
     "1": { "titulo": "Explain how the virtual machine uses the CPU and memory" },
     "2": { "titulo": "Relate processes, threads and system calls in Linux and Windows" },
     "3": { "titulo": "Control file permissions and isolation with Bash and PowerShell scripts" }
+  },
+  "evaluacion": {
+    "verdadero_falso": {
+      "criterios": {
+        "vf-cpu": { "nombre": "CPU, cache and virtual memory" },
+        "vf-vir": { "nombre": "Virtual machines and containers" },
+        "vf-pro": { "nombre": "Processes and threads" },
+        "vf-sis": { "nombre": "Windows, Linux and system calls" },
+        "vf-arc": { "nombre": "Files, links and permissions" },
+        "vf-scr": { "nombre": "Scripts in Bash and PowerShell" },
+        "vf-srv": { "nombre": "The server and its scripts" },
+        "vf-dia": { "nombre": "Another machine and diagnosis" }
+      }
+    }
   }
 }
