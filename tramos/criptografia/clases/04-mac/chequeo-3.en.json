@@ -1,0 +1,32 @@
+{
+  "original": "06c1f1adca4c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A cactus nursery receives watering notices. The MAC covers the body, and the notice number travels in a separate field that the MAC doesn’t cover. The nursery writes down the numbers and rejects the ones it has already seen. Someone copies a notice and doesn’t have the key. Can they make it water again?",
+      "opciones": [
+        "Yes: they send the same body and the same MAC with another number",
+        "No: the nursery writes the numbers down and that one is there",
+        "No: if they change the number, the MAC stops passing"
+      ],
+      "explicacion": "Yes. The number is outside what the MAC covers, so changing it doesn’t affect it: the body is the same and it passes. For the nursery it’s a new notice. The second option would be true if nobody could change the number. The third, if the number were inside the body. It’s fixed by putting it there, where a change is noticed."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A receiver accepts notices up to 5 minutes apart from its clock and keeps the numbers in the program’s memory. At 14:00 it accepts notice 55, whose time is 14:00. At 14:02 the program restarts and the memory is left empty. At 14:03 an exact copy of 55 arrives. What happens?",
+      "opciones": [
+        "It rejects it for the time: it’s an old notice",
+        "It rejects it for the number: 55 was already accepted",
+        "It accepts it: it’s within the margin and it doesn’t remember the number"
+      ],
+      "explicacion": "It accepts it. The MAC passes, it’s three minutes old and the receiver forgot 55. The time alone isn’t enough: at 14:03 it’s still within the margin, and at 14:06 it no longer is. The number had indeed been accepted, but it was written down in a place that got wiped. It’s fixed by keeping the numbers somewhere that survives a restart."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A receiver recognizes repeats by writing down the MAC of each accepted notice. The shop gets no response to notice 80 and sends it again, with the same number and the current time. What does the receiver do?",
+      "opciones": [
+        "It recognizes it as a repeat: it carries the same number",
+        "It accepts it as new: the time changed and, with it, the MAC",
+        "It rejects it because the MAC doesn’t pass: the time is different"
+      ],
+      "explicacion": "It accepts it as new. The time is inside what’s authenticated, so the retry has different bytes and a different MAC, which passes because the shop calculated it with the key. The receiver compares MACs and doesn’t find that one. The first option describes what should happen: the number is the same, but nobody looks at it. What identifies the notice is the number; the MAC identifies those bytes."
+    }
+  }
+}

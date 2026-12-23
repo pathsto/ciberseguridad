@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un archivo de mapas antiguos deriva una clave por colección y le da a una universidad la de los mapas marítimos. La universidad usa **esa clave** como secreto y deriva otra, para que un becario abra solo las láminas que ella vuelve a cifrar. Se filtra la clave del becario. ¿Qué se puede abrir con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las láminas del becario",
+        "Las láminas y toda la colección marítima",
+        "Todas las colecciones del archivo"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo las láminas. La clave del becario salió de la de la universidad, que salió del secreto del archivo. La cuenta va en un sentido en cada paso: desde abajo no se sube. Las otras dos opciones suben uno o dos escalones. Al revés sí se baja: si se filtrara la clave de la universidad, caerían la colección marítima y las láminas; con el secreto del archivo, todo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un taller de encuadernación pasó de una clave única a una derivada por cada cliente. Cifró y abrió mil archivos, y todos abrieron. ¿Qué prueba mostraría que la separación funciona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir con archivos más grandes y con más clientes",
+        "Comprobar que cada clave tenga 32 bytes y se vea al azar",
+        "Abrir el archivo de cada cliente con la clave de otro y ver que se rechaza"
+      ],
+      "correcta": 2,
+      "explicacion": "Abrir con la clave equivocada y ver el rechazo. Con la clave única de antes, las mil aperturas también salían bien: esa prueba da lo mismo con separación o sin ella. La segunda opción tampoco distingue, porque una clave repetida para todos también tiene 32 bytes y se ve al azar. Una prueba sirve si puede dar distinto cuando algo está mal."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una bodega deriva la clave de sus remitos con el info `bodega/v1/remitos`. Se filtra esa clave derivada, y se sabe que alguien ya tenía copia del archivo cifrado. La bodega pasa a `v2`, vuelve a cifrar los remitos y sigue cargando los nuevos. El secreto no se filtró. ¿Qué puede leer esa persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: al pasar a `v2`, la clave de `v1` dejó de servir",
+        "Los remitos que ya se había llevado, y ninguno de los nuevos",
+        "Todos: con la clave de `v1` y el info nuevo calcula la de `v2`"
+      ],
+      "correcta": 1,
+      "explicacion": "Los viejos. Su copia está cifrada con `v1`, y cambiar el info no toca un archivo que está en otra computadora. Los nuevos no: la clave de `v2` sale del secreto, no de la de `v1`. La primera opción trata la clave como una cerradura que se cambia a distancia. La tercera supone que de una derivada se pasa a otra. Cambiar una clave protege lo que viene; lo que ya salió hay que darlo por leído."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una editorial de crucigramas usa un agente de IA para resumir las cartas de sus lectores, que están cifradas. Cada carpeta tiene su clave derivada. Proponen darle al agente el secreto, «total, solo va a derivar la clave de esa carpeta». El agente lee textos escritos por desconocidos. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Darle el secreto, con la instrucción de usar solo ese info",
+        "Darle solo la clave derivada de la carpeta de cartas",
+        "Darle el secreto cifrado, y también la clave que lo abre"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo la clave de esa carpeta. Es el permiso que su tarea necesita, como en la clase 14 de Introducción a la seguridad. Si una carta trae instrucciones escondidas y el agente las sigue, o si se filtra lo que tiene a mano, se pierde una carpeta. Con el secreto se pierden todas. Una instrucción pide, no impide: el agente podría derivar cualquier otra clave. Y un secreto cifrado junto a la clave que lo abre es un secreto entregado."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de buceo guarda dos archivos cifrados: `socios` y `fichas médicas`. La dueña eligió una contraseña, y el programa saca de ella dos claves con HKDF: un salt de 32 bytes al azar y un info distinto para cada archivo. El programa, el salt y los dos archivos cifrados están en una computadora compartida. El contador recibe **solo la clave de `socios`**. La dueña dice: «Las claves están separadas. Aunque el contador quisiera, no puede abrir las fichas». Explicá en qué tiene razón y en qué no, qué podría hacer el contador paso a paso, qué cambiarías, con qué prueba lo comprobarías y qué quedaría sin proteger.",
+      "respuesta_modelo": "Tiene razón en que las claves son distintas, y en que de una no se pasa directamente a la otra. Se equivoca en que eso alcance, porque el secreto es una contraseña. El contador puede probar contraseñas: por cada candidata calcula la clave de `socios` y la compara con la que le dieron. Cuando coincide, tiene la contraseña, y con ella y el info de las fichas calcula la otra clave. HKDF es rápida, así que cada intento le cuesta muy poco. En realidad ni necesita su clave: con el archivo cifrado también puede comprobar cada candidata, y eso lo puede hacer cualquiera que use la computadora compartida. Cambio la contraseña por un secreto de 32 bytes al azar, guardado donde solo la dueña llega, derivo las dos claves con HKDF y vuelvo a cifrar los dos archivos. Si tiene que ser una contraseña, paso primero por Argon2id y después separo con HKDF: cada intento cuesta más, y una contraseña común se encuentra igual. Como prueba, en una copia con datos inventados pongo una contraseña de una lista corta y hago la búsqueda: hoy la encuentra. Con el secreto al azar, probar la lista no da nada. Además, la clave de `socios` tiene que seguir abriendo `socios` y tiene que ser rechazada en las fichas. Quedaría sin proteger lo que ya se haya copiado con las claves viejas, el secreto si alguien entra en la computadora de la dueña, y lo que el contador haga con los datos que sí puede leer.",
+      "explicacion": "La separación entre claves derivadas vale mientras no se pueda encontrar el secreto. Con una contraseña, la clave que se entregó sirve para comprobar cada candidata. Un error fácil es contestar que está todo bien porque los info son distintos: eso es cierto y no alcanza. Otro es culpar al salt por estar a la vista; esconderlo no es lo que se espera de él. También es incompleto probar solo que las fichas rechazan la clave de `socios`: hoy también la rechazan, y el problema sigue."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un museo ferroviario deriva la clave de cada archivo desde un secreto guardado en un solo disco. El disco se rompió y no había otra copia del secreto. Los archivos cifrados están intactos, y el salt y los info figuran en el programa. ¿Qué perdió el museo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: las claves se vuelven a calcular con el salt y los info",
+        "La confidencialidad: sin el secreto, los archivos quedan sin protección",
+        "La disponibilidad: los archivos están, y nadie los puede abrir"
+      ],
+      "correcta": 2,
+      "explicacion": "La disponibilidad. En la clase 1 de Introducción a la seguridad la separaste de la confidencialidad: acá nadie leyó nada, y quien tenía que leer no puede. La primera opción recuerda bien que las claves se recalculan, y olvida que para eso hace falta el secreto. La segunda lo ve al revés: sin el secreto, los archivos quedan cerrados para todos. Derivar deja una sola cosa que cuidar, y también una sola cosa que perder: necesita una copia guardada aparte y bien protegida."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un surtidor de agua lleva un contador en un archivo. Para cada mensaje: lee el número, cifra y manda, y después guarda el siguiente. Se corta la luz cuando el mensaje 85 ya salió y el archivo todavía dice 85. ¿Qué pasa al volver?",
+      "tipo": "opcion",
+      "opciones": [
+        "El próximo mensaje sale con 86, porque el 85 ya se mandó",
+        "El próximo mensaje sale con 85, y ese nonce se repite",
+        "El próximo mensaje sale con 85, y quien recibe lo rechaza"
+      ],
+      "correcta": 1,
+      "explicacion": "Sale con 85 y se repite. El programa solo sabe lo que dice el archivo, y el archivo dice 85. Que el mensaje haya salido no quedó anotado en ningún lado. La última opción acierta el número y le pide a AES-GCM algo que no hace: para quien abre, los dos mensajes son correctos. Guardando 86 antes de mandar, el corte dejaría a lo sumo un hueco."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una imprenta tiene una máquina que cifra con AES-GCM. El nonce lleva el número de máquina, 1, y un contador que se guarda antes de usarlo. Compran una segunda y le copian el disco entero, que incluye la clave. ¿Qué cambio, antes de encenderla, evita que se repitan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ponerle a la copia el número de máquina 2",
+        "Hacer que las dos guarden el contador antes de mandar",
+        "Avisar a quien recibe que ahora hay dos máquinas"
+      ],
+      "correcta": 0,
+      "explicacion": "Ponerle el número 2. En la copia viajaron tres cosas: la clave, el contador y el número de máquina. Con las tres iguales, la copia repite desde el primer mensaje. Con otro número, la primera parte del nonce es distinta y los contadores pueden coincidir. También serviría una clave nueva. Guardar antes ya lo hacían, y cuida de los cortes, no de esto. Es el mismo caso del puesto 4 de la lectura."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un vivero revisa sus registros y encuentra dos mensajes de la semana pasada, con textos distintos, cifrados con AES-GCM con la misma clave y el mismo nonce. ¿Qué hay que hacer con esa clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seguir con ella, salteando para siempre el nonce repetido",
+        "Seguir con ella, pero eligiendo los nonces al azar desde hoy",
+        "Dejar de usarla y poner una nueva, además de corregir la causa"
+      ],
+      "correcta": 2,
+      "explicacion": "Dejar de usarla. El secreto se perdió en esos dos mensajes, pero la confianza en el tag se perdió para toda la clave: quien los grabó podría fabricar otros que abran. Saltear el número o pasarse al azar evita la próxima repetición y no arregla la que ya pasó. Las dos cosas hacen falta: clave nueva, y corregir lo que hizo repetir."
+    }
+  ]
+}

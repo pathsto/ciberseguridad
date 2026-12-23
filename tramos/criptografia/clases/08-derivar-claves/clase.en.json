@@ -1,0 +1,84 @@
+{
+  "original": "577845cad51f",
+  "titulo": "Deriving keys: one for each use",
+  "objetivos": [
+    "Predict what can be opened if a derived key leaks, and what if the secret leaks, and check it.",
+    "Derive separate keys with HKDF and verify your use of the library against a published case.",
+    "Show what's lost when two uses share salt and info, and fix it.",
+    "Decide whether a secret calls for HKDF or a slow function, according to how many values it was chosen from and who chose it."
+  ],
+  "saber_antes": [
+    "Read a short Python function, complete it and use a dictionary, as in Problem solving and programming. The terminal, `import`, bytes and exceptions are explained here.",
+    "Recognize what's exposed when two accounts share a password, as in class 5 of Introduction to security.",
+    "No more cryptography is needed: what authenticated encryption is, what HMAC does and what a slow function is for are recalled in the readings."
+  ],
+  "entender": [
+    "Why one key per use limits the damage, and why the secret they come from is still a single point.",
+    "Why two keys can be the same without anything visibly failing.",
+    "Why a 32-byte key can be as easy to find as a PIN."
+  ],
+  "construir": {
+    "que": "A Python function that uses HKDF to derive one key per sheet, from a single secret, and a table that shows what each thing opens if it leaks.",
+    "comprobar": "First, your use of HKDF has to give the result of the first case in RFC 5869. Then, with the boiler key leaked, the passenger sheet has to be rejected and the boiler one has to open. If you only test that each sheet opens with its own key, a program that uses the same one for everything passes too."
+  },
+  "bibliografia": {
+    "hkdf-rfc": {
+      "para_que": "In English. §§3.2 and 4 are the reading for part 1: what the info is for and why HKDF isn't enough for a password. Appendix A.1 is the case in part 2."
+    },
+    "claves-nist": {
+      "para_que": "In English. §5.2, one key for only one use; §8.2.4, what a derivation has to satisfy; and table 4, where the 128-bit cutoff comes from."
+    },
+    "cryptography-kdf": {
+      "para_que": "In English. The part on `HKDF`: the four inputs it takes and the warning not to use it for storing passwords."
+    },
+    "cryptography-aead": {
+      "para_que": "In English. `AESGCM`, which encrypts the sheets, and when `InvalidTag` appears."
+    },
+    "contrasenas-owasp": {
+      "para_que": "In English. “Argon2id”: the minimum values with which `pin.py` measures the slow function."
+    },
+    "claves-owasp": {
+      "para_que": "In English. “Key Usage” takes up NIST's rule, and what follows shows what else has to be decided about a key: where it's stored and what to do if it's exposed."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“A single one is easier to look after” (8 min)",
+      "texto": "Fictional case. A steam tourist train encrypts two sheets with the same key: the passenger one, with what each person needs in order to travel, and the boiler one, with the repairs. The mechanical workshop has to read the boiler one, so they're going to be given the key. What will the workshop be able to read? And whoever steals the workshop's computer? Propose a change that doesn't mean storing one more key for each sheet that's added. Then someone else suggests: “let's use as the key a password we can all remember.” What changes? Answer without looking anything up and explain why. Keep your answer: you'll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A key for each use (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What leaked and what opens (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What each input does (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The same key or different keys? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A strong secret is not a password (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "From how many values (6 min)"
+    },
+    "practica": {
+      "titulo": "Two keys from a single secret (185 min)"
+    },
+    "error": {
+      "titulo": "The guide for whoever comes next (17 min)",
+      "pista": "For each statement, ask yourself which inputs go into the calculation and which ones changed. If it talks about a test, think about whether it would come out differently with a single key for everything."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

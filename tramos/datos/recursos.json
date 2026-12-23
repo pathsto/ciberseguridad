@@ -760,6 +760,28 @@
       "revisado": null
     },
     {
+      "id": "pg-alter-table",
+      "titulo": "PostgreSQL 17: ALTER TABLE",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/sql-altertable.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: «DISABLE/ENABLE TRIGGER». Un trigger apagado sigue existiendo y no se ejecuta: el dueño de la tabla puede cambiar datos sin que se anote.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-secuencias",
+      "titulo": "PostgreSQL 17, §9.17: Sequence Manipulation Functions",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/functions-sequence.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 15. Leído: nextval y su aviso. El número que gastó una transacción deshecha no se vuelve a usar: un salto en la numeración no prueba un borrado.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "pg-logs",
       "titulo": "PostgreSQL 17, §19.8: Error Reporting and Logging",
       "autor": "The PostgreSQL Global Development Group",

@@ -1,0 +1,22 @@
+# Lo que la autoridad escribe en cada certificado que firma. Lo decide quien firma, no quien pide.
+
+[raiz]
+basicConstraints = critical, CA:TRUE
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+
+[intermedia]
+basicConstraints = critical, CA:TRUE, pathlen:0
+keyUsage = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid
+
+[reloj]
+basicConstraints = critical, CA:FALSE
+keyUsage = critical, digitalSignature
+subjectKeyIdentifier = hash
+authorityKeyIdentifier = keyid
+
+# Lo que se agrega a cada lista de revocación.
+[lista]
+authorityKeyIdentifier = keyid

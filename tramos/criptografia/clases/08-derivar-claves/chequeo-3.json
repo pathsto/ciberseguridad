@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un laboratorio fotográfico usa como secreto la fecha y hora en que se encendió su impresora, con milisegundos. La pasa por HKDF con un salt de 32 bytes al azar, que está junto a los archivos. Quien se llevó una copia sabe qué día fue. ¿Cuántos valores tiene que probar, como mucho?",
+      "tipo": "opcion",
+      "opciones": [
+        "Unos 86 millones: los milisegundos que tiene un día",
+        "2²⁵⁶, porque la clave que sale tiene 32 bytes",
+        "2²⁵⁶, porque el salt se generó al azar"
+      ],
+      "correcta": 0,
+      "explicacion": "Unos 86 millones: 24 × 60 × 60 × 1.000 = 86.400.000. Prueba horas, no claves, y por cada una hace la cuenta. Son unos 26 bits, muy lejos de 128. La segunda opción mira el largo de lo que sale. La tercera le da al salt un trabajo que no tiene: está junto a los archivos, así que quien busca lo lee y lo usa. El arreglo es otro secreto, generado al azar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un hostal cifra sus reservas con una clave que sale de la contraseña de la dueña, con HKDF. Alguien se llevó el archivo. Para el próximo archivo, y sin cambiar la contraseña, ¿qué cambio hace más caro probar contraseñas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle a HKDF 64 bytes en lugar de 32",
+        "Pasar la contraseña por Argon2id en lugar de HKDF",
+        "Usar un salt de 64 bytes en lugar de uno de 32"
+      ],
+      "correcta": 1,
+      "explicacion": "Argon2id: cada contraseña que se prueba pasa a costar tiempo y memoria. Las otras dos agrandan lo que no frena a nadie. La clave más larga sale de las mismas contraseñas posibles, y el salt más largo se lee del mismo archivo. Igual, Argon2id demora y no arregla: si la contraseña está entre las más comunes, aparece pronto."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un servicio deriva una clave por cada pedido, desde un secreto de 32 bytes al azar. Usa Argon2id «porque lento es más seguro», y los pedidos hacen fila. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasar a HKDF: nadie puede recorrer ese secreto, y demorar no agrega nada útil",
+        "Dejar Argon2id: la espera es el precio de que nadie pueda probar",
+        "Usar el secreto directamente como clave de todos los pedidos"
+      ],
+      "correcta": 0,
+      "explicacion": "HKDF. Una función lenta se usa cuando los valores posibles son pocos y cada intento tiene que costar. Acá son 2²⁵⁶: no hace falta frenar una búsqueda que no puede terminar. La segunda opción aplica la regla de las contraseñas a algo que no lo es. Argon2id no deja el servicio inseguro, pero lo hace esperar por nada. La tercera sí empeora: la clave de un pedido abriría todos."
+    }
+  ]
+}

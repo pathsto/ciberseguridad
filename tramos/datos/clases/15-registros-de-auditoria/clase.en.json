@@ -1,0 +1,95 @@
+{
+  "original": "57b50206df91",
+  "titulo": "Audit logs: who changed what",
+  "objetivos": [
+    "Reconstruct the earlier value of a row from a log and compare it with a copy.",
+    "Explain why whoever changes the data shouldn’t be able to write the log, and how a trigger achieves that.",
+    "Check, by coming in as each role, who can alter a log and who can’t.",
+    "Point out what isn’t recorded and what can’t be concluded from a silence, a missing number or a shared role."
+  ],
+  "saber_antes": [
+    "Say who can change a file and who can change its permissions, as in class 9 of Architecture.",
+    "Get into a Debian virtual machine and run commands in a terminal, as in class 3 of Architecture. Without the machine, you do the practice with saved output.",
+    "What you need about tables, `SELECT`, `UPDATE`, roles and `ROLLBACK` is explained in the readings, with an example."
+  ],
+  "entender": [
+    "What makes a log useful as proof, and who can change it anyway.",
+    "Which things happen in a database without leaving any entry."
+  ],
+  "construir": {
+    "que": "A log that records each change to a PostgreSQL table, with a table of twenty attempts to alter it and the answer to each. Also, the reconstruction of an earlier value and a report on what can be stated from it.",
+    "comprobar": "Compare the value you reconstructed with the copy made before the changes: they have to match. Run `check.sh`: it repeats the attempts as each role and checks your reconstruction. If you only check that the last value matches today’s, you’ll miss an unrecorded change in the middle."
+  },
+  "bibliografia": {
+    "pg-trigger": {
+      "para_que": "In English. Example 41.4, where this class’s log comes from. On a change it stores only the new value: the class adds the earlier one."
+    },
+    "owasp-registro": {
+      "para_que": "In English. “Event attributes” and “Data to exclude”, for part 1 of the practice; “Protection”, for looking after what is already recorded."
+    },
+    "pg-definer": {
+      "para_que": "In English. “Writing SECURITY DEFINER Functions Safely”: the fixed `search_path` and the `REVOKE` in reading 2 come from there."
+    },
+    "pg-sesion": {
+      "para_que": "In English. The note in §9.27 that tells `session_user` from `current_user`."
+    },
+    "pg-create-trigger": {
+      "para_que": "In English. Which operations fire a trigger, per row or per statement, and which permissions you need to create one."
+    },
+    "pg-permisos": {
+      "para_que": "In English. What the owner of a table can always do and what has to be given with `GRANT`."
+    },
+    "pg-alter-table": {
+      "para_que": "In English. “DISABLE/ENABLE TRIGGER”: how to switch a trigger off without deleting it. It’s what the owner does in reading 3."
+    },
+    "pg-secuencias": {
+      "para_que": "In English. The caution about the numbers that are skipped when a transaction is undone."
+    },
+    "pg-logs": {
+      "para_que": "In English. `log_statement`: what the server can record and a trigger doesn’t see, with its warning about sensitive data."
+    },
+    "owasp-registro-es": {
+      "para_que": "In Spanish. A short list for reviewing any log: who reads it, who can change it and what isn’t stored."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The notebook at the gate (8 min)",
+      "texto": "Fictional case. In a warehouse, whoever opens the gate writes in a notebook the time, their name and what they took. The notebook hangs next to the gate, with a pen. On Friday a wheelbarrow is missing and the last entry says: “Thursday, 19:40, Celso, wheelbarrow”. Celso says it wasn’t him. What does the notebook prove and what doesn’t it? Name at least two things that could have happened without the notebook showing them. Then say what you would change so that it’s more useful next time, and who could fool it anyway. Answer without looking anything up and explain your reasoning. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What a log entry says (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Reading backwards (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who writes the log (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who can change it (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the log doesn’t tell (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be concluded (6 min)"
+    },
+    "practica": {
+      "titulo": "A log you can believe (130 min)"
+    },
+    "error": {
+      "titulo": "The notes about the log (20 min)",
+      "pista": "For each statement, look for which SQL statement would put it to the test and as which role. If it names a cause, see whether there is another one that leaves the same trace."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

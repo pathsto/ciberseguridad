@@ -1,0 +1,32 @@
+{
+  "original": "525850f70b1b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A box office receives notices with their MAC. Its program converts the text into a dictionary, turns it back into text to store it neatly and verifies the MAC over that neat text. From the first day it rejects every notice, including the good ones. What would you change?",
+      "opciones": [
+        "Verify the MAC over the bytes that arrived, before converting them",
+        "Compare only the data in the dictionary, because it says the same",
+        "Ask for a new key: if they all fail, the key is wrong"
+      ],
+      "explicacion": "Verify the bytes that arrived. Going from text to dictionary and back changes the spaces, and the MAC belongs to the original bytes. The right order is to verify first and read afterwards. Comparing the data in the dictionary stops using the MAC: nothing is left to say who wrote it. A wrong key would also make everything fail, which is why it’s a reasonable suspicion, but here we know that the program verifies a different text: with the right key it would fail just the same."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Someone listens in on a club’s network and copies a hundred notices with their MACs. They don’t have the key. What can they do with what they copied?",
+      "opciones": [
+        "Calculate the MAC of a new notice, by comparing the hundred they have",
+        "Nothing: without the key they can’t read them or send them",
+        "Read what they say and send any of the hundred again"
+      ],
+      "explicacion": "Read them and repeat them. The MAC doesn’t encrypt: the notice travels in plain view. And an exact copy carries a correct MAC, so it passes. What they can’t do is make a different one: having many pairs of notice and code gives no practical way of calculating another without the key. The second option is the most common mistake, because it adds two things a MAC doesn’t promise: that it won’t be read and that it won’t be repeated."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A canteen sends the menu to its kitchens over someone else’s network, with the hash next to it. It decides to replace the hash with a MAC, using a key that only the office and the kitchens have. What problem will it notice now that could go by without warning before?",
+      "opciones": [
+        "A menu that arrived cut short because the connection failed",
+        "A menu changed on purpose by someone without the key",
+        "A menu that the office wrote with a mistake in it"
+      ],
+      "explicacion": "The change made on purpose. With the hash, whoever changed the menu calculated a new one and replaced both; to redo the MAC they’re missing the key. A menu cut short was already noticed before, because a failed connection doesn’t redo the hash. And the office’s mistake isn’t noticed before or now: the MAC is calculated over what they wrote, whether it’s right or wrong."
+    }
+  }
+}

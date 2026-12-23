@@ -1,0 +1,32 @@
+{
+  "original": "f040621721ea",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Three stalls at a fair send orders to the same warehouse. The three stalls and the warehouse have the same secret key, and they use it to calculate a code that goes next to each order. Without the key it can’t be calculated. An order arrives that says “stall 2”, with the correct code. What does the warehouse know?",
+      "opciones": [
+        "That stall 2 sent it, because the code covers that part too",
+        "That someone who has the key made it, without knowing which one",
+        "That stall 2 didn’t send it: anyone could have written that name"
+      ],
+      "explicacion": "That someone with the key made it. Stalls 1 and 3 can write “stall 2” and calculate the correct code for that text. The first option is the most likely mistake: it’s true that the code covers the name, and that shows that nobody without the key changed it afterwards; it doesn’t show that it was true when it was written. The third goes too far the other way: the fact that someone else could have done it doesn’t prove they did. With a different key for each stall, the other two are ruled out."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The key a workshop uses to send notices to its supplier turned up published on a forum. The supplier suggests accepting the old one and the new one for two weeks, so that no notice is lost. What do you answer?",
+      "opciones": [
+        "That it’s fine, if they review the odd notices during those two weeks",
+        "That it’s fine: the workshop will use the new one from day one",
+        "Not to: stop accepting the old one now, even if a notice is lost"
+      ],
+      "explicacion": "To stop accepting the old one now. Whoever read it on the forum can make notices that pass for as long as the supplier accepts it. The workshop using the new one doesn’t change that: what matters is what the receiver accepts. Reviewing the odd ones assumes that a fake notice will look odd, and the MAC won’t help to tell it apart. Accepting both for a while works when the change is planned and nobody copied the old one."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A program compares MACs with `==`. It’s given a thousand tests, with good and bad notices, and it answers all thousand correctly. What do those tests show about using `==`?",
+      "opciones": [
+        "That it gets the result right; they say nothing about the time taken",
+        "That it can stay: if it were a problem, one would have failed",
+        "That the time gives no hints either, because there were many tests"
+      ],
+      "explicacion": "That the result is correct, and nothing else. `==` and `compare_digest` give the same answer, so no test that only looks at the result can tell them apart. The problem with `==` is another one: it can take a different time depending on where the first difference is. Nobody measured that in the thousand tests, and there being many of them doesn’t add it. It’s solved by reading the program and using `compare_digest`."
+    }
+  }
+}

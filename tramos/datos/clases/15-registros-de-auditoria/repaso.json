@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un servidor Linux, el archivo `entradas.txt` es de la cuenta `nora`, que es quien anota a qué hora llega cada persona. Para que nadie toque lo ya anotado, Nora le saca al archivo el permiso de escritura, también para ella. ¿Quién puede volver a escribir en él?",
+      "opciones": [
+        "Nadie: sin permiso de escritura para ninguna cuenta, el archivo queda cerrado para siempre",
+        "Nora, que es la dueña y puede devolverse el permiso, y root, que ni siquiera lo necesita",
+        "Solo root, porque Nora perdió el permiso de escritura y con él el de cambiar los permisos"
+      ],
+      "correcta": 1,
+      "explicacion": "Nora y root. Como en la clase 9 de Arquitectura, la dueña de un archivo puede cambiar sus permisos aunque no tenga el de escritura, y root no pasa por ellos. Sacarse un permiso evita un accidente; no le impide nada a quien se lo puede devolver. La tercera opción confunde escribir el archivo con cambiar sus permisos, que son dos cosas distintas. Hoy vas a ver lo mismo con las tablas de una base y su dueña."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un vivero, una empleada dice que ella no bajó el precio de los rosales. El sistema muestra el precio nuevo y nada más. Mirando el caso con STRIDE, ¿cuál es el problema que hay que anotar, sin decidir si dice la verdad?",
+      "opciones": [
+        "Tampering: alguien cambió un dato, así que hay que encontrar quién miente",
+        "Information disclosure: cualquiera que abra el sistema ve el precio nuevo",
+        "Repudiation: no hay con qué mostrar quién hizo el cambio, sea quien sea"
+      ],
+      "correcta": 2,
+      "explicacion": "Repudiation. En la clase 11 de Introducción viste que no quiere decir mentir: quien niega puede tener razón, y el problema es que nadie puede mostrarlo. La primera opción da por hecho que el cambio no estaba permitido, y el caso no lo dice. Un precio a la vista del personal tampoco es una filtración. Lo que falta es un registro de quién cambió qué, y saber quién puede borrarlo. De eso se ocupa esta clase."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Tenés dos tablas de una huerta: `antes`, una copia de los canteros hecha el lunes, y `hoy`, la tabla actual. Las dos usan el mismo `id`. Querés la lista de los canteros que estaban el lunes y hoy no están. ¿Qué consulta la da?",
+      "opciones": [
+        "`FROM antes AS a LEFT JOIN hoy AS h ON a.id = h.id WHERE h.id IS NULL`",
+        "`FROM hoy AS h LEFT JOIN antes AS a ON a.id = h.id WHERE a.id IS NULL`",
+        "`FROM antes AS a JOIN hoy AS h ON a.id = h.id WHERE h.id IS NULL`"
+      ],
+      "correcta": 0,
+      "explicacion": "La que empieza por la copia. Como en la clase 4 de este tramo, un LEFT JOIN conserva entera la primera tabla y deja `NULL` donde no encontró pareja: esos son los que ya no están. La segunda contesta otra pregunta, cuáles se agregaron. La tercera no devuelve nada, porque un INNER JOIN no deja filas sin pareja. La consulta dice qué canteros faltan, no quién los sacó ni cuándo: comparar dos fotos no cuenta lo que pasó en el medio."
+    }
+  ]
+}
