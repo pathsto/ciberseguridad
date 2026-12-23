@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. La tabla `llamadas` de una central de radiotaxis tiene una fila por llamada, con `chofer` y `minutos`. Se pide: «choferes con más de 20 llamadas de menos de 3 minutos». ¿Dónde va cada condición?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos en `HAVING`, porque el pedido es sobre choferes",
+        "`minutos < 3` en `WHERE` y `COUNT(*) > 20` en `HAVING`",
+        "`COUNT(*) > 20` en `WHERE` y `minutos < 3` en `HAVING`"
+      ],
+      "correcta": 1,
+      "explicacion": "Que una llamada dure menos de 3 minutos se sabe mirando esa fila: va en `WHERE`. Que un chofer tenga más de 20 se sabe después de agrupar: va en `HAVING`. La primera opción es el error más probable. En `HAVING`, `minutos` sería una columna sin agrupar: SQLite miraría la duración de una llamada cualquiera de cada chofer. La tercera da un error: en `WHERE` todavía no hay grupos que contar."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un refugio de animales tiene la tabla `ingresos`, una fila por animal, con `chip`, que es `NULL` si no tiene. `COUNT(*)` da 50, `COUNT(chip)` da 32 y `COUNT(DISTINCT chip)` da 31. ¿Qué dicen los tres juntos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hay 50 ingresos, 18 sin chip, y un número de chip que figura en dos ingresos",
+        "Hay 50 ingresos, 19 sin chip, y el resto con un chip distinto cada uno",
+        "Hay 32 ingresos en total, porque los que no tienen chip no se cuentan"
+      ],
+      "correcta": 0,
+      "explicacion": "50 − 32 = 18 filas con `NULL`. De las 32 con chip salen 31 valores distintos: hay uno repetido. Puede ser un animal que ingresó dos veces o un número mal copiado; la cuenta no lo decide. El error más probable es la segunda opción, que resta 50 − 31 y mezcla dos cosas: los que no tienen chip y el que se repite. La tercera toma `COUNT(chip)` como si contara filas."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En `reservas`, tres filas tienen `NULL` en `canal`. La consulta `SELECT canal, COUNT(*), COUNT(canal) FROM reservas GROUP BY canal;` muestra una fila con `NULL`, 3 y 0. ¿Por qué el último número es 0?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque esas tres reservas se descartan antes de agrupar",
+        "Porque `NULL` vale 0 cuando se lo cuenta",
+        "Porque en ese grupo no hay ninguna fila con un valor en `canal`"
+      ],
+      "correcta": 2,
+      "explicacion": "`COUNT(canal)` cuenta filas donde `canal` tiene un valor, y en ese grupo no hay ninguna. Es la razón que quedó para completar en la lectura. La primera opción no puede ser: si se hubieran descartado, el grupo no estaría y `COUNT(*)` no daría 3. La segunda es el error más común: `NULL` no es 0, es un dato que falta. El 0 es una cantidad de filas, no el valor de `NULL`."
+    }
+  ]
+}

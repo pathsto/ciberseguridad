@@ -1,0 +1,55 @@
+{
+  "original": "55a92da8ea32",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A lighthouse open to visitors writes down its tours, in this order: A) tower, 10:00, Olga; B) basement, 10:00, Olga; C) tower, 11:00, Olga; D) tower, 10:00, Raúl; E) basement, 10:00, Raúl; F) tower, 12:00, Raúl. The columns are place, time and guide. They’re loaded with the key (place, time). How many rows are left?",
+      "opciones": [
+        "2",
+        "3",
+        "4"
+      ],
+      "explicacion": "4: A, B, C and F get in. D repeats “tower, 10:00” and E repeats “basement, 10:00”. The 2 comes from removing every row involved in a repetition, A, B, D and E: but the first one with each value had already got in and stays. The 3 comes from counting only the different times. A different guide doesn’t save D or E, because the guide isn’t in the key."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A file has 500 failed login attempts. It’s loaded into a table with the key (account, minute). The shell shows 40 `UNIQUE constraint failed` messages and 460 rows are left. A colleague notes: “There were 460 attempts; the other 40 were duplicated in the file.” What do you answer?",
+      "opciones": [
+        "That it’s right: the key is there to remove copies, and the sum of 460 plus 40 adds up",
+        "That real attempts may be missing: one account can fail twice within a minute",
+        "That the file has to be loaded into that table again, until no message appears"
+      ],
+      "explicacion": "That real attempts may be missing. The message says that the account and the minute were repeated, not the whole row. Someone trying passwords fails many times a minute, and that key erases exactly what you wanted to see. The first option relies on 460 and 40 adding up to 500: that sum says how many were rejected, not why. The third would give 500 messages, because everything that got in is already there. You have to look at the 40 rows and review the key."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a parking lot they propose the key (plate, day) for the table of entries. Which piece of information is enough to rule it out?",
+      "opciones": [
+        "A pickup that came in at 9, left, and came in again at 17:00 on the same day",
+        "A whole month of entries loaded without the database rejecting any row",
+        "Two different cars that came in at exactly 9 on the same day"
+      ],
+      "explicacion": "The pickup: those are two true entries with the same plate and the same day. A single possible case is enough. The month with no rejections doesn’t rule it out, and doesn’t prove it either: it says that it didn’t happen in that month. The two cars match in day and time, but not in plate, so the key tells them apart correctly."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A greenhouse stores measurements in a `STRICT` table with three columns: `sensor TEXT NOT NULL`, `hora TEXT NOT NULL` (time) and `grados INTEGER NOT NULL` (degrees). The key is (sensor, hora) and there’s already one row: 'norte', '08:00', 21. Someone tries to load each of these, separately. Which one gets in?",
+      "opciones": [
+        "'norte', '08:00', 24",
+        "'norte', '09:00', 'frío'",
+        "'norte', '09:00', 900"
+      ],
+      "explicacion": "The one with 900 degrees. It’s an integer and its key, “norte, 09:00”, wasn’t there: the database has no reason to reject it, even though the value is absurd. The first repeats the key: having different degrees doesn’t save it. The second has text (“cold”) in a column of integers. The database stops what you asked it to stop, no more and no less. That a row got in doesn’t say that it’s true."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A cultural center keeps the enrollments of every year in a table with four columns: number, person, workshop and year. The rows: A) 1, Abril, ceramics, 2025; B) 2, Abril, tango, 2025; C) 3, Dante, tango, 2025; D) 1, Abril, ceramics, 2026; E) 2, Dante, ceramics, 2026. Rules: names aren’t repeated; a person can enroll in several workshops, but only once a year in each one; the number starts again from 1 every year and isn’t repeated within the year. Four keys are proposed: `number`, (person, workshop), (person, year) and (number, year). For each one, give two rows that rule it out or the rule that supports it. Then choose the key that makes the database reject anyone who enrolls twice in the same workshop and the same year, even if it isn’t on the list. Show a new row that this key accepts and another that it rejects, and say what (number, year) would do with the second one.",
+      "respuesta_modelo": "`number`: A and D rule it out, both with 1. (person, workshop): also A and D, “Abril, ceramics”. (person, year): A and B, “Abril, 2025”. (number, year): no pair rules it out and a rule supports it: the number isn’t repeated within the year. But it doesn’t stop a repeated enrollment, because the second one would have another number. The one that does is (person, workshop, year), supported by “only once a year in each one”. It isn’t on the list. A row it accepts: 3, Dante, tango, 2026. A row it rejects: 4, Dante, ceramics, 2026, because E already has “Dante, ceramics, 2026”. With (number, year), that second row would get in: “4, 2026” wasn’t there. Other rows are valid if they do the same.",
+      "explicacion": "There are two different questions. One is which combination identifies each row: (number, year) and (person, workshop, year) both do, each with its rule. The other is which error you want the database to stop, and there only the second one works. If you chose (person, workshop), your key would reject D, a true enrollment from another year. If you added the number, (number, person, workshop, year), you made it more permissive: the repeated enrollment would get in with a new number. Check your rejected row too: it has to match one that’s already there in all three columns."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A shop’s `empleados` (employees) table has the key `legajo` (employee number). Someone without permission changes the position of employee 7, from “cashier” to “management”. The database shows no message. What was affected, and did the key fail?",
+      "opciones": [
+        "Integrity. The key didn’t fail: number 7 still isn’t repeated",
+        "Integrity. The key failed: it should have rejected that change",
+        "Confidentiality. The key didn’t fail: the position isn’t part of it"
+      ],
+      "explicacion": "Integrity, and the key didn’t fail. A piece of data changed without authorization: that’s integrity, as in class 1 of Introduction to security. The key only promises that there won’t be two rows with the same number, and that still holds. The second option asks the key for something it doesn’t do: who can change what is controlled with permissions. The third is right about the key and wrong about the property: the problem in the case is that a piece of data changed, not that someone read it."
+    }
+  }
+}

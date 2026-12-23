@@ -1,0 +1,32 @@
+{
+  "original": "5029f6d28f53",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The `llamadas` (calls) table of a radio taxi company has one row per call, with `chofer` (driver) and `minutos` (minutes). The request is: “drivers with more than 20 calls of less than 3 minutes”. Where does each condition go?",
+      "opciones": [
+        "Both in `HAVING`, because the request is about drivers",
+        "`minutos < 3` in `WHERE` and `COUNT(*) > 20` in `HAVING`",
+        "`COUNT(*) > 20` in `WHERE` and `minutos < 3` in `HAVING`"
+      ],
+      "explicacion": "That a call takes less than 3 minutes can be known by looking at that row: it goes in `WHERE`. That a driver has more than 20 is known after grouping: it goes in `HAVING`. The first option is the most likely mistake. In `HAVING`, `minutos` would be an ungrouped column: SQLite would look at the length of just any one of each driver’s calls. The third gives an error: in `WHERE` there are no groups to count yet."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An animal shelter has the `ingresos` (intakes) table, one row per animal, with `chip`, which is `NULL` if it has none. `COUNT(*)` gives 50, `COUNT(chip)` gives 32 and `COUNT(DISTINCT chip)` gives 31. What do the three say together?",
+      "opciones": [
+        "There are 50 intakes, 18 without a chip, and one chip number that appears on two intakes",
+        "There are 50 intakes, 19 without a chip, and the rest with a different chip each",
+        "There are 32 intakes in total, because the ones without a chip aren’t counted"
+      ],
+      "explicacion": "50 − 32 = 18 rows with `NULL`. From the 32 with a chip you get 31 distinct values: one is repeated. It may be an animal that came in twice or a number copied wrong; the count doesn’t decide which. The most likely mistake is the second option, which subtracts 50 − 31 and mixes two things: the ones without a chip and the one that’s repeated. The third takes `COUNT(chip)` as if it counted rows."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In `reservas` (bookings), three rows have `NULL` in `canal` (channel). The query `SELECT canal, COUNT(*), COUNT(canal) FROM reservas GROUP BY canal;` shows a row with `NULL`, 3 and 0. Why is the last number 0?",
+      "opciones": [
+        "Because those three bookings are discarded before grouping",
+        "Because `NULL` is worth 0 when it’s counted",
+        "Because in that group there’s no row with a value in `canal`"
+      ],
+      "explicacion": "`COUNT(canal)` counts rows where `canal` has a value, and in that group there are none. It’s the reason that was left for you to complete in the reading. The first option can’t be right: if they had been discarded, the group wouldn’t be there and `COUNT(*)` wouldn’t give 3. The second is the most common mistake: `NULL` isn’t 0, it’s a missing value. The 0 is a number of rows, not the value of `NULL`."
+    }
+  }
+}

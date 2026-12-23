@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un club de ajedrez dicen: «Toda persona que tiene llave del salón pagó la cuota». Hay treinta llaves entregadas. ¿Qué alcanza para mostrar que la frase es falsa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una persona que pagó la cuota y no tiene llave",
+        "Una persona que no pagó la cuota y no tiene llave",
+        "Una persona que tiene llave y no pagó la cuota"
+      ],
+      "correcta": 2,
+      "explicacion": "Una persona con llave que no pagó. Como en la clase 3 de Lógica, una afirmación con «toda» se cae con un solo contraejemplo, y ese tiene que cumplir la primera parte y no la segunda. Las otras dos opciones hablan de alguien sin llave, y la frase no dice nada de esas personas, hayan pagado o no. El error más común es leerla al revés, como si dijera que quien pagó tiene llave. Hoy vas a buscar contraejemplos de a dos filas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un script de Bash tiene tres comandos, uno por línea. El segundo muestra un error y el tercero termina bien. El script no comprueba nada más. ¿Qué podés afirmar cuando termina?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el tercero corrió igual y el script sale con 0: para saber qué faltó hay que mirar los avisos",
+        "Que el script se detuvo en el segundo: Bash corta en el primer error",
+        "Que el tercero corrió y el script sale con el código del segundo, porque un error queda anotado hasta el final"
+      ],
+      "correcta": 0,
+      "explicacion": "El tercero corrió y el script sale con 0. Como en la clase 11 de Arquitectura, Bash sigue con la línea siguiente después de un comando que falló, y el código de salida del script es el del último. La segunda opción supone que un error detiene todo: pasa solo si se lo pide. La tercera supone que el error se guarda. Llegar al final no quiere decir que se hizo todo. Hoy vas a ver una consola que también sigue después de un error."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un comercio, alguien sin autorización cambió el precio de un producto en el sistema. El sistema anduvo todo el tiempo y los precios son públicos. ¿Qué se afectó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La confidencialidad",
+        "La integridad",
+        "La disponibilidad"
+      ],
+      "correcta": 1,
+      "explicacion": "La integridad: un dato cambió sin autorización. Como en la clase 1 de Introducción a la seguridad, la pregunta es qué se perdió. No fue la confidencialidad, porque los precios eran públicos, ni la disponibilidad, porque el sistema siguió andando. El error más común es decir confidencialidad en cuanto aparece alguien sin permiso. En este tramo vas a trabajar con datos que tienen que seguir diciendo la verdad."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "e892ec23bc63",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program stores in a variable, `hechos`, that it has finished 1 step, writes “step 1” to the file `avance.txt`, closes it and starts step 2. There it is killed. You open it again. What does it start with?",
+      "opciones": [
+        "With the file that says “step 1”; the variable was lost with the process",
+        "With the variable and the file: the operating system saves both on closing",
+        "With neither of them: when a program is cut off, what it did gets undone"
+      ],
+      "explicacion": "With the file. The variable lived in the process’s memory, and that memory goes away when the process ends, as in the Architecture stage. The file is on disk and doesn’t depend on the process staying alive. The second option assumes that someone saves the variables for you. The third is the most tempting one today: nobody undoes on their own what a program has already written. If you want half-finished work to be undone, something has to know which changes went together. That’s what this class is about."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In Python, the function `descontar(cuenta, monto)` (take an amount from an account) returns `True` if it could and `False` if the balance wasn’t enough. A program does this:\n\n```python\ndescontar(\"Ana\", 500)\nprint(\"Pago hecho\")\n```\n\nThe last line shows “Payment done.” Ana’s balance is 200. What happens?",
+      "opciones": [
+        "It stops at the first line, because the function returned `False`",
+        "It shows “Pago hecho”: nobody looks at what the function returned",
+        "It shows nothing: Python skips the line that follows a `False`"
+      ],
+      "explicacion": "It shows “Pago hecho.” Returning `False` doesn’t stop anything: it’s an answer, and if nobody stores it or looks at it, it’s lost. For the program to decide, it needs an `if`. The first option confuses returning `False` with an error that stops the program. The third assumes that Python relates the two lines, and to Python they’re independent. Today you’ll correct a program with this same flaw."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. To check a program that splits 30 chairs between two rooms, someone adds up the chairs in both after each run. It always gives 30, and they sign: “The program puts the requested chairs in each room.” What would you tell them?",
+      "opciones": [
+        "That it’s fine: if the sum doesn’t change, each room has what was requested",
+        "That they need more runs: with about a hundred equal sums they could sign it",
+        "That they still have to look at each room: 30 and 0 add up to the same as 18 and 12"
+      ],
+      "explicacion": "That they still have to look at each room. The sum detects lost or repeated chairs, and nothing else. A program that sends all 30 to the same room passes every run, so repeating the test a hundred times doesn’t help: you need a check that comes out different when the program is wrong, as in the class on counterexamples in Programming. Today the sum will help you find one failure and won’t see another."
+    }
+  }
+}

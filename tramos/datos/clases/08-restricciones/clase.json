@@ -1,0 +1,168 @@
+{
+  "id": "datos/08",
+  "titulo": "Restricciones: lo que la base no deja entrar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir qué fila hace falsa una regla con «si… entonces…», y cuándo una relación es una función, como en las clases 2 y 6 de Lógica y matemática discreta.",
+    "Correr un programa corto en Python desde la terminal y leer su salida. La clase explica lo que usa de bases de datos y de SQL."
+  ],
+  "entender": [
+    "Por qué una regla escrita en la base vale para todos los programas que escriben en ella, y qué puede dejar pasar igual.",
+    "Por qué una clave foránea escrita en la tabla puede no cumplirse, y cómo se comprueba."
+  ],
+  "construir": {
+    "que": "Las tablas de un consultorio ficticio, con ocho reglas convertidas en restricciones, y trece filas de prueba con la predicción de qué frena cada una. Además, el dictamen de cuatro reglas nuevas: cuáles puede cumplir la base y cuáles no.",
+    "comprobar": "Escribí cada predicción antes de correr el programa. Para cada regla probá una fila que tenga que entrar y otra casi igual que no. Si probás solo las malas, no te enterás de que una regla frena de más. Repetí la prueba de las claves foráneas en una consola nueva: si la hiciste una sola vez, no sabés si se cumplen en las otras conexiones."
+  },
+  "objetivos": [
+    "Convertir una regla escrita en palabras en las restricciones que la cumplen, sin frenar filas válidas.",
+    "Predecir qué restricción frena una fila, o por qué entra, también cuando falta un dato.",
+    "Comprobar si las claves foráneas se cumplen en una conexión y buscar las filas que ya las rompen.",
+    "Decidir si una regla se puede escribir con estas restricciones y decir quién la cuida si no."
+  ],
+  "minutos": 240,
+  "bibliografia": [
+    {
+      "ref": "sqlite-create",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§3.5 a 3.8: qué exige cada restricción y qué pasa con `NULL`. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "sqlite-foraneas",
+      "grupo": "base",
+      "para_que": "En inglés. El §2: por qué hay que activar las claves foráneas en cada conexión y cómo preguntar si quedaron."
+    },
+    {
+      "ref": "sqlite-strict",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§1 y 2: qué cambia `STRICT` y qué texto acepta igual en una columna de números."
+    },
+    {
+      "ref": "sqlite-rarezas",
+      "grupo": "base",
+      "para_que": "En inglés. El §5: la historia de las claves primarias que admiten `NULL`."
+    },
+    {
+      "ref": "sqlite-null",
+      "grupo": "base",
+      "para_que": "En inglés. La fila de la tabla sobre `NULL` en una columna `UNIQUE`. Sus pruebas de otros motores son viejas: no las tomes como lo que hacen hoy."
+    },
+    {
+      "ref": "sqlite-pragma",
+      "grupo": "base",
+      "para_que": "En inglés. Las entradas `foreign_keys` y `foreign_key_check`: qué quiere decir cada columna de la respuesta."
+    },
+    {
+      "ref": "sqlite-codigos",
+      "grupo": "base",
+      "para_que": "En inglés. La entrada 19, `SQLITE_CONSTRAINT`: el número que aparece al final de los mensajes."
+    },
+    {
+      "ref": "sqlite-fechas",
+      "grupo": "base",
+      "para_que": "En inglés. La función `date()`, que usa la regla 9 de la práctica para rechazar un día que no existe."
+    },
+    {
+      "ref": "watt-integridad",
+      "grupo": "base",
+      "para_que": "En inglés. Desde «Domain Integrity» hasta «Business Rules»: las mismas ideas sin depender de SQLite, y ejemplos de reglas que cuentan otras filas."
+    },
+    {
+      "ref": "pg-restricciones",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Las mismas restricciones en PostgreSQL, y `EXCLUDE`, que sirve para reglas como la de los turnos que se pisan."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un consultorio de podología guarda sus turnos en una base de datos. Los cargan una página web y un agente que lee los mensajes de los pacientes. El formulario de la página revisa todo antes de guardar. Un martes aparecen dos turnos en el mismo sillón a las 10:00 y otro de un paciente que no existe. Alguien dice: «Hay que pedirle al agente que revise mejor». ¿Dónde pondrías cada regla para que no vuelva a pasar, y por qué ahí? Nombrá un turno equivocado que tu solución dejaría pasar igual. ¿Con qué prueba comprobarías que funciona? Contestá sin buscar y explicá tu razonamiento. Anotá también qué resultado te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«Que revise mejor» (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "La regla la cumple la base (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién frena y qué dice (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué frena cada una y qué deja pasar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Ni de más ni de menos (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Que exista del otro lado (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Escrita no es cumplida (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-restricciones",
+      "verifica": "labs/08-restricciones/check.sh",
+      "titulo": "Trece filas y ocho reglas (125 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá en la tabla la columna de la que habla y mirá su tipo y sus reglas. Si la nota cuenta una prueba, fijate en qué conexión se hizo.",
+      "titulo": "Las notas de la base de pianos (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

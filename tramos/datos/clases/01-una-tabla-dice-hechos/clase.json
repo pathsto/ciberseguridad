@@ -1,0 +1,162 @@
+{
+  "id": "datos/01",
+  "titulo": "Una tabla dice hechos: filas, columnas y claves",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Buscar un contraejemplo de una afirmación con «toda», como en la clase 3 del tramo Lógica y matemática discreta.",
+    "Moverte entre carpetas y correr un comando en una terminal, como en el tramo Arquitectura de computadoras y sistemas operativos.",
+    "Abrir un archivo de texto en un editor, cambiar una línea y guardarlo. No hace falta saber SQL: la clase da todo escrito."
+  ],
+  "entender": [
+    "Por qué los datos pueden descartar una clave y nunca probarla, y quién decide entonces.",
+    "Por qué una fila rechazada por la base puede ser un hecho verdadero, y qué queda mal si nadie cuenta las que entraron."
+  ],
+  "construir": {
+    "que": "Una tabla con seis claves propuestas para una planilla de préstamos: qué dos filas descartan cada una, cuántas filas deja entrar la base y qué regla respalda la que elegís.",
+    "comprobar": "Antes de cargar los datos, escribí cuántas filas van a entrar con cada clave. Después agregá un préstamo que las reglas permitan y fijate si tu clave lo acepta. Si solo mirás que la carga terminó sin avisos, puede quedarte una clave que rechace un préstamo verdadero la semana que viene."
+  },
+  "objetivos": [
+    "Escribir qué hecho afirma cada fila de una tabla, y qué no dice.",
+    "Descartar una clave propuesta mostrando dos filas que coinciden en todas sus columnas.",
+    "Predecir qué filas rechaza SQLite con una clave dada, y comprobarlo contando las que entraron.",
+    "Justificar una clave con una regla de quienes usan los datos, y mostrar un caso permitido que rompería a otra."
+  ],
+  "requiere": [
+    "arquitectura-so/11"
+  ],
+  "minutos": 223,
+  "bibliografia": [
+    {
+      "ref": "watt-relacional",
+      "grupo": "base",
+      "para_que": "En inglés. «Column», «Domain» y «Records»: las palabras de la clase. La fórmula de «Relation» se puede saltear."
+    },
+    {
+      "ref": "watt-claves",
+      "grupo": "base",
+      "para_que": "En inglés. «Types of Keys»: clave candidata, compuesta y primaria. Fijate cuántas veces dice «suponiendo que»: cada clave depende de una regla."
+    },
+    {
+      "ref": "watt-integridad",
+      "grupo": "base",
+      "para_que": "En inglés. «Entity integrity» y «Business Rules»: por qué una clave primaria no puede tener huecos y de dónde salen las reglas."
+    },
+    {
+      "ref": "sqlite-create",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.5: qué exige `PRIMARY KEY` y cuándo rechaza una fila."
+    },
+    {
+      "ref": "sqlite-strict",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§1 y 2: qué controla `STRICT`. Mira el tipo de cada valor, no si tiene sentido."
+    },
+    {
+      "ref": "sqlite-consola",
+      "grupo": "base",
+      "para_que": "En inglés. La opción `.bail`, que viene apagada: por eso la consola sigue después de un aviso."
+    },
+    {
+      "ref": "sqlite-rarezas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §5: por qué en una tabla común de SQLite una clave primaria puede quedar vacía, y qué lo evita."
+    },
+    {
+      "ref": "swc-select",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Una base de ejemplo ya armada, para mirar qué tablas tiene y qué afirma cada fila."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. En un concurso de mermeladas, cada jurado prueba los frascos y les pone un puntaje. La planilla tiene una fila por puntaje, con tres columnas: frasco, jurado y puntaje. Al final de la tarde se cortó la luz y alguien volvió a cargar las últimas filas. Ahora hay dos filas iguales: frasco 14, Inés, 8. Y hay otras dos que dicen: frasco 30, Omar, 8, y frasco 30, Omar, 5. ¿Cuántas veces puntuó Inés el frasco 14? ¿Y Omar el 30? ¿Con qué te quedás en cada caso, y qué necesitarías saber para decidirlo? Si pudieras pedirle una sola cosa a la planilla, para que rechace sola la próxima fila que sobre, ¿qué regla le escribirías? Probá tu regla: ¿rechazaría algún puntaje verdadero? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Dos veces el mismo puntaje (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cada fila afirma un hecho (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué dice y qué no dice (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dos filas alcanzan para descartar una clave (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Buscar el par (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que los datos no pueden probar (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué regla la respalda (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/01-claves",
+      "verifica": "labs/01-claves/check.sh",
+      "titulo": "Qué distingue a un préstamo de otro (115 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá lo que observa en las seis filas de lo que concluye. Si habla de una clave, preguntate dos cosas: qué fila nueva permiten las reglas y esa clave rechazaría, y qué fila prohíben y esa clave dejaría entrar.",
+      "titulo": "Las notas sobre las cosechas (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

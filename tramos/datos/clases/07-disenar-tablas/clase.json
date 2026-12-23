@@ -1,0 +1,159 @@
+{
+  "id": "datos/07",
+  "titulo": "Diseñar tablas: cada dato en un solo lugar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decidir si una relación es una función, como en la clase 6 de Lógica y matemática discreta.",
+    "Moverte entre carpetas y correr una orden en una terminal, como en la clase 11 de Arquitectura de computadoras y sistemas operativos.",
+    "Leer una consulta corta de SQL. Lo que hace falta de claves y de uniones se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué un dato escrito en varias filas se puede contradecir, no tiene dónde ir o se pierde al borrar otra cosa.",
+    "Por qué que salgan las mismas filas al volver a unir prueba que no se perdió nada, y no que el diseño sea bueno."
+  ],
+  "construir": {
+    "que": "Dos planillas de un club ficticio partidas en tablas de SQLite, cada tabla con su clave, y una vista que las vuelve a unir y devuelve las mismas filas.",
+    "comprobar": "Antes de correr nada, anotá qué columna determina a cuál, con qué regla, y cuántas filas esperás. Compará las filas en los dos sentidos y también la cuenta: si mirás solo una, una fila repetida o perdida puede no verse. Después, probá con otras planillas que cumplan las mismas reglas: una columna puesta en el lugar equivocado puede dar bien con los datos de hoy."
+  },
+  "objetivos": [
+    "Anotar qué columna determina a cuál a partir de las reglas de una organización, y separar lo que las filas descartan de lo que solo decide una regla.",
+    "Mostrar con filas concretas un cambio que queda a medias, un dato que no se puede cargar y otro que se pierde al borrar.",
+    "Partir una planilla en tablas hasta la tercera forma normal, con la clave de cada una.",
+    "Comprobar que al unir las tablas salen las mismas filas, y decir qué no demuestra esa comprobación."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "watt-normalizacion",
+      "grupo": "base",
+      "para_que": "En inglés. Desde «First Normal Form» hasta «Third Normal Form»: el ejemplo que se sigue en la parte 1 de la práctica."
+    },
+    {
+      "ref": "watt-dependencias",
+      "grupo": "base",
+      "para_que": "En inglés. El comienzo, hasta «Rules of Functional Dependencies»: qué quiere decir que una columna determine a otra."
+    },
+    {
+      "ref": "normalizacion-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Los nombres de las claves y de las formas normales. Tiene frases confusas: contrastá las definiciones con el capítulo 12 de Watt."
+    },
+    {
+      "ref": "union-sin-perdida",
+      "grupo": "base",
+      "para_que": "En inglés. «Criteria»: qué tienen que compartir dos tablas para que al unirlas salgan las mismas filas."
+    },
+    {
+      "ref": "sqlite-select",
+      "grupo": "base",
+      "para_que": "En inglés. El §3 para `EXCEPT`, que saca las repetidas, y el §2.1 para `JOIN` y `LEFT JOIN`."
+    },
+    {
+      "ref": "sqlite-rarezas",
+      "grupo": "base",
+      "para_que": "En inglés. El §5: por qué una clave puede quedar vacía en SQLite y qué pasa con una columna `INTEGER PRIMARY KEY`, como en la parte 5."
+    },
+    {
+      "ref": "sqlite-consola",
+      "grupo": "base",
+      "para_que": "En inglés. Las órdenes `.read`, `.mode` y `.headers` y la opción `-bail`, que se usan en la práctica."
+    },
+    {
+      "ref": "watt-integridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Business Rules»: cómo una regla de la organización pasa a ser algo que la base hace cumplir."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La llave de Loma (10 min)",
+      "texto": "Caso ficticio. Un club de observación de aves anota sus recorridas en una planilla. Hay una fila por persona y por recorrida, y cada fila dice la fecha, el sitio, quién guarda la llave de ese sitio, el nombre y el teléfono de la persona y qué tarea cumple. Cambia quien guarda la llave de Loma, un sitio que se usó en varias recorridas. Alguien corrige la fila de la próxima recorrida. ¿Qué dice ahora la planilla? ¿Qué otras cosas pueden salir mal con una planilla así cuando se suma un sitio o se borra una recorrida? ¿Qué datos guardarías en lugares separados, y cómo comprobarías después que no perdiste nada? Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una planilla que se contradice (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué determina a qué (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres preguntas para partir una planilla (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué columna se va (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Volver a unir y contar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Las mismas filas (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-disenar-tablas",
+      "verifica": "labs/07-disenar-tablas/check.sh",
+      "titulo": "Partir una planilla y volver a unirla (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate de qué depende ese dato según las reglas del club. Después fijate si lo que se da por comprobado sale de una regla o de las filas de hoy.",
+      "titulo": "Las notas de quien partió la planilla (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

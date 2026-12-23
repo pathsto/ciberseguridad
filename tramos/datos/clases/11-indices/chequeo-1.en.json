@@ -1,0 +1,32 @@
+{
+  "original": "798fda8d01a1",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A table `turnos`, of appointments, is loaded in order of arrival. It has 50,000 rows, `id` is its primary key and there is no index. Someone asks for `WHERE paciente = 'R-118'`. That patient has three appointments, and all three are among the first hundred rows. How much does SQLite read?",
+      "opciones": [
+        "About a hundred rows: once it has found the three appointments it doesn’t need to go on",
+        "All 50,000: nothing tells it there isn’t another one after the third",
+        "Three rows: the primary key lets it go straight to each appointment"
+      ],
+      "explicacion": "All 50,000. You know that the three appointments are at the start; the database doesn’t. Without a list sorted by patient, the only way to be sure there isn’t a fourth is to reach the end. The first option is the most common mistake: it assumes SQLite knows how many there are. The primary key sorts by `id`, and the condition is on another column: that order doesn’t help."
+    },
+    "c1-2": {
+      "enunciado": "On that same `turnos` table, still with no indexes, you ask for the plan of `SELECT paciente FROM turnos WHERE id = 31200`. What do you expect?",
+      "opciones": [
+        "SEARCH, because the table is already sorted by that column",
+        "SCAN, because nobody has created an index on that table yet",
+        "SCAN, because the column asked for is `paciente` and not `id`"
+      ],
+      "explicacion": "SEARCH. A table with `INTEGER PRIMARY KEY` is stored in the order of that number, and in something sorted you can go to the place. Not every SEARCH needs an index created separately. The third option looks at the wrong column: what decides how to get there is the condition, the `WHERE`, not what is shown."
+    },
+    "c1-3": {
+      "enunciado": "You create an index on `turnos (paciente)`, and the plan for the search by patient goes from SCAN to SEARCH. What does that change tell you, on its own?",
+      "opciones": [
+        "That the query now returns fewer rows than before",
+        "That the query now takes half the time, or less, than before",
+        "That SQLite is going to go to one part instead of going through everything"
+      ],
+      "explicacion": "The third. The plan says **how** it searches. It doesn’t say how many rows come out, which have to be the same, or how long it takes. Time has to be measured, and it depends on how big that part is: in the third reading you’ll see a SEARCH that saves nothing."
+    }
+  }
+}
