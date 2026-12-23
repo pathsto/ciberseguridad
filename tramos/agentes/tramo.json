@@ -59,6 +59,7 @@
     {
       "numero": 5,
       "titulo": "Memoria: qué se guarda y quién lo puede cambiar",
+      "carpeta": "05-memoria",
       "practica": "Qué se aprende: separar el estado de la tarea, que lleva el programa, de las notas que el modelo propone recordar. Leer «Entendiendo la Memoria de los Agentes de IA» en la lección 13 de Agentes de IA para principiantes y, en inglés, el factor 5 de 12-Factor Agents y «Memory & Context Security» en la guía de seguridad de agentes de OWASP. Guardar en SQLite los pasos hechos de una tarea y las notas, cada una con origen, fecha, vencimiento y a quién pertenece. Cortar el programa entre dos pasos, con el primero ya anotado, volver a abrirlo y comprobar que sigue por el paso que faltaba. Después, resolver seis notas guardadas: una vencida, dos que se contradicen (manda la que salió de la base; si las dos tienen el mismo origen, la más nueva), una de otra persona, una que el modelo dedujo sin fuente y una que se puede usar. Resultado: el programa que retoma, la regla para usar o descartar una nota y la decisión de las seis con el campo que la justifica. Recuerda en una frase que el modelo solo ve lo que se le manda; no necesita hecha la clase 4."
     },
     {
