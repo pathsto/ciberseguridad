@@ -1,0 +1,96 @@
+{
+  "original": "7b40bb7a53a6",
+  "titulo": "Integrative review",
+  "objetivos": [
+    "Choose a tool from what has to be protected, against whom and for how long, and name what it leaves uncovered.",
+    "Find in an exchange the data that changes a decision and isn't checked against anything.",
+    "Fix it by using, moving or removing what's already there, and justify when a new piece really is needed.",
+    "Write a test table before running it, with the control and the reason for each rejection."
+  ],
+  "saber_antes": [
+    "Say what each tool from classes 1 to 12 of this stage gives and doesn't give: hash, MAC, authenticated encryption, slow function, key derivation, HPKE, signature and certificate. The first reading brings them together in a table.",
+    "Check a signature with a list of keys kept apart, and separate authentic from current, as in class 11.",
+    "Decide what is done with a retired or exposed key, and with an aging algorithm, as in classes 13 and 14.",
+    "Write a negative test with its control, as in class 15. The commands and what the Python program uses are explained again."
+  ],
+  "entender": [
+    "Why an exchange with good algorithms can fail because of where each piece of data goes.",
+    "How to tell whether a system is missing a piece or whether using, moving or removing what it already has is enough."
+  ],
+  "construir": {
+    "que": "A fictional exchange of files between a workshop and an agent, fixed without adding keys or algorithms, and the test table for your stage project.",
+    "comprobar": "Write the table before running it: each row says whether it's accepted or for what reason it's rejected. With the unfixed program, several rows have to come out different; at the end, none. The checker also tests deliveries that aren't in the table."
+  },
+  "bibliografia": {
+    "nist-criptografia": {
+      "para_que": "In English. §4.5 is the reading of the practice: when a secret key is the better choice, when public keys are, and why they're combined. It's from 2020, before the post-quantum standards."
+    },
+    "claves-nist": {
+      "para_que": "In English. §5.3.4: why the public key can go on checking after the private one has stopped signing."
+    },
+    "hpke-rfc": {
+      "para_que": "In English. §9.1: which modes say who sent it, and what HPKE doesn't promise."
+    },
+    "aead-rfc": {
+      "para_que": "In English. §2.1: what associated data is, used by the example in the second reading."
+    },
+    "evidencia-agentes-owasp": {
+      "para_que": "In English. The introduction and questions 1 and 6: what a signed record says, what it doesn't, and who can forge it."
+    },
+    "transicion-nist": {
+      "para_que": "In English. §4: the timeline for leaving pre-quantum public-key cryptography."
+    },
+    "comunicado-nist": {
+      "para_que": "In English. The announcement of a more aggressive timeline. Check whether it's out yet."
+    },
+    "cryptography-hpke": {
+      "para_que": "In English. The functions the lab encrypts with."
+    },
+    "cryptography-mldsa": {
+      "para_que": "In English. How to sign and check, and what the context is for."
+    },
+    "claves-owasp": {
+      "para_que": "In English. “Key Compromise and Recovery” helps you complete your project's key inventory."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Let's add another key” (8 min)",
+      "texto": "Fictional case. A workshop cuts wooden jigsaw puzzles with secret designs. The office sends each design to the machine, encrypted and with a signed order. One day the machine cut a design nobody had approved. The manager says: “The encryption and the signature weren't enough. Let's add another key and another algorithm.” Do you accept? Imagine two different ways it could have happened even though the encryption and the signature work properly. Then write what you would look at first and what would make you accept the proposal. Answer without looking anything up and explain your reasoning. Keep your answer: you'll go back to it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (8 min)"
+    },
+    "lectura": {
+      "titulo": "First the need, then the piece (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What is enough? (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where each piece of data goes (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Move, use or add (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The table before the program (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What does that row show? (6 min)"
+    },
+    "practica": {
+      "titulo": "The jigsaw workshop (160 min)"
+    },
+    "error": {
+      "titulo": "The report on the maze (18 min)",
+      "pista": "For each statement, ask yourself what someone who knows the public key and can write to the folder could do. If it's about a test, ask yourself which bad program would give the same."
+    },
+    "final": {
+      "titulo": "New cases from the whole stage (37 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (17 min)"
+    }
+  }
+}

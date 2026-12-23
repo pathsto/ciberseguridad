@@ -1,0 +1,126 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una pista de patinaje manda un código de 6 dígitos para cambiar la contraseña. Sale de `secrets` y vence a los 10 minutos. No hay tope de intentos, y su sistema responde 2.000 intentos por segundo. ¿Qué cambio importa más contra quien prueba códigos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar el código con una función lenta",
+        "Cortar después de unos pocos intentos",
+        "Sacar los dígitos de otro generador"
+      ],
+      "correcta": 1,
+      "explicacion": "El tope. Hay un millón de códigos, y en 600 segundos entran 1.200.000 intentos: alcanza para probarlos todos. El generador es bueno y no cambia cuántos hay. La función lenta protege si alguien se lleva la tabla, y acá los intentos van contra el sistema que está andando. Un código corto sirve solo si alguien cuenta los intentos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un quiosco de helados manda sus ventas con AES-GCM. El nonce es un contador que se guarda bien en el disco y va por 5.000. Para abrir otro quiosco, copian el disco entero al segundo equipo. ¿Qué pasa cuando los dos venden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repiten nonces: el segundo necesita su propia clave",
+        "Nada: en cada equipo el contador sigue subiendo sin repetirse",
+        "La central rechaza las ventas del segundo con `InvalidTag`"
+      ],
+      "correcta": 0,
+      "explicacion": "Repiten. Los dos cifran la venta 5.001 con la misma clave y el mismo nonce, y textos distintos. Cada contador anda bien si se lo mira solo; la regla habla de la **clave**, y ahora la usan dos equipos. La central no nota nada, porque los dos mensajes son auténticos y abren. Lo más simple es una clave por quiosco. Repartir los nonces, con el número de equipo adentro, también sirve."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Dos estudios de animación acuerdan una clave con ML-KEM-768. Uno manda su clave pública por un chat. Después le manda por el mismo chat la huella de esa clave. El otro la calcula y coincide. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie cambió la clave en el camino",
+        "Que la clave es de ML-KEM y por eso no se puede sustituir",
+        "Que la huella es la de la clave que llegó, y nada más"
+      ],
+      "correcta": 2,
+      "explicacion": "Que las dos cosas que llegaron van juntas. Quien pueda cambiar los mensajes del chat cambia la clave y también la huella. ML-KEM protege el secreto frente a quien mira; no dice de quién es la clave pública. La comparación sirve si la huella va por otro camino que esa persona no controle, por ejemplo una llamada donde se reconocen la voz."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una red de relojes de ajedrez firma los resultados. A un reloj le copiaron la clave, y la autoridad anuló ayer su certificado. Hoy la mesa corre `openssl verify` con la raíz y la intermedia correctas, y contesta `OK`. ¿Cuál es la explicación más directa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la anulación tarda unos días en llegar al certificado",
+        "Que nadie le pidió que mirara la lista de revocación",
+        "Que la clave copiada todavía no se usó"
+      ],
+      "correcta": 1,
+      "explicacion": "Que nadie se lo pidió. Anular no cambia el certificado, que sigue bien firmado y dentro de sus fechas: agrega su número a una lista. Si quien verifica no la consulta, la anulación no tiene efecto. No es cuestión de esperar, porque al certificado no le llega nada. Y `verify` no sabe quién usó la clave. Hay que pedirle que mire la lista y decidir qué se hace si la lista falta."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un archivo de paisajes sonoros firmó en marzo una lista con el hash de 900 grabaciones. Hoy la firma de la lista pasa, con la clave de siempre. Una grabación no coincide con su hash. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien la alteró a propósito",
+        "Que la lista ya no sirve para las otras 899",
+        "Que no es la misma que se anotó en marzo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no es la misma que se anotó. El hash dice que los bytes son otros y la firma dice que la lista no cambió. Ninguno dice por qué: puede ser un disco que falla, alguien que volvió a exportar el audio o un cambio a propósito. Para las otras la lista sirve igual. El próximo paso es buscar una copia de marzo y mirar quién escribió en la carpeta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un astillero de veleros tiene planos que deben seguir secretos hasta 2041. Cada plano va cifrado con AES-256-GCM, y la clave de cada uno viaja cifrada con RSA-3072. Para «quedar cubiertos», proponen pasar a RSA-4096. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "No resuelve: falta pasar a algo como ML-KEM",
+        "Alcanza: con esa cantidad de bits llega hasta 2041",
+        "No hace falta: a los planos los protege AES-256"
+      ],
+      "correcta": 0,
+      "explicacion": "No resuelve. Una computadora cuántica grande rompería RSA con cualquiera de esos tamaños, y alguien puede guardar hoy los archivos para abrirlos después. AES-256 no es el problema. Pero quien obtenga la clave que viaja con RSA abre el plano sin romper AES: manda el eslabón más débil. El calendario del NIST, que obliga a organismos federales de Estados Unidos y para el astillero es una referencia, trata igual a los dos tamaños. Lo que ya se copió no se arregla."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. Un agente abre las jaulas de un refugio de aves para limpiarlas, con órdenes firmadas. Quien lo programó muestra su tabla de pruebas:\n\n| Caso | Esperado | Dio |\n| --- | --- | --- |\n| Orden con una letra cambiada | Rechaza | Rechaza |\n| Orden firmada por alguien de afuera | Rechaza | Rechaza |\n| Orden para otro agente | Rechaza | Rechaza |\n\nDescribí **un** programa malo que pasaría la tabla entera. Después agregá las dos filas que más falta hacen y explicá por qué esas.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Un programa que rechaza todo pasa la tabla. Primera fila: la orden intacta se acepta. Es el control, y sin ella los otros tres rechazos no dicen nada. Segunda: la misma orden, por segunda vez, se rechaza por repetida, porque una firma no se gasta y abrir una jaula de nuevo puede soltar un ave. También vale una orden vencida, firmada así. En las tres que ya están agregaría el motivo.",
+      "explicacion": "Fijate si tu respuesta tiene estas tres cosas: un programa malo que de verdad da los tres rechazos, el control de la orden buena y un caso que la firma sola no frena, como repetida o vencida. Agregar más alteraciones es lo que sale primero, y suma filas que rechazaría cualquiera, también el programa que no abre nunca. Si elegiste «clave retirada» como segunda, también está bien: decí qué la frenaría."
+    },
+    {
+      "id": "final-8",
+      "enunciado": "Caso ficticio. En un sello discográfico, un servidor cifra las canciones nuevas para la clave pública de la dirección y borra los originales. Los originales pasan por él antes de cifrarse. La privada nunca estuvo ahí. Desde el martes, alguien controla ese servidor. ¿Qué consigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque para leer hace falta la clave privada",
+        "Las canciones que pasen desde el martes, y no las copias viejas",
+        "Todas las canciones, porque controla el equipo que las cifró"
+      ],
+      "correcta": 1,
+      "explicacion": "Las que pasen desde el martes. Las lee antes de que se cifren. Las copias viejas siguen cerradas: el servidor solo tiene la clave pública, y con ella no se abre. Esa es la ventaja de este diseño, y tiene ese límite. Además puede fabricar copias falsas, porque para cifrar alcanza con la pública, y borrar las que hay. Si los originales no se borraron de verdad, también puede encontrarlos."
+    },
+    {
+      "id": "final-9",
+      "enunciado": "Caso ficticio. Un teatro de sombras y su imprenta comparten una clave que nadie más tiene. Cada pedido lleva un MAC que cubre el texto, el número y la fecha, y los dos lados comprueban todo. Confían entre sí y nunca tuvieron una discusión. Una consultora dice: «Un MAC es inseguro, pasen a firmas». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tiene razón: un MAC no detecta si cambian el pedido en el camino",
+        "Conviene sumar la firma y dejar el MAC, para cubrir las dos cosas",
+        "Alcanza, si no hay que mostrar a otros quién lo escribió"
+      ],
+      "correcta": 2,
+      "explicacion": "Alcanza. El MAC detecta cambios y dice que lo escribió uno de los dos, y el número y la fecha frenan las repeticiones. Lo que no puede es distinguir entre ellos, porque los dos tienen la clave. Hoy nadie necesita eso. Si mañana hay que mostrarle un pedido a alguien de afuera, la firma cubre esa necesidad, y entonces el MAC sobra. «Inseguro», sin decir frente a quién, no es un motivo."
+    },
+    {
+      "id": "final-10",
+      "enunciado": "Caso ficticio. A un laboratorio que fecha maderas antiguas le copiaron la clave con la que firma informes. No se sabe cuándo. Ayer la retiró. Hoy alguien presenta un informe firmado con esa clave, con fecha de hace seis meses, y la firma pasa. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Busco otra prueba de que ya existía hace seis meses",
+        "Lo acepto: es de antes de que retiraran la clave",
+        "Lo doy por falso: lo firmado con una clave copiada no vale"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar otra prueba. La fecha la escribió quien firmó, y desde que hay una copia de la clave pudo ser cualquiera, hoy mismo. Que la firma pase ya no separa un informe verdadero de uno inventado. Tampoco se puede dar por falso: los informes verdaderos de hace seis meses llevan la misma clave. Lo decide un registro que quien copió la clave no haya podido tocar."
+    },
+    {
+      "id": "final-11",
+      "enunciado": "Caso ficticio. Seis refugios de montaña le mandan cada noche a la central la lista de quienes duermen ahí. Son datos personales. Pueden robar la computadora de un refugio. La central tiene que saber de qué refugio vino cada lista, y que es la de esta noche. Los mensajes pasan por una carpeta que lee y escribe gente de afuera.\n\nEscribí: qué piezas usás y para qué, qué datos van adentro de cada una, qué pieza **no** agregarías aunque suene bien, y dos cosas que quedan sin cubrir.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Cada refugio cifra la lista con HPKE para la clave pública de la central, así una computadora robada no abre las listas mandadas. Cada refugio tiene su propia clave de firmar, y la central guarda las seis públicas en una lista. Se firma un texto con el nombre del refugio, la fecha y el hash de la lista cifrada. La central mira que la clave sea la de ese refugio, que la fecha sea la de hoy y que no haya otra lista aceptada. No agrego un certificado: son seis claves y una lista alcanza. Queda sin cubrir que alguien borre un mensaje, aunque la central puede notar que falta uno, y lo que haga quien robe la computadora hasta que se retire su clave, además de los datos sin cifrar que haya en ella.",
+      "explicacion": "Compará por necesidad, no por nombre. ¿Quién no puede leerla? ¿Con qué distinguís un refugio de otro? ¿La fecha y el refugio están adentro de algo que se comprueba? ¿La lista está atada a esa firma? Otro diseño bueno usa AES-GCM con una clave distinta por refugio, y el refugio y la fecha como datos asociados: tiene menos piezas, y quien robe la computadora abre las listas viejas de ese refugio que haya copiado. Si lo elegiste, anotalo entre lo que queda sin cubrir. Una sola clave para los seis no cumple: no distingue refugios."
+    }
+  ]
+}
