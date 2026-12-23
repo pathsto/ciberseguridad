@@ -254,13 +254,35 @@
       "revisado": null
     },
     {
+      "id": "sqlite-insert",
+      "titulo": "SQLite: INSERT",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_insert.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la primera forma del §1, con VALUES. Dice que una columna que no se nombra recibe su valor por defecto, o NULL si no tiene.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-attach",
+      "titulo": "SQLite: ATTACH DATABASE",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/lang_attach.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: el §1 y el comienzo del §2. Permite abrir dos bases a la vez y nombrar la tabla de cada una: así se compara una copia con la original.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sqlite-returning",
       "titulo": "SQLite: RETURNING",
       "autor": "Proyecto SQLite",
       "url": "https://www.sqlite.org/lang_returning.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 6. Leído: el comienzo del §2. En INSERT y UPDATE devuelve los valores nuevos y en DELETE los anteriores. No informa lo que cambian un trigger o una clave foránea.",
+      "por_que": "Clase 6. Leído: los §§1, 2 y 2.1 y las limitaciones del §3. En INSERT y UPDATE devuelve los valores nuevos y en DELETE los anteriores. No informa lo que cambian un trigger o una clave foránea, y no promete un orden.",
       "tipo": "documento",
       "revisado": null
     },

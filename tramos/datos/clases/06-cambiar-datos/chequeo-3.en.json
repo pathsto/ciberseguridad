@@ -1,0 +1,32 @@
+{
+  "original": "7540b0068574",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a cooperative’s `cuentas` (accounts) table, your `SELECT` showed 3 accounts to deactivate. You wrote the `UPDATE`, and `RETURNING` gave back 240 rows with `activa` (active) set to 0. You have a copy from a while ago. What do you do first?",
+      "opciones": [
+        "I run `UPDATE cuentas SET activa = 1;` to undo it and start again",
+        "I go on with the next request: the 3 accounts that mattered are right",
+        "I stop, run nothing else and look in the copy for the ones that were active before"
+      ],
+      "explicacion": "Stop and look at the copy. The first option seems to undo the change and makes another one: it also activates the accounts that were already deactivated, perhaps for a good reason. Each row’s value before the change is only in the copy. The second looks at the rows in the request and forgets the other 237. If there were good changes in the meantime, replacing the database with the copy isn’t enough either: only the damaged accounts have to get their value back."
+    },
+    "c3-2": {
+      "enunciado": "Three people review their changes in different ways. Which one has a chance of stopping an `UPDATE` without `WHERE` **before** it touches the table?",
+      "opciones": [
+        "The one who builds the `UPDATE` on their `SELECT`, with the same `WHERE`, and rereads it without the `;`",
+        "The one who adds `RETURNING *` to every `UPDATE` and counts the rows it gives back",
+        "The one who compares the table with a copy of the original after every change"
+      ],
+      "explicacion": "The first. They work while the change hasn’t run yet. The other two discover the mistake, and that is worth a lot, but once it has happened: `RETURNING` arrives with the rows already changed, and the comparison, later. Neither kind replaces the other. The one that stops it can fail through carelessness, and the ones that warn are what show that it failed."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a theater’s database, a rule says that when a show is deleted its performances, which are in another table, are deleted too. You delete a show: the `SELECT` displayed 1 row and `RETURNING` gave back 1. How do you know how many performances went with it?",
+      "opciones": [
+        "From what `RETURNING` gave back: if anything else had gone, it would show it",
+        "By comparing the performances table with the one in a copy made before",
+        "By comparing the shows table with the one in a copy made before"
+      ],
+      "explicacion": "By comparing the performances table. `RETURNING` reports only the rows your statement touched, and your statement was about shows. What the database did on its own in another table doesn’t appear there. Comparing the shows table displays the missing show, which you already knew about. The 1 and the 1 match and are true: they answer about a single table. Before deleting, it’s also worth looking at which rows in other tables name the one that is going."
+    }
+  }
+}

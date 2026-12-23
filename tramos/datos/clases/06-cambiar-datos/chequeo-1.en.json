@@ -1,0 +1,32 @@
+{
+  "original": "d5138f4b4848",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a library’s database, you are asked: “Paula no longer comes, take her off the list of readers”. `SELECT * FROM lectores WHERE nombre = 'Paula';` shows two rows, with different surnames. What do you do?",
+      "opciones": [
+        "I delete with that condition: the request says Paula, and both have that name",
+        "I don’t delete yet: I find out which of the two is the one who stopped coming",
+        "I delete the one with the lowest `id`, because she was the first to sign up"
+      ],
+      "explicacion": "You don’t delete yet. The request was about one person and your condition finds two: that difference is enough to stop. The first option obeys the word and removes someone who still comes. The third chooses with a piece of data the request doesn’t name: a lower `id` doesn’t say who stopped coming. Once you know which one it is, the condition can use her `id`, which isn’t repeated."
+    },
+    "c1-2": {
+      "enunciado": "You run `UPDATE lectores SET sede = 'Norte' WHERE id = 31 RETURNING *;` and it gives back row 31 with `sede` (branch) set to `Norte`. What does that `Norte` tell you?",
+      "opciones": [
+        "Which branch the person was recorded in after the change",
+        "Which branch the person was recorded in before the change",
+        "That the person was in another branch and has now moved to Norte"
+      ],
+      "explicacion": "Which branch it ended up as. In an `UPDATE`, `RETURNING` shows the values from after. The second option describes what it does in a `DELETE`, where the row is no longer there and it shows what it was like. The third adds something the output doesn’t say: if the person was already in Norte, you would see exactly the same thing."
+    },
+    "c1-3": {
+      "enunciado": "You run `DELETE FROM lectores WHERE id = 310 RETURNING *;`. No row appears and no error either. What happened?",
+      "opciones": [
+        "Row 310 was deleted, and that’s why there’s nothing left to show",
+        "There was an error in the condition, but the shell didn’t show it",
+        "No row had that `id`, so nothing was deleted"
+      ],
+      "explicacion": "Nothing was deleted. If it had deleted a row, `RETURNING` would have shown what it was like. That nobody meets the condition isn’t an error for SQLite. The first option is the easiest confusion: it seems logical that what was deleted can’t be seen, but `RETURNING` is there precisely to show it. The next step is to go back to the request and see whether the number was 31 or 310."
+    }
+  }
+}
