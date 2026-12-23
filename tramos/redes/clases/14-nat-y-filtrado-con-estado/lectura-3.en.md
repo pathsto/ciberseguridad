@@ -1,5 +1,5 @@
 ---
-original: cc23da970454
+original: 4ffe0ca15ab6
 ---
 # What you closed on IPv4
 
@@ -42,7 +42,7 @@ Neighbor messages aren’t signed, so letting them through doesn’t make them t
 
 A `forward` rule decides only about what crosses the router. Testing the `catalogo` from the `caja` doesn’t test it: both are on the same network and their packets don’t go through there. Testing from the router itself doesn’t work either, because what it creates goes out through another chain.
 
-To check that something is closed you have to try it **from the other side**, on your own network, **over IPv4 and over IPv6**, and with an attempt that has to work next to the one that has to fail. If both fail, it may be that there is no path and the filter has nothing to do with it.
+To check that something is closed you have to try it **from the other side**, on your own network, **over IPv4 and over IPv6**, and with an attempt that has to work next to the one that has to fail. If both fail, it may be that there is no path and the filter has nothing to do with it. And whatever you expect to see closed needs something there to reply: a port nobody is listening on doesn’t open either, filter or no filter.
 
 ## Decide without help
 
@@ -53,8 +53,8 @@ Before the check, write down what the data rules out, which message you suspect 
 ## To take with you
 
 - NAT changes addresses and ports with a table. What has no entry isn’t translated, and that isn’t the same as filtering it.
-- The first rule that matches decides. If none matches, the policy decides: `drop` is the better choice.
+- In each chain, the first rule that matches decides. If none matches, the policy decides: `drop` is the better choice.
 - `established,related` lets the replies and the notices come back without opening ports.
 - What you closed on IPv4 has to be closed and tested on IPv6, without cutting off the neighbor messages or the size notice.
 
-> **Source:** which packets each table family and each chain sees, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). Which messages must not be dropped, from §4.3.1 (what crosses) and §4.4.1 (what goes to the router) of [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). The size notice, from §3.2 of [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443.html). That Linux doesn’t track neighbor messages, from [`nf_conntrack_proto_icmpv6.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_icmpv6.c), in Linux 6.12; that an ICMP notice is `related`, from [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html). That IPv4 and IPv6 have to be filtered alike, from §4.1.2 of NIST’s [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf). The cases and the table are our own.
+> **Source:** which packets each table family and each chain sees, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). Which messages must not be dropped, from §4.3.1 (what crosses) and §4.4.1 (what goes to the router) of [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). The size notice, from §3.2 of [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443.html). That Linux doesn’t track neighbor messages, from [`nf_conntrack_proto_icmpv6.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_icmpv6.c), in Linux 6.12; that an ICMP notice is `related`, from [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html), another tool’s manual with the same states. That IPv4 and IPv6 have to be filtered alike, from §4.1.2 of NIST’s [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf). The cases and the table are our own.

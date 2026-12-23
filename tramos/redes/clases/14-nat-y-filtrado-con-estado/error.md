@@ -20,14 +20,14 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 
 > **Notas para mantener el router**
 >
-> 1. Si la caja y la tableta usan el mismo puerto contra el mismo servidor, el router cambia uno. Por eso el puerto que se ve afuera no alcanza para saber qué equipo fue.
+> 1. Si la caja y la tableta usan el mismo puerto de origen contra el mismo puerto del mismo servidor, el router cambia uno. Por eso el puerto que se ve afuera no alcanza para saber qué equipo fue.
 > 2. La regla 4 tiene mal la dirección: lo que llega de afuera dice `203.0.113.5`, así que ahí tiene que ir esa.
-> 3. Un paquete que llegue por el cable de afuera escrito a `192.168.30.20:5432` no lo frena la traducción. Acá lo frena la política.
-> 4. La tabla es `inet`. Por IPv6, la caja puede abrir TCP 443 afuera con la regla 3, pero desde afuera nadie abre el catálogo, porque la regla 4 habla de una dirección de IPv4.
-> 5. La regla 2 no se puede sacar: sin ella, un `SYN-ACK` que nadie pidió le llegaría a la caja.
+> 3. Para que llegue el aviso *Packet Too Big* de una descarga por IPv6 hace falta una regla en `input`, igual que para los mensajes de vecinos.
+> 4. La tabla es `inet`. Por IPv6, la caja puede abrir TCP 443 afuera con la regla 3, pero nadie de afuera abre el catálogo. Para abrir solo ese equipo hay que sumar otra regla, con su dirección de IPv6.
+> 5. Un paquete que llegue por el cable de afuera escrito a `192.168.30.20:5432` no lo frena la traducción. Acá lo frena la política.
 > 6. Que la caja abra el catálogo no prueba la regla 4, porque esos paquetes no cruzan el router.
-> 7. Si se agrega, justo después de la regla 1, una que descarta todo lo de la tableta, las conexiones que la tableta ya tenía abiertas siguen andando.
-> 8. Para que llegue el aviso *Packet Too Big* de una descarga por IPv6 hace falta una regla en `input`, igual que para los mensajes de vecinos.
-> 9. Este archivo no filtra lo que va dirigido al propio router: la política `drop` de `forward` no lo alcanza.
+> 7. La regla 2 no se puede sacar: sin ella, un `SYN-ACK` que nadie pidió le llegaría a la caja.
+> 8. Si se agrega, justo después de la regla 1, una que descarta todo lo de la tableta, las conexiones que la tableta ya tenía abiertas siguen andando.
+> 9. Este archivo no filtra lo que va dirigido al propio router. Hay que sumar una cadena `input`: la política `drop` de `forward` no lo alcanza.
 
 La próxima persona va a trabajar con estas notas: lo que no corrijas, lo va a creer.

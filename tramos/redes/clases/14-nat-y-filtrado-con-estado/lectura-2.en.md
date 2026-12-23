@@ -1,5 +1,5 @@
 ---
-original: 858781347b27
+original: d3ba4d79f111
 ---
 # The first rule that matches decides
 
@@ -42,6 +42,8 @@ table inet filtro {
 
 They are read from top to bottom. **The first one that matches decides, and the ones after it aren’t looked at.** It’s the opposite of the routing table, where the most specific one won regardless of order.
 
+That holds within one chain. If there is another chain at the same point, an `accept` in the first isn’t enough: the other one looks at the packet too. A `drop` is final.
+
 ## A worked case
 
 Five packets, in this order, with the table empty at the start. It was calculated by `filtro.py`, the practice’s program:
@@ -80,4 +82,4 @@ The tablet still opens pages. Complete the last column:
 | just before rule 3 | … | … |
 | just before rule 3, with a download on the tablet already under way | the download … | … |
 
-> **Source:** why connections have to be remembered, and discarding everything except what is allowed, from §8.5.6 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/security/systems.html), by Larry Peterson and Bruce Davie, and from §2.1.2 of NIST’s [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf). The states, from [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html); that a stray `SYN-ACK` is invalid, from [`nf_conntrack_proto_tcp.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_tcp.c), in Linux 6.12. The chains, the policy and when translation happens, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). The case, the rules and the tables are our own.
+> **Source:** why connections have to be remembered, and discarding everything except what is allowed, from §8.5.6 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/security/systems.html), by Larry Peterson and Bruce Davie, and from §2.1.2 of NIST’s [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf). The states, from [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html), another tool’s manual, which uses the same states; that a stray `SYN-ACK` is invalid, from [`nf_conntrack_proto_tcp.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_tcp.c), in Linux 6.12. The chains, the policy, what happens when there is more than one chain and when translation happens, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). The case, the rules and the tables are our own.

@@ -1,5 +1,5 @@
 ---
-original: ddc9037337dc
+original: 994eec8e0536
 ---
 # Two addresses for the same connection
 
@@ -55,13 +55,15 @@ And if there is no entry and no fixed rule? The packet says `203.0.113.5`, which
 
 ## That isn’t a filter
 
+In class 6 you separated two questions: whether a machine can be named and whether it’s let in. NAT affects the first.
+
 It looks like protection, and it half is. Look at what produces it: the router doesn’t know whom to give the packet to. No one decided that it shouldn’t go through. That’s why it fails as soon as something changes:
 
 - **The packet already says whom.** A machine connected to the same outside cable, for example the provider’s, can send the router a packet with destination `192.168.30.20`. There is nothing to translate and the router knows how to get there. If no rule stops it, the router forwards it.
 - **The entry is open to more than one.** Linux looks for all five pieces of data: only whoever was already in the conversation gets in. Other routers, with UDP, let anyone write to a port that is in use.
 - **It doesn’t look at what goes out.** It translates any connection that starts inside.
 
-NIST’s guide on firewalls puts it like this: NAT should be thought of as a form of routing, not as a type of firewall. What decides what goes through is a filter, and that’s the topic of the next block.
+NIST’s guide on firewalls puts it like this: NAT should be thought of as a form of routing, not as a type of firewall. The same guide recognizes what NAT does provide, that someone outside can’t start a conversation, and says a stateful filter achieves the same. What decides what goes through is a filter, and that’s the topic of the next block.
 
 ## Entries expire
 

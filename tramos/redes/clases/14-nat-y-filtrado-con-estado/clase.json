@@ -1,12 +1,12 @@
 {
   "id": "redes/14",
   "titulo": "NAT y filtrado con estado",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "estado": "borrador",
   "saber_antes": [
-    "Explicar qué separa un network namespace, como en la clase 10 de Arquitectura de computadoras y sistemas operativos.",
-    "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura.",
-    "Leer una dirección con su prefijo y una tabla de rutas corta. Lo que hace falta de puertos y de TCP se recuerda en la primera lectura."
+    "Leer una tabla de rutas, decir a quién le llega el aviso de que un paquete no entra y cómo encuentra IPv6 a un vecino, como en las clases 4, 5 y 6 de este tramo.",
+    "Reconocer los paquetes que abren una conexión TCP, como en la clase 8.",
+    "Decir qué acepta un programa que escucha en una dirección y un puerto, como en la clase 13 de Arquitectura de computadoras y sistemas operativos. Los network namespaces, de su clase 10, hacen falta solo para la parte optativa."
   ],
   "entender": [
     "Por qué que un paquete no llegue porque el router no sabe a quién dárselo no es lo mismo que haberlo prohibido.",
@@ -23,9 +23,10 @@
     "Elegir una prueba, y desde dónde hacerla, que muestre si algo está cerrado."
   ],
   "requiere": [
-    "arquitectura-so/13"
+    "redes/06",
+    "redes/08"
   ],
-  "minutos": 300,
+  "minutos": 320,
   "bibliografia": [
     {
       "ref": "nat-rfc",
@@ -91,6 +92,11 @@
       "ref": "icmpv6-rfc",
       "grupo": "base",
       "para_que": "En inglés. El §3.2, sobre el aviso *Packet Too Big*."
+    },
+    {
+      "ref": "linux-vecinos-ipv6",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. Por qué un anuncio del router deja su dirección física sin confirmar."
     },
     {
       "ref": "man-netns",
@@ -179,7 +185,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/14-nat-y-filtrado",
       "verifica": "labs/14-nat-y-filtrado/check.sh",
-      "titulo": "Predecir qué entra y qué no (170 min)"
+      "titulo": "Predecir qué entra y qué no (190 min)"
     },
     {
       "id": "error",

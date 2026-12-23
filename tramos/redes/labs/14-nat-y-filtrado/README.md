@@ -14,7 +14,7 @@ python3 filtro.py pasar reglas/orden.nft paquetes/orden.txt    # qué regla deci
 python3 filtro.py tabla reglas/nat.nft paquetes/manana.txt     # las entradas que quedan
 bash preparar.sh           # arma trabajo/ con una ronda al azar y una plantilla, sin pisar otra
 bash check.sh ronda        # revisa trabajo/respuestas.txt
-bash check.sh reglas       # prueba trabajo/reglas.nft con 34 casos
+bash check.sh reglas       # prueba trabajo/reglas.nft con 48 casos
 ```
 
 Escribí tu predicción antes de correr cada orden. `check.sh` sale con 0 solo si está todo bien; sin nada más, revisa las dos cosas. Es para practicar, no para probar quién lo escribió.
@@ -36,9 +36,11 @@ En TCP, `S` es un `SYN`, `S.` un `SYN-ACK`, `.` un `ACK`, `P.` trae datos, `F.` 
 - `iifname`, `oifname`, `ip` e `ip6` con `saddr` y `daddr`, `tcp` y `udp` con `sport` y `dport`, `icmp type`, `icmpv6 type`, `ct state`, `meta l4proto` y `meta nfproto`, con `!=` y conjuntos `{ }`;
 - `accept`, `drop`, `reject`, `masquerade` y `dnat to`.
 
-Si algo no está en esa lista, nombra la línea y para.
+Si algo no está en esa lista, nombra la línea y para. Quedan afuera formas comunes del manual: rangos como `1-1023`, nombres de servicio como `ssh`, `ct state vmap` e `ip6 hoplimit`. También para si una regla pide a la vez IPv4 e IPv6, o dos protocolos: ningún paquete la cumple.
 
-**Qué no hace.** No abre conexiones, no mira la red de tu computadora y no usa `nft`: que acepte un archivo no quiere decir que `nft` lo acepte. No sigue el orden de los números de TCP ni vence las entradas con el tiempo. No sabe si un programa escucha en un puerto. No prueba lo que el propio router crea. Si dos equipos eligen el mismo puerto, toma el primero libre desde el 1024; Linux elige uno al azar.
+**Qué no hace.** No abre conexiones, no mira la red de tu computadora y no usa `nft`: que acepte un archivo no quiere decir que `nft` lo acepte. No sigue el orden de los números de TCP ni vence las entradas con el tiempo. No sabe si un programa escucha en un puerto. No prueba lo que el propio router crea: lee una cadena `output`, pero si la cerrás no te avisa que tampoco salen los mensajes de vecinos del router. Si una regla descarta una respuesta, no la cuenta como respuesta; Linux sí. Muestra un estado también para IPv6, aunque ninguna tabla lo mire. Si dos equipos eligen el mismo puerto para el mismo destino, toma el primero libre desde el 1024; Linux elige uno al azar.
+
+**Qué no prueban los 48 casos.** Son una muestra. Una regla que sobra puede abrir un puerto que no está en ella.
 
 ## Con network namespaces
 

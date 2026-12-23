@@ -2,7 +2,7 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, el `README.md` del laboratorio, el manual `nft(8)` y la fuente de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la predicción hecha. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
-Son 170 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Son 190 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar». Si la hacés en dos días, el mejor corte es después de la parte 3.
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
@@ -57,6 +57,8 @@ La primera es la regla fija para el `catalogo`. La segunda cambia el origen de l
    python3 filtro.py tabla reglas/nat.nft paquetes/manana.txt
    ```
 
+   Para pasarla a tu tabla, mirá la primera entrada: de `ida` salen «Adentro», `192.168.30.20:51000`, y «Con quién habla», `198.51.100.7:443`; el destino de `vuelta`, `203.0.113.5:51000`, es «Afuera». Si la conversación empezó afuera es al revés: «Adentro» es el origen de `vuelta`, y de `ida` salen los otros dos.
+
    Hay dos entradas de más con respecto a la tuya. ¿Cuáles son, y qué tienen de distinto?
 6. **Sin entrada.** Leé `paquetes/sin-entrada.txt`: son tres paquetes que no contestan a nada tuyo. Predecí, para los dos primeros, si llegan a un equipo de adentro. Recién después:
 
@@ -68,7 +70,7 @@ La primera es la regla fija para el `catalogo`. La segunda cambia el origen de l
 
 **Para retomar:** guardá los pares, la tabla y las dos oraciones.
 
-## 3. Qué regla decide (40 min)
+## 3. Qué regla decide (45 min)
 
 Este es el filtro de `reglas/orden.nft`. La tableta es `192.168.30.21`. La traducción es la de la parte 2.
 
@@ -90,17 +92,16 @@ chain forward {
 }
 ```
 
-1. Leé `paquetes/orden.txt`. **A mano**, hacé una tabla para los diez paquetes: estado, cadena, regla que decide (o política) y si pasa. Hacelos en orden: el estado de cada uno depende de los anteriores.
+1. Leé `paquetes/orden.txt`. **A mano**, hacé una tabla para los diez paquetes: estado, cadena, regla que decide (o política) y si pasa. Hacelos en orden: el estado de cada uno depende de los anteriores. Si dudás, después del quinto hacé el punto 2 mirando solo hasta ahí: un estado mal al principio arrastra a los demás.
 2. Comprobá con `python3 filtro.py pasar reglas/orden.nft paquetes/orden.txt`. Para cada diferencia, buscá en qué paso estuvo: la traducción, el estado, la cadena o el orden.
 3. Sin correr nada, contestá. Después comprobalo en una copia, por ejemplo `reglas/orden-copia.nft`:
    - ¿Qué cambia si se intercambian las reglas 2 y 3 de `forward`?
    - ¿Qué paquete muestra que la regla 6 abre más que el `catalogo`? ¿Qué condición le agregarías?
-   - La tableta puede abrir TCP 443 y no puede usar UDP 53. ¿Qué va a ver quien la use?
 4. **Una ronda nueva.** `bash preparar.sh` arma en `trabajo/` siete reglas en un orden al azar y ocho paquetes. Leé `trabajo/ronda.nft` y `trabajo/ronda.txt` y completá `trabajo/respuestas.txt` a mano, con el número de la regla que decide o la palabra `politica`. Anotá cuántas esperás tener bien y corré `bash check.sh ronda`. Si no tenés Bash, usá `python3 filtro.py preparar` y `python3 filtro.py comprobar ronda`.
 
 **Para retomar:** guardá las dos tablas y tu ronda, con las respuestas que corregiste.
 
-## 4. Permitir solo lo previsto (40 min)
+## 4. Permitir solo lo previsto (50 min)
 
 Esto es lo que la librería quiere permitir, por IPv4 **y por IPv6**:
 
@@ -117,15 +118,28 @@ La tabla no dice nada del `ping`. El RFC 4890 recomienda no descartarlo en IPv6.
 
 1. **Primero mirá una que falla.** `reglas/solo-ipv4.nft` cumple varias filas y está en una `table ip`. Predecí cuáles de los ocho paquetes de `paquetes/seis.txt` pasan y quién decide cada uno. Comprobá con `python3 filtro.py pasar reglas/solo-ipv4.nft paquetes/seis.txt`. ¿Que pasen los de vecinos quiere decir que alguien los permitió?
 2. Escribí tus reglas en `trabajo/reglas.nft`. La traducción ya está puesta y las cadenas tienen política `accept`. Al lado de cada regla, en un comentario con `#`, poné qué fila cumple. Si una regla no cumple ninguna, sacala.
-3. **Antes de comprobar**, elegí un paquete que tenga que pasar y uno que no para cada fila, y escribí qué regla los decide.
-4. Corré `bash check.sh reglas` (o `python3 filtro.py comprobar reglas`). Prueba 34 casos, con direcciones y puertos que cambian en cada corrida. Para cada uno que falla, dice el paquete y quién lo decidió. Corregí **una cosa por vez** y volvé a correr: a veces un arreglo destapa otro caso.
+
+   La fila 2 va a medio hacer. Para IPv4, en `forward`, ya está. La de IPv6 la completás vos:
+
+   ```text
+   iifname "fuera" ip daddr 192.168.30.80 tcp dport 443 accept    # fila 2, IPv4
+   iifname "fuera" ip6 daddr … tcp dport … accept                 # fila 2, IPv6
+   ```
+
+   Si copiás una forma del manual y el programa no la conoce, no quiere decir que esté mal: escribila con las palabras del `README.md`.
+3. **Antes de comprobar**, elegí tres filas. Para cada una, un paquete que tenga que pasar y uno que no, y qué regla los decide. Una de las tres tiene que ser la 4 o la 5.
+4. Corré `bash check.sh reglas` (o `python3 filtro.py comprobar reglas`). Prueba 48 casos, con direcciones y puertos que cambian en cada corrida. Para cada uno que falla, dice el paquete y quién lo decidió. Corregí **una cosa por vez** y volvé a correr: a veces un arreglo destapa otro caso.
+
+   Si el mismo caso falla tres veces, dejá el archivo y seguí ese paquete a mano, como en la parte 3: ¿qué cadena lo ve?, ¿qué regla coincide primero? Si todavía no sale, mirá cómo están escritas las reglas de `reglas/orden.nft`. Una fila sin resolver, con lo que probaste, también se entrega.
+
+   ¿Necesitás cortar acá? Hacelo cuando no falle ningún caso de las filas 3 y 4, que son de `input`, y guardá `trabajo/reglas.nft`.
 5. Hacé una copia de tus reglas y borrá la de los mensajes de vecinos. ¿Qué filas fallan? En una red de verdad, ¿lo notarías enseguida?
 
-**Lo que este resultado no demuestra:** que `nft` acepte el archivo, ni que una red ande. El programa entiende una parte chica del lenguaje.
+**Lo que este resultado no demuestra:** que `nft` acepte el archivo, que una red ande, ni que **todo** lo demás esté cerrado. El programa entiende una parte chica del lenguaje y prueba una muestra: una regla que sobra puede abrir un puerto que no está en ella. Por eso el punto 2 pide decir qué fila cumple cada regla.
 
 ### Optativo: en tu máquina virtual
 
-Son unos 40 minutos más, que **no están** en los 170. **Este laboratorio todavía no se corrió:** `laboratorio.sh`, las reglas y las órdenes se escribieron con la documentación. No hay una salida de referencia. Necesitás Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` y Python. Leé el script antes de darle `sudo`: arma tres equipos con network namespaces y carga las reglas **solo** en el router simulado.
+Son unos 40 minutos más, que **no están** en los 190. **Este laboratorio todavía no se corrió:** `laboratorio.sh`, las reglas y las órdenes se escribieron con la documentación. No hay una salida de referencia. Necesitás Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` y Python. Leé el script antes de darle `sudo`: arma tres equipos con network namespaces y carga las reglas **solo** en el router simulado.
 
 1. `sudo bash laboratorio.sh armar` y `sudo bash laboratorio.sh cargar trabajo/reglas.nft`. Si `nft` rechaza una línea, anotá el mensaje: es algo que el programa no vio.
 2. En otra terminal, un servidor de prueba en el `catalogo`, con una carpeta vacía. Queda andando; al terminar se corta con Ctrl+C:
@@ -164,7 +178,7 @@ Son unos 40 minutos más, que **no están** en los 170. **Este laboratorio todav
 
 **Para retomar:** guardá `trabajo/reglas.nft` con sus comentarios y, si hiciste la parte optativa, qué fue observado.
 
-## 5. El informe de la radio (35 min)
+## 5. El informe de la radio (40 min)
 
 **Sin ayuda** y sin correr `filtro.py` hasta el final. Caso ficticio.
 
@@ -200,7 +214,7 @@ Entregá:
 
 - un dictamen de cada punto: qué sostiene la evidencia y qué no;
 - para la consola: qué regla decide un intento desde afuera por IPv4 a `203.0.113.60:8080`, y cuál uno por IPv6 a `[2001:db8:40::30]:8080`;
-- los cambios, en orden, con la prueba que harías después de cada uno, **desde dónde**, y qué esperás ver;
+- los dos cambios que harías primero, en orden, con la prueba que harías después de cada uno, **desde dónde**, y qué esperás ver;
 - algo más que esas reglas dejan abierto y el informe no menciona;
 - qué te haría tirar tu explicación a la basura y qué no podés saber con lo que hay acá.
 

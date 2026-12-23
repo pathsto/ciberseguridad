@@ -52,13 +52,15 @@ Alguien de afuera quiere abrir el `catalogo`. Escribe a `203.0.113.5:443`. No co
 
 ## Eso no es un filtro
 
+En la clase 6 separaste dos preguntas: si a un equipo se lo puede nombrar y si se lo deja entrar. NAT toca la primera.
+
 Parece una protección, y lo es a medias. Mirá qué la produce: el router no sabe a quién dárselo. Nadie decidió que ese paquete no tenía que pasar. Por eso falla en cuanto cambia algo:
 
 - **El paquete ya dice a quién.** Un equipo conectado al mismo cable de afuera, por ejemplo el del proveedor, puede mandarle al router un paquete con destino `192.168.30.20`. No hay nada que traducir y el router sabe llegar. Si ninguna regla lo frena, lo reenvía.
 - **La entrada está abierta para más de uno.** Linux busca los cinco datos: solo entra quien ya estaba en la conversación. Otros routers, con UDP, dejan que cualquiera le escriba a un puerto que está en uso.
 - **No mira lo que sale.** Traduce cualquier conexión que empiece adentro.
 
-La guía del NIST sobre firewalls lo dice así: hay que pensar NAT como una forma de enrutar, no como un tipo de firewall. Lo que decide qué pasa es un filtro, y es el tema del bloque que sigue.
+La guía del NIST sobre firewalls lo dice así: hay que pensar NAT como una forma de enrutar, no como un tipo de firewall. La misma guía reconoce lo que NAT aporta, que alguien de afuera no pueda empezar una conversación, y dice que un filtro con estado lo logra igual. Lo que decide qué pasa es un filtro, y es el tema del bloque que sigue.
 
 ## Las entradas vencen
 

@@ -22,6 +22,7 @@ VECINOS = {"nd-router-solicit", "nd-router-advert", "nd-neighbor-solicit", "nd-n
 GRUPOS = {"mld-listener-query", "mld-listener-report", "mld-listener-done", "mld2-listener-report"}
 AVISOS = {"destination-unreachable", "packet-too-big", "time-exceeded", "parameter-problem"}
 ECOS = {"echo-request", "echo-reply"}
+SOLO_IPV6 = VECINOS | GRUPOS | {"packet-too-big"}
 ESTADOS = {"new", "established", "related", "invalid", "untracked"}
 
 
@@ -98,6 +99,8 @@ def leer_paquete(palabras, entra):
         elif proto == "tcp" and re.fullmatch(r"[SFPR]?\.?", palabra):
             p = replace(p, marca=palabra)
         elif not con_puerto and palabra in ECOS | AVISOS | VECINOS | GRUPOS:
+            if proto == "icmp" and palabra in SOLO_IPV6:
+                raise ValueError(f"{palabra} es de ICMPv6")
             p = replace(p, tipo=palabra)
         else:
             raise ValueError(f"no se entiende {palabra!r}")
@@ -261,13 +264,21 @@ class Lector:
             raise self.error(f"no se entiende el valor {error}") from None
 
     def regla(self, c):
-        inicio, condiciones = self.i, []
+        inicio, condiciones, version, proto = self.i, [], "", ""
         while True:
             palabra = self.tomar()
             if palabra in ("accept", "drop", "reject", "masquerade", "dnat"):
                 break
             if palabra == "counter":
                 continue
+            de = {"ip": "ip", "icmp": "ip", "ip6": "ip6", "icmpv6": "ip6"}.get(palabra, "")
+            if de and version and de != version:
+                raise self.error("la regla pide IPv4 e IPv6 a la vez: ningún paquete la cumple; van dos reglas")
+            if palabra in ("tcp", "udp", "icmp", "icmpv6"):
+                if proto and palabra != proto:
+                    raise self.error(f"la regla pide {proto} y {palabra} a la vez: ningún paquete la cumple; van dos reglas")
+                proto = palabra
+            version = version or de
             condiciones.append(self.condicion(palabra, c))
         hacia = None
         if (palabra in ("masquerade", "dnat")) != (c.tipo == "nat"):
@@ -318,7 +329,7 @@ class Lector:
             return lambda p, estado, sale: p.proto == palabra and ((p.porigen if campo == "sport" else p.pdestino) in v) != no
         if palabra in ("icmp", "icmpv6"):
             self.tomar("type")
-            conocidos = ECOS | AVISOS | (VECINOS | GRUPOS if palabra == "icmpv6" else set())
+            conocidos = ECOS | AVISOS | SOLO_IPV6 if palabra == "icmpv6" else (ECOS | AVISOS) - SOLO_IPV6
             no, v = self.valores(lambda t: {k: k for k in conocidos}[t])
             return lambda p, estado, sale: p.proto == palabra and (p.tipo in v) != no
         if palabra == "ct":
@@ -638,7 +649,7 @@ def casos(azar):
     lejos4, lejos6 = f"198.51.100.{azar.randint(2, 250)}", f"2001:db8:99::{azar.randint(2, 99)}"
     otro4, otro6 = f"203.0.113.{azar.randint(100, 250)}", f"2001:db8:77::{azar.randint(2, 99)}"
     n = azar.choice([k for k in range(20, 70)])
-    p, q = azar.randint(20000, 40000), azar.randint(40001, 60000)
+    p, q, r = azar.randint(20000, 40000), azar.randint(40001, 60000), azar.randint(1024, 19999)
     dentro4, dentro6, cat4, cat6 = f"192.168.30.{n}", f"[2001:db8:30::{n}]", "192.168.30.80", "[2001:db8:30::80]"
     web4, web6 = f"dentro tcp {dentro4}:{p} > {lejos4}:443 S", f"dentro tcp {dentro6}:{p} > [{lejos6}]:443 S"
     dns4, dns6 = f"dentro udp {dentro4}:{p} > {lejos4}:53", f"dentro udp {dentro6}:{p} > [{lejos6}]:53"
@@ -660,19 +671,33 @@ def casos(azar):
         ("fila 4: un equipo de adentro pide un anuncio", ["dentro icmpv6 fe80::20 > ff02::2 nd-router-solicit"], True),
         ("fila 4: el router del proveedor busca al nuestro", ["fuera icmpv6 fe80::99 > ff02::1:ff00:5 nd-neighbor-solicit"], True),
         ("fila 4: el router del proveedor le contesta al nuestro", ["fuera icmpv6 fe80::99 > fe80::1 nd-neighbor-advert"], True),
+        ("fila 4: el router del proveedor manda un anuncio", ["fuera icmpv6 fe80::99 > ff02::1 nd-router-advert"], True),
         ("fila 5, IPv4: el aviso de tamaño de una conexión abierta", [web4, f"fuera icmp {otro4} > {pub4} destination-unreachable sobre tcp {pub4}:{p} > {lejos4}:443 ."], True),
         ("fila 5, IPv6: el aviso de tamaño de una conexión abierta", [web6, f"fuera icmpv6 {otro6} > {dentro6[1:-1]} packet-too-big sobre tcp {dentro6}:{p} > [{lejos6}]:443 ."], True),
+        ("fila 5, IPv6: un aviso de tamaño sobre una conexión que nadie abrió", [f"fuera icmpv6 {otro6} > {dentro6[1:-1]} packet-too-big sobre tcp {dentro6}:{p} > [{lejos6}]:443 ."], False),
         ("fila 6, IPv4: desde adentro, TCP 25 afuera", [f"dentro tcp {dentro4}:{p} > {lejos4}:25 S"], False),
         ("fila 6, IPv6: desde adentro, TCP 25 afuera", [f"dentro tcp {dentro6}:{p} > [{lejos6}]:25 S"], False),
         ("fila 6, IPv4: desde adentro, UDP 123 afuera", [f"dentro udp {dentro4}:{p} > {lejos4}:123"], False),
+        ("fila 6, IPv6: desde adentro, UDP 123 afuera", [f"dentro udp {dentro6}:{p} > [{lejos6}]:123"], False),
+        ("fila 6, IPv4: desde adentro, TCP 53 afuera", [f"dentro tcp {dentro4}:{p} > {lejos4}:53 S"], False),
+        ("fila 6, IPv6: desde adentro, TCP 53 afuera", [f"dentro tcp {dentro6}:{p} > [{lejos6}]:53 S"], False),
         ("fila 6, IPv4: desde adentro, TCP 8080 del router", [f"dentro tcp {dentro4}:{p} > 192.168.30.1:8080 S"], False),
+        ("fila 6, IPv6: desde adentro, TCP 8080 del router", [f"dentro tcp {dentro6}:{p} > [2001:db8:30::1]:8080 S"], False),
         ("fila 6, IPv6: desde afuera, TCP 443 del router", [f"fuera tcp [{lejos6}]:{q} > {r6}:443 S"], False),
         ("fila 6, IPv4: desde afuera, SSH al router", [f"fuera tcp {lejos4}:{q} > {pub4}:22 S"], False),
         ("fila 6, IPv6: desde afuera, SSH al router", [f"fuera tcp [{lejos6}]:{q} > {r6}:22 S"], False),
         ("fila 6, IPv6: desde afuera, SSH a la otra dirección del router", [f"fuera tcp [{lejos6}]:{q} > [2001:db8:30::1]:22 S"], False),
+        ("fila 6, IPv4: desde afuera, UDP al router", [f"fuera udp {lejos4}:{q} > {pub4}:{r}"], False),
+        ("fila 6, IPv6: desde afuera, UDP al router", [f"fuera udp [{lejos6}]:{q} > {r6}:{r}"], False),
+        ("fila 6, IPv4: desde el cable de afuera, otro puerto del catálogo", [f"fuera tcp {otro4}:{q} > {cat4}:{r} S"], False),
+        ("fila 6, IPv4: desde el cable de afuera, SSH al catálogo", [f"fuera tcp {otro4}:{q} > {cat4}:22 S"], False),
+        ("fila 6, IPv4: desde el cable de afuera, UDP 443 del catálogo", [f"fuera udp {otro4}:{q} > {cat4}:443"], False),
+        ("fila 6, IPv4: desde el cable de afuera, otro puerto de un equipo", [f"fuera tcp {otro4}:{q} > {dentro4}:{r} S"], False),
         ("fila 6, IPv4: desde el cable de afuera, directo a un equipo de adentro", [f"fuera tcp {otro4}:{q} > {dentro4}:443 S"], False),
         ("fila 6, IPv6: desde afuera, TCP 443 de otro equipo de adentro", [f"fuera tcp [{lejos6}]:{q} > {dentro6}:443 S"], False),
         ("fila 6, IPv6: desde afuera, SSH al catálogo", [f"fuera tcp [{lejos6}]:{q} > {cat6}:22 S"], False),
+        ("fila 6, IPv6: desde afuera, UDP 443 del catálogo", [f"fuera udp [{lejos6}]:{q} > {cat6}:443"], False),
+        ("fila 6, IPv6: desde afuera, otro puerto de un equipo", [f"fuera tcp [{lejos6}]:{q} > {dentro6}:{r} S"], False),
         ("fila 6, IPv6: desde afuera, un paquete nuevo que sale del puerto 443", [f"fuera tcp [{lejos6}]:443 > {dentro6}:5432 S"], False),
         ("fila 6, IPv6: desde afuera, un UDP nuevo que sale del puerto 53", [f"fuera udp [{lejos6}]:53 > {dentro6}:{q}"], False),
         ("fila 6, IPv6: una respuesta TCP que nadie pidió", [f"fuera tcp [{lejos6}]:443 > {dentro6}:{q} S."], False),

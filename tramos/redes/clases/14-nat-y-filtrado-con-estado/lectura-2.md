@@ -39,6 +39,8 @@ table inet filtro {
 
 Se leen de arriba abajo. **La primera que coincide decide y las siguientes no se miran.** Es lo contrario de la tabla de rutas, donde ganaba la más específica sin importar el orden.
 
+Eso vale dentro de una cadena. Si hay otra cadena en el mismo lugar, un `accept` de la primera no alcanza: la otra también mira el paquete. Un `drop` sí es definitivo.
+
 ## Un caso resuelto
 
 Cinco paquetes, en este orden, con la tabla vacía al empezar. Lo calculó `filtro.py`, el programa de la práctica:
@@ -77,4 +79,4 @@ La tableta sigue abriendo páginas. Completá la última columna:
 | justo antes de la regla 3 | … | … |
 | justo antes de la regla 3, con una descarga de la tableta ya empezada | la descarga … | … |
 
-> **Fuente:** por qué hace falta recordar las conexiones, y descartar todo menos lo permitido, del §8.5.6 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/security/systems.html), de Larry Peterson y Bruce Davie, y del §2.1.2 de [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), del NIST. Los estados, de [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html); que un `SYN-ACK` suelto es inválido, de [`nf_conntrack_proto_tcp.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_tcp.c), en Linux 6.12. Las cadenas, la política y en qué momento se traduce, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). El caso, las reglas y las tablas son propios.
+> **Fuente:** por qué hace falta recordar las conexiones, y descartar todo menos lo permitido, del §8.5.6 de [Computer Networks: A Systems Approach](https://book.systemsapproach.org/security/systems.html), de Larry Peterson y Bruce Davie, y del §2.1.2 de [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), del NIST. Los estados, de [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html), el manual de otra herramienta, que usa los mismos estados; que un `SYN-ACK` suelto es inválido, de [`nf_conntrack_proto_tcp.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_tcp.c), en Linux 6.12. Las cadenas, la política, qué pasa cuando hay más de una cadena y en qué momento se traduce, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). El caso, las reglas y las tablas son propios.

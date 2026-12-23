@@ -1,5 +1,5 @@
 ---
-original: e4424c0840c2
+original: 66bf4e9f0c94
 ---
 # NAT and stateful filtering · local practice
 
@@ -17,7 +17,7 @@ python3 filtro.py pasar reglas/orden.nft paquetes/orden.txt    # which rule deci
 python3 filtro.py tabla reglas/nat.nft paquetes/manana.txt     # the entries that remain
 bash preparar.sh           # sets up trabajo/ with a random round and a template, without overwriting another
 bash check.sh ronda        # reviews trabajo/respuestas.txt
-bash check.sh reglas       # tests trabajo/reglas.nft with 34 cases
+bash check.sh reglas       # tests trabajo/reglas.nft with 48 cases
 ```
 
 Write your prediction before running each command. `check.sh` exits with 0 only if everything is right; with nothing else, it reviews both things. It’s for practicing, not for proving who wrote it.
@@ -39,11 +39,37 @@ fuera icmpv6 2001:db8:77::1 > 2001:db8:30::20 packet-too-big sobre tcp [2001:db8
 - `iifname`, `oifname`, `ip` and `ip6` with `saddr` and `daddr`, `tcp` and `udp` with `sport` and `dport`, `icmp type`, `icmpv6 type`, `ct state`, `meta l4proto` and `meta nfproto`, with `!=` and sets `{ }`;
 - `accept`, `drop`, `reject`, `masquerade` and `dnat to`.
 
-If something isn’t on that list, it names the line and stops.
+If something isn’t on that list, it names the line and stops. Some common forms from the manual are left out: ranges such as `1-1023`, service names such as `ssh`, `ct state vmap` and `ip6 hoplimit`. It also stops if a rule asks for IPv4 and IPv6 at once, or for two protocols: no packet meets it.
 
-**What it doesn’t do.** It doesn’t open connections, look at your computer’s network or use `nft`: a file it accepts isn’t necessarily one `nft` accepts. It doesn’t follow the order of TCP’s numbers or expire entries over time. It doesn’t know whether a program is listening on a port. It doesn’t test what the router itself creates. If two machines choose the same port, it takes the first free one from 1024 up; Linux picks one at random.
+**What it doesn’t do.** It doesn’t open connections, look at your computer’s network or use `nft`: a file it accepts isn’t necessarily one `nft` accepts. It doesn’t follow the order of TCP’s numbers or expire entries over time. It doesn’t know whether a program is listening on a port. It doesn’t test what the router itself creates: it reads an `output` chain, but if you close it, it doesn’t tell you that the router’s own neighbor messages don’t go out either. If a rule drops a reply, it doesn’t count it as a reply; Linux does. It shows a state for IPv6 too, even when no table looks at it. If two machines choose the same port for the same destination, it takes the first free one from 1024 up; Linux picks one at random.
 
-The program’s output is in Spanish: `por dentro` is “on the inside,” `por fuera` is “on the outside,” `estado` is “state,” `decide` is “decided by,” `regla` is “rule,” `política` is “policy,” `PASA` is “goes through,” `NO PASA` is “doesn’t go through,” `y sale por` is “and leaves on,” `sin cambios` is “unchanged,” `lo recibe el router` is “the router receives it,” `Falta que un programa escuche ahí` is “a program still has to be listening there,” `ida` is “way there,” `vuelta` is “way back,” `con respuesta` is “replied to” and `todavía sin respuesta` is “no reply yet.” In your round’s answers, write `politica` when the policy decides.
+**What the 48 cases don’t test.** They’re a sample. An extra rule can open a port that isn’t in it.
+
+The program’s output is in Spanish: `por dentro` is “on the inside,” `por fuera` is “on the outside,” `estado` is “state,” `decide` is “decided by,” `regla` is “rule,” `política` is “policy,” `PASA` is “goes through,” `NO PASA` is “doesn’t go through,” `y sale por` is “and leaves on,” `sin cambios` is “unchanged,” `lo recibe el router` is “the router receives it,” `Falta que un programa escuche ahí` is “a program still has to be listening there,” `ida` is “way there,” `vuelta` is “way back,” `con respuesta` is “replied to” and `todavía sin respuesta` is “no reply yet.” `ninguna regla: no hay una cadena de … que mire este paquete` is “no rule: there is no … chain that looks at this packet” and `no cruza el router: origen y destino están del mismo lado` is “it doesn’t cross the router: source and destination are on the same side.”
+
+`check.sh` says, for the round: `sin contestar`, “not answered”; `bien`, “right”; `revisalo; este paquete llega con estado …`, “look again; this packet arrives with state …”; `no se entiende …; va un número de regla o la palabra politica`, “… not understood; it takes a rule number or the word politica”; and `… de …`, “… out of ….”
+
+For the rules, each case that fails starts with the row (`fila`) and ends with `pasa, y no tenía que pasar`, “goes through, and it shouldn’t,” or `no pasa, y tenía que pasar`, “doesn’t go through, and it should.” The packet comes on the next line. In between is what it tests:
+
+| In Spanish | In English |
+| --- | --- |
+| `desde adentro` · `desde afuera` · `desde el cable de afuera` | from inside · from outside · from the outside cable |
+| `un equipo de adentro abre …` | a machine inside opens … |
+| `alguien de afuera abre el catálogo` · `el catálogo contesta` | someone outside opens the catalog · the catalog replies |
+| `vuelve la respuesta de TCP` · `la consulta … y su respuesta` | TCP’s reply comes back · the … query and its reply |
+| `SSH al router` · `a la otra dirección del router` · `al catálogo` | SSH to the router · to the router’s other address · to the catalog |
+| `busca la dirección física del router` · `busca al nuestro` | looks for the router’s physical address · looks for ours |
+| `le contesta al router` · `le contesta al nuestro` | replies to the router · replies to ours |
+| `pide un anuncio` · `el router del proveedor manda un anuncio` | asks for an announcement · the provider’s router sends an announcement |
+| `el aviso de tamaño de una conexión abierta` | the size notice about an open connection |
+| `un aviso de tamaño sobre una conexión que nadie abrió` | a size notice about a connection nobody opened |
+| `otro puerto del catálogo` · `otro puerto de un equipo` | another port on the catalog · another port on a machine |
+| `directo a un equipo de adentro` · `de otro equipo de adentro` | straight to a machine inside · on another machine inside |
+| `un paquete nuevo que sale del puerto 443` · `un UDP nuevo que sale del puerto 53` | a new packet from source port 443 · a new UDP packet from source port 53 |
+| `una respuesta TCP que nadie pidió` | a TCP reply nobody asked for |
+| `UDP de un equipo al que no se le preguntó` | UDP from a machine that wasn’t asked |
+
+The last line, `… de … casos como pide la tabla`, is “… out of … cases as the table asks.” In your round’s answers, write `politica` when the policy decides.
 
 ## With network namespaces
 

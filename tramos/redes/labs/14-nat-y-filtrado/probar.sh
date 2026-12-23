@@ -199,6 +199,34 @@ cambio 's/ct state invalid drop/udp sport 53 accept/' 'sale del puerto 53'
 cambio 's/iifname "dentro" tcp dport 22/tcp dport 22/' 'SSH al router'
 cambio 's/iifname "dentro" oifname "fuera" tcp dport 443 accept/iifname "dentro" accept/' 'TCP 25'
 cambio '/dnat to/d' 'fila 2, IPv4'
+# Reglas que sobran o que quedaron anchas. Cada una tiene que caer en el caso que la nombra.
+en_input() { cambio "s|iifname \"dentro\" tcp dport 22 accept|&; $1|" "$2"; }
+en_forward() { cambio "s|ct state invalid drop|&; $1|" "$2"; }
+cambio 's/ip daddr 192.168.30.80 tcp dport 443 accept/ip daddr 192.168.30.80 accept/' 'IPv4: desde el cable de afuera, otro puerto del catálogo'
+cambio 's/ip6 daddr 2001:db8:30::80 tcp dport 443 accept/ip6 daddr 2001:db8:30::80 accept/' 'IPv6: desde afuera, SSH al catálogo'
+en_input 'meta l4proto udp accept' 'IPv4: desde afuera, UDP al router'
+en_input 'meta l4proto udp accept' 'IPv6: desde afuera, UDP al router'
+en_input 'iifname "dentro" ip6 saddr 2001:db8:30::/64 accept' 'IPv6: desde adentro, TCP 8080 del router'
+en_forward 'iifname "dentro" ip6 saddr 2001:db8:30::/64 meta l4proto udp accept' 'IPv6: desde adentro, UDP 123 afuera'
+en_forward 'iifname "dentro" tcp dport 53 accept' 'IPv4: desde adentro, TCP 53 afuera'
+en_forward 'iifname "dentro" ip6 saddr 2001:db8:30::/64 tcp dport 53 accept' 'IPv6: desde adentro, TCP 53 afuera'
+en_forward 'ip6 daddr 2001:db8:30::80 udp dport 443 accept' 'IPv6: desde afuera, UDP 443 del catálogo'
+en_forward 'ip daddr 192.168.30.80 udp dport 443 accept' 'IPv4: desde el cable de afuera, UDP 443 del catálogo'
+en_forward 'ip daddr 192.168.30.80 tcp dport 22 accept' 'IPv4: desde el cable de afuera, SSH al catálogo'
+cambio 's/ct state invalid drop/icmpv6 type packet-too-big accept/' 'fila 5, IPv6: un aviso de tamaño sobre una conexión que nadie abrió'
+cambio 's/^\( *\)icmpv6 type .*/\1meta l4proto ipv6-icmp accept/; s/ct state invalid drop/meta l4proto ipv6-icmp accept/' 'fila 5, IPv6: un aviso de tamaño sobre una conexión que nadie abrió'
+cambio 's/nd-router-advert, //' 'fila 4: el router del proveedor manda un anuncio'
+# Más estrictas o con el ping permitido: también cumplen la tabla.
+sed 's/iifname "dentro" oifname/ct state new iifname "dentro" oifname/; s/icmpv6 type {/ip6 saddr fe80::\/10 icmpv6 type {/; s/iifname "lo" accept/&; icmp type echo-request accept; icmpv6 type echo-request accept/' base.nft > trabajo/reglas.nft
+buenas 'más estrictas y con ping'
+no_entiende() {
+    sed "s|ct state invalid drop|&; $1|" base.nft > trabajo/reglas.nft
+    if bash check.sh reglas > salida 2>&1; then falla "aceptó «$1»"; fi
+    grep -q "línea.*$2" salida || falla "«$1»: $(cat salida)"
+}
+no_entiende 'icmp type packet-too-big accept' 'packet-too-big'
+no_entiende 'ip daddr 192.168.30.80 ip6 daddr 2001:db8:30::80 accept' 'a la vez'
+no_entiende 'tcp dport 443 udp dport 443 accept' 'a la vez'
 echo 'table inet filtro { chain forward { tcp dport 443 accept } }' > trabajo/reglas.nft
 if bash check.sh reglas > salida 2>&1; then falla 'aceptó una cadena sin hook'; fi
 grep -q 'no ve ningún paquete' salida || falla "sin hook: $(cat salida)"

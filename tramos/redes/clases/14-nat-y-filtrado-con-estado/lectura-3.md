@@ -39,7 +39,7 @@ Los mensajes de vecinos no traen firma, así que dejarlos pasar no los vuelve co
 
 Una regla de `forward` decide solo sobre lo que cruza el router. Probar el `catalogo` desde la `caja` no la prueba: los dos están en la misma red y sus paquetes no pasan por ahí. Tampoco sirve probar desde el propio router, porque lo que él crea sale por otra cadena.
 
-Para comprobar que algo está cerrado hay que intentarlo **desde el otro lado**, en tu propia red, **por IPv4 y por IPv6**, y con un intento que tiene que andar al lado del que tiene que fallar. Si los dos fallan, puede ser que no haya camino y que el filtro no tenga nada que ver.
+Para comprobar que algo está cerrado hay que intentarlo **desde el otro lado**, en tu propia red, **por IPv4 y por IPv6**, y con un intento que tiene que andar al lado del que tiene que fallar. Si los dos fallan, puede ser que no haya camino y que el filtro no tenga nada que ver. Y en lo que esperás ver cerrado tiene que haber algo que conteste: un puerto donde nadie escucha tampoco abre, con filtro o sin él.
 
 ## Para decidir sin ayuda
 
@@ -50,8 +50,8 @@ Antes del chequeo, escribí qué descartan los datos, qué mensaje sospechás qu
 ## Para llevarte
 
 - NAT cambia direcciones y puertos con una tabla. Lo que no tiene entrada no se traduce, y eso no es lo mismo que filtrarlo.
-- La primera regla que coincide decide. Si ninguna coincide, decide la política: conviene `drop`.
+- En cada cadena, la primera regla que coincide decide. Si ninguna coincide, decide la política: conviene `drop`.
 - `established,related` deja volver las respuestas y los avisos sin abrir puertos.
 - Lo que cerraste en IPv4 hay que cerrarlo y probarlo en IPv6, sin cortar los mensajes de vecinos ni el aviso de tamaño.
 
-> **Fuente:** qué paquetes ve cada familia de tabla y cada cadena, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). Qué mensajes no se deben descartar, del §4.3.1 (lo que cruza) y del §4.4.1 (lo que va al router) de [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). El aviso de tamaño, del §3.2 de [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443.html). Que Linux no sigue los mensajes de vecinos, de [`nf_conntrack_proto_icmpv6.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_icmpv6.c), en Linux 6.12; que un aviso de ICMP es `related`, de [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html). Que hay que filtrar igual por IPv4 y por IPv6, del §4.1.2 de [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), del NIST. Los casos y la tabla son propios.
+> **Fuente:** qué paquetes ve cada familia de tabla y cada cadena, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). Qué mensajes no se deben descartar, del §4.3.1 (lo que cruza) y del §4.4.1 (lo que va al router) de [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). El aviso de tamaño, del §3.2 de [RFC 4443](https://www.rfc-editor.org/rfc/rfc4443.html). Que Linux no sigue los mensajes de vecinos, de [`nf_conntrack_proto_icmpv6.c`](https://github.com/torvalds/linux/blob/v6.12/net/netfilter/nf_conntrack_proto_icmpv6.c), en Linux 6.12; que un aviso de ICMP es `related`, de [iptables-extensions(8)](https://man7.org/linux/man-pages/man8/iptables-extensions.8.html), el manual de otra herramienta con los mismos estados. Que hay que filtrar igual por IPv4 y por IPv6, del §4.1.2 de [SP 800-41](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-41r1.pdf), del NIST. Los casos y la tabla son propios.

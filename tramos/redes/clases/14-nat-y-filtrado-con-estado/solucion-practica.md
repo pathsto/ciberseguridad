@@ -40,7 +40,7 @@ La tabla que sale de ahí:
 
 **Sin pareja:** `f9` y `f11`. `f9` viene del servidor de nombres, pero al puerto 40501, y la entrada es del 40500: un número de diferencia y ya no es una respuesta. `f11` va al 8080, y la regla fija es solo para el 443. Las dos quedaron dirigidas al router.
 
-**`f3`:** la tableta usó el mismo puerto que la caja, contra el mismo servidor, y el 51000 de afuera ya estaba ocupado para esa conversación. El programa toma el primero libre desde el 1024; Linux elige uno al azar. Con `fuera.txt` sola no se puede saber qué equipo mandó `f1`: dice `203.0.113.5`.
+**`f3`:** la tableta usó el mismo puerto que la caja, contra el mismo puerto del mismo servidor, y el 51000 de afuera ya estaba ocupado para esa conversación. El programa toma el primero libre desde el 1024; Linux elige uno al azar. Con `fuera.txt` sola no se puede saber qué equipo mandó `f1`: dice `203.0.113.5`.
 
 **Las dos entradas de más** son `f9` y `f11`. El router las anota porque las recibió, pero la ida y la vuelta tienen la misma dirección suya: no hay traducción. En la tabla dicen «todavía sin respuesta».
 
@@ -69,7 +69,6 @@ El 8 es el que más engaña. Parece la respuesta del 2, y viene de `198.51.100.8
 
 - **Si se intercambian la 2 y la 3**, la tableta no abre nada nuevo: la regla que descarta coincide primero. En la lista solo cambia el resultado del paquete 3.
 - **La regla 6 abre más que el catálogo**, y lo muestra el 7: entra a la caja por el 443. Falta `ip daddr 192.168.30.80`. Si además hay IPv6 y esta tabla es `inet`, la 6 abre el 443 de **todos** los equipos.
-- **La tableta** no puede preguntar nombres a un servidor de afuera. Quien la use escribe un nombre y ve que no abre, aunque el 443 esté permitido. Abriría si se usa una dirección o si los nombres se resuelven adentro.
 
 **La ronda** cambia cada vez. Si te equivocaste, fijate en el estado que muestra el comprobador. Un error común es dar por anotada una conversación que otra regla no dejó empezar.
 
@@ -77,7 +76,7 @@ El 8 es el que más engaña. Parece la respuesta del 2, y viene de `198.51.100.8
 
 **`solo-ipv4.nft`:** los dos paquetes de IPv4 los descarta la política. Los seis de IPv6 pasan, y en todos el programa dice lo mismo: no hay ninguna cadena que los mire. Entre ellos están el SSH al router y una conexión de afuera a un equipo de adentro. Los de vecinos también pasan, pero nadie los permitió: pasa todo.
 
-Una solución. Los 34 casos dan bien con el programa; `nft` no la vio:
+Una solución. Los 48 casos dan bien con el programa; `nft` no la vio:
 
 ```text
 table inet filtro {
@@ -105,9 +104,10 @@ Hay otras que también valen: una `table ip` y una `table ip6`, política `accep
 - **`iifname "lo"`** no cumple ninguna fila y no se probó: es para que los programas del propio router se hablen entre ellos. El programa no tiene ese tráfico. Es la excepción que conviene dejar comentada.
 - **El RFC 4890 pide más** que los cuatro tipos de la fila 4: en el §4.4.1 están también los mensajes de grupos (`mld-…`), los avisos de error y el `ping`. Antes de usar reglas así en una red de verdad, leé la lista completa.
 - **La regla de IPv4 del catálogo** deja pasar también un paquete que llegue ya escrito a `192.168.30.80:443`. Es el mismo servicio que ya está abierto.
-- **Aceptar todo `icmpv6`** pasa los 34 casos. Es más amplio que lo que pide la tabla: deja pasar tipos en los que no pensaste. Si lo elegís, tiene que ser una decisión.
+- **Aceptar todo `icmpv6`** en `forward`, sin descartar antes lo `invalid`, no cumple la fila 5: deja pasar avisos de conexiones que nadie abrió. En `input` pasa los casos, pero es más amplio que la fila 4. Si lo elegís ahí, tiene que ser una decisión.
+- **Una regla sin puerto,** como `ip daddr 192.168.30.80 accept`, abre todo el catálogo a quien llegue por el cable de afuera. La página sigue andando y nadie te avisa.
 
-**Sin la regla de vecinos** fallan los cinco casos de la fila 4. En una red de verdad podrías no notarlo enseguida: los equipos recuerdan un rato la dirección física que ya tenían.
+**Sin la regla de vecinos** fallan los seis casos de la fila 4. En una red de verdad podrías no notarlo enseguida: los equipos recuerdan un rato la dirección física que ya tenían.
 
 **Si hiciste la parte optativa,** lo que se espera es: contesta el primero y contesta el segundo; el tercero corta a los cinco segundos. Sin la regla de vecinos, después de vaciar, el segundo tampoco contesta. En las capturas, el paquete que en `fuera` va a `203.0.113.5` en `dentro` va a `192.168.30.80`. Si no fue así, vale lo que viste: contalo.
 
@@ -121,14 +121,14 @@ Hay otras que también valen: una `table ip` y una `table ip6`, política `accep
 4. **No se sigue.** El corte llegó después de cargar las reglas, y la 3 de `input` descarta los mensajes de vecinos y los pedidos de anuncio. Los equipos siguen con lo que recordaban y, cuando tienen que preguntar de nuevo, el router no contesta. Explica por qué anduvo un rato, por qué se cortó en todos y por qué IPv4 sigue. Es una hipótesis fuerte y falta comprobarla.
 5. **La prueba no separa.** Sin la regla 3, esos mensajes llegan al final de la cadena y los descarta la **política**. El resultado es el mismo con la causa puesta y con la causa sacada a medias.
 
-**La consola:** por IPv4 a `203.0.113.60:8080`, `input`, política `drop`: no entra. Por IPv6, `forward`, política `accept`: **entra**. Está abierta para cualquiera que tenga la dirección.
+**La consola:** por IPv4 a `203.0.113.60:8080`, `input`, política `drop`: no entra. Por IPv6, `forward`, política `accept`: **el filtro lo deja pasar**. Mientras IPv6 está cortado puede no llegar, porque el router no encuentra a la consola. Pero nadie la cerró: si se arregla primero el corte, queda abierta para cualquiera que tenga la dirección. Por eso el cambio de `forward` va antes.
 
 **Los cambios, en orden.** Primero lo que está abierto:
 
 | Cambio | Prueba | Qué espero |
 | --- | --- | --- |
 | 1. `forward` con política `drop`, y una regla que permita a los de adentro empezar conexiones hacia afuera | Desde afuera, por IPv6: `[2001:db8:40::10]:8000` y después `[2001:db8:40::30]:8080` | El primero abre y el segundo no. Si no abre ninguno, no probé el filtro: puede que no haya camino |
-| 2. En `input`, cambiar la regla 3 por una que **acepte** los de vecinos y los de anuncios | Desde la cabina, `ip -6 neigh` y una página por IPv6, y otra vez al rato | El router aparece con su dirección física y sigue andando |
+| 2. En `input`, cambiar la regla 3 por una que **acepte** los de vecinos y los de anuncios | Desde la cabina, una página por IPv6 y, unos diez segundos después, `ip -6 neigh`. Todo otra vez al rato | La página abre y el router figura `REACHABLE`. Al rato vuelve a abrir |
 
 Para el primero también sirve agregar `iifname "fuera" ip6 daddr 2001:db8:40::/64 drop` al final. Cierra la consola con menos cambios, y deja la política abierta para la próxima cosa que alguien se olvide.
 
@@ -136,10 +136,10 @@ La prueba del cambio 1 puede fallar por el problema del 2, porque el router tamp
 
 **Lo que el informe no menciona.** La regla 2 de `forward` no dice hacia quién: por IPv6 deja entrar al TCP 8000 de **cualquier** equipo, no solo de `aire`. Van dos, una con `ip daddr 192.168.40.10` y otra con `ip6 daddr 2001:db8:40::10`. Además, con la política `accept` está abierto por IPv6 todo lo demás de la red, no solo la consola.
 
-**Qué me haría cambiar de idea.** Que `sudo nft list ruleset` en el router mostrara otras reglas. O que en la cabina `ip -6 neigh` mostrara al router con su dirección física mientras IPv6 está cortado: entonces los vecinos se encuentran y hay que buscar en otro lado.
+**Qué me haría cambiar de idea.** Que `sudo nft list ruleset` en el router mostrara otras reglas. O que una captura en la interfaz `dentro` del router mostrara que la cabina pregunta por él y que **el router le contesta**, mientras IPv6 sigue cortado: entonces los mensajes de vecinos llegan y hay que buscar en otro lado. Ver la dirección física del router en `ip -6 neigh` no alcanza. El filtro corta lo que el router recibe, no lo que manda: la cabina puede haberla aprendido de un anuncio, y queda como `STALE`, sin confirmar.
 
 **Lo que no se puede saber.** Si alguien ya entró a la consola, si pide contraseña, si el proveedor además tiene un problema y si hay otro filtro en el camino.
 
 Calculado: con cualquiera de los dos arreglos de `forward` y el de `input`, `paquetes/radio.txt` da que pasan los dos oyentes, la salida de la cabina con su respuesta y los tres mensajes de vecinos, y que no pasa ninguno de los tres intentos hacia el 8080. El de la cabina a la consola no cruza el router.
 
-> **Fuente:** los cuatro grupos y a quién va lo que empieza afuera, del §2.2 de [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022.html). La lista de ICMPv6, del §4.4.1 de [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). La política y las familias de tabla, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). Todo eso solo se enlaza. El resto es propio.
+> **Fuente:** los cuatro grupos y a quién va lo que empieza afuera, del §2.2 de [RFC 3022](https://www.rfc-editor.org/rfc/rfc3022.html). La lista de ICMPv6, del §4.4.1 de [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). La política y las familias de tabla, de [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). Que un anuncio deja la dirección como `STALE`, de [`ndisc.c`](https://github.com/torvalds/linux/blob/v6.12/net/ipv6/ndisc.c), en Linux 6.12. Todo eso solo se enlaza. El resto es propio.

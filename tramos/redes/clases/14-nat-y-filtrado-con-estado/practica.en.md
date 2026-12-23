@@ -1,11 +1,11 @@
 ---
-original: 0bec986ec2de
+original: 05e3c9e3bc92
 ---
 # Predict what gets in and what doesn’t
 
 **Help allowed: documentation** in parts 1 to 4: the class’s texts, the lab’s `README.en.md`, the `nft(8)` manual and the source for part 1. It’s for looking up how something is written, not for being given the finished prediction. In part 5, **no help**. Everything is free and needs no account.
 
-It’s 170 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.”
+It’s 190 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.” If you do it over two days, the best place to stop is after part 3.
 
 **Before checking**, write what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
@@ -60,6 +60,8 @@ The first is the fixed rule for the `catalogo`. The second changes the source of
    python3 filtro.py tabla reglas/nat.nft paquetes/manana.txt
    ```
 
+   To move it into your table, look at the first entry: `ida` (way there) gives you “Inside,” `192.168.30.20:51000`, and “Who it’s talking to,” `198.51.100.7:443`; the destination of `vuelta` (way back), `203.0.113.5:51000`, is “Outside.” If the conversation started outside it’s the other way round: “Inside” is the source of `vuelta`, and `ida` gives you the other two.
+
    There are two more entries than in yours. Which ones are they, and what is different about them?
 6. **No entry.** Read `paquetes/sin-entrada.txt`: it’s three packets that aren’t replies to anything of yours. Predict, for the first two, whether they reach a machine inside. Only then:
 
@@ -71,7 +73,7 @@ The first is the fixed rule for the `catalogo`. The second changes the source of
 
 **To pick up again:** save the pairs, the table and the two sentences.
 
-## 3. Which rule decides (40 min)
+## 3. Which rule decides (45 min)
 
 This is the filter in `reglas/orden.nft`. The tablet is `192.168.30.21`. The translation is the one from part 2.
 
@@ -93,17 +95,16 @@ chain forward {
 }
 ```
 
-1. Read `paquetes/orden.txt`. **By hand**, make a table for the ten packets: state, chain, rule that decides (or policy) and whether it goes through. Do them in order: each one’s state depends on the earlier ones.
+1. Read `paquetes/orden.txt`. **By hand**, make a table for the ten packets: state, chain, rule that decides (or policy) and whether it goes through. Do them in order: each one’s state depends on the earlier ones. If you’re unsure, after the fifth do point 2 looking only that far: a wrong state early on carries over to the rest.
 2. Check with `python3 filtro.py pasar reglas/orden.nft paquetes/orden.txt`. For each difference, find which step it was in: translation, state, chain or order.
 3. Without running anything, answer. Then check it in a copy, for example `reglas/orden-copia.nft`:
    - What changes if rules 2 and 3 in `forward` are swapped?
    - Which packet shows that rule 6 opens more than the `catalogo`? Which condition would you add to it?
-   - The tablet can open TCP 443 and can’t use UDP 53. What will whoever uses it see?
 4. **A new round.** `bash preparar.sh` sets up in `trabajo/` seven rules in random order and eight packets. Read `trabajo/ronda.nft` and `trabajo/ronda.txt` and fill in `trabajo/respuestas.txt` by hand, with the number of the rule that decides or the word `politica`. Write down how many you expect to have right and run `bash check.sh ronda`. If you don’t have Bash, use `python3 filtro.py preparar` and `python3 filtro.py comprobar ronda`.
 
 **To pick up again:** save the two tables and your round, with the answers you corrected.
 
-## 4. Allow only what is planned (40 min)
+## 4. Allow only what is planned (50 min)
 
 This is what the bookshop wants to allow, over IPv4 **and over IPv6**:
 
@@ -120,15 +121,28 @@ The table says nothing about `ping`. RFC 4890 recommends not dropping it on IPv6
 
 1. **First look at one that fails.** `reglas/solo-ipv4.nft` meets several rows and is in a `table ip`. Predict which of the eight packets in `paquetes/seis.txt` go through and what decides each one. Check with `python3 filtro.py pasar reglas/solo-ipv4.nft paquetes/seis.txt`. Does the neighbor ones going through mean that someone allowed them?
 2. Write your rules in `trabajo/reglas.nft`. The translation is already there and the chains have policy `accept`. Next to each rule, in a comment with `#`, put which row it meets. If a rule doesn’t meet any, remove it.
-3. **Before checking**, choose one packet that has to go through and one that doesn’t for each row, and write which rule decides them.
-4. Run `bash check.sh reglas` (or `python3 filtro.py comprobar reglas`). It tests 34 cases, with addresses and ports that change on each run. For each one that fails, it says the packet and what decided it. Correct **one thing at a time** and run it again: sometimes a fix uncovers another case.
+
+   Row 2 comes half done. For IPv4, in `forward`, it’s ready. You complete the IPv6 one:
+
+   ```text
+   iifname "fuera" ip daddr 192.168.30.80 tcp dport 443 accept    # row 2, IPv4
+   iifname "fuera" ip6 daddr … tcp dport … accept                 # row 2, IPv6
+   ```
+
+   If you copy a form from the manual and the program doesn’t know it, that doesn’t mean it’s wrong: write it with the words in `README.en.md`.
+3. **Before checking**, choose three rows. For each one, a packet that has to go through and one that doesn’t, and which rule decides them. One of the three has to be row 4 or 5.
+4. Run `bash check.sh reglas` (or `python3 filtro.py comprobar reglas`). It tests 48 cases, with addresses and ports that change on each run. For each one that fails, it says the packet and what decided it. Correct **one thing at a time** and run it again: sometimes a fix uncovers another case.
+
+   If the same case fails three times, leave the file and follow that packet by hand, as in part 3: which chain sees it? which rule matches first? If it still doesn’t work, look at how the rules in `reglas/orden.nft` are written. An unsolved row, with what you tried, can be submitted too.
+
+   Need to stop here? Do it once no case for rows 3 and 4, which belong to `input`, fails, and save `trabajo/reglas.nft`.
 5. Make a copy of your rules and delete the one for the neighbor messages. Which rows fail? On a real network, would you notice right away?
 
-**What this result doesn’t prove:** that `nft` accepts the file, or that a network works. The program understands a small part of the language.
+**What this result doesn’t prove:** that `nft` accepts the file, that a network works, or that **everything** else is closed. The program understands a small part of the language and tests a sample: an extra rule can open a port that isn’t in it. That’s why point 2 asks which row each rule meets.
 
 ### Optional: on your virtual machine
 
-It’s about 40 more minutes, which **aren’t** in the 170. **This lab has not been run yet:** `laboratorio.sh`, the rules and the commands were written from the documentation. There is no reference output. You need Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` and Python. Read the script before giving it `sudo`: it sets up three machines with network namespaces and loads the rules **only** into the simulated router.
+It’s about 40 more minutes, which **aren’t** in the 190. **This lab has not been run yet:** `laboratorio.sh`, the rules and the commands were written from the documentation. There is no reference output. You need Linux, `sudo`, `iproute2`, `procps`, `nftables`, `curl`, `tcpdump` and Python. Read the script before giving it `sudo`: it sets up three machines with network namespaces and loads the rules **only** into the simulated router.
 
 1. `sudo bash laboratorio.sh armar` and `sudo bash laboratorio.sh cargar trabajo/reglas.nft`. If `nft` rejects a line, write down the message: it’s something the program didn’t see.
 2. In another terminal, a test server on the `catalogo`, with an empty folder. It stays running; when you finish, stop it with Ctrl+C:
@@ -167,7 +181,7 @@ It’s about 40 more minutes, which **aren’t** in the 170. **This lab has not 
 
 **To pick up again:** save `trabajo/reglas.nft` with its comments and, if you did the optional part, what was observed.
 
-## 5. The radio station’s report (35 min)
+## 5. The radio station’s report (40 min)
 
 **No help**, and without running `filtro.py` until the end. Fictional case.
 
@@ -203,7 +217,7 @@ Submit:
 
 - a verdict on each point: what the evidence supports and what it doesn’t;
 - for the console: which rule decides an attempt from outside over IPv4 to `203.0.113.60:8080`, and which one an attempt over IPv6 to `[2001:db8:40::30]:8080`;
-- the changes, in order, with the test you would run after each one, **from where**, and what you expect to see;
+- the two changes you would make first, in order, with the test you would run after each one, **from where**, and what you expect to see;
 - something else those rules leave open and the report doesn’t mention;
 - what would make you throw your explanation out, and what you can’t know from what is here.
 

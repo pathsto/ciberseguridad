@@ -45,7 +45,7 @@
     "final-6": {
       "enunciado": "Fictional case. A club publishes a server behind its router. From outside the connection keeps waiting until it’s cut off. On the router, the capture on the outside interface shows the `SYN` coming in; the one on the inside interface shows the `SYN` going out towards the server, and no `SYN-ACK` coming back. Where do you go next?",
       "opciones": [
-        "To the server: whether it receives the `SYN`, whether it listens on that port and which route it uses to reply",
+        "To the server: whether it gets the `SYN`, listens there and can reply",
         "To `forward`, for the rule that has to let new connections in",
         "To `forward`, for the rule that has to let the replies back"
       ],

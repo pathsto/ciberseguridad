@@ -1,5 +1,5 @@
 {
-  "original": "d0635f1ffbe9",
+  "original": "7d89248fde1c",
   "titulo": "NAT and stateful filtering",
   "objetivos": [
     "Follow a connection through NAT in two captures and say what changed in each packet.",
@@ -8,9 +8,9 @@
     "Choose a test, and where to run it from, that shows whether something is closed."
   ],
   "saber_antes": [
-    "Explain what a network namespace separates, as in class 10 of Computer architecture and operating systems.",
-    "Say what a program that listens on an address and a port accepts, as in class 13 of Architecture.",
-    "Read an address with its prefix and a short routing table. What you need about ports and TCP is recalled in the first reading."
+    "Read a routing table, say who gets the notice that a packet doesn’t fit and how IPv6 finds a neighbor, as in classes 4, 5 and 6 of this stage.",
+    "Recognize the packets that open a TCP connection, as in class 8.",
+    "Say what a program that listens on an address and a port accepts, as in class 13 of Computer architecture and operating systems. Network namespaces, from its class 10, are needed only for the optional part."
   ],
   "entender": [
     "Why a packet not arriving because the router doesn’t know whom to give it to isn’t the same as having forbidden it.",
@@ -60,6 +60,9 @@
     "icmpv6-rfc": {
       "para_que": "In English. §3.2, on the *Packet Too Big* message."
     },
+    "linux-vecinos-ipv6": {
+      "para_que": "In English, C code. Why a router announcement leaves its physical address unconfirmed."
+    },
     "man-netns": {
       "para_que": "In English. How a named network namespace is created, used and deleted, for the optional part."
     },
@@ -100,7 +103,7 @@
       "titulo": "On IPv6 too (6 min)"
     },
     "practica": {
-      "titulo": "Predict what gets in and what doesn’t (170 min)"
+      "titulo": "Predict what gets in and what doesn’t (190 min)"
     },
     "error": {
       "titulo": "The router’s notes (20 min)",

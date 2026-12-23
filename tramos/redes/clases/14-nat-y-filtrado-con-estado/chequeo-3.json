@@ -22,7 +22,7 @@
         "El aviso de que un paquete no entra: es ICMPv6 y viene de un router lejano"
       ],
       "correcta": 2,
-      "explicacion": "El aviso *Packet Too Big*. Cruza el router para llegar al equipo que mandó el paquete, así que lo ve `forward`. Es `related` y la segunda regla lo aceptaría, pero la primera ya decidió. Los de vecinos van dirigidos al router, por `input`, que nadie tocó; y si faltaran, no andaría nada, tampoco lo chico. Las respuestas de TCP no son ICMPv6: la primera regla no coincide y la segunda las acepta. El arreglo es sacar esa regla o ponerla después."
+      "explicacion": "El aviso *Packet Too Big*. Cruza el router para llegar al equipo que mandó el paquete, así que lo ve `forward`. Es `related` y la segunda regla lo aceptaría, pero la primera ya decidió. Los de vecinos van dirigidos al router, por `input`, que nadie tocó; y si faltaran, no andaría nada, tampoco lo chico. Las respuestas de TCP no son ICMPv6: la primera regla no coincide y la segunda las acepta. El arreglo es sacar esa regla o ponerla después. En el club de la lectura el síntoma es el mismo y la causa es otra: su primera regla acepta solo `established`, y el aviso es `related`. Se arregla en `forward`, agregando `related`; no con más puertos."
     },
     {
       "id": "c3-3",
@@ -34,7 +34,7 @@
         "Desde el propio router, por IPv6: probar el 22. Es el equipo que tiene las reglas"
       ],
       "correcta": 1,
-      "explicacion": "Desde afuera, por IPv6 y con los dos puertos. Que el 443 abra prueba que hay camino, y entonces que el 22 no abra dice algo del 22. Desde la misma red el paquete no cruza el router: si no abre, puede ser que nada escuche ahí, y si abre, no dice nada de los de afuera. Desde el router, los paquetes que él crea no pasan por `forward`. Aun la mejor prueba deja algo afuera: muestra que el 22 no abrió, no cuál de las reglas lo frenó. Y se hace sobre tus propios equipos."
+      "explicacion": "Desde afuera, por IPv6 y con los dos puertos. Que el 443 abra prueba que hay camino, y entonces que el 22 no abra dice algo del 22. Desde la misma red el paquete no cruza el router: si no abre, puede ser que nada escuche ahí, y si abre, no dice nada de los de afuera. Desde el router, los paquetes que él crea no pasan por `forward`. Aun la mejor prueba deja algo afuera: muestra que el 22 no abrió, no cuál de las reglas lo frenó. Y si en el 22 no escucha nadie, tampoco abre, con filtro o sin él: comprobá antes, desde adentro, que ahí haya algo que conteste. Todo se hace sobre tus propios equipos."
     }
   ]
 }
