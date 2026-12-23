@@ -1,0 +1,32 @@
+{
+  "original": "7e218c7ed897",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a neighborhood race, the shirt numbers go from 40 to 65, with none skipped. All the shirts have to be checked, one by one. How many checks is that?",
+      "opciones": [
+        "25",
+        "26",
+        "24"
+      ],
+      "explicacion": "It’s 26: 65 − 40 gives 25, and that counts the steps between one shirt and the next, not the shirts. The first one still has to be added. As in class 14 of Problem solving and programming, mistakes show up at the ends: it’s worth testing the calculation with a small case, from 40 to 41, where you can see there are two. Today you’ll count this way how many values someone has to try."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Leonor knows that this holds: “if the key is in the drawer, checking the whole drawer turns it up”. She checked the whole drawer and it didn’t turn up. Her brother says: “Then it’s in the car”. What can be concluded?",
+      "opciones": [
+        "That it’s in the car, because that was the other possible place",
+        "That it isn’t in the drawer, and nothing about the other places",
+        "Nothing: its not turning up doesn’t even say anything about the drawer"
+      ],
+      "explicacion": "That it isn’t in the drawer. As in class 2 of Logic, if “drawer” always leads to “turns up” and it didn’t turn up, then it wasn’t “drawer”. The first option adds something nobody said: that there were only two places. The third goes to the other extreme and throws away a valid conclusion. Today you’ll read a search that finds nothing in this way."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library account asks for a password and a code from an app. If the person loses both, they recover the account with just a link that arrives in their email. Someone gets into that email. What can they do with the library account?",
+      "opciones": [
+        "Nothing, as long as they don’t also have the password or the code from the app",
+        "Read the library’s notices, but not get into the account",
+        "Request the recovery, use the link and take over the account"
+      ],
+      "explicacion": "Take over the account. Recovery is another door, and this one asks for a single thing: the link. As in class 5 of Introduction to security, you have to look at how access is recovered and not only at how people get in every day. The first option looks at the main door, which is firmly shut. Today you’ll see when that link, on top of that, can be guessed."
+    }
+  }
+}

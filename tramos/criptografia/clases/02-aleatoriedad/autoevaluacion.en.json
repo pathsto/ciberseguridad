@@ -1,0 +1,55 @@
+{
+  "original": "3560f67bd4e4",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio station has two programs that use `random` without choosing the seed. One shuffles the order of the night’s songs. The other makes the codes read out on air to redeem tickets, a different one for each winner. What would you change?",
+      "opciones": [
+        "Both: `random` is discouraged and it’s best removed from every program",
+        "Only the codes one: there it matters that someone could work out the next one",
+        "Neither: with no chosen seed, `random` takes it from the operating system"
+      ],
+      "explicacion": "Only the codes one. There, someone gains something by working out the next one, and has several codes in view to try with. That’s what `secrets` is for. In the order of the songs there’s nothing to protect, and `random` is made for uses like that: the first option reads a warning about security as if it applied to everything. The third says something true, and it isn’t enough: the fact that the seed can’t be searched for doesn’t turn `random` into a generator meant for secrets."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A weather station encrypts its data with a 256-bit key. The key is computed with `random` and the seed is the device’s serial number. The label shows that it’s the model that runs from 10,000,000 to 10,050,000. How many keys have to be tried, at most?",
+      "opciones": [
+        "2²⁵⁶, because that’s the size of the key",
+        "10,050,000, all the serial numbers up to the last",
+        "50,001, the serial numbers of that model"
+      ],
+      "explicacion": "50,001: from 10,000,000 to 10,050,000, counting both ends. A key is counted just like a token: what matters is how many that program can produce. The first option measures the length. The second doesn’t use what the label says. RFC 4086 gives the same warning about serial numbers: they have parts that can be deduced. The key should have come from `secrets.token_bytes(32)`."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A company hands in a report on its tokens: it analyzed a million, the 16 symbols appear evenly and none is repeated. It concludes: “They can’t be guessed”. What does the report prove?",
+      "opciones": [
+        "That no defect shows. It doesn’t say where the randomness comes from or how much there is",
+        "That they can’t be guessed, if the sample is a million: with fewer it wouldn’t be enough",
+        "Nothing: counting symbols is no use for finding any defect in a generator"
+      ],
+      "explicacion": "That no defect shows. It’s useful: if a symbol were missing or there were repeats, there’d be a problem. But the tokens from `con_semilla`, which are found in an instant, also look even. The second option believes the problem is the sample size, and with more tokens the conclusion still doesn’t follow. The third exaggerates the other way: a report like this can find flaws; what it can’t do is rule them out. You have to read the code."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A canteen sends an 8-character code for changing your slot. Each character comes from `secrets`, out of 32 symbols. It’s typed together with the ID number, there’s a cap of 10 failures per ID, it expires in 15 minutes and works once. Three changes are proposed. Which one means redoing the code?",
+      "opciones": [
+        "Raising the cap from 10 failures to 50, because some people make mistakes when typing",
+        "Sending only the code inside a link, without the ID number, so that nobody has to type it",
+        "Writing it in two groups of 4 characters, with a fixed hyphen in the middle"
+      ],
+      "explicacion": "The link. The code has 8 × 5 = 40 bits. Typed together with the ID number, and with a cap, it’s more than enough. In a link that carries only the code there’s no longer an ID to count the failures against, and there the rule asks for 128 bits. Raising the cap to 50 adds risk and stays under the 100 we use: 50 attempts out of more than a trillion values. The hyphen is fixed: it neither adds nor takes away."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A plant nursery sends recovery links that carry only a version 7 UUID, a 128-bit identifier. The bits are split like this: 48 with the time in milliseconds, 6 fixed and 74 that the program can fill at random. It expires in an hour and works once. Whoever made it says: “It has 128 bits, it meets the rule”. The standard that defines UUIDs says you shouldn’t assume they’re hard to guess, and forbids using them as a permission that is valid just by holding it. Without help: does it meet the class’s rule? Show the calculation, say what change you’d ask for and what information would make you change part of your answer.",
+      "respuesta_modelo": "It doesn’t. Of the 128 bits, the 6 fixed ones are known and the 48 of the time can be found out: whoever requests the recovery in someone else’s name knows the time almost exactly. That leaves 74 bits. If they don’t know the millisecond and are unsure by one second, that’s 1,000 possible times, about 10 more bits: around 84. The rule asks for 128 for a link that carries only the token. Although 74 bits is a lot, there are two more problems: I don’t know whether the program fills all 74 at random or whether it uses a generator meant for secrets, and the standard forbids this use. I’d ask to replace the UUID with secrets.token_urlsafe(16) and leave the expiry and the single use as they are. If the code showed that the 74 bits come from a generator meant for secrets, I’d stop saying that the randomness is in doubt; the size and the standard would still be against it.",
+      "explicacion": "The calculation is the one for the token made from the time: written length, minus what’s fixed, minus what can be found out. 128 − 6 − 48 = 74. If you added the milliseconds that aren’t known and got around 84, that’s right too. The most likely mistake is to stop at 128. The second is to go too far the other way and say it can be guessed in a short while: 74 random bits aren’t gone through by trying links on a page. It fails a rule that has a margin, which is different from being broken. It’s fine if you reached the same verdict through the standard or through the calculation, as long as you said what’s still to be found out."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a dance school, the recovery links have 128 bits from `secrets`, expire in 24 hours and work once. At 9, someone who got into the director’s email requested a link and copied it without using it. At 10, she recovered her email and changed the school password with another link. What confirmation do you ask the service for first?",
+      "opciones": [
+        "That the links have 128 bits and come from a generator meant for secrets",
+        "That the recovery links still pending were canceled",
+        "That the director’s new password is different from the previous one"
+      ],
+      "explicacion": "That the pending ones were canceled. The 9 o’clock link wasn’t used and hasn’t expired: if it’s still valid, whoever copied it can change the password again until the next morning. As in class 5 of Introduction to security, recovering access and closing what was left open are two separate confirmations. The first option looks at the size, which is fine and isn’t the problem: the link was copied. The third is reasonable, and doesn’t stop someone who has a way of changing it again."
+    }
+  }
+}

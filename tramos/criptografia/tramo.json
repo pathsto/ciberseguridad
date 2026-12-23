@@ -43,7 +43,8 @@
     {
       "numero": 2,
       "titulo": "Aleatoriedad: claves y tokens que no se adivinan",
-      "practica": "Idea: un token vale por la cantidad de valores que habría que probar, no por lo raro que se ve. Leer en inglés los §§3.4 y 6.1.1 del RFC 4086. Un script propio genera un token con el módulo random y la hora como semilla; predecir cuántos intentos hacen falta para reproducirlo si se conoce la hora aproximada, y comprobarlo. Generar otro con secrets, repetir la misma búsqueda y explicar qué demuestra que no aparezca y qué no. Calcular cuántos bits tienen cuatro formatos de token y decidir cuáles sirven para recuperar una cuenta. Todo con tokens propios. No depende de otra clase del tramo."
+      "practica": "Idea: un token vale por la cantidad de valores que habría que probar, no por lo raro que se ve. Leer en inglés los §§3.4 y 6.1.1 del RFC 4086. Un script propio genera un token con el módulo random y la hora como semilla; predecir cuántos intentos hacen falta para reproducirlo si se conoce la hora aproximada, y comprobarlo. Generar otro con secrets, repetir la misma búsqueda y explicar qué demuestra que no aparezca y qué no. Calcular cuántos bits tienen cuatro formatos de token y decidir cuáles sirven para recuperar una cuenta. Todo con tokens propios. No depende de otra clase del tramo.",
+      "carpeta": "02-aleatoriedad"
     },
     {
       "numero": 3,

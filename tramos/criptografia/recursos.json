@@ -122,6 +122,94 @@
       "revisado": null
     },
     {
+      "id": "python-random-es",
+      "titulo": "random: Generate pseudo-random numbers (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/random.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído en parte: la introducción con su advertencia, seed, getrandbits y «Notas sobre la Reproducibilidad». La edición en español tiene párrafos en inglés. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-random-en",
+      "titulo": "random: Generate pseudo-random numbers",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/random.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. La misma página en inglés, con las mismas partes leídas. Dice que random no es para seguridad y qué hace con una semilla y sin ella. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-time-es",
+      "titulo": "time: Time access and conversions (edición en español)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/time.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 2. Leído: la función time.time(). La edición en español tiene párrafos en inglés. Dice que da los segundos desde una fecha de partida y que no todos los sistemas tienen una precisión mejor que un segundo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-time-en",
+      "titulo": "time: Time access and conversions",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/time.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. La misma página en inglés. Leído: la función time.time(). Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "recuperacion-nist",
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "autor": "David Temoshok y otros, NIST",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: el comienzo del §3.2.2 (tope de fallos), los verificadores del §3.1.3.2, el §3.2.12, los §§4.2 a 4.2.1.2 (recuperar una cuenta) y «entropy» en el glosario. Pide seis dígitos como mínimo, tope de fallos y vencimiento. Obliga a organismos federales de Estados Unidos; para los demás es una referencia. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "recuperacion-owasp",
+      "titulo": "Forgot Password Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: desde la introducción hasta «PINs». Pide azar seguro, largo suficiente, un solo uso y vencimiento, sin dar una cantidad de bits. Separa el enlace del código que se escribe con el nombre de usuario.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sesiones-owasp",
+      "titulo": "Session Management Cheat Sheet",
+      "autor": "Equipo de OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: «Session ID Entropy», «Session ID Length» y «Server-Side Session Token Storage». Habla de sesiones, no de recuperar cuentas: la clase adopta su mínimo de 128 bits para un token guardado en el servidor y lo dice. En otro apartado pide al menos 64 bits para un identificador de sesión.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "uuid-rfc",
+      "titulo": "RFC 9562: Universally Unique IDentifiers (UUIDs)",
+      "autor": "K. Davis, B. Peabody y P. Leach",
+      "url": "https://www.rfc-editor.org/rfc/rfc9562.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2, para profundizar. Leído: los §§5.4, 5.7 y 6.9 y el §8. Muestra cuántos de los 128 bits de un UUID se pueden llenar al azar, y dice que no hay que usarlo como un permiso que vale solo por tenerlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "md5-rfc",
       "titulo": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
       "autor": "S. Turner y L. Chen",

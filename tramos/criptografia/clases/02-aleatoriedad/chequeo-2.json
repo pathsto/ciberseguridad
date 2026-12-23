@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Para revisar los tokens de un hotel, Bruno escribe un programa que prueba las horas de todo un día, segundo por segundo, con `random`. Lo corre contra un token real del hotel, hecho hoy, y no aparece. Todavía no lo probó con ningún otro token. ¿Qué puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el token no se hizo con la hora: si no, habría aparecido entre los 86.400",
+        "Que el token se hizo con `secrets`, porque es lo que queda si no fue `random`",
+        "Todavía nada: falta ver que su programa encuentra un token que sí debería encontrar"
+      ],
+      "correcta": 2,
+      "explicacion": "Todavía nada. Un programa con un error tampoco encuentra. Primero hay que fabricar un token con una hora conocida y ver que lo encuentra. Recién ahí el «no aparece» dice algo, y es poco: que no salió de esa cuenta con un segundo de ese día. La primera opción se olvida, además, de los milisegundos o de otra cuenta hecha con la misma hora. La segunda supone que hay solo dos maneras de fabricar un token."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un foro hace sus tokens así: toma el número de socio, de 1 a 30.000, le aplica SHA-256 y repite el SHA-256 mil veces. Quien ataca sabe todo esto. ¿Cuántos tokens tiene que calcular, como máximo, para tener el de cualquier socio?",
+      "tipo": "opcion",
+      "opciones": [
+        "30.000: uno por cada número de socio",
+        "30 millones: uno por socio y por cada repetición",
+        "2²⁵⁶: todos los resultados posibles de SHA-256"
+      ],
+      "correcta": 0,
+      "explicacion": "30.000. Repetir la cuenta hace que cada token tarde más en calcularse, y no agrega tokens posibles: sigue habiendo uno por socio. La segunda opción confunde trabajo con candidatos: son 30 millones de cuentas, que una computadora común hace en menos de un minuto, para llegar a 30.000 tokens. La tercera cuenta lo que SHA-256 podría dar si la entrada fuera cualquiera. Es lo que el RFC 4086 llama la falacia de la cuenta complicada."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un programa que hace tokens aparece esto: la semilla sale de `secrets.randbelow(50000)`, que elige al azar un número entre 0 y 49.999, y con ella `random.Random(semilla)` produce 32 dígitos hexadecimales. ¿Qué le decís a quien lo escribió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: la semilla sale de `secrets`, y entonces nadie la puede averiguar",
+        "Que hay 50.000 tokens posibles: hay que pedirle el token entero a `secrets`",
+        "Que falta sumar la hora a la semilla, para que cada pedido dé un token distinto"
+      ],
+      "correcta": 1,
+      "explicacion": "Que hay 50.000 tokens posibles. `secrets` está bien usado para elegir la semilla, pero se le pidió muy poco: probar las 50.000 lleva un instante. La primera opción mira el nombre del módulo y no la cantidad. La tercera agrega un dato que se puede averiguar y mantiene el problema. El arreglo es más corto que el original: `secrets.token_hex(16)`."
+    }
+  ]
+}

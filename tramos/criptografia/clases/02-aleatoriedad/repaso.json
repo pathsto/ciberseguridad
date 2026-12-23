@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una carrera de barrio, los números de las remeras van del 40 al 65, sin saltear ninguno. Hay que revisar todas las remeras, una por una. ¿Cuántas revisiones son?",
+      "tipo": "opcion",
+      "opciones": [
+        "25",
+        "26",
+        "24"
+      ],
+      "correcta": 1,
+      "explicacion": "Son 26: 65 − 40 da 25, y eso cuenta los pasos entre una y otra, no las remeras. Falta sumar la primera. Como en la clase 14 de Resolución de problemas y programación, los errores aparecen en las puntas: conviene probar la cuenta con un caso chico, del 40 al 41, donde se ve que son dos. Hoy vas a contar así cuántos valores tiene que probar alguien."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Leonor sabe que se cumple esto: «si la llave está en el cajón, revisando el cajón entero aparece». Revisó el cajón entero y no apareció. Su hermano dice: «Entonces está en el auto». ¿Qué se puede concluir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está en el auto, porque era el otro lugar posible",
+        "Que no está en el cajón, y nada sobre los demás lugares",
+        "Nada: que no aparezca no dice ni siquiera algo del cajón"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no está en el cajón. Como en la clase 2 de Lógica, si «cajón» lleva siempre a «aparece» y no apareció, entonces no era «cajón». La primera opción agrega algo que nadie dijo: que solo había dos lugares. La tercera se va al otro extremo y tira una conclusión válida. Hoy vas a leer así una búsqueda que no encuentra."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una cuenta de una biblioteca pide contraseña y un código de una aplicación. Si la persona pierde las dos cosas, recupera la cuenta solo con un enlace que llega a su correo. Alguien entra a ese correo. ¿Qué puede hacer con la cuenta de la biblioteca?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, mientras no tenga también la contraseña o el código de la aplicación",
+        "Leer los avisos de la biblioteca, pero no entrar a la cuenta",
+        "Pedir la recuperación, usar el enlace y quedarse con la cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Quedarse con la cuenta. La recuperación es otra puerta, y esta pide una sola cosa: el enlace. Como en la clase 5 de Introducción a la seguridad, hay que mirar cómo se recupera un acceso y no solo cómo se entra todos los días. La primera opción mira la puerta principal, que está bien cerrada. Hoy vas a ver cuándo ese enlace, además, se puede adivinar."
+    }
+  ]
+}

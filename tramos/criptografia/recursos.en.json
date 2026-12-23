@@ -45,6 +45,38 @@
       "titulo": "secrets: Generate secure random numbers for managing secrets",
       "por_que": "Class 2. Read: the introduction, “Random numbers” and “Generating tokens”. It says when to use secrets instead of random. Link only."
     },
+    "python-random-es": {
+      "titulo": "random: Generate pseudo-random numbers (Spanish edition)",
+      "por_que": "Class 2. Partly read: the introduction with its warning, seed, getrandbits and “Notes on Reproducibility”. This is the Spanish edition, with some paragraphs in English. It says that random is not for security and what it does with a seed and without one. Link only."
+    },
+    "python-random-en": {
+      "titulo": "random: Generate pseudo-random numbers",
+      "por_que": "Class 2. The same page in English, with the same parts read. It says that random is not for security and what it does with a seed and without one. Link only."
+    },
+    "python-time-es": {
+      "titulo": "time: Time access and conversions (Spanish edition)",
+      "por_que": "Class 2. Read: the time.time() function. This is the Spanish edition, with some paragraphs in English. It says that it gives the seconds since a starting date and that not every system has a precision better than one second. Link only."
+    },
+    "python-time-en": {
+      "titulo": "time: Time access and conversions",
+      "por_que": "Class 2. The same page in English. Read: the time.time() function. Link only."
+    },
+    "recuperacion-nist": {
+      "titulo": "SP 800-63B-4: Digital Identity Guidelines: Authentication and Authenticator Management",
+      "por_que": "Class 2. Read: the start of §3.2.2 (cap on failures), the verifiers in §3.1.3.2, §3.2.12, §§4.2 to 4.2.1.2 (recovering an account) and “entropy” in the glossary. It asks for at least six digits, a cap on failures and an expiry. It binds United States federal agencies; for everyone else it is a reference. Link only."
+    },
+    "recuperacion-owasp": {
+      "titulo": "Forgot Password Cheat Sheet",
+      "por_que": "Class 2. Read: from the introduction to “PINs”. It asks for secure randomness, enough length, single use and an expiry, without giving a number of bits. It separates the link from the code typed with the user name."
+    },
+    "sesiones-owasp": {
+      "titulo": "Session Management Cheat Sheet",
+      "por_que": "Class 2. Read: “Session ID Entropy”, “Session ID Length” and “Server-Side Session Token Storage”. It is about sessions, not account recovery: the class adopts its minimum of 128 bits for a token stored on the server, and says so. In another section it asks for at least 64 bits for a session identifier."
+    },
+    "uuid-rfc": {
+      "titulo": "RFC 9562: Universally Unique IDentifiers (UUIDs)",
+      "por_que": "Class 2, to go deeper. Read: §§5.4, 5.7 and 6.9, and §8. It shows how many of a UUID's 128 bits can be filled at random, and says it must not be used as a permission that is valid just by holding it. Link only."
+    },
     "md5-rfc": {
       "titulo": "RFC 6151: Updated Security Considerations for the MD5 Message-Digest and the HMAC-MD5 Algorithms",
       "por_que": "Classes 3 and 14. Read: the start of §2 and §2.1. It separates two uses of the same algorithm: MD5 is unacceptable where collisions matter, while for HMAC-MD5 the change was not urgent. It dates from 2011. Link only."
