@@ -1,0 +1,182 @@
+{
+  "id": "seguridad-sistemas/02",
+  "titulo": "Qué comprueba el equipo cuando alguien entra: PAM",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar una máquina virtual con Debian propia, o un contenedor, como en las clases 3 y 10 de Arquitectura de computadoras y sistemas operativos. También se puede hacer sin instalar nada.",
+    "Copiar y editar un archivo de `/etc` con `sudo`, y anotar cómo se vuelve atrás, como en la clase 13 de ese tramo.",
+    "Predecir quién puede leer un archivo por sus permisos, como en la clase 9 de ese tramo, y decir qué muestra un hash, como en la clase 2 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué una contraseña correcta no alcanza para entrar, y qué regla decide cada caso.",
+    "Por qué el mismo juego de reglas, en otro orden, puede dejar pasar a quien tenía que quedar afuera."
+  ],
+  "construir": {
+    "que": "Un servicio de PAM de práctica que mira la contraseña y la fecha de la cuenta, y bloquea después de tres fallos, con su tabla de casos.",
+    "comprobar": "Antes de cada prueba escribí si entra y qué línea decide. Después usá `pamtester` con la contraseña correcta, con una incorrecta, con la cuenta vencida y con la cuenta bloqueada, y corré `bash check.sh`. Si solo probás que entra quien corresponde, un archivo que acepta cualquier contraseña también pasa."
+  },
+  "objetivos": [
+    "Seguir una lista de reglas de PAM y decir si acepta o rechaza y qué línea lo decidió.",
+    "Reconocer el método, los parámetros y la sal en un hash de Linux.",
+    "Comprobar con pamtester qué pasa con una contraseña correcta, una incorrecta y una cuenta vencida.",
+    "Predecir en qué intento se bloquea una cuenta, y liberarla.",
+    "Encontrar en un archivo de reglas qué deja pasar de más, y corregirlo."
+  ],
+  "requiere": [
+    "intro-seguridad/02",
+    "intro-seguridad/05",
+    "arquitectura-so/03",
+    "arquitectura-so/09",
+    "arquitectura-so/13"
+  ],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "pam-man",
+      "grupo": "base",
+      "para_que": "En inglés. Los controles required, requisite, sufficient y optional, y la forma con corchetes. Es la primera lectura de la práctica."
+    },
+    {
+      "ref": "crypt-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las partes de un hash guardado y el formato de yescrypt. Es la segunda lectura de la práctica."
+    },
+    {
+      "ref": "faillock-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hacen preauth y authfail y dónde van las líneas."
+    },
+    {
+      "ref": "faillock-conf-man",
+      "grupo": "base",
+      "para_que": "En inglés. Los valores por defecto: cuántos fallos, en cuánto tiempo y hasta cuándo dura el bloqueo."
+    },
+    {
+      "ref": "pam-unix-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué mira pam_unix.so en auth y qué mira en account."
+    },
+    {
+      "ref": "linux-pam-codigo",
+      "grupo": "base",
+      "para_que": "En inglés. El código que recorre las reglas y el que anota los fallos, para lo que las páginas de manual no dicen."
+    },
+    {
+      "ref": "pamtester-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las operaciones del programa con el que se prueba el servicio."
+    },
+    {
+      "ref": "shadow-man",
+      "grupo": "base",
+      "para_que": "En inglés. Los campos de /etc/shadow y la diferencia entre vencer la cuenta y vencer la contraseña."
+    },
+    {
+      "ref": "usermod-man",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones para vencer una cuenta y para bloquear una contraseña."
+    },
+    {
+      "ref": "owasp-contrasenas",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué se guarda un hash lento con sal."
+    },
+    {
+      "ref": "anssi-linux",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §7.2.1, sobre PAM, de la agencia francesa de ciberseguridad. Su ejemplo de bloqueo es una sola línea, recortada: pensá qué le falta para contar los fallos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La computadora del horno (8 min)",
+      "texto": "Caso ficticio. En una fundición de campanas, la computadora que registra la temperatura del horno pide cuenta y contraseña. Úrsula la administra. Bruno terminó su pasantía el viernes: su cuenta sigue en el sistema, su contraseña es la misma y Úrsula le puso a la cuenta una fecha de vencimiento que ya pasó. Hoy Bruno escribe su contraseña correcta. ¿Entra? ¿Qué tendría que mirar la computadora para decidirlo? Además, Úrsula quiere que una cuenta quede bloqueada después de tres contraseñas incorrectas. La computadora puede comprobar primero la contraseña y después el bloqueo, o al revés. ¿Da lo mismo? ¿Con qué pruebas te convencerías de que funciona? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una lista de reglas (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué línea decide? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué se guarda y qué se mira (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Contraseña, cuenta y hash (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Contar los fallos (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Se bloquea? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/02-reglas-de-ingreso",
+      "verifica": "labs/02-reglas-de-ingreso/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Un servicio propio y su tabla de casos (158 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntate qué línea hace eso y qué verías si esa línea no estuviera.",
+      "titulo": "La guía para el servicio del horno (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

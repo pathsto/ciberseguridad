@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un herbario usa las dos reglas `required pam_unix.so`, una `auth` y otra `account`. La cuenta de una persona venció ayer. Hoy escribe su contraseña correcta. ¿Qué regla la deja afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "La `account`",
+        "La `auth`",
+        "Las dos"
+      ],
+      "correcta": 0,
+      "explicacion": "La `account`. La contraseña es la correcta, así que `auth` dice que sí. La fecha la mira la otra. El error más probable es pensar que una cuenta vencida deja de tener contraseña: el hash sigue ahí y sigue coincidiendo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Alguien se fue de un club de ajedrez. Para cerrarle el acceso al servidor, solo se bloqueó su contraseña con `usermod --lock`. ¿Qué queda por mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin contraseña no hay manera de demostrar quién es",
+        "Si puede entrar de otra manera, porque la cuenta no venció",
+        "Si el hash todavía está en el archivo, porque con él se entra"
+      ],
+      "correcta": 1,
+      "explicacion": "Si hay otra manera de entrar. `--lock` hace que ninguna contraseña coincida, y no toca la fecha: para la regla `account`, la cuenta sigue en orden. Una clave de SSH, por ejemplo, no pasa por la contraseña. El error más probable es el primero. Sobre el tercero: el hash no se puede escribir en lugar de la contraseña."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un archivo de `/etc/shadow` inventado, los hashes de `alba` y de `simon` empiezan los dos con `$y$j9T$` y siguen distinto. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tienen contraseñas distintas",
+        "Que se hicieron con el mismo método y los mismos parámetros",
+        "Que tienen la misma sal, porque el comienzo coincide"
+      ],
+      "correcta": 1,
+      "explicacion": "El mismo método, yescrypt, y los mismos parámetros. La sal viene después, y no coincide. El error más probable es el primero: con sales distintas, la misma contraseña también da resultados distintos, así que mirando no se sabe si eligieron la misma."
+    }
+  ]
+}

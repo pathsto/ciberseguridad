@@ -1,0 +1,32 @@
+{
+  "original": "1d4410c6d32a",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a sailing school’s Linux server, the file with the password hashes has the permissions `-rw-r-----`, with owner `root` and group `shadow`. The account `marea` isn’t `root` and isn’t in that group. What can it do with the file?",
+      "opciones": [
+        "Read it, but not change it",
+        "Nothing: it can’t read it or write to it",
+        "Read only its own account’s line"
+      ],
+      "explicacion": "Nothing. `marea` falls into the class for everyone else, which has three dashes, as in class 9 of Computer architecture. The most likely mistake is to see the `r` in the middle and count it for everyone: it’s the group’s. There are no permissions per line either: they apply to the whole file. Today you’ll look at what’s inside, and that’s why the practice uses `sudo`."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A bike shop’s system stores the hash of each password. Two people chose the same one, and their hashes are different. What explains it best?",
+      "opciones": [
+        "One of the two was stored wrongly",
+        "A hash gives a different result every time, even if it’s given the same thing",
+        "A random value was added to each password before the computation"
+      ],
+      "explicacion": "The random value, which is called a salt. A hash always gives the same result for the same input, as in class 2 of Introduction to security: if the result changed, what went in changed. The most likely mistake is the second option. If it were true, the system couldn’t compare tomorrow with what it stored today."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In your virtual machine, you’re going to try a change to a file in `/etc` that you don’t know well. What’s best to do first?",
+      "opciones": [
+        "Note down how it is now and how to go back",
+        "Make the change and, if something fails, look for what you touched",
+        "Try it straight on the server, which is where it matters"
+      ],
+      "explicacion": "Note down the state and the way back, as in class 13 of Computer architecture. The most likely mistake is to leave it until something fails: by then you no longer know how it was. Today it matters more than usual, because these are the rules that decide who gets in."
+    }
+  }
+}

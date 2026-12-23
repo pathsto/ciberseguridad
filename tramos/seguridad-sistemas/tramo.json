@@ -43,7 +43,8 @@
     {
       "numero": 2,
       "titulo": "Qué comprueba el equipo cuando alguien entra: PAM",
-      "practica": "Qué se aprende: seguir en orden las reglas que aceptan o rechazan un ingreso en Linux y predecir el resultado. Leer required, requisite y sufficient en pam.d(5), en inglés, y las partes de un hash en crypt(5). Crear un servicio de PAM de práctica que no usa ningún programa del sistema y probarlo con pamtester y una cuenta inventada: contraseña correcta, incorrecta y cuenta vencida. Agregar pam_faillock, predecir en qué intento se bloquea y cómo se libera, y cambiar el orden de dos líneas para ver qué deja pasar. No se tocan los archivos common-* ni los de login, sudo o sshd. Resultado: una tabla de casos con lo previsto, lo observado y la línea que decidió. No necesita otra clase del tramo; recuerda en una frase qué es una cuenta vencida."
+      "practica": "Qué se aprende: seguir en orden las reglas que aceptan o rechazan un ingreso en Linux y predecir el resultado. Leer required, requisite y sufficient en pam.d(5), en inglés, y las partes de un hash en crypt(5). Crear un servicio de PAM de práctica que no usa ningún programa del sistema y probarlo con pamtester y una cuenta inventada: contraseña correcta, incorrecta y cuenta vencida. Agregar pam_faillock, predecir en qué intento se bloquea y cómo se libera, y cambiar el orden de dos líneas para ver qué deja pasar. No se tocan los archivos common-* ni los de login, sudo o sshd. Resultado: una tabla de casos con lo previsto, lo observado y la línea que decidió. No necesita otra clase del tramo; recuerda en una frase qué es una cuenta vencida.",
+      "carpeta": "02-pam"
     },
     {
       "numero": 3,

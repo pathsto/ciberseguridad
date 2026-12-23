@@ -1,5 +1,5 @@
 {
-  "original": "1edb375fe58d",
+  "original": "acb7332a119b",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -32,6 +32,18 @@
     "faillock-man": {
       "titulo": "pam_faillock(8)",
       "por_que": "Class 2. Read: the options and the examples. Shows where the lines that count failed attempts go and how an account is released. Link only."
+    },
+    "faillock-conf-man": {
+      "titulo": "faillock.conf(5)",
+      "por_que": "Class 2. Read: the options. Gives the default values of `deny`, `fail_interval` and `unlock_time`, and warns about the cost of locking for good. Link only."
+    },
+    "pam-unix-man": {
+      "titulo": "pam_unix(8)",
+      "por_que": "Class 2. Read: the description and the options. Says what the module checks in `auth` and which dates it looks at in `account`. Link only."
+    },
+    "linux-pam-codigo": {
+      "titulo": "Linux-PAM 1.7.0, source code",
+      "por_que": "Class 2. Partly read: `libpam/pam_dispatch.c`, `modules/pam_faillock/pam_faillock.c` and `modules/pam_unix/pam_unix_acct.c`. Shows how the list of rules is followed and on which failure an account locks. It’s the version in Debian 13. Link only."
     },
     "crypt-man": {
       "titulo": "crypt(5)",

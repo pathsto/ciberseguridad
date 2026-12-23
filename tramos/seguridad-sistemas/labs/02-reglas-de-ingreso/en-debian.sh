@@ -63,7 +63,13 @@ sudo chage -d 0 ensayo
 probar "$buena" 'successfully authenticated'
 sudo chpasswd <<< "ensayo:$buena"
 
-titulo '3c. Un nombre de servicio mal escrito'
+titulo '3c. La contraseña bloqueada tampoco es la cuenta vencida'
+echo '$ sudo usermod --lock ensayo'; sudo usermod --lock ensayo
+probar "$buena" 'Authentication failure'
+probar "$buena" "$entra" practica-pam acct_mgmt
+sudo usermod --unlock ensayo
+
+titulo '3d. Un nombre de servicio mal escrito'
 cat /etc/pam.d/other
 probar "$buena" "$entra" practica-pma
 

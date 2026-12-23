@@ -89,6 +89,39 @@
       "revisado": null
     },
     {
+      "id": "faillock-conf-man",
+      "titulo": "faillock.conf(5)",
+      "autor": "Linux-PAM, en man7.org",
+      "url": "https://man7.org/linux/man-pages/man5/faillock.conf.5.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: las opciones. Da los valores por defecto de `deny`, `fail_interval` y `unlock_time`, y avisa el costo de bloquear para siempre. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pam-unix-man",
+      "titulo": "pam_unix(8)",
+      "autor": "Linux-PAM, en man7.org",
+      "url": "https://man7.org/linux/man-pages/man8/pam_unix.8.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: la descripción y las opciones. Dice qué comprueba el módulo en `auth` y qué fechas mira en `account`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "linux-pam-codigo",
+      "titulo": "Linux-PAM 1.7.0, código fuente",
+      "autor": "Linux-PAM",
+      "url": "https://github.com/linux-pam/linux-pam/tree/v1.7.0",
+      "licencia": "BSD de tres cláusulas o GPL (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído en parte: `libpam/pam_dispatch.c`, `modules/pam_faillock/pam_faillock.c` y `modules/pam_unix/pam_unix_acct.c`. Muestra cómo se recorre la lista de reglas y en qué fallo se bloquea una cuenta. Es la versión de Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "crypt-man",
       "titulo": "crypt(5)",
       "autor": "Debian Manpages, con los autores de cada programa",
