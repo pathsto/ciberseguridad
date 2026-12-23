@@ -1,0 +1,20 @@
+# Caso D de la parte 4.
+interfaz trabajo   10.62.10.1/24 2001:db8:62:10::1/64
+interfaz servicios 10.62.20.1/24 2001:db8:62:20::1/64
+interfaz invitados 10.62.30.1/24 2001:db8:62:30::1/64
+
+equipo secretaria trabajo   10.62.10.20 2001:db8:62:10::20
+equipo tesoreria  trabajo   10.62.10.21 2001:db8:62:10::21
+equipo socios     servicios 10.62.20.10 2001:db8:62:20::10   # las fichas de los socios
+equipo cartelera  servicios 10.62.20.20 2001:db8:62:20::20   # las actividades del mes
+equipo copias     servicios 10.62.20.40 2001:db8:62:20::40   # las copias de seguridad
+equipo nombres    servicios 10.62.20.53 2001:db8:62:20::53   # DNS
+equipo visita     invitados 10.62.30.50 2001:db8:62:30::50
+
+escucha socios     tcp *:8443
+escucha socios     tcp *:22
+escucha cartelera  tcp *:8080
+escucha nombres    udp *:53
+escucha nombres    tcp *:53
+escucha router     tcp *:22
+escucha secretaria tcp *:22

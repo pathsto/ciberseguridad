@@ -1,0 +1,32 @@
+{
+  "original": "a3c717abe59c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In `forward`, with a `drop` policy, rule 1 accepts everything that comes in on `trabajo` (work). Rule 4 drops what comes from `10.81.10.9`, a machine on `trabajo`. What does rule 4 do?",
+      "opciones": [
+        "Nothing: the packets from `10.81.10.9` that come in on `trabajo` already matched rule 1",
+        "It cuts off `10.81.10.9`: it names a single machine, and the most specific one has priority",
+        "It cuts off new connections from `10.81.10.9` and lets the ones already open continue"
+      ],
+      "explicacion": "Nothing. As in class 14 of this stage, in a chain the first rule that matches decides, and rule 1 already accepted those packets. The second option uses the criterion for routes, where the most specific one wins. The third describes what would happen if rule 4 came before rule 1 and after one that accepts `established`: there the order would separate what is new from what is open. For rule 4 to have an effect, it goes before rule 1."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. From your computer you test three TCP ports on a server of yours that is on another network. 8080 opens. 8081 gives “connection refused” instantly. 8082 waits until the timeout. You don’t know which rules the router has. Of the two that fail, for which one can you say that someone received the request and answered?",
+      "opciones": [
+        "For 8081: a refusal is a reply, so someone sent it",
+        "For 8082: if it waited that long, the server received the request and didn’t get to answer",
+        "For both: 8080 opens, so every request reaches the server"
+      ],
+      "explicacion": "For 8081. As in class 8 of this stage, a refusal is a packet someone sent: the server, because nobody is listening on that port, or a filter that answers no. About 8082 nothing is known: the request may have been lost on the way, or the reply. The third option takes 8080 as proof for the others, but a filter decides port by port. Keep the difference between “they told me no” and “nobody told me anything.”"
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a club’s visitor network, `http://10.81.20.9:8080/` opens the calendar. `http://agenda.club.test:8080/` gives an error: it can’t find the host. From the office network both open. Where do you look first?",
+      "opciones": [
+        "At the path from the visitors to the calendar server: that request is the one that fails",
+        "At the program that publishes the calendar: it doesn’t recognize the name it’s called by",
+        "At the name lookup: whom they ask and whether it answers them"
+      ],
+      "explicacion": "At the name lookup. As in class 11 of this stage, before connecting the machine finds out the address, and that is another request, to another server and another port. The first address proves that the visitors reach the calendar. The second option doesn’t fit: if the name isn’t resolved, the calendar program receives nothing; besides, from the office it works with the name. It matters today because whoever allows only the calendar’s port forgets that other request."
+    }
+  }
+}

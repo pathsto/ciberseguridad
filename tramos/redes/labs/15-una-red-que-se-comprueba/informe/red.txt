@@ -1,0 +1,13 @@
+# Caso ficticio: el planetario de la parte 5.
+interfaz trabajo   10.73.10.1/24 2001:db8:73:10::1/64
+interfaz servicios 10.73.20.1/24 2001:db8:73:20::1/64
+interfaz invitados 10.73.30.1/24 2001:db8:73:30::1/64
+
+equipo oficina  trabajo   10.73.10.20 2001:db8:73:10::20
+equipo entradas servicios 10.73.20.15 2001:db8:73:20::15                    # la venta de entradas
+equipo cupula   servicios 10.73.20.70 2001:db8:73:20::70 sin-router-ipv6    # maneja el proyector
+equipo tablet   invitados 10.73.30.44 2001:db8:73:30::44
+
+escucha entradas tcp *:8443
+escucha cupula   tcp *:7000
+escucha router   tcp *:22

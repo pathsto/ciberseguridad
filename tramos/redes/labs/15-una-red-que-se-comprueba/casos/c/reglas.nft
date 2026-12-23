@@ -1,0 +1,16 @@
+# Caso C de la parte 4. No se cargó en ningún equipo.
+table inet filtro {
+    chain input {
+        type filter hook input priority filter; policy drop;
+        ct state established,related accept
+        icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } accept
+        iifname "trabajo" tcp dport 22 accept
+    }
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related accept
+        iifname "trabajo" oifname "servicios" tcp dport { 8080, 8443, 9000 } accept
+        iifname "invitados" ip daddr 10.62.20.20 tcp dport 8080 accept
+        iifname "invitados" ip6 daddr 2001:db8:62:20::20 tcp dport 8080 accept
+    }
+}

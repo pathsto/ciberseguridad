@@ -1,0 +1,11 @@
+# La tabla del planetario.
+# n | desde | hacia | protocolo | puerto | familias | ¿pasa? | por qué
+1 | trabajo | entradas | tcp | 8443 | ipv4 ipv6 | sí | en la oficina se cargan las funciones
+2 | invitados | entradas | tcp | 8443 | ipv4 ipv6 | sí | el público saca su entrada con las tablets
+3 | trabajo | cupula | tcp | 7000 | ipv4 ipv6 | sí | desde la oficina se prepara cada función
+4 | trabajo | router | tcp | 22 | ipv4 ipv6 | sí | desde ahí se administra
+5 | trabajo | router | vecinos | - | ipv6 | sí | sin esto, IPv6 no funciona
+6 | servicios | router | vecinos | - | ipv6 | sí | lo mismo
+7 | invitados | router | vecinos | - | ipv6 | sí | lo mismo
+8 | invitados | cupula | tcp | 7000 | ipv4 ipv6 | no | el proyector no se maneja desde una tablet
+9 | invitados | router | tcp | 22 | ipv4 ipv6 | no | nadie de visita administra el router

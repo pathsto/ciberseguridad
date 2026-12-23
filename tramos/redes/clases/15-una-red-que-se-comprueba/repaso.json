@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En `forward`, con política `drop`, la regla 1 acepta todo lo que entra por `trabajo`. La regla 4 descarta lo que viene de `10.81.10.9`, un equipo de `trabajo`. ¿Qué hace la regla 4?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: los paquetes de `10.81.10.9` que entran por `trabajo` ya coincidieron con la 1",
+        "Corta a `10.81.10.9`: nombra un solo equipo, y la más específica tiene prioridad",
+        "Corta las conexiones nuevas de `10.81.10.9` y deja seguir las que ya estaban abiertas"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Como en la clase 14 de este tramo, en una cadena decide la primera regla que coincide, y la 1 ya aceptó esos paquetes. La segunda opción usa el criterio de las rutas, donde gana la más específica. La tercera describe lo que pasaría si la 4 estuviera antes que la 1 y después de una que acepte `established`: ahí el orden sí separaría lo nuevo de lo abierto. Para que la 4 tenga efecto va antes que la 1."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Desde tu computadora probás tres puertos TCP de un servidor tuyo que está en otra red. El 8080 abre. El 8081 da «conexión rechazada» al instante. El 8082 espera hasta el timeout. No sabés qué reglas tiene el router. ¿De cuál de los dos que fallan podés decir que alguien recibió el pedido y contestó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Del 8081: un rechazo es una respuesta, así que alguien la mandó",
+        "Del 8082: si esperó tanto, el servidor recibió el pedido y no llegó a contestar",
+        "De los dos: el 8080 abre, así que todos los pedidos llegan al servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "Del 8081. Como en la clase 8 de este tramo, un rechazo es un paquete que alguien mandó: el servidor, porque nadie escucha en ese puerto, o un filtro que contesta que no. Del 8082 no se sabe nada: el pedido pudo quedar en el camino, o la respuesta. La tercera opción toma el 8080 como prueba de los otros, pero un filtro decide puerto por puerto. Guardá la diferencia entre «me dijeron que no» y «nadie me dijo nada»."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En la red de visitas de un club, `http://10.81.20.9:8080/` abre la agenda. `http://agenda.club.test:8080/` da un error: no encuentra el equipo. Desde la red de la oficina abren las dos. ¿Dónde buscás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el camino de las visitas al servidor de la agenda: ese pedido es el que falla",
+        "En el programa que publica la agenda: no reconoce el nombre con el que lo llaman",
+        "En la consulta del nombre: a quién le preguntan y si les contesta"
+      ],
+      "correcta": 2,
+      "explicacion": "En la consulta del nombre. Como en la clase 11 de este tramo, antes de conectarse el equipo averigua la dirección, y eso es otro pedido, a otro servidor y a otro puerto. La primera dirección prueba que las visitas llegan a la agenda. La segunda opción no cierra: si el nombre no se resuelve, el programa de la agenda no recibe nada; además, desde la oficina anda con el nombre. Hoy importa porque quien permite solo el puerto de la agenda se olvida de ese otro pedido."
+    }
+  ]
+}
