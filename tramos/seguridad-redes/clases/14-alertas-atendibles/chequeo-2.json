@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la ficha de la fábrica de paraguas falta «Cierra». La cuenta `ventas` quedó suspendida. ¿Qué versión puede comprobar alguien que no estuvo?",
+      "tipo": "opcion",
+      "opciones": [
+        "No hay descargas en `sesiones.csv` desde la suspensión, y la contraseña ya se cambió",
+        "La situación está controlada y no se ve actividad sospechosa en la cuenta",
+        "Pasaron dos horas sin que nadie de la fábrica llamara para quejarse"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: dice en qué archivo mirar, desde cuándo, y qué otra cosa tiene que haber pasado. La segunda suena bien y deja todo por decidir: ¿qué es «controlada»? La tercera se puede medir, pero mide otra cosa: las descargas podrían seguir sin que nadie lo notara. Tu versión puede ser distinta, siempre que mande a mirar algo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un equipo de una biblioteca manda datos a una dirección que nadie reconoce, y sigue. Nadie sabe todavía qué programa lo hace. ¿Cuál es un buen primer paso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Reinstalar el equipo para que empiece limpio",
+        "Seguir mirando una hora para tener más datos",
+        "Cortar en el router su salida a esa dirección"
+      ],
+      "correcta": 2,
+      "explicacion": "Cortar esa salida: frena lo que está pasando, deja el equipo como está para averiguar qué programa era y se deshace sacando la regla. Reinstalar parece más completo, pero borra la respuesta que buscás y no se vuelve atrás. Mirar una hora más suma datos mientras los otros se siguen yendo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una ficha dice: «Escala: avisar a sistemas si la cosa empeora». ¿Qué dos datos le faltan a quien la recibe a las 3 de la mañana?",
+      "tipo": "abierta",
+      "respuesta_modelo": "A quién llamar, con nombre y teléfono, y que conteste a esa hora. Y qué tiene que pasar para llamar: algo que se vea en un registro, como «si después del corte aparece otro equipo mandando datos a la misma dirección».",
+      "explicacion": "Faltan el quién y el cuándo. «Sistemas» puede ser seis personas dormidas, y «empeora» obliga a comparar con algo que la ficha no dice. Si escribiste «falta el teléfono» y «falta un umbral», es lo mismo. El error más común es agregar una frase más larga, pero igual de vaga."
+    }
+  ]
+}
