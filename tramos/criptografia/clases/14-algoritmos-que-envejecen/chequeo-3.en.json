@@ -1,0 +1,32 @@
+{
+  "original": "4bc2d158391d",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Go back to the scales: seven sign in version 2, the eighth can only do 1 and the receiver accepts both versions from anyone. Someone learns to forge version 1 signatures. Which change reduces the damage most today, without losing the eighth scale’s weighings?",
+      "opciones": [
+        "Having the seven also sign the version number inside the message",
+        "Accepting version 1 only if the message says it’s from the eighth scale",
+        "Asking the seven to send each weighing in both versions"
+      ],
+      "explicacion": "Accepting 1 only for the eighth. Today a weighing can be made up for any of the eight; with the change, only for the eighth. The problem doesn’t disappear: one scale is still exposed, and that has to be written down with the date of the replacement. The most likely mistake is the first option: it protects the label on good messages, and an attacker writes a new one in version 1. The third adds more messages in the weak version and closes nothing."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A sound archive moves its signed records to a new format. Out of 900, there are 12 whose old signature doesn’t pass. What’s best to do with those 12?",
+      "opciones": [
+        "Set them aside unconverted and look for other evidence of what they said",
+        "Convert them anyway, so that the whole archive is in a single format",
+        "Delete them: if the signature doesn’t pass, someone forged them"
+      ],
+      "explicacion": "Set them aside and look for other evidence, such as an earlier copy or a paper record. Converting them would give them a new signature that passes, and from that day on nobody would see the difference from the other 888. Deleting them goes further than the evidence: a signature that doesn’t pass doesn’t say why, as you saw in class 11. It may be a space that changed when the file was copied."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A chain of tea shops is going to change the signature on its orders. There’s one warehouse that receives them and thirty shops that send them. Where is it best to start, so that no good order is rejected?",
+      "opciones": [
+        "With the shops: when all thirty sign in the new one, the warehouse is updated",
+        "With the list: the old version is removed and each shop hurries to change",
+        "With the warehouse: it learns to read the new one and accepts both for a while"
+      ],
+      "explicacion": "With the warehouse. If a shop signs in the new version before the warehouse understands it, its order is rejected; that would happen thirty times with the first option. With the second, the orders from every shop still to change are rejected. Accepting both for a while is what makes it possible to change one at a time. That while has to end: the warehouse stops being exposed only when it removes the old one from its list."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Volvé a las balanzas: siete firman en la versión 2, la octava solo puede con la 1 y el receptor acepta las dos versiones de cualquiera. Alguien aprende a fabricar firmas de la versión 1. ¿Qué cambio reduce más el daño hoy, sin perder las pesadas de la octava?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las siete firmen también el número de versión adentro del mensaje",
+        "Aceptar la versión 1 solo si el mensaje dice ser de la octava balanza",
+        "Pedirles a las siete que manden cada pesada en las dos versiones"
+      ],
+      "correcta": 1,
+      "explicacion": "Aceptar la 1 solo para la octava. Hoy se puede inventar una pesada de cualquiera de las ocho; con el cambio, solo de la octava. El problema no desaparece: queda una balanza expuesta, y hay que anotarlo con la fecha del reemplazo. El error más probable es la primera opción: protege la etiqueta de los mensajes buenos, y quien ataca escribe uno nuevo en la versión 1. La tercera suma más mensajes en la versión débil y no cierra nada."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una fonoteca pasa sus registros firmados a un formato nuevo. De 900, hay 12 cuya firma vieja no pasa. ¿Qué conviene hacer con esos 12?",
+      "tipo": "opcion",
+      "opciones": [
+        "Apartarlos sin convertir y buscar otra prueba de qué decían",
+        "Convertirlos igual, para que todo el archivo quede en un solo formato",
+        "Borrarlos: si la firma no pasa, alguien los falsificó"
+      ],
+      "correcta": 0,
+      "explicacion": "Apartarlos y buscar otra prueba, como una copia anterior o un registro en papel. Convertirlos les daría una firma nueva que pasa, y desde ese día nadie vería la diferencia con los otros 888. Borrarlos va más lejos que la evidencia: una firma que no pasa no dice por qué, como viste en la clase 11. Puede ser un espacio cambiado al copiar el archivo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una red de tiendas de té va a cambiar la firma de sus pedidos. Hay un depósito que los recibe y treinta tiendas que los mandan. ¿Por dónde conviene empezar, para que ningún pedido bueno se rechace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por las tiendas: cuando las treinta firmen en la nueva, se actualiza el depósito",
+        "Por la lista: se saca la versión vieja y cada tienda se apura a cambiar",
+        "Por el depósito: aprende a leer la nueva y por un tiempo acepta las dos"
+      ],
+      "correcta": 2,
+      "explicacion": "Por el depósito. Si una tienda firma en la nueva antes de que el depósito la entienda, su pedido se rechaza; eso pasaría treinta veces con la primera opción. Con la segunda se rechazan los pedidos de todas las tiendas que falten. Aceptar las dos por un tiempo es lo que permite cambiar de a una. Ese tiempo tiene que terminar: el depósito deja de estar expuesto recién cuando saca la vieja de su lista."
+    }
+  ]
+}

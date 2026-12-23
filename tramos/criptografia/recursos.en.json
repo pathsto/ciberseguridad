@@ -199,7 +199,7 @@
     },
     "cryptography-mldsa": {
       "titulo": "cryptography: ML-DSA signing",
-      "por_que": "Class 11. Partly read: “Signing & Verification”, “Context-based Signing & Verification” and the methods of the ML-DSA keys. It shows how to sign, verify and tie a signature to a use. The same behavior was checked with OpenSSL. Link only."
+      "por_que": "Classes 11 and 14. Partly read: “Signing & Verification”, “Context-based Signing & Verification” and the methods of the ML-DSA keys. It shows how to sign, verify and tie a signature to a use. The same behavior was checked with OpenSSL. Link only."
     },
     "mldsa-nist": {
       "titulo": "FIPS 204: Module-Lattice-Based Digital Signature Standard",
@@ -247,15 +247,15 @@
     },
     "transicion-nist": {
       "titulo": "IR 8547: Transition to Post-Quantum Cryptography Standards",
-      "por_que": "Classes 12 and 14. Read: the definitions of “deprecated” and “disallowed”, and tables 2 and 4 with their text. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
+      "por_que": "Classes 12 and 14. Read: the start of §3, that of §4, the definitions of “deprecated” and “disallowed”, tables 2 and 4 with their text and the introduction to tables 6 to 8. It dates from October 2026: under NIST standards, quantum-vulnerable signatures and key establishment are deprecated after 2030 and disallowed after 2035. NIST later announced that it will publish a more aggressive timeline."
     },
     "comunicado-nist": {
       "titulo": "NIST Statement on Implications of Recent Research on Cryptographic Security",
-      "por_que": "Classes 12 and 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. Check it again before publishing."
+      "por_que": "Classes 12 and 14. Read in full: dated December 3, 2026. It asks for a faster move to post-quantum cryptography and announces that it will soon publish more aggressive deadlines, without giving dates. It does not say that any curve is broken. On December 23, 2026 there was no new timeline yet."
     },
     "aviso-nsa": {
       "titulo": "Immediate Actions to Push Toward Post-Quantum (PP-26-4956)",
-      "por_que": "Class 14. Read: the six actions. It asks for an inventory of, among others, EdDSA and curves other than P-384 or P-521, and does not give the reason. It is aimed at United States national security systems. What was read is a copy published by the American Hospital Association: the original, on the Department of Defense site, could not be opened and was not compared."
+      "por_que": "Class 14. Read: the six actions. It asks for an inventory of, among others, EdDSA and curves other than P-384 or P-521, and does not give the reason. It is addressed to United States national security systems, its Department of War and the companies that supply it. What was read is a copy published by the American Hospital Association: the original, on the Department of Defense site, could not be opened and was not compared."
     },
     "lectura-valsorda": {
       "titulo": "What to Make of the NSA Advisory",
