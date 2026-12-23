@@ -1,5 +1,5 @@
 {
-  "original": "2ed0b56041cd",
+  "original": "d2bdb8a21561",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -420,6 +420,34 @@
     "flask-seguridad": {
       "titulo": "Flask: Security Considerations",
       "por_que": "Classes 9 and 14. Read: “Cross-Site Scripting (XSS)”, “Cross-Site Request Forgery (CSRF)” and “Set-Cookie options”. It makes clear what Flask does not solve for you; Web security works on it."
+    },
+    "mdn-set-cookie": {
+      "titulo": "Set-Cookie header",
+      "por_que": "Class 9. Read: “Attributes”. It says when a Lax cookie travels and that HttpOnly doesn’t stop it from travelling in the requests JavaScript makes. The Spanish edition doesn’t explain the values of SameSite."
+    },
+    "owasp-autenticacion": {
+      "titulo": "Authentication Cheat Sheet",
+      "por_que": "Class 9. Read: “Authentication and Error Messages”. It asks for the same message whether the account or the password is wrong, and explains why the response time can give it away too."
+    },
+    "owasp-claves": {
+      "titulo": "Password Storage Cheat Sheet",
+      "por_que": "Class 9. Read: “Introduction”, “Salting” and “scrypt”. It explains why a password’s hash is slow and carries a random value, and gives the minimum cost it recommends."
+    },
+    "owasp-csrf": {
+      "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "por_que": "Class 9. Read: “Limitations of SameSite”. It says what SameSite lets through and why it’s one more layer, not the full defence. Web security works on it."
+    },
+    "python-secrets-es": {
+      "titulo": "secrets — Generate secure random numbers for managing secrets (in Spanish)",
+      "por_que": "Class 9. Read: “Generating tokens” and “How many bytes should tokens use?”. Some parts aren’t translated. It says what token_urlsafe returns and how much randomness it uses."
+    },
+    "python-secrets-en": {
+      "titulo": "secrets — Generate secure random numbers for managing secrets",
+      "por_que": "Class 9. Read: “Generating tokens” and “How many bytes should tokens use?”. It says what token_urlsafe returns and how much randomness it uses."
+    },
+    "werkzeug-pruebas": {
+      "titulo": "Werkzeug: Testing WSGI Applications",
+      "por_que": "Class 9. Read: the Client class. It says that use_cookies keeps the cookies from a response and sends them in the following requests."
     },
     "owasp-autorizacion": {
       "titulo": "Authorization Cheat Sheet",

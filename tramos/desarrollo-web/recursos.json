@@ -1156,6 +1156,83 @@
       "revisado": null
     },
     {
+      "id": "mdn-set-cookie",
+      "titulo": "Set-Cookie header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Attributes». Dice cuándo viaja una cookie Lax y que HttpOnly no impide que viaje en los pedidos que hace JavaScript. La edición en español no explica los valores de SameSite.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-autenticacion",
+      "titulo": "Authentication Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Authentication and Error Messages». Pide el mismo mensaje si falla la cuenta o la contraseña, y explica por qué el tiempo de respuesta también lo puede contar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-claves",
+      "titulo": "Password Storage Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Introduction», «Salting» y «scrypt». Explica por qué el hash de una contraseña es lento y lleva un valor al azar, y da el costo mínimo que recomienda.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-csrf",
+      "titulo": "Cross-Site Request Forgery Prevention Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Limitations of SameSite». Dice qué deja pasar SameSite y por qué es una capa más, no la defensa completa. Seguridad web la trabaja.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-secrets-es",
+      "titulo": "secrets — Genera números aleatorios seguros para trabajar con secretos",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "es",
+      "por_que": "Clase 9. Leído: «Generando tokens» y «¿Cuántos bytes deben tener los tokens?». Tiene partes sin traducir. Dice qué devuelve token_urlsafe y cuánto azar usa.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "python-secrets-en",
+      "titulo": "secrets — Generate secure random numbers for managing secrets",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/secrets.html",
+      "licencia": "PSF-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Generating tokens» y «How many bytes should tokens use?». Dice qué devuelve token_urlsafe y cuánto azar usa.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "werkzeug-pruebas",
+      "titulo": "Werkzeug: Testing WSGI Applications",
+      "autor": "Pallets",
+      "url": "https://werkzeug.palletsprojects.com/en/stable/test/",
+      "licencia": "BSD-3-Clause",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la clase Client. Dice que use_cookies guarda las cookies de una respuesta y las manda en los pedidos siguientes.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "owasp-autorizacion",
       "titulo": "Authorization Cheat Sheet",
       "autor": "OWASP",

@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Ramiro sospecha que alguien copió la cookie de su sesión en la página de una ferretería. Entra, cambia la contraseña y se queda tranquilo. El programa guarda el hash nuevo en su cuenta y no toca nada más. ¿Qué pasa con la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deja de entrar: la contraseña con la que se abrió ya no existe",
+        "Deja de entrar cuando Ramiro entra con la contraseña nueva",
+        "Sigue entrando hasta que esa sesión venza o se borre"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue entrando. Después de entrar, el servidor ya no mira la contraseña: mira la fila de la sesión, y esa no cambió. Entrar de nuevo agrega otra fila y deja la anterior como estaba. Si pensaste que cambiar la contraseña saca a todos, es lo que mucha gente espera, y por eso conviene que el programa lo haga: al cambiarla, borrar las sesiones de esa persona. Pero alguien lo tiene que escribir."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un programa hay dos consultas armadas con f-strings. La primera dice `f\"… WHERE cuenta = '{cuenta}'\"`, con lo que se escribió en el formulario. La segunda dice `f\"… WHERE hash_token = '{hash_de(token)}'\"`, con el SHA-256 del token que llegó, escrito como en tu práctica. ¿En cuál puede cambiar el texto de la consulta quien manda el pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo en la primera",
+        "Solo en la segunda",
+        "En las dos"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo en la primera: lo que se escribe entra tal cual, y un apóstrofo cierra el valor. En la segunda, lo que llega de afuera pasa antes por `hash_de`, que devuelve siempre 64 letras y números; no hay forma de meter ahí un apóstrofo. Igual conviene usar `?` en las dos, como en la clase 12 de Datos y bases de datos: si mañana alguien cambia esa función, la consulta sigue bien. Qué había que mirar: qué caracteres pueden llegar hasta el texto."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una aplicación guarda `vence_en` como texto y escribe la hora sin el cero: `2027-04-05 9:30:00`. Para saber si una sesión vale, SQLite compara los textos con `vence_en > ?`, y el programa le pasa `2027-04-05 13:00:00`. ¿Qué pasa con esa sesión, que venció a las nueve y media?",
+      "tipo": "opcion",
+      "opciones": [
+        "No entra: ya venció",
+        "Entra",
+        "SQLite da un error, porque las formas no coinciden"
+      ],
+      "correcta": 1,
+      "explicacion": "Entra. Son textos y se comparan letra por letra: hasta el espacio son iguales, y después `9` es mayor que `1`. Para la base, las 9:30 vienen después de las 13. No hay ningún error, porque comparar dos textos siempre se puede. Con el cero, `09:30:00`, el orden del texto y el de la hora coinciden. Una prueba con una sesión vencida la encuentra solo si usa una hora como esta: con `2001-01-01` pasaría."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En la página de una escuela de música, «Salir» es un enlace a `/salir`, y la ruta acepta GET y borra la sesión. Suman una función que pide por adelantado los enlaces de cada página, para que abran más rápido. Desde ese día, a la gente la manda a entrar a cada rato. ¿Cuál es la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los pedidos por adelantado hacen vencer la sesión antes",
+        "`SameSite=Lax` no deja que la cookie viaje en esos pedidos",
+        "Uno de los enlaces que se piden es `/salir`"
+      ],
+      "correcta": 2,
+      "explicacion": "Pedir `/salir`. La función hace lo que puede hacer cualquiera con un GET: traerlo sin preguntar. Lo raro es que ese GET cambia algo. Con un formulario y POST, los pedidos por adelantado no lo tocan. `SameSite` no molesta, porque los pedidos salen del mismo sitio; si no viajara la cookie, además, no habría qué cerrar. Y pedir páginas no adelanta el vencimiento, que es una hora fija."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La página de un archivo barrial andaba lenta, y alguien agregó una memoria para no consultar la base en cada pedido. `conexion`, `hash_de` y `momento` son como las de tu práctica, y nadie más toca `recordadas`:\n\n```python\nrecordadas = {}\n\n\ndef quien(token):\n    if token is None:\n        return None\n    if token in recordadas:\n        return recordadas[token]\n    fila = conexion().execute(\n        \"SELECT p.id, p.nombre FROM sesiones AS s JOIN personas AS p ON p.id = s.persona_id\"\n        \" WHERE s.hash_token = ? AND s.vence_en > ?\",\n        (hash_de(token), momento()),\n    ).fetchone()\n    if fila is not None:\n        recordadas[token] = fila\n    return fila\n\n\ndef cerrar(token):\n    if token is None:\n        return\n    with conexion() as con:\n        con.execute(\"DELETE FROM sesiones WHERE hash_token = ?\", (hash_de(token),))\n```\n\nEl servidor es un solo programa que queda andando. Las páginas llaman a `quien`, y `POST /salir`, solo a `cerrar`. Predecí qué contesta la lista después de salir en dos casos: con un token que ya se había usado para ver la lista, y con uno que nunca se usó. Decí qué más deja de andar por la misma causa. Alguien propone reiniciar el servidor todas las noches: qué arregla y qué no. Escribí el cambio que harías, qué prueba lo mostraría y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Con el token que ya se usó, la lista da 200: está en `recordadas` y `quien` contesta desde ahí, sin mirar la base. `cerrar` borró la fila, pero no lo que quedó en memoria. Con el que nunca se usó da 303: no está en `recordadas`, la consulta no encuentra la fila y devuelve `None`. Por la misma causa, una sesión vencida sigue entrando si se usó antes de vencer, y si la persona cambia de nombre se ve el anterior. Reiniciar vacía la memoria, así que a la mañana esos tokens ya no entran, pero durante el día salir sigue sin valer. No arregla la causa. Sacaría `recordadas` y consultaría la base en cada pedido: es una búsqueda por la clave de la tabla. Si después de medir hiciera falta una memoria, `cerrar` tendría que sacar el token de ahí y habría que mirar el vencimiento también en lo recordado. La prueba: entrar, pedir la lista con el token, salir con él y pedirla otra vez con el mismo. Antes del cambio da 200; después, 303. El primer pedido hace falta: sin él, la prueba pasa con la falla puesta. Me haría cambiar de idea que el token usado diera 303 después de salir: ahí miraría si corren varios programas a la vez, cada uno con su memoria.",
+      "explicacion": "La fila se borra y la consulta está bien, y aun así salir no vale: la sesión termina cuando el servidor deja de aceptar el token, y este servidor lo acepta por otro camino. Si dijiste 303 en los dos, seguí el segundo pedido línea por línea y fijate dónde vuelve. Si dijiste 200 en los dos, mirá quién escribe en `recordadas` y cuándo. El detalle que más se escapa es el de la prueba: una que sale sin haber pedido nada antes pasa siempre. Es el mismo problema del cliente que guarda cookies, por otra causa: la prueba tiene que recorrer el camino donde está la falla."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "10b72dd276c5",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A Python program deletes a booking from a SQLite database with `con.execute(\"DELETE FROM reservas WHERE id = ?\", (8,))`, without `with con` and without `con.commit()`. Then it closes the connection and ends, with no error at all. The connection was opened with the default options. What does the program that opens the database afterwards find?",
+      "opciones": [
+        "Booking 8 isn’t there: the `DELETE` ran without an error",
+        "Booking 8 is still there",
+        "The database locked: a change was left halfway"
+      ],
+      "explicacion": "It’s still there. As in class 12 of Data and databases, the change is pending until someone commits it, and closing the connection without committing discards it. The lack of an error is misleading: the statement worked, but nobody saved. `with con` commits when the block ends well. Today, if a deletion isn’t committed, someone who believes they signed out is still in."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program sends two requests over the same connection: `GET /precio` and then `GET /horario`. Each one carries `Host` and nothing else. The server deals with many programs. What is there in the second request that says who made the first one?",
+      "opciones": [
+        "Nothing: each request brings only what is written in it",
+        "The status code of the first response",
+        "The `Host` header, which is repeated in both"
+      ],
+      "explicacion": "Nothing. As in class 12 of Computer networks, a request is a first line, its headers and, sometimes, a body. `Host` says which site is being spoken to, not who is speaking. The status code goes in the response, from the server to the program. Sharing the connection isn’t enough to know who it is either: it can close at any moment, and an intermediary can use a single one for several people. If the server wants to recognise someone, that piece of data has to travel written in every request."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program looks up a member with `con.execute(f\"SELECT id FROM socias WHERE cuenta = '{cuenta}'\")`. Whoever uses the page types the account. Which fix is the right one?",
+      "opciones": [
+        "Reject accounts that have an apostrophe",
+        "Pass the account separately, with `?`",
+        "Check first that the account is in the table, with another query like it"
+      ],
+      "explicacion": "Pass it separately. As in class 12 of Data and databases, with `?` the query’s text stays fixed and the account always arrives as a value. Rejecting the apostrophe stops one case and leaves the cause; on the way, it rejects valid accounts. The earlier query has the same defect. Today you’re going to receive three pieces of data from outside: the account, the password and the token."
+    }
+  }
+}

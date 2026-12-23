@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Arreglos de la cooperativa</title>
+    <link rel="stylesheet" href="/static/estilos.css">
+  </head>
+  <body>
+    {% include "quien.html" %}
+    <main>
+      <h1>Arreglos</h1>
+      <ul>
+        {% for arreglo in arreglos %}
+        <li><a href="/arreglos/{{ arreglo.id }}">{{ arreglo.titulo }}</a> ({{ arreglo.estado }})</li>
+        {% else %}
+        <li>Todavía no hay arreglos cargados.</li>
+        {% endfor %}
+      </ul>
+    </main>
+  </body>
+</html>

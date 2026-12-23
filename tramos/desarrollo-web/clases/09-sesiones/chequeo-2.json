@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Alguien se lleva una copia de la base de un gimnasio. Tiene las contraseñas guardadas con `generate_password_hash` y, en las sesiones abiertas, el SHA-256 de tokens de 32 bytes al azar. ¿Qué le conviene intentar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar en la cookie lo que dice `hash_token`",
+        "Probar contraseñas comunes contra los hashes de las cuentas",
+        "Probar tokens al azar hasta que coincida un SHA-256"
+      ],
+      "correcta": 1,
+      "explicacion": "Probar contraseñas comunes. Son textos que eligieron personas, y alguno puede estar en una lista. El salt y la lentitud hacen que cada intento cueste y valga para una sola cuenta, pero no lo impiden. Con `hash_token` no entra: el servidor vuelve a calcular el hash de lo que llega, y da otro. Y con 32 bytes al azar no hay lista por dónde empezar. Por eso el token se conforma con un hash rápido, y la contraseña no."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Para comprobar la contraseña, un programa hace `generate_password_hash(clave) == fila[\"hash_clave\"]`. En la base, los hashes se guardaron con la misma función. ¿Qué pasa cuando alguien escribe su contraseña correcta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra: el mismo texto da siempre el mismo hash",
+        "Entra, pero tarda el doble",
+        "No entra"
+      ],
+      "correcta": 2,
+      "explicacion": "No entra. Cada llamada a `generate_password_hash` elige un salt nuevo, así que da un texto distinto aunque la contraseña sea la misma. La primera opción es cierta para SHA-256 solo, sin salt. `check_password_hash` lee el salt que está en el hash guardado, rehace la cuenta con ese y compara. Esta falla se nota enseguida, porque no entra nadie; peor sería una que deje entrar de más."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La sesión de Tadeo vence a las 13:30 según `vence_en`, y `quien` lo controla. La cookie dice que dura hasta las 18. A las 15, con el navegador abierto, pide la lista. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El servidor lo manda a entrar",
+        "Ve la lista: la cookie todavía dura",
+        "Ve la lista si no cerró el navegador"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo manda a entrar. A las 15 el navegador todavía tiene la cookie y la manda, pero el servidor mira su propia hora de vencimiento y dice que no. La duración de la cookie solo decide hasta cuándo el navegador la guarda. Si fuera al revés, con `vence_en` a las 18 y la cookie hasta las 13:30, el navegador dejaría de mandarla, pero alguien con una copia del token entraría hasta las 18. Manda el servidor."
+    }
+  ]
+}

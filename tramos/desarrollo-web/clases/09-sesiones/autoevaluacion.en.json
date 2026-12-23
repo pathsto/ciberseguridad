@@ -1,0 +1,46 @@
+{
+  "original": "4856f9f3c75f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Ramiro suspects that someone copied the cookie of their session on a hardware shop’s page. Ramiro signs in, changes the password and feels reassured. The program stores the new hash in their account and touches nothing else. What happens with the copy?",
+      "opciones": [
+        "It stops getting in: the password it was opened with no longer exists",
+        "It stops getting in when Ramiro signs in with the new password",
+        "It goes on getting in until that session expires or is deleted"
+      ],
+      "explicacion": "It goes on getting in. After signing in, the server no longer looks at the password: it looks at the session’s row, and that one didn’t change. Signing in again adds another row and leaves the earlier one as it was. If you thought that changing the password throws everyone out, it’s what many people expect, and that’s why the program should do it: on changing it, delete that person’s sessions. But someone has to write it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a program there are two queries built with f-strings. The first says `f\"… WHERE cuenta = '{cuenta}'\"`, with what was typed in the form. The second says `f\"… WHERE hash_token = '{hash_de(token)}'\"`, with the SHA-256 of the token that arrived, written as in your practice. In which one can whoever sends the request change the query’s text?",
+      "opciones": [
+        "Only in the first",
+        "Only in the second",
+        "In both"
+      ],
+      "explicacion": "Only in the first: what is typed goes in as it is, and an apostrophe closes the value. In the second, what comes from outside goes first through `hash_de`, which always returns 64 letters and numbers; there’s no way to get an apostrophe in there. It’s still worth using `?` in both, as in class 12 of Data and databases: if someone changes that function tomorrow, the query is still fine. What to look at: which characters can reach the text."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An application stores `vence_en` as text and writes the time without the zero: `2027-04-05 9:30:00`. To know whether a session is valid, SQLite compares the texts with `vence_en > ?`, and the program passes it `2027-04-05 13:00:00`. What happens with that session, which expired at half past nine?",
+      "opciones": [
+        "It doesn’t get in: it has already expired",
+        "It gets in",
+        "SQLite gives an error, because the forms don’t match"
+      ],
+      "explicacion": "It gets in. They’re texts and are compared character by character: up to the space they’re equal, and then `9` is greater than `1`. For the database, 9:30 comes after 13:00. There’s no error, because two texts can always be compared. With the zero, `09:30:00`, the order of the text and that of the time match. A test with an expired session finds it only if it uses a time like this one: with `2001-01-01` it would pass."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On a music school’s page, “Sign out” is a link to `/salir`, and the route accepts GET and deletes the session. They add a feature that requests each page’s links in advance, so that they open faster. From that day on, people are sent to sign in every little while. What is the cause?",
+      "opciones": [
+        "The requests made in advance make the session expire earlier",
+        "`SameSite=Lax` doesn’t let the cookie travel in those requests",
+        "One of the links that are requested is `/salir`"
+      ],
+      "explicacion": "Requesting `/salir`. The feature does what anyone can do with a GET: fetch it without asking. The odd thing is that this GET changes something. With a form and POST, the requests made in advance don’t touch it. `SameSite` doesn’t get in the way, because the requests come from the same site; besides, if the cookie didn’t travel, there would be nothing to close. And requesting pages doesn’t bring the expiry forward, since it’s a fixed time."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A neighbourhood archive’s page was slow, and someone added a memory so as not to query the database in every request. `conexion`, `hash_de` and `momento` are like the ones in your practice, and nobody else touches `recordadas` (“remembered”):\n\n```python\nrecordadas = {}\n\n\ndef quien(token):\n    if token is None:\n        return None\n    if token in recordadas:\n        return recordadas[token]\n    fila = conexion().execute(\n        \"SELECT p.id, p.nombre FROM sesiones AS s JOIN personas AS p ON p.id = s.persona_id\"\n        \" WHERE s.hash_token = ? AND s.vence_en > ?\",\n        (hash_de(token), momento()),\n    ).fetchone()\n    if fila is not None:\n        recordadas[token] = fila\n    return fila\n\n\ndef cerrar(token):\n    if token is None:\n        return\n    with conexion() as con:\n        con.execute(\"DELETE FROM sesiones WHERE hash_token = ?\", (hash_de(token),))\n```\n\nThe server is a single program that stays running. The pages call `quien`, and `POST /salir` calls only `cerrar`. Predict what the list answers after signing out in two cases: with a token that had already been used to see the list, and with one that was never used. Say what else stops working for the same cause. Someone proposes restarting the server every night: what does it fix and what doesn’t it? Write the change you’d make, which test would show it and which evidence would make you change your mind.",
+      "respuesta_modelo": "With the token that was already used, the list gives 200: it’s in `recordadas` and `quien` answers from there, without looking at the database. `cerrar` deleted the row, but not what was left in memory. With the one that was never used it gives 303: it isn’t in `recordadas`, the query doesn’t find the row and returns `None`. For the same cause, an expired session goes on getting in if it was used before expiring, and if the person changes their name the earlier one is seen. Restarting empties the memory, so in the morning those tokens no longer get in, but during the day signing out still doesn’t count. It doesn’t fix the cause. I’d remove `recordadas` and query the database in every request: it’s a lookup by the table’s key. If after measuring a memory were needed, `cerrar` would have to take the token out of it, and the expiry would have to be checked in what is remembered too. The test: sign in, request the list with the token, sign out with it and request it again with the same one. Before the change it gives 200; afterwards, 303. The first request is needed: without it, the test passes with the fault in place. What would change my mind is the used token giving 303 after signing out: then I’d look at whether several programs run at once, each with its own memory.",
+      "explicacion": "The row is deleted and the query is right, and even so signing out doesn’t count: the session ends when the server stops accepting the token, and this server accepts it by another path. If you said 303 for both, follow the second request line by line and see where it returns. If you said 200 for both, look at who writes in `recordadas` and when. The detail most often missed is the test’s: one that signs out without having requested anything first always passes. It’s the same problem as the client that keeps cookies, for another cause: the test has to go along the path where the fault is."
+    }
+  }
+}

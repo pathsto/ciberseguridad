@@ -1,0 +1,32 @@
+{
+  "original": "a8a1d830d2dc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. When someone signs in to a cinema’s page, the server gives the browser a cookie: a random piece of data that comes back in every request and by which it recognises the person. On clicking “Sign out”, the page asks the browser to delete that cookie, and does nothing else. Another program had a copy of the piece of data and sends it a minute later. What does the server answer?",
+      "opciones": [
+        "It serves it as if it were that person",
+        "It rejects it: when the cookie was deleted, the data stopped being valid",
+        "It rejects it: the data only works in the browser that received it"
+      ],
+      "explicacion": "It serves it. The server didn’t find out about anything: it still has written down whose data that is, and recognises it. Deleting the cookie changes what **one** browser sends, not what the server accepts. Nor does it know where a request comes from beyond what is written in it. What to look at: where it’s decided whether the data is valid. To really sign out, it has to be cancelled there."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A test uses Flask’s client with its cookies turned on: it signs in, signs out, requests `/turnos` and receives 303. You want the test to warn if one day the session’s row stops being deleted. What do you add?",
+      "opciones": [
+        "That it checks whether the response from `/salir` brings the request to delete the cookie",
+        "That it requests two different pages after signing out, and not one",
+        "That it sends, after signing out, the token it had before"
+      ],
+      "explicacion": "Sending the earlier token. It’s the only thing that asks the server the question that matters: is this token still valid? The first one checks the browser’s side, which can work fine with the row still in the database. Requesting two pages repeats the same empty question: both requests go without a token. The way to know whether it turned out right is to remove the line that deletes and see that the test fails."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. On a parents’ association’s page, the notice is always “The account or the password doesn’t match”. If the account exists, the code is 422; if it doesn’t, 404. What can someone from outside find out?",
+      "opciones": [
+        "Nothing: the text is the same",
+        "Which accounts exist",
+        "The password of the accounts that exist"
+      ],
+      "explicacion": "Which accounts exist. The browser doesn’t show the code on the page, but it travels in every response, and a program reads it without effort. The same text with a different code amounts to saying it. The password can’t be found out this way, but knowing which accounts there are is the first step towards trying them. The text, the code and, as far as possible, the time it takes have to match."
+    }
+  }
+}
