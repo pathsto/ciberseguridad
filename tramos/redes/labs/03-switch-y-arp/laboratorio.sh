@@ -33,6 +33,8 @@ borrar() {
 armar() {
     borrar
     trap 'echo "No se pudo armar: borro lo que quedó a medias." >&2; borrar' ERR
+    # Con Ctrl+C también borra; otro Ctrl+C en el medio no lo interrumpe.
+    trap 'trap "" INT TERM; echo "Interrumpido: borro lo que quedó a medias." >&2; borrar; exit 130' INT TERM
     local nombre i puerto final
     for nombre in "${NOMBRES[@]}"; do
         ip netns add "$nombre"
@@ -61,7 +63,7 @@ armar() {
     # La dirección de «otra red» vive en el propio router, para no armar otra más.
     ip -n rd3-router addr add 198.51.100.7/32 dev lo
     ip -n rd3-edicion route add default via 192.168.30.1
-    trap - ERR
+    trap - ERR INT TERM
     echo 'Armado: cuatro equipos y un switch.'
 }
 

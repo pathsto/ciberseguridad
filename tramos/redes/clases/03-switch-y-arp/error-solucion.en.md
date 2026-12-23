@@ -1,5 +1,5 @@
 ---
-original: 01c54afc0f62
+original: 182f9da551e8
 ---
 # Solution: the studio’s notes
 
@@ -18,7 +18,7 @@ The wrong ones are **3**, **5** and **8**. The tests with `red.py` were run. The
 - **1 and 2** are both correct. Each one uses one of the two addresses: it learns with the source and decides with the destination. Statement 3 contradicts 1 without naming it.
 - **4** is correct and comes before 5. It asks about the router because the destination is in another network. That’s where the confusion in 5 comes from: asking about the router doesn’t make the router the packet’s destination.
 - **6** is correct. The question reaches `impresora`, but it wasn’t for it and it had no entry to update. The switch, on the other hand, did learn `notebook` from that frame.
-- **7** is correct: the reply goes only to `edicion`. From `notebook` it looks the same whether the printer replied or is off.
+- **7** is correct: the reply goes only to `edicion`, so not seeing it doesn’t prove that it’s missing. In `red.py`, which asks only once, it looks the same if the printer is off. On a network with Linux there may be a clue: if no one replies, the question is repeated. That suggests that `edicion` didn’t get the reply, not why.
 - **9** is correct, and the “may” matters. An old entry sends to the wrong place; a missing one doesn’t. That’s why what 9 describes is a problem and what 8 describes isn’t.
 
 Shortcuts don’t work here: the first pair is two correct ones, so are 6 and 7, and the wrong ones aren’t the longest.

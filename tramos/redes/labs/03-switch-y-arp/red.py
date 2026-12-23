@@ -30,7 +30,7 @@ class Equipo:
         self.puerto = puerto
         self.interfaz = ip
         self.ip = ip.ip if ip else None
-        self.salida = salida  # la IP del router por defecto, o None
+        self.salida = salida  # la IP de su default gateway, o None
         self.reenvia = reenvia
         self.encendido = True
         self.vecinos = {}  # IP -> (equipo dueño de la dirección Ethernet, momento)
@@ -67,7 +67,10 @@ class Red:
         else:
             sale = self.conocido(destino)
             motivo = f"no tiene a {destino} en la tabla" if sale is None else f"tiene a {destino} ahí"
-        salen = [sale] if sale else [p for p in range(1, self.puertos + 1) if p != entra]
+        if sale == entra:
+            salen, motivo = [], f"{destino} está del lado por el que entró"
+        else:
+            salen = [sale] if sale else [p for p in range(1, self.puertos + 1) if p != entra]
         llega = [e for e in self.equipos.values() if e.puerto in salen and e.encendido]
         usan = [e for e in llega if destino in (TODOS, e.nombre)]
         self.tramas.append({
@@ -106,7 +109,7 @@ class Red:
             return equipo
         siguiente = destino if destino in equipo.interfaz.network else equipo.salida
         if siguiente is None:
-            self.nota(f"{equipo.nombre} no manda nada: {destino} no está en su red y no tiene router por defecto")
+            self.nota(f"{equipo.nombre} no manda nada: {destino} no está en su red y no tiene default gateway")
             return None
         dueno = self.resolver(equipo, siguiente)
         if dueno is None:
@@ -212,8 +215,8 @@ def correr(ruta):
     return red
 
 
-def lista(cosas):
-    return " ".join(str(cosa) for cosa in cosas) or "nadie"
+def lista(cosas, vacia="nadie"):
+    return " ".join(str(cosa) for cosa in cosas) or vacia
 
 
 def orden_seguir(archivo):
@@ -226,7 +229,7 @@ def orden_seguir(archivo):
         numero += 1
         print(f"{numero:3}. {t['momento']:>4} s  {t['origen']} -> {t['destino']}  {t['que']}")
         print(f"     entra por {t['entra']}: {t['aprende']}")
-        print(f"     sale por {lista(t['salen'])}: {t['motivo']}")
+        print(f"     sale por {lista(t['salen'], 'ningún puerto')}: {t['motivo']}")
         print(f"     llega a: {lista(t['llega'])}")
     print(f"\nTabla del switch a los {red.reloj} s (dirección de, puerto)")
     for nombre in sorted(red.tabla):

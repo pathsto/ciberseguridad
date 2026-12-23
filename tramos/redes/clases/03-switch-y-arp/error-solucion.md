@@ -15,7 +15,7 @@ Las equivocadas son la **3**, la **5** y la **8**. Las pruebas con `red.py` se c
 - **1 y 2** son dos correctas. Cada una usa una de las dos direcciones: con el origen se aprende, con el destino se decide. La 3 contradice a la 1 sin nombrarla.
 - **4** es correcta y va antes que la 5. Se pregunta por el router porque el destino está en otra red. De ahí sale la confusión de la 5: que se pregunte por el router no convierte al router en el destino del paquete.
 - **6** es correcta. La pregunta llega a `impresora`, pero no era para ella y no tenía una entrada que actualizar. El switch, en cambio, sí aprendió a `notebook` con esa trama.
-- **7** es correcta: la respuesta va solo a `edicion`. Desde `notebook` se ve lo mismo si la impresora contestó y si está apagada.
+- **7** es correcta: la respuesta va solo a `edicion`, así que no verla no prueba que falte. En `red.py`, que pregunta una sola vez, se ve lo mismo si la impresora está apagada. En una red con Linux puede haber una pista: si nadie contesta, la pregunta se repite. Es un indicio de que `edicion` no recibió la respuesta, no de por qué.
 - **9** es correcta, y el «pueden» importa. Una entrada vieja manda al lugar equivocado; una que falta, no. Por eso la 9 es un problema y lo que cuenta la 8, no.
 
 Los atajos no sirven acá: el primer par es de dos correctas, la 6 y la 7 también, y las equivocadas no son las más largas.

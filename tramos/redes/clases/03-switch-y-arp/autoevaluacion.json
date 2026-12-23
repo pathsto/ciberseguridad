@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. En un vivero se corta la luz un segundo y el switch se reinicia. Las computadoras tienen batería y no se enteran. `mostrador` tenía en su tabla de vecinos a `riego`, y enseguida le manda un paquete. ¿A qué puertos llega esa trama?",
+      "enunciado": "Caso ficticio. En un vivero, alguien vacía la tabla de direcciones del switch desde su panel, sin apagarlo ni cortar ningún enlace. `mostrador` tenía en su tabla de vecinos a `riego`, y lo sigue teniendo. Enseguida le manda un paquete. ¿A qué puertos llega esa trama?",
       "tipo": "opcion",
       "opciones": [
         "Solo al de `riego`: `mostrador` ya sabe su dirección Ethernet y la escribe en la trama",
@@ -10,7 +10,7 @@
         "A todos menos al de `mostrador`: el switch no sabe en qué puerto está esa dirección"
       ],
       "correcta": 2,
-      "explicacion": "A todos menos al de `mostrador`. La trama lleva bien escrita la dirección de `riego`, pero el switch acaba de perder la tabla que une esa dirección con un puerto. La primera opción toma el dato de una tabla como si estuviera en la otra: `mostrador` sabe **quién** es `riego`, no en qué puerto está. La segunda imagina que el switch retiene lo que no conoce. No hay ninguna pregunta de ARP: `mostrador` no perdió nada."
+      "explicacion": "A todos menos al de `mostrador`. La trama lleva bien escrita la dirección de `riego`, pero el switch acaba de perder la tabla que une esa dirección con un puerto. La primera opción toma el dato de una tabla como si estuviera en la otra: `mostrador` sabe **quién** es `riego`, no en qué puerto está. La segunda imagina que el switch retiene lo que no conoce. No hay ninguna pregunta de ARP: la tabla de vecinos de `mostrador` sigue igual."
     },
     {
       "id": "final-2",
@@ -63,9 +63,9 @@
     {
       "id": "final-6",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. En un museo, un switch de cuatro puertos une a `boleteria` (puerto 1, `10.7.0.10/24`), `pantalla` (puerto 2, `10.7.0.11/24`), `camara` (puerto 3, `10.7.0.12/24`) y `router` (puerto 4, `10.7.0.1/24`). `boleteria` tiene a `router` como salida. Todas las tablas están vacías. `boleteria` le manda un paquete a `203.0.113.9`. Un segundo después se reinicia solo el switch, y `boleteria` le manda enseguida otro paquete al mismo destino. Sin contar lo que conteste `203.0.113.9`, escribí en orden todas las tramas: quién la manda, a qué dirección Ethernet va, qué lleva adentro y por qué puertos sale. ¿Cuáles ve alguien que captura en `camara`? ¿Qué observación te haría cambiar de idea?",
-      "respuesta_modelo": "Son cuatro tramas. 1: `boleteria`, a broadcast, pregunta de ARP por `10.7.0.1`; sale por 2, 3 y 4. 2: `router`, a `boleteria`, la respuesta de ARP; sale por 1. 3: `boleteria`, a `router`, el primer paquete, con IP de destino `203.0.113.9`; sale por 4. Se reinicia el switch y pierde su tabla. 4: `boleteria`, a `router`, el segundo paquete, con la misma IP de destino; sale por 2, 3 y 4, porque el switch ya no sabe dónde está `router`. No hay otra pregunta de ARP: la tabla de vecinos de `boleteria` no se borró. En `camara` se ven la 1 y la 4. Me haría cambiar de idea ver en `camara` una segunda pregunta de ARP antes del segundo paquete: querría decir que `boleteria` también perdió su entrada.",
-      "explicacion": "Hay tres lugares donde es fácil equivocarse. Uno: preguntar por `203.0.113.9`. Está en otra red, así que se pregunta por el router, y esa IP aparece solo adentro del paquete. Dos: repetir la pregunta de ARP después del reinicio. Se reinició el switch, no `boleteria`: son dos tablas distintas. Tres: decir que la cuarta trama es un broadcast porque sale por todos los puertos. Va dirigida al router; lo que pasa es que el switch no sabe dónde está. Por eso `camara` la recibe y no la usa."
+      "enunciado": "Caso ficticio. En un museo, un switch de cuatro puertos une a `boleteria` (puerto 1, `10.7.0.10/24`), `pantalla` (puerto 2, `10.7.0.11/24`), `camara` (puerto 3, `10.7.0.12/24`) y `router` (puerto 4, `10.7.0.1/24`). `boleteria` tiene a `router` como default gateway. Todas las tablas están vacías. `boleteria` le manda un paquete a `203.0.113.9`. Un segundo después alguien vacía la tabla del switch, sin apagarlo ni cortar ningún enlace, y `boleteria` le manda enseguida otro paquete al mismo destino. Sin contar lo que conteste `203.0.113.9`, escribí en orden todas las tramas: quién la manda, a qué dirección Ethernet va, qué lleva adentro y por qué puertos sale. ¿Cuáles ve alguien que captura en `camara`? ¿Qué observación te haría cambiar de idea?",
+      "respuesta_modelo": "Son cuatro tramas. 1: `boleteria`, a broadcast, pregunta de ARP por `10.7.0.1`; sale por 2, 3 y 4. 2: `router`, a `boleteria`, la respuesta de ARP; sale por 1. 3: `boleteria`, a `router`, el primer paquete, con IP de destino `203.0.113.9`; sale por 4. Se vacía la tabla del switch. 4: `boleteria`, a `router`, el segundo paquete, con la misma IP de destino; sale por 2, 3 y 4, porque el switch ya no sabe dónde está `router`. No hay otra pregunta de ARP: la tabla de vecinos de `boleteria` sigue igual. En `camara` se ven la 1 y la 4. Me haría cambiar de idea ver en `camara` una segunda pregunta de ARP antes del segundo paquete: querría decir que `boleteria` también perdió su entrada.",
+      "explicacion": "Hay tres lugares donde es fácil equivocarse. Uno: preguntar por `203.0.113.9`. Está en otra red, así que se pregunta por el router, y esa IP aparece solo adentro del paquete. Dos: repetir la pregunta de ARP después de vaciar el switch. Se vació su tabla, no la de `boleteria`: son dos tablas distintas. Un reinicio sería otro caso: corta los enlaces, y Linux, por defecto, borra sus vecinos cuando eso pasa. Tres: decir que la cuarta trama es un broadcast porque sale por todos los puertos. Va dirigida al router; lo que pasa es que el switch no sabe dónde está. Por eso `camara` la recibe y no la usa."
     }
   ]
 }

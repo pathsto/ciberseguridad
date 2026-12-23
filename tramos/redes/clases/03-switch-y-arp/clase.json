@@ -25,7 +25,7 @@
   "requiere": [
     "arquitectura-so/13"
   ],
-  "minutos": 300,
+  "minutos": 325,
   "bibliografia": [
     {
       "ref": "sa-switch",
@@ -56,6 +56,11 @@
       "ref": "man-vecinos",
       "grupo": "base",
       "para_que": "En inglés. Los estados de una entrada que muestra `ip neigh`."
+    },
+    {
+      "ref": "kernel-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. `arp_evict_nocarrier`: qué hace Linux con sus vecinos cuando una interfaz pierde el enlace."
     },
     {
       "ref": "man-bridge",
@@ -164,7 +169,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/03-switch-y-arp",
       "verifica": "labs/03-switch-y-arp/check.sh",
-      "titulo": "Predecir a quién le llega cada trama (175 min)"
+      "titulo": "Predecir a quién le llega cada trama (200 min)"
     },
     {
       "id": "error",

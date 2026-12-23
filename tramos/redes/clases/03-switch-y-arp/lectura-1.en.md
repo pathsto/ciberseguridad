@@ -1,5 +1,5 @@
 ---
-original: 9e3dc15d9822
+original: a48c9ed3dea8
 ---
 # The switch learns by looking at the source
 
@@ -16,7 +16,7 @@ Fictional case. A photography studio has four machines plugged into a **switch**
 
 The **Ethernet address**, or MAC address, identifies a network card. What travels along the cable is a **frame**: it starts with two Ethernet addresses, destination and source, and carries something else inside, for example an IP packet. To avoid repeating numbers, from here on we use each machine’s name instead of its address.
 
-The switch looks at those two addresses and nothing else. It doesn’t care about the IP addresses or what’s inside. It doesn’t change any address: the frame goes out just as it came in.
+To decide where a frame goes out, this switch looks at those two addresses and nothing else. It doesn’t care about the IP addresses or what’s inside. It doesn’t change any address: the frame goes out just as it came in.
 
 ## Two uses for two addresses
 

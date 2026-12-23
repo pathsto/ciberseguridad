@@ -1,5 +1,5 @@
 {
-  "original": "acef27a92ead",
+  "original": "01a9d68a54f6",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -187,7 +187,7 @@
     },
     "man-ip-link": {
       "titulo": "ip-link(8)",
-      "por_que": "Class 3. Read: the options of the bridge type (stp_state, mcast_snooping), master and fdb_flush. It is how a switch is built with Linux and ports are connected to it."
+      "por_que": "Classes 3 and 6. Read: address, netns, the bridge (stp_state, mcast_snooping) and veth types, master, fdb_flush and addrgenmode. These are the commands the labs use to build switches and cables."
     },
     "man-arpwatch": {
       "titulo": "arpwatch(8)",
@@ -259,7 +259,7 @@
     },
     "kernel-tcp": {
       "titulo": "The Linux Kernel documentation: IP Sysctl",
-      "por_que": "Classes 4, 8 and 9. Read: ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
+      "por_que": "Classes 3, 4, 8 and 9. Read: arp_evict_nocarrier, ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts and tcp_recovery. States how forwarding is enabled and which waits TCP uses to retry on Linux: the first SYNs go out at equal intervals and only then does the wait double. It describes the newest kernel: check the values on your own machine with sysctl."
     },
     "man-bridge": {
       "titulo": "bridge(8)",

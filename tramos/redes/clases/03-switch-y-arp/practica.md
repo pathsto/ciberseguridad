@@ -2,7 +2,7 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 4: los textos de la clase, las páginas de manual (`man ip-neighbour`, `man bridge`, `man tcpdump`) y las fuentes de la parte 1. Sirve para buscar cómo se escribe algo, no para que te den la predicción hecha. En la parte 5, **sin ayuda**. Todo es gratis y sin cuenta.
 
-Son 175 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
+Son 200 minutos en cinco partes. Podés cortar al terminar cualquiera y seguir otro día con lo que guardaste en «Para retomar».
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia. Cerrá cada parte con algo que tu evidencia demuestra y algo que no.
 
@@ -24,14 +24,14 @@ La última orden muestra las cuatro que vas a usar. `red.py` lee una red escrita
 
 - Si `python3` no aparece, instalá Python desde los paquetes de tu sistema o desde python.org.
 - Si `red.py` nombra una línea del archivo, esa línea está mal escrita. Corregila o volvé a copiar el original.
-- Si `laboratorio.sh` se corta, borra lo que había armado y termina. Corré `sudo bash laboratorio.sh borrar`, leé el mensaje y, si no lo podés resolver, seguí por la vía sin máquina virtual.
+- Si falla una orden de `laboratorio.sh armar`, o lo cortás con Ctrl+C, borra lo que había armado y termina. Corré `sudo bash laboratorio.sh borrar`, leé el mensaje y, si no lo podés resolver, seguí por la vía sin máquina virtual.
 - Si volvés a armar la red, cortá las capturas y empezalas de nuevo: las anteriores quedaron en los namespaces que se borraron.
 
-## 1. Las reglas en la fuente (20 min)
+## 1. Las reglas en la fuente (30 min)
 
 1. En [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/ethernet.html), en inglés, leé el §3.2.1, «Learning Bridges». *Bridge* es el switch. El último párrafo dice que la tabla no hace falta para que la red funcione bien. Explicá por qué con las reglas de la lectura 1, y qué empeora si la tabla está siempre vacía.
 2. En el [§3.3.6](https://book.systemsapproach.org/internetworking/basic-ip.html), «Address Translation (ARP)», buscá qué hace un equipo que escucha una pregunta de ARP. Anotá los tres casos: ya tenía a quien pregunta, es el buscado, ninguna de las dos cosas.
-3. Abrí `red.py`. En la función `trama`, buscá la línea que aprende y la que decide. ¿Qué pasaría si el switch aprendiera del **destino** en vez del origen? Seguilo a mano con dos tramas: `edicion` → `impresora` y después `notebook` → `impresora`. Después buscá en `recibir_arp` los tres casos del punto 2.
+3. Abrí `red.py`. En la función `trama`, buscá la línea que aprende y la que decide. ¿Qué pasaría si el switch aprendiera del **destino** en vez del origen? Seguilo a mano con dos tramas: `edicion` → `impresora` y después `notebook` → `impresora`. Respetá el orden de la lectura 1, primero aprende y después decide, y su regla chica. Después buscá en `recibir_arp` los tres casos del punto 2.
 
 Si alguna página del libro no abre, hacé el punto con las lecturas 1 y 2 y anotá qué quedó sin cotejar.
 
@@ -77,7 +77,7 @@ El estudio tiene ahora un switch de cinco puertos. `edicion` está en el 1, `imp
 
 La misma red, con IP. Todas las tablas están vacías: la del switch y la de vecinos de cada equipo. `notebook` volvió al puerto 3.
 
-| Equipo | Puerto | IP | Router por defecto |
+| Equipo | Puerto | IP | Default gateway |
 | --- | --- | --- | --- |
 | `edicion` | 1 | `192.168.30.20/24` | `192.168.30.1` |
 | `impresora` | 2 | `192.168.30.30/24` | `192.168.30.1` |
@@ -100,7 +100,7 @@ Pasan cuatro cosas, una atrás de otra. Nada llega a vencer:
 
 **Para retomar:** guardá la lista de tramas y las cinco tablas.
 
-## 4. Borrar una tabla y no la otra (45 min)
+## 4. Borrar una tabla y no la otra (60 min)
 
 Los mismos cuatro equipos, ahora en un switch de cuatro puertos: `edicion` en el 1, `impresora` en el 2, `notebook` en el 3 y `router` en el 4.
 
@@ -133,6 +133,8 @@ Los mismos cuatro equipos, ahora en un switch de cuatro puertos: `edicion` en el
    ```
 
    Si tu `bridge` no conoce `flush`, vaciá el puerto de la impresora con `sudo ip -n rd3-switch link set dev p2 type bridge_slave fdb_flush`.
+
+   Si `notebook` no ve el paquete, alguien habló entre las dos órdenes y el switch volvió a aprender: repetilas en una sola línea, unidas con `&&`. Si ve una pregunta de ARP en broadcast, `edicion` tampoco tenía la entrada: mirá `ver` antes de seguir.
 5. **Que olvide el equipo.** Predecí y corré:
 
    ```sh
@@ -140,7 +142,7 @@ Los mismos cuatro equipos, ahora en un switch de cuatro puertos: `edicion` en el
    sudo ip netns exec rd3-edicion ping -c 1 -W 2 192.168.30.30
    ```
 
-   Compará lo que vio `notebook` en los puntos 4 y 5. ¿Cómo sabés, mirando solo esa captura, qué tabla se había vaciado?
+   Si `notebook` no ve ninguna pregunta, `edicion` volvió a aprender a la impresora: repetí las dos órdenes en una sola línea. Después compará lo que vio en los puntos 4 y 5. Mirando solo esa captura, ¿qué sabés en cada caso de la tabla del switch y qué de la de `edicion`?
 6. **Hacia otra red.** Cortá la captura de `impresora` y empezá una igual en `rd3-router`. `198.51.100.7` hace de equipo de otra red: para no armar otra, esa IP está puesta en el propio router. Predecí la dirección Ethernet y la IP de destino del pedido, y corré el `ping` desde `rd3-edicion` a `198.51.100.7`.
 7. **Un ausente.** Predecí cuántas preguntas va a ver `notebook` y corré el `ping` a `192.168.30.99`. Enseguida mirá `sudo ip -n rd3-edicion neigh show`. ¿En qué estado está esa entrada?
 8. Cortá las capturas con Ctrl+C y corré `sudo bash laboratorio.sh borrar`. Guardá otra vez `ip route` e `ip -br link` en `despues.txt` y compará con `diff antes.txt despues.txt`. ¿Qué esperás?
@@ -149,7 +151,7 @@ Los mismos cuatro equipos, ahora en un switch de cuatro puertos: `edicion` en el
 
 1. Copiá la red: `cp redes/tablas.txt redes/tablas-copia.txt`. Leela. Ya trae un pedido de `edicion` a la impresora. **Predecí** las tramas y cuáles ve `notebook`. Comprobalo con `seguir` y con `capturar`.
 2. **Que olvide el switch.** Agregá al final `vaciar switch` y `pedir edicion 192.168.30.30`. Predecí qué ve `notebook` en el segundo pedido y comprobá.
-3. **Que olvide el equipo.** Cambiá `vaciar switch` por `vaciar edicion`, que borra su tabla de vecinos. Predecí y comprobá. ¿Cómo sabés, mirando solo la captura de `notebook`, qué tabla se había vaciado?
+3. **Que olvide el equipo.** Cambiá `vaciar switch` por `vaciar edicion`, que borra su tabla de vecinos. Predecí y comprobá. Mirando solo la captura de `notebook`, ¿qué sabés en cada caso de la tabla del switch y qué de la de `edicion`?
 4. **Que pase el tiempo.** Cambiá esa línea por `esperar 200` y después por `esperar 1000`. En el archivo están los dos plazos. ¿Qué tabla vence en cada caso, y a cuál de los puntos anteriores se parece?
 5. **Hacia otra red.** Agregá `pedir edicion 198.51.100.7`. Predecí las dos direcciones de destino del pedido.
 6. **Un ausente.** Volvé a copiar el original. Agregá `pedir edicion 192.168.30.99` y mirá la captura de `notebook`. En otra copia, agregá `apagar impresora`, `vaciar edicion` y `pedir edicion 192.168.30.30`. ¿Se distinguen, para `edicion`, una IP que nadie usa y un equipo apagado?

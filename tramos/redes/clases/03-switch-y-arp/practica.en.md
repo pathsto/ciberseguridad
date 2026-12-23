@@ -1,11 +1,11 @@
 ---
-original: e7bfd71b2b4c
+original: 783fea3a9b46
 ---
 # Predict who each frame reaches
 
 **Help allowed: documentation** in parts 1 to 4: the class texts, the manual pages (`man ip-neighbour`, `man bridge`, `man tcpdump`) and the sources for part 1. It’s for looking up how to write something, not for getting the prediction done for you. In part 5, **no help**. Everything is free and needs no account.
 
-It’s 175 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.”
+It’s 200 minutes in five parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.”
 
 **Before checking**, write down what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
@@ -31,6 +31,7 @@ Its output is in Spanish. What you need to read it:
 | `aprende`, `renueva` | learns, refreshes |
 | `estaba en el 3, ahora en el 5` | was on 3, now on 5 |
 | `no tiene a …`, `tiene a … ahí` | doesn’t have …, has … there |
+| `sale por ningún puerto`, `está del lado por el que entró` | goes out on no port, it’s on the side it came in from |
 | `llega a`, `nadie` | reaches, no one |
 | `Vecinos de` | neighbors of |
 | `descarta`, `reenvía` | discards, forwards |
@@ -44,14 +45,14 @@ Its output is in Spanish. What you need to read it:
 
 - If `python3` isn’t found, install Python from your system’s packages or from python.org.
 - If `red.py` names a line in the file, that line is written wrong. Fix it or copy the original again.
-- If `laboratorio.sh` stops, it deletes what it had set up and exits. Run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, continue with the option without a virtual machine.
+- If a command in `laboratorio.sh armar` fails, or you stop it with Ctrl+C, it deletes what it had set up and exits. Run `sudo bash laboratorio.sh borrar`, read the message and, if you can’t solve it, continue with the option without a virtual machine.
 - If you set up the network again, stop the captures and start them over: the earlier ones stayed in the namespaces that were deleted.
 
-## 1. The rules in the source (20 min)
+## 1. The rules in the source (30 min)
 
 1. In [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/ethernet.html), read §3.2.1, “Learning Bridges.” A *bridge* is the switch. The last paragraph says that the table isn’t needed for the network to work correctly. Explain why with the rules from reading 1, and what gets worse if the table is always empty.
 2. In [§3.3.6](https://book.systemsapproach.org/internetworking/basic-ip.html), “Address Translation (ARP),” find what a machine that hears an ARP question does. Write down the three cases: it already had whoever is asking, it’s the one being looked for, neither.
-3. Open `red.py`. In the function `trama`, find the line that learns and the one that decides. What would happen if the switch learned from the **destination** instead of the source? Follow it by hand with two frames: `edicion` → `impresora` and then `notebook` → `impresora`. Then find the three cases from point 2 in `recibir_arp`.
+3. Open `red.py`. In the function `trama`, find the line that learns and the one that decides. What would happen if the switch learned from the **destination** instead of the source? Follow it by hand with two frames: `edicion` → `impresora` and then `notebook` → `impresora`. Keep to the order in reading 1, it learns first and decides afterwards, and to its small rule. Then find the three cases from point 2 in `recibir_arp`.
 
 If a page of the book doesn’t open, do that point with readings 1 and 2 and write down what was left unchecked.
 
@@ -97,7 +98,7 @@ The studio now has a five-port switch. `edicion` is on 1, `impresora` on 2 and `
 
 The same network, with IP addresses. All the tables are empty: the switch’s and each machine’s neighbor table. `notebook` is back on port 3.
 
-| Machine | Port | IP address | Default router |
+| Machine | Port | IP address | Default gateway |
 | --- | --- | --- | --- |
 | `edicion` | 1 | `192.168.30.20/24` | `192.168.30.1` |
 | `impresora` | 2 | `192.168.30.30/24` | `192.168.30.1` |
@@ -120,7 +121,7 @@ Four things happen, one after another. Nothing gets to expire:
 
 **To pick up again:** save the list of frames and the five tables.
 
-## 4. Empty one table and not the other (45 min)
+## 4. Empty one table and not the other (60 min)
 
 The same four machines, now on a four-port switch: `edicion` on 1, `impresora` on 2, `notebook` on 3 and `router` on 4.
 
@@ -153,6 +154,8 @@ The same four machines, now on a four-port switch: `edicion` on 1, `impresora` o
    ```
 
    If your `bridge` doesn’t know `flush`, empty the printer’s port with `sudo ip -n rd3-switch link set dev p2 type bridge_slave fdb_flush`.
+
+   If `notebook` doesn’t see the packet, someone talked between the two commands and the switch learned again: repeat them on a single line, joined with `&&`. If it sees a broadcast ARP question, `edicion` didn’t have the entry either: look at `ver` before going on.
 5. **Make the machine forget.** Predict and run:
 
    ```sh
@@ -160,7 +163,7 @@ The same four machines, now on a four-port switch: `edicion` on 1, `impresora` o
    sudo ip netns exec rd3-edicion ping -c 1 -W 2 192.168.30.30
    ```
 
-   Compare what `notebook` saw in points 4 and 5. How can you tell, looking only at that capture, which table had been emptied?
+   If `notebook` doesn’t see any question, `edicion` learned the printer again: repeat the two commands on a single line. Then compare what it saw in points 4 and 5. Looking only at that capture, what do you know in each case about the switch table, and what about the one on `edicion`?
 6. **Towards another network.** Stop the capture on `impresora` and start one just like it on `rd3-router`. `198.51.100.7` plays the part of a machine in another network: to avoid setting up another one, that IP address is on the router itself. Predict the destination Ethernet address and IP address of the request, and run the `ping` from `rd3-edicion` to `198.51.100.7`.
 7. **An absent machine.** Predict how many questions `notebook` is going to see and run the `ping` to `192.168.30.99`. Right after that, look at `sudo ip -n rd3-edicion neigh show`. What state is that entry in?
 8. Stop the captures with Ctrl+C and run `sudo bash laboratorio.sh borrar`. Save `ip route` and `ip -br link` again in `despues.txt` and compare with `diff antes.txt despues.txt`. What do you expect?
@@ -169,7 +172,7 @@ The same four machines, now on a four-port switch: `edicion` on 1, `impresora` o
 
 1. Copy the network: `cp redes/tablas.txt redes/tablas-copia.txt`. Read it. It already has a request from `edicion` to the printer. **Predict** the frames and which ones `notebook` sees. Check it with `seguir` and with `capturar`.
 2. **Make the switch forget.** Add `vaciar switch` and `pedir edicion 192.168.30.30` at the end. Predict what `notebook` sees in the second request and check.
-3. **Make the machine forget.** Change `vaciar switch` to `vaciar edicion`, which deletes its neighbor table. Predict and check. How can you tell, looking only at the capture on `notebook`, which table had been emptied?
+3. **Make the machine forget.** Change `vaciar switch` to `vaciar edicion`, which deletes its neighbor table. Predict and check. Looking only at the capture on `notebook`, what do you know in each case about the switch table, and what about the one on `edicion`?
 4. **Let time go by.** Change that line to `esperar 200` and then to `esperar 1000`. Both time limits are in the file. Which table expires in each case, and which of the earlier points does it look like?
 5. **Towards another network.** Add `pedir edicion 198.51.100.7`. Predict the two destination addresses of the request.
 6. **An absent machine.** Copy the original again. Add `pedir edicion 192.168.30.99` and look at the capture on `notebook`. In another copy, add `apagar impresora` (turns it off), `vaciar edicion` and `pedir edicion 192.168.30.30`. Can `edicion` tell an IP address no one uses from a machine that is off?

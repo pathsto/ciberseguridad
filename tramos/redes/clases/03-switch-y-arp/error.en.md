@@ -1,5 +1,5 @@
 ---
-original: 162e59ed2c20
+original: c490e747291c
 ---
 # The studio’s notes
 
@@ -15,7 +15,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 4. To send something to `198.51.100.7`, `edicion` uses ARP to ask who has `192.168.30.1`.
 > 5. In the frame that carries that packet, the destination Ethernet address and IP address are both the router’s.
 > 6. If `notebook` asks about `router` and the printer didn’t have `notebook` in its neighbor table, after that question it still doesn’t have it.
-> 7. If on `notebook` you see an ARP question from `edicion` about the printer and don’t see the reply, you can’t tell from there whether the printer replied.
+> 7. If on `notebook` you see an ARP question from `edicion` about the printer and don’t see the reply, that doesn’t prove that the printer didn’t reply.
 > 8. When the switch forgets the printer, `edicion` has to ask again with ARP before sending it anything.
 > 9. If `notebook` moves to another port without the switch finding out and doesn’t send anything, the frames for it may keep going to the old port until the entry expires.
 

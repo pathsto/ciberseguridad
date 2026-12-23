@@ -1,5 +1,5 @@
 {
-  "original": "a5659a1669f4",
+  "original": "038aa32e9ffd",
   "titulo": "The local network: the switch and ARP",
   "objetivos": [
     "Predict which ports a frame goes out on from the ones that went through the switch before.",
@@ -38,6 +38,9 @@
     },
     "man-vecinos": {
       "para_que": "In English. The states of an entry that `ip neigh` shows."
+    },
+    "kernel-tcp": {
+      "para_que": "In English. `arp_evict_nocarrier`: what Linux does with its neighbors when an interface loses its link."
     },
     "man-bridge": {
       "para_que": "In English. `bridge fdb show` and `bridge fdb flush`, to look at and empty the switch table in the lab."
@@ -91,7 +94,7 @@
       "titulo": "Which table was missing something (6 min)"
     },
     "practica": {
-      "titulo": "Predict who each frame reaches (175 min)"
+      "titulo": "Predict who each frame reaches (200 min)"
     },
     "error": {
       "titulo": "The studio’s notes (20 min)",

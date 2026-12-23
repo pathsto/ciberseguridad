@@ -1,5 +1,5 @@
 ---
-original: 0eef35b9f454
+original: 8ce8a6d9fda0
 ---
 # The switch and ARP · local practice
 
@@ -25,7 +25,7 @@ Write your prediction before running each command. A network is a text file. Fir
 | --- | --- |
 | `puertos 5` | How many ports the switch has. All of them have something plugged in and turned on |
 | `vence switch 120`, `vence vecinos 900` | The time limits, in seconds |
-| `equipo NAME puerto N ip IP/PREFIX via ROUTER` | A machine. `ip` and `via` can be left out. With `router` instead of `equipo`, it forwards |
+| `equipo NAME puerto N ip IP/PREFIX via ROUTER` | A machine. `via` is its default gateway. `ip` and `via` can be left out. With `router` instead of `equipo`, it forwards |
 | `trama SOURCE DESTINATION` | A single frame. The destination can be `todos` (everyone) |
 | `enviar SOURCE IP`, `pedir SOURCE IP` | A packet, or a packet and its reply, with ARP if needed |
 | `esperar SECONDS` | Time goes by with no frames |

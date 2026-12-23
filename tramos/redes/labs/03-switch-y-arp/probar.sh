@@ -22,6 +22,16 @@ igual 'sin la trama 2' "$(salen redes/sin-2.txt)" '2 3 4 5,2 3 4 5,1 2 4 5,3,3,4
 awk '{print} /^mover notebook 5/ {print "vaciar switch"}' redes/tramas.txt > redes/vaciado.txt
 igual 'vaciado antes de la 6' "$(salen redes/vaciado.txt)" '2 3 4 5,1,2,1 2 4 5,3,2 3 4 5,1 2 3 4,5,1 2 3 5,4'
 
+echo '== el destino está del lado por el que entró'
+printf 'puertos 3\nequipo a puerto 1\nequipo b puerto 2\ntrama a todos\nmover a 3\nmover b 1\ntrama b a\n' > redes/mismo.txt
+red seguir redes/mismo.txt > salida
+grep -qxF '     sale por ningún puerto: a está del lado por el que entró' salida || falla "mismo puerto: $(cat salida)"
+# Lo que dice la solución de la parte 1: si aprendiera del destino, no sale ninguna.
+sed 's/self.tabla\[origen.nombre\] = /self.tabla[destino] = /' red.py > al-reves.py
+if cmp -s red.py al-reves.py; then falla 'no se encontró la línea que aprende'; fi
+printf 'puertos 4\nequipo edicion puerto 1\nequipo impresora puerto 2\nequipo notebook puerto 3\ntrama edicion impresora\ntrama notebook impresora\n' > redes/destino.txt
+igual 'aprender del destino' "$(python3 -I al-reves.py seguir redes/destino.txt | grep -c 'sale por ningún puerto')" 2
+
 echo '== ARP'
 arp=$(red seguir redes/arp.txt)
 igual 'tramas de la parte 3' "$(grep -c ' -> ' <<< "$arp")" 13
@@ -107,6 +117,7 @@ cat > falso/ip << 'F'
 echo "$*" >> "$REGISTRO"
 if [[ "$*" == 'netns list' ]]; then cat "$NETNS"; fi
 if [[ -n "${FALLAR:-}" && "$*" == *'addr add'* ]]; then exit 1; fi
+if [[ -n "${CORTAR:-}" && "$*" == *'addr add'* ]]; then kill -TERM "$PPID"; fi
 if [[ "$1 $2" == 'netns add' ]]; then echo "$3" >> "$NETNS"; fi
 if [[ "$1 $2" == 'netns del' ]]; then grep -vxF "$3" "$NETNS" > "$NETNS.n"; mv "$NETNS.n" "$NETNS"; fi
 exit 0
@@ -126,4 +137,8 @@ ajenas=$(grep -vxF 'netns list' "$REGISTRO" | grep -vE '^(-n|netns (add|del|exec
 [[ -z "$ajenas" ]] || falla "hay una orden de ip fuera de los cinco namespaces: $ajenas"
 if FALLAR=1 con_falso armar 2> /dev/null; then falla 'armar no avisa si se corta'; fi
 igual 'armar cortado a medias' "$(cat "$NETNS")" otra-red
+codigo=0; CORTAR=1 con_falso armar 2> aviso || codigo=$?
+igual 'código al interrumpir' "$codigo" 130
+grep -q 'Interrumpido' aviso || falla "al interrumpir: $(cat aviso)"
+igual 'armar interrumpido' "$(cat "$NETNS")" otra-red
 echo 'Todo bien.'

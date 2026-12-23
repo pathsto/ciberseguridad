@@ -1,5 +1,5 @@
 ---
-original: b3bf9a31ada6
+original: 9cca03825694
 ---
 # Two tables that expire separately
 
@@ -34,7 +34,7 @@ Fictional case. `notebook` connects through a small switch in its room, and that
 - with the **old** entry, the frames for `notebook` go out only on 3 and get lost;
 - **without** the entry, they would go out on every port, including 5, and would arrive.
 
-It gets fixed when `notebook` sends any frame at all, or when the entry expires. That’s why “I restarted the switch and it worked” doesn’t prove that the switch was broken: restarting empties the table.
+It gets fixed when `notebook` sends any frame at all, or when the entry expires. That’s why “I restarted the switch and it worked” doesn’t prove that the switch was broken: restarting empties its table. And it can empty others: it cuts the links, and Linux, by default, deletes the neighbors of an interface that loses its link.
 
 ## What a capture doesn’t see
 
@@ -59,4 +59,4 @@ Someone suggests: “We have to add the printer to the switch by hand. Without t
 - They are two tables, in different places, and they expire separately. An old entry can do more harm than a missing one.
 - Not seeing a frame on your cable doesn’t prove it wasn’t sent.
 
-> **Source:** the example time limits, and that the switch table can be incomplete without the network ceasing to work, from §§3.2.1 and 3.2.2 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/ethernet.html), and the 15 minutes, from its [§3.3.6](https://book.systemsapproach.org/internetworking/basic-ip.html), by Larry Peterson and Bruce Davie. How Linux confirms an entry, from [arp(7)](https://man7.org/linux/man-pages/man7/arp.7.html) and [ip-neighbour(8)](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html). That a machine stores what it’s told before checking whether it was a reply, from “Packet Reception” in [RFC 826](https://www.rfc-editor.org/rfc/rfc826.html). The notices, from [arpwatch(8)](https://manpages.debian.org/trixie/arpwatch/arpwatch.8.en.html). That a switch can compare what ARP messages say with the port they come in on, from §4 of [RFC 6959](https://www.rfc-editor.org/rfc/rfc6959.html). All of that is only linked. The cases and the tables are our own.
+> **Source:** the example time limits, and that the switch table can be incomplete without the network ceasing to work, from §§3.2.1 and 3.2.2 of [Computer Networks: A Systems Approach](https://book.systemsapproach.org/internetworking/ethernet.html), and the 15 minutes, from its [§3.3.6](https://book.systemsapproach.org/internetworking/basic-ip.html), by Larry Peterson and Bruce Davie. How Linux confirms an entry, from [arp(7)](https://man7.org/linux/man-pages/man7/arp.7.html) and [ip-neighbour(8)](https://man7.org/linux/man-pages/man8/ip-neighbour.8.html). That it deletes its neighbors when the link is lost, from `arp_evict_nocarrier` in [IP Sysctl](https://docs.kernel.org/networking/ip-sysctl.html). That a machine stores what it’s told before checking whether it was a reply, from “Packet Reception” in [RFC 826](https://www.rfc-editor.org/rfc/rfc826.html). The notices, from [arpwatch(8)](https://manpages.debian.org/trixie/arpwatch/arpwatch.8.en.html). That a switch can compare what ARP messages say with the port they come in on, from §4 of [RFC 6959](https://www.rfc-editor.org/rfc/rfc6959.html). All of that is only linked. The cases and the tables are our own.

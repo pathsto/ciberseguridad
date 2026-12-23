@@ -513,7 +513,7 @@
       "url": "https://man7.org/linux/man-pages/man8/ip-link.8.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: las opciones del tipo bridge (stp_state, mcast_snooping), master y fdb_flush. Es cómo se arma un switch con Linux y se le conectan puertos.",
+      "por_que": "Clases 3 y 6. Leído: address, netns, los tipos bridge (stp_state, mcast_snooping) y veth, master, fdb_flush y addrgenmode. Son las órdenes con las que los laboratorios arman switches y cables.",
       "tipo": "documento",
       "revisado": null
     },
@@ -711,7 +711,7 @@
       "url": "https://docs.kernel.org/networking/ip-sysctl.html",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 4, 8 y 9. Leído: ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts y tcp_recovery. Dice cómo se habilita el reenvío y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
+      "por_que": "Clases 3, 4, 8 y 9. Leído: arp_evict_nocarrier, ip_forward, tcp_rto_min_us, tcp_syn_retries, tcp_syn_linear_timeouts y tcp_recovery. Dice cómo se habilita el reenvío y con qué esperas repite TCP en Linux: los primeros SYN salen a intervalos iguales y recién después la espera se duplica. Describe el kernel más nuevo: los valores de la máquina propia se miran con sysctl.",
       "tipo": "documento",
       "revisado": null
     },

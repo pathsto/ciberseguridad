@@ -24,7 +24,7 @@ ARP sirve dentro de una red local. Un broadcast no cruza el router. Entonces, an
 
 Para saber si está en su red usa su **prefijo**. `edicion` tiene `192.168.30.20/24`: el `/24` dice que los tres primeros números son la red. `192.168.30.30` empieza igual, así que está adentro. `198.51.100.7` no.
 
-Un caso resuelto. `edicion` tiene como router a `192.168.30.1`. Así quedan las tramas que llevan sus paquetes:
+Un caso resuelto. `edicion` tiene como **default gateway**, su router por defecto, a `192.168.30.1`. Así quedan las tramas que llevan sus paquetes:
 
 | Destino final | Pregunta por | Ethernet de destino | IP de destino |
 | --- | --- | --- | --- |

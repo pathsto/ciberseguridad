@@ -13,7 +13,7 @@ Caso ficticio. Un estudio de fotografía tiene cuatro equipos enchufados a un **
 
 La **dirección Ethernet**, o dirección MAC, identifica una placa de red. Lo que viaja por el cable es una **trama** (*frame*): empieza con dos direcciones Ethernet, la de destino y la de origen, y adentro lleva otra cosa, por ejemplo un paquete IP. Para no repetir números, de acá en adelante usamos el nombre de cada equipo en lugar de su dirección.
 
-El switch mira esas dos direcciones y nada más. No le importan las IP ni lo que hay adentro. No cambia ninguna dirección: la trama sale igual que como entró.
+Para decidir por dónde sale una trama, este switch mira esas dos direcciones y nada más. No le importan las IP ni lo que hay adentro. No cambia ninguna dirección: la trama sale igual que como entró.
 
 ## Dos usos para dos direcciones
 

@@ -12,7 +12,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 4. Para mandarle algo a `198.51.100.7`, `edicion` pregunta por ARP quién tiene `192.168.30.1`.
 > 5. En la trama que lleva ese paquete, la dirección Ethernet y la IP de destino son las dos del router.
 > 6. Si `notebook` pregunta por `router` y la impresora no tenía a `notebook` en su tabla de vecinos, después de esa pregunta sigue sin tenerla.
-> 7. Si en `notebook` se ve una pregunta de ARP de `edicion` por la impresora y no se ve la respuesta, no se puede saber desde ahí si la impresora contestó.
+> 7. Si en `notebook` se ve una pregunta de ARP de `edicion` por la impresora y no se ve la respuesta, eso no prueba que la impresora no haya contestado.
 > 8. Cuando el switch olvida a la impresora, `edicion` tiene que preguntar otra vez por ARP antes de mandarle algo.
 > 9. Si `notebook` pasa a otro puerto sin que el switch se entere y no manda nada, las tramas para ella pueden seguir yendo al puerto viejo hasta que venza la entrada.
 

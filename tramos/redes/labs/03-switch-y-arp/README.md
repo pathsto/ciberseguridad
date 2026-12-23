@@ -22,7 +22,7 @@ Escribí tu predicción antes de correr cada orden. Una red es un archivo de tex
 | --- | --- |
 | `puertos 5` | Cuántos puertos tiene el switch. Todos tienen algo enchufado y encendido |
 | `vence switch 120`, `vence vecinos 900` | Los plazos, en segundos |
-| `equipo NOMBRE puerto N ip IP/PREFIJO via ROUTER` | Un equipo. `ip` y `via` se pueden omitir. Con `router` en lugar de `equipo`, reenvía |
+| `equipo NOMBRE puerto N ip IP/PREFIJO via ROUTER` | Un equipo. `via` es su default gateway. `ip` y `via` se pueden omitir. Con `router` en lugar de `equipo`, reenvía |
 | `trama ORIGEN DESTINO` | Una trama suelta. El destino puede ser `todos` |
 | `enviar ORIGEN IP`, `pedir ORIGEN IP` | Un paquete, o un paquete y su respuesta, con ARP si hace falta |
 | `esperar SEGUNDOS` | Pasa el tiempo sin tramas |

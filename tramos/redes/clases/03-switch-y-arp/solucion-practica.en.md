@@ -1,5 +1,5 @@
 ---
-original: 3536a0cdf94e
+original: 324e95d42c70
 ---
 # A reference solution
 
@@ -11,7 +11,9 @@ The frames and the tables were calculated with `red.py`. **The lab in part 4 was
 
 **Whoever hears an ARP question:** if it already had whoever is asking, it refreshes the entry; if it’s the one being looked for, it adds the entry even if it didn’t have it, and replies; if it’s neither, it doesn’t store anything.
 
-**If it learned from the destination:** with `edicion` → `impresora`, which comes in on 1, it would write down `impresora` on 1. That’s false: the frame came in on 1, the printer isn’t there. After that, `notebook` → `impresora` would go out only on 1 and get lost. In `red.py`, the line `self.tabla[origen.nombre] = …` learns, and `self.conocido(destino)` decides. In `recibir_arp`, `es_para_el` is the second case and `self.vecino(…)`, the first.
+**If it learned from the destination:** `edicion` → `impresora` comes in on 1, and the switch would write down `impresora` on 1. That’s false: the frame came in on 1, the printer isn’t there. When it looks up the destination, it finds it on the same port the frame came in on, and by the small rule it doesn’t send the frame anywhere. The same happens with `notebook` → `impresora`: it writes it down on 3, over what it had before, and doesn’t send it either. Neither of the two arrives. If you assumed that it decides first and learns afterwards, the first frame goes out on every other port and the second only on 1, where it gets lost: that’s valid too, if you stated the order.
+
+In `red.py`, the line `self.tabla[origen.nombre] = …` learns, `self.conocido(destino)` decides and the small rule is `if sale == entra`. In `recibir_arp`, `es_para_el` is the second case and `self.vecino(…)`, the first.
 
 ## 2. Ten frames and a switch
 
@@ -64,7 +66,7 @@ In a4 and b4 no one asks: `impresora` and `router` stored `edicion` when they re
 
 **Why `notebook` asked in c:** it heard the questions from `edicion`, but they weren’t for it and it had no entry to update. It didn’t store anything.
 
-**The questions about `.30` and `.99` look the same.** There is no difference at all in that capture, and one of them got a reply. That’s the most important thing in this part.
+**The questions about `.30` and `.99` look the same.** There is no difference at all in that capture, and one of them got a reply. Not seeing the reply doesn’t prove that it’s missing. The program asks only once: on a network with Linux, the question no one answers is repeated, and that is a clue.
 
 ## 4. Empty one table and not the other
 
@@ -74,7 +76,7 @@ In a4 and b4 no one asks: `impresora` and `router` stored `edicion` when they re
 | The switch | The packet, for `impresora` | **The packet**, no question |
 | The neighbors of `edicion` | ARP question | **The question**, no packet |
 
-That’s how you know which table was missing something: if `notebook` sees someone else’s packet, it was the switch’s; if it sees the question, the machine’s. In neither case does it see the reply.
+If `notebook` sees someone else’s packet and no question, the switch’s entry was missing, and `edicion` had its own. If it sees the question, the one on `edicion` was missing. It says nothing about the switch’s: it could have been complete or empty, as with `esperar 1000`. In neither case does it see the reply.
 
 - **Before anyone talks**, the switch table should be empty. That’s why the script turns off IPv6 in the namespaces. If an entry shows up, someone sent a frame: look at it in a capture.
 - **Towards another network**, the request carries the Ethernet address of `router`, `00:00:5e:00:53:01`, and the IP address `198.51.100.7`.
@@ -98,7 +100,7 @@ Three things the program can’t show: the repeated questions and how long it wa
 
 **What to check.** The prefix on `mostrador`, with `ip addr`. I expect one shorter than `/24`: for `10.60` and `10.80` to be the same network it has to be `/9` or less, for example `/8`. I would change it to `/24`, which is what the plan says. There could also be an extra route saying that `10.80.1.7` is directly connected: `ip route` shows it. That’s a valid answer, if you say how to tell them apart.
 
-Adding a route on `mostrador` to `10.80.1.0/24` via the router would make the prescriptions work, and would leave everything else that starts with 10 wrong. Restarting the switch or turning on the server changes nothing.
+Adding a route on `mostrador` to `10.80.1.0/24` via the router would make the prescriptions work, and would leave everything else that starts with 10 wrong. Restarting the switch or turning on the server fixes nothing.
 
 **After the repair**, from `respaldo`: a question from `mostrador` about `10.60.5.1`, if it didn’t have it in its table, and nothing else. The router’s reply, the request and the prescriptions can’t be seen from there. Their not showing up isn’t a bad sign: it has to be checked on `mostrador`.
 

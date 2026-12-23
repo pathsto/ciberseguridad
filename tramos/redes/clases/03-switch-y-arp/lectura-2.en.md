@@ -1,5 +1,5 @@
 ---
-original: aec1df50d974
+original: 80fe8b0978b4
 ---
 # ARP: who it gets handed to now
 
@@ -27,7 +27,7 @@ ARP works within one local network. A broadcast doesn’t cross the router. So b
 
 To know whether it’s in its network, it uses its **prefix**. `edicion` has `192.168.30.20/24`: the `/24` says that the first three numbers are the network. `192.168.30.30` starts the same way, so it’s inside. `198.51.100.7` isn’t.
 
-A solved case. `edicion` has `192.168.30.1` as its router. These are the frames that carry its packets:
+A solved case. `edicion` has `192.168.30.1` as its **default gateway**, the router it uses by default. These are the frames that carry its packets:
 
 | Final destination | Asks about | Destination Ethernet address | Destination IP address |
 | --- | --- | --- | --- |

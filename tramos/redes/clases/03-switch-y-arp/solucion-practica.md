@@ -8,7 +8,9 @@ Las tramas y las tablas se calcularon con `red.py`. **El laboratorio de la parte
 
 **Quien escucha una pregunta de ARP:** si ya tenía a quien pregunta, renueva la entrada; si es el buscado, la agrega aunque no la tuviera, y contesta; si no es ninguna de las dos cosas, no guarda nada.
 
-**Si aprendiera del destino:** con `edicion` → `impresora`, que entra por el 1, anotaría a `impresora` en el 1. Es falso: por el 1 entró la trama, no está la impresora. Después, `notebook` → `impresora` saldría solo por el 1 y se perdería. En `red.py` aprende la línea `self.tabla[origen.nombre] = …`, y decide `self.conocido(destino)`. En `recibir_arp`, `es_para_el` es el segundo caso y `self.vecino(…)`, el primero.
+**Si aprendiera del destino:** `edicion` → `impresora` entra por el 1, y el switch anotaría a `impresora` en el 1. Es falso: por el 1 entró la trama, no está la impresora. Cuando busca el destino, lo encuentra en el mismo puerto por el que entró, y por la regla chica no manda la trama a ningún lado. Con `notebook` → `impresora` pasa lo mismo: la anota en el 3, encima de lo anterior, y tampoco la manda. No llega ninguna de las dos. Si supusiste que primero decide y después aprende, la primera sale por todos los demás puertos y la segunda, solo por el 1, donde se pierde: también vale, si dijiste el orden.
+
+En `red.py` aprende la línea `self.tabla[origen.nombre] = …`, decide `self.conocido(destino)` y la regla chica es `if sale == entra`. En `recibir_arp`, `es_para_el` es el segundo caso y `self.vecino(…)`, el primero.
 
 ## 2. Diez tramas y un switch
 
@@ -61,7 +63,7 @@ En a4 y b4 nadie pregunta: `impresora` y `router` guardaron a `edicion` cuando r
 
 **Por qué `notebook` preguntó en c:** escuchó las preguntas de `edicion`, pero no eran para ella y no tenía una entrada que actualizar. No guardó nada.
 
-**Las preguntas por `.30` y por `.99` se ven igual.** En esa captura no hay ninguna diferencia, y una tuvo respuesta. Es lo más importante de esta parte.
+**Las preguntas por `.30` y por `.99` se ven igual.** En esa captura no hay ninguna diferencia, y una tuvo respuesta. No ver la respuesta no prueba que falte. El programa pregunta una sola vez: en una red con Linux, la pregunta que nadie contesta se repite, y eso sí es un indicio.
 
 ## 4. Borrar una tabla y no la otra
 
@@ -71,7 +73,7 @@ En a4 y b4 nadie pregunta: `impresora` y `router` guardaron a `edicion` cuando r
 | El switch | El paquete, para `impresora` | **El paquete**, ninguna pregunta |
 | Los vecinos de `edicion` | Pregunta de ARP | **La pregunta**, ningún paquete |
 
-Así se sabe qué tabla faltaba: si `notebook` ve el paquete ajeno, fue la del switch; si ve la pregunta, la del equipo. En ninguno de los dos casos ve la respuesta.
+Si `notebook` ve el paquete ajeno y ninguna pregunta, faltaba la entrada del switch, y `edicion` tenía la suya. Si ve la pregunta, faltaba la de `edicion`. De la del switch no dice nada: podía estar completa o vacía, como con `esperar 1000`. En ninguno de los dos casos ve la respuesta.
 
 - **Antes de que nadie hable**, la tabla del switch tendría que estar vacía. El script apaga IPv6 en los namespaces para eso. Si aparece alguna entrada, alguien mandó una trama: miralo en una captura.
 - **Hacia otra red**, el pedido lleva la dirección Ethernet de `router`, `00:00:5e:00:53:01`, y la IP `198.51.100.7`.
@@ -95,7 +97,7 @@ Tres cosas que el programa no puede mostrar: las preguntas repetidas y cuánto s
 
 **Qué revisar.** El prefijo de `mostrador`, con `ip addr`. Espero uno más corto que `/24`: para que `10.60` y `10.80` sean la misma red tiene que ser `/9` o menos, por ejemplo `/8`. Lo cambiaría por `/24`, que es lo que dice el plano. También puede haber una ruta de más que diga que `10.80.1.7` está conectado directo: `ip route` lo muestra. Vale como respuesta, si decís cómo distinguirlas.
 
-Agregarle a `mostrador` una ruta hacia `10.80.1.0/24` por el router haría andar las recetas, y dejaría mal todo lo demás que empiece con 10. Reiniciar el switch o encender el servidor no cambia nada.
+Agregarle a `mostrador` una ruta hacia `10.80.1.0/24` por el router haría andar las recetas, y dejaría mal todo lo demás que empiece con 10. Reiniciar el switch o encender el servidor no arregla nada.
 
 **Después del arreglo**, desde `respaldo`: una pregunta de `mostrador` por `10.60.5.1`, si no lo tenía en su tabla, y nada más. La respuesta del router, el pedido y las recetas no se ven desde ahí. Que no aparezcan no es una mala señal: hay que comprobarlo en `mostrador`.
 
