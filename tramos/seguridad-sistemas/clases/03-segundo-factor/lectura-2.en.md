@@ -1,5 +1,5 @@
 ---
-original: df5dee35a8c4
+original: f6524af4ab56
 ---
 # What a passkey proves
 
@@ -33,14 +33,14 @@ The panel sent the challenge `Tym8pr…`. It expects the origin `https://panel.a
 
 ```text
 tipo webauthn.get · desafío Tym8pr… · banderas 5
-origen https://pruebas.panel.anillado.example · RP ID panel.anillado.example
+origen https://mapas.panel.anillado.example · RP ID panel.anillado.example
 ```
 
 `tipo` is the type, `desafío` the challenge, `banderas` the flags and `origen` the origin.
 
 1. **Is it a sign-in response?** Yes: `webauthn.get`. A registration one says `webauthn.create`.
 2. **Is it this sign-in’s challenge?** Yes.
-3. **Is the origin on the list?** No: it’s a test page. **It’s rejected.**
+3. **Is the origin on the list?** No: it’s the maps page. **It’s rejected.**
 
 The signature is well made. It says, quite honestly, that the signing was done on another page. If the panel looked only at the signature, it would accept. What protects is that the signature passes **and** that what was signed is what the panel expected.
 
@@ -48,7 +48,7 @@ A browser allows this case: a page can ask for signatures for its own name or fo
 
 ## To complete
 
-The three responses have the right type, origin and algorithm, and the signature passes. The panel requires presence and verification. The first row is solved. Complete the others:
+The four responses have the right type, origin and algorithm, and the signature passes. The panel requires presence and verification. The first row is solved. Complete the others:
 
 | Challenge | RP ID | Flags | Accepted? Why? |
 | --- | --- | --- | --- |

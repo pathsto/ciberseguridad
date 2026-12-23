@@ -1,9 +1,9 @@
 ---
-original: 00055159c265
+original: bc8963ef1864
 ---
 # A reference solution
 
-The output is from the lab, run by its `probar.sh` on macOS with Python 3.12.8 and cryptography 51.0.1. If yours says something else, yours is the one that counts: note it down and look for the cause.
+The output is from the lab, run by its `probar.sh` on Ubuntu 24.04 with Python 3.12.3 and cryptography 51.0.1. If yours says something else, yours is the one that counts: note it down and look for the cause.
 
 ## 1. A code
 

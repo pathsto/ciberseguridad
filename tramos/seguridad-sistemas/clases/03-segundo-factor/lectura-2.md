@@ -30,12 +30,12 @@ El panel mandó el desafío `Tym8pr…`. Espera el origen `https://panel.anillad
 
 ```text
 tipo webauthn.get · desafío Tym8pr… · banderas 5
-origen https://pruebas.panel.anillado.example · RP ID panel.anillado.example
+origen https://mapas.panel.anillado.example · RP ID panel.anillado.example
 ```
 
 1. **¿Es una respuesta de ingreso?** Sí: `webauthn.get`. La de registro dice `webauthn.create`.
 2. **¿Es el desafío de este ingreso?** Sí.
-3. **¿El origen está en la lista?** No: es una página de pruebas. **Se rechaza.**
+3. **¿El origen está en la lista?** No: es la página de los mapas. **Se rechaza.**
 
 La firma está bien hecha. Dice, con toda honestidad, que se firmó en otra página. Si el panel mirara solo la firma, aceptaría. Lo que protege es que la firma pase **y** que lo firmado sea lo que el panel esperaba.
 
@@ -43,7 +43,7 @@ Un navegador permite este caso: una página puede pedir firmas para su propio no
 
 ## Para completar
 
-Las tres respuestas tienen el tipo, el origen y el algoritmo correctos, y la firma pasa. El panel exige presencia y verificación. La primera fila está resuelta. Completá las otras:
+Las cuatro respuestas tienen el tipo, el origen y el algoritmo correctos, y la firma pasa. El panel exige presencia y verificación. La primera fila está resuelta. Completá las otras:
 
 | Desafío | RP ID | Banderas | ¿Se acepta? ¿Por qué? |
 | --- | --- | --- | --- |

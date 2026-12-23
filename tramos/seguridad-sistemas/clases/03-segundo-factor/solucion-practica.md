@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-Las salidas son del laboratorio, corrido por su `probar.sh` en macOS con Python 3.12.8 y cryptography 51.0.1. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
+Las salidas son del laboratorio, corrido por su `probar.sh` en Ubuntu 24.04 con Python 3.12.3 y cryptography 51.0.1. Si la tuya dice otra cosa, vale la tuya: anotala y buscá la causa.
 
 ## 1. Un código
 
