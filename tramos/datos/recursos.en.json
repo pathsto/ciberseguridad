@@ -107,15 +107,27 @@
     },
     "sqlite-create": {
       "titulo": "SQLite: CREATE TABLE",
-      "por_que": "Class 8. Read: §§3.7 and 3.8 and the paragraph on NULL in primary keys. Says when a CHECK is verified and that it cannot contain a subquery."
+      "por_que": "Class 8. Read: §§3.5 to 3.8. Says when a primary key allows NULL, when a CHECK is verified and that it cannot contain a subquery."
     },
     "sqlite-foraneas": {
       "titulo": "SQLite Foreign Key Support",
-      "por_que": "Class 8. Read: §2. Foreign keys come turned off and have to be turned on for each connection: declaring them is not enough."
+      "por_que": "Class 8. Read: §§1 and 2. Foreign keys come turned off and have to be turned on for each connection: declaring them is not enough."
     },
     "sqlite-strict": {
       "titulo": "SQLite: STRICT Tables",
       "por_que": "Class 8. Read: §§1 and 2. Explains why an ordinary INTEGER column accepts text and what STRICT changes. Needs SQLite 3.37 or newer."
+    },
+    "sqlite-pragma": {
+      "titulo": "SQLite: PRAGMA Statements",
+      "por_que": "Class 8. Read: the foreign_keys and foreign_key_check entries. Says what each one answers and how to look for rows that point to something that does not exist."
+    },
+    "sqlite-codigos": {
+      "titulo": "SQLite: Result and Error Codes",
+      "por_que": "Class 8. Read: entry 19, SQLITE_CONSTRAINT. Explains the number that comes with a constraint’s messages."
+    },
+    "pg-restricciones": {
+      "titulo": "PostgreSQL 17, §5.5: Constraints",
+      "por_que": "Class 8, to go deeper. Read: §§5.5.1, 5.5.3 and 5.5.6, and the beginning of §5.5.5. Shows the same constraints in another engine and EXCLUDE, which compares rows in a different way from UNIQUE."
     },
     "sqlite-transacciones": {
       "titulo": "SQLite: Transaction",

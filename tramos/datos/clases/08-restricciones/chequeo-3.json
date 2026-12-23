@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "La tabla `pedido` tiene `cliente INTEGER NOT NULL REFERENCES cliente (numero)`. A la tarde activaste las claves foráneas en tu consola y probaste: un pedido de un cliente que no existe da error. A la noche, un programa abre la misma base de SQLite, no activa nada y carga un pedido así. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Da error: la regla está escrita en la tabla y tu prueba lo mostró",
+        "Da error: activarlas a la tarde quedó guardado en el archivo de la base",
+        "Entra: esa conexión no las activó, y la tuya no cuenta para ella"
+      ],
+      "correcta": 2,
+      "explicacion": "Entra, si SQLite viene configurado como de costumbre. Las claves foráneas se activan por conexión, y el programa abrió otra. La regla escrita en la tabla no alcanza sola, y la activación no queda en el archivo. El error más común es confiar en la prueba propia: mostró qué pasa por tu consola, no por el camino del programa. Para saberlo hay que probar desde el programa."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Una escuela guarda inscripciones en una tabla con las columnas `alumno`, `curso`, `pagada` y `recibo`. ¿Cuál de estas reglas no se puede cumplir con `NOT NULL`, `CHECK`, `UNIQUE` y claves foráneas sobre esas columnas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie se inscribe dos veces en el mismo curso",
+        "Un curso no tiene más de 30 inscripciones",
+        "Si está pagada, tiene número de recibo"
+      ],
+      "correcta": 1,
+      "explicacion": "El tope de 30. Para decidir si entra una inscripción hay que contar las otras, y un `CHECK` mira una sola fila. La primera también habla de otras filas, y por eso engaña: pero «ese par ya está» es lo que revisa `UNIQUE (alumno, curso)`. La tercera mira dos datos de la misma fila: `CHECK (pagada = 0 OR recibo IS NOT NULL)`, si `pagada` guarda 0 o 1."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Abrís una base que usa otra gente, escribís `PRAGMA foreign_keys = ON;` y no sale ningún error. Después, `PRAGMA foreign_key_check;` muestra una fila. ¿Qué encontraste?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una fila que ya estaba y apunta a algo que no existe: activarlas no revisa lo cargado",
+        "La confirmación de que las claves foráneas quedaron activadas en tu conexión",
+        "Una fila que la base acaba de rechazar porque ahora las claves están activadas"
+      ],
+      "correcta": 0,
+      "explicacion": "Una fila huérfana que entró antes. Activar las claves cuida lo que venga; lo cargado hay que buscarlo, y para eso está `foreign_key_check`. La segunda opción confunde dos órdenes de nombre parecido: para saber si quedaron activadas se pregunta con `PRAGMA foreign_keys;`, que contesta 1. La tercera no puede ser: nadie intentó cargar nada, y una fila rechazada no queda en ningún lado."
+    }
+  ]
+}

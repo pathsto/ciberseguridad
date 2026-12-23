@@ -293,7 +293,7 @@
       "url": "https://www.sqlite.org/lang_createtable.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: §§3.7 y 3.8 y el párrafo sobre NULL en claves primarias. Dice cuándo se revisa un CHECK y que no puede contener una subconsulta.",
+      "por_que": "Clase 8. Leído: §§3.5 a 3.8. Dice cuándo una clave primaria admite NULL, cuándo se revisa un CHECK y que no puede contener una subconsulta.",
       "tipo": "documento",
       "revisado": null
     },
@@ -304,7 +304,7 @@
       "url": "https://www.sqlite.org/foreignkeys.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 8. Leído: §2. Las claves foráneas vienen desactivadas y hay que activarlas en cada conexión: declararlas no alcanza.",
+      "por_que": "Clase 8. Leído: §§1 y 2. Las claves foráneas vienen desactivadas y hay que activarlas en cada conexión: declararlas no alcanza.",
       "tipo": "documento",
       "revisado": null
     },
@@ -316,6 +316,39 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clase 8. Leído: §§1 y 2. Explica por qué una columna INTEGER común acepta un texto y qué cambia con STRICT. Necesita SQLite 3.37 o más nuevo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-pragma",
+      "titulo": "SQLite: PRAGMA Statements",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/pragma.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: las entradas foreign_keys y foreign_key_check. Dice qué contesta cada una y cómo buscar filas que apuntan a algo que no existe.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sqlite-codigos",
+      "titulo": "SQLite: Result and Error Codes",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/rescode.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 8. Leído: la entrada 19, SQLITE_CONSTRAINT. Explica el número que acompaña a los mensajes de una restricción.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-restricciones",
+      "titulo": "PostgreSQL 17, §5.5: Constraints",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/ddl-constraints.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 8, para profundizar. Leído: §§5.5.1, 5.5.3 y 5.5.6, y el comienzo del §5.5.5. Muestra las mismas restricciones en otro motor y EXCLUDE, que compara filas de otra manera que UNIQUE.",
       "tipo": "documento",
       "revisado": null
     },

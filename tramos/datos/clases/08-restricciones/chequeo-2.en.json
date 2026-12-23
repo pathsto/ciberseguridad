@@ -1,0 +1,32 @@
+{
+  "original": "d8b30f6e7a03",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The rule says “every exam has a grade from 1 to 10”. In a `STRICT` table, the column ended up like this: `nota INTEGER CHECK (nota BETWEEN 1 AND 10)`. Which exam breaks the rule and still goes in?",
+      "opciones": [
+        "One with grade 11",
+        "One with the grade written `'diez'`",
+        "One with the grade as `NULL`"
+      ],
+      "explicacion": "The one without a grade. `NULL BETWEEN 1 AND 10` is neither true nor false, and `CHECK` only stops what’s false. 11 gives false: it doesn’t go in. `'diez'` can’t be converted to a number and `STRICT` stops it. What’s missing is `NOT NULL`: `nota INTEGER NOT NULL CHECK (nota BETWEEN 1 AND 10)`. It’s the same answer as for Irma’s `nota` column."
+    },
+    "c2-2": {
+      "enunciado": "A parking lot records vehicles. The plate may be missing, because some are bicycles, but no two vehicles have the same one. The table is `STRICT`. How do you declare the column?",
+      "opciones": [
+        "`patente TEXT UNIQUE`",
+        "`patente TEXT PRIMARY KEY`",
+        "`patente TEXT NOT NULL UNIQUE`"
+      ],
+      "explicacion": "`TEXT UNIQUE`. It stops a repeated plate and lets in all the bicycles, because for `UNIQUE` each `NULL` is different from the others. The other two stop too much: in a `STRICT` table, a text primary key doesn’t allow the value to be missing either. With either of them, someone would end up making up a plate to be able to enter the bicycle. A rule that’s too strict also dirties the data."
+    },
+    "c2-3": {
+      "enunciado": "A cultural center rents rooms by the full day. There can’t be two bookings of the same room on the same day. Someone declared `sala TEXT UNIQUE` and `dia TEXT UNIQUE`. The Azul room is already booked for May 5. What happens when you book the Verde room for that day?",
+      "opciones": [
+        "It goes in, because it’s another room and the combination isn’t repeated",
+        "It doesn’t go in, because that day already appears in another row",
+        "It goes in, and another booking of Azul for that day would go in too"
+      ],
+      "explicacion": "It doesn’t go in. Each `UNIQUE` is checked on its own, and May 5 is already used. Written this way, the table allows a single booking per day in the whole center, and a single one per room ever. The first option describes the rule that was wanted, which is written on a separate line: `UNIQUE (sala, dia)`. The third has it backwards: these rules stop too much, not too little."
+    }
+  }
+}

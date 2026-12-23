@@ -1,0 +1,32 @@
+{
+  "original": "1ee2def7a6d9",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A library records its loans in a database. Today a web page enters them, and tomorrow another program will be added. Which of these measures stops a loan without a return date from being stored, also when the new program enters it?",
+      "opciones": [
+        "The web page checks the date and won’t let the form be sent if it’s empty",
+        "Every morning, a query looks for loans without a date and reports them",
+        "The database has it written that the date is required and rejects the row if it’s missing"
+      ],
+      "explicacion": "The database. It’s the only place both go through. The page guards its own door: the new program doesn’t use that form. The morning query finds loans from both, but once they’re already stored. The most common mistake is to choose the page, because today it’s enough. It’s worth having the check there too, because it warns right away and in better words, but not instead of the other one."
+    },
+    "c1-2": {
+      "enunciado": "In the `socio` table, the `numero` column is `INTEGER PRIMARY KEY` and the `correo` (email) column is `UNIQUE`. When adding a person you get `UNIQUE constraint failed: socio.numero`. What happened?",
+      "opciones": [
+        "Another person already had that email and the row didn’t go in",
+        "Another person already had that number and the row didn’t go in",
+        "The row went in, but was marked as a duplicate"
+      ],
+      "explicacion": "The number was repeated and the row didn’t go in. What counts is the column name, `socio.numero`. SQLite uses the word `UNIQUE` for any duplicate, also when the rule is `PRIMARY KEY`. If you read only `UNIQUE`, you look for the column declared that way and end up checking the email, which is fine. When the error appears, the table stays as it was: there are no half-stored or marked rows."
+    },
+    "c1-3": {
+      "enunciado": "The `visita` table requires `minutos` to be between 30 and 240. Someone enters a 90-minute visit and the database accepts it. What has been shown?",
+      "opciones": [
+        "That the row breaks none of the rules written in the table",
+        "That the visit took 90 minutes, because the database checked the value",
+        "That whoever entered it was authorized to record visits"
+      ],
+      "explicacion": "Only that it meets the written rules. The database compared 90 with 30 and with 240; it wasn’t at the visit. If it took an hour and someone wrote 90, the row is just as acceptable. It says nothing about who entered it either: that’s permissions, a different control. The most common mistake is to read “the database accepted it” as “it’s right”."
+    }
+  }
+}
