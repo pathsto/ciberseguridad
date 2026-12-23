@@ -113,8 +113,12 @@ def ruta(*partes):
 
 
 def leer(nombre):
-    with open(ruta(nombre), encoding="utf-8-sig") as archivo:
-        return archivo.read()
+    try:
+        with open(ruta(nombre), encoding="utf-8-sig") as archivo:
+            return archivo.read()
+    except UnicodeDecodeError:
+        sys.exit(t(f"No puedo leer {nombre}: guardalo como texto UTF-8.",
+                   f"I can’t read {nombre}: save it as UTF-8 text."))
 
 
 def escribir(nombre, texto):
@@ -214,12 +218,12 @@ def revisar_pedidos():
             "trabajo/registro.txt no tiene ningún pedido: pegá ahí lo que mostró la terminal del servidor.",
             "trabajo/registro.txt has no requests: paste what the server’s terminal showed there.",
         )]
-    faltan = [direccion for direccion in PRIMERA_VEZ if direccion not in registro]
+    faltan = [direccion for direccion in PRIMERA_VEZ if "200" not in registro.get(direccion, set())]
     if faltan:
         avisos.append(t(
-            f"En el registro que pegaste faltan {len(faltan)} de los pedidos de una primera visita. ¿Lo pegaste entero? "
+            f"En el registro que pegaste, {len(faltan)} de los pedidos de una primera visita no están o no dieron 200. ¿Lo pegaste entero? "
             "¿Abriste una ventana privada nueva?",
-            f"The log you pasted lacks {len(faltan)} of the requests of a first visit. Did you paste all of it? "
+            f"In the log you pasted, {len(faltan)} of the requests of a first visit are missing or didn’t give 200. Did you paste all of it? "
             "Did you open a new private window?",
         ))
     vistas = set()

@@ -1,5 +1,5 @@
 {
-  "original": "9aa18c7e9afa",
+  "original": "484c00a7a1e7",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. An ice cream shop changes the colours in its style sheet and saves it on the server. A customer who visited yesterday comes back today and sees the old colours. The log, which is complete, shows the request for the page and none for the style sheet. Where did the old colours come from?",
@@ -26,7 +26,7 @@
         "A 404 for `vivero.css` and another 404 for `hojas.png`",
         "A 404 for the page, because one of its parts is missing"
       ],
-      "explicacion": "Only the 404 for the style sheet. `hojas.png` is still on the server, but the browser would have found out it exists by reading `vivero.css`, which didn’t arrive: it never requests it. The second option assumes that whatever depends on a lost file is missing too. The third, that the page is a single thing: the request for the HTML has its own response, and it’s a 200. What to look at: which file each address is written in."
+      "explicacion": "Only the 404 for the style sheet. `hojas.png` is still on the server, but the browser would have found out it exists by reading `vivero.css`, which didn’t arrive: it never requests it. The second option assumes that whatever depends on a lost file is missing too. The third, that the page is a single thing: the request for the HTML has its own response, and it’s a 200. What to look at: which file each address is written in. In the greengrocer’s table: the logo, it already had it stored, confirmed by not using copies; the photo, it was requested and wasn’t there, confirmed by the 404; the favicon, nobody wrote it, confirmed by looking for it in the files."
     }
   }
 }

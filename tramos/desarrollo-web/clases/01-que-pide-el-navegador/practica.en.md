@@ -1,5 +1,5 @@
 ---
-original: a19ea28ed291
+original: 760bc0536ef0
 ---
 # What the repairs page asks for
 
@@ -63,16 +63,20 @@ If you use Chrome, `/.well-known/appspecific/com.chrome.devtools.json` may appea
 
 ## 3. The second visit (20 min)
 
+**If you closed the private window,** open a new one and go to the page once before carrying on: this part needs the browser to have copies already. **If you prepared the folder on another day or several hours ago,** first close the server, rename `trabajo`, run `python3 laboratorio.py preparar 29 en` again and start the server again, so that the files are recent. Your tables stay in the folder you renamed.
+
 1. Leave the same private window open. Predict: if you go to the page again, which requests will reach the server and with which code?
 2. Click on the address bar and press Enter. Don’t use the reload button. Compare the panel with the new lines in the terminal. If there are no new lines, wait a few minutes and repeat it: the files are very recent and the browser may use its copies for a while. If the panel and the terminal show different codes for the same file, what the server answered is what the terminal says.
 3. The HTML still says `plano.svg`, the plan of the building, and the plan is showing. Was it requested again? Look at the files’ dates, with `ls -l trabajo/sitio` or with the file manager: `preparar` gave the plan a date from a year ago. Use that to explain what your browser did.
 4. Write what a file **not** appearing in the log proves, and what it doesn’t.
 
-Each browser decides in its own way: if yours requested the plan again, note it like that. What you observed is what counts.
+Each browser decides in its own way: if yours requested the plan again, note it like that. What you observed is what counts. There’s one exception: if they all give 200 in the terminal, the browser had no copies. Check that you haven’t opened another window and that the use of copies is enabled, and go to the page again.
 
 **To pick up again:** save the lines from the second visit.
 
 ## 4. Renaming a file (25 min)
+
+If you closed the private window, open a new one and go to the page once before changing anything: step 2 needs the browser to have a copy of the plan already.
 
 1. **Predict before touching anything.** You’re going to rename `trabajo/sitio/plano.svg`, without changing the HTML. When you go to the page again, what will be seen, which code will arrive and what will keep working?
 2. Rename it to `plano-viejo.svg`, with the file manager or with `mv trabajo/sitio/plano.svg trabajo/sitio/plano-viejo.svg` (on Windows, `ren trabajo\sitio\plano.svg plano-viejo.svg`). Go to the page again, with Enter in the address bar. Is the plan showing? Where did it come from?
@@ -103,7 +107,7 @@ Each browser decides in its own way: if yours requested the plan again, note it 
    11. Copy repair 7 as a new repair
    12. Delete repair 7, which was added by mistake
 
-   For each one, decide the method, `GET` or `POST`, and what repeating the same request right away leaves: `same`, if what was asked for stays as it was the first time, or `adds`, if it happens again and shows. Assume that the application does only what the action says, and that nobody else is using it at that moment. On paper, add the reason.
+   For each one, decide the method, `GET` or `POST`, and what repeating the same request right away leaves: `same`, if what was asked for stays as it was the first time, or `adds`, if it happens again and shows. Assume that the application does only what the action says, and that nobody else is using it at that moment. A session is what the server remembers in order to recognise you from one request to the next. On paper, add the reason.
 5. **Before checking**, mark the two you’re least sure of. Then run `python3 laboratorio.py revisar metodos`. If something doesn’t match, go back to the reading’s two questions before changing the answer.
 
 If you want to practise with another twelve, rename `trabajo` and run `python3 laboratorio.py preparar en`, without a number.
@@ -189,7 +193,9 @@ code 404, message File not found
 "GET /favicon.ico HTTP/1.1" 404 -
 ```
 
-**B. Second visit.** First, with Chrome. Its list also shows `/plano.svg`, taken from the disk, and gives 200 for all five. Then, with Firefox; in another run, Firefox made no request at all:
+**B. Second visit.** Chrome’s list also shows `/plano.svg`, taken from the disk, and gives 200 for all five. Firefox, in the other run, made no request at all.
+
+Chrome:
 
 ```text
 "GET / HTTP/1.1" 304 -
@@ -198,13 +204,15 @@ code 404, message File not found
 "GET /rayas.svg HTTP/1.1" 304 -
 ```
 
+Firefox, in one of the two runs:
+
 ```text
 "GET / HTTP/1.1" 304 -
 "GET /estilos.css HTTP/1.1" 304 -
 "GET /avisos.js HTTP/1.1" 304 -
 ```
 
-**C. The renames**, with Chrome. Without `plano.svg` and on an ordinary visit, the log was the same as the first one in B and the plan was showing. Without using copies, first without `plano.svg` and then without `estilos.css`:
+**C. The renames**, with Chrome. Without `plano.svg` and on an ordinary visit, the log was the same as Chrome’s in B and the plan was showing. Without using copies, first without `plano.svg` and then without `estilos.css`:
 
 ```text
 "GET / HTTP/1.1" 200 -

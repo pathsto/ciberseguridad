@@ -34,7 +34,7 @@
         "Que hay que pasarlo a POST para que los resultados queden protegidos"
       ],
       "correcta": 1,
-      "explicacion": "«Seguro», en HTTP, quiere decir que el pedido es de solo lectura. Leer los resultados de otra persona no cambia nada en el servidor y es un problema igual. Quién puede verlos lo tiene que comprobar el servidor en cada pedido. Pasarlo a `POST` tampoco protege: cualquiera puede mandar un `POST`. Es el mismo `GET` de antes, con una comprobación que falta."
+      "explicacion": "«Seguro», en HTTP, quiere decir que el pedido es de solo lectura. Leer los resultados de otra persona no cambia nada en el servidor y es un problema igual. Quién puede verlos lo tiene que comprobar el servidor en cada pedido. Pasarlo a `POST` tampoco protege: cualquiera puede mandar un `POST`. Es el mismo `GET` de antes, con una comprobación que falta. Las tres acciones del club: buscar horarios, `GET` e igual; anotarse, `POST`, y si el servidor no lo controla quedan dos socios; cambiar el teléfono, `POST` e igual."
     }
   ]
 }

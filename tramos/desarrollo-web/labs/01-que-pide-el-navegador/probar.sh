@@ -61,6 +61,30 @@ probar_cambio rechaza metodos '1,3s/suma/igual/' 'qué pasa al repetir, equivoca
 probar_cambio rechaza metodos '1d' 'una acción de menos'
 probar_cambio rechaza metodos '1{p;}' 'una acción repetida'
 
+# probar_visita acepta|rechaza CAMBIO_REGISTRO CAMBIO_PEDIDOS MOTIVO: cambia el registro y la tabla a la vez.
+probar_visita() {
+    cp "$TRABAJO/registro.txt" "$tmp/registro_bueno"
+    sed -E "$2" "$tmp/registro_bueno" > "$TRABAJO/registro.txt"
+    if cmp -s "$tmp/registro_bueno" "$TRABAJO/registro.txt"; then falla "el registro no cambió: $4"; fi
+    probar_cambio "$1" pedidos "$3" "$4"
+    cp "$tmp/registro_bueno" "$TRABAJO/registro.txt"
+}
+echo '== qué registro vale como primera visita'
+probar_visita acepta '/favicon/d' '/favicon/d' 'sin favicon'
+probar_visita acepta '/ 200 -$/{p;s/ 200 -$/ 304 -/;}' 's/\| 200 \|/| 200, 304 |/' 'la primera visita y la segunda, juntas'
+probar_visita rechaza 's/ 200 -$/ 304 -/' 's/\| 200 \|/| 304 |/' 'todo en 304'
+probar_visita rechaza 's/ 200 -$/ 404 -/' 's/\| 200 \|/| 404 |/' 'todo en 404'
+probar_visita rechaza '/estilos/s/ 200 -$/ 304 -/' '/^\/estilos/s/\| 200 \|/| 304 |/' 'un solo archivo en 304'
+
+echo '== un archivo que no está en UTF-8'
+for tabla in pedidos registro; do
+    cp "$TRABAJO/$tabla.txt" "$tmp/buena"
+    printf 's\355\n' >> "$TRABAJO/$tabla.txt"
+    if bash check.sh pedidos > "$tmp/salida" 2>&1; then falla "aceptó $tabla.txt en otra codificación"; fi
+    grep "No puedo leer $tabla.txt" "$tmp/salida" || { cat "$tmp/salida"; falla 'no explicó la codificación'; }
+    cp "$tmp/buena" "$TRABAJO/$tabla.txt"
+done
+
 echo '== otras rondas, en los dos idiomas'
 cp "$TRABAJO/registro.txt" "$tmp/registro"
 for caso in '7 es' '29 en' '2026 en'; do

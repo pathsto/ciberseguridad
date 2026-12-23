@@ -60,16 +60,20 @@ Si usás Chrome puede aparecer `/.well-known/appspecific/com.chrome.devtools.jso
 
 ## 3. La segunda visita (20 min)
 
+**Si cerraste la ventana privada,** abrí una nueva y entrá una vez en la página antes de seguir: esta parte necesita que el navegador ya tenga copias. **Si preparaste la carpeta otro día o hace varias horas,** antes cerrá el servidor, cambiale el nombre a `trabajo`, corré otra vez `python3 laboratorio.py preparar 29` y volvé a levantarlo, para que los archivos sean recientes. Tus tablas quedan en la carpeta que renombraste.
+
 1. Dejá abierta la misma ventana privada. Predecí: si volvés a entrar en la página, ¿qué pedidos van a llegar al servidor y con qué código?
 2. Hacé clic en la barra de direcciones y apretá Enter. No uses el botón de recargar. Compará el panel con las líneas nuevas de la terminal. Si no hay ninguna línea nueva, esperá unos minutos y repetilo: los archivos son muy recientes y el navegador puede usar sus copias por un rato. Si el panel y la terminal muestran códigos distintos para el mismo archivo, lo que contestó el servidor es lo de la terminal.
 3. En el HTML sigue escrito `plano.svg`, y el plano se ve. ¿Lo pidió otra vez? Mirá las fechas de los archivos, con `ls -l trabajo/sitio` o con el explorador de archivos: `preparar` le puso al plano una fecha de hace un año. Explicá con eso lo que hizo tu navegador.
 4. Escribí qué demuestra que un archivo **no** aparezca en el registro, y qué no.
 
-Cada navegador decide a su manera: si el tuyo pidió el plano otra vez, anotalo así. Vale lo que observaste.
+Cada navegador decide a su manera: si el tuyo pidió el plano otra vez, anotalo así. Vale lo que observaste. Hay una excepción: si en la terminal todos dan 200, el navegador no tenía copias. Fijate que no hayas abierto otra ventana y que el uso de copias esté habilitado, y entrá otra vez.
 
 **Para retomar:** guardá las líneas de la segunda visita.
 
 ## 4. Cambiarle el nombre a un archivo (25 min)
+
+Si cerraste la ventana privada, abrí una nueva y entrá una vez en la página antes de cambiar nada: el paso 2 necesita que el navegador ya tenga una copia del plano.
 
 1. **Predecí antes de tocar nada.** Vas a cambiarle el nombre a `trabajo/sitio/plano.svg`, sin cambiar el HTML. Al volver a entrar en la página, ¿qué se va a ver, qué código va a llegar y qué va a seguir andando?
 2. Cambiale el nombre a `plano-viejo.svg`, con el explorador de archivos o con `mv trabajo/sitio/plano.svg trabajo/sitio/plano-viejo.svg` (en Windows, `ren trabajo\sitio\plano.svg plano-viejo.svg`). Entrá otra vez, con Enter en la barra de direcciones. ¿Se ve el plano? ¿De dónde salió?
@@ -100,7 +104,7 @@ Cada navegador decide a su manera: si el tuyo pidió el plano otra vez, anotalo 
    11. Copiar el arreglo 7 como un arreglo nuevo
    12. Borrar el arreglo 7, que se cargó por error
 
-   Para cada una decidí el método, `GET` o `POST`, y qué deja repetir el mismo pedido enseguida: `igual`, si lo pedido queda como la primera vez, o `suma`, si pasa de nuevo y se nota. Suponé que la aplicación hace solo lo que dice la acción, y que nadie más la usa en ese momento. En papel, agregá el motivo.
+   Para cada una decidí el método, `GET` o `POST`, y qué deja repetir el mismo pedido enseguida: `igual`, si lo pedido queda como la primera vez, o `suma`, si pasa de nuevo y se nota. Suponé que la aplicación hace solo lo que dice la acción, y que nadie más la usa en ese momento. Una sesión es lo que el servidor recuerda para reconocerte de un pedido a otro. En papel, agregá el motivo.
 5. **Antes de revisar**, marcá las dos que más dudas te dan. Después corré `python3 laboratorio.py revisar metodos`. Si algo no coincide, volvé a las dos preguntas de la lectura antes de cambiar la respuesta.
 
 Si querés practicar con otras doce, cambiale el nombre a `trabajo` y corré `preparar` sin número.
@@ -186,7 +190,9 @@ code 404, message File not found
 "GET /favicon.ico HTTP/1.1" 404 -
 ```
 
-**B. Segunda visita.** Primero, con Chrome. Su lista muestra también `/plano.svg`, sacado del disco, y le pone 200 a los cinco. Después, con Firefox; en otra corrida, Firefox no hizo ningún pedido:
+**B. Segunda visita.** La lista de Chrome muestra también `/plano.svg`, sacado del disco, y le pone 200 a los cinco. Firefox, en la otra corrida, no hizo ningún pedido.
+
+Chrome:
 
 ```text
 "GET / HTTP/1.1" 304 -
@@ -195,13 +201,15 @@ code 404, message File not found
 "GET /rayas.svg HTTP/1.1" 304 -
 ```
 
+Firefox, en una de las dos corridas:
+
 ```text
 "GET / HTTP/1.1" 304 -
 "GET /estilos.css HTTP/1.1" 304 -
 "GET /avisos.js HTTP/1.1" 304 -
 ```
 
-**C. Los cambios de nombre**, con Chrome. Sin `plano.svg` y en una visita común, el registro fue igual al primero de B y el plano se vio. Sin usar copias, primero sin `plano.svg` y después sin `estilos.css`:
+**C. Los cambios de nombre**, con Chrome. Sin `plano.svg` y en una visita común, el registro fue igual al de Chrome en B y el plano se vio. Sin usar copias, primero sin `plano.svg` y después sin `estilos.css`:
 
 ```text
 "GET / HTTP/1.1" 200 -

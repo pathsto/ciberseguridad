@@ -34,7 +34,7 @@
         "Un 404 de la página, porque le falta una de sus partes"
       ],
       "correcta": 0,
-      "explicacion": "Solo el 404 de la hoja. `hojas.png` sigue en el servidor, pero el navegador se enteraba de su existencia al leer `vivero.css`, que no llegó: nunca la pide. La segunda opción supone que lo que depende de un archivo perdido también falta. La tercera, que la página es una sola cosa: el pedido del HTML tiene su propia respuesta, y es un 200. Qué había que mirar: en qué archivo está escrita cada dirección."
+      "explicacion": "Solo el 404 de la hoja. `hojas.png` sigue en el servidor, pero el navegador se enteraba de su existencia al leer `vivero.css`, que no llegó: nunca la pide. La segunda opción supone que lo que depende de un archivo perdido también falta. La tercera, que la página es una sola cosa: el pedido del HTML tiene su propia respuesta, y es un 200. Qué había que mirar: en qué archivo está escrita cada dirección. En la tabla de la verdulería: el logo, ya lo tenía guardado, y se confirma sin usar copias; la foto, se pidió y no estaba, y se confirma con el 404; el favicon, nadie lo escribió, y se confirma buscándolo en los archivos."
     }
   ]
 }
