@@ -1,5 +1,5 @@
 ---
-original: 8eb41eb610d2
+original: 521cd0fd7247
 ---
 # Solution: three suspicions and a week of logs
 
@@ -20,7 +20,7 @@ Your words may be different. What has to match is the result of each card, the n
 | `actor` | `asistente-catalogo` | `pasante` | `mostrador` |
 | `accion` | create, change or delete | login, successful or failed | read |
 | `fuente` | `base` | `ingresos` | `base`, or `ninguna` if you already read the last column |
-| `equipos` | `catalogo` | all five | `catalogo` |
+| `equipos` | `catalogo` | `archivos, bibliobus, catalogo, puesto-1, puesto-2` | `catalogo` |
 | `desde` | `2026-11-16T00:00:00Z` | `2026-11-16T15:00:00Z` | `2026-11-16T00:00:00Z` |
 | `hasta` | `2026-11-23T00:00:00Z` | `2026-11-23T00:00:00Z` | `2026-11-23T00:00:00Z` |
 | `apoyaria` | A change to something the open task doesn’t name, **or** any change with no open task | A login by `pasante`, successful or failed, from Monday at 15:00 | A read of a record in `socios` (members) with no loan nearby |
@@ -128,9 +128,10 @@ WHERE e.fuente = 'flujos' AND e.accion = 'conexión'
 ORDER BY e.hora;
 ```
 
+- **`actor`:** `no se anota` (not recorded). `flujos` doesn’t keep the account.
 - **Found:** `nada`. The four destinations with connections are on the list.
 - **Signals:** `163 de 168`. **Gap:** `2026-11-27T05:00:00Z a 2026-11-27T10:00:00Z`.
-- **Result:** `no aparece`, with the gap declared. `no se puede ver` is also valid if you declared the same gap: the whole week can’t be answered. What isn’t valid is either of the two without the gap.
+- **Result:** `no aparece`, with the gap declared. `no se puede ver` doesn’t fit: `flujos` records connections, and the 163 hours with a log do answer. Without the gap, `no aparece` isn’t valid either.
 - **For Rocío:** “In `flujos`, from Monday 23 to Sunday 29 (UTC), no connection outside the list appears. For Friday 27, from 05:00 to 10:00, there is no log and it can’t be known”.
 - **`no_demuestra`:** which machine made each connection, because the source doesn’t record it, or that what was sent to a known destination is what it should be.
 

@@ -17,7 +17,7 @@ Tus palabras pueden ser otras. Lo que tiene que coincidir es el resultado de cad
 | `actor` | `asistente-catalogo` | `pasante` | `mostrador` |
 | `accion` | crear, cambiar o borrar | ingreso, con éxito o con fallo | leer |
 | `fuente` | `base` | `ingresos` | `base`, o `ninguna` si ya leíste la última columna |
-| `equipos` | `catalogo` | los cinco | `catalogo` |
+| `equipos` | `catalogo` | `archivos, bibliobus, catalogo, puesto-1, puesto-2` | `catalogo` |
 | `desde` | `2026-11-16T00:00:00Z` | `2026-11-16T15:00:00Z` | `2026-11-16T00:00:00Z` |
 | `hasta` | `2026-11-23T00:00:00Z` | `2026-11-23T00:00:00Z` | `2026-11-23T00:00:00Z` |
 | `apoyaria` | Un cambio en algo que la tarea abierta no nombra, **o** cualquier cambio sin tarea abierta | Un ingreso de `pasante`, bueno o fallido, desde el lunes a las 15:00 | Una lectura de una ficha de `socios` sin un préstamo cerca |
@@ -125,9 +125,10 @@ WHERE e.fuente = 'flujos' AND e.accion = 'conexión'
 ORDER BY e.hora;
 ```
 
+- **`actor`:** `no se anota`. `flujos` no guarda la cuenta.
 - **Encontrado:** `nada`. Los cuatro destinos con conexiones están en la lista.
 - **Señales:** `163 de 168`. **Hueco:** `2026-11-27T05:00:00Z a 2026-11-27T10:00:00Z`.
-- **Resultado:** `no aparece`, con el hueco declarado. También vale `no se puede ver` si declaraste el mismo hueco: toda la semana no se puede contestar. Lo que no vale es ninguno de los dos sin el hueco.
+- **Resultado:** `no aparece`, con el hueco declarado. `No se puede ver` no va: `flujos` anota las conexiones, y las 163 horas con registro contestan. Sin el hueco, `no aparece` tampoco vale.
 - **Para Rocío:** «En `flujos`, del lunes 23 al domingo 29 (UTC), no aparece ninguna conexión fuera de la lista. Del viernes 27, de 05:00 a 10:00, no hay registro y no se puede saber».
 - **`no_demuestra`:** qué equipo hizo cada conexión, porque la fuente no lo anota, ni que lo enviado a un destino conocido sea lo que corresponde.
 

@@ -281,7 +281,6 @@ def revisar_senales(campos, ruta, fuente, equipos, desde, hasta):
         raise Falta("huecos: faltan señales, y la ficha no dice desde qué hora y hasta qué hora")
     elif len(horas) % 2 or set(zip(horas[::2], horas[1::2])) != tramos:
         raise Falta("huecos: revisá las horas. Un hueco va desde la primera señal que falta hasta la próxima que está")
-    return tramos
 
 
 def revisar_despues(nombre, campos, consulta, ruta, caso):
@@ -310,15 +309,15 @@ def revisar_despues(nombre, campos, consulta, ruta, caso):
         if equipos != caso["equipos"]:
             raise Falta("equipos: revisá qué equipos mandan esa fuente y cuáles nombra la sospecha")
         salieron, clases = probar_consulta(nombre, ruta, consulta, desde, hasta)
-        tramos = revisar_senales(campos, ruta, caso["fuente"], equipos, desde, hasta)
+        revisar_senales(campos, ruta, caso["fuente"], equipos, desde, hasta)
         busca = {i for i, c in clases.items() if c == "si"}
         citas = {f"{f}.log:{int(n)}" for f, n in re.findall(r"(ingresos|flujos|base|agente)\.log:(\d+)", campos.get("encontrado", "").lower())}
         if salieron and resultado != "aparece":
             raise Falta("resultado: tu consulta trajo filas de la sospecha")
         if not salieron and resultado == "aparece":
             raise Falta("resultado: tu consulta no trajo ninguna fila")
-        if not salieron and resultado == "no se puede ver" and not tramos:
-            raise Falta("resultado: esa fuente guarda la acción y no le falta ninguna señal. Entonces la búsqueda contesta")
+        if not salieron and resultado == "no se puede ver":
+            raise Falta("resultado: esa fuente guarda la acción, así que la búsqueda contesta donde hay registro. Va «no aparece», con el rato que falte en «huecos»")
         if citas - set(clases):
             raise Falta(f"encontrado: {sorted(citas - set(clases))[0]} no existe")
         if any(clases[c] == "no" for c in citas):

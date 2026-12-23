@@ -1,5 +1,5 @@
 ---
-original: 89a86795c0a8
+original: 5fdc0aa50e3d
 ---
 # It appears, it does not appear or it cannot be seen (8 min)
 
@@ -8,7 +8,7 @@ A search ends in one of three ways. The last two give **zero rows** and mean ver
 | Answer | When you can write it |
 | --- | --- |
 | **It appears** | There is at least one row like the one you said you would see |
-| **It does not appear** | There is none, and the source records that action and was complete on every machine and over the whole period |
+| **It does not appear** | There is none, and the source records that action and was complete on every machine and over the whole period. If a stretch is missing, it holds only for the rest, and you say so |
 | **It cannot be seen** | No source records that action |
 
 ## Two questions before believing the zero
@@ -23,7 +23,7 @@ It has a limit. The signal says that the source was working **at that time**. A 
 
 ## If a part is missing
 
-The answer splits in two: “it does not appear” where there is a log, and “it can’t be known” in the gap. Both go with their dates. What doesn’t work is stretching “it does not appear” over the gap, or throwing out everything else because a while is missing.
+The answer splits in two: “it does not appear” where there is a log, and “it can’t be known” in the gap. Both go with their dates. What doesn’t work is stretching “it does not appear” over the gap, or throwing out everything else because a while is missing. On the practice card you write that as `no aparece`, with the missing stretch in `huecos`. “It cannot be seen” is kept for when no source records the action.
 
 A gap matters if it’s **from the source, the machine and the period** you’re searching. One in another source doesn’t change your answer.
 

@@ -72,10 +72,10 @@ Todavía no consultes la base.
 
    | Renglón | Qué va |
    | --- | --- |
-   | `actor` | La cuenta |
+   | `actor` | La cuenta. Si la fuente no la guarda, `no se anota` |
    | `accion` | Lo que hace |
    | `fuente` | **Una**: la que lo anotaría. Si creés que ninguna, `ninguna` |
-   | `equipos` | Los que mandan esa fuente y entran en la sospecha |
+   | `equipos` | Los que mandan esa fuente y entran en la sospecha, con sus nombres: `puesto-1, puesto-2` |
    | `desde`, `hasta` | El plazo, así: `2026-11-16T15:00:00Z`. «Hasta» no entra: el final del domingo 22 es `2026-11-23T00:00:00Z` |
    | `apoyaria` | La fila que se vería si fuera cierta |
    | `si_no` | Lo que se vería si no |

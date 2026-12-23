@@ -5,7 +5,7 @@ Una búsqueda termina de una de tres maneras. Las dos últimas dan **cero filas*
 | Respuesta | Cuándo se puede escribir |
 | --- | --- |
 | **Aparece** | Hay al menos una fila como la que dijiste que se vería |
-| **No aparece** | No hay ninguna, y la fuente anota esa acción y estuvo completa en todos los equipos y en todo el plazo |
+| **No aparece** | No hay ninguna, y la fuente anota esa acción y estuvo completa en todos los equipos y en todo el plazo. Si falta un rato, vale solo para el resto, y se dice |
 | **No se puede ver** | Ninguna fuente anota esa acción |
 
 ## Dos preguntas antes de creerle al cero
@@ -20,7 +20,7 @@ Tiene un límite. La señal dice que la fuente andaba **a esa hora**. Una falla 
 
 ## Si falta una parte
 
-La respuesta se parte en dos: «no aparece» donde hay registro, y «no se puede saber» en el hueco. Las dos van con sus fechas. Lo que no va es estirar el «no aparece» por encima del hueco, ni tirar todo lo demás porque falta un rato.
+La respuesta se parte en dos: «no aparece» donde hay registro, y «no se puede saber» en el hueco. Las dos van con sus fechas. Lo que no va es estirar el «no aparece» por encima del hueco, ni tirar todo lo demás porque falta un rato. En la ficha de la práctica eso se escribe `no aparece`, con el rato que falta en `huecos`. «No se puede ver» queda para cuando ninguna fuente anota la acción.
 
 Un hueco importa si es **de la fuente, del equipo y del plazo** que estás buscando. El de otra fuente no cambia tu respuesta.
 

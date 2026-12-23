@@ -1,5 +1,5 @@
 ---
-original: 47ad1c4360d4
+original: c02df5bd7fff
 ---
 # Three suspicions and a week of logs
 
@@ -75,10 +75,10 @@ Don’t query the database yet.
 
    | Line | What goes there |
    | --- | --- |
-   | `actor` | The account |
+   | `actor` | The account. If the source doesn’t keep it, `no se anota` (not recorded) |
    | `accion` | What it does |
    | `fuente` | **One** source: the one that would record it. If you think none would, `ninguna` |
-   | `equipos` | The machines that send that source and are part of the suspicion |
+   | `equipos` | The machines that send that source and are part of the suspicion, by name: `puesto-1, puesto-2` |
    | `desde`, `hasta` | The period, from and to, like this: `2026-11-16T15:00:00Z`. The end isn’t included: the end of Sunday 22 is `2026-11-23T00:00:00Z` |
    | `apoyaria` | The row you would see if it were true |
    | `si_no` | What you would see if it weren’t |

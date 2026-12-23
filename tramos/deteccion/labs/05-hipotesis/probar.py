@@ -215,10 +215,7 @@ def probar_ronda(numero):
     if ficha["resultado"] == "no aparece":
         rechaza("otra", f"dar por visto algo en la ronda {numero}", "no trajo ninguna fila", carpeta, **{**ficha, "resultado": "aparece"})
         otra = {**ficha, "resultado": "no se puede ver"}
-        if con_hueco:
-            acepta("otra", f"la ronda {numero}, dicha por el hueco", carpeta, **otra)
-        else:
-            rechaza("otra", f"dudar de más en la ronda {numero}", "la búsqueda contesta", carpeta, **otra)
+        rechaza("otra", f"dudar de más en la ronda {numero}", "la búsqueda contesta", carpeta, **otra)
     else:
         rechaza("otra", f"no ver lo raro de la ronda {numero}", "trajo filas", carpeta, **{**ficha, "resultado": "no aparece"})
     acepta("otra", f"la ronda {numero}", carpeta, **ficha)
