@@ -61,8 +61,22 @@ jobs:
         run: |
           if [[ $MODO == linux ]]; then
             # Sin red: un espacio de nombres de red vacío, y adentro otra vez el usuario común.
-            sudo unshare --net -- sudo -u "$(id -un)" --preserve-env=GITHUB_RUN_ID,PATH \
-              .github/probar-desafio.sh "$DESAFIO" "$MODO"
+            # Cada sudo limpia el entorno: los dos tienen que dejar pasar GITHUB_RUN_ID, y solo
+            # esa variable. De ahí sale la semilla, igual en Docker y al relanzar la corrida.
+            aislado=(sudo --preserve-env=GITHUB_RUN_ID unshare --net -- sudo --preserve-env=GITHUB_RUN_ID -u "$(id -un)")
+            "${aislado[@]}" bash -c '
+              echo "usuario: $(id -un) ($(id -u))"
+              interfaces=$(echo $(tail -n +3 /proc/net/dev | cut -d: -f1))
+              echo "interfaces de red: $interfaces"
+              if [[ $interfaces != lo ]]; then echo "::error::Tiene que haber solo lo."; exit 1; fi
+              echo "variables:" $(compgen -e)
+              if [[ -z ${GITHUB_RUN_ID:-} ]]; then echo "::error::Falta GITHUB_RUN_ID."; exit 1; fi
+              # Solo vale el error de un espacio sin red: un puerto cerrado también falla, pero con red.
+              if error=$( (: < /dev/tcp/1.1.1.1/53) 2>&1); then echo "::error::Hay red."; exit 1; fi
+              if [[ $error != *"Network is unreachable"* ]]; then echo "::error::La prueba de red falló por otra causa: $error"; exit 1; fi
+              echo "sin salida a la red: ${error##*: }"
+            '
+            "${aislado[@]}" .github/probar-desafio.sh "$DESAFIO" "$MODO"
           else
             # Docker necesita red para construir la imagen; las instancias corren con --network none.
             .github/probar-desafio.sh "$DESAFIO" "$MODO"
