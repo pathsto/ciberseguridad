@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En la tabla `cuentas` hay 7 cuentas de contratistas. `SELECT * FROM cuentas WHERE tipo = 'contratista' AND responsable = 'Ana';` muestra 2. Con `responsable <> 'Ana'` en lugar de `responsable = 'Ana'` muestra 4. Vas a borrar con la segunda condición. ¿Qué tenés que resolver antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: 4 son las que no son de Ana, y es lo que se va a borrar",
+        "Falta una: puede no tener responsable anotado, y no la va a borrar",
+        "Falta una: el `DELETE` la va a borrar igual, aunque no se haya mostrado"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta una: 2 más 4 son 6, y hay 7. Una cuenta con `responsable` en NULL no cumple ninguna de las dos condiciones, porque no se sabe si es de Ana. El `DELETE` borra solo donde la condición es verdadera, así que quedaría. Puede ser justo la que más importa: una cuenta de la que nadie se hace cargo. La primera opción no suma. La tercera supone que el `DELETE` usa otra regla que el `SELECT`; con la misma condición, son las mismas filas."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un taller guarda cada salida de `RETURNING *` y nada más: no hay copias. Hoy corrió dos instrucciones equivocadas, un `DELETE` de tres clientes y un `UPDATE` que cambió el teléfono de otros tres. ¿Qué puede reconstruir con esas salidas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los tres clientes borrados, pero no los teléfonos anteriores",
+        "Los tres teléfonos anteriores, pero no los clientes borrados",
+        "Las dos cosas: en las dos salidas están las filas completas"
+      ],
+      "correcta": 0,
+      "explicacion": "Los clientes borrados. En un `DELETE`, `RETURNING` da los valores de antes, y con `*` están todas las columnas: se pueden volver a cargar. En un `UPDATE` da los de después, y ahí están los teléfonos equivocados. La tercera opción acierta en que las filas están completas, pero completas no quiere decir que sean las de antes. Para el `UPDATE` hacía falta una copia, o guardar la salida del `SELECT` previo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. A las 10, tu `SELECT` sobre la base de turnos de un consultorio muestra 6 filas. A las 10:20 corrés un `UPDATE` con ese mismo `WHERE`, copiado, y `RETURNING` devuelve 7. Otras personas usan esa base. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo doy por bueno: `RETURNING` es el dato más nuevo, y vale más que el `SELECT`",
+        "Vuelvo a correr el `UPDATE` hasta que los dos números coincidan",
+        "Busco cuál es la séptima y miro si el pedido también la incluye"
+      ],
+      "correcta": 2,
+      "explicacion": "Buscás la séptima. Con la misma condición, lo que cambió es la tabla: en veinte minutos alguien cargó un turno o modificó uno. Puede estar bien que se haya tocado o puede que no, y eso lo dice el pedido. La primera opción acierta en que `RETURNING` cuenta lo que pasó de verdad, pero no dice si tenía que pasar. La segunda no averigua nada y vuelve a escribir. La próxima vez, el `SELECT` va justo antes del cambio. Eso achica el riesgo y no lo elimina."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Se cortó la conexión mientras corrías un cambio y no sabés si llegó a hacerse. Nadie más usa la base. ¿Cuál de estos se puede volver a correr sin mirar antes, y la tabla queda como si hubiera corrido una sola vez?",
+      "tipo": "opcion",
+      "opciones": [
+        "`INSERT INTO pagos (socio, monto) VALUES (14, 500);`",
+        "`UPDATE reclamos SET estado = 'cerrado' WHERE id = 14;`",
+        "`UPDATE socios SET deuda = deuda - 500 WHERE id = 14;`"
+      ],
+      "correcta": 1,
+      "explicacion": "El del reclamo: escribe un valor fijo, así que una vez o dos da lo mismo. Es la pregunta de la clase 14 de Arquitectura de computadoras y sistemas operativos: ¿la segunda corrida llega al mismo estado? El `INSERT` puede dejar dos pagos. El de la deuda parte del valor que encuentra y puede restar dos veces. En los tres, `RETURNING` mostraría una sola fila: ese número no avisa que ya se había corrido. En los otros dos, primero se mira la tabla."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La tabla `pedidos` de una imprenta tiene seis filas: la 1 y la 2 en `pendiente`; la 3, la 4 y la 5 en `revisado`; la 6 en `cerrado`. Piden: «Lo que está revisado pasa a cerrado, y lo que está pendiente pasa a revisado». Alguien propone correr, en este orden: **A)** `UPDATE pedidos SET estado = 'revisado' WHERE estado = 'pendiente' RETURNING *;` y **B)** `UPDATE pedidos SET estado = 'cerrado' WHERE estado = 'revisado' RETURNING *;`. Decí cuántas filas devuelve cada una y cómo queda la tabla. Después: qué cambiarías, cuántas filas devolvería cada una entonces, cuántas quedarían distintas de la copia y qué observación te haría dudar de tu respuesta.",
+      "respuesta_modelo": "En ese orden, A devuelve 2 filas, la 1 y la 2. B devuelve 5: la 1, la 2, la 3, la 4 y la 5, porque las dos primeras ya pasaron a `revisado`. Las seis quedan en `cerrado`, y el pedido quería la 1 y la 2 en `revisado`. Lo corrijo corriendo primero B y después A. B devuelve 3, la 3, la 4 y la 5; A devuelve 2, la 1 y la 2. Queda: la 1 y la 2 en `revisado`, y de la 3 a la 6 en `cerrado`. Distintas de la copia quedan 5; la 6 no cambió. Antes de cada una corro su `SELECT`, justo antes y no los dos al principio. Me haría dudar que B, corrida primero, devolviera algo distinto de 3, o que en la comparación apareciera la 6 o faltara alguna de las otras cinco.",
+      "explicacion": "El error más probable es contestar que B devuelve 3 en cualquier orden, porque al principio había tres revisados. El primer cambio modifica las filas que encuentra el segundo. Un `SELECT` de B hecho al empezar da 3, y uno hecho justo antes da 5: el segundo es el que avisa. Fijate que con el orden equivocado la comparación con la copia también muestra cinco filas distintas. La cantidad no los separa; los valores de la 1 y la 2, sí."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un agente de IA con permiso para escribir en una base recibe: «desactivá las credenciales vencidas». Contesta: «Listo. Había 12 vencidas y desactivé 12». ¿Qué le pedís para poder revisar ese trabajo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo confirme: que diga si está seguro de que las 12 eran las vencidas",
+        "Que corra el mismo cambio de nuevo y muestre si vuelve a dar 12",
+        "Las instrucciones que corrió, los `id` que tocó y la copia de antes"
+      ],
+      "correcta": 2,
+      "explicacion": "Las instrucciones, los `id` y la copia. Con eso revisás vos: si la condición decía «vencidas», qué filas tocó y cómo estaban antes. La confirmación es otra frase de quien ya dijo que estaba bien. Correrlo de nuevo no muestra qué pasó la primera vez: si la condición mira solo la fecha, va a volver a dar 12, estén bien o mal elegidas, y si mira también las activas, dará 0. Vale lo mismo para una persona: 12 y 12 son cantidades, y falta ver las filas."
+    }
+  ]
+}

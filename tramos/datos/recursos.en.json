@@ -1,5 +1,5 @@
 {
-  "original": "ebeeaf239ea5",
+  "original": "0472f5daab5a",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -85,9 +85,17 @@
       "titulo": "SQLite: DELETE",
       "por_que": "Class 6. Read: the effect of WHERE and the paragraph on deleting the whole table. States that without WHERE every row is deleted."
     },
+    "sqlite-insert": {
+      "titulo": "SQLite: INSERT",
+      "por_que": "Class 6. Read: the first form in §1, with VALUES. Says that a column that is not named gets its default value, or NULL if it has none."
+    },
+    "sqlite-attach": {
+      "titulo": "SQLite: ATTACH DATABASE",
+      "por_que": "Class 6. Read: §1 and the start of §2. It lets you open two databases at once and name the table in each: that is how a copy is compared with the original."
+    },
     "sqlite-returning": {
       "titulo": "SQLite: RETURNING",
-      "por_que": "Class 6. Read: the start of §2. In INSERT and UPDATE it returns the new values, and in DELETE the old ones. It does not report what a trigger or a foreign key changes."
+      "por_que": "Class 6. Read: §§1, 2 and 2.1 and the limitations in §3. In INSERT and UPDATE it returns the new values, and in DELETE the old ones. It does not report what a trigger or a foreign key changes, and it does not promise an order."
     },
     "sqlite-create": {
       "titulo": "SQLite: CREATE TABLE",
