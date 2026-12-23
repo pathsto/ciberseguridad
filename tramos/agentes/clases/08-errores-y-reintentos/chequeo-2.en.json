@@ -1,0 +1,32 @@
+{
+  "original": "9b98df16585b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Which of these requests can be repeated after a timeout without looking anything up, because doing it twice leaves the same as doing it once?",
+      "opciones": [
+        "“Add 10 liters to the tank”",
+        "“Set the thermostat to 21 degrees”",
+        "“Add a chair to the list”"
+      ],
+      "explicacion": "The thermostat. The second time it was already at 21, and it stays at 21: the request says how things have to end up. The other two say how much to add, and each repetition adds again. A hint for recognizing them: ask yourself how everything ends up if the request is done twice, not how many times it's sent."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An agent asks a laundry to pick up a bag and there is a timeout. The laundry doesn't accept keys. It has a page with the pickups it has on record, and there are none there yet. The program wants to ask for it again. Which fact is needed first?",
+      "opciones": [
+        "How long a request may take to show up on the page",
+        "How many times it has tried so far",
+        "Whether the model is sure it asked for it"
+      ],
+      "explicacion": "How long it may take to show up. “It isn't there” means “it isn't there now”: if requests can show up an hour later, repeating now may send two vans. With that fact you know when “it isn't there” means “it wasn't done”. The attempts are for the cap, not for knowing what happened. And the model only knows what the program told it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A program asks for an appointment and receives, in this order: timeout, busy, busy, busy. “Busy” promises that that attempt did nothing. It has reached the cap, and the tool offers no way to look things up. What does it tell the person?",
+      "opciones": [
+        "“I couldn't get the appointment: it was busy”",
+        "“I got the appointment on the first attempt”",
+        "“I don't know whether the appointment was made”"
+      ],
+      "explicacion": "“I don't know whether it was made”. The last three attempts certainly did nothing. The first, nobody knows, and no later message speaks about it. The most likely mistake is to look only at the last answer. With the first sentence, the person would get another appointment and might end up with two."
+    }
+  }
+}

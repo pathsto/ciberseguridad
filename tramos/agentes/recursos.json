@@ -326,7 +326,7 @@
       "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 8, para profundizar. Leído: timeouts, reintentos y jitter. Explica por qué no conviene repetir una acción con efectos si no es idempotente y cómo los reintentos en varias capas se multiplican. Solo enlace.",
+      "por_que": "Clase 8. Leído: timeouts, reintentos y jitter. Explica por qué no conviene repetir una acción con efectos si no es idempotente y cómo los reintentos en varias capas se multiplican. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -338,6 +338,17 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clase 8. Leído: el comienzo del §3.6. Es la restricción que impide guardar dos veces la clave de un paso.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mdn-idempotency-key",
+      "titulo": "Idempotency-Key header",
+      "autor": "Colaboradores de MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Idempotency-Key",
+      "licencia": "CC-BY-SA-2.5",
+      "idioma": "en",
+      "por_que": "Clase 8. Leída la página. Dice qué le toca al cliente y qué al servidor cuando un pedido lleva una clave, y que el servicio puede hacerla vencer. Avisa que la cabecera es experimental y no es estándar.",
       "tipo": "documento",
       "revisado": null
     },

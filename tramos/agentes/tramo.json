@@ -81,6 +81,7 @@
     {
       "numero": 8,
       "titulo": "Errores y reintentos sin hacer dos veces lo mismo",
+      "carpeta": "08-errores-y-reintentos",
       "practica": "Qué se aprende: decidir cuándo se puede repetir una acción que falló. Tras un timeout no se sabe si se hizo. Leer en inglés el §9.2.2 del RFC 9110, sobre métodos idempotentes (repetirlos tiene el mismo efecto que hacerlos una vez), y el factor 9 de 12-Factor Agents. Usar una herramienta simulada con cuatro comportamientos: funciona, falla por un rato, rechaza siempre y crea la tarea pero no llega a contestar. Escribir para cada uno qué hacer: esperar y repetir, corregir, preguntar por el estado o derivar a una persona. Repetir a ciegas el cuarto, predecir cuántas tareas quedan y contarlas: son dos. Como en la clase 12 de Desarrollo de software y web, agregar una clave por paso: el programa la guarda antes del primer intento y la manda en cada uno; la herramienta la guarda con la tarea, con una restricción UNIQUE, y si ya existe devuelve esa tarea. Repetir: queda una. La clave identifica el paso, no el contenido, porque dos tareas iguales pueden ser legítimas. Resultado: la tabla de decisiones y las pruebas con la cantidad de tareas en la base. Las esperas se simulan. Recuerda en una frase el ciclo de la clase 2."
     },
     {
