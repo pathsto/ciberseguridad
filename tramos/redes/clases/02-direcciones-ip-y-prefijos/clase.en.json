@@ -1,0 +1,86 @@
+{
+  "original": "923401122c09",
+  "titulo": "IP addresses and prefixes: who’s on my network",
+  "objetivos": [
+    "Calculate by hand the first and last address of a network from an address and its prefix.",
+    "Decide whether two addresses are on the same network according to each machine’s prefix, and predict who each one delivers its packets to.",
+    "Divide a private block among networks of different sizes and check that each one is big enough, is aligned, fits in the block and doesn’t overlap another.",
+    "Find in a plan which machine has the wrong address or prefix, and justify it with evidence."
+  ],
+  "saber_antes": [
+    "Split a memory address into a page number and an offset, as in class 2 of the Computer architecture and operating systems stage.",
+    "Say where a service accepts connections from according to the address it listens on, as in class 13 of that stage.",
+    "Run a short Python program from the terminal and read its output."
+  ],
+  "entender": [
+    "Why two machines can disagree about whether they’re on the same network, and why that can break the reply and not the request.",
+    "Why an address plan is checked against conditions and not against a single right answer."
+  ],
+  "construir": {
+    "que": "Two different plans for dividing the same private block among three networks, and another for a tighter block, made by hand and checked with a short Python program. Also, the verdict on someone else’s plan, with the evidence for each misconfigured machine.",
+    "comprobar": "Before running the program, write down the first and last address of each network. Then break your plan in three ways and predict each message. If your calculation of how many machines fit doesn’t include the router, the cooperative’s case comes out wrong on all three networks at once."
+  },
+  "bibliografia": {
+    "sa-ip": {
+      "para_que": "In English. §3.3.5: how a machine separates the network part with its mask and what it does if the destination isn’t on its network. The practice uses its example of H1 and H2."
+    },
+    "equipos-rfc": {
+      "para_que": "In English. §3.3.1.1 for the rule a machine follows before sending and §3.2.1.3 for the addresses that aren’t given to any machine."
+    },
+    "privadas-rfc": {
+      "para_que": "In English. §3: the three private blocks and why their addresses aren’t unique outside each organization."
+    },
+    "enlace-31-rfc": {
+      "para_que": "In English. §2.1: why on a link between two machines a /31 network uses both its addresses."
+    },
+    "ipaddress-es": {
+      "para_que": "In Spanish. “Defining Networks” and “Host Interfaces”: what `ip_interface` holds and why the module rejects a network that isn’t aligned."
+    },
+    "ipaddress-en": {
+      "para_que": "In English. The same guide, for comparing a term or if the translation isn’t clear."
+    },
+    "direcciones-especiales": {
+      "para_que": "In English. The complete registry of reserved blocks: besides the private ones, those meant for documentation and those that never leave a machine."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“They start the same, so they’re on the same network” (10 min)",
+      "texto": "Fictional case. At a music school, the office computer has the address `192.168.10.20` and the printer has `192.168.10.200`. They’re plugged into the same network device. The computer sends a print job, the printer wakes up and the computer is left waiting for a reply that doesn’t arrive. Tomás, who set up the network, looks at the two addresses and says: “They start the same, so they’re on the same network. The problem is something else.” Is what he looked at enough to say that they’re on the same network? What other information would you ask for, and from whom: the computer, the printer or both? How can it be that the request arrives and the reply doesn’t? Answer without looking anything up and explain why. Also write down what test would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from Architecture (5 min)"
+    },
+    "lectura": {
+      "titulo": "The address alone isn’t enough (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where the cut falls (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Each machine decides with its own prefix (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "According to whom (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Dividing a block without overlaps (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Big enough, aligned, fits and doesn’t overlap (6 min)"
+    },
+    "practica": {
+      "titulo": "Decide who’s on the network and divide a block (180 min)"
+    },
+    "error": {
+      "titulo": "Tomás’s notes (16 min)",
+      "pista": "For each statement, write down the first and last address of the network it talks about. If it talks about two machines, do the calculation once with each one’s prefix. If it talks about free space, check where a network of that size can start."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "393fc48a844b",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -47,11 +47,11 @@
     },
     "ipaddress-es": {
       "titulo": "Introduction to the ipaddress module (in Spanish)",
-      "por_que": "Class 2. Read: from “Host Interfaces” to the end, in the Spanish edition. Use it to check a prefix calculation done by hand: network, mask, number of addresses and membership."
+      "por_que": "Class 2. Read: from “Defining Networks” to the end, in the Spanish edition. Use it to check a prefix calculation done by hand: network, mask, number of addresses and membership."
     },
     "ipaddress-en": {
       "titulo": "An introduction to the ipaddress module",
-      "por_que": "Class 2. Read: “Defining Networks”. It is the English edition of the same guide and explains why the module rejects a network with host bits set."
+      "por_que": "Class 2. Read: from “Defining Networks” to “Inspecting Address/Network/Interface Objects”. It is the English edition of the same guide and explains why the module rejects a network with host bits set."
     },
     "direcciones-especiales": {
       "titulo": "IANA IPv4 Special-Purpose Address Space",
@@ -60,6 +60,14 @@
     "privadas-rfc": {
       "titulo": "RFC 1918: Address Allocation for Private Internets",
       "por_que": "Classes 2 and 14. Read: §3. Defines the three private blocks and what is lost by using them. Link only."
+    },
+    "equipos-rfc": {
+      "titulo": "RFC 1122: Requirements for Internet Hosts - Communication Layers",
+      "por_que": "Class 2. Read: §§3.2.1.3 and 3.3.1.1. States how a machine decides, with its own mask, whether to deliver a packet directly or to a router, and which addresses aren’t given to any machine. Link only."
+    },
+    "enlace-31-rfc": {
+      "titulo": "RFC 3021: Using 31-Bit Prefixes on IPv4 Point-to-Point Links",
+      "por_que": "Class 2. Read: §§2.1 and 2.2. Explains the /31 exception: on a link between two machines, both addresses belong to them. Link only."
     },
     "arp-rfc": {
       "titulo": "RFC 826: An Ethernet Address Resolution Protocol",

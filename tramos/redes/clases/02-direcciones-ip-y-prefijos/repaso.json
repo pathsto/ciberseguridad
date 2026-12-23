@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un programa lee sus direcciones de memoria 1234 y 1278. Un diagrama, hecho con páginas de 100 lugares, las muestra en la misma página. Otro, con páginas de 50, las muestra en páginas distintas. Los dos numeran las páginas desde la dirección 0. ¿Quién se equivocó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El segundo: hay solo 44 lugares entre una dirección y la otra, y eso entra en una página de 50",
+        "Ninguno: en qué página cae una dirección depende del tamaño de página que se use",
+        "El primero: dos direcciones distintas van siempre a páginas distintas"
+      ],
+      "correcta": 1,
+      "explicacion": "Ninguno. Como en la clase 2 de Arquitectura, una dirección se separa en número de página y offset, y el corte depende del tamaño. Con páginas de 100, las dos caen entre 1200 y 1299. Con páginas de 50, hay una que va de 1200 a 1249 y otra de 1250 a 1299: quedan separadas. El error más probable es la primera opción: la distancia entre las dos no alcanza para decidir, porque las páginas empiezan en múltiplos de su tamaño y no donde le conviene al programa. La tercera confunde página con dirección. Hoy vas a cortar direcciones de red con la misma idea."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. `ls -l` muestra `-rw-r-----` en `turnos.txt`. Alguien corre `chmod 460 turnos.txt`. ¿Qué cambió?",
+      "tipo": "opcion",
+      "opciones": [
+        "El dueño dejó de poder escribirlo y el grupo ahora puede: 4 es solo lectura y 6 es lectura y escritura",
+        "El dueño ahora puede ejecutarlo y el grupo dejó de leerlo: 4 es ejecución y 6 es escritura y ejecución",
+        "Las demás cuentas ahora pueden leerlo: el número entero, 460, es más grande que el que había antes"
+      ],
+      "correcta": 0,
+      "explicacion": "El dueño pasó de `rw-` a `r--` y el grupo, de `r--` a `rw-`. Como en la clase 9 de Arquitectura, cada cifra es una suma de 4 (lectura), 2 (escritura) y 1 (ejecución). 6 solo se puede armar como 4 + 2, y 4 es la lectura sola. La segunda opción asigna mal los valores. La tercera mira el número entero, y cada cifra es de una clase distinta: además, antes era 640, que es más grande. Separar un número en 4, 2 y 1 es pasarlo a binario con tres lugares. Hoy vas a hacer lo mismo con ocho, de 128 a 1."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una máquina virtual con Linux corre un contenedor que tiene su propia red y no publica ningún puerto. Adentro, un servidor web escucha en `127.0.0.1:8080`. Afuera del contenedor, en la misma máquina virtual, nadie escucha en el 8080. Desde ahí alguien corre `curl http://127.0.0.1:8080/`. ¿Qué esperás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que conteste el servidor del contenedor: el kernel es uno solo, así que `127.0.0.1` es el mismo adentro y afuera",
+        "Que conteste, pero solo si `curl` corre como root, que es quien puede entrar a la red de un contenedor",
+        "Que falle: `127.0.0.1` es la propia red de quien lo usa, y afuera del contenedor nadie escucha en ese puerto"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falle. Como en la clase 10 de Arquitectura, un contenedor con su propia red está en otro network namespace, con sus propias interfaces y su propio `127.0.0.1`. La misma dirección, vista desde dos lugares, nombra cosas distintas. La primera opción parte de algo cierto, el kernel compartido, y saca una conclusión que no se sigue. La segunda cambia la cuenta, no la red: root afuera sigue estando afuera. Hoy vuelve la idea con otra forma: dos equipos miran la misma dirección y no concluyen lo mismo."
+    }
+  ]
+}

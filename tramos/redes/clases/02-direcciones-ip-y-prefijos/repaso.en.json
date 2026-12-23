@@ -1,0 +1,32 @@
+{
+  "original": "3298e33bd98b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A program reads its memory addresses 1234 and 1278. One diagram, made with pages of 100 places, shows them on the same page. Another, with pages of 50, shows them on different pages. Both number the pages starting from address 0. Who got it wrong?",
+      "opciones": [
+        "The second: there are only 44 places between one address and the other, and that fits in a page of 50",
+        "Neither: which page an address falls on depends on the page size used",
+        "The first: two different addresses always go on different pages"
+      ],
+      "explicacion": "Neither. As in class 2 of Architecture, an address is split into a page number and an offset, and the cut depends on the size. With pages of 100, both fall between 1200 and 1299. With pages of 50, there’s one that goes from 1200 to 1249 and another from 1250 to 1299: they end up apart. The most likely mistake is the first option: the distance between the two isn’t enough to decide, because pages start at multiples of their size and not where it suits the program. The third confuses page with address. Today you’re going to cut network addresses with the same idea."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. `ls -l` shows `-rw-r-----` for `turnos.txt`. Someone runs `chmod 460 turnos.txt`. What changed?",
+      "opciones": [
+        "The owner can no longer write to it and the group now can: 4 is read only and 6 is read and write",
+        "The owner can now execute it and the group can no longer read it: 4 is execute and 6 is write and execute",
+        "All other accounts can now read it: the whole number, 460, is bigger than the one that was there before"
+      ],
+      "explicacion": "The owner went from `rw-` to `r--` and the group, from `r--` to `rw-`. As in class 9 of Architecture, each digit is a sum of 4 (read), 2 (write) and 1 (execute). 6 can only be made as 4 + 2, and 4 is read alone. The second option assigns the values wrongly. The third looks at the whole number, and each digit belongs to a different class: besides, it was 640 before, which is bigger. Splitting a number into 4, 2 and 1 is converting it to binary with three places. Today you’re going to do the same with eight, from 128 to 1."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a Linux virtual machine there’s a container that has its own network and publishes no ports. Inside, a web server listens on `127.0.0.1:8080`. Outside the container, on the same virtual machine, nobody listens on 8080. From there someone runs `curl http://127.0.0.1:8080/`. What do you expect?",
+      "opciones": [
+        "That the container’s server answers: there’s only one kernel, so `127.0.0.1` is the same inside and outside",
+        "That it answers, but only if `curl` runs as root, which is who can enter a container’s network",
+        "That it fails: `127.0.0.1` is the user’s own network, and outside the container nobody listens on that port"
+      ],
+      "explicacion": "That it fails. As in class 10 of Architecture, a container with its own network is in another network namespace, with its own interfaces and its own `127.0.0.1`. The same address, seen from two places, names different things. The first option starts from something true, the shared kernel, and draws a conclusion that doesn’t follow. The second changes the account, not the network: root outside is still outside. Today the idea comes back in another form: two machines look at the same address and don’t conclude the same thing."
+    }
+  }
+}

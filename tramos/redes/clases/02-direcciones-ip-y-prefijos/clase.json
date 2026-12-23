@@ -1,0 +1,157 @@
+{
+  "id": "redes/02",
+  "titulo": "Direcciones IP y prefijos: quién está en mi red",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Separar una dirección de memoria en número de página y offset, como en la clase 2 del tramo Arquitectura de computadoras y sistemas operativos.",
+    "Decir desde dónde acepta conexiones un servicio según la dirección en la que escucha, como en la clase 13 de ese tramo.",
+    "Correr un programa corto en Python desde la terminal y leer su salida."
+  ],
+  "entender": [
+    "Por qué dos equipos pueden no estar de acuerdo sobre si están en la misma red, y por qué eso puede cortar la respuesta y no el pedido.",
+    "Por qué un reparto de direcciones se comprueba con condiciones y no contra una única respuesta correcta."
+  ],
+  "construir": {
+    "que": "Dos repartos distintos de un mismo bloque privado entre tres redes, y otro de un bloque más justo, hechos a mano y comprobados con un programa corto en Python. Además, el dictamen de un plano ajeno, con la evidencia de cada equipo mal configurado.",
+    "comprobar": "Antes de correr el programa, escribí la primera y la última dirección de cada red. Después rompé tu reparto de tres maneras y predecí cada aviso. Si tu cuenta de cuántos equipos entran no incluye al router, el caso de la cooperativa te da mal en las tres redes a la vez."
+  },
+  "objetivos": [
+    "Calcular a mano la primera y la última dirección de una red a partir de una dirección y su prefijo.",
+    "Decidir si dos direcciones están en la misma red según el prefijo de cada equipo, y predecir a quién le entrega cada uno sus paquetes.",
+    "Repartir un bloque privado entre redes de distinto tamaño y comprobar que cada una alcance, esté alineada, entre en el bloque y no se pise con otra.",
+    "Encontrar en un plano qué equipo tiene mal la dirección o el prefijo, y justificarlo con evidencia."
+  ],
+  "requiere": [
+    "arquitectura-so/16"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "sa-ip",
+      "grupo": "base",
+      "para_que": "En inglés. §3.3.5: cómo separa un equipo la parte de red con su máscara y qué hace si el destino no está en su red. La práctica usa su ejemplo de H1 y H2."
+    },
+    {
+      "ref": "equipos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.3.1.1 para la regla que sigue un equipo antes de mandar y §3.2.1.3 para las direcciones que no se le dan a ninguno."
+    },
+    {
+      "ref": "privadas-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3: los tres bloques privados y por qué sus direcciones no son únicas fuera de cada organización."
+    },
+    {
+      "ref": "enlace-31-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §2.1: por qué en un enlace entre dos equipos una red /31 usa sus dos direcciones."
+    },
+    {
+      "ref": "ipaddress-es",
+      "grupo": "base",
+      "para_que": "En castellano. «Definiendo redes» e «Interfaces de host»: qué guarda `ip_interface` y por qué el módulo rechaza una red que no está alineada."
+    },
+    {
+      "ref": "ipaddress-en",
+      "grupo": "base",
+      "para_que": "En inglés. La misma guía, para comparar un término o si la traducción no se entiende."
+    },
+    {
+      "ref": "direcciones-especiales",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El registro completo de bloques reservados: además de los privados, los que son para documentación y los que no salen de un equipo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "«Empiezan igual, están en la misma red» (10 min)",
+      "texto": "Caso ficticio. En una escuela de música, la computadora de secretaría tiene la dirección `192.168.10.20` y la impresora, `192.168.10.200`. Están enchufadas al mismo aparato de red. La computadora manda a imprimir, la impresora se despierta y la computadora se queda esperando una respuesta que no llega. Tomás, que armó la red, mira las dos direcciones y dice: «Empiezan igual, están en la misma red. El problema es otro». ¿Alcanza con lo que miró para afirmar que están en la misma red? ¿Qué otro dato pedirías, y a quién: a la computadora, a la impresora o a las dos? ¿Cómo puede ser que el pedido llegue y la respuesta no? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de Arquitectura (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "La dirección sola no alcanza (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Dónde cae el corte (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cada equipo decide con su prefijo (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Según quién (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Repartir un bloque sin que se pise (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Alcanza, está alineada, entra y no se pisa (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-direcciones-y-prefijos",
+      "verifica": "labs/02-direcciones-y-prefijos/check.sh",
+      "titulo": "Decidir quién está en la red y repartir un bloque (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, escribí la primera y la última dirección de la red de la que habla. Si habla de dos equipos, hacé la cuenta una vez con el prefijo de cada uno. Si habla de un lugar libre, fijate dónde puede empezar una red de ese tamaño.",
+      "titulo": "Las notas de Tomás (16 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}
