@@ -221,6 +221,18 @@
       "titulo": "HTML Standard, “Sites”",
       "por_que": "Class 10. Read: §7.1.1.1. It is the definition browsers use to decide whether two addresses belong to the same site. Optional reading."
     },
+    "origen-mdn": {
+      "titulo": "Origin header",
+      "por_que": "Class 10. Read in full. It says in which requests the browser sends this header and in which cases its value is “null”."
+    },
+    "cors-mdn": {
+      "titulo": "Cross-Origin Resource Sharing (CORS)",
+      "por_que": "Class 10. Read: “Functional overview” and “Simple requests”. It separates sending a request from being able to read its response."
+    },
+    "cookies-rfc": {
+      "titulo": "RFC 6265: HTTP State Management Mechanism",
+      "por_que": "Class 10. Read: §8.5. It says cookies are not separated by port: two programs on the same machine share them. Link only."
+    },
     "archivos-owasp": {
       "titulo": "File Upload Cheat Sheet",
       "por_que": "Class 11. Read: “File Upload Protection” and its parts on extension, type, signature, name, location and limits. It makes clear that no single check is enough."

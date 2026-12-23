@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un servidor rechaza un formulario si su token no figura en la tabla de sesiones. Rita arma una página ajena, y tiene su propia cuenta en esa aplicación. ¿Qué token puede escribir en el formulario para que pase desde el navegador de otra persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: los tokens son al azar y no se adivinan",
+        "El de su propia sesión, que figura en la tabla",
+        "El de la otra persona, que lee desde su página"
+      ],
+      "correcta": 1,
+      "explicacion": "El suyo. No tiene que adivinar nada: la aplicación se lo muestra cuando ella entra. Está en la tabla, y esa es toda la comprobación. Falta comparar con la sesión del pedido. La primera opción es cierta para el token ajeno, y no era el que hacía falta. La tercera no se puede: el navegador no le deja leer esa respuesta."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una aplicación tiene las dos defensas. Para probar la del origen, alguien manda un `POST` con `Sec-Fetch-Site: cross-site` y sin token. Contesta 403. Después borra la comprobación del origen y repite: 403 otra vez. ¿Qué conviene cambiar en la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar el token correcto en ese pedido",
+        "Mandar `Sec-Fetch-Site: same-origin` en ese pedido",
+        "Mirar el texto del 403 además del código"
+      ],
+      "correcta": 0,
+      "explicacion": "Mandar el token correcto. Así la única que puede rechazar es la del origen, y si alguien la borra, la prueba falla. Con `same-origin` pasaría justo la regla que se quería probar. Mirar el texto puede distinguir cuál contestó hoy, pero depende de una frase y del orden en que se comprueban: si el token se mirara primero, la del origen seguiría sin probarse."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un script de otra página manda un formulario a tu aplicación con `fetch`. En la consola sale un error de CORS, y el script no ve la respuesta. ¿Qué podés decir sobre los datos de tu aplicación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no cambiaron, porque el navegador frenó el pedido",
+        "Que cambiaron, porque el pedido llegó con la cookie",
+        "Que hay que mirar: el error habla de la respuesta"
+      ],
+      "correcta": 2,
+      "explicacion": "Que hay que mirar. El error dice que el script no pudo leer. Un pedido como el de un formulario se manda igual, y puede haber cambiado algo. La primera opción toma el error por un freno. La segunda va demasiado lejos para el otro lado: el caso no dice si la cookie viajó ni qué comprobó el servidor. Quien contesta es la base."
+    }
+  ]
+}
