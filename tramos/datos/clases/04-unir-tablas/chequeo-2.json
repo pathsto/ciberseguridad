@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Volvé a la agrupación: Nadia tiene dos préstamos, Bruno tiene uno e Inés, ninguno. Hay además un préstamo sin socio anotado y otro con un número que no existe. ¿Cuántas filas da `FROM socios AS s LEFT JOIN prestamos AS p ON p.socio = s.numero`?",
+      "opciones": [
+        "Tres: una por cada socio, que es la tabla que sale entera",
+        "Cuatro: tres por las parejas y una por Inés, con `NULL`",
+        "Seis: tres por las parejas, una por Inés y dos por los préstamos sueltos"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuatro. Tres flechas dan tres filas, y la única socia sin flecha agrega una, con `NULL` en `id` y en `equipo`. «Sale entera» quiere decir que cada socio sale al menos una vez, no que salga una sola: Nadia pone dos filas. La tercera opción suma lo que quedó suelto de los dos lados, y un LEFT JOIN conserva solo la primera tabla: los préstamos 4 y 5 acá no aparecen."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un refugio tiene las tablas `animales` (con su `id`) y `controles`, donde cada control veterinario dice de qué animal es en la columna `animal`. Querés la lista de los animales que nunca tuvieron un control. ¿Cuál la da?",
+      "opciones": [
+        "`FROM animales AS a JOIN controles AS c ON c.animal = a.id WHERE c.animal IS NULL`",
+        "`FROM controles AS c LEFT JOIN animales AS a ON c.animal = a.id WHERE a.id IS NULL`",
+        "`FROM animales AS a LEFT JOIN controles AS c ON c.animal = a.id WHERE c.animal IS NULL`"
+      ],
+      "correcta": 2,
+      "explicacion": "La que empieza por animales con LEFT JOIN. Lo que puede faltar es el control, así que tiene que salir entera la tabla de animales; después se eligen los que quedaron con `NULL` del lado de los controles. La primera no devuelve nada: un INNER JOIN no deja filas sin pareja, y las que quedan tienen `c.animal` con valor. La segunda contesta otra pregunta: qué controles no encuentran a su animal. Antes de escribir, decí en voz alta quién tiene que aparecer sí o sí, y empezá por esa tabla."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Alguien quiere una lista con **todos** los préstamos y el nombre de la persona cuando se sabe. Escribe `FROM prestamos AS p LEFT JOIN socios AS s ON p.socio = s.numero WHERE s.barrio <> 'Sur'`, porque los del Sur no le interesan. ¿Qué pasa con los préstamos que no encontraron socio?",
+      "opciones": [
+        "No salen: su barrio quedó en `NULL` y la condición de `WHERE` no da verdadero",
+        "Salen con `NULL` en el nombre, porque el LEFT JOIN conserva todos los préstamos",
+        "Salen, porque un préstamo sin socio no es del barrio Sur y cumple la condición"
+      ],
+      "correcta": 0,
+      "explicacion": "No salen. El LEFT JOIN los agregó, con `NULL` en las columnas del socio, y `WHERE` se aplica después. `NULL <> 'Sur'` no es verdadero: del barrio no se sabe nada. La segunda opción se queda en el primer paso y olvida que el `WHERE` viene después. La tercera razona como si «no se sabe» fuera «es otro». Si esos préstamos tienen que estar, hay que pedirlos: `WHERE s.barrio <> 'Sur' OR s.numero IS NULL`."
+    }
+  ]
+}

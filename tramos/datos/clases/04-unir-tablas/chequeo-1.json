@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta tiene cuatro pedidos, con estos números de cliente: 7, 7, 9 y `NULL`. En la tabla de clientes, donde el número no se repite, están el 7, el 8 y el 9. ¿Cuántas filas da el INNER JOIN de pedidos con clientes por ese número?",
+      "opciones": [
+        "Dos, una por cada cliente que tiene algún pedido",
+        "Tres, una por cada pedido que encuentra a su cliente",
+        "Cuatro, una por cada pedido, y la última sin nombre"
+      ],
+      "correcta": 1,
+      "explicacion": "Tres. Cada 7 tiene una flecha al cliente 7 y el 9, una al cliente 9. El pedido con `NULL` no tiene ninguna. La primera opción cuenta clientes: el 7 está en dos parejas y pone dos filas. La cuarta fila de la última opción no existe en un INNER JOIN: lo que no encuentra pareja no sale, ni siquiera con el nombre vacío. Contá flechas, no pedidos ni clientes."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En el INNER JOIN de reparaciones con clientes no aparece la reparación 58. ¿Qué podés afirmar solo con ese dato?",
+      "opciones": [
+        "Que la reparación 58 no está cargada en su tabla",
+        "Que la reparación 58 tiene vacío el número de cliente",
+        "Que ninguna pareja con la 58 cumplió la condición"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no hubo ninguna pareja. Eso puede pasar por varios motivos: la 58 no está en su tabla, tiene `NULL` en el cliente o tiene un número que no figura en la otra. Las dos primeras opciones son posibles, pero cada una elige una causa que el resultado no muestra. Para saber cuál es, buscá la 58 en la tabla de reparaciones y, si está, mirá qué dice su columna de cliente."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Dos listas ficticias se pasaron a tablas sin controlar nada. En la de entregas hay una fila con el cliente en `NULL`. En la de clientes hay una fila con el número en `NULL`. ¿Se unen esas dos filas con `ON e.cliente = c.numero`?",
+      "opciones": [
+        "No: comparar dos valores desconocidos no da verdadero",
+        "Sí: las dos tienen el mismo valor en la columna que se compara",
+        "Sí, pero la fila que resulta tiene `NULL` en todas las columnas"
+      ],
+      "correcta": 0,
+      "explicacion": "No se unen. `NULL` quiere decir que el valor no se sabe, y de dos valores que no se saben no se puede decir que sean iguales. La comparación da `NULL`, y `ON` deja pasar solo lo verdadero. El error más común es leer `NULL` como si fuera una palabra guardada en las dos filas. La tercera opción mezcla esto con lo que hace un LEFT JOIN, que vas a ver ahora: ahí la fila sin pareja sale, con `NULL` en las columnas de la otra tabla."
+    }
+  ]
+}
