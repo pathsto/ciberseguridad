@@ -1,0 +1,64 @@
+{
+  "original": "9e45d15116e3",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In an aquarium, from the `visitas` (visitors) network, no name resolves with the usual programs. With `dig +tcp`, which makes the query over TCP, they do resolve. From `oficina` (office) everything works, with the same resolver, which is on another network. What do you check first?",
+      "opciones": [
+        "The resolver: it answers wrongly the queries that reach it over UDP",
+        "The router’s rule for `visitas`: it may allow 53 only over TCP",
+        "The configuration of the machines on `visitas`: they have another resolver written in"
+      ],
+      "explicacion": "The second. Ordinary queries go out over UDP, and UDP port 53 and TCP port 53 are different permissions. Over TCP there is a path, so there’s a route and the resolver answers. The first doesn’t fit with `oficina`, which uses that same resolver with the usual programs. The third doesn’t fit with `dig +tcp`, which uses the same configuration and works. If the query’s protocol was hard, go back to class 11; if it was the rule, to class 14."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Every machine on a network sends its packets with TTL 64. You `ping` from `muelle` (dock) to `faro` (lighthouse) and the reply arrives with `ttl=61`. What do you know about the path?",
+      "opciones": [
+        "That the reply crossed three routers. About the way there, this number says nothing",
+        "That there are three routers on the way there and the same three on the way back",
+        "That there are four routers, because the first one doesn’t get to subtract"
+      ],
+      "explicacion": "The first. The TTL you read is that of the packet that arrived, the reply: it left with 64 and each router subtracted one. The way there is another packet, with its own count, and it may go another way. The second is the most common in a small network, but this number doesn’t show it. The third gets the subtraction wrong: the first router takes one off too. Go back to class 5."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The computer `quiosco` (kiosk) receives a SYN-ACK with `ack 7301`, from a machine it never asked for anything. It has no connection with those ports and there are no filters. According to §3.5.2 of RFC 9293, what does it answer?",
+      "opciones": [
+        "Nothing: a SYN-ACK is a reply, and a reply isn’t answered",
+        "A RST with `seq 0` and an `ack` calculated from the number that arrived",
+        "A RST with `seq 7301`: it takes the number the other side said it expected"
+      ],
+      "explicacion": "The third. For `quiosco` that segment belongs to no connection, and everything that isn’t another RST is answered with a RST. Since the segment carried an ACK, the RST goes out with that number: that way the other side can recognize it. The second is what happens when a SYN arrives on its own, without an ACK, as in any refused connection. The first is reasonable, but it would leave the other side waiting. Go back to class 8."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. `menu.fonda.test` leads to `10.140.7.8`. With `http://menu.fonda.test/` the menu appears. With `http://10.140.7.8/`, from the same computer, `404 Not Found` appears. What explains both things?",
+      "opciones": [
+        "That the address leads to another server, and that one doesn’t have the menu",
+        "That the server serves several sites and chooses by the name the request carries",
+        "That the resolver is keeping an old copy, and that’s why the name still works"
+      ],
+      "explicacion": "The second. In both cases a connection opens with `10.140.7.8`. What changes is the `Host` header: in one it says `menu.fonda.test` and in the other, the address. A server with several sites uses it to choose. The first doesn’t fit: the name leads to that same address. The third would explain two different addresses, and there’s only one. Go back to class 12."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. `turnos.buceo.test` is served through an intermediary. At 12:00 the service moves, and the name comes to lead to a new intermediary. The A record has a TTL of 1800 seconds. The “doesn’t exist” reply is stored for 600 seconds. Between 11:50 and 12:00, by mistake, the record was deleted. The old machine is still on, with no program on that port. Three computers use different resolvers, all of which respect the TTLs. At 12:05 they test: `caja` (till) sees `NXDOMAIN`, `aula` (classroom) sees “connection refused” and `muelle` (dock) sees `502`. At 12:20 they test again and all three see `502`. **a)** Explain what was happening to each at 12:05 and what time of earlier query is compatible with it. **b)** Someone says: “at 12:20 it got worse, now it fails for everyone.” What do you answer? **c)** Where do you look now, and what observation would make you change your mind?",
+      "respuesta_modelo": "**a)** `caja`: its resolver asked while the record was deleted, after 11:55, and stored “doesn’t exist” for 600 seconds. `aula`: its resolver had the old address, looked up before 11:50 and after 11:35. It reached the old machine, where nobody is listening. `muelle` had the new address: it reached the intermediary, which answered `502`. **b)** It didn’t get worse. The copies expired: `caja`’s, by 12:10 at the latest; `aula`’s, before 12:20. Now all three reach the same place and see the same fault, which was already there at 12:05. **c)** Between the new intermediary and the server: whether the program is on, which address and port it’s listening on, and what the intermediary’s log says. I’d change my mind if the intermediary’s log showed that the server answers it properly, or if the `502` were sent by another machine.",
+      "explicacion": "Look at the times. `NXDOMAIN` at 12:05 requires a query in the last 600 seconds, made while the record was deleted: between 11:55 and 12:00. The old address at 12:05 requires a query in the last 1800 seconds and before the deletion: between 11:35 and 11:50. At 12:20 neither of the two is left. A `502` says the intermediary didn’t get a valid reply from the server. The most likely mistake is to count three faults. There’s only one left to repair, and two copies that were covering it. If you were missing the times, go back to class 11; if it was the refusal, to class 8; if it was the `502`, to class 12."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. `sonda` (probe) has the address `2001:db8:b4:30::9/64` and `boya` (buoy), `2001:db8:b4:3::9/64`. Both are plugged into the same switch. `sonda` wants to send a packet to `boya`. What does it do?",
+      "opciones": [
+        "It sends it to its router, because according to its prefix `boya` is on another network",
+        "It asks on the cable for `boya`, because the two groups are worth the same without the zero",
+        "It asks on the cable for `boya`, because the two are on the same switch"
+      ],
+      "explicacion": "The first. Written out in full, the fourth groups are `0030` and `0003`. With /64 the first four groups are the network, so they’re two networks. The zeros you can leave out are the ones in front, not the ones behind: `3` and `30` are different numbers. The switch doesn’t come into it: the machine decides with its prefix and its routing table. If it had no route, it would give *Network is unreachable*. If the notation was hard, go back to class 6; if it was the decision, to classes 2 and 4."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A program serves at most 25 clients at once. On its server, `ss -tnp` shows 25 connections in `CLOSE-WAIT`, all belonging to that program. A new client connects instantly and never gets the reply. Why does it see that?",
+      "opciones": [
+        "The kernel doesn’t open number 26, and the client is seeing one of the 25 old connections",
+        "The kernel has already opened the connection and queued it, and the program has no free slot",
+        "The kernel opened the connection and the program answered, and that reply is lost on the way back"
+      ],
+      "explicacion": "The second. Opening is the kernel’s job, and it doesn’t wait for the program to pick up. In `CLOSE-WAIT` the other side has already closed and the program still has to: those 25 clients left and their slots are still taken. The first confuses the program’s limit with one of the kernel’s. The third is possible in general, but it doesn’t use the data in front of you. Restarting buys some time; what has to be corrected is that the program closes. Go back to class 8."
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# La red de la captura del astillero. Es un caso ficticio y no hay nada que reparar.
+equipo pizarra
+    interfaz taller 172.27.6.14/24
+    ruta default via 172.27.6.1
+
+equipo grua
+    interfaz muelle 172.27.19.8/24
+    ruta default via 172.27.19.1
+
+router r1
+    interfaz taller 172.27.6.1/24
+    interfaz muelle 172.27.19.1/24
+    politica accept
+    regla iifname "taller" ip daddr 172.27.19.8 tcp dport 6200 reject with tcp reset
+    regla iifname "taller" ip daddr 172.27.19.8 tcp dport 6300 drop
+
+# Hora, quién, hacia dónde, puerto y los números con que sale.
+intento 09:14:02.100 pizarra 172.27.19.8 6100 desde 43110 seq 1804220117
+intento 09:14:10.250 pizarra 172.27.19.8 6200 desde 43112 seq 2290417733
+intento 09:14:21.400 pizarra 172.27.19.8 6100 desde 43096 seq 990314555 ack 2718840021 datos 48
+intento 09:14:30.700 pizarra 172.27.19.8 6300 desde 43114 seq 3377105020

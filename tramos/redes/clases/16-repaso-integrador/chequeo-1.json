@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. `curl https://socios.kayak.test/lista` contesta `403 Forbidden`. No hay ningún intermediario y `curl` comprueba el certificado. ¿Qué queda descartado como causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la lista sea solo para algunas personas, y quien pidió no esté entre ellas",
+        "Que el certificado del servidor haya vencido, porque `curl` habría cortado antes de pedir",
+        "Que el servidor tenga mal puesto un permiso y no pueda leer el archivo de la lista"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Un `403` lo escribe un programa que leyó el pedido. Para llegar ahí hubo dirección, ruta, conexión y un certificado que `curl` aceptó. Las otras dos siguen en pie: las dos pasan dentro del servidor, y ese código aparece en ambas. Volvé a las clases 12 y 13."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Un programa prueba la dirección IPv6 de un nombre. Si no abre, prueba la IPv4. Si tampoco abre, muestra un solo error, el del último intento. Muestra «conexión rechazada». ¿Qué sabés del intento por IPv6?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que también lo rechazaron: es el mismo servidor, el mismo puerto y el mismo programa",
+        "Que no hubo: si hubiera existido una dirección IPv6, el error que se muestra sería ese",
+        "Que, si el nombre tenía una dirección IPv6, no abrió. El mensaje no dice cómo falló"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El error es del último intento, el de IPv4. Por IPv6 pudo haber silencio, un aviso de un router o un rechazo. La primera opción traslada el resultado de una familia a la otra, y cada una tiene su ruta y sus reglas. La segunda supone que se muestra el primer error, y el enunciado dice lo contrario. Para saberlo, se prueba cada una por separado. Volvé a la clase 6."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "¿En cuál de estos casos ya sabés que una consulta de DNS fue y volvió?",
+      "tipo": "opcion",
+      "opciones": [
+        "`dig` termina con el estado `NXDOMAIN`",
+        "`dig` avisa que ningún servidor respondió",
+        "`curl` avisa que no pudo resolver el nombre"
+      ],
+      "correcta": 0,
+      "explicacion": "El primero. `NXDOMAIN` es una respuesta: un servidor recibió la consulta y dijo que ese nombre no existe. En el segundo no volvió nada. El tercero no alcanza: `curl` dice casi lo mismo en los dos casos, y por eso conviene repetir la consulta con `dig`. Volvé a la clase 11."
+    }
+  ]
+}

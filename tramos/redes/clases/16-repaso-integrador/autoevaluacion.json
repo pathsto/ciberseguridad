@@ -1,0 +1,83 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un acuario, desde la red `visitas`, ningún nombre se resuelve con los programas de siempre. Con `dig +tcp`, que hace la consulta por TCP, sí se resuelven. Desde `oficina` anda todo, con el mismo resolver, que está en otra red. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El resolver: contesta mal las consultas que le llegan por UDP",
+        "La regla del router para `visitas`: puede permitir el 53 solo por TCP",
+        "La configuración de los equipos de `visitas`: tienen escrito otro resolver"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Las consultas comunes salen por UDP, y el puerto 53 de UDP y el de TCP son permisos distintos. Por TCP hay camino, así que hay ruta y el resolver contesta. La primera no cierra con `oficina`, que usa ese mismo resolver con los programas de siempre. La tercera no cierra con `dig +tcp`, que usa la misma configuración y anda. Si te costó el protocolo de la consulta, volvé a la clase 11; si fue la regla, a la 14."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Todos los equipos de una red mandan sus paquetes con TTL 64. Hacés `ping` desde `muelle` a `faro` y la respuesta llega con `ttl=61`. ¿Qué sabés del camino?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la respuesta cruzó tres routers. De la ida, este número no dice nada",
+        "Que hay tres routers en la ida y los mismos tres en la vuelta",
+        "Que hay cuatro routers, porque el primero no llega a restar"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El TTL que se lee es el del paquete que llegó, el de la respuesta: salió con 64 y cada router le restó uno. La ida es otro paquete, con su propia cuenta, y puede ir por otro lado. La segunda es lo más frecuente en una red chica, pero este dato no lo muestra. La tercera falla en la resta: el primer router también descuenta. Volvé a la clase 5."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. A la computadora `quiosco` le llega un SYN-ACK con `ack 7301`, desde un equipo al que nunca le pidió nada. No tiene ninguna conexión con esos puertos y no hay filtros. Según el §3.5.2 del RFC 9293, ¿qué contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: un SYN-ACK es una respuesta, y una respuesta no se contesta",
+        "Un RST con `seq 0` y un `ack` calculado a partir del número que llegó",
+        "Un RST con `seq 7301`: toma el número que el otro lado dijo esperar"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Para `quiosco` ese segmento no es de ninguna conexión, y todo lo que no sea otro RST se contesta con un RST. Como el segmento traía un ACK, el RST sale con ese número: así el otro lado lo puede reconocer. La segunda es lo que pasa cuando llega un SYN solo, sin ACK, como en cualquier conexión rechazada. La primera es razonable, pero dejaría al otro lado esperando. Volvé a la clase 8."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. `menu.fonda.test` lleva a `10.140.7.8`. Con `http://menu.fonda.test/` aparece el menú. Con `http://10.140.7.8/`, desde la misma computadora, aparece `404 Not Found`. ¿Qué explica las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con la dirección se llega a otro servidor, y ese no tiene el menú",
+        "Que el servidor atiende varios sitios y elige según el nombre que trae el pedido",
+        "Que el resolver guarda una copia vieja, y por eso el nombre todavía anda"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. En los dos casos se abre una conexión con `10.140.7.8`. Lo que cambia es la cabecera `Host`: en uno dice `menu.fonda.test` y en el otro, la dirección. Un servidor con varios sitios la usa para elegir. La primera no cierra: el nombre lleva a esa misma dirección. La tercera explicaría dos direcciones distintas, y hay una sola. Volvé a la clase 12."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. `turnos.buceo.test` se atiende a través de un intermediario. A las 12:00 el servicio se muda, y el nombre pasa a llevar a un intermediario nuevo. El registro A tiene TTL 1800 segundos. La respuesta «no existe» se guarda 600 segundos. Entre las 11:50 y las 12:00, por error, el registro estuvo borrado. El equipo viejo sigue encendido, sin ningún programa en ese puerto. Tres computadoras usan resolvers distintos, todos respetan los TTL. A las 12:05 prueban: `caja` ve `NXDOMAIN`, `aula` ve «conexión rechazada» y `muelle` ve `502`. A las 12:20 prueban otra vez y las tres ven `502`. **a)** Explicá qué le pasaba a cada una a las 12:05 y qué hora de consulta anterior es compatible con eso. **b)** Alguien dice: «a las 12:20 empeoró, ahora falla para todos». ¿Qué le contestás? **c)** ¿Dónde buscás ahora, y qué observación te haría cambiar de idea?",
+      "tipo": "abierta",
+      "respuesta_modelo": "**a)** `caja`: su resolver preguntó mientras el registro estaba borrado, después de las 11:55, y guardó «no existe» por 600 segundos. `aula`: su resolver tenía la dirección vieja, consultada antes de las 11:50 y después de las 11:35. Llegaba al equipo viejo, donde nadie escucha. `muelle` tenía la dirección nueva: llegaba al intermediario, que contestó `502`. **b)** No empeoró. Las copias vencieron: la de `caja`, a más tardar a las 12:10; la de `aula`, antes de las 12:20. Ahora las tres llegan al mismo lugar y ven la misma falla, que ya estaba a las 12:05. **c)** Entre el intermediario nuevo y el servidor: si el programa está encendido, en qué dirección y puerto escucha, y qué dice el registro del intermediario. Cambiaría de idea si el registro del intermediario mostrara que el servidor le contesta bien a él, o si el `502` lo mandara otro equipo.",
+      "explicacion": "Fijate en las horas. `NXDOMAIN` a las 12:05 pide una consulta de los últimos 600 segundos, hecha con el registro borrado: entre las 11:55 y las 12:00. La dirección vieja a las 12:05 pide una consulta de los últimos 1800 segundos y anterior al borrado: entre las 11:35 y las 11:50. A las 12:20 no queda ninguna de las dos. Un `502` dice que el intermediario no consiguió una respuesta válida del servidor. El error más probable es contar tres fallas. Hay una sola sin reparar, y dos copias que la tapaban. Si te faltaron las horas, volvé a la clase 11; si fue el rechazo, a la 8; si fue el `502`, a la 12."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. `sonda` tiene la dirección `2001:db8:b4:30::9/64` y `boya`, `2001:db8:b4:3::9/64`. Las dos están enchufadas al mismo switch. `sonda` quiere mandarle un paquete a `boya`. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se lo manda a su router, porque según su prefijo `boya` está en otra red",
+        "Pregunta en el cable por `boya`, porque los dos grupos valen lo mismo sin el cero",
+        "Pregunta en el cable por `boya`, porque las dos están en el mismo switch"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Escritos completos, los cuartos grupos son `0030` y `0003`. Con /64 los cuatro primeros grupos son la red, así que son dos redes. Los ceros que se pueden sacar son los de adelante, no los de atrás: `3` y `30` son números distintos. El switch no entra en la cuenta: el equipo decide con su prefijo y su tabla de rutas. Si no tuviera una ruta, daría *Network is unreachable*. Si te costó la escritura, volvé a la clase 6; si fue la decisión, a la 2 y la 4."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. Un programa atiende como mucho 25 clientes a la vez. En su servidor, `ss -tnp` muestra 25 conexiones en `CLOSE-WAIT`, todas de ese programa. Un cliente nuevo se conecta al instante y no recibe nunca la respuesta. ¿Por qué ve eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "El kernel no abre la número 26, y el cliente está viendo una de las 25 conexiones viejas",
+        "El kernel ya abrió la conexión y la dejó en la cola, y el programa no tiene un lugar libre",
+        "El kernel abrió la conexión y el programa contestó, y esa respuesta se pierde en la vuelta"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Abrir es trabajo del kernel, y no espera a que el programa atienda. En `CLOSE-WAIT` el otro lado ya cerró y falta que cierre el programa: esos 25 clientes se fueron y sus lugares siguen ocupados. La primera confunde el límite del programa con uno del kernel. La tercera es posible en general, pero no usa el dato que tenés adelante. Reiniciar da aire por un rato; lo que hay que corregir es que el programa cierre. Volvé a la clase 8."
+    }
+  ]
+}

@@ -650,13 +650,35 @@
       "revisado": null
     },
     {
+      "id": "linux-rst-filtro",
+      "titulo": "Linux 6.12: net/ipv4/netfilter/nf_reject_ipv4.c",
+      "autor": "Proyecto netfilter y colaboradores de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/netfilter/nf_reject_ipv4.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: nf_reject_ip_tcphdr_put y nf_send_reset. Muestra que un filtro que rechaza con RST arma los mismos números que pide el RFC 9293, y que ese paquete sale con un TTL nuevo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "linux-icmp-errores",
+      "titulo": "Linux 6.12: net/ipv4/icmp.c",
+      "autor": "Comunidad del kernel de Linux",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/net/ipv4/icmp.c",
+      "licencia": "GPL-2.0-or-later (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 16. Leído: icmp_err_convert. Es código en C: una tabla que dice qué error ve el programa con cada aviso de ICMP. «No route to host» puede venir de un equipo ausente y también de un filtro que prohíbe. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "rto-rfc",
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",
       "autor": "V. Paxson y otros",
       "url": "https://www.rfc-editor.org/rfc/rfc6298.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: §§2, 3 y 5. Da la cuenta para saber cuánto espera TCP antes de repetir un envío y por qué la espera se duplica. Recomienda un mínimo de un segundo; el de Linux es de 200 ms: la cuenta explica la forma de la espera, no el número de la captura. Solo enlace.",
+      "por_que": "Clases 9 y 16. Leído: §§2, 3 y 5. Da la cuenta para saber cuánto espera TCP antes de repetir un envío y por qué la espera se duplica. Recomienda un mínimo de un segundo; el de Linux es de 200 ms: la cuenta explica la forma de la espera, no el número de la captura. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1338,7 +1360,7 @@
       "url": "https://manpages.debian.org/trixie/nftables/nft.8.en.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 5, 14 y 15. Leído: las familias de tablas, las cadenas y su política, «Conntrack expressions», «Reject statement» y «NAT statements». Es la referencia para escribir las reglas del router propio. El programa es GPL-2.0, pero su documentación es CC BY-SA 4.0: se puede adaptar.",
+      "por_que": "Clases 5, 14, 15 y 16. Leído: las familias de tablas, las cadenas y su política, «Conntrack expressions», «Reject statement» y «NAT statements». Es la referencia para escribir las reglas del router propio. El programa es GPL-2.0, pero su documentación es CC BY-SA 4.0: se puede adaptar.",
       "tipo": "documento",
       "revisado": null
     },
