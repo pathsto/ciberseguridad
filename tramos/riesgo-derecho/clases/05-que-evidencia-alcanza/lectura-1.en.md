@@ -1,5 +1,5 @@
 ---
-original: f7095ecf2b97
+original: 9c022f21f443
 ---
 # Written down, exists, worked (8 min)
 
@@ -31,9 +31,9 @@ What the caretaker says is not thrown away. It tells you where to look: is it wr
 
 Ask these questions in order and keep the first one that gets a yes:
 
-1. Is it a text that says how things have to be? → **written down**.
+1. Is it a text that says how things have to be? An option set in a program does not count here: move on. → **written down**.
 2. Is it something someone says, with no data alongside it? → **none on its own**.
-3. Does it show the measure in place, or test it on purpose, on one date? → **exists**.
+3. Does it show the measure in place, or test it on purpose, on one date? If it is a list of real cases, go to 4. → **exists**.
 4. Does it show what was done with real cases from everyday work? → **worked**, in those cases and nothing else.
 
 Look at the content, not the format. A screenshot can show a ticked option or a list of thirty nights. In the first case it shows that the measure exists. In the second, what happened on those thirty nights.

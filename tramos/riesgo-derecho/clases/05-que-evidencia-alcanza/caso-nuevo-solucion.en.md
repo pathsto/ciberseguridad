@@ -1,5 +1,5 @@
 ---
-original: b4a4e7915caa
+original: 9acaceacd8c4
 ---
 # Solution: seven out of seven
 
@@ -31,9 +31,9 @@ As there are eight cases, it is best to look at them all.
 
 ## What to do first
 
-Tell the person in charge about N4 today: it went out with the data of whoever used it before, and in all of November it was not wiped. Before wiping it over the internet, someone has to talk to the person who has it now, so that they do not lose their work. It is also reasonable to ask them to bring it back.
+Tell the person in charge about N4 today: it went out without being wiped and may have carried data from whoever used it before. In all of November it was not wiped. Before wiping it over the internet, someone has to talk to the person who has it now, so that they do not lose their work. It is also reasonable to ask them to bring it back.
 
-N5 has already been wiped. What is left to find out is what happened between the 17th and the 18th.
+N5 has already been wiped, but on the 18th someone else had it: ask them whether they lost anything. What happened between the 17th and the 18th is also left to find out.
 
 ## If you got another number
 

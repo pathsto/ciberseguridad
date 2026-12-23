@@ -28,9 +28,9 @@ Lo que cuenta la cuidadora no se tira. Sirve para saber dónde buscar: ¿queda a
 
 Hacé estas preguntas en orden y quedate con la primera que dé sí:
 
-1. ¿Es un texto que dice cómo tienen que ser las cosas? → **escrita**.
+1. ¿Es un texto que dice cómo tienen que ser las cosas? Una opción puesta en un programa no cuenta acá: seguí. → **escrita**.
 2. ¿Es algo que alguien cuenta, sin un dato que lo acompañe? → **ninguna sola**.
-3. ¿Muestra la medida puesta, o la prueba a propósito, en una fecha? → **existe**.
+3. ¿Muestra la medida puesta, o la prueba a propósito, en una fecha? Si es una lista de casos reales, pasá a la 4. → **existe**.
 4. ¿Muestra qué se hizo con casos reales del trabajo? → **funcionó**, en esos casos y nada más.
 
 Mirá el contenido, no el formato. Una captura de pantalla (*screenshot*) puede mostrar una opción marcada o una lista de treinta noches. En el primer caso muestra que la medida existe. En el segundo, qué pasó en esas treinta noches.

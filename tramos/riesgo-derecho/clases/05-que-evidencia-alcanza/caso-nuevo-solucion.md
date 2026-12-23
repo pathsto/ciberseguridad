@@ -28,9 +28,9 @@ Como son ocho casos, conviene mirarlos todos.
 
 ## Qué hacer primero
 
-Avisarle hoy a la persona encargada por la N4: salió con los datos de quien la usó antes, y en todo noviembre no se borró. Antes de borrarla por internet, hay que hablar con quien la tiene ahora, para que no pierda su trabajo. También es razonable pedir que la devuelva.
+Avisarle hoy a la persona encargada por la N4: salió sin borrar y pudo llevar datos de quien la usó antes. En todo noviembre no se borró. Antes de borrarla por internet, hay que hablar con quien la tiene ahora, para que no pierda su trabajo. También es razonable pedir que la devuelva.
 
-La N5 ya se borró. Lo que queda por averiguar es qué pasó entre el 17 y el 18.
+La N5 ya se borró, pero el 18 la tenía otra persona: hay que preguntarle si perdió algo. También queda por averiguar qué pasó entre el 17 y el 18.
 
 ## Si te dio otro número
 
