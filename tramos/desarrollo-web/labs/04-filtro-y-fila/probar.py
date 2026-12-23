@@ -8,6 +8,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 lab = Path(sys.argv[1])
@@ -60,7 +61,6 @@ def probar_check(tmp, buena):
     print("\n--- sin navegador\n" + salida)
     assert codigo == 2 and "Abrí pruebas.html" in salida
 
-    alta = buena[buena.index("function celda"):]
     corte = buena[:buena.index("function celda")]
     escucha = 'formulario.addEventListener("submit", function (evento) {\n  evento.preventDefault();\n'
     pone = 'fila.append(celda("sin guardar"), celda(titulo.value), celda(sector.value), celda("Nuevo"));'
@@ -77,8 +77,7 @@ def probar_check(tmp, buena):
     visibles += coincide ? 1 : 0;
   });
 ''')),
-        "insertRow e insertCell": corte + '''const formulario = document.querySelector("#carga");
-formulario.addEventListener("submit", (e) => {
+        "insertRow e insertCell": corte + '''formulario.addEventListener("submit", (e) => {
   e.preventDefault();
   const fila = filas.insertRow(0);
   fila.setAttribute("data-estado", "nuevo");
@@ -106,10 +105,11 @@ formulario.addEventListener("submit", (e) => {
         "preventDefault al final": cambiar(buena, ("  evento.preventDefault();\n", ""), ("  filtrar();\n});", "  filtrar();\n  evento.preventDefault();\n});")),
         "nombres que usa pruebas.js": buena + "\nconst cargar = 1;\nlet elegir = 2;\nconst informar = 3;\n",
     }
-    for motivo, texto in valen.items():
-        codigo, salida = check(texto)
-        assert codigo == 0 and "FALLA" not in salida, motivo + "\n" + salida
-        print("check.sh acepta:", motivo)
+    with ThreadPoolExecutor(4) as varios:  # cada prueba abre su propio navegador
+        for motivo, (codigo, salida) in zip(valen, varios.map(check, valen.values())):
+            print("check.sh acepta:", motivo)
+            if codigo != 0 or "FALLA" in salida:
+                problemas.append(f"check.sh no aceptó «{motivo}»:\n{salida}")
     codigo, salida = check(cambiar(buena, (pone, '''fila.innerHTML = "<td>sin guardar</td><td></td><td></td><td>Nuevo</td>";
   fila.cells[1].textContent = titulo.value;
   fila.cells[2].textContent = sector.value;''')))
@@ -136,15 +136,16 @@ formulario.addEventListener("submit", (e) => {
         "número inventado": (cambiar(buena, ('celda("sin guardar")', 'celda("4")')), "sin guardar"),
         "no vacía el campo": (cambiar(buena, ("  formulario.reset();\n", "")), "queda vacío"),
         "clic sin control del vacío": (cambiar(buena, (escucha, 'formulario.querySelector("button").addEventListener("click", function (evento) {\n  evento.preventDefault();\n')), "título vacío"),
-        "agrega dos veces": (buena + "\n" + alta.replace("function celda", "function otra")[alta.index("formulario.addEventListener") - 4:], "4 filas"),
+        "agrega dos veces": (buena + "\n" + buena[buena.index("formulario.addEventListener"):], "4 filas"),
         "error de sintaxis": (cambiar(buena, ("  return td;\n}", "  return td;\n")), "sin errores"),
         "error al agregar": (cambiar(buena, ("titulo.focus()", "titulo.enfocar()")), "mientras se usaba"),
     }
-    for motivo, (texto, esperado) in rechaza.items():
-        codigo, salida = check(texto)
-        renglones = [x for x in salida.splitlines() if x.startswith("FALLA")]
-        assert codigo == 1 and any(esperado in x for x in renglones), motivo + "\n" + salida
-        print("check.sh rechaza:", motivo, "|", next(x for x in renglones if esperado in x))
+    with ThreadPoolExecutor(4) as varios:
+        for (motivo, (_, esperado)), (codigo, salida) in zip(rechaza.items(), varios.map(check, [t for t, _ in rechaza.values()])):
+            renglon = next((x for x in salida.splitlines() if x.startswith("FALLA") and esperado in x), None)
+            print("check.sh rechaza:", motivo, "|", renglon)
+            if codigo != 1 or not renglon:
+                problemas.append(f"check.sh no rechazó «{motivo}» como se esperaba:\n{salida}")
 
 
 ESTADO = """const filas = [...document.querySelectorAll('#filas tr')];
