@@ -1,0 +1,32 @@
+{
+  "original": "d92107c32b64",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The `sector` column of a table with 6 rows says “A” in 2, “B” in 3 and is NULL in 1. How many rows does `WHERE sector NOT IN ('A', NULL)` bring?",
+      "opciones": [
+        "3: the “B” ones, which are not in the list",
+        "4: the “B” ones and the one that doesn’t say the sector",
+        "None: with that list the condition doesn’t get to true"
+      ],
+      "explicacion": "None. For the “A” ones the condition is false. For the “B” ones, “different from A” is true and “different from NULL” is unknown: joined with `AND`, unknown. For the row with no sector, everything is unknown. The first option reads the NULL in the list as if it weren’t there; that is how it would be with `NOT IN ('A')`. The second, on top of that, reads NULL as a value different from “A.”"
+    },
+    "c3-2": {
+      "enunciado": "With the same table, why does `WHERE sector IN ('A', NULL)` bring the 2 “A” rows and seem to have no problem?",
+      "opciones": [
+        "Because the others give unknown, and that doesn’t come out either",
+        "Because `IN` takes the NULLs out of the list before comparing",
+        "Because `IN` compares with `IS`, which always gives true or false"
+      ],
+      "explicacion": "The 2 “A” ones find their value and give true. The other 4 give unknown, not false, and `WHERE` discards both things alike. The problem is there, but it can’t be seen. The second option predicts well which rows come out and fails at something else: if the NULL were taken out of the list, `NOT IN` wouldn’t have problems either. Nor is it the third: if it compared with `IS`, the row with no sector would come out, because it would find the NULL in the list."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A query has to report which entry cards are still active even though their owner no longer works there. For a month it has brought nothing. You know that Lía left yesterday and that nobody touched Lía’s card. What do you do first?",
+      "opciones": [
+        "Write down that there are no cards to cancel and keep looking every week",
+        "Look at what the condition gives, part by part, on the row for Lía’s card",
+        "Delete from the table the rows that have any NULL and run it again"
+      ],
+      "explicacion": "Look at Lía’s row. It is a case that should come out and doesn’t: it shows that the emptiness is not an answer and, if you look at each part of the condition, where it gets lost. The first option believes the emptiness when you already have a fact that contradicts it. The third may make the query bring something, but it destroys data before knowing whether that was the problem. In the meantime, Lía’s card is canceled by hand: that doesn’t depend on the query."
+    }
+  }
+}

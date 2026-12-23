@@ -1,0 +1,77 @@
+{
+  "original": "12cdcc5d22f4",
+  "titulo": "What is not known: NULL",
+  "objetivos": [
+    "Fill in the truth table for AND, OR and NOT with a third value, unknown, and justify each cell.",
+    "Split the rows of a table into groups that add up to the total, without losing the ones with missing data.",
+    "Decide, according to the question, whether the doubtful rows go into the result or not.",
+    "Explain why a query with NOT IN returns nothing, correct it and say what it lets you state."
+  ],
+  "saber_antes": [
+    "Fill in a truth table with “and,” “or” and “not,” as in class 1 of Logic and discrete mathematics.",
+    "Run a command in a terminal and read its error message, as in class 11 of Computer architecture and operating systems.",
+    "Nothing about databases is needed: what a table is and how you ask it something with `SELECT`, `FROM` and `WHERE` is told in the first reading."
+  ],
+  "entender": [
+    "Why a row can be left out of a query and also of the opposite one, with no warning from the database.",
+    "Why an empty answer sometimes says “there are none” and sometimes says nothing, and which test tells them apart."
+  ],
+  "construir": {
+    "que": "Three queries that split an access list by who approved each one, with what is not known in its own group, and a corrected query with `NOT IN`, with the exact sentence it lets you state.",
+    "comprobar": "Split the rows on paper before writing the queries. The three amounts have to add up to the total of the table: if they give less, there are rows nobody is looking at; if they give more, there are repeated ones. Also compare which rows each one brings, because a correct sum doesn’t detect a row in the wrong group."
+  },
+  "bibliografia": {
+    "swc-null": {
+      "para_que": "In English. The page you read in part 1 of the practice. The idea of the two queries that leave out the same row comes from there."
+    },
+    "sqlite-expresiones": {
+      "para_que": "In English. §2 says what AND, OR and IS give when one part is NULL. §8 has the table for IN and NOT IN."
+    },
+    "pg-logica": {
+      "para_que": "In English. The three-valued truth table in PostgreSQL. Compare your cells with it after filling them in, not before."
+    },
+    "sqlite-null": {
+      "para_que": "In English. Other places where NULL surprises, such as columns that don’t allow repeats. The tests on other engines are from 2002 and 2003: don’t use them to say what those do today."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The extinguishers nobody named (8 min)",
+      "texto": "Fictional case. A building has 20 fire extinguishers written down in a database, with a column that says whether they have already passed this year’s inspection. Whoever manages it asked for the ones that say “yes”: 12 came out. Then they asked for the ones that say something other than “yes”: 3 came out. Their report says: “There are 3 extinguishers left to inspect.” What can be stated with those two queries and what can’t? What may have happened with the ones that didn’t come out? What would you ask the database next, and what would you do with those extinguishers in the meantime? Answer without looking anything up and explain your reasoning. Also write down which piece of data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A row that comes out in no answer (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "How many come out? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three answers: yes, no and not known (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does the missing data matter? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Searching a list where something is missing (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Did it answer or not? (5 min)"
+    },
+    "practica": {
+      "titulo": "Three queries that add up to the total (125 min)"
+    },
+    "error": {
+      "titulo": "The note left about the accesses (15 min)",
+      "pista": "For each statement ask what the condition gives on a row with no data. If it talks about an amount, count the rows instead of subtracting. If it draws a conclusion, look at which rows could disprove it."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (17 min)"
+    }
+  }
+}

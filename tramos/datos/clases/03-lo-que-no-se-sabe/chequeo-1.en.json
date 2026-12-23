@@ -1,0 +1,32 @@
+{
+  "original": "35b9f3a75c78",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club stores the age of its 10 members in a database. 2 haven’t been asked yet and that place isn’t filled in. You ask for the ones under 30 and 5 come out. Then you ask for the ones who are 30 or older. How many come out?",
+      "opciones": [
+        "5: they are all the ones who didn’t come out in the first request",
+        "3: there are 2 who come out in neither of the two requests",
+        "None: the database gives an error, because there are ages not filled in"
+      ],
+      "explicacion": "3 come out. For the 2 with no age it is not known whether they are under 30 or whether they are 30 or older. Neither condition gives true, and they come out in no request: 5 + 3 + 2 = 10. The first option is the most common mistake: it assumes that what doesn’t meet a condition meets the opposite one. The third would be lucky, because it would warn you. The database gives no error, and that is why it’s worth adding up."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Someone wants to know whether any customer is missing a phone number. They run `SELECT nombre FROM clientes WHERE telefono = NULL;` (name, customers, phone) and no row comes out. What do they know now?",
+      "opciones": [
+        "That every customer has a phone number written down",
+        "The same as before: that query comes up empty with any table",
+        "That the missing phone numbers are stored as an empty text"
+      ],
+      "explicacion": "The same as before. Comparing with NULL using `=` gives unknown on every row, whether or not it has a phone number, and `WHERE` lets none through. The first option reads the emptiness as an answer. The third makes up a cause: it may be true, but this query doesn’t show it. To find out you have to ask `WHERE telefono IS NULL` and, separately, `WHERE telefono = ''`."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In the `cuotas` (fees) table, the `deuda` (debt) column says 0 for Ana and NULL for Beto. A letter has to be sent to those who owe money. What can you say about the two?",
+      "opciones": [
+        "Ana doesn’t owe, according to what was written down; about Beto it is not known",
+        "Neither of them owes: 0 and NULL both mean “nothing”",
+        "The data is missing for both: a 0 is what is left if nobody fills it in"
+      ],
+      "explicacion": "Ana has a value written down, and that value is 0. In Beto’s row there is no value. The second option joins “owes zero” with “we don’t know how much they owe,” and Beto would be left with nobody reviewing it. The third doubts too much: with this table, where missing data is stored as NULL, a 0 is something that was written down. Whether what was written down is true is another matter, and the table doesn’t settle it."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "original": "2436701e3250",
+  "original": "76799aeebf89",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -71,11 +71,15 @@
     },
     "sqlite-expresiones": {
       "titulo": "SQLite: SQL Language Expressions",
-      "por_que": "Class 3. Read: §8, “The IN and NOT IN operators”. Has the table that explains what NOT IN gives when the list contains NULL."
+      "por_que": "Class 3. Read: §2, from the precedence table to IS and IS NOT, the paragraph on TRUE and FALSE in §14, and §8, “The IN and NOT IN operators”. Says what AND and OR give when one part is NULL, and has the table that explains what NOT IN gives when the list contains NULL."
     },
     "sqlite-null": {
       "titulo": "NULL Handling in SQLite Versus Other Database Engines",
       "por_que": "Classes 3 and 8. Read: the text and the first table. Shows that NULL does not behave the same in UNIQUE and in DISTINCT. The tests are from 2002, with changes from 2003: useful for SQLite, not for claiming what another engine does today."
+    },
+    "pg-logica": {
+      "titulo": "PostgreSQL 17, §9.1: Logical Operators",
+      "por_que": "Class 3. Read: all of it. Has the truth table for AND, OR and NOT with three values, and calls the third one “unknown”. It is the same one you get in SQLite."
     },
     "sqlite-rarezas": {
       "titulo": "Quirks, Caveats, and Gotchas In SQLite",

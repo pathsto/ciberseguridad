@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La columna `sector` de una tabla con 6 filas dice «A» en 2, «B» en 3 y es NULL en 1. ¿Cuántas filas trae `WHERE sector NOT IN ('A', NULL)`?",
+      "tipo": "opcion",
+      "opciones": [
+        "3: las de «B», que no están en la lista",
+        "4: las de «B» y la que no dice el sector",
+        "Ninguna: con esa lista la condición no llega a verdadero"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguna. Para las de «A» la condición es falsa. Para las de «B», «distinto de A» es verdadero y «distinto de NULL» es desconocido: unidos con `AND`, desconocido. Para la fila sin sector, todo es desconocido. La primera opción lee el NULL de la lista como si no estuviera; así sería con `NOT IN ('A')`. La segunda, además, lee NULL como un valor distinto de «A»."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Con la misma tabla, ¿por qué `WHERE sector IN ('A', NULL)` trae las 2 filas de «A» y no parece tener ningún problema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque las otras dan desconocido, y eso tampoco sale",
+        "Porque `IN` saca los NULL de la lista antes de comparar",
+        "Porque `IN` compara con `IS`, que siempre da verdadero o falso"
+      ],
+      "correcta": 0,
+      "explicacion": "Las 2 de «A» encuentran su valor y dan verdadero. Las otras 4 dan desconocido, no falso, y `WHERE` descarta las dos cosas por igual. El problema está, pero no se ve. La segunda opción predice bien qué filas salen y falla en otra cosa: si el NULL se sacara de la lista, `NOT IN` tampoco tendría problemas. La tercera tampoco: si comparara con `IS`, la fila sin sector saldría, porque encontraría el NULL de la lista."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una consulta tiene que avisar qué tarjetas de entrada siguen activas aunque su dueño ya no trabaje en el lugar. Hace un mes que no trae nada. Sabés que ayer se fue Lía y que nadie tocó su tarjeta. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotar que no hay tarjetas para dar de baja y seguir mirando cada semana",
+        "Mirar qué da la condición, parte por parte, en la fila de la tarjeta de Lía",
+        "Borrar de la tabla las filas que tengan algún NULL y volver a correrla"
+      ],
+      "correcta": 1,
+      "explicacion": "Mirar la fila de Lía. Es un caso que debería salir y no sale: muestra que el vacío no es una respuesta y, si mirás cada parte de la condición, dónde se pierde. La primera opción cree en el vacío cuando ya tenés un dato que lo contradice. La tercera puede hacer que la consulta traiga algo, pero destruye datos antes de saber si el problema era ese. Mientras tanto, la tarjeta de Lía se da de baja a mano: eso no depende de la consulta."
+    }
+  ]
+}

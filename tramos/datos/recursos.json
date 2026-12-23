@@ -194,7 +194,7 @@
       "url": "https://www.sqlite.org/lang_expr.html",
       "licencia": "dominio-publico",
       "idioma": "en",
-      "por_que": "Clase 3. Leído: §8, «The IN and NOT IN operators». Trae la tabla que explica qué da NOT IN cuando la lista contiene NULL.",
+      "por_que": "Clase 3. Leído: §2, desde la tabla de precedencia hasta IS e IS NOT, el párrafo de TRUE y FALSE del §14 y el §8, «The IN and NOT IN operators». Dice qué dan AND y OR cuando una parte es NULL y trae la tabla que explica qué da NOT IN cuando la lista contiene NULL.",
       "tipo": "documento",
       "revisado": null
     },
@@ -206,6 +206,17 @@
       "licencia": "dominio-publico",
       "idioma": "en",
       "por_que": "Clases 3 y 8. Leído: el texto y la primera tabla. Muestra que NULL no se comporta igual en UNIQUE y en DISTINCT. Las pruebas son de 2002, con cambios de 2003: sirven para SQLite, no para afirmar qué hace hoy otro motor.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-logica",
+      "titulo": "PostgreSQL 17, §9.1: Logical Operators",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/functions-logical.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: completo. Trae la tabla de verdad de AND, OR y NOT con tres valores y llama «unknown» al tercero. Es la misma que se obtiene en SQLite.",
       "tipo": "documento",
       "revisado": null
     },

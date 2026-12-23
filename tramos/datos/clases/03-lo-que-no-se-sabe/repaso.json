@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un depósito suena un aviso cuando **no** es cierto que «la puerta está cerrada **y** la luz está apagada». Ahora la puerta está cerrada y la luz, prendida. ¿Qué pasa con el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "No suena: la puerta, que es lo que más importa, está cerrada",
+        "No suena: para que suene tienen que fallar las dos cosas",
+        "Suena: con una de las dos partes falsa, la «y» entera es falsa"
+      ],
+      "correcta": 2,
+      "explicacion": "Suena. Como en la clase 1 de Lógica, una conjunción pide que se cumplan las dos partes. La luz está prendida, así que «cerrada y apagada» es falsa, y su negación es verdadera. La segunda opción niega cada parte por separado: eso sería «ni cerrada ni apagada», otra condición. La primera le da más peso a una parte, y la «y» no hace eso. Hoy vas a usar esta tabla con una novedad: a veces no se sabe si una de las partes es verdadera."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un club hay 12 socios. La lista del torneo tiene 5 y la de la excursión, 4. Nadie está en las dos. Alguien dice: «Entre las dos listas tenemos a todo el club». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es falso: hay 3 socios que no están en ninguna de las dos",
+        "Es cierto: si nadie se repite, cada socio está en una sola lista",
+        "Faltan datos: hay que ver los nombres para saber si queda alguien afuera"
+      ],
+      "correcta": 0,
+      "explicacion": "Es falso. Como en la clase 4 de Lógica, si dos conjuntos no comparten elementos, la unión tiene la suma de los dos: 5 + 4 = 9, y el club tiene 12. Quedan 3 en el complemento. La segunda opción confunde «nadie en dos listas» con «todos en alguna»: son dos condiciones distintas, y acá se cumple solo la primera. La tercera pide más de lo necesario: los nombres dicen quiénes son, pero para saber que faltan 3 alcanza con contar. Esa cuenta es la que vas a hacer hoy con las filas de una tabla."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un script corre con una cuenta común y pregunta `[ -d /srv/legajos/2025 ]`. Da falso, y el script escribe «La carpeta no existe». Vos sabés que esa cuenta no tiene el permiso `x` en `/srv/legajos`. ¿Qué pensás de ese mensaje?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es correcto: si existiera, la prueba daría verdadero para cualquier cuenta",
+        "Dice de más: la carpeta puede existir, y la cuenta no la puede ver",
+        "Es falso: la prueba dio falso por el permiso, así que la carpeta existe"
+      ],
+      "correcta": 1,
+      "explicacion": "Dice de más. Como en las clases 9 y 11 de Arquitectura, sin la `x` de `/srv/legajos` no se llega a lo que hay adentro, y `-d` contesta falso tanto si la carpeta no está como si no se pudo mirar. La primera opción olvida que la respuesta depende de quién pregunta. La tercera se va al otro extremo: el permiso explica el falso, pero no muestra que la carpeta esté. Con otra cuenta o con `sudo` se sabe. Ese falso junta «no» con «no pude mirar»; hoy vas a ver cómo una base de datos los separa."
+    }
+  ]
+}
