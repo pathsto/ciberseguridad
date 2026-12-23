@@ -223,7 +223,7 @@ Este es el informe que te pasan:
 
 Entregá:
 
-- un dictamen de cada punto: se sostiene, está equivocado o falta evidencia, y con qué dato;
+- un dictamen de cada punto: se sostiene, está equivocado o falta evidencia, y con qué dato (está equivocado si un dato lo contradice; falta evidencia si ningún dato lo decide);
 - una línea de tiempo en UTC con la conexión, la lectura y la subida, y la cuenta con la que corregiste el reloj;
 - dónde pondrías un segundo sensor, qué registro guardarías ahí, cuánto tiempo, para qué y quién lo leería;
 - qué seguiría sin verse con tus dos sensores.

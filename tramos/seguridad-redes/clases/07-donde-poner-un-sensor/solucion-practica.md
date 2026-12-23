@@ -121,7 +121,7 @@ La cuenta es 7 × 1,5 + 180 × 0,02 + 180 × 0,03 = 10,5 + 3,6 + 5,4 = **19,5 GB
 
 | Punto | Dictamen | Por qué |
 | --- | --- | --- |
-| 1 | Falta evidencia | Después del NAT, los tres equipos de `salas` y el propio router salen con la misma dirección. La lectura hace sospechar de `agente`, y no lo prueba |
+| 1 | Falta evidencia | Después del NAT, los equipos de `salas`, los de `deposito` y el propio router salen con la misma dirección. La lectura hace sospechar de `agente`, y no lo prueba |
 | 2 | Se sostiene | Terminó a las 02:08:30. Con la zona y sin el reloj daba 02:12:00, y parecía falso |
 | 3 | Equivocado | El 0 habla de lo que llegó a `borde`. Lo que va de `salas` a `deposito` no pasa por ahí: la conexión de B es un ejemplo |
 | 4 | Falta evidencia | `planos` y `copias` comparten subred. Nada de lo que se guardó ve lo que hay entre ellas |
@@ -130,6 +130,6 @@ La cuenta es 7 × 1,5 + 180 × 0,02 + 180 × 0,03 = 10,5 + 3,6 + 5,4 = **19,5 GB
 
 **El segundo sensor** va en `r`, en la interfaz de `salas`, antes del NAT. Alcanza con flujos: por ejemplo, 180 días, para saber qué equipo le habla a qué dirección, leídos por quien atiende los incidentes. No diría qué planos salieron: para acercarse a eso está el registro de `planos`, que hay que conservar y al que hay que arreglarle el reloj.
 
-**Seguiría sin verse** lo que se hablan `planos` y `copias`, y lo que se hablan los equipos de `salas` entre sí.
+**Seguiría sin verse** lo que se hablan `planos` y `copias`, y lo que se hablan los equipos de `salas` entre sí. Tampoco se sabría qué equipo de `deposito` sale a internet: no pasa por la interfaz de `salas`, y en `borde` su dirección ya está cambiada.
 
 El informe invita a comprar disco. Lo que faltaba era un lugar.

@@ -1,5 +1,5 @@
 ---
-original: 2c7c787b1792
+original: 28763a0b97b5
 ---
 # Four captures and six questions
 
@@ -228,7 +228,7 @@ This is the report you’re handed:
 
 Hand in:
 
-- a verdict on each point: it holds, it’s wrong or evidence is missing, and with which piece of data;
+- a verdict on each point: it holds, it’s wrong or evidence is missing, and with which piece of data (it’s wrong if a piece of data contradicts it; evidence is missing if no data settles it);
 - a timeline in UTC with the connection, the reading and the upload, and the calculation you used to correct the clock;
 - where you’d put a second sensor, which record you’d keep there, for how long, what for and who would read it;
 - what would still go unseen with your two sensors.

@@ -1,5 +1,5 @@
 {
-  "original": "b062d981431a",
+  "original": "2dd53f0d2582",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A circus has five questions. From the `boleteria` (box office), 1, 2 and 3 are answered. From the `carpa` (tent), 2 and 3. From the `camion` (truck), 4. Number 5, from none of them. There’s room for two sensors. What do you write down?",
@@ -11,7 +11,7 @@
       "explicacion": "`boleteria` and `camion` answer four. The first pair joins the two that answer the most separately, and `carpa` adds nothing: it stays at three. The third also gets to three. Writing down number 5 is part of the answer: otherwise, a few months from now someone will believe it’s being watched."
     },
     "c2-2": {
-      "enunciado": "A question says: “Which hosts talked to the appointments server in the last six months?”. Which record is enough?",
+      "enunciado": "A question says: “Which hosts talked to the appointments server in the last six months?”. Which is the smallest record that’s enough to answer it?",
       "opciones": [
         "Flows",
         "Headers",

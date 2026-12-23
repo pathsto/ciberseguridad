@@ -1,5 +1,5 @@
 ---
-original: ccd1c1ae0267
+original: 3aeb3e041871
 ---
 # Solution: four captures and six questions
 
@@ -124,7 +124,7 @@ The sum is 7 × 1.5 + 180 × 0.02 + 180 × 0.03 = 10.5 + 3.6 + 5.4 = **19.5 GB**
 
 | Point | Verdict | Why |
 | --- | --- | --- |
-| 1 | Evidence is missing | After NAT, the three hosts in `salas` and the router itself go out with the same address. The reading of the maps points suspicion at `agente`, and doesn’t prove it |
+| 1 | Evidence is missing | After NAT, the hosts in `salas`, those in `deposito` and the router itself all go out with the same address. The reading of the maps points suspicion at `agente`, and doesn’t prove it |
 | 2 | It holds | It ended at 02:08:30. With the zone and without the clock it came out as 02:12:00, and it looked false |
 | 3 | Wrong | The 0 speaks of what reached `borde`. What goes from `salas` to `deposito` doesn’t pass through there: the connection in B is an example |
 | 4 | Evidence is missing | `planos` and `copias` share a subnet. Nothing that was kept sees what goes on between them |
@@ -133,6 +133,6 @@ The sum is 7 × 1.5 + 180 × 0.02 + 180 × 0.03 = 10.5 + 3.6 + 5.4 = **19.5 GB**
 
 **The second sensor** goes on `r`, on the interface towards `salas`, before NAT. Flows are enough: for example, 180 days, to know which host talks to which address, read by whoever handles incidents. It wouldn’t say which maps left: the closest thing to that is the log on `planos`, which has to be kept and whose clock has to be fixed.
 
-**What would still go unseen** is what `planos` and `copias` say to each other, and what the hosts in `salas` say among themselves.
+**What would still go unseen** is what `planos` and `copias` say to each other, and what the hosts in `salas` say among themselves. You also couldn’t tell which host in `deposito` goes out to the internet: that traffic doesn’t pass through the `salas` interface, and at `borde` its address has already been changed.
 
 The report invites you to buy disk. What was missing was a place.
