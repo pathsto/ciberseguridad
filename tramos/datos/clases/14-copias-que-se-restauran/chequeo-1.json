@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un molino pasa 100 kilos de harina del silo al depósito. El programa resta en una tabla y suma en la otra, en una sola transacción. En ese momento alguien copia el archivo con `cp`. En la copia hay 100 kilos menos en total, y `integrity_check` da `ok`. ¿Qué es lo más probable?",
+      "opciones": [
+        "La copia tomó un cambio y el otro no; la base original puede estar bien",
+        "La base original perdió 100 kilos, y la copia muestra lo que pasó de verdad",
+        "La copia está completa, porque una mezcla no pasaría `integrity_check`"
+      ],
+      "correcta": 0,
+      "explicacion": "La copia tomó la resta y no la suma. `cp` leyó el archivo mientras SQLite escribía. La original tiene cómo terminar o volver atrás, así que hay que mirarla aparte antes de decir que perdió algo. El error más común es confiar en el `ok`: esa revisión mira cómo está armado el archivo, no si los kilos cierran."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un script de copias corre `VACUUM INTO` y recibe `database is locked`. ¿Qué tendría que hacer?",
+      "opciones": [
+        "Borrar el archivo `-journal` que quedó al lado, para destrabar la base",
+        "Copiar el archivo con `cp`, que no se traba, y dejar anotado el cambio",
+        "Esperar, probar de nuevo y avisar si después de varios intentos no pudo"
+      ],
+      "correcta": 2,
+      "explicacion": "Esperar y volver a probar. El mensaje dice que alguien está escribiendo: es justo cuando `cp` puede dar una mezcla. Anotar que se usó `cp` no la arregla. Borrar el `-journal` es lo peor: si el programa se corta, SQLite lo necesita para volver atrás, y sin él la base original puede quedar dañada. Y si no hubo copia, alguien se tiene que enterar."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Una copia nocturna usa `cp` sobre el archivo de SQLite. ¿Cuál de estas razones alcanza para decir que es segura?",
+      "opciones": [
+        "El archivo es chico y `cp` tarda menos de un segundo en copiarlo",
+        "El programa se cierra bien antes de copiar y nadie más abre la base",
+        "A la mañana siguiente la copia se abre y `integrity_check` contesta `ok`"
+      ],
+      "correcta": 1,
+      "explicacion": "Que nadie escriba mientras se copia y que la última escritura haya terminado bien. Es la condición que da la documentación de SQLite. Un segundo alcanza para que una transacción quede partida: con un archivo chico el riesgo baja, pero no desaparece. Y el `ok` de la mañana ya viste qué deja afuera."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "original": "2f3155c32663",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A veterinary clinic copies `turnos.db` (appointments) every night with `cp`. The program stays open and uses SQLite in WAL mode. They restored a copy: it opens, `integrity_check` gives `ok`, but the last thirty appointments of the day, which were confirmed, are missing. What is the most likely explanation and what would you change?",
+      "opciones": [
+        "The program never got to the `COMMIT`; you have to review how it saves the appointments",
+        "They were in `turnos.db-wal` and weren't copied; you have to copy with `VACUUM INTO`",
+        "They were lost when restoring; you have to restore the same copy again"
+      ],
+      "explicacion": "They were in the `-wal` file. In that mode, a confirmed change can take a while to move to the main file, and `cp` copied only that one. `VACUUM INTO` reads the whole database, with what's confirmed. The question rules out the first: the appointments had their `COMMIT`. The third repeats the same file, which never had them. Confirmed rows missing and everything looking healthy is the sign: nothing is broken, something was left out."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A water cooperative decided it can lose, at most, four hours of readings, and be down, at most, two. It copies at 0:00 and at 12:00. In the last rehearsal, with data of the real size, it took 40 minutes in total. What would you change first?",
+      "opciones": [
+        "The frequency of the copies: in the worst case it would lose almost twelve hours",
+        "The restore: 40 minutes is a lot if readings come in all day",
+        "Nothing: on average six hours would be lost and it's back in under one"
+      ],
+      "explicacion": "The frequency. If the database breaks at 11:59, the last copy is from 0:00: almost twelve hours, against the four they tolerate. The time to come back, 40 minutes, fits in the two hours: speeding it up doesn't recover a single reading. The average is no use for a maximum, and besides, six is already over four. They're two different numbers and they're fixed with different things."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Every night, a script restores the PostgreSQL backup on a newly created test server, with `createdb -T template0 prueba && psql -X prueba < copia.sql && echo \"restauración correcta\"`. Every morning “restauración correcta” (restore successful) appears. What does that message show?",
+      "opciones": [
+        "That the rows and the constraints are there, though the roles may be missing",
+        "That `psql` reached the end of the file; there may have been errors on the way",
+        "That there were no errors, because `&&` cuts the line as soon as something fails"
+      ],
+      "explicacion": "That it reached the end. `&&` looks at the exit code, and `psql` ends with 0 even if commands failed, unless it's asked for `ON_ERROR_STOP`. The first option describes something that can happen, but the message doesn't show it: if a `CREATE TABLE` fails, 0 comes out too. You still have to ask it to stop and, afterwards, compare rows, constraints and permissions."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. After restoring on a new machine, a theatre's application gets `permission denied for table funciones` (shows). With the administrator role every row can be seen. The restore log has several `role \"teatro_app\" does not exist`, and someone created that role afterwards. What do you do?",
+      "opciones": [
+        "I connect the application with the administrator role, which sees every row",
+        "I repeat `pg_dump` on the old server: the backup came out without the permissions",
+        "I restore into another new database, now that the role exists, and test with it"
+      ],
+      "explicacion": "Restore again, with the role already created. The commands that gave the permissions are in the backup: they failed because the role didn't exist, and creating it afterwards doesn't repeat them. That's why the second option is unnecessary. The first gets the application working by giving it power over everything, and leaves the other permissions unsolved. The final test is done by going in with `teatro_app`, not with the administrator."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A circus school keeps students and payments in SQLite, with the program open all day. Every hour, a script runs `cp circo.db /copias/circo.db`, always over the same file. `/copias` is on the same disk and the copy has permissions `-rw-r--r--`. It has never been restored. Whoever set it up says: “At most we lose an hour”. Without running anything, say whether they're right, which situations prove them wrong, what you'd change and in what order, and how you'd check it. Close with something your check wouldn't prove either.",
+      "respuesta_modelo": "It can't be claimed. An hour is what would be lost if the last copy exists, is consistent and is from before the problem, and none of that has been tested. What proves them wrong: 1) that `cp` copied in the middle of a transaction: a student without their payment, and it opens without complaint; 2) that the disk breaks: the database and the copy go together, and everything is lost; 3) that someone deletes payments at 10:50 and it's noticed at 11:10: the 11:00 copy has already overwritten the good one. Apart from that, any account on the machine that can get to `/copias` reads the students' data. I'd first change how it's copied: `VACUUM INTO` to a file with the date and time in its name, which fails and warns if it can't. Then, where and how many: several kept, and at least one somewhere else. And the permissions, `umask 077` in the script, with encryption if it leaves the machine. To check it I'd restore a copy into a new database, compare the contents of both tables, look for payments without a student, try a bad row and time it. That wouldn't prove that tomorrow's copies work, or that the one kept elsewhere can be read on the day it's needed: the rehearsal has to be repeated.",
+      "explicacion": "The sentence mixes how often it's copied with how much is lost. They match only if the last copy works. The most common mistake is to fix just one fault, almost always the `cp`, and leave the others: a perfect copy on the same disk, or overwritten every hour, doesn't help either. Another order of changes is also valid if it says which risk it tackles first. What can't be missing is the restore into a new database: without it, everything else is still a promise."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. To check a restored copy of a photo archive, someone joins the two tables by `id`. The LEFT JOIN that starts from the original finds 3 photos with no match in the copy. The one that starts from the copy finds none without a match. What can you claim?",
+      "opciones": [
+        "That the copy is missing 3 photos, and that the rest still has to be compared column by column",
+        "That the 3 are later than the copy, and that the others are the same in both",
+        "That the restore failed, because a good copy wouldn't leave photos without a match"
+      ],
+      "explicacion": "There are 3 missing and none extra: that's all a join by `id` looks at, as in class 4 of this stage. It doesn't say whether the ones that found a match have the same title or the same date. The second option adds two things nobody checked: why they're missing and that the rest matches. The third forgets that the original stayed in use: having new photos is to be expected. To separate the cases you have to look at when those three were loaded."
+    }
+  }
+}

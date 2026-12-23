@@ -1,5 +1,5 @@
 {
-  "original": "ac01ce5251a7",
+  "original": "89a3dcf0006b",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -141,6 +141,10 @@
       "titulo": "SQLite: VACUUM",
       "por_que": "Class 14. Read: §2.1. VACUUM INTO takes a consistent copy of a database in use. If it is interrupted halfway, the copy may be incomplete."
     },
+    "sqlite-wal": {
+      "titulo": "Write-Ahead Logging",
+      "por_que": "Class 14. Read: §§1, 2.1 and 4. In this mode, committed changes can stay in the -wal file for a while. It says that file is part of the database and that copying without it can lose committed transactions."
+    },
     "python-sqlite-es": {
       "titulo": "sqlite3: Python interface for SQLite databases (in Spanish)",
       "por_que": "Class 12, in Spanish. Read: the sections on the command-line interface, placeholders, the connection as a context manager, SQLite URIs and transaction control. It also gives a SQLite shell from Python 3.12, for anyone who cannot install another. Some paragraphs are still in English."
@@ -189,6 +193,18 @@
       "titulo": "PostgreSQL 17, §25.1: SQL Dump",
       "por_que": "Class 14. Read: §§25.1.1 and 25.1.2. States that pg_dump does not save roles, that they have to be created before restoring, and that psql carries on after an error unless told to stop."
     },
+    "pg-dump-opciones": {
+      "titulo": "PostgreSQL 17: pg_dump",
+      "por_que": "Class 14. Read: --create, --no-owner, --no-privileges and the notes. The permissions of the database itself, such as who can connect, go in the backup only with --create."
+    },
+    "pg-dump-roles": {
+      "titulo": "PostgreSQL 17: pg_dumpall",
+      "por_que": "Class 14. Read: --roles-only, --no-role-passwords and the notes. It copies the roles with their stored passwords, and warns that the administrator will give “role already exists” when restoring."
+    },
+    "pg-psql": {
+      "titulo": "PostgreSQL 17: psql",
+      "por_que": "Class 14. Read: “Exit Status” and the options -X, -1 and -v. It says psql ends with 0 if it reached the end and with 3 if an error stopped it with ON_ERROR_STOP."
+    },
     "pg-trigger": {
       "titulo": "PostgreSQL 17, §41.10: Trigger Functions",
       "por_que": "Class 15. Read: Examples 41.4, 41.5 and 41.7. Example 41.4 is the basis of the practice, but on update it stores only the new value: the class adds the old one."
@@ -232,6 +248,10 @@
     "copias-sib-es": {
       "titulo": "Back up and recover from information loss (in Spanish)",
       "por_que": "Class 14, in Spanish. Read: “Recuperación de la práctica” and “Otras consideraciones”. Says that what matters is being able to restore, not having made a copy. It is about files, not databases."
+    },
+    "nist-contingencia": {
+      "titulo": "Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1",
+      "por_que": "Class 14. Read: §3.2.1, where it defines RTO and RPO. It dates from 2010 and is written for United States federal agencies; both definitions are still in use. It says it is not subject to copyright and that attribution is appreciated."
     },
     "copias-321": {
       "titulo": "Data Backup Options",

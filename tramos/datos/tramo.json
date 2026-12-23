@@ -102,7 +102,8 @@
     {
       "numero": 14,
       "titulo": "Copias que se restauran",
-      "practica": "Leer el §1.2 de «How To Corrupt An SQLite Database File» y el §25.1 de la documentación de PostgreSQL, los dos en inglés. Copiar una base de SQLite en uso con VACUUM INTO y explicar qué riesgo tiene copiar solo el archivo en medio de una escritura. En la máquina virtual propia, hacer una copia con pg_dump, restaurarla en una base nueva, nunca sobre la original, y comparar filas, restricciones y permisos. Encontrar qué no viaja en esa copia, como los roles, y anotar cuánto tardó la restauración y qué cambios posteriores a la copia se perderían. Sin la máquina virtual, la parte de SQLite se hace completa."
+      "practica": "Leer el §1.2 de «How To Corrupt An SQLite Database File» y el §25.1 de la documentación de PostgreSQL, los dos en inglés. Copiar una base de SQLite en uso con VACUUM INTO y explicar qué riesgo tiene copiar solo el archivo en medio de una escritura. En la máquina virtual propia, hacer una copia con pg_dump, restaurarla en una base nueva, nunca sobre la original, y comparar filas, restricciones y permisos. Encontrar qué no viaja en esa copia, como los roles, y anotar cuánto tardó la restauración y qué cambios posteriores a la copia se perderían. Sin la máquina virtual, la parte de SQLite se hace completa.",
+      "carpeta": "14-copias-que-se-restauran"
     },
     {
       "numero": 15,

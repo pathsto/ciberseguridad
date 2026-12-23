@@ -386,6 +386,17 @@
       "revisado": null
     },
     {
+      "id": "sqlite-wal",
+      "titulo": "Write-Ahead Logging",
+      "autor": "Proyecto SQLite",
+      "url": "https://www.sqlite.org/wal.html",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: §§1, 2.1 y 4. En este modo los cambios confirmados pueden estar un tiempo en el archivo -wal. Dice que ese archivo es parte de la base y que, si se copia sin él, se pueden perder transacciones confirmadas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "python-sqlite-es",
       "titulo": "sqlite3: interfaz de Python para bases SQLite",
       "autor": "Python Software Foundation",
@@ -518,6 +529,39 @@
       "revisado": null
     },
     {
+      "id": "pg-dump-opciones",
+      "titulo": "PostgreSQL 17: pg_dump",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/app-pgdump.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: --create, --no-owner, --no-privileges y las notas. Los permisos de la base misma, como quién puede conectarse, van en la copia solo con --create.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-dump-roles",
+      "titulo": "PostgreSQL 17: pg_dumpall",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/app-pg-dumpall.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: --roles-only, --no-role-passwords y las notas. Copia los roles con sus contraseñas guardadas, y avisa que el administrador va a dar «role already exists» al restaurar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pg-psql",
+      "titulo": "PostgreSQL 17: psql",
+      "autor": "The PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/17/app-psql.html",
+      "licencia": "PostgreSQL License",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: «Exit Status» y las opciones -X, -1 y -v. Dice que psql termina con 0 si llegó al final y con 3 si un error lo cortó con ON_ERROR_STOP.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "pg-trigger",
       "titulo": "PostgreSQL 17, §41.10: Trigger Functions",
       "autor": "The PostgreSQL Global Development Group",
@@ -635,6 +679,17 @@
       "licencia": "CC-BY-SA-4.0",
       "idioma": "es",
       "por_que": "Clase 14, en español. Leído: «Recuperación de la práctica» y «Otras consideraciones». Dice que lo que importa es poder restaurar, no haber copiado. Habla de archivos, no de bases de datos.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-contingencia",
+      "titulo": "Contingency Planning Guide for Federal Information Systems, SP 800-34 Rev. 1",
+      "autor": "Marianne Swanson, Pauline Bowen, Amy Wohl Phillips, Dean Gallup y David Lynes, NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: el §3.2.1, donde define RTO y RPO. Es de 2010 y está escrita para organismos federales de Estados Unidos; las dos definiciones siguen en uso. Dice que no tiene derechos de autor y agradece la atribución.",
       "tipo": "documento",
       "revisado": null
     },
