@@ -1,5 +1,5 @@
 {
-  "original": "b10f97245572",
+  "original": "02938ba0de40",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. On a school’s new machine, `boletines.sh` exits with 1 and this message: `./boletines.sh: line 14: pdftotext: command not found`. On the old one it’s been working for a year. Which correction leaves the setup ready for the next one?",
@@ -20,19 +20,19 @@
       "explicacion": "The file the script writes. With the same arguments it should say the same on both; if it doesn’t, the contents depend on something else, or someone touched it. The other two differences are the ones you expect from two machines: each has its own name and its own identifier. If `machine-id` came out the same, that would indeed stand out: it would suggest a clone. It isn’t about how many differences there are, but about which ones shouldn’t be there."
     },
     "final-3": {
-      "enunciado": "Fictional case. A script writes `listen 192.168.0.20:7000;` in a service’s configuration, so that the club’s other computers can use it. 192.168.0.20 is the first machine’s address. On the second, which has another one, the service doesn’t start: it can’t use an address that isn’t its own. The first one is still on. What do you do?",
+      "enunciado": "Fictional case. A script writes `listen 192.168.0.20:7000;` in a service’s configuration, so that the club’s other computers can use it. 192.168.0.20 is the first machine’s address. On the second, which has another one, the service doesn’t start: it can’t use an address that isn’t its own. The first one is still on. Each machine is also on another network, the visitors’ one, and the club decided the service can’t be reached from there. What do you do?",
       "opciones": [
-        "Have the script receive the address as a parameter, and run it on the second with the one that belongs to it",
+        "Have the script receive the address as a parameter, and run it on each machine with its own",
         "Give the second the address 192.168.0.20, so the script works without touching a line of it",
         "Change the address to `0.0.0.0` in the script, so it’s valid for any machine where it’s run"
       ],
-      "explicacion": "The parameter. The address is data about the machine, and it was written as if it were always the same. The second option fits the machine to the script and puts two machines with the same address on the same network: requests may reach either of them. The third works everywhere and changes something else: it accepts connections on every address the machine has, not just on the chosen one. It may be a good decision, but it’s a decision about who can reach the service, not a fix for this error."
+      "explicacion": "The parameter. The address is data about the machine, and it was written as if it were always the same. The second option fits the machine to the script and puts two machines with the same address on the same network: requests may reach either of them. The third works everywhere and changes something else: it accepts connections on every address the machine has, not just on the chosen one. Here it would open the service to the visitors’ network, which the club decided to keep out. Without that decision it could be a valid option."
     },
     "final-4": {
       "enunciado": "Fictional case. At the end of a new installation, the sheet asks for `find /srv/coro -name '*.pdf' 2>/dev/null | wc -l` to count the scores. On the first machine it gives 42. On the second, with your account, it gives 0. What can you state?",
       "opciones": [
         "That the copy failed: there are no scores on the second machine, and they have to be copied again",
-        "That your account counted none: they may be missing or it may not be let in, and `2>/dev/null` covered up that warning",
+        "That your account counted none: they may be missing or out of its reach, and `2>/dev/null` hid that warning",
         "That the count is right, because the command showed no errors: the wrong one is the first machine’s 42"
       ],
       "explicacion": "That you didn’t see them, which is less. As in classes 11 and 12, an empty result may mean “there aren’t any” or “I’m not allowed to see them.” If `/srv/coro` was left at 700, `find` can’t go in, it writes an error that the sheet sends to `/dev/null`, and the count gives 0. Copying them again without looking may change nothing. The third confuses “it showed no errors” with “there weren’t any”: the command asks for them not to be seen. You repeat it with an account that can go in, or without covering up the errors, and you also compare which permissions the folder was left with."
@@ -47,7 +47,7 @@
       "opciones": [
         "That the scripts enabled it properly and that on the second one the reboot erased that change",
         "That the configuration was written and not loaded: on rebooting, the previous one applied again",
-        "That on the first one someone enabled it by hand, and that the step isn’t in the scripts or in the sheet"
+        "That on the first one someone enabled it by hand, a step the scripts and the sheet don’t have"
       ],
       "explicacion": "That the step is missing. `disabled` says that nobody asked for it to start with the machine, and the first one does: someone did it there and didn’t note it down. The first option clashes with how enabling works: it’s a change saved on disk, and rebooting doesn’t undo it. The second confuses two things from class 13: on starting, a service reads what’s written, and here the problem is that it didn’t even start. No run would have shown it without a reboot: that’s why that test goes in the sheet. You add the step to the script and start from scratch."
     }

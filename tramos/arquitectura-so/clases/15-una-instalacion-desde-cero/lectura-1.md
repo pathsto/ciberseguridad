@@ -22,7 +22,7 @@ No cualquier máquina contesta la segunda pregunta. Lo que importa es qué trae 
 | --- | --- | --- |
 | La misma, otra vez | Todo | Que se puede repetir |
 | Un clon hecho hoy | Todo: el disco es una copia | Que el clon arranca y sigue andando |
-| Una snapshot de la primera, de antes de instalar nginx | La carpeta de la clase 9, las cuentas, lo que hayas instalado antes | Que alcanza **desde ahí** |
+| Una snapshot de la primera, de antes de instalar nginx: un estado guardado al que se puede volver | La carpeta de la clase 9, las cuentas, lo que hayas instalado antes | Que alcanza **desde ahí** |
 | Una instalación nueva | Nada, salvo lo que elijas igual al instalar | Que alcanza lo escrito, desde un Debian recién instalado |
 
 La última es la que más cuesta y la que más dice. La anteúltima queda a mitad de camino: sirve si anotás desde dónde partió. Un clon parece otra máquina, y para esta pregunta es la misma.
@@ -37,7 +37,7 @@ El sobrino hace una lista de lo que la primera máquina ya tenía y nadie había
 | --- | --- | --- |
 | `/srv/ferreteria/precios`, desde la clase 9 | No está | En el 2, antes de cambiar nada |
 | `lista.txt` adentro | No está | Recién en el 3: el 2 mira la carpeta, no la lista |
-| Carpetas en 751 y 755 | Quedan como las cree la cuenta que las haga | En el 3, con un 403 |
+| Carpetas en 751 y 755 | Quedan como las cree la cuenta que las haga | En el 3, con un 403, **si quedaron cerradas para las demás cuentas** |
 | nginx y curl ya instalados | Hay que bajarlos | En el 1, si no hay red |
 | Los scripts con permiso de ejecución | Puede perderse al copiarlos | Antes de la primera línea del script |
 | El 8080 sin otro sitio | Puede haber otro | **Quizás en ningún lado** |

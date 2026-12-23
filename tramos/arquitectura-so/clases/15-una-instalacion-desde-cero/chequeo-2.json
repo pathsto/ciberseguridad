@@ -6,7 +6,7 @@
       "tipo": "opcion",
       "opciones": [
         "Cortó `update`, porque ahí está el primer mensaje: hay que cambiar los repositorios y no seguir con `install`",
-        "Cortó `install`, y hay que arreglar la red: el aviso de `update` ya mostraba que no se había podido bajar algo",
+        "Cortó `install`, y hay que arreglar la red: `update` ya había avisado que algo no se pudo bajar",
         "Cortó `install`, y hay que sacar nginx de la lista: el error dice que ese paquete no se encuentra"
       ],
       "correcta": 1,
@@ -14,7 +14,7 @@
     },
     {
       "id": "c2-2",
-      "enunciado": "Caso ficticio. En una máquina nueva corrés `./montar.sh` y ves `Permission denied`, con código 126. Alguien propone darles permisos más abiertos a las carpetas que el script iba a crear. ¿Qué le contestás?",
+      "enunciado": "Caso ficticio. En una máquina nueva corrés `./montar.sh` y ves `bash: ./montar.sh: Permission denied`, con código 126. Alguien propone darles permisos más abiertos a las carpetas que el script iba a crear. ¿Qué le contestás?",
       "tipo": "opcion",
       "opciones": [
         "Que tiene razón: el script llegó a una carpeta donde no puede escribir, y por eso se detuvo",
@@ -22,7 +22,7 @@
         "Que el script no llegó a empezar: lo que no se puede ejecutar es el propio `montar.sh`"
       ],
       "correcta": 2,
-      "explicacion": "Que no llegó a empezar. El 126 lo pone Bash cuando encuentra el archivo y no lo puede ejecutar; lo más común es que al copiarlo haya perdido la `x`. Las otras dos opciones se dejan llevar por las palabras del mensaje, que son las mismas que daría un `mkdir` sin permiso. La diferencia está en quién lo escribió y con qué código. Si hubiera fallado un `mkdir` de adentro, el 126 no aparecería: verías el código que haya elegido el script. Abrir permisos de más no arregla esto y deja otro problema."
+      "explicacion": "Que no llegó a empezar. El 126 lo pone Bash cuando encuentra el archivo y no lo puede ejecutar; lo más común es que al copiarlo haya perdido la `x`. Las otras dos opciones se dejan llevar por las palabras del mensaje, que son las mismas que daría un `mkdir` sin permiso. La diferencia está en quién lo escribió, a quién nombra y con qué código. Si hubiera fallado un `mkdir` de adentro, el 126 no aparecería: verías el código que haya elegido el script. El mensaje nombra a `montar.sh`: ese es el dato que decide. Un script que sí empezó también puede salir con 126, si lo último que hizo fue llamar a otro archivo sin permiso de ejecución; ahí el mensaje nombraría al otro. Abrir permisos de más no arregla esto y deja otro problema."
     },
     {
       "id": "c2-3",

@@ -1,5 +1,5 @@
 ---
-original: 2c95af414788
+original: 2a180f987555
 ---
 # A reference solution
 
@@ -54,9 +54,9 @@ salida: 1
 
 ```bash
 #!/bin/bash
-# 0-requisitos.sh: mira lo que los otros tres necesitan y ninguno crea.
-# No cambia nada. Uso: 0-requisitos.sh RAIZ PUERTO   (los mismos que en 2-sitio.sh)
-# Sale con 0 si no encontró faltas, 1 si falta algo, 2 si se lo llamó mal.
+# 0-requisitos.sh: looks at what the other three need and none of them creates.
+# Changes nothing. Usage: 0-requisitos.sh RAIZ PUERTO   (the same as in 2-sitio.sh)
+# Exits with 0 if it found nothing missing, 1 if something is, 2 if called wrongly.
 
 if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
   echo "Uso: $0 RAIZ PUERTO (RAIZ empieza con /)" >&2
@@ -77,12 +77,12 @@ falta() {
   echo "falta: $1" >&2
   faltas=1
 }
-# otros RUTA PERMISO: ¿la clase de las demás cuentas tiene ese permiso?
+# otros PATH PERMISSION: does the class of the other accounts have that permission?
 otros() {
   [ -n "$(find "$1" -prune -perm "-$2" 2>/dev/null)" ]
 }
 
-# Los datos de Marta, y que www-data llegue a leerlos
+# Marta's data, and whether www-data can get to read them
 if [ ! -f "$datos/lista.txt" ]; then
   falta "$datos/lista.txt, o no la puedo ver"
 else
@@ -92,7 +92,7 @@ else
   otros "$datos/lista.txt" 004 || falta "la r para las demás cuentas en $datos/lista.txt"
 fi
 
-# Otro sitio activo con la misma dirección y el mismo puerto
+# Another active site with the same address and the same port
 for otro in "$activos"/*; do
   if [ -f "$otro" ] && [ "$otro" != "$activos/ferreteria" ] &&
     grep -Eq "127\.0\.0\.1:$puerto([^0-9]|\$)" "$otro"; then
@@ -138,7 +138,7 @@ falta: la r para las demás cuentas en /tmp/otra/srv/ferreteria/precios/lista.tx
 2 and 3 needed several runs to show the same. Its limits:
 
 - It looks at the permissions of “the other accounts,” which is the class that applies to `www-data` if it isn’t the owner or in the group. With other owners it may warn too much.
-- It may warn because of a commented-out line, and it doesn’t find a port taken by **another program**: `sudo ss -ltnp` shows that. I didn’t put it in the script because on the second run the one that has the port is nginx, and you have to be able to tell them apart.
+- It may warn because of a commented-out line, and it doesn’t find a port taken by **another program**: `sudo ss -ltnp` shows that. I didn’t put it in the script because on the second run the one that has the port is nginx, and you have to be able to tell them apart. That’s why the sheet asks for it, the first time and before 0.
 - Finding nothing missing doesn’t prove there’s nothing else: it goes over the ones we’ve already learned. The next one gets added here.
 
 **What changes in `ORDEN.md`.** The rest stays the same:
@@ -157,14 +157,30 @@ Before starting, on a new machine
     sudo chmod 644 /srv/ferreteria/precios/lista.txt
 
 To rehearse, without sudo and without touching the server
-1. Create /tmp/otra with etc and srv, both set to 755, and the imitator in /tmp/imita.
-2. The same five commands for the list, without sudo and with /tmp/otra in front.
+1. The practice's imitator, in /tmp/imita under its three names. The new machine:
+     mkdir -p /tmp/otra/etc /tmp/otra/srv
+     chmod 755 /tmp/otra /tmp/otra/srv
+2. A test list, in a separate folder so as not to overwrite Marta's:
+     mkdir -p ~/ensayo; cp *.sh ~/ensayo; cd ~/ensayo
+     echo "martillo 9800" > lista.txt
+   Then the same five commands for the list, without sudo and with /tmp/otra in front
+   of the paths that start with /srv.
 3. ./0-requisitos.sh /tmp/otra 8080
-4. Instead of 1, create sites-available, sites-enabled and default.
+4. Instead of 1:
+     mkdir -p /tmp/otra/etc/nginx/sites-available /tmp/otra/etc/nginx/sites-enabled
+     echo "server {
+         listen 80;
+         root /var/www/html;
+     }" > /tmp/otra/etc/nginx/sites-available/default
+     ln -s /tmp/otra/etc/nginx/sites-available/default /tmp/otra/etc/nginx/sites-enabled/default
 5. ./2-sitio.sh /tmp/otra 8080
 6. OTRA=/tmp/otra PATH="/tmp/imita:$PATH" ./3-servicio.sh 8080
+7. OTRA=/tmp/otra PATH="/tmp/imita:$PATH" curl -fsS http://127.0.0.1:8080/lista.txt | cmp - lista.txt
+   It writes nothing: it's the same list.
 
-Order on the server, one at a time and looking at each one's code
+Order on the server, from the scripts' folder, one at a time and looking at the code
+First time only, before anything else: sudo ss -ltnp doesn't show 8080.
+On later runs, nginx is the one that has it.
 0. sudo ./0-requisitos.sh / 8080
 1. sudo ./1-paquetes.sh
 2. sudo ./2-sitio.sh / 8080
@@ -179,7 +195,7 @@ What you expect at the end
 
 The commands for the list could also go in a script of their own. That’s defensible: they’re repeated the same way on every machine. What isn’t a good idea is for a script to **make up** the list.
 
-**Starting from scratch**, with that sheet, 0, 2 and 3 exited with 0 and the request showed `martillo 9800`. The hash of the site’s file starts with `a3dba4b84748`, as in classes 13 and 14. It proves that, with the same port, 2 wrote the same thing in another folder. It proves nothing about the links, the permissions, the list or nginx: the hash is of a single file.
+**Starting from scratch**, with that sheet, 0, 2 and 3 exited with 0 and `cmp` wrote nothing: the request delivered `martillo 9800`, the same as the test list. The hash of the site’s file starts with `a3dba4b84748`, as in classes 13 and 14. It proves that, with the same port, 2 wrote the same thing in another folder. It proves nothing about the links, the permissions, the list or nginx: the hash is of a single file.
 
 ## 4. Two machines that aren’t the same
 
@@ -189,6 +205,7 @@ The commands for the list could also go in a script of their own. That’s defen
 - **The first one had extras:** `strace` and the other programs, `sueldos.txt` (the salaries), `stock.txt`, `pedidos` and class 9’s accounts. They aren’t needed to publish the list, and it’s better for the salaries not to be on a server that doesn’t use them.
 - **They change the result:** `apache2`, with its service and port 80.
 - **The doubtful one: the owner.** With 751, 755 and 644, `www-data` reads just the same whether it belongs to marta or to root: today it doesn’t change what’s published. But if Marta has to edit the list, on the second one she can’t. It depends on what it’s being set up for, and you have to ask.
+- **The `nginx.service` link:** the text changes and the result doesn’t; on Debian 13 both paths lead to the same file. According to the code, installing the package creates it towards `/lib` and `systemctl enable`, towards `/usr/lib`. On the first one it was redone by hand in class 13; on the second, the installation’s was left. It fits best in the first group: it comes from each machine’s history.
 
 **2. The report.** The evidence supports that all four got to the end and that 8080 delivers a `lista.txt`. “The same,” no: the comparison shows a second web server, open on every address, that isn’t on the first one. None of the four scripts looks at that.
 
@@ -216,8 +233,8 @@ The commands for the list could also go in a script of their own. That’s defen
 
 ```bash
 #!/bin/bash
-# publicar.sh: pone un archivo de horarios en la carpeta que publica nginx.
-# Uso: publicar.sh RAIZ ORIGEN
+# publicar.sh: puts an opening-hours file in the folder nginx publishes.
+# Usage: publicar.sh RAIZ ORIGEN
 if [ "$#" -ne 2 ] || [[ "$1" != /* ]]; then
   echo "Uso: $0 RAIZ ORIGEN (RAIZ empieza con /)" >&2
   exit 2
@@ -240,8 +257,8 @@ It’s used like this: `sudo ./publicar.sh / /home/ivan/horarios/recepcion.txt`.
 
 In our own test, with a source that doesn’t exist it exits with 1 and doesn’t touch what was there; with one that does, it exits with 0 and the two end up the same.
 
-**The shortest test on the first machine.** Running it on `/tmp/otra`, empty, after moving the source file away for a moment: you expect a code other than 0, and it gives 0. Reading it is enough too: `hostname` and `/home/ivan` are two pieces of one machine’s data written inside it.
+**The shortest test on the first machine.** Putting a `hostname` that writes `otra-maquina` first in `PATH`, as with the imitator, and running it on `/tmp/otra`, empty. `cp` looks for `otra-maquina.txt`, doesn’t find it, and the script says `listo` and exits with 0. It shows both things, what it depends on and that it doesn’t stop, without moving any file that’s in use. Reading it helps too: `hostname` and `/home/ivan` are two pieces of one machine’s data written inside it.
 
 **Why not call it without arguments or with `/`.** In both cases the root ends up empty and the destination is the real `/srv`.
 
-> **Source:** `-prune` and `-perm`, from [find(1)](https://manpages.debian.org/trixie/findutils/find.1.en.html); the 126 and the 127, from [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html); what the package does if 80 is taken, from [nginx.postinst](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx.postinst/); the two-sites warning, from [ngx_http.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http.c); the paragraph about the codes, from “Shell Scripting” in [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. All of that is only linked. The scripts, the outputs and the reasoning are our own.
+> **Source:** `-prune` and `-perm`, from [find(1)](https://manpages.debian.org/trixie/findutils/find.1.en.html); the 126 and the 127, from [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html); what the package does if 80 is taken, from [nginx.postinst](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx.postinst/); where the `nginx.service` link leads, from [deb-systemd-helper](https://sources.debian.org/src/init-system-helpers/1.69~deb13u1/script/deb-systemd-helper/), in Debian 13, and from [install.c](https://github.com/systemd/systemd/blob/v257/src/shared/install.c), in systemd 257; the two-sites warning, from [ngx_http.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http.c); the paragraph about the codes, from “Shell Scripting” in [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. All of that is only linked. The scripts, the outputs and the reasoning are our own.

@@ -26,15 +26,15 @@
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. Un script escribe `listen 192.168.0.20:7000;` en la configuración de un servicio, para que lo consulten las otras computadoras del club. 192.168.0.20 es la dirección de la primera máquina. En la segunda, que tiene otra, el servicio no arranca: no puede usar una dirección que no es suya. La primera sigue encendida. ¿Qué hacés?",
+      "enunciado": "Caso ficticio. Un script escribe `listen 192.168.0.20:7000;` en la configuración de un servicio, para que lo consulten las otras computadoras del club. 192.168.0.20 es la dirección de la primera máquina. En la segunda, que tiene otra, el servicio no arranca: no puede usar una dirección que no es suya. La primera sigue encendida. Cada máquina está también en otra red, la de las visitas, y el club decidió que desde ahí no se llegue al servicio. ¿Qué hacés?",
       "tipo": "opcion",
       "opciones": [
-        "Que el script reciba la dirección como parámetro, y correrlo en la segunda con la que le corresponde",
+        "Que el script reciba la dirección como parámetro, y correrlo en cada máquina con la suya",
         "Darle a la segunda la dirección 192.168.0.20, así el script anda sin tocarle una línea",
         "Cambiar la dirección por `0.0.0.0` en el script, así vale para cualquier máquina donde se corra"
       ],
       "correcta": 0,
-      "explicacion": "El parámetro. La dirección es un dato de la máquina, y estaba escrito como si fuera siempre igual. La segunda opción acomoda la máquina al script y pone dos equipos con la misma dirección en la misma red: los pedidos pueden llegar a cualquiera de los dos. La tercera anda en todas partes y cambia otra cosa: acepta conexiones por todas las direcciones que tenga la máquina, no solo por la que se eligió. Puede ser una buena decisión, pero es una decisión sobre quién llega al servicio, no un arreglo de este error."
+      "explicacion": "El parámetro. La dirección es un dato de la máquina, y estaba escrito como si fuera siempre igual. La segunda opción acomoda la máquina al script y pone dos equipos con la misma dirección en la misma red: los pedidos pueden llegar a cualquiera de los dos. La tercera anda en todas partes y cambia otra cosa: acepta conexiones por todas las direcciones que tenga la máquina, no solo por la que se eligió. Acá abriría el servicio a la red de las visitas, que el club decidió dejar afuera. Sin esa decisión podría ser una opción válida."
     },
     {
       "id": "final-4",
@@ -62,7 +62,7 @@
       "opciones": [
         "Que los scripts lo hayan habilitado bien y que en la segunda el reinicio haya borrado ese cambio",
         "Que la configuración haya quedado escrita y sin cargar: al reiniciar volvió a valer la anterior",
-        "Que en la primera alguien lo haya habilitado a mano, y que ese paso no esté en los scripts ni en la hoja"
+        "Que en la primera alguien lo haya habilitado a mano, un paso que no está en los scripts ni en la hoja"
       ],
       "correcta": 2,
       "explicacion": "Que falte ese paso. `disabled` dice que nadie pidió que arranque con la máquina, y la primera arranca: ahí alguien lo hizo y no lo anotó. La primera opción choca con cómo funciona habilitar: es un cambio guardado en el disco, y reiniciar no lo deshace. La segunda confunde dos cosas de la clase 13: al arrancar, un servicio lee lo que está escrito, y acá el problema es que ni siquiera arrancó. Ninguna corrida lo habría mostrado sin reiniciar: por eso esa prueba va en la hoja. Se agrega el paso al script y se empieza de cero."

@@ -1,5 +1,5 @@
 {
-  "original": "d59853fb660c",
+  "original": "80c8ea104b96",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. With some scripts you got a server working on a virtual machine you’ve been using for months. You want to know whether the scripts are enough to set up another one like it on a different computer. Which test tells you more?",
@@ -13,11 +13,11 @@
     "c1-2": {
       "enunciado": "Go back to the nephew. On the second machine he hasn’t run 1 yet. He creates the folder `/srv/ferreteria/precios`, empty, and runs 2 again. What happens?",
       "opciones": [
-        "It stops again, with 1: now `sites-available` is missing, which was already missing before and the first message didn’t name",
+        "It stops again, with 1: `sites-available` is missing; it was missing before too",
         "It exits with 0: the only missing requirement was the folder, and the previous message had gone over them all",
         "It stops again, with 1: the folder is empty, and 2 checks that Marta’s list is inside"
       ],
-      "explicacion": "It stops at the next requirement. 2 goes through the folders in order and exits at the first one it doesn’t find. Without nginx installed, `/etc/nginx/sites-available` isn’t there either. The second option reads “this is missing” as “only this is missing.” The third credits 2 with a check it doesn’t do: it looks at the folder, not at what’s inside. The missing list won’t show until 3."
+      "explicacion": "It stops at the next requirement. 2 goes through the folders in order and exits at the first one it doesn’t find. Without nginx installed, `/etc/nginx/sites-available` isn’t there either, and it wasn’t before, even though the first message didn’t name it. The second option reads “this is missing” as “only this is missing.” The third credits 2 with a check it doesn’t do: it looks at the folder, not at what’s inside. The missing list won’t show until 3."
     },
     "c1-3": {
       "enunciado": "Fictional case. A library’s script works on the machine where it was written. Before taking it to another one, you read it looking for data about the first. Which of these lines worries you?",

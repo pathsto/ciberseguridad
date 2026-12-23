@@ -2,7 +2,7 @@
 
 ## El arreglo que esconde el problema
 
-Caso ficticio. En la segunda máquina, el 3 falla: `curl` informa un 403. El sobrino mira los permisos, escribe `sudo chmod 755 /srv/ferreteria/precios`, corre otra vez el 3 y ve `listo`. «Resuelto», dice.
+Caso ficticio. En la segunda máquina, el 3 falla: `curl` informa un 403. El sobrino mira los permisos, escribe `sudo chmod 755 /srv/ferreteria /srv/ferreteria/precios`, corre otra vez el 3 y ve `listo`. «Resuelto», dice.
 
 Lo que quedó resuelto es **esa** máquina. Los scripts y la hoja dicen lo mismo que antes. En la tercera, el 403 va a volver. Y la segunda ya no sirve para probar nada: ahora también tiene algo que nadie escribió, como la primera.
 
@@ -48,7 +48,7 @@ Con las cinco fotos de la clase 13 se puede comparar la primera máquina con la 
 - **La primera tenía algo de más.** Un programa que instalaste para otra clase. Se anota y no se copia.
 - **Cambia el resultado.** El archivo del sitio, los permisos del camino, los puertos abiertos. Se busca la causa.
 
-Lo que escribió el 2 con el mismo puerto tiene que dar el mismo hash en las dos. Y lo que ninguna foto mira, no se comparó: el contenido de la lista, por ejemplo.
+Lo que escribió el 2 con el mismo puerto tiene que dar el mismo hash, el número que se calcula con el contenido, en las dos. Y lo que ninguna foto mira, no se comparó: el contenido de la lista, por ejemplo.
 
 ## Una decisión para el chequeo
 

@@ -6,7 +6,7 @@
       "tipo": "opcion",
       "opciones": [
         "Que sí: todo lo que se hizo está escrito, y los cuatro scripts ya salieron con 0 en la misma máquina",
-        "Que todavía no se sabe: falta volver a la snapshot y ver si la hoja, tal como quedó, alcanza de punta a punta",
+        "Que todavía no se sabe: falta volver a la snapshot y seguir la hoja de punta a punta",
         "Que no: si hubo que arreglar algo después del 2, los scripts están mal y hay que escribirlos de nuevo"
       ],
       "correcta": 1,
@@ -19,7 +19,7 @@
       "opciones": [
         "Que `curl` reciba un 200 al pedir `lista.txt`, y no un 403 ni un 404",
         "Que el archivo `ferreteria` tenga el mismo hash que en la primera máquina",
-        "Que lo que entrega el 8080 sea igual, línea por línea, a la lista que dio Marta"
+        "Que lo que entrega el 8080 sea igual a la lista que dio Marta"
       ],
       "correcta": 2,
       "explicacion": "Comparar lo que se entrega con lo que se quería entregar. Las otras dos dan bien en este caso: `agenda` contesta con un 200, y el archivo `ferreteria` está escrito como corresponde, solo que nginx no lo elige. Son comprobaciones de un paso del camino. La que sirve al final mira lo mismo que va a mirar quien use el servidor. No reemplaza a las otras: dice que está mal, y las otras ayudan a encontrar por qué."

@@ -17,12 +17,12 @@
       "enunciado": "Volvé al sobrino. En la segunda máquina todavía no corrió el 1. Crea la carpeta `/srv/ferreteria/precios`, vacía, y corre otra vez el 2. ¿Qué pasa?",
       "tipo": "opcion",
       "opciones": [
-        "Se detiene otra vez, con 1: ahora falta `sites-available`, que ya faltaba antes y el primer mensaje no nombraba",
+        "Se detiene otra vez, con 1: falta `sites-available`, que ya faltaba antes",
         "Sale con 0: el único requisito que faltaba era la carpeta, y el mensaje anterior los había revisado todos",
         "Se detiene otra vez, con 1: la carpeta está vacía, y el 2 comprueba que adentro esté la lista de Marta"
       ],
       "correcta": 0,
-      "explicacion": "Se detiene en el requisito siguiente. El 2 recorre las carpetas en orden y sale en la primera que no encuentra. Sin nginx instalado, `/etc/nginx/sites-available` tampoco está. La segunda opción lee «falta esto» como «falta solo esto». La tercera le atribuye al 2 una comprobación que no hace: mira la carpeta, no lo que hay adentro. La lista que falta se va a notar recién en el 3."
+      "explicacion": "Se detiene en el requisito siguiente. El 2 recorre las carpetas en orden y sale en la primera que no encuentra. Sin nginx instalado, `/etc/nginx/sites-available` tampoco está, y no lo estaba antes, aunque el primer mensaje no lo nombrara. La segunda opción lee «falta esto» como «falta solo esto». La tercera le atribuye al 2 una comprobación que no hace: mira la carpeta, no lo que hay adentro. La lista que falta se va a notar recién en el 3."
     },
     {
       "id": "c1-3",

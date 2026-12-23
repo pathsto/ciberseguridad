@@ -133,7 +133,7 @@ falta: la r para las demás cuentas en /tmp/otra/srv/ferreteria/precios/lista.tx
 El 2 y el 3 necesitaron varias corridas para mostrar lo mismo. Sus límites:
 
 - Mira los permisos de «las demás cuentas», que es la clase que le toca a `www-data` si no es la dueña ni está en el grupo. Con otros dueños puede avisar de más.
-- Puede avisar por una línea comentada, y no encuentra un puerto ocupado por **otro programa**: eso lo muestra `sudo ss -ltnp`. No lo puse en el script porque en la segunda corrida el que ocupa el puerto es nginx, y hay que saber distinguirlo.
+- Puede avisar por una línea comentada, y no encuentra un puerto ocupado por **otro programa**: eso lo muestra `sudo ss -ltnp`. No lo puse en el script porque en la segunda corrida el que ocupa el puerto es nginx, y hay que saber distinguirlo. Por eso lo pide la hoja, la primera vez y antes del 0.
 - Que no encuentre faltas no prueba que no haya otras: revisa las que ya aprendimos. La próxima se agrega acá.
 
 **Lo que cambia en `ORDEN.md`.** El resto queda igual:
@@ -152,14 +152,30 @@ Antes de empezar, en una máquina nueva
     sudo chmod 644 /srv/ferreteria/precios/lista.txt
 
 Para ensayar, sin sudo y sin tocar el servidor
-1. Crear /tmp/otra con etc y srv, los dos en 755, y el imitador en /tmp/imita.
-2. Los mismos cinco comandos de la lista, sin sudo y con /tmp/otra adelante.
+1. El imitador de la práctica, en /tmp/imita con sus tres nombres. La máquina nueva:
+     mkdir -p /tmp/otra/etc /tmp/otra/srv
+     chmod 755 /tmp/otra /tmp/otra/srv
+2. Una lista de prueba, en una carpeta aparte para no pisar la de Marta:
+     mkdir -p ~/ensayo; cp *.sh ~/ensayo; cd ~/ensayo
+     echo "martillo 9800" > lista.txt
+   Después, los mismos cinco comandos de la lista, sin sudo y con /tmp/otra adelante
+   de las rutas que empiezan con /srv.
 3. ./0-requisitos.sh /tmp/otra 8080
-4. En lugar del 1, crear sites-available, sites-enabled y default.
+4. En lugar del 1:
+     mkdir -p /tmp/otra/etc/nginx/sites-available /tmp/otra/etc/nginx/sites-enabled
+     echo "server {
+         listen 80;
+         root /var/www/html;
+     }" > /tmp/otra/etc/nginx/sites-available/default
+     ln -s /tmp/otra/etc/nginx/sites-available/default /tmp/otra/etc/nginx/sites-enabled/default
 5. ./2-sitio.sh /tmp/otra 8080
 6. OTRA=/tmp/otra PATH="/tmp/imita:$PATH" ./3-servicio.sh 8080
+7. OTRA=/tmp/otra PATH="/tmp/imita:$PATH" curl -fsS http://127.0.0.1:8080/lista.txt | cmp - lista.txt
+   No escribe nada: es la misma lista.
 
-Orden en el servidor, uno por vez y mirando el código de cada uno
+Orden en el servidor, desde la carpeta de los scripts, uno por vez y mirando el código
+Solo la primera vez, antes de todo: sudo ss -ltnp no muestra el 8080.
+En las siguientes, el que lo tiene es nginx.
 0. sudo ./0-requisitos.sh / 8080
 1. sudo ./1-paquetes.sh
 2. sudo ./2-sitio.sh / 8080
@@ -174,7 +190,7 @@ Qué se espera al final
 
 Los comandos de la lista también podrían ir en un script propio. Es defendible: se repiten igual en cada máquina. Lo que no conviene es que un script **invente** la lista.
 
-**Empezando de cero**, con esa hoja, el 0, el 2 y el 3 salieron con 0 y el pedido mostró `martillo 9800`. El hash del archivo del sitio empieza con `a3dba4b84748`, como en las clases 13 y 14. Prueba que, con el mismo puerto, el 2 escribió lo mismo en otra carpeta. No prueba nada de los enlaces, de los permisos, de la lista ni de nginx: el hash es de un solo archivo.
+**Empezando de cero**, con esa hoja, el 0, el 2 y el 3 salieron con 0 y `cmp` no escribió nada: el pedido entregó `martillo 9800`, igual que la lista de prueba. El hash del archivo del sitio empieza con `a3dba4b84748`, como en las clases 13 y 14. Prueba que, con el mismo puerto, el 2 escribió lo mismo en otra carpeta. No prueba nada de los enlaces, de los permisos, de la lista ni de nginx: el hash es de un solo archivo.
 
 ## 4. Dos máquinas que no son iguales
 
@@ -184,6 +200,7 @@ Los comandos de la lista también podrían ir en un script propio. Es defendible
 - **La primera tenía de más:** `strace` y los otros programas, `sueldos.txt`, `stock.txt`, `pedidos` y las cuentas de la clase 9. Para publicar la lista no hacen falta, y es mejor que los sueldos no estén en un servidor que no los usa.
 - **Cambian el resultado:** `apache2`, con su servicio y el puerto 80.
 - **La dudosa: el dueño.** Con 751, 755 y 644, `www-data` lee igual sea de marta o de root: hoy no cambia lo que se publica. Pero si Marta tiene que editar la lista, en la segunda no puede. Depende de para qué se monta, y hay que preguntarlo.
+- **El enlace de `nginx.service`:** cambia el texto y no el resultado; en Debian 13 los dos caminos llevan al mismo archivo. Según el código, la instalación del paquete lo crea hacia `/lib` y `systemctl enable`, hacia `/usr/lib`. En la primera se rehízo a mano en la clase 13; en la segunda quedó el de la instalación. Va mejor en el primer grupo: viene de la historia de cada máquina.
 
 **2. El informe.** La evidencia sostiene que los cuatro llegaron al final y que el 8080 entrega un `lista.txt`. «Igual» no: la comparación muestra un segundo servidor web, abierto en todas las direcciones, que en la primera no está. Ninguno de los cuatro scripts mira eso.
 
@@ -235,8 +252,8 @@ Se usa así: `sudo ./publicar.sh / /home/ivan/horarios/recepcion.txt`. `cmp` sal
 
 En una prueba propia, con un origen que no existe sale con 1 y no toca lo que había; con uno que sí, sale con 0 y los dos quedan iguales.
 
-**La prueba más corta en la primera máquina.** Correrlo sobre `/tmp/otra`, vacía, después de mover por un momento el archivo de origen: se espera un código distinto de 0, y da 0. Leerlo también alcanza: `hostname` y `/home/ivan` son dos datos de una máquina escritos adentro.
+**La prueba más corta en la primera máquina.** Poner adelante en `PATH`, como con el imitador, un `hostname` que escriba `otra-maquina`, y correrlo sobre `/tmp/otra`, vacía. El `cp` busca `otra-maquina.txt`, no lo encuentra, y el script dice `listo` y sale con 0. Muestra las dos cosas, de qué depende y que no corta, sin mover ningún archivo que se use. Leerlo también sirve: `hostname` y `/home/ivan` son dos datos de una máquina escritos adentro.
 
 **Por qué no llamarlo sin argumentos ni con `/`.** En los dos casos la raíz queda vacía y el destino es el `/srv` de verdad.
 
-> **Fuente:** `-prune` y `-perm`, de [find(1)](https://manpages.debian.org/trixie/findutils/find.1.en.html); el 126 y el 127, de [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html); qué hace el paquete si el 80 está ocupado, de [nginx.postinst](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx.postinst/); el aviso de los dos sitios, de [ngx_http.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http.c); el párrafo sobre los códigos, de «Shell Scripting» en [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. Todo eso solo se enlaza. Los scripts, las salidas y el razonamiento son propios.
+> **Fuente:** `-prune` y `-perm`, de [find(1)](https://manpages.debian.org/trixie/findutils/find.1.en.html); el 126 y el 127, de [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html); qué hace el paquete si el 80 está ocupado, de [nginx.postinst](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx.postinst/); adónde lleva el enlace de `nginx.service`, de [deb-systemd-helper](https://sources.debian.org/src/init-system-helpers/1.69~deb13u1/script/deb-systemd-helper/), de Debian 13, y de [install.c](https://github.com/systemd/systemd/blob/v257/src/shared/install.c), de systemd 257; el aviso de los dos sitios, de [ngx_http.c](https://github.com/nginx/nginx/blob/release-1.26.3/src/http/ngx_http.c); el párrafo sobre los códigos, de «Shell Scripting» en [Shell Tools and Scripting](https://missing.csail.mit.edu/2020/shell-tools/), CC BY-NC-SA 4.0. Todo eso solo se enlaza. Los scripts, las salidas y el razonamiento son propios.

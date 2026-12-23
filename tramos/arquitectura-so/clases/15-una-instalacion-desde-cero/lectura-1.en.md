@@ -1,5 +1,5 @@
 ---
-original: d01154cda37c
+original: 1b9afe13ce0e
 ---
 # Another machine is another question
 
@@ -27,7 +27,7 @@ Not just any machine answers the second question. What matters is what it comes 
 | --- | --- | --- |
 | The same one, again | Everything | That it can be repeated |
 | A clone made today | Everything: the disk is a copy | That the clone boots and keeps working |
-| A snapshot of the first one, from before nginx was installed | The class 9 folder, the accounts, whatever you’d installed before | That it’s enough **from there on** |
+| A snapshot of the first one, from before nginx was installed: a saved state you can go back to | The class 9 folder, the accounts, whatever you’d installed before | That it’s enough **from there on** |
 | A new installation | Nothing, except what you choose the same way when installing | That what’s written is enough, starting from a freshly installed Debian |
 
 The last one costs the most and says the most. The one before it is halfway: it’s useful if you write down where it started from. A clone looks like another machine, and for this question it’s the same one.
@@ -42,7 +42,7 @@ The nephew makes a list of what the first machine already had and nobody had wri
 | --- | --- | --- |
 | `/srv/ferreteria/precios`, since class 9 | It isn’t there | In 2, before anything changes |
 | `lista.txt` inside | It isn’t there | Not until 3: 2 looks at the folder, not at the list |
-| Folders set to 751 and 755 | They end up however the account that makes them creates them | In 3, with a 403 |
+| Folders set to 751 and 755 | They end up however the account that makes them creates them | In 3, with a 403, **if they ended up closed to the other accounts** |
 | nginx and curl already installed | They have to be downloaded | In 1, if there’s no network |
 | The scripts with execute permission | It can get lost when they’re copied | Before the script’s first line |
 | 8080 with no other site | There may be another one | **Maybe nowhere** |

@@ -1,11 +1,11 @@
 ---
-original: b3445dea14cb
+original: fc511d22ffb9
 ---
 # Correct the step, not the machine
 
 ## The fix that hides the problem
 
-Fictional case. On the second machine, 3 fails: `curl` reports a 403. The nephew looks at the permissions, types `sudo chmod 755 /srv/ferreteria/precios`, runs 3 again and sees `listo`. “Solved,” he says.
+Fictional case. On the second machine, 3 fails: `curl` reports a 403. The nephew looks at the permissions, types `sudo chmod 755 /srv/ferreteria /srv/ferreteria/precios`, runs 3 again and sees `listo`. “Solved,” he says.
 
 What’s solved is **that** machine. The scripts and the sheet say the same as before. On the third one, the 403 will be back. And the second one is no longer any use for testing: now it too has something nobody wrote down, like the first.
 
@@ -51,7 +51,7 @@ With class 13’s five pictures you can compare the first machine with the secon
 - **The first one had something extra.** A program you installed for another class. You write it down and don’t copy it.
 - **It changes the result.** The site’s file, the permissions along the path, the open ports. You look for the cause.
 
-What 2 wrote with the same port has to give the same hash on both. And whatever no picture looks at hasn’t been compared: the contents of the list, for example.
+What 2 wrote with the same port has to give the same hash, the number calculated from the contents, on both. And whatever no picture looks at hasn’t been compared: the contents of the list, for example.
 
 ## A decision for the check
 
