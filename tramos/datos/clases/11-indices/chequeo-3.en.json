@@ -1,0 +1,32 @@
+{
+  "original": "e22c6d0b1ae3",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An animal shelter creates an index on its visits table and compares a query’s listing with the one it had printed. There are the same 40 lines, but in another order. The query has no `ORDER BY`. What do you conclude?",
+      "opciones": [
+        "That the index was built wrong: it has to be deleted and created again",
+        "That someone changed data between one query and the other",
+        "That the answer is the same: the order was never asked for"
+      ],
+      "explicacion": "It’s the same answer. Without `ORDER BY`, the order depends on the path the database took, and the index changed the path. A change in the data would show in the lines, not in their order. If the shelter needs the list by date, it has to ask for it by date: its coming out that way now isn’t a promise either."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a table of 200,000 shipments, 188,000 have the status `entregado` (delivered) and 150 have `perdido` (lost). Both are searched for often. Which one does an index on `estado`, the status, help with?",
+      "opciones": [
+        "With `perdido`: it leaves almost the whole table unread",
+        "With `entregado`: it’s the one that returns the most rows",
+        "With both equally: the plan says SEARCH in each case"
+      ],
+      "explicacion": "With `perdido`: 150 rows instead of 200,000. With `entregado`, the part that gets searched is almost the whole table and there’s nothing to save. The second option thinks that where there’s more work there’s more to gain, but an index saves what is **not** read. The third stays with the word in the plan, which says how you get there and not how much is read."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A recycling plant loads 400 weighings a minute into a table that has six indexes. Four of them aren’t used by any query. What changes if those four are removed?",
+      "opciones": [
+        "The data in the columns those indexes stored is lost",
+        "Each new weighing is written in fewer places and space is freed",
+        "The queries that use the other two indexes become slower"
+      ],
+      "explicacion": "Less is written and space is freed. Each new row meant placing an entry in all six. The data is in the table: the index has a copy of some columns. The queries that use the other two stay the same, because those aren’t touched. Before removing them you have to check that really nobody uses them, not even the report someone asks for once a year."
+    }
+  }
+}

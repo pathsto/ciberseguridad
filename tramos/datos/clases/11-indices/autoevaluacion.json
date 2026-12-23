@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un estacionamiento tiene la tabla `estadias`, con un solo índice, sobre `(patente, entrada)`, y sin estadísticas. Se piden columnas que no están en el índice. ¿Cuál de estas condiciones obliga a recorrer todo?",
+      "tipo": "opcion",
+      "opciones": [
+        "`entrada >= '2026-05-01' AND patente = 'QX204'`",
+        "`entrada BETWEEN '2026-05-01' AND '2026-05-02'`",
+        "`patente = 'QX204'`, sin decir ninguna fecha"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: es la única que no fija la patente, y las entradas de esos dos días están repartidas entre todas las patentes. La primera puede parecer mal escrita porque nombra la entrada antes, pero el orden dentro del `WHERE` no importa: usa las dos columnas. La tercera usa solo la primera, y alcanza."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una empresa de ascensores tiene 80 técnicos y un año de visitas, repartidas de manera pareja. La pregunta es siempre «las visitas de **un** técnico en **un** mes». Con un índice sobre `(fecha, tecnico)` el plan dice SEARCH, y con uno sobre `(tecnico, fecha)`, también. ¿Cuál conviene para esa pregunta?",
+      "tipo": "opcion",
+      "opciones": [
+        "`(tecnico, fecha)`: lee solo las visitas de ese técnico en ese mes",
+        "`(fecha, tecnico)`: un mes achica más que un técnico",
+        "Cualquiera: si los dos planes dicen SEARCH, leen lo mismo"
+      ],
+      "correcta": 0,
+      "explicacion": "`(tecnico, fecha)`. Con el técnico fijo, sus fechas están juntas: se va al primer día del mes y se lee hasta el último. Con `(fecha, tecnico)` se va al mes y se leen las visitas de **los 80**, para quedarse con las de uno. La segunda opción se equivoca también en la cuenta: un mes deja 1 de cada 12 filas y un técnico, 1 de cada 80. Aunque fuera al revés, primero va la que se compara con `=`. La tercera se queda con la palabra del plan."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El script que instala la base de un archivo municipal crea un índice con `CREATE INDEX IF NOT EXISTS por_legajo ON prestamos (fecha, legajo)`. Alguien nota que las columnas están al revés, corrige esa línea a `(legajo, fecha)` y vuelve a correr el script en la misma base. Termina con código 0. ¿Qué índice hay ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos: el viejo y el nuevo, porque tienen columnas distintas",
+        "El nuevo: la línea corregida reemplaza al que tenía ese nombre",
+        "El viejo: ya había uno con ese nombre y la línea no hizo nada"
+      ],
+      "correcta": 2,
+      "explicacion": "El viejo. `IF NOT EXISTS` mira si hay un índice **con ese nombre**, no si tiene esas columnas. Como en la clase 14 de Arquitectura, que un script termine sin errores no dice en qué estado quedó la máquina: hay que mirarlo. Acá se mira con `SELECT sql FROM sqlite_master WHERE name = 'por_legajo'`, o con el plan de la consulta que tenía que mejorar. Para cambiarlo, primero `DROP INDEX por_legajo`, que no toca los datos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una tabla de 500 000 mensajes de un club, `leido` vale 1 en 496 000 y 0 en los demás. Hay un índice sobre `(leido)`. Un compañero muestra que `WHERE leido = 1` da SEARCH y dice: «Ya no recorre la tabla: la consulta quedó resuelta». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón, porque SEARCH visita solo una parte de las filas",
+        "Que esa parte es casi toda la tabla: conviene medir antes de darla por resuelta",
+        "Que el plan está mal: con tantas filas iguales SQLite tendría que decir SCAN"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Va a una parte, y esa parte son 496 000 de 500 000. Encima, por cada una puede tener que volver a la tabla. Contar pasos o medir el tiempo con el índice y sin él lo muestra. La primera opción es cierta palabra por palabra y no contesta si mejoró. La tercera supone que el plan mira los valores: sin estadísticas, SQLite no sabe cuántos hay de cada uno. Para `leido = 0`, el mismo índice sí ahorra."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una fábrica de hielo registra cada segundo la temperatura de 30 cámaras en la tabla `lecturas (id, momento, camara, grados)`. Entran 30 filas por segundo, todo el día. Una vez por semana, alguien pide las lecturas de **una** cámara durante **una** hora, y hoy espera cuatro minutos. Proponen tres índices: `(camara)`, `(momento)` y `(camara, momento)`. ¿Cuáles crearías y cuáles no? Decí qué plan esperás para esa consulta antes y después, cómo comprobarías que las filas son las mismas, qué medirías antes de dejarlo puesto y qué te haría dar marcha atrás.",
+      "respuesta_modelo": "Crearía solo `(camara, momento)`. La consulta fija la cámara y pide un rango de momentos: con ese orden, las 3 600 filas de esa hora quedan juntas. `(camara)` sobra, porque es el comienzo del otro. `(momento)` llevaría a la hora, pero leería las 30 cámaras, 108 000 filas, para quedarse con una. Si no hay otra consulta que lo pida, no lo crearía: cada índice se escribe 30 veces por segundo. Espero SCAN antes y SEARCH con las dos columnas después. Para comparar las filas, en una copia: la misma consulta sin el índice y con él, las dos con `ORDER BY momento, id`, y comparar los dos listados completos, no solo la cantidad. Antes de dejarlo mediría, en la copia y con filas que entren al mismo ritmo que en la fábrica, si la carga sigue llegando a tiempo, y cuánto espacio suma. Daría marcha atrás, con `DROP INDEX`, si la carga se atrasa o el espacio no alcanza. También revisaría si los cuatro minutos vienen de ahí: si después del índice la consulta sigue tardando, la causa era otra.",
+      "explicacion": "El error más probable es crear los tres «por las dudas»: en una tabla que recibe 30 filas por segundo, cada uno se paga todo el día para una consulta semanal. El segundo es dar por terminado el trabajo cuando el plan dice SEARCH: con `(momento)` también lo diría. No hay un número que decida solo. Si alguien prefiere no crear ninguno y esperar cuatro minutos por semana, la respuesta se sostiene si midió que la carga no aguanta otro índice."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Después de crear un índice, una persona compara dos listados de la misma consulta sin `ORDER BY`: el de antes y el de después. Tienen 212 líneas cada uno. ¿Qué comprobación le permite decir que las filas son las mismas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ver que los dos tienen 212 líneas y que la primera y la última coinciden",
+        "Ver que el plan de la consulta dice SEARCH y nombra el índice nuevo",
+        "Ordenar las líneas de los dos igual y ver que no haya ninguna diferencia"
+      ],
+      "correcta": 2,
+      "explicacion": "Ordenar los dos igual y comparar todo. La cantidad puede coincidir aunque falte una fila y sobre otra. Además, sin `ORDER BY` la primera y la última pueden cambiar sin que falte nada: esa prueba da falsas alarmas y también falsos permisos. El plan dice qué camino va a tomar, no qué filas devolvió. Conviene que cada línea lleve el `id`: así dos filas distintas nunca se ven iguales."
+    }
+  ]
+}

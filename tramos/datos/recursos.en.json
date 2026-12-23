@@ -1,5 +1,5 @@
 {
-  "original": "ebeeaf239ea5",
+  "original": "ea7e3e583ddb",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -120,6 +120,18 @@
     "sqlite-explain": {
       "titulo": "SQLite: EXPLAIN QUERY PLAN",
       "por_que": "Class 11. Read: §§1 and 1.1. Tells SCAN from SEARCH. It warns that the output format changes between versions: the practice compares those two words, not the exact text."
+    },
+    "sqlite-optimizador": {
+      "titulo": "The SQLite Query Optimizer Overview",
+      "por_que": "Class 11. Read: §2.1 and §6. Shows with examples which columns of an index are put to use depending on the condition, and explains the exception that only appears after ANALYZE."
+    },
+    "luke-dos-columnas-es": {
+      "titulo": "Use The Index, Luke: the right column order in multi-column indexes (Spanish edition)",
+      "por_que": "Class 11. Read: up to figure 2.1 and its explanation. Shows with another database what happens when you search only by the second column of an index."
+    },
+    "luke-dos-columnas-en": {
+      "titulo": "Use The Index, Luke: The right column order in multi-column indexes",
+      "por_que": "Class 11. The English edition of the same page."
     },
     "sqlite-sin-permisos": {
       "titulo": "SQL Features That SQLite Does Not Implement",
