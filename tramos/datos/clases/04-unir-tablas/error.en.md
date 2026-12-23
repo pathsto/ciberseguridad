@@ -1,5 +1,5 @@
 ---
-original: 4ac6354b1b35
+original: be997d4b6e97
 ---
 # The group’s notes
 
@@ -14,7 +14,7 @@ For each statement, decide whether it’s correct. For each one you mark as wron
 > 3. In that same result, the rows with `NULL` are the members who haven’t borrowed anything yet.
 > 4. Loan 4 wouldn’t find a match even if the member list had a row with the number as `NULL`.
 > 5. In the INNER JOIN by number, Nadia comes out twice: the member list has a duplicate.
-> 6. If an INNER JOIN gives as many rows as there are loans, they’re all there.
+> 6. Whichever column is used to join, if an INNER JOIN gives as many rows as there are loans, they’re all there.
 > 7. If ten new members and no loans are added, and none of the new ones has number 19, the INNER JOIN by number still gives three rows.
 > 8. If a LEFT JOIN that starts from loans gives more rows than there are loans, some loan found more than one member.
 > 9. The control count balancing doesn’t prove that each loan ended up with the right person.

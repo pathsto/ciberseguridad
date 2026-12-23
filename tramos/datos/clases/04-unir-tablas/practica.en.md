@@ -1,5 +1,5 @@
 ---
-original: 2e1473c2f683
+original: ae3d79359305
 ---
 # Predict, join and control
 
@@ -113,7 +113,7 @@ Both show the same rows and open the database read-only. The Python route also c
 - You want to start again: move `trabajo/` somewhere else and run `preparar.sh` again.
 
 1. In `trabajo/1-con-socio.sql`, below the comment, write the INNER JOIN. Run it, count the rows and note the number in your table from part 2.
-2. Do the same with the other four files. The order of the rows may differ from your paper: without `ORDER BY`, SQLite doesn’t promise any.
+2. Do the same with the other four files. The order of the rows may differ from your paper: without `ORDER BY`, SQLite doesn’t promise any. For the “Every pair” row, write the join without `ON` in a new file inside `trabajo/` and run it too.
 3. Write down what you expect `bash check.sh` to say, and run it. It tests your five queries with these tables and with similar ones it makes up on each run. `bien` means correct. If one says `MAL` (wrong), the number of rows missing (`faltan`) and extra (`sobran`) helps you see where to look in your drawing.
 4. Using the drawing, explain these three differences in one sentence each: between the INNER JOIN and the LEFT JOIN from loans, between the INNER JOIN and the LEFT JOIN from members, and between the two LEFT JOINs.
 5. In a copy of your file 4, change the column in the `WHERE` to `s.barrio`. Predict what changes, run it and explain where the extra row comes from.
@@ -126,14 +126,14 @@ Someone in the group prefers to join by the name written down, “because the nu
 
 1. Go back to paper and draw the new arrows, with the condition `p.anotado = s.nombre`. Predict how many rows the INNER JOIN gives and which loans come out more than once.
 2. Run `por-nombre.sql` on `trabajo/agrupacion.db`. Compare.
-3. The person who wrote it says: “There are nine loans and nine rows come out. It’s complete.” Write and run the query that shows the loans that did **not** find a member by name. Do the control count for both joins and fill in:
+3. The person who wrote it says: “There are nine loans and nine rows come out. It’s complete.” Write and run the query that shows the loans that did **not** find a member by name, in a new file inside `trabajo/`. Do the control count for both joins and fill in:
 
 | Join | With member | Without member | Sum | Loans | Does it balance? |
 | --- | --- | --- | --- | --- | --- |
 | By number | | | | | |
 | By name | | | | | |
 
-4. To make it balance, someone suggests `SELECT DISTINCT p.id, p.equipo, s.nombre` with the same join by name. Predict how many rows it gives, run it and redo the count. Is it fixed? Say who you would ask to return the item in loan 102.
+4. To make it balance, someone suggests `SELECT DISTINCT p.id, p.equipo, s.nombre` with the same join by name. Predict how many rows it gives, run it and redo the count. Is it fixed? Looking only at that result, can you say who to ask to return the item in loan 102?
 5. Loan 109 has no member number and by name it finds Renata. What would you do with that fact before assigning Renata the loan?
 
 **To pick up again:** save the two control counts and your answer to point 4.
@@ -142,7 +142,7 @@ Someone in the group prefers to join by the name written down, “because the nu
 
 **No help**, and without running anything until the end. Fictional case.
 
-A candle factory controls its furnaces from a panel. The `accesos` table records who got in on one day, with the time (`hora`) and the account (`cuenta`):
+A candle factory controls its furnaces from a panel. The `accesos` table records who got in on one day, with the time (`hora`) and the account (`cuenta`). The account names mean: `mesa`, desk; `soporte`, support; `prueba`, test; `archivo`, archive.
 
 | id | hora | cuenta |
 | --- | --- | --- |
@@ -182,6 +182,7 @@ Submit:
 - the rows that query gives, written by hand;
 - a verdict on each point: what the evidence supports and what it doesn’t;
 - the control count, and what it tells you about these tables;
+- whether the repeated rows can be fixed by joining on another column, as in part 4, and why;
 - the queries needed so that the report hides nothing, with the rows you expect from each;
 - what would have to be found out outside the database, and which access you would start with.
 

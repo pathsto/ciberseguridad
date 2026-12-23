@@ -110,7 +110,7 @@ Las dos muestran las mismas filas y abren la base solo para leer. La vía de Pyt
 - Querés empezar de nuevo: mové `trabajo/` a otro lugar y corré `preparar.sh` otra vez.
 
 1. En `trabajo/1-con-socio.sql`, debajo del comentario, escribí el INNER JOIN. Correlo, contá las filas y anotá el número en tu tabla de la parte 2.
-2. Hacé lo mismo con los otros cuatro archivos. El orden de las filas puede ser distinto del de tu papel: sin `ORDER BY`, SQLite no promete ninguno.
+2. Hacé lo mismo con los otros cuatro archivos. El orden de las filas puede ser distinto del de tu papel: sin `ORDER BY`, SQLite no promete ninguno. Para la fila «Todas las parejas», escribí la unión sin `ON` en un archivo nuevo dentro de `trabajo/` y correla también.
 3. Escribí qué esperás que diga `bash check.sh` y correlo. Prueba tus cinco consultas con estas tablas y con otras parecidas que inventa en cada corrida. Si una dice `MAL`, la cantidad de filas que faltan y que sobran te orienta sobre dónde mirar en tu dibujo.
 4. Explicá con el dibujo, en una frase cada una, estas tres diferencias: entre el INNER JOIN y el LEFT JOIN desde préstamos, entre el INNER JOIN y el LEFT JOIN desde socios, y entre los dos LEFT JOIN.
 5. En una copia de tu archivo 4, cambiá la columna del `WHERE` por `s.barrio`. Predecí qué cambia, correlo y explicá de dónde sale la fila de más.
@@ -123,14 +123,14 @@ Alguien de la agrupación prefiere unir por el nombre anotado, «porque el núme
 
 1. Volvé al papel y dibujá las flechas nuevas, con la condición `p.anotado = s.nombre`. Predecí cuántas filas da el INNER JOIN y qué préstamos salen más de una vez.
 2. Corré `por-nombre.sql` sobre `trabajo/agrupacion.db`. Compará.
-3. Quien la escribió dice: «Hay nueve préstamos y salen nueve filas. Está completo». Escribí y corré la consulta que muestra los préstamos que **no** encontraron socio por el nombre. Hacé la cuenta de control de las dos uniones y completá:
+3. Quien la escribió dice: «Hay nueve préstamos y salen nueve filas. Está completo». Escribí y corré la consulta que muestra los préstamos que **no** encontraron socio por el nombre, en un archivo nuevo dentro de `trabajo/`. Hacé la cuenta de control de las dos uniones y completá:
 
 | Unión | Con socio | Sin socio | Suma | Préstamos | ¿Cierra? |
 | --- | --- | --- | --- | --- | --- |
 | Por número | | | | | |
 | Por nombre | | | | | |
 
-4. Para que cierre, alguien propone `SELECT DISTINCT p.id, p.equipo, s.nombre` con la misma unión por nombre. Predecí cuántas filas da, correlo y rehacé la cuenta. ¿Quedó arreglado? Decí a quién le reclamarías el equipo del préstamo 102.
+4. Para que cierre, alguien propone `SELECT DISTINCT p.id, p.equipo, s.nombre` con la misma unión por nombre. Predecí cuántas filas da, correlo y rehacé la cuenta. ¿Quedó arreglado? Mirando solo ese resultado, ¿podés decir a quién reclamarle el equipo del préstamo 102?
 5. El préstamo 109 no tiene número de socio y por el nombre encuentra a Renata. ¿Qué harías con ese dato antes de cargarle el préstamo?
 
 **Para retomar:** guardá las dos cuentas de control y tu respuesta al punto 4.
@@ -179,6 +179,7 @@ Entregá:
 - las filas que da esa consulta, escritas a mano;
 - un dictamen de cada punto: qué sostiene la evidencia y qué no;
 - la cuenta de control, y qué te dice sobre estas tablas;
+- si las filas repetidas se arreglan uniendo por otra columna, como en la parte 4, y por qué;
 - las consultas que harían falta para que el informe no esconda nada, con las filas que esperás de cada una;
 - qué habría que averiguar fuera de la base, y sobre qué acceso empezarías.
 

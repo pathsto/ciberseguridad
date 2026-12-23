@@ -121,7 +121,7 @@ WHERE s.numero IS NULL;
 
 1. **No se sostiene.** Las siete filas son de cinco accesos. Faltan el 3 y el 6, y se repiten el 2 y el 7. Es el mismo empate de la parte 4.
 2. **La consulta no puede mostrar eso.** Un INNER JOIN saca justo los accesos cuya cuenta no figura. «Ninguna fila quedó sin persona» pasa siempre, haya o no cuentas desconocidas. Hay dos: `soporte` a las 09:40 y `prueba` a las 22:47.
-3. **No se puede afirmar.** Hubo **un** acceso a las 23:10, con la cuenta `mesa`, que figura a nombre de dos personas. Pudo ser una, la otra o alguien más que tuviera la clave.
+3. **No se puede afirmar.** Hubo **un** acceso a las 23:10, con la cuenta `mesa`, que figura a nombre de dos personas. Pudo ser una, la otra o alguien más que tuviera la contraseña.
 4. **La primera mitad es cierta para ese día y el resto no se sigue.** `archivo` no tiene accesos en esta tabla, que cubre un solo día. Además, el resultado del INNER JOIN no muestra ninguna cuenta sin accesos, así que ahí no se podía ver cuáles eran.
 
 **La cuenta de control:** 7 con responsable + 2 sin responsable = 9, y los accesos son 7. Se pasa por dos, los dos accesos de `mesa`.

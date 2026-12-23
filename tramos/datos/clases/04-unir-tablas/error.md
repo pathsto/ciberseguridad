@@ -11,7 +11,7 @@ Para cada afirmación, decidí si es correcta. Para cada una que marques como eq
 > 3. En ese mismo resultado, las filas con `NULL` son los socios que todavía no pidieron nada.
 > 4. El préstamo 4 no encontraría pareja aunque la lista de socios tuviera una fila con el número en `NULL`.
 > 5. En el INNER JOIN por número, Nadia sale dos veces: la lista de socios la tiene repetida.
-> 6. Si un INNER JOIN da tantas filas como préstamos hay, están todos.
+> 6. Sin importar por qué columna se una, si un INNER JOIN da tantas filas como préstamos hay, están todos.
 > 7. Si se agregan diez socios nuevos y ningún préstamo, y ninguno de los nuevos lleva el número 19, el INNER JOIN por número sigue dando tres filas.
 > 8. Si un LEFT JOIN que empieza por préstamos da más filas que préstamos hay, alguno encontró más de un socio.
 > 9. Que la cuenta de control cierre no prueba que cada préstamo haya quedado con la persona correcta.

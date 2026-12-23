@@ -8,7 +8,7 @@ Las equivocadas son la **3**, la **5** y la **6**. Las pruebas se corrieron con 
 
 **5. Nadia sale dos veces porque tiene dos préstamos.** Cada fila es una pareja, y a Nadia le llegan dos flechas. **Evidencia:** las dos filas tienen `id` distinto, 1 y 3. Además, `numero` es la clave: no puede haber dos filas con el 11. **Prueba mínima:** en `ejemplo.db`, `SELECT * FROM socios WHERE nombre = 'Nadia';` da una sola fila. **Qué hacía falta:** mirar qué cambia entre las dos filas antes de llamarlas repetidas.
 
-**6. El total puede coincidir por casualidad.** Uno que falta y uno que se repite se compensan. **Evidencia:** la unión por nombre de la parte 4 da nueve filas para nueve préstamos, y no están ni el 104 ni el 106. **Prueba mínima:** correr `por-nombre.sql` sobre `agrupacion.db` y mirar la columna `id`. **Qué hacía falta:** sumar los que encontraron y los que no: 9 + 2 no da 9.
+**6. El total puede coincidir por casualidad.** Uno que falta y uno que se repite se compensan. **Evidencia:** la unión por nombre de la parte 4 da nueve filas para nueve préstamos, y no están ni el 104 ni el 106. **Prueba mínima:** correr `por-nombre.sql` sobre `agrupacion.db` y mirar la columna `id`. **Qué hacía falta:** sumar los que encontraron y los que no: 9 + 2 no da 9. Uniendo por número sí alcanzaría, porque es la clave y ningún préstamo puede repetirse. La nota dice que vale con cualquier columna, y eso es falso.
 
 ## Las correctas que se les parecen
 

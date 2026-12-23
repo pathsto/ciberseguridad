@@ -1,5 +1,5 @@
 ---
-original: 5497659527a6
+original: 0cacd036d761
 ---
 # Solution: the group’s notes
 
@@ -11,7 +11,7 @@ The wrong ones are **3**, **5** and **6**. The tests were run with the lab files
 
 **5. Nadia comes out twice because Nadia has two loans.** Each row is a pair, and two arrows reach Nadia. **Evidence:** the two rows have a different `id`, 1 and 3. Besides, `numero` is the key: there can’t be two rows with 11. **Smallest test:** on `ejemplo.db`, `SELECT * FROM socios WHERE nombre = 'Nadia';` gives a single row. **What it took:** looking at what changes between the two rows before calling them duplicates.
 
-**6. The total can match by chance.** One that is missing and one that is repeated cancel out. **Evidence:** the join by name in part 4 gives nine rows for nine loans, and neither 104 nor 106 is there. **Smallest test:** run `por-nombre.sql` on `agrupacion.db` and look at the `id` column. **What it took:** adding up the ones that found a match and the ones that didn’t: 9 + 2 doesn’t give 9.
+**6. The total can match by chance.** One that is missing and one that is repeated cancel out. **Evidence:** the join by name in part 4 gives nine rows for nine loans, and neither 104 nor 106 is there. **Smallest test:** run `por-nombre.sql` on `agrupacion.db` and look at the `id` column. **What it took:** adding up the ones that found a match and the ones that didn’t: 9 + 2 doesn’t give 9. Joining by number it would be enough, because it’s the key and no loan can repeat. The note says it holds for any column, and that is false.
 
 ## The correct ones that look like them
 
