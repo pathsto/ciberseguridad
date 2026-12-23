@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una feria de trueque, un programa muestra la tabla `ofertas` en una pantalla y, cuando alguien toca una, cambia su columna `vista` con `UPDATE ofertas SET vista = true WHERE id = 7`. ¿Cuál es el permiso justo?",
+      "opciones": [
+        "`GRANT UPDATE ON ofertas TO pantalla;`, porque para cambiar una fila ya hay que poder leerla",
+        "`GRANT SELECT, UPDATE ON ofertas TO pantalla;`, porque son dos acciones y se dan por separado",
+        "`GRANT ALL ON ofertas TO pantalla;`, porque el programa trabaja con toda la tabla"
+      ],
+      "correcta": 1,
+      "explicacion": "`SELECT` y `UPDATE`. El programa muestra las ofertas y además busca la 7 por su `id`: las dos cosas leen. La primera opción tiene razón en que cambiar esa fila pide leerla, y se equivoca en que `UPDATE` ya lo incluya: sin `SELECT`, ese mismo `UPDATE` falla. `ALL` suma `INSERT`, `DELETE` y `TRUNCATE`, que nadie pidió. Pasá cada verbo de la necesidad a una acción y no agregues ninguna."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. `inventario` es un rol nuevo, sin permisos sobre ninguna tabla. Entra bien a la base y pide `SELECT * FROM estantes`, una tabla con 80 filas que creó otro rol. ¿Qué recibe?",
+      "opciones": [
+        "Las 80 filas: leer es lo mínimo, y lo que se da aparte es cambiar",
+        "Cero filas: la tabla se le muestra vacía hasta que le den permiso",
+        "Un error: leer también es un permiso, y nadie se lo dio"
+      ],
+      "correcta": 2,
+      "explicacion": "Un error. Sobre una tabla nueva, los roles que no son el dueño ni superusuarios no reciben nada, ni siquiera leer. La primera opción es la idea más común, y viene de sistemas donde todos ven y pocos cambian. La segunda sería peor que un error: haría creer que no hay estantes. Acá PostgreSQL avisa."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El lunes, el dueño corrió `GRANT SELECT, INSERT, UPDATE ON turnos TO agente;`. El martes quiso dejarlo solo leyendo y corrió `GRANT SELECT ON turnos TO agente;`. ¿Qué puede hacer el agente el miércoles?",
+      "opciones": [
+        "Leer, agregar y cambiar",
+        "Solo leer",
+        "Nada, hasta que se corrija la contradicción"
+      ],
+      "correcta": 0,
+      "explicacion": "Las tres cosas. `GRANT` suma, y el agente ya tenía `SELECT`: el martes no cambió nada. No hay contradicción, porque ningún `GRANT` dice «y nada más». Para dejarlo leyendo hacía falta `REVOKE INSERT, UPDATE ON turnos FROM agente;`. El error es leer el último `GRANT` como si fuera la lista completa."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "original": "1b0bc1d7ddd9",
+  "titulo": "Signing in with another account: federated identity",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, dictionaries and `return`, as in Problem solving and programming. Exceptions, tokens and HTTP are explained.",
+    "Tell authentication factors apart and recognise when two accounts depend on the same one, as in class 5 of Introduction to security.",
+    "Say what TLS protects and cut a permission down to what a task needs, as in classes 6 and 14 of Introduction to security."
+  ],
+  "entender": [
+    "Why an authentic token may be no good for your application.",
+    "What the difference is between knowing who signed in and having permission to request something."
+  ],
+  "construir": {
+    "que": "A Python function that decides whether an application accepts an ID token: it checks signature, algorithm, issuer, audience and expiry with PyJWT, and compares the nonce and the type on its own.",
+    "comprobar": "Before running anything, decide the eight tokens by hand. Then run `python check.py`: it has to accept the valid ones and reject the others, each for its own reason. If you only test that a person with a good token gets in, a function that accepts everything passes too."
+  },
+  "objetivos": [
+    "Tell the token that says who signed in from the one that allows a resource to be used, and say who checks each one.",
+    "Put in order the messages between the person, the application and the provider.",
+    "Decide whether eight tokens are accepted and point to the field that decides it.",
+    "Write the check in Python and show what the library leaves out."
+  ],
+  "bibliografia": {
+    "oidc-core": {
+      "para_que": "In English. §3.1.3.7 is the first reading in the practice: the list of what an application checks. The steps of the sign-in are in §3.1.1, and which fields identify a person, in §5.7."
+    },
+    "oauth-seguridad-rfc": {
+      "para_que": "In English. §2.3 is the second reading in the practice: who an access token is for and what it’s for."
+    },
+    "oauth-marco-rfc": {
+      "para_que": "In English. §1.4 says what an access token is; §4.1, how a code is exchanged for tokens."
+    },
+    "jwt-rfc": {
+      "para_que": "In English. §§4.1.3, 4.1.4 and 5.1: the audience, the expiry and the type."
+    },
+    "jwt-practicas-rfc": {
+      "para_que": "In English. §§3.8 and 3.12: the key has to belong to the issuer, and a token of one kind must not work in place of another."
+    },
+    "token-acceso-rfc": {
+      "para_que": "In English. §§2.1 and 4: the `at+jwt` type and what an API checks."
+    },
+    "pyjwt-uso": {
+      "para_que": "In English. How to ask for the algorithm, the issuer, the audience and the required fields, and which exception each one gives."
+    },
+    "mdn-redirecciones": {
+      "para_que": "In English. The beginning, “Principle”: what a browser does when it receives a redirect."
+    },
+    "mdn-cookies-es": {
+      "para_que": "In Spanish. The introduction: why a site needs a cookie to recognise a session."
+    },
+    "mdn-cookies-en": {
+      "para_que": "The same page, in English and more complete."
+    },
+    "nist-poscuantica": {
+      "para_que": "In English. The statement that asks for the move to post-quantum cryptography to be sped up: why P-384 is a choice for now."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A message that says “it’s Nadia” (8 min)",
+      "texto": "Fictional case. A rowing federation has an application, `botes`, for booking boats. To sign in, Nadia clicks “Sign in with your federation account”, types her password on the federation’s page and comes back to `botes`. `botes` receives a message: “this person is member 2071”. It carries a signature, and the signature really is the federation’s. Is that enough to let her in? Write down everything you’d check besides the signature, and what could go wrong if you didn’t. And another thing: did `botes` need to see Nadia’s password? Answer without looking anything up and explain why. Also note down what test would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "Two tokens for two questions (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who signed in, or what can be requested? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who made it and who it’s for (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Authentic doesn’t mean it’s for you (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which attempt and which type (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What’s left to compare (5 min)"
+    },
+    "practica": {
+      "titulo": "Eight tokens for one application (175 min)"
+    },
+    "error": {
+      "titulo": "The guide for adding another application (16 min)",
+      "pista": "For each statement, ask yourself what was really checked: what the token says, who signed it or what it was made for."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

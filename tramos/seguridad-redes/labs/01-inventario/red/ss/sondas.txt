@@ -1,0 +1,8 @@
+# En sondas, 3 de diciembre de 2026, 09:09: sudo ss -ltunp
+Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      100          0.0.0.0:1883      0.0.0.0:*    users:(("mosquitto",pid=811,fd=5))
+tcp   LISTEN 0      128          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=690,fd=6))
+tcp   LISTEN 0      5            0.0.0.0:8080      0.0.0.0:*    users:(("python3",pid=934,fd=3))
+tcp   LISTEN 0      200        127.0.0.1:5432      0.0.0.0:*    users:(("postgres",pid=845,fd=6))
+tcp   LISTEN 0      128             [::]:22           [::]:*    users:(("sshd",pid=690,fd=7))
+tcp   LISTEN 0      200            [::1]:5432         [::]:*    users:(("postgres",pid=845,fd=5))

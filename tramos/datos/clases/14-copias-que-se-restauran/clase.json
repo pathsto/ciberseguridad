@@ -1,0 +1,179 @@
+{
+  "id": "datos/14",
+  "titulo": "Copias que se restauran",
+  "version": "1.0.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Trabajar en una terminal: moverte entre carpetas, guardar una salida en un archivo con `>` y comparar dos archivos con `diff`, como en la clase 13 de Arquitectura de computadoras y sistemas operativos.",
+    "Leer los permisos que muestra `ls -l` y decir quién puede abrir un archivo, como en la clase 9 de Arquitectura.",
+    "Para el segundo tramo de la práctica, una máquina virtual Linux propia, como la de la clase 3 de Arquitectura. Sin ella se hace completa la parte de SQLite. Lo que hace falta de tablas, transacciones, restricciones y roles se recuerda en las lecturas."
+  ],
+  "entender": [
+    "Por qué una copia puede abrirse sin quejas y tener un estado que la base nunca tuvo.",
+    "Qué no viaja al restaurar una base en otro servidor, y por qué un final sin errores no lo muestra."
+  ],
+  "construir": {
+    "que": "Una copia de una base en uso, restaurada en una base nueva y comparada con la original, con la lista de lo que se perdería si la reemplazara. Con la máquina virtual, además, una restauración de PostgreSQL con sus roles, sus permisos y su tiempo medido.",
+    "comprobar": "Compará el contenido y no solo la cantidad de filas, probá una fila que la base tenga que rechazar y entrá con cada rol, no con el administrador. Después corré `check.sh`. Como caso que tiene que fallar, usá la copia hecha con `cp` en medio de la escritura: se abre y pasa `integrity_check`, pero mezcla dos estados."
+  },
+  "objetivos": [
+    "Copiar una base de SQLite en uso con VACUUM INTO y explicar qué riesgo tiene copiar solo el archivo en medio de una escritura.",
+    "Restaurar una copia en una base nueva y comparar filas, restricciones y permisos con la original.",
+    "Identificar qué no viaja en una copia hecha con pg_dump y restaurarla con los roles que le faltan.",
+    "Elegir entre varias copias la que sirve y enumerar qué cambios se perderían y cuáles volverían."
+  ],
+  "minutos": 283,
+  "bibliografia": [
+    {
+      "ref": "sqlite-corrupcion",
+      "grupo": "base",
+      "para_que": "En inglés. El §1.2 y la lista del §1.4 son la lectura de la parte 1: qué puede tener adentro una copia hecha durante una escritura y qué formas son seguras."
+    },
+    {
+      "ref": "sqlite-vacuum",
+      "grupo": "base",
+      "para_que": "En inglés. El §2.1: qué garantiza `VACUUM INTO`, qué hace si el archivo ya existe y qué pasa si se corta la luz."
+    },
+    {
+      "ref": "sqlite-wal",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué el archivo `-wal` es parte de la base y qué se puede perder si se copia sin él."
+    },
+    {
+      "ref": "sqlite-consola",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones `-readonly` y `-list` con las que la práctica mira cada copia sin cambiarla."
+    },
+    {
+      "ref": "pg-dump",
+      "grupo": "base",
+      "para_que": "En inglés. La lectura de la parte 5: cómo copiar, cómo restaurar y qué hacer antes con los roles."
+    },
+    {
+      "ref": "pg-dump-roles",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones de `pg_dumpall`: `--roles-only` y qué pasa con las contraseñas."
+    },
+    {
+      "ref": "pg-dump-opciones",
+      "grupo": "base",
+      "para_que": "En inglés. Qué agrega `--create` y qué se deja afuera con `--no-owner` y `--no-privileges`."
+    },
+    {
+      "ref": "pg-psql",
+      "grupo": "base",
+      "para_que": "En inglés. «Exit Status»: qué quieren decir los códigos 0 y 3 al restaurar."
+    },
+    {
+      "ref": "pg-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué quiere decir cada letra de la columna de permisos que muestra `\\dp`."
+    },
+    {
+      "ref": "nist-contingencia",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.2.1: qué son el RPO y el RTO y cómo se relacionan con lo que la organización tolera."
+    },
+    {
+      "ref": "copias-sib-es",
+      "grupo": "base",
+      "para_que": "En castellano, con edición en inglés en el mismo sitio. Qué más hace falta para volver a trabajar, además de los archivos, y por qué hay que practicar la recuperación."
+    },
+    {
+      "ref": "copias-321",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La primera página explica la regla 3-2-1. Es de 2012: lo que dice de productos y precios quedó viejo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La copia de la medianoche (8 min)",
+      "texto": "Caso ficticio. Una clínica dental guarda sus turnos en una base de datos. Todas las noches a las 0, mientras el programa sigue abierto, otro programa copia el archivo de la base a un disco externo y escribe «copia terminada». Un martes a las 15 se rompe la computadora. Hay una nueva, y el disco externo tiene la copia de esa medianoche. ¿Alcanza para volver a trabajar como antes? Escribí al menos tres cosas que podrían salir mal o faltar aunque el archivo esté ahí, y cómo te darías cuenta de cada una. Contestá sin buscar y explicá tu razonamiento. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Copiar una base que está en uso (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué hay adentro de la copia (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Restaurar es la prueba (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué muestra cada prueba (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuánto se pierde y cuánto se tarda (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Elegir una copia (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/14-copias-que-se-restauran",
+      "verifica": "labs/14-copias-que-se-restauran/check.sh",
+      "titulo": "Copiar, romper y restaurar (172 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, separá lo que se vio de lo que se concluye. Después preguntate qué revisa exactamente la prueba que se nombra y qué deja sin mirar.",
+      "titulo": "Las notas del orquideario (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

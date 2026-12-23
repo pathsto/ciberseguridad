@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé a los tres arreglos para que Nélida lea `caja.txt` todos los días. ¿Cuál elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Darle `F` a `Everyone`: resuelve también los próximos pedidos",
+        "Abrir siempre el editor como administrador: la lista queda igual",
+        "Darle `R` a su cuenta en ese archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "Darle `R` a su cuenta, o a un grupo pensado para eso. Es el permiso que la tarea necesita, para quien lo necesita, y sirve con el token común. La segunda opción funciona, y para una sola vez es razonable. Todos los días, pone en manos del editor, y de cualquier archivo raro que abra, el poder de cambiar la máquina entera. La primera le abre la caja a todas las cuentas. Las dos pruebas: Nélida la lee sin elevar, y Ramiro sigue sin poder."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En Linux, Tina corre `sudo nano rutas.txt`. En Windows, con UAC en su modo clásico, abre el editor como administrador con su cuenta administradora. ¿Con qué cuenta corre cada editor?",
+      "tipo": "opcion",
+      "opciones": [
+        "En Linux, con root; en Windows, con la de Tina",
+        "En los dos, con una cuenta de administración aparte",
+        "En los dos, con la de Tina y más permisos"
+      ],
+      "correcta": 0,
+      "explicacion": "Con root en Linux y con la de Tina en Windows. `sudo`, sin otra indicación, corre el comando como otra cuenta. UAC, en el modo clásico, le da al programa el otro token de la misma persona: el SID no cambia y el grupo `Administrators` pasa a servir también para permitir. La segunda opción se acerca a lo que hace la protección de administrador, el modo nuevo de Windows 11, que usa una cuenta oculta."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La lista de `horarios.txt` le da `R` al grupo de Omar, y su token muestra el grupo con `Enabled group`. Un visor le contesta «Acceso denegado» igual. Decí dos cosas que mirarías antes de cambiar la lista.",
+      "respuesta_modelo": "Qué pide el visor: si pide también escribir, `R` no alcanza y conviene probar con un programa que solo lea. Y si hay otra entrada que le niegue leer antes de la que se lo da, mirando la lista completa y en orden.",
+      "explicacion": "También valen otras: que el token sea el de ese programa y no el de otra consola, que el archivo sea ese y no una copia, o que el acceso pase por una carpeta de red, que tiene sus propios permisos. Lo que no conviene es sumar permisos hasta que ande: si el visor pedía de más, le darías a Omar una escritura que nadie quería. «La lista lo permite» y «el programa funciona» son dos afirmaciones distintas."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una sidrería, el equipo del asistente puede abrir una conexión con `pedidos`, y lo necesita. Cada noche `pedidos` le manda una copia a `resguardo`, que está en otra zona. ¿Qué cambio saca a `resguardo` del alcance del asistente y mantiene la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mudar `resguardo` a una zona nueva, con la misma regla",
+        "Que `resguardo` busque la copia, y sacar la regla de antes",
+        "Que `resguardo` busque la copia, y dejar la regla por si falla"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la busque `resguardo`, y sacar la regla anterior. Así `pedidos` no puede empezar una conexión con `resguardo`. La primera opción cambia de lugar el equipo y deja el mismo camino: `asistente -> pedidos -> resguardo`. La tercera es la más tentadora, porque ya hace lo importante. Pero la regla vieja sigue abierta, y el alcance no mejora. Cuando se da vuelta una conexión, hay que cerrar el sentido que ya no se usa."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Cuatro equipos: `agente`, `web`, `contaduria` y `sueldos`. Las únicas tareas son `agente -> web` y `contaduria -> sueldos`. En cada reparto, el router permite solo la tarea que cruce de zona. ¿Con cuál alcanza menos equipos el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos zonas: `agente` con `contaduria`, y `web` con `sueldos`",
+        "Tres zonas: `agente` con `sueldos`, `web` sola y `contaduria` sola",
+        "Dos zonas: `agente` con `web`, y `contaduria` con `sueldos`"
+      ],
+      "correcta": 2,
+      "explicacion": "La última: desde `agente` se alcanza solo `web`. En la primera llega a los tres: a `contaduria` por la misma subred, a `web` por su regla y a `sueldos` por cualquiera de las dos. En la segunda llega a `sueldos`, que está en su zona, y a `web`: dos equipos, con una zona más. El error más probable es elegir la que tiene más zonas. Conviene juntar a los que comparten una tarea y separar a los que no."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un taller de vidrio separó su red ayer. Desde el equipo del agente probaron las conexiones prohibidas y ninguna abrió. Esta mañana nadie puede imprimir. ¿Qué le faltó a la comprobación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probar también, una por una, las tareas que tenían que seguir",
+        "Probar las conexiones prohibidas desde más equipos de la red",
+        "Contar cuántas zonas quedaron y compararlas con las de antes"
+      ],
+      "correcta": 0,
+      "explicacion": "Probar las tareas. Una red con todo cortado también pasa la prueba de lo prohibido. Hacen falta las dos listas: lo que no tiene que abrir y lo que sí. La segunda opción es útil para medir mejor el alcance, pero no habría mostrado que se cortó la impresión. Contar zonas no prueba ninguna de las dos cosas. Si un control corta el trabajo, es fácil que alguien lo saque entero para salir del paso."
+    }
+  ]
+}

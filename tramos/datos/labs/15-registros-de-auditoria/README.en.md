@@ -1,3 +1,6 @@
+---
+original: 0d64c575e220
+---
 # A change log in PostgreSQL
 
 A temporary database of your own, with three roles, where you create an audit log, try to alter it and reconstruct an earlier value. The case, a bonsai boarding service, is fictional.

@@ -1,0 +1,84 @@
+{
+  "original": "c57ad0feb079",
+  "titulo": "Flows: who talked to whom and how much",
+  "objetivos": [
+    "Group by hand the packets of a capture into one-way flows, with their times in UTC, their packets and their IP bytes.",
+    "Choose how much silence closes a flow, justify it and predict what changes with another value.",
+    "Explain each difference between two logs of the same traffic by the silence or by how the tool builds each line.",
+    "Tell apart, by the fields that vary, a series of many hosts towards one service from another of one host towards many ports.",
+    "Separate what flows prove from the cause and the intent, and name the piece of data that’s missing."
+  ],
+  "saber_antes": [
+    "Recognize in a capture the addresses, the ports and the flags `SYN`, `ACK`, `FIN` and `RST` of a TCP connection, as in classes 7 and 8 of Data networks.",
+    "Read a short Python script with a loop and a dictionary, and write in a text file.",
+    "You don’t need to have done another class in this stage. What you need about where a sensor sits and UTC time is explained here."
+  ],
+  "entender": [
+    "Why two summaries with a different number of lines can be counting the same packets.",
+    "Why the shape of a series of connections says what happened, but not with what intent."
+  ],
+  "construir": {
+    "que": "A summary into flows of thirty packets, done by hand and with a silence you chose, a table that joins it with a Zeek `conn.log` and a report on two series of connections with no reply.",
+    "comprobar": "Your flows have to add up to 30 packets and 6,820 bytes, and match the script’s for your silence. Then change the silence: if the totals change and not just the lines, some packet is counted wrong."
+  },
+  "bibliografia": {
+    "flujo-rfc": {
+      "para_que": "In English, §2. The definition of a flow and that of its shared fields. It’s the reading for part 1 of the practice."
+    },
+    "flujo-arquitectura-rfc": {
+      "para_que": "In English, §5.1.1. The three reasons why a program considers a flow finished."
+    },
+    "zeek-conn": {
+      "para_que": "In English. The line you complete in the second reading comes from there. It shows how a person reads it, field by field."
+    },
+    "zeek-conn-campos": {
+      "para_que": "In English. What each field of `conn.log` counts, what `duration` leaves out and what each `conn_state` means."
+    },
+    "zeek-tiempos": {
+      "para_que": "In English. Search for `tcp_inactivity_timeout` and `udp_inactivity_timeout`: how much silence Zeek waits for if nobody changes it."
+    },
+    "nist-ids": {
+      "para_que": "In English, §§6.1.1, 6.2.3.1 and 6.2.3.2. What’s kept of a flow, what can be detected with them and why a change with no bad intent also raises an alarm."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Twelve hosts and a hasty culprit (10 min)",
+      "texto": "Fictional case. At a butterfly house, a sensor placed on the router notes down who talks to whom. Between 13:40 and 13:53, twelve hosts try to reach the visitor log server and none gets a reply. In the same minutes, another host, `10.8.1.37`, tries to reach 24 different ports on that server. The manager says: “It’s clear: 10.8.1.37 attacked the visitor log and brought it down.” Besides, two programs summarized the same capture from that afternoon: one wrote six lines and the other, ten. “One of the two is broken,” the manager adds. What has been proven and what hasn’t in each sentence? What would you look at first? Answer without looking anything up and explain why. Also write down what piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before starting (5 min)"
+    },
+    "lectura": {
+      "titulo": "From packets to flows"
+    },
+    "chequeo-1": {
+      "titulo": "Which packets go together (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "How much silence closes a flow"
+    },
+    "chequeo-2": {
+      "titulo": "Another silence, another tool (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What is lost and what a flow doesn’t say"
+    },
+    "chequeo-3": {
+      "titulo": "What was seen and what is assumed (5 min)"
+    },
+    "practica": {
+      "titulo": "Thirty packets, a few lines and two series"
+    },
+    "error": {
+      "titulo": "The butterfly house report (20 min)",
+      "pista": "For each statement ask yourself whether it talks about what the sensor saw or about something that happened before, after or somewhere else."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your report, corrected (20 min)"
+    }
+  }
+}
