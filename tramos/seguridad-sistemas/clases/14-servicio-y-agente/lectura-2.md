@@ -27,9 +27,9 @@ jti    p-118
 
 Las normas definen los campos. Los nombres de los permisos, como `planillas:leer`, los elige cada sistema. Un token de acceso de verdad lleva también `client_id`, el programa al que se le entregó; acá lo dejamos afuera para no repetir al agente.
 
-Un permiso sin `act` es de alguien que actúa por su cuenta. En el de `turnos`, `sub` es `turnos` y no hay nadie más.
+En esta clase, un permiso sin `act` lo usa solo quien está en `sub`. En el de `turnos`, `sub` es `turnos` y no hay nadie más. Es una regla de esta puerta. En otros sistemas, un token sin `act` puede nombrar a la persona en `sub` y usarlo una aplicación a su nombre: a esa aplicación la nombra `client_id`. Que falte `act` no prueba que haya actuado la persona.
 
-El emisor firma con P-384 **por ahora**. No es poscuántica y habrá que reemplazarla.
+El emisor firma con P-384, un tipo de clave de uso común, **por ahora**. No es poscuántica: no está pensada para resistir a una computadora cuántica grande, y habrá que reemplazarla.
 
 ## De dónde sale
 

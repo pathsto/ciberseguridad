@@ -21,7 +21,8 @@ def comprobar(token, clave_publica):
             algorithms=["ES384"],
             issuer=EMISOR,
             audience=DESTINATARIO,
-            # El vencimiento es obligatorio. Se compara en decidir(), con el reloj del laboratorio.
+            # SOLO PARA EL LABORATORIO: "verify_exp": False apaga el control del vencimiento.
+            # Acá se compara en decidir(), con el reloj fijo. En un sistema de verdad, sacá esa opción.
             options={"require": ["exp", "sub", "aud", "jti"], "verify_exp": False},
         )
     except jwt.InvalidSignatureError:

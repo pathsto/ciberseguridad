@@ -1,6 +1,6 @@
 # Una resolución de referencia
 
-El reloj del laboratorio es fijo: tus respuestas tienen que coincidir con estas, renglón por renglón.
+El reloj del laboratorio es fijo: tus respuestas tienen que coincidir con estas, renglón por renglón. La única diferencia válida es la de las 10:15 en el modo `retirado`: puede decir «vencido» o «retirado», según el orden de tus pasos.
 
 ## 1. Los cuatro permisos
 
@@ -123,7 +123,7 @@ Con `valvulas`, el registro dice `pidió ?`. La puerta no anota como un hecho lo
 ## 6. Los globos terráqueos
 
 1. **Correcto.** La última copia de la lista era de las 14:18 (B) y el retiro fue a las 14:20 (C).
-2. **Equivocado.** El renglón de las 14:24 dice que lo hizo `agente-fichas` (D). El permiso era de Malena; la acción, no.
+2. **Equivocado.** El registro está completo, y el único cambio de la ficha 40 después del retiro es el de las 14:24: lo hizo `agente-fichas` (D). El permiso era de Malena; la acción, no.
 3. **Equivocado.** `g-31` vencía a las 14:30 (A) y el pedido fue a las 14:29. Lo rechazó la lista, y el registro lo dice (D).
 4. **Sin sustento.** «Pidió malena» muestra a nombre de quién se actuó. Ninguna constancia dice qué le encargó, más allá de ordenar las fichas.
 5. **Sin sustento.** `agente-envios` presentó un permiso ajeno (D). Cómo le llegó no consta: pudo copiarlo, recibirlo por error o leerlo en un registro mal hecho.

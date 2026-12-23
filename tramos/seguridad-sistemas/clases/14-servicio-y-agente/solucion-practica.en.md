@@ -3,7 +3,7 @@ original: 6675c5c9a262
 ---
 # A reference solution
 
-The lab’s clock is fixed: your answers have to match these, line by line.
+The lab’s clock is fixed: your answers have to match these, line by line. The only valid difference is the 10:15 one in `retirado` mode: it can say “vencido” or “retirado”, depending on the order of your steps.
 
 ## 1. The four permissions
 
@@ -126,9 +126,9 @@ With `valvulas`, the log says `pidió ?`. The gate doesn’t record as a fact wh
 ## 6. The globes
 
 1. **Correct.** The last copy of the list was from 14:18 (B) and the withdrawal was at 14:20 (C).
-2. **Wrong.** The 14:24 line says `agente-fichas` did it (D). The permission was Malena’s; the action wasn’t.
+2. **Wrong.** The log is complete, and the only change to record 40 after the withdrawal is the 14:24 one: `agente-fichas` made it (D). The permission was Malena’s; the action wasn’t.
 3. **Wrong.** `g-31` expired at 14:30 (A) and the request was at 14:29. The list rejected it, and the log says so (D).
-4. **Unsupported.** “Asked malena” shows on whose behalf the action was taken. No evidence says what she asked it to do, beyond tidying up the records.
+4. **Unsupported.** “Asked by malena” shows on whose behalf the action was taken. No evidence says what she asked it to do, beyond tidying up the records.
 5. **Unsupported.** `agente-envios` presented a permission that wasn’t its own (D). How it got there isn’t recorded: it could have copied it, received it by mistake or read it in a badly made log.
 
 **Why the 14:24 one was carried out:** the withdrawal was on the issuer’s list and not in the copy the gate was looking at.

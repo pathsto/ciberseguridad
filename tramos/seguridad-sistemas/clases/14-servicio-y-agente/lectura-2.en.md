@@ -30,9 +30,9 @@ jti    p-118
 
 `planillas` are the schedules and `borradores`, the drafts; `leer` is “read” and `escribir`, “write”. The standards define the fields. The names of the permissions, such as `planillas:leer`, are chosen by each system. A real access token also carries `client_id`, the program it was delivered to; here we leave it out so as not to repeat the agent.
 
-A permission without `act` belongs to someone acting on their own behalf. In the one for `turnos`, `sub` is `turnos` and there’s nobody else.
+In this class, a permission without `act` is used only by whoever is in `sub`. In the one for `turnos`, `sub` is `turnos` and there’s nobody else. It’s a rule of this gate. In other systems, a token without `act` can name the person in `sub` and be used by an application on their behalf: `client_id` names that application. A missing `act` doesn’t prove the person was the one who acted.
 
-The issuer signs with P-384 **for now**. It isn’t post-quantum and will have to be replaced.
+The issuer signs with P-384, a commonly used type of key, **for now**. It isn’t post-quantum: it isn’t designed to withstand a large quantum computer, and it will have to be replaced.
 
 ## Where it comes from
 

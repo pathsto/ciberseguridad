@@ -34,7 +34,7 @@ The first is called **impersonation**: passing as someone. The second, **delegat
 
 ## A worked case
 
-On 18 December the schedule for week 50 disappears. In the lab’s log, `pidió` means “asked”, `hizo` means “acted” and `borrar` means “delete”. It says:
+On 18 December the schedule for week 50 disappears. In the lab’s log, `pidió` means “asked by”, `hizo` means “done by” and `borrar` means “delete”. It says:
 
 ```text
 10:06  pidió irupe   hizo irupe   borrar  planillas/semana-50.csv

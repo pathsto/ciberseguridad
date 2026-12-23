@@ -16,7 +16,7 @@ The practice adds up to 175 minutes in six parts. You can stop at the end of any
 
 Don’t open the saved output before writing your decision. Everything happens on your computer: no program connects to anyone. The only connection is the one that installs the libraries.
 
-The programs and their output are in Spanish. These are the words your gate returns: `acepta` is “accept”, `vencido` is “expired”, `actor` is “actor”, `permiso` is “permission”, `retirado` is “withdrawn”, `destinatario` is “audience” and `firma` is “signature”. In the log, `pidió` is “asked” and `hizo` is “acted”. The actions are `leer` (read), `escribir` (write) and `borrar` (delete). The folders are `planillas` (schedules), `borradores` (drafts) and `pagos` (payments); `jornales` are day wages and `semana` is “week”. `REVISAR` means “review this one” and `bien` means “fine”.
+The programs and their output are in Spanish. These are the words your gate returns: `acepta` is “accept”, `vencido` is “expired”, `actor` is “actor”, `permiso` is “permission”, `retirado` is “withdrawn”, `destinatario` is “audience” and `firma` is “signature”. In the log, `pidió` is “asked by” and `hizo` is “done by”. The actions are `leer` (read), `escribir` (write) and `borrar` (delete). The folders are `planillas` (schedules), `borradores` (drafts) and `pagos` (payments); `jornales` are day wages and `semana` is “week”. `REVISAR` means “review this one” and `bien` means “fine”.
 
 ## 1. Install and look at the permissions (20 min)
 
@@ -109,7 +109,7 @@ The agent always tries these ten actions, at the same times. They’re from 18 D
    | `campos.get("scope", "")` | The same; if it isn’t there, it gives an empty text |
    | `texto.split()` | Splits a text at the spaces and gives a list |
    | `x in lista`, `x not in lista` | Whether `x` is in the list, or isn’t |
-   | `"verify_exp": False` | Tells PyJWT not to compare the expiry with your computer’s clock. You compare it, with the lab’s. In a real system you leave it to PyJWT |
+   | `"verify_exp": False` | Tells PyJWT not to compare the expiry with your computer’s clock. You compare it, with the lab’s. In a real system, remove this option: PyJWT checks it by itself |
 
    In `decidir`, `accion` is the action, `archivo` is the file, `llama` is who’s calling (it has already shown who it is, with its own credential), `ahora` is the time of the request and `retirados` holds the `jti` of the withdrawn permissions.
 2. Predict what this version answers to the ten actions. Run `python agente.py prestado`. Which file disappeared? Who does the log say did it?
@@ -162,7 +162,7 @@ A workshop restores antique globes. Each globe has a record. Malena, who is in c
 | A | Permission `g-31`: `sub` `malena`, `act` `agente-fichas`, `aud` `fichas`, `scope` `fichas:leer fichas:escribir` (read and write records), from 14:00 to 14:30 |
 | B | On each request, the gate checks signature, audience, actor, scope and expiry, and looks for the `jti` in its copy of the list of withdrawn permissions. It updates that copy every ten minutes: at 14:08, 14:18 and 14:28 |
 | C | At 14:20, Malena withdrew `g-31`. The issuer put it on the list at that moment |
-| D | The gate’s log: 14:05, asked `malena`, acted `agente-fichas`, read record 40, accepted. 14:12, asked `malena`, acted `agente-envios`, read record 12, with `g-31`, rejected because of the actor. 14:24, asked `malena`, acted `agente-fichas`, write record 40, accepted. 14:29, asked `malena`, acted `agente-fichas`, write record 41, rejected as withdrawn |
+| D | The gate’s complete log from 14:00; there’s no other way to open or change a record: 14:05, asked by `malena`, done by `agente-fichas`, read record 40, accepted. 14:12, asked by `malena`, done by `agente-envios`, read record 12, with `g-31`, rejected because of the actor. 14:24, asked by `malena`, done by `agente-fichas`, write record 40, accepted. 14:29, asked by `malena`, done by `agente-fichas`, write record 41, rejected as withdrawn |
 | E | Record 40 lost the measurement of the axis. There’s no copy of the previous text |
 
 This is the report going around:
@@ -185,7 +185,7 @@ Hand in:
 
 ## Saved output for the route without installing
 
-It’s from a real run of this lab, done on 23 December 2026 on macOS, with Python 3.12.8, PyJWT 2.15.1 and cryptography 51.0.1. As the clock and the actions are fixed, yours has to come out the same.
+It’s from a real run of this lab, done on 23 December 2026 on macOS, with Python 3.12.8, PyJWT 2.15.1 and cryptography 51.0.1. As the clock and the actions are fixed, yours has to come out the same. The only valid difference is the 10:15 one in `retirado` mode: it can say “vencido” or “retirado”, depending on the order of your steps.
 
 **Outputs A.** What `emisor.py` showed:
 

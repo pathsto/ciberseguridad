@@ -104,7 +104,7 @@ El agente intenta siempre estas diez acciones, con los mismos horarios. Son del 
    | `campos.get("scope", "")` | Lo mismo; si no está, da un texto vacío |
    | `texto.split()` | Parte un texto por los espacios y da una lista |
    | `x in lista`, `x not in lista` | Si `x` está en la lista, o si no está |
-   | `"verify_exp": False` | Le dice a PyJWT que no compare el vencimiento con el reloj de tu computadora. Lo comparás vos, con el del laboratorio. En un sistema de verdad se lo dejás a PyJWT |
+   | `"verify_exp": False` | Le dice a PyJWT que no compare el vencimiento con el reloj de tu computadora. Lo comparás vos, con el del laboratorio. En un sistema de verdad, sacá esta opción: PyJWT lo comprueba solo |
 
 2. Predecí qué contesta esta versión a las diez acciones. Corré `python agente.py prestado`. ¿Qué archivo desapareció? ¿Qué dice el registro de quién lo hizo?
 3. Corré `python check.py`. Le hace a tu puerta veintiún pedidos nuevos y marca con `REVISAR` los que contesta mal.
@@ -156,7 +156,7 @@ Un taller restaura globos terráqueos antiguos. Cada globo tiene una ficha. Male
 | A | El permiso `g-31`: `sub` `malena`, `act` `agente-fichas`, `aud` `fichas`, `scope` `fichas:leer fichas:escribir`, de 14:00 a 14:30 |
 | B | En cada pedido, la puerta comprueba firma, destinatario, actor, alcance y vencimiento, y busca el `jti` en su copia de la lista de retirados. Actualiza esa copia cada diez minutos: a las 14:08, 14:18 y 14:28 |
 | C | A las 14:20, Malena retiró `g-31`. El emisor lo anotó en la lista en ese momento |
-| D | Registro de la puerta: 14:05, pidió `malena`, hizo `agente-fichas`, leer ficha 40, aceptado. 14:12, pidió `malena`, hizo `agente-envios`, leer ficha 12, con `g-31`, rechazado por el actor. 14:24, pidió `malena`, hizo `agente-fichas`, escribir ficha 40, aceptado. 14:29, pidió `malena`, hizo `agente-fichas`, escribir ficha 41, rechazado por retirado |
+| D | Registro completo de la puerta desde las 14:00; no hay otra forma de abrir ni de cambiar una ficha: 14:05, pidió `malena`, hizo `agente-fichas`, leer ficha 40, aceptado. 14:12, pidió `malena`, hizo `agente-envios`, leer ficha 12, con `g-31`, rechazado por el actor. 14:24, pidió `malena`, hizo `agente-fichas`, escribir ficha 40, aceptado. 14:29, pidió `malena`, hizo `agente-fichas`, escribir ficha 41, rechazado por retirado |
 | E | La ficha 40 perdió la medida del eje. No hay copia del texto anterior |
 
 Este es el informe que circula:
@@ -179,7 +179,7 @@ Entregá:
 
 ## Salidas guardadas para la vía sin instalar
 
-Son de una corrida real de este laboratorio, hecha el 23 de diciembre de 2026 en macOS, con Python 3.12.8, PyJWT 2.15.1 y cryptography 51.0.1. Como el reloj y las acciones son fijos, en la tuya tienen que salir iguales.
+Son de una corrida real de este laboratorio, hecha el 23 de diciembre de 2026 en macOS, con Python 3.12.8, PyJWT 2.15.1 y cryptography 51.0.1. Como el reloj y las acciones son fijos, en la tuya tienen que salir iguales. La única diferencia válida es la de las 10:15 en el modo `retirado`: puede decir «vencido» o «retirado», según el orden de tus pasos.
 
 **Salidas A.** Lo que mostró `emisor.py`:
 
