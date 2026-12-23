@@ -28,7 +28,7 @@ También sirven los cierres: F1 con H2 y F5 con H8. Tres horas son de la zona ho
 | UTC, 9 de junio | Qué pasó | Renglón |
 | --- | --- | --- |
 | 00:55:20 | `gabinete` abre SSH con `puente`, con la clave `nora` | F2, S1 |
-| 01:02:05 | Saludo del túnel con la clave de `dario` | T3 |
+| 01:02:05 | Saludo del túnel con el peer `dario` | T3 |
 | 01:03:12 | Desde `10.92.9.3` se abre SSH con `puente`, con la clave `dario` | F4, S2 |
 | 01:05:50 | `puente` se conecta con `fotos` | H3 |
 | 01:06:40 | Primera lectura | H4 |
@@ -79,7 +79,7 @@ Las que más se discuten:
 
 **Un párrafo,** entre muchos posibles:
 
-> El miércoles 9, entre las 01:06 y las 01:26 UTC, el servidor `puente` leyó 412 fotos. En ese rato había dos sesiones abiertas en `puente`: una con la clave de Dario y otra con la de Nora. No sabemos cuál pidió las fotos, aunque por la primera bajó una cantidad parecida. Tampoco sabemos quién usaba la clave de Dario. A las 01:33 alguien de la estación subió 91 MB a un sitio de internet, y no sabemos qué equipo fue ni qué subió, porque el sensor de adentro se estaba reiniciando. Lo primero es suspender la clave de Dario en `puente`, que se deshace volviendo a poner la línea, y guardar una copia de todos los registros. Después, hablar con Dario y con Nora y mirar `notebook-campo` sin borrarle nada.
+> El miércoles 9, entre las 01:06 y las 01:26 UTC, el servidor `puente` leyó 412 fotos. En ese rato había dos sesiones abiertas en `puente`: una con la clave de Dario y otra con la de Nora. No sabemos cuál pidió las fotos, aunque por la primera bajó una cantidad parecida. Tampoco sabemos quién usaba la clave de Dario. A las 01:33 alguien de la estación subió 91 MB a un sitio de internet, y no sabemos qué equipo fue, porque el sensor de adentro se estaba reiniciando, ni qué subió. Lo primero es suspender la clave de Dario en `puente`, que se deshace volviendo a poner la línea, y guardar una copia de todos los registros. Después, hablar con Dario y con Nora y mirar `notebook-campo` sin borrarle nada.
 
 **El objetivo 3 queda en «logrado»** si nombraste los tres puntos ciegos, si tu párrafo dice algo probado y algo que no se sabe, si no acusa a nadie ni da por hecho que las fotos se subieron a internet, y si lo primero se puede deshacer.
 
@@ -91,8 +91,8 @@ Una línea que cumple:
 restrict,port-forwarding,permitopen="10.92.2.10:8443",command="/usr/bin/false" ssh-ed25519 AAAAC3...dar1o dario
 ```
 
-- **Tiene que andar:** `ssh -N -L 127.0.0.1:18443:10.92.2.10:8443 visitas@10.92.2.5`, y abrir `https://127.0.0.1:18443`.
-- **Tiene que fallar:** lo mismo hacia `10.92.2.11:445`.
+- **Tiene que andar,** con la clave de `dario`: `ssh -i clave-dario -N -L 127.0.0.1:18443:10.92.2.10:8443 visitas@10.92.2.5`, y abrir `https://127.0.0.1:18443`.
+- **Tiene que fallar,** con la misma clave: lo mismo hacia `10.92.2.11:445`. `ssh` se conecta igual; el rechazo aparece al usar el puerto.
 
 | Otra línea | Qué pasa |
 | --- | --- |

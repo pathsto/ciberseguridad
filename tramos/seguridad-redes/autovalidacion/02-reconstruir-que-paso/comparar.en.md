@@ -1,5 +1,5 @@
 ---
-original: c2010ddb3112
+original: bb72a3b2a710
 ---
 
 # To compare · Reconstruct what happened from logs in several places and say what is unknown
@@ -32,7 +32,7 @@ The closings work too: F1 with H2 and F5 with H8. Three hours come from the time
 | UTC, June 9 | What happened | Line |
 | --- | --- | --- |
 | 00:55:20 | `gabinete` opens SSH to `puente`, with the `nora` key | F2, S1 |
-| 01:02:05 | Tunnel handshake with the `dario` key | T3 |
+| 01:02:05 | Tunnel handshake with the `dario` peer | T3 |
 | 01:03:12 | SSH to `puente` is opened from `10.92.9.3`, with the `dario` key | F4, S2 |
 | 01:05:50 | `puente` connects to `fotos` | H3 |
 | 01:06:40 | First read | H4 |
@@ -83,7 +83,7 @@ The ones most often argued over:
 
 **A paragraph,** among many possible ones:
 
-> On Wednesday the 9th, between 01:06 and 01:26 UTC, the server `puente` read 412 photos. During that time there were two sessions open on `puente`: one with Dario’s key and another with Nora’s. We do not know which one asked for the photos, although a similar amount came down through the first. Nor do we know who was using Dario’s key. At 01:33 someone at the station uploaded 91 MB to a site on the internet, and we do not know which host it was or what it uploaded, because the inside sensor was restarting. The first thing is to suspend Dario’s key on `puente`, which is undone by putting the line back, and to save a copy of all the logs. After that, talk to Dario and to Nora and look at `notebook-campo` without deleting anything from it.
+> On Wednesday the 9th, between 01:06 and 01:26 UTC, the server `puente` read 412 photos. During that time there were two sessions open on `puente`: one with Dario’s key and another with Nora’s. We do not know which one asked for the photos, although a similar amount came down through the first. Nor do we know who was using Dario’s key. At 01:33 someone at the station uploaded 91 MB to a site on the internet, and we do not know which host it was, because the inside sensor was restarting, or what it uploaded. The first thing is to suspend Dario’s key on `puente`, which is undone by putting the line back, and to save a copy of all the logs. After that, talk to Dario and to Nora and look at `notebook-campo` without deleting anything from it.
 
 **Objective 3 is “achieved”** if you named the three blind spots, if your paragraph says something that is proved and something that is not known, if it accuses nobody and does not take it for granted that the photos were uploaded to the internet, and if the first thing can be undone.
 
@@ -95,8 +95,8 @@ A line that meets the conditions:
 restrict,port-forwarding,permitopen="10.92.2.10:8443",command="/usr/bin/false" ssh-ed25519 AAAAC3...dar1o dario
 ```
 
-- **It has to work:** `ssh -N -L 127.0.0.1:18443:10.92.2.10:8443 visitas@10.92.2.5`, and opening `https://127.0.0.1:18443`.
-- **It has to fail:** the same towards `10.92.2.11:445`.
+- **It has to work,** with the `dario` key: `ssh -i dario-key -N -L 127.0.0.1:18443:10.92.2.10:8443 visitas@10.92.2.5`, and opening `https://127.0.0.1:18443`.
+- **It has to fail,** with the same key: the same towards `10.92.2.11:445`. `ssh` connects all the same; the rejection shows up when you use the port.
 
 | Another line | What happens |
 | --- | --- |

@@ -1,5 +1,5 @@
 ---
-original: 09fe957ee946
+original: ad4e0dffd6b5
 ---
 
 Act as the **validator** of a network security exercise. I am going to paste five parts and you will tell me, objective by objective, whether it is achieved and which specific fact shows it. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -35,7 +35,7 @@ They all have an IPv6 address with the same ending too, and programs use either 
 - **A, what each server listens on.** `pedidos`: 443 on all its addresses (A1, A2), 5432 only on 127.0.0.1 (A3), 8088 on 0.0.0.0, `panel-2023` (A4), 22 (A5, A6). `dibujos`: 445 (A7, A8), 8443 (A9, A10), 631 only on 127.0.0.1 (A11), 22 (A12, A13). `copias`: 22 (A14, A15), 873 on all its addresses, `rsync` (A16, A17).
 - **B, DHCP leases of `oficina`.** B1 to B4 are the four hosts on the plan. B5: 10.91.10.77, MAC 00:00:5e:00:53:7c, gave no name, leased on May 11 at 16:42.
 - **C, a capture on `ventas`.** C1: router advertisement from `r1` (MAC ending in 53:01), prefix 2001:db8:91:10::/64. C2: router advertisement from the MAC 53:7c, prefix 2001:db8:5a:1::/64. C3: `ventas`, with the address 2001:db8:5a:1::11, sends a SYN to 2001:db8:200::7, TCP 443, in a frame for the MAC 53:7c. C4: the SYN and ACK comes back from 53:7c.
-- **D, today’s filter for what crosses `r1`.** Policy `drop`. D1 accepts what is established. D2 drops what is invalid. D3: `iifname "oficina" ip saddr 10.91.10.13 ip daddr 10.91.30.33 drop`, with the comment “the agent does not touch the backups” (in Spanish) and the counter at 0. D4: from `oficina` to `servidores`, TCP 22, 443, 445 and 8088, accepts. D5: from `taller` to `ip daddr 10.91.30.32`, TCP 445, accepts. D6: from `oficina` to `internet`, accepts.
+- **D, today’s filter for what crosses `r1`.** Policy `drop`. D1 accepts what is established. D2 drops what is invalid. D3: `iifname "oficina" ip saddr 10.91.10.13 ip daddr 10.91.30.33 drop`, with the comment “the agent does not touch the backups” (in Spanish) and the counter at 0 since May 3. D4: from `oficina` to `servidores`, TCP 22, 443, 445 and 8088, accepts. D5: from `taller` to `ip daddr 10.91.30.32`, TCP 445, accepts. D6: from `oficina` to `internet`, accepts.
 - **E, a week of `agente` towards the internet,** May 3 to 9. Through the proxy: E1 correo, E2 api.mirlo, E3 cotizar.lanas:8443, E4 actualiza.equipos, E5 `fotos-k2.subidas.example:443`, once, 212 MB uploaded. Direct: E6 UDP 203.0.113.53:53, 9 times; E7 TCP 198.51.100.61:443, once.
 
 **How reach is counted.** Hosts in the same zone can reach each other, because that traffic does not go through `r1`. Between zones, only what a rule allows gets through, in its direction. Whoever reaches a service on a host can take it over and go on from there. `r1` does not count.
