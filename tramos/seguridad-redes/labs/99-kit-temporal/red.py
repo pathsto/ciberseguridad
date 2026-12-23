@@ -51,6 +51,11 @@ def armar(c):
                 g = [x for x in gws if (":" in x) == (":" in d)][0].split("/")[0]
                 if ":" not in d and d.split(".")[0] != g.split(".")[0]: en(ns, "ip", "route", "add", g, "dev", "eth0")
                 en(ns, "ip", *(["-6"] if ":" in d else []), "route", "add", "default", "via", g, "dev", "eth0", *(["onlink"] if ":" not in d else []))
+    # Un paquete por segmento, como en un cable: sin esto, veth los pasa agrupados.
+    for ns in sh("ip", "netns", "list").stdout.split("\n"):
+        if ns.startswith("k-"):
+            for i in json.loads(en(ns.split()[0], "ip", "-j", "link").stdout):
+                if i["ifname"] not in ("lo", "puente0"): en(ns.split()[0], "ethtool", "-K", i["ifname"], "tso", "off", "gso", "off", "gro", "off")
     en("k-r1", "sysctl", "-qw", "net.ipv4.ip_forward=1", "net.ipv6.conf.all.forwarding=1")
     for o in c.get("extra", []): sh("bash", "-c", o)
     for h, ps in c["escuchan"].items():
