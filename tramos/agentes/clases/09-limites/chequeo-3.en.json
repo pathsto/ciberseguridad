@@ -1,0 +1,32 @@
+{
+  "original": "9489a3479470",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A flower shop's agent has to enter five bouquets. It enters three and reaches its cap on turns. Which message is best?",
+      "opciones": [
+        "“The request could not be completed because of a system problem. Please try again in a while.”",
+        "“I entered bouquets 1, 2 and 3. 4 and 5 are missing. I stopped because of my cap on turns.”",
+        "“The cap on turns was reached and all five bouquets were canceled.”"
+      ],
+      "explicacion": "The one that says what was left, what is missing and why. The first sounds careful and pushes people to ask for everything again: the first three could end up entered twice. The third is false, because a cap doesn't undo what was done. The same works for the club in the reading: who was signed up, who wasn't, and that only the missing ones should be requested."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An agent is asked to book two rooms. The model closes with “I booked both rooms”. In the database there's only one new booking. No cap was reached and nobody asked to stop. With the states from the class, how does it end?",
+      "opciones": [
+        "Completed",
+        "Cut",
+        "Handed over"
+      ],
+      "explicacion": "Handed over: the model closed and something is missing, so a person carries on. “Completed” comes from believing the sentence. “Cut” is for when a cap stopped the run before the model closed, and here it did close."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An agent has to deliver ten tickets, one per email. It's cut after the sixth. Someone raises the cap and sends the same whole request. The program doesn't look at what was delivered before, and the model makes the same requests from the beginning. What happens?",
+      "opciones": [
+        "Sixteen emails go out in all: six tickets are sent twice",
+        "The four that were missing go out, and nothing else",
+        "Ten emails go out in all, because the cut voided the first ones"
+      ],
+      "explicacion": "Sixteen: six from the first run and ten from the second. Raising the cap fixes the cut, not what had already been done. The most likely mistake is the second: it sounds like “continue”, but nobody told the program where it had got to. The request should have been only for the four that were missing, or the program should have looked at what was delivered."
+    }
+  }
+}
