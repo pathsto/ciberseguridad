@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una imprenta guarda en una misma carpeta compartida sus archivos y la lista con el hash de cada uno. Hoy todos los hashes coinciden. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie cambió un archivo desde que se hizo la lista",
+        "Que cada archivo coincide con la lista que hay ahora en la carpeta",
+        "Que los archivos los guardó alguien de la imprenta"
+      ],
+      "correcta": 1,
+      "explicacion": "Que coinciden con la lista que hay ahora, y nada más. Como en la clase 2 de Introducción a la seguridad, un hash compara contenidos. Quien puede cambiar un archivo de esa carpeta también puede recalcular su hash y cambiar la lista: no hace falta ninguna clave. Por eso la referencia tiene que estar fuera de su alcance. La última opción pide otra cosa: un hash no dice quién. Hoy vas a ver algo que cualquiera puede comprobar y que no cualquiera puede calcular."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un agente lee los pedidos de un vivero desde una planilla del propio vivero. Los clientes completan la planilla con un formulario abierto. ¿Cómo hay que tratar lo que dice cada fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como texto ajeno: lo escribió alguien que no puede darle tareas al agente",
+        "Como texto propio: está guardado en un archivo que es del vivero",
+        "Como texto propio, salvo que el agente note una frase sospechosa"
+      ],
+      "correcta": 0,
+      "explicacion": "Como texto ajeno. Lo que cuenta es quién lo escribió, no dónde quedó guardado: es lo que viste en la clase 13 de Introducción a la seguridad. El error más probable es el segundo, porque la planilla es del vivero. Y esperar a que el agente note la frase mala no es un control: puede no notarla. Hoy la pregunta es la que sigue: si una orden sí puede venir de alguien con permiso, cómo sabe el agente que vino de esa persona."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa tiene que mandar todos los días un resumen de ventas por correo. Hoy usa una cuenta que puede leer, cambiar y borrar cualquier dato del negocio. ¿Qué cambio reduce más el daño si alguien toma el control del programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle por escrito que use solo los datos de ventas",
+        "Revisar cada mes los resúmenes que mandó",
+        "Darle una cuenta que solo pueda leer las ventas"
+      ],
+      "correcta": 2,
+      "explicacion": "Darle una cuenta que solo lea las ventas. Es el privilegio mínimo de la clase 14 de Introducción a la seguridad: quien tome el programa recibe los permisos del programa. Una instrucción por escrito no le quita ninguno. Revisar cada mes sirve para enterarse después. Hoy vuelve la misma idea con claves: qué puede hacer alguien depende de qué clave tiene a mano."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "60c1669a22fc",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A club checks its folder with `sha256sum -c lista.txt`. The list has two lines, `socios.csv` and `cuotas.csv`, and both say OK. The folder also has a file `becas.csv`. What do you know about `becas.csv`?",
+      "opciones": [
+        "That it’s the same as when the list was made: no FAILED appeared",
+        "That someone added it later: otherwise, it would be in the list",
+        "Nothing from this check: it isn’t in the list and wasn’t compared"
+      ],
+      "explicacion": "Nothing. As in class 2 of Introduction to security, the check goes through the names in the list, not the files in the folder. The absence of a FAILED doesn’t count as a match. The second option is a possible hypothesis, but the file may also have been there before and been left out by oversight. Today the question will be a different one: what happens if the list itself isn’t trustworthy."
+    },
+    "rep-2": {
+      "enunciado": "Follow this program without running it:\n\n```python\nvistas = {}\nintentos = 0\nfor letra in [\"p\", \"c\", \"m\", \"c\", \"p\"]:\n    intentos = intentos + 1\n    if letra in vistas:\n        print(intentos, vistas[letra])\n        break\n    vistas[letra] = intentos\n```\n\n`break` ends the loop right there. What does it print?",
+      "opciones": [
+        "`4 2`",
+        "`5 1`",
+        "`4 3`"
+      ],
+      "explicacion": "`4 2`. The dictionary stores in which attempt each letter appeared: `p` in 1, `c` in 2 and `m` in 3. In the fourth attempt `c` is already there, so it prints 4 and the stored number, 2. `break` stops there and it never reaches the second `p`, which would give `5 1`. `4 3` comes from looking at the previous attempt and not at what the dictionary stored. In the practice, a program uses this same device to know whether a hash had already appeared."
+    },
+    "rep-3": {
+      "enunciado": "A cloakroom code has 3 symbols. Each one can be a digit from 0 to 9 or a letter from `a` to `f`. How many different codes are there?",
+      "opciones": [
+        "48",
+        "4,096",
+        "1,000"
+      ],
+      "explicacion": "4,096. Each symbol has 16 values, and each choice combines with all the others: 16 x 16 x 16. 48 comes from adding instead of multiplying. 1,000 counts only the digits and forgets the six letters. It’s the same calculation you’ll do today with 6 symbols."
+    }
+  }
+}
