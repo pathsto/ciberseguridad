@@ -1,5 +1,5 @@
 {
-  "original": "439fdc2b33a6",
+  "original": "924203dc1563",
   "recursos": {
     "mdn-http-es": {
       "titulo": "Overview of HTTP (in Spanish)",
@@ -167,11 +167,11 @@
     },
     "mdn-cookies-en": {
       "titulo": "Using HTTP cookies",
-      "por_que": "Class 9. Read: “Security” and “Controlling third-party cookies with SameSite”. It explains what each attribute of a cookie limits."
+      "por_que": "Classes 9 and 14. Read: “Security” and “Controlling third-party cookies with SameSite”. It explains what each attribute of a cookie limits. It warns that Safari does not accept Secure on localhost without HTTPS."
     },
     "owasp-sesiones": {
       "titulo": "Session Management Cheat Sheet",
-      "por_que": "Class 9. Read: “Server-Side Session Token Storage”, “Renew the Session ID After Any Privilege Level Change”, “Absolute Timeout” and “Logout Button”. It says what has to happen on the server when signing in and out."
+      "por_que": "Class 9. Read: “Server-Side Session Token Storage”, “Absolute Timeout” and “Logout Button”. It says what has to happen on the server when signing in and out."
     },
     "werkzeug-claves": {
       "titulo": "Werkzeug: Utilities",
@@ -184,6 +184,10 @@
     "owasp-autorizacion": {
       "titulo": "Authorization Cheat Sheet",
       "por_que": "Class 10. Read: “Deny by Default”, “Validate the Permissions on Every Request” and “Create Unit and Integration Test Cases for Authorization Logic”. It is the rule of the class: deny what was not provided for and always ask on the server."
+    },
+    "flask-api": {
+      "titulo": "Flask: API",
+      "por_que": "Class 10. Read: before_request and preprocess_request. If the function that runs before the request returns something, the request never reaches the route."
     },
     "owasp-rest": {
       "titulo": "REST Security Cheat Sheet",
@@ -211,7 +215,7 @@
     },
     "mdn-idempotencia": {
       "titulo": "Idempotency-Key header",
-      "por_que": "Class 12. Read: the whole page. It shows the header the practice uses. It is still experimental and not a standard: the server has to say in its contract how it treats it."
+      "por_que": "Class 12. Read: the whole page. It shows the header the practice uses. It calls for 422 if the same key arrives with different content. It is still experimental and not a standard: the server has to say in its contract how it treats it."
     },
     "python-logging-es": {
       "titulo": "Logging guide (in Spanish)",
@@ -229,13 +233,13 @@
       "titulo": "pip: Secure installs",
       "por_que": "Class 13. Read: “Hash-checking Mode” and “Additional restrictions”. It explains why, once there is one hash, every package has to carry its own."
     },
-    "aviso-flask": {
-      "titulo": "GHSA-68rp-wp8r-4726 (CVE-2026-27205), Flask advisory",
-      "por_que": "Class 13. Read: the full advisory. It gives the affected versions and the conditions: you have to use Flask’s session behind a cache that stores those responses."
+    "flask-cambios": {
+      "titulo": "Flask: Changes",
+      "por_que": "Class 13. Read: versions 3.1.0 to 3.1.3. It shows what changed between the practice’s version and the newer one, before updating."
     },
-    "aviso-werkzeug": {
-      "titulo": "GHSA-g6x2-hccm-hh4m (CVE-2026-102598), Werkzeug advisory",
-      "por_que": "Class 13. Read: the full advisory. It only affects Windows: it helps to see that the same version may matter on one machine and not on another."
+    "werkzeug-cambios": {
+      "titulo": "Werkzeug: Changes",
+      "por_que": "Class 13. Read: version 3.1.9. Werkzeug arrives with Flask and has its own change notes."
     },
     "flask-config": {
       "titulo": "Flask: Configuration Handling",
