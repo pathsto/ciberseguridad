@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa automático ayuda a la encargada de un archivo de mapas. Entra con el usuario y la contraseña de ella. Un mes después falta un mapa, y el registro dice que lo borró la encargada. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo borró ella: el registro tiene su nombre",
+        "Que se usó su cuenta, y no quién de los dos fue",
+        "Que lo borró el programa: ella habría pedido una copia"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se usó su cuenta. El registro anota con qué cuenta se entró, y acá la usan dos. El error más probable es el primero: un nombre en un registro parece una persona. El tercero elige un culpable por lo que suena razonable, sin ningún dato. Para poder contestar, el programa tendría que tener su propia identidad."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un servicio baja todas las noches el pronóstico de mareas y lo guarda en una carpeta. Lo hace siempre igual y nadie se lo pide cada vez. ¿A nombre de quién tiene que actuar?",
+      "tipo": "opcion",
+      "opciones": [
+        "De la persona que lo instaló",
+        "De quien lea el pronóstico a la mañana",
+        "Al suyo, con su propia cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "Al suyo. Es su trabajo y no representa a nadie en cada corrida: alcanza con un nombre. El error más probable es el primero. Si corriera con la cuenta de quien lo instaló, el registro la culparía de todo, y el servicio se cortaría el día que esa persona se vaya. Otra cosa es saber quién responde por el servicio: eso se anota aparte."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un registro dice: «pidió olga · hizo agente-catalogo · cambiar ficha 88 · aceptado». Olga asegura que nunca habló de la ficha 88. ¿Qué muestra ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente cambió la ficha con un permiso que le prestó Olga",
+        "Que Olga ordenó cambiar la ficha 88 y ahora no se acuerda",
+        "Que alguien entró con la contraseña de Olga"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el agente la cambió con un permiso de Olga. El permiso dejaba cambiar fichas, y el agente eligió esa. El error más probable es el segundo: «pidió» se lee como una orden sobre esa ficha, y solo dice a nombre de quién trabajaba. Lo que ella le encargó hay que buscarlo en el pedido, no acá. El tercero no tiene ningún dato que lo apoye: si alguien hubiera entrado como ella, el que hizo sería ella."
+    }
+  ]
+}

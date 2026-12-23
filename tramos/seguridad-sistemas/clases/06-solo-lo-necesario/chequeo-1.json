@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un planetario encuentran un servicio que nadie usa. El viernes corren `sudo systemctl stop proyector-viejo` y comprueban que ya no corre. El lunes está corriendo otra vez. El sábado hubo un corte de luz. ¿Cuál es la explicación más simple?",
+      "tipo": "opcion",
+      "opciones": [
+        "Estaba habilitado, y el equipo lo arrancó al volver la luz",
+        "`stop` lo pausa por un tiempo y systemd lo retoma",
+        "Alguien entró el fin de semana y lo volvió a arrancar"
+      ],
+      "correcta": 0,
+      "explicacion": "Seguía habilitado. `stop` lo para ahora y no toca lo que pasa en el próximo encendido. Se ve con `systemctl is-enabled proyector-viejo`. La segunda opción no describe nada que haga `stop`: un servicio detenido queda así hasta que algo lo arranque. La tercera es posible, pero supone a una persona cuando el corte de luz ya lo explica. Lo que faltó fue `disable --now`."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una biblioteca, el registro del servicio `catalogo-anexo` no muestra ningún pedido en tres meses. Alguien propone desactivarlo hoy. ¿Qué demuestra ese registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie lo usa: tres meses es bastante tiempo para un catálogo",
+        "Nada útil: un registro no sirve para decidir esto",
+        "Que no anotó pedidos, y eso es una pista"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no anotó ninguno. Es un buen indicio y tiene dos huecos: hay programas que no anotan los pedidos, y hay usos que ocurren una vez por año, como un inventario. Se cubren mirando si el programa los escribe y preguntando. La primera opción salta de «no quedó anotado» a «no pasó». La segunda tira una pista buena porque no alcanza sola. Cuando esté decidido, se desactiva y se anota cómo volver atrás."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un servicio lee una carpeta con fotos y no hace otra cosa. Corre como root. Una falla del programa deja que quien le hace un pedido elija qué archivo leer. ¿Qué puede leer esa persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo las fotos, porque el programa está hecho para eso",
+        "Los archivos que pueden leer todas las cuentas",
+        "Cualquier archivo del equipo, también los que solo lee root"
+      ],
+      "correcta": 2,
+      "explicacion": "Cualquiera. Si todavía no lo sabías, está bien: es lo que explica la próxima lectura. El kernel mira con qué cuenta corre el proceso, no para qué se escribió el programa. La primera opción toma la intención como si fuera un límite. La segunda sería cierta si el servicio tuviera una cuenta propia, sin permisos especiales. Eso es lo primero que vas a cambiar."
+    }
+  ]
+}

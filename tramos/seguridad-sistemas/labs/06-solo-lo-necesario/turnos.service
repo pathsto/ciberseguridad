@@ -1,0 +1,8 @@
+[Unit]
+Description=Turnos de riego de Vivero Quintral
+
+[Service]
+ExecStart=/usr/bin/python3 /opt/vivero-quintral/turnos.py
+
+[Install]
+WantedBy=multi-user.target
