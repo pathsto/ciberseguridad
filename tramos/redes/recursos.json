@@ -12,6 +12,83 @@
       "revisado": null
     },
     {
+      "id": "udp-cabecera-rfc",
+      "titulo": "RFC 768: User Datagram Protocol",
+      "autor": "J. Postel",
+      "url": "https://www.rfc-editor.org/rfc/rfc768.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído completo: son tres páginas. Trae los cuatro campos de la cabecera de UDP, 8 bytes en total, y dice que la longitud cuenta la cabecera y los datos. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ip-sobre-ethernet-rfc",
+      "titulo": "RFC 894: A Standard for the Transmission of IP Datagrams over Ethernet Networks",
+      "autor": "C. Hornig",
+      "url": "https://www.rfc-editor.org/rfc/rfc894.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Frame Format». Dice que un paquete corto se rellena con ceros y que el relleno no entra en la longitud total de IP. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "mac-ejemplos-rfc",
+      "titulo": "RFC 9542: IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "autor": "D. Eastlake 3rd, J. Abley y Y. Li",
+      "url": "https://www.rfc-editor.org/rfc/rfc9542.html",
+      "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: §2.1.4. Reserva las direcciones Ethernet para ejemplos, que son las que usan las tramas del laboratorio. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "tipos-ethernet",
+      "titulo": "IANA IEEE 802 Numbers",
+      "autor": "IANA",
+      "url": "https://www.iana.org/assignments/ieee-802-numbers/ieee-802-numbers.xhtml",
+      "licencia": "CC0-1.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: las filas 0800, 0806, 8100 y 86DD de la tabla de tipos. Dice qué protocolo anuncia cada valor del campo tipo de Ethernet.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "wireshark-ethernet",
+      "titulo": "Ethernet (IEEE 802.3)",
+      "autor": "Colaboradores de la wiki de Wireshark",
+      "url": "https://wiki.wireshark.org/Ethernet",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: «Allowed Packet Lengths» y los campos de la trama. Explica por qué la trama más corta de una captura suele medir 60 bytes y no 64, y avisa que un relleno sin limpiar es un problema de seguridad. Solo enlace: la página no muestra una licencia.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "wireshark-trama-corta",
+      "titulo": "TCP ACK shows only 54 bytes in Wireshark",
+      "autor": "Matt Davis y SYN-bit, Ask Wireshark",
+      "url": "https://ask.wireshark.org/question/11194/tcp-ack-shows-only-54-bytes-in-wireshark/",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído completo. Una pregunta y su respuesta: la trama que manda el propio equipo se copia antes de que la placa agregue el relleno. Es una explicación de la comunidad, no documentación oficial.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "etherleak-nvd",
+      "titulo": "CVE-2003-0001",
+      "autor": "NIST, National Vulnerability Database",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2003-0001",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Clase 1. Leído: la descripción. Varios controladores de placas Ethernet no rellenaban con ceros, y en las tramas salían datos de paquetes anteriores o de la memoria del kernel.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "sa-rendimiento",
       "titulo": "Computer Networks: A Systems Approach, §1.5 Performance",
       "autor": "Larry Peterson y Bruce Davie",

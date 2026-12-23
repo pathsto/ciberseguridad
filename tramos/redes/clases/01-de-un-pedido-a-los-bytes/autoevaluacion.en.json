@@ -1,0 +1,55 @@
+{
+  "original": "5637d9e212d2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A club downloads a file. In a 1314-byte frame, the type is `0800`, the IHL is 5, the total length is 1300, the protocol is 6 and the first digit of TCP’s byte 12 is `8`. How many bytes of data does it carry?",
+      "opciones": [
+        "1260",
+        "1248",
+        "1262"
+      ],
+      "explicacion": "1248. 1300 − 20 of IP − 32 of TCP, because 8 × 4 = 32. 1260 assumes TCP is 20 long, without looking at its field. 1262 subtracts the two headers from the frame’s 1314 and forgets the Ethernet one, which isn’t part of the total length. There’s no padding: 14 + 1300 = 1314."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A swimming pool’s sensor sends a notice over UDP. The frame is 60 bytes long, the type is `0800`, the first byte of IPv4 is `48` and the total length is 44. How many bytes of data and how many of padding are there?",
+      "opciones": [
+        "4 of data and 2 of padding",
+        "16 of data and 2 of padding",
+        "6 of data and 0 of padding"
+      ],
+      "explicacion": "4 and 2. The IHL is 8: 32 bytes of header. 44 − 32 − 8 = 4 of data. The packet ends at 14 + 44 = 58, and the frame at 60: 2 of padding. The second option works out the end correctly, but assumes a 20-byte IP header. Its parts also add up to 60, if you count 14 + 20 + 8 + 16 + 2: that’s why the sum isn’t enough to accept the cuts. The third reads the IHL correctly and takes everything up to the end as data."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Someone writing a program that receives messages over UDP proposes: “I’ll delete the zeros at the end of each message, because Ethernet adds them to short messages.” The program gets only the data from the system. What do you answer?",
+      "opciones": [
+        "That it’s fine: without that step, each short message would reach the program with extra zeros",
+        "That they should do it only if the message is under 18 bytes, which is when Ethernet pads",
+        "That they shouldn’t: padding doesn’t reach the program, and it may delete zeros that belong to the message"
+      ],
+      "explicacion": "That they shouldn’t. The layers below remove their headers and cut at the length the fields say: the program gets what the other program sent. If there are zeros at the end, they belong to the message, and deleting them changes it. The first option takes what you see in a capture as if it were what the program sees. The second works out correctly when there’s padding (46 − 20 − 8 = 18, without options), but still deletes zeros the padding didn’t put there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a school they save two captures of the same TCP packet. In the one from machine A it’s 54 bytes long; in the one from machine B, 60, with 6 zeros at the end. In both, the IHL is 5, the total length is 40 and everything else is the same. Which explanation does the evidence support best?",
+      "opciones": [
+        "A sent the packet and its capture copied it before the padding was added, which B did receive",
+        "A’s capture was cut before the end, and that’s why it’s missing 6 bytes that belonged to the packet",
+        "B received 6 bytes of data, and A doesn’t have them because each capture saves only the headers"
+      ],
+      "explicacion": "A sent it. 14 + 40 = 54: in A’s capture the packet is whole, and B’s 6 bytes fall outside the total length. That’s what you usually see when the capture is made on the machine that sends. The second option is ruled out by that same count: if something were missing from the packet, the total length would be more than 40. So is the third: 40 − 20 − 20 leaves no room for data. The evidence supports the explanation, but doesn’t prove it on its own: it would help to see whose source Ethernet address it is."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A frame is 72 bytes long. At positions 12 and 13 it says `0800`; at 14, `46`; at 16 and 17, `003a`; at 23, `06`; at 46, `03`, and at 50, `50`. A classmate writes down: “The data starts at 54 and is 18 bytes long. There’s no padding.” Work out the five lengths and the position of the first byte of data, with the reason for each boundary. Say what’s right and what’s wrong in the note, where the mistake comes from and what’s really at positions 54 to 57. Finish with what the frame would have to say, and at which positions, for their count to be correct.",
+      "respuesta_modelo": "Ethernet, 14: fixed size, and `0800` announces IPv4. IPv4, 24: IHL 6 × 4; it starts at 14 and what follows, at 38. TCP, 20: the protocol is `06`, its byte 12 is at 38 + 12 = 50 and says `50`, 5 × 4 = 20. The data starts at 38 + 20 = 58. The total length is `003a`, 58: 58 − 24 − 20 = 14 bytes of data. The packet ends at 14 + 58 = 72, the same as the frame: 0 of padding. 14 + 24 + 20 + 14 + 0 = 72. It’s right that there’s no padding. What’s wrong is where the data starts and how much there is: they assumed a 20-byte IPv4 header. Positions 54 to 57 are the last 4 bytes of the TCP header. Their count would be correct if the byte at 14 were `45` and the one at 46 were `50`, because then TCP would start at 34.",
+      "explicacion": "You have to read the IHL before looking for any TCP field. With 20 instead of 24, TCP’s byte 12 seems to be at 46, where there’s a `03`: 0 × 4 = 0 bytes, less than the 20 that header is at the very least. It was a sign of reading in the wrong place. The classmate got to 54 by adding 14 + 20 + 20 from memory, so they didn’t even see it. Their lengths also add up to 72, and that’s why the sum didn’t save them. If for the last part you wrote only the IHL, one piece is missing: with `45` at 14, TCP would start at 34 and you’d have to look again at what its byte 12 says, which would now be the one at 46."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. On a server, `ss -ltn` shows a single line for port 8080: `127.0.0.1:8080`. A capture made on the server’s network card shows a frame from another computer, with IPv4, TCP and destination port 8080, with no errors in its lengths. What can be stated?",
+      "opciones": [
+        "That the program received the request: the frame is complete and the destination port is its own",
+        "That the frame got as far as the server’s card, but that program doesn’t accept connections from outside",
+        "That the capture is wrong: if the program listens on `127.0.0.1`, a frame can’t arrive for that port"
+      ],
+      "explicacion": "That it got as far as the card. The capture shows what the card saw, not what the program received. And that program listens on `127.0.0.1`, which only accepts connections made from the server itself, as in class 13 of Architecture. The first option takes a well-formed frame as a delivered message. The third believes that what a program listens on decides which frames can arrive: the other computer can send the frame anyway, and the system decides afterwards what to do with it."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "En una trama, una cabecera empieza en la posición 14 y mide 20 bytes. Las posiciones se cuentan desde 0. ¿En qué posición está el primer byte de lo que sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la 33",
+        "En la 34",
+        "En la 35"
+      ],
+      "correcta": 1,
+      "explicacion": "En la 34. Lo que empieza en 14 y mide 20 ocupa de la 14 a la 33, y 14 + 20 da directamente la posición siguiente. La 33 es el último byte de la cabecera: es el error de restar 1 sin que haga falta. La 35 sale de contar como si la primera posición fuera la 1. Correrse un solo byte alcanza para leer mal todos los campos que siguen."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Un campo de dos bytes dice `0204`. ¿Qué número es, en decimal?",
+      "tipo": "opcion",
+      "opciones": [
+        "516",
+        "204",
+        "6"
+      ],
+      "correcta": 0,
+      "explicacion": "516. El primer byte vale por 256: 2 × 256 + 4. La segunda opción lee las cifras como si ya fueran decimales, el error más común, porque `0204` no tiene ninguna letra que lo delate. La tercera suma los dos bytes sin darle peso al primero. En una longitud, cualquiera de los dos errores corta la trama en otro lado."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una trama, los bytes de las posiciones 12 y 13 son `86dd`. Tenés una tabla con las posiciones de los campos de IPv4. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La uso desde la 14: la cabecera de Ethernet mide lo mismo, así que lo que sigue también",
+        "La uso, pero corrida: busco más adelante un `0800`, y ahí empieza la cabecera de IPv4",
+        "No la uso: el tipo dice que desde la 14 hay otro protocolo, con otra cabecera"
+      ],
+      "correcta": 2,
+      "explicacion": "No la uso. `86dd` anuncia IPv6: la cabecera de Ethernet termina en el mismo lugar, pero lo que viene después tiene otro formato. La primera opción acierta con el límite y falla con el contenido: son dos preguntas distintas. La segunda busca un valor a ciegas: un `0800` que aparezca más adelante puede ser parte de cualquier otra cosa, porque el tipo solo se lee en su posición."
+    }
+  ]
+}

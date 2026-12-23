@@ -1,9 +1,37 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "ac42f90f12ec",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
       "por_que": "Class 1. Read: §1.3.2 and the start of §1.3.3. Shows how each protocol adds its header and which value says who should receive what is inside. The book is published under CC BY 4.0, but its “About” page asks to talk before making derivative works, so it is only linked."
+    },
+    "udp-cabecera-rfc": {
+      "titulo": "RFC 768: User Datagram Protocol",
+      "por_que": "Class 1. Read in full: it is three pages long. Gives the four fields of the UDP header, 8 bytes in all, and states that the length counts the header and the data. Link only."
+    },
+    "ip-sobre-ethernet-rfc": {
+      "titulo": "RFC 894: A Standard for the Transmission of IP Datagrams over Ethernet Networks",
+      "por_que": "Class 1. Read: “Frame Format”. States that a short packet is padded with zeros and that the padding is not included in the IP total length. Link only."
+    },
+    "mac-ejemplos-rfc": {
+      "titulo": "RFC 9542: IANA Considerations and IETF Protocol and Documentation Usage for IEEE 802 Parameters",
+      "por_que": "Class 1. Read: §2.1.4. Reserves the Ethernet addresses for documentation, which the lab frames use. Link only."
+    },
+    "tipos-ethernet": {
+      "titulo": "IANA IEEE 802 Numbers",
+      "por_que": "Class 1. Read: rows 0800, 0806, 8100 and 86DD of the EtherType table. States which protocol each value of the Ethernet type field announces."
+    },
+    "wireshark-ethernet": {
+      "titulo": "Ethernet (IEEE 802.3)",
+      "por_que": "Class 1. Read: “Allowed Packet Lengths” and the frame fields. Explains why the shortest frame in a capture is usually 60 bytes and not 64, and warns that uninitialised padding is a security problem. Link only: the page shows no licence."
+    },
+    "wireshark-trama-corta": {
+      "titulo": "TCP ACK shows only 54 bytes in Wireshark",
+      "por_que": "Class 1. Read in full. A question and its answer: a frame sent by your own machine is copied before the network card adds the padding. It is a community explanation, not official documentation."
+    },
+    "etherleak-nvd": {
+      "titulo": "CVE-2003-0001",
+      "por_que": "Class 1. Read: the description. Several Ethernet card drivers did not pad with zeros, and frames carried data from previous packets or from kernel memory."
     },
     "sa-rendimiento": {
       "titulo": "Computer Networks: A Systems Approach, §1.5 Performance",

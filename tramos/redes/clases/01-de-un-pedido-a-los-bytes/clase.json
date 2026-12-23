@@ -1,0 +1,197 @@
+{
+  "id": "redes/01",
+  "titulo": "De un pedido a los bytes que viajan",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Escribir y leer comandos en una terminal de Bash, y moverte entre carpetas, como en el tramo Arquitectura de computadoras y sistemas operativos.",
+    "Explicar qué es un puerto y pedir una página con `curl`, como en la clase 13 de ese tramo.",
+    "Distinguir la dirección de un dato del valor que hay en ella, como en la clase 1 de ese tramo. El hexadecimal que hace falta se explica acá."
+  ],
+  "entender": [
+    "Por qué lo que viaja por la red mide más que lo que escribió el programa, y quién agrega cada parte.",
+    "Por qué el valor de un byte no dice a qué parte de la trama pertenece, y qué campo lo decide."
+  ],
+  "construir": {
+    "que": "Un mapa de cada trama de una ronda propia: dónde empieza y cuánto mide cada cabecera, los datos y el relleno, con la razón de cada límite. Sin Python, el mismo mapa con una ronda impresa.",
+    "comprobar": "Sumá las partes y compará con el largo de la trama antes de correr `check.sh`. Si la suma cierra pero el verificador marca los datos y el relleno, tomaste bytes que Ethernet agregó como si fueran del mensaje: buscá la longitud total de IPv4 y volvé a cortar desde ahí."
+  },
+  "objetivos": [
+    "Separar las cabeceras de Ethernet, IPv4 y TCP o UDP de una trama escrita en hexadecimal, contando posiciones desde 0.",
+    "Justificar cada límite con un tamaño fijo o con un campo de longitud, también cuando la cabecera de IPv4 lleva opciones.",
+    "Distinguir los datos del relleno de Ethernet con la longitud total de IPv4, y no por el valor de los bytes.",
+    "Decidir qué se puede afirmar de un programa a partir de una trama, y qué no."
+  ],
+  "requiere": [
+    "arquitectura-so/13"
+  ],
+  "minutos": 234,
+  "bibliografia": [
+    {
+      "ref": "sa-capas",
+      "grupo": "base",
+      "para_que": "En inglés. §1.3.2, para la idea de encapsular, y el comienzo del §1.3.3, para el dato de cada cabecera que dice a quién entregarle lo de adentro."
+    },
+    {
+      "ref": "sa-ethernet",
+      "grupo": "base",
+      "para_que": "En inglés. «Frame Format», en el §2.6.2: los 14 bytes de la cabecera de Ethernet y el mínimo que obliga a rellenar."
+    },
+    {
+      "ref": "sa-ip",
+      "grupo": "base",
+      "para_que": "En inglés. «Packet Format», en el §3.3.2: qué cuenta HLen, qué cuenta Length y qué dice el protocolo."
+    },
+    {
+      "ref": "sa-tcp",
+      "grupo": "base",
+      "para_que": "En inglés. §5.2.2, solo para el campo que dice cuánto mide la cabecera de TCP."
+    },
+    {
+      "ref": "tcp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §3.1, para la posición y la unidad de ese mismo campo, que ahí se llama Data Offset."
+    },
+    {
+      "ref": "udp-cabecera-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Tres páginas: los 8 bytes de la cabecera de UDP y qué cuenta su longitud."
+    },
+    {
+      "ref": "ip-sobre-ethernet-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. Dos párrafos de «Frame Format»: el relleno va en ceros y no entra en la longitud total de IP."
+    },
+    {
+      "ref": "tipos-ethernet",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla de valores del campo tipo: 0800, 0806, 86DD y 8100."
+    },
+    {
+      "ref": "direcciones-especiales",
+      "grupo": "base",
+      "para_que": "En inglés. La fila de 192.0.2.0/24, el bloque reservado para ejemplos que usan las tramas de la clase."
+    },
+    {
+      "ref": "mac-ejemplos-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. §2.1.4: las direcciones Ethernet reservadas para ejemplos."
+    },
+    {
+      "ref": "man-tcpdump",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones -xx, -e y -v para leer la salida de la práctica, y -s para saber por qué una captura puede estar cortada."
+    },
+    {
+      "ref": "wireshark-ethernet",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué los 4 bytes de control del final no suelen aparecer en una captura."
+    },
+    {
+      "ref": "wireshark-trama-corta",
+      "grupo": "base",
+      "para_que": "En inglés. Una respuesta de la comunidad que explica por qué una trama propia puede verse sin relleno."
+    },
+    {
+      "ref": "etherleak-nvd",
+      "grupo": "base",
+      "para_que": "En inglés. La ficha de la falla de 2003 en la que el relleno llevaba restos de otros paquetes."
+    },
+    {
+      "ref": "sa-udp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. §5.1, para después de la clase: qué identifica un puerto y para qué sirve el checksum."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "66 bytes que nadie escribió (8 min)",
+      "texto": "Caso ficticio. En la ferretería de Marta, la computadora del mostrador le pide la lista de precios al servidor. El pedido que escribe el programa tiene 50 bytes, uno por cada letra o signo. Pero lo que sale hacia la red mide 116. ¿Qué pueden ser los otros 66, quién los puso y para qué? Al servidor le llegan los 116 bytes en fila, sin ninguna marca entre uno y otro: ¿cómo encuentra dónde empieza el pedido? Después el servidor manda un mensaje de 3 bytes, y lo que llega mide 60. ¿Tu explicación sirve también para ese caso, o hace falta otra? Contestá sin buscar y explicá por qué. Anotá qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de Arquitectura (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cada capa agrega su cabecera (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Contar desde 0 (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La cabecera que dice cuánto mide (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Dónde empieza lo que sigue (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Dónde terminan los datos (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Mensaje o relleno (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/01-bytes-que-viajan",
+      "verifica": "labs/01-bytes-que-viajan/check.sh",
+      "titulo": "Marcar los límites de una trama (115 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Rehacé los cortes por tu cuenta antes de leer las notas. Después, para cada una, separá tres cosas: si los bytes están bien leídos, si la posición es la del campo que nombra y si ese campo cuenta lo que la nota dice que cuenta.",
+      "titulo": "Las notas sobre la trama 9 (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

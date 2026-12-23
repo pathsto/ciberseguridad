@@ -1,0 +1,32 @@
+{
+  "original": "6d9ba315aae0",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A program sends a two-letter message over the network. What reaches the other machine is 60 bytes long: first the headers, then the two letters and, at the end, zeros. How does the receiving machine know how many of those bytes are the message?",
+      "opciones": [
+        "Because the message ends at the first zero: letters are never written with a zero",
+        "Because one of the headers says how long what was sent is, not counting what was added",
+        "Because the message goes up to the last byte: the program sent the zeros too"
+      ],
+      "explicacion": "Because a header says so. IPv4’s total length counts the IP header and what it carries inside, and doesn’t count the padding that was added to reach Ethernet’s minimum. The first option is the most tempting, and it would be right in this case by chance: a message can have zeros of its own, and there it would cut too much. The third takes the end of the frame as the end of the message. If you chose it before reading, it’s the mistake this class wants to get rid of."
+    },
+    "c3-2": {
+      "enunciado": "Go back to frame 4: 60 bytes, IHL 5, total length `0028`, protocol TCP and `50` at position 46. The note says “TCP sent 6 empty bytes.” What do you answer?",
+      "opciones": [
+        "That it sent 0 bytes of data: 40 − 20 − 20 = 0, and the 6 at the end are Ethernet padding",
+        "That it sent 6 bytes of data: the data starts at 54, and from there to 60 there are 6",
+        "That it sent 20 bytes of data: 40 of total length minus the IP header’s 20"
+      ],
+      "explicacion": "0 bytes of data. `0028` is 40: 20 of IP and 20 of TCP, and the packet ends right there, at 14 + 40 = 54. The lengths are 14, 20, 20, 0 and 6. The second option correctly finds where the data would start and doesn’t look at where the packet ends. The third subtracts only one header. A TCP packet without data is normal: it’s used, for example, to say that something arrived."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A saved frame has 96 bytes. Its IPv4 header says IHL 5 and total length 1040. What do you write down about the data?",
+      "opciones": [
+        "That it ends at 96, where what was saved ends: the field is wrong, because it can’t exceed the frame",
+        "That the packet carries 944 bytes of padding, which the capture doesn’t show because they’re all zeros",
+        "That it’s incomplete: the packet goes up to 1054, and from 96 on nothing was saved to look at"
+      ],
+      "explicacion": "That it’s incomplete. 14 + 1040 = 1054, and there are 96 bytes: 958 are missing. The most common reason is that the capture was made with a maximum per frame. The first option believes what was saved over what the packet says, and presents a piece as if it were everything. The second uses the word “padding” for something else: padding is added to short packets and isn’t part of the total length. The honest thing is to say how far you were able to look."
+    }
+  }
+}

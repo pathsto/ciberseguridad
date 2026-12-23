@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a la trama 2. El primer byte de su cabecera IPv4 es `46`. ¿En qué posición empieza UDP?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la 34: la cabecera IPv4 mide 20, y 14 + 20 = 34",
+        "En la 40: son 20 y otros 6, y 14 + 26 = 40",
+        "En la 38: son 6 grupos de 4, y 14 + 24 = 38"
+      ],
+      "correcta": 2,
+      "explicacion": "En la 38. El 4 es la versión y el 6 es el IHL, que cuenta grupos de 4 bytes: 24 bytes. En la 38 están los puertos, `c4f4` y `c6d4`, y los datos empiezan en 38 + 8 = 46. La primera opción supone que IPv4 siempre mide 20: es el atajo que funciona hasta que hay opciones. La segunda ve que el 6 importa, pero lo toma como bytes de más."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. De esa misma trama, alguien informa: «el puerto de origen es 37892», que en hexadecimal es `9404`. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leyó en la 34, adentro de las opciones de IPv4: el puerto de origen está en la 38",
+        "Leyó los dos bytes al revés: el puerto de origen es `0494`, que en decimal es 1172",
+        "Nada malo: es un puerto posible, y los puertos están justo después de los 20 bytes de IP"
+      ],
+      "correcta": 0,
+      "explicacion": "Leyó adentro de las opciones. `9404` está en las posiciones 34 y 35, que todavía son de IPv4 porque su cabecera mide 24. El puerto de origen es `c4f4`, 50420. La tercera opción muestra por qué el error pasa desapercibido: 37892 es un puerto posible y nada avisa. Que un valor sea razonable no prueba que se haya leído del lugar correcto. La segunda inventa un orden: el primer byte es el que vale por 256."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En otra trama, el IHL es 5 y el protocolo es TCP. En la posición 46 hay un byte `a0`. ¿Dónde empiezan los datos, si los hay?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la 54: la cabecera de TCP mide 20, y 34 + 20 = 54",
+        "En la 74: `a` es 10, y 34 + 10 × 4 = 74",
+        "En la 44: `a` es 10, y 34 + 10 = 44"
+      ],
+      "correcta": 1,
+      "explicacion": "En la 74. TCP empieza en 14 + 20 = 34, y su byte 12 está en la 46. La primera cifra, `a`, vale 10 y cuenta grupos de 4 bytes: 40. La primera opción es el mínimo de TCP, no lo que dice esta cabecera: leería como datos 20 bytes de opciones. La tercera lee bien el campo y se olvida de la unidad. Esa sale mal a simple vista: con 10 bytes de cabecera, el campo que la mide, en el byte 12, quedaría afuera de ella."
+    }
+  ]
+}
