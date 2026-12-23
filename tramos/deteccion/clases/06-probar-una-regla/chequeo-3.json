@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. De noche, un depósito tiene que quedar cerrado. Un programa avisa cuando se abre, y solo se exceptúa lo que se sabe que hizo el equipo de limpieza. Una noche, el registro dice que el depósito se abrió y no dice quién fue. ¿Qué tiene que hacer el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Callar: no hay a quién atribuirle esa apertura del depósito",
+        "Esperar a que se repita y avisar recién entonces",
+        "Avisar: no consta que haya sido el equipo de limpieza"
+      ],
+      "correcta": 2,
+      "explicacion": "Avisar. Se exceptúa lo que **se sabe** que fue limpieza, y de esta apertura no se sabe. Callar parece prudente, pero deja sin aviso justo el caso con menos explicación. Esperar otra apertura agrega una condición que nadie pidió. No quiere decir que haya sido alguien malo: quizás fue limpieza y falló el lector. Eso lo averigua quien atiende."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una regla avisa si se borra un legajo fuera de horario y desde otra sede: la hipótesis pide las dos cosas. Alguien saca lo de la sede, corre las seis pruebas y pasan todas. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo de la sede sobraba y la regla queda mejor sin eso",
+        "Que falta una prueba que vigile lo de la sede",
+        "Que las dos reglas avisan por lo mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que falta una prueba: un legajo borrado fuera de horario desde la sede propia, que no tiene que avisar. Con esa, la regla rota habría fallado. La condición no sobra, porque la hipótesis la pide. Y las dos reglas no hacen lo mismo: coinciden en seis eventos y se separan en ese."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una regla avisa si alguien baja más de 100 fichas de pacientes en una hora, salvo la cuenta `informes`. Escribí dos hechos parecidos que esta regla no ve, y de qué parte de la regla sale cada uno.",
+      "respuesta_modelo": "Bajar 90 fichas por hora durante todo el día: sale de la cantidad y del plazo. Bajar 5.000 con la cuenta `informes`: sale de la excepción. También vale sacarles una foto a las fichas en la pantalla, porque no deja una bajada en el registro: sale del hecho que se busca.",
+      "explicacion": "Cada parte de la regla deja algo afuera, y recorrerlas de a una es la manera de encontrarlo. Si escribiste «un atacante muy hábil», falta decir qué haría y qué parte lo deja pasar."
+    }
+  ]
+}

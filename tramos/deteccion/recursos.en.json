@@ -1,5 +1,5 @@
 {
-  "original": "ffb26416dc3a",
+  "original": "3463096c58b3",
   "recursos": {
     "ncsc-registros": {
       "titulo": "Introduction to logging for security purposes",
@@ -85,13 +85,17 @@
       "titulo": "Sigma Rules Specification",
       "por_que": "Class 6. Read: “LogSource”, “Detection”, “Special Field Values”, “Field Existence” and “FalsePositives”. It warns that the effect of null depends on the system where the rule runs. The specification is in the public domain."
     },
+    "sqlite-expresiones": {
+      "titulo": "SQLite: “SQL Language Expressions”",
+      "por_que": "Class 6. Read: §§2, 6 and 10. It says that IS and IS NOT never give NULL, that BETWEEN includes both ends and that EXISTS asks whether there is any row."
+    },
     "ads-ficha": {
       "titulo": "Alerting and Detection Strategy Framework",
       "por_que": "Class 6. Read: the whole ADS-Framework.md file. It gives the parts of the card: goal, blind spots, false positives, validation and response. It asks for someone else to approve the rule; this stage does not need that."
     },
     "python-unittest-es": {
       "titulo": "unittest: unit testing framework (Spanish edition)",
-      "por_que": "Class 6. Read: the basic example and setUp(). It is enough to load test events into an empty database and check what the rule raises. This is the Spanish edition. Link only."
+      "por_que": "Class 6. Read: the basic example, setUp() and subTest(). It is enough to load test events into an empty database and check what the rule raises. This is the Spanish edition. Link only."
     },
     "ncsc-practicas": {
       "titulo": "Building a Security Operations Centre: “Detection practices”",
