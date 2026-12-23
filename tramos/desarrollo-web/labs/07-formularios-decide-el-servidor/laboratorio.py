@@ -436,6 +436,8 @@ def revisar_ruta():
             exigir("<samp>" not in html, f"{donde}: lo escrito llegó a la página sin escapar. ¿Usaste |safe?",
                    f"{donde}: what was typed reached the page unescaped. Did you use |safe?")
             motivos = reglas.revisar(reglas.limpiar(campos))
+            exigir(isinstance(motivos, dict), "revisar tiene que devolver un diccionario; {} si está todo bien.",
+                   "revisar has to return a dictionary; {} if everything is fine.")
             for campo, motivo in motivos.items():
                 exigir(leida.al_lado(campo, motivo), f"{donde}: el motivo no está al lado del campo {campo}.",
                        f"{donde}: the reason isn't next to the field {campo}.")

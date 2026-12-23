@@ -207,7 +207,7 @@ Entregá:
 
 ## Salidas guardadas
 
-Son salidas reales de este laboratorio, corrido por su `probar.sh` el 24 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3, Flask 3.1.3 y el código de la solución. Del registro se sacaron los colores, la hoja de estilos, y la dirección y la fecha de cada línea.
+Son salidas reales de este laboratorio, corrido por su `probar.sh` el 23 de diciembre de 2026 en Ubuntu 24.04, con Python 3.12.3, Flask 3.1.3 y el código de la solución. Del registro se sacaron los colores, la hoja de estilos, y la dirección y la fecha de cada línea.
 
 **A. El servidor al arrancar.** `WARNING` avisa que este servidor es para desarrollo, que es como lo usamos:
 
@@ -219,7 +219,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 ```
 
-**B. Recargar en la versión sin reglas** (parte 1). El registro, después de guardar un arreglo desde Chrome sin ventana y recargar, aceptando el aviso. Había tres arreglos y quedaron cinco:
+**B. Recargar en la versión sin reglas** (parte 1). El registro, después de guardar un arreglo desde Chrome 158 sin ventana y recargar, aceptando el aviso. Había tres arreglos y quedaron cinco:
 
 ```text
 "GET /arreglos/nuevo HTTP/1.1" 200 -
@@ -342,7 +342,37 @@ arreglos: 7
 **F. El formulario que vuelve** con el envío 3, con `python enviar.py 3`. Es la parte de los tres campos:
 
 ```text
-PENDIENTE
+        <p>
+          <label for="titulo">Qué hay que arreglar</label>
+          <input id="titulo" name="titulo" type="text" required maxlength="80" value=""
+            aria-invalid="true" aria-describedby="error-titulo">
+          <strong class="error" id="error-titulo">Escribí qué hay que arreglar.</strong>
+        </p>
+        <p>
+          <label for="detalle">Detalle</label>
+          <textarea id="detalle" name="detalle" rows="4" required maxlength="500"
+            >Se cayó una maceta.</textarea>
+
+        </p>
+        <p>
+          <label for="sector">Sector</label>
+          <select id="sector" name="sector" required
+            >
+            <option value="">Elegí un sector</option>
+
+            <option value="Ascensor" >Ascensor</option>
+
+            <option value="Entrada" >Entrada</option>
+
+            <option value="Garaje" >Garaje</option>
+
+            <option value="Pasillo" >Pasillo</option>
+
+            <option value="Patio" selected>Patio</option>
+
+          </select>
+
+        </p>
 ```
 
 **G. Los mismos diez, desde la página** (parte 5). PENDIENTE

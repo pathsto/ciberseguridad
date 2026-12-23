@@ -541,7 +541,17 @@ class Navegador:
         time.sleep(0.5)
 
     def recargar(self):
+        """Recarga y, si el navegador pregunta antes de repetir un envío, acepta."""
         self.pedir("POST", self.sesion + "/refresh")
+        for _ in range(10):
+            time.sleep(0.1)
+            try:
+                aviso = self.pedir("GET", self.sesion + "/alert/text")
+                self.pedir("POST", self.sesion + "/alert/accept")
+                print("  aviso al recargar:", " ".join(aviso.split()))
+                break
+            except RuntimeError:
+                pass  # no hay aviso abierto
         time.sleep(0.5)
 
     def ruta(self):

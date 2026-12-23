@@ -1,5 +1,5 @@
 ---
-original: dc5a6bdbfc57
+original: 9dd2f6ebc556
 ---
 # Ten submissions for a form
 
@@ -210,7 +210,7 @@ Hand in:
 
 ## Saved output
 
-This is real output from this lab, run by its `probar.sh` on 24 December 2026 on Ubuntu 24.04, with Python 3.12.3, Flask 3.1.3 and the solution’s code. From the log we removed the colours, the style sheet, and each line’s address and date.
+This is real output from this lab, run by its `probar.sh` on 23 December 2026 on Ubuntu 24.04, with Python 3.12.3, Flask 3.1.3 and the solution’s code. From the log we removed the colours, the style sheet, and each line’s address and date.
 
 **A. The server on starting.** `WARNING` says this server is for development, which is how we use it:
 
@@ -222,7 +222,7 @@ WARNING: This is a development server. Do not use it in a production deployment.
 Press CTRL+C to quit
 ```
 
-**B. Reloading in the version without rules** (part 1). The log, after saving a repair from Chrome without a window and reloading, accepting the warning. There were three repairs and five were left:
+**B. Reloading in the version without rules** (part 1). The log, after saving a repair from Chrome 158 without a window and reloading, accepting the warning. There were three repairs and five were left:
 
 ```text
 "GET /arreglos/nuevo HTTP/1.1" 200 -
@@ -345,7 +345,37 @@ arreglos: 7
 **F. The form that comes back** with submission 3, with `python enviar.py 3`. It’s the part with the three fields:
 
 ```text
-PENDIENTE
+        <p>
+          <label for="titulo">Qué hay que arreglar</label>
+          <input id="titulo" name="titulo" type="text" required maxlength="80" value=""
+            aria-invalid="true" aria-describedby="error-titulo">
+          <strong class="error" id="error-titulo">Escribí qué hay que arreglar.</strong>
+        </p>
+        <p>
+          <label for="detalle">Detalle</label>
+          <textarea id="detalle" name="detalle" rows="4" required maxlength="500"
+            >Se cayó una maceta.</textarea>
+
+        </p>
+        <p>
+          <label for="sector">Sector</label>
+          <select id="sector" name="sector" required
+            >
+            <option value="">Elegí un sector</option>
+
+            <option value="Ascensor" >Ascensor</option>
+
+            <option value="Entrada" >Entrada</option>
+
+            <option value="Garaje" >Garaje</option>
+
+            <option value="Pasillo" >Pasillo</option>
+
+            <option value="Patio" selected>Patio</option>
+
+          </select>
+
+        </p>
 ```
 
 **G. The same ten, from the page** (part 5). PENDING
