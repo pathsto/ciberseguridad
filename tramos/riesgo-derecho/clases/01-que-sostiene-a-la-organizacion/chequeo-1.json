@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una imprenta anotó todo lo que necesita para trabajar: las computadoras, las máquinas, el papel y la conexión a internet. Hoy todo eso está y anda bien, las cinco personas fueron a trabajar y, aun así, no pueden hacer ningún pedido. ¿Qué es lo más probable que falte en la lista?",
+      "opciones": [
+        "Un equipo de repuesto por si se rompe alguno",
+        "La marca y el modelo de cada computadora",
+        "Un servicio de otra empresa por donde llegan los pedidos"
+      ],
+      "correcta": 2,
+      "explicacion": "Un servicio de otra empresa. Todo lo anotado anda, así que lo que falla es algo que nadie anotó, y por algún lado tienen que llegar los pedidos. Un repuesto no explica el problema, porque no se rompió nada. La marca y el modelo completan una fila que ya estaba. El error más común es hacer la lista mirando el local: lo que funciona en otra empresa no se ve desde ahí."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cancha de fútbol alquila turnos. Se reserva por teléfono o en una página. Hoy la página no anda y el teléfono sí. ¿Qué le pasa al servicio «reservar un turno»?",
+      "opciones": [
+        "Se detiene",
+        "Sigue en parte",
+        "Sigue igual"
+      ],
+      "correcta": 1,
+      "explicacion": "Sigue en parte: quien llama puede reservar, y quien entra a la página tiene que buscar otra manera. «Se detiene» mira solo la página, no el servicio. «Sigue igual» sería cierto si nadie notara la diferencia, y quien entra a la página la nota. Para decidir, preguntá quién llega hasta el final y quién no."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una biblioteca avisa por mensaje de texto cuando llega un libro reservado. Los mensajes los manda un programa de otra empresa. El programa lee una planilla que Alma completa cada mañana. Partí de «avisar que llegó el libro» y seguí las dependencias. ¿Cuál se vería menos al caminar por la biblioteca, y qué pasa si Alma falta un día?",
+      "respuesta_modelo": "Avisar → el programa → la empresa que lo ofrece. El programa → la planilla → Alma. La que menos se ve es la empresa del programa. Si Alma falta y nadie más completa la planilla, los libros que llegaron ese día no se avisan, aunque todos los sistemas anden.",
+      "explicacion": "El caso no dice si otra persona puede completar la planilla, y por eso la respuesta lleva un «si». También sirve decir que la planilla es lo que menos se ve. Lo que no puede faltar es Alma: una persona también es una dependencia."
+    }
+  ]
+}

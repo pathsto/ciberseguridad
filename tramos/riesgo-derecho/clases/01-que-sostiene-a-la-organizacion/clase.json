@@ -1,0 +1,141 @@
+{
+  "id": "riesgo-derecho/01",
+  "titulo": "Qué sostiene a la organización y quién responde por cada cosa",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Distinguir un activo de sus copias y dibujar de qué depende un acceso, como en la clase 1 de Introducción a la seguridad y modelado de amenazas.",
+    "Completar una tabla a mano o en una planilla. No hace falta programar ni saber derecho."
+  ],
+  "entender": [
+    "Por qué una lista de equipos no muestra de qué depende una organización para trabajar.",
+    "Qué puede mostrar una lista de facturas, de cuentas o de personas, y qué no.",
+    "Qué diferencia hay entre pagar, usar, arreglar y responder por una cosa."
+  ],
+  "construir": {
+    "que": "El inventario de una academia ficticia: para qué se usa cada cosa, qué datos toca, de qué depende, qué pasa si falta y quién responde.",
+    "comprobar": "Buscá en tu inventario cada una de las doce facturas y las ocho filas de cuentas: tienen que llevar a una fila o a una razón escrita. Después elegí un día sin correo y seguí las filas: si para saber qué se frena tenés que volver a la ficha, falta una dependencia. Una lista de equipos con el mismo responsable en todas las filas no pasa estas dos pruebas."
+  },
+  "objetivos": [
+    "Seguir las dependencias de un servicio hasta llegar a proveedores y personas.",
+    "Cruzar facturas, cuentas y organigrama, y darle a cada cosa una fila o una razón escrita para no tenerla.",
+    "Separar lo que muestran las listas de lo que suponés, y escribir a quién preguntarle.",
+    "Asignar a cada fila una persona que pueda decidir, también cuando la fila es un agente.",
+    "Predecir qué se frena si falta algo según el día, y comprobarlo con las dependencias."
+  ],
+  "requiere": [
+    "intro-seguridad/01"
+  ],
+  "minutos": 258,
+  "bibliografia": [
+    {
+      "ref": "csf-pyme-es",
+      "grupo": "base",
+      "para_que": "En español. La página «Identificar», la cuarta del archivo: la tabla de muestra y las preguntas. Es la que se lee en la práctica."
+    },
+    {
+      "ref": "csf-pyme-en",
+      "grupo": "base",
+      "para_que": "La misma guía, en inglés. La página «Identify», la cuarta del archivo."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "base",
+      "para_que": "En español. En el apéndice A, ID.AM, páginas 19 y 20: qué inventarios pide. En GV.RR-02, que las responsabilidades se establezcan y se comuniquen."
+    },
+    {
+      "ref": "csf-en",
+      "grupo": "base",
+      "para_que": "La edición original, en inglés. ID.AM está en la página 18; de ahí sale la definición de activo de la lectura 1."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La verdulería que reparte (8 min)",
+      "texto": "Caso ficticio. Una verdulería entrega a domicilio. Recibe los pedidos en una aplicación de mensajes, cobra por transferencia y reparte en una camioneta. Escribí todo lo que hace falta para entregar un pedido hoy. Al lado de cada cosa anotá qué pasa si falta a las 8 de la mañana y quién tendría que ocuparse. Marcá la que más te cueste asignarle a una persona y decí por qué. Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "De lo que se hace a lo que hace falta (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué falta y qué se frena (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres listas que no coinciden (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Una diferencia es una pregunta (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Alguien que responde (7 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Quién va en la columna (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "La academia que no sabía de qué dependía (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El inventario de las herramientas (15 min)",
+      "pista": "Antes de aceptar un «no se puede», buscá otro camino en la ficha. Antes de aceptar un «no llega a esos datos», mirá qué puede leer."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (20 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu inventario revisado (20 min)"
+    }
+  ]
+}

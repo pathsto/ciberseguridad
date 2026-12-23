@@ -1,0 +1,28 @@
+{
+  "original": "29f449353ff7",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A print shop wrote down everything it needs to work: the computers, the machines, the paper and the internet connection. Today all of that is there and works well, all five people came to work and, even so, they cannot do any orders. What is most likely missing from the list?",
+      "opciones": [
+        "A spare machine in case one breaks",
+        "A service from another company through which the orders arrive",
+        "The make and model of each computer"
+      ],
+      "explicacion": "A service from another company. Everything on the list works, so what is failing is something nobody wrote down, and the orders have to arrive somehow. A spare does not explain the problem, because nothing broke. The make and model complete a row that was already there. The most common mistake is to make the list by looking around the shop: what runs at another company cannot be seen from there."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A football pitch rents out time slots. People book by phone or on a web page. Today the page is down and the phone works. What happens to the service “booking a slot”?",
+      "opciones": [
+        "It stops",
+        "It continues in part",
+        "It continues as usual"
+      ],
+      "explicacion": "It continues in part: whoever calls can book, and whoever goes to the page has to find another way. “It stops” looks only at the page, not at the service. “It continues as usual” would be true if nobody noticed the difference, and whoever goes to the page does notice. To decide, ask who gets to the end and who does not."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A library sends a text message when a reserved book arrives. The messages are sent by another company’s program. The program reads a spreadsheet that Alma fills in every morning. Start from “telling people the book has arrived” and follow the dependencies. Which one would be hardest to see by walking around the library, and what happens if Alma is away one day?",
+      "respuesta_modelo": "Telling people → the program → the company that offers it. The program → the spreadsheet → Alma. The hardest to see is the company behind the program. If Alma is away and nobody else fills in the spreadsheet, no message goes out about the books that arrived that day, even though all the systems work.",
+      "explicacion": "The case does not say whether someone else can fill in the spreadsheet, and that is why the answer has an “if”. Saying that the spreadsheet is the hardest to see also works. What cannot be missing is Alma: a person is a dependency too."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "ca68b81ad068",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. To get into a workshop’s calendar you need the password and also a code. The code can come from the workshop’s phone or from a printed sheet kept in a drawer. Today the phone broke. They know the password. What happens?",
+      "opciones": [
+        "They cannot get in: one of the two things is missing",
+        "They can get in with the password and the sheet",
+        "They can get in with the password alone"
+      ],
+      "explicacion": "They can get in with the password and the sheet. As in class 1 of Introduction to security, it helps to separate “and” from “or”: you need the password **and** a code, and the code comes from the phone **or** from the sheet. The first option treats the phone as the only way. The third forgets that the code is still required."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An architecture studio uses an agent that summarizes the messages in a mailbox. It can read the mailbox and send emails. What do you write in its inventory row?",
+      "opciones": [
+        "That it summarizes messages, which is what it is used for",
+        "That it can read the mailbox, which is where it gets the data",
+        "That it summarizes, and that it can read the mailbox and send emails"
+      ],
+      "explicacion": "All three: what it is used for and everything it can do. In class 1 of Introduction to security, an assistant’s connection is recorded as an asset, with what it can read and the actions it can carry out. The first two options say something true, but they hide that it can send emails, a permission that summarizing does not need."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Four accounts of a hair salon are recovered with a link sent to the mail: calendar, shop, social media and invoicing. The calendar can also be recovered with a printed code. Today access to the mail was lost and nobody remembers the other four passwords. How many of those four accounts cannot be recovered?",
+      "opciones": [
+        "All four",
+        "Three",
+        "None"
+      ],
+      "explicacion": "Three: shop, social media and invoicing. The calendar has another way, the printed code. It is the count from class 3 of Introduction to security: follow what is lost in a cascade and do not count what still has a path. “All four” follows the arrow from the mail and does not check whether there is another. “None” assumes the others also have a code, and the case does not say so."
+    }
+  }
+}
