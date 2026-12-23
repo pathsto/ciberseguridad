@@ -1,0 +1,14 @@
+# Reglas inventadas del router del criadero, con los contadores de nueve días.
+# Se escribe solo la cadena forward, que ve lo que cruza el router.
+table inet filtro {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        ct state established,related counter packets 20644 bytes 9310444 accept     # 1
+        iifname "estanques" oifname "servicios" tcp dport 8080 counter packets 2592 bytes 155520 accept     # 2
+        iifname "estanques" ip saddr 10.58.20.12 ip daddr 10.58.30.20 tcp dport 8080 counter packets 0 bytes 0 drop     # 3
+        iifname "estanques" ip saddr 10.58.20.11 ip daddr 10.58.30.20 tcp dport 8080 counter packets 0 bytes 0 accept     # 4
+        iifname "estanques" ip saddr 10.58.20.12 ip daddr 10.58.30.25 tcp dport 9000 counter packets 0 bytes 0 accept     # 5
+        iifname "oficina" ip daddr 10.58.30.20 tcp dport 8080 counter packets 310 bytes 18600 accept     # 6
+        iifname "oficina" ip6 daddr 2001:db8:58:30::20 tcp dport 8080 counter packets 122 bytes 9760 accept     # 7
+    }
+}

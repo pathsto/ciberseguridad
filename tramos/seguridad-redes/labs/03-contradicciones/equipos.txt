@@ -1,0 +1,17 @@
+# Lista de equipos esperados. Taller de barriletes, caso ficticio. Al día el 2026-03-02.
+# equipo | IPv4 | MAC | qué es
+router   | 192.168.70.1  | 00:00:5e:00:53:01 | la salida a internet
+reparto  | 192.168.70.2  | 00:00:5e:00:53:02 | reparte direcciones por DHCP y contesta nombres
+respaldo | 192.168.70.3  | 00:00:5e:00:53:03 | router de reserva: también anuncia el prefijo
+planos   | 192.168.70.10 | 00:00:5e:00:53:10 | guarda los diseños; tiene una sola placa de red
+costura  | 192.168.70.11 | 00:00:5e:00:53:11 | computadora del taller de costura
+mesa     | 192.168.70.20 | 00:00:5e:00:53:20 | computadora de diseño; acá se capturó
+catalogo | 192.168.70.21 | 00:00:5e:00:53:21 | computadora de ventas
+plotter  | 192.168.70.30 | 00:00:5e:00:53:30 | corta la tela
+
+# Cambios previstos: equipo | MAC nueva | motivo
+cambio plotter | 00:00:5e:00:53:31 | 2026-03-03, placa de red nueva; lo hace Nilda
+
+# Lo que tiene que decir cada servicio
+dhcp     | servidor 192.168.70.2 | router 192.168.70.1 | dns 192.168.70.2 | lo manda reparto
+anuncio  | prefijo 2001:db8:70::/64 | lo mandan router, respaldo

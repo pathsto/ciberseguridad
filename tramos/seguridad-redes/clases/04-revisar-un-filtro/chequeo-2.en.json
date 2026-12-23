@@ -1,0 +1,32 @@
+{
+  "original": "7405eda6e611",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a photo lab, the permission table has five rows. In two weeks of traffic, four of those rows were seen and, in addition, connections from `escaner` to `facturas`, which aren’t in the table. Which permissions do you write in the new filter?",
+      "opciones": [
+        "The four that were seen, and the fifth row if someone complains",
+        "The five in the table, and I ask what `escaner` to `facturas` is",
+        "The five in the table and `escaner` to `facturas`, so as not to cut anything off"
+      ],
+      "explicacion": "The five, and a question. The row that wasn’t seen may be a task that runs once a month: waiting for the complaint is cutting it off knowingly. `escaner` to `facturas` may be a task nobody wrote down or something that shouldn’t happen, and the traffic doesn’t tell them apart. Allowing it “so as not to cut anything off” turns a fact into an authorization. If someone answers for that task, first comes the row and then the rule."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A rule has `comment \"motivo: feria de abril; dueño: ventas; revisar: 2027-05-02\"` (reason: April fair; owner: sales; review: 2 May). Today is 10 May and nobody has touched the router. What happens to the connections that rule allows?",
+      "opciones": [
+        "They stopped getting through on 2 May, when the rule expired",
+        "They get through, but `nft` warns each time it shows the list",
+        "They still get through just as in April"
+      ],
+      "explicacion": "They still get through. To `nft`, the comment is text: it doesn’t interpret it, cut anything off or warn. The date is useful if someone looks at the list that day and asks sales. Believing the rule expires on its own is worse than setting no date, because nobody is going to look at it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Rule 3 accepts everything from `cocina` to `servidores`. Rule 7 drops from `cocina` to `menu`, TCP 8080: it’s years old and its counter is at zero. You replace rule 3 with one that allows only from `cocina` to `menu`, TCP 8080, and you put it at the end of the list. What happens to `cocina` to `menu`, TCP 8080?",
+      "opciones": [
+        "It’s cut off: rule 7, which never decided, now comes first",
+        "It gets through: the new rule names it more precisely than rule 7",
+        "It gets through: rule 7 was at zero, so it has no effect"
+      ],
+      "explicacion": "It’s cut off. Rule 7 was at zero because rule 3 decided first. Without 3, that connection reaches 7, which drops it, and the new one is never examined. The second option would be true in a routing table, where the most specific wins; in a chain, the one that comes first wins. The third takes the zero as something that belongs to the rule, when it depended on what was above it."
+    }
+  }
+}

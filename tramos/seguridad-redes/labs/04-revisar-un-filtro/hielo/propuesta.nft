@@ -1,0 +1,14 @@
+# Lo que cargó quien escribió el informe (inventado).
+table inet filtro {
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+        iifname "despacho" ip saddr != 10.83.20.0/24 counter drop     # 1
+        ct state established,related counter accept     # 2
+        ct state invalid counter drop     # 3
+        iifname "planta" ip saddr 10.83.10.11 ip daddr 10.83.30.11 tcp dport 8443 counter accept     # 4
+        iifname "planta" ip daddr 10.83.30.12 tcp dport 9100 counter drop     # 5
+        iifname "planta" ip saddr 10.83.10.12 ip daddr 10.83.30.12 tcp dport 9100 counter accept     # 6
+        iifname "despacho" ip daddr 10.83.30.11 tcp dport 8443 counter accept     # 7
+        iifname "despacho" ip6 daddr 2001:db8:83:30::11 tcp dport 8443 counter accept     # 8
+    }
+}

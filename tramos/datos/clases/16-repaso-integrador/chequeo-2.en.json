@@ -1,0 +1,32 @@
+{
+  "original": "5c9d2339f30c",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A costume rental shop entered receipt (`recibo`) 51 twice. One of the two rows has its return recorded and the other doesn’t. According to the paper, there was a single rental. You want to put it right and keep it from happening again. What do you do?",
+      "opciones": [
+        "Delete the row without a return and then add `UNIQUE (recibo)`, in one transaction",
+        "First add `UNIQUE (recibo)`, so that the database deletes the repeated one",
+        "Delete the row without a return and ask the counter to check before entering"
+      ],
+      "explicacion": "First clean up and then add the rule. The second option fails: with two equal rows the database refuses the rule, and it never chooses which one to delete. The third puts today right, but tomorrow depends on nobody getting distracted. You delete the one without a return because the other has a row that names it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a marina you want to move boat 12 to berth B4. You expect to change one row. Inside a transaction you run the `UPDATE` with `RETURNING *` and it returns one row. What is missing before the `COMMIT`?",
+      "opciones": [
+        "Nothing: the number of rows is the one you expected",
+        "Running it again, to see that it returns one row again",
+        "Reading the row: that it’s boat 12 and says what you wanted"
+      ],
+      "explicacion": "Reading which row it is. A `WHERE` with the wrong number also changes just one, another boat’s. The count rules out some mistakes, not all. Repeating the change checks nothing, and if it added or subtracted, it would do so twice."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a workshop that repairs porcelain, each numbered label (`etiqueta`) belongs to a single piece, for ever. Somebody added `UNIQUE (etiqueta, dia)`, where `dia` is the day. What happens?",
+      "opciones": [
+        "It refuses two different pieces that arrive on the same day",
+        "It lets the same label in if it’s another day",
+        "It stops the same as `UNIQUE (etiqueta)` and also sorts by day"
+      ],
+      "explicacion": "It lets the repeated label through on another day. The rule compares the whole combination: adding a column makes it more tolerant. The first option would be true with `UNIQUE (dia)`. You don’t notice this fault when you add the rule, because nothing gets refused; you find it by trying to enter the case that has to fail."
+    }
+  }
+}

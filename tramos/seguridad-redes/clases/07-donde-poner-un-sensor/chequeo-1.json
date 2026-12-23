@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Dos computadoras de una heladería están enchufadas al mismo switch, en la misma red. Un sensor guarda todo lo que pasa por el router que las une con internet, sin perder un paquete. Una le copia archivos a la otra. ¿Qué muestra el sensor de esa copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "La copia completa, porque el router conecta a las dos",
+        "Nada, porque esa copia no pasa por el router",
+        "La hora y el tamaño, pero no los archivos"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Entre dos equipos de la misma subred el tráfico va por el switch, y el router no lo recibe. La primera opción imagina el router en el medio de todo: está en el medio de lo que **sale** de esa red. La tercera describe bien lo que se ve de un túnel, donde el paquete sí pasa y no se puede leer. Que el sensor no pierda paquetes no cambia nada: no se puede perder lo que nunca llegó."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un vivero de bonsáis, un sensor está en el cable de afuera del router, que hace NAT. Muestra una conexión con una dirección que preocupa. ¿Qué se puede decir solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué computadora del vivero abrió la conexión",
+        "Que ninguna computadora del vivero la abrió",
+        "Que salió del router, sin saber qué equipo la pidió"
+      ],
+      "correcta": 2,
+      "explicacion": "Que salió con la dirección del router. Pudo pedirla cualquiera de los equipos de adentro, o el propio router. La primera pide un dato que el NAT ya reemplazó. La segunda convierte «no veo cuál» en «no fue ninguna». Para saberlo hay que mirar antes del NAT, o tener la tabla de traducciones de ese momento."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un estudio de tatuajes hay cinco computadoras. Alguien captura en una sola, encuentra una conexión con `198.51.100.20` y escribe: «A esa dirección le habló solo esta computadora». ¿Qué está bien y qué está mal? ¿Dónde mirarías?",
+      "respuesta_modelo": "Está probado que esa computadora le habló. El «solo» no: desde ahí no se ve lo que mandan las otras cuatro. Miraría en el router, del lado de adentro, antes del NAT: por ahí pasa lo de las cinco y todavía se lee la dirección de cada una.",
+      "explicacion": "El error está en una palabra. Ese lugar contesta «¿le habló esta?» y no contesta «¿cuáles le hablaron?». Si pusiste «después del NAT», ahí pasan los paquetes de las cinco, pero con una sola dirección."
+    }
+  ]
+}

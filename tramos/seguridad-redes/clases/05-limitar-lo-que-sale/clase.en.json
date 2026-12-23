@@ -1,0 +1,85 @@
+{
+  "original": "3f5a2c35f62c",
+  "titulo": "Limiting what leaves a host as well",
+  "saber_antes": [
+    "Read the rules of a stateful filter, where the first one that matches decides and replies come back on their own, as in class 14 of Data networks.",
+    "Say what a DNS server answers and why that answer expires, as in class 11 of Data networks, and what can and can’t be seen of a connection with TLS, as in class 13.",
+    "Explain why an agent may obey someone else’s text and what least privilege is, as in classes 13 and 14 of Introduction to security.",
+    "Run a Python program from the terminal. You don’t need to write code or to have used a proxy: the class explains it."
+  ],
+  "entender": [
+    "Why a filter that only looks at what comes in doesn’t stop data that goes out, and why you need both a proxy that decides by name and a router that forces its use.",
+    "Why data can still leave through an allowed destination, and what limits it."
+  ],
+  "construir": {
+    "que": "The egress list for an agent’s host: names, ports and DNS server, each with the task that needs it, and a written answer on what the list doesn’t solve.",
+    "comprobar": "Write the list from the tasks and a week’s log. Then run `check.sh lista`: everything the tasks need has to go through and nothing else may be opened. An empty list also rejects what’s dangerous, and one copied from the log lets everything work: that’s why both things are looked at. With new requests, say beforehand who stops each one."
+  },
+  "objetivos": [
+    "Say what a proxy knows about a `CONNECT` request and what it can’t see.",
+    "Write a list of destinations, ports and DNS server from a host’s tasks, with the reason for each line.",
+    "Show with a log why filtering by address cuts off what’s necessary and lets through what doesn’t belong.",
+    "Predict whether a new request goes through, is stopped by the router or is stopped by the proxy.",
+    "Explain how data could leave through an allowed destination and choose limits that don’t depend on the list."
+  ],
+  "bibliografia": {
+    "connect-rfc": {
+      "para_que": "§9.3.6: what a `CONNECT` request carries, what the proxy does and why it’s worth limiting. It’s the reading for part 1. §7.2, on a server that serves several names."
+    },
+    "nist-firewall-politica": {
+      "para_que": "§2.1.5, on outbound proxies; the beginning of §4, deny by default in both directions; and §5.2.2, specific rules with comments."
+    },
+    "nist-dns-81r3": {
+      "para_que": "§§4.2.1, 4.2.2 and 4.2.4: which ports encrypted DNS uses, how to limit which servers are asked and passing data inside queries."
+    },
+    "owasp-inyeccion-2026": {
+      "para_que": "The introduction to the mitigations and mitigations 4, 7 and 8: why it’s better to limit what the agent reaches than to trust that it won’t be tricked."
+    },
+    "tinyproxy-filtro": {
+      "para_que": "The options `Filter`, `FilterDefaultDeny` and `ConnectPort`, for the optional part."
+    },
+    "mud-rfc": {
+      "para_que": "§§1 and 1.1: the same idea for devices with a limited use, where whoever makes them describes what they need to talk to. Notice which devices it says it isn’t for."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Nobody gets in from outside” (8 min)",
+      "texto": "Fictional case. A workshop restores old trams. On one of its computers works an AI agent that reads customers’ messages, many of them from strangers, and sends quotes. The router drops every connection that starts outside. “Nobody gets in from outside, so what’s ours doesn’t get out,” says the person who configured it. Someone else isn’t so sure and proposes: “Let’s look for a week at which addresses that computer connects to and leave only those.” Is what the router already has enough? What can go wrong with the proposal? What would you do, and how would you check that it came out right? Answer without looking anything up and explain why. Also write down which piece of data would make you change your mind. Save your answer: you’ll go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "What starts inside (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who stops it? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where the list comes from (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it go in the list? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the list leaves unsolved (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "And through what’s allowed? (5 min)"
+    },
+    "practica": {
+      "titulo": "The egress list for the agent’s host (165 min)"
+    },
+    "error": {
+      "titulo": "The note for the tram workshop (18 min)",
+      "pista": "For each statement, look for a concrete request: which way it goes, who looks at it and what whoever looks at it can see."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (20 min)"
+    }
+  }
+}

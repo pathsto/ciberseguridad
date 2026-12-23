@@ -1,0 +1,159 @@
+{
+  "id": "seguridad-redes/04",
+  "titulo": "Revisar las reglas de un filtro: motivo, dueño y vencimiento",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer reglas de nftables y decir cuál decide un paquete, como en la clase 14 de Redes de datos.",
+    "Pasar una tabla de permisos a reglas y probarlas por IPv4 y por IPv6, con una prueba de control, como en la clase 15 de Redes de datos.",
+    "Explicar por qué un permiso que sobra es un riesgo aunque nadie lo use, como en la clase 14 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué un contador en cero no prueba que una regla sobre, ni uno alto que esté bien escrita.",
+    "Por qué cambiar una regla puede hacer que otra, que no decidía nunca, empiece a decidir."
+  ],
+  "construir": {
+    "que": "La revisión de un filtro de diez reglas y su versión corregida: solo lo que pide la tabla, por IPv4 y por IPv6, con motivo, dueño y fecha en cada regla, el rechazo de orígenes imposibles y un plan para volver atrás.",
+    "comprobar": "Corré la misma lista de 25 conexiones con el filtro de antes y con el tuyo. Las 11 necesarias tienen que pasar las dos veces y, con el tuyo, no tiene que pasar ninguna de las otras 14. Si solo probás lo prohibido, un filtro que corta todo también sale bien."
+  },
+  "objetivos": [
+    "Distinguir una regla tapada, una repetida, una demasiado amplia y una que hace falta aunque su contador esté en cero, con una conexión que lo muestre.",
+    "Reescribir un filtro para que permita solo lo que pide una tabla, por IPv4 y por IPv6, con motivo, dueño y fecha de revisión.",
+    "Rechazar los orígenes que no pueden venir de una interfaz y decir qué queda sin ver.",
+    "Escribir cómo volver atrás antes de cargar un cambio, y qué resultado haría volver."
+  ],
+  "requiere": [
+    "redes/14",
+    "redes/15",
+    "intro-seguridad/14"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "nist-firewall-politica",
+      "grupo": "base",
+      "para_que": "En inglés. Los §§5.2.2 y 5.5, sobre cómo se escriben y se revisan las reglas, son la lectura de la parte 1. El §4.1.1 habla de orígenes inválidos."
+    },
+    {
+      "ref": "nft-contadores",
+      "grupo": "base",
+      "para_que": "En inglés. Qué cuenta un contador, cómo se comenta una regla, y cómo se guarda, se revisa y se vuelve a cargar un juego de reglas."
+    },
+    {
+      "ref": "nft-comentario",
+      "grupo": "base",
+      "para_que": "En inglés, código en C. El largo máximo del comentario de una regla."
+    },
+    {
+      "ref": "origen-falso-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. El §3: por qué se rechaza un origen que no puede venir de esa interfaz, y por qué conviene registrarlo."
+    },
+    {
+      "ref": "systemd-run-vuelta",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo dejar programada la vuelta atrás antes de cargar un cambio."
+    },
+    {
+      "ref": "man-netns-filtro",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se crean, se usan y se borran los equipos simulados de la parte optativa."
+    },
+    {
+      "ref": "man-veth-filtro",
+      "grupo": "base",
+      "para_que": "En inglés. El cable virtual con el que la parte optativa une esos equipos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. El router de un taller filtra lo que pasa entre sus redes con diez reglas que escribió alguien que ya no está. Cada una cuenta los paquetes que decide. En nueve días, tres quedaron en cero y otra contó muchos más que el resto. Alguien propone: «Borremos las tres en cero, dejemos la que más se usa y listo». ¿Qué puede salir mal con cada parte de esa propuesta? ¿Qué averiguarías antes de tocar nada, y dónde? ¿Cómo sabrías, después del cambio, que no cortaste nada necesario? Contestá sin buscar y explicá tu razonamiento. Anotá también qué te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "«Borremos las que están en cero» (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Tres ceros que no dicen lo mismo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un contador (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Achicar sin cortar (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué queda y qué se pregunta (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "De dónde viene y cómo se vuelve (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Antes de cargar (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-revisar-un-filtro",
+      "verifica": "labs/04-revisar-un-filtro/check.sh",
+      "titulo": "El filtro de la velería (185 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate de qué equipo, por qué interfaz y de qué familia es la conexión de la que habla. Después, qué regla la decide de verdad.",
+      "titulo": "Las notas de la revisión (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (23 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (20 min)"
+    }
+  ]
+}

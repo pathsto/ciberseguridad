@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un astillero, los préstamos de DHCP están en hora local, `-03:00`. `10.3.0.25` fue de `soldadura` de 07:00 a 11:00, y de `planos` de 11:10 a 19:00. El registro de consultas, en UTC, tiene una pregunta de `10.3.0.25` a las 13:30:00. ¿Qué equipo revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "`planos`, que tenía la dirección a las 13:30",
+        "`soldadura`, que tenía la dirección a las 10:30",
+        "Los dos, porque no se puede saber cuál era"
+      ],
+      "correcta": 1,
+      "explicacion": "`soldadura`: las 13:30 UTC son las 10:30 locales, dentro de su préstamo. La primera opción compara números de zonas distintas, y el resultado parece perfecto porque también cae adentro de un préstamo: nada avisa que está mal. Revisar los dos gasta tiempo cuando el dato para decidir está a mano. Cuando un cruce da justo, conviene releer en qué zona está cada archivo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Dos equipos usan el mismo servicio durante un día. El primero tiene 1 consulta por ese nombre, con TTL 86400, y 12 conexiones. El segundo tiene 12 consultas, con TTL 60, y 12 conexiones. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los dos se conectaron la misma cantidad de veces",
+        "Que el segundo usó doce veces más ese servicio",
+        "Que el primero se conectó once veces por DNS cifrado"
+      ],
+      "correcta": 0,
+      "explicacion": "Doce conexiones cada uno. La diferencia en las consultas la explica el TTL: 86400 segundos son un día, y una respuesta guardada alcanza para todo. La segunda opción cuenta preguntas como si fueran usos. La tercera inventa una causa para conexiones que ya tienen explicación. Cuántas veces se usó algo se busca en los flujos, y ni ahí se ve qué se hizo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un equipo que restaura mapas no puede salir a internet: el router descarta todo lo que manda hacia afuera. Sí puede preguntarle al resolver propio, que busca nombres en internet para toda la red. En una hora pidió 500 nombres distintos de 60 caracteres, todos bajo `nube-mapas.example`. ¿Qué es lo más razonable?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrar el caso: sin salida a internet, no pudo mandar datos afuera",
+        "Dar por probado que robaron mapas: la forma es la de una fuga",
+        "Averiguar qué programa pregunta: los nombres pudieron llevar datos"
+      ],
+      "correcta": 2,
+      "explicacion": "El resolver sí sale, y le pasa cada nombre nuevo al servidor de `nube-mapas.example`. Por ahí pudo salir algo, así que el caso no se cierra. Tampoco está probado: un programa de copias o un antivirus pueden dar la misma forma. La primera opción mira el camino del equipo y se olvida del camino de sus preguntas. La segunda convierte una forma en una causa. El programa y el dueño del dominio son los datos que separan."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una escuela tiene dos sedes. El resolver está en la sede central. El router de la otra sede hace NAT: cambia la dirección de todos sus equipos por la suya, `10.40.0.2`. El registro muestra 80 consultas de `10.40.0.2` por un nombre peligroso. ¿Qué registro pedís para saber qué equipo fue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los préstamos de DHCP de la sede central, a esas horas",
+        "Las traducciones que hizo el router de la otra sede, a esas horas",
+        "Las respuestas que dio el resolver a esas 80 consultas"
+      ],
+      "correcta": 1,
+      "explicacion": "Las traducciones del router, que dicen qué dirección de adentro estaba detrás de cada puerto en cada momento. Con el puerto de cada consulta se llega a esa dirección, y con ella se va a los préstamos **de esa sede**. Es lo de la clase 14 de Redes de datos: detrás de `10.40.0.2` puede haber uno o cien equipos. Los préstamos de la sede central no los conocen. Las respuestas dicen qué se contestó, no a quién. Si el router no guardó las traducciones, no se va a poder saber."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un equipo pregunta por `turnos.example` y recibe `192.0.2.30` y `192.0.2.31`. Después hay un flujo de ese equipo hacia `192.0.2.31`, de 3 paquetes, y ninguno de vuelta. El sensor ve los dos sentidos. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preguntó y no intentó conectarse: no hay nada hacia `192.0.2.30`",
+        "Se conectó con `turnos.example`: hay un flujo posterior a la consulta",
+        "Preguntó e intentó conectarse, y el sensor no vio una respuesta"
+      ],
+      "correcta": 2,
+      "explicacion": "El flujo va a una de las dos direcciones recibidas, así que hubo intento, y no hay vuelta. La primera opción busca solo la primera dirección de la respuesta. La segunda toma paquetes de ida por una conversación. Son tres escalones distintos: preguntar, intentar y recibir respuesta. Cada uno pide su propio registro."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una fábrica de títeres está tres horas detrás de UTC. Un agente lee los registros y escribe: «Marta entró a `subasta-falsa.example` a las 15:05. Lo prueba la consulta de `10.8.0.19`, que hoy es de su notebook. Además, su equipo es el único que preguntó por ese nombre, así que los demás no corren riesgo». La consulta es de las 15:05 **UTC**. Los préstamos, en hora local, dicen que `10.8.0.19` fue de `taller` de 08:00 a 12:20 y de `notebook-marta` desde las 13:00. No te pasaron los flujos. Corregí el texto: qué se sostiene, qué está equivocado, qué falta y cómo lo escribirías.",
+      "respuesta_modelo": "Se sostiene que a las 15:05 UTC se preguntó por ese nombre desde 10.8.0.19. Está equivocado el equipo: las 15:05 UTC son las 12:05 locales, y a esa hora la dirección era de `taller`. «Marta» no lo muestra ningún registro. «Entró» no se sabe: faltan los flujos, hacia la dirección recibida y después de la consulta. Que sea el único que preguntó vale para este resolver; otro equipo pudo usar una respuesta guardada, o DNS cifrado con otro servidor. Texto: «A las 12:05, hora local, `taller` preguntó por `subasta-falsa.example`. No sabemos todavía si se conectó ni quién lo usaba. Pedimos los flujos de ese equipo desde esa hora, y los de toda la red hacia la dirección recibida».",
+      "explicacion": "El texto encadena cuatro saltos: de una hora a otra zona, de una dirección a quien la tiene hoy, de un equipo a una persona y de una pregunta a una visita. Cierra con un quinto, el de tomar un registro por toda la red. Cada salto se corrige con un dato distinto. Tu versión puede ser otra: fijate que nombre a `taller`, que no nombre a ninguna persona y que diga qué falta. Si pediste los flujos de toda la red hacia esa dirección, mejor: ahí aparecerían los que no preguntaron acá."
+    }
+  ]
+}

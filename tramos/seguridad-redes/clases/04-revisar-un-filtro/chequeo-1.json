@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El filtro de una fábrica de paraguas tiene veinte reglas, y cada una cuenta los paquetes que decide. Una que permite conectarse al servidor de respaldo lleva doce días en cero. ¿Qué hacés con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "La borro: doce días sin uso alcanzan para saber que no hace falta",
+        "Averiguo si otra regla decide antes o si la usa algo que pasa pocas veces",
+        "La dejo: una regla que no decide nada no puede traer ningún problema nuevo"
+      ],
+      "correcta": 1,
+      "explicacion": "Averiguar por qué está en cero. El cero dice que nada llegó hasta ahí y coincidió en esos doce días, y eso puede tener varias causas: otra regla que decide antes, una tarea mensual que todavía no corrió, o que de verdad ya no la use nadie. Borrarla sin saber puede cortar un respaldo que vas a necesitar. Dejarla sin mirar tampoco sirve: si está tapada, alguien cree que esa regla hace algo que no hace."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una cadena `forward`, la regla 4 acepta lo que entra por `ventas` hacia la red `10.70.8.0/24`, TCP 443. La 9 descarta lo que entra por `ventas` hacia `10.70.8.15`, y no nombra ningún puerto. Entre las dos no hay ninguna que hable de `ventas`. ¿Cómo está la 9?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tapada del todo: la 4 abarca esa dirección y decide siempre antes",
+        "Repetida: la 4 y la 9 hablan de la misma interfaz y del mismo equipo",
+        "Cubierta en parte: la 4 decide el 443, y la 9 puede decidir los otros puertos"
+      ],
+      "correcta": 2,
+      "explicacion": "En parte. La red de la 4 contiene a `10.70.8.15` y la interfaz es la misma, pero la 4 pide TCP 443 y la 9 no pide puerto. Una conexión al 443 la acepta la 4; una al 22 llega a la 9. Quien elige la primera miró la dirección y no el puerto. Repetida no puede ser: ordenan lo contrario. Si la idea era cerrar todo a ese equipo, el 443 quedó abierto."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una regla que acepta de `aulas` a `servidores`, cualquier puerto, tiene 48.000 paquetes en una semana. Todos fueron al puerto 443 de un solo servidor. ¿Qué muestra ese contador?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la regla se usa. Si permite de más, se ve en sus condiciones",
+        "Que la regla está bien escrita: todo lo que pasó era necesario",
+        "Que la regla es demasiado amplia: 48.000 paquetes son muchos para un servidor"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se usa. Lo que permite de más no aparece en el contador: los otros puertos y los otros servidores están abiertos aunque nadie haya entrado. La segunda opción toma lo que pasó como si fuera todo lo que podía pasar. La tercera llega a algo cierto por un mal camino: es amplia porque no nombra puerto ni servidor, y lo sería también con diez paquetes."
+    }
+  ]
+}

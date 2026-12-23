@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una tintorería, la dirección de `caja` aparece en `:21`, que es la de la lista, después en `:b4`, otra vez en `:21` y otra vez en `:b4`, durante diez minutos. ¿Qué explicación pierde fuerza con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien haya puesto esa dirección en otro equipo por error",
+        "Que hayan reemplazado la placa `:21` de `caja` por la `:b4`",
+        "Que otro equipo use esa dirección a propósito"
+      ],
+      "correcta": 1,
+      "explicacion": "La del reemplazo. Si la placa `:21` ya no estuviera, no seguiría mandando. Las otras dos quedan en pie, y por la misma razón: en las dos hay dos equipos con la misma dirección, y los paquetes se ven igual. Para separarlas hay que salir de la captura y encontrar el equipo `:b4`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una librería aparece una segunda oferta de DHCP, con la MAC `:c7`. Quedan dos explicaciones: un router hogareño mal enchufado, o un equipo puesto a propósito. ¿Qué dato ayuda más a separarlas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por qué puerto del switch entró `:c7`, y qué hay enchufado ahí",
+        "Si la dirección que ofreció es del mismo rango que las demás",
+        "Si `:c7` vuelve a ofrecer cuando se enciende otra computadora"
+      ],
+      "correcta": 0,
+      "explicacion": "El puerto. Lo anota el switch y lleva a un cable, a un aparato y a alguien que quizás sepa por qué está. El rango que ofrece lo elige quien configura el aparato, y las dos explicaciones admiten cualquiera. Que vuelva a ofrecer también se espera en los dos casos: muestra que sigue encendido, y no qué es. Un dato separa cuando se espera distinto según la explicación."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una red aparece un anuncio de router que no corresponde. Alguien leyó que casi siempre son accidentes y quiere cerrar el caso sin buscar el equipo. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrarlo como accidente, porque es lo que pasa casi siempre",
+        "Informar un ataque mientras nadie muestre lo contrario",
+        "Buscar el equipo: lo común dice por dónde empezar"
+      ],
+      "correcta": 2,
+      "explicacion": "Buscarlo. Que los accidentes sean comunes es un buen motivo para mirar primero si alguien enchufó un router o compartió internet. No dice qué pasó acá, y mientras tanto el anuncio sigue afectando a los equipos. La segunda opción comete el error inverso: escribe una intención que ningún paquete muestra. Además, el RFC 6104 dice eso en 2011, sobre las redes que conocían sus autores."
+    }
+  ]
+}
