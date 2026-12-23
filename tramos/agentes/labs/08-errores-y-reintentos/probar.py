@@ -130,6 +130,10 @@ ACEPTA = {
 def clave_del_paso(corrida, numero):
     return f"{corrida}/{numero}"
 '''),
+    "clave sin azar, con uuid5": ("agente.py", "clave_del_paso", '''
+def clave_del_paso(corrida, numero):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, f"{corrida}/{numero}"))
+'''),
     "guarda con INSERT OR IGNORE y lee después": ("agente.py", "clave_del_paso", '''
 def clave_del_paso(corrida, numero):
     con = abrir_libreta()
@@ -214,6 +218,7 @@ RECHAZA = {
     "la mesa contesta sin el número": ("mesa.py", "return buscar_por_clave(clave)", 'return {"repetida": True}'),
     "la mesa reemplaza la fila": ("mesa.py", '"INSERT INTO tareas', '"INSERT OR REPLACE INTO tareas'),
     "la mesa compara el contenido": ("mesa.py", "clave TEXT UNIQUE", "clave TEXT UNIQUE, UNIQUE (equipo, accion)"),
+    "arma la clave con hash()": ("agente.py", "clave = str(uuid.uuid4())", "return str(hash((corrida, numero)))"),
     "no guarda la clave": ("agente.py", GUARDA, ""),
     "guarda la clave sin commit": ("agente.py", "        con.commit()\n", ""),
     "una clave por corrida, no por paso": ("agente.py", "clave = clave_del_paso(corrida, numero)", "clave = clave_del_paso(corrida, 1)"),
@@ -264,6 +269,9 @@ def principal():
         exigir(resumen(por_contenido, "dos-iguales")[2] == 1, "clave con el contenido en dos-iguales")
         por_contenido = base / f"rechaza-{list(RECHAZA).index('no guarda la clave')}"
         exigir(resumen(por_contenido, "corte")[2] == 2, "sin guardar la clave, el corte deja dos")
+
+        con_hash = base / f"rechaza-{list(RECHAZA).index('arma la clave con hash()')}"
+        exigir(resumen(con_hash, "corte")[2] == 2, "con hash(), el corte deja dos")
 
         (buena / "agente.py").write_text("def hacer_paso(:\n", "utf-8")
         exigir("No se puede cargar" in verificar(buena)[0], "tiene que avisar que el archivo está mal escrito")

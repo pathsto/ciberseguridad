@@ -7,6 +7,7 @@ import importlib
 import os
 import shutil
 import sqlite3
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -89,6 +90,17 @@ def reiniciar():
     return importlib.import_module("agente")
 
 
+def clave_en_otro_proceso(corrida, numero):
+    """La clave que da un Python recién abierto, como después de un corte de verdad."""
+    codigo = ("import sys; sys.path.insert(0, '.'); sys.dont_write_bytecode = True; import agente; "
+              "print(agente.clave_del_paso(sys.argv[1], int(sys.argv[2])))")
+    r = subprocess.run([sys.executable, "-I", "-c", codigo, corrida, str(numero)],
+                       capture_output=True, text=True, timeout=30)
+    if r.returncode:
+        raise RuntimeError("al abrir Python de nuevo, " + (r.stderr.strip().splitlines() or ["se cortó"])[-1])
+    return r.stdout.splitlines()[-1]
+
+
 def paso(plan, corrida="c", numero=1):
     limpiar()
     prueba = MesaDePrueba(plan)
@@ -168,7 +180,7 @@ def rechaza():
 def clave_guardada():
     limpiar()
     antes = sys.modules["agente"].clave_del_paso("c", 1)
-    return antes is not None and antes == reiniciar().clave_del_paso("c", 1)
+    return antes is not None and str(antes) == clave_en_otro_proceso("c", 1)
 
 
 def claves_distintas():
@@ -231,6 +243,8 @@ def corte():
         sys.modules["agente"].hacer_paso("c", 1, argumentos, prueba.funciones(), prueba.esperar)
     except Corte:
         pass
+    if not prueba.claves or str(prueba.claves[0]) != clave_en_otro_proceso("c", 1):
+        return False  # con otra clave, la mesa tomaría un pedido nuevo
     resultado = reiniciar().hacer_paso("c", 1, argumentos, prueba.funciones(), prueba.esperar)
     return resultado == {"tarea": 41} and una_clave(prueba) and len(prueba.tareas) == 1
 

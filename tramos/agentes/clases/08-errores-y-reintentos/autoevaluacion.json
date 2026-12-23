@@ -14,7 +14,7 @@
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. El agente de una radio pasa mensajes a la conductora. El programa repite hasta tres veces cada envío con la misma clave. Si se acaban, le contesta al modelo «falló», y el modelo pide el envío de nuevo como un paso nuevo. Los oyentes escuchan el mismo mensaje dos veces. ¿Qué arreglo ataca la causa?",
+      "enunciado": "Caso ficticio. El agente de una radio pasa mensajes a la conductora. El programa repite hasta tres veces cada envío con la misma clave, y la radio reconoce las claves que ya recibió. Si se acaban, le contesta al modelo «falló», y el modelo pide el envío de nuevo como un paso nuevo. Los oyentes escuchan el mismo mensaje dos veces. ¿Qué arreglo ataca la causa?",
       "tipo": "opcion",
       "opciones": [
         "No decirle «falló» al modelo mientras no se sepa si el mensaje llegó",

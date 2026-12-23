@@ -11,7 +11,7 @@
       "explicacion": "That it was made once. The message arrives as an error, but its content is good news: the first attempt had paid after all, and the second added nothing. It's the same as with the desk's `IntegrityError`. Handing it over as a failure would lead someone to pay again. For there to be two payments, the key would have to have been a different one."
     },
     "final-2": {
-      "enunciado": "Fictional case. A radio station's agent passes messages to the host. The program repeats each delivery up to three times with the same key. If they run out, it answers “it failed” to the model, and the model asks for the delivery again as a new step. The audience hears the same message twice. Which fix goes to the cause?",
+      "enunciado": "Fictional case. A radio station's agent passes messages to the host. The program repeats each delivery up to three times with the same key, and the radio station recognizes the keys it has already received. If they run out, it answers “it failed” to the model, and the model asks for the delivery again as a new step. The audience hears the same message twice. Which fix goes to the cause?",
       "opciones": [
         "Not telling the model “it failed” while it isn't known whether the message arrived",
         "Raising the program's attempts from three to ten",

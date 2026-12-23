@@ -138,7 +138,7 @@ def hacer_paso(corrida, numero, argumentos, funciones, esperar):
 
 The two sentences in `derivar` say “The desk is still busy. The task wasn't created.” and “The desk didn't answer and the task doesn't show up. It may arrive later.”
 
-The key can also be built without randomness, for example `f"{corrida}/{numero}"`, if the name of the run is never repeated. The checker accepts it.
+The key can also be built without randomness, for example `f"{corrida}/{numero}"`, if the name of the run is never repeated. The checker accepts it. `hash()` doesn't work: with text, it gives a different number each time Python starts, and on resuming the key would be another one.
 
 `muda`, finished:
 

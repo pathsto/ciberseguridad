@@ -51,6 +51,8 @@ Si no leés inglés, podés usar un traductor.
    - Un servidor anota cada PUT en un registro, también los repetidos. ¿Deja de ser idempotente? Copiá la parte que lo dice.
    - ¿En qué dos situaciones un cliente sí puede repetir solo un pedido que no es idempotente?
    - ¿Cuál de las dos se parece a la clave por paso y cuál a preguntar por el estado?
+
+   La sección termina recomendando que un cliente no repita solo una repetición que ya falló. Es un consejo general para HTTP. En la parte 5 hacemos hasta tres repeticiones porque la mesa promete reconocer la clave, con esperas y un tope. Es una elección de esta clase.
 2. Abrí el [factor 9 de 12-Factor Agents](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-09-compact-errors.md), «Compact Errors into Context Window». Contestá:
    - En el primer ejemplo, ¿qué se hace con el error?
    - ¿Qué cuenta `consecutive_errors` y qué se hace al llegar al tope?
@@ -69,7 +71,7 @@ Si no leés inglés, podés usar un traductor.
    | `rechaza` | El modelo pide E-9, que no existe; si recibe el error, pide E-3 | | | | |
    | `muda` | La primera vez crea la tarea y no llega a contestar | | | | |
 
-   En la quinta columna, pensá en la mesa **como está ahora**, sin claves. Suponé que el programa puede leer la lista de tareas y que nadie más la usa.
+   En la quinta columna, pensá en la mesa **como está ahora**, sin claves. Suponé que el programa puede leer la lista de tareas y que nadie más la usa. En la cuarta, contestá por el programa, que no ve la segunda columna. Si no hay nada que resolver, escribí «seguir».
 2. Corré los cuatro. Después de cada uno, corré `python3 estado.py` y anotá cuántas tareas quedaron.
 
    ```sh

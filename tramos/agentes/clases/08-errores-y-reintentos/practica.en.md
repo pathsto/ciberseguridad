@@ -54,6 +54,8 @@ If something fails, see “If something fails” in the lab README.
    - A server writes each PUT in a log, the repeated ones too. Does it stop being idempotent? Copy the part that says so.
    - In which two situations may a client repeat on its own a request that isn't idempotent?
    - Which of the two resembles the key per step, and which one asking about the state?
+
+   The section ends by recommending that a client not automatically retry a retry that has already failed. That is general advice for HTTP. In part 5 we make up to three repetitions because the desk promises to recognize the key, with waits and a cap. It's a choice made in this class.
 2. Open [factor 9 of 12-Factor Agents](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-09-compact-errors.md), “Compact Errors into Context Window”. Answer:
    - In the first example, what is done with the error?
    - What does `consecutive_errors` count, and what is done on reaching the cap?
@@ -72,7 +74,7 @@ If something fails, see “If something fails” in the lab README.
    | `rechaza` (rejects) | The model asks for E-9, which doesn't exist; if it receives the error, it asks for E-3 | | | | |
    | `muda` (mute) | The first time, it creates the task and never gets to answer | | | | |
 
-   In the fifth column, think of the desk **as it is now**, without keys. Assume that the program can read the list of tasks and that nobody else uses it.
+   In the fifth column, think of the desk **as it is now**, without keys. Assume that the program can read the list of tasks and that nobody else uses it. In the fourth, answer for the program, which doesn't see the second column. If there's nothing to settle, write “carry on”.
 2. Run all four. After each one, run `python3 estado.py` and write down how many tasks were left.
 
    ```sh

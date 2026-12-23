@@ -133,7 +133,7 @@ def hacer_paso(corrida, numero, argumentos, funciones, esperar):
             "se_hizo": "no se sabe"}
 ```
 
-La clave también se puede armar sin azar, por ejemplo `f"{corrida}/{numero}"`, si el nombre de la corrida no se repite nunca. El verificador la acepta.
+La clave también se puede armar sin azar, por ejemplo `f"{corrida}/{numero}"`, si el nombre de la corrida no se repite nunca. El verificador la acepta. No sirve `hash()`: con textos, da otro número cada vez que se abre Python, y al retomar la clave sería otra.
 
 `muda`, terminado:
 
