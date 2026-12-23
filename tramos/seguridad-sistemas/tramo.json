@@ -92,6 +92,7 @@
     {
       "numero": 10,
       "titulo": "El secreto de un servicio: entregarlo, rotarlo y retirarlo",
+      "carpeta": "10-el-secreto-de-un-servicio",
       "practica": "Qué se aprende: encontrar por dónde se filtra un secreto, entregárselo solo al servicio que lo usa y cambiarlo cuando se expone. Leer «Configuring per-Service Credentials» en la documentación de systemd y §2.7 de la guía de secretos de OWASP, en inglés. Con una clave inventada, buscar en qué lugares queda a la vista cuando va en los argumentos, en el entorno, en la unidad, en el registro y en el historial de Git. Entregarla con LoadCredential y repetir la búsqueda con otra cuenta. Emitir una clave nueva, hacer que el servicio la use, retirar la anterior y comprobar que la vieja ya no se acepta. Decidir por qué borrarla del archivo no alcanza. Cifrar el disco protege ese archivo con el equipo apagado, no mientras corre. Resultado: la tabla de lugares antes y después, y las dos pruebas de la rotación. Se apoya en la clase 6: usa el mismo servicio chico."
     },
     {

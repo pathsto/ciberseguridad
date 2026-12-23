@@ -1,0 +1,53 @@
+{
+  "original": "b36fc62ce293",
+  "titulo": "A service’s secret: delivering, rotating and withdrawing it",
+  "saber_antes": [
+    "Work in the terminal of a virtual machine with Debian, use `sudo` and tell a change that's written from one that's loaded, as in class 13 of Computer architecture and operating systems. Without a virtual machine, the class comes with saved output.",
+    "Say what an account can do with a file according to its permissions, as in class 9 of that stage.",
+    "Test both sides of a permission, as in class 14 of Introduction to security.",
+    "You don't need to have written a systemd unit file, used Git or know Python: the class explains what's needed."
+  ],
+  "entender": [
+    "Why a key can be seen in more places than the file where it was stored, and with which account you check it.",
+    "Why deleting an exposed key isn't enough, and what proves that the previous one no longer works."
+  ],
+  "construir": {
+    "que": "A service that receives its key with `LoadCredential=`, a table of the places where it could be seen before and after, and a rotation with its two tests.",
+    "comprobar": "Before each change, write down which account will see the key and where. Then search for it with that account, not with root. Send a request with the old key: if your report says “rotated” because the service works with the new one, half is missing. `sudo bash check.sh` repeats the search and tests the old one."
+  },
+  "objetivos": [
+    "Find the places where a key is in view, searching for it with the account that shouldn't see it.",
+    "Deliver a key to a single service with `LoadCredential=` and check which accounts stopped seeing it.",
+    "Rotate a key in order and show with two tests that the new one is accepted and the previous one is rejected.",
+    "Decide whether to overlap two keys or withdraw one right away, according to the harm in each option.",
+    "Explain why deleting an exposed key isn't enough."
+  ],
+  "bibliografia": {
+    "systemd-credenciales": { "para_que": "In English. It's the first reading in the practice: what a credential is, which line delivers it and which one is no good for a secret." },
+    "owasp-secretos": { "para_que": "In English. §2.7, the life of a secret; §2.4.1, two keys at once; §9.2, what's done with an exposed one." },
+    "systemd-exec-man": { "para_que": "In English. `Environment=` explains why the environment isn't for secrets; `LoadCredential=`, which path it accepts and who reads the copy." },
+    "journalctl-man": { "para_que": "In English. Which groups can read the log of the whole system." },
+    "github-datos-sensibles": { "para_que": "In English. Why you rotate first and then, if needed, clean the history, and which copies stay out of reach." },
+    "nist-discos": { "para_que": "In English, §3.2. What encrypting the whole disk protects against, and from when it stops protecting." }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The key that was already deleted (8 min)",
+      "texto": "Fictional case. At Vivero Quintral, a plant nursery, a program shows the watering schedule and asks another one for the soil moisture. To get it, it sends a key, which is a secret text. The key was written in the file that says how to start the program. That file is also kept in a repository, which holds on to every version. Yesterday someone saw it there, deleted it and saved the new version. The program still works. Who may have seen the key, and in which places would you look? Is it solved? What would you do now, in order? Answer without looking anything up and explain why. Also note down what test would make you say “done”. Save your answer: you'll review it at the end."
+    },
+    "repaso": { "titulo": "What you already bring (5 min)" },
+    "lectura": { "titulo": "Where a key can be seen (9 min)" },
+    "chequeo-1": { "titulo": "Who else sees it (5 min)" },
+    "lectura-2": { "titulo": "Delivering it only to whoever uses it (9 min)" },
+    "chequeo-2": { "titulo": "What arrives and to whom (5 min)" },
+    "lectura-3": { "titulo": "Changing it and withdrawing the previous one (9 min)" },
+    "chequeo-3": { "titulo": "Is it done? (5 min)" },
+    "practica": { "titulo": "The turnos key, from one place to another (165 min)" },
+    "error": {
+      "titulo": "The note about keys (18 min)",
+      "pista": "For each statement, ask yourself where the key is written at that moment, who accepts it and which account you'd test it with."
+    },
+    "final": { "titulo": "New cases (25 min)" },
+    "entrega": { "titulo": "Your reviewed decision (20 min)" }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "original": "37f7ead6bb55",
+  "original": "6254c5985c55",
   "recursos": {
     "anssi-linux": {
       "titulo": "Configuration Recommendations of a GNU/Linux System, ANSSI-BP-028 v2.0",
@@ -187,7 +187,7 @@
     },
     "systemd-exec-man": {
       "titulo": "systemd.exec(5)",
-      "por_que": "Classes 6, 7 and 10. Read: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
+      "por_que": "Classes 6, 7 and 10. Read: AppArmorProfile, DynamicUser, CapabilityBoundingSet, AmbientCapabilities, NoNewPrivileges, ProtectSystem, ProtectHome, PrivateTmp, InaccessiblePaths, SystemCallFilter, Environment and “Credentials”. It is the reference for each restriction and tells read-only from inaccessible. Link only."
     },
     "debian-systemd-es": {
       "titulo": "The Debian Administrator's Handbook, §9.1.1, “El sistema de inicio systemd” (Debian 11 edition, in Spanish)",
@@ -355,7 +355,15 @@
     },
     "owasp-secretos": {
       "titulo": "Secrets Management Cheat Sheet",
-      "por_que": "Class 10. Read: §§2.7, 5.1 and 9.2. Puts a secret’s life in order: creating, rotating, revoking and expiring it."
+      "por_que": "Class 10. Read: §§2.4.1, 2.7, 5.1 and 9.2. Puts a secret’s life in order: creating, rotating, revoking and expiring it."
+    },
+    "journalctl-man": {
+      "titulo": "journalctl(1)",
+      "por_que": "Class 10. Read: “Description”. Says which groups can read the log of the whole system. Link only."
+    },
+    "github-datos-sensibles": {
+      "titulo": "Removing sensitive data from a repository",
+      "por_que": "Class 10. Read: what to do first, the side effects of rewriting history and which copies stay out of reach. Explains why you rotate before cleaning up."
     },
     "journal-campos-man": {
       "titulo": "systemd.journal-fields(7)",

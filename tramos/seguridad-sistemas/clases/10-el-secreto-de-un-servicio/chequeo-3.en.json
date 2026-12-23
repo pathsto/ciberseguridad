@@ -1,0 +1,32 @@
+{
+  "original": "de946e856905",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The key a program uses to book rehearsal rooms ended up in a repository that twenty people read. The next day someone deleted it from the file and saved the new version. What's the first thing that's needed?",
+      "opciones": [
+        "Asking the twenty people whether they copied it",
+        "Making that key stop working, with another in its place",
+        "Deleting it from the repository's earlier versions too"
+      ],
+      "explicacion": "Making it stop working. All twenty may have seen it, and the earlier versions keep it. Asking can help you understand what happened, and an answer doesn't get it back: some people don't know they copied it. Cleaning the earlier versions removes one copy and leaves the ones already downloaded. With the key withdrawn, every copy is worth the same: nothing. The other two things can be done afterward, calmly."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An aquarium rotates a service's key. The service works and the log shows requests with `k2`. Someone calls the rotation finished. What's left to check?",
+      "opciones": [
+        "That a request with `k1` gets rejected",
+        "That `k2` is different from `k1`",
+        "That the service still works tomorrow"
+      ],
+      "explicacion": "The other side is missing. The service works with `k2` whether `k1` was withdrawn or not: what you see is the same in both cases. A request with `k1` tells them apart. That they're different is already in the log, which calls them by different names. Looking tomorrow repeats the test that was already done."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A fish farm uses one key in two services. It's a routine rotation, with no signs that it was exposed. They issue `k2`, put it in the first one, restart it and check that it's using it. What's best to do now?",
+      "opciones": [
+        "Withdraw `k1`, because there's already a service working with the new one",
+        "Leave `k1` valid, in case they have to go back",
+        "Move the second one to `k2` and withdraw `k1` once nobody uses it"
+      ],
+      "explicacion": "Move the second one too. Withdrawing `k1` now takes down the service that still uses it. Leaving it forever is not having rotated: there are two keys that work. In a routine rotation the overlap is there precisely for this, and it ends when the log shows that nobody uses the old one. If it had been exposed, the reckoning would be different. Later on, each service should have its own: that way changing one doesn't touch the other."
+    }
+  }
+}
