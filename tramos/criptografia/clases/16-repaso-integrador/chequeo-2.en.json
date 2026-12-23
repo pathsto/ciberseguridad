@@ -1,0 +1,32 @@
+{
+  "original": "10c4b58beabb",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An agent, a program that works on its own, waters two greenhouses following signed orders. The name of the greenhouse travels next to the order, unsigned. Someone changed it along the way and the wrong one was watered. Which change is enough for it to be noticed?",
+      "opciones": [
+        "Also send a hash of the name next to it",
+        "Put the name inside what is signed",
+        "Encrypt the name with the agent's public key"
+      ],
+      "explicacion": "Putting it inside what is signed. That way, changing the name makes the signature fail, with no new piece. The agent still has to read that name and not another one left outside. The hash next to it gets recomputed by whoever changed the name. Encrypting it with the public key doesn't stop them either: anyone can have that key, and they encrypt whatever name they like. The most likely mistake is adding something where moving a piece of data was enough."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a cinema, the ticket office and the café send requests to the storeroom. All three share one key and each request carries a MAC. The `emisor` (sender) field goes inside what is authenticated. A huge request arrives saying `emisor: boletería` (ticket office), and the MAC passes. The ticket office swears they didn't send it. Would moving some piece of data let you know who it was?",
+      "opciones": [
+        "Yes: also putting the time inside what is authenticated",
+        "Yes: putting the receiver's name instead of the sender's",
+        "No: any of the three could write that field"
+      ],
+      "explicacion": "No. The field is already inside, and the MAC says someone with the key wrote it. All three have it. No piece of data can tell apart people who use the same key. Here something does have to change: a different key between the storeroom and each of them, or a signature per area. With separate keys, the storeroom knows which one it was. If it also has to show it to someone else, a signature is needed."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A map museum receives files signed as a whole, and checks the signature with a key from its list. The SHA-256 of the file also travels next to it, unsigned, and the program checks that too. What do you do with that hash?",
+      "opciones": [
+        "I remove it: the signature already detects that",
+        "I swap it for SHA-512, which is longer",
+        "I sign it separately, so nobody can replace it"
+      ],
+      "explicacion": "Remove it. Everything the hash detects is also detected by the signature, even a file damaged in copying. And whoever changes the file on purpose recomputes the hash. A longer one has the same problem, because the defect is where it is. Signing it separately isn't broken, but it adds another signature to say what the first one already said. A check that adds nothing confuses whoever reads the program."
+    }
+  }
+}

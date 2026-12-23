@@ -1,0 +1,96 @@
+{
+  "original": "c2ea54b5982c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A skating rink sends a 6-digit code to change the password. It comes from `secrets` and expires after 10 minutes. There's no cap on attempts, and its system answers 2,000 attempts per second. Which change matters most against someone trying codes?",
+      "opciones": [
+        "Store the code with a slow function",
+        "Stop after a few attempts",
+        "Take the digits from another generator"
+      ],
+      "explicacion": "The cap. There are a million codes, and 1,200,000 attempts fit in 600 seconds: enough to try them all. The generator is good and doesn't change how many there are. The slow function protects if someone takes the table, and here the attempts go against the running system. A short code only works if someone counts the attempts."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An ice-cream kiosk sends its sales with AES-GCM. The nonce is a counter that is saved properly on disk and has reached 5,000. To open another kiosk, they copy the whole disk to the second machine. What happens when both are selling?",
+      "opciones": [
+        "They repeat nonces: the second one needs its own key",
+        "Nothing: on each machine the counter keeps going up without repeating",
+        "Head office rejects the second one's sales with `InvalidTag`"
+      ],
+      "explicacion": "They repeat. Both encrypt sale 5,001 with the same key and the same nonce, and different texts. Each counter works fine if you look at it alone; the rule is about the **key**, and now two machines use it. Head office notices nothing, because both messages are authentic and open. The simplest thing is one key per kiosk. Splitting the nonces, with the machine number inside, also works."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Two animation studios agree on a key with ML-KEM-768. One sends its public key over a chat. Then it sends that key's fingerprint over the same chat. The other computes it and it matches. What does that show?",
+      "opciones": [
+        "That nobody changed the key along the way",
+        "That the key is an ML-KEM one and so can't be substituted",
+        "That the fingerprint is that of the key that arrived, no more"
+      ],
+      "explicacion": "That the two things that arrived go together. Whoever can change the chat messages changes the key and the fingerprint too. ML-KEM protects the secret from someone who only watches; it doesn't say whose the public key is. The comparison is useful if the fingerprint goes over another route that person doesn't control, for example a call where they recognize each other's voice."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A network of chess clocks signs the results. One clock's key was copied, and the authority revoked its certificate yesterday. Today the table runs `openssl verify` with the correct root and intermediate, and it answers `OK`. What is the most direct explanation?",
+      "opciones": [
+        "That the revocation takes a few days to reach the certificate",
+        "That nobody asked it to look at the revocation list",
+        "That the copied key hasn't been used yet"
+      ],
+      "explicacion": "That nobody asked it. Revoking doesn't change the certificate, which is still properly signed and within its dates: it adds its number to a list. If whoever verifies doesn't consult it, the revocation has no effect. It isn't a matter of waiting, because nothing reaches the certificate. And `verify` doesn't know who used the key. You have to ask it to look at the list and decide what to do if the list is missing."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In March, an archive of soundscapes signed a list with the hash of 900 recordings. Today the list's signature passes, with the usual key. One recording doesn't match its hash. What can you state?",
+      "opciones": [
+        "That someone altered it on purpose",
+        "That the list is no longer good for the other 899",
+        "That it isn't the same one that was recorded in March"
+      ],
+      "explicacion": "That it isn't the same one that was recorded. The hash says the bytes are different and the signature says the list didn't change. Neither says why: it could be a failing disk, someone who exported the audio again or a deliberate change. For the others the list is still good. The next step is to look for a March copy and see who wrote to the folder."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A sailboat shipyard has plans that must stay secret until 2041. Each plan is encrypted with AES-256-GCM, and each one's key travels encrypted with RSA-3072. To “be covered,” they propose moving to RSA-4096. What do you answer?",
+      "opciones": [
+        "It doesn't solve it: it takes something like ML-KEM",
+        "It's enough: with that many bits it lasts until 2041",
+        "It's not needed: AES-256 protects the plans"
+      ],
+      "explicacion": "It doesn't solve it. A large quantum computer would break RSA at either of those sizes, and someone can save the files today to open them later. AES-256 isn't the problem. But whoever gets the key that travels with RSA opens the plan without breaking AES: the weakest link decides. The NIST timeline, which binds US federal agencies and is a reference for the shipyard, treats both sizes the same. What has already been copied can't be fixed."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. An agent opens the cages of a bird shelter for cleaning, following signed orders. Whoever programmed it shows their test table:\n\n| Case | Expected | Got |\n| --- | --- | --- |\n| Order with one letter changed | Rejects | Rejects |\n| Order signed by an outsider | Rejects | Rejects |\n| Order for another agent | Rejects | Rejects |\n\nDescribe **one** bad program that would pass the whole table. Then add the two rows that are most needed and explain why those.",
+      "respuesta_modelo": "A program that rejects everything passes the table. First row: the untouched order is accepted. It's the control, and without it the other three rejections say nothing. Second: the same order, a second time, is rejected as repeated, because a signature doesn't wear out and opening a cage again may let a bird out. An expired order, signed that way, is also valid. In the three that are already there I'd add the reason.",
+      "explicacion": "Check whether your answer has these three things: a bad program that really gives the three rejections, the control of the good order and a case the signature alone doesn't stop, such as repeated or expired. Adding more alterations is what comes to mind first, and it adds rows that anything would reject, including the program that never opens. If you chose “retired key” as the second one, that's fine too: say what would stop it."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. At a record label, a server encrypts new songs for the management's public key and deletes the originals. The originals pass through it before being encrypted. The private key was never there. Since Tuesday, someone has controlled that server. What do they get?",
+      "opciones": [
+        "Nothing, because reading takes the private key",
+        "The songs that pass through from Tuesday, and not the old copies",
+        "All the songs, because they control the machine that encrypted them"
+      ],
+      "explicacion": "The ones that pass through from Tuesday. They read them before they're encrypted. The old copies stay closed: the server only has the public key, and that doesn't open them. That's the advantage of this design, and that's its limit. They can also make fake copies, because the public key is enough to encrypt, and delete the ones there are. If the originals weren't really deleted, they can find those too."
+    },
+    "final-9": {
+      "enunciado": "Fictional case. A shadow theater and its printer share a key nobody else has. Each order carries a MAC that covers the text, the number and the date, and both sides check everything. They trust each other and have never had a dispute. A consultant says: “A MAC is insecure, switch to signatures.” What do you answer?",
+      "opciones": [
+        "They're right: a MAC doesn't detect whether the order is changed along the way",
+        "It's worth adding the signature and keeping the MAC, to cover both things",
+        "It's enough, unless others need to be shown who wrote it"
+      ],
+      "explicacion": "It's enough. The MAC detects changes and says one of the two wrote it, and the number and date stop repeats. What it can't do is tell them apart, because both have the key. Today nobody needs that. If tomorrow an order has to be shown to someone outside, the signature covers that need, and then the MAC is redundant. “Insecure,” without saying against whom, isn't a reason."
+    },
+    "final-10": {
+      "enunciado": "Fictional case. A laboratory that dates old timber had the key it signs reports with copied. Nobody knows when. It retired it yesterday. Today someone presents a report signed with that key, dated six months ago, and the signature passes. What do you do?",
+      "opciones": [
+        "I look for other proof that it existed six months ago",
+        "I accept it: it's from before the key was retired",
+        "I take it as false: anything signed with a copied key is worthless"
+      ],
+      "explicacion": "Look for other proof. The date was written by whoever signed, and since a copy of the key exists that could be anyone, even today. The signature passing no longer tells a true report from an invented one. You can't take it as false either: the true reports from six months ago carry the same key. What decides it is a record that whoever copied the key couldn't touch."
+    },
+    "final-11": {
+      "enunciado": "Fictional case. Every night, six mountain huts send head office the list of who is sleeping there. It's personal data. A hut's computer can be stolen. Head office has to know which hut each list came from, and that it's tonight's. The messages go through a folder that outsiders read and write.\n\nWrite: which pieces you use and what for, which data goes inside each one, which piece you would **not** add even if it sounds good, and two things left uncovered.",
+      "respuesta_modelo": "Each hut encrypts the list with HPKE for head office's public key, so a stolen computer can't open the lists already sent. Each hut has its own signing key, and head office keeps the six public keys in a list. It signs a text with the hut's name, the date and the hash of the encrypted list. Head office checks that the key is that hut's, that the date is today's and that no other list has been accepted. I don't add a certificate: there are six keys and a list is enough. What's left uncovered is someone deleting a message, although head office can notice one is missing, and what whoever steals the computer does until its key is retired, as well as any unencrypted data on it.",
+      "explicacion": "Compare by need, not by name. Who mustn't be able to read it? What tells one hut from another? Are the date and the hut inside something that gets checked? Is the list tied to that signature? Another good design uses AES-GCM with a different key per hut, and the hut and date as associated data: it has fewer pieces, and whoever steals the computer opens that hut's old lists they may have copied. If you chose it, say so among what's left uncovered. A single key for all six doesn't meet the need: it doesn't tell huts apart."
+    }
+  }
+}
