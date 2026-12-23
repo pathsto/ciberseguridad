@@ -1,0 +1,21 @@
+{
+  "id": "seguridad-sistemas/desafio-01",
+  "titulo": "Cerrar los accesos que sobran sin dejar afuera a quien corresponde",
+  "version": "1.0.0",
+  "validacion": "agente",
+  "clases": [
+    "seguridad-sistemas/01",
+    "seguridad-sistemas/02",
+    "seguridad-sistemas/03",
+    "seguridad-sistemas/04",
+    "seguridad-sistemas/05"
+  ],
+  "objetivos": [
+    "Encontrar qué se aparta de lo decidido en las cuentas, las claves, SSH y sudo de un equipo, con la línea que lo muestra.",
+    "Decidir si un ingreso pasa o no y qué lo decide: una regla de PAM, un código o una passkey.",
+    "Dejar a cada cuenta solo el acceso que su tarea necesita.",
+    "Ordenar los cambios para no dejar afuera a nadie que tiene que entrar, y probar los dos lados."
+  ],
+  "minutos": 160,
+  "estado": "publicada"
+}
