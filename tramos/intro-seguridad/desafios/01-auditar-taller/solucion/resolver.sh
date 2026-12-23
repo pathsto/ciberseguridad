@@ -19,11 +19,11 @@ modo() { local m; m=$(stat -c %a "$1" 2>/dev/null || stat -f %Lp "$1"); m=000$m;
 # ---------------------------------------------------------------------------
 # Objetivo 1. Encontrar el cambio no autorizado y restaurar la versión aprobada.
 # ---------------------------------------------------------------------------
-# aprobados.sha256 guarda la huella de cada archivo en el cierre. Un archivo cuya
-# huella actual no coincide cambió después del cierre, pero eso no alcanza para
+# aprobados.sha256 guarda el hash de cada archivo en el cierre. Un archivo cuyo
+# hash actual no coincide cambió después del cierre, pero eso no alcanza para
 # llamarlo «no autorizado»: el registro de cambios anota los cambios aplicados
-# con autorización y la huella que dejaron. El cambio no autorizado es el que
-# difiere de lo aprobado y además no coincide con ninguna huella autorizada.
+# con autorización y el hash que dejaron. El cambio no autorizado es el que
+# difiere de lo aprobado y además no coincide con ningún hash autorizado.
 #
 # Un pedido «rechazado» del registro no autoriza nada: si el archivo cambió igual,
 # es justamente el cambio sin autorización.
@@ -40,7 +40,7 @@ aprobada=$(awk -v r="$alterado" '$2 == r { print $1 }' aprobados.sha256)
 
 # La versión aprobada sale de una copia. No sirve elegir por fecha: la más nueva
 # puede no abrir y la más vieja puede tener una versión anterior. Se prueba cada
-# copia y se usa la que tiene el archivo con la huella aprobada.
+# copia y se usa la que tiene el archivo con el hash aprobado.
 copia=''
 for c in copias/*.tar.gz; do
     contenido_huella=$(tar -xOzf "$c" "$alterado" 2>/dev/null | huella) || continue
