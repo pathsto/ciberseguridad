@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En el servidor de una farmacia hay 500 conexiones en `CLOSE-WAIT` y cada hora hay más. ¿Dónde está la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En los clientes, que cortan sin cerrar la conexión como corresponde",
+        "En el programa del servidor, que recibe los cierres y no cierra su lado",
+        "En el kernel del servidor, que espera de más antes de liberar cada una"
+      ],
+      "correcta": 1,
+      "explicacion": "En el programa del servidor. `CLOSE-WAIT` aparece cuando llegó el FIN del otro lado: los clientes cerraron bien. Falta el `close` de quien tiene ese estado. La primera opción es la que más tienta, porque «espera un cierre» suena a que espera al otro. El kernel no puede resolverlo por su cuenta: no sabe si al programa le queda algo por mandar. Por eso no hay un plazo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un servidor cierra cada conexión apenas contesta. Se corta y se lo arranca enseguida: `bind` da `Address already in use`, y `ss -tlnp` no muestra a nadie en ese puerto. ¿Qué está pasando?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quedaron conexiones en `TIME-WAIT` con el puerto del servidor, porque cerró primero",
+        "Otro programa tomó el puerto en ese segundo y `ss` todavía no llegó a mostrarlo",
+        "Los clientes no cerraron, y el kernel les guarda el puerto hasta que lo hagan"
+      ],
+      "correcta": 0,
+      "explicacion": "Es el `TIME-WAIT` del propio servidor. Cerró primero, así que la espera quedó de su lado y con su puerto. `ss -tlnp` no lo muestra porque `-l` elige solo los que escuchan: con `ss -tan` se ve. Se pasa en un minuto, y se evita con `SO_REUSEADDR` antes de `bind`. Si otro programa escuchara ahí, `-l` lo mostraría. La tercera opción invierte los papeles: un `TIME-WAIT` no espera a los clientes, espera que pase el tiempo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un programa llama a `recv` y recibe cero bytes. ¿Qué le conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a llamar a `recv` hasta que lleguen datos, porque ese mensaje vino vacío",
+        "Tratarlo como un error de red y abrir otra conexión para repetir el pedido",
+        "Terminar lo que tenga para mandar y cerrar: del otro lado ya no va a llegar nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Terminar y cerrar. Cero bytes es la forma en que el kernel cuenta que llegó el FIN y que ya leíste todo. TCP no entrega mensajes vacíos: con la primera opción, `recv` devuelve cero otra vez, enseguida y para siempre. No es una falla: es un cierre ordenado, y repetir el pedido podría hacerlo dos veces. Si el programa no cierra, su lado queda en `CLOSE-WAIT`."
+    }
+  ]
+}

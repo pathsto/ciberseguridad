@@ -1,5 +1,5 @@
 {
-  "original": "fbde58c7f4d3",
+  "original": "a903a3e6556e",
   "recursos": {
     "sa-capas": {
       "titulo": "Computer Networks: A Systems Approach, §1.3 Architecture",
@@ -95,7 +95,31 @@
     },
     "tcp-rfc": {
       "titulo": "RFC 9293: Transmission Control Protocol (TCP)",
-      "por_que": "Classes 8 and 16. Read: §3.5.2. States when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+      "por_que": "Classes 8 and 16. Read: §§3.3.2, 3.4, 3.4.1, 3.5, 3.5.1, 3.5.2, 3.6 and 3.6.1. States what takes up a sequence number, what each state means, how a connection opens and closes, and when a host answers with RST. In reply to a SYN, the program sees a refused connection; on an open connection, it sees a reset. Link only."
+    },
+    "man-listen": {
+      "titulo": "listen(2)",
+      "por_que": "Class 8. Read: the notes. States in which order a server gets ready and that the listen queue holds connections already open, waiting for an accept. Link only."
+    },
+    "kernel-tcp-entrada": {
+      "titulo": "Linux 6.12: net/ipv4/tcp_input.c",
+      "por_que": "Class 8. Read: tcp_conn_request. It is C code: it shows that, with no route to answer a SYN, Linux discards the attempt without storing it, which is why ss does not show it. Link only."
+    },
+    "kernel-tcp-ipv4": {
+      "titulo": "Linux 6.12: net/ipv4/tcp_ipv4.c",
+      "por_que": "Class 8. Read: tcp_v4_err and tcp_req_err. It is C code: it shows that an ICMP notice saying there is no route deletes an attempt in SYN-RECV and ends one in SYN-SENT. Link only."
+    },
+    "kernel-tcp-constantes": {
+      "titulo": "Linux 6.12: include/net/tcp.h",
+      "por_que": "Class 8. Read: TCP_TIMEWAIT_LEN and TCP_FIN_TIMEOUT. It is C code: it sets how long a TIME-WAIT lasts on Linux to 60 seconds. Link only."
+    },
+    "reuseaddr-python-es": {
+      "titulo": "socket: examples, and SO_REUSEADDR (in Spanish)",
+      "por_que": "Class 8. Read: the end of “Example” in the Spanish edition, which is partly in English. Shows the Address already in use error, says it is caused by a TIME_WAIT from the previous run, and how to avoid it."
+    },
+    "reuseaddr-python-en": {
+      "titulo": "socket: examples, and SO_REUSEADDR",
+      "por_que": "Class 8. Read: the end of “Example”. It is the English edition of the same example."
     },
     "rto-rfc": {
       "titulo": "RFC 6298: Computing TCP's Retransmission Timer",

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un parquímetro abre una conexión con `seq 7000`, manda 20 bytes y cierra: su FIN sale con `seq 7021`. ¿Qué `ack` le dice que del otro lado llegó todo, también el cierre?",
+      "tipo": "opcion",
+      "opciones": [
+        "7020",
+        "7021",
+        "7022"
+      ],
+      "correcta": 2,
+      "explicacion": "7022. El SYN ocupó el 7000; los datos, del 7001 al 7020; el FIN, el 7021. Confirmar el FIN es pedir el que sigue. Con `ack 7021`, el otro lado tiene los 20 bytes y todavía espera el FIN: es lo que contestaría justo antes de recibirlo. Con 7020 le falta incluso el último byte. La cuenta corta: 7000 + 1 + 20 + 1."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El programa de una guardería consulta a un servidor: `connect` termina enseguida y después `recv` da timeout, siempre. En el servidor, `ss -tanp` muestra esa conexión en `ESTAB`, con `Recv-Q` 40 y sin ningún programa al lado. El `LISTEN` sí tiene su programa. ¿Qué investigás?",
+      "tipo": "opcion",
+      "opciones": [
+        "La ruta de vuelta: el pedido llegó y la respuesta se pierde en el camino hacia la guardería",
+        "Por qué el programa del servidor no llama a `accept`: la conexión y el pedido lo están esperando",
+        "Por qué el cliente mandó 40 bytes sin cerrar: el servidor espera el FIN para contestar"
+      ],
+      "correcta": 1,
+      "explicacion": "El `accept` que falta. La conexión está abierta, los 40 bytes llegaron y nadie los leyó. Sin programa al lado, esa conexión sigue en la cola del kernel. La vuelta anda: si no, el SYN+ACK no habría llegado y `connect` no habría terminado. La tercera opción supone que el programa ya está leyendo y decide esperar, pero todavía ni recibió la conexión. `Recv-Q` y la columna del programa son las dos pistas."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. No hay filtros. En `planta`, nadie escucha en el puerto 7000. Desde `taller`, `connect` a ese puerto da «rechazada». Desde `oficina`, que está en otra red, da timeout. ¿Qué explica la diferencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entre `oficina` y `planta` falla la ida o la vuelta: ese rechazo no llega a `oficina`",
+        "Que `planta` rechaza a los equipos que conoce y no les contesta a los de otras redes",
+        "Que desde `oficina` el puerto está abierto y el programa tarda más de lo que espera el cliente"
+      ],
+      "correcta": 0,
+      "explicacion": "El camino con `oficina`. El RST que recibe `taller` prueba que `planta` está encendido y contesta. A `oficina` le tendría que llegar otro igual, y no llega: se perdió su SYN o se perdió el RST. No se sabe cuál de los dos: lo dice una captura en `planta`. La segunda opción describe un filtro, y el enunciado los descarta. La tercera no puede ser: el puerto es uno solo y nadie escucha ahí, se mire desde donde se mire."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. El servidor de un museo cierra cada conexión apenas contesta. Atiende unas diez por segundo, y `ss` muestra unas 600 en `TIME-WAIT`, un número que no sube en todo el día. Alguien pide revisar el programa porque «pierde conexiones». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: si cerrara bien cada conexión, no quedaría ninguna en la lista de `ss`",
+        "Que el problema está en los visitantes: si cerraran ellos, el servidor no tendría que esperar",
+        "Que es lo esperable: diez por segundo, un minuto cada una, y el número no crece"
+      ],
+      "correcta": 2,
+      "explicacion": "Es lo esperable. En Linux cada `TIME-WAIT` dura unos 60 segundos: 10 × 60 = 600. Que se mantenga quiere decir que se van al mismo ritmo que llegan. La primera opción confunde este estado con `CLOSE-WAIT`, que sí es de un programa que no cerró. La segunda tiene algo de cierto, porque la espera quedaría del lado de ellos, pero no hay un problema que resolver. Antes de buscar una falla, conviene preguntarse qué número daría un sistema sano."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un cine, el lector de entradas abre una conexión con el servidor a las 14:00 y la deja abierta todo el día. A las 16:10 se corta la luz del servidor; a las 16:15 vuelve a encender y su programa arranca solo. Entre las 16:10 y las 16:30 nadie pasó una entrada. A las 16:20, alguien mira en el lector con `ss`: la conexión está en `ESTAB`. «No se cortó nada», anota. Predecí qué muestra `ss` en el servidor a las 16:20 y qué pasa a las 16:30, cuando el lector manda el código de una entrada. Explicá por qué el lector no se enteró antes, qué tendría que hacer su programa y qué riesgo tiene repetir el envío. ¿Qué evidencia te haría cambiar de idea?",
+      "respuesta_modelo": "A las 16:20, el servidor muestra su `LISTEN` y ninguna conexión con el lector: al apagarse perdió la memoria. El lector sigue en `ESTAB` porque ese estado es lo que **su** kernel recuerda, y nadie le avisó: con la luz cortada, el servidor no pudo mandar un FIN ni un RST. A las 16:30, el lector manda los datos. Para el servidor es un segmento de una conexión que no existe, y contesta con un RST. En el lector, `send` puede terminar bien y la operación siguiente falla con `Connection reset by peer`. El programa tiene que cerrar ese socket, abrir otra conexión y volver a mandar. Acá ese código no llegó al programa del servidor. Pero, en general, un corte después de mandar no dice si el pedido se procesó: conviene que cada entrada lleve un identificador, para que repetirla no la cuente dos veces. Me haría cambiar de idea ver en el servidor, a las 16:20, una conexión `ESTAB` con el mismo puerto del lector: entonces el servidor no se había reiniciado. También que a las 16:30 el lector vea silencio en lugar de un corte: el RST no volvió, y hay que mirar el camino.",
+      "explicacion": "`ESTAB` no es una medición de la red: es lo que recuerda un extremo. La nota toma el recuerdo de un lado como prueba de los dos. Es la misma regla que explica el puerto cerrado: a un segmento para una conexión que no existe se le contesta con un RST. El otro error común es contestar que el lector ve un timeout. Lo vería si el servidor siguiera apagado, pero a las 16:30 ya estaba encendido y podía contestar. Y el riesgo de repetir es el de la clase 7: TCP no lo resuelve, porque sus confirmaciones hablan de bytes que llegaron al kernel, no de entradas procesadas."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un programa avisa por UDP a `192.0.2.40`, en otra red, con un socket conectado, y luego se lo pasa a TCP. El equipo de destino está desenchufado. Quien lo escribió dice: «con UDP, `connect` anduvo, así que con TCP va a andar». ¿Qué pasa con el `connect` de TCP?",
+      "tipo": "opcion",
+      "opciones": [
+        "Termina bien: anota el destino en el propio equipo, y el problema aparece recién al mandar",
+        "No termina bien: necesita que el otro kernel conteste, así que vence el plazo o llega un aviso",
+        "Da «rechazada»: al no haber ningún programa en ese equipo, vuelve un RST"
+      ],
+      "correcta": 1,
+      "explicacion": "No termina bien. En la clase 7, `connect` en UDP solo anotaba el destino, sin mandar nada. En TCP manda un SYN y espera un SYN+ACK, y un equipo desenchufado no lo manda. Se cumple el plazo, o un router avisa que no pudo entregar el paquete. La primera opción describe a UDP. La tercera necesita que alguien conteste el RST: lo manda el kernel de un equipo encendido, no la ausencia de un equipo."
+    }
+  ]
+}

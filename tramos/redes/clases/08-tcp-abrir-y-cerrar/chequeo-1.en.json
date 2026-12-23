@@ -1,0 +1,32 @@
+{
+  "original": "b2fa7d35cd87",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A sensor opens a connection with `seq 300` and, once open, sends 50 bytes. Nothing got lost. Which `ack` confirms that all 50 arrived?",
+      "opciones": [
+        "350: the initial 300 plus the 50 bytes",
+        "351: the SYN took 300 and the data goes from 301 to 350",
+        "352: one number for the SYN, another for the ACK of the opening and 50 for the data"
+      ],
+      "explicacion": "351. The SYN takes up 300; the 50 bytes, 301 to 350; the `ack` says which one is expected now. The first option forgets the SYN: it’s the most common mistake, and it leaves the whole count off by one. The third gives a number to the ACK of the opening, which takes up none: that’s why the first data segment repeats the `seq` of the ACK before it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A ticket office’s program called `listen` and then got stuck on another task: it doesn’t call `accept`. A client calls `connect`. There’s room in the queue and the network works. What does the client see?",
+      "opciones": [
+        "A refusal: without `accept`, the kernel answers that there’s nobody on that port",
+        "That it waits until its timeout: without `accept`, nobody answers the SYN",
+        "That `connect` finishes fine: the kernel completes the opening, without the program"
+      ],
+      "explicacion": "It finishes fine. `listen` already told the kernel it could accept connections on that port, and it’s the kernel that answers the opening. The connection stays in the queue until the program calls `accept`. The other two options give `accept` a job it doesn’t do. The client will notice the problem later, when it asks for something and the answer doesn’t arrive."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A server listens on port 9000 and has three clients connected. How many different TCP ports does it use **on its own host** for those connections?",
+      "opciones": [
+        "One: all three use 9000, and they’re told apart by the client’s address and port",
+        "Four: 9000 for listening and a new one for each socket `accept` returns",
+        "Three: on being accepted, each connection moves to another port to leave 9000 free"
+      ],
+      "explicacion": "One. `accept` returns a new socket, but with the same local port. The kernel tells the connections apart by the four pieces of data: the two addresses and the two ports. The other options confuse “another socket” with “another port”. You can see it in `ss`: on the server’s side, all the connections show the same local port."
+    }
+  }
+}
