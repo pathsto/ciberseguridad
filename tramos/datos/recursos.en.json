@@ -1,5 +1,5 @@
 {
-  "original": "ebeeaf239ea5",
+  "original": "ffd64d7bc734",
   "recursos": {
     "watt-relacional": {
       "titulo": "Database Design, 2nd edition, ch. 7: The Relational Data Model",
@@ -140,6 +140,18 @@
     "python-sqlite-en": {
       "titulo": "sqlite3: DB-API 2.0 interface for SQLite databases",
       "por_que": "Classes 9, 12 and 14. Read: the parameters of connect(), the isolation_level attribute, and the iterdump() and backup() methods. It is the English edition of the same guide. backup() can copy a database in use if the SQLite version has no VACUUM INTO. Class 9: by default the module opens a transaction before an UPDATE even if BEGIN is not written. To see what happens without one, use `isolation_level=None`."
+    },
+    "python-errores-es": {
+      "titulo": "Python tutorial in Spanish: Errors and exceptions",
+      "por_que": "Class 12, in Spanish. Read: §§8.3 and 8.4. Explains what try and except do, what happens to an exception nobody catches and how to raise one with raise. Some paragraphs are still in English."
+    },
+    "python-errores-en": {
+      "titulo": "The Python Tutorial: Errors and Exceptions",
+      "por_que": "Class 12. Read: §§8.3 and 8.4. It is the English edition of the same chapter."
+    },
+    "sqlite-uri": {
+      "titulo": "Uniform Resource Identifiers In SQLite",
+      "por_que": "Class 12. Read: §§1 and 2 and the mode parameter. Explains how to open a database in read-only mode and that addresses are turned off unless requested."
     },
     "pg-licencia": {
       "titulo": "PostgreSQL License",
