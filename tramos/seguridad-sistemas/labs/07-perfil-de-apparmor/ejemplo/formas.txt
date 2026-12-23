@@ -1,0 +1,16 @@
+$ /opt/anillado/resumen.py
+cuenta: root
+nidos: no se pudo leer (Permission denied)
+informe: 5 aves, 3 especies
+$ /opt/anillado/atajo.py
+cuenta: root
+nidos: no se pudo leer (Permission denied)
+informe: 5 aves, 3 especies
+$ /opt/anillado/copia.py
+cuenta: root
+nidos: 3 ubicaciones leídas
+informe: 5 aves, 3 especies
+$ python3 -I /opt/anillado/resumen.py
+cuenta: root
+nidos: 3 ubicaciones leídas
+informe: 5 aves, 3 especies

@@ -1,0 +1,18 @@
+cuenta            turnos
+en uso            solo CAP_NET_BIND_SERVICE
+techo             solo CAP_NET_BIND_SERVICE
+-- lo que necesita
+leer-planillas    sí
+escribir-estado   sí
+puerto-bajo       sí
+-- lo que no necesita
+leer-shadow       no   Permission denied
+escribir-etc      no   Read-only file system
+subir-a-root      no   setuid sin efecto
+escribir-comun    no   Read-only file system
+ver-tmp-ajeno     no   No such file or directory
+leer-pagos        sí
+-- para mirar aparte
+ver-home          sí
+leer-passwd       sí
+escribir-shm      sí

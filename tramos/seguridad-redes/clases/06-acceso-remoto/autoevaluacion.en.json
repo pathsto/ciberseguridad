@@ -1,0 +1,55 @@
+{
+  "original": "935c4ba05e3a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A candle factory adds Hilda’s laptop over WireGuard; she needs only `stock`, TCP 8443. On the router, someone writes `AllowedIPs = 10.15.0.9/32, 10.15.30.4/32` in her block. `10.15.0.9` is Hilda’s address in the tunnel, and `10.15.30.4` is that of `stock`, which is on the factory’s network. The filter accepts everything that comes in through `wg0`. What did they achieve with the second address?",
+      "opciones": [
+        "That Hilda reaches `stock`, and no other machine at the factory",
+        "That Hilda can send packets that say they come from `stock`",
+        "Nothing: that address isn’t in the tunnel and WireGuard ignores it"
+      ],
+      "explicacion": "That she can use `stock`’s address as her own. On the router, `AllowedIPs` is the list of sources accepted from that key; it isn’t a list of destinations. Nobody set the limit to `stock`: the filter accepts everything that comes in through `wg0`. And there’s further damage: if the tunnel is brought up with `wg-quick`, which builds the routes from those lists, the router sends to Hilda’s laptop what was meant for `stock`, and it may stop working for everyone. Only the first address belongs there, and the limit is written in the filter. WireGuard doesn’t ignore addresses: it uses whichever ones it’s given."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a plant nursery, the AI agent that puts orders together runs on a remote computer and comes in through a tunnel, with its own key. It has one rule in the filter: through `wg0`, from its address, to `pedidos` (orders), TCP 443. An email with hidden instructions talks it into deleting orders. What does the filter rule stop?",
+      "opciones": [
+        "Attempts to reach other machines, but not what it does inside `pedidos`",
+        "Everything: the agent no longer behaves like the machine that was authorised",
+        "Nothing: if the agent obeys someone else, the tunnel no longer knows who it is"
+      ],
+      "explicacion": "Only the other destinations. The rule lets connections to `pedidos` through, and deleting an order is one of the things done there. What it can do inside has to be limited by `pedidos`, for example with an account that adds and doesn’t delete. The filter doesn’t know why a connection was opened. And the tunnel still recognises the machine correctly: the key says who it is, not what it intends."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A sailing club removes a stolen tablet with `wg set wg0 peer … remove`. It checks with `wg show` that it’s gone. A week later there’s a power cut, the router starts up again and the tablet gets back in. What was missing?",
+      "opciones": [
+        "Changing the router’s private key, which the tablet already knew",
+        "Removing its rule from the filter, which accepted it again on start-up",
+        "Removing its block from the file that’s read on start-up"
+      ],
+      "explicacion": "Removing it from the file. The command changed the running interface, and on start-up a configuration that still had the tablet was read again. The tablet never had the router’s private key, only the public one. The filter rule had to go too, but it doesn’t explain this: without the peer, no packet from the tablet reaches the filter."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A rule at a marine observatory allows: through `wg0`, from `10.3.0.0/24`, to `mareas` (tides), TCP 443. Five people come in through the tunnel, all with addresses in that network, and only two need `mareas`. What do you change?",
+      "opciones": [
+        "Nothing in the rule: each person’s key already tells them apart",
+        "The source: two rules, one for each address that needs it",
+        "The `AllowedIPs` of the other three, so that they don’t include `mareas`"
+      ],
+      "explicacion": "The rule’s source. WireGuard tells the five apart, and ties each one to their address; the rule throws that information away by accepting the whole network. With two addresses, the filter uses what the tunnel checked. Each peer’s `AllowedIPs` on the router says which sources it can use: `mareas` shouldn’t be there, and removing it closes nothing."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A stained-glass workshop has in `servicios` (`10.27.30.0/24`) the machines `bocetos` (sketches, `10.27.30.5`, TCP 8443) and `pagos` (payments, `10.27.30.6`, TCP 8443). Coming in over WireGuard, only with IPv4, are Rita (`10.27.0.2`), who needs `bocetos`, and Omar (`10.27.0.3`), who needs `pagos`. On the router, Rita’s peer has `AllowedIPs = 10.27.0.0/24` and Omar’s, `10.27.0.3/32`. The `forward` policy is to drop, and the rules are: 1, accept `established,related`; 2, through `wg0`, from `10.27.0.2`, to `bocetos`, TCP 8443; 3, through `wg0`, from `10.27.0.3`, to `pagos`, TCP 8443. Omar’s laptop is stolen. Someone removes his peer from the interface and from the file, and leaves the rules as they are. What can Rita reach before and after that change, and why? Write what you’d correct, in order, and three tests: two that have to fail and one that has to get through.",
+      "respuesta_modelo": "Before: Rita reaches `bocetos` with her address. With `10.27.0.3` she can’t send anything, because that address belongs to Omar, who has the more specific network: the tunnel drops it. After: without Omar’s peer, `10.27.0.3` is left only inside Rita’s `/24`. The tunnel accepts that source from her and rule 3 lets it reach `pagos`. The stolen laptop can’t get in, but the removal opened something for someone else. I’d correct rule 3 first: I remove it, because nobody needs it any more. Then, Rita’s peer: `AllowedIPs = 10.27.0.2/32`, on the interface and in the file. These have to fail: a connection with Rita’s key and source `10.27.0.3` to `pagos`, 8443, and any connection with Omar’s key. This has to get through: a new connection from Rita, with `10.27.0.2`, to `bocetos`, 8443. I’d also change the passwords Omar had saved there.",
+      "explicacion": "The most likely mistake is to answer that nothing changes for Rita, because nobody touched her block or her rule. What changed is whose an address is. What shows it is following a packet with `10.27.0.3` twice: with Omar’s peer in the table and without it. Either of the two corrections is enough to close that path today; both are needed so that it doesn’t open again when someone else is added. The order between them can be different. If you answered that Rita would have to change something on her laptop to do it, that’s true, and she can: it’s her machine. The correction can also be made before the removal, and then the gap never exists, but it isn’t worth delaying the removal for that."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. From a theatre’s report: “The lighting company comes in over SSH to `escenario` with its key, and the firewall opens only port 22 for it. Its logs show a single connection, so it didn’t touch the sound desk”. `escenario` (stage) and the desk are on the same network. What do you answer?",
+      "opciones": [
+        "That it’s right: if it had gone on from `escenario` to the desk, the firewall would have logged another connection",
+        "That it’s wrong: with SSH open on `escenario` and the desk on the same network, it certainly reached both",
+        "That you can’t tell from this: you have to look at its `authorized_keys` line and at the logs on `escenario` and the desk"
+      ],
+      "explicacion": "That you can’t tell. Port forwarding may have travelled inside that single connection, and the stretch to the desk doesn’t cross the firewall. The line says whether it could; the logs on `escenario` and the desk, whether it happened. The first option treats what the firewall doesn’t see as if it hadn’t happened. The second turns “it could” into “it did”."
+    }
+  }
+}

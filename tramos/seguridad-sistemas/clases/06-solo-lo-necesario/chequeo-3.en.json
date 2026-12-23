@@ -1,0 +1,32 @@
+{
+  "original": "25d181ab46bc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A service that answers requests over the network gets the whole disk made read-only, except its own folder. On the same machine there's a file with customers' phone numbers, which any account can read. What does that change achieve for the phone numbers?",
+      "opciones": [
+        "That the service can neither read nor change them",
+        "That the service can't change them; it can still read them",
+        "Nothing: a service that listens on the network needs to write to the disk"
+      ],
+      "explicacion": "It can't change them and it can read them. That's exactly what read-only means. A service that answers over the network and can read the phone numbers can send them, without writing anything to the disk. The first option is the most common: it sounds as if it were closed. The third starts from something false, and besides, its folder was excepted. At the planetarium in the reading, what was missing was `InaccessiblePaths=/srv/planetario/escuelas`, with two tests: that the shows can still be seen and that the probe can no longer read the phone numbers."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A unit file has `InaccessiblePaths=-/srv/club/socio`. The folder is called `/srv/club/socios`. The service starts and answers fine. Which test shows the problem?",
+      "opciones": [
+        "Trying to read `/srv/club/socios` with the same unit file",
+        "Looking to see that `systemctl status` says `active (running)`",
+        "Asking the service for a page and seeing that it answers"
+      ],
+      "explicacion": "Trying what was supposed to be forbidden. The hyphen tells systemd to skip the path if it doesn't exist, and with that name it doesn't: it starts without hiding anything and without telling you. The other two look at the side that works, and they'll come out fine. Without the hyphen, the service wouldn't have started and the mistake would have shown up right away. The hyphen is useful when a path may really be missing; it's best not to add it out of habit."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. `systemd-analyze security` goes down from 9.2 to 3.1 after several changes. Whoever made them wants to close the task with that number. What do you ask for?",
+      "opciones": [
+        "That they carry on until they reach 0, and then yes",
+        "Nothing else: it went from high to low, and that's what it measures",
+        "The tests of what it can do and what it can't"
+      ],
+      "explicacion": "The tests of both sides. The program reads the configuration: it doesn't know which folder matters on that machine and doesn't try to open it. A low number can live alongside a file left in view, or a service that no longer answers. Going down is a good sign and it helps find what's missing. Reaching 0 isn't a goal: some restrictions cut off things the service uses, such as the network."
+    }
+  }
+}

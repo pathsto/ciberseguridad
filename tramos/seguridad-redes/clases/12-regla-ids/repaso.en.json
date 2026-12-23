@@ -1,0 +1,28 @@
+{
+  "original": "199a8da2562e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a capture of unencrypted HTTP you see `GET /tarifas/2023` and, afterwards, a response with code 404. What has been proven?",
+      "opciones": [
+        "That the client requested that path and the server replied",
+        "That the request got lost before reaching the server",
+        "That the server never had a page at that path"
+      ],
+      "explicacion": "The client requested the path and the server replied. As in class 12 of Data networks, 404 is a response: it says that there’s nothing at that path now. If the request had been lost, there’d be no code. The third one stretches the data into the past: the page may have existed and been removed. Today the difference between what is requested and what is replied matters."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A capture starts with a TCP packet that already carries data from a computer to a server. In the whole file there’s no `SYN` for that connection. What’s the most direct explanation?",
+      "opciones": [
+        "The connection was opened without the three opening steps",
+        "The capture started when the connection was already open",
+        "The server rejected the connection and the data didn’t arrive"
+      ],
+      "explicacion": "The capture started late. A TCP connection opens with `SYN`, `SYN+ACK` and `ACK`, as in class 8 of Data networks: if they aren’t in the file, they went by earlier or some other way. The first one assumes that TCP skips its opening. The third one doesn’t fit, because a rejection would show up as an `RST`. Today you’ll see what happens to a program that needs that beginning."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A computer opens `https://agenda.example/turnos/85`. Someone watches that connection from the router, without the keys. What can they read and what can’t they?",
+      "respuesta_modelo": "They can read the addresses, the ports, when it happened and how much was sent in each direction. Usually they also see the name `agenda.example`, at the start of TLS. They can’t read the path `/turnos/85`, the headers or what the server replied: those are encrypted.",
+      "explicacion": "What gets mixed up most is the name and the path. The name usually goes in plain sight at the start, so that the server knows which certificate to show; the path goes in the HTTP request, which travels inside TLS. It’s from class 13 of Data networks. A program that looks for `/turnos/85` in those packets won’t find it, and that doesn’t say that nobody requested it."
+    }
+  }
+}

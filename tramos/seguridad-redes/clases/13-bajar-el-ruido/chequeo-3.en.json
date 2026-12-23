@@ -1,0 +1,32 @@
+{
+  "original": "59b804b66766",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A team chose an exception by looking at October’s alerts. It measured it with October’s alerts: the noise dropped by half and no case was missed. What can be said?",
+      "opciones": [
+        "That in October it wouldn’t have missed any of the known cases",
+        "That it won’t miss any cases as long as the network doesn’t change",
+        "That the exception is wrong: something is always missed"
+      ],
+      "explicacion": "The first, and nothing more. The count is about October and about the cases someone found. The second option is the most tempting mistake: with the network unchanged, the host in the exception may do something tomorrow that it didn’t do in October. The third exaggerates the other way: having no measured loss doesn’t prove the exception is wrong. What’s missing is measuring it with other days."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Every morning `impresiones` (printing) downloads an update from `drivers.example`, with permission, and a rule alerts each time. What scope do you give the exception?",
+      "opciones": [
+        "Everything `impresiones` does, in that rule",
+        "`impresiones` towards `drivers.example`, in that rule",
+        "Any host towards `drivers.example`, in every rule"
+      ],
+      "explicacion": "The host, the destination and the rule: it’s the smallest thing that removes that noise. The first option removes it too, and also silences `impresiones` if it connects anywhere else. The third reaches hosts that never asked for anything and rules that look at something else. In that week’s count all three may come out the same; the difference is what’s left unseen afterwards."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An exception has its reason written down, “the supplier is testing the scale”, and its scope. It has no date. The supplier finished in May and it’s now September. What would the date have done?",
+      "opciones": [
+        "Make the exception delete itself in May",
+        "Make the supplier give notice on finishing",
+        "Make someone look again at whether the reason still applies"
+      ],
+      "explicacion": "Make someone look again. The date is a reminder for a person: it deletes nothing by itself, unless the tool has that feature and someone uses it. It doesn’t give the supplier any notice either. Without it, the exception keeps silencing alerts for a reason that no longer exists, and since it bothers nobody, nobody notices it."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un estudio de arquitectura arma un túnel cifrado para trabajar desde afuera. Cada computadora entra con su propia clave, y el programa del túnel la comprueba. Nadie configuró nada más. ¿A qué puede llegar por el túnel una computadora que ya entró?",
+      "tipo": "opcion",
+      "opciones": [
+        "A lo que su clave permita: cada clave se crea para un servicio",
+        "A cualquier equipo al que haya camino, hasta que algo más lo limite",
+        "A nada, hasta que alguien le dé permiso para cada servicio"
+      ],
+      "correcta": 1,
+      "explicacion": "A cualquier equipo con camino. La clave contesta quién es, no a qué puede llegar. Eso lo tiene que decidir otra cosa, como un filtro en el router o el ingreso de cada servicio. La primera opción es el error más común: imaginar que la clave trae adentro una lista de permisos. La tercera describe cómo debería quedar, y alguien tiene que configurarlo: no viene con el túnel."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En el router, el peer `taller` tiene `AllowedIPs = 10.9.0.5/32` y el peer `deposito`, `10.9.0.6/32, 10.20.0.0/24`. Llega un paquete cifrado con la clave de `taller` que, adentro, dice venir de `10.20.0.9`. ¿Qué hace WireGuard?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo acepta: la clave es válida y esa red figura en la configuración",
+        "Lo acepta, y después el filtro ve que la dirección es de `deposito`",
+        "Lo descarta: esa dirección está en la lista de otra clave"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo descarta. Busca de quién es `10.20.0.9`, encuentra a `deposito`, y el paquete llegó con la clave de `taller`. No alcanza con que la clave sea válida ni con que la dirección esté en algún lado de la configuración: tienen que ir juntas. Al filtro no le llega nada, porque se descarta antes."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Con la misma configuración, el router quiere mandar por `wg0` un paquete hacia `10.9.0.7`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo manda a los dos peers, y lo abre el que tenga esa dirección",
+        "Lo descarta: ningún peer tiene esa dirección en su lista",
+        "Lo manda a `deposito`, que es el que tiene la red más grande"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo descarta. Al salir, la lista funciona como una tabla de rutas: busca el destino y, si no está en la lista de nadie, no hay con qué clave cifrarlo. WireGuard no reparte copias. La red más grande de `deposito` es `10.20.0.0/24`, y `10.9.0.7` no está ahí."
+    }
+  ]
+}

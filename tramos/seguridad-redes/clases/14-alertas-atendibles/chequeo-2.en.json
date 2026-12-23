@@ -1,0 +1,28 @@
+{
+  "original": "bdb16f5cb4a3",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The umbrella factory’s card is missing “Close”. The `ventas` account was suspended. Which version can be checked by someone who wasn’t there?",
+      "opciones": [
+        "There are no downloads in `sesiones.csv` since the suspension, and the password has been changed",
+        "The situation is under control and no suspicious activity can be seen on the account",
+        "Two hours went by without anyone at the factory calling to complain"
+      ],
+      "explicacion": "The first: it says which file to look at, since when, and what else has to have happened. The second sounds good and leaves everything to be decided: what’s “under control”? The third can be measured, but it measures something else: the downloads could go on without anyone noticing. Your version may be different, as long as it sends the reader to look at something."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A library’s host is sending data to an address nobody recognizes, and it’s still going. Nobody knows yet which program is doing it. Which is a good first step?",
+      "opciones": [
+        "Reinstall the host so that it starts clean",
+        "Keep watching for an hour to have more data",
+        "Block its traffic to that address, on the router"
+      ],
+      "explicacion": "Block that traffic: it stops what’s happening, leaves the host as it is so you can find out which program it was, and is undone by removing the rule. Reinstalling looks more thorough, but it wipes the answer you’re looking for and can’t be reversed. Watching for another hour adds data while the rest keeps leaving."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A card says: “Escalate: tell IT if things get worse”. Which two pieces of data does whoever receives it at 3 in the morning lack?",
+      "respuesta_modelo": "Who to call, with a name and a phone number, and that they answer at that time. And what has to happen to call: something that can be seen in a record, such as “if after the block another host appears sending data to the same address”.",
+      "explicacion": "The who and the when are missing. “IT” may be six people asleep, and “worse” forces a comparison with something the card doesn’t say. If you wrote “the phone number is missing” and “a threshold is missing”, it’s the same. The most common mistake is adding a longer sentence that’s just as vague."
+    }
+  }
+}

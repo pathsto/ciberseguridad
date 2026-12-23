@@ -1,0 +1,32 @@
+{
+  "original": "97aca875145f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a theatre, `cron` runs `python3 /opt/teatro/reservas.py` as root. There is a profile in enforce for `/opt/teatro/reservas.py`, loaded a month ago. The program read a file the profile does not name and there is no line. What explains all of that?",
+      "opciones": [
+        "`python3` was executed, so the profile did not apply",
+        "The profile does not stop root",
+        "The profile is in complain for `cron`"
+      ],
+      "explicacion": "`python3` was executed. The profile is tied to the script’s path, and the script was only read. That is why it did not stop it and did not write it down either. A profile does stop root, and the mode belongs to the profile: it does not change with who starts it. The fix is for `cron` to run the script’s path. Two tests: that a request outside the list now fails with its line, and that the bookings still come out."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An observatory’s service has been running for three days. Today a profile for its program is loaded for the first time, in enforce, and `aa-status` shows it. What is missing for it to be limited?",
+      "opciones": [
+        "Nothing: the profile is already in the kernel",
+        "Restarting the service",
+        "Loading the profile again with `-r`"
+      ],
+      "explicacion": "Restarting it. The profile applies when the program is executed, and that process was executed before. Loading it again does not reach a process born without a profile. It would be different if the service had already started confined: there, a change in the profile reaches it as soon as it is loaded."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A confined program shows `Permission denied` when reading `/srv/coro/voces.txt`. It is not root. The profile is in enforce, has a single rule about that path, `/srv/coro/voces.txt r,`, and no `deny`. In the log there is a single line from today, about another file. What do you look at first?",
+      "opciones": [
+        "The profile again: with no line, a rule is missing",
+        "The AppArmor version",
+        "The permissions of the file and its folders, for the account that runs the program"
+      ],
+      "explicacion": "The owner’s permissions. The profile already allows that read, there is no `deny` and the log is not full: there are no reasons left to suspect AppArmor. When reading, the kernel looks at ordinary permissions first, and if it is denied there, there is no line. The first option turns the signal around: when a rule is missing, what you should expect is for the line to appear."
+    }
+  }
+}

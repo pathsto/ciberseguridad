@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un funicular, los permisos de un agente duran una hora. La puerta busca los retirados en una copia de la lista, que trae del emisor cada quince minutos. Quieren que un retiro corte **en menos de un minuto**. ¿Qué cambio lo consigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los permisos duren diez minutos en lugar de una hora",
+        "Que la puerta le consulte al emisor en cada pedido",
+        "Que cada retiro quede anotado en el registro de la puerta"
+      ],
+      "correcta": 1,
+      "explicacion": "Consultar la lista en cada pedido: el primero después del retiro ya se rechaza. El error más probable es acortar el permiso. Es una buena idea, y achica la espera a diez minutos en el peor caso, no a uno. Anotar el retiro sirve para reconstruir lo que pasó y no frena nada. Antes de elegir, preguntate cuándo se entera la puerta."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Ciro le presta a `agente-a` un permiso para leer y escribir mapas de cuevas. `agente-a` le encarga a `agente-b` que lea tres mapas. ¿Cómo tiene que ser el permiso que usa `agente-b`?",
+      "tipo": "opcion",
+      "opciones": [
+        "El mismo que recibió `agente-a`, para no perder el rastro de Ciro",
+        "Uno con `sub` `agente-a`, actor `agente-b` y permiso solo para leer",
+        "Uno con `sub` `ciro`, actor `agente-b` y solo para leer"
+      ],
+      "correcta": 2,
+      "explicacion": "`sub` `ciro`, actor `agente-b`, solo leer. La tarea sigue siendo a nombre de Ciro, actúa otro, y el permiso se achica a lo que hace falta. `agente-a` puede quedar como actor anterior, adentro de `act`. El error más probable es el primero: el rastro de Ciro queda, pero la puerta lo rechaza, porque quien llama no es `agente-a`; y si no lo mirara, `agente-b` podría escribir. El segundo pierde a la persona: el registro diría que lo pidió un programa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Para que un agente lea su agenda, Nora le pasa el token de identidad que recibió una aplicación cuando ella entró: un mensaje firmado que le cuenta a esa aplicación quién entró. Está firmado por el emisor de siempre y no venció. ¿Qué tiene que hacer la puerta de la agenda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazarlo: no dice qué puede pedir el agente",
+        "Aceptarlo: lo firmó el mismo emisor y Nora está de acuerdo",
+        "Aceptarlo solo para leer, porque leer no cambia nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Rechazarlo. Un token de identidad le cuenta a una aplicación quién entró. No trae permisos para la agenda ni nombra al agente. El error más probable es el segundo: que Nora esté de acuerdo se expresa prestando un permiso, no pasando su identidad. Si la puerta lo aceptara, el agente quedaría como Nora, y el registro también. Leer una agenda ajena tampoco es inofensivo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un registro tiene tres renglones de una misma tarde. 15:02, pidió `leo`, hizo `leo`, leer cartas, aceptado. 15:10, pidió `leo`, hizo `agente-cartas`, leer cartas, aceptado. 15:11, pidió `leo`, hizo `agente-cartas`, borrar cartas, rechazado por permiso. Leo quiere saber si tiene que preocuparse. ¿Qué lectura se apoya en los tres renglones?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien entró con la cuenta de Leo a las 15:10 y a las 15:11",
+        "El agente intentó algo fuera de su permiso, y no se cumplió",
+        "Leo ordenó borrar las cartas, y la puerta se equivocó al rechazarlo"
+      ],
+      "correcta": 1,
+      "explicacion": "El agente intentó algo que su permiso no incluía, y no se cumplió. Vale la pena mirar por qué lo intentó: el registro no lo dice. El error más probable es el tercero, porque «pidió leo» se lee como una orden; solo dice a nombre de quién. El primero confunde los nombres: si hubieran usado la cuenta de Leo, el que hizo también sería `leo`, como a las 15:02."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de relojería tiene una puerta, `piezas`, que comprueba todo lo de la clase y mira la lista de retirados en cada pedido. Hay dos permisos firmados por el emisor correcto. **m-4**: `sub` `ines`, `act` `agente-stock`, `aud` `piezas`, `scope` `piezas:leer pedidos:escribir`, vence 11:30. **m-5**: `sub` `respaldo`, sin `act`, `aud` `piezas`, `scope` `piezas:leer`, vence 23:00. A las 11:20, Inés retira m-4. Decí qué contesta la puerta y qué lo decide: **(a)** 11:05, `agente-stock` pide escribir en `pedidos` con m-4. **(b)** 11:10, `agente-stock` pide leer `piezas` con m-5. **(c)** 11:15, `agente-stock` pide escribir en `piezas` con m-4. **(d)** 11:25, `agente-stock` pide leer `piezas` con m-4. **(e)** 12:00, el servicio `respaldo` pide leer `piezas` con m-5. Después escribí el renglón del registro para (b) y decí qué cambiaría en (d) si la puerta no mirara la lista. ¿Qué dato te haría cambiar de idea sobre (b)?",
+      "respuesta_modelo": "(a) Se cumple: el actor es quien llama, no venció y `pedidos:escribir` está en la lista. (b) Se rechaza por el actor: m-5 no trae `act`, así que solo lo puede usar `respaldo`. (c) Se rechaza por el permiso: hay `piezas:leer` y no `piezas:escribir`. (d) Se rechaza por retirado: m-4 está en la lista desde las 11:20. (e) Se cumple: el servicio actúa a su nombre, con su permiso. Registro de (b): 11:10, pidió `respaldo`, hizo `agente-stock`, m-5, leer `piezas`, rechazado por el actor. Sin mirar la lista, (d) se cumpliría, porque m-4 vence a las 11:30. Cambiaría de idea sobre (b) si m-5 trajera un `act` con `agente-stock`, o si quien llamó se hubiera identificado como `respaldo`.",
+      "explicacion": "Cada pedido se decide por un campo. El error más probable está en (b): el permiso alcanza para leer, y es fácil no mirar quién lo trae. Sin `act`, el actor es `sub`. En su registro, quien hizo es `agente-stock`, no `respaldo`: se anota a quien llamó. En (c), los nombres engañan, porque el agente puede escribir y puede tocar `piezas`, pero no las dos cosas juntas. En (d), el vencimiento todavía no llegó: decide la lista."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una noche, la puerta de un archivo sonoro no puede leer la lista de retirados. Un agente tiene un permiso que vence en ocho minutos, y pide borrar una grabación repetida. ¿Qué conviene que haga la puerta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazar el pedido y avisar que no pudo mirar la lista",
+        "Cumplirlo: el permiso vence enseguida, así que el riesgo es chico",
+        "Cumplirlo y anotar que falta mirar la lista"
+      ],
+      "correcta": 0,
+      "explicacion": "Rechazar y avisar. La puerta no sabe si el permiso sigue valiendo, y borrar no tiene vuelta atrás. La grabación repetida puede esperar. El error más probable es el segundo: ocho minutos es poco tiempo, y alcanza de sobra para un borrado. El tercero deja evidencia de lo que pasó, después de que pasó."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "610afd9376c5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. You have time for a single alert; the other is left for the afternoon. In this tool, 1 is the highest severity.\n\n- **Severity 1.** Someone on the internet tried a flaw in a program your server doesn’t have, and got an error.\n- **Severity 3.** For the last ten minutes, a host has been deleting photos from a museum’s only archive, and it’s still going.\n\nWhich do you start with?",
+      "opciones": [
+        "The severity 1 one: the tool put it first for a reason",
+        "The one that arrived first: that way none is forgotten",
+        "The severity 3 one: it’s still happening and there’s no other copy"
+      ],
+      "explicacion": "The severity 3 one. Every minute, photos that aren’t anywhere else are lost. The severity 1 one is already over, and the program under attack doesn’t exist on that server. The most likely mistake is to follow the number: whoever wrote the rule set it, without knowing what your host keeps. The order of arrival doesn’t look at what’s being lost either."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An alert says that `copias` read 80 GB from `fotos` at 02:10. The calendar says: “weekly backup, Sundays at 02:00, `copias` reads `fotos`, about 80 GB”. Today is Thursday. What do you do with the alert?",
+      "opciones": [
+        "You close it: the host, the time and the size match",
+        "You don’t close it: the calendar line doesn’t explain a Thursday",
+        "You put it first: someone is using the backup to take data out"
+      ],
+      "explicacion": "You don’t close it with that line. Three pieces of data match and the day fails: the record doesn’t explain it completely. It may be a backup repeated by hand, a clock set wrong or something worse, and that’s something to ask. The third option jumps to one of those causes without evidence. To close, compare host, destination, time, day and amount, one by one."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Every day, an alert says that `balanza` uses an old program, without security fixes. The calendar says: “replace the program on `balanza` on 3 December”. That’s nine days away, and no record shows anything else odd. With the criteria from the reading, where does it go?",
+      "opciones": [
+        "Wait: the problem is still there and has a date for the fix",
+        "Close: the calendar already explains why it appears",
+        "Now: it has gone several days without anyone solving it"
+      ],
+      "explicacion": "Wait. The calendar says that the problem is known, not that it’s solved: there’s something left to do. If it’s closed, nobody notices if nothing happened on 3 December. It doesn’t go now either, because there’s no sign that waiting a few hours makes it worse. The most likely mistake is confusing “I know what it is” with “it’s over”."
+    }
+  }
+}

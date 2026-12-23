@@ -1,0 +1,28 @@
+{
+  "original": "2b719754ac6d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A program raises an alert when it sees on the network a request that nobody should make. To test it, they gave it two of those requests and it raised an alert for both. Tomorrow it goes into use. Which test is missing?",
+      "opciones": [
+        "None: it raised an alert for everything it had to",
+        "More of those requests, until there are about twenty",
+        "Similar requests, for which it must not raise an alert"
+      ],
+      "explicacion": "The similar ones that must not are missing. A program that raises an alert for **anything** would also have got those two right, so the test doesn’t tell it apart from a good one. Repeating the same kind of case twenty times has the same problem: it confirms what was already seen. The first option measures only half of the possible mistakes."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A rule uses `http.uri; content:\"/caja\"; startswith;`. Which of these requests makes it raise an alert, if everything else is met?",
+      "opciones": [
+        "`GET /ver?pagina=/caja`",
+        "`GET /cajas-de-regalo`",
+        "`GET /local/caja`"
+      ],
+      "explicacion": "`/cajas-de-regalo` starts with `/caja`. Since nobody told the rule where the path ends, it matches, even though it’s another page. The other two have the text, but further along, and `startswith` leaves them out. It’s easy to rule out the correct one because “it isn’t the `/caja` page”: you know that, the rule doesn’t."
+    },
+    "c2-3": {
+      "enunciado": "What did you put in the `startswith` row of the second table? Say the case and what changes with respect to the request that does have to raise an alert.",
+      "respuesta_modelo": "A request from the front desk to the same server, over HTTP, to a path that has the text further along, for example `/fotos/prueba` or `/buscar?texto=/prueba`. A single thing changes: where the text is within what is requested. Everything else is the same.",
+      "explicacion": "If you had also changed the server, the rule would stay silent because of the address and you wouldn’t know whether `startswith` works. A request to `/ayuda` is no use either: the text isn’t there, and any rule that looks for it stays silent. The useful case is the one that would make the same rule raise an alert **without** that part."
+    }
+  }
+}

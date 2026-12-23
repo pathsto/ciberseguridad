@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Desde internet, el router de un museo deja llegar solo al servidor `entrada`, puerto 22. Una persona con clave ahí redirige un puerto hacia la base de datos, que está en la misma red que `entrada`. ¿Qué ve el router?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos conexiones: la de SSH y la que va a la base de datos",
+        "Una conexión a `entrada`, puerto 22",
+        "Una conexión de esa persona a la base de datos, cifrada"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo la conexión al puerto 22. El pedido hacia la base de datos viaja cifrado adentro. La segunda conexión existe, pero la abre `entrada` y va por la red interna: no cruza el router. Por eso ninguna regla de ese router la frena. Hay que limitarla en `entrada` o en la base de datos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Una línea de `authorized_keys` empieza con `command=\"/usr/local/bin/estado\"` y no tiene más opciones. El servidor usa la configuración por defecto. ¿Qué puede hacer quien tiene esa clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Correr solo ese programa, y nada más",
+        "Correr cualquier programa, porque `command` es solo el que viene por defecto",
+        "Correr solo ese programa, y también redirigir puertos a donde `sshd` llegue"
+      ],
+      "correcta": 2,
+      "explicacion": "Las dos cosas. `command` reemplaza lo que la persona pida ejecutar, y una redirección no ejecuta nada: se pide aparte. El manual avisa que quedan permitidas si no se prohíben. La primera opción es la trampa: la línea parece muy limitada. La segunda no: el programa que pide el cliente se ignora."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una empresa necesita ver por SSH un tablero, `10.8.3.4`, TCP 3000, y nada más. ¿Con qué opciones queda así?",
+      "tipo": "opcion",
+      "opciones": [
+        "`restrict,command=\"/usr/bin/false\",permitopen=\"10.8.3.4:3000\"`",
+        "`restrict,port-forwarding,command=\"/usr/bin/false\",permitopen=\"10.8.3.4:*\"`",
+        "`restrict,port-forwarding,command=\"/usr/bin/false\",permitopen=\"10.8.3.4:3000\"`"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. `restrict` cierra todo, `port-forwarding` vuelve a abrir la redirección, `permitopen` la deja en un solo destino y `command` evita que corran otro programa. En la primera falta `port-forwarding`: no llega ni al tablero, porque `permitopen` elige destinos y no vuelve a abrir lo que `restrict` cerró. En la segunda, `*` quiere decir cualquier puerto: llega a todo lo que escuche ese equipo, también a su SSH."
+    }
+  ]
+}

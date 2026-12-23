@@ -1,0 +1,55 @@
+{
+  "original": "c9b5be899f58",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On a network with 100 hosts, three measures per host are compared with the 14-day range: 300 comparisons. Assume the days are alike and there are no ties. Today 41 comparisons were outside. What does that total say?",
+      "opciones": [
+        "It’s close to what you’d get with no change at all",
+        "It’s very high: something affects the whole network",
+        "It’s very low: the range is calculated badly"
+      ],
+      "explicacion": "With similar days, each comparison falls outside 2 times out of 15: 300 × 2 / 15 = 40. The total, on its own, doesn’t point to a change. That doesn’t close the 41 cases: one of them may be important, and they’re sorted by what changed and by which host it is. It’s also a warning about the method: with so many measures, the 14-day range makes too much work and it’s better to choose which ones to look at."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A typewriter museum sends its inventory to the head office every 28 days. The window is 14 days, so each sending shows up as a deviation. Which fix avoids the surprise and still lets you see other problems on that host?",
+      "opciones": [
+        "Stop comparing that host, since what it does is known",
+        "Write down day, time, destination and size, and compare",
+        "Raise that host’s maximum to the size of the inventory"
+      ],
+      "explicacion": "With the task described, the planned sending is recognized, and one at another time, to another destination or of another size is still noticed. To stop comparing hides everything that host does. Raising the maximum lets through, on any day and in any direction, a sending as big as the inventory."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a skating rink, yesterday all nine hosts were below their daily minimum bytes, and none has any flow after 15:00 UTC. The flows are built by a single sensor. People worked as normal until the evening. What do you look at first?",
+      "opciones": [
+        "The nine hosts, starting with the one that fell most",
+        "Nothing: sending less than usual carries no risk",
+        "The sensor: whether it stopped seeing or noting at 15:00"
+      ],
+      "explicacion": "Nine hosts falling at the same time, without anyone noticing while working, points to what they have in common: whoever is watching them. You check it with a record that doesn’t depend on the sensor, such as that of a server that has dealt with one of them after 15:00. Reviewing them one by one may get to the same place, later. And sending less does matter: it may be a backup that wasn’t made or a blind sensor."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A program recalculates the baseline every night with the last 14 days, and alerts if a host sends more than twice the median. One has been sending 5% more each day: in two months it went from 10 to around 187 MB. There were no alerts. Why?",
+      "opciones": [
+        "Because the median ignores the highest values",
+        "Because growing 5% a day is something usual",
+        "Because the baseline went up along with the host"
+      ],
+      "explicacion": "Each day was compared with a median that had also gone up. Between one day and the centre of the previous 14 there’s a little over a week, and in that time what’s sent grows by around 44%: it never reaches double. The median resists one odd day, but here they all went up. A baseline kept from two months ago shows it straight away. Its having been gradual doesn’t say whether it’s all right: you have to find out what it’s sending."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An aquarium also counts flows per host. Today one has three times its maximum number of flows, with the same bytes, packets and destinations as always. Yesterday they changed the silence that closes a flow: from 60 to 10 seconds. Which explanation has to be ruled out first?",
+      "opciones": [
+        "That the way of counting changed, not the traffic",
+        "That the host repeats its connections non-stop",
+        "That the sensor notes each packet down twice"
+      ],
+      "explicacion": "A shorter silence splits the same exchange into more lines, and doesn’t change packets or bytes. That’s what you see. You check it by summarizing a day from the history with 10 seconds: it should give more flows too. If the sensor noted things twice, the packets and the bytes would go up. If connections were being repeated, there would be more packets as well. A baseline is only useful if the days were measured the same way."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a cactus nursery, an AI agent compares today’s flows with 14 days and writes: “`riego` was outside: it sent 900 MB, with a maximum of 60. It’s an attack; it should be disconnected. `caja` was within on everything: it’s safe. `invernadero-3`, installed yesterday, was within: it sent less than the median of the others. I added today to the history.” (The hosts are irrigation, till and greenhouse 3.) The task record says: “today, `riego` sends the month’s photos to the archive, around 850 MB”. Say what you’d correct in each sentence, what’s left to check and how you’d write the report.",
+      "respuesta_modelo": "`riego`: the number holds; “attack” doesn’t. There’s a task that may explain it. What’s left is to check in the archive’s record that the photos arrived, at what time and with what size, and that there’s no other new destination. `caja`: within means the same as before, not safe; its destinations still have to be compared with the ones it needs. `invernadero-3`: it has no history, and the median of other hosts is no use; it’s compared with its registration. Today isn’t added while there are open deviations, and if it is, the maximum of `riego` goes to 900. Report: “`riego` sent 900 MB, with a maximum of 60. There was a planned task of around 850; it still has to be confirmed at the archive. `caja` didn’t change; its destinations still have to be reviewed. `invernadero-3` has no baseline yet: I’m comparing it with its registration. The baseline wasn’t changed.”",
+      "explicacion": "The case brings together four mistakes: calling a deviation an attack, taking the usual for safe, making up a baseline for a new host and stretching the range with the day in doubt. The 900 MB against around 850 noted down may be the packet headers or something else: that’s why you compare with the archive’s record and don’t close it with the task alone. Your report may be different. Check that each sentence says what was measured and what’s missing, and that nothing asks for a host to be cut off without knowing."
+    }
+  }
+}

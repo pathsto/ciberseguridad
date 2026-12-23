@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el filtro de una fábrica de mosaicos, una regla que deja pasar de `nomina` a `banco` lleva tres semanas en cero. Los contadores arrancaron el día 4, y `nomina` se conecta el último día de cada mes. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La saco: tres semanas en cero alcanzan para saber que no se usa",
+        "La muevo al principio de la lista, para que vuelva a contar",
+        "La dejo y anoto que hay que mirarla después de fin de mes"
+      ],
+      "correcta": 2,
+      "explicacion": "La dejo, con una fecha para mirarla. En esas tres semanas no hubo ningún fin de mes, así que el cero era lo esperable. El error más probable es la primera opción: un período corto muestra lo que pasó en esos días, no todo lo que puede pasar. Moverla no hace llegar una conexión que todavía no existe. Hoy vas a medir un cambio con unos pocos días de datos, y vale el mismo cuidado."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un mes de registros de un club de ajedrez aparece, todas las noches a la misma hora, una conexión a un destino que ninguna tarea explica. ¿Va en la lista de lo permitido?",
+      "tipo": "opcion",
+      "opciones": [
+        "No, hasta saber qué tarea la necesita",
+        "Sí: si pasa todas las noches, es parte del trabajo",
+        "Sí, pero solo a esa hora y a ese destino"
+      ],
+      "correcta": 0,
+      "explicacion": "No, hasta saber qué tarea la necesita. Como en la clase 5, lo que justifica un permiso es una tarea, no la costumbre. La segunda opción es el error más común: toma lo habitual por aprobado. La tercera suena prudente porque achica el permiso, pero sigue permitiendo algo que nadie explicó."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un resumen de flujos, `10.4.1.9` tiene 60 renglones hacia `10.4.2.3`, todos al puerto 5432, sin vuelta y con 60 puertos de origen distintos. Un informe dice que ese equipo recorre puertos. ¿Tiene razón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: 60 puertos distintos en poco tiempo es recorrer puertos",
+        "No: insiste con un solo servicio, el del puerto 5432",
+        "No: sin renglones de vuelta no hubo ningún intento"
+      ],
+      "correcta": 1,
+      "explicacion": "No: insiste con uno. Los puertos que cambian son los de origen, que el sistema elige para cada conexión, como viste en la clase 8. La primera opción cuenta el campo equivocado. La tercera se equivoca al revés: los renglones de ida son los intentos. Fijate que el informe describe algo que no pasó. Hoy vas a separar ese error de otro, el de un aviso que describe bien algo que estaba permitido."
+    }
+  ]
+}
