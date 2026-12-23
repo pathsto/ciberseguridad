@@ -133,7 +133,9 @@ Si las páginas no abren, contestá con las lecturas y anotá que no lo cotejast
    leer_texto("2026-11-10T11:05:42Z|2026-11-10 08:05:40 catalogo-1 ingreso usua", ficha)
    ```
 
-   Probá también uno cortado en medio de la hora y una línea vacía, `""`. En los tres casos tiene que salir `lectores.NoSeEntiende`. Si sale otra excepción, el programa se detendría entero por una sola línea.
+   Probá también uno cortado en medio de la hora y una línea vacía, `""`. En los tres casos tiene que salir `lectores.NoSeEntiende`. Si sale otra excepción, el programa se detendría entero por una sola línea. Si corregís el lector, cerrá la consola con `exit()` y abrila de nuevo: la que está abierta sigue usando la versión anterior.
+
+   Hay un corte que el lector no puede notar: el que cae dentro del último valor. `resultado=recha` entra como `desconocido`.
 6. Corré el verificador. Está una carpeta más arriba:
 
    ```sh

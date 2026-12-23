@@ -1,5 +1,5 @@
 ---
-original: 92d2429c75e2
+original: 4eda790869b9
 ---
 # Three lines, the same columns
 
@@ -41,7 +41,9 @@ To **normalize** logs is to put what each source says into the same columns, wri
 | `resultado` | `éxito` (success), `fallo` (failure) or `desconocido` (unknown) | `fallo` | `fallo` | `éxito` |
 | `origen` | From which address | `10.4.1.21` | `10.4.1.22` | `10.4.2.15` |
 | `original` | The whole line, untouched | the line | the line | the line |
-| `repite` | The `id` of an earlier identical line | NULL | NULL | NULL |
+| `repite` | The `id` of the first identical line from the same source, if this one repeats it | NULL | NULL | NULL |
+
+Column names have no accents; values keep theirs: `éxito`, `señal`. In a query you have to write them exactly like that.
 
 UTC is the reference time, the same all over the world, and the `Z` at the end marks it. In the second reading you’ll see how to convert to it.
 

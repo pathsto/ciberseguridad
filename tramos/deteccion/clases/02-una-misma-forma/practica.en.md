@@ -1,5 +1,5 @@
 ---
-original: b0ca38ab059a
+original: 041b6ded3a0f
 ---
 # Three logs, one table
 
@@ -144,7 +144,9 @@ If the pages don’t open, answer from the readings and note that you didn’t c
    leer_texto("2026-11-10T11:05:42Z|2026-11-10 08:05:40 catalogo-1 ingreso usua", ficha)
    ```
 
-   Also try one cut in the middle of the time and an empty line, `""`. In all three cases `lectores.NoSeEntiende` has to come out. If another exception comes out, the whole program would stop because of a single line.
+   Also try one cut in the middle of the time and an empty line, `""`. In all three cases `lectores.NoSeEntiende` has to come out. If another exception comes out, the whole program would stop because of a single line. If you fix the reader, close the console with `exit()` and open it again: the one that is open keeps using the earlier version.
+
+   There is one cut the reader can’t notice: the one that falls inside the last value. `resultado=recha` goes in as `desconocido`.
 6. Run the checker. It’s one folder up:
 
    ```sh

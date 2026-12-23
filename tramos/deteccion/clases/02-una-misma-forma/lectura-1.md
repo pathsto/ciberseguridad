@@ -38,7 +38,9 @@ Las tres dicen cuándo, dónde, quién, qué y cómo salió. Pero lo dicen con o
 | `resultado` | `éxito`, `fallo` o `desconocido` | `fallo` | `fallo` | `éxito` |
 | `origen` | Desde qué dirección | `10.4.1.21` | `10.4.1.22` | `10.4.2.15` |
 | `original` | La línea completa, sin tocar | la línea | la línea | la línea |
-| `repite` | El `id` de una línea igual anterior | NULL | NULL | NULL |
+| `repite` | El `id` de la primera línea igual de la misma fuente, si esta la repite | NULL | NULL | NULL |
+
+Los nombres de las columnas van sin tilde; los valores, con la suya: `éxito`, `señal`. En una consulta hay que escribirlos igual.
 
 UTC es la hora de referencia, igual en todo el mundo, y la `Z` del final la marca. En la segunda lectura vas a ver cómo se convierte.
 

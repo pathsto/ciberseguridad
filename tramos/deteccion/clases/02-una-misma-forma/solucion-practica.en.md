@@ -1,5 +1,5 @@
 ---
-original: 7837f3b00af3
+original: 001a78b7cf5c
 ---
 # Solution: three logs, one table
 
@@ -163,7 +163,7 @@ When you change `"desconocido"` to `"éxito"`, the three counts **still add up**
 
 What each one finds:
 
-- The first, a line that didn’t go to any table: for example, a reader that skips blank lines.
+- The first, a line that didn’t go to any table: for example, a blank line the reader skipped. If the file has none, like the ones in this practice, that error doesn’t show.
 - The second, an `id` that changes with every load.
 - The third, a line number that is off by one.
 

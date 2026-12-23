@@ -160,7 +160,7 @@ Al cambiar `"desconocido"` por `"éxito"`, las tres cuentas **siguen dando**: ha
 
 Qué encuentra cada una:
 
-- La primera, una línea que no fue a ninguna tabla: por ejemplo, un lector que se saltea las líneas en blanco.
+- La primera, una línea que no fue a ninguna tabla: por ejemplo, una línea en blanco que el lector se salteó. Si el archivo no tiene ninguna, como los de esta práctica, ese error no se nota.
 - La segunda, un `id` que cambia en cada carga.
 - La tercera, un número de línea corrido en uno.
 

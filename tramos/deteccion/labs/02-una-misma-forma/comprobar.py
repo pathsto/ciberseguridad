@@ -47,7 +47,7 @@ def armar(azar, formato, desde, cuantas):
     local = timedelta(hours=-3)
     renglones = []
 
-    def agregar(llegada, hora, e, cortar=False, sin_zona=False, en_clave=False):
+    def agregar(llegada, hora, e, cortar=False, sin_zona=False, en_clave=None):
         """hora va en UTC; cada formato la escribe a su manera."""
         en_local = (hora + local).strftime("%Y-%m-%d %H:%M:%S")
         if formato == "texto":
@@ -73,8 +73,8 @@ def armar(azar, formato, desde, cuantas):
             armada = json.dumps(datos, ensure_ascii=False)
             cuerpo = json.dumps({k: v for k, v in datos.items() if k != "llegada"}, ensure_ascii=False)
             corte = azar.randrange(1, len(armada))
-        if en_clave:  # queda «... ingreso usu»: una palabra que todavía no tiene su signo =
-            corte = armada.index(" usuario=") + 4
+        if en_clave:  # queda «... ingreso usu» o «... resultado»: una palabra que todavía no tiene su signo =
+            corte = armada.index(en_clave + "=") + (3 if en_clave == "usuario" else len(en_clave))
         if cortar:
             armada = armada[:corte]
         malo = cortar or sin_zona
@@ -93,7 +93,7 @@ def armar(azar, formato, desde, cuantas):
     clases = ["señal", "corte", "raro", "corte"] + (["zona"] if formato == "csv" else [])
     clases += azar.choices(["comun", "comun", "comun", "señal", "corte", "raro"], k=cuantas - len(clases))
     if formato == "texto":
-        clases += ["orden", "consola", "clave"]
+        clases += ["orden", "consola", "usuario", "resultado"]
     azar.shuffle(clases)
     for clase in clases:
         hora += timedelta(seconds=azar.randrange(1, 900))
@@ -115,7 +115,8 @@ def armar(azar, formato, desde, cuantas):
                 if formato == "json":
                     e.update(actor="asistente-catalogo", en_nombre_de=azar.choice(PERSONAS[:3] + [None]))
         demora = timedelta(seconds=azar.choice([1, 2, 5, 4000, 90000]))
-        agregar(hora + demora, hora, e, cortar=clase in ("corte", "clave"), sin_zona=clase == "zona", en_clave=clase == "clave")
+        agregar(hora + demora, hora, e, cortar=clase in ("corte", "usuario", "resultado"),
+                sin_zona=clase == "zona", en_clave=clase if clase in ("usuario", "resultado") else None)
     return renglones
 
 

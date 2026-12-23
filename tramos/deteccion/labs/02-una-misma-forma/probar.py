@@ -227,6 +227,8 @@ with tempfile.TemporaryDirectory() as tmp:
         "exigir resultado a la señal": (cambiar(bueno, ('    if accion != "señal":\n        exigir(campos, "usuario"',
                                                         '    if True:\n        exigir(campos, "usuario"')), None),
         "aceptar líneas cortadas": (cambiar(bueno, (exige, "pass")), None),
+        "mirar solo si la clave está": (cambiar(bueno, (exige, 'if "usuario" not in campos or "resultado" not in campos:\n'
+                                                        '            raise NoSeEntiende("falta algo")')), None),
         "comparar con la llegada": (cambiar(bueno, ("comparar=resto", "comparar=linea")), None),
         "texto vacío en lugar de NULL": (cambiar(bueno, ('"origen": origen or None', '"origen": origen or ""')), None),
         "atrapar todo": (cambiar(bueno, ("fecha, hora, equipo, accion = palabras[:4]", "fecha, hora, equipo, accion = palabra[:4]")),
